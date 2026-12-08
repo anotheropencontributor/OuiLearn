@@ -1,0 +1,274 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.reading.Reading
+import app.ouilearn.core.reading.ReadingKind
+import app.ouilearn.core.text.GrammarWord
+import app.ouilearn.core.text.GrammarWords
+import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.Punctuation
+import app.ouilearn.core.text.WordForms
+import app.ouilearn.core.text.WordMarker
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+class WordMarkerTest {
+    private val small = WordMarker(
+        listOf(
+            MarkWord("tout", "tout", "all", Level.A1, "adverbe"),
+            MarkWord("tout-a-fait", "tout à fait", "absolutely", Level.A2),
+            MarkWord("ecole", "école", "school", Level.A1),
+            MarkWord("aimer", "aimer", "to like", Level.A1, "verbe"),
+            MarkWord("finir", "finir", "to finish", Level.A1, "verbe"),
+            MarkWord("journal", "journal", "newspaper", Level.A2, "nom"),
+            MarkWord("lever", "se lever", "to get up", Level.A1, "verbe"),
+            MarkWord("aujourdhui", "aujourd'hui", "today", Level.A1),
+            MarkWord("bien", "bien", "well", Level.A1),
+            MarkWord("sur", "sûr", "sure", Level.A1),
+            MarkWord("bien-sur", "bien sûr", "of course", Level.A1),
+        ),
+    )
+
+    private fun found(text: String) = small.marks(text).map { text.substring(it.start, it.end) to it.word.id }
+
+    @Test
+    fun longestExpressionWins() {
+        assertEquals(listOf("tout à fait" to "tout-a-fait"), found("C'est tout à fait ça."))
+        assertEquals(listOf("Tout" to "tout"), found("Tout va bien ?").take(1))
+    }
+
+    @Test
+    fun expressionsDoNotCrossPunctuation() {
+        assertEquals(listOf("bien" to "bien", "Sûr" to "sur"), found("Très bien. Sûr ?"))
+        assertEquals(listOf("bien sûr" to "bien-sur"), found("Oui, bien sûr."))
+    }
+
+    @Test
+    fun elisionsArticlesAndApostrophes() {
+        assertEquals(listOf("école" to "ecole"), found("Je vais à l'école."))
+        assertEquals(listOf("aujourd’hui" to "aujourdhui"), found("aujourd’hui"))
+        assertEquals(listOf("lever" to "lever"), found("Je vais me lever."))
+    }
+
+    @Test
+    fun franceAndQuebecSpacingFindTheSameWords() {
+        val raw = "« Tu vas bien ? Bien sûr ! Tout à fait ; aujourd'hui : l'école. »"
+        val expected = listOf("bien", "bien-sur", "tout-a-fait", "aujourdhui", "ecole")
+        for (region in Region.entries) {
+            val text = Punctuation.format(raw, region)
+            assertEquals(expected, small.marks(text).map { it.word.id }, "$region: $text")
+        }
+    }
+
+    @Test
+    fun cardNotationIsReadLikeADictionary() {
+        val marker = WordMarker(
+            listOf(
+                MarkWord("flemme", "avoir la flemme (de + infinitif)", "can't be bothered", Level.B1),
+                MarkWord("prie", "je vous en prie / je t'en prie", "you're welcome", Level.A2),
+                MarkWord("fusil", "être en (beau) fusil", "to be furious", Level.B2),
+                MarkWord("tu-vous", "tu / vous", "you", Level.A1),
+                MarkWord("faillir", "faillir + infinitif", "to almost do", Level.B2),
+                MarkWord("enchante", "enchanté(e)", "pleased to meet you", Level.A1),
+                MarkWord("autant", "(ne…) pas pour autant", "not for all that", Level.B2),
+            ),
+        )
+        fun ids(text: String) = marker.marks(text).map { it.word.id }
+        assertEquals(listOf("flemme"), ids("Ce soir, je vais avoir la flemme."))
+        assertEquals(listOf("prie"), ids("Merci ! — Je t'en prie."))
+        assertEquals(listOf("fusil"), ids("Il va être en beau fusil."))
+        assertEquals(listOf("enchante"), ids("Enchantée !"))
+        assertEquals(listOf("autant"), ids("Il n'a pas pour autant changé d'avis."))
+        // Splitting or trimming a card never leaves a lone everyday word behind.
+        assertEquals(emptyList(), ids("Tu viens, ou vous partez ? J'ai failli tomber."))
+    }
+
+    @Test
+    fun regionalWordsNeverTakeAnEverydaySpelling() {
+        val marker = WordMarker(
+            listOf(
+                MarkWord("lx-blond-adj", "blond", "fair, blond", Level.A2, "adjectif"),
+                MarkWord("blonde-qc", "blonde", "girlfriend", Level.A2, "nom", regional = true),
+                MarkWord("chum-qc", "chum", "boyfriend", Level.A2, "nom", regional = true),
+            ),
+        )
+        assertEquals(listOf("lx-blond-adj", "chum-qc"), marker.marks("Elle est blonde. Mon chum arrive.").map { it.word.id })
+    }
+
+    @Test
+    fun regularForms() {
+        assertEquals(listOf("aime" to "aimer"), found("J'aime ça."))
+        assertEquals(listOf("finissent" to "finir"), found("Ils finissent."))
+        assertEquals(listOf("journaux" to "journal"), found("Les journaux"))
+        assertEquals(listOf("Écoles" to "ecole"), found("Écoles"))
+    }
+
+    @Test
+    fun commonWordsAreNotMistakenForRareNouns() {
+        val marker = WordMarker(
+            listOf(
+                MarkWord("est", "est", "east", Level.A1),
+                MarkWord("son", "son", "sound", Level.A2),
+                MarkWord("ete", "été", "summer", Level.A2),
+                MarkWord("livre", "livre", "book", Level.A2),
+            ),
+        )
+        fun ids(text: String) = marker.marks(text).map { it.word.id }
+        assertEquals(listOf("livre"), ids("Il est dans son livre."))
+        assertEquals(listOf("est"), ids("Le vent vient de l'est."))
+        assertEquals(listOf("son"), ids("Baisse le son, s'il te plaît."))
+        assertEquals(emptyList(), ids("J'ai été malade."))
+        assertEquals(listOf("ete"), ids("Cet été, on part."))
+    }
+
+    @Test
+    fun articlesOnlyComeOffWholeWords() {
+        val marker = WordMarker(
+            listOf(
+                MarkWord("seau", "seau", "bucket", Level.B2, "nom"),
+                MarkWord("lame", "lame", "blade", Level.B1, "nom"),
+                MarkWord("mai", "mai", "May", Level.B1, "nom"),
+                MarkWord("parc", "parc", "park", Level.A2, "nom"),
+            ),
+        )
+        assertEquals(emptyList(), marker.marks("Je vais au parc parce que mais tu me vois").map { it.word.id }.filter { it != "parc" })
+    }
+
+    @Test
+    fun keepFilters() {
+        val hard = small.marks("C'est tout à fait ça, aujourd'hui.") { it.level >= Level.A2 }
+        assertEquals(listOf("tout-a-fait"), hard.map { it.word.id })
+    }
+
+    @Test
+    fun grammarWordsAndUnknownWordsCanBeTapped() {
+        val marker = WordMarker(
+            listOf(MarkWord("habiter", "habiter", "to live", Level.A1, "verbe")),
+            grammar = GrammarWords.markWords(
+                listOf(
+                    GrammarWord("à", "to, at"),
+                    GrammarWord("je", "I", listOf("j'")),
+                    GrammarWord("parce que", "because", listOf("parce qu'")),
+                    GrammarWord("vous", "you"),
+                ),
+            ),
+        )
+        fun words(text: String) = marker.tappable(text).map { text.substring(it.start, it.end) to it.word?.term }
+        assertEquals(
+            listOf("Marie" to null, "habite" to "habiter", "à" to "à", "Montréal" to null),
+            words("Marie habite à Montréal."),
+        )
+        // An elided word takes its apostrophe, and a grammar expression is one word to tap.
+        assertEquals(listOf("J'" to "je", "habite" to "habiter", "parce qu" to "parce que", "il" to null), words("J'habite parce qu'il…"))
+        // A hyphenated word nobody knows as a whole is split, without the « t » added for sound.
+        assertEquals(listOf("habite" to "habiter", "vous" to "vous"), words("habite-t-vous"))
+        // Grammar words are never deck words.
+        assertEquals(listOf("habiter"), marker.marks("J'habite à Paris.").map { it.word.id })
+    }
+
+    @Test
+    fun bundledFormsAndGrammarGiveTheRightMeaning() {
+        val marker = bundledMarker()
+        fun id(text: String, word: String): String? {
+            val found = marker.tappable(text).firstOrNull { text.substring(it.start, it.end).trimEnd('\'', '’').equals(word, ignoreCase = true) }
+            return found?.word?.id
+        }
+        assertEquals("lx-pas-adv", id("Je ne sais pas.", "pas"))
+        assertEquals("lx-pas-noun", id("Il a fait un pas en avant.", "pas"))
+        assertEquals("lx-etre-verb", id("Je suis allé au marché.", "suis"))
+        assertEquals("lx-aller-verb", id("Je suis allé au marché.", "allé"))
+        assertEquals("lx-aller-verb", id("Il va pleuvoir.", "va"))
+        assertEquals("lx-etre-verb", id("J'ai été malade.", "été"))
+        assertEquals("lx-ete-noun", id("Cet été, on part.", "été"))
+        assertEquals("lx-porter-verb", id("Il porte un manteau.", "porte"))
+        assertEquals("lx-porte-noun", id("Ferme la porte.", "porte"))
+        assertEquals("lx-porter-verb", id("Je la porte.", "porte"))
+        assertEquals("lx-etre-verb", id("Il est dans son livre.", "est"))
+        assertEquals("grammar:son", id("Il est dans son livre.", "son"))
+        assertEquals("grammar:son", id("Il parle de son livre.", "son"))
+        assertEquals("lx-son-noun", id("Baisse le son, s'il te plaît.", "son"))
+        assertEquals("grammar:pendant", id("Il a dormi pendant deux heures.", "pendant"))
+        assertEquals("grammar:personne", id("Il n'y a personne.", "personne"))
+        assertEquals("lx-personne-noun", id("C'est une personne gentille.", "personne"))
+        assertEquals("lx-oeil-noun", id("Elle a les yeux bleus.", "yeux"))
+        assertEquals("lx-beau-adj", id("Elle est belle.", "belle"))
+        assertEquals("lx-pouvoir-verb", id("Pouvez-vous m'aider ?", "pouvez"))
+        assertEquals("grammar:me", id("Pouvez-vous m'aider ?", "m"))
+        assertEquals("grammar:parce que", id("Je reste parce qu'il pleut.", "parce qu"))
+        assertEquals("lx-pleuvoir-verb", id("Je reste parce qu'il pleut.", "pleut"))
+        assertEquals("grammar:de", id("Merci d'être venu.", "d"))
+    }
+
+    @Test
+    fun almostEveryWordInTheLessonsAndStoriesMeansSomething() {
+        val marker = bundledMarker()
+        val deckDir = deckDir()
+        val lessons = Lessons.parse(File(deckDir, "lessons.json").readText()).lessons
+        val reading = Reading.parse(File(deckDir, "reading.json").readText()).texts
+        val texts = lessons.flatMap { l -> l.examples.map { it.fr } } +
+            reading.filter { it.kind == ReadingKind.Retold }.flatMap { t -> t.paragraphs.map { it.fr } }
+        val words = texts.flatMap { marker.tappable(it) }
+        val unknown = words.filter { it.word == null }
+        val share = 1.0 - unknown.size.toDouble() / words.size
+        assertTrue(
+            share > 0.975,
+            "only ${(share * 1000).toInt() / 10.0}% of ${words.size} words have a meaning; unknown: " +
+                unknown.groupingBy { it.text }.eachCount().entries.sortedByDescending { it.value }.take(40),
+        )
+    }
+
+    private fun deckDir(): File = generateSequence(File("").canonicalFile) { it.parentFile }
+        .map { File(it, "app/src/main/assets/deck") }
+        .first { File(it, "lessons.json").isFile }
+
+    private fun bundledMarker(): WordMarker {
+        val deckDir = deckDir()
+        val words = listOf("core.json", "frequency.json").flatMap { name ->
+            DeckParser.parse(File(deckDir, name).readText()).entries.map {
+                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All)
+            }
+        }
+        val forms = WordForms.parse(File(deckDir, "forms.json").readText())
+        val grammar = GrammarWords.markWords(GrammarWords.parse(File(deckDir, "grammar.json").readText()))
+        return WordMarker(words, forms, grammar)
+    }
+
+    @Test
+    fun bundledLessonsFindDeckWords() {
+        val deckDir = generateSequence(File("").canonicalFile) { it.parentFile }
+            .map { File(it, "app/src/main/assets/deck") }
+            .first { File(it, "lessons.json").isFile }
+        val words = listOf("core.json", "frequency.json").flatMap { name ->
+            DeckParser.parse(File(deckDir, name).readText()).entries.map { MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos) }
+        }
+        val marker = WordMarker(words)
+        val lessons = Lessons.parse(File(deckDir, "lessons.json").readText()).lessons
+        val lines = lessons.flatMap { l -> l.examples.map { it.fr } }
+        val withWords = lines.count { marker.marks(it).isNotEmpty() }
+        assertTrue(withWords > lines.size * 0.95, "only $withWords of ${lines.size} lines matched any word")
+        // A lesson's own word list should mostly be found in its sentences.
+        val ids = lessons.flatMap { l -> l.examples.flatMap { marker.marks(it.fr).map { m -> m.word.id } } }.toSet()
+        val listed = lessons.flatMap { it.words }.toSet()
+        val share = listed.count { it in ids }.toDouble() / listed.size
+        assertTrue(share > 0.6, "only ${(share * 100).toInt()}% of lesson words are found in their sentences")
+    }
+}

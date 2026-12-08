@@ -1,0 +1,8349 @@
+{
+ "id": "core",
+ "version": 6,
+ "name": "OuiLearn core",
+ "license": "CC BY-SA 4.0",
+ "entries": [
+  {
+   "id": "avoir-beau",
+   "type": "construction",
+   "level": "B2",
+   "term": "avoir beau + infinitif",
+   "en": [
+    "no matter how much (one does)",
+    "however hard (one tries)"
+   ],
+   "pos": "loc. verbale",
+   "examples": [
+    {
+     "fr": "J'ai beau lui expliquer, il ne comprend rien.",
+     "en": "No matter how many times I explain it to him, he doesn't get it."
+    },
+    {
+     "fr": "Elle a beau être fatiguée, elle continue.",
+     "en": "Tired as she is, she keeps going."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "même si (+ indicatif)",
+     "note": "More neutral: Même si je lui explique, il ne comprend rien."
+    },
+    {
+     "term": "quoi que je fasse"
+    },
+    {
+     "term": "j'ai tout essayé, mais…"
+    }
+   ],
+   "notes": "The result is always disappointing or surprising. Avoir agrees with the subject; beau never changes.",
+   "uses": [
+    "annoyance",
+    "concede"
+   ]
+  },
+  {
+   "id": "faillir",
+   "type": "construction",
+   "level": "B2",
+   "term": "faillir + infinitif",
+   "en": [
+    "to almost (do something)",
+    "to nearly (do something)"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "J'ai failli rater mon train.",
+     "en": "I almost missed my train."
+    },
+    {
+     "fr": "Il a failli tomber dans l'escalier.",
+     "en": "He nearly fell down the stairs."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "manquer de + infinitif",
+     "register": "soutenu"
+    },
+    {
+     "term": "presque + verbe",
+     "note": "J'ai presque raté mon train."
+    }
+   ],
+   "notes": "Almost always used in the passé composé. Describes something that nearly happened but didn't."
+  },
+  {
+   "id": "manquer-de",
+   "type": "construction",
+   "level": "C1",
+   "term": "ne pas manquer de + infinitif",
+   "en": [
+    "to be sure to (do something)",
+    "not to fail to (do something)"
+   ],
+   "pos": "loc. verbale",
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Je ne manquerai pas de vous tenir informé.",
+     "en": "I'll be sure to keep you posted."
+    },
+    {
+     "fr": "Ne manquez pas de visiter le vieux port.",
+     "en": "Be sure to visit the old port."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "penser à + infinitif",
+     "register": "courant"
+    },
+    {
+     "term": "ne pas oublier de + infinitif",
+     "register": "courant"
+    }
+   ],
+   "notes": "Very common in emails and formal letters.",
+   "uses": [
+    "promise"
+   ]
+  },
+  {
+   "id": "n-avoir-qu-a",
+   "type": "construction",
+   "level": "B2",
+   "term": "n'avoir qu'à + infinitif",
+   "en": [
+    "all one has to do is",
+    "just (do something)"
+   ],
+   "pos": "loc. verbale",
+   "examples": [
+    {
+     "fr": "Tu n'as qu'à lui demander.",
+     "en": "All you have to do is ask him."
+    },
+    {
+     "fr": "Il n'avait qu'à faire attention !",
+     "en": "He should have been more careful, then!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "il suffit de + infinitif"
+    },
+    {
+     "term": "t'as qu'à…",
+     "register": "familier"
+    }
+   ],
+   "notes": "In the past (il n'avait qu'à) it becomes a reproach: it's his own fault.",
+   "uses": [
+    "advise",
+    "reproach"
+   ]
+  },
+  {
+   "id": "ne-faire-que",
+   "type": "construction",
+   "level": "B2",
+   "term": "ne faire que + infinitif",
+   "en": [
+    "to do nothing but",
+    "to keep (doing something)",
+    "to only (just) do something"
+   ],
+   "pos": "loc. verbale",
+   "examples": [
+    {
+     "fr": "Il ne fait que se plaindre.",
+     "en": "All he does is complain."
+    },
+    {
+     "fr": "Je ne fais que passer.",
+     "en": "I'm only stopping by."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "passer son temps à + infinitif"
+    },
+    {
+     "term": "ne pas arrêter de + infinitif",
+     "register": "familier",
+     "note": "Spoken, often without ne: il arrête pas de se plaindre."
+    }
+   ],
+   "notes": "Not to be confused with ne faire que de + infinitif (to have only just done something), now rare."
+  },
+  {
+   "id": "il-s-en-faut-de-peu",
+   "type": "construction",
+   "level": "C1",
+   "term": "il s'en est fallu de peu (que + subjonctif)",
+   "en": [
+    "it was a close call",
+    "it very nearly happened"
+   ],
+   "pos": "loc. impersonnelle",
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Il s'en est fallu de peu qu'il ne perde son emploi.",
+     "en": "He came very close to losing his job."
+    },
+    {
+     "fr": "On a gagné, mais il s'en est fallu de peu.",
+     "en": "We won, but it was close."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'était moins une",
+     "register": "familier"
+    },
+    {
+     "term": "on est passés à deux doigts de…"
+    },
+    {
+     "term": "ça a passé proche",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "notes": "The ne after que is the optional « ne explétif »; it doesn't make the sentence negative."
+  },
+  {
+   "id": "a-peine-que",
+   "type": "construction",
+   "level": "B2",
+   "term": "à peine… que",
+   "en": [
+    "hardly… when",
+    "no sooner… than"
+   ],
+   "pos": "corrélation",
+   "examples": [
+    {
+     "fr": "À peine était-il arrivé qu'il est reparti.",
+     "en": "He had hardly arrived when he left again."
+    },
+    {
+     "fr": "Il était à peine arrivé qu'il est reparti.",
+     "en": "He had barely arrived when he left again."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "dès que"
+    },
+    {
+     "term": "aussitôt que"
+    }
+   ],
+   "notes": "At the start of a sentence, à peine triggers subject inversion in careful writing (À peine était-il…).",
+   "uses": [
+    "sequence"
+   ]
+  },
+  {
+   "id": "pour-peu-que",
+   "type": "construction",
+   "level": "C1",
+   "term": "pour peu que + subjonctif",
+   "en": [
+    "provided (that)",
+    "if … at all",
+    "as long as"
+   ],
+   "pos": "conjonction",
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Pour peu qu'il fasse beau, on ira à la plage.",
+     "en": "As long as the weather's even half decent, we'll go to the beach."
+    },
+    {
+     "fr": "Pour peu qu'on le contrarie, il se met en colère.",
+     "en": "Cross him even slightly and he gets angry."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pour autant que + subjonctif",
+     "register": "soutenu"
+    },
+    {
+     "term": "si jamais"
+    },
+    {
+     "term": "du moment que"
+    }
+   ],
+   "notes": "Suggests that a small condition is enough to trigger the result.",
+   "uses": [
+    "condition"
+   ]
+  },
+  {
+   "id": "quitte-a",
+   "type": "construction",
+   "level": "C1",
+   "term": "quitte à + infinitif",
+   "en": [
+    "even if it means",
+    "at the risk of"
+   ],
+   "pos": "locution",
+   "examples": [
+    {
+     "fr": "Je préfère partir tôt, quitte à attendre à l'aéroport.",
+     "en": "I'd rather leave early, even if it means waiting at the airport."
+    },
+    {
+     "fr": "Quitte à y aller, autant y aller ensemble.",
+     "en": "If we're going anyway, we might as well go together."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "au risque de + infinitif"
+    },
+    {
+     "term": "même si ça veut dire…",
+     "register": "familier"
+    }
+   ],
+   "notes": "« Quitte à… autant… » is a very natural pairing: if we're going to do X anyway, we might as well do Y.",
+   "uses": [
+    "concede",
+    "condition"
+   ]
+  },
+  {
+   "id": "ne-pas-etre-sans-savoir",
+   "type": "construction",
+   "level": "C1",
+   "term": "vous n'êtes pas sans savoir que…",
+   "en": [
+    "as you are no doubt aware",
+    "you surely know that"
+   ],
+   "pos": "formule",
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Vous n'êtes pas sans savoir que les délais sont serrés.",
+     "en": "As you're no doubt aware, the deadlines are tight."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "comme vous le savez sans doute"
+    },
+    {
+     "term": "vous savez bien que…",
+     "register": "familier"
+    }
+   ],
+   "notes": "Classic trap: it means 'you know', not 'you don't know'. A common slip is « vous n'êtes pas sans ignorer », which literally says the opposite.",
+   "uses": [
+    "opinion"
+   ]
+  },
+  {
+   "id": "il-n-empeche",
+   "type": "construction",
+   "level": "B2",
+   "term": "il n'empêche que / n'empêche que",
+   "en": [
+    "nevertheless",
+    "still",
+    "the fact remains that"
+   ],
+   "pos": "locution",
+   "examples": [
+    {
+     "fr": "Il a présenté ses excuses. Il n'empêche qu'il a eu tort.",
+     "en": "He apologised. Still, he was wrong."
+    },
+    {
+     "fr": "N'empêche, c'était drôle.",
+     "en": "Still, it was funny."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "toujours est-il que"
+    },
+    {
+     "term": "n'empêche",
+     "register": "familier"
+    },
+    {
+     "term": "quand même",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "concede",
+    "contrast"
+   ]
+  },
+  {
+   "id": "toujours-est-il",
+   "type": "construction",
+   "level": "C1",
+   "term": "toujours est-il que",
+   "en": [
+    "the fact remains that",
+    "be that as it may"
+   ],
+   "pos": "locution",
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Je ne sais pas qui a commencé ; toujours est-il que la soirée a mal fini.",
+     "en": "I don't know who started it; the fact remains that the evening ended badly."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "il n'empêche que"
+    },
+    {
+     "term": "quoi qu'il en soit"
+    }
+   ],
+   "uses": [
+    "concede",
+    "contrast"
+   ]
+  },
+  {
+   "id": "si-adj-que",
+   "type": "construction",
+   "level": "C1",
+   "term": "si + adjectif + que + subjonctif",
+   "en": [
+    "however (adjective)",
+    "no matter how (adjective)"
+   ],
+   "pos": "concession",
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Si intelligent qu'il soit, il ne peut pas tout savoir.",
+     "en": "However clever he may be, he can't know everything."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "aussi + adjectif + que + subjonctif",
+     "register": "soutenu"
+    },
+    {
+     "term": "quelque + adjectif + que + subjonctif",
+     "register": "littéraire"
+    },
+    {
+     "term": "il a beau être + adjectif"
+    }
+   ],
+   "uses": [
+    "concede"
+   ]
+  },
+  {
+   "id": "avoir-de-quoi",
+   "type": "construction",
+   "level": "B2",
+   "term": "avoir de quoi + infinitif",
+   "en": [
+    "to have enough to",
+    "to have what it takes to",
+    "to have reason to"
+   ],
+   "pos": "loc. verbale",
+   "examples": [
+    {
+     "fr": "Tu as de quoi écrire ?",
+     "en": "Have you got something to write with?"
+    },
+    {
+     "fr": "Il y a de quoi s'inquiéter.",
+     "en": "There's good reason to worry."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "avoir ce qu'il faut pour"
+    },
+    {
+     "term": "il y a lieu de + infinitif",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "surprise"
+   ]
+  },
+  {
+   "id": "etre-cense",
+   "type": "construction",
+   "level": "B1",
+   "term": "être censé + infinitif",
+   "en": [
+    "to be supposed to"
+   ],
+   "pos": "loc. verbale",
+   "examples": [
+    {
+     "fr": "Tu étais censé m'appeler hier.",
+     "en": "You were supposed to call me yesterday."
+    },
+    {
+     "fr": "Ce médicament est censé agir en une heure.",
+     "en": "This medicine is supposed to work within an hour."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "devoir + infinitif"
+    },
+    {
+     "term": "être supposé + infinitif",
+     "note": "Widely used, especially in Québec, but criticised by some style guides as an anglicism."
+    }
+   ],
+   "notes": "Spelling: censé (supposed), not sensé (sensible)."
+  },
+  {
+   "id": "s-en-prendre-a",
+   "type": "construction",
+   "level": "B2",
+   "term": "s'en prendre à qqn",
+   "en": [
+    "to have a go at someone",
+    "to take it out on someone",
+    "to attack someone"
+   ],
+   "pos": "verbe pronominal",
+   "examples": [
+    {
+     "fr": "Ne t'en prends pas à moi, ce n'est pas ma faute !",
+     "en": "Don't take it out on me, it's not my fault!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "s'attaquer à qqn"
+    },
+    {
+     "term": "passer sa colère sur qqn"
+    },
+    {
+     "term": "tomber sur le dos de qqn",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "s-y-prendre",
+   "type": "construction",
+   "level": "B2",
+   "term": "s'y prendre",
+   "en": [
+    "to go about it",
+    "to handle (something)"
+   ],
+   "pos": "verbe pronominal",
+   "examples": [
+    {
+     "fr": "Je ne sais pas comment m'y prendre.",
+     "en": "I don't know how to go about it."
+    },
+    {
+     "fr": "Tu t'y prends mal.",
+     "en": "You're going about it the wrong way."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "procéder"
+    },
+    {
+     "term": "faire"
+    }
+   ]
+  },
+  {
+   "id": "en-vouloir-a",
+   "type": "construction",
+   "level": "B2",
+   "term": "en vouloir à qqn",
+   "en": [
+    "to hold it against someone",
+    "to be angry with someone"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Tu m'en veux encore ?",
+     "en": "Are you still mad at me?"
+    },
+    {
+     "fr": "Je m'en veux de ne pas l'avoir aidé.",
+     "en": "I blame myself for not helping him."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "garder rancune à qqn"
+    },
+    {
+     "term": "être fâché contre qqn"
+    },
+    {
+     "term": "être en froid avec qqn"
+    }
+   ],
+   "notes": "S'en vouloir = to blame oneself. Imperative: Ne m'en veux pas / ne m'en voulez pas.",
+   "uses": [
+    "annoyance",
+    "apologise"
+   ]
+  },
+  {
+   "id": "faute-de",
+   "type": "construction",
+   "level": "B2",
+   "term": "faute de + nom / infinitif",
+   "en": [
+    "for lack of",
+    "failing"
+   ],
+   "pos": "préposition",
+   "examples": [
+    {
+     "fr": "Faute de temps, on a annulé la réunion.",
+     "en": "For lack of time, we cancelled the meeting."
+    },
+    {
+     "fr": "Faute de mieux, on a mangé des pâtes.",
+     "en": "For want of anything better, we had pasta."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "par manque de"
+    },
+    {
+     "term": "à défaut de",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "cause"
+   ]
+  },
+  {
+   "id": "a-force-de",
+   "type": "construction",
+   "level": "B2",
+   "term": "à force de + infinitif / nom",
+   "en": [
+    "by dint of",
+    "through constant (doing)"
+   ],
+   "pos": "préposition",
+   "examples": [
+    {
+     "fr": "À force de s'entraîner, il a fini par gagner.",
+     "en": "By training over and over, he eventually won."
+    },
+    {
+     "fr": "À force de patience, elle a réussi.",
+     "en": "Through sheer patience, she succeeded."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à coups de + nom",
+     "note": "À coups de réformes, le système a changé."
+    }
+   ],
+   "uses": [
+    "cause"
+   ]
+  },
+  {
+   "id": "de-peur-que",
+   "type": "construction",
+   "level": "C1",
+   "term": "de peur que / de crainte que + (ne) subjonctif",
+   "en": [
+    "for fear that",
+    "lest"
+   ],
+   "pos": "conjonction",
+   "examples": [
+    {
+     "fr": "Je parle doucement de peur qu'il ne se réveille.",
+     "en": "I'm speaking quietly so he doesn't wake up."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "de peur de + infinitif",
+     "note": "Same subject: Je parle doucement de peur de le réveiller."
+    },
+    {
+     "term": "pour éviter que + subjonctif"
+    }
+   ],
+   "notes": "The ne here is the optional « ne explétif » and has no negative meaning.",
+   "uses": [
+    "purpose"
+   ]
+  },
+  {
+   "id": "sans-que",
+   "type": "construction",
+   "level": "B2",
+   "term": "sans que + subjonctif",
+   "en": [
+    "without (someone) doing something"
+   ],
+   "pos": "conjonction",
+   "examples": [
+    {
+     "fr": "Il est parti sans que personne ne le remarque.",
+     "en": "He left without anyone noticing."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "sans + infinitif",
+     "note": "Same subject: Il est parti sans dire au revoir."
+    }
+   ],
+   "notes": "Careful usage avoids ne after sans que, but « sans que personne ne » is very common."
+  },
+  {
+   "id": "pour-autant",
+   "type": "construction",
+   "level": "C1",
+   "term": "(ne…) pas pour autant",
+   "en": [
+    "for all that",
+    "that doesn't mean that"
+   ],
+   "pos": "locution",
+   "examples": [
+    {
+     "fr": "Il est riche, mais il n'est pas heureux pour autant.",
+     "en": "He's rich, but that doesn't make him happy."
+    },
+    {
+     "fr": "Sans pour autant renoncer, elle a ralenti.",
+     "en": "Without giving up, though, she slowed down."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça ne veut pas dire que…",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "concede",
+    "contrast"
+   ]
+  },
+  {
+   "id": "a-moins-que",
+   "type": "construction",
+   "level": "B2",
+   "term": "à moins que + (ne) subjonctif",
+   "en": [
+    "unless"
+   ],
+   "pos": "conjonction",
+   "examples": [
+    {
+     "fr": "On ira à pied, à moins qu'il ne pleuve.",
+     "en": "We'll walk, unless it rains."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à moins de + infinitif"
+    },
+    {
+     "term": "sauf si + indicatif",
+     "register": "courant"
+    }
+   ],
+   "uses": [
+    "condition"
+   ]
+  },
+  {
+   "id": "ne-guere",
+   "type": "construction",
+   "level": "C1",
+   "term": "ne… guère",
+   "en": [
+    "hardly",
+    "scarcely",
+    "not much"
+   ],
+   "pos": "négation",
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Je n'ai guère le temps en ce moment.",
+     "en": "I hardly have any time at the moment."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ne… pas beaucoup"
+    },
+    {
+     "term": "presque pas",
+     "register": "courant"
+    },
+    {
+     "term": "à peine"
+    }
+   ],
+   "notes": "Not to be confused with ne… point, an old-fashioned, emphatic ne… pas."
+  },
+  {
+   "id": "que-ce-soit",
+   "type": "construction",
+   "level": "B2",
+   "term": "que ce soit… ou…",
+   "en": [
+    "whether it's… or…"
+   ],
+   "pos": "corrélation",
+   "examples": [
+    {
+     "fr": "Que ce soit en train ou en avion, le voyage est long.",
+     "en": "Whether by train or by plane, it's a long trip."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "soit… soit…"
+    },
+    {
+     "term": "qu'il s'agisse de… ou de…",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "add"
+   ]
+  },
+  {
+   "id": "il-s-agit-de",
+   "type": "construction",
+   "level": "B1",
+   "term": "il s'agit de",
+   "en": [
+    "it's about",
+    "it's a matter of",
+    "it's a question of"
+   ],
+   "pos": "loc. impersonnelle",
+   "examples": [
+    {
+     "fr": "Dans ce film, il s'agit d'une famille qui déménage.",
+     "en": "This film is about a family that moves house."
+    },
+    {
+     "fr": "Il s'agit de ne pas se tromper.",
+     "en": "The thing is not to get it wrong."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "il est question de"
+    },
+    {
+     "term": "ça parle de",
+     "register": "familier"
+    }
+   ],
+   "notes": "Always impersonal: « ce livre s'agit de » is incorrect. Say « dans ce livre, il s'agit de » or « ce livre parle de »."
+  },
+  {
+   "id": "avoir-du-mal-a",
+   "type": "construction",
+   "level": "B1",
+   "term": "avoir du mal à + infinitif",
+   "en": [
+    "to have trouble (doing something)",
+    "to struggle to"
+   ],
+   "pos": "loc. verbale",
+   "examples": [
+    {
+     "fr": "J'ai du mal à me concentrer.",
+     "en": "I'm having trouble concentrating."
+    },
+    {
+     "fr": "J'ai de la misère à me concentrer.",
+     "en": "I'm having a hard time concentrating.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "avoir de la misère à + infinitif",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "avoir de la peine à + infinitif"
+    },
+    {
+     "term": "peiner à + infinitif",
+     "register": "soutenu"
+    },
+    {
+     "term": "galérer à + infinitif",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "uses": [
+    "difficulty"
+   ]
+  },
+  {
+   "id": "tenir-a",
+   "type": "construction",
+   "level": "B1",
+   "term": "tenir à + infinitif / nom",
+   "en": [
+    "to insist on",
+    "to be keen to",
+    "to care about"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Je tiens à vous remercier.",
+     "en": "I really want to thank you."
+    },
+    {
+     "fr": "Elle tient beaucoup à sa grand-mère.",
+     "en": "She's very attached to her grandmother."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "insister pour + infinitif"
+    },
+    {
+     "term": "avoir à cœur de + infinitif",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "thank"
+   ]
+  },
+  {
+   "id": "ne-pas-pouvoir-s-empecher",
+   "type": "construction",
+   "level": "B1",
+   "term": "ne pas pouvoir s'empêcher de + infinitif",
+   "en": [
+    "can't help (doing something)"
+   ],
+   "pos": "loc. verbale",
+   "examples": [
+    {
+     "fr": "Je n'ai pas pu m'empêcher de rire.",
+     "en": "I couldn't help laughing."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'est plus fort que moi"
+    },
+    {
+     "term": "ne pas pouvoir se retenir de + infinitif"
+    }
+   ]
+  },
+  {
+   "id": "ne-serait-ce-que",
+   "type": "construction",
+   "level": "C1",
+   "term": "ne serait-ce que",
+   "en": [
+    "if only",
+    "even if only",
+    "just"
+   ],
+   "pos": "locution",
+   "examples": [
+    {
+     "fr": "Appelle-la, ne serait-ce que pour lui dire bonjour.",
+     "en": "Call her, even if it's just to say hello."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ne fût-ce que",
+     "register": "littéraire"
+    },
+    {
+     "term": "même juste pour",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "non-seulement-mais",
+   "type": "construction",
+   "level": "B2",
+   "term": "non seulement… mais (aussi / encore)…",
+   "en": [
+    "not only… but (also)…"
+   ],
+   "pos": "corrélation",
+   "examples": [
+    {
+     "fr": "Non seulement il est en retard, mais en plus il a oublié les billets.",
+     "en": "Not only is he late, but he's also forgotten the tickets."
+    },
+    {
+     "fr": "Ce projet est non seulement utile, mais aussi rentable.",
+     "en": "This project is not only useful but also profitable."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en plus de + nom / infinitif"
+    },
+    {
+     "term": "sans compter que"
+    },
+    {
+     "term": "et en plus",
+     "register": "familier"
+    },
+    {
+     "term": "de surcroît",
+     "register": "soutenu"
+    }
+   ],
+   "notes": "« Mais en plus » is the most natural in speech; « mais encore » is more formal.",
+   "uses": [
+    "add"
+   ]
+  },
+  {
+   "id": "soit-dit-en-passant",
+   "type": "construction",
+   "level": "C1",
+   "term": "soit dit en passant",
+   "en": [
+    "incidentally",
+    "by the way"
+   ],
+   "pos": "locution",
+   "examples": [
+    {
+     "fr": "Soit dit en passant, tu me dois encore vingt euros.",
+     "en": "Incidentally, you still owe me twenty euros."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "au fait",
+     "register": "courant"
+    },
+    {
+     "term": "d'ailleurs"
+    },
+    {
+     "term": "entre parenthèses"
+    }
+   ],
+   "uses": [
+    "topic"
+   ]
+  },
+  {
+   "id": "s-averer",
+   "type": "word",
+   "level": "C1",
+   "term": "s'avérer",
+   "en": [
+    "to turn out (to be)",
+    "to prove (to be)"
+   ],
+   "pos": "verbe pronominal",
+   "examples": [
+    {
+     "fr": "Le projet s'est avéré plus compliqué que prévu.",
+     "en": "The project turned out to be more complicated than expected."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "se révéler"
+    },
+    {
+     "term": "finir par être",
+     "register": "courant"
+    }
+   ],
+   "notes": "« S'avérer vrai » is a pleonasm according to purists, since avérer comes from vrai."
+  },
+  {
+   "id": "se-rendre-compte",
+   "type": "construction",
+   "level": "B1",
+   "term": "se rendre compte de / que",
+   "en": [
+    "to realise"
+   ],
+   "pos": "verbe pronominal",
+   "examples": [
+    {
+     "fr": "Je me suis rendu compte de mon erreur.",
+     "en": "I realised my mistake."
+    },
+    {
+     "fr": "Tu te rends compte ?",
+     "en": "Can you believe it?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "s'apercevoir de / que"
+    },
+    {
+     "term": "réaliser",
+     "note": "Réaliser in the sense of 'realise' is common but considered an anglicism by some."
+    }
+   ],
+   "notes": "The past participle rendu does not agree: elle s'est rendu compte.",
+   "uses": [
+    "surprise"
+   ]
+  },
+  {
+   "id": "neanmoins",
+   "type": "connector",
+   "level": "B2",
+   "term": "néanmoins",
+   "en": [
+    "nevertheless",
+    "nonetheless"
+   ],
+   "examples": [
+    {
+     "fr": "Le budget est serré ; néanmoins, nous allons essayer.",
+     "en": "The budget is tight; nevertheless, we'll try."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "toutefois",
+     "register": "soutenu"
+    },
+    {
+     "term": "cependant"
+    },
+    {
+     "term": "pourtant"
+    },
+    {
+     "term": "quand même",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "concede",
+    "contrast"
+   ]
+  },
+  {
+   "id": "en-revanche",
+   "type": "connector",
+   "level": "B2",
+   "term": "en revanche",
+   "en": [
+    "on the other hand",
+    "however"
+   ],
+   "examples": [
+    {
+     "fr": "Le film est long ; en revanche, la musique est superbe.",
+     "en": "The film is long; on the other hand, the music is superb."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "par contre",
+     "register": "courant",
+     "note": "Once criticised, now standard in speech."
+    },
+    {
+     "term": "à l'inverse"
+    },
+    {
+     "term": "au contraire"
+    }
+   ],
+   "uses": [
+    "contrast"
+   ]
+  },
+  {
+   "id": "or",
+   "type": "connector",
+   "level": "C1",
+   "term": "or",
+   "en": [
+    "now",
+    "yet",
+    "but"
+   ],
+   "pos": "conjonction",
+   "examples": [
+    {
+     "fr": "Il fallait arriver à huit heures. Or, le train avait du retard.",
+     "en": "We had to be there at eight. Now, the train was running late."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mais"
+    },
+    {
+     "term": "seulement voilà",
+     "register": "courant"
+    }
+   ],
+   "notes": "Introduces a fact that changes the situation, often in an argument. Don't confuse with l'or (gold).",
+   "uses": [
+    "contrast"
+   ]
+  },
+  {
+   "id": "d-ailleurs",
+   "type": "connector",
+   "level": "B1",
+   "term": "d'ailleurs",
+   "en": [
+    "besides",
+    "incidentally",
+    "in fact"
+   ],
+   "examples": [
+    {
+     "fr": "Je n'ai pas envie de sortir, et d'ailleurs il pleut.",
+     "en": "I don't feel like going out, and besides, it's raining."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "du reste",
+     "register": "soutenu"
+    },
+    {
+     "term": "au demeurant",
+     "register": "soutenu"
+    },
+    {
+     "term": "en plus",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "add"
+   ]
+  },
+  {
+   "id": "certes",
+   "type": "connector",
+   "level": "B2",
+   "term": "certes",
+   "en": [
+    "admittedly",
+    "of course",
+    "indeed"
+   ],
+   "examples": [
+    {
+     "fr": "Certes, c'est cher, mais la qualité est excellente.",
+     "en": "Admittedly it's expensive, but the quality is excellent."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "il est vrai que"
+    },
+    {
+     "term": "bien sûr"
+    },
+    {
+     "term": "c'est vrai que…, mais…",
+     "register": "familier"
+    }
+   ],
+   "notes": "Almost always followed by mais: concede a point, then argue.",
+   "uses": [
+    "concede"
+   ]
+  },
+  {
+   "id": "quoique",
+   "type": "connector",
+   "level": "C1",
+   "term": "quoique + subjonctif",
+   "en": [
+    "although",
+    "though"
+   ],
+   "pos": "conjonction",
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Quoiqu'il soit tard, je vais finir ce chapitre.",
+     "en": "Although it's late, I'm going to finish this chapter."
+    },
+    {
+     "fr": "C'était bien. Quoique… un peu long.",
+     "en": "It was good. Although… a bit long."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bien que + subjonctif"
+    },
+    {
+     "term": "même si + indicatif",
+     "register": "courant"
+    }
+   ],
+   "notes": "Quoique (although) is one word; quoi que (whatever) is two: Quoi que tu fasses…",
+   "uses": [
+    "concede"
+   ]
+  },
+  {
+   "id": "bien-que",
+   "type": "connector",
+   "level": "B2",
+   "term": "bien que + subjonctif",
+   "en": [
+    "although",
+    "even though"
+   ],
+   "pos": "conjonction",
+   "examples": [
+    {
+     "fr": "Bien qu'il soit malade, il est venu.",
+     "en": "Although he's ill, he came."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "quoique",
+     "register": "soutenu"
+    },
+    {
+     "term": "même si + indicatif",
+     "register": "courant"
+    },
+    {
+     "term": "malgré le fait que + subjonctif"
+    }
+   ],
+   "uses": [
+    "concede"
+   ]
+  },
+  {
+   "id": "par-consequent",
+   "type": "connector",
+   "level": "B2",
+   "term": "par conséquent",
+   "en": [
+    "consequently",
+    "therefore"
+   ],
+   "examples": [
+    {
+     "fr": "Le magasin ferme ; par conséquent, tout est soldé.",
+     "en": "The shop is closing; consequently, everything is on sale."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "donc"
+    },
+    {
+     "term": "c'est pourquoi"
+    },
+    {
+     "term": "dès lors",
+     "register": "soutenu"
+    },
+    {
+     "term": "du coup",
+     "register": "familier"
+    },
+    {
+     "term": "ainsi"
+    }
+   ],
+   "uses": [
+    "consequence"
+   ]
+  },
+  {
+   "id": "des-lors",
+   "type": "connector",
+   "level": "C1",
+   "term": "dès lors",
+   "en": [
+    "from then on",
+    "consequently"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Dès lors, il n'a plus jamais menti.",
+     "en": "From then on, he never lied again."
+    },
+    {
+     "fr": "Dès lors qu'on accepte, il faut s'engager.",
+     "en": "Once you agree, you have to commit."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à partir de ce moment-là"
+    },
+    {
+     "term": "par conséquent"
+    }
+   ],
+   "uses": [
+    "consequence",
+    "sequence"
+   ]
+  },
+  {
+   "id": "en-outre",
+   "type": "connector",
+   "level": "C1",
+   "term": "en outre",
+   "en": [
+    "furthermore",
+    "moreover"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Ce logement est bien situé. En outre, le loyer est raisonnable.",
+     "en": "This flat is well located. Furthermore, the rent is reasonable."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "de plus"
+    },
+    {
+     "term": "par ailleurs"
+    },
+    {
+     "term": "de surcroît",
+     "register": "soutenu"
+    },
+    {
+     "term": "en plus",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "add"
+   ]
+  },
+  {
+   "id": "du-coup",
+   "type": "connector",
+   "level": "B1",
+   "term": "du coup",
+   "en": [
+    "so",
+    "as a result"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il pleuvait, du coup on est restés à la maison.",
+     "en": "It was raining, so we stayed home."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "donc"
+    },
+    {
+     "term": "alors"
+    },
+    {
+     "term": "par conséquent",
+     "register": "soutenu"
+    },
+    {
+     "term": "fait que",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "notes": "Extremely common in France; overusing it as a filler is often mocked. « Fait que » plays a similar role in Québec.",
+   "uses": [
+    "consequence"
+   ]
+  },
+  {
+   "id": "pourtant",
+   "type": "connector",
+   "level": "B1",
+   "term": "pourtant",
+   "en": [
+    "yet",
+    "and yet",
+    "even so"
+   ],
+   "examples": [
+    {
+     "fr": "Il a raté son examen. Pourtant, il avait bien révisé.",
+     "en": "He failed his exam. And yet he'd revised properly."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "cependant"
+    },
+    {
+     "term": "toutefois",
+     "register": "soutenu"
+    },
+    {
+     "term": "quand même",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "contrast"
+   ]
+  },
+  {
+   "id": "alors-que",
+   "type": "connector",
+   "level": "B1",
+   "term": "alors que",
+   "en": [
+    "whereas",
+    "while",
+    "even though"
+   ],
+   "pos": "conjonction",
+   "examples": [
+    {
+     "fr": "Il dort alors qu'il devrait travailler.",
+     "en": "He's sleeping when he should be working."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tandis que"
+    },
+    {
+     "term": "même si"
+    }
+   ],
+   "uses": [
+    "contrast"
+   ]
+  },
+  {
+   "id": "puisque",
+   "type": "connector",
+   "level": "B1",
+   "term": "puisque",
+   "en": [
+    "since",
+    "seeing that"
+   ],
+   "pos": "conjonction",
+   "examples": [
+    {
+     "fr": "Puisque tu insistes, je viens.",
+     "en": "Since you insist, I'll come."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "vu que",
+     "register": "courant"
+    },
+    {
+     "term": "étant donné que"
+    },
+    {
+     "term": "dans la mesure où",
+     "register": "soutenu"
+    },
+    {
+     "term": "comme"
+    }
+   ],
+   "notes": "Puisque gives a reason the listener already knows or accepts; parce que gives new information.",
+   "uses": [
+    "cause"
+   ]
+  },
+  {
+   "id": "etant-donne-que",
+   "type": "connector",
+   "level": "B2",
+   "term": "étant donné que",
+   "en": [
+    "given that",
+    "since"
+   ],
+   "pos": "conjonction",
+   "examples": [
+    {
+     "fr": "Étant donné que la salle est petite, on limitera le nombre d'invités.",
+     "en": "Given that the room is small, we'll limit the number of guests."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "vu que"
+    },
+    {
+     "term": "compte tenu du fait que",
+     "register": "soutenu"
+    },
+    {
+     "term": "puisque"
+    }
+   ],
+   "uses": [
+    "cause"
+   ]
+  },
+  {
+   "id": "autrement-dit",
+   "type": "connector",
+   "level": "B2",
+   "term": "autrement dit",
+   "en": [
+    "in other words"
+   ],
+   "examples": [
+    {
+     "fr": "Il est « en télétravail illimité ». Autrement dit, il a été licencié.",
+     "en": "He's on 'indefinite remote work'. In other words, he's been fired."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en d'autres termes",
+     "register": "soutenu"
+    },
+    {
+     "term": "c'est-à-dire"
+    },
+    {
+     "term": "bref",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "rephrase"
+   ]
+  },
+  {
+   "id": "en-fin-de-compte",
+   "type": "connector",
+   "level": "B2",
+   "term": "en fin de compte",
+   "en": [
+    "in the end",
+    "ultimately",
+    "all things considered"
+   ],
+   "examples": [
+    {
+     "fr": "En fin de compte, on a bien fait de rester.",
+     "en": "In the end, we were right to stay."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "finalement"
+    },
+    {
+     "term": "somme toute",
+     "register": "soutenu"
+    },
+    {
+     "term": "au bout du compte"
+    },
+    {
+     "term": "tout compte fait"
+    }
+   ],
+   "uses": [
+    "conclude"
+   ]
+  },
+  {
+   "id": "quand-bien-meme",
+   "type": "connector",
+   "level": "C2",
+   "term": "quand bien même + conditionnel",
+   "en": [
+    "even if",
+    "even though"
+   ],
+   "pos": "conjonction",
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Quand bien même il s'excuserait, je ne lui pardonnerais pas.",
+     "en": "Even if he apologised, I wouldn't forgive him."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "même si + indicatif",
+     "register": "courant"
+    },
+    {
+     "term": "même dans le cas où + conditionnel"
+    }
+   ],
+   "uses": [
+    "concede",
+    "condition"
+   ]
+  },
+  {
+   "id": "en-l-occurrence",
+   "type": "connector",
+   "level": "C1",
+   "term": "en l'occurrence",
+   "en": [
+    "in this case",
+    "as it happens"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut un responsable ; en l'occurrence, ce sera Marie.",
+     "en": "We need someone in charge; in this case, that'll be Marie."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "dans ce cas précis"
+    },
+    {
+     "term": "en l'espèce",
+     "register": "technique",
+     "note": "Legal register."
+    }
+   ],
+   "notes": "Not a synonym of « par exemple »."
+  },
+  {
+   "id": "d-emblee",
+   "type": "connector",
+   "level": "C1",
+   "term": "d'emblée",
+   "en": [
+    "right away",
+    "from the outset"
+   ],
+   "examples": [
+    {
+     "fr": "Je vous le dis d'emblée : ce sera difficile.",
+     "en": "I'll tell you right away: it won't be easy."
+    },
+    {
+     "fr": "Elle l'a trouvé sympathique d'emblée.",
+     "en": "She liked him from the start."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "dès le départ"
+    },
+    {
+     "term": "tout de suite"
+    },
+    {
+     "term": "d'entrée de jeu"
+    }
+   ],
+   "uses": [
+    "opinion"
+   ]
+  },
+  {
+   "id": "de-toute-facon",
+   "type": "connector",
+   "level": "B1",
+   "term": "de toute façon",
+   "en": [
+    "anyway",
+    "in any case"
+   ],
+   "examples": [
+    {
+     "fr": "De toute façon, il est trop tard.",
+     "en": "Anyway, it's too late."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en tout cas"
+    },
+    {
+     "term": "quoi qu'il en soit",
+     "register": "soutenu"
+    },
+    {
+     "term": "de toute manière"
+    },
+    {
+     "term": "anyway",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "uses": [
+    "conclude",
+    "indifference"
+   ]
+  },
+  {
+   "id": "bref",
+   "type": "connector",
+   "level": "B1",
+   "term": "bref",
+   "en": [
+    "in short",
+    "anyway",
+    "long story short"
+   ],
+   "examples": [
+    {
+     "fr": "Bref, on s'est perdus et on est rentrés à minuit.",
+     "en": "Long story short, we got lost and got home at midnight."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en résumé"
+    },
+    {
+     "term": "en un mot"
+    },
+    {
+     "term": "pour faire court",
+     "register": "familier"
+    },
+    {
+     "term": "en somme"
+    }
+   ],
+   "uses": [
+    "conclude"
+   ]
+  },
+  {
+   "id": "cela-dit",
+   "type": "connector",
+   "level": "B2",
+   "term": "cela dit / ceci dit",
+   "en": [
+    "that said",
+    "having said that"
+   ],
+   "examples": [
+    {
+     "fr": "Le service était lent. Cela dit, le repas était délicieux.",
+     "en": "The service was slow. That said, the meal was delicious."
+    },
+    {
+     "fr": "Le projet est coûteux. Cela dit, il est nécessaire.",
+     "en": "The project is expensive. That said, it's necessary."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ceci étant dit"
+    },
+    {
+     "term": "malgré tout"
+    }
+   ],
+   "uses": [
+    "concede",
+    "contrast"
+   ]
+  },
+  {
+   "id": "poser-un-lapin",
+   "type": "idiom",
+   "level": "B2",
+   "term": "poser un lapin à qqn",
+   "en": [
+    "to stand someone up"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Elle m'a posé un lapin hier soir.",
+     "en": "She stood me up last night."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ne pas venir au rendez-vous",
+     "register": "courant"
+    },
+    {
+     "term": "faire faux bond à qqn",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "reproach"
+   ]
+  },
+  {
+   "id": "avoir-le-cafard",
+   "type": "idiom",
+   "level": "B2",
+   "term": "avoir le cafard",
+   "en": [
+    "to feel down",
+    "to have the blues"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Le dimanche soir, j'ai souvent le cafard.",
+     "en": "I often feel down on Sunday evenings."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "avoir le moral à zéro",
+     "register": "familier"
+    },
+    {
+     "term": "broyer du noir"
+    },
+    {
+     "term": "être déprimé",
+     "register": "courant"
+    },
+    {
+     "term": "avoir les bleus",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "uses": [
+    "feelings"
+   ]
+  },
+  {
+   "id": "couter-les-yeux",
+   "type": "idiom",
+   "level": "B1",
+   "term": "coûter les yeux de la tête",
+   "en": [
+    "to cost an arm and a leg"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Cet appartement coûte les yeux de la tête.",
+     "en": "This flat costs an arm and a leg."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "coûter une fortune",
+     "register": "courant"
+    },
+    {
+     "term": "coûter un bras",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "coûter la peau des fesses",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "être hors de prix",
+     "register": "courant"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "ne rien coûter"
+    },
+    {
+     "term": "être donné",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "surprise"
+   ]
+  },
+  {
+   "id": "coup-de-foudre",
+   "type": "idiom",
+   "level": "B1",
+   "term": "avoir le coup de foudre (pour qqn / qqch)",
+   "en": [
+    "to fall in love at first sight"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai eu le coup de foudre pour cette ville.",
+     "en": "I fell in love with this city at first sight."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tomber sous le charme de"
+    }
+   ]
+  },
+  {
+   "id": "tomber-amoureux",
+   "type": "expression",
+   "level": "B1",
+   "term": "tomber amoureux (de qqn)",
+   "en": [
+    "to fall in love (with someone)"
+   ],
+   "variants": [
+    {
+     "term": "tomber en amour (avec qqn)",
+     "register": "courant",
+     "region": "qc"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ils sont tombés amoureux à Paris.",
+     "en": "They fell in love in Paris."
+    },
+    {
+     "fr": "Je suis tombée en amour avec Montréal.",
+     "en": "I fell in love with Montreal.",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "s'éprendre de qqn",
+     "register": "soutenu"
+    },
+    {
+     "term": "craquer pour qqn",
+     "register": "familier"
+    },
+    {
+     "term": "avoir le coup de foudre",
+     "note": "Love at first sight."
+    }
+   ],
+   "notes": "Tomber en amour is everyday Québec French; in France it sounds like a calque from English."
+  },
+  {
+   "id": "mettre-les-pieds-dans-le-plat",
+   "type": "idiom",
+   "level": "B2",
+   "term": "mettre les pieds dans le plat",
+   "en": [
+    "to put one's foot in it",
+    "to bring up an awkward subject bluntly"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il a mis les pieds dans le plat en parlant de son ex.",
+     "en": "He put his foot in it by mentioning her ex."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire une gaffe",
+     "register": "familier"
+    },
+    {
+     "term": "commettre un impair",
+     "register": "soutenu"
+    }
+   ]
+  },
+  {
+   "id": "tomber-dans-les-pommes",
+   "type": "idiom",
+   "level": "B2",
+   "term": "tomber dans les pommes",
+   "en": [
+    "to faint",
+    "to pass out"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il a vu le sang et il est tombé dans les pommes.",
+     "en": "He saw the blood and passed out."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "s'évanouir",
+     "register": "courant"
+    },
+    {
+     "term": "perdre connaissance",
+     "register": "courant"
+    }
+   ]
+  },
+  {
+   "id": "avoir-la-flemme",
+   "type": "idiom",
+   "level": "B1",
+   "term": "avoir la flemme (de + infinitif)",
+   "en": [
+    "can't be bothered",
+    "to feel too lazy"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "J'ai la flemme de faire la vaisselle.",
+     "en": "I can't be bothered to do the dishes."
+    }
+   ],
+   "variants": [
+    {
+     "term": "ne pas avoir le goût de + infinitif",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "être paresseux",
+     "register": "courant"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ne pas avoir envie de",
+     "register": "courant"
+    },
+    {
+     "term": "avoir un poil dans la main",
+     "register": "familier",
+     "note": "Describes a lazy person in general."
+    }
+   ],
+   "uses": [
+    "indifference"
+   ]
+  },
+  {
+   "id": "casser-les-pieds",
+   "type": "idiom",
+   "level": "B2",
+   "term": "casser les pieds à qqn",
+   "en": [
+    "to get on someone's nerves",
+    "to bore someone stiff"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Arrête de me casser les pieds avec ça !",
+     "en": "Stop going on at me about it!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "embêter qqn",
+     "register": "courant"
+    },
+    {
+     "term": "agacer qqn",
+     "register": "courant"
+    },
+    {
+     "term": "achaler qqn",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "taper sur les nerfs de qqn",
+     "register": "familier"
+    },
+    {
+     "term": "casser les couilles à qqn",
+     "register": "vulgaire"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "etre-dans-la-lune",
+   "type": "idiom",
+   "level": "B1",
+   "term": "être dans la lune",
+   "en": [
+    "to have one's head in the clouds",
+    "to be daydreaming"
+   ],
+   "examples": [
+    {
+     "fr": "Désolé, j'étais dans la lune.",
+     "en": "Sorry, I was miles away."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "rêvasser"
+    },
+    {
+     "term": "être dans les nuages"
+    },
+    {
+     "term": "être distrait",
+     "register": "courant"
+    }
+   ]
+  },
+  {
+   "id": "pain-sur-la-planche",
+   "type": "idiom",
+   "level": "B2",
+   "term": "avoir du pain sur la planche",
+   "en": [
+    "to have a lot on one's plate",
+    "to have a lot of work ahead"
+   ],
+   "examples": [
+    {
+     "fr": "On a du pain sur la planche avant le lancement.",
+     "en": "We've got a lot on our plate before the launch."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être débordé",
+     "register": "courant"
+    },
+    {
+     "term": "avoir beaucoup à faire",
+     "register": "courant"
+    },
+    {
+     "term": "être dans le jus",
+     "register": "familier",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "se-serrer-la-ceinture",
+   "type": "idiom",
+   "level": "B2",
+   "term": "se serrer la ceinture",
+   "en": [
+    "to tighten one's belt"
+   ],
+   "examples": [
+    {
+     "fr": "Avec l'inflation, tout le monde se serre la ceinture.",
+     "en": "With inflation, everyone's tightening their belts."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire des économies",
+     "register": "courant"
+    },
+    {
+     "term": "vivre chichement",
+     "register": "soutenu"
+    }
+   ]
+  },
+  {
+   "id": "tirer-les-vers-du-nez",
+   "type": "idiom",
+   "level": "C1",
+   "term": "tirer les vers du nez à qqn",
+   "en": [
+    "to worm information out of someone"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "J'ai dû lui tirer les vers du nez pour savoir ce qui s'était passé.",
+     "en": "I had to drag it out of him to find out what happened."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire parler qqn",
+     "register": "courant"
+    },
+    {
+     "term": "soutirer des informations à qqn"
+    }
+   ]
+  },
+  {
+   "id": "pleuvoir-des-cordes",
+   "type": "idiom",
+   "level": "B1",
+   "term": "il pleut des cordes",
+   "en": [
+    "it's pouring",
+    "it's raining cats and dogs"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Prends un parapluie, il pleut des cordes.",
+     "en": "Take an umbrella, it's pouring."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "il pleut à verse"
+    },
+    {
+     "term": "il tombe des cordes"
+    },
+    {
+     "term": "il pleut à boire debout",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "il pleut des clous",
+     "register": "familier",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "mettre-la-puce",
+   "type": "idiom",
+   "level": "C1",
+   "term": "mettre la puce à l'oreille (à qqn)",
+   "en": [
+    "to make someone suspicious",
+    "to tip someone off"
+   ],
+   "examples": [
+    {
+     "fr": "Son silence m'a mis la puce à l'oreille.",
+     "en": "His silence made me suspicious."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "éveiller les soupçons de qqn",
+     "register": "soutenu"
+    },
+    {
+     "term": "mettre qqn sur la piste"
+    }
+   ]
+  },
+  {
+   "id": "grasse-matinee",
+   "type": "idiom",
+   "level": "B1",
+   "term": "faire la grasse matinée",
+   "en": [
+    "to sleep in",
+    "to have a lie-in"
+   ],
+   "examples": [
+    {
+     "fr": "Le dimanche, je fais la grasse matinée.",
+     "en": "On Sundays I sleep in."
+    },
+    {
+     "fr": "Demain, je fais la grasse mat'.",
+     "en": "Tomorrow I'm having a lie-in.",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire la grasse mat'",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "dormir tard",
+     "register": "courant"
+    }
+   ]
+  },
+  {
+   "id": "chercher-la-petite-bete",
+   "type": "idiom",
+   "level": "C1",
+   "term": "chercher la petite bête",
+   "en": [
+    "to nitpick",
+    "to split hairs"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il cherche toujours la petite bête dans mes rapports.",
+     "en": "He's always nitpicking my reports."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pinailler",
+     "register": "familier"
+    },
+    {
+     "term": "couper les cheveux en quatre"
+    },
+    {
+     "term": "être tatillon",
+     "register": "courant"
+    }
+   ]
+  },
+  {
+   "id": "par-quatre-chemins",
+   "type": "idiom",
+   "level": "B2",
+   "term": "ne pas y aller par quatre chemins",
+   "en": [
+    "not to beat about the bush",
+    "to get straight to the point"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne vais pas y aller par quatre chemins : c'est non.",
+     "en": "I'm not going to beat about the bush: the answer's no."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "parler franchement",
+     "register": "courant"
+    },
+    {
+     "term": "aller droit au but"
+    },
+    {
+     "term": "dire les choses sans détour"
+    },
+    {
+     "term": "dire les choses sans ambages",
+     "register": "soutenu"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "tourner autour du pot"
+    }
+   ],
+   "uses": [
+    "disagree",
+    "opinion"
+   ]
+  },
+  {
+   "id": "tourner-autour-du-pot",
+   "type": "idiom",
+   "level": "B2",
+   "term": "tourner autour du pot",
+   "en": [
+    "to beat about the bush"
+   ],
+   "examples": [
+    {
+     "fr": "Arrête de tourner autour du pot et dis-moi la vérité.",
+     "en": "Stop beating about the bush and tell me the truth."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tergiverser",
+     "register": "soutenu"
+    },
+    {
+     "term": "noyer le poisson",
+     "note": "To deliberately muddy the issue."
+    },
+    {
+     "term": "passer par quatre chemins"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "aller droit au but"
+    }
+   ]
+  },
+  {
+   "id": "pas-la-mer-a-boire",
+   "type": "idiom",
+   "level": "B2",
+   "term": "ce n'est pas la mer à boire",
+   "en": [
+    "it's not that hard",
+    "it's not the end of the world"
+   ],
+   "examples": [
+    {
+     "fr": "Allez, une heure de route, ce n'est pas la mer à boire.",
+     "en": "Come on, an hour's drive isn't that big a deal."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ce n'est pas sorcier",
+     "register": "familier"
+    },
+    {
+     "term": "ce n'est pas compliqué",
+     "register": "courant"
+    },
+    {
+     "term": "c'est pas la fin du monde",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "encourage"
+   ]
+  },
+  {
+   "id": "jeter-l-eponge",
+   "type": "idiom",
+   "level": "B2",
+   "term": "jeter l'éponge",
+   "en": [
+    "to throw in the towel",
+    "to give up"
+   ],
+   "examples": [
+    {
+     "fr": "Après trois échecs, il a jeté l'éponge.",
+     "en": "After three failures, he threw in the towel."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "abandonner",
+     "register": "courant"
+    },
+    {
+     "term": "baisser les bras"
+    },
+    {
+     "term": "lâcher l'affaire",
+     "register": "familier"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "tenir bon"
+    },
+    {
+     "term": "lâche pas !",
+     "register": "familier",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "beurre-et-argent-du-beurre",
+   "type": "idiom",
+   "level": "C1",
+   "term": "vouloir le beurre et l'argent du beurre",
+   "en": [
+    "to want to have one's cake and eat it"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Tu veux un salaire élevé sans travailler plus ? Tu veux le beurre et l'argent du beurre !",
+     "en": "You want a big salary without working more? You want to have your cake and eat it!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "vouloir tout et son contraire"
+    }
+   ]
+  },
+  {
+   "id": "autres-chats-a-fouetter",
+   "type": "idiom",
+   "level": "C1",
+   "term": "avoir d'autres chats à fouetter",
+   "en": [
+    "to have bigger fish to fry"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Je n'ai pas le temps pour ces bêtises, j'ai d'autres chats à fouetter.",
+     "en": "I don't have time for this nonsense, I've got bigger fish to fry."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "avoir mieux à faire",
+     "register": "courant"
+    }
+   ],
+   "uses": [
+    "indifference"
+   ]
+  },
+  {
+   "id": "donner-sa-langue-au-chat",
+   "type": "idiom",
+   "level": "B2",
+   "term": "donner sa langue au chat",
+   "en": [
+    "to give up (guessing)",
+    "I give up, tell me"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Je donne ma langue au chat : c'est quoi, la réponse ?",
+     "en": "I give up: what's the answer?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "abandonner",
+     "register": "courant"
+    },
+    {
+     "term": "je sèche",
+     "register": "familier",
+     "note": "I'm stumped."
+    }
+   ]
+  },
+  {
+   "id": "en-faire-tout-un-plat",
+   "type": "idiom",
+   "level": "B2",
+   "term": "en faire tout un plat",
+   "en": [
+    "to make a big fuss about something"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il a oublié ton anniversaire, n'en fais pas tout un plat.",
+     "en": "He forgot your birthday, don't make a big deal of it."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en faire toute une histoire"
+    },
+    {
+     "term": "en faire un fromage",
+     "register": "familier"
+    },
+    {
+     "term": "en faire un drame"
+    },
+    {
+     "term": "faire une montagne de qqch"
+    }
+   ],
+   "uses": [
+    "reassure"
+   ]
+  },
+  {
+   "id": "se-mettre-le-doigt-dans-l-oeil",
+   "type": "idiom",
+   "level": "C1",
+   "term": "se mettre le doigt dans l'œil",
+   "en": [
+    "to be completely mistaken",
+    "to be way off"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Si tu crois qu'il va t'aider, tu te mets le doigt dans l'œil.",
+     "en": "If you think he's going to help you, you're kidding yourself."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "se tromper lourdement",
+     "register": "courant"
+    },
+    {
+     "term": "se fourrer le doigt dans l'œil",
+     "register": "familier"
+    },
+    {
+     "term": "se mettre le doigt dans l'œil jusqu'au coude",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "disagree"
+   ]
+  },
+  {
+   "id": "la-moutarde-monte",
+   "type": "idiom",
+   "level": "C1",
+   "term": "la moutarde me monte au nez",
+   "en": [
+    "I'm starting to lose my temper"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Quand il a commencé à m'insulter, la moutarde m'est montée au nez.",
+     "en": "When he started insulting me, I began to see red."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "commencer à s'énerver",
+     "register": "courant"
+    },
+    {
+     "term": "voir rouge"
+    },
+    {
+     "term": "perdre patience"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "avoir-un-poil-dans-la-main",
+   "type": "idiom",
+   "level": "B2",
+   "term": "avoir un poil dans la main",
+   "en": [
+    "to be bone idle",
+    "to be lazy"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ton frère a un poil dans la main : il n'a rien fait de la journée.",
+     "en": "Your brother is bone idle: he hasn't done a thing all day."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être paresseux",
+     "register": "courant"
+    },
+    {
+     "term": "être fainéant",
+     "register": "familier"
+    },
+    {
+     "term": "être flemmard",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "être paresseux comme une couleuvre",
+     "register": "familier",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "c-est-du-gateau",
+   "type": "idiom",
+   "level": "B1",
+   "term": "c'est du gâteau",
+   "en": [
+    "it's a piece of cake"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Le test ? C'était du gâteau.",
+     "en": "The test? It was a piece of cake."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'est simple comme bonjour"
+    },
+    {
+     "term": "c'est fastoche",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "c'est facile",
+     "register": "courant"
+    },
+    {
+     "term": "c'est de la petite bière",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "c'est la galère",
+     "register": "familier"
+    },
+    {
+     "term": "c'est pas évident",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tant-bien-que-mal",
+   "type": "idiom",
+   "level": "B2",
+   "term": "tant bien que mal",
+   "en": [
+    "somehow or other",
+    "after a fashion",
+    "as best one can"
+   ],
+   "examples": [
+    {
+     "fr": "On a réparé la voiture tant bien que mal.",
+     "en": "We patched the car up as best we could."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "comme on peut",
+     "register": "courant"
+    },
+    {
+     "term": "cahin-caha",
+     "register": "familier"
+    },
+    {
+     "term": "vaille que vaille",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "difficulty"
+   ]
+  },
+  {
+   "id": "de-fil-en-aiguille",
+   "type": "idiom",
+   "level": "B2",
+   "term": "de fil en aiguille",
+   "en": [
+    "one thing leading to another",
+    "gradually"
+   ],
+   "examples": [
+    {
+     "fr": "On a commencé à discuter et, de fil en aiguille, on est devenus amis.",
+     "en": "We started chatting and, one thing leading to another, we became friends."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "petit à petit"
+    },
+    {
+     "term": "peu à peu"
+    },
+    {
+     "term": "une chose en entraînant une autre"
+    }
+   ],
+   "uses": [
+    "sequence"
+   ]
+  },
+  {
+   "id": "au-pied-leve",
+   "type": "idiom",
+   "level": "C1",
+   "term": "au pied levé",
+   "en": [
+    "at a moment's notice",
+    "at short notice"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a remplacé le présentateur au pied levé.",
+     "en": "She stood in for the presenter at a moment's notice."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "sans préparation"
+    },
+    {
+     "term": "à la dernière minute"
+    },
+    {
+     "term": "sur-le-champ"
+    }
+   ]
+  },
+  {
+   "id": "a-bon-escient",
+   "type": "idiom",
+   "level": "C1",
+   "term": "à bon escient",
+   "en": [
+    "wisely",
+    "judiciously",
+    "advisedly"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Utilisez ces mots à bon escient.",
+     "en": "Use these words judiciously."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "avec discernement"
+    },
+    {
+     "term": "de façon réfléchie"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à tort et à travers"
+    }
+   ]
+  },
+  {
+   "id": "a-tort-et-a-travers",
+   "type": "idiom",
+   "level": "B2",
+   "term": "à tort et à travers",
+   "en": [
+    "thoughtlessly",
+    "without rhyme or reason"
+   ],
+   "examples": [
+    {
+     "fr": "Il parle à tort et à travers.",
+     "en": "He talks without thinking."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "n'importe comment",
+     "register": "courant"
+    },
+    {
+     "term": "sans réfléchir"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "à bon escient",
+     "register": "soutenu"
+    }
+   ]
+  },
+  {
+   "id": "sans-ambages",
+   "type": "idiom",
+   "level": "C2",
+   "term": "sans ambages",
+   "en": [
+    "without beating about the bush",
+    "plainly"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Le ministre a répondu sans ambages.",
+     "en": "The minister answered plainly."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "sans détour"
+    },
+    {
+     "term": "franchement",
+     "register": "courant"
+    },
+    {
+     "term": "cash",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "uses": [
+    "opinion"
+   ]
+  },
+  {
+   "id": "bon-gre-mal-gre",
+   "type": "idiom",
+   "level": "C1",
+   "term": "bon gré mal gré",
+   "en": [
+    "willy-nilly",
+    "like it or not"
+   ],
+   "examples": [
+    {
+     "fr": "Bon gré mal gré, il a dû accepter.",
+     "en": "Like it or not, he had to accept."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "que ça lui plaise ou non"
+    },
+    {
+     "term": "de gré ou de force"
+    }
+   ]
+  },
+  {
+   "id": "sur-le-qui-vive",
+   "type": "idiom",
+   "level": "C1",
+   "term": "être sur le qui-vive",
+   "en": [
+    "to be on the alert",
+    "to be on edge"
+   ],
+   "examples": [
+    {
+     "fr": "Depuis le cambriolage, ils sont sur le qui-vive.",
+     "en": "Since the burglary they've been on edge."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être aux aguets",
+     "register": "soutenu"
+    },
+    {
+     "term": "être sur ses gardes"
+    }
+   ]
+  },
+  {
+   "id": "a-la-belle-etoile",
+   "type": "idiom",
+   "level": "B2",
+   "term": "dormir à la belle étoile",
+   "en": [
+    "to sleep under the stars",
+    "to sleep out in the open"
+   ],
+   "examples": [
+    {
+     "fr": "On a dormi à la belle étoile près du lac.",
+     "en": "We slept under the stars by the lake."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "dormir dehors",
+     "register": "courant"
+    }
+   ]
+  },
+  {
+   "id": "tant-s-en-faut",
+   "type": "idiom",
+   "level": "C2",
+   "term": "tant s'en faut",
+   "en": [
+    "far from it"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Il n'est pas incompétent, tant s'en faut.",
+     "en": "He's not incompetent, far from it."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "loin de là",
+     "register": "courant"
+    },
+    {
+     "term": "bien au contraire"
+    }
+   ],
+   "uses": [
+    "disagree"
+   ]
+  },
+  {
+   "id": "prendre-le-taureau",
+   "type": "idiom",
+   "level": "B2",
+   "term": "prendre le taureau par les cornes",
+   "en": [
+    "to take the bull by the horns"
+   ],
+   "examples": [
+    {
+     "fr": "Il est temps de prendre le taureau par les cornes et de lui parler.",
+     "en": "It's time to take the bull by the horns and talk to him."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "affronter le problème",
+     "register": "courant"
+    },
+    {
+     "term": "prendre les choses en main"
+    }
+   ],
+   "uses": [
+    "encourage"
+   ]
+  },
+  {
+   "id": "revenons-a-nos-moutons",
+   "type": "idiom",
+   "level": "B2",
+   "term": "revenons à nos moutons",
+   "en": [
+    "let's get back to the point"
+   ],
+   "examples": [
+    {
+     "fr": "Bon, revenons à nos moutons : qui s'occupe du budget ?",
+     "en": "Right, back to the matter at hand: who's handling the budget?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pour en revenir à…"
+    },
+    {
+     "term": "reprenons",
+     "register": "courant"
+    }
+   ],
+   "uses": [
+    "topic"
+   ]
+  },
+  {
+   "id": "ca-me-fait-une-belle-jambe",
+   "type": "idiom",
+   "level": "C1",
+   "term": "ça me fait une belle jambe",
+   "en": [
+    "a fat lot of good that does me"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ils ont promis de rembourser l'an prochain ? Ça me fait une belle jambe.",
+     "en": "They've promised a refund next year? A fat lot of good that does me."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça ne m'avance à rien",
+     "register": "courant"
+    },
+    {
+     "term": "je m'en fiche",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "indifference"
+   ]
+  },
+  {
+   "id": "les-doigts-dans-le-nez",
+   "type": "idiom",
+   "level": "B2",
+   "term": "les doigts dans le nez",
+   "en": [
+    "with one's eyes closed",
+    "hands down"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il a gagné la course les doigts dans le nez.",
+     "en": "He won the race hands down."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "sans effort",
+     "register": "courant"
+    },
+    {
+     "term": "haut la main"
+    },
+    {
+     "term": "facilement",
+     "register": "courant"
+    }
+   ]
+  },
+  {
+   "id": "c-est-plate",
+   "type": "expression",
+   "level": "B1",
+   "term": "c'est plate",
+   "en": [
+    "it's boring",
+    "that's too bad",
+    "what a drag"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Le film était plate en maudit.",
+     "en": "The film was really boring.",
+     "region": "qc"
+    },
+    {
+     "fr": "C'est plate que tu puisses pas venir.",
+     "en": "Too bad you can't come.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "c'est ennuyeux",
+     "register": "courant"
+    },
+    {
+     "term": "c'est barbant",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "c'est dommage",
+     "register": "courant",
+     "note": "For the 'too bad' sense."
+    }
+   ],
+   "notes": "Plate is pronounced like « platte » and has the same form in the masculine and feminine: un film plate, une soirée plate.",
+   "uses": [
+    "surprise",
+    "sympathy"
+   ]
+  },
+  {
+   "id": "etre-tanne",
+   "type": "expression",
+   "level": "B1",
+   "term": "être tanné (de qqch)",
+   "en": [
+    "to be fed up (with something)",
+    "to be sick of"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Je suis tannée de l'hiver.",
+     "en": "I'm sick of winter.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "en avoir marre",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "en avoir assez",
+     "register": "courant"
+    },
+    {
+     "term": "en avoir ras le bol",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "avoir-son-voyage",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir son voyage",
+   "en": [
+    "to have had it",
+    "to be flabbergasted"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "J'ai mon voyage ! Il a encore oublié.",
+     "en": "I can't believe it! He forgot again.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "j'en reviens pas",
+     "register": "familier"
+    },
+    {
+     "term": "c'est pas vrai !",
+     "register": "familier"
+    },
+    {
+     "term": "je n'en reviens pas",
+     "register": "courant"
+    }
+   ],
+   "uses": [
+    "annoyance",
+    "surprise"
+   ]
+  },
+  {
+   "id": "se-faire-passer-un-sapin",
+   "type": "idiom",
+   "level": "B2",
+   "term": "se faire passer un sapin",
+   "en": [
+    "to be had",
+    "to get ripped off",
+    "to be conned"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Il a payé deux mille piasses pour ce char-là ? Il s'est fait passer un sapin.",
+     "en": "He paid two grand for that car? He got taken for a ride.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "se faire avoir",
+     "register": "familier"
+    },
+    {
+     "term": "se faire arnaquer",
+     "register": "familier"
+    },
+    {
+     "term": "se faire rouler",
+     "register": "familier",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "attache-ta-tuque",
+   "type": "idiom",
+   "level": "B2",
+   "term": "attache ta tuque (avec de la broche)",
+   "en": [
+    "hold on to your hat",
+    "brace yourself"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Attache ta tuque, la nouvelle va te surprendre.",
+     "en": "Brace yourself, the news is going to surprise you.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "accroche-toi",
+     "register": "familier"
+    },
+    {
+     "term": "prépare-toi",
+     "register": "courant"
+    }
+   ],
+   "uses": [
+    "surprise"
+   ]
+  },
+  {
+   "id": "lache-pas",
+   "type": "expression",
+   "level": "B1",
+   "term": "lâche pas !",
+   "en": [
+    "hang in there!",
+    "don't give up!",
+    "keep it up!"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Lâche pas, t'es presque rendu !",
+     "en": "Hang in there, you're almost there!",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "courage !",
+     "register": "courant"
+    },
+    {
+     "term": "tiens bon !",
+     "register": "courant"
+    },
+    {
+     "term": "bon courage !",
+     "register": "courant"
+    }
+   ],
+   "uses": [
+    "encourage"
+   ]
+  },
+  {
+   "id": "faire-du-pouce",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire du pouce",
+   "en": [
+    "to hitchhike"
+   ],
+   "register": "courant",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "On a fait du pouce jusqu'à Rimouski.",
+     "en": "We hitchhiked to Rimouski.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "faire du stop",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "faire de l'auto-stop",
+     "register": "courant"
+    }
+   ]
+  },
+  {
+   "id": "niaiser",
+   "type": "word",
+   "level": "B1",
+   "term": "niaiser",
+   "en": [
+    "to fool around",
+    "to kid",
+    "to waste time"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Arrête de niaiser !",
+     "en": "Stop fooling around!",
+     "region": "qc"
+    },
+    {
+     "fr": "Je te niaise.",
+     "en": "I'm just kidding.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "plaisanter",
+     "register": "courant"
+    },
+    {
+     "term": "déconner",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "rigoler",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "notes": "Niaiser qqn means to tease or mess with someone; un niaiseux is a fool."
+  },
+  {
+   "id": "jaser",
+   "type": "word",
+   "level": "B1",
+   "term": "jaser",
+   "en": [
+    "to chat"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "On a jasé toute la soirée.",
+     "en": "We chatted all evening.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "bavarder",
+     "register": "courant"
+    },
+    {
+     "term": "papoter",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "discuter",
+     "register": "courant"
+    },
+    {
+     "term": "tchatcher",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "notes": "In France, jaser means to gossip."
+  },
+  {
+   "id": "magasiner",
+   "type": "word",
+   "level": "B1",
+   "term": "magasiner",
+   "en": [
+    "to go shopping",
+    "to shop around"
+   ],
+   "register": "courant",
+   "region": "qc",
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "On va magasiner samedi ?",
+     "en": "Shall we go shopping on Saturday?",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "faire les magasins",
+     "register": "courant",
+     "region": "fr"
+    },
+    {
+     "term": "faire du shopping",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "faire les boutiques",
+     "register": "courant",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "pantoute",
+   "type": "word",
+   "level": "B1",
+   "term": "pantoute",
+   "en": [
+    "not at all"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "pos": "adverbe",
+   "examples": [
+    {
+     "fr": "J'ai pas aimé ça pantoute.",
+     "en": "I didn't like it one bit.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "pas du tout",
+     "register": "courant"
+    },
+    {
+     "term": "pas le moins du monde",
+     "register": "soutenu"
+    }
+   ],
+   "notes": "From « pas en tout ». Used with or without pas.",
+   "uses": [
+    "disagree"
+   ]
+  },
+  {
+   "id": "etre-aux-oiseaux",
+   "type": "idiom",
+   "level": "B2",
+   "term": "être aux oiseaux",
+   "en": [
+    "to be over the moon",
+    "to be thrilled"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Quand elle a eu le poste, elle était aux oiseaux.",
+     "en": "When she got the job, she was over the moon.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "être aux anges",
+     "register": "courant"
+    },
+    {
+     "term": "être ravi",
+     "register": "courant"
+    }
+   ],
+   "uses": [
+    "feelings",
+    "good-news"
+   ]
+  },
+  {
+   "id": "etre-en-beau-fusil",
+   "type": "idiom",
+   "level": "B2",
+   "term": "être en (beau) fusil",
+   "en": [
+    "to be furious",
+    "to be hopping mad"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Mon père était en beau fusil quand il a vu l'auto.",
+     "en": "My dad was furious when he saw the car.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "être furieux",
+     "register": "courant"
+    },
+    {
+     "term": "être furax",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "être en rogne",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "être en pétard",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "capoter",
+   "type": "word",
+   "level": "B1",
+   "term": "capoter",
+   "en": [
+    "to freak out",
+    "to be blown away"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Je capote ! C'est tellement beau !",
+     "en": "I'm freaking out! It's so beautiful!",
+     "region": "qc"
+    },
+    {
+     "fr": "Capote pas, ça va bien aller.",
+     "en": "Don't panic, it'll be fine.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "halluciner",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "flipper",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "paniquer",
+     "register": "courant"
+    }
+   ],
+   "notes": "Positive or negative depending on context. In France, capoter means for a deal to fall through.",
+   "uses": [
+    "feelings",
+    "surprise"
+   ]
+  },
+  {
+   "id": "en-masse",
+   "type": "expression",
+   "level": "B1",
+   "term": "en masse",
+   "en": [
+    "loads",
+    "plenty",
+    "a lot"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Inquiète-toi pas, on a du temps en masse.",
+     "en": "Don't worry, we've got loads of time.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "plein de",
+     "register": "familier"
+    },
+    {
+     "term": "beaucoup",
+     "register": "courant"
+    },
+    {
+     "term": "des tonnes de",
+     "register": "familier"
+    },
+    {
+     "term": "un max de",
+     "register": "familier",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "accrocher-ses-patins",
+   "type": "idiom",
+   "level": "B2",
+   "term": "accrocher ses patins",
+   "en": [
+    "to retire",
+    "to hang up one's boots"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Après quarante ans au bureau, il accroche ses patins.",
+     "en": "After forty years at the office, he's hanging up his skates.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "prendre sa retraite",
+     "register": "courant"
+    },
+    {
+     "term": "raccrocher les crampons",
+     "register": "familier",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "se-tirer-une-buche",
+   "type": "idiom",
+   "level": "B2",
+   "term": "tire-toi une bûche",
+   "en": [
+    "pull up a chair",
+    "have a seat"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Tire-toi une bûche, on jase.",
+     "en": "Pull up a chair, let's chat.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "assieds-toi",
+     "register": "courant"
+    },
+    {
+     "term": "prends une chaise",
+     "register": "courant"
+    }
+   ],
+   "uses": [
+    "welcome"
+   ]
+  },
+  {
+   "id": "ca-va-bien-aller",
+   "type": "expression",
+   "level": "B1",
+   "term": "ça va bien aller",
+   "en": [
+    "it's going to be OK",
+    "everything will be fine"
+   ],
+   "register": "courant",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Respire, ça va bien aller.",
+     "en": "Breathe, it's going to be OK.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "ça va aller",
+     "register": "courant"
+    },
+    {
+     "term": "ne t'inquiète pas, tout va bien se passer",
+     "register": "courant"
+    }
+   ],
+   "uses": [
+    "reassure",
+    "sympathy"
+   ]
+  },
+  {
+   "id": "bienvenue-qc",
+   "type": "expression",
+   "level": "A2",
+   "term": "bienvenue",
+   "en": [
+    "you're welcome (reply to thanks)"
+   ],
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "— Merci ! — Bienvenue !",
+     "en": "'Thanks!' 'You're welcome!'",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "de rien",
+     "register": "courant"
+    },
+    {
+     "term": "je vous en prie",
+     "register": "soutenu"
+    },
+    {
+     "term": "il n'y a pas de quoi",
+     "register": "courant"
+    },
+    {
+     "term": "avec plaisir",
+     "register": "courant"
+    }
+   ],
+   "notes": "Used for 'you're welcome' mainly in Québec; in France it only means 'welcome'.",
+   "uses": [
+    "thank"
+   ]
+  },
+  {
+   "id": "achaler",
+   "type": "word",
+   "level": "B2",
+   "term": "achaler",
+   "en": [
+    "to bother",
+    "to pester"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Arrête de m'achaler avec ça !",
+     "en": "Stop bugging me about it!",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "embêter",
+     "register": "courant"
+    },
+    {
+     "term": "déranger",
+     "register": "courant"
+    },
+    {
+     "term": "enquiquiner",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "presentement",
+   "type": "word",
+   "level": "B1",
+   "term": "présentement",
+   "en": [
+    "at present",
+    "currently",
+    "right now"
+   ],
+   "region": "qc",
+   "pos": "adverbe",
+   "examples": [
+    {
+     "fr": "Il est présentement en réunion.",
+     "en": "He's in a meeting at the moment.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "actuellement",
+     "register": "courant"
+    },
+    {
+     "term": "en ce moment",
+     "register": "courant"
+    }
+   ],
+   "notes": "Common and neutral in Québec; sounds old-fashioned or regional in France."
+  },
+  {
+   "id": "char",
+   "type": "word",
+   "level": "B1",
+   "term": "char",
+   "en": [
+    "car"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai lavé mon char.",
+     "en": "I washed my car.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "voiture",
+     "gender": "f",
+     "register": "courant"
+    },
+    {
+     "term": "auto",
+     "gender": "f",
+     "register": "courant"
+    },
+    {
+     "term": "bagnole",
+     "gender": "f",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "caisse",
+     "gender": "f",
+     "register": "familier",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "chum",
+   "type": "word",
+   "level": "B1",
+   "term": "chum",
+   "en": [
+    "boyfriend",
+    "(male) friend, buddy"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Je te présente mon chum.",
+     "en": "This is my boyfriend.",
+     "region": "qc"
+    },
+    {
+     "fr": "On sort entre chums ce soir.",
+     "en": "We're going out with the guys tonight.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "copain",
+     "gender": "m",
+     "register": "courant",
+     "region": "fr"
+    },
+    {
+     "term": "petit ami",
+     "gender": "m",
+     "register": "courant"
+    },
+    {
+     "term": "mec",
+     "gender": "m",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "pote",
+     "gender": "m",
+     "register": "familier",
+     "region": "fr",
+     "note": "For the friend sense."
+    }
+   ]
+  },
+  {
+   "id": "blonde",
+   "type": "word",
+   "level": "B1",
+   "term": "blonde",
+   "en": [
+    "girlfriend"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma blonde est brune.",
+     "en": "My girlfriend has dark hair.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "copine",
+     "gender": "f",
+     "register": "courant",
+     "region": "fr"
+    },
+    {
+     "term": "petite amie",
+     "gender": "f",
+     "register": "courant"
+    },
+    {
+     "term": "meuf",
+     "gender": "f",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "notes": "Has nothing to do with hair colour."
+  },
+  {
+   "id": "depanneur",
+   "type": "word",
+   "level": "B1",
+   "term": "dépanneur",
+   "en": [
+    "convenience store",
+    "corner store"
+   ],
+   "region": "qc",
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Je vais au dép chercher du lait.",
+     "en": "I'm going to the corner store for milk.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "supérette",
+     "gender": "f",
+     "register": "courant",
+     "region": "fr"
+    },
+    {
+     "term": "épicerie (de quartier)",
+     "gender": "f",
+     "register": "courant"
+    }
+   ],
+   "notes": "Often shortened to dép. In France, un dépanneur is a repairman or breakdown truck."
+  },
+  {
+   "id": "fin-de-semaine",
+   "type": "word",
+   "level": "A2",
+   "term": "fin de semaine",
+   "en": [
+    "weekend"
+   ],
+   "region": "qc",
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Qu'est-ce que tu fais en fin de semaine ?",
+     "en": "What are you doing this weekend?",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "week-end",
+     "gender": "m",
+     "register": "courant",
+     "region": "fr"
+    }
+   ],
+   "notes": "In France, « la fin de semaine » means the end of the working week (Thursday–Friday)."
+  },
+  {
+   "id": "courriel",
+   "type": "word",
+   "level": "B1",
+   "term": "courriel",
+   "en": [
+    "email"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Envoie-moi un courriel.",
+     "en": "Send me an email."
+    }
+   ],
+   "variants": [
+    {
+     "term": "mail",
+     "gender": "m",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "e-mail",
+     "gender": "m",
+     "register": "courant",
+     "region": "fr"
+    },
+    {
+     "term": "message électronique",
+     "gender": "m",
+     "register": "soutenu"
+    }
+   ],
+   "notes": "Standard in Québec and official in France, where people still mostly say « un mail »."
+  },
+  {
+   "id": "cellulaire",
+   "type": "word",
+   "level": "A2",
+   "term": "cellulaire",
+   "en": [
+    "mobile phone",
+    "cellphone"
+   ],
+   "region": "qc",
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai oublié mon cell à la maison.",
+     "en": "I left my phone at home.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "cell",
+     "gender": "m",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "portable",
+     "gender": "m",
+     "register": "courant",
+     "region": "fr"
+    },
+    {
+     "term": "téléphone",
+     "gender": "m",
+     "register": "courant"
+    }
+   ]
+  },
+  {
+   "id": "stationnement",
+   "type": "word",
+   "level": "B1",
+   "term": "stationnement",
+   "en": [
+    "car park",
+    "parking lot",
+    "parking"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le stationnement est gratuit le soir.",
+     "en": "Parking is free in the evening."
+    }
+   ],
+   "variants": [
+    {
+     "term": "parking",
+     "gender": "m",
+     "register": "courant",
+     "region": "fr"
+    }
+   ],
+   "notes": "Used in both regions for the act of parking; for the place, France says « un parking »."
+  },
+  {
+   "id": "tuque",
+   "type": "word",
+   "level": "B1",
+   "term": "tuque",
+   "en": [
+    "beanie",
+    "toque",
+    "wool hat"
+   ],
+   "region": "qc",
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mets ta tuque, il fait moins vingt.",
+     "en": "Put your hat on, it's minus twenty.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "bonnet",
+     "gender": "m",
+     "register": "courant",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "mitaine",
+   "type": "word",
+   "level": "B1",
+   "term": "mitaine",
+   "en": [
+    "mitten"
+   ],
+   "region": "qc",
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai perdu une mitaine.",
+     "en": "I lost a mitten.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "moufle",
+     "gender": "f",
+     "register": "courant",
+     "region": "fr"
+    }
+   ],
+   "notes": "In France, une mitaine is a fingerless glove."
+  },
+  {
+   "id": "piasse",
+   "type": "word",
+   "level": "B1",
+   "term": "piasse",
+   "en": [
+    "buck",
+    "dollar"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ça coûte vingt piasses.",
+     "en": "It's twenty bucks.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "dollar",
+     "gender": "m",
+     "register": "courant",
+     "region": "qc"
+    },
+    {
+     "term": "balle",
+     "gender": "f",
+     "register": "familier",
+     "region": "fr",
+     "note": "For euros: vingt balles."
+    }
+   ],
+   "notes": "From piastre. Written piasse or piastre; pronounced « piasse »."
+  },
+  {
+   "id": "une-job",
+   "type": "word",
+   "level": "B1",
+   "term": "job",
+   "en": [
+    "job"
+   ],
+   "register": "familier",
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il a trouvé une bonne job.",
+     "en": "He found a good job.",
+     "region": "qc"
+    },
+    {
+     "fr": "Il a trouvé un bon job.",
+     "en": "He found a good job.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "emploi",
+     "gender": "m",
+     "register": "courant"
+    },
+    {
+     "term": "boulot",
+     "gender": "m",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "taf",
+     "gender": "m",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "travail",
+     "gender": "m",
+     "register": "courant"
+    }
+   ],
+   "notes": "Feminine in Québec (une job), masculine in France (un job)."
+  },
+  {
+   "id": "dejeuner-diner-souper",
+   "type": "word",
+   "level": "A2",
+   "term": "déjeuner / dîner / souper",
+   "en": [
+    "breakfast / lunch / dinner (Québec)",
+    "lunch / dinner (France)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On dîne à midi et on soupe à six heures.",
+     "en": "We have lunch at noon and dinner at six.",
+     "region": "qc"
+    },
+    {
+     "fr": "On déjeune à midi et on dîne à vingt heures.",
+     "en": "We have lunch at noon and dinner at eight.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Québec, Belgium and Switzerland: déjeuner (morning), dîner (noon), souper (evening). France: petit-déjeuner, déjeuner, dîner."
+  },
+  {
+   "id": "breakfast",
+   "type": "word",
+   "level": "A2",
+   "term": "petit-déjeuner",
+   "en": [
+    "breakfast"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "region": "fr",
+   "variants": [
+    {
+     "term": "déjeuner",
+     "gender": "m",
+     "register": "courant",
+     "region": "qc"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le petit-déj est servi jusqu'à dix heures.",
+     "en": "Breakfast is served until ten.",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "petit-déj",
+     "register": "familier",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "essence-gaz",
+   "type": "word",
+   "level": "B1",
+   "term": "essence",
+   "en": [
+    "petrol",
+    "gas (fuel)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "variants": [
+    {
+     "term": "gaz",
+     "gender": "m",
+     "register": "courant",
+     "region": "qc"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il faut mettre de l'essence.",
+     "en": "We need to get some petrol.",
+     "region": "fr"
+    },
+    {
+     "fr": "Faut mettre du gaz.",
+     "en": "We need to get gas.",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "gomme",
+   "type": "word",
+   "level": "A2",
+   "term": "gomme (à mâcher)",
+   "en": [
+    "chewing gum"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "chewing-gum",
+     "gender": "m",
+     "register": "courant",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "T'as-tu de la gomme ?",
+     "en": "Have you got any gum?",
+     "region": "qc"
+    }
+   ],
+   "notes": "In France, une gomme is an eraser. In Québec an eraser is une efface."
+  },
+  {
+   "id": "oasis",
+   "type": "word",
+   "level": "B2",
+   "term": "oasis",
+   "en": [
+    "oasis"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ce parc est une véritable oasis de calme.",
+     "en": "This park is a real oasis of calm."
+    }
+   ],
+   "tags": [
+    "genre"
+   ],
+   "notes": "Feminine, despite ending in -is."
+  },
+  {
+   "id": "espece",
+   "type": "word",
+   "level": "B2",
+   "term": "espèce",
+   "en": [
+    "species",
+    "kind, sort"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "C'est une espèce menacée.",
+     "en": "It's an endangered species."
+    }
+   ],
+   "tags": [
+    "genre"
+   ],
+   "notes": "Always feminine, even in « une espèce d'idiot » (a kind of idiot), though people often say « un espèce de… » in speech."
+  },
+  {
+   "id": "apogee",
+   "type": "word",
+   "level": "C1",
+   "term": "apogée",
+   "en": [
+    "peak",
+    "height",
+    "apogee"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il était à l'apogée de sa carrière.",
+     "en": "He was at the peak of his career."
+    }
+   ],
+   "tags": [
+    "genre"
+   ],
+   "notes": "Masculine despite the -ée ending, like musée, lycée, trophée."
+  },
+  {
+   "id": "petale",
+   "type": "word",
+   "level": "B2",
+   "term": "pétale",
+   "en": [
+    "petal"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Un pétale est tombé sur la table.",
+     "en": "A petal fell on the table."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "tentacule",
+   "type": "word",
+   "level": "C1",
+   "term": "tentacule",
+   "en": [
+    "tentacle"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La pieuvre a huit longs tentacules.",
+     "en": "The octopus has eight long tentacles."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "echappatoire",
+   "type": "word",
+   "level": "C1",
+   "term": "échappatoire",
+   "en": [
+    "way out",
+    "loophole"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il cherche une échappatoire.",
+     "en": "He's looking for a way out."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "asterisque",
+   "type": "word",
+   "level": "B2",
+   "term": "astérisque",
+   "en": [
+    "asterisk"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les champs marqués d'un astérisque sont obligatoires.",
+     "en": "Fields marked with an asterisk are required."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "armistice",
+   "type": "word",
+   "level": "C1",
+   "term": "armistice",
+   "en": [
+    "armistice"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'armistice a été signé en 1918.",
+     "en": "The armistice was signed in 1918."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "epithete",
+   "type": "word",
+   "level": "C2",
+   "term": "épithète",
+   "en": [
+    "epithet",
+    "attributive adjective"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Une épithète flatteuse.",
+     "en": "A flattering epithet."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "intervalle",
+   "type": "word",
+   "level": "B2",
+   "term": "intervalle",
+   "en": [
+    "interval"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "À intervalles réguliers.",
+     "en": "At regular intervals."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "hemisphere",
+   "type": "word",
+   "level": "B2",
+   "term": "hémisphère",
+   "en": [
+    "hemisphere"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Dans l'hémisphère Sud, les saisons sont inversées.",
+     "en": "In the southern hemisphere, the seasons are reversed."
+    }
+   ],
+   "tags": [
+    "genre"
+   ],
+   "notes": "Masculine, although sphère and atmosphère are feminine."
+  },
+  {
+   "id": "atmosphere",
+   "type": "word",
+   "level": "B1",
+   "term": "atmosphère",
+   "en": [
+    "atmosphere",
+    "mood"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il y avait une atmosphère tendue.",
+     "en": "There was a tense atmosphere."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "antidote",
+   "type": "word",
+   "level": "B2",
+   "term": "antidote",
+   "en": [
+    "antidote"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le rire est le meilleur antidote au stress.",
+     "en": "Laughter is the best antidote to stress."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "anagramme",
+   "type": "word",
+   "level": "C1",
+   "term": "anagramme",
+   "en": [
+    "anagram"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "« Chien » est une anagramme de « niche ».",
+     "en": "'Chien' is an anagram of 'niche'."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "icone",
+   "type": "word",
+   "level": "B1",
+   "term": "icône",
+   "en": [
+    "icon"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Clique sur la petite icône en haut.",
+     "en": "Click the little icon at the top."
+    }
+   ],
+   "tags": [
+    "genre"
+   ],
+   "notes": "Feminine: une icône. « Un icône » is a common slip."
+  },
+  {
+   "id": "eloge",
+   "type": "word",
+   "level": "C1",
+   "term": "éloge",
+   "en": [
+    "praise",
+    "eulogy"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il a fait un vibrant éloge de son collègue.",
+     "en": "He gave a glowing tribute to his colleague."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "orbite",
+   "type": "word",
+   "level": "B2",
+   "term": "orbite",
+   "en": [
+    "orbit",
+    "eye socket"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le satellite est en orbite basse.",
+     "en": "The satellite is in low orbit."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "autoroute",
+   "type": "word",
+   "level": "A2",
+   "term": "autoroute",
+   "en": [
+    "motorway",
+    "highway"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On a pris l'autoroute.",
+     "en": "We took the motorway."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "interview",
+   "type": "word",
+   "level": "B1",
+   "term": "interview",
+   "en": [
+    "interview"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Elle a donné une longue interview.",
+     "en": "She gave a long interview."
+    }
+   ],
+   "tags": [
+    "genre"
+   ],
+   "notes": "Usually feminine; masculine also accepted."
+  },
+  {
+   "id": "cerne",
+   "type": "word",
+   "level": "B2",
+   "term": "cerne",
+   "en": [
+    "dark circle (under the eyes)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai des cernes énormes ce matin.",
+     "en": "I've got huge bags under my eyes this morning."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "amiante",
+   "type": "word",
+   "level": "C1",
+   "term": "amiante",
+   "en": [
+    "asbestos"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le bâtiment contient de l'amiante.",
+     "en": "The building contains asbestos."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "arome",
+   "type": "word",
+   "level": "B2",
+   "term": "arôme",
+   "en": [
+    "aroma",
+    "flavouring"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Un arôme de vanille.",
+     "en": "A vanilla aroma."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "plethore",
+   "type": "word",
+   "level": "C1",
+   "term": "pléthore",
+   "en": [
+    "plethora",
+    "glut"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il y a une pléthore de candidats.",
+     "en": "There's a glut of candidates."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "gageure",
+   "type": "word",
+   "level": "C2",
+   "term": "gageure",
+   "en": [
+    "challenge",
+    "near-impossible feat"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Finir à temps relève de la gageure.",
+     "en": "Finishing on time is a real challenge."
+    }
+   ],
+   "tags": [
+    "genre"
+   ],
+   "notes": "Pronounced « gajure », not « gajeur »."
+  },
+  {
+   "id": "enjeu",
+   "type": "word",
+   "level": "B2",
+   "term": "enjeu",
+   "en": [
+    "stake",
+    "what's at stake",
+    "issue"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les enjeux sont énormes.",
+     "en": "The stakes are huge."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "ecueil",
+   "type": "word",
+   "level": "C1",
+   "term": "écueil",
+   "en": [
+    "pitfall",
+    "reef"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il faut éviter cet écueil.",
+     "en": "We need to avoid that pitfall."
+    }
+   ],
+   "tags": [
+    "genre"
+   ]
+  },
+  {
+   "id": "aleas",
+   "type": "word",
+   "level": "C1",
+   "term": "aléa",
+   "en": [
+    "hazard",
+    "unforeseen event"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les aléas du climat.",
+     "en": "The vagaries of the weather."
+    }
+   ],
+   "tags": [
+    "genre"
+   ],
+   "notes": "Mostly used in the plural: les aléas."
+  },
+  {
+   "id": "le-la-tour",
+   "type": "word",
+   "level": "B1",
+   "term": "tour",
+   "en": [
+    "(le) turn, trick, tour",
+    "(la) tower"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "C'est ton tour.",
+     "en": "It's your turn."
+    },
+    {
+     "fr": "La tour Eiffel.",
+     "en": "The Eiffel Tower."
+    }
+   ],
+   "tags": [
+    "genre",
+    "homonyme"
+   ],
+   "notes": "Masculine: a turn, a trick, a tour. Feminine: a tower."
+  },
+  {
+   "id": "le-la-livre",
+   "type": "word",
+   "level": "A2",
+   "term": "livre",
+   "en": [
+    "(le) book",
+    "(la) pound"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Un livre passionnant.",
+     "en": "A gripping book."
+    },
+    {
+     "fr": "Une livre de beurre.",
+     "en": "A pound of butter."
+    }
+   ],
+   "tags": [
+    "genre",
+    "homonyme"
+   ],
+   "notes": "Masculine: a book. Feminine: a pound (weight or currency)."
+  },
+  {
+   "id": "le-la-poste",
+   "type": "word",
+   "level": "B1",
+   "term": "poste",
+   "en": [
+    "(le) job, post, (TV/radio) set",
+    "(la) post office, mail"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Elle a obtenu le poste.",
+     "en": "She got the job."
+    },
+    {
+     "fr": "Je passe à la poste.",
+     "en": "I'm stopping at the post office."
+    }
+   ],
+   "tags": [
+    "genre",
+    "homonyme"
+   ],
+   "notes": "Masculine: a job, a position, an extension, a set. Feminine: the post office, the postal service."
+  },
+  {
+   "id": "le-la-manche",
+   "type": "word",
+   "level": "B2",
+   "term": "manche",
+   "en": [
+    "(le) handle",
+    "(la) sleeve; round, set"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le manche du couteau.",
+     "en": "The knife handle."
+    },
+    {
+     "fr": "Il a gagné la première manche.",
+     "en": "He won the first set."
+    }
+   ],
+   "tags": [
+    "genre",
+    "homonyme"
+   ],
+   "notes": "Masculine: a handle. Feminine: a sleeve; a round or set (in sport); la Manche = the English Channel."
+  },
+  {
+   "id": "le-la-mode",
+   "type": "word",
+   "level": "B2",
+   "term": "mode",
+   "en": [
+    "(le) mode, way, (grammar) mood",
+    "(la) fashion"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le mode d'emploi.",
+     "en": "The instructions."
+    },
+    {
+     "fr": "C'est à la mode.",
+     "en": "It's in fashion."
+    }
+   ],
+   "tags": [
+    "genre",
+    "homonyme"
+   ],
+   "notes": "Masculine: a mode or method; a grammatical mood (le mode subjonctif). Feminine: fashion."
+  },
+  {
+   "id": "le-la-memoire",
+   "type": "word",
+   "level": "B2",
+   "term": "mémoire",
+   "en": [
+    "(le) dissertation, thesis",
+    "(la) memory"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Elle rédige son mémoire de master.",
+     "en": "She's writing her master's dissertation."
+    },
+    {
+     "fr": "J'ai une mauvaise mémoire.",
+     "en": "I have a bad memory."
+    }
+   ],
+   "tags": [
+    "genre",
+    "homonyme"
+   ],
+   "notes": "Masculine: a dissertation or report; les Mémoires = memoirs. Feminine: memory."
+  },
+  {
+   "id": "le-la-voile",
+   "type": "word",
+   "level": "B2",
+   "term": "voile",
+   "en": [
+    "(le) veil",
+    "(la) sail, sailing"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Un voile de brume.",
+     "en": "A veil of mist."
+    },
+    {
+     "fr": "Il fait de la voile.",
+     "en": "He goes sailing."
+    }
+   ],
+   "tags": [
+    "genre",
+    "homonyme"
+   ],
+   "notes": "Masculine: a veil. Feminine: a sail; sailing."
+  },
+  {
+   "id": "le-la-somme",
+   "type": "word",
+   "level": "B2",
+   "term": "somme",
+   "en": [
+    "(le) nap",
+    "(la) sum"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Je vais faire un petit somme.",
+     "en": "I'm going to have a quick nap."
+    },
+    {
+     "fr": "Une grosse somme d'argent.",
+     "en": "A large sum of money."
+    }
+   ],
+   "tags": [
+    "genre",
+    "homonyme"
+   ],
+   "notes": "Masculine: a nap (faire un petit somme). Feminine: a sum or amount."
+  },
+  {
+   "id": "le-la-critique",
+   "type": "word",
+   "level": "B2",
+   "term": "critique",
+   "en": [
+    "(le) critic",
+    "(la) criticism, review"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "C'est un critique de cinéma.",
+     "en": "He's a film critic."
+    },
+    {
+     "fr": "La critique a adoré le film.",
+     "en": "Critics loved the film."
+    }
+   ],
+   "tags": [
+    "genre",
+    "homonyme"
+   ],
+   "notes": "Masculine: a critic (person, though une critique is also used for a woman). Feminine: criticism; a review."
+  },
+  {
+   "id": "le-la-vase",
+   "type": "word",
+   "level": "C1",
+   "term": "vase",
+   "en": [
+    "(le) vase",
+    "(la) mud, silt"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Un vase de fleurs.",
+     "en": "A vase of flowers."
+    },
+    {
+     "fr": "Les pieds dans la vase.",
+     "en": "Feet in the mud."
+    }
+   ],
+   "tags": [
+    "genre",
+    "homonyme"
+   ],
+   "notes": "Masculine: a vase. Feminine: mud, silt."
+  },
+  {
+   "id": "actuellement",
+   "type": "word",
+   "level": "B1",
+   "term": "actuellement",
+   "en": [
+    "currently",
+    "at the moment"
+   ],
+   "examples": [
+    {
+     "fr": "Il est actuellement en vacances.",
+     "en": "He's currently on holiday."
+    }
+   ],
+   "tags": [
+    "faux ami"
+   ],
+   "notes": "Faux ami: it doesn't mean 'actually' (en fait, en réalité).",
+   "pos": "adverbe",
+   "synonyms": [
+    {
+     "term": "en ce moment"
+    },
+    {
+     "term": "présentement",
+     "register": "courant",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "eventuellement",
+   "type": "word",
+   "level": "B1",
+   "term": "éventuellement",
+   "en": [
+    "possibly",
+    "if need be"
+   ],
+   "examples": [
+    {
+     "fr": "On pourrait éventuellement reporter la réunion.",
+     "en": "We could possibly postpone the meeting."
+    }
+   ],
+   "tags": [
+    "faux ami"
+   ],
+   "notes": "Faux ami: it doesn't mean 'eventually' (finalement, à terme).",
+   "pos": "adverbe",
+   "synonyms": [
+    {
+     "term": "le cas échéant",
+     "register": "soutenu"
+    },
+    {
+     "term": "peut-être"
+    }
+   ]
+  },
+  {
+   "id": "sensible",
+   "type": "word",
+   "level": "B1",
+   "term": "sensible",
+   "en": [
+    "sensitive"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est très sensible à la critique.",
+     "en": "She's very sensitive to criticism."
+    }
+   ],
+   "tags": [
+    "faux ami"
+   ],
+   "notes": "Faux ami: 'sensible' in English is raisonnable or sensé.",
+   "pos": "adjectif",
+   "antonyms": [
+    {
+     "term": "insensible"
+    }
+   ]
+  },
+  {
+   "id": "assister-a",
+   "type": "word",
+   "level": "B1",
+   "term": "assister à",
+   "en": [
+    "to attend",
+    "to witness"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai assisté à la conférence.",
+     "en": "I attended the lecture."
+    }
+   ],
+   "tags": [
+    "faux ami"
+   ],
+   "notes": "Faux ami: 'to assist' is aider.",
+   "pos": "verbe"
+  },
+  {
+   "id": "pretendre",
+   "type": "word",
+   "level": "B2",
+   "term": "prétendre",
+   "en": [
+    "to claim",
+    "to maintain"
+   ],
+   "examples": [
+    {
+     "fr": "Il prétend qu'il ne savait rien.",
+     "en": "He claims he knew nothing."
+    }
+   ],
+   "tags": [
+    "faux ami"
+   ],
+   "notes": "Faux ami: 'to pretend' is faire semblant.",
+   "pos": "verbe",
+   "synonyms": [
+    {
+     "term": "affirmer"
+    },
+    {
+     "term": "soutenir"
+    }
+   ]
+  },
+  {
+   "id": "location",
+   "type": "word",
+   "level": "B1",
+   "term": "location",
+   "en": [
+    "rental",
+    "renting"
+   ],
+   "examples": [
+    {
+     "fr": "Une location de voiture.",
+     "en": "A car rental."
+    }
+   ],
+   "tags": [
+    "faux ami"
+   ],
+   "notes": "Faux ami: 'location' is un emplacement or un lieu.",
+   "pos": "nom",
+   "gender": "f"
+  },
+  {
+   "id": "decevoir",
+   "type": "word",
+   "level": "B1",
+   "term": "décevoir",
+   "en": [
+    "to disappoint"
+   ],
+   "examples": [
+    {
+     "fr": "Ce film m'a déçu.",
+     "en": "This film disappointed me."
+    }
+   ],
+   "tags": [
+    "faux ami"
+   ],
+   "notes": "Faux ami: 'to deceive' is tromper.",
+   "pos": "verbe"
+  },
+  {
+   "id": "librairie",
+   "type": "word",
+   "level": "A2",
+   "term": "librairie",
+   "en": [
+    "bookshop"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai acheté ce roman à la librairie du coin.",
+     "en": "I bought this novel at the local bookshop."
+    }
+   ],
+   "tags": [
+    "faux ami"
+   ],
+   "notes": "Faux ami: 'library' is une bibliothèque.",
+   "pos": "nom",
+   "gender": "f"
+  },
+  {
+   "id": "rentable",
+   "type": "word",
+   "level": "B2",
+   "term": "rentable",
+   "en": [
+    "profitable",
+    "cost-effective"
+   ],
+   "examples": [
+    {
+     "fr": "L'entreprise n'est pas encore rentable.",
+     "en": "The company isn't profitable yet."
+    }
+   ],
+   "tags": [
+    "faux ami"
+   ],
+   "notes": "Faux ami: it has nothing to do with renting.",
+   "pos": "adjectif"
+  },
+  {
+   "id": "formidable",
+   "type": "word",
+   "level": "B1",
+   "term": "formidable",
+   "en": [
+    "great",
+    "terrific"
+   ],
+   "examples": [
+    {
+     "fr": "On a passé une soirée formidable.",
+     "en": "We had a terrific evening."
+    }
+   ],
+   "tags": [
+    "faux ami"
+   ],
+   "notes": "Faux ami: in modern French it is positive, not 'intimidating'.",
+   "pos": "adjectif",
+   "synonyms": [
+    {
+     "term": "génial",
+     "register": "familier"
+    },
+    {
+     "term": "super",
+     "register": "familier"
+    },
+    {
+     "term": "écœurant",
+     "register": "familier",
+     "region": "qc",
+     "note": "In Québec, also means awesome."
+    },
+    {
+     "term": "magnifique"
+    }
+   ]
+  },
+  {
+   "id": "supporter",
+   "type": "word",
+   "level": "B1",
+   "term": "supporter",
+   "en": [
+    "to bear",
+    "to stand",
+    "to put up with"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne supporte pas le bruit.",
+     "en": "I can't stand noise."
+    }
+   ],
+   "tags": [
+    "faux ami"
+   ],
+   "notes": "Faux ami: 'to support' a team is soutenir or encourager (but un supporter is a fan).",
+   "pos": "verbe",
+   "synonyms": [
+    {
+     "term": "tolérer"
+    },
+    {
+     "term": "endurer"
+    },
+    {
+     "term": "blairer",
+     "register": "familier",
+     "note": "Only in the negative: je ne peux pas le blairer."
+    }
+   ]
+  },
+  {
+   "id": "je-n-en-reviens-pas",
+   "type": "expression",
+   "level": "B1",
+   "term": "je n'en reviens pas",
+   "en": [
+    "I can't get over it",
+    "I can't believe it"
+   ],
+   "examples": [
+    {
+     "fr": "Il a tout plaqué pour partir en Australie ? Je n'en reviens pas.",
+     "en": "He dropped everything to move to Australia? I can't believe it."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'est incroyable"
+    },
+    {
+     "term": "j'hallucine",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "ça me sidère",
+     "register": "soutenu"
+    },
+    {
+     "term": "voyons donc !",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "sans blague ?",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "surprise"
+   ]
+  },
+  {
+   "id": "sans-blague",
+   "type": "expression",
+   "level": "B1",
+   "term": "sans blague ?",
+   "en": [
+    "no kidding?",
+    "really?",
+    "you're joking!"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "— Il s'est marié. — Sans blague ?",
+     "en": "'He got married.' 'No kidding?'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'est pas vrai !",
+     "register": "familier"
+    },
+    {
+     "term": "tu rigoles ?",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "ah bon ?"
+    },
+    {
+     "term": "pour vrai ?",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "voyons donc !",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "uses": [
+    "surprise"
+   ]
+  },
+  {
+   "id": "ah-bon",
+   "type": "expression",
+   "level": "A2",
+   "term": "ah bon ?",
+   "en": [
+    "really?",
+    "oh?"
+   ],
+   "examples": [
+    {
+     "fr": "— Le magasin ferme à 17 h aujourd'hui. — Ah bon ?",
+     "en": "'The shop closes at 5 today.' 'Oh really?'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "vraiment ?"
+    },
+    {
+     "term": "c'est vrai ?"
+    },
+    {
+     "term": "ah oui ?"
+    }
+   ],
+   "notes": "Mild surprise. Intonation matters: a rising « Ah bon ? » invites more information.",
+   "uses": [
+    "surprise"
+   ]
+  },
+  {
+   "id": "tant-mieux",
+   "type": "expression",
+   "level": "B1",
+   "term": "tant mieux",
+   "en": [
+    "so much the better",
+    "good"
+   ],
+   "examples": [
+    {
+     "fr": "— Il ne pleuvra pas demain. — Tant mieux !",
+     "en": "'It won't rain tomorrow.' 'Good!'"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "tant pis"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça tombe bien"
+    },
+    {
+     "term": "super",
+     "register": "familier"
+    },
+    {
+     "term": "parfait"
+    }
+   ],
+   "uses": [
+    "good-news"
+   ]
+  },
+  {
+   "id": "tant-pis",
+   "type": "expression",
+   "level": "B1",
+   "term": "tant pis",
+   "en": [
+    "too bad",
+    "never mind",
+    "oh well"
+   ],
+   "examples": [
+    {
+     "fr": "Il n'y a plus de places ? Tant pis, on ira demain.",
+     "en": "No seats left? Oh well, we'll go tomorrow."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "tant mieux"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "dommage"
+    },
+    {
+     "term": "c'est pas grave",
+     "register": "familier"
+    },
+    {
+     "term": "c'est plate",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "uses": [
+    "indifference",
+    "sympathy"
+   ]
+  },
+  {
+   "id": "felicitations",
+   "type": "expression",
+   "level": "A2",
+   "term": "félicitations !",
+   "en": [
+    "congratulations!"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as eu ton diplôme ? Félicitations !",
+     "en": "You graduated? Congratulations!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bravo !"
+    },
+    {
+     "term": "chapeau !",
+     "register": "familier"
+    },
+    {
+     "term": "toutes mes félicitations",
+     "register": "soutenu"
+    },
+    {
+     "term": "je suis ravi pour toi"
+    },
+    {
+     "term": "bien joué !",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "good-news"
+   ]
+  },
+  {
+   "id": "chapeau",
+   "type": "expression",
+   "level": "B2",
+   "term": "chapeau !",
+   "en": [
+    "hats off!",
+    "well done!"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Tu as tout organisé seul ? Chapeau !",
+     "en": "You organised it all on your own? Hats off!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bravo !"
+    },
+    {
+     "term": "respect !",
+     "register": "familier"
+    },
+    {
+     "term": "bien joué !",
+     "register": "familier"
+    },
+    {
+     "term": "je vous tire mon chapeau",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "good-news"
+   ]
+  },
+  {
+   "id": "je-suis-desole-pour-toi",
+   "type": "expression",
+   "level": "B1",
+   "term": "je suis désolé(e) pour toi",
+   "en": [
+    "I'm sorry to hear that",
+    "I'm sorry for you"
+   ],
+   "examples": [
+    {
+     "fr": "Ton chien est malade ? Je suis vraiment désolée pour toi.",
+     "en": "Your dog is ill? I'm really sorry."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça me fait de la peine pour toi"
+    },
+    {
+     "term": "c'est vraiment pas de chance",
+     "register": "familier"
+    },
+    {
+     "term": "toutes mes condoléances",
+     "register": "soutenu",
+     "note": "Only for a death."
+    },
+    {
+     "term": "c'est plate",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "mince alors",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "uses": [
+    "sympathy"
+   ]
+  },
+  {
+   "id": "pas-de-chance",
+   "type": "expression",
+   "level": "B1",
+   "term": "pas de chance !",
+   "en": [
+    "bad luck!",
+    "tough luck"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Tu as raté le bus de deux minutes ? Pas de chance !",
+     "en": "You missed the bus by two minutes? Bad luck!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "quelle malchance !"
+    },
+    {
+     "term": "pas de bol !",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "pas de veine !",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "c'est poche !",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "uses": [
+    "sympathy"
+   ]
+  },
+  {
+   "id": "c-est-poche",
+   "type": "expression",
+   "level": "B1",
+   "term": "c'est poche",
+   "en": [
+    "that sucks",
+    "that's lame"
+   ],
+   "register": "familier",
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Ton vol est annulé ? C'est poche.",
+     "en": "Your flight's cancelled? That sucks.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "c'est nul",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "c'est dommage",
+     "register": "courant"
+    },
+    {
+     "term": "ça craint",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "uses": [
+    "annoyance",
+    "sympathy"
+   ]
+  },
+  {
+   "id": "en-avoir-marre",
+   "type": "expression",
+   "level": "B1",
+   "term": "en avoir marre (de)",
+   "en": [
+    "to be fed up (with)"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "J'en ai marre de ce temps pourri.",
+     "en": "I'm fed up with this awful weather."
+    }
+   ],
+   "variants": [
+    {
+     "term": "être tanné",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en avoir assez",
+     "register": "courant"
+    },
+    {
+     "term": "en avoir ras le bol",
+     "register": "familier"
+    },
+    {
+     "term": "en avoir plein le dos",
+     "register": "familier"
+    },
+    {
+     "term": "en avoir sa claque",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "être excédé",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "ca-m-est-egal",
+   "type": "expression",
+   "level": "B1",
+   "term": "ça m'est égal",
+   "en": [
+    "I don't mind",
+    "it's all the same to me"
+   ],
+   "examples": [
+    {
+     "fr": "Pizza ou sushis ? Ça m'est égal.",
+     "en": "Pizza or sushi? I don't mind."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "peu importe"
+    },
+    {
+     "term": "je m'en fiche",
+     "register": "familier"
+    },
+    {
+     "term": "ça me dérange pas",
+     "register": "familier"
+    },
+    {
+     "term": "je m'en fous",
+     "register": "vulgaire"
+    },
+    {
+     "term": "ça ne me fait ni chaud ni froid"
+    }
+   ],
+   "uses": [
+    "indifference"
+   ]
+  },
+  {
+   "id": "ni-chaud-ni-froid",
+   "type": "idiom",
+   "level": "B2",
+   "term": "ça ne me fait ni chaud ni froid",
+   "en": [
+    "it leaves me cold",
+    "I couldn't care less"
+   ],
+   "examples": [
+    {
+     "fr": "Qu'il vienne ou pas, ça ne me fait ni chaud ni froid.",
+     "en": "Whether he comes or not, I couldn't care less."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça m'est égal"
+    },
+    {
+     "term": "ça me laisse indifférent"
+    }
+   ],
+   "uses": [
+    "indifference"
+   ]
+  },
+  {
+   "id": "a-mon-avis",
+   "type": "expression",
+   "level": "B1",
+   "term": "à mon avis",
+   "en": [
+    "in my opinion"
+   ],
+   "examples": [
+    {
+     "fr": "À mon avis, il ne viendra pas.",
+     "en": "In my opinion, he won't come."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "selon moi"
+    },
+    {
+     "term": "d'après moi"
+    },
+    {
+     "term": "pour moi",
+     "register": "familier"
+    },
+    {
+     "term": "il me semble que"
+    },
+    {
+     "term": "j'estime que",
+     "register": "soutenu"
+    },
+    {
+     "term": "je trouve que"
+    }
+   ],
+   "uses": [
+    "opinion"
+   ]
+  },
+  {
+   "id": "il-me-semble",
+   "type": "expression",
+   "level": "B1",
+   "term": "il me semble que",
+   "en": [
+    "it seems to me that",
+    "I think"
+   ],
+   "examples": [
+    {
+     "fr": "Il me semble qu'on s'est déjà rencontrés.",
+     "en": "I think we've met before."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "j'ai l'impression que"
+    },
+    {
+     "term": "on dirait que"
+    },
+    {
+     "term": "je crois que"
+    }
+   ],
+   "notes": "Followed by the indicative when affirmative; « il ne me semble pas que » takes the subjunctive.",
+   "uses": [
+    "hesitate",
+    "opinion"
+   ]
+  },
+  {
+   "id": "je-suis-d-accord",
+   "type": "expression",
+   "level": "A2",
+   "term": "je suis d'accord (avec toi)",
+   "en": [
+    "I agree (with you)"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis tout à fait d'accord avec vous.",
+     "en": "I completely agree with you."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tout à fait"
+    },
+    {
+     "term": "exactement"
+    },
+    {
+     "term": "c'est clair",
+     "register": "familier"
+    },
+    {
+     "term": "je te suis",
+     "register": "familier"
+    },
+    {
+     "term": "je partage votre avis",
+     "register": "soutenu"
+    },
+    {
+     "term": "t'as raison",
+     "register": "familier"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "je ne suis pas d'accord"
+    }
+   ],
+   "notes": "Say « être d'accord avec qqn » or « être d'accord pour + infinitif », never « d'accord à… ».",
+   "uses": [
+    "agree"
+   ]
+  },
+  {
+   "id": "tout-a-fait",
+   "type": "expression",
+   "level": "B1",
+   "term": "tout à fait",
+   "en": [
+    "absolutely",
+    "exactly",
+    "quite"
+   ],
+   "examples": [
+    {
+     "fr": "— C'était un peu cher, non ? — Tout à fait.",
+     "en": "'It was a bit pricey, wasn't it?' 'Absolutely.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "absolument"
+    },
+    {
+     "term": "exactement"
+    },
+    {
+     "term": "carrément",
+     "register": "familier"
+    },
+    {
+     "term": "en effet"
+    }
+   ],
+   "uses": [
+    "agree"
+   ]
+  },
+  {
+   "id": "pas-forcement",
+   "type": "expression",
+   "level": "B1",
+   "term": "pas forcément",
+   "en": [
+    "not necessarily"
+   ],
+   "examples": [
+    {
+     "fr": "— C'est cher donc c'est bon. — Pas forcément.",
+     "en": "'It's expensive, so it must be good.' 'Not necessarily.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pas nécessairement"
+    },
+    {
+     "term": "ça dépend"
+    },
+    {
+     "term": "pas toujours"
+    }
+   ],
+   "uses": [
+    "disagree"
+   ]
+  },
+  {
+   "id": "je-ne-suis-pas-de-cet-avis",
+   "type": "expression",
+   "level": "B2",
+   "term": "je ne suis pas de cet avis",
+   "en": [
+    "I don't share that view",
+    "I see it differently"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Je comprends votre point de vue, mais je ne suis pas de cet avis.",
+     "en": "I understand your point of view, but I don't share it."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je ne suis pas d'accord",
+     "register": "courant"
+    },
+    {
+     "term": "je ne partage pas votre avis",
+     "register": "soutenu"
+    },
+    {
+     "term": "je vois les choses autrement"
+    },
+    {
+     "term": "pas du tout !",
+     "register": "familier"
+    },
+    {
+     "term": "n'importe quoi !",
+     "register": "familier",
+     "note": "Rude."
+    }
+   ],
+   "uses": [
+    "disagree"
+   ]
+  },
+  {
+   "id": "vous-n-avez-pas-tort",
+   "type": "expression",
+   "level": "B2",
+   "term": "vous n'avez pas tort, mais…",
+   "en": [
+    "you have a point, but…"
+   ],
+   "examples": [
+    {
+     "fr": "Vous n'avez pas tort, mais il faut aussi penser au coût.",
+     "en": "You have a point, but we also need to think about the cost."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'est vrai, mais…"
+    },
+    {
+     "term": "je vous l'accorde, mais…",
+     "register": "soutenu"
+    },
+    {
+     "term": "certes, mais…"
+    }
+   ],
+   "notes": "A polite way to disagree: concede first, then object.",
+   "uses": [
+    "concede",
+    "disagree"
+   ]
+  },
+  {
+   "id": "comment-dire",
+   "type": "expression",
+   "level": "B1",
+   "term": "comment dire…",
+   "en": [
+    "how can I put it…",
+    "let me think…"
+   ],
+   "examples": [
+    {
+     "fr": "C'est… comment dire… original.",
+     "en": "It's… how can I put it… original."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "voyons voir…"
+    },
+    {
+     "term": "euh…",
+     "register": "familier"
+    },
+    {
+     "term": "bon ben…",
+     "register": "familier"
+    },
+    {
+     "term": "disons que…"
+    },
+    {
+     "term": "comment je pourrais dire…",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "hesitate"
+   ]
+  },
+  {
+   "id": "disons-que",
+   "type": "expression",
+   "level": "B1",
+   "term": "disons que…",
+   "en": [
+    "let's say…",
+    "let's just say…"
+   ],
+   "examples": [
+    {
+     "fr": "Disons qu'il n'est pas très ponctuel.",
+     "en": "Let's just say he's not very punctual."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mettons que…",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "admettons que + subjonctif"
+    }
+   ],
+   "uses": [
+    "hesitate",
+    "rephrase"
+   ]
+  },
+  {
+   "id": "au-fait",
+   "type": "expression",
+   "level": "A2",
+   "term": "au fait",
+   "en": [
+    "by the way"
+   ],
+   "examples": [
+    {
+     "fr": "Au fait, tu as rappelé ta mère ?",
+     "en": "By the way, did you call your mother back?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à propos"
+    },
+    {
+     "term": "soit dit en passant",
+     "register": "soutenu"
+    },
+    {
+     "term": "tant qu'on y est"
+    }
+   ],
+   "uses": [
+    "topic"
+   ]
+  },
+  {
+   "id": "a-propos",
+   "type": "expression",
+   "level": "B1",
+   "term": "à propos (de)",
+   "en": [
+    "speaking of",
+    "by the way"
+   ],
+   "examples": [
+    {
+     "fr": "À propos de vacances, vous partez où cet été ?",
+     "en": "Speaking of holidays, where are you going this summer?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en parlant de…"
+    },
+    {
+     "term": "au fait"
+    },
+    {
+     "term": "puisqu'on parle de…"
+    }
+   ],
+   "uses": [
+    "topic"
+   ]
+  },
+  {
+   "id": "pour-en-revenir",
+   "type": "expression",
+   "level": "B2",
+   "term": "pour en revenir à…",
+   "en": [
+    "to get back to…"
+   ],
+   "examples": [
+    {
+     "fr": "Pour en revenir à ta question, je pense que oui.",
+     "en": "To get back to your question, I think so."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "revenons à nos moutons",
+     "register": "familier"
+    },
+    {
+     "term": "pour reprendre ce que je disais"
+    }
+   ],
+   "uses": [
+    "topic"
+   ]
+  },
+  {
+   "id": "merci-infiniment",
+   "type": "expression",
+   "level": "B1",
+   "term": "merci infiniment",
+   "en": [
+    "thank you so much"
+   ],
+   "examples": [
+    {
+     "fr": "Merci infiniment pour votre aide.",
+     "en": "Thank you so much for your help."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "merci mille fois"
+    },
+    {
+     "term": "je vous remercie du fond du cœur",
+     "register": "soutenu"
+    },
+    {
+     "term": "c'est super gentil",
+     "register": "familier"
+    },
+    {
+     "term": "merci beaucoup"
+    },
+    {
+     "term": "t'es fin(e) !",
+     "register": "familier",
+     "region": "qc",
+     "note": "'You're so kind'."
+    }
+   ],
+   "uses": [
+    "thank"
+   ]
+  },
+  {
+   "id": "je-vous-en-prie",
+   "type": "expression",
+   "level": "B1",
+   "term": "je vous en prie / je t'en prie",
+   "en": [
+    "you're welcome",
+    "please, go ahead"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "— Merci. — Je vous en prie.",
+     "en": "'Thank you.' 'You're welcome.'"
+    },
+    {
+     "fr": "Je vous en prie, entrez.",
+     "en": "Please, come in."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "de rien",
+     "register": "courant"
+    },
+    {
+     "term": "il n'y a pas de quoi",
+     "register": "courant"
+    },
+    {
+     "term": "avec plaisir"
+    },
+    {
+     "term": "bienvenue",
+     "register": "courant",
+     "region": "qc"
+    },
+    {
+     "term": "pas de souci",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "uses": [
+    "thank",
+    "welcome"
+   ]
+  },
+  {
+   "id": "excuse-moi",
+   "type": "expression",
+   "level": "A2",
+   "term": "je suis désolé(e) / excuse-moi",
+   "en": [
+    "I'm sorry",
+    "excuse me"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis désolé, je ne voulais pas te vexer.",
+     "en": "I'm sorry, I didn't mean to upset you."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pardon"
+    },
+    {
+     "term": "je te demande pardon"
+    },
+    {
+     "term": "veuillez m'excuser",
+     "register": "soutenu"
+    },
+    {
+     "term": "toutes mes excuses",
+     "register": "soutenu"
+    },
+    {
+     "term": "mea culpa",
+     "register": "familier"
+    },
+    {
+     "term": "je m'excuse",
+     "register": "courant",
+     "note": "Very common, though purists prefer « excusez-moi »."
+    }
+   ],
+   "uses": [
+    "apologise"
+   ]
+  },
+  {
+   "id": "c-est-pas-grave",
+   "type": "expression",
+   "level": "A2",
+   "term": "ce n'est pas grave",
+   "en": [
+    "it's no big deal",
+    "don't worry about it"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as cassé un verre ? Ce n'est pas grave.",
+     "en": "You broke a glass? Don't worry about it."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'est pas grave",
+     "register": "familier"
+    },
+    {
+     "term": "ne t'en fais pas"
+    },
+    {
+     "term": "y a pas de mal",
+     "register": "familier"
+    },
+    {
+     "term": "pas de souci",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "inquiète-toi pas",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "uses": [
+    "apologise",
+    "reassure"
+   ]
+  },
+  {
+   "id": "ne-t-en-fais-pas",
+   "type": "expression",
+   "level": "B1",
+   "term": "ne t'en fais pas",
+   "en": [
+    "don't worry"
+   ],
+   "examples": [
+    {
+     "fr": "Ne t'en fais pas, on va trouver une solution.",
+     "en": "Don't worry, we'll find a solution."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "t'inquiète",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "inquiète-toi pas",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "ne vous inquiétez pas"
+    },
+    {
+     "term": "rassure-toi"
+    }
+   ],
+   "uses": [
+    "reassure"
+   ]
+  },
+  {
+   "id": "bon-courage",
+   "type": "expression",
+   "level": "A2",
+   "term": "bon courage !",
+   "en": [
+    "good luck!",
+    "hang in there!"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as trois examens demain ? Bon courage !",
+     "en": "You've got three exams tomorrow? Good luck!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "courage !"
+    },
+    {
+     "term": "lâche pas !",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "tiens bon !"
+    },
+    {
+     "term": "bonne chance !"
+    }
+   ],
+   "notes": "Used when the task ahead is hard. « Bonne chance » is for things that depend on luck.",
+   "uses": [
+    "encourage"
+   ]
+  },
+  {
+   "id": "tu-devrais",
+   "type": "expression",
+   "level": "A2",
+   "term": "tu devrais + infinitif",
+   "en": [
+    "you should",
+    "you ought to"
+   ],
+   "examples": [
+    {
+     "fr": "Tu devrais en parler à ton médecin.",
+     "en": "You should talk to your doctor about it."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à ta place, je…"
+    },
+    {
+     "term": "ce serait bien de + infinitif"
+    },
+    {
+     "term": "il faudrait + infinitif"
+    },
+    {
+     "term": "je te conseille de + infinitif"
+    },
+    {
+     "term": "t'aurais intérêt à + infinitif",
+     "register": "familier",
+     "note": "Stronger: you'd better."
+    }
+   ],
+   "uses": [
+    "advise"
+   ]
+  },
+  {
+   "id": "a-ta-place",
+   "type": "expression",
+   "level": "B1",
+   "term": "à ta place, je + conditionnel",
+   "en": [
+    "if I were you, I'd…"
+   ],
+   "examples": [
+    {
+     "fr": "À ta place, j'accepterais l'offre.",
+     "en": "If I were you, I'd take the offer."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "si j'étais toi, je…"
+    },
+    {
+     "term": "moi, je…",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "advise"
+   ]
+  },
+  {
+   "id": "tu-aurais-pu",
+   "type": "expression",
+   "level": "B2",
+   "term": "tu aurais pu + infinitif",
+   "en": [
+    "you could have (done something)"
+   ],
+   "examples": [
+    {
+     "fr": "Tu aurais pu me prévenir !",
+     "en": "You could have warned me!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tu aurais dû + infinitif"
+    },
+    {
+     "term": "t'avais qu'à…",
+     "register": "familier"
+    },
+    {
+     "term": "il fallait + infinitif"
+    }
+   ],
+   "uses": [
+    "reproach"
+   ]
+  },
+  {
+   "id": "je-vous-tiendrai-au-courant",
+   "type": "expression",
+   "level": "B1",
+   "term": "je vous tiendrai au courant",
+   "en": [
+    "I'll keep you posted"
+   ],
+   "examples": [
+    {
+     "fr": "Je vous tiendrai au courant dès que j'en sais plus.",
+     "en": "I'll keep you posted as soon as I know more."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je ne manquerai pas de vous informer",
+     "register": "soutenu"
+    },
+    {
+     "term": "je te redis ça",
+     "register": "familier"
+    },
+    {
+     "term": "je te tiens au jus",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "je te reviens là-dessus",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "uses": [
+    "promise"
+   ]
+  },
+  {
+   "id": "en-somme",
+   "type": "expression",
+   "level": "B2",
+   "term": "en somme",
+   "en": [
+    "in short",
+    "all in all"
+   ],
+   "examples": [
+    {
+     "fr": "En somme, le voyage a été réussi.",
+     "en": "All in all, the trip was a success."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bref"
+    },
+    {
+     "term": "en résumé"
+    },
+    {
+     "term": "somme toute",
+     "register": "soutenu"
+    },
+    {
+     "term": "pour résumer"
+    }
+   ],
+   "uses": [
+    "conclude"
+   ]
+  },
+  {
+   "id": "d-abord-ensuite",
+   "type": "expression",
+   "level": "A2",
+   "term": "d'abord… ensuite… enfin",
+   "en": [
+    "first… then… finally"
+   ],
+   "examples": [
+    {
+     "fr": "D'abord on mange, ensuite on discute, et enfin on décide.",
+     "en": "First we eat, then we talk, and finally we decide."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "premièrement… deuxièmement…",
+     "register": "soutenu"
+    },
+    {
+     "term": "pour commencer… puis… pour finir"
+    }
+   ],
+   "uses": [
+    "sequence"
+   ]
+  },
+  {
+   "id": "afin-de",
+   "type": "expression",
+   "level": "B1",
+   "term": "afin de + infinitif / afin que + subjonctif",
+   "en": [
+    "in order to",
+    "so that"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Merci de répondre afin que nous puissions organiser la soirée.",
+     "en": "Please reply so that we can organise the evening."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pour + infinitif",
+     "register": "courant"
+    },
+    {
+     "term": "pour que + subjonctif",
+     "register": "courant"
+    },
+    {
+     "term": "dans le but de + infinitif"
+    },
+    {
+     "term": "en vue de + infinitif",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "purpose"
+   ]
+  },
+  {
+   "id": "bienvenue-chez-nous",
+   "type": "expression",
+   "level": "A2",
+   "term": "bienvenue (chez nous) !",
+   "en": [
+    "welcome (to our place)!"
+   ],
+   "examples": [
+    {
+     "fr": "Entrez, bienvenue chez nous !",
+     "en": "Come in, welcome!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faites comme chez vous"
+    },
+    {
+     "term": "fais comme chez toi"
+    },
+    {
+     "term": "tire-toi une bûche",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "uses": [
+    "welcome"
+   ]
+  },
+  {
+   "id": "ca-me-touche",
+   "type": "expression",
+   "level": "B2",
+   "term": "ça me touche beaucoup",
+   "en": [
+    "I'm really touched"
+   ],
+   "examples": [
+    {
+     "fr": "Ton message m'a beaucoup touchée.",
+     "en": "Your message really touched me."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je suis très ému(e)"
+    },
+    {
+     "term": "ça me va droit au cœur"
+    }
+   ],
+   "uses": [
+    "feelings",
+    "thank"
+   ]
+  },
+  {
+   "id": "etre-aux-anges",
+   "type": "idiom",
+   "level": "B2",
+   "term": "être aux anges",
+   "en": [
+    "to be over the moon",
+    "to be in seventh heaven"
+   ],
+   "examples": [
+    {
+     "fr": "Depuis la naissance du bébé, ils sont aux anges.",
+     "en": "Since the baby was born, they've been over the moon."
+    }
+   ],
+   "variants": [
+    {
+     "term": "être aux oiseaux",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être ravi",
+     "register": "courant"
+    },
+    {
+     "term": "être fou de joie"
+    },
+    {
+     "term": "être au septième ciel"
+    }
+   ],
+   "uses": [
+    "feelings",
+    "good-news"
+   ]
+  },
+  {
+   "id": "avoir-le-trac",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir le trac",
+   "en": [
+    "to have stage fright",
+    "to have the jitters"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "J'ai toujours le trac avant de parler en public.",
+     "en": "I always get nervous before speaking in public."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être nerveux",
+     "register": "courant"
+    },
+    {
+     "term": "avoir la frousse",
+     "register": "familier",
+     "note": "To be scared."
+    },
+    {
+     "term": "être stressé",
+     "register": "courant"
+    },
+    {
+     "term": "avoir des papillons dans le ventre"
+    }
+   ],
+   "uses": [
+    "feelings"
+   ]
+  },
+  {
+   "id": "ca-me-gonfle",
+   "type": "expression",
+   "level": "B2",
+   "term": "ça m'énerve",
+   "en": [
+    "it annoys me",
+    "it gets on my nerves"
+   ],
+   "examples": [
+    {
+     "fr": "Ça m'énerve quand il arrive en retard.",
+     "en": "It annoys me when he's late."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça m'agace"
+    },
+    {
+     "term": "ça me tape sur les nerfs",
+     "register": "familier"
+    },
+    {
+     "term": "ça me saoule",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "ça me gonfle",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "ça me fait suer",
+     "register": "familier"
+    },
+    {
+     "term": "ça m'achale",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "ça me fait chier",
+     "register": "vulgaire"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "bonjour",
+   "type": "expression",
+   "level": "A1",
+   "term": "bonjour",
+   "en": [
+    "hello",
+    "good morning"
+   ],
+   "examples": [
+    {
+     "fr": "Bonjour madame, comment allez-vous ?",
+     "en": "Hello, how are you?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "salut",
+     "register": "familier"
+    },
+    {
+     "term": "allô",
+     "register": "familier",
+     "region": "qc",
+     "note": "Also used to answer the phone everywhere."
+    }
+   ],
+   "notes": "Say bonjour when you walk into a shop or start talking to someone; skipping it sounds rude in France. In Québec, « bonjour » is also used to say goodbye.",
+   "uses": [
+    "greet"
+   ]
+  },
+  {
+   "id": "salut",
+   "type": "expression",
+   "level": "A1",
+   "term": "salut",
+   "en": [
+    "hi",
+    "bye"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Salut Marc, ça va ?",
+     "en": "Hi Marc, how's it going?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "coucou",
+     "register": "familier",
+     "region": "fr",
+     "note": "Very friendly, with close friends and family."
+    },
+    {
+     "term": "allô",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "notes": "Used for both hello and goodbye with friends. Use bonjour with strangers.",
+   "uses": [
+    "goodbye",
+    "greet"
+   ]
+  },
+  {
+   "id": "bonsoir",
+   "type": "expression",
+   "level": "A1",
+   "term": "bonsoir",
+   "en": [
+    "good evening"
+   ],
+   "examples": [
+    {
+     "fr": "Bonsoir, vous avez réservé ?",
+     "en": "Good evening, do you have a reservation?"
+    }
+   ],
+   "notes": "From late afternoon onwards. « Bonne soirée » is what you say when leaving.",
+   "uses": [
+    "greet"
+   ]
+  },
+  {
+   "id": "au-revoir",
+   "type": "expression",
+   "level": "A1",
+   "term": "au revoir",
+   "en": [
+    "goodbye"
+   ],
+   "examples": [
+    {
+     "fr": "Au revoir et merci !",
+     "en": "Goodbye and thank you!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "salut",
+     "register": "familier"
+    },
+    {
+     "term": "à bientôt"
+    },
+    {
+     "term": "à plus",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "bye",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "bonne journée",
+     "register": "courant",
+     "note": "Common way to say goodbye during the day."
+    }
+   ],
+   "uses": [
+    "goodbye"
+   ]
+  },
+  {
+   "id": "a-bientot",
+   "type": "expression",
+   "level": "A1",
+   "term": "à bientôt",
+   "en": [
+    "see you soon"
+   ],
+   "examples": [
+    {
+     "fr": "Merci pour tout, à bientôt !",
+     "en": "Thanks for everything, see you soon!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à tout à l'heure",
+     "note": "See you later today."
+    },
+    {
+     "term": "à plus tard"
+    },
+    {
+     "term": "à plus",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "à la prochaine"
+    },
+    {
+     "term": "à demain",
+     "note": "See you tomorrow."
+    }
+   ],
+   "uses": [
+    "goodbye"
+   ]
+  },
+  {
+   "id": "bonne-journee",
+   "type": "expression",
+   "level": "A1",
+   "term": "bonne journée",
+   "en": [
+    "have a nice day"
+   ],
+   "examples": [
+    {
+     "fr": "Merci, bonne journée !",
+     "en": "Thanks, have a nice day!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bonne soirée",
+     "note": "In the evening."
+    },
+    {
+     "term": "bonne fin de journée"
+    },
+    {
+     "term": "bon après-midi"
+    }
+   ],
+   "uses": [
+    "goodbye"
+   ]
+  },
+  {
+   "id": "comment-ca-va",
+   "type": "expression",
+   "level": "A1",
+   "term": "comment ça va ?",
+   "en": [
+    "how are you?",
+    "how's it going?"
+   ],
+   "examples": [
+    {
+     "fr": "Salut ! Comment ça va ?",
+     "en": "Hi! How's it going?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "comment allez-vous ?",
+     "register": "soutenu"
+    },
+    {
+     "term": "ça va ?",
+     "register": "familier"
+    },
+    {
+     "term": "comment vas-tu ?"
+    },
+    {
+     "term": "ça roule ?",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "comment ça va, toi ?",
+     "register": "familier"
+    }
+   ],
+   "notes": "Common answers: ça va bien, très bien, pas mal, bof (not great).",
+   "uses": [
+    "greet"
+   ]
+  },
+  {
+   "id": "ca-va-bien",
+   "type": "expression",
+   "level": "A1",
+   "term": "ça va bien, merci",
+   "en": [
+    "I'm fine, thanks"
+   ],
+   "examples": [
+    {
+     "fr": "— Comment ça va ? — Ça va bien, merci. Et toi ?",
+     "en": "'How are you?' 'I'm fine, thanks. And you?'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "très bien, merci"
+    },
+    {
+     "term": "je vais bien",
+     "register": "courant"
+    },
+    {
+     "term": "pas mal",
+     "register": "familier"
+    },
+    {
+     "term": "ça va",
+     "register": "familier"
+    },
+    {
+     "term": "ça peut aller",
+     "register": "familier",
+     "note": "So-so."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "bof",
+     "register": "familier",
+     "note": "Meh, not great."
+    },
+    {
+     "term": "pas terrible",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "greet"
+   ]
+  },
+  {
+   "id": "je-m-appelle",
+   "type": "expression",
+   "level": "A1",
+   "term": "je m'appelle…",
+   "en": [
+    "my name is…"
+   ],
+   "examples": [
+    {
+     "fr": "Bonjour, je m'appelle Sophie.",
+     "en": "Hello, my name is Sophie."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "moi, c'est…",
+     "register": "familier"
+    },
+    {
+     "term": "mon nom est…",
+     "note": "Common in Québec; sounds formal in France."
+    }
+   ],
+   "uses": [
+    "greet"
+   ]
+  },
+  {
+   "id": "enchante",
+   "type": "expression",
+   "level": "A1",
+   "term": "enchanté(e)",
+   "en": [
+    "nice to meet you"
+   ],
+   "examples": [
+    {
+     "fr": "— Je te présente Paul. — Enchantée !",
+     "en": "'This is Paul.' 'Nice to meet you!'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ravi(e) de vous rencontrer",
+     "register": "soutenu"
+    },
+    {
+     "term": "ravi(e) de faire votre connaissance",
+     "register": "soutenu"
+    }
+   ],
+   "notes": "Add an -e in writing if you are a woman: enchantée.",
+   "uses": [
+    "greet"
+   ]
+  },
+  {
+   "id": "s-il-vous-plait",
+   "type": "expression",
+   "level": "A1",
+   "term": "s'il vous plaît / s'il te plaît",
+   "en": [
+    "please"
+   ],
+   "examples": [
+    {
+     "fr": "Un café, s'il vous plaît.",
+     "en": "A coffee, please."
+    }
+   ],
+   "notes": "Vous with strangers or several people, te with friends and family. In Belgium, s'il vous plaît can also mean 'here you are'.",
+   "uses": [
+    "order",
+    "politeness"
+   ]
+  },
+  {
+   "id": "merci",
+   "type": "expression",
+   "level": "A1",
+   "term": "merci",
+   "en": [
+    "thank you",
+    "thanks"
+   ],
+   "examples": [
+    {
+     "fr": "Merci beaucoup !",
+     "en": "Thank you very much!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "merci beaucoup"
+    },
+    {
+     "term": "merci bien"
+    },
+    {
+     "term": "merci infiniment",
+     "register": "soutenu"
+    },
+    {
+     "term": "je vous remercie",
+     "register": "soutenu"
+    }
+   ],
+   "notes": "Careful: « merci » on its own after an offer can mean 'no thanks'. Say « oui, merci » to accept.",
+   "uses": [
+    "politeness",
+    "thank"
+   ]
+  },
+  {
+   "id": "de-rien",
+   "type": "expression",
+   "level": "A1",
+   "term": "de rien",
+   "en": [
+    "you're welcome"
+   ],
+   "examples": [
+    {
+     "fr": "— Merci ! — De rien.",
+     "en": "'Thanks!' 'You're welcome.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je vous en prie",
+     "register": "soutenu"
+    },
+    {
+     "term": "il n'y a pas de quoi"
+    },
+    {
+     "term": "avec plaisir"
+    },
+    {
+     "term": "bienvenue",
+     "register": "courant",
+     "region": "qc"
+    },
+    {
+     "term": "pas de souci",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "uses": [
+    "politeness",
+    "thank"
+   ]
+  },
+  {
+   "id": "excusez-moi",
+   "type": "expression",
+   "level": "A1",
+   "term": "excusez-moi",
+   "en": [
+    "excuse me",
+    "sorry"
+   ],
+   "examples": [
+    {
+     "fr": "Excusez-moi, où sont les toilettes ?",
+     "en": "Excuse me, where are the toilets?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pardon"
+    },
+    {
+     "term": "excuse-moi",
+     "note": "With someone you call tu."
+    },
+    {
+     "term": "désolé(e)",
+     "note": "I'm sorry."
+    }
+   ],
+   "uses": [
+    "apologise",
+    "help",
+    "politeness"
+   ]
+  },
+  {
+   "id": "tu-ou-vous",
+   "type": "expression",
+   "level": "A1",
+   "term": "tu / vous",
+   "en": [
+    "you (informal) / you (formal or plural)"
+   ],
+   "examples": [
+    {
+     "fr": "Tu veux un café ?",
+     "en": "Do you want a coffee? (to a friend)"
+    },
+    {
+     "fr": "Vous voulez un café ?",
+     "en": "Would you like a coffee? (polite, or to several people)"
+    }
+   ],
+   "notes": "Use vous with strangers, older people and at work until someone suggests tu (on peut se tutoyer ?). People in Québec switch to tu much sooner than in France.",
+   "uses": [
+    "politeness"
+   ]
+  },
+  {
+   "id": "je-ne-comprends-pas",
+   "type": "expression",
+   "level": "A1",
+   "term": "je ne comprends pas",
+   "en": [
+    "I don't understand"
+   ],
+   "examples": [
+    {
+     "fr": "Pardon, je ne comprends pas.",
+     "en": "Sorry, I don't understand."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je comprends pas",
+     "register": "familier"
+    },
+    {
+     "term": "je n'ai pas compris"
+    },
+    {
+     "term": "je n'ai pas saisi",
+     "register": "soutenu"
+    },
+    {
+     "term": "j'ai pas pigé",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "j'ai pas catché",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "uses": [
+    "help"
+   ]
+  },
+  {
+   "id": "pouvez-vous-repeter",
+   "type": "expression",
+   "level": "A1",
+   "term": "pouvez-vous répéter, s'il vous plaît ?",
+   "en": [
+    "could you repeat that, please?"
+   ],
+   "examples": [
+    {
+     "fr": "Pouvez-vous répéter plus lentement, s'il vous plaît ?",
+     "en": "Could you say that again more slowly, please?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pardon ?"
+    },
+    {
+     "term": "comment ?",
+     "register": "familier"
+    },
+    {
+     "term": "tu peux répéter ?",
+     "register": "familier"
+    },
+    {
+     "term": "quoi ?",
+     "register": "familier",
+     "note": "Can sound rude."
+    }
+   ],
+   "uses": [
+    "help"
+   ]
+  },
+  {
+   "id": "comment-dit-on",
+   "type": "expression",
+   "level": "A1",
+   "term": "comment dit-on… en français ?",
+   "en": [
+    "how do you say… in French?"
+   ],
+   "examples": [
+    {
+     "fr": "Comment dit-on « bicycle » en français ?",
+     "en": "How do you say 'bicycle' in French?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "comment on dit… en français ?",
+     "register": "familier"
+    },
+    {
+     "term": "qu'est-ce que ça veut dire ?",
+     "note": "What does that mean?"
+    }
+   ],
+   "uses": [
+    "help"
+   ]
+  },
+  {
+   "id": "parlez-vous-anglais",
+   "type": "expression",
+   "level": "A1",
+   "term": "vous parlez anglais ?",
+   "en": [
+    "do you speak English?"
+   ],
+   "examples": [
+    {
+     "fr": "Excusez-moi, vous parlez anglais ?",
+     "en": "Excuse me, do you speak English?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "parlez-vous anglais ?",
+     "register": "soutenu"
+    },
+    {
+     "term": "tu parles anglais ?",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "help"
+   ]
+  },
+  {
+   "id": "ou-est",
+   "type": "expression",
+   "level": "A1",
+   "term": "où est… ? / où sont… ?",
+   "en": [
+    "where is…? / where are…?"
+   ],
+   "examples": [
+    {
+     "fr": "Où est la gare, s'il vous plaît ?",
+     "en": "Where is the station, please?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "où se trouve… ?",
+     "register": "soutenu"
+    },
+    {
+     "term": "c'est où, … ?",
+     "register": "familier"
+    },
+    {
+     "term": "savez-vous où est… ?"
+    }
+   ],
+   "uses": [
+    "help"
+   ]
+  },
+  {
+   "id": "combien-ca-coute",
+   "type": "expression",
+   "level": "A1",
+   "term": "combien ça coûte ?",
+   "en": [
+    "how much is it?"
+   ],
+   "examples": [
+    {
+     "fr": "Combien coûte ce pull ?",
+     "en": "How much is this jumper?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'est combien ?",
+     "register": "familier"
+    },
+    {
+     "term": "quel est le prix ?"
+    },
+    {
+     "term": "ça fait combien ?",
+     "note": "How much do I owe?"
+    },
+    {
+     "term": "combien je vous dois ?"
+    }
+   ],
+   "uses": [
+    "order"
+   ]
+  },
+  {
+   "id": "je-voudrais",
+   "type": "expression",
+   "level": "A1",
+   "term": "je voudrais…",
+   "en": [
+    "I would like…"
+   ],
+   "examples": [
+    {
+     "fr": "Je voudrais une baguette, s'il vous plaît.",
+     "en": "I'd like a baguette, please."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "j'aimerais…"
+    },
+    {
+     "term": "je vais prendre…",
+     "note": "When ordering."
+    },
+    {
+     "term": "je prendrai…"
+    },
+    {
+     "term": "est-ce que je pourrais avoir… ?"
+    },
+    {
+     "term": "je veux…",
+     "note": "Can sound blunt."
+    }
+   ],
+   "uses": [
+    "order",
+    "politeness"
+   ]
+  },
+  {
+   "id": "l-addition",
+   "type": "expression",
+   "level": "A1",
+   "term": "l'addition, s'il vous plaît",
+   "en": [
+    "the bill, please",
+    "the check, please"
+   ],
+   "examples": [
+    {
+     "fr": "Excusez-moi, l'addition, s'il vous plaît.",
+     "en": "Excuse me, could we have the bill, please?"
+    }
+   ],
+   "variants": [
+    {
+     "term": "la facture, s'il vous plaît",
+     "register": "courant",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "on peut avoir l'addition ?",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "order"
+   ]
+  },
+  {
+   "id": "il-y-a",
+   "type": "construction",
+   "level": "A1",
+   "term": "il y a",
+   "en": [
+    "there is",
+    "there are",
+    "ago"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a un café au coin de la rue.",
+     "en": "There's a café on the corner."
+    },
+    {
+     "fr": "Je suis arrivé il y a deux jours.",
+     "en": "I arrived two days ago."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "y a",
+     "register": "familier",
+     "note": "Spoken: Y a personne."
+    },
+    {
+     "term": "il existe",
+     "register": "soutenu"
+    }
+   ],
+   "notes": "Il y a + time = ago. Question: Qu'est-ce qu'il y a ? (What's wrong?)"
+  },
+  {
+   "id": "j-ai-faim",
+   "type": "expression",
+   "level": "A1",
+   "term": "j'ai faim / j'ai soif",
+   "en": [
+    "I'm hungry / I'm thirsty"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai faim, on mange ?",
+     "en": "I'm hungry, shall we eat?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je meurs de faim",
+     "register": "familier",
+     "note": "I'm starving."
+    },
+    {
+     "term": "j'ai la dalle",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "notes": "French uses avoir, not être: j'ai faim, j'ai soif, j'ai chaud, j'ai froid, j'ai peur, j'ai 30 ans."
+  },
+  {
+   "id": "est-ce-que",
+   "type": "construction",
+   "level": "A1",
+   "term": "est-ce que… ?",
+   "en": [
+    "(turns a sentence into a yes/no question)"
+   ],
+   "examples": [
+    {
+     "fr": "Est-ce que tu viens ce soir ?",
+     "en": "Are you coming tonight?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tu viens ce soir ?",
+     "register": "familier",
+     "note": "Just raise your voice at the end."
+    },
+    {
+     "term": "viens-tu ce soir ?",
+     "register": "soutenu",
+     "note": "Inversion."
+    },
+    {
+     "term": "tu viens-tu ce soir ?",
+     "register": "familier",
+     "region": "qc",
+     "note": "Spoken Québec French adds -tu."
+    }
+   ],
+   "notes": "Three ways to ask the same question, from casual intonation to formal inversion.",
+   "uses": [
+    "help"
+   ]
+  },
+  {
+   "id": "d-accord",
+   "type": "expression",
+   "level": "A1",
+   "term": "d'accord",
+   "en": [
+    "OK",
+    "all right",
+    "agreed"
+   ],
+   "examples": [
+    {
+     "fr": "— On se voit à huit heures ? — D'accord.",
+     "en": "'See you at eight?' 'OK.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "OK",
+     "register": "familier"
+    },
+    {
+     "term": "ça marche",
+     "register": "familier"
+    },
+    {
+     "term": "entendu",
+     "register": "soutenu"
+    },
+    {
+     "term": "pas de problème"
+    },
+    {
+     "term": "correct",
+     "register": "familier",
+     "region": "qc",
+     "note": "In Québec, « c'est correct » means it's fine."
+    }
+   ],
+   "uses": [
+    "agree"
+   ]
+  },
+  {
+   "id": "je-suis-desole",
+   "type": "expression",
+   "level": "A1",
+   "term": "je suis désolé(e)",
+   "en": [
+    "I'm sorry"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis désolé, je suis en retard.",
+     "en": "I'm sorry, I'm late."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pardon"
+    },
+    {
+     "term": "excusez-moi"
+    },
+    {
+     "term": "désolé !",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "apologise"
+   ]
+  },
+  {
+   "id": "bon-appetit",
+   "type": "expression",
+   "level": "A1",
+   "term": "bon appétit !",
+   "en": [
+    "enjoy your meal!"
+   ],
+   "examples": [
+    {
+     "fr": "Le repas est servi, bon appétit !",
+     "en": "Dinner's ready, enjoy!"
+    },
+    {
+     "fr": "À table ! Bon appétit tout le monde.",
+     "en": "Dinner's ready! Enjoy, everyone."
+    }
+   ],
+   "notes": "Said just before eating. In very formal settings some people avoid it, but it's normal almost everywhere.",
+   "synonyms": [
+    {
+     "term": "bonne dégustation",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "politeness"
+   ]
+  },
+  {
+   "id": "a-tes-souhaits",
+   "type": "expression",
+   "level": "A2",
+   "term": "à tes souhaits / à vos souhaits",
+   "en": [
+    "bless you (after a sneeze)"
+   ],
+   "examples": [
+    {
+     "fr": "— Atchoum ! — À tes souhaits !",
+     "en": "'Achoo!' 'Bless you!'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "santé !",
+     "register": "familier",
+     "note": "Common in Belgium and Switzerland."
+    }
+   ],
+   "uses": [
+    "politeness"
+   ]
+  },
+  {
+   "id": "bonne-chance",
+   "type": "expression",
+   "level": "A1",
+   "term": "bonne chance !",
+   "en": [
+    "good luck!"
+   ],
+   "examples": [
+    {
+     "fr": "Bonne chance pour ton entretien !",
+     "en": "Good luck with your interview!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bon courage !",
+     "note": "When the task is hard work rather than luck."
+    },
+    {
+     "term": "je croise les doigts pour toi"
+    },
+    {
+     "term": "merde !",
+     "register": "familier",
+     "note": "Theatre and exams; like 'break a leg'."
+    }
+   ],
+   "uses": [
+    "encourage"
+   ]
+  }
+ ]
+}

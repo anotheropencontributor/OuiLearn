@@ -1,0 +1,87 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.backup.BackupCard
+import app.ouilearn.core.backup.BackupLesson
+import app.ouilearn.core.progress.ProgressMerge
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class ProgressMergeTest {
+    private fun card(
+        id: String,
+        state: String = "Review",
+        lastReview: Long? = 100L,
+        reps: Int = 3,
+        flag: String = "None",
+        priority: Int = 0,
+        stability: Double = 10.0,
+    ) = BackupCard(id, "fr_en", state, 0, stability, 5.0, 200L, lastReview, reps, 0, flag, 1L, priority)
+
+    private val fresh = card("new-id", state = "New", lastReview = null, reps = 0, stability = 0.0)
+
+    @Test
+    fun studiedProgressMovesOntoAnUntouchedCard() {
+        val merged = ProgressMerge.card(current = fresh, moved = card("old-id", stability = 42.0))
+        assertEquals("new-id", merged.entryId)
+        assertEquals(42.0, merged.stability)
+        assertEquals("Review", merged.state)
+    }
+
+    @Test
+    fun anUntouchedOldCardChangesNothing() {
+        val studied = card("new-id", stability = 7.0)
+        assertEquals(studied, ProgressMerge.card(current = studied, moved = card("old-id", state = "New", lastReview = null, reps = 0)))
+    }
+
+    @Test
+    fun betweenTwoStudiedCardsTheOneReviewedLastWins() {
+        val older = card("new-id", lastReview = 100L, stability = 1.0)
+        val newer = card("old-id", lastReview = 500L, stability = 2.0)
+        assertEquals(2.0, ProgressMerge.card(current = older, moved = newer).stability)
+        assertEquals(2.0, ProgressMerge.card(current = newer.copy(entryId = "new-id"), moved = older.copy(entryId = "old-id")).stability)
+    }
+
+    @Test
+    fun aFlagWithoutReviewsCountsAsTouched() {
+        val merged = ProgressMerge.card(current = fresh, moved = card("old-id", state = "New", lastReview = null, reps = 0, flag = "Mastered"))
+        assertEquals("Mastered", merged.flag)
+        assertEquals("new-id", merged.entryId)
+    }
+
+    @Test
+    fun aPriorityOnEitherCardIsKept() {
+        val merged = ProgressMerge.card(current = card("new-id", lastReview = 900L), moved = card("old-id", lastReview = 100L, priority = 1))
+        assertEquals(1, merged.priority)
+        assertEquals(900L, merged.lastReview)
+    }
+
+    @Test
+    fun notesAreBothKept() {
+        assertEquals("mine\n\nolder", ProgressMerge.note("mine", "older"))
+        assertEquals("same", ProgressMerge.note("same", " same "))
+        assertEquals("older", ProgressMerge.note("", "older"))
+    }
+
+    @Test
+    fun lessonsKeepTheBestRunAndCountEveryRun() {
+        val merged = ProgressMerge.lesson(
+            current = BackupLesson("a1-new", correct = 6, total = 10, runs = 2, lastRun = 50L),
+            moved = BackupLesson("a1-old", correct = 9, total = 10, runs = 3, lastRun = 20L),
+        )
+        assertEquals(BackupLesson("a1-new", correct = 9, total = 10, runs = 5, lastRun = 50L), merged)
+    }
+}

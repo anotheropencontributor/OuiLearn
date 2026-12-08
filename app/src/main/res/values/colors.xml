@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#FFFBF8FF</color>
+    <color name="launcher_background">#FF1F3A7A</color>
+    <color name="launcher_foreground">#FFFFFFFF</color>
+    <color name="launcher_accent">#FFE8574F</color>
+    <!-- Home-screen widget, matching the app's light theme. -->
+    <color name="widget_background">#FFFBF8FF</color>
+    <color name="widget_text">#FF1B1B21</color>
+    <color name="widget_text_secondary">#FF46464F</color>
+    <color name="widget_accent">#FF1F3A7A</color>
+    <color name="widget_on_accent">#FFFFFFFF</color>
+    <color name="widget_track">#FFE3E1EC</color>
+</resources>

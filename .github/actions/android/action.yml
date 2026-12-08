@@ -1,0 +1,27 @@
+name: Android toolchain
+description: JDK 21, Gradle and the Android SDK packages the app builds against.
+inputs:
+  gradle-cache:
+    description: Use the Gradle cache. Releases turn it off so the APK is built from scratch.
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: 21
+
+    # Also validates the Gradle wrapper checksum. The basic cache is the MIT-licensed one;
+    # the default since v6 is a proprietary component.
+    - uses: gradle/actions/setup-gradle@v6
+      with:
+        cache-provider: basic
+        cache-disabled: ${{ inputs.gradle-cache != 'true' }}
+
+    - name: Install Android SDK packages
+      shell: bash
+      run: |
+        sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+        [ -x "$sdk" ] || sdk=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)
+        (yes || true) | "$sdk" "platforms;android-37.2" "build-tools;36.0.0" > /dev/null

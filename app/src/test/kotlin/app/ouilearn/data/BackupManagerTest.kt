@@ -1,0 +1,139 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.data
+
+import android.app.Application
+import android.net.Uri
+import androidx.room.Room
+import app.ouilearn.core.backup.Backup
+import app.ouilearn.core.backup.BackupCard
+import app.ouilearn.core.backup.BackupCodec
+import app.ouilearn.core.backup.BackupLesson
+import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.OuiDatabase
+import java.io.File
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36], application = Application::class)
+class BackupManagerTest {
+    private val app get() = RuntimeEnvironment.getApplication()
+    private lateinit var db: OuiDatabase
+    private val deckReady = MutableStateFlow(false)
+    private lateinit var manager: BackupManager
+    private lateinit var settings: SettingsRepository
+    private lateinit var lessons: LessonProgress
+    private lateinit var gender: GenderHistory
+
+    @Before
+    fun setUp() {
+        db = Room.inMemoryDatabaseBuilder(app, OuiDatabase::class.java).allowMainThreadQueries().build()
+        settings = SettingsRepository(app)
+        lessons = LessonProgress(app).apply { clear() }
+        gender = GenderHistory(app).apply { clear() }
+        manager = BackupManager(app.contentResolver, db, DeckRepository(app, db, settings), settings, "test", deckReady, lessons, gender)
+    }
+
+    @After
+    fun tearDown() = db.close()
+
+    private fun card(entryId: String) = BackupCard(
+        entryId = entryId, direction = Direction.Recognition.key, state = CardState.Review.name, step = 0,
+        stability = 30.0, difficulty = 5.0, due = 1L, lastReview = 1L, reps = 4, lapses = 0, flag = "None", introducedAt = 1L,
+    )
+
+    private fun backupFile(vararg cards: BackupCard): Uri {
+        val backup = Backup(
+            createdAt = 1L, appVersion = "test", cards = cards.toList(), reviews = emptyList(), notes = mapOf("bundled" to "rhymes with bus"),
+            lessons = listOf(BackupLesson("a1-cafe", correct = 8, total = 9, runs = 2, lastRun = 5L)),
+            genderMissed = listOf("bundled"),
+        )
+        val file = File.createTempFile("backup", ".json", app.cacheDir).apply { writeBytes(BackupCodec().encode(backup)) }
+        return Uri.fromFile(file)
+    }
+
+    @Test
+    fun restoreWaitsForTheDecksAndKeepsEverything() = runBlocking {
+        val uri = backupFile(card("bundled"), card("from-a-newer-version"))
+        val restore = async { manager.import(uri, null) }
+        delay(200)
+        assertFalse("restore must wait for the decks", restore.isCompleted)
+
+        val entry = Entry(id = "bundled", type = EntryType.Word, level = Level.A1, term = "bus", en = listOf("bus"))
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(entry)))
+        deckReady.value = true
+        restore.await()
+
+        val restored = db.cards().all().filter { it.direction == Direction.Recognition }.associateBy { it.entryId }
+        assertEquals(CardState.Review, restored.getValue("bundled").state)
+        assertEquals(30.0, restored.getValue("from-a-newer-version").stability, 0.0)
+        assertEquals("rhymes with bus", db.notes().all().single().text)
+        assertEquals(8, lessons.records.value.getValue("a1-cafe").best.correct)
+        assertEquals(2, lessons.records.value.getValue("a1-cafe").runs)
+        assertEquals(setOf("bundled"), gender.missed())
+    }
+
+    /**
+     * Backups store settings under these names, and a learner's settings are read back by them, so
+     * renaming one would quietly reset that setting. The device-only ones (deck versions and the
+     * automatic backup folder) are left out of backups, and so are retired settings, whose names are
+     * never used again.
+     */
+    @Test
+    fun settingNamesInBackupsNeverChange() = runBlocking {
+        settings.update { it }
+        val names = setOf(
+            "onboarded", "region", "show_other_region", "study_other_region", "directions", "stagger_directions",
+            "answer_mode", "strict_accents", "new_per_day", "max_reviews", "daily_goal", "retention", "levels",
+            "start_level", "types", "new_card_order", "review_mastered", "mix_easier_words", "easier_per_day",
+            "lesson_rewards", "mark_hard_words", "autoplay", "voice_accent", "speech_rate", "show_examples",
+            "show_register", "show_intervals", "card_text_scale", "day_start_hour", "theme", "dynamic_color",
+            "tutorial_seen", "pure_black", "high_contrast", "ui_text_scale", "card_font", "animations",
+            "animation_speed", "haptics", "sound_effects", "keep_screen_on", "reminders",
+            "reminder_minutes", "decks", "topics",
+            // 0.4.0
+            "first_topics", "palette", "celebrations", "sound_volume", "swipe_gestures",
+        )
+        assertEquals(names, settings.export().keys)
+        assertTrue(SettingsRepository.RETIRED.none { it in names })
+    }
+
+    /** A setting that was taken out is skipped when an old backup is restored, so it never comes back. */
+    @Test
+    fun retiredSettingsInOldBackupsAreDropped() = runBlocking {
+        settings.import(mapOf("advanced_settings" to "true", "new_per_day" to "12"))
+        val exported = settings.export()
+        assertEquals("12", exported["new_per_day"])
+        assertTrue("advanced_settings" !in exported)
+    }
+}

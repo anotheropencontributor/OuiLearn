@@ -1,0 +1,66 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.mistakes.Drill
+import app.ouilearn.core.mistakes.DrillResult
+import app.ouilearn.core.mistakes.Mistakes
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+class MistakesTest {
+    private val file = generateSequence(File("").canonicalFile) { it.parentFile }
+        .map { File(it, "app/src/main/assets/deck/mistakes.json") }
+        .first { it.isFile }
+    private val data = Mistakes.parse(file.readText())
+
+    @Test
+    fun bundledMistakesAreWellFormed() {
+        val categories = data.categories.map { it.id }.toSet()
+        assertEquals(data.mistakes.size, data.mistakes.map { it.id }.toSet().size, "duplicate mistake ids")
+        data.mistakes.forEach { m ->
+            assertTrue(m.category in categories, "${m.id}: unknown category ${m.category}")
+            assertTrue(m.drills.size >= 2, "${m.id}: needs at least two drills")
+            assertTrue(m.explanation.isNotBlank() && m.summary.isNotBlank(), "${m.id}: missing text")
+            m.examples.forEach { assertTrue(it.wrong != it.right, "${m.id}: example shows no change") }
+            m.drills.forEach { d ->
+                assertTrue(!d.why.isNullOrBlank(), "${m.id}: drill '${d.prompt}' doesn't explain why")
+                if (d.isChoice) {
+                    assertTrue(d.answer in d.choices, "${m.id}: answer '${d.answer}' is not one of the choices")
+                    assertEquals(d.choices.size, d.choices.toSet().size, "${m.id}: repeated choice")
+                }
+            }
+        }
+        categories.forEach { c -> assertTrue(data.mistakes.any { it.category == c }, "category $c is empty") }
+    }
+
+    @Test
+    fun typedAnswersIgnorePunctuationAndCase() {
+        val drill = Drill(prompt = "How old are you?", answer = "Quel âge avez-vous ?", accept = listOf("Vous avez quel âge ?"))
+        assertEquals(DrillResult.Correct, Mistakes.check(drill, "quel âge avez-vous?"))
+        assertEquals(DrillResult.Correct, Mistakes.check(drill, "Quel âge avez vous"))
+        assertEquals(DrillResult.Correct, Mistakes.check(drill, "vous avez quel âge"))
+        assertEquals(DrillResult.AccentSlip, Mistakes.check(drill, "quel age avez-vous"))
+        assertEquals(DrillResult.Wrong, Mistakes.check(drill, "quel âge es-tu"))
+    }
+
+    @Test
+    fun apostrophesMatch() {
+        val drill = Drill(prompt = "", answer = "J'ai fini mes devoirs.")
+        assertEquals(DrillResult.Correct, Mistakes.check(drill, "J’ai fini mes devoirs"))
+    }
+}

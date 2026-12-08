@@ -1,0 +1,2 @@
+# Licence decisions for libraries whose POM declares no licence, or one check_licenses.py does not recognise.
+# One line per library: group:artifact<TAB>SPDX id<TAB>where the licence was checked.

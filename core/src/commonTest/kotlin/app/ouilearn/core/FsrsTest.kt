@@ -1,0 +1,99 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.srs.Fsrs
+import app.ouilearn.core.srs.Memory
+import app.ouilearn.core.srs.Rating
+import kotlin.random.Random
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.minutes
+
+class FsrsTest {
+    private val fsrs = Fsrs(enableFuzz = false)
+    private val now = 1_700_000_000_000L
+
+    @Test
+    fun newCardGoesThroughLearningSteps() {
+        val first = fsrs.review(Memory(), Rating.Good, now)
+        assertEquals(CardState.Learning, first.memory.state)
+        assertEquals(10.minutes, first.interval)
+
+        val second = fsrs.review(first.memory, Rating.Good, now + 10.minutes.inWholeMilliseconds)
+        assertEquals(CardState.Review, second.memory.state)
+        assertTrue(second.interval >= 1.days)
+    }
+
+    @Test
+    fun easyGraduatesImmediately() {
+        val result = fsrs.review(Memory(), Rating.Easy, now)
+        assertEquals(CardState.Review, result.memory.state)
+        assertTrue(result.interval >= 1.days)
+    }
+
+    @Test
+    fun lapseMovesToRelearning() {
+        var memory = fsrs.review(Memory(), Rating.Easy, now).memory
+        val later = memory.due
+        memory = fsrs.review(memory, Rating.Again, later).memory
+        assertEquals(CardState.Relearning, memory.state)
+        assertEquals(1, memory.lapses)
+    }
+
+    @Test
+    fun intervalsGrowWithSuccessfulReviews() {
+        var memory = fsrs.review(Memory(), Rating.Easy, now).memory
+        var previous = 0L
+        repeat(5) {
+            val result = fsrs.review(memory, Rating.Good, memory.due)
+            assertTrue(result.interval.inWholeDays >= previous)
+            previous = result.interval.inWholeDays
+            memory = result.memory
+        }
+        assertTrue(previous > 30)
+    }
+
+    @Test
+    fun previewIsOrdered() {
+        val memory = fsrs.review(Memory(), Rating.Easy, now).memory
+        val preview = fsrs.preview(memory, memory.due)
+        val hard = preview.getValue(Rating.Hard).interval
+        val good = preview.getValue(Rating.Good).interval
+        val easy = preview.getValue(Rating.Easy).interval
+        assertTrue(hard <= good && good <= easy, "$hard $good $easy")
+    }
+
+    @Test
+    fun retrievabilityAtIntervalMatchesTarget() {
+        val memory = fsrs.review(Memory(), Rating.Easy, now).memory
+        val days = fsrs.nextIntervalDays(memory.stability)
+        val r = fsrs.retrievability(memory, now + days.days.inWholeMilliseconds)
+        assertTrue(r in 0.85..0.95, "r=$r")
+    }
+
+    @Test
+    fun fuzzStaysNearInterval() {
+        val fuzzy = Fsrs(random = Random(42))
+        val memory = Memory(state = CardState.Review, stability = 40.0, difficulty = 5.0, lastReview = now, due = now)
+        repeat(20) {
+            val result = fuzzy.review(memory, Rating.Good, now + 40.days.inWholeMilliseconds)
+            assertTrue(result.interval.inWholeDays > 30)
+        }
+    }
+}

@@ -1,0 +1,331 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.ui.settings
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.ouilearn.R
+import java.text.Normalizer
+
+/**
+ * While the learner searches Settings, each row checks itself against the query and hides when it
+ * doesn't match. A matching row shows which folder it lives in, since folders aren't drawn then.
+ */
+class SettingsFilter(val query: String, val folder: String, private val found: MutableState<Boolean>) {
+    private val terms = normalize(query).split(' ').filter { it.isNotEmpty() }
+
+    fun matches(vararg texts: String?): Boolean {
+        val haystack = normalize((texts.toList() + folder).filterNotNull().joinToString(" "))
+        return terms.all { it in haystack }
+    }
+
+    fun markFound() {
+        if (!found.value) found.value = true
+    }
+
+    companion object {
+        fun normalize(text: String): String =
+            Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").replace('’', '\'')
+    }
+}
+
+val LocalSettingsFilter = staticCompositionLocalOf<SettingsFilter?> { null }
+
+/** True when the row should show. While searching, also draws the row's folder name above it. */
+@Composable
+private fun visible(title: String, summary: String? = null): Boolean {
+    val filter = LocalSettingsFilter.current ?: return true
+    if (!filter.matches(title, summary)) return false
+    SideEffect { filter.markFound() }
+    Text(
+        filter.folder,
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
+    )
+    return true
+}
+
+@Composable
+fun SectionHeader(text: String) {
+    if (LocalSettingsFilter.current != null) return
+    Text(
+        text,
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 4.dp),
+    )
+}
+
+@Composable
+fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, summary: String? = null, enabled: Boolean = true) {
+    if (!visible(title, summary)) return
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = summary?.let { { Text(it) } },
+        trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
+        // Toggleable rather than clickable, so TalkBack says whether the switch is on or off.
+        modifier = Modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange),
+    )
+}
+
+@Composable
+fun ActionRow(title: String, summary: String? = null, onClick: () -> Unit) {
+    if (!visible(title, summary)) return
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = summary?.let { { Text(it) } },
+        modifier = Modifier.clickable(onClick = onClick),
+    )
+}
+
+@Composable
+fun <T> ChoiceRow(title: String, value: T, options: List<T>, label: @Composable (T) -> String, onChange: (T) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val current = label(value)
+    if (!visible(title, current)) return
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = { Text(current) },
+        modifier = Modifier.clickable { open = true },
+    )
+    if (open) {
+        AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text(title) },
+            text = {
+                Column(Modifier.selectableGroup()) {
+                    options.forEach { option ->
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .selectable(selected = option == value, role = Role.RadioButton) {
+                                    onChange(option)
+                                    open = false
+                                }
+                                .padding(vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(selected = option == value, onClick = null)
+                            Text(label(option), Modifier.padding(start = 12.dp))
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.action_cancel)) } },
+        )
+    }
+}
+
+@Composable
+fun SliderRow(
+    title: String,
+    value: Float,
+    range: ClosedFloatingPointRange<Float>,
+    steps: Int,
+    format: (Float) -> String,
+    summary: String? = null,
+    onChange: (Float) -> Unit,
+) {
+    var local by remember(value) { mutableFloatStateOf(value) }
+    if (!visible(title, summary)) return
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Row {
+            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            Text(format(local), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
+        }
+        summary?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        val spoken = format(local)
+        Slider(
+            // TalkBack reads the setting's name and its value as shown, not a bare percentage.
+            modifier = Modifier.semantics {
+                contentDescription = title
+                stateDescription = spoken
+            },
+            value = local,
+            onValueChange = { local = it },
+            onValueChangeFinished = { onChange(local) },
+            valueRange = range,
+            steps = steps,
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun <T> ChipsRow(title: String, all: List<T>, selected: Set<T>, label: @Composable (T) -> String, onChange: (Set<T>) -> Unit) {
+    if (!visible(title)) return
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(title, style = MaterialTheme.typography.bodyLarge)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            all.forEach { item ->
+                val on = item in selected
+                FilterChip(
+                    selected = on,
+                    onClick = {
+                        val next = if (on) selected - item else selected + item
+                        if (next.isNotEmpty()) onChange(next)
+                    },
+                    label = { Text(label(item)) },
+                )
+            }
+        }
+    }
+}
+
+/** A set of colours to pick: [colours] are its main, second and accent colours, for the swatch. */
+class ColourChoice(val key: String, val label: String, val colours: List<Color>)
+
+/** Colour sets shown as round swatches, like Android's own wallpaper colour picker. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ColoursRow(title: String, choices: List<ColourChoice>, selected: String, onSelect: (String) -> Unit) {
+    if (!visible(title, choices.joinToString(" ") { it.label })) return
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(title, style = MaterialTheme.typography.bodyLarge)
+        FlowRow(
+            Modifier.selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            choices.forEach { choice -> Swatch(choice, choice.key == selected) { onSelect(choice.key) } }
+        }
+    }
+}
+
+@Composable
+private fun Swatch(choice: ColourChoice, selected: Boolean, onClick: () -> Unit) {
+    val ring = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+    Column(
+        Modifier
+            .width(SWATCH_WIDTH)
+            .clip(MaterialTheme.shapes.medium)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Box(
+            Modifier
+                .size(52.dp)
+                .border(if (selected) 3.dp else 1.dp, ring, CircleShape)
+                .padding(if (selected) 6.dp else 4.dp)
+                .clip(CircleShape)
+                .drawBehind {
+                    // The main colour on top, the second and the accent below, as in Android's picker.
+                    val (main, second, accent) = choice.colours
+                    val half = size.height / 2
+                    drawRect(main, size = Size(size.width, half))
+                    drawRect(second, topLeft = Offset(0f, half), size = Size(size.width / 2, half))
+                    drawRect(accent, topLeft = Offset(size.width / 2, half), size = Size(size.width / 2, half))
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            if (selected) {
+                Box(
+                    Modifier.size(24.dp).background(MaterialTheme.colorScheme.surface, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(18.dp))
+                }
+            }
+        }
+        SwatchLabel(choice.label, selected)
+    }
+}
+
+/** Swatches are this wide: four to a row on most phones. */
+private val SWATCH_WIDTH = 76.dp
+
+/** The smallest a swatch's name gets so that a long word fits. */
+private const val MIN_LABEL_SP = 9f
+
+/**
+ * A swatch's name, on up to two lines. A word is never split: when the longest one is wider than
+ * the swatch, as « Framboise » can be with large text, the whole name gets smaller until it fits.
+ */
+@Composable
+private fun SwatchLabel(text: String, selected: Boolean) {
+    val label = MaterialTheme.typography.labelMedium
+    val base = label.copy(fontWeight = if (selected) FontWeight.Bold else label.fontWeight, textAlign = TextAlign.Center)
+    val measurer = rememberTextMeasurer()
+    val width = with(LocalDensity.current) { SWATCH_WIDTH.roundToPx() }
+    val style = remember(text, base, width, measurer) {
+        val words = text.split(' ').filter { it.isNotEmpty() }
+        fun fits(size: Float) = words.all { word ->
+            measurer.measure(word, base.copy(fontSize = size.sp), softWrap = false, maxLines = 1).size.width <= width
+        }
+        var size = if (base.fontSize.isSp) base.fontSize.value else 12f
+        while (size > MIN_LABEL_SP && !fits(size)) size -= 0.5f
+        base.copy(fontSize = size.sp)
+    }
+    Text(text, style = style, maxLines = 2)
+}

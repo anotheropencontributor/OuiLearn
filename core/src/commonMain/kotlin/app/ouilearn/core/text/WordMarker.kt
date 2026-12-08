@@ -1,0 +1,372 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.core.text
+
+import app.ouilearn.core.deck.Level
+
+/** A deck entry, or a grammar word, that can be found in running text. */
+data class MarkWord(
+    val id: String,
+    val term: String,
+    val gloss: String,
+    val level: Level,
+    val pos: String? = null,
+    /** Only used in France or only in Québec: never takes a spelling that an everyday word already has. */
+    val regional: Boolean = false,
+    /** A small grammar word from `grammar.json` (de, que, pendant): explained when tapped, never a card. */
+    val grammar: Boolean = false,
+    /** For a grammar word: how it is used, beyond the gloss. */
+    val note: String? = null,
+)
+
+/** [word] was found at [start] until [end] (exclusive) in the text. */
+data class WordMark(val start: Int, val end: Int, val word: MarkWord)
+
+/**
+ * One word of a text, as the learner can tap it: [start] until [end] (exclusive) is what they see,
+ * [text] the word itself in lower case, and [word] what it means, or null for a word OuiLearn
+ * doesn't know, such as a name.
+ */
+data class TextWord(val start: Int, val end: Int, val text: String, val word: MarkWord?)
+
+/**
+ * Finds deck words and grammar words in French sentences, so the learner can tap any word for its
+ * meaning and the app can underline the ones worth noticing.
+ *
+ * Terms are matched on whole words, case and apostrophe style ignored, longest expression first
+ * (« tout à fait » before « tout »). Elided words split off (« l'école » finds « école », and « l' »
+ * is the article). With [forms] from Lexique, every inflected form of the word list is known, irregular
+ * ones included (« va » is « aller », « yeux » is « œil »), and a form that could belong to several words
+ * goes to its most frequent reading (« suis » is « être » before « suivre »). Without them, and for
+ * hand-written cards, the regular plural and feminine forms are recognised, and the common forms of
+ * regular -er and -ir verbs. A word used in only one region comes after every general word, so
+ * « blonde » in a French novel is the colour, not Québec's « ma blonde ». Card notation is understood:
+ * « avoir la flemme (de + infinitif) » is found as « avoir la flemme » and « avoir la flemme de », and
+ * « je vous en prie / je t'en prie » as either.
+ *
+ * Some everyday spellings are also a rarer noun (« il est » and the east, « son livre » and a sound,
+ * « je ne sais pas » and a step). The noun only counts right after a determiner (« l'est », « le son »,
+ * « un pas »); otherwise the verb form or the grammar word wins, because a wrong meaning is worse than none.
+ */
+class WordMarker(
+    words: List<MarkWord>,
+    private val forms: WordForms? = null,
+    grammar: List<Pair<String, MarkWord>> = emptyList(),
+) {
+    private val index = HashMap<String, MutableList<MarkWord>>()
+    private val grammar = HashMap<String, MarkWord>()
+    private val byId = HashMap<String, MarkWord>()
+    private val longest: Int
+
+    init {
+        words.forEach { byId[it.id] = it }
+        val (regional, general) = words.partition { it.regional }
+        add(general)
+        add(regional)
+        for ((spelling, word) in grammar) {
+            val k = key(spelling, keepElided = true) ?: continue
+            this.grammar.putIfAbsent(k, word)
+        }
+        longest = (index.keys + this.grammar.keys).maxOfOrNull { it.count { c -> c == ' ' } + 1 } ?: 1
+    }
+
+    /** Dictionary forms first, then generated ones, each after what is already there. */
+    private fun add(words: List<MarkWord>) {
+        val sorted = words.sortedWith(compareBy({ it.level }, { it.term.length }))
+        val lemmas = LinkedHashMap<String, MutableList<MarkWord>>()
+        for (word in sorted) {
+            for (term in dictionaryForms(word.term)) {
+                val key = key(term) ?: continue
+                val list = lemmas.getOrPut(key) { ArrayList(1) }
+                if (word !in list) list += word
+            }
+        }
+        lemmas.forEach { (key, list) -> list.forEach { put(key, it) } }
+        val listed = forms?.ids.orEmpty()
+        for (word in sorted) {
+            // Lexique already lists the real forms of these, irregular ones included.
+            if (word.id in listed) continue
+            val tokens = tokens(word.term).map { it.text }
+            if (tokens.size != 1) continue
+            for (form in inflections(tokens[0], word.pos)) {
+                if (form !in NEVER_GENERATED) put(form, word)
+            }
+        }
+    }
+
+    private fun put(key: String, word: MarkWord) {
+        val list = index.getOrPut(key) { ArrayList(1) }
+        if (word !in list) list += word
+    }
+
+    /** Deck words found in [text] for which [keep] is true, in order, without overlaps. Grammar words are left out. */
+    fun marks(text: String, keep: (MarkWord) -> Boolean = { true }): List<WordMark> =
+        find(text).mapNotNull { w ->
+            w.word?.takeIf { !it.grammar && keep(it) }?.let { WordMark(w.start, w.end, it) }
+        }
+
+    /**
+     * Every word in [text], in order, with what it means where OuiLearn knows: a deck entry, an
+     * expression, a grammar word, or nothing (a name, a rare word). An elided word takes its
+     * apostrophe (« l' », « qu' »), and a hyphenated word OuiLearn doesn't know as a whole is split
+     * into the words it is made of (« pouvez-vous », « dit-elle »).
+     */
+    fun tappable(text: String): List<TextWord> = find(text).map { w ->
+        val end = if (w.end < text.length && text[w.end] in APOSTROPHES && w.text in ELIDED) w.end + 1 else w.end
+        if (end == w.end) w else w.copy(end = end)
+    }
+
+    private fun find(text: String): List<TextWord> {
+        val tokens = tokens(text)
+        val out = ArrayList<TextWord>(tokens.size)
+        var i = 0
+        while (i < tokens.size) {
+            val expression = expressionAt(text, tokens, i)
+            if (expression != null) {
+                val (n, word) = expression
+                out += TextWord(tokens[i].start, tokens[i + n - 1].end, tokens.subList(i, i + n).joinToString(" ") { it.text }, word)
+                i += n
+                continue
+            }
+            val token = tokens[i]
+            val word = single(token.text, determinerBefore(text, tokens, i))
+            if (word != null || '-' !in token.text) {
+                out += TextWord(token.start, token.end, token.text, word)
+            } else {
+                // « pouvez-vous », « dit-elle », « va-t-on »: the parts, without the « t » added for sound.
+                var at = token.start
+                for (part in token.text.split('-')) {
+                    if (part.isNotEmpty() && part != "t") out += TextWord(at, at + part.length, part, single(part, determiner = false))
+                    at += part.length + 1
+                }
+            }
+            i++
+        }
+        return out
+    }
+
+    /** The longest expression of two words or more starting at token [i]: a deck one, or else a grammar one. */
+    private fun expressionAt(text: String, tokens: List<Token>, i: Int): Pair<Int, MarkWord>? {
+        val max = minOf(longest, tokens.size - i)
+        for (n in max downTo 2) {
+            if (!joinable(text, tokens, i, n)) continue
+            val key = tokens.subList(i, i + n).joinToString(" ") { it.text }
+            val word = index[key]?.let { list -> list.firstOrNull { !it.regional } ?: list.first() } ?: grammar[key] ?: continue
+            return n to word
+        }
+        return null
+    }
+
+    /** What one word means, most likely first: see the class notes on nouns and determiners. */
+    private fun single(text: String, determiner: Boolean): MarkWord? {
+        val candidates = candidates(text)
+        if (candidates.isEmpty()) return null
+        val needsDeterminer = text in NEEDS_DETERMINER
+        if (needsDeterminer && determiner) candidates.firstOrNull { it.isNounLike() }?.let { return it }
+        return candidates.firstOrNull { c ->
+            when {
+                c.grammar -> true
+                text in NEVER_ALONE -> c.isVerb()
+                needsDeterminer -> !c.isNounLike()
+                else -> true
+            }
+        }
+    }
+
+    private fun candidates(text: String): List<MarkWord> {
+        val list = ArrayList<MarkWord>(4)
+        forms?.forms?.get(text)?.forEach { id ->
+            val word = if (id == WordForms.GRAMMAR) grammar[text] else byId[id]
+            if (word != null && word !in list) list += word
+        }
+        index[text]?.forEach { if (it !in list) list += it }
+        grammar[text]?.let { if (it !in list) list += it }
+        // A word used in only one region never comes before a general one (sortedBy keeps the order otherwise).
+        return if (list.any { it.regional }) list.sortedBy { it.regional } else list
+    }
+
+    /** Whether token [i] follows a determiner (« le son », « cet été »), not an object pronoun (« je la porte »). */
+    private fun determinerBefore(text: String, tokens: List<Token>, i: Int): Boolean {
+        if (i == 0 || tokens[i - 1].text !in DETERMINERS || !joinable(text, tokens, i - 1, 2)) return false
+        if (tokens[i - 1].text in OBJECT_OR_ARTICLE && i >= 2 && tokens[i - 2].text in BEFORE_OBJECT && joinable(text, tokens, i - 2, 2)) {
+            return false
+        }
+        return true
+    }
+
+    internal data class Token(val text: String, val start: Int, val end: Int)
+
+    companion object {
+        private val WORD = Regex("""\p{L}+(?:-\p{L}+)*""")
+        private const val APOSTROPHES = "'’"
+        // A whole word followed by a space, or an elided one: « le chat », « l'eau », never the « la » of « lame ».
+        private val ARTICLE = Regex("""^(?:(?:le|la|les|un|une|des)\s+|l['’]\s*)""", RegexOption.IGNORE_CASE)
+        private val REFLEXIVE = Regex("""^(?:se\s+|s['’]\s*)""", RegexOption.IGNORE_CASE)
+
+        /**
+         * Everyday words that a generated form would otherwise claim: « mais » is not the plural of
+         * « mai », « entre » is not « entrer », « sommes » here is « nous sommes ».
+         */
+        private val NEVER_GENERATED = setOf(
+            "mais", "pars", "part", "sommes", "entre", "paris", "saurais", "saurait", "sauraient", "sauras",
+            "fais", "faits", "dis", "dit", "dites", "lis", "lit", "vis", "vit", "sens", "sent", "sors", "sort",
+            "est", "es", "été", "avions", "porte", "portes", "ferme", "marche", "place", "pense", "livre",
+            "bois", "boit", "mouche", "tente", "sois", "soit", "voie", "voies", "vers", "fils", "peux",
+            "pas", "plus", "tous", "toutes", "sous", "cours", "courses", "vacances", "mesure", "suis", "suit",
+        )
+        /**
+         * Everyday words that are spelled like a rarer noun in the decks: « il est » is not the east,
+         * « son livre » is not a sound, « j'ai été » is not the summer, « je ne sais pas » is not a step.
+         * They only count as the noun right after a determiner (« l'est », « le son », « cet été »,
+         * « un pas »); otherwise the verb form or the grammar word is taken, or nothing.
+         */
+        private val NEEDS_DETERMINER = setOf(
+            "est", "son", "car", "or", "as", "a", "rien", "dit", "vis", "dû", "été", "fait", "sort", "lit",
+            "sens", "vers", "porte", "bois", "livre", "pris", "mis", "suit", "tient", "vient", "sent", "pense",
+            "moi", "par", "bonne", "ton", "part", "avec", "pas", "personne", "tout", "avant", "pendant", "si",
+            "mon", "sa", "ma", "ta", "mes", "tes", "ses", "entre", "sur", "sous", "devant", "derrière",
+        )
+        /** Words never taken from the decks on their own: « a » is « il a », never the letter. Grammar words still count. */
+        private val NEVER_ALONE = setOf("a", "y", "en", "ou", "où", "à", "de", "du", "des", "le", "la", "les", "un", "une")
+        /**
+         * Words that put a noun after them. « de » is left out: before « son » or « rien » it is the
+         * preposition (« de son livre », « de rien »), and it rarely comes before these nouns otherwise.
+         */
+        private val DETERMINERS = setOf(
+            "le", "la", "l", "les", "un", "une", "des", "du", "ce", "cet", "cette", "ces",
+            "mon", "ton", "son", "ma", "ta", "sa", "mes", "tes", "ses", "notre", "votre", "leur", "nos", "vos", "leurs",
+            "au", "aux", "quel", "quelle", "quels", "quelles", "chaque",
+        )
+        /** Determiners that are also object pronouns, and what comes before them when they are pronouns. */
+        private val OBJECT_OR_ARTICLE = setOf("le", "la", "l", "les", "leur")
+        private val BEFORE_OBJECT = setOf(
+            "je", "j", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "ne", "n", "me", "m", "te", "t", "se", "s",
+        )
+        /** Words that drop their last vowel before another vowel, and take the apostrophe with them. */
+        private val ELIDED = setOf("l", "d", "j", "m", "t", "s", "n", "c", "ç", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu", "presqu")
+        private val SKIP = ELIDED
+
+        internal fun tokens(text: String): List<Token> =
+            WORD.findAll(text).map { Token(it.value.lowercase(), it.range.first, it.range.last + 1) }.toList()
+
+        private fun key(term: String, keepElided: Boolean = false): String? {
+            val words = tokens(term).map { it.text }
+            if (words.isEmpty() || (!keepElided && words.size == 1 && words[0] in SKIP)) return null
+            return words.joinToString(" ")
+        }
+
+        private fun MarkWord.isVerb(): Boolean = pos.orEmpty().lowercase().startsWith("verb")
+
+        /** A noun, or a hand-written card of unknown kind: what a determiner can come before. */
+        private fun MarkWord.isNounLike(): Boolean {
+            if (grammar) return false
+            val p = pos?.lowercase() ?: return true
+            return p.startsWith("nom") || p.startsWith("noun")
+        }
+
+        /** The term as written, and without a leading article or reflexive pronoun. */
+        private fun dictionaryForms(term: String): List<String> {
+            // « enchanté(e) » is « enchanté » or « enchantée ».
+            if ("(e)" in term) return dictionaryForms(term.replace("(e)", "")) + dictionaryForms(term.replace("(e)", "e"))
+            val plain = term.trim()
+            if (NOTATION.containsMatchIn(plain)) return notationForms(plain)
+            val forms = mutableListOf(plain)
+            ARTICLE.replace(plain, "").takeIf { it != plain && it.isNotBlank() }?.let { forms += it }
+            REFLEXIVE.replace(plain, "").takeIf { it != plain && it.isNotBlank() }?.let { forms += it }
+            return forms
+        }
+
+        private val NOTATION = Regex("""[()+/…]|\bqqn\b|\bqqch\b""")
+        private val BRACKET = Regex("""\(([^)]*)\)""")
+        private val PLACEHOLDER = Regex("""\b(?:qqn|qqch|infinitif|subjonctif|conditionnel|indicatif|nom|adjectif)\b""")
+
+        /**
+         * What a card written in dictionary notation looks like in a sentence: alternatives split on
+         * « / », a grammar note after « + » dropped, optional words in brackets taken or left, « (e) »
+         * dropped. Only forms of two words or more count, so « tu / vous » or « faillir + infinitif »
+         * never claim « tu » or « faillir » from the word cards.
+         */
+        private fun notationForms(term: String): List<String> {
+            val out = LinkedHashSet<String>()
+            for (alt in term.split(" / ")) {
+                var t = alt.substringBefore(" +").trim()
+                if (t.contains("(") && !t.contains(")")) t = t.substringBefore("(")
+                val candidates = listOf(
+                    BRACKET.replace(t, " "),
+                    BRACKET.replace(t) { m -> if (m.groupValues[1].contains(Regex("[+,…]"))) " " else m.groupValues[1] },
+                ).map { it.substringBefore("…") }
+                for (c in candidates) {
+                    if (PLACEHOLDER.containsMatchIn(c)) continue
+                    val words = tokens(c).map { it.text }
+                    if (words.size >= 2) out += words.joinToString(" ")
+                }
+            }
+            return out.toList()
+        }
+
+        /** Tokens [i] to [i]+[n] form one expression only if nothing but spaces or apostrophes separate them. */
+        private fun joinable(text: String, tokens: List<Token>, i: Int, n: Int): Boolean {
+            for (k in i until i + n - 1) {
+                val gap = text.substring(tokens[k].end, tokens[k + 1].start)
+                if (gap.any { !it.isWhitespace() && it != '\'' && it != '’' && it != ' ' && it != ' ' }) return false
+            }
+            return true
+        }
+
+        /**
+         * Regular forms of [word], by part of speech: plurals for nouns, plurals and feminines for
+         * adjectives, and the common tenses of regular -er and -ir verbs. A word whose part of speech
+         * isn't known (most hand-written cards) only gets its plural.
+         */
+        internal fun inflections(word: String, pos: String? = null): List<String> {
+            if (word.length < 3 || ' ' in word) return emptyList()
+            val kind = pos.orEmpty().lowercase()
+            val verb = kind.startsWith("verb")
+            val adjective = kind.startsWith("adj")
+            val noun = kind.startsWith("nom") || kind.startsWith("noun")
+            val forms = mutableListOf<String>()
+            if (!verb && !word.endsWith("s") && !word.endsWith("x") && !word.endsWith("z")) {
+                forms += word + "s"
+                if (word.endsWith("eau") || word.endsWith("eu") || (word.endsWith("au") && noun)) forms += word + "x"
+                if (word.endsWith("al") && (noun || adjective)) forms += word.dropLast(2) + "aux"
+            }
+            if (adjective) {
+                when {
+                    word.endsWith("eux") -> forms += listOf(word.dropLast(1) + "se", word.dropLast(1) + "ses")
+                    word.endsWith("if") -> forms += listOf(word.dropLast(1) + "ve", word.dropLast(1) + "ves")
+                    word.endsWith("el") -> forms += listOf(word + "le", word + "les")
+                    word.endsWith("en") || word.endsWith("on") -> forms += listOf(word + "ne", word + "nes")
+                    word.endsWith("er") -> forms += listOf(word.dropLast(2) + "ère", word.dropLast(2) + "ères")
+                    word.endsWith("e") -> Unit
+                    else -> forms += listOf(word + "e", word + "es")
+                }
+            }
+            if (!verb) return forms
+            if (word.endsWith("er") && word.length > 4) {
+                val stem = word.dropLast(2)
+                forms += listOf("e", "es", "ent", "ons", "ez", "é", "ée", "és", "ées", "ais", "ait", "aient", "ions", "iez", "ant",
+                    "erai", "eras", "era", "erons", "erez", "eront", "erais", "erait", "eraient").map { stem + it }
+                if (stem.endsWith("g")) forms += listOf("eons", "eais", "eait", "eaient", "eant").map { stem + it }
+                if (stem.endsWith("c")) forms += listOf("çons", "çais", "çait", "çaient", "çant").map { stem.dropLast(1) + it }
+            }
+            if (word.endsWith("ir") && word.length > 4) {
+                val stem = word.dropLast(2)
+                forms += listOf("is", "it", "i", "ie", "ies", "issons", "issez", "issent", "issais", "issait", "issaient", "issant",
+                    "irai", "iras", "ira", "irons", "irez", "iront", "irais", "irait").map { stem + it }
+            }
+            return forms
+        }
+    }
+}

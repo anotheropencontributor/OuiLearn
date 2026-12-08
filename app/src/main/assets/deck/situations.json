@@ -1,0 +1,317 @@
+{
+ "version": 2,
+ "groups": [
+  {
+   "id": "politesse",
+   "title": "Greetings and politeness",
+   "title_fr": "Salutations et politesse"
+  },
+  {
+   "id": "getting-by",
+   "title": "Getting by",
+   "title_fr": "Se débrouiller"
+  },
+  {
+   "id": "conversation",
+   "title": "Conversation and opinions",
+   "title_fr": "Converser et donner son avis"
+  },
+  {
+   "id": "reactions",
+   "title": "Reactions and feelings",
+   "title_fr": "Réactions et sentiments"
+  },
+  {
+   "id": "supporting",
+   "title": "Supporting someone",
+   "title_fr": "Soutenir quelqu’un"
+  },
+  {
+   "id": "argument",
+   "title": "Building an argument",
+   "title_fr": "Structurer son propos"
+  }
+ ],
+ "situations": [
+  {
+   "id": "greet",
+   "title": "Saying hello",
+   "prompt": "You meet someone, walk into a shop, or answer the phone.",
+   "title_fr": "Dire bonjour",
+   "prompt_fr": "Vous rencontrez quelqu’un, entrez dans une boutique ou répondez au téléphone.",
+   "group": "politesse"
+  },
+  {
+   "id": "goodbye",
+   "title": "Saying goodbye",
+   "prompt": "You're leaving and want to say bye, from formal to casual.",
+   "title_fr": "Dire au revoir",
+   "prompt_fr": "Vous partez et voulez dire au revoir, du soutenu au familier.",
+   "group": "politesse"
+  },
+  {
+   "id": "politeness",
+   "title": "Being polite",
+   "prompt": "Please, thank you, tu or vous: the basics that make a good impression.",
+   "title_fr": "Être poli",
+   "prompt_fr": "S’il vous plaît, merci, tu ou vous : les bases qui font bonne impression.",
+   "group": "politesse"
+  },
+  {
+   "id": "thank",
+   "title": "Thanking, and replying to thanks",
+   "prompt": "Someone helped you, or thanks you.",
+   "title_fr": "Remercier, et répondre aux remerciements",
+   "prompt_fr": "Quelqu’un vous a aidé, ou vous remercie.",
+   "group": "politesse"
+  },
+  {
+   "id": "apologise",
+   "title": "Apologising",
+   "prompt": "You made a mistake and want to say sorry.",
+   "title_fr": "S’excuser",
+   "prompt_fr": "Vous avez fait une erreur et voulez vous excuser.",
+   "group": "politesse"
+  },
+  {
+   "id": "welcome",
+   "title": "Welcoming someone",
+   "prompt": "A guest arrives at your place.",
+   "title_fr": "Accueillir quelqu’un",
+   "prompt_fr": "Un invité arrive chez vous.",
+   "group": "politesse"
+  },
+  {
+   "id": "help",
+   "title": "When you don't understand",
+   "prompt": "You're lost, didn't catch something, or need someone to slow down.",
+   "title_fr": "Quand on ne comprend pas",
+   "prompt_fr": "Vous êtes perdu, n’avez pas saisi quelque chose ou voulez qu’on parle plus lentement.",
+   "group": "getting-by"
+  },
+  {
+   "id": "order",
+   "title": "Ordering and paying",
+   "prompt": "You're in a café, a shop or a restaurant.",
+   "title_fr": "Commander et payer",
+   "prompt_fr": "Vous êtes dans un café, une boutique ou un restaurant.",
+   "group": "getting-by"
+  },
+  {
+   "id": "opinion",
+   "title": "Giving your opinion",
+   "prompt": "Someone asks what you think.",
+   "title_fr": "Donner son avis",
+   "prompt_fr": "On vous demande ce que vous en pensez.",
+   "group": "conversation"
+  },
+  {
+   "id": "agree",
+   "title": "Agreeing",
+   "prompt": "Someone says something you fully agree with.",
+   "title_fr": "Être d’accord",
+   "prompt_fr": "Quelqu’un dit une chose avec laquelle vous êtes tout à fait d’accord.",
+   "group": "conversation"
+  },
+  {
+   "id": "disagree",
+   "title": "Disagreeing",
+   "prompt": "Someone says something you think is wrong, and you want to say so, politely or not.",
+   "title_fr": "Ne pas être d’accord",
+   "prompt_fr": "Quelqu’un dit une chose qui vous semble fausse, et vous voulez le dire, poliment ou non.",
+   "group": "conversation"
+  },
+  {
+   "id": "hesitate",
+   "title": "Buying time",
+   "prompt": "You need a second to find your words.",
+   "title_fr": "Gagner du temps",
+   "prompt_fr": "Il vous faut une seconde pour trouver vos mots.",
+   "group": "conversation"
+  },
+  {
+   "id": "topic",
+   "title": "Changing or returning to a subject",
+   "prompt": "You want to bring something up, or steer back on track.",
+   "title_fr": "Changer de sujet ou y revenir",
+   "prompt_fr": "Vous voulez aborder un sujet, ou revenir à ce dont on parlait.",
+   "group": "conversation"
+  },
+  {
+   "id": "rephrase",
+   "title": "Saying it another way",
+   "prompt": "You want to clarify or rephrase what you just said.",
+   "title_fr": "Le dire autrement",
+   "prompt_fr": "Vous voulez préciser ou reformuler ce que vous venez de dire.",
+   "group": "conversation"
+  },
+  {
+   "id": "surprise",
+   "title": "Reacting to surprising news",
+   "prompt": "A friend tells you something you didn't see coming.",
+   "title_fr": "Réagir à une surprise",
+   "prompt_fr": "Un ami vous apprend une chose à laquelle vous ne vous attendiez pas.",
+   "group": "reactions"
+  },
+  {
+   "id": "good-news",
+   "title": "Reacting to good news",
+   "prompt": "Someone shares a success or happy news.",
+   "title_fr": "Réagir à une bonne nouvelle",
+   "prompt_fr": "Quelqu’un vous annonce un succès ou une bonne nouvelle.",
+   "group": "reactions"
+  },
+  {
+   "id": "sympathy",
+   "title": "Reacting to bad news",
+   "prompt": "Someone tells you about a setback or something sad.",
+   "title_fr": "Réagir à une mauvaise nouvelle",
+   "prompt_fr": "Quelqu’un vous parle d’un revers ou d’une chose triste.",
+   "group": "reactions"
+  },
+  {
+   "id": "annoyance",
+   "title": "Showing you're annoyed",
+   "prompt": "Something or someone is getting on your nerves.",
+   "title_fr": "Montrer son agacement",
+   "prompt_fr": "Quelque chose ou quelqu’un vous tape sur les nerfs.",
+   "group": "reactions"
+  },
+  {
+   "id": "indifference",
+   "title": "Showing you don't mind",
+   "prompt": "You genuinely don't care either way, or can't be bothered.",
+   "title_fr": "Montrer que ça vous est égal",
+   "prompt_fr": "Ça vous est vraiment égal, ou vous n’avez pas la force de vous en soucier.",
+   "group": "reactions"
+  },
+  {
+   "id": "feelings",
+   "title": "Describing how you feel",
+   "prompt": "You want to say you're thrilled, down, nervous or touched.",
+   "title_fr": "Dire ce qu’on ressent",
+   "prompt_fr": "Vous voulez dire que vous êtes ravi, déprimé, nerveux ou ému.",
+   "group": "reactions"
+  },
+  {
+   "id": "difficulty",
+   "title": "Talking about struggling",
+   "prompt": "Something is hard for you, or you managed it with difficulty.",
+   "title_fr": "Parler de ses difficultés",
+   "prompt_fr": "Quelque chose est dur pour vous, ou vous y êtes arrivé avec peine.",
+   "group": "reactions"
+  },
+  {
+   "id": "encourage",
+   "title": "Encouraging someone",
+   "prompt": "A friend is facing something hard.",
+   "title_fr": "Encourager quelqu’un",
+   "prompt_fr": "Un ami traverse une épreuve.",
+   "group": "supporting"
+  },
+  {
+   "id": "reassure",
+   "title": "Reassuring someone",
+   "prompt": "Someone is worried or apologising for something minor.",
+   "title_fr": "Rassurer quelqu’un",
+   "prompt_fr": "Quelqu’un s’inquiète ou s’excuse pour une broutille.",
+   "group": "supporting"
+  },
+  {
+   "id": "advise",
+   "title": "Giving advice",
+   "prompt": "Someone asks what you would do.",
+   "title_fr": "Donner un conseil",
+   "prompt_fr": "On vous demande ce que vous feriez.",
+   "group": "supporting"
+  },
+  {
+   "id": "reproach",
+   "title": "Reproaching someone",
+   "prompt": "Someone let you down and you want them to know.",
+   "title_fr": "Faire un reproche",
+   "prompt_fr": "Quelqu’un vous a déçu et vous voulez le lui faire savoir.",
+   "group": "supporting"
+  },
+  {
+   "id": "promise",
+   "title": "Promising to follow up",
+   "prompt": "You're committing to do something later, often in an email.",
+   "title_fr": "Promettre une suite",
+   "prompt_fr": "Vous vous engagez à faire quelque chose plus tard, souvent dans un courriel.",
+   "group": "supporting"
+  },
+  {
+   "id": "add",
+   "title": "Adding a point",
+   "prompt": "You've made one point and want to stack another on top: not only this, but also that.",
+   "title_fr": "Ajouter un argument",
+   "prompt_fr": "Vous avez avancé un point et voulez en ajouter un autre : non seulement ceci, mais aussi cela.",
+   "group": "argument"
+  },
+  {
+   "id": "contrast",
+   "title": "Contrasting two things",
+   "prompt": "You want to set one fact against another.",
+   "title_fr": "Opposer deux choses",
+   "prompt_fr": "Vous voulez mettre un fait en regard d’un autre.",
+   "group": "argument"
+  },
+  {
+   "id": "concede",
+   "title": "Granting a point, then pushing back",
+   "prompt": "You admit something is true before arguing the other side.",
+   "title_fr": "Concéder, puis nuancer",
+   "prompt_fr": "Vous admettez que quelque chose est vrai avant de défendre l’autre point de vue.",
+   "group": "argument"
+  },
+  {
+   "id": "cause",
+   "title": "Giving a reason",
+   "prompt": "You're explaining why something happened.",
+   "title_fr": "Donner une raison",
+   "prompt_fr": "Vous expliquez pourquoi quelque chose est arrivé.",
+   "group": "argument"
+  },
+  {
+   "id": "consequence",
+   "title": "Saying what follows",
+   "prompt": "You're explaining the result of something.",
+   "title_fr": "Dire ce qui en découle",
+   "prompt_fr": "Vous expliquez le résultat de quelque chose.",
+   "group": "argument"
+  },
+  {
+   "id": "condition",
+   "title": "Setting a condition",
+   "prompt": "Something will happen only if, or unless, something else does.",
+   "title_fr": "Poser une condition",
+   "prompt_fr": "Une chose n’arrivera que si une autre se produit, ou à moins qu’une autre ne se produise.",
+   "group": "argument"
+  },
+  {
+   "id": "purpose",
+   "title": "Explaining a goal",
+   "prompt": "You're saying what something is for.",
+   "title_fr": "Expliquer un but",
+   "prompt_fr": "Vous dites à quoi sert quelque chose.",
+   "group": "argument"
+  },
+  {
+   "id": "sequence",
+   "title": "Putting events in order",
+   "prompt": "You're telling a story or giving steps.",
+   "title_fr": "Mettre des événements dans l’ordre",
+   "prompt_fr": "Vous racontez une histoire ou donnez des étapes.",
+   "group": "argument"
+  },
+  {
+   "id": "conclude",
+   "title": "Wrapping up",
+   "prompt": "You want to sum up or give the bottom line.",
+   "title_fr": "Conclure",
+   "prompt_fr": "Vous voulez résumer ou aller à l’essentiel.",
+   "group": "argument"
+  }
+ ]
+}

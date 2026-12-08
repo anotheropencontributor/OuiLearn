@@ -1,0 +1,33 @@
+name: Card correction
+description: A translation, example, gender or register label is wrong or incomplete
+labels: [content]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: Card
+      description: The French term, as shown in the app
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (optional)
+      description: A dictionary or usage reference that supports the change
+  - type: textarea
+    id: ai
+    attributes:
+      label: Did an AI tool help find or write this?
+      description: Optional, but it helps the reviewer. For example "suggested by an AI model, checked by me in Le Robert". See CONTRIBUTING.md.
+  - type: checkboxes
+    id: contact
+    attributes:
+      label: Contact
+      options:
+        - label: I can be reached here about this and will answer follow-up questions

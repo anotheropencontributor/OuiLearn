@@ -1,0 +1,4 @@
+# Every file in app/src/main/res/raw needs a line here: file<TAB>licence<TAB>source. Licences must be GPL v3 compatible.
+sound_correct.wav	CC0-1.0	tools/make_sounds.py (synthesised for OuiLearn)
+sound_done.wav	CC0-1.0	tools/make_sounds.py (synthesised for OuiLearn)
+sound_goal.wav	CC0-1.0	tools/make_sounds.py (synthesised for OuiLearn)

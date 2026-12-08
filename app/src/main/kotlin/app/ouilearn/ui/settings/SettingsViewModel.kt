@@ -1,0 +1,153 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.ui.settings
+
+import android.net.Uri
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.AppContainer
+import app.ouilearn.R
+import app.ouilearn.core.backup.BackupException
+import app.ouilearn.data.AutoBackup
+import app.ouilearn.data.Settings
+import app.ouilearn.sound.Sound
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+sealed interface BackupPrompt {
+    data class ImportPassword(val uri: Uri, val wrong: Boolean = false) : BackupPrompt
+    data class ConfirmImport(val uri: Uri, val password: CharArray?) : BackupPrompt
+}
+
+class SettingsViewModel(private val container: AppContainer) : ViewModel() {
+    val settings: StateFlow<Settings?> = container.settings.settings
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private val _message = MutableStateFlow<Int?>(null)
+    val message: StateFlow<Int?> = _message.asStateFlow()
+
+    private val _prompt = MutableStateFlow<BackupPrompt?>(null)
+    val prompt: StateFlow<BackupPrompt?> = _prompt.asStateFlow()
+
+    private val _busy = MutableStateFlow(false)
+    val busy: StateFlow<Boolean> = _busy.asStateFlow()
+
+    var exportPassword: CharArray? = null
+
+    fun update(transform: (Settings) -> Settings) = viewModelScope.launch { container.settings.update(transform) }
+
+    fun showMessage(message: Int) {
+        _message.value = message
+    }
+
+    /** Writes an automatic backup right away, so the learner sees the folder works. */
+    fun backupNow() = viewModelScope.launch {
+        _busy.value = true
+        val ok = try {
+            container.settings.settings.first { it.autoBackupFolder.isNotEmpty() }
+            AutoBackup.run(container.context, container)
+        } finally {
+            _busy.value = false
+        }
+        _message.value = if (ok) R.string.backup_exported else R.string.auto_backup_failed
+    }
+
+    fun resetEverything(onDone: () -> Unit) = viewModelScope.launch {
+        _busy.value = true
+        try {
+            container.resetEverything()
+        } finally {
+            _busy.value = false
+        }
+        onDone()
+    }
+
+    fun messageShown() {
+        _message.value = null
+    }
+
+    fun dismissPrompt() {
+        _prompt.value = null
+    }
+
+    fun testVoice() = viewModelScope.launch {
+        container.speaker.speak("Bonjour ! On se voit demain matin.", container.settings.current())
+    }
+
+    /** Plays the right-answer sound at [volume], so the learner hears the volume they picked. */
+    fun previewSound(volume: Float) = viewModelScope.launch {
+        container.sounds.play(Sound.Correct, container.settings.current().copy(soundEffects = true, soundVolume = volume))
+    }
+
+    fun export(uri: Uri) = work {
+        container.backups.export(uri, exportPassword)
+        exportPassword = null
+        R.string.backup_exported
+    }
+
+    fun exportAnki(uri: Uri) = work {
+        container.backups.exportAnki(uri, onlyStarted = false)
+        R.string.anki_exported
+    }
+
+    fun pickedImport(uri: Uri) = viewModelScope.launch {
+        _prompt.value = try {
+            if (container.backups.isEncrypted(uri)) BackupPrompt.ImportPassword(uri) else BackupPrompt.ConfirmImport(uri, null)
+        } catch (e: Exception) {
+            _message.value = R.string.backup_unreadable
+            null
+        }
+    }
+
+    fun confirmPassword(uri: Uri, password: CharArray) {
+        _prompt.value = BackupPrompt.ConfirmImport(uri, password)
+    }
+
+    fun import(uri: Uri, password: CharArray?) {
+        _prompt.value = null
+        viewModelScope.launch {
+            _busy.value = true
+            _message.value = try {
+                container.restore(uri, password)
+                R.string.backup_imported
+            } catch (e: BackupException.WrongPassword) {
+                _prompt.value = BackupPrompt.ImportPassword(uri, wrong = true)
+                null
+            } catch (e: BackupException) {
+                R.string.backup_unsupported
+            } catch (e: Exception) {
+                R.string.backup_unreadable
+            } finally {
+                _busy.value = false
+            }
+        }
+    }
+
+    private fun work(block: suspend () -> Int) = viewModelScope.launch {
+        _busy.value = true
+        _message.value = try {
+            block()
+        } catch (e: Exception) {
+            R.string.backup_failed
+        } finally {
+            _busy.value = false
+        }
+    }
+}

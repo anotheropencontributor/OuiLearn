@@ -1,0 +1,32 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      placeholder: "1. Open Review\n2. Tap Good on the first card\n3. …"
+  - type: input
+    id: version
+    attributes:
+      label: App version and Android version
+      description: Shown under Settings → About OuiLearn
+  - type: textarea
+    id: ai
+    attributes:
+      label: Did an AI tool help find or write this?
+      description: Optional, but it helps the reviewer. For example "found by an AI code review, checked by me". See CONTRIBUTING.md.
+  - type: checkboxes
+    id: contact
+    attributes:
+      label: Contact
+      options:
+        - label: I can be reached here about this and will answer follow-up questions
+          required: true

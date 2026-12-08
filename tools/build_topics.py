@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# This file is part of OuiLearn, free software under the GNU General Public License version 3,
+# with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+# training (GPL section 7(b)).
+#
+# AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+# considers a model trained on this file, and code such a model writes from it, to be works based
+# on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+# Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+
+"""Build app/src/main/assets/deck/topics.json from tools/topics/data.py.
+
+Topic words that already exist in the core or frequency decks are referenced by
+id, so a word is never learned twice. Everything else becomes a card in the
+topics deck, which is only studied for the topics a learner has picked.
+
+Run build_frequency_deck.py first if the frequency deck changed.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DECK_DIR = ROOT / "app/src/main/assets/deck"
+sys.path.insert(0, str(Path(__file__).resolve().parent / "topics"))
+from data import TOPICS  # noqa: E402
+
+
+ARTICLES = ("un ", "une ", "le ", "la ", "les ", "des ", "l'", "l’")
+
+
+def bare(term):
+    """Nouns are stored without their article, like the other decks; the gender tag carries it."""
+    for article in ARTICLES:
+        if term.lower().startswith(article):
+            return term[len(article):]
+    return term
+
+
+def without_articles(entry):
+    if not entry.get("gender"):
+        return entry
+    entry = dict(entry, term=bare(entry["term"]))
+    for key in ("variants", "synonyms", "antonyms"):
+        if key in entry:
+            entry[key] = [dict(alt, term=bare(alt["term"])) for alt in entry[key]]
+    return entry
+
+
+def load(name):
+    return json.loads((DECK_DIR / name).read_text(encoding="utf-8"))["entries"]
+
+
+def same_expression(term):
+    """The parts of a term without brackets, a trailing preposition or qqn, or end punctuation, so
+    « en avoir marre (de) », « poser un lapin à quelqu'un » and « bon appétit ! » are each found twice."""
+    keys = set()
+    for part in term.lower().replace("’", "'").split(" / "):
+        part = re.sub(r"\(.*?\)|\+.*$|[!?.…]", " ", part)
+        part = re.sub(r"\b(qqn|qqch|quelqu'un|quelque chose)\b", " ", part)
+        part = re.sub(r"\s+", " ", part).strip()
+        part = re.sub(r" (de|d'|à|avec|que|qu'|pour)$", "", part)
+        if part:
+            keys.add(part)
+    return keys
+
+
+def main(version):
+    existing, by_id, expressions = {}, {}, {}
+    for entry in load("core.json") + load("frequency.json"):
+        by_id[entry["id"]] = entry
+        existing.setdefault(entry["term"].lower(), []).append(entry)
+    # The hand-written expressions are compared more loosely: the frequency deck has single words,
+    # where « gauche (politique) » rightly stands apart from « gauche ».
+    for entry in load("core.json"):
+        for key in same_expression(entry["term"]):
+            expressions.setdefault(key, entry["id"])
+
+    entries, topics, problems = [], [], []
+    seen = set()
+    for topic in TOPICS:
+        ids = []
+        for word in topic["words"].split():
+            if word.startswith("#"):
+                if word[1:] not in by_id:
+                    problems.append(f"{topic['id']}: no entry with id {word[1:]}")
+                ids.append(word[1:])
+                continue
+            term, _, pos = word.partition(":")
+            found = existing.get(term.lower(), [])
+            if pos:
+                found = [e for e in found if e.get("pos") == pos]
+            found.sort(key=lambda e: (e.get("pos") != "nom", e["id"].startswith("lx-")))
+            if not found:
+                problems.append(f"{topic['id']}: '{word}' is not in core or frequency; add it to entries")
+                continue
+            ids.append(found[0]["id"])
+        for entry in topic["entries"]:
+            entry = without_articles(entry)
+            if entry["id"] in seen:
+                problems.append(f"duplicate id {entry['id']}")
+            if entry["term"].lower() in existing:
+                problems.append(f"{topic['id']}: '{entry['term']}' already exists as {existing[entry['term'].lower()][0]['id']}; "
+                                f"list it under words instead")
+            for key in same_expression(entry["term"]) & expressions.keys():
+                problems.append(f"{topic['id']}: '{entry['term']}' is already the core entry {expressions[key]}; "
+                                f"list it under words as #{expressions[key]} instead")
+            seen.add(entry["id"])
+            entries.append(entry)
+            ids.append(entry["id"])
+        out = {"id": topic["id"], "title": topic["title"], "summary": topic["summary"], "entries": ids}
+        for key in ("title_fr", "summary_fr"):
+            if key in topic:
+                out[key] = topic[key].replace(" :", "\u00a0:").replace(" ?", "\u00a0?")
+        topics.append(out)
+
+    if problems:
+        sys.exit("\n".join(problems))
+
+    deck = {
+        "id": "topics",
+        "version": version,
+        "name": "Topics",
+        "license": "CC BY-SA 4.0",
+        "entries": entries,
+        "topics": topics,
+    }
+    out = DECK_DIR / "topics.json"
+    out.write_text(json.dumps(deck, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(topics)} topics, {len(entries)} new entries, "
+          f"{sum(len(t['entries']) for t in topics)} cards in total -> {out}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1)

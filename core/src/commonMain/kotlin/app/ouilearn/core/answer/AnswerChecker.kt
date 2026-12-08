@@ -1,0 +1,130 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.core.answer
+
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.text.stripAccents
+
+enum class Verdict { Correct, CorrectWithAccentSlip, WrongGender, Alternative, Close, Wrong }
+
+data class AnswerResult(val verdict: Verdict, val matched: String?)
+
+class AnswerChecker(private val strictAccents: Boolean = false) {
+
+    /** [sameMeaning] lists other cards' words with the same English meaning; they count as alternatives. */
+    fun checkFrench(input: String, entry: Entry, region: Region, sameMeaning: List<String> = emptyList()): AnswerResult {
+        val typed = input.trim()
+        if (typed.isEmpty()) return AnswerResult(Verdict.Wrong, null)
+        val (typedArticle, typedBody) = splitArticle(typed)
+
+        val expected = entry.termFor(region)
+        val primary = buildList {
+            add(expected to entry.genderFor(region))
+            add(entry.term to entry.gender)
+            entry.variants.filter { it.region == Region.All || it.region == region }.forEach { add(it.term to it.gender) }
+        }.distinctBy { it.first }
+        val others = ((entry.variants + entry.synonyms).map { it.term } + sameMeaning).filterNot { term -> primary.any { it.first == term } }
+
+        for ((candidate, gender) in primary) {
+            val verdict = compare(typedBody, candidate) ?: continue
+            if (typedArticle != null && gender != null && !articleMatches(typedArticle, gender)) {
+                return AnswerResult(Verdict.WrongGender, candidate)
+            }
+            return AnswerResult(verdict, candidate)
+        }
+        if (others.any { compare(typedBody, it) != null }) return AnswerResult(Verdict.Alternative, expected)
+        primary.firstOrNull { isClose(typedBody, it.first) }?.let { return AnswerResult(Verdict.Close, it.first) }
+        return AnswerResult(Verdict.Wrong, null)
+    }
+
+    fun checkEnglish(input: String, entry: Entry): AnswerResult {
+        val typed = normalize(input, accents = false)
+        if (typed.isEmpty()) return AnswerResult(Verdict.Wrong, null)
+        val options = entry.en.flatMap { splitOptions(it) }
+        options.firstOrNull { normalize(it, accents = false) == typed }?.let { return AnswerResult(Verdict.Correct, it) }
+        options.firstOrNull { isClose(typed, it) }?.let { return AnswerResult(Verdict.Close, it) }
+        return AnswerResult(Verdict.Wrong, null)
+    }
+
+    private fun compare(typed: String, candidate: String): Verdict? {
+        val target = splitArticle(stripPlaceholders(candidate)).second
+        if (normalize(typed, accents = true) == normalize(target, accents = true)) return Verdict.Correct
+        if (normalize(typed, accents = false) == normalize(target, accents = false)) {
+            return if (strictAccents) null else Verdict.CorrectWithAccentSlip
+        }
+        return null
+    }
+
+    private fun isClose(typed: String, candidate: String): Boolean {
+        val a = normalize(typed, accents = false)
+        val b = normalize(splitArticle(stripPlaceholders(candidate)).second, accents = false)
+        if (b.length < 4) return false
+        return levenshtein(a, b) <= if (b.length < 8) 1 else 2
+    }
+
+    private fun splitOptions(text: String): List<String> =
+        (listOf(text) + text.split(';', ',')).flatMap { part ->
+            val base = part.replace(Regex("\\(.*?\\)"), "").trim()
+            listOf(part.trim(), base, base.removePrefix("to ").trim())
+        }.filter { it.isNotBlank() }.distinct()
+
+    private fun stripPlaceholders(text: String) =
+        text.replace(Regex("\\s*\\+\\s*.*$"), "").replace(Regex("\\(.*?\\)"), "").replace("qqn", "").replace("qqch", "").trim()
+
+    private fun splitArticle(text: String): Pair<String?, String> {
+        val lower = text.lowercase()
+        for (article in ARTICLES) {
+            if (lower.startsWith(article)) return article.trim() to text.substring(article.length).trim()
+        }
+        return null to text
+    }
+
+    private fun articleMatches(article: String, gender: Gender) = when (article.removeSuffix("'")) {
+        "le", "un" -> gender == Gender.Masculine || gender == Gender.Both
+        "la", "une" -> gender == Gender.Feminine || gender == Gender.Both
+        else -> true
+    }
+
+    companion object {
+        private val ARTICLES = listOf("le ", "la ", "l'", "l’", "les ", "un ", "une ", "des ")
+
+        fun normalize(text: String, accents: Boolean): String {
+            // Trim first, so a final stop followed by a space ("To fall in love. ") is still ignored.
+            var s = text.lowercase().replace('’', '\'').replace('\u00A0', ' ').replace('\u202F', ' ').trim()
+                .replace(Regex("[.!?,;:]+$"), "")
+            if (!accents) {
+                s = stripAccents(s)
+                s = s.replace("œ", "oe").replace("æ", "ae")
+            }
+            return s.replace(Regex("\\s+"), " ").trim()
+        }
+
+        fun levenshtein(a: String, b: String): Int {
+            var prev = IntArray(b.length + 1) { it }
+            for (i in 1..a.length) {
+                val cur = IntArray(b.length + 1)
+                cur[0] = i
+                for (j in 1..b.length) {
+                    val cost = if (a[i - 1] == b[j - 1]) 0 else 1
+                    cur[j] = minOf(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+                }
+                prev = cur
+            }
+            return prev[b.length]
+        }
+    }
+}

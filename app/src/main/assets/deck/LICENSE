@@ -1,0 +1,26 @@
+OuiLearn card content
+
+All files in this folder are licensed under the Creative Commons Attribution-ShareAlike 4.0
+International licence (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+Only the original French texts in reading.json are different: they are in the public domain.
+
+core.json, topics.json, situations.json, mistakes.json, gender.json, lessons.json, grammar.json
+  Written for OuiLearn by Adil Amarsi and OuiLearn contributors, drafted with the help of an
+  AI model (Claude, by Anthropic).
+
+reading.json
+  The simple retellings and all the English translations were written for OuiLearn in the same
+  way (CC BY-SA 4.0). The original texts are in the public domain. Each one is copied from the
+  printed edition named with it, as transcribed on French Wikisource (fr.wikisource.org).
+  Authors, works and editions are listed in NOTICE.md at the project root.
+
+frequency.json
+  Adapted from Lexique 4.15 (B. New, C. Pallier et al., http://www.lexique.org, CC BY-SA 4.0)
+  and English Wiktionary (Wiktionary contributors, CC BY-SA 4.0 / GFDL) as extracted by
+  Kaikki.org with wiktextract (T. Ylonen). Entries were selected, shortened and relabelled;
+  see tools/build_frequency_deck.py. Full credits are in NOTICE.md at the project root.
+
+forms.json
+  Adapted from Lexique 3.83 (B. New, C. Pallier et al., http://www.lexique.org, CC BY-SA 4.0):
+  the inflected forms of the words in the decks, each pointing to the entries it can belong to,
+  the most frequent reading first. See tools/build_forms.py.

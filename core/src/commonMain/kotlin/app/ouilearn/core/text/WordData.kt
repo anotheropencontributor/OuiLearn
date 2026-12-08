@@ -1,0 +1,82 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.core.text
+
+import app.ouilearn.core.deck.Level
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/**
+ * The inflected forms of the word list's entries, from Lexique (`deck/forms.json`, made by
+ * `tools/build_forms.py`): « va » belongs to « aller », « yeux » to « œil », « belle » to « beau ».
+ * Each form lists the entries it can belong to, most frequent reading first, so « suis » is « être »
+ * before « suivre ». [GRAMMAR] in a list stands for the grammar word of the same spelling
+ * (`deck/grammar.json`), where that reading is the more common one: « pendant » is « during » before
+ * it is « hanging ».
+ */
+class WordForms(val forms: Map<String, List<String>>) {
+    /** The entries whose forms are listed, so the finder doesn't guess theirs. */
+    val ids: Set<String> by lazy { forms.values.flatMapTo(HashSet()) { it } - GRAMMAR }
+
+    @Serializable
+    private data class File(val format: Int, val source: String = "", val forms: Map<String, List<String>>)
+
+    companion object {
+        const val FORMAT = 1
+        const val GRAMMAR = "*"
+        private val json = Json { ignoreUnknownKeys = true }
+
+        fun parse(text: String): WordForms {
+            val file = json.decodeFromString(File.serializer(), text)
+            require(file.format <= FORMAT) { "forms.json format ${file.format} is newer than this app" }
+            return WordForms(file.forms)
+        }
+    }
+}
+
+/**
+ * A small grammar word, explained when tapped: articles, pronouns, prepositions, conjunctions and
+ * the like, which the word list leaves out because they are learned in sentences rather than as
+ * cards. [forms] are the other spellings it takes (« d » for « de » before a vowel, « du », « des »).
+ */
+@Serializable
+data class GrammarWord(
+    val term: String,
+    val en: String,
+    val forms: List<String> = emptyList(),
+    val note: String? = null,
+)
+
+object GrammarWords {
+    const val FORMAT = 1
+    const val PREFIX = "grammar:"
+
+    @Serializable
+    private data class File(val format: Int, val words: List<GrammarWord>)
+
+    private val json = Json { ignoreUnknownKeys = true }
+
+    fun parse(text: String): List<GrammarWord> {
+        val file = json.decodeFromString(File.serializer(), text)
+        require(file.format <= FORMAT) { "grammar.json format ${file.format} is newer than this app" }
+        return file.words
+    }
+
+    /** One finder word per spelling, all pointing back at the headword. */
+    fun markWords(words: List<GrammarWord>): List<Pair<String, MarkWord>> = words.flatMap { g ->
+        val word = MarkWord(PREFIX + g.term, g.term, g.en, Level.A1, grammar = true, note = g.note)
+        (listOf(g.term) + g.forms).map { it to word }
+    }
+}

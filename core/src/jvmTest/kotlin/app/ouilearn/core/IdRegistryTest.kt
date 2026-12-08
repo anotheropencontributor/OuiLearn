@@ -1,0 +1,126 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.progress.IdChanges
+import app.ouilearn.core.progress.IdTable
+import app.ouilearn.core.text.WordForms
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/**
+ * Learners' progress points at content by ID, so an ID that has been in the content must stay, or
+ * be renamed to its replacement, or be retired, and never come back with another meaning.
+ * `tools/known_ids.txt` lists every ID there has been; `deck/ids.json` says where the missing ones went.
+ */
+class IdRegistryTest {
+    private val root = generateSequence(File("").canonicalFile) { it.parentFile }.first { File(it, "tools/known_ids.txt").isFile }
+    private val deckDir = File(root, "app/src/main/assets/deck")
+    private val changes = IdChanges.parse(File(deckDir, "ids.json").readText())
+
+    private val known: Map<String, Set<String>> = File(root, "tools/known_ids.txt").readLines()
+        .filter { it.isNotBlank() && !it.startsWith("#") }
+        .map { it.split(' ', limit = 2) }
+        .groupBy({ it[0] }, { it[1] })
+        .mapValues { it.value.toSet() }
+
+    private val current: Map<String, Set<String>> = run {
+        val index = DeckParser.parseIndex(File(deckDir, "index.json").readText())
+        val decks = index.map { DeckParser.parse(File(deckDir, it.file).readText()) }
+        mapOf(
+            "deck" to index.map { it.id }.toSet(),
+            "entry" to decks.flatMap { d -> d.entries.map { it.id } }.toSet(),
+            "topic" to decks.flatMap { d -> d.topics.map { it.id } }.toSet(),
+            "lesson" to Lessons.parse(File(deckDir, "lessons.json").readText()).lessons.map { it.id }.toSet(),
+        )
+    }
+
+    private fun table(kind: String): IdTable = when (kind) {
+        "deck" -> changes.decks
+        "entry" -> changes.entries
+        "lesson" -> changes.lessons
+        "topic" -> changes.topics
+        else -> error("Unknown kind $kind in known_ids.txt")
+    }
+
+    @Test
+    fun theFileIsOneWeCanRead() {
+        assertEquals(IdChanges.FORMAT, changes.format)
+        assertEquals(setOf("deck", "entry", "lesson", "topic"), known.keys)
+    }
+
+    @Test
+    fun everyIdInTheContentIsRecorded() {
+        val missing = current.flatMap { (kind, ids) -> (ids - known[kind].orEmpty()).map { "$kind $it" } }
+        assertTrue(missing.isEmpty(), "Run python3 tools/update_ids.py to record new IDs: ${missing.take(20)}")
+    }
+
+    @Test
+    fun everyIdThatLeftIsRenamedOrRetired() {
+        val undecided = known.flatMap { (kind, ids) ->
+            val table = table(kind)
+            (ids - current.getValue(kind)).filter { it !in table.renamed && it !in table.retired }.map { "$kind $it" }
+        }
+        assertTrue(undecided.isEmpty(), "Add these to deck/ids.json, renamed or retired (docs/DATA.md): $undecided")
+    }
+
+    @Test
+    fun renamesEndAtContentThatExists() {
+        for (kind in known.keys) {
+            val table = table(kind)
+            for (old in table.renamed.keys) {
+                val target = table.current(old)
+                assertTrue(target in current.getValue(kind), "$kind $old is renamed to $target, which isn't in the content")
+            }
+        }
+    }
+
+    @Test
+    fun noIdComesBackOrIsDecidedTwice() {
+        for (kind in known.keys) {
+            val table = table(kind)
+            val back = (table.renamed.keys + table.retired).filter { it in current.getValue(kind) }
+            assertTrue(back.isEmpty(), "$kind IDs in the content again after leaving: $back. Use a new ID.")
+            val both = table.renamed.keys.intersect(table.retired.toSet())
+            assertTrue(both.isEmpty(), "$kind IDs both renamed and retired: $both")
+            val unknown = (table.renamed.keys + table.retired).filter { it !in known.getValue(kind) }
+            assertTrue(unknown.isEmpty(), "$kind IDs in ids.json that never shipped: $unknown")
+        }
+    }
+
+    @Test
+    fun wordFormsPointAtEntriesThatExist() {
+        val forms = WordForms.parse(File(deckDir, "forms.json").readText())
+        val missing = forms.ids - current.getValue("entry")
+        assertTrue(missing.isEmpty(), "forms.json lists entries that aren't in the decks; run tools/build_forms.py again: ${missing.take(20)}")
+    }
+
+    @Test
+    fun learnersOwnCardsAndDecksCantClash() {
+        assertTrue(known.getValue("entry").none { it.startsWith("user-") }, "Entry IDs starting with user- are for the learner's own cards")
+        assertTrue("custom" !in known.getValue("deck"), "The deck ID custom is for the learner's own cards")
+    }
+
+    @Test
+    fun theListStaysSorted() {
+        val lines = File(root, "tools/known_ids.txt").readLines().filter { it.isNotBlank() && !it.startsWith("#") }
+        assertEquals(lines.sorted(), lines, "Run python3 tools/update_ids.py to sort tools/known_ids.txt")
+        assertEquals(lines.distinct(), lines)
+    }
+}

@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest something OuiLearn should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do in the app?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter to you?
+  - type: textarea
+    id: ai
+    attributes:
+      label: Did an AI tool help find or write this?
+      description: Optional, but it helps the reviewer. For example "found by an AI code review, checked by me". See CONTRIBUTING.md.
+  - type: checkboxes
+    id: contact
+    attributes:
+      label: Contact
+      options:
+        - label: I can be reached here about this and will answer follow-up questions
+          required: true

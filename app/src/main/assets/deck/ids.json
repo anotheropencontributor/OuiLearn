@@ -1,0 +1,17 @@
+{
+ "format": 1,
+ "entries": {
+  "renamed": {
+   "tp-bon-appetit": "bon-appetit",
+   "tp-ceci-dit": "cela-dit",
+   "tp-en-avoir-marre": "en-avoir-marre",
+   "tp-poser-un-lapin": "poser-un-lapin",
+   "tp-tomber-amoureux": "tomber-amoureux"
+  },
+  "retired": [
+   "lx-beau-noun",
+   "lx-cher-noun",
+   "lx-gone-noun"
+  ]
+ }
+}

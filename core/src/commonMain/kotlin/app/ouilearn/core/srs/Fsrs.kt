@@ -1,0 +1,205 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). It implements FSRS, following the reference implementation
+ * py-fsrs by open-spaced-repetition (MIT licence); see NOTICE.md.
+ */
+
+package app.ouilearn.core.srs
+
+import kotlin.math.exp
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.pow
+import kotlin.math.roundToInt
+import kotlin.random.Random
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.minutes
+
+enum class Rating(val grade: Int) { Again(1), Hard(2), Good(3), Easy(4) }
+
+enum class CardState { New, Learning, Review, Relearning }
+
+data class Memory(
+    val state: CardState = CardState.New,
+    val step: Int = 0,
+    val stability: Double = 0.0,
+    val difficulty: Double = 0.0,
+    val due: Long = 0L,
+    val lastReview: Long? = null,
+    val reps: Int = 0,
+    val lapses: Int = 0,
+)
+
+data class Scheduled(val memory: Memory, val interval: Duration)
+
+/**
+ * FSRS-6 scheduler, following the reference implementation in open-spaced-repetition/py-fsrs (MIT).
+ */
+class Fsrs(
+    private val w: DoubleArray = DEFAULT_WEIGHTS,
+    val desiredRetention: Double = 0.9,
+    private val learningSteps: List<Duration> = listOf(1.minutes, 10.minutes),
+    private val relearningSteps: List<Duration> = listOf(10.minutes),
+    private val maximumInterval: Int = 36500,
+    private val enableFuzz: Boolean = true,
+    private val random: Random = Random.Default,
+) {
+    init {
+        require(w.size == 21) { "FSRS-6 needs 21 weights" }
+        require(desiredRetention in 0.7..0.99)
+    }
+
+    private val decay = -w[20]
+    private val factor = 0.9.pow(1 / decay) - 1
+
+    fun retrievability(memory: Memory, now: Long): Double {
+        val last = memory.lastReview ?: return 0.0
+        if (memory.state == CardState.New) return 0.0
+        val elapsed = max(0.0, (now - last) / DAY_MS)
+        return (1 + factor * elapsed / memory.stability).pow(decay)
+    }
+
+    fun preview(memory: Memory, now: Long): Map<Rating, Scheduled> =
+        Rating.entries.associateWith { review(memory, it, now, fuzz = false) }
+
+    fun review(memory: Memory, rating: Rating, now: Long, fuzz: Boolean = enableFuzz): Scheduled {
+        val elapsedDays = memory.lastReview?.let { (now - it) / DAY_MS } ?: 0.0
+        val r = retrievability(memory, now)
+        var s = memory.stability
+        var d = memory.difficulty
+        val g = rating.grade
+
+        when {
+            memory.state == CardState.New -> {
+                s = initialStability(rating)
+                d = initialDifficulty(g)
+            }
+            elapsedDays < 1 -> {
+                s = shortTermStability(s, g)
+                d = nextDifficulty(d, g)
+            }
+            else -> {
+                s = if (rating == Rating.Again) forgetStability(d, s, r) else recallStability(d, s, r, rating)
+                d = nextDifficulty(d, g)
+            }
+        }
+
+        val reviewed = memory.copy(stability = s, difficulty = d, lastReview = now, reps = memory.reps + 1)
+
+        return when (memory.state) {
+            CardState.New, CardState.Learning -> stepped(reviewed, memory.step, rating, learningSteps, CardState.Learning, now, fuzz)
+            CardState.Relearning -> stepped(reviewed, memory.step, rating, relearningSteps, CardState.Relearning, now, fuzz)
+            CardState.Review -> if (rating == Rating.Again) {
+                val lapsed = reviewed.copy(lapses = memory.lapses + 1)
+                if (relearningSteps.isEmpty()) graduate(lapsed, now, fuzz)
+                else schedule(lapsed.copy(state = CardState.Relearning, step = 0), relearningSteps[0], now)
+            } else {
+                graduate(reviewed, now, fuzz)
+            }
+        }
+    }
+
+    private fun stepped(
+        memory: Memory,
+        step: Int,
+        rating: Rating,
+        steps: List<Duration>,
+        state: CardState,
+        now: Long,
+        fuzz: Boolean,
+    ): Scheduled {
+        if (steps.isEmpty() || (step >= steps.size && rating != Rating.Again)) return graduate(memory, now, fuzz)
+        return when (rating) {
+            Rating.Again -> schedule(memory.copy(state = state, step = 0), steps[0], now)
+            Rating.Hard -> {
+                val interval = when {
+                    step == 0 && steps.size == 1 -> steps[0] * 1.5
+                    step == 0 -> (steps[0] + steps[1]) / 2
+                    else -> steps[step]
+                }
+                schedule(memory.copy(state = state, step = step), interval, now)
+            }
+            Rating.Good -> if (step + 1 >= steps.size) {
+                graduate(memory, now, fuzz)
+            } else {
+                schedule(memory.copy(state = state, step = step + 1), steps[step + 1], now)
+            }
+            Rating.Easy -> graduate(memory, now, fuzz)
+        }
+    }
+
+    private fun graduate(memory: Memory, now: Long, fuzz: Boolean): Scheduled {
+        var days = nextIntervalDays(memory.stability)
+        if (fuzz) days = fuzzed(days)
+        return schedule(memory.copy(state = CardState.Review, step = 0), days.days, now)
+    }
+
+    private fun schedule(memory: Memory, interval: Duration, now: Long) =
+        Scheduled(memory.copy(due = now + interval.inWholeMilliseconds), interval)
+
+    fun nextIntervalDays(stability: Double): Int {
+        val raw = stability / factor * (desiredRetention.pow(1 / decay) - 1)
+        return raw.roundToInt().coerceIn(1, maximumInterval)
+    }
+
+    fun initialStability(rating: Rating) = max(w[rating.grade - 1], MIN_STABILITY)
+
+    private fun initialDifficulty(g: Int) = (w[4] - exp(w[5] * (g - 1)) + 1).coerceIn(1.0, 10.0)
+
+    private fun rawInitialDifficulty(g: Int) = w[4] - exp(w[5] * (g - 1)) + 1
+
+    private fun nextDifficulty(d: Double, g: Int): Double {
+        val delta = -w[6] * (g - 3)
+        val damped = d + delta * (10 - d) / 9
+        val reverted = w[7] * rawInitialDifficulty(4) + (1 - w[7]) * damped
+        return reverted.coerceIn(1.0, 10.0)
+    }
+
+    private fun shortTermStability(s: Double, g: Int): Double {
+        var increase = exp(w[17] * (g - 3 + w[18])) * s.pow(-w[19])
+        if (g >= 3) increase = max(increase, 1.0)
+        return max(s * increase, MIN_STABILITY)
+    }
+
+    private fun recallStability(d: Double, s: Double, r: Double, rating: Rating): Double {
+        val hardPenalty = if (rating == Rating.Hard) w[15] else 1.0
+        val easyBonus = if (rating == Rating.Easy) w[16] else 1.0
+        val increase = exp(w[8]) * (11 - d) * s.pow(-w[9]) * (exp((1 - r) * w[10]) - 1) * hardPenalty * easyBonus
+        return max(s * (1 + increase), MIN_STABILITY)
+    }
+
+    private fun forgetStability(d: Double, s: Double, r: Double): Double {
+        val longTerm = w[11] * d.pow(-w[12]) * ((s + 1).pow(w[13]) - 1) * exp((1 - r) * w[14])
+        val shortTerm = s / exp(w[17] * w[18])
+        return max(min(longTerm, shortTerm), MIN_STABILITY)
+    }
+
+    private fun fuzzed(days: Int): Int {
+        if (days < 2.5) return days
+        var delta = 1.0
+        for ((start, end, f) in FUZZ_RANGES) delta += f * max(min(days.toDouble(), end) - start, 0.0)
+        val hi = min((days + delta).roundToInt(), maximumInterval)
+        val lo = min(max(2, (days - delta).roundToInt()), hi)
+        return random.nextInt(lo, hi + 1)
+    }
+
+    companion object {
+        const val DAY_MS = 86_400_000.0
+        private const val MIN_STABILITY = 0.001
+
+        val DEFAULT_WEIGHTS = doubleArrayOf(
+            0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796,
+            1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542,
+        )
+
+        private val FUZZ_RANGES = listOf(
+            Triple(2.5, 7.0, 0.15),
+            Triple(7.0, 20.0, 0.1),
+            Triple(20.0, Double.POSITIVE_INFINITY, 0.05),
+        )
+    }
+}

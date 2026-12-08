@@ -1,0 +1,135 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.data
+
+import android.content.ContentResolver
+import android.content.Context
+import android.net.Uri
+import android.provider.DocumentsContract
+import androidx.work.Constraints
+import androidx.work.CoroutineWorker
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.WorkerParameters
+import app.ouilearn.AppContainer
+import app.ouilearn.OuiLearnApp
+import java.time.LocalDate
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/**
+ * Once a day, saves an unencrypted backup into a folder the learner picked and keeps the newest
+ * [KEEP]. The folder is a Storage Access Framework tree, so it can be on the phone, an SD card, or a
+ * cloud drive whose app offers one. Nothing is sent anywhere by OuiLearn itself.
+ */
+object AutoBackup {
+    private const val WORK_NAME = "auto-backup"
+    private const val PREFIX = "ouilearn-auto-"
+    private const val PARTIAL = ".partial"
+    const val KEEP = 7
+
+    fun apply(context: Context, settings: Settings) {
+        val work = WorkManager.getInstance(context)
+        if (!settings.autoBackup || settings.autoBackupFolder.isEmpty()) {
+            work.cancelUniqueWork(WORK_NAME)
+            return
+        }
+        val request = PeriodicWorkRequestBuilder<AutoBackupWorker>(1, TimeUnit.DAYS)
+            .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).build())
+            .build()
+        work.enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, request)
+    }
+
+    /** Writes today's backup now. Returns false if the folder can't be written to any more. */
+    suspend fun run(context: Context, container: AppContainer): Boolean = withContext(Dispatchers.IO) {
+        val settings = container.settings.current()
+        if (settings.autoBackupFolder.isEmpty()) return@withContext false
+        val resolver = context.contentResolver
+        val tree = Uri.parse(settings.autoBackupFolder)
+        try {
+            val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+            val name = "$PREFIX${LocalDate.now()}.ouilearn"
+            // Written under a temporary name first, so a failed run never costs today's earlier backup.
+            children(resolver, tree).filter { it.second.endsWith(PARTIAL) }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
+            val partial = DocumentsContract.createDocument(resolver, parent, "application/octet-stream", name + PARTIAL)
+                ?: return@withContext false
+            container.backups.export(partial, null)
+            // A second run on the same day replaces the first rather than adding "(1)".
+            children(resolver, tree).filter { it.second == name }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
+            val renamed = try {
+                DocumentsContract.renameDocument(resolver, partial, name) != null
+            } catch (e: Exception) {
+                false
+            }
+            // Some folders (often cloud drives) can't rename files: copy the finished backup instead.
+            if (!renamed) {
+                val final = DocumentsContract.createDocument(resolver, parent, "application/octet-stream", name)
+                    ?: return@withContext false
+                resolver.openInputStream(partial).use { input ->
+                    resolver.openOutputStream(final, "wt").use { output ->
+                        if (input == null || output == null) return@withContext false
+                        input.copyTo(output)
+                    }
+                }
+                DocumentsContract.deleteDocument(resolver, partial)
+            }
+            children(resolver, tree)
+                .filter { it.second.startsWith(PREFIX) && !it.second.endsWith(PARTIAL) }
+                .sortedByDescending { it.second }
+                .drop(KEEP)
+                .forEach { DocumentsContract.deleteDocument(resolver, it.first) }
+            container.settings.update { it.copy(lastAutoBackup = System.currentTimeMillis()) }
+            true
+        } catch (e: Exception) {
+            // Permission revoked, folder deleted or storage full: report it; the next run tries again.
+            false
+        }
+    }
+
+    private fun children(resolver: ContentResolver, tree: Uri): List<Pair<Uri, String>> {
+        val uri = DocumentsContract.buildChildDocumentsUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+        val columns = arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME)
+        val out = mutableListOf<Pair<Uri, String>>()
+        resolver.query(uri, columns, null, null, null)?.use { c ->
+            while (c.moveToNext()) {
+                val name = c.getString(1) ?: continue
+                out += DocumentsContract.buildDocumentUriUsingTree(tree, c.getString(0)) to name
+            }
+        }
+        return out
+    }
+
+    /** A short, readable name for the chosen folder, such as "Documents/OuiLearn". */
+    fun folderLabel(uri: String): String {
+        if (uri.isEmpty()) return ""
+        return try {
+            DocumentsContract.getTreeDocumentId(Uri.parse(uri)).substringAfter(':').ifEmpty { uri }
+        } catch (e: Exception) {
+            uri
+        }
+    }
+}
+
+class AutoBackupWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result {
+        val container = (applicationContext as OuiLearnApp).container
+        val settings = container.settings.current()
+        if (!settings.autoBackup) return Result.success()
+        // A failure waits for the next daily run; retrying sooner won't bring back a revoked folder.
+        return if (AutoBackup.run(applicationContext, container)) Result.success() else Result.failure()
+    }
+}

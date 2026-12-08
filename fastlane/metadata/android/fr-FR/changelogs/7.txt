@@ -1,0 +1,1 @@
+La première version candidate d’OuiLearn 1.0. Elle reprend tout ce qu’apporte la 0.4.0-beta et s’installe par-dessus n’importe quelle version précédente en gardant toute votre progression. Signalez-nous tout ce qui ne marche pas avant la 1.0 finale.

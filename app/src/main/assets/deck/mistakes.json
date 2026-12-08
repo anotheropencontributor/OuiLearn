@@ -1,0 +1,1427 @@
+{
+ "version": 3,
+ "categories": [
+  {
+   "id": "calques",
+   "title": "Said the English way"
+  },
+  {
+   "id": "verbs",
+   "title": "Verbs and their prepositions"
+  },
+  {
+   "id": "false-friends",
+   "title": "False friends"
+  },
+  {
+   "id": "grammar",
+   "title": "Grammar traps"
+  }
+ ],
+ "mistakes": [
+  {
+   "id": "age",
+   "category": "calques",
+   "level": "A1",
+   "title": "J'ai 20 ans, not « je suis 20 ans »",
+   "summary": "Age is something you have in French.",
+   "explanation": "French uses avoir for age: you 'have' years. « Je suis 20 ans » sounds like you are the number itself. The same goes for asking: « Tu as quel âge ? » or « Quel âge avez-vous ? ».",
+   "examples": [
+    {
+     "wrong": "Je suis vingt ans.",
+     "right": "J'ai vingt ans.",
+     "en": "I'm twenty."
+    },
+    {
+     "wrong": "Ma fille est trois.",
+     "right": "Ma fille a trois ans.",
+     "en": "My daughter is three."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "My brother is 30. → Mon frère ___ 30 ans.",
+     "choices": [
+      "est",
+      "a",
+      "fait"
+     ],
+     "answer": "a",
+     "why": "Age takes avoir: « il a 30 ans ». « Est » would make him the number, and « fait » is for how old someone looks or for measurements."
+    },
+    {
+     "prompt": "How old are you? (polite)",
+     "answer": "Quel âge avez-vous ?",
+     "accept": [
+      "Vous avez quel âge ?"
+     ],
+     "why": "You ask about age with avoir and âge. « Vous » keeps it polite; « Tu as quel âge ? » is the casual version."
+    },
+    {
+     "prompt": "Which is correct?",
+     "choices": [
+      "Elle est quarante ans.",
+      "Elle a quarante.",
+      "Elle a quarante ans."
+     ],
+     "answer": "Elle a quarante ans.",
+     "why": "Keep « ans »: « elle a quarante » on its own is unclear."
+    }
+   ]
+  },
+  {
+   "id": "avoir-faim",
+   "category": "calques",
+   "level": "A1",
+   "title": "Avoir faim, soif, peur, raison",
+   "summary": "Many states that English describes with 'to be' use avoir in French.",
+   "explanation": "You have hunger, thirst, fear, heat and cold: avoir faim, avoir soif, avoir peur, avoir chaud, avoir froid, avoir sommeil, avoir raison (to be right), avoir tort (to be wrong), avoir de la chance (to be lucky). With être, several of these mean something else entirely.",
+   "examples": [
+    {
+     "wrong": "Je suis faim.",
+     "right": "J'ai faim.",
+     "en": "I'm hungry."
+    },
+    {
+     "wrong": "Tu es raison.",
+     "right": "Tu as raison.",
+     "en": "You're right."
+    },
+    {
+     "wrong": "Nous sommes chanceux aujourd'hui.",
+     "right": "Nous avons de la chance aujourd'hui.",
+     "en": "We're lucky today."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "I'm scared. → J'___ peur.",
+     "choices": [
+      "ai",
+      "suis"
+     ],
+     "answer": "ai",
+     "why": "Fear is something you have: avoir peur. « Je suis peur » doesn't work, because peur is a noun, not an adjective."
+    },
+    {
+     "prompt": "You're wrong. (to a friend)",
+     "answer": "Tu as tort.",
+     "accept": [
+      "T'as tort."
+     ],
+     "why": "Being wrong is avoir tort, just as being right is avoir raison. « Tu es tort » is the English pattern and sounds wrong."
+    },
+    {
+     "prompt": "We're thirsty. → Nous ___ soif.",
+     "choices": [
+      "sommes",
+      "avons",
+      "faisons"
+     ],
+     "answer": "avons",
+     "why": "Thirst is something you have: avoir soif. Soif is a noun, so it can't follow être, and « faire soif » means to make someone thirsty."
+    },
+    {
+     "prompt": "She's sleepy.",
+     "answer": "Elle a sommeil.",
+     "why": "Sleepiness is something you have: avoir sommeil. « Elle est sommeil » is a direct copy of English."
+    }
+   ]
+  },
+  {
+   "id": "chaud-froid",
+   "category": "calques",
+   "level": "A1",
+   "title": "J'ai chaud, not « je suis chaud »",
+   "summary": "For how warm or cold you feel, use avoir.",
+   "explanation": "« J'ai chaud » and « j'ai froid » describe how you feel. « Je suis chaud » means 'I'm up for it' or, depending on the context, 'I'm horny', and « je suis froid » describes a cold personality. For the weather, use faire: « il fait chaud ».",
+   "examples": [
+    {
+     "wrong": "Je suis froid, tu peux fermer la fenêtre ?",
+     "right": "J'ai froid, tu peux fermer la fenêtre ?",
+     "en": "I'm cold, can you close the window?"
+    },
+    {
+     "wrong": "C'est chaud aujourd'hui.",
+     "right": "Il fait chaud aujourd'hui.",
+     "en": "It's hot today."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "I'm hot, I'm taking my jumper off. → ___ chaud, j'enlève mon pull.",
+     "choices": [
+      "Je suis",
+      "J'ai",
+      "Il fait"
+     ],
+     "answer": "J'ai",
+     "why": "For how your body feels, use avoir: j'ai chaud. « Je suis chaud » can mean you're keen or, in some contexts, aroused, and « il fait chaud » is about the weather."
+    },
+    {
+     "prompt": "It's cold outside. → ___ froid dehors.",
+     "choices": [
+      "Il fait",
+      "Il est",
+      "C'est"
+     ],
+     "answer": "Il fait",
+     "why": "Weather takes « il fait »."
+    },
+    {
+     "prompt": "Are you cold? (to a friend)",
+     "answer": "Tu as froid ?",
+     "accept": [
+      "As-tu froid ?",
+      "T'as froid ?"
+     ],
+     "why": "Feeling cold is avoir froid. « Tu es froid ? » would ask whether the person is cold-hearted or cold to the touch."
+    }
+   ]
+  },
+  {
+   "id": "plein",
+   "category": "calques",
+   "level": "A2",
+   "title": "Je n'ai plus faim, not « je suis plein »",
+   "summary": "Saying you're full after a meal.",
+   "explanation": "In France « je suis plein » sounds odd at best: plein is used for animals that are pregnant, and in familiar speech « être plein » can mean drunk. Say « j'ai assez mangé », « je n'ai plus faim », « j'ai bien mangé » or « j'ai trop mangé »; « je suis repu » is more literary. In Québec « je suis plein » is common in casual speech, but the other options work everywhere.",
+   "examples": [
+    {
+     "wrong": "Non merci, je suis plein.",
+     "right": "Non merci, je n'ai plus faim.",
+     "en": "No thanks, I'm full."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "No thanks, I'm full.",
+     "choices": [
+      "Non merci, je suis plein.",
+      "Non merci, j'ai assez mangé.",
+      "Non merci, je suis fini."
+     ],
+     "answer": "Non merci, j'ai assez mangé.",
+     "why": "« Je suis plein » is how people talk about being drunk, or an animal being pregnant, and « je suis fini » means you're done for. Say you've eaten enough instead."
+    },
+    {
+     "prompt": "I'm not hungry any more.",
+     "answer": "Je n'ai plus faim.",
+     "accept": [
+      "J'ai plus faim."
+     ],
+     "why": "Ne… plus means 'no longer': je n'ai plus faim. In speech people often drop the ne: « j'ai plus faim »."
+    }
+   ]
+  },
+  {
+   "id": "excite",
+   "category": "calques",
+   "level": "A2",
+   "title": "J'ai hâte, not « je suis excité »",
+   "summary": "Looking forward to something.",
+   "explanation": "« Excité » usually means agitated or sexually aroused. To say you're excited about something, use « j'ai hâte (de/que) », « je suis impatient(e) de » or « je me réjouis de ». In Québec « être excité » for 'looking forward' is more common, but « j'ai hâte » works everywhere.",
+   "examples": [
+    {
+     "wrong": "Je suis excité pour les vacances.",
+     "right": "J'ai hâte d'être en vacances.",
+     "en": "I'm excited for the holidays."
+    },
+    {
+     "wrong": "Je suis excitée de te voir.",
+     "right": "J'ai hâte de te voir.",
+     "en": "I'm excited to see you."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "I can't wait to see the film. → ___ de voir le film.",
+     "choices": [
+      "Je suis excité",
+      "J'ai hâte",
+      "Je suis chaud"
+     ],
+     "answer": "J'ai hâte",
+     "why": "Avoir hâte de is the natural way to say you can't wait. « Excité » often has a sexual meaning, and « je suis chaud » is slang for being up for something."
+    },
+    {
+     "prompt": "I'm looking forward to it!",
+     "answer": "J'ai hâte !",
+     "accept": [
+      "Je suis impatient !",
+      "Je suis impatiente !"
+     ],
+     "why": "« J'ai hâte ! » is the everyday way to look forward to something. « Je suis impatient » also works and agrees with who is speaking."
+    }
+   ]
+  },
+  {
+   "id": "sens",
+   "category": "calques",
+   "level": "B1",
+   "title": "Ça a du sens, not « ça fait du sens »",
+   "summary": "Saying something makes sense.",
+   "explanation": "« Faire sens » and « ça fait du sens » are calques of 'make sense'. They are common in Québec and spreading in France, but many people still hear them as anglicisms. Safer choices: « ça a du sens », « c'est logique », « ça se tient ».",
+   "examples": [
+    {
+     "wrong": "Ton explication fait du sens.",
+     "right": "Ton explication a du sens.",
+     "en": "Your explanation makes sense."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "That makes sense. (careful speech)",
+     "choices": [
+      "Ça fait du sens.",
+      "Ça a du sens.",
+      "Ça donne du sens."
+     ],
+     "answer": "Ça a du sens.",
+     "why": "In careful French, something has meaning: ça a du sens. « Ça fait du sens » is a calque of English; it's common in Québec speech but frowned upon in writing."
+    },
+    {
+     "prompt": "It's logical. / That makes sense.",
+     "answer": "C'est logique.",
+     "accept": [
+      "Ça se tient.",
+      "Ça a du sens."
+     ],
+     "why": "« C'est logique » and « ça se tient » are the most natural ways to say something makes sense."
+    }
+   ]
+  },
+  {
+   "id": "finir",
+   "category": "calques",
+   "level": "A2",
+   "title": "J'ai fini, not « je suis fini »",
+   "summary": "Saying you've finished.",
+   "explanation": "« J'ai fini » means 'I'm done'. « Je suis fini » means 'I'm finished' in the sense of 'my life is over' or 'I'm done for'.",
+   "examples": [
+    {
+     "wrong": "Je suis fini, on peut partir.",
+     "right": "J'ai fini, on peut partir.",
+     "en": "I'm done, we can go."
+    },
+    {
+     "wrong": "Tu es fini avec l'ordinateur ?",
+     "right": "Tu as fini avec l'ordinateur ?",
+     "en": "Are you done with the computer?"
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "Are you done? → Tu ___ fini ?",
+     "choices": [
+      "es",
+      "as"
+     ],
+     "answer": "as",
+     "why": "Finir takes avoir in the passé composé: tu as fini. « Tu es fini » means you're finished as a person, washed up."
+    },
+    {
+     "prompt": "I've finished my homework.",
+     "answer": "J'ai fini mes devoirs.",
+     "accept": [
+      "J'ai terminé mes devoirs."
+     ],
+     "why": "Finishing something uses avoir: j'ai fini. « Je suis fini » would mean 'I'm done for'."
+    }
+   ]
+  },
+  {
+   "id": "decision",
+   "category": "calques",
+   "level": "B1",
+   "title": "Prendre une décision, not « faire une décision »",
+   "summary": "Some English 'make' phrases use a different verb in French.",
+   "explanation": "You take decisions (prendre une décision), take a break (faire une pause), make an effort (faire un effort), make a mistake (faire une erreur), make friends (se faire des amis), make money (gagner de l'argent) and make sense (avoir du sens).",
+   "examples": [
+    {
+     "wrong": "J'ai fait une décision.",
+     "right": "J'ai pris une décision.",
+     "en": "I made a decision."
+    },
+    {
+     "wrong": "Il fait beaucoup d'argent.",
+     "right": "Il gagne beaucoup d'argent.",
+     "en": "He makes a lot of money."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "We have to make a decision. → Il faut ___ une décision.",
+     "choices": [
+      "faire",
+      "prendre",
+      "donner"
+     ],
+     "answer": "prendre",
+     "why": "In French you take a decision: prendre une décision. « Faire une décision » is a calque of English."
+    },
+    {
+     "prompt": "She makes a lot of money. → Elle ___ beaucoup d'argent.",
+     "choices": [
+      "fait",
+      "gagne",
+      "prend"
+     ],
+     "answer": "gagne",
+     "why": "Money is earned: gagner de l'argent. « Faire de l'argent » exists in Québec, but gagner works everywhere."
+    },
+    {
+     "prompt": "I made friends at university.",
+     "answer": "Je me suis fait des amis à la fac.",
+     "accept": [
+      "Je me suis fait des amis à l'université."
+     ],
+     "why": "Making friends is se faire des amis, with the reflexive se. In the passé composé it takes être: je me suis fait."
+    }
+   ]
+  },
+  {
+   "id": "il-y-a",
+   "category": "calques",
+   "level": "A2",
+   "title": "Il y a deux ans = two years ago",
+   "summary": "'Ago' comes before the time in French.",
+   "explanation": "'Two years ago' is « il y a deux ans ». « Avant deux ans » means something else, and « deux ans il y a » isn't French. Don't confuse it with « dans deux ans » (in two years' time).",
+   "examples": [
+    {
+     "wrong": "Je suis arrivé deux ans il y a.",
+     "right": "Je suis arrivé il y a deux ans.",
+     "en": "I arrived two years ago."
+    },
+    {
+     "wrong": "Avant trois jours, j'étais à Lyon.",
+     "right": "Il y a trois jours, j'étais à Lyon.",
+     "en": "Three days ago I was in Lyon."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "I saw her a week ago. → Je l'ai vue ___ une semaine.",
+     "choices": [
+      "avant",
+      "il y a",
+      "depuis"
+     ],
+     "answer": "il y a",
+     "why": "'Ago' is il y a, placed before the time. « Avant » needs a reference point (before Monday), and « depuis » is for something still going on."
+    },
+    {
+     "prompt": "I'm leaving in two days. → Je pars ___ deux jours.",
+     "choices": [
+      "il y a",
+      "dans",
+      "en"
+     ],
+     "answer": "dans",
+     "why": "« Dans » points to the future."
+    },
+    {
+     "prompt": "ten minutes ago",
+     "answer": "il y a dix minutes",
+     "why": "Il y a comes before the length of time: il y a dix minutes. « Dix minutes il y a » keeps the English word order and doesn't work."
+    }
+   ]
+  },
+  {
+   "id": "no-preposition",
+   "category": "verbs",
+   "level": "A2",
+   "title": "Chercher, attendre, écouter: no preposition",
+   "summary": "Some verbs take a direct object in French where English adds 'for', 'to' or 'at'.",
+   "explanation": "chercher = to look for, attendre = to wait for, écouter = to listen to, regarder = to look at, demander = to ask for, payer = to pay for. Adding « pour » or « à » after them is a classic English speaker's mistake.",
+   "examples": [
+    {
+     "wrong": "J'attends pour le bus.",
+     "right": "J'attends le bus.",
+     "en": "I'm waiting for the bus."
+    },
+    {
+     "wrong": "Je cherche pour mes clés.",
+     "right": "Je cherche mes clés.",
+     "en": "I'm looking for my keys."
+    },
+    {
+     "wrong": "Elle écoute à la radio.",
+     "right": "Elle écoute la radio.",
+     "en": "She's listening to the radio."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "I'm looking for a flat. → Je cherche ___ appartement.",
+     "choices": [
+      "pour un",
+      "un",
+      "à un"
+     ],
+     "answer": "un",
+     "why": "Chercher already means 'to look for', so no preposition: je cherche un appartement. « Chercher pour » is an English calque."
+    },
+    {
+     "prompt": "We're waiting for the train.",
+     "answer": "On attend le train.",
+     "accept": [
+      "Nous attendons le train."
+     ],
+     "why": "Attendre already means 'to wait for': on attend le train. Adding « pour » is a common English-speaker mistake."
+    },
+    {
+     "prompt": "He paid for the drinks. → Il a payé ___ boissons.",
+     "choices": [
+      "pour les",
+      "les"
+     ],
+     "answer": "les",
+     "why": "Payer takes the thing directly: payer les boissons. You only use pour when saying who you paid for: payer pour quelqu'un."
+    },
+    {
+     "prompt": "Listen to me!",
+     "answer": "Écoute-moi !",
+     "accept": [
+      "Écoutez-moi !"
+     ],
+     "why": "Écouter already means 'to listen to', so the pronoun attaches directly: écoute-moi. There's no « à »."
+    }
+   ]
+  },
+  {
+   "id": "needs-a",
+   "category": "verbs",
+   "level": "A2",
+   "title": "Téléphoner à, répondre à, ressembler à",
+   "summary": "The opposite trap: verbs that need à where English has none.",
+   "explanation": "téléphoner à quelqu'un (to phone someone), répondre à (to answer), ressembler à (to look like), obéir à (to obey), plaire à (to please), demander à quelqu'un (to ask someone), dire à quelqu'un (to tell someone). With a pronoun this becomes lui/leur: « je lui téléphone ».",
+   "examples": [
+    {
+     "wrong": "Je dois téléphoner ma mère.",
+     "right": "Je dois téléphoner à ma mère.",
+     "en": "I have to call my mother."
+    },
+    {
+     "wrong": "Il n'a pas répondu la question.",
+     "right": "Il n'a pas répondu à la question.",
+     "en": "He didn't answer the question."
+    },
+    {
+     "wrong": "Tu ressembles ton père.",
+     "right": "Tu ressembles à ton père.",
+     "en": "You look like your father."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "Answer the email. → Réponds ___ mail.",
+     "choices": [
+      "le",
+      "au",
+      "à le"
+     ],
+     "answer": "au",
+     "why": "à + le = au."
+    },
+    {
+     "prompt": "I'll call him tomorrow.",
+     "answer": "Je lui téléphone demain.",
+     "accept": [
+      "Je vais lui téléphoner demain.",
+      "Je l'appelle demain.",
+      "Je vais l'appeler demain."
+     ],
+     "why": "Appeler takes a direct object (je l'appelle); téléphoner takes à (je lui téléphone)."
+    },
+    {
+     "prompt": "She looks like her sister. → Elle ressemble ___ sœur.",
+     "choices": [
+      "sa",
+      "à sa",
+      "de sa"
+     ],
+     "answer": "à sa",
+     "why": "Ressembler always takes à: elle ressemble à sa sœur. Without à the sentence is incomplete, and de is the wrong preposition."
+    }
+   ]
+  },
+  {
+   "id": "visiter",
+   "category": "verbs",
+   "level": "A2",
+   "title": "Rendre visite à une personne, visiter un lieu",
+   "summary": "Visiting people and visiting places use different verbs.",
+   "explanation": "You « visitez » a place (un musée, une ville) but you « rendez visite à » a person. In Québec « visiter quelqu'un » is common in speech; elsewhere it sounds wrong. « Aller voir quelqu'un » works everywhere.",
+   "examples": [
+    {
+     "wrong": "Je vais visiter mes grands-parents.",
+     "right": "Je vais rendre visite à mes grands-parents.",
+     "en": "I'm going to visit my grandparents."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "We visited the Louvre. → Nous avons ___ le Louvre.",
+     "choices": [
+      "visité",
+      "rendu visite à"
+     ],
+     "answer": "visité",
+     "why": "Visiter is for places: museums, cities, flats for sale. « Rendre visite à » is for people."
+    },
+    {
+     "prompt": "I'm visiting a friend this weekend.",
+     "choices": [
+      "Je visite un ami ce week-end.",
+      "Je rends visite à un ami ce week-end."
+     ],
+     "answer": "Je rends visite à un ami ce week-end.",
+     "why": "Visiting a person is rendre visite à quelqu'un. « Visiter un ami » sounds like you're touring him like a monument."
+    },
+    {
+     "prompt": "I'm going to see my aunt.",
+     "answer": "Je vais voir ma tante.",
+     "accept": [
+      "Je vais rendre visite à ma tante."
+     ],
+     "why": "« Aller voir » is the everyday way to visit someone. « Rendre visite à » is a little more formal."
+    }
+   ]
+  },
+  {
+   "id": "savoir-connaitre",
+   "category": "verbs",
+   "level": "A2",
+   "title": "Savoir or connaître?",
+   "summary": "Two verbs for 'to know'.",
+   "explanation": "Connaître is for people, places and things you're familiar with: « je connais Paris », « tu connais Léa ? ». Savoir is for facts, information and skills, and it can be followed by a clause or an infinitive: « je sais qu'il vient », « elle sait nager », « tu sais où il habite ? ».",
+   "examples": [
+    {
+     "wrong": "Je sais Marie depuis dix ans.",
+     "right": "Je connais Marie depuis dix ans.",
+     "en": "I've known Marie for ten years."
+    },
+    {
+     "wrong": "Tu connais nager ?",
+     "right": "Tu sais nager ?",
+     "en": "Can you swim?"
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "Do you know where the station is? → Tu ___ où est la gare ?",
+     "choices": [
+      "connais",
+      "sais"
+     ],
+     "answer": "sais",
+     "why": "Savoir is for facts and information, such as where something is. Connaître is for being familiar with people and places."
+    },
+    {
+     "prompt": "I don't know this restaurant. → Je ne ___ pas ce restaurant.",
+     "choices": [
+      "sais",
+      "connais"
+     ],
+     "answer": "connais",
+     "why": "Connaître is for being familiar with a place, person or thing: je ne connais pas ce restaurant. Savoir can't take a noun like this."
+    },
+    {
+     "prompt": "She can speak three languages. → Elle ___ parler trois langues.",
+     "choices": [
+      "connaît",
+      "sait"
+     ],
+     "answer": "sait",
+     "why": "Savoir + infinitive means knowing how to do something: elle sait parler trois langues. Connaître never takes an infinitive."
+    }
+   ]
+  },
+  {
+   "id": "actuellement",
+   "category": "false-friends",
+   "level": "B1",
+   "title": "Actuellement = currently",
+   "summary": "Not 'actually'.",
+   "explanation": "« Actuellement » means 'at the moment, currently'. For 'actually', use « en fait », « en réalité » or « à vrai dire ». The adjective « actuel » means 'current' too: « la situation actuelle ».",
+   "examples": [
+    {
+     "wrong": "Actuellement, je n'aime pas le café.",
+     "right": "En fait, je n'aime pas le café.",
+     "en": "Actually, I don't like coffee."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "Actually, I've changed my mind.",
+     "choices": [
+      "Actuellement, j'ai changé d'avis.",
+      "En fait, j'ai changé d'avis."
+     ],
+     "answer": "En fait, j'ai changé d'avis.",
+     "why": "Actuellement means 'currently', not 'actually'. 'Actually' is en fait or en réalité."
+    },
+    {
+     "prompt": "« Il est actuellement en réunion » means…",
+     "choices": [
+      "He's actually in a meeting.",
+      "He's in a meeting at the moment."
+     ],
+     "answer": "He's in a meeting at the moment.",
+     "why": "Actuellement means 'at the moment'. There's no surprise or correction in it, unlike English 'actually'."
+    },
+    {
+     "prompt": "the current government",
+     "answer": "le gouvernement actuel",
+     "why": "Actuel means 'current' or 'present', so le gouvernement actuel is the one in power now."
+    }
+   ]
+  },
+  {
+   "id": "eventuellement",
+   "category": "false-friends",
+   "level": "B1",
+   "title": "Éventuellement = possibly",
+   "summary": "Not 'eventually'.",
+   "explanation": "« Éventuellement » means 'possibly, if need be'. For 'eventually', say « finalement », « au bout du compte » or « tôt ou tard ».",
+   "examples": [
+    {
+     "wrong": "Il a éventuellement trouvé un travail.",
+     "right": "Il a finalement trouvé un travail.",
+     "en": "He eventually found a job."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "Eventually, we went home.",
+     "choices": [
+      "Éventuellement, on est rentrés.",
+      "Finalement, on est rentrés."
+     ],
+     "answer": "Finalement, on est rentrés.",
+     "why": "Éventuellement means 'possibly', not 'eventually'. For 'in the end', use finalement or au bout du compte."
+    },
+    {
+     "prompt": "« On pourrait éventuellement décaler la réunion » means…",
+     "choices": [
+      "We could possibly move the meeting.",
+      "We will eventually move the meeting."
+     ],
+     "answer": "We could possibly move the meeting.",
+     "why": "Éventuellement means 'possibly' or 'if need be'. Nothing has been decided; it's only a suggestion."
+    }
+   ]
+  },
+  {
+   "id": "librairie",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Librairie = bookshop",
+   "summary": "A library is une bibliothèque.",
+   "explanation": "A « librairie » sells books. A « bibliothèque » lends them, and is also a bookcase.",
+   "examples": [
+    {
+     "wrong": "J'emprunte des livres à la librairie.",
+     "right": "J'emprunte des livres à la bibliothèque.",
+     "en": "I borrow books from the library."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "I bought this novel at the bookshop. → Je l'ai acheté à la ___.",
+     "choices": [
+      "librairie",
+      "bibliothèque"
+     ],
+     "answer": "librairie",
+     "why": "A librairie sells books: it's a bookshop. A bibliothèque lends them: it's a library."
+    },
+    {
+     "prompt": "the university library",
+     "answer": "la bibliothèque universitaire",
+     "accept": [
+      "la bibliothèque de l'université",
+      "la BU"
+     ],
+     "why": "A library is une bibliothèque; at a university it's often shortened to la BU. Une librairie is a bookshop."
+    }
+   ]
+  },
+  {
+   "id": "assister",
+   "category": "false-friends",
+   "level": "B1",
+   "title": "Assister à = to attend",
+   "summary": "To assist is aider.",
+   "explanation": "« Assister à » means to attend or be present at: « assister à un cours, à une réunion ». To help is « aider ». « Assister quelqu'un » exists but is formal (to assist a surgeon, for example).",
+   "examples": [
+    {
+     "wrong": "J'ai assisté mon voisin à déménager.",
+     "right": "J'ai aidé mon voisin à déménager.",
+     "en": "I helped my neighbour move."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "I attended the conference. → J'ai ___ la conférence.",
+     "choices": [
+      "assisté à",
+      "aidé",
+      "attendu"
+     ],
+     "answer": "assisté à",
+     "why": "Attendre means to wait."
+    },
+    {
+     "prompt": "Can you help me? → Tu peux m'___ ?",
+     "choices": [
+      "assister",
+      "aider"
+     ],
+     "answer": "aider",
+     "why": "To help is aider. « Assister quelqu'un » is formal, like a professional assistant, and « assister à » means to attend."
+    }
+   ]
+  },
+  {
+   "id": "sensible",
+   "category": "false-friends",
+   "level": "B1",
+   "title": "Sensible = sensitive",
+   "summary": "Sensible in English is raisonnable.",
+   "explanation": "« Sensible » means sensitive: « une peau sensible », « il est très sensible ». For a sensible person or decision, use « raisonnable », « sensé » or « judicieux ».",
+   "examples": [
+    {
+     "wrong": "C'est une décision très sensible.",
+     "right": "C'est une décision très raisonnable.",
+     "en": "It's a very sensible decision."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "She's very sensitive to criticism. → Elle est très ___ aux critiques.",
+     "choices": [
+      "sensible",
+      "sensée",
+      "raisonnable"
+     ],
+     "answer": "sensible",
+     "why": "Sensible means 'sensitive'. Sensé and raisonnable mean 'sensible' in the English sense, so they don't fit here."
+    },
+    {
+     "prompt": "That's a sensible idea.",
+     "choices": [
+      "C'est une idée sensible.",
+      "C'est une idée judicieuse."
+     ],
+     "answer": "C'est une idée judicieuse.",
+     "why": "A sensible idea is judicieuse, sensée or raisonnable. « Une idée sensible » would be a touchy, delicate idea."
+    }
+   ]
+  },
+  {
+   "id": "rester",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Rester = to stay",
+   "summary": "To rest is se reposer.",
+   "explanation": "« Rester » means to stay or remain: « je reste à la maison ». To rest is « se reposer ». « Le reste » means 'the rest' in the sense of what's left.",
+   "examples": [
+    {
+     "wrong": "Je suis fatigué, je vais rester un peu.",
+     "right": "Je suis fatigué, je vais me reposer un peu.",
+     "en": "I'm tired, I'm going to rest a bit."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "We're staying in tonight. → On ___ à la maison ce soir.",
+     "choices": [
+      "se repose",
+      "reste"
+     ],
+     "answer": "reste",
+     "why": "Rester means 'to stay'. « Se reposer » means to rest, which is a different thing."
+    },
+    {
+     "prompt": "You need to rest.",
+     "answer": "Tu dois te reposer.",
+     "accept": [
+      "Il faut que tu te reposes.",
+      "Vous devez vous reposer."
+     ],
+     "why": "Resting is se reposer, with the reflexive pronoun. « Tu dois rester » would mean you have to stay."
+    }
+   ]
+  },
+  {
+   "id": "demander",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Demander = to ask",
+   "summary": "To demand is exiger.",
+   "explanation": "« Demander » is the everyday verb for asking: « demander l'heure », « demander à quelqu'un de faire quelque chose ». It is never as strong as 'demand', which is « exiger ».",
+   "examples": [
+    {
+     "wrong": "Je demande une explication immédiatement !",
+     "right": "J'exige une explication immédiatement !",
+     "en": "I demand an explanation right now!"
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "Ask the waiter for the bill. → ___ l'addition au serveur.",
+     "choices": [
+      "Demande",
+      "Exige"
+     ],
+     "answer": "Demande",
+     "why": "Demander just means 'to ask'. Exiger means 'to demand', which would be rude with a waiter."
+    },
+    {
+     "prompt": "The union is demanding a pay rise. → Le syndicat ___ une augmentation.",
+     "choices": [
+      "demande",
+      "exige"
+     ],
+     "answer": "exige",
+     "why": "« Demande » would also be correct, but weaker: it's a request, not a demand."
+    }
+   ]
+  },
+  {
+   "id": "depuis",
+   "category": "grammar",
+   "level": "A2",
+   "title": "Depuis + present tense",
+   "summary": "For something that started in the past and is still going on.",
+   "explanation": "English says 'I have lived here for three years'. French uses the present: « j'habite ici depuis trois ans ». The passé composé (« j'ai habité ») would mean you no longer live there. « Ça fait trois ans que j'habite ici » and « il y a trois ans que… » work the same way. In the negative, the passé composé is right: « je ne l'ai pas vu depuis deux ans » (I haven't seen him for two years), because what has lasted is the not seeing.",
+   "examples": [
+    {
+     "wrong": "J'ai étudié le français depuis deux ans.",
+     "right": "J'étudie le français depuis deux ans.",
+     "en": "I've been studying French for two years."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "We've known each other for ten years. → On ___ depuis dix ans.",
+     "choices": [
+      "s'est connus",
+      "se connaît",
+      "se connaissait"
+     ],
+     "answer": "se connaît",
+     "why": "With depuis, French uses the present for something that started in the past and still goes on: on se connaît depuis dix ans. The past tenses would mean it's over."
+    },
+    {
+     "prompt": "I've been waiting for twenty minutes.",
+     "answer": "J'attends depuis vingt minutes.",
+     "accept": [
+      "Ça fait vingt minutes que j'attends."
+     ],
+     "why": "Still waiting means the present tense with depuis: j'attends depuis vingt minutes. « Ça fait… que » says the same thing."
+    },
+    {
+     "prompt": "Which means you still work there?",
+     "choices": [
+      "J'ai travaillé chez eux pendant cinq ans.",
+      "Je travaille chez eux depuis cinq ans."
+     ],
+     "answer": "Je travaille chez eux depuis cinq ans.",
+     "why": "Present tense + depuis means it's still true now. The passé composé with pendant means it's over."
+    }
+   ]
+  },
+  {
+   "id": "pendant-pour",
+   "category": "grammar",
+   "level": "B1",
+   "title": "Pendant, pour or depuis?",
+   "summary": "Three ways to say 'for' with a length of time.",
+   "explanation": "Pendant is for a period that is over or simply measured: « j'ai dormi pendant huit heures ». Pour is for a planned period, mostly with partir, venir, être là: « je pars pour une semaine ». Depuis is for something still going on (with the present). Often pendant can simply be dropped: « j'ai dormi huit heures ».",
+   "examples": [
+    {
+     "wrong": "J'ai vécu à Rome depuis deux ans.",
+     "right": "J'ai vécu à Rome pendant deux ans.",
+     "en": "I lived in Rome for two years."
+    },
+    {
+     "wrong": "Je pars à Londres pendant trois jours.",
+     "right": "Je pars à Londres pour trois jours.",
+     "en": "I'm going to London for three days."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "He studied in Montréal for a year. → Il a étudié à Montréal ___ un an.",
+     "choices": [
+      "depuis",
+      "pendant",
+      "pour"
+     ],
+     "answer": "pendant",
+     "why": "Pendant is for a length of time that is over or seen as a whole. Depuis is for something still going on, and pour is for a planned length."
+    },
+    {
+     "prompt": "I'm going away for the weekend. → Je pars ___ le week-end.",
+     "choices": [
+      "depuis",
+      "pendant",
+      "pour"
+     ],
+     "answer": "pour",
+     "why": "Pour is for a planned length of time, usually with partir, venir or aller. Pendant describes how long something lasts or lasted."
+    },
+    {
+     "prompt": "She's been ill for a week. → Elle est malade ___ une semaine.",
+     "choices": [
+      "depuis",
+      "pendant",
+      "pour"
+     ],
+     "answer": "depuis",
+     "why": "She is still ill, so it's the present tense with depuis. Pendant would describe a finished period."
+    }
+   ]
+  },
+  {
+   "id": "places",
+   "category": "grammar",
+   "level": "A2",
+   "title": "En France, au Canada, à Paris",
+   "summary": "Which preposition goes with which place.",
+   "explanation": "Cities: à (à Paris, à Montréal). Feminine countries and continents, usually ending in -e: en (en France, en Italie, en Europe). Masculine countries: au (au Canada, au Japon, au Mexique). Plural countries: aux (aux États-Unis). Masculine countries starting with a vowel take en (en Iran). The same rule covers Québec: « au Québec » for the province, « à Québec » for the city.",
+   "examples": [
+    {
+     "wrong": "Je vais à la France.",
+     "right": "Je vais en France.",
+     "en": "I'm going to France."
+    },
+    {
+     "wrong": "J'habite en Canada.",
+     "right": "J'habite au Canada.",
+     "en": "I live in Canada."
+    },
+    {
+     "wrong": "Elle travaille en États-Unis.",
+     "right": "Elle travaille aux États-Unis.",
+     "en": "She works in the United States."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "in Japan",
+     "choices": [
+      "en Japon",
+      "au Japon",
+      "à Japon"
+     ],
+     "answer": "au Japon",
+     "why": "Masculine countries take au: au Japon, au Canada. En is for feminine countries, and à is for cities."
+    },
+    {
+     "prompt": "in Portugal",
+     "choices": [
+      "en Portugal",
+      "au Portugal"
+     ],
+     "answer": "au Portugal",
+     "why": "Le Portugal is masculine, so it's au Portugal. Countries that don't end in -e are usually masculine."
+    },
+    {
+     "prompt": "in Italy",
+     "choices": [
+      "en Italie",
+      "à l'Italie",
+      "au Italie"
+     ],
+     "answer": "en Italie",
+     "why": "L'Italie is feminine, so it's en Italie. Most countries ending in -e are feminine and take en."
+    },
+    {
+     "prompt": "I live in Québec City.",
+     "answer": "J'habite à Québec.",
+     "accept": [
+      "Je vis à Québec."
+     ],
+     "why": "Québec the city takes à; the province takes au."
+    }
+   ]
+  },
+  {
+   "id": "cest-il-est",
+   "category": "grammar",
+   "level": "B1",
+   "title": "C'est or il est?",
+   "summary": "Describing people and things.",
+   "explanation": "Use « il/elle est » + a bare noun of profession, nationality or religion, or + an adjective: « il est médecin », « elle est canadienne ». Use « c'est » + a determiner: « c'est un médecin », « c'est une amie », and for a general comment: « c'est difficile ». « Il est un médecin » is the mistake to avoid.",
+   "examples": [
+    {
+     "wrong": "Il est un bon professeur.",
+     "right": "C'est un bon professeur.",
+     "en": "He's a good teacher."
+    },
+    {
+     "wrong": "C'est avocate.",
+     "right": "Elle est avocate.",
+     "en": "She's a lawyer."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "She's an engineer. → ___ ingénieure.",
+     "choices": [
+      "C'est",
+      "Elle est",
+      "Elle est une"
+     ],
+     "answer": "Elle est",
+     "why": "With a job and no article, use il est / elle est: elle est ingénieure. « C'est » needs an article (c'est une ingénieure), and « elle est une » is a direct copy of English."
+    },
+    {
+     "prompt": "He's a nice guy. → ___ un type sympa.",
+     "choices": [
+      "Il est",
+      "C'est"
+     ],
+     "answer": "C'est",
+     "why": "As soon as there's an article and a noun, use c'est: c'est un type sympa. « Il est un type » sounds wrong."
+    },
+    {
+     "prompt": "Learning French? It's hard but fun. → ___ difficile mais amusant.",
+     "choices": [
+      "Il est",
+      "C'est"
+     ],
+     "answer": "C'est",
+     "why": "When « it » refers to an idea or a whole situation rather than a noun, use c'est."
+    }
+   ]
+  },
+  {
+   "id": "etre-avoir",
+   "category": "grammar",
+   "level": "A2",
+   "title": "Je suis allé: verbs that take être",
+   "summary": "Most verbs use avoir in the passé composé, but not all.",
+   "explanation": "Verbs of movement and change of state take être: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir, devenir, retourner, and their compounds (revenir, rentrer). All reflexive verbs do too: « je me suis levé ». With être, the past participle agrees with the subject: « elle est partie ».",
+   "examples": [
+    {
+     "wrong": "J'ai allé au cinéma.",
+     "right": "Je suis allé au cinéma.",
+     "en": "I went to the cinema."
+    },
+    {
+     "wrong": "Elle a né en 1990.",
+     "right": "Elle est née en 1990.",
+     "en": "She was born in 1990."
+    },
+    {
+     "wrong": "Je m'ai réveillé tard.",
+     "right": "Je me suis réveillé tard.",
+     "en": "I woke up late."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "We arrived late. → Nous ___ arrivés en retard.",
+     "choices": [
+      "avons",
+      "sommes"
+     ],
+     "answer": "sommes",
+     "why": "Arriver is one of the verbs of movement that take être: nous sommes arrivés. The past participle agrees with the subject."
+    },
+    {
+     "prompt": "She went out last night.",
+     "answer": "Elle est sortie hier soir.",
+     "why": "Sortir takes être when it has no object, and the participle agrees: elle est sortie."
+    },
+    {
+     "prompt": "They got up early. → Ils ___ levés tôt.",
+     "choices": [
+      "ont",
+      "se sont",
+      "sont"
+     ],
+     "answer": "se sont",
+     "why": "Every reflexive verb takes être in the passé composé: ils se sont levés. Don't forget the se."
+    },
+    {
+     "prompt": "I ate a croissant. → J'___ mangé un croissant.",
+     "choices": [
+      "ai",
+      "suis"
+     ],
+     "answer": "ai",
+     "why": "Most verbs, including manger, take avoir: j'ai mangé. Être is only for a small group of movement verbs and reflexive verbs."
+    }
+   ]
+  },
+  {
+   "id": "subjonctif",
+   "category": "grammar",
+   "level": "B1",
+   "title": "Il faut que + subjonctif",
+   "summary": "Some phrases always trigger the subjunctive.",
+   "explanation": "After il faut que, vouloir que, bien que, pour que, avant que, à moins que, je doute que and emotions (je suis content que, j'ai peur que), use the subjunctive: « il faut que tu viennes ». Not after espérer que, penser que (positive), après que or parce que, which take the indicative.",
+   "examples": [
+    {
+     "wrong": "Il faut que tu viens.",
+     "right": "Il faut que tu viennes.",
+     "en": "You have to come."
+    },
+    {
+     "wrong": "Bien qu'il est fatigué, il travaille.",
+     "right": "Bien qu'il soit fatigué, il travaille.",
+     "en": "Although he's tired, he's working."
+    },
+    {
+     "wrong": "J'espère que tu sois là.",
+     "right": "J'espère que tu seras là.",
+     "en": "I hope you'll be there."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "I want you to come. → Je veux que tu ___.",
+     "choices": [
+      "viens",
+      "viennes",
+      "venir"
+     ],
+     "answer": "viennes",
+     "why": "Vouloir que + a different subject triggers the subjunctive: que tu viennes. « Viens » is the indicative, and the infinitive only works with the same subject (je veux venir)."
+    },
+    {
+     "prompt": "I hope it's nice tomorrow. → J'espère qu'il ___ beau demain.",
+     "choices": [
+      "fasse",
+      "fera"
+     ],
+     "answer": "fera",
+     "why": "Espérer takes the indicative."
+    },
+    {
+     "prompt": "before he leaves",
+     "answer": "avant qu'il parte",
+     "accept": [
+      "avant qu'il ne parte"
+     ],
+     "why": "Avant que always takes the subjunctive: avant qu'il parte. The ne in « avant qu'il ne parte » is optional and formal; it doesn't make it negative."
+    },
+    {
+     "prompt": "Although she's busy… → Bien qu'elle ___ occupée…",
+     "choices": [
+      "est",
+      "soit",
+      "sera"
+     ],
+     "answer": "soit",
+     "why": "Bien que always takes the subjunctive, so être becomes soit. « Est » and « sera » are the indicative."
+    }
+   ]
+  },
+  {
+   "id": "en-y",
+   "category": "grammar",
+   "level": "B1",
+   "title": "Don't drop en and y",
+   "summary": "French needs a pronoun where English can leave it out.",
+   "explanation": "If you've mentioned a quantity, keep it with « en »: « Tu as des frères ? — Oui, j'en ai deux. » Without en, « j'ai deux » sounds unfinished. For a place or « à + thing », use « y »: « Tu vas à la plage ? — Oui, j'y vais. » « Je pense à mon examen » → « j'y pense ».",
+   "examples": [
+    {
+     "wrong": "— Tu as des enfants ? — Oui, j'ai trois.",
+     "right": "— Tu as des enfants ? — Oui, j'en ai trois.",
+     "en": "'Do you have children?' 'Yes, I have three.'"
+    },
+    {
+     "wrong": "— Tu vas à Lyon demain ? — Oui, je vais.",
+     "right": "— Tu vas à Lyon demain ? — Oui, j'y vais.",
+     "en": "'Are you going to Lyon tomorrow?' 'Yes, I am.'"
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "'Do you want some coffee?' 'Yes, I'd like some.' → Oui, j'___ veux bien.",
+     "choices": [
+      "y",
+      "en",
+      "le"
+     ],
+     "answer": "en",
+     "why": "En replaces a quantity or something introduced by de (du café). Y replaces a place or à + thing, and le replaces a definite object."
+    },
+    {
+     "prompt": "'Have you been to Paris?' 'Yes, I've been there twice.'",
+     "answer": "Oui, j'y suis allé deux fois.",
+     "accept": [
+      "Oui, j'y suis allée deux fois."
+     ],
+     "why": "Y replaces a place already mentioned: y = à Paris. French can't leave it out the way English drops 'there'."
+    },
+    {
+     "prompt": "'How many tickets do you have?' 'I have four.' → J'___ ai quatre.",
+     "choices": [
+      "en",
+      "y",
+      "les"
+     ],
+     "answer": "en",
+     "why": "With a number, French needs en to stand for 'of them': j'en ai quatre. « Je les ai quatre » doesn't work."
+    }
+   ]
+  },
+  {
+   "id": "pas-de",
+   "category": "grammar",
+   "level": "A2",
+   "title": "Pas de, not « pas du »",
+   "summary": "After a negative, du, de la and des usually become de.",
+   "explanation": "« J'ai du pain » becomes « je n'ai pas de pain ». « Il y a des problèmes » becomes « il n'y a pas de problèmes ». The exception is être: « ce n'est pas du vin, c'est du jus ».",
+   "examples": [
+    {
+     "wrong": "Je n'ai pas du temps.",
+     "right": "Je n'ai pas de temps.",
+     "en": "I don't have time."
+    },
+    {
+     "wrong": "Il n'y a plus des tomates.",
+     "right": "Il n'y a plus de tomates.",
+     "en": "There are no tomatoes left."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "I don't eat meat. → Je ne mange pas ___ viande.",
+     "choices": [
+      "de la",
+      "de",
+      "la"
+     ],
+     "answer": "de",
+     "why": "After a negative, du, de la and des become de: je ne mange pas de viande. The exception is être: ce n'est pas de la viande."
+    },
+    {
+     "prompt": "We don't have any money.",
+     "answer": "On n'a pas d'argent.",
+     "accept": [
+      "Nous n'avons pas d'argent.",
+      "On a pas d'argent."
+     ],
+     "why": "Pas de becomes pas d' before a vowel: pas d'argent. In speech people often drop the ne."
+    },
+    {
+     "prompt": "It's not water, it's vodka. → Ce n'est pas ___ eau, c'est de la vodka.",
+     "choices": [
+      "d'",
+      "de l'"
+     ],
+     "answer": "de l'",
+     "why": "After être the partitive stays."
+    }
+   ]
+  },
+  {
+   "id": "bon-bien",
+   "category": "grammar",
+   "level": "A2",
+   "title": "Bon or bien?",
+   "summary": "Adjective or adverb.",
+   "explanation": "Bon is an adjective: it describes a noun (« un bon film ») and follows être for taste or correctness (« c'est bon »). Bien is an adverb: it describes how something is done (« il chante bien ») and follows être for judgements (« c'est bien », 'that's good/great'). « Tu parles bon français » is wrong; say « tu parles bien français ».",
+   "examples": [
+    {
+     "wrong": "Elle parle très bon.",
+     "right": "Elle parle très bien.",
+     "en": "She speaks very well."
+    },
+    {
+     "wrong": "C'est un bien restaurant.",
+     "right": "C'est un bon restaurant.",
+     "en": "It's a good restaurant."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "He cooks well. → Il cuisine ___.",
+     "choices": [
+      "bon",
+      "bien"
+     ],
+     "answer": "bien",
+     "why": "Bien is an adverb: it describes how he cooks. Bon is an adjective and describes a noun."
+    },
+    {
+     "prompt": "This cake is good! → Ce gâteau est ___ !",
+     "choices": [
+      "bon",
+      "bien"
+     ],
+     "answer": "bon",
+     "why": "Bon is an adjective and describes the cake itself, how it tastes. Bien would describe how something is done."
+    },
+    {
+     "prompt": "You passed? Great! → Tu as réussi ? C'est ___ !",
+     "choices": [
+      "bon",
+      "bien"
+     ],
+     "answer": "bien",
+     "why": "C'est bien gives a judgement on a situation or an action: well done. C'est bon is about taste, or means 'that's fine, enough'."
+    }
+   ]
+  },
+  {
+   "id": "punctuation-spacing",
+   "category": "grammar",
+   "level": "A2",
+   "verbatim": true,
+   "title": "Tu viens ? or Tu viens? France and Québec space punctuation differently",
+   "summary": "Where the space goes before ? ! : ; depends on which French you write.",
+   "explanation": "In France, a short no-break space goes before ? ! ; and a no-break space before a colon, as in « Tu viens ? », « Attention ! », « Il a dit : non ». In Québec, the Office québécois de la langue française recommends no space before ? ! ;, but keeps the space before a colon, as in « Tu viens? », « Attention! », « Il a dit : non ». Both put spaces inside guillemets: « bonjour ». OuiLearn shows cards in the style of the French you chose in Settings. Either way, never put a space before a comma or a full stop.",
+   "drills": [
+    {
+     "prompt": "Written in France, which is correct?",
+     "choices": [
+      "Tu viens ?",
+      "Tu viens?"
+     ],
+     "answer": "Tu viens ?",
+     "why": "France puts a short no-break space before ? ! and ;. Without it, the sentence looks Québécois or English."
+    },
+    {
+     "prompt": "Written in Québec, which follows the OQLF?",
+     "choices": [
+      "Tu viens ?",
+      "Tu viens?"
+     ],
+     "answer": "Tu viens?",
+     "why": "Québec writes ? ! and ; right after the word, with no space, as in English."
+    },
+    {
+     "prompt": "Which sign takes a space before it in both France and Québec?",
+     "choices": [
+      "?",
+      "!",
+      ":",
+      ";"
+     ],
+     "answer": ":",
+     "why": "The colon gets a no-break space before it on both sides of the Atlantic. Only ? ! and ; differ."
+    },
+    {
+     "prompt": "How are guillemets written in both France and Québec?",
+     "choices": [
+      "« Bonjour »",
+      "«Bonjour»",
+      "\"Bonjour\""
+     ],
+     "answer": "« Bonjour »",
+     "why": "Both use « » with a no-break space inside each mark. English-style quotation marks are only used for quotes inside quotes."
+    }
+   ]
+  }
+ ]
+}

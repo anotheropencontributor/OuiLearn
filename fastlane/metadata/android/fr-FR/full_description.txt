@@ -1,0 +1,40 @@
+<p>OuiLearn est un cours de français fondé sur la répétition espacée (FSRS), des premiers mots jusqu’au C2. Il propose des leçons, des contes et poèmes célèbres, et des expressions de tous les jours. Touchez un mot inconnu pour voir son sens et l’ajouter à vos cartes. FSRS le fait ensuite revenir au moment où vous risqueriez de l’oublier.</p>
+
+<p>Une courte configuration vous demande votre niveau, votre région et votre rythme. Les cartes sont traduites en anglais. Les débutants commencent par des leçons courtes et des contes connus racontés simplement. Si vous avez des bases, triez les mots plus faciles un par un ou choisissez-les dans une liste.</p>
+
+<p><b>Leçons, lecture et situations</b></p>
+<ul>
+<li>61 leçons de A1 à C1, chacune autour de quelque chose à savoir dire, avec phrases clés, exemples, conversation et exercices, et une sélection adaptée à votre niveau. Étoiles et points en option</li>
+<li>Des contes et des poèmes célèbres, tous dans le domaine public : racontés en français simple jusqu’au B1 (La Fontaine, Perrault, Daudet), puis en version originale à partir du B2 (Hugo, Verlaine, Rimbaud, Baudelaire, Maupassant, Proust)</li>
+<li>Remercier, exprimer un désaccord ou changer de sujet, du plus soutenu au plus familier, avec un exercice sur le registre</li>
+<li>Les erreurs fréquentes des anglophones (<i>je suis 20 ans</i>, <i>actuellement</i>…), et « Le ou la ? », pour reconnaître le genre d’un nom à sa terminaison</li>
+<li>Cherchez un mot depuis toute appli en le sélectionnant ou en le partageant</li>
+</ul>
+
+<p><b>Cartes</b></p>
+<ul>
+<li>Touchez n’importe quel mot d’une leçon, d’un texte ou d’une situation pour voir son sens, son genre, sa nature et son registre, puis ajoutez-le à vos cartes. Un soulignement en pointillé, en option, signale les mots pas encore appris</li>
+<li>Environ 8 000 mots courants, et des expressions, constructions (<i>avoir beau</i>, <i>quitte à</i>…), mots de liaison et expressions idiomatiques écrits pour OuiLearn</li>
+<li>Seize thèmes, dont arts et culture, l’argot actuel (<i>avoir le seum</i>, <i>relou</i>) et les textos (<i>mdr</i>, <i>tkt</i>). Un thème peut passer en premier</li>
+<li>Le français de France et du Québec : les mots et l’accent de votre région d’abord, l’autre toujours visible</li>
+</ul>
+
+<p><b>Révisions</b></p>
+<ul>
+<li>Français → anglais, anglais → français, ou les deux. Retournez la carte ou tapez la réponse, avec vérification du genre et des accents</li>
+<li>Marquez une carte comme maîtrisée, fragile ou ignorée</li>
+<li>Synthèse vocale avec l’accent de France ou du Québec</li>
+<li>Un bouton (i) explique chaque fonction et ses réglages</li>
+<li>Interface en anglais ou en français (France ou Québec)</li>
+</ul>
+
+<p><b>Vos données</b></p>
+<ul>
+<li>Aucun accès à Internet, aucune publicité, aucun pistage</li>
+<li>Votre progression est conservée lors des mises à jour. Sauvegarde (chiffrée en AES-256 au besoin) pour changer de téléphone, ou chaque jour dans un dossier de votre choix</li>
+<li>Export vers Anki</li>
+</ul>
+
+<p>Aussi : objectifs quotidiens, séries, rappels, widget, calendrier d’étude et mots qui vous font trébucher. Couleurs du fond d’écran ou neuf palettes, en clair, sombre ou noir pur. Contraste, taille du texte, police, animations, vibrations, sons et balayages sont réglables.</p>
+
+<p><b>Contenu et usage de l’IA</b> : les cartes, les leçons, les traductions et les adaptations en français simple sont sous licence CC BY-SA 4.0. Les textes originaux de Lecture sont dans le domaine public. La liste de fréquence est adaptée de Lexique 4.15 et du Wiktionary anglais (via Kaikki.org), les formes des mots de Lexique 3.83. Une partie de l’application et de son contenu a été créée avec l’aide d’outils d’IA (Claude, d’Anthropic), sous la direction d’un mainteneur humain, Adil Amarsi. Signalez une erreur depuis l’application (« Signaler un problème sur cette carte »). Relectures et suggestions bienvenues sur GitHub, écrites par vous ou avec une IA ; voir CONTRIBUTING.md.</p>

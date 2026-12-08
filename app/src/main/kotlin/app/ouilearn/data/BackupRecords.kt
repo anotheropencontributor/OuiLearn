@@ -1,0 +1,78 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.backup.BackupCard
+import app.ouilearn.core.backup.BackupReview
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.db.CardEntity
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.ReviewEntity
+
+// Between the database rows and the backup records, which are the form of progress every platform
+// shares (docs/DATA.md). An unknown name from a damaged or newer file falls back to a safe value.
+
+internal fun CardEntity.toBackup() = BackupCard(
+    entryId = entryId,
+    direction = direction.key,
+    state = state.name,
+    step = step,
+    stability = stability,
+    difficulty = difficulty,
+    due = due,
+    lastReview = lastReview,
+    reps = reps,
+    lapses = lapses,
+    flag = flag.name,
+    introducedAt = introducedAt,
+    priority = priority,
+)
+
+internal fun BackupCard.toEntity() = CardEntity(
+    entryId = entryId,
+    direction = Direction.fromKey(direction),
+    state = CardState.entries.firstOrNull { it.name == state } ?: CardState.New,
+    step = step,
+    stability = stability,
+    difficulty = difficulty,
+    due = due,
+    lastReview = lastReview,
+    reps = reps,
+    lapses = lapses,
+    flag = Flag.entries.firstOrNull { it.name == flag } ?: Flag.None,
+    introducedAt = introducedAt,
+    priority = priority,
+)
+
+internal fun ReviewEntity.toBackup() = BackupReview(
+    entryId = entryId,
+    direction = direction.key,
+    reviewedAt = reviewedAt,
+    rating = rating,
+    stateBefore = stateBefore.name,
+    intervalMinutes = intervalMinutes,
+    durationMs = durationMs,
+)
+
+internal fun BackupReview.toEntity() = ReviewEntity(
+    entryId = entryId,
+    direction = Direction.fromKey(direction),
+    reviewedAt = reviewedAt,
+    rating = rating.coerceIn(1, 4),
+    stateBefore = CardState.entries.firstOrNull { it.name == stateBefore } ?: CardState.Review,
+    intervalMinutes = intervalMinutes,
+    durationMs = durationMs,
+)

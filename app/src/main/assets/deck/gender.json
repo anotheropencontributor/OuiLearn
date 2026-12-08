@@ -1,0 +1,772 @@
+{
+ "version": 1,
+ "license": "CC BY-SA 4.0",
+ "endings": [
+  {
+   "ending": "tion",
+   "gender": "f",
+   "strength": "always",
+   "examples": [
+    "question",
+    "situation",
+    "information"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "sion",
+   "gender": "f",
+   "strength": "always",
+   "examples": [
+    "décision",
+    "télévision",
+    "impression"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ance",
+   "gender": "f",
+   "strength": "always",
+   "examples": [
+    "chance",
+    "confiance",
+    "naissance"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ence",
+   "gender": "f",
+   "strength": "always",
+   "examples": [
+    "différence",
+    "expérience",
+    "urgence"
+   ],
+   "exceptions": [
+    {
+     "term": "silence",
+     "gender": "m",
+     "en": "silence",
+     "fr": "absence de bruit"
+    }
+   ]
+  },
+  {
+   "ending": "esse",
+   "gender": "f",
+   "strength": "always",
+   "examples": [
+    "adresse",
+    "vitesse",
+    "jeunesse"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ette",
+   "gender": "f",
+   "strength": "always",
+   "examples": [
+    "cigarette",
+    "fourchette",
+    "assiette"
+   ],
+   "exceptions": [
+    {
+     "term": "squelette",
+     "gender": "m",
+     "en": "skeleton",
+     "fr": "ensemble des os"
+    }
+   ]
+  },
+  {
+   "ending": "té",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "vérité",
+    "santé",
+    "liberté"
+   ],
+   "exceptions": [
+    {
+     "term": "côté",
+     "gender": "m",
+     "en": "side",
+     "fr": "partie gauche ou droite"
+    },
+    {
+     "term": "été",
+     "gender": "m",
+     "en": "summer",
+     "fr": "saison chaude"
+    },
+    {
+     "term": "comité",
+     "gender": "m",
+     "en": "committee",
+     "fr": "groupe qui décide"
+    },
+    {
+     "term": "pâté",
+     "gender": "m",
+     "en": "pâté",
+     "fr": "préparation de viande"
+    }
+   ]
+  },
+  {
+   "ending": "ure",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "voiture",
+    "nourriture",
+    "culture"
+   ],
+   "exceptions": [
+    {
+     "term": "murmure",
+     "gender": "m",
+     "en": "murmur",
+     "fr": "bruit très léger"
+    },
+    {
+     "term": "dinosaure",
+     "gender": "m",
+     "en": "dinosaur",
+     "fr": "grand reptile disparu"
+    }
+   ]
+  },
+  {
+   "ending": "ie",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "vie",
+    "partie",
+    "boulangerie"
+   ],
+   "exceptions": [
+    {
+     "term": "génie",
+     "gender": "m",
+     "en": "genius",
+     "fr": "talent exceptionnel"
+    },
+    {
+     "term": "incendie",
+     "gender": "m",
+     "en": "fire (blaze)",
+     "fr": "grand feu qui détruit"
+    },
+    {
+     "term": "parapluie",
+     "gender": "m",
+     "en": "umbrella",
+     "fr": "on l’ouvre quand il pleut"
+    },
+    {
+     "term": "foie",
+     "gender": "m",
+     "en": "liver",
+     "fr": "organe qui filtre le sang"
+    }
+   ]
+  },
+  {
+   "ending": "ée",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "idée",
+    "année",
+    "journée"
+   ],
+   "exceptions": [
+    {
+     "term": "musée",
+     "gender": "m",
+     "en": "museum",
+     "fr": "lieu où l’on expose des œuvres"
+    },
+    {
+     "term": "lycée",
+     "gender": "m",
+     "en": "high school (ages 15 to 18)",
+     "fr": "école après le collège, en France"
+    },
+    {
+     "term": "trophée",
+     "gender": "m",
+     "en": "trophy",
+     "fr": "coupe gagnée"
+    }
+   ]
+  },
+  {
+   "ending": "ise",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "surprise",
+    "église",
+    "entreprise"
+   ],
+   "exceptions": [
+    {
+     "term": "malaise",
+     "gender": "m",
+     "en": "uneasiness, faint",
+     "fr": "gêne, ou évanouissement"
+    }
+   ]
+  },
+  {
+   "ending": "ine",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "cuisine",
+    "machine",
+    "semaine"
+   ],
+   "exceptions": [
+    {
+     "term": "magazine",
+     "gender": "m",
+     "en": "magazine",
+     "fr": "revue illustrée"
+    },
+    {
+     "term": "domaine",
+     "gender": "m",
+     "en": "field, estate",
+     "fr": "secteur, ou propriété"
+    }
+   ]
+  },
+  {
+   "ending": "elle",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "nouvelle",
+    "poubelle",
+    "échelle"
+   ],
+   "exceptions": [
+    {
+     "term": "violoncelle",
+     "gender": "m",
+     "en": "cello",
+     "fr": "grand instrument à cordes"
+    }
+   ]
+  },
+  {
+   "ending": "ude",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "habitude",
+    "étude",
+    "attitude"
+   ],
+   "exceptions": [
+    {
+     "term": "coude",
+     "gender": "m",
+     "en": "elbow",
+     "fr": "articulation au milieu du bras"
+    }
+   ]
+  },
+  {
+   "ending": "ade",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "salade",
+    "promenade",
+    "limonade"
+   ],
+   "exceptions": [
+    {
+     "term": "stade",
+     "gender": "m",
+     "en": "stadium",
+     "fr": "terrain de sport avec des gradins"
+    },
+    {
+     "term": "grade",
+     "gender": "m",
+     "en": "rank",
+     "fr": "niveau dans une hiérarchie"
+    }
+   ]
+  },
+  {
+   "ending": "ment",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "moment",
+    "appartement",
+    "gouvernement"
+   ],
+   "exceptions": [
+    {
+     "term": "jument",
+     "gender": "f",
+     "en": "mare",
+     "fr": "femelle du cheval"
+    }
+   ]
+  },
+  {
+   "ending": "isme",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "tourisme",
+    "organisme",
+    "mécanisme"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ier",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "papier",
+    "quartier",
+    "escalier"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "oir",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "soir",
+    "espoir",
+    "couloir"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ail",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "travail",
+    "détail",
+    "portail"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "eil",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "soleil",
+    "conseil",
+    "sommeil"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ard",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "retard",
+    "regard",
+    "hasard"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "et",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "projet",
+    "sujet",
+    "billet"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "at",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "chat",
+    "état",
+    "résultat"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "al",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "journal",
+    "hôpital",
+    "cheval"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ant",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "restaurant",
+    "enfant",
+    "instant"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ent",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "argent",
+    "accident",
+    "talent"
+   ],
+   "exceptions": [
+    {
+     "term": "dent",
+     "gender": "f",
+     "en": "tooth",
+     "fr": "on en a trente-deux"
+    }
+   ]
+  },
+  {
+   "ending": "age",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "voyage",
+    "fromage",
+    "message"
+   ],
+   "exceptions": [
+    {
+     "term": "page",
+     "gender": "f",
+     "en": "page",
+     "fr": "feuille d’un livre"
+    },
+    {
+     "term": "plage",
+     "gender": "f",
+     "en": "beach",
+     "fr": "étendue de sable au bord de la mer"
+    },
+    {
+     "term": "image",
+     "gender": "f",
+     "en": "picture",
+     "fr": "représentation visuelle"
+    },
+    {
+     "term": "cage",
+     "gender": "f",
+     "en": "cage",
+     "fr": "prison pour animaux"
+    },
+    {
+     "term": "rage",
+     "gender": "f",
+     "en": "rage",
+     "fr": "colère violente"
+    },
+    {
+     "term": "nage",
+     "gender": "f",
+     "en": "swimming",
+     "fr": "action de nager"
+    }
+   ]
+  },
+  {
+   "ending": "eau",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "bureau",
+    "cadeau",
+    "bateau"
+   ],
+   "exceptions": [
+    {
+     "term": "eau",
+     "gender": "f",
+     "en": "water",
+     "fr": "ce qu’on boit quand on a soif"
+    },
+    {
+     "term": "peau",
+     "gender": "f",
+     "en": "skin",
+     "fr": "ce qui couvre le corps"
+    }
+   ]
+  },
+  {
+   "ending": "in",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "matin",
+    "chemin",
+    "jardin"
+   ],
+   "exceptions": [
+    {
+     "term": "main",
+     "gender": "f",
+     "en": "hand",
+     "fr": "au bout du bras, avec cinq doigts"
+    },
+    {
+     "term": "fin",
+     "gender": "f",
+     "en": "end",
+     "fr": "contraire du début"
+    }
+   ]
+  },
+  {
+   "ending": "ou",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "trou",
+    "genou",
+    "bijou"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ot",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "mot",
+    "boulot",
+    "robot"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "eur",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "docteur",
+    "bonheur",
+    "moteur"
+   ],
+   "exceptions": [
+    {
+     "term": "peur",
+     "gender": "f",
+     "en": "fear",
+     "fr": "ce qu’on ressent face au danger"
+    },
+    {
+     "term": "fleur",
+     "gender": "f",
+     "en": "flower",
+     "fr": "ce qu’on offre en bouquet"
+    },
+    {
+     "term": "couleur",
+     "gender": "f",
+     "en": "colour",
+     "fr": "rouge, bleu, vert…"
+    },
+    {
+     "term": "erreur",
+     "gender": "f",
+     "en": "mistake",
+     "fr": "faute, méprise"
+    },
+    {
+     "term": "douleur",
+     "gender": "f",
+     "en": "pain",
+     "fr": "ce qui fait mal"
+    },
+    {
+     "term": "chaleur",
+     "gender": "f",
+     "en": "heat",
+     "fr": "quand il fait très chaud"
+    },
+    {
+     "term": "odeur",
+     "gender": "f",
+     "en": "smell",
+     "fr": "ce que sent le nez"
+    },
+    {
+     "term": "valeur",
+     "gender": "f",
+     "en": "value",
+     "fr": "ce que vaut une chose"
+    }
+   ]
+  }
+ ],
+ "doubles": [
+  {
+   "term": "tour",
+   "masculine": {
+    "en": "turn, trip",
+    "fr": "déplacement, circuit"
+   },
+   "feminine": {
+    "en": "tower",
+    "fr": "construction très haute"
+   }
+  },
+  {
+   "term": "livre",
+   "masculine": {
+    "en": "book",
+    "fr": "ouvrage qu’on lit"
+   },
+   "feminine": {
+    "en": "pound",
+    "fr": "unité de poids ou de monnaie"
+   }
+  },
+  {
+   "term": "poste",
+   "masculine": {
+    "en": "job, position; set (TV, radio)",
+    "fr": "emploi, ou appareil de radio ou de télé"
+   },
+   "feminine": {
+    "en": "post office, mail",
+    "fr": "service du courrier"
+   }
+  },
+  {
+   "term": "mode",
+   "masculine": {
+    "en": "method, mode",
+    "fr": "manière de faire"
+   },
+   "feminine": {
+    "en": "fashion",
+    "fr": "tendances vestimentaires"
+   }
+  },
+  {
+   "term": "manche",
+   "masculine": {
+    "en": "handle",
+    "fr": "partie d’un outil qu’on tient en main"
+   },
+   "feminine": {
+    "en": "sleeve",
+    "fr": "partie d’un vêtement qui couvre le bras"
+   }
+  },
+  {
+   "term": "voile",
+   "masculine": {
+    "en": "veil",
+    "fr": "tissu qui couvre le visage"
+   },
+   "feminine": {
+    "en": "sail",
+    "fr": "toile d’un bateau"
+   }
+  },
+  {
+   "term": "moule",
+   "masculine": {
+    "en": "mould, baking tin",
+    "fr": "forme pour cuire un gâteau"
+   },
+   "feminine": {
+    "en": "mussel",
+    "fr": "coquillage qu’on mange"
+   }
+  },
+  {
+   "term": "mémoire",
+   "masculine": {
+    "en": "dissertation, thesis",
+    "fr": "travail écrit universitaire"
+   },
+   "feminine": {
+    "en": "memory",
+    "fr": "capacité de se souvenir"
+   }
+  },
+  {
+   "term": "critique",
+   "masculine": {
+    "en": "critic",
+    "fr": "personne qui juge des œuvres"
+   },
+   "feminine": {
+    "en": "criticism, review",
+    "fr": "jugement, ou article qui juge une œuvre"
+   }
+  },
+  {
+   "term": "physique",
+   "masculine": {
+    "en": "appearance (looks)",
+    "fr": "apparence d’une personne"
+   },
+   "feminine": {
+    "en": "physics",
+    "fr": "science de la matière et de l’énergie"
+   }
+  },
+  {
+   "term": "somme",
+   "masculine": {
+    "en": "nap",
+    "fr": "petit sommeil"
+   },
+   "feminine": {
+    "en": "sum, amount",
+    "fr": "résultat d’une addition"
+   }
+  },
+  {
+   "term": "vase",
+   "masculine": {
+    "en": "vase",
+    "fr": "récipient pour les fleurs"
+   },
+   "feminine": {
+    "en": "mud, silt",
+    "fr": "boue au fond de l’eau"
+   }
+  }
+ ]
+}

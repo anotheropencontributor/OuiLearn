@@ -1,0 +1,78 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.data
+
+import androidx.room.withTransaction
+import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.data.db.CardEntity
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.EntryEntity
+import app.ouilearn.data.db.EntryTopicEntity
+import app.ouilearn.data.db.OuiDatabase
+
+/**
+ * Merges a bundled deck into the database without touching progress.
+ *
+ * Content (`entries`, `entry_topics`) and progress (`cards`, `reviews`) are separate tables joined
+ * by the entry id, so installing a new version of a deck only rewrites content:
+ * - entries are upserted, so corrected text replaces the old text and keeps the same cards;
+ * - cards are only inserted if missing, so existing scheduling state is never reset;
+ * - an entry that left the deck is deleted only if the learner never studied, flagged or prioritised it.
+ */
+class DeckInstaller(private val db: OuiDatabase) {
+
+    suspend fun install(deck: Deck, now: Long = System.currentTimeMillis()) = db.withTransaction {
+        val incoming = deck.entries.map { it.toEntity(deck.id, custom = false, now) }
+        incoming.chunked(CHUNK).forEach { db.entries().upsert(it) }
+        incoming.chunked(CHUNK).forEach { chunk -> db.cards().insertIfMissing(chunk.flatMap { newCards(it.id) }) }
+
+        if (deck.topics.isNotEmpty()) {
+            db.topics().clear(deck.topics.map { it.id })
+            db.topics().insert(deck.topics.flatMap { t -> t.entries.map { EntryTopicEntity(t.id, it) } })
+        }
+
+        val removed = db.entries().idsInDeck(deck.id).toSet() - incoming.map { it.id }.toSet()
+        // In chunks, like the inserts above: Android 11 and older allow at most 999 values in one query.
+        removed.chunked(CHUNK).forEach { chunk ->
+            val untouched = chunk - db.cards().touchedAmong(chunk).toSet()
+            db.cards().deleteFor(untouched)
+            db.entries().delete(untouched)
+        }
+    }
+
+    companion object {
+        private const val CHUNK = 500
+
+        fun newCards(entryId: String) = Direction.entries.map { CardEntity(entryId = entryId, direction = it) }
+    }
+}
+
+fun Entry.toEntity(deck: String, custom: Boolean, now: Long) = EntryEntity(
+    id = id,
+    deck = deck,
+    type = type.name,
+    level = level.name,
+    term = term,
+    gloss = en.firstOrNull().orEmpty(),
+    gender = gender?.name,
+    region = region.name,
+    rank = rank,
+    searchText = DeckRepository.searchText(this),
+    json = DeckParser.encodeEntry(this),
+    custom = custom,
+    updatedAt = now,
+)

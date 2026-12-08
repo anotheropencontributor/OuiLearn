@@ -1,0 +1,94 @@
+name: CI
+
+# Pull requests are checked once, from the pull_request event; pushes are checked on main only.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Quick checks first, so a stale file fails in seconds rather than after the build.
+      - name: Check Québec French strings, asset licences, source file notices and store text
+        run: |
+          python3 tools/build_quebec_strings.py --check
+          python3 tools/check_assets.py
+          python3 tools/license_headers.py --check
+          python3 tools/check_store_text.py
+
+      - uses: ./.github/actions/android
+
+      - name: Build and test
+        run: |
+          set -o pipefail
+          ./gradlew --stacktrace :core:jvmTest :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:lintDebug 2>&1 | tee build.log
+
+      - name: Check Room schema is committed
+        run: |
+          if [ -n "$(git status --porcelain app/schemas)" ]; then
+            git add -N app/schemas
+            diff=$(git diff --no-color app/schemas | head -c 3500 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::warning title=Schema diff::$diff"
+            echo "::error title=Room schema::Commit the generated files in app/schemas so database migrations can be checked."
+            exit 1
+          fi
+
+      - name: Check library licences (GPL v3)
+        run: |
+          mkdir -p build
+          ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > build/runtime-deps.txt
+          python3 tools/check_licenses.py build/runtime-deps.txt
+
+      - name: Summarise errors
+        if: failure()
+        run: python3 .github/scripts/annotate_errors.py build.log
+
+      - name: Print layout check
+        if: always()
+        run: python3 .github/scripts/print_layout_check.py app/build/layout-check
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: layout-check
+          path: app/build/layout-check/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with:
+          name: ouilearn-debug
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7
+        if: success()
+        with:
+          name: ouilearn-release-unsigned
+          path: app/build/outputs/apk/release/*.apk
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reports
+          path: |
+            app/build/reports/
+            core/build/reports/
+          retention-days: 7

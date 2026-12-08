@@ -1,0 +1,873 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.ui.settings
+
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.outlined.Backup
+import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Clear
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Style
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.Vibration
+import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.rememberTimePickerState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.R
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.data.AnimationSpeed
+import app.ouilearn.data.AnswerMode
+import app.ouilearn.data.AutoBackup
+import app.ouilearn.data.Autoplay
+import app.ouilearn.data.CardFont
+import app.ouilearn.data.NewCardOrder
+import app.ouilearn.data.Palette
+import app.ouilearn.data.StudyDirections
+import app.ouilearn.data.ThemeMode
+import app.ouilearn.data.VoiceAccent
+import app.ouilearn.feedback.Feedback
+import app.ouilearn.reminders.Reminders
+import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.components.Swipe
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.sideStep
+import app.ouilearn.ui.components.sideSwipe
+import app.ouilearn.ui.components.typeLabel
+import app.ouilearn.ui.findActivity
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.animMs
+import app.ouilearn.ui.theme.paletteScheme
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import kotlin.math.roundToInt
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Unit, onTutorial: () -> Unit) {
+    val vm = appViewModel { SettingsViewModel(it) }
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    val message by vm.message.collectAsStateWithLifecycle()
+    val prompt by vm.prompt.collectAsStateWithLifecycle()
+    val busy by vm.busy.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    val context = LocalContext.current
+    var language by remember { mutableStateOf(AppLanguage.current(context)) }
+
+    val messageText = message?.let { stringResource(it) }
+    LaunchedEffect(messageText) {
+        if (messageText != null) {
+            snackbar.showSnackbar(messageText)
+            vm.messageShown()
+        }
+    }
+
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
+        if (uri != null) vm.export(uri) else vm.exportPassword = null
+    }
+    val ankiLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        uri?.let(vm::exportAnki)
+    }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let(vm::pickedImport)
+    }
+    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        vm.update { it.copy(remindersEnabled = granted) }
+    }
+
+    var exportDialog by remember { mutableStateOf(false) }
+    var timeDialog by remember { mutableStateOf(false) }
+    var resetDialog by remember { mutableStateOf(false) }
+    val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        if (uri != null) {
+            val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            try {
+                context.contentResolver.takePersistableUriPermission(uri, flags)
+                // Android keeps a limited number of these grants per app: give back the old folder's.
+                val previous = settings?.autoBackupFolder.orEmpty()
+                if (previous.isNotEmpty() && previous != uri.toString()) {
+                    runCatching { context.contentResolver.releasePersistableUriPermission(Uri.parse(previous), flags) }
+                }
+                vm.update { it.copy(autoBackup = true, autoBackupFolder = uri.toString()) }
+                vm.backupNow()
+            } catch (_: SecurityException) {
+                vm.showMessage(R.string.auto_backup_failed)
+            }
+        }
+    }
+
+    var query by rememberSaveable { mutableStateOf("") }
+    var openName by rememberSaveable { mutableStateOf<String?>(null) }
+    val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
+    val found = remember(query) { mutableStateOf(false) }
+    BackHandler(enabled = query.isNotEmpty() || openFolder != null) {
+        if (query.isNotEmpty()) query = "" else openName = null
+    }
+    val animate = LocalAnimations.current
+    val ms = animMs(300)
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(openFolder?.title ?: R.string.nav_settings)) },
+                navigationIcon = {
+                    if (openFolder != null && query.isEmpty()) {
+                        IconButton(onClick = { openName = null }) {
+                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.action_back))
+                        }
+                    }
+                },
+            )
+        },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
+        val s = settings ?: return@Scaffold
+        // A folder slides in from the side and back out, like the app's other screens.
+        AnimatedContent(
+            targetState = openFolder,
+            transitionSpec = {
+                if (animate) sideStep(forward = targetState != null, ms) else EnterTransition.None togetherWith ExitTransition.None
+            },
+            label = "settings folder",
+            modifier = Modifier
+                .padding(padding)
+                .fillMaxSize()
+                // In a folder, swiping right goes back to the list, like the back arrow.
+                .sideSwipe(accepts = { it == Swipe.Previous && openFolder != null && query.isEmpty() }) { openName = null },
+        ) { shown ->
+            val nav = SettingsNav(query.trim(), shown, found)
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = 24.dp),
+            ) {
+                if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+
+                if (shown == null) {
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        placeholder = { Text(stringResource(R.string.settings_search)) },
+                        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                        trailingIcon = {
+                            if (query.isNotEmpty()) {
+                                IconButton(onClick = { query = "" }) {
+                                    Icon(Icons.Outlined.Clear, contentDescription = stringResource(R.string.settings_search_clear))
+                                }
+                            }
+                        },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                }
+                if (nav.query.isEmpty() && shown == null) {
+                    SettingsFolder.entries.forEach { folder ->
+                        ListItem(
+                            leadingContent = { Icon(folder.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                            headlineContent = { Text(stringResource(folder.title)) },
+                            supportingContent = { Text(stringResource(folder.summary)) },
+                            modifier = Modifier.clickable { openName = folder.name },
+                        )
+                    }
+                }
+                if (nav.query.isNotEmpty() && !found.value) {
+                    Text(
+                        stringResource(R.string.settings_search_none, nav.query),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(16.dp),
+                    )
+                }
+
+                Folder(SettingsFolder.General, nav) {
+                    ChoiceRow(
+                        stringResource(R.string.settings_language),
+                        language,
+                        AppLanguage.entries,
+                        { stringResource(it.label) },
+                    ) { l ->
+                        language = l
+                        context.findActivity()?.let { AppLanguage.set(it, l) }
+                    }
+                    ChoiceRow(
+                        stringResource(R.string.settings_region_primary),
+                        s.region,
+                        listOf(Region.France, Region.Quebec),
+                        { regionLabel(it) },
+                    ) { r -> vm.update { it.copy(region = r) } }
+                    SwitchRow(
+                        stringResource(R.string.settings_show_other_region),
+                        s.showOtherRegion,
+                        { v -> vm.update { it.copy(showOtherRegion = v) } },
+                        stringResource(R.string.settings_show_other_region_help),
+                    )
+                    SwitchRow(
+                        stringResource(R.string.settings_study_other_region),
+                        s.studyOtherRegion,
+                        { v -> vm.update { it.copy(studyOtherRegion = v) } },
+                        stringResource(R.string.settings_study_other_region_help),
+                    )
+                    SwitchRow(
+                        stringResource(R.string.settings_swipe),
+                        s.swipeGestures,
+                        { v -> vm.update { it.copy(swipeGestures = v) } },
+                        stringResource(R.string.settings_swipe_help),
+                    )
+                    SwitchRow(
+                        stringResource(R.string.settings_keep_screen_on),
+                        s.keepScreenOn,
+                        { v -> vm.update { it.copy(keepScreenOn = v) } },
+                        stringResource(R.string.settings_keep_screen_on_help),
+                    )
+                    SectionHeader(stringResource(R.string.settings_reminders))
+                    SwitchRow(
+                        stringResource(R.string.settings_reminder_enabled),
+                        s.remindersEnabled,
+                        { v ->
+                            if (v && !Reminders.canNotify(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                            } else {
+                                vm.update { it.copy(remindersEnabled = v) }
+                            }
+                        },
+                        stringResource(R.string.settings_reminder_help),
+                    )
+                    if (s.remindersEnabled) {
+                        ActionRow(stringResource(R.string.settings_reminder_time), timeLabel(s.reminderMinutes)) { timeDialog = true }
+                    }
+                }
+                Folder(SettingsFolder.Study, nav) {
+                    ChoiceRow(
+                        stringResource(R.string.settings_directions),
+                        s.directions,
+                        StudyDirections.entries,
+                        { directionsLabel(it) },
+                    ) { d -> vm.update { it.copy(directions = d) } }
+                    if (s.directions == StudyDirections.Both) {
+                        SwitchRow(
+                            stringResource(R.string.settings_stagger),
+                            s.staggerDirections,
+                            { v -> vm.update { it.copy(staggerDirections = v) } },
+                            stringResource(R.string.settings_stagger_help),
+                        )
+                    }
+                    ChoiceRow(
+                        stringResource(R.string.settings_answer_mode),
+                        s.answerMode,
+                        AnswerMode.entries,
+                        { stringResource(if (it == AnswerMode.Flip) R.string.answer_flip else R.string.answer_type) },
+                    ) { m -> vm.update { it.copy(answerMode = m) } }
+                    if (s.answerMode == AnswerMode.Type) {
+                        SwitchRow(
+                            stringResource(R.string.settings_strict_accents),
+                            s.strictAccents,
+                            { v -> vm.update { it.copy(strictAccents = v) } },
+                            stringResource(R.string.settings_strict_accents_help),
+                        )
+                    }
+                    SliderRow(
+                        stringResource(R.string.settings_retention),
+                        s.desiredRetention,
+                        0.80f..0.97f,
+                        16,
+                        { "${(it * 100).roundToInt()}%" },
+                        summary = stringResource(R.string.settings_retention_help),
+                    ) { v -> vm.update { it.copy(desiredRetention = (v * 100).roundToInt() / 100f) } }
+                    SectionHeader(stringResource(R.string.settings_limits))
+                    SliderRow(stringResource(R.string.settings_new_per_day), s.newPerDay.toFloat(), 0f..60f, 59, { "${it.roundToInt()}" }) { v ->
+                        vm.update { it.copy(newPerDay = v.roundToInt()) }
+                    }
+                    SliderRow(stringResource(R.string.settings_daily_goal), s.dailyGoal.toFloat(), 5f..200f, 38, { "${it.roundToInt()}" }) { v ->
+                        vm.update { it.copy(dailyGoal = v.roundToInt()) }
+                    }
+                    SliderRow(stringResource(R.string.settings_max_reviews), s.maxReviewsPerDay.toFloat(), 50f..1000f, 18, { "${it.roundToInt()}" }) { v ->
+                        vm.update { it.copy(maxReviewsPerDay = v.roundToInt()) }
+                    }
+                    SliderRow(stringResource(R.string.settings_day_start), s.dayStartHour.toFloat(), 0f..8f, 7, { hourLabel(it.roundToInt()) }) { v ->
+                        vm.update { it.copy(dayStartHour = v.roundToInt()) }
+                    }
+                }
+                Folder(SettingsFolder.Content, nav) {
+                    ChoiceRow(
+                        stringResource(R.string.settings_start_level),
+                        s.startLevel,
+                        Level.entries,
+                        { "${it.name} · ${levelTitle(it)}" },
+                    ) { l -> vm.update { it.copy(startLevel = l) } }
+                    ActionRow(stringResource(R.string.topics_title), stringResource(R.string.settings_topics_summary), onTopics)
+                    if (s.startLevel > Level.A1) {
+                        ActionRow(stringResource(R.string.today_triage_title), stringResource(R.string.settings_triage_summary), onTriage)
+                        SwitchRow(
+                            stringResource(R.string.settings_mix_easier),
+                            s.mixEasierWords,
+                            { v -> vm.update { it.copy(mixEasierWords = v) } },
+                            stringResource(R.string.settings_mix_easier_help),
+                        )
+                        if (s.mixEasierWords) {
+                            SliderRow(stringResource(R.string.settings_easier_per_day), s.easierPerDay.toFloat(), 1f..20f, 18, { "${it.roundToInt()}" }) { v ->
+                                vm.update { it.copy(easierPerDay = v.roundToInt()) }
+                            }
+                        }
+                    }
+                    ChipsRow(stringResource(R.string.settings_levels), Level.entries, s.levels, { it.name }) { v ->
+                        vm.update { it.copy(levels = v) }
+                    }
+                    ChipsRow(
+                        stringResource(R.string.settings_decks),
+                        listOf("core", "frequency"),
+                        s.decks,
+                        { stringResource(if (it == "core") R.string.deck_core else R.string.deck_frequency) },
+                    ) { v -> vm.update { it.copy(decks = v) } }
+                    ChipsRow(stringResource(R.string.settings_types), EntryType.entries, s.types, { typeLabel(it) }) { v ->
+                        vm.update { it.copy(types = v) }
+                    }
+                    ChoiceRow(
+                        stringResource(R.string.settings_order),
+                        s.newCardOrder,
+                        NewCardOrder.entries,
+                        { stringResource(if (it == NewCardOrder.ByLevel) R.string.order_level else R.string.order_random) },
+                    ) { o -> vm.update { it.copy(newCardOrder = o) } }
+                    SwitchRow(
+                        stringResource(R.string.settings_review_mastered),
+                        s.reviewMastered,
+                        { v -> vm.update { it.copy(reviewMastered = v) } },
+                        stringResource(R.string.settings_review_mastered_help),
+                    )
+                }
+                Folder(SettingsFolder.Cards, nav) {
+                    SwitchRow(stringResource(R.string.settings_show_examples), s.showExamples, { v -> vm.update { it.copy(showExamples = v) } })
+                    SwitchRow(
+                        stringResource(R.string.settings_show_register),
+                        s.showRegister,
+                        { v -> vm.update { it.copy(showRegister = v) } },
+                        stringResource(R.string.settings_show_register_help),
+                    )
+                    SwitchRow(stringResource(R.string.settings_show_intervals), s.showIntervals, { v -> vm.update { it.copy(showIntervals = v) } })
+                    SwitchRow(
+                        stringResource(R.string.settings_lesson_rewards),
+                        s.lessonRewards,
+                        { v -> vm.update { it.copy(lessonRewards = v) } },
+                        stringResource(R.string.settings_lesson_rewards_summary),
+                    )
+                    SwitchRow(
+                        stringResource(R.string.settings_mark_words),
+                        s.markHardWords,
+                        { v -> vm.update { it.copy(markHardWords = v) } },
+                        stringResource(R.string.settings_mark_words_summary),
+                    )
+                }
+                Folder(SettingsFolder.Pronunciation, nav) {
+                    ChoiceRow(
+                        stringResource(R.string.settings_autoplay),
+                        s.autoplay,
+                        Autoplay.entries,
+                        { autoplayLabel(it) },
+                    ) { a -> vm.update { it.copy(autoplay = a) } }
+                    ChoiceRow(
+                        stringResource(R.string.settings_voice),
+                        s.voiceAccent,
+                        VoiceAccent.entries,
+                        { voiceLabel(it) },
+                    ) { a -> vm.update { it.copy(voiceAccent = a) } }
+                    SliderRow(stringResource(R.string.settings_speech_rate), s.speechRate, 0.5f..1.5f, 9, { "%.1f×".format(it) }) { v ->
+                        vm.update { it.copy(speechRate = v) }
+                    }
+                    ActionRow(stringResource(R.string.settings_test_voice)) { vm.testVoice() }
+                    ActionRow(stringResource(R.string.settings_tts_system), stringResource(R.string.settings_tts_system_help)) {
+                        try {
+                            context.startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        } catch (_: ActivityNotFoundException) {
+                        }
+                    }
+                }
+                Folder(SettingsFolder.Appearance, nav) {
+                    ChoiceRow(
+                        stringResource(R.string.settings_theme),
+                        s.theme,
+                        ThemeMode.entries,
+                        { themeLabel(it) },
+                    ) { t -> vm.update { it.copy(theme = t) } }
+                    // Swatches in the current mode's colours, so dark mode shows how each set looks in the dark.
+                    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+                    val wallpaper = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        val scheme = if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+                        listOf(ColourChoice(WALLPAPER, stringResource(R.string.colours_wallpaper), scheme.swatch()))
+                    } else {
+                        emptyList()
+                    }
+                    val palettes = Palette.entries.map { p -> ColourChoice(p.name, paletteLabel(p), paletteScheme(p, dark).swatch()) }
+                    ColoursRow(
+                        stringResource(R.string.settings_colours),
+                        wallpaper + palettes,
+                        selected = if (s.dynamicColor && wallpaper.isNotEmpty()) WALLPAPER else s.palette.name,
+                    ) { key ->
+                        if (key == WALLPAPER) {
+                            vm.update { it.copy(dynamicColor = true) }
+                        } else {
+                            vm.update { it.copy(dynamicColor = false, palette = Palette.valueOf(key)) }
+                        }
+                    }
+                    SwitchRow(
+                        stringResource(R.string.settings_pure_black),
+                        s.pureBlack,
+                        { v -> vm.update { it.copy(pureBlack = v) } },
+                        stringResource(R.string.settings_pure_black_help),
+                    )
+                    SwitchRow(
+                        stringResource(R.string.settings_high_contrast),
+                        s.highContrast,
+                        { v -> vm.update { it.copy(highContrast = v) } },
+                        stringResource(R.string.settings_high_contrast_help),
+                    )
+                    SliderRow(stringResource(R.string.settings_ui_text_size), s.uiTextScale, 0.85f..1.4f, 10, { "${(it * 100).roundToInt()}%" }) { v ->
+                        vm.update { it.copy(uiTextScale = (v * 100).roundToInt() / 100f) }
+                    }
+                    SliderRow(stringResource(R.string.settings_text_size), s.cardTextScale, 0.8f..1.5f, 13, { "${(it * 100).roundToInt()}%" }) { v ->
+                        vm.update { it.copy(cardTextScale = v) }
+                    }
+                    ChoiceRow(
+                        stringResource(R.string.settings_card_font),
+                        s.cardFont,
+                        CardFont.entries,
+                        { stringResource(if (it == CardFont.Serif) R.string.font_serif else R.string.font_sans) },
+                    ) { f -> vm.update { it.copy(cardFont = f) } }
+                }
+                Folder(SettingsFolder.Effects, nav) {
+                    SwitchRow(
+                        stringResource(R.string.settings_haptics),
+                        s.haptics,
+                        { v -> vm.update { it.copy(haptics = v) } },
+                        stringResource(R.string.settings_haptics_help),
+                    )
+                    SwitchRow(
+                        stringResource(R.string.settings_sounds),
+                        s.soundEffects,
+                        { v -> vm.update { it.copy(soundEffects = v) } },
+                        stringResource(R.string.settings_sounds_help),
+                    )
+                    if (s.soundEffects) {
+                        SliderRow(stringResource(R.string.settings_sound_volume), s.soundVolume, 0.1f..1f, 8, { "${(it * 100).roundToInt()}%" }) { v ->
+                            val volume = (v * 10).roundToInt() / 10f
+                            vm.update { it.copy(soundVolume = volume) }
+                            vm.previewSound(volume)
+                        }
+                    }
+                    SwitchRow(
+                        stringResource(R.string.settings_animations),
+                        s.animations,
+                        { v -> vm.update { it.copy(animations = v) } },
+                        stringResource(R.string.settings_animations_help),
+                    )
+                    if (s.animations) {
+                        ChoiceRow(
+                            stringResource(R.string.settings_animation_speed),
+                            s.animationSpeed,
+                            AnimationSpeed.entries,
+                            { speedLabel(it) },
+                        ) { a -> vm.update { it.copy(animationSpeed = a) } }
+                    }
+                    SwitchRow(
+                        stringResource(R.string.settings_celebrations),
+                        s.celebrations,
+                        { v -> vm.update { it.copy(celebrations = v) } },
+                        stringResource(R.string.settings_celebrations_help),
+                    )
+                }
+                Folder(SettingsFolder.Data, nav) {
+                    ActionRow(stringResource(R.string.backup_export), stringResource(R.string.backup_export_help)) { exportDialog = true }
+                    SwitchRow(
+                        stringResource(R.string.auto_backup),
+                        s.autoBackup,
+                        { on ->
+                            if (on && s.autoBackupFolder.isEmpty()) folderLauncher.launch(null)
+                            else vm.update { it.copy(autoBackup = on) }
+                        },
+                        stringResource(R.string.auto_backup_help, AutoBackup.KEEP),
+                    )
+                    if (s.autoBackup) {
+                        ActionRow(
+                            stringResource(R.string.auto_backup_folder),
+                            AutoBackup.folderLabel(s.autoBackupFolder) + "\n" + if (s.lastAutoBackup > 0) {
+                                stringResource(R.string.auto_backup_last, dateTimeLabel(s.lastAutoBackup))
+                            } else {
+                                stringResource(R.string.auto_backup_never)
+                            },
+                        ) { folderLauncher.launch(null) }
+                        ActionRow(stringResource(R.string.auto_backup_now)) { vm.backupNow() }
+                    }
+                    ActionRow(stringResource(R.string.backup_import), stringResource(R.string.backup_import_help)) {
+                        importLauncher.launch(arrayOf("*/*"))
+                    }
+                    ActionRow(stringResource(R.string.anki_export), stringResource(R.string.anki_export_help)) {
+                        ankiLauncher.launch("ouilearn-anki-${LocalDate.now()}.txt")
+                    }
+                    ActionRow(stringResource(R.string.reset_title), stringResource(R.string.reset_summary)) { resetDialog = true }
+                }
+                Folder(SettingsFolder.About, nav) {
+                    ActionRow(stringResource(R.string.feedback_feature), stringResource(R.string.feedback_help)) {
+                        Feedback.general(context, featureRequest = true)
+                    }
+                    ActionRow(stringResource(R.string.feedback_bug), stringResource(R.string.feedback_help)) {
+                        Feedback.general(context, featureRequest = false)
+                    }
+                    ActionRow(stringResource(R.string.settings_replay_tour), stringResource(R.string.settings_replay_tour_summary)) {
+                        vm.update { it.copy(tutorialSeen = false) }
+                        onTutorial()
+                    }
+                    ActionRow(stringResource(R.string.about_title), stringResource(R.string.about_summary), onAbout)
+                }
+            }
+        }
+    }
+
+    if (exportDialog) {
+        ExportDialog(
+            onDismiss = { exportDialog = false },
+            onConfirm = { password ->
+                exportDialog = false
+                vm.exportPassword = password
+                exportLauncher.launch("ouilearn-${LocalDate.now()}.ouilearn")
+            },
+        )
+    }
+
+    if (resetDialog) {
+        ResetDialog(
+            onDismiss = { resetDialog = false },
+            onBackUpFirst = {
+                resetDialog = false
+                exportDialog = true
+            },
+            onConfirm = {
+                resetDialog = false
+                vm.resetEverything { context.findActivity()?.recreate() }
+            },
+        )
+    }
+
+    if (timeDialog) {
+        val minutes = settings?.reminderMinutes ?: (19 * 60)
+        val state = rememberTimePickerState(initialHour = minutes / 60, initialMinute = minutes % 60)
+        AlertDialog(
+            onDismissRequest = { timeDialog = false },
+            text = { TimePicker(state) },
+            confirmButton = {
+                TextButton(onClick = {
+                    timeDialog = false
+                    vm.update { it.copy(reminderMinutes = state.hour * 60 + state.minute) }
+                }) { Text(stringResource(R.string.action_save)) }
+            },
+            dismissButton = { TextButton(onClick = { timeDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
+        )
+    }
+
+    when (val p = prompt) {
+        is BackupPrompt.ImportPassword -> PasswordDialog(
+            wrong = p.wrong,
+            onDismiss = vm::dismissPrompt,
+            onConfirm = { vm.confirmPassword(p.uri, it) },
+        )
+        is BackupPrompt.ConfirmImport -> AlertDialog(
+            onDismissRequest = vm::dismissPrompt,
+            title = { Text(stringResource(R.string.backup_confirm_title)) },
+            text = { Text(stringResource(R.string.backup_confirm_body)) },
+            confirmButton = { TextButton(onClick = { vm.import(p.uri, p.password) }) { Text(stringResource(R.string.backup_replace)) } },
+            dismissButton = { TextButton(onClick = vm::dismissPrompt) { Text(stringResource(R.string.action_cancel)) } },
+        )
+        null -> Unit
+    }
+}
+
+/** The groups Settings is split into, in the order they're listed. */
+private enum class SettingsFolder(val title: Int, val summary: Int, val icon: ImageVector) {
+    General(R.string.settings_general, R.string.settings_folder_general, Icons.Outlined.Tune),
+    Study(R.string.settings_study, R.string.settings_folder_study, Icons.Outlined.School),
+    Content(R.string.settings_content, R.string.settings_folder_content, Icons.Outlined.Category),
+    Cards(R.string.settings_cards, R.string.settings_folder_cards, Icons.Outlined.Style),
+    Pronunciation(R.string.settings_pronunciation, R.string.settings_folder_pronunciation, Icons.AutoMirrored.Outlined.VolumeUp),
+    Appearance(R.string.settings_appearance, R.string.settings_folder_appearance, Icons.Outlined.Palette),
+    Effects(R.string.settings_effects, R.string.settings_folder_effects, Icons.Outlined.Vibration),
+    Data(R.string.settings_data, R.string.settings_folder_data, Icons.Outlined.Backup),
+    About(R.string.settings_about, R.string.settings_folder_about, Icons.Outlined.Info),
+}
+
+/** The colour choice that follows the wallpaper (Android 12 and later). */
+private const val WALLPAPER = "wallpaper"
+
+/** A colour set's main colour, its second colour and its accent, for its swatch. */
+private fun ColorScheme.swatch(): List<Color> = listOf(primary, secondaryContainer, tertiary)
+
+private class SettingsNav(val query: String, val open: SettingsFolder?, val found: MutableState<Boolean>)
+
+/** Shows a folder's rows when it is open, or the rows that match while searching. */
+@Composable
+private fun Folder(folder: SettingsFolder, nav: SettingsNav, content: @Composable () -> Unit) {
+    when {
+        nav.query.isNotEmpty() -> {
+            val filter = SettingsFilter(nav.query, stringResource(folder.title), nav.found)
+            CompositionLocalProvider(LocalSettingsFilter provides filter) { content() }
+        }
+        nav.open == folder -> content()
+    }
+}
+
+@Composable
+private fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit) {
+    var encrypt by remember { mutableStateOf(false) }
+    var password by remember { mutableStateOf("") }
+    var repeat by remember { mutableStateOf("") }
+    val tooShort = encrypt && password.length < 8
+    val mismatch = encrypt && password != repeat
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.backup_export)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                SwitchRow(stringResource(R.string.backup_encrypt), encrypt, { encrypt = it }, stringResource(R.string.backup_encrypt_help))
+                if (encrypt) {
+                    OutlinedTextField(
+                        password, { password = it },
+                        label = { Text(stringResource(R.string.backup_password)) },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        supportingText = { if (tooShort) Text(stringResource(R.string.backup_password_short)) },
+                    )
+                    OutlinedTextField(
+                        repeat, { repeat = it },
+                        label = { Text(stringResource(R.string.backup_password_repeat)) },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        isError = mismatch && repeat.isNotEmpty(),
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(enabled = !tooShort && !mismatch, onClick = { onConfirm(if (encrypt) password.toCharArray() else null) }) {
+                Text(stringResource(R.string.backup_choose_file))
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+    )
+}
+
+/** Erasing everything needs a deliberate tick, and offers a backup first. */
+@Composable
+private fun ResetDialog(onDismiss: () -> Unit, onBackUpFirst: () -> Unit, onConfirm: () -> Unit) {
+    var understood by remember { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Outlined.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+        title = { Text(stringResource(R.string.reset_confirm_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.reset_confirm_body))
+                OutlinedButton(onClick = onBackUpFirst, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.reset_backup_first))
+                }
+                Row(
+                    Modifier.fillMaxWidth().toggleable(understood, role = Role.Checkbox) { understood = it },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(checked = understood, onCheckedChange = null)
+                    Text(stringResource(R.string.reset_understand), Modifier.padding(start = 8.dp))
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = understood,
+                onClick = onConfirm,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            ) { Text(stringResource(R.string.reset_confirm)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+    )
+}
+
+@Composable
+private fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (CharArray) -> Unit) {
+    var password by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.backup_password_title)) },
+        text = {
+            OutlinedTextField(
+                password, { password = it },
+                label = { Text(stringResource(R.string.backup_password)) },
+                singleLine = true,
+                isError = wrong,
+                supportingText = { if (wrong) Text(stringResource(R.string.backup_wrong_password)) },
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            )
+        },
+        confirmButton = {
+            TextButton(enabled = password.isNotEmpty(), onClick = { onConfirm(password.toCharArray()) }) {
+                Text(stringResource(R.string.action_continue))
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+    )
+}
+
+@Composable
+fun directionsLabel(d: StudyDirections) = stringResource(
+    when (d) {
+        StudyDirections.Both -> R.string.directions_both
+        StudyDirections.FrenchToEnglish -> R.string.direction_fr_en
+        StudyDirections.EnglishToFrench -> R.string.direction_en_fr
+    },
+)
+
+@Composable
+private fun autoplayLabel(a: Autoplay) = stringResource(
+    when (a) {
+        Autoplay.Never -> R.string.autoplay_never
+        Autoplay.WhenShown -> R.string.autoplay_shown
+        Autoplay.AfterReveal -> R.string.autoplay_reveal
+    },
+)
+
+@Composable
+private fun voiceLabel(v: VoiceAccent) = stringResource(
+    when (v) {
+        VoiceAccent.FollowRegion -> R.string.voice_follow
+        VoiceAccent.France -> R.string.region_france
+        VoiceAccent.Quebec -> R.string.region_quebec
+    },
+)
+
+@Composable
+private fun speedLabel(a: AnimationSpeed) = stringResource(
+    when (a) {
+        AnimationSpeed.Quick -> R.string.speed_quick
+        AnimationSpeed.Normal -> R.string.speed_normal
+        AnimationSpeed.Relaxed -> R.string.speed_relaxed
+    },
+)
+
+@Composable
+private fun themeLabel(t: ThemeMode) = stringResource(
+    when (t) {
+        ThemeMode.System -> R.string.theme_system
+        ThemeMode.Light -> R.string.theme_light
+        ThemeMode.Dark -> R.string.theme_dark
+    },
+)
+
+@Composable
+private fun paletteLabel(p: Palette) = stringResource(
+    when (p) {
+        Palette.Classic -> R.string.palette_classic
+        Palette.Lavender -> R.string.palette_lavender
+        Palette.Maple -> R.string.palette_maple
+        Palette.Riviera -> R.string.palette_riviera
+        Palette.Pistachio -> R.string.palette_pistachio
+        Palette.Raspberry -> R.string.palette_raspberry
+        Palette.CafeAuLait -> R.string.palette_cafe
+        Palette.Sunflower -> R.string.palette_sunflower
+        Palette.Tricolore -> R.string.palette_tricolore
+    },
+)
+
+private fun timeLabel(minutes: Int): String =
+    LocalTime.of(minutes / 60, minutes % 60).format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+
+private fun dateTimeLabel(millis: Long): String =
+    java.time.Instant.ofEpochMilli(millis).atZone(java.time.ZoneId.systemDefault())
+        .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT))
+
+private fun hourLabel(hour: Int): String = LocalTime.of(hour, 0).format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+

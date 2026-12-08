@@ -1,0 +1,924 @@
+{
+ "version": 2,
+ "texts": [
+  {
+   "id": "corbeau-renard-simple",
+   "level": "A1",
+   "kind": "retold",
+   "title": "Le corbeau et le renard",
+   "title_en": "The Crow and the Fox",
+   "author": "Jean de La Fontaine",
+   "work": "Fables, livre I, fable 2",
+   "year": 1668,
+   "paragraphs": [
+    {
+     "fr": "Un corbeau est sur une branche. Il a un gros fromage dans le bec.",
+     "en": "A crow is on a branch. He has a big cheese in his beak."
+    },
+    {
+     "fr": "Un renard passe sous l'arbre. Il sent le fromage. Il a faim.",
+     "en": "A fox walks under the tree. He smells the cheese. He's hungry."
+    },
+    {
+     "fr": "« Bonjour, monsieur le Corbeau ! Vous êtes très beau ! Et votre voix ? Elle est belle aussi, j'en suis sûr. »",
+     "en": "\"Good morning, Mr Crow! You're very handsome! And your voice? It's beautiful too, I'm sure.\""
+    },
+    {
+     "fr": "Le corbeau est content. Il ouvre le bec pour chanter… et le fromage tombe.",
+     "en": "The crow is pleased. He opens his beak to sing… and the cheese falls."
+    },
+    {
+     "fr": "Le renard prend le fromage. « Merci ! Attention aux gens qui disent toujours des choses gentilles. »",
+     "en": "The fox takes the cheese. \"Thank you! Watch out for people who always say nice things.\""
+    },
+    {
+     "fr": "Le corbeau est triste. La prochaine fois, il va garder le bec fermé.",
+     "en": "The crow is sad. Next time, he's going to keep his beak shut."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "corbeau",
+     "en": "crow"
+    },
+    {
+     "term": "renard",
+     "en": "fox"
+    },
+    {
+     "term": "bec",
+     "en": "beak"
+    }
+   ],
+   "lessons": [
+    "a1-likes"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "cigale-fourmi-simple",
+   "level": "A1",
+   "kind": "retold",
+   "title": "La cigale et la fourmi",
+   "title_en": "The Cicada and the Ant",
+   "author": "Jean de La Fontaine",
+   "work": "Fables, livre I, fable 1",
+   "year": 1668,
+   "paragraphs": [
+    {
+     "fr": "C'est l'été. Il fait chaud. La cigale chante tous les jours. Elle aime la musique.",
+     "en": "It's summer. It's hot. The cicada sings every day. She loves music."
+    },
+    {
+     "fr": "La fourmi, elle, travaille. Elle garde de la nourriture pour l'hiver.",
+     "en": "The ant, on the other hand, works. She puts food aside for the winter."
+    },
+    {
+     "fr": "Puis l'hiver arrive. Il fait froid. La cigale n'a rien à manger.",
+     "en": "Then winter comes. It's cold. The cicada has nothing to eat."
+    },
+    {
+     "fr": "Elle va chez la fourmi, sa voisine. « J'ai faim. Tu peux me donner un peu de nourriture ? Je vais te payer au printemps. »",
+     "en": "She goes to see her neighbour, the ant. \"I'm hungry. Can you give me a little food? I'll pay you in the spring.\""
+    },
+    {
+     "fr": "« Et cet été, qu'est-ce que tu as fait ? » demande la fourmi.",
+     "en": "\"And this summer, what did you do?\" asks the ant."
+    },
+    {
+     "fr": "« J'ai chanté ! » « Tu as chanté ? Très bien. Maintenant, danse ! »",
+     "en": "\"I sang!\" \"You sang? Very well. Now dance!\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "cigale",
+     "en": "cicada"
+    },
+    {
+     "term": "fourmi",
+     "en": "ant"
+    }
+   ],
+   "lessons": [
+    "a1-weather",
+    "a1-days"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "chaperon-rouge-simple",
+   "level": "A2",
+   "kind": "retold",
+   "title": "Le Petit Chaperon rouge",
+   "title_en": "Little Red Riding Hood",
+   "author": "Charles Perrault",
+   "work": "Histoires ou contes du temps passé",
+   "year": 1697,
+   "paragraphs": [
+    {
+     "fr": "Il était une fois une petite fille qui habitait dans un village. Elle portait toujours un petit chaperon rouge, alors tout le monde l'appelait le Petit Chaperon rouge.",
+     "en": "Once upon a time there was a little girl who lived in a village. She always wore a little red hood, so everyone called her Little Red Riding Hood."
+    },
+    {
+     "fr": "Un jour, sa mère lui a dit : « Ta grand-mère est malade. Va la voir et apporte-lui une galette et un petit pot de beurre. »",
+     "en": "One day her mother said to her: \"Your grandmother is ill. Go and see her and take her a cake and a little pot of butter.\""
+    },
+    {
+     "fr": "Dans le bois, elle a rencontré le loup. Il voulait la manger, mais il y avait des bûcherons pas loin. Alors il lui a demandé où elle allait.",
+     "en": "In the wood she met the wolf. He wanted to eat her, but there were woodcutters nearby. So he asked her where she was going."
+    },
+    {
+     "fr": "La petite fille ne savait pas qu'il est dangereux d'écouter un loup. Elle lui a tout expliqué. Le loup a pris le chemin le plus court et il est arrivé le premier chez la grand-mère.",
+     "en": "The little girl didn't know that it's dangerous to listen to a wolf. She told him everything. The wolf took the shortest path and got to the grandmother's house first."
+    },
+    {
+     "fr": "Il a mangé la grand-mère, puis il s'est couché dans son lit. Quand le Petit Chaperon rouge est arrivée, elle a trouvé sa grand-mère bien bizarre.",
+     "en": "He ate the grandmother, then got into her bed. When Little Red Riding Hood arrived, she found her grandmother very strange."
+    },
+    {
+     "fr": "« Grand-mère, que vous avez de grands bras ! — C'est pour mieux t'embrasser, ma fille. » « Grand-mère, que vous avez de grandes dents ! — C'est pour te manger ! »",
+     "en": "\"Grandmother, what big arms you have!\" \"All the better to hug you with, my dear.\" \"Grandmother, what big teeth you have!\" \"All the better to eat you with!\""
+    },
+    {
+     "fr": "Et le loup l'a mangée. Chez Perrault, l'histoire s'arrête là, avec une morale : les jeunes filles ne doivent pas écouter n'importe qui.",
+     "en": "And the wolf ate her. In Perrault's version, the story ends there, with a moral: young girls shouldn't listen to just anyone."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "chaperon",
+     "en": "hood (old word)"
+    },
+    {
+     "term": "galette",
+     "en": "flat cake"
+    },
+    {
+     "term": "bûcheron",
+     "en": "woodcutter"
+    }
+   ],
+   "lessons": [
+    "a2-went",
+    "a2-weekend"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "lievre-tortue-simple",
+   "level": "A2",
+   "kind": "retold",
+   "title": "Le lièvre et la tortue",
+   "title_en": "The Hare and the Tortoise",
+   "author": "Jean de La Fontaine",
+   "work": "Fables, livre VI, fable 10",
+   "year": 1668,
+   "paragraphs": [
+    {
+     "fr": "Un jour, la tortue a dit au lièvre : « Je parie que j'arrive avant toi. »",
+     "en": "One day the tortoise said to the hare: \"I bet I'll get there before you.\""
+    },
+    {
+     "fr": "Le lièvre a ri. « Toi ? Tu es la plus lente de tous les animaux ! » Mais il a accepté.",
+     "en": "The hare laughed. \"You? You're the slowest of all the animals!\" But he accepted."
+    },
+    {
+     "fr": "La tortue est partie tout de suite, doucement mais sans s'arrêter.",
+     "en": "The tortoise set off straight away, slowly but without stopping."
+    },
+    {
+     "fr": "Le lièvre, lui, était sûr de gagner. Il a mangé un peu d'herbe, il a dormi, il a regardé le ciel. Il avait le temps.",
+     "en": "The hare, on the other hand, was sure he'd win. He ate a bit of grass, he slept, he looked at the sky. He had plenty of time."
+    },
+    {
+     "fr": "Quand il est enfin parti, il a couru plus vite que le vent. Trop tard : la tortue était déjà arrivée.",
+     "en": "When he finally set off, he ran faster than the wind. Too late: the tortoise had already arrived."
+    },
+    {
+     "fr": "La morale de La Fontaine est restée célèbre : « Rien ne sert de courir ; il faut partir à point. »",
+     "en": "La Fontaine's moral is still famous: \"There's no point running; you have to set off at the right time.\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "lièvre",
+     "en": "hare"
+    },
+    {
+     "term": "tortue",
+     "en": "tortoise"
+    },
+    {
+     "term": "parier",
+     "en": "to bet"
+    }
+   ],
+   "lessons": [
+    "a2-compare",
+    "a2-went"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "chevre-seguin-simple",
+   "level": "B1",
+   "kind": "retold",
+   "title": "La chèvre de monsieur Seguin",
+   "title_en": "Monsieur Seguin's Goat",
+   "author": "Alphonse Daudet",
+   "work": "Lettres de mon moulin",
+   "year": 1869,
+   "paragraphs": [
+    {
+     "fr": "Monsieur Seguin n'avait jamais eu de chance avec ses chèvres. Elles finissaient toutes par casser leur corde et partir dans la montagne, où le loup les mangeait.",
+     "en": "Monsieur Seguin had never had any luck with his goats. They all ended up breaking their rope and running off into the mountains, where the wolf ate them."
+    },
+    {
+     "fr": "Alors il a acheté une toute jeune chèvre, Blanquette, en espérant qu'elle s'habituerait à vivre chez lui. Il l'aimait beaucoup, et au début elle semblait heureuse.",
+     "en": "So he bought a very young goat, Blanquette, hoping she would get used to living with him. He was very fond of her, and at first she seemed happy."
+    },
+    {
+     "fr": "Mais un jour, en regardant la montagne, Blanquette s'est dit : « Comme on doit être bien là-haut ! » À partir de ce moment, le petit pré lui a paru trop petit.",
+     "en": "But one day, looking at the mountain, Blanquette said to herself: \"How nice it must be up there!\" From that moment on, the little meadow seemed too small to her."
+    },
+    {
+     "fr": "Monsieur Seguin a essayé de la raisonner. Il lui a raconté l'histoire de la vieille Renaude, qui s'était battue contre le loup toute la nuit avant d'être mangée au matin. Rien à faire : Blanquette voulait partir.",
+     "en": "Monsieur Seguin tried to reason with her. He told her the story of old Renaude, who had fought the wolf all night before being eaten in the morning. It was no use: Blanquette wanted to leave."
+    },
+    {
+     "fr": "Il l'a enfermée dans l'étable, mais il avait oublié la fenêtre. Le lendemain, la chèvre était dans la montagne, libre et folle de joie.",
+     "en": "He shut her in the stable, but he had forgotten the window. The next day the goat was in the mountains, free and wild with joy."
+    },
+    {
+     "fr": "Le soir, elle a entendu le loup. Elle aurait pu redescendre, mais elle a décidé de se battre, comme la Renaude. Elle a tenu toute la nuit. Au lever du jour, épuisée, elle s'est couchée dans l'herbe, et le loup l'a mangée.",
+     "en": "In the evening she heard the wolf. She could have gone back down, but she decided to fight, like Renaude. She held out all night. At daybreak, exhausted, she lay down in the grass, and the wolf ate her."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "chèvre",
+     "en": "goat"
+    },
+    {
+     "term": "étable",
+     "en": "stable, cowshed"
+    },
+    {
+     "term": "pré",
+     "en": "meadow"
+    },
+    {
+     "term": "raisonner",
+     "en": "to reason with"
+    }
+   ],
+   "lessons": [
+    "b1-story",
+    "b1-childhood"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "loup-agneau-simple",
+   "level": "B1",
+   "kind": "retold",
+   "title": "Le loup et l'agneau",
+   "title_en": "The Wolf and the Lamb",
+   "author": "Jean de La Fontaine",
+   "work": "Fables, livre I, fable 10",
+   "year": 1668,
+   "paragraphs": [
+    {
+     "fr": "Un agneau buvait tranquillement dans une rivière. Un loup affamé est arrivé, à la recherche d'un repas.",
+     "en": "A lamb was drinking peacefully from a river. A starving wolf came along, looking for a meal."
+    },
+    {
+     "fr": "« Comment oses-tu salir l'eau que je bois ? Tu vas le payer ! »",
+     "en": "\"How dare you dirty the water I drink? You'll pay for it!\""
+    },
+    {
+     "fr": "L'agneau a répondu poliment : « Mais je bois plus bas que vous. Je ne peux pas salir votre eau. »",
+     "en": "The lamb replied politely: \"But I'm drinking further down than you. I can't dirty your water.\""
+    },
+    {
+     "fr": "« Tu la salis quand même. Et l'année dernière, tu as dit du mal de moi. » « Comment aurais-je pu ? Je n'étais pas né. »",
+     "en": "\"You're dirtying it all the same. And last year you spoke ill of me.\" \"How could I have? I wasn't even born.\""
+    },
+    {
+     "fr": "« Si ce n'est pas toi, c'est donc ton frère. » « Je n'en ai pas. » « Alors c'est quelqu'un de ta famille. »",
+     "en": "\"If it wasn't you, then it was your brother.\" \"I don't have one.\" \"Then it was someone in your family.\""
+    },
+    {
+     "fr": "Et le loup l'a emporté dans la forêt pour le manger, sans autre forme de procès. La morale de la fable ouvre le texte : « La raison du plus fort est toujours la meilleure. »",
+     "en": "And the wolf carried him off into the forest to eat him, without further ado. The fable's moral comes at the very start: \"The strongest are always right.\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "agneau",
+     "en": "lamb"
+    },
+    {
+     "term": "affamé",
+     "en": "starving"
+    },
+    {
+     "term": "salir",
+     "en": "to make dirty"
+    },
+    {
+     "term": "sans autre forme de procès",
+     "en": "without further ado (literally: without any other kind of trial)"
+    }
+   ],
+   "lessons": [
+    "b1-agree",
+    "b2-debate"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "cigale-fourmi",
+   "level": "B2",
+   "kind": "original",
+   "title": "La Cigale et la Fourmi",
+   "title_en": "The Cicada and the Ant",
+   "author": "Jean de La Fontaine",
+   "work": "Fables, livre I, fable 1",
+   "year": 1668,
+   "note": "In this edition the dialogue has no quotation marks: the dashes at the ends of lines show where the speaker changes.",
+   "edition": "Fables, Bernardin-Béchet, 1874",
+   "paragraphs": [
+    {
+     "fr": "La cigale, ayant chanté\nTout l'été,\nSe trouva fort dépourvue\nQuand la bise fut venue :\nPas un seul petit morceau\nDe mouche ou de vermisseau.",
+     "en": "The cicada, having sung\nAll summer long,\nFound herself quite without food\nWhen the north wind came:\nNot a single little scrap\nOf fly or worm."
+    },
+    {
+     "fr": "Elle alla crier famine\nChez la fourmi, sa voisine,\nLa priant de lui prêter\nQuelque grain pour subsister\nJusqu'à la saison nouvelle.\nJe vous paierai, lui dit-elle,\nAvant l'oût, foi d'animal,\nIntérêt et principal.\nLa fourmi n'est pas prêteuse :\nC'est là son moindre défaut.\nQue faisiez-vous au temps chaud ?\nDit-elle à cette emprunteuse. —\nNuit et jour à tout venant\nJe chantais, ne vous déplaise. —\nVous chantiez, j'en suis fort aise !\nEh bien ! dansez maintenant.",
+     "en": "She went crying hunger\nTo the ant, her neighbour,\nBegging her to lend\nSome grain to live on\nUntil the new season.\n\"I'll pay you back,\" she said,\n\"Before harvest, on my word as an animal,\nInterest and capital.\"\nThe ant is no lender:\nThat's the least of her faults.\n\"What were you doing in the warm weather?\"\nShe asked the borrower.\n\"Night and day, to all comers,\nI sang, if you don't mind.\"\n\"You sang? I'm delighted to hear it!\nWell then! Now dance.\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "dépourvu",
+     "en": "lacking, without (here: with nothing to eat)"
+    },
+    {
+     "term": "bise",
+     "en": "cold north wind"
+    },
+    {
+     "term": "vermisseau",
+     "en": "small worm"
+    },
+    {
+     "term": "crier famine",
+     "en": "to complain of hunger"
+    },
+    {
+     "term": "subsister",
+     "en": "to survive, get by"
+    },
+    {
+     "term": "l'oût",
+     "en": "August, harvest time (old spelling of août)"
+    },
+    {
+     "term": "principal",
+     "en": "the sum lent, as opposed to interest"
+    },
+    {
+     "term": "prêteur",
+     "en": "lender"
+    },
+    {
+     "term": "aise",
+     "en": "glad (j'en suis fort aise: I'm very glad of it)"
+    },
+    {
+     "term": "à tout venant",
+     "en": "to anyone who came by"
+    }
+   ],
+   "lessons": [
+    "a1-weather",
+    "b1-childhood"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "corbeau-renard",
+   "level": "B2",
+   "kind": "original",
+   "title": "Le Corbeau et le Renard",
+   "title_en": "The Crow and the Fox",
+   "author": "Jean de La Fontaine",
+   "work": "Fables, livre I, fable 2",
+   "year": 1668,
+   "edition": "Fables, Bernardin-Béchet, 1874",
+   "paragraphs": [
+    {
+     "fr": "Maître corbeau, sur un arbre perché,\nTenait en son bec un fromage.\nMaître renard, par l'odeur alléché,\nLui tint à peu près ce langage :",
+     "en": "Master crow, perched in a tree,\nHeld a cheese in his beak.\nMaster fox, drawn by the smell,\nSpoke to him more or less like this:"
+    },
+    {
+     "fr": "Hé ! bonjour, monsieur du corbeau.\nQue vous êtes joli ! que vous me semblez beau !\nSans mentir, si votre ramage\nSe rapporte à votre plumage,\nVous êtes le phénix des hôtes de ces bois.",
+     "en": "Why, good day, Sir Crow!\nHow pretty you are! How handsome you look to me!\nHonestly, if your song\nMatches your feathers,\nYou're the phoenix of all who live in these woods."
+    },
+    {
+     "fr": "À ces mots le corbeau ne se sent pas de joie ;\nEt, pour montrer sa belle voix,\nIl ouvre un large bec, laisse tomber sa proie.\nLe renard s'en saisit, et dit : Mon bon monsieur,\nApprenez que tout flatteur\nVit aux dépens de celui qui l'écoute :\nCette leçon vaut bien un fromage, sans doute.\nLe corbeau, honteux et confus,\nJura, mais un peu tard, qu'on ne l'y prendrait plus.",
+     "en": "At these words the crow is beside himself with joy;\nAnd, to show off his fine voice,\nHe opens his beak wide and drops his prey.\nThe fox grabs it and says: My good sir,\nLearn that every flatterer\nLives at the expense of whoever listens to him:\nThat lesson is surely worth a cheese.\nThe crow, ashamed and embarrassed,\nSwore, though a little late, that he wouldn't be caught out again."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "alléché",
+     "en": "tempted, lured"
+    },
+    {
+     "term": "ramage",
+     "en": "birdsong"
+    },
+    {
+     "term": "plumage",
+     "en": "feathers"
+    },
+    {
+     "term": "hôte",
+     "en": "here: inhabitant (also host or guest)"
+    },
+    {
+     "term": "ne pas se sentir de joie",
+     "en": "to be beside oneself with joy"
+    },
+    {
+     "term": "proie",
+     "en": "prey"
+    },
+    {
+     "term": "se saisir de",
+     "en": "to grab"
+    },
+    {
+     "term": "aux dépens de",
+     "en": "at the expense of"
+    },
+    {
+     "term": "on ne l'y prendrait plus",
+     "en": "he wouldn't fall for it again"
+    }
+   ],
+   "lessons": [
+    "c1-irony",
+    "c1-passe-simple"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "demain-des-laube",
+   "level": "B2",
+   "kind": "original",
+   "title": "Demain, dès l'aube…",
+   "title_en": "Tomorrow, at dawn…",
+   "author": "Victor Hugo",
+   "work": "Les Contemplations, livre IV, poème 14",
+   "year": 1856,
+   "note": "Written for the fourth anniversary of the death of Hugo's daughter Léopoldine, who drowned in the Seine in 1843. The poem is dated 3 September 1847.",
+   "edition": "Les Contemplations, Nelson, 1911",
+   "paragraphs": [
+    {
+     "fr": "Demain, dès l'aube, à l'heure où blanchit la campagne,\nJe partirai. Vois-tu, je sais que tu m'attends.\nJ'irai par la forêt, j'irai par la montagne.\nJe ne puis demeurer loin de toi plus longtemps.",
+     "en": "Tomorrow, at dawn, at the hour when the countryside grows pale,\nI'll set out. You see, I know you're waiting for me.\nI'll go through the forest, I'll go over the mountain.\nI can't stay away from you any longer."
+    },
+    {
+     "fr": "Je marcherai les yeux fixés sur mes pensées,\nSans rien voir au dehors, sans entendre aucun bruit,\nSeul, inconnu, le dos courbé, les mains croisées,\nTriste, et le jour pour moi sera comme la nuit.",
+     "en": "I'll walk with my eyes fixed on my thoughts,\nSeeing nothing around me, hearing no sound,\nAlone, unknown, my back bent, my hands crossed,\nSad, and day for me will be like night."
+    },
+    {
+     "fr": "Je ne regarderai ni l'or du soir qui tombe,\nNi les voiles au loin descendant vers Harfleur,\nEt quand j'arriverai, je mettrai sur ta tombe\nUn bouquet de houx vert et de bruyère en fleur.",
+     "en": "I won't look at the gold of the falling evening,\nNor at the sails in the distance heading down towards Harfleur,\nAnd when I arrive, I'll lay on your grave\nA bunch of green holly and flowering heather."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "aube",
+     "en": "dawn"
+    },
+    {
+     "term": "blanchir",
+     "en": "to turn white, grow pale"
+    },
+    {
+     "term": "demeurer",
+     "en": "to stay (formal)"
+    },
+    {
+     "term": "courbé",
+     "en": "bent"
+    },
+    {
+     "term": "voile",
+     "en": "sail (une voile); veil (un voile)"
+    },
+    {
+     "term": "houx",
+     "en": "holly"
+    },
+    {
+     "term": "bruyère",
+     "en": "heather"
+    }
+   ],
+   "lessons": [
+    "b1-future",
+    "b1-feelings"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "il-pleure",
+   "level": "B2",
+   "kind": "original",
+   "title": "Il pleure dans mon cœur",
+   "title_en": "It weeps in my heart",
+   "author": "Paul Verlaine",
+   "work": "Romances sans paroles, « Ariettes oubliées », III",
+   "year": 1874,
+   "note": "Verlaine invents « il pleure » as an impersonal verb, like « il pleut »: no one is crying, it simply weeps. He heads the poem with a line he credits to Rimbaud: « Il pleut doucement sur la ville. »",
+   "edition": "Romances sans paroles, Vanier, 1902",
+   "paragraphs": [
+    {
+     "fr": "Il pleure dans mon cœur\nComme il pleut sur la ville,\nQuelle est cette langueur\nQui pénètre mon cœur ?",
+     "en": "It weeps in my heart\nAs it rains on the town,\nWhat is this listlessness\nThat seeps into my heart?"
+    },
+    {
+     "fr": "Ô bruit doux de la pluie\nPar terre et sur les toits !\nPour un cœur qui s'ennuie,\nÔ le chant de la pluie !",
+     "en": "Oh, soft sound of the rain\nOn the ground and on the roofs!\nFor a heart that's weary,\nOh, the song of the rain!"
+    },
+    {
+     "fr": "Il pleure sans raison\nDans ce cœur qui s'écœure.\nQuoi ! nulle trahison ?\nCe deuil est sans raison.",
+     "en": "It weeps for no reason\nIn this heart sick of itself.\nWhat! no betrayal?\nThis grief has no reason."
+    },
+    {
+     "fr": "C'est bien la pire peine\nDe ne savoir pourquoi,\nSans amour et sans haine,\nMon cœur a tant de peine !",
+     "en": "It's surely the worst pain\nNot to know why,\nWithout love and without hate,\nMy heart is in such pain!"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "langueur",
+     "en": "listlessness, languor"
+    },
+    {
+     "term": "s'ennuyer",
+     "en": "to be bored; here, weary and low"
+    },
+    {
+     "term": "s'écœurer",
+     "en": "to be sickened, lose heart"
+    },
+    {
+     "term": "nul",
+     "en": "no, not a single (formal)"
+    },
+    {
+     "term": "trahison",
+     "en": "betrayal"
+    },
+    {
+     "term": "deuil",
+     "en": "mourning, grief"
+    },
+    {
+     "term": "peine",
+     "en": "sorrow, pain"
+    }
+   ],
+   "lessons": [
+    "b1-feelings",
+    "a1-weather"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "dormeur-du-val",
+   "level": "C1",
+   "kind": "original",
+   "title": "Le Dormeur du val",
+   "title_en": "The Sleeper in the Valley",
+   "author": "Arthur Rimbaud",
+   "work": "Poésies",
+   "year": 1870,
+   "note": "Written in October 1870, during the Franco-Prussian War, when Rimbaud was sixteen, and first published in 1888. Read it once to the end before looking up words: the last line changes everything before it.",
+   "edition": "Poésies complètes, Vanier, 1895",
+   "paragraphs": [
+    {
+     "fr": "C'est un trou de verdure où chante une rivière\nAccrochant follement aux herbes des haillons\nD'argent ; où le soleil, de la montagne fière,\nLuit : c'est un petit val qui mousse de rayons.",
+     "en": "It's a green hollow where a river sings,\nWildly catching silver rags\nOn the grass; where the sun, from the proud mountain,\nShines: it's a little valley frothing with light."
+    },
+    {
+     "fr": "Un soldat jeune, bouche ouverte, tête nue,\nEt la nuque baignant dans le frais cresson bleu,\nDort ; il est étendu dans l'herbe, sous la nue,\nPâle dans son lit vert où la lumière pleut.",
+     "en": "A young soldier, mouth open, head bare,\nThe nape of his neck bathing in cool blue watercress,\nSleeps; he lies stretched out in the grass, under the sky,\nPale in his green bed where the light rains down."
+    },
+    {
+     "fr": "Les pieds dans les glaïeuls, il dort. Souriant comme\nSourirait un enfant malade, il fait un somme :\nNature, berce-le chaudement : il a froid.",
+     "en": "His feet in the gladioli, he sleeps. Smiling as\nA sick child would smile, he's taking a nap:\nNature, rock him warmly: he is cold."
+    },
+    {
+     "fr": "Les parfums ne font pas frissonner sa narine ;\nIl dort dans le soleil, la main sur sa poitrine\nTranquille. Il a deux trous rouges au côté droit.",
+     "en": "The scents don't make his nostril quiver;\nHe sleeps in the sun, his hand on his chest,\nAt peace. He has two red holes in his right side."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "verdure",
+     "en": "greenery"
+    },
+    {
+     "term": "haillon",
+     "en": "rag"
+    },
+    {
+     "term": "luire",
+     "en": "to shine, gleam"
+    },
+    {
+     "term": "val",
+     "en": "valley (literary)"
+    },
+    {
+     "term": "mousser",
+     "en": "to froth, foam"
+    },
+    {
+     "term": "nuque",
+     "en": "nape of the neck"
+    },
+    {
+     "term": "cresson",
+     "en": "watercress"
+    },
+    {
+     "term": "la nue",
+     "en": "the clouds, the sky (literary)"
+    },
+    {
+     "term": "glaïeul",
+     "en": "gladiolus"
+    },
+    {
+     "term": "faire un somme",
+     "en": "to take a nap"
+    },
+    {
+     "term": "bercer",
+     "en": "to rock (a child)"
+    },
+    {
+     "term": "frissonner",
+     "en": "to shiver, quiver"
+    },
+    {
+     "term": "narine",
+     "en": "nostril"
+    }
+   ],
+   "lessons": [
+    "c1-register",
+    "b1-story"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "albatros",
+   "level": "C1",
+   "kind": "original",
+   "title": "L'Albatros",
+   "title_en": "The Albatross",
+   "author": "Charles Baudelaire",
+   "work": "Les Fleurs du mal, 2e édition",
+   "year": 1861,
+   "edition": "Les Fleurs du mal, Poulet-Malassis et de Broise, 1861",
+   "paragraphs": [
+    {
+     "fr": "Souvent, pour s'amuser, les hommes d'équipage\nPrennent des albatros, vastes oiseaux des mers,\nQui suivent, indolents compagnons de voyage,\nLe navire glissant sur les gouffres amers.",
+     "en": "Often, for fun, the men of the crew\nCatch albatrosses, vast birds of the seas,\nWhich follow, idle travelling companions,\nThe ship gliding over the bitter depths."
+    },
+    {
+     "fr": "À peine les ont-ils déposés sur les planches,\nQue ces rois de l'azur, maladroits et honteux,\nLaissent piteusement leurs grandes ailes blanches\nComme des avirons traîner à côté d'eux.",
+     "en": "No sooner have they set them down on the deck\nThan these kings of the blue, clumsy and ashamed,\nPitifully let their great white wings\nDrag beside them like oars."
+    },
+    {
+     "fr": "Ce voyageur ailé, comme il est gauche et veule !\nLui, naguère si beau, qu'il est comique et laid !\nL'un agace son bec avec un brûle-gueule,\nL'autre mime, en boitant, l'infirme qui volait !",
+     "en": "This winged traveller, how awkward and feeble he is!\nHe who was so beautiful a moment ago, how comic and ugly!\nOne man pokes at his beak with a clay pipe,\nAnother limps about, mimicking the cripple who once flew!"
+    },
+    {
+     "fr": "Le Poëte est semblable au prince des nuées\nQui hante la tempête et se rit de l'archer ;\nExilé sur le sol au milieu des huées,\nSes ailes de géant l'empêchent de marcher.",
+     "en": "The Poet is like the prince of the clouds\nWho haunts the storm and laughs at the archer;\nExiled on the ground amid the jeers,\nHis giant's wings stop him from walking."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "équipage",
+     "en": "crew"
+    },
+    {
+     "term": "indolent",
+     "en": "idle, lazy"
+    },
+    {
+     "term": "gouffre",
+     "en": "abyss, chasm"
+    },
+    {
+     "term": "amer",
+     "en": "bitter"
+    },
+    {
+     "term": "à peine… que",
+     "en": "no sooner… than"
+    },
+    {
+     "term": "azur",
+     "en": "the blue sky (literary)"
+    },
+    {
+     "term": "aviron",
+     "en": "oar"
+    },
+    {
+     "term": "gauche",
+     "en": "awkward, clumsy (as well as left)"
+    },
+    {
+     "term": "veule",
+     "en": "feeble, spineless"
+    },
+    {
+     "term": "naguère",
+     "en": "not long ago (literary)"
+    },
+    {
+     "term": "brûle-gueule",
+     "en": "short clay pipe (slang of the time)"
+    },
+    {
+     "term": "Poëte",
+     "en": "poet (old spelling of poète)"
+    },
+    {
+     "term": "nuée",
+     "en": "cloud (literary)"
+    },
+    {
+     "term": "huée",
+     "en": "jeer, boo"
+    }
+   ],
+   "lessons": [
+    "c1-passe-simple",
+    "c1-nominal"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "la-parure",
+   "level": "C1",
+   "kind": "original",
+   "title": "La Parure (le début)",
+   "title_en": "The Necklace (the opening)",
+   "author": "Guy de Maupassant",
+   "work": "La Parure, publié dans Le Gaulois",
+   "year": 1884,
+   "note": "The story was first published in Le Gaulois on 17 February 1884. These are its first two paragraphs; the rest of the story is just as free to read.",
+   "edition": "Contes du jour et de la nuit, Marpon et Flammarion, 1885",
+   "paragraphs": [
+    {
+     "fr": "C'était une de ces jolies et charmantes filles, nées, comme par une erreur du destin, dans une famille d'employés. Elle n'avait pas de dot, pas d'espérances, aucun moyen d'être connue, comprise, aimée, épousée par un homme riche et distingué ; et elle se laissa marier avec un petit commis du ministère de l'instruction publique.",
+     "en": "She was one of those pretty, charming girls born, as if by some mistake of fate, into a family of clerks. She had no dowry, no expectations, no way of being known, understood, loved and married by a rich and distinguished man; and she let herself be married to a minor clerk at the Ministry of Public Instruction."
+    },
+    {
+     "fr": "Elle fut simple ne pouvant être parée, mais malheureuse comme une déclassée ; car les femmes n'ont point de caste ni de race, leur beauté, leur grâce et leur charme leur servant de naissance et de famille. Leur finesse native, leur instinct d'élégance, leur souplesse d'esprit, sont leur seule hiérarchie, et font des filles du peuple les égales des plus grandes dames.",
+     "en": "She dressed plainly, since she couldn't afford finery, but she was as unhappy as someone who had come down in the world; for women have no caste or rank, their beauty, grace and charm standing in for birth and family. Their natural finesse, their instinct for elegance and their quickness of mind are their only hierarchy, and make daughters of the people the equals of the greatest ladies."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "parure",
+     "en": "set of jewels; finery"
+    },
+    {
+     "term": "dot",
+     "en": "dowry"
+    },
+    {
+     "term": "espérances",
+     "en": "here: expected inheritance"
+    },
+    {
+     "term": "commis",
+     "en": "clerk"
+    },
+    {
+     "term": "paré",
+     "en": "dressed up, adorned"
+    },
+    {
+     "term": "déclassé",
+     "en": "someone who has lost their social rank"
+    },
+    {
+     "term": "point",
+     "en": "not (literary, = pas)"
+    },
+    {
+     "term": "natif",
+     "en": "innate, natural"
+    }
+   ],
+   "lessons": [
+    "c1-passe-simple",
+    "b1-childhood"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "combray",
+   "level": "C1",
+   "kind": "original",
+   "title": "Longtemps, je me suis couché de bonne heure",
+   "title_en": "For a long time, I went to bed early",
+   "author": "Marcel Proust",
+   "work": "Du côté de chez Swann, « Combray »",
+   "year": 1913,
+   "note": "The first sentence of À la recherche du temps perdu, one of the most quoted in French. Notice how Proust moves between the passé composé, the imparfait and the plus-que-parfait.",
+   "edition": "Du côté de chez Swann, Gallimard, 1946",
+   "paragraphs": [
+    {
+     "fr": "Longtemps, je me suis couché de bonne heure. Parfois, à peine ma bougie éteinte, mes yeux se fermaient si vite que je n'avais pas le temps de me dire : « Je m'endors. » Et, une demi-heure après, la pensée qu'il était temps de chercher le sommeil m'éveillait ; je voulais poser le volume que je croyais avoir encore dans les mains et souffler ma lumière ; je n'avais pas cessé en dormant de faire des réflexions sur ce que je venais de lire, mais ces réflexions avaient pris un tour un peu particulier ; il me semblait que j'étais moi-même ce dont parlait l'ouvrage : une église, un quatuor, la rivalité de François Ier et de Charles-Quint.",
+     "en": "For a long time, I went to bed early. Sometimes, my candle barely out, my eyes would close so quickly that I didn't have time to tell myself: \"I'm falling asleep.\" And half an hour later, the thought that it was time to try to sleep would wake me; I'd want to put down the book I thought I still had in my hands and blow out my light; while asleep I hadn't stopped thinking about what I had just read, but those thoughts had taken a rather peculiar turn; it seemed to me that I myself was what the book was about: a church, a quartet, the rivalry between Francis I and Charles V."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "de bonne heure",
+     "en": "early"
+    },
+    {
+     "term": "à peine",
+     "en": "barely, hardly"
+    },
+    {
+     "term": "bougie",
+     "en": "candle"
+    },
+    {
+     "term": "souffler",
+     "en": "to blow (out)"
+    },
+    {
+     "term": "ouvrage",
+     "en": "work, book"
+    },
+    {
+     "term": "quatuor",
+     "en": "quartet"
+    }
+   ],
+   "lessons": [
+    "b1-childhood",
+    "c1-passe-simple"
+   ],
+   "topics": [
+    "culture"
+   ]
+  }
+ ]
+}

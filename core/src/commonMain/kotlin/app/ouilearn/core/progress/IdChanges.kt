@@ -1,0 +1,64 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.core.progress
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+/**
+ * What became of content IDs that are no longer in the app, read from `deck/ids.json`.
+ *
+ * Progress points at content by ID: cards, reviews, notes and missed genders at entries, lesson
+ * scores at lessons, focused topics at topics and chosen decks at decks. So once an ID has shipped,
+ * it keeps its meaning for good. When content changes, each ID that leaves is either
+ * [renamed][IdTable.renamed] to the ID that replaces it, and the app moves the learner's progress
+ * there, or [retired][IdTable.retired]: the learner keeps what they studied, and the ID is never
+ * used again. `IdRegistryTest` checks this against `tools/known_ids.txt`, the list of every ID
+ * that has ever been in the content. docs/DATA.md has the rules.
+ */
+@Serializable
+data class IdChanges(
+    val format: Int = FORMAT,
+    val decks: IdTable = IdTable(),
+    val entries: IdTable = IdTable(),
+    val lessons: IdTable = IdTable(),
+    val topics: IdTable = IdTable(),
+) {
+    companion object {
+        const val FORMAT = 1
+        private val json = Json { ignoreUnknownKeys = true }
+
+        fun parse(text: String): IdChanges = json.decodeFromString(serializer(), text)
+    }
+}
+
+@Serializable
+data class IdTable(
+    /** Old ID to the ID that replaced it. The new ID may itself have been renamed since. */
+    val renamed: Map<String, String> = emptyMap(),
+    /** IDs that left with nothing to replace them. */
+    val retired: List<String> = emptyList(),
+) {
+    /** The ID that [id] goes by now: the end of its chain of renames, or [id] itself. */
+    fun current(id: String): String {
+        var at = id
+        // A chain can't be longer than the table, so a loop (which IdRegistryTest rejects) still ends.
+        repeat(renamed.size) { at = renamed[at] ?: return at }
+        return at
+    }
+
+    /** Whether [id] has moved, so progress filed under it belongs somewhere else. */
+    fun isOld(id: String): Boolean = id in renamed
+}

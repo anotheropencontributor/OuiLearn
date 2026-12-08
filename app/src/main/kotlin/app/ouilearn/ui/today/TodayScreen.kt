@@ -1,0 +1,439 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.ui.today
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.FilterList
+import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material.icons.outlined.Replay
+import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.AppContainer
+import app.ouilearn.R
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.reading.ReadingKind
+import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.data.Settings
+import app.ouilearn.data.TodayProgress
+import app.ouilearn.ui.components.EmphasizedDecelerateEasing
+import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.IconBadge
+import app.ouilearn.ui.components.InfoButton
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.countUp
+import app.ouilearn.ui.components.entrance
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.rememberEntrance
+import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.lessons.LessonLibrary
+import app.ouilearn.ui.lessons.LessonsUi
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.animMs
+import app.ouilearn.ui.theme.animSpring
+import app.ouilearn.ui.tutorial.TutorialDialog
+import java.time.LocalDate
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+data class TodayUi(
+    val settings: Settings,
+    val today: TodayProgress,
+    val untriaged: Int,
+    val topics: List<Topic>,
+    val lessons: LessonsUi?,
+)
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class TodayViewModel(private val container: AppContainer) : ViewModel() {
+    fun tutorialDone() = viewModelScope.launch { container.settings.update { it.copy(tutorialSeen = true) } }
+
+    private val lessons = LessonLibrary(container, viewModelScope)
+
+    /** Words studied since the last visit change which lesson fits best. */
+    fun refresh() = lessons.refresh()
+
+    /** A story or poem at the learner's level, a different one each day. */
+    val reading: StateFlow<ReadingText?> = flow {
+        container.deckReady.first { it }
+        val level = container.settings.current().startLevel.let { if (it == Level.C2) Level.C1 else it }
+        val texts = container.deck.reading().texts.filter { it.level == level }
+        emit(texts.takeIf { it.isNotEmpty() }?.let { it[(LocalDate.now().toEpochDay() % it.size).toInt()] })
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    val state: StateFlow<TodayUi?> =
+        combine(
+            container.settings.settings,
+            container.stats.today(),
+            container.settings.settings.flatMapLatest { container.study.observeUntriaged(it) },
+            flow { emit(container.deck.topics()) },
+            lessons.state,
+        ) { s, t, u, topics, l -> TodayUi(s, t, u, topics, l) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TodayScreen(
+    onStudy: () -> Unit,
+    onTriage: () -> Unit,
+    onPickWords: () -> Unit,
+    onTopics: () -> Unit,
+    onGender: () -> Unit,
+    onLesson: (String) -> Unit,
+    onLessons: () -> Unit,
+    onReading: (String) -> Unit = {},
+) {
+    val vm = appViewModel { TodayViewModel(it) }
+    val data by vm.state.collectAsStateWithLifecycle()
+    val reading by vm.reading.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.refresh() }
+
+    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) }) { padding ->
+        val (settings, today, untriaged, topics, lessons) = data ?: return@Scaffold
+        if (!settings.tutorialSeen) TutorialDialog(onDone = vm::tutorialDone)
+        Column(
+            Modifier
+                .padding(padding)
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            GoalCard(settings, today, Modifier.entrance(rememberEntrance(0)))
+
+            Row(Modifier.entrance(rememberEntrance(1)), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                CountCard(stringResource(R.string.today_due), today.dueNow, Icons.Outlined.Replay, Modifier.weight(1f))
+                CountCard(stringResource(R.string.today_new), today.newAvailable, Icons.Outlined.AutoAwesome, Modifier.weight(1f))
+            }
+
+            val hasWork = today.dueNow + today.newAvailable > 0
+            Column(Modifier.entrance(rememberEntrance(2)), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Button(
+                    onClick = onStudy,
+                    enabled = hasWork,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                ) {
+                    Icon(Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                    Text(stringResource(if (today.reviewedToday == 0) R.string.today_start else R.string.today_continue))
+                }
+                if (!hasWork) {
+                    Text(
+                        stringResource(R.string.today_all_caught_up),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
+            val french = frenchUi()
+            var order = 3
+            lessons?.suggested?.firstOrNull()?.let { lesson ->
+                LessonCard(lesson, lessons, french, onOpen = { onLesson(lesson.id) }, onAll = onLessons, modifier = Modifier.entrance(rememberEntrance(order++)))
+            }
+
+            reading?.let { text ->
+                ShortcutCard(
+                    icon = Icons.AutoMirrored.Outlined.MenuBook,
+                    title = stringResource(R.string.today_reading_title),
+                    body = stringResource(
+                        if (text.kind == ReadingKind.Retold) R.string.today_reading_body_retold else R.string.today_reading_body,
+                        fr(text.title),
+                        text.author,
+                        text.minutes,
+                    ),
+                    onClick = { onReading(text.id) },
+                    modifier = Modifier.entrance(rememberEntrance(order++)),
+                )
+            }
+
+            if (untriaged > 0) {
+                EasierWordsCard(untriaged, onTriage, onPickWords, Modifier.entrance(rememberEntrance(order++)))
+            }
+
+            val focused = topics.filter { it.id in settings.topics }.joinToString(", ") { it.title(french) }
+            ShortcutCard(
+                icon = Icons.Outlined.Category,
+                title = stringResource(R.string.topics_title),
+                body = if (focused.isEmpty()) stringResource(R.string.today_topics_none)
+                else stringResource(R.string.today_topics_focus, focused),
+                onClick = onTopics,
+                modifier = Modifier.entrance(rememberEntrance(order++)),
+            )
+
+            ShortcutCard(
+                icon = Icons.Outlined.SwapHoriz,
+                title = stringResource(R.string.gender_title),
+                body = stringResource(R.string.gender_today_body),
+                onClick = onGender,
+                modifier = Modifier.entrance(rememberEntrance(order)),
+            )
+        }
+    }
+}
+
+/** The lesson that fits the learner best right now, with a way into the whole library. */
+@Composable
+private fun LessonCard(lesson: Lesson, lessons: LessonsUi, french: Boolean, onOpen: () -> Unit, onAll: () -> Unit, modifier: Modifier = Modifier) {
+    val known = lessons.known[lesson.id] ?: 0
+    OutlinedCard(onClick = onOpen, modifier = modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconBadge(Icons.Outlined.School)
+                Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(stringResource(R.string.today_lesson_title), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(lesson.title(french), style = MaterialTheme.typography.titleMedium)
+                    Text(lesson.goal(french), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (known > 0) {
+                        Text(
+                            pluralStringResource(R.plurals.lessons_known_words, known, known, lesson.words.size),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+                Spacer(Modifier.width(12.dp))
+                Text(lesson.level.name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            }
+            TextButton(onClick = onAll, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.today_lessons_all)) }
+        }
+    }
+}
+
+/** Easier words not sorted yet, with both ways to deal with them: one at a time, or ticked from a list. */
+@Composable
+private fun EasierWordsCard(count: Int, onSort: () -> Unit, onPick: () -> Unit, modifier: Modifier = Modifier) {
+    OutlinedCard(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconBadge(Icons.Outlined.FilterList)
+                Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(stringResource(R.string.today_triage_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.today_triage_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Spacer(Modifier.width(12.dp))
+                Text(pluralStringResource(R.plurals.today_triage_count, count, count), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                InfoButton(FeatureInfo.EasierWords)
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(onClick = onSort, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.today_easier_sort)) }
+                OutlinedButton(onClick = onPick, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.today_easier_pick)) }
+            }
+        }
+    }
+}
+
+/** The day at a glance: a ring filling towards the daily goal, and the streak. */
+@Composable
+private fun GoalCard(settings: Settings, today: TodayProgress, modifier: Modifier = Modifier) {
+    val goal = settings.dailyGoal.coerceAtLeast(1)
+    val target = (today.reviewedToday.toFloat() / goal).coerceIn(0f, 1f)
+    // The ring fills from empty the first time the screen shows, and from where it was after a
+    // study session, so the progress just made is visible.
+    val animate = LocalAnimations.current
+    var shown by rememberSaveable { mutableFloatStateOf(0f) }
+    val progress = remember { Animatable(if (animate) shown else target) }
+    val ringMs = animMs(800)
+    LaunchedEffect(target, animate) {
+        if (animate) progress.animateTo(target, tween(ringMs, easing = EmphasizedDecelerateEasing)) else progress.snapTo(target)
+        shown = target
+    }
+    val met = today.streak.goalMetToday
+    // Coming back having just reached the goal gives the ring a small bounce.
+    var wasMet by rememberSaveable { mutableStateOf(met) }
+    val pop = remember { Animatable(1f) }
+    val bounce = animSpring<Float>(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)
+    LaunchedEffect(met) {
+        if (met && !wasMet && animate) {
+            pop.snapTo(0.85f)
+            pop.animateTo(1f, bounce)
+        }
+        wasMet = met
+    }
+    Card(
+        modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
+        shape = MaterialTheme.shapes.extraLarge,
+    ) {
+        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier.graphicsLayer {
+                    scaleX = pop.value
+                    scaleY = pop.value
+                },
+            ) {
+                CircularProgressIndicator(
+                    progress = { progress.value },
+                    modifier = Modifier.size(84.dp),
+                    strokeWidth = 8.dp,
+                    color = MaterialTheme.colorScheme.primary,
+                    trackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f),
+                    strokeCap = StrokeCap.Round,
+                )
+                if (met) {
+                    Icon(
+                        Icons.Outlined.Check,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(36.dp),
+                    )
+                } else {
+                    Text("${countUp(today.reviewedToday)}", style = MaterialTheme.typography.headlineSmall)
+                }
+            }
+            Spacer(Modifier.width(20.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    if (met) stringResource(R.string.today_goal_met)
+                    else (goal - today.reviewedToday).coerceAtLeast(1).let { left -> pluralStringResource(R.plurals.today_goal_left, left, left) },
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        Icons.Outlined.LocalFireDepartment,
+                        contentDescription = null,
+                        tint = if (today.streak.current > 0) MaterialTheme.colorScheme.tertiary else LocalContentColor.current.copy(alpha = 0.6f),
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Text(
+                        pluralStringResource(R.plurals.streak_days, today.streak.current, today.streak.current),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                if (today.streak.best > today.streak.current) {
+                    Text(
+                        pluralStringResource(R.plurals.streak_best, today.streak.best, today.streak.best),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = LocalContentColor.current.copy(alpha = 0.8f),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CountCard(label: String, value: Int, icon: ImageVector, modifier: Modifier = Modifier) {
+    // Read as one item by TalkBack ("12, Due"), not a bare number and then its label.
+    OutlinedCard(modifier.semantics(mergeDescendants = true) {}) {
+        Column(Modifier.padding(16.dp)) {
+            IconBadge(icon, size = 32.dp)
+            Spacer(Modifier.height(10.dp))
+            Text("${countUp(value)}", style = MaterialTheme.typography.headlineMedium)
+            Spacer(Modifier.height(2.dp))
+            Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** A card that opens another part of the app, marked with an icon. */
+@Composable
+private fun ShortcutCard(
+    icon: ImageVector,
+    title: String,
+    body: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    trailing: String? = null,
+) {
+    OutlinedCard(onClick = onClick, modifier = modifier.fillMaxWidth()) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconBadge(icon)
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (trailing != null) {
+                Spacer(Modifier.width(12.dp))
+                Text(trailing, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            }
+        }
+    }
+}

@@ -1,0 +1,79 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.core.progress
+
+import app.ouilearn.core.backup.BackupCard
+import app.ouilearn.core.backup.BackupLesson
+import app.ouilearn.core.lessons.LessonScore
+
+/**
+ * How progress filed under two IDs becomes one when an old ID is [renamed][IdTable.renamed] to an ID
+ * the learner has also studied. It works on the backup records, the one form of progress every
+ * platform shares, so every version of the app merges the same way.
+ */
+object ProgressMerge {
+
+    /**
+     * The card to keep when [moved] (from the old ID) lands on [current] (the same direction of the new
+     * ID). A card the learner never touched gives way to one they did. Between two studied cards, the
+     * one reviewed last wins, since it holds the newest memory state; then the one reviewed more often;
+     * then [current]. Either way, a priority set on either card is kept, since the learner asked for
+     * the word.
+     */
+    fun card(current: BackupCard, moved: BackupCard): BackupCard {
+        val winner = when {
+            !moved.touched -> current
+            !current.touched -> moved
+            (moved.lastReview ?: Long.MIN_VALUE) != (current.lastReview ?: Long.MIN_VALUE) ->
+                if ((moved.lastReview ?: Long.MIN_VALUE) > (current.lastReview ?: Long.MIN_VALUE)) moved else current
+            moved.reps > current.reps -> moved
+            else -> current
+        }
+        return winner.copy(
+            entryId = current.entryId,
+            direction = current.direction,
+            priority = maxOf(current.priority, moved.priority),
+        )
+    }
+
+    /** Both notes, the current one first, so nothing the learner wrote is lost. One if they match. */
+    fun note(current: String, moved: String): String {
+        val a = current.trim()
+        val b = moved.trim()
+        return when {
+            a.isEmpty() -> b
+            b.isEmpty() || a == b -> a
+            else -> "$a\n\n$b"
+        }
+    }
+
+    /** The better best score of the two, every run of both, and the latest run. */
+    fun lesson(current: BackupLesson, moved: BackupLesson): BackupLesson {
+        val best = if (LessonScore(moved.correct, moved.total).beats(LessonScore(current.correct, current.total))) moved else current
+        return current.copy(
+            correct = best.correct,
+            total = best.total,
+            runs = current.runs + moved.runs,
+            lastRun = maxOf(current.lastRun, moved.lastRun),
+        )
+    }
+
+    /** Started, flagged or prioritised, like `CardDao.touchedAmong` in the app. */
+    val BackupCard.touched: Boolean
+        get() = state != NEW || flag != NO_FLAG || priority != 0
+
+    private const val NEW = "New"
+    private const val NO_FLAG = "None"
+}

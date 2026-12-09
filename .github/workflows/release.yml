@@ -1,34 +1,49 @@
 name: Release
 
 on:
-  release:
-    types: [created]
   workflow_dispatch:
     inputs:
       tag:
-        description: "Draft or existing tag name (e.g. v1.0.0-rc.3)"
+        description: "Draft release tag name (e.g. v1.0.0-rc.4)"
         required: true
-      ref:
-        description: "Branch, tag, or commit SHA to build (defaults to main)"
-        required: false
-        default: "main"
 
 env:
-  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  TAG: ${{ inputs.tag }}
 
 permissions:
   contents: write
 
 jobs:
   release:
-    # Only run automatically if the release was saved as a Draft (not published directly)
-    if: github.event_name == 'workflow_dispatch' || github.event.release.draft == true
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Verify draft release and resolve target ref
+        id: draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Use first(...) so jq outputs a single complete JSON object (not truncated by head)
+          release_json=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq "first(.[] | select(.tag_name == \"$TAG\"))")
+
+          if [ -z "$release_json" ] || [ "$release_json" = "null" ]; then
+            echo "::error::No draft or release found with tag '$TAG'."
+            exit 1
+          fi
+
+          is_draft=$(echo "$release_json" | jq -r '.draft')
+          if [ "$is_draft" != "true" ]; then
+            echo "::error::Release '$TAG' is already published and immutable."
+            exit 1
+          fi
+
+          target=$(echo "$release_json" | jq -r '.target_commitish')
+          echo "ref=$target" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.release.target_commitish || inputs.ref }}
+          ref: ${{ steps.draft.outputs.ref }}
           persist-credentials: false
 
       - uses: ./.github/actions/android
@@ -52,21 +67,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$TAG" ]; then
-            echo "::error::Draft release has no tag name. Enter a tag name in the UI before clicking 'Save draft'."
-            exit 1
-          fi
-
           apk="OuiLearn-${TAG}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$apk"
           sha256sum "$apk" > "$apk.sha256"
 
-          is_draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft -q .isDraft)
-          if [ "$is_draft" != "true" ]; then
-            echo "::error::Release $TAG is already published and immutable. Cannot attach assets."
-            exit 1
-          fi
-
-          # Upload APK to the draft, then publish (which creates the Git tag and locks the release)
           gh release upload "$TAG" "$apk" "$apk.sha256" --repo "$GITHUB_REPOSITORY" --clobber
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false

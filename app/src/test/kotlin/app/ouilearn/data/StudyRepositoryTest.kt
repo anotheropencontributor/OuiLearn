@@ -137,6 +137,22 @@ class StudyRepositoryTest {
         assertTrue(repo.buildQueue(settings.copy(firstTopics = setOf("health"))).none { it.entryId.startsWith("h") })
     }
 
+    @Test
+    fun wordsAddedOnPurposeComeBeforeTopicsChosenFirst() = runBlocking {
+        val health = (1..6).map { Entry(id = "h$it", type = EntryType.Word, level = Level.B1, term = "santé$it", en = listOf("health $it")) }
+        DeckInstaller(db).install(
+            Deck(
+                id = "topics", version = 1, name = "Topics", license = "CC BY-SA 4.0", entries = health,
+                topics = listOf(Topic(id = "health", title = "Health", summary = "", entries = health.map { it.id })),
+            ),
+        )
+        repo.prioritise("w20")
+        val queue = repo.buildQueue(settings.copy(topics = setOf("health"), firstTopics = setOf("health")))
+        assertEquals(5, queue.size)
+        assertEquals("w20", queue.first().entryId)
+        assertTrue(queue.drop(1).all { it.entryId.startsWith("h") })
+    }
+
     private suspend fun freshCount(s: Settings, now: Long = noon) = db.cards().observeFreshCount(
         s.directions.directions.map { it.name }, s.levels.map { it.name }, s.types.map { it.name },
         s.regionsToStudy.map { it.name }, s.decksToStudy, s.topics.toList(),

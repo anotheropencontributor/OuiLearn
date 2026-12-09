@@ -81,6 +81,7 @@ import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -158,7 +159,7 @@ class WordTools(
     private val onLearned: (String) -> Unit = {},
 ) {
     private val glossary = MutableStateFlow<List<GlossaryItem>>(emptyList())
-    private val known = MutableStateFlow<Set<String>>(emptySet())
+    private var sheetJob: Job? = null
     private val _marks = MutableStateFlow<WordMarks?>(null)
     val marks: StateFlow<WordMarks?> = _marks.asStateFlow()
     private val _sheet = MutableStateFlow<WordSheetUi?>(null)
@@ -168,8 +169,7 @@ class WordTools(
         scope.launch {
             container.deckReady.first { it }
             val marker = container.deck.wordMarker()
-            known.value = container.deck.knownIds()
-            combine(container.settings.settings, glossary, known) { s, g, k -> Triple(s, g, k) }.collect { (s, g, k) ->
+            combine(container.settings.settings, glossary, container.deck.observeKnownIds()) { s, g, k -> Triple(s, g, k) }.collect { (s, g, k) ->
                 val own = g.takeIf { it.isNotEmpty() }?.let { items ->
                     WordMarker(items.map { MarkWord(WordMarks.GLOSSARY_PREFIX + it.term, it.term, it.en, Level.C2) })
                 }
@@ -183,6 +183,7 @@ class WordTools(
     }
 
     fun open(word: MarkWord) {
+        sheetJob?.cancel()
         _sheet.value = when {
             word.id.startsWith(WordMarks.GLOSSARY_PREFIX) -> WordSheetUi(null, word.term, word.gloss)
             word.id.startsWith(WordMarks.UNKNOWN_PREFIX) -> WordSheetUi(null, word.term, "", status = WordStatus.Unknown)
@@ -195,7 +196,9 @@ class WordTools(
     }
 
     fun openEntry(id: String) {
-        scope.launch {
+        // A word tapped earlier, still loading, must not replace this one.
+        sheetJob?.cancel()
+        sheetJob = scope.launch {
             val entry = container.deck.get(id) ?: return@launch
             val region = container.settings.current().region
             val cards = container.database.cards().forEntry(id)
@@ -204,6 +207,7 @@ class WordTools(
     }
 
     fun close() {
+        sheetJob?.cancel()
         _sheet.value = null
     }
 

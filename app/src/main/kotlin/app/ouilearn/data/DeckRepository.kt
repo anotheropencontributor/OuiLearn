@@ -178,8 +178,11 @@ class DeckRepository(
         return terms
     }
 
-    /** Every entry the learner has started or marked as known. */
-    suspend fun knownIds(): Set<String> = db.cards().knownIds().toSet()
+    /**
+     * Every entry the learner has started or marked as known, kept up to date, so a word marked as
+     * known on its page loses its underline at once.
+     */
+    fun observeKnownIds(): Flow<Set<String>> = db.cards().observeKnownIds().map { it.toSet() }
 
     /** Which of these entries the learner has started or marked as known. */
     suspend fun knownAmong(ids: Collection<String>): Set<String> =

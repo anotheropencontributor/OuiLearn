@@ -420,8 +420,8 @@
     <string name="topics_stop">Retirer ce thème</string>
     <string name="topics_first">Ce thème d’abord</string>
     <string name="topics_first_several">Ces thèmes d’abord</string>
-    <string name="topics_first_help">Vos nouvelles cartes viennent de ce thème jusqu’à ce que vous ayez commencé tous ses mots à vos niveaux. Ensuite, tout le reste reprend.</string>
-    <string name="topics_first_help_several">Vos nouvelles cartes viennent de ces thèmes jusqu’à ce que vous ayez commencé tous leurs mots à vos niveaux. Ensuite, tout le reste reprend.</string>
+    <string name="topics_first_help">Après les mots que vous avez ajoutés vous-même, vos nouvelles cartes viennent de ce thème jusqu’à ce que vous ayez commencé tous ses mots à vos niveaux. Ensuite, tout le reste reprend.</string>
+    <string name="topics_first_help_several">Après les mots que vous avez ajoutés vous-même, vos nouvelles cartes viennent de ces thèmes jusqu’à ce que vous ayez commencé tous leurs mots à vos niveaux. Ensuite, tout le reste reprend.</string>
     <string name="topics_mixed">Le mêler au reste</string>
     <string name="topics_mixed_several">Les mêler au reste</string>
     <string name="topics_mixed_help">Ses mots s’ajoutent à vos nouvelles cartes, avec tout le reste.</string>

@@ -24,6 +24,14 @@ Fixes from a review of the code before 1.0, most of them about keeping your prog
 - Tapping Check twice no longer plays the right-answer sound twice, and Done on the keyboard with nothing typed no longer checks an empty answer.
 - Today and the widget count new words the way a session takes them: one direction of a word a day, and the other direction only after the first has had a day. They no longer offer new cards that a session can't show.
 - Your own cards can be tapped in lessons, stories and situations, as the card you make from a tapped word was meant to be.
+- Words you add with **Add to my new cards** now come before a topic you chose to put first, as the word's sheet says. The help for **This topic first** says so in English and French.
+
+### Today, lessons and stories
+
+- Today's story changes when your study day starts, not at midnight, and follows a change of your level straight away.
+- Today moves on to the new study day even if the phone was asleep when it started.
+- A word marked as known on its page loses its dashed underline as soon as you're back in the lesson or story.
+- Tapping a second word while the first one's sheet is still loading no longer shows the first word, and closing the sheet can't bring it back.
 
 ### Reminders and sound
 

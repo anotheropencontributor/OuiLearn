@@ -103,14 +103,16 @@ import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animMs
 import app.ouilearn.ui.theme.animSpring
 import app.ouilearn.ui.tutorial.TutorialDialog
-import java.time.LocalDate
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -131,13 +133,26 @@ class TodayViewModel(private val container: AppContainer) : ViewModel() {
     /** Words studied since the last visit change which lesson fits best. */
     fun refresh() = lessons.refresh()
 
-    /** A story or poem at the learner's level, a different one each day. */
-    val reading: StateFlow<ReadingText?> = flow {
-        container.deckReady.first { it }
-        val level = container.settings.current().startLevel.let { if (it == Level.C2) Level.C1 else it }
-        val texts = container.deck.reading().texts.filter { it.level == level }
-        emit(texts.takeIf { it.isNotEmpty() }?.let { it[(LocalDate.now().toEpochDay() % it.size).toInt()] })
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    /** A story or poem at the learner's level, a different one each study day. */
+    val reading: StateFlow<ReadingText?> = container.settings.settings
+        .map { it.startLevel to it.dayStartHour }
+        .distinctUntilChanged()
+        .flatMapLatest { (startLevel, dayStartHour) ->
+            flow {
+                container.deckReady.first { it }
+                val level = if (startLevel == Level.C2) Level.C1 else startLevel
+                val texts = container.deck.reading().texts.filter { it.level == level }
+                if (texts.isEmpty()) return@flow emit(null)
+                val day = StudyDay(dayStartHour)
+                while (true) {
+                    val now = System.currentTimeMillis()
+                    emit(texts[(day.date(now).toEpochDay() % texts.size).toInt()])
+                    // In steps, as a coroutine's delay stops counting while the phone sleeps.
+                    delay((day.end(now) - now + 1_000).coerceIn(1_000, 60_000))
+                }
+            }.distinctUntilChanged()
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val state: StateFlow<TodayUi?> =
         combine(

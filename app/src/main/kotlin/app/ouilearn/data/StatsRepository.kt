@@ -138,10 +138,18 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
     private fun <T> withDay(block: (Settings, Long) -> Flow<T>): Flow<T> = settings.settings.flatMapLatest { s ->
         flow {
             val day = StudyDay(s.dayStartHour)
+            var start = day.start(System.currentTimeMillis())
+            emit(System.currentTimeMillis())
             while (true) {
+                // A coroutine's delay stops counting while the phone sleeps, so check the clock every
+                // minute rather than once at the end of the day.
+                val before = System.currentTimeMillis()
+                delay((day.end(before) - before + 1_000).coerceIn(1_000, DAY_CHECK_MS))
                 val now = System.currentTimeMillis()
-                emit(now)
-                delay(day.end(now) - now + 1_000)
+                if (day.start(now) != start) {
+                    start = day.start(now)
+                    emit(now)
+                }
             }
         }.flatMapLatest { now -> block(s, now) }
     }
@@ -182,5 +190,6 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         const val FORECAST_DAYS = 14
         const val CALENDAR_WEEKS = 18
         const val HARD_WORDS = 8
+        private const val DAY_CHECK_MS = 60_000L
     }
 }

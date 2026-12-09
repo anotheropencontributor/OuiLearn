@@ -55,6 +55,7 @@ class MainActivity : ComponentActivity() {
                     val pending by launch.collectAsStateWithLifecycle()
                     OuiLearnNavHost(
                         onboarded = s.onboarded,
+                        hapticsOn = s.haptics,
                         launch = pending,
                         onLaunchHandled = { launch.value = null },
                     )

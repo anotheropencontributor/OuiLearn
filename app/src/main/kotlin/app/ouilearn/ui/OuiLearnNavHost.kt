@@ -52,7 +52,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
@@ -70,7 +69,6 @@ import app.ouilearn.ui.browse.BrowseScreen
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.Swipe
-import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.sideStepIn
 import app.ouilearn.ui.components.sideStepOut
@@ -147,7 +145,7 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.tabStep(): Int {
 }
 
 @Composable
-fun OuiLearnNavHost(onboarded: Boolean, launch: Launch? = null, onLaunchHandled: () -> Unit = {}) {
+fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = null, onLaunchHandled: () -> Unit = {}) {
     val animate = LocalAnimations.current
     val fade = animMs(300)
     val slide = animMs(350)
@@ -166,9 +164,7 @@ fun OuiLearnNavHost(onboarded: Boolean, launch: Launch? = null, onLaunchHandled:
     var openedAtStart by remember { mutableStateOf(start is LookUpRoute) }
     val tabNow = tabIndex(destination)
     val showBar = tabNow >= 0
-    val container = appContainer()
-    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
-    val haptics = rememberHaptics(settings?.haptics == true)
+    val haptics = rememberHaptics(hapticsOn)
     fun goToTab(tab: Tab) {
         if (destination?.let(tab.matches) == true) return
         haptics.tick()

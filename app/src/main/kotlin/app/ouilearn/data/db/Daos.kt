@@ -147,7 +147,7 @@ interface CardDao {
     suspend fun knownAmong(ids: List<String>): List<String>
 
     @Query("SELECT DISTINCT entryId FROM cards WHERE state != 'New' OR flag = 'Mastered'")
-    suspend fun knownIds(): List<String>
+    fun observeKnownIds(): Flow<List<String>>
 
     /** Every easier word not sorted yet, light enough to list them all and pick by hand. */
     @Query(

@@ -96,15 +96,20 @@ class StudyRepository(private val db: OuiDatabase) {
             random = settings.newCardOrder == NewCardOrder.Random,
             limit = freshLeft * 2 + easierIds.size * 2 + busy.size,
         ).filter { it.entryId !in easierIds && it.entryId !in busy }
-        // Topics the learner chose to start with fill today's new cards before anything else, taking
-        // turns so each gets a share. Once all their words have been started, the usual order carries on.
-        val first = if (topic != null || freshLeft == 0) emptyList() else {
+        val usual = if (freshLeft == 0) emptyList() else freshCards(topic)
+        // Words the learner added on purpose come first, as the sheet that adds them says, ahead of
+        // the topics they chose to start with. Those fill the rest of today's new cards before
+        // anything else, taking turns so each gets a share. Once all their words have been started,
+        // the usual order carries on.
+        val asked = if (topic != null) emptyList() else usual.filter { it.priority > 0 }.distinctBy { it.entryId }.take(freshLeft)
+        val askedIds = asked.map { it.entryId }.toSet()
+        val first = if (topic != null || freshLeft - asked.size <= 0) emptyList() else {
             takeTurns(settings.firstTopics.filter { it in settings.topics }.sorted().map { freshCards(it) })
+                .filter { it.entryId !in askedIds }
                 .distinctBy { it.entryId }
-                .take(freshLeft)
+                .take(freshLeft - asked.size)
         }
-        val usual = if (freshLeft - first.size <= 0) emptyList() else freshCards(topic)
-        val fresh = (first + usual).distinctBy { it.entryId }.take(freshLeft)
+        val fresh = (asked + first + usual).distinctBy { it.entryId }.take(freshLeft)
 
         return learning + interleave(reviews, interleave(fresh, easier))
     }

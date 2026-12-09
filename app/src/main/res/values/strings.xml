@@ -438,8 +438,8 @@
     <string name="topics_stop">Stop focusing</string>
     <string name="topics_first">This topic first</string>
     <string name="topics_first_several">These topics first</string>
-    <string name="topics_first_help">Your new cards come from this topic until you\'ve started all its words at your levels. Then everything else carries on.</string>
-    <string name="topics_first_help_several">Your new cards come from these topics until you\'ve started all their words at your levels. Then everything else carries on.</string>
+    <string name="topics_first_help">After any words you added yourself, your new cards come from this topic until you\'ve started all its words at your levels. Then everything else carries on.</string>
+    <string name="topics_first_help_several">After any words you added yourself, your new cards come from these topics until you\'ve started all their words at your levels. Then everything else carries on.</string>
     <string name="topics_mixed">Mix it in</string>
     <string name="topics_mixed_several">Mix them in</string>
     <string name="topics_mixed_help">Its words join your new cards along with everything else.</string>

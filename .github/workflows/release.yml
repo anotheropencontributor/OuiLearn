@@ -50,13 +50,22 @@ jobs:
           apk="OuiLearn-${TAG}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$apk"
           sha256sum "$apk" > "$apk.sha256"
-          # The release may already exist if it was made by hand on GitHub
-          # before (or instead of) pushing the tag; attach to it in that case.
+
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            is_draft=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft -q .isDraft)
+            if [ "$is_draft" != "true" ]; then
+              echo "::error::Release $TAG is already published and immutable. Cannot attach assets."
+              exit 1
+            fi
             gh release upload "$TAG" "$apk" "$apk.sha256" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
           else
-            # A tag with a suffix, such as v1.0.0-rc.1, is published as a pre-release.
+            # gh release create automatically creates a draft, uploads files, and publishes
             pre=""
             case "$TAG" in *-*) pre="--prerelease" ;; esac
-            gh release create "$TAG" "$apk" "$apk.sha256" --repo "$GITHUB_REPOSITORY" --title "OuiLearn $TAG" --generate-notes $pre
+            gh release create "$TAG" "$apk" "$apk.sha256" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "OuiLearn $TAG" \
+              --generate-notes \
+              $pre
           fi

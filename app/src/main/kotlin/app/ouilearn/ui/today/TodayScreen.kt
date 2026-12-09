@@ -86,6 +86,7 @@ import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.data.Settings
+import app.ouilearn.data.StudyDay
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.FeatureInfo
@@ -148,7 +149,7 @@ class TodayViewModel(private val container: AppContainer) : ViewModel() {
                     val now = System.currentTimeMillis()
                     emit(texts[(day.date(now).toEpochDay() % texts.size).toInt()])
                     // In steps, as a coroutine's delay stops counting while the phone sleeps.
-                    delay((day.end(now) - now + 1_000).coerceIn(1_000, 60_000))
+                    delay((day.end(now) - now + 1_000).coerceIn(1_000L, 60_000L))
                 }
             }.distinctUntilChanged()
         }

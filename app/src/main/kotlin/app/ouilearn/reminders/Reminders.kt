@@ -28,6 +28,7 @@ import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import app.ouilearn.MainActivity
@@ -39,6 +40,7 @@ import app.ouilearn.widget.TodayWidget
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.flow.first
 
@@ -46,6 +48,8 @@ object Reminders {
     private const val WORK_NAME = "daily-reminder"
     const val CHANNEL_ID = "reminders"
     private const val NOTIFICATION_ID = 1
+    private const val DAY_MS = 24 * 60 * 60 * 1000L
+    private const val DRIFT_MS = 15 * 60 * 1000L
 
     fun apply(context: Context, settings: Settings) {
         val work = WorkManager.getInstance(context)
@@ -56,11 +60,26 @@ object Reminders {
         val now = LocalDateTime.now()
         var next = now.with(LocalTime.of(settings.reminderMinutes / 60, settings.reminderMinutes % 60))
         if (!next.isAfter(now)) next = next.plusDays(1)
+        val tag = settings.reminderMinutes.toString()
+        if (alreadyScheduled(work, tag, next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli())) return
         val request = PeriodicWorkRequestBuilder<ReminderWorker>(1, TimeUnit.DAYS)
             .setInitialDelay(Duration.between(now, next).toMillis(), TimeUnit.MILLISECONDS)
-            .addTag(settings.reminderMinutes.toString())
+            .addTag(tag)
             .build()
         work.enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE, request)
+    }
+
+    /**
+     * Whether the reminder is already set for this time of day. The app applies the settings on every
+     * start, and scheduling again then would drop a reminder that Android is running a little late.
+     * One that has drifted, after a change to or from summer time or of time zone, is scheduled again.
+     */
+    private fun alreadyScheduled(work: WorkManager, tag: String, nextAt: Long): Boolean {
+        val current = runCatching { work.getWorkInfosForUniqueWork(WORK_NAME).get() }.getOrNull()
+            ?.firstOrNull { !it.state.isFinished && tag in it.tags } ?: return false
+        if (current.state == WorkInfo.State.RUNNING) return true
+        val offset = Math.floorMod(current.nextScheduleTimeMillis - nextAt, DAY_MS)
+        return offset <= DRIFT_MS || offset >= DAY_MS - DRIFT_MS
     }
 
     fun createChannel(context: Context) {

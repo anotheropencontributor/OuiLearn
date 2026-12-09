@@ -17,6 +17,19 @@ Fixes from a review of the code before 1.0, most of them about keeping your prog
 - The password for an encrypted backup is wiped from memory when a restore fails, and when you cancel.
 - Restoring and resetting use less memory on phones with all the decks installed.
 
+### Studying
+
+- Changing a card on its page during a session (a flag, a reset, a note, an edit, or deleting your own card) now shows at once when you come back. Grading the card used to write back what it was before.
+- The countdown while only cards in their learning steps are left no longer stops while the phone is locked. When you unlock it after the next card is due, that card shows within a couple of seconds.
+- Tapping Check twice no longer plays the right-answer sound twice, and Done on the keyboard with nothing typed no longer checks an empty answer.
+- Today and the widget count new words the way a session takes them: one direction of a word a day, and the other direction only after the first has had a day. They no longer offer new cards that a session can't show.
+- Your own cards can be tapped in lessons, stories and situations, as the card you make from a tapped word was meant to be.
+
+### Reminders and sound
+
+- Opening the app no longer reschedules the daily reminder, which could drop that day's reminder if Android was running it a little late. After a change to or from summer time, the reminder moves back to the time you chose.
+- A word asked to be read out while the voice was still starting no longer plays after you leave the screen.
+
 ### Content updates
 
 - A word removed from a deck is kept if you wrote a note on it, as it already was if you had studied, flagged or prioritised it.

@@ -98,13 +98,13 @@ class StudyRepositoryTest {
         DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = listOf(boring)))
         val plenty = settings.copy(newPerDay = 30, levels = setOf(Level.A2), types = setOf(EntryType.Word))
         assertTrue(repo.buildQueue(plenty).none { it.entryId == "t1" || it.entryId == "q1" })
-        // Today's count is of cards, two for each of the twenty A2 words.
-        assertEquals(40, freshCount(plenty))
+        // Today's count is of words: the twenty A2 words, each only in its recognition direction today.
+        assertEquals(20, freshCount(plenty))
 
         repo.prioritise("t1")
         repo.prioritise("q1")
         assertEquals(setOf("t1", "q1"), repo.buildQueue(plenty).take(2).map { it.entryId }.toSet())
-        assertEquals(44, freshCount(plenty))
+        assertEquals(22, freshCount(plenty))
 
         // Once learned, the Québec word keeps coming back although the learner studies France French.
         makeReview("q1", Direction.Recognition, noon - day)
@@ -137,10 +137,27 @@ class StudyRepositoryTest {
         assertTrue(repo.buildQueue(settings.copy(firstTopics = setOf("health"))).none { it.entryId.startsWith("h") })
     }
 
-    private suspend fun freshCount(s: Settings) = db.cards().observeFreshCount(
+    private suspend fun freshCount(s: Settings, now: Long = noon) = db.cards().observeFreshCount(
         s.directions.directions.map { it.name }, s.levels.map { it.name }, s.types.map { it.name },
         s.regionsToStudy.map { it.name }, s.decksToStudy, s.topics.toList(),
+        staggered = s.staggerDirections && s.directions == StudyDirections.Both,
+        dayStart = StudyDay(s.dayStartHour).start(now),
     ).first()
+
+    @Test
+    fun todaysNewCountIsWhatASessionCanIntroduce() = runBlocking {
+        // Every word was started today in its recognition direction, so no production card may
+        // start before tomorrow, and the session has no new card to show.
+        (1..20).forEach { n ->
+            db.cards().upsert(card("w$n", Direction.Recognition).copy(state = CardState.Learning, due = noon + 600_000, lastReview = noon, reps = 1, introducedAt = noon))
+        }
+        val plenty = settings.copy(newPerDay = 30)
+        assertTrue(repo.buildQueue(plenty, now = noon + 1_000).none { it.state == CardState.New })
+        assertEquals(0, freshCount(plenty, now = noon + 1_000))
+        // Without staggering, a word's other direction still waits for another day.
+        assertEquals(0, freshCount(plenty.copy(staggerDirections = false), now = noon + 1_000))
+        assertEquals(20, freshCount(plenty, now = noon + day))
+    }
 
     @Test
     fun easierWordsTakeOnlyTheirShareOfNewCards() = runBlocking {

@@ -61,11 +61,6 @@ open class OuiLearnApp : Application() {
         }
         scope.launch {
             container.settings.settings
-                .distinctUntilChangedBy { it.soundEffects }
-                .collect { if (it.soundEffects) container.sounds.prepare() }
-        }
-        scope.launch {
-            container.settings.settings
                 .distinctUntilChangedBy { it.autoBackup to it.autoBackupFolder }
                 .collect { AutoBackup.apply(this@OuiLearnApp, it) }
         }

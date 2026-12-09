@@ -2,6 +2,31 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 1.0.0-rc.2 (versionCode 8)
+
+Fixes from a review of the code before 1.0, most of them about keeping your progress and backups safe.
+
+### Backups and your data
+
+- An automatic backup could delete the one already made that day before the new one was finished. If the folder couldn't rename files and the copy then failed, that day's backup was lost. The earlier backup is now only deleted once the new one is complete.
+- Leaving Settings while a backup was being restored could stop the restore halfway, with your cards back but your lesson scores and settings not. A restore or a reset now always runs to the end.
+- Choosing a new folder for automatic backups could write the first backup into the old folder.
+- Two backup, restore or reset actions can no longer run at the same time when a button is tapped twice.
+- A backup now reads all of your cards, reviews and notes at the same moment, so a card studied while it is being written can't come out of step with its reviews.
+- Backups up to 256 MB can be restored, up from 64 MB, so years of reviews still fit.
+- The password for an encrypted backup is wiped from memory when a restore fails, and when you cancel.
+- Restoring and resetting use less memory on phones with all the decks installed.
+
+### Content updates
+
+- A word removed from a deck is kept if you wrote a note on it, as it already was if you had studied, flagged or prioritised it.
+- A topic taken out of the app no longer stays on the Topics screen.
+
+### Settings
+
+- A topic can only come first while it is focused, even in a backup that says otherwise, and settings that were taken out of the app are never written into backups.
+- The speech rate and card text size are saved as the round numbers the sliders show.
+
 ## 1.0.0-rc.1 (versionCode 7)
 
 The first release candidate for OuiLearn 1.0. The app is the same as 0.4.0-beta; this version is the one to test before 1.0 is final.

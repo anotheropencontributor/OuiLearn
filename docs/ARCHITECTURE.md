@@ -31,9 +31,9 @@ The format and the build steps are in [CONTENT.md](CONTENT.md).
 
 ### Install and update
 
-On every start, `OuiLearnApp` first runs `IdUpdater.update()` (see below), then calls `DeckRepository.installBundledDecks()` in the background. For each deck whose version in `index.json` is newer than the one recorded in settings, `DeckInstaller` upserts every entry, creates the two cards (one per direction) if they are missing, replaces the deck's topic links, and deletes entries that left the deck only if the learner never studied, flagged or prioritised them. It never writes to existing cards or reviews. Screens that need the cards wait for `AppContainer.deckReady`.
+On every start, `OuiLearnApp` first runs `IdUpdater.update()` (see below), then calls `DeckRepository.installBundledDecks()` in the background. For each deck whose version in `index.json` is newer than the one recorded in settings, `DeckInstaller` upserts every entry, creates the two cards (one per direction) if they are missing, replaces the topic links (only the topics deck has any, so a topic taken out of it loses its links), and deletes entries that left the deck only if the learner never studied, flagged or prioritised them and wrote no note on them. It never writes to existing cards or reviews. Screens that need the cards wait for `AppContainer.deckReady`.
 
-`app/src/test/.../DeckInstallerTest.kt` checks that an update keeps scheduling state and flags, removes only unstudied entries, and replaces topic links.
+`app/src/test/.../DeckInstallerTest.kt` checks that an update keeps scheduling state and flags, removes only entries the learner never touched, and replaces topic links.
 
 ### Learner data and IDs
 

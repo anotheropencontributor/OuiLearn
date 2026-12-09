@@ -144,6 +144,8 @@ data class Settings(
             uiTextScale = uiTextScale.clamp(0.85f, 1.4f, d.uiTextScale),
             dayStartHour = dayStartHour.coerceIn(0, 23),
             reminderMinutes = reminderMinutes.coerceIn(0, 24 * 60 - 1),
+            // A topic can only come first while it is focused.
+            firstTopics = firstTopics.intersect(topics),
         )
     }
 }

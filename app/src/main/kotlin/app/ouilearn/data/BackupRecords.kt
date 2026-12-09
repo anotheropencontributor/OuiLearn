@@ -45,16 +45,17 @@ internal fun BackupCard.toEntity() = CardEntity(
     entryId = entryId,
     direction = Direction.fromKey(direction),
     state = CardState.entries.firstOrNull { it.name == state } ?: CardState.New,
-    step = step,
-    stability = stability,
-    difficulty = difficulty,
+    step = step.coerceAtLeast(0),
+    // A hand-edited or damaged file must not give the scheduler a negative or infinite memory.
+    stability = if (stability.isFinite()) stability.coerceAtLeast(0.0) else 0.0,
+    difficulty = if (difficulty.isFinite()) difficulty.coerceIn(0.0, 10.0) else 0.0,
     due = due,
     lastReview = lastReview,
-    reps = reps,
-    lapses = lapses,
+    reps = reps.coerceAtLeast(0),
+    lapses = lapses.coerceAtLeast(0),
     flag = Flag.entries.firstOrNull { it.name == flag } ?: Flag.None,
     introducedAt = introducedAt,
-    priority = priority,
+    priority = priority.coerceAtLeast(0),
 )
 
 internal fun ReviewEntity.toBackup() = BackupReview(

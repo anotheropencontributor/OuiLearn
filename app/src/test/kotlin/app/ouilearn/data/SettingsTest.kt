@@ -29,6 +29,8 @@ class SettingsTest {
             uiTextScale = 10f,
             dayStartHour = 30,
             reminderMinutes = 24 * 60,
+            topics = setOf("food"),
+            firstTopics = setOf("food", "no-longer-focused"),
         ).sanitized()
         assertEquals(0, odd.newPerDay)
         assertEquals(1, odd.dailyGoal)
@@ -36,6 +38,7 @@ class SettingsTest {
         assertEquals(1.4f, odd.uiTextScale)
         assertEquals(23, odd.dayStartHour)
         assertEquals(24 * 60 - 1, odd.reminderMinutes)
+        assertEquals(setOf("food"), odd.firstTopics)
     }
 
     @Test

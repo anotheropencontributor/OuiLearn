@@ -31,7 +31,8 @@ import app.ouilearn.data.db.OuiDatabase
  * by the entry id, so installing a new version of a deck only rewrites content:
  * - entries are upserted, so corrected text replaces the old text and keeps the same cards;
  * - cards are only inserted if missing, so existing scheduling state is never reset;
- * - an entry that left the deck is deleted only if the learner never studied, flagged or prioritised it.
+ * - an entry that left the deck is deleted only if the learner never studied, flagged, prioritised
+ *   or wrote a note on it.
  */
 class DeckInstaller(private val db: OuiDatabase) {
 
@@ -41,16 +42,22 @@ class DeckInstaller(private val db: OuiDatabase) {
         incoming.chunked(CHUNK).forEach { chunk -> db.cards().insertIfMissing(chunk.flatMap { newCards(it.id) }) }
 
         if (deck.topics.isNotEmpty()) {
-            db.topics().clear(deck.topics.map { it.id })
+            // Only the topics deck lists topics (BundledDeckTest), so its links replace the whole
+            // table, and a topic taken out of it leaves no links behind.
+            db.topics().clearAll()
             db.topics().insert(deck.topics.flatMap { t -> t.entries.map { EntryTopicEntity(t.id, it) } })
         }
 
         val removed = db.entries().idsInDeck(deck.id).toSet() - incoming.map { it.id }.toSet()
         // In chunks, like the inserts above: Android 11 and older allow at most 999 values in one query.
         removed.chunked(CHUNK).forEach { chunk ->
-            val untouched = chunk - db.cards().touchedAmong(chunk).toSet()
-            db.cards().deleteFor(untouched)
-            db.entries().delete(untouched)
+            // A note is progress too: without its entry the learner could no longer see it.
+            val kept = db.cards().touchedAmong(chunk).toSet() + db.notes().forEntries(chunk).map { it.entryId }
+            val untouched = chunk - kept
+            if (untouched.isNotEmpty()) {
+                db.cards().deleteFor(untouched)
+                db.entries().delete(untouched)
+            }
         }
     }
 

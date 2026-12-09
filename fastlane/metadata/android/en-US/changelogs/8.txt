@@ -1,0 +1,1 @@
+Fixes before 1.0, mostly for your data. An automatic backup no longer risks deleting that day's earlier backup, and leaving Settings can't stop a restore halfway. Backups up to 256 MB restore. Words removed from a deck are kept if you wrote a note on them, and topics taken out of the app leave the Topics screen.

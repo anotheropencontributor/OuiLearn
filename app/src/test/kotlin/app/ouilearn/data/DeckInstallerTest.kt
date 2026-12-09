@@ -24,6 +24,7 @@ import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import kotlinx.coroutines.flow.first
@@ -125,6 +126,15 @@ class DeckInstallerTest {
     }
 
     @Test
+    fun aTopicTakenOutLeavesNoLinks() = runBlocking {
+        val topics = listOf(Topic("work", "Work", "", listOf("a")), Topic("gone", "Gone", "", listOf("b")))
+        installer.install(deck(1, entry("a"), entry("b"), topics = topics))
+        installer.install(deck(2, entry("a"), entry("b"), topics = listOf(Topic("work", "Work", "", listOf("a")))))
+        val counts = db.topics().observeCounts(listOf("All")).first()
+        assertEquals(listOf("work"), counts.map { it.topic })
+    }
+
+    @Test
     fun removalKeepsWordsTheLearnerSortedButNeverStudied() = runBlocking {
         installer.install(deck(1, entry("ignored"), entry("learn-first"), entry("untouched")))
         db.cards().setFlag("ignored", Flag.Ignored)
@@ -132,6 +142,16 @@ class DeckInstallerTest {
         installer.install(deck(2))
         assertNotNull(db.entries().get("ignored"))
         assertNotNull(db.entries().get("learn-first"))
+        assertNull(db.entries().get("untouched"))
+    }
+
+    @Test
+    fun removalKeepsWordsWithANote() = runBlocking {
+        installer.install(deck(1, entry("noted"), entry("untouched")))
+        db.notes().upsert(listOf(NoteEntity("noted", "remember this", 1L)))
+        installer.install(deck(2))
+        assertNotNull(db.entries().get("noted"))
+        assertEquals("remember this", db.notes().forEntries(listOf("noted")).single().text)
         assertNull(db.entries().get("untouched"))
     }
 }

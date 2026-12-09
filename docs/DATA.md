@@ -98,7 +98,7 @@ Settings go into backups under their DataStore keys (`new_per_day`, `region`, `l
 
 ## The backup file
 
-**Export backup** writes `ouilearn-<date>.ouilearn`, and automatic backups `ouilearn-auto-<date>.ouilearn`. Without a password the file is UTF-8 JSON; with one, the JSON is compressed and encrypted, as described below. `Backup.kt` in core defines it, and `BackupFile` reads and writes the JSON on every platform.
+**Export backup** writes `ouilearn-<date>.ouilearn`, and automatic backups `ouilearn-auto-<date>.ouilearn`. Without a password the file is UTF-8 JSON; with one, the JSON is compressed and encrypted, as described below. Readers accept up to 256 MB of JSON (`BackupFile.MAX_JSON_BYTES`), as a file or once decompressed: at about 140 bytes a review, that is well over a million reviews. An automatic backup is written under a temporary name first, and the day's earlier one is only deleted once the new one is complete. `Backup.kt` in core defines it, and `BackupFile` reads and writes the JSON on every platform.
 
 | Field | Type | Since | Holds |
 | --- | --- | --- | --- |
@@ -157,12 +157,12 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | Test | Checks |
 | --- | --- |
 | `MigrationTest` (app) | Every exported schema migrates with its progress |
-| `DeckInstallerTest` (app) | A deck update keeps schedules and flags, and removes only cards nobody studied |
+| `DeckInstallerTest` (app) | A deck update keeps schedules, flags and notes, and removes only cards nobody touched |
 | `IdRegistryTest` (core) | Every ID is recorded, every ID that left is renamed or retired, none comes back, renames lead to content that exists |
 | `IdUpdaterTest` (app) | Progress moves from renamed IDs, chains included, and merges as above |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `BackupFormatTest` (core) | Backups from every version load, the encrypted layout, newer fields are skipped and a newer format is refused |
-| `BackupManagerTest` (app) | A restore brings back everything, and the setting names in backups |
+| `BackupManagerTest` (app) | A restore brings back everything and wipes the password even when it fails, and the setting names in backups |
 | `StoredNamesTest` (core and app) | The stored names above |
 
 [MAINTAINING.md](../MAINTAINING.md#every-release) has the release steps that go with these.

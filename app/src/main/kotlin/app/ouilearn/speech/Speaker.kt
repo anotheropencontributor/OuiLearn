@@ -55,10 +55,13 @@ class Speaker(private val context: Context) {
     }
 
     fun stop() {
+        // A word asked for while the engine was still starting must not play after the screen closed.
+        pending = null
         tts?.stop()
     }
 
     fun shutdown() {
+        pending = null
         tts?.shutdown()
         tts = null
         ready = false

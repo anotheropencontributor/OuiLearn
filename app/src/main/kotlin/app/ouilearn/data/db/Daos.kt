@@ -41,8 +41,8 @@ interface EntryDao {
     @Query("SELECT id, term, gloss FROM entries")
     suspend fun glosses(): List<TermGloss>
 
-    /** Every deck entry, light: what the app needs to find words in a text. */
-    @Query("SELECT id, term, gloss, level, region, json FROM entries WHERE custom = 0")
+    /** Every entry, the learner's own cards included, light: what the app needs to find words in a text. */
+    @Query("SELECT id, term, gloss, level, region, json FROM entries")
     suspend fun markWords(): List<MarkRow>
 
     /** Entries with variants: the only ones whose term can change with the learner's region. */
@@ -292,15 +292,35 @@ interface CardDao {
         limit: Int,
     ): List<CardEntity>
 
+    /**
+     * How many words [fresh] could introduce today, by the same rules, so Today and the widget never
+     * offer new cards that a session then can't find. A word counts once, as a session takes one
+     * direction of it a day.
+     */
     @Query(
         """
-        SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId
+        SELECT COUNT(DISTINCT c.entryId) FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state = 'New' AND c.flag = 'None' AND c.direction IN (:directions)
             AND (c.priority > 0 OR (e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions) AND e.deck IN (:decks)
                 AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))))
+            AND (c.direction = 'Recognition' OR NOT :staggered OR EXISTS (
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction = 'Recognition'
+                    AND s.state != 'New' AND s.introducedAt < :dayStart))
+            AND NOT EXISTS (
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
+                    AND (s.introducedAt >= :dayStart OR s.lastReview >= :dayStart))
         """
     )
-    fun observeFreshCount(directions: List<String>, levels: List<String>, types: List<String>, regions: List<String>, decks: List<String>, topics: List<String>): Flow<Int>
+    fun observeFreshCount(
+        directions: List<String>,
+        levels: List<String>,
+        types: List<String>,
+        regions: List<String>,
+        decks: List<String>,
+        topics: List<String>,
+        staggered: Boolean,
+        dayStart: Long,
+    ): Flow<Int>
 
     @Query("SELECT COUNT(*) FROM cards WHERE introducedAt >= :since")
     suspend fun introducedSince(since: Long): Int

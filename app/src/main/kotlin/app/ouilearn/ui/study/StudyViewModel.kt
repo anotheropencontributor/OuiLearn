@@ -38,6 +38,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -81,6 +82,7 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
     private var reviewedBefore = 0
     private var bestBefore = 0
     private var waitJob: Job? = null
+    private var watchJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -109,6 +111,8 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
 
     fun check() {
         val s = _state.value
+        // A second tap, or Done on the keyboard with nothing typed, must not check again.
+        if (s.revealed || s.typed.isBlank()) return
         val entry = s.entry ?: return
         val card = s.card ?: return
         val checker = AnswerChecker(strictAccents = s.settings.strictAccents)
@@ -118,7 +122,7 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
             } else {
                 checker.checkEnglish(s.typed, entry)
             }
-            if (_state.value.card != card) return@launch
+            if (_state.value.card != card || _state.value.revealed) return@launch
             _state.update { it.copy(answer = result) }
             if (result.verdict.countsAsRight()) container.sounds.play(Sound.Correct, s.settings)
             reveal()
@@ -193,6 +197,8 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
     private fun busy(block: suspend () -> Unit) {
         if (saving) return
         saving = true
+        // The change below is this screen's own: the card shown next starts watching again.
+        watchJob?.cancel()
         viewModelScope.launch {
             try {
                 block()
@@ -221,6 +227,7 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
      */
     private fun showNext() {
         waitJob?.cancel()
+        watchJob?.cancel()
         val now = System.currentTimeMillis()
         val next = when {
             learning.firstOrNull()?.let { it.due <= now } == true -> learning.removeAt(0)
@@ -237,7 +244,14 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
                 )
             }
             waitJob = viewModelScope.launch {
-                delay((waiting.due - System.currentTimeMillis()).coerceAtLeast(0) + 500)
+                // A coroutine's delay stops counting while the phone sleeps, so wait in short steps
+                // and check the clock, or a phone left locked for ten minutes would wait ten more.
+                val until = waiting.due + 500
+                while (true) {
+                    val left = until - System.currentTimeMillis()
+                    if (left <= 0) break
+                    delay(minOf(left, WAIT_STEP_MS))
+                }
                 if (_state.value.waitingUntil != null) showNext()
             }
             return
@@ -281,6 +295,57 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
         if (card.direction == Direction.Recognition && settings.autoplay == Autoplay.WhenShown) {
             speak(entry.termFor(settings.region))
         }
+        watch(card)
+    }
+
+    /**
+     * Keeps the card on screen in step with the database. Its page, opened from the menu, can flag,
+     * reset or delete it, or change its note or text, and grading the copy loaded at the start of
+     * the session would write the old state back.
+     */
+    private fun watch(card: CardEntity) {
+        watchJob?.cancel()
+        val id = card.entryId
+        watchJob = viewModelScope.launch {
+            combine(repo.observeCards(id), container.deck.observe(id), container.deck.observeNote(id)) { c, e, n -> Triple(c, e, n) }
+                .collect { (cards, entry, note) -> changed(card, cards, entry, note) }
+        }
+    }
+
+    private fun changed(watched: CardEntity, cards: List<CardEntity>, entry: Entry?, note: String?) {
+        val shown = _state.value.card ?: return
+        if (shown.entryId != watched.entryId || shown.direction != watched.direction) return
+        val id = shown.entryId
+        val latest = cards.firstOrNull { it.direction == shown.direction }
+        if (latest != shown) {
+            // An undo from before the change would put the old state back.
+            undoStack.removeAll { it.before.entryId == id }
+        }
+        val settings = _state.value.settings
+        if (latest == null || entry == null || latest.flag == Flag.Ignored || (latest.flag == Flag.Mastered && !settings.reviewMastered)) {
+            queue.removeAll { it.entryId == id }
+            learning.removeAll { it.entryId == id }
+            showNext()
+            return
+        }
+        entries[id] = entry
+        if (note != null) notes[id] = note else notes.remove(id)
+        // The word's other direction may be waiting further on in the session.
+        for (i in queue.indices) {
+            if (queue[i].entryId == id) cards.firstOrNull { it.direction == queue[i].direction }?.let { queue[i] = it }
+        }
+        for (i in learning.indices) {
+            if (learning[i].entryId == id) cards.firstOrNull { it.direction == learning[i].direction }?.let { learning[i] = it }
+        }
+        _state.update {
+            it.copy(
+                card = latest,
+                entry = entry,
+                note = note,
+                intervals = if (latest == shown) it.intervals else repo.preview(latest, settings).mapValues { (_, v) -> v.interval },
+                canUndo = undoStack.isNotEmpty(),
+            )
+        }
     }
 
     override fun onCleared() {
@@ -289,6 +354,7 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
 
     companion object {
         private const val MAX_UNDO = 20
+        private const val WAIT_STEP_MS = 2_000L
     }
 }
 

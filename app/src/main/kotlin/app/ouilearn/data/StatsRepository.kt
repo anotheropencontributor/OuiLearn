@@ -65,7 +65,16 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         combine(
             db.reviews().observeCountSince(dayStart),
             study.observeDueCount(s, now),
-            db.cards().observeFreshCount(directions, s.levels.map { it.name }, s.types.map { it.name }, regions, s.decksToStudy, s.topics.toList()),
+            db.cards().observeFreshCount(
+                directions = directions,
+                levels = s.levels.map { it.name },
+                types = s.types.map { it.name },
+                regions = regions,
+                decks = s.decksToStudy,
+                topics = s.topics.toList(),
+                staggered = s.staggerDirections && s.directions == StudyDirections.Both,
+                dayStart = dayStart,
+            ),
             db.cards().observeIntroducedSince(dayStart),
             db.reviews().observeQuarterHours(),
         ) { reviewed, due, fresh, introduced, days ->

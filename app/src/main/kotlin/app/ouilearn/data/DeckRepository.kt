@@ -109,6 +109,7 @@ class DeckRepository(
         IdChanges.parse(asset(IDS_ASSET)).also { idCache = it }
     }
 
+    @Volatile
     private var situationCache: SituationList? = null
 
     suspend fun situationList(): SituationList = situationCache ?: withContext(Dispatchers.IO) {
@@ -117,18 +118,21 @@ class DeckRepository(
 
     suspend fun situations(): List<Situation> = situationList().situations
 
+    @Volatile
     private var mistakeCache: MistakeFile? = null
 
     suspend fun mistakes(): MistakeFile = mistakeCache ?: withContext(Dispatchers.IO) {
         Mistakes.parse(asset(MISTAKES_ASSET)).also { mistakeCache = it }
     }
 
+    @Volatile
     private var lessonCache: LessonFile? = null
 
     suspend fun lessons(): LessonFile = lessonCache ?: withContext(Dispatchers.IO) {
         Lessons.parse(asset(LESSONS_ASSET)).also { lessonCache = it }
     }
 
+    @Volatile
     private var readingCache: ReadingFile? = null
 
     suspend fun reading(): ReadingFile = readingCache ?: withContext(Dispatchers.IO) {
@@ -140,7 +144,7 @@ class DeckRepository(
 
     /**
      * Finds the words of running text, for tapping and underlining them in lessons, situations and
-     * reading: every deck entry (not the learner's own cards) with its inflected forms from
+     * reading: every entry, the learner's own cards included, with its inflected forms from
      * `deck/forms.json`, and the grammar words of `deck/grammar.json`. Built once, off the main thread.
      */
     suspend fun wordMarker(): WordMarker = markerCache ?: withContext(Dispatchers.Default) {
@@ -181,6 +185,7 @@ class DeckRepository(
     suspend fun knownAmong(ids: Collection<String>): Set<String> =
         ids.chunked(QUERY_CHUNK).flatMap { db.cards().knownAmong(it) }.toSet()
 
+    @Volatile
     private var genderCache: GenderFile? = null
 
     suspend fun genderFile(): GenderFile = genderCache ?: withContext(Dispatchers.IO) {
@@ -217,6 +222,7 @@ class DeckRepository(
     @Volatile
     private var genderWordsCache: Pair<String, List<GenderQuestion>>? = null
 
+    @Volatile
     private var topicCache: List<Topic>? = null
 
     suspend fun topics(): List<Topic> = topicCache ?: withContext(Dispatchers.IO) {
@@ -259,16 +265,15 @@ class DeckRepository(
     suspend fun isCustom(id: String) = db.entries().get(id)?.custom == true
 
     suspend fun saveCustom(entry: Entry): String {
-        genderWordsCache = null
-        // A card made from a tapped word is found in texts opened from now on.
-        markerCache = null
         val id = entry.id.ifBlank { CUSTOM_PREFIX + UUID.randomUUID().toString() }
         val saved = entry.copy(id = id)
         db.withTransaction {
             db.entries().upsert(listOf(saved.toEntity(CUSTOM_DECK, custom = true, System.currentTimeMillis())))
             db.cards().insertIfMissing(DeckInstaller.newCards(id))
         }
-        meanings = null
+        // After the change is saved, so a list built meanwhile can't be kept with the old cards.
+        // A card made from a tapped word is found in texts opened from now on.
+        invalidateCaches()
         return id
     }
 
@@ -289,14 +294,12 @@ class DeckRepository(
     }
 
     suspend fun deleteCustom(id: String) {
-        genderWordsCache = null
-        markerCache = null
         db.withTransaction {
             db.cards().deleteFor(listOf(id))
             db.entries().delete(listOf(id))
             db.notes().delete(id)
         }
-        meanings = null
+        invalidateCaches()
     }
 
     companion object {

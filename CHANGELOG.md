@@ -2,9 +2,9 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
-## 1.0.0-rc.4 (versionCode 8)
+## 1.0.0-rc.5 (versionCode 8)
 
-Contains fixes from a review of the first release candidate, most of them about keeping your progress and backups safe. The app itself marks this same version as 1.0.0-rc.2, due to a release immutability error which is fixed. Version codes in-app will be accurate for the next release candidate, 1.0.0-rc.5.
+Contains fixes from a review of the first release candidate, most of them about keeping your progress and backups safe. Fixes release immutability apk uploads to releases.
 
 ### Backups and your data
 

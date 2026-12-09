@@ -50,6 +50,12 @@ class BundledDeckTest {
     }
 
     @Test
+    fun onlyTheTopicsDeckDefinesTopics() {
+        // DeckInstaller replaces every topic link when it installs the deck that has topics.
+        assertTrue(decks.filter { it.topics.isNotEmpty() }.all { it.id == "topics" }, "Only topics.json may list topics")
+    }
+
+    @Test
     fun regionalEntriesOfferTheOtherRegion() {
         written.filter { it.region == Region.Quebec }
             .forEach { e ->

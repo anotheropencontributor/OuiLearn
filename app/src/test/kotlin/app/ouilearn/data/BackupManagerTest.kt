@@ -20,6 +20,7 @@ import androidx.room.Room
 import app.ouilearn.core.backup.Backup
 import app.ouilearn.core.backup.BackupCard
 import app.ouilearn.core.backup.BackupCodec
+import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.backup.BackupLesson
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
@@ -101,6 +102,18 @@ class BackupManagerTest {
         assertEquals(8, lessons.records.value.getValue("a1-cafe").best.correct)
         assertEquals(2, lessons.records.value.getValue("a1-cafe").runs)
         assertEquals(setOf("bundled"), gender.missed())
+    }
+
+    @Test
+    fun aFailedRestoreStillWipesThePassword() = runBlocking {
+        val backup = Backup(createdAt = 1L, appVersion = "test", cards = emptyList(), reviews = emptyList())
+        val file = File.createTempFile("encrypted", ".ouilearn", app.cacheDir).apply {
+            writeBytes(BackupCodec().encode(backup, "correct horse".toCharArray()))
+        }
+        val wrong = "wrong horse".toCharArray()
+        val failure = runCatching { manager.import(Uri.fromFile(file), wrong) }.exceptionOrNull()
+        assertTrue(failure is BackupException.WrongPassword)
+        assertTrue(wrong.all { it == ' ' })
     }
 
     /**

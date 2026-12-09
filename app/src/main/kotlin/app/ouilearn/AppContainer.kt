@@ -30,10 +30,13 @@ import app.ouilearn.speech.Speaker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 class AppContainer(val context: Context) {
     val database = OuiDatabase.create(context)
@@ -66,7 +69,7 @@ class AppContainer(val context: Context) {
      * Replaces progress with a backup. The sorting history goes too: its undo would put back cards
      * from before the restore.
      */
-    suspend fun restore(source: android.net.Uri, password: CharArray?) {
+    suspend fun restore(source: android.net.Uri, password: CharArray?) = replacingData {
         backups.import(source, password)
         // A backup from an older version can use IDs that have been renamed since.
         ids.update()
@@ -74,9 +77,19 @@ class AppContainer(val context: Context) {
     }
 
     /** Back to a fresh install. The caller restarts the activity so setup runs again. */
-    suspend fun resetEverything() {
+    suspend fun resetEverything() = replacingData {
         backups.reset()
         triageHistory.clear()
+    }
+
+    private val replacing = Mutex()
+
+    /**
+     * Runs a restore or reset in the app's scope, one at a time. Leaving Settings halfway would
+     * otherwise stop it after the cards were replaced but before the lesson scores and settings.
+     */
+    private suspend fun replacingData(block: suspend () -> Unit) {
+        scope.async { replacing.withLock { block() } }.await()
     }
 
     private fun versionName(context: Context): String =

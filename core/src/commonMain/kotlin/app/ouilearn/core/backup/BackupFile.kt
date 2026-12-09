@@ -51,6 +51,13 @@ object BackupFile {
     const val KEY_BITS = 256
     const val HEADER_BYTES = 4 + 1 + 4 + SALT_BYTES + IV_BYTES
 
+    /**
+     * The largest backup JSON a reader accepts, as a file or once decompressed. A review takes about
+     * 140 bytes, so this holds well over a million of them, while a damaged or crafted file can't
+     * fill the phone's memory.
+     */
+    const val MAX_JSON_BYTES = 256 * 1024 * 1024
+
     /** Iteration counts a reader accepts. Anything else is a damaged header, not a slow password. */
     val ITERATIONS = 10_000..10_000_000
 

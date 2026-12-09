@@ -28,7 +28,9 @@ import app.ouilearn.AppContainer
 import app.ouilearn.OuiLearnApp
 import java.time.LocalDate
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
 /**
@@ -39,6 +41,7 @@ import kotlinx.coroutines.withContext
 object AutoBackup {
     private const val WORK_NAME = "auto-backup"
     private const val PREFIX = "ouilearn-auto-"
+    private const val EXTENSION = ".ouilearn"
     private const val PARTIAL = ".partial"
     const val KEEP = 7
 
@@ -62,42 +65,59 @@ object AutoBackup {
         val tree = Uri.parse(settings.autoBackupFolder)
         try {
             val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
-            val name = "$PREFIX${LocalDate.now()}.ouilearn"
+            val today = "$PREFIX${LocalDate.now()}"
+            val name = "$today$EXTENSION"
             // Written under a temporary name first, so a failed run never costs today's earlier backup.
             children(resolver, tree).filter { it.second.endsWith(PARTIAL) }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
             val partial = DocumentsContract.createDocument(resolver, parent, "application/octet-stream", name + PARTIAL)
                 ?: return@withContext false
             container.backups.export(partial, null)
-            // A second run on the same day replaces the first rather than adding "(1)".
-            children(resolver, tree).filter { it.second == name }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
-            val renamed = try {
-                DocumentsContract.renameDocument(resolver, partial, name) != null
-            } catch (e: Exception) {
-                false
-            }
+            // An earlier backup from today, which this one replaces once it is safely written. A
+            // folder that couldn't rename may have named it "ouilearn-auto-<date> (1).ouilearn".
+            val earlier = children(resolver, tree).filter { it.second.startsWith(today) && it.second.endsWith(EXTENSION) }
+            val renamed = earlier.none { it.second == name } && rename(resolver, partial, name)
             // Some folders (often cloud drives) can't rename files: copy the finished backup instead.
             if (!renamed) {
                 val final = DocumentsContract.createDocument(resolver, parent, "application/octet-stream", name)
                     ?: return@withContext false
-                resolver.openInputStream(partial).use { input ->
-                    resolver.openOutputStream(final, "wt").use { output ->
-                        if (input == null || output == null) return@withContext false
-                        input.copyTo(output)
+                val copied = try {
+                    resolver.openInputStream(partial).use { input ->
+                        resolver.openOutputStream(final, "wt").use { output ->
+                            if (input == null || output == null) false else {
+                                input.copyTo(output)
+                                true
+                            }
+                        }
                     }
+                } catch (e: Exception) {
+                    if (e is CancellationException) throw e
+                    false
+                }
+                if (!copied) {
+                    runCatching { DocumentsContract.deleteDocument(resolver, final) }
+                    return@withContext false
                 }
                 DocumentsContract.deleteDocument(resolver, partial)
             }
+            earlier.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
             children(resolver, tree)
-                .filter { it.second.startsWith(PREFIX) && !it.second.endsWith(PARTIAL) }
+                .filter { it.second.startsWith(PREFIX) && it.second.endsWith(EXTENSION) }
                 .sortedByDescending { it.second }
                 .drop(KEEP)
                 .forEach { DocumentsContract.deleteDocument(resolver, it.first) }
             container.settings.update { it.copy(lastAutoBackup = System.currentTimeMillis()) }
             true
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             // Permission revoked, folder deleted or storage full: report it; the next run tries again.
             false
         }
+    }
+
+    private fun rename(resolver: ContentResolver, document: Uri, name: String): Boolean = try {
+        DocumentsContract.renameDocument(resolver, document, name) != null
+    } catch (e: Exception) {
+        false
     }
 
     private fun children(resolver: ContentResolver, tree: Uri): List<Pair<Uri, String>> {
@@ -127,6 +147,9 @@ object AutoBackup {
 class AutoBackupWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val container = (applicationContext as OuiLearnApp).container
+        // A cold start moves progress from renamed IDs and installs the decks first. A backup taken
+        // halfway through would miss what was being moved.
+        container.deckReady.first { it }
         val settings = container.settings.current()
         if (!settings.autoBackup) return Result.success()
         // A failure waits for the next daily run; retrying sooner won't bring back a revoked folder.

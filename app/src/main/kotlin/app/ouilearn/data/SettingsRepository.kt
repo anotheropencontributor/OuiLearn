@@ -48,8 +48,9 @@ class SettingsRepository(context: Context) {
 
     suspend fun export(): Map<String, String> =
         store.data.first().asMap()
-            // Deck versions and the backup folder belong to this device, not to the learner.
-            .filterKeys { it.name !in DEVICE_ONLY }
+            // Deck versions and the backup folder belong to this device, not to the learner. A retired
+            // key is only dropped from the store on the next write, so it is left out here too.
+            .filterKeys { it.name !in DEVICE_ONLY && it.name !in RETIRED }
             .mapKeys { it.key.name }
             .mapValues { (_, value) -> if (value is Set<*>) value.joinToString(",") else value.toString() }
 

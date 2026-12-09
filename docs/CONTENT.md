@@ -41,7 +41,7 @@ Card content and learner progress are kept apart. Decks are plain JSON in the AP
 4. Run `./gradlew :core:jvmTest`. It fails on duplicate ids, blank fields, topics pointing at missing cards, a version mismatch, and ids that left without being renamed or retired.
 5. Release as usual (see [MAINTAINING.md](../MAINTAINING.md)).
 
-On the learner's phone, the next start installs the new deck version: changed cards get the new text and keep their history, new cards appear as new, and cards removed from the deck disappear only if they were never studied. `DeckInstallerTest` checks exactly this.
+On the learner's phone, the next start installs the new deck version: changed cards get the new text and keep their history, new cards appear as new, and cards removed from the deck disappear only if they were never studied, flagged, prioritised or given a note. `DeckInstallerTest` checks exactly this.
 
 The one rule: **an `id` that has shipped keeps its meaning for good, and is never reused**. Fixing a typo in `term`, a meaning or a level is fine, and keeps the id. When an id has to go, add it to `app/src/main/assets/deck/ids.json`: under `renamed`, mapped to the id that replaces it, when the card lives on under another id (two duplicates merged, a card rebuilt under a new id), so the app moves the learner's history there; or under `retired` when nothing replaces it, so learners who studied it keep it and the id is never used again. For a split, rename to the closer of the two cards and give the other a new id. Lesson and topic ids follow the same rule. [DATA.md](DATA.md#ids) has the details and how progress is merged.
 

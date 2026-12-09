@@ -150,7 +150,7 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
     }
 
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-        if (uri != null) vm.export(uri) else vm.exportPassword = null
+        if (uri != null) vm.export(uri) else vm.setExportPassword(null)
     }
     val ankiLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
         uri?.let(vm::exportAnki)
@@ -175,8 +175,7 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
                 if (previous.isNotEmpty() && previous != uri.toString()) {
                     runCatching { context.contentResolver.releasePersistableUriPermission(Uri.parse(previous), flags) }
                 }
-                vm.update { it.copy(autoBackup = true, autoBackupFolder = uri.toString()) }
-                vm.backupNow()
+                vm.setAutoBackupFolder(uri.toString())
             } catch (_: SecurityException) {
                 vm.showMessage(R.string.auto_backup_failed)
             }
@@ -459,7 +458,7 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
                         { voiceLabel(it) },
                     ) { a -> vm.update { it.copy(voiceAccent = a) } }
                     SliderRow(stringResource(R.string.settings_speech_rate), s.speechRate, 0.5f..1.5f, 9, { "%.1f×".format(it) }) { v ->
-                        vm.update { it.copy(speechRate = v) }
+                        vm.update { it.copy(speechRate = (v * 10).roundToInt() / 10f) }
                     }
                     ActionRow(stringResource(R.string.settings_test_voice)) { vm.testVoice() }
                     ActionRow(stringResource(R.string.settings_tts_system), stringResource(R.string.settings_tts_system_help)) {
@@ -512,7 +511,7 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
                         vm.update { it.copy(uiTextScale = (v * 100).roundToInt() / 100f) }
                     }
                     SliderRow(stringResource(R.string.settings_text_size), s.cardTextScale, 0.8f..1.5f, 13, { "${(it * 100).roundToInt()}%" }) { v ->
-                        vm.update { it.copy(cardTextScale = v) }
+                        vm.update { it.copy(cardTextScale = (v * 20).roundToInt() / 20f) }
                     }
                     ChoiceRow(
                         stringResource(R.string.settings_card_font),
@@ -614,7 +613,7 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
             onDismiss = { exportDialog = false },
             onConfirm = { password ->
                 exportDialog = false
-                vm.exportPassword = password
+                vm.setExportPassword(password)
                 exportLauncher.launch("ouilearn-${LocalDate.now()}.ouilearn")
             },
         )

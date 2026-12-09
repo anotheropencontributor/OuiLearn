@@ -66,6 +66,10 @@ interface EntryDao {
     @Query("SELECT * FROM entries WHERE custom = 1")
     suspend fun custom(): List<EntryEntity>
 
+    /** Only the IDs, for work that would otherwise load every entry's JSON just to read its ID. */
+    @Query("SELECT id FROM entries")
+    suspend fun allIds(): List<String>
+
     @Query("SELECT id FROM entries WHERE deck = :deck")
     suspend fun idsInDeck(deck: String): List<String>
 
@@ -422,8 +426,8 @@ interface TopicDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(rows: List<EntryTopicEntity>)
 
-    @Query("DELETE FROM entry_topics WHERE topic IN (:topics)")
-    suspend fun clear(topics: List<String>)
+    @Query("DELETE FROM entry_topics")
+    suspend fun clearAll()
 
     @Query("DELETE FROM entry_topics WHERE entryId = :entryId")
     suspend fun removeEntry(entryId: String)

@@ -23,11 +23,11 @@ import app.ouilearn.core.backup.BackupException
 import app.ouilearn.data.AutoBackup
 import app.ouilearn.data.Settings
 import app.ouilearn.sound.Sound
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -49,7 +49,13 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     private val _busy = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = _busy.asStateFlow()
 
-    var exportPassword: CharArray? = null
+    /** Held from the export dialog until the file picker returns, then wiped. */
+    private var exportPassword: CharArray? = null
+
+    fun setExportPassword(password: CharArray?) {
+        exportPassword?.fill(' ')
+        exportPassword = password
+    }
 
     fun update(transform: (Settings) -> Settings) = viewModelScope.launch { container.settings.update(transform) }
 
@@ -57,25 +63,25 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         _message.value = message
     }
 
-    /** Writes an automatic backup right away, so the learner sees the folder works. */
-    fun backupNow() = viewModelScope.launch {
-        _busy.value = true
-        val ok = try {
-            container.settings.settings.first { it.autoBackupFolder.isNotEmpty() }
-            AutoBackup.run(container.context, container)
-        } finally {
-            _busy.value = false
+    /** Saves the chosen folder, then writes a first backup into it, so the learner sees it works. */
+    fun setAutoBackupFolder(uri: String) {
+        val chosen = { s: Settings -> s.copy(autoBackup = true, autoBackupFolder = uri) }
+        val started = runBusy {
+            // Saved first: the backup reads the folder from settings.
+            container.settings.update(chosen)
+            _message.value = if (AutoBackup.run(container.context, container)) R.string.backup_exported else R.string.auto_backup_failed
         }
-        _message.value = if (ok) R.string.backup_exported else R.string.auto_backup_failed
+        // Something else is running: keep the folder, and the daily backup will use it.
+        if (!started) update(chosen)
     }
 
-    fun resetEverything(onDone: () -> Unit) = viewModelScope.launch {
-        _busy.value = true
-        try {
-            container.resetEverything()
-        } finally {
-            _busy.value = false
-        }
+    /** Writes an automatic backup right away, so the learner sees the folder works. */
+    fun backupNow() = runBusy {
+        _message.value = if (AutoBackup.run(container.context, container)) R.string.backup_exported else R.string.auto_backup_failed
+    }
+
+    fun resetEverything(onDone: () -> Unit) = runBusy {
+        container.resetEverything()
         onDone()
     }
 
@@ -84,6 +90,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     fun dismissPrompt() {
+        (_prompt.value as? BackupPrompt.ConfirmImport)?.password?.fill(' ')
         _prompt.value = null
     }
 
@@ -96,23 +103,35 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         container.sounds.play(Sound.Correct, container.settings.current().copy(soundEffects = true, soundVolume = volume))
     }
 
-    fun export(uri: Uri) = work {
-        container.backups.export(uri, exportPassword)
+    fun export(uri: Uri) {
+        val password = exportPassword
         exportPassword = null
-        R.string.backup_exported
+        val started = work {
+            container.backups.export(uri, password)
+            R.string.backup_exported
+        }
+        // Once started, the export wipes the password itself.
+        if (!started) password?.fill(' ')
     }
 
-    fun exportAnki(uri: Uri) = work {
-        container.backups.exportAnki(uri, onlyStarted = false)
-        R.string.anki_exported
+    fun exportAnki(uri: Uri) {
+        work {
+            container.backups.exportAnki(uri, onlyStarted = false)
+            R.string.anki_exported
+        }
     }
 
-    fun pickedImport(uri: Uri) = viewModelScope.launch {
-        _prompt.value = try {
-            if (container.backups.isEncrypted(uri)) BackupPrompt.ImportPassword(uri) else BackupPrompt.ConfirmImport(uri, null)
-        } catch (e: Exception) {
-            _message.value = R.string.backup_unreadable
-            null
+    fun pickedImport(uri: Uri) {
+        if (_busy.value) return
+        viewModelScope.launch {
+            _prompt.value = try {
+                if (container.backups.isEncrypted(uri)) BackupPrompt.ImportPassword(uri) else BackupPrompt.ConfirmImport(uri, null)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _message.value = R.string.backup_unreadable
+                null
+            }
         }
     }
 
@@ -122,11 +141,12 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun import(uri: Uri, password: CharArray?) {
         _prompt.value = null
-        viewModelScope.launch {
-            _busy.value = true
+        val started = runBusy {
             _message.value = try {
                 container.restore(uri, password)
                 R.string.backup_imported
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: BackupException.WrongPassword) {
                 _prompt.value = BackupPrompt.ImportPassword(uri, wrong = true)
                 null
@@ -134,20 +154,42 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                 R.string.backup_unsupported
             } catch (e: Exception) {
                 R.string.backup_unreadable
+            }
+        }
+        // Once started, the restore wipes the password itself.
+        if (!started) password?.fill(' ')
+    }
+
+    /** Runs [block] unless another backup, restore or reset is still going. Returns false if it didn't start. */
+    private fun work(block: suspend () -> Int): Boolean = runBusy {
+        _message.value = try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            R.string.backup_failed
+        }
+    }
+
+    /**
+     * One file or data operation at a time, so a second tap can't start a reset while a backup is
+     * being written. Returns false if one is already running.
+     */
+    private fun runBusy(block: suspend () -> Unit): Boolean {
+        if (_busy.value) return false
+        _busy.value = true
+        viewModelScope.launch {
+            try {
+                block()
             } finally {
                 _busy.value = false
             }
         }
+        return true
     }
 
-    private fun work(block: suspend () -> Int) = viewModelScope.launch {
-        _busy.value = true
-        _message.value = try {
-            block()
-        } catch (e: Exception) {
-            R.string.backup_failed
-        } finally {
-            _busy.value = false
-        }
+    override fun onCleared() {
+        setExportPassword(null)
+        (_prompt.value as? BackupPrompt.ConfirmImport)?.password?.fill(' ')
     }
 }

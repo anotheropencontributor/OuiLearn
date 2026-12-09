@@ -19,6 +19,7 @@ import app.ouilearn.core.backup.BackupFile.HEADER_BYTES
 import app.ouilearn.core.backup.BackupFile.IV_BYTES
 import app.ouilearn.core.backup.BackupFile.KEY_BITS
 import app.ouilearn.core.backup.BackupFile.MAGIC
+import app.ouilearn.core.backup.BackupFile.MAX_JSON_BYTES
 import app.ouilearn.core.backup.BackupFile.SALT_BYTES
 import app.ouilearn.core.backup.BackupFile.TAG_BITS
 import java.io.ByteArrayInputStream
@@ -106,7 +107,17 @@ class BackupCodec(private val iterations: Int = DEFAULT_ITERATIONS) {
         ByteArrayOutputStream().also { out -> GZIPOutputStream(out).use { it.write(data) } }.toByteArray()
 
     private fun gunzip(data: ByteArray): ByteArray =
-        GZIPInputStream(ByteArrayInputStream(data)).use { it.readBytes() }
+        GZIPInputStream(ByteArrayInputStream(data)).use { input ->
+            val out = ByteArrayOutputStream()
+            val buffer = ByteArray(8192)
+            while (true) {
+                val n = input.read(buffer)
+                if (n < 0) break
+                if (out.size() + n > MAX_JSON_BYTES) throw BackupException.Unsupported("Backup is too large")
+                out.write(buffer, 0, n)
+            }
+            out.toByteArray()
+        }
 
     companion object {
         const val DEFAULT_ITERATIONS = 310_000

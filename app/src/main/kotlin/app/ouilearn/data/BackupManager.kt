@@ -19,6 +19,7 @@ import android.net.Uri
 import androidx.room.withTransaction
 import app.ouilearn.core.backup.Backup
 import app.ouilearn.core.backup.BackupCodec
+import app.ouilearn.core.backup.BackupFile
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.export.AnkiExporter
 import app.ouilearn.core.srs.CardState
@@ -45,19 +46,28 @@ class BackupManager(
     private val codec = BackupCodec()
 
     suspend fun export(target: Uri, password: CharArray?) = withContext(Dispatchers.IO) {
-        val backup = Backup(
-            createdAt = System.currentTimeMillis(),
-            appVersion = appVersion,
-            cards = db.cards().all().filter { it.state != CardState.New || it.flag != Flag.None || it.priority != 0 }.map { it.toBackup() },
-            reviews = db.reviews().all().map { it.toBackup() },
-            customEntries = deck.customEntries(),
-            settings = settings.export(),
-            notes = db.notes().all().associate { it.entryId to it.text },
-            lessons = lessons.export(),
-            genderMissed = gender.missed().sorted(),
-        )
-        val bytes = codec.encode(backup, password)
-        password?.fill(' ')
+        val bytes = try {
+            val exportedSettings = settings.export()
+            val exportedLessons = lessons.export()
+            val exportedGender = gender.missed().sorted()
+            // One transaction, so a review saved while the backup is read can't leave its card behind.
+            val backup = db.withTransaction {
+                Backup(
+                    createdAt = System.currentTimeMillis(),
+                    appVersion = appVersion,
+                    cards = db.cards().all().filter { it.state != CardState.New || it.flag != Flag.None || it.priority != 0 }.map { it.toBackup() },
+                    reviews = db.reviews().all().map { it.toBackup() },
+                    customEntries = deck.customEntries(),
+                    settings = exportedSettings,
+                    notes = db.notes().all().associate { it.entryId to it.text },
+                    lessons = exportedLessons,
+                    genderMissed = exportedGender,
+                )
+            }
+            codec.encode(backup, password)
+        } finally {
+            password?.fill(' ')
+        }
         resolver.openOutputStream(target, "wt")?.use { it.write(bytes) } ?: error("Cannot write to the selected file")
     }
 
@@ -66,8 +76,11 @@ class BackupManager(
     }
 
     suspend fun import(source: Uri, password: CharArray?) = withContext(Dispatchers.IO) {
-        val backup = codec.decode(read(source), password)
-        password?.fill(' ')
+        val backup = try {
+            codec.decode(read(source), password)
+        } finally {
+            password?.fill(' ')
+        }
         // Bundled cards install in the background on first launch; restoring before that would
         // find no entries for most of the progress.
         deckReady.first { it }
@@ -77,9 +90,7 @@ class BackupManager(
             db.entries().deleteCustom()
             db.cards().deleteAll()
             deck.restoreCustom(backup.customEntries)
-            db.cards().insertIfMissing(
-                db.entries().all().flatMap { e -> Direction.entries.map { CardEntity(entryId = e.id, direction = it) } },
-            )
+            freshCardsForEveryEntry()
             // Cards whose entry this version doesn't ship are kept too: they stay out of study until
             // an update brings the entry back, and they are exported again with the next backup.
             db.cards().upsertAll(backup.cards.map { it.toEntity() })
@@ -104,9 +115,7 @@ class BackupManager(
             db.notes().deleteAll()
             db.entries().deleteCustom()
             db.cards().deleteAll()
-            db.cards().insertIfMissing(
-                db.entries().all().flatMap { e -> Direction.entries.map { CardEntity(entryId = e.id, direction = it) } },
-            )
+            freshCardsForEveryEntry()
         }
         deck.invalidateCaches()
         lessons.clear()
@@ -129,10 +138,17 @@ class BackupManager(
             ?: error("Cannot write to the selected file")
     }
 
+    /** Gives every entry its two new cards where they are missing, in chunks so it never loads the entries' JSON. */
+    private suspend fun freshCardsForEveryEntry() {
+        db.entries().allIds().chunked(INSERT_CHUNK).forEach { ids ->
+            db.cards().insertIfMissing(ids.flatMap { id -> Direction.entries.map { CardEntity(entryId = id, direction = it) } })
+        }
+    }
+
     private fun read(uri: Uri): ByteArray =
         resolver.openInputStream(uri)?.use { input ->
-            val bytes = input.readNBytesCompat(MAX_BACKUP_BYTES + 1)
-            require(bytes.size <= MAX_BACKUP_BYTES) { "File is too large" }
+            val bytes = input.readNBytesCompat(BackupFile.MAX_JSON_BYTES + 1)
+            require(bytes.size <= BackupFile.MAX_JSON_BYTES) { "File is too large" }
             bytes
         } ?: error("Cannot open the selected file")
 
@@ -150,6 +166,6 @@ class BackupManager(
     }
 
     companion object {
-        private const val MAX_BACKUP_BYTES = 64 * 1024 * 1024
+        private const val INSERT_CHUNK = 500
     }
 }

@@ -844,7 +844,7 @@ private fun speedLabel(a: AnimationSpeed) = stringResource(
 @Composable
 private fun themeLabel(t: ThemeMode) = stringResource(
     when (t) {
-        ThemeMode.System -> R.string.theme_system
+        ThemeMode.System -> if (androidx.compose.foundation.isSystemInDarkTheme()) R.string.theme_system_dark else R.string.theme_system_light
         ThemeMode.Light -> R.string.theme_light
         ThemeMode.Dark -> R.string.theme_dark
     },

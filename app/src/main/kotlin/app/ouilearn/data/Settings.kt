@@ -65,10 +65,10 @@ data class Settings(
     /** Let a few unsorted easier words take some of each day's new-card slots. */
     val mixEasierWords: Boolean = false,
     val easierPerDay: Int = 5,
-    /** Stars, points and a celebration in lessons. Off unless the learner wants them. */
-    val lessonRewards: Boolean = false,
-    /** A dashed underline under words at or above the learner's level, in lessons and situations. */
-    val markHardWords: Boolean = false,
+    /** Stars, points and a celebration in lessons. On by default; can be turned off in Settings or on Lessons. */
+    val lessonRewards: Boolean = true,
+    /** A dashed underline under words at or above the learner's level, in lessons, reading and situations. */
+    val markHardWords: Boolean = true,
     /** Focused topics whose words come before any other new card until they have all been started. Always among [topics]. */
     val firstTopics: Set<String> = emptySet(),
     val autoplay: Autoplay = Autoplay.WhenShown,

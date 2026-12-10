@@ -33,6 +33,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Check
@@ -50,6 +51,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -177,13 +179,25 @@ fun TodayScreen(
     onLesson: (String) -> Unit,
     onLessons: () -> Unit,
     onReading: (String) -> Unit = {},
+    onAddCard: () -> Unit = {},
 ) {
     val vm = appViewModel { TodayViewModel(it) }
     val data by vm.state.collectAsStateWithLifecycle()
     val reading by vm.reading.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refresh() }
 
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) }) { padding ->
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.app_name)) },
+                actions = {
+                    IconButton(onClick = onAddCard) {
+                        Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.action_add_card))
+                    }
+                },
+            )
+        },
+    ) { padding ->
         val (settings, today, untriaged, topics, lessons) = data ?: return@Scaffold
         if (!settings.tutorialSeen) TutorialDialog(onDone = vm::tutorialDone)
         Column(

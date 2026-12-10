@@ -165,12 +165,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val showBar = tabNow >= 0
     val haptics = rememberHaptics(hapticsOn)
     fun goToTab(tab: Tab) {
-        if (destination?.let(tab.matches) == true) return
+        if (nav.currentDestination?.let(tab.matches) == true) return
         haptics.tick()
         nav.navigate(tab.route) {
             popUpTo<TodayRoute> { saveState = true }
             launchSingleTop = true
-            restoreState = true
+            restoreState = tab.route != TodayRoute
         }
     }
 
@@ -272,6 +272,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         onGender = { nav.navigate(GenderRoute) },
                         onLesson = { nav.navigate(LessonRoute(it)) },
                         onReading = { nav.navigate(ReadingRoute(it)) },
+                        onAddCard = { nav.navigate(EditRoute()) },
                         onLessons = {
                             nav.navigate(PhrasebookRoute) {
                                 popUpTo<TodayRoute> { saveState = true }

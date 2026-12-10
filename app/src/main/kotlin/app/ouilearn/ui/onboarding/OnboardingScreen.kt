@@ -93,9 +93,9 @@ import app.ouilearn.ui.theme.animMs
 import kotlinx.coroutines.launch
 
 private enum class Pace(val newPerDay: Int, val goal: Int, val title: Int, val summary: Int) {
-    Light(8, 20, R.string.pace_light, R.string.pace_light_summary),
-    Steady(15, 40, R.string.pace_steady, R.string.pace_steady_summary),
-    Intense(30, 80, R.string.pace_intense, R.string.pace_intense_summary),
+    Light(8, 15, R.string.pace_light, R.string.pace_light_summary),
+    Steady(15, 25, R.string.pace_steady, R.string.pace_steady_summary),
+    Intense(30, 50, R.string.pace_intense, R.string.pace_intense_summary),
 }
 
 /** What the daily flashcards are made of. Lessons, reading and Common mistakes stay available either way. */
@@ -104,9 +104,29 @@ private enum class CardMix(val types: Set<EntryType>, val title: Int, val summar
     WordsOnly(setOf(EntryType.Word), R.string.mix_words, R.string.mix_words_summary),
 }
 
-private enum class Step { Welcome, Level, Region, Pace, Topics, Practice, Finish }
+private enum class Step { Welcome, French, Start, Customize }
 
-private val STEPS = Step.entries.size
+private const val DEFAULT_STEPS = 3
+
+private val CANADIAN_TIME_ZONES = setOf(
+    "America/Atikokan", "America/Blanc-Sablon", "America/Cambridge_Bay", "America/Creston",
+    "America/Dawson", "America/Dawson_Creek", "America/Edmonton", "America/Fort_Nelson",
+    "America/Glace_Bay", "America/Goose_Bay", "America/Halifax", "America/Inuvik",
+    "America/Iqaluit", "America/Moncton", "America/Montreal", "America/Nipigon",
+    "America/Pangnirtung", "America/Rainy_River", "America/Rankin_Inlet", "America/Regina",
+    "America/Resolute", "America/St_Johns", "America/Swift_Current", "America/Thunder_Bay",
+    "America/Toronto", "America/Vancouver", "America/Whitehorse", "America/Winnipeg",
+    "America/Yellowknife",
+)
+
+private fun isInCanada(appLocales: android.os.LocaleList): Boolean {
+    fun hasCanada(list: android.os.LocaleList): Boolean =
+        (0 until list.size()).any { list[it].country.equals("CA", ignoreCase = true) }
+    if (hasCanada(appLocales)) return true
+    if (hasCanada(android.content.res.Resources.getSystem().configuration.locales)) return true
+    val tz = java.util.TimeZone.getDefault().id
+    return tz.startsWith("Canada/") || tz in CANADIAN_TIME_ZONES
+}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -117,15 +137,16 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
     var step by rememberSaveable { mutableIntStateOf(0) }
     var level by rememberSaveable { mutableStateOf(Level.A1) }
     // People in Canada most likely want Québec French; everyone else starts on France. Either can be changed.
-    val inCanada = LocalConfiguration.current.locales.takeIf { !it.isEmpty }?.get(0)?.country == "CA"
+    val inCanada = isInCanada(LocalConfiguration.current.locales)
     var region by rememberSaveable { mutableStateOf(if (inCanada) Region.Quebec else Region.France) }
-    var studyOther by rememberSaveable { mutableStateOf(false) }
+    var regionTouched by rememberSaveable { mutableStateOf(false) }
+    var studyOther by rememberSaveable { mutableStateOf(true) }
     var pace by rememberSaveable { mutableStateOf(Pace.Steady) }
     var directions by rememberSaveable { mutableStateOf(StudyDirections.Both) }
     var mode by rememberSaveable { mutableStateOf(AnswerMode.Flip) }
     var mix by rememberSaveable { mutableStateOf(CardMix.Everything) }
     var autoplay by rememberSaveable { mutableStateOf(true) }
-    var sounds by rememberSaveable { mutableStateOf(false) }
+    var sounds by rememberSaveable { mutableStateOf(true) }
     var vibration by rememberSaveable { mutableStateOf(true) }
     var remind by rememberSaveable { mutableStateOf(false) }
     var focus by rememberSaveable { mutableStateOf(emptyList<String>()) }
@@ -171,11 +192,12 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
     BackHandler(enabled = step > 0) { step-- }
     val animate = LocalAnimations.current
     val ms = animMs(300)
+    val totalSteps = if (step >= DEFAULT_STEPS) Step.entries.size else DEFAULT_STEPS
 
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.safeDrawingPadding().fillMaxSize()) {
             LinearProgressIndicator(
-                progress = { (step + 1f) / STEPS },
+                progress = { (step + 1f) / totalSteps },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
             )
             // Steps slide sideways, and a swipe moves between them like the Back and Next buttons.
@@ -188,7 +210,7 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                 label = "setup step",
                 modifier = Modifier
                     .weight(1f)
-                    .sideSwipe(accepts = { if (it == Swipe.Next) step < STEPS - 1 else step > 0 }) {
+                    .sideSwipe(accepts = { if (it == Swipe.Next) step < DEFAULT_STEPS - 1 else step > 0 }) {
                         if (it == Swipe.Next) step++ else step--
                     },
             ) { shown ->
@@ -207,34 +229,98 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                             Point(stringResource(R.string.onboarding_how_1_title), stringResource(R.string.onboarding_how_1))
                             Point(stringResource(R.string.onboarding_how_2_title), stringResource(R.string.onboarding_how_2))
                             Point(stringResource(R.string.onboarding_how_3_title), stringResource(R.string.onboarding_how_3))
-                            LanguagePicker()
+                            LanguagePicker(
+                                onPick = { lang ->
+                                    if (!regionTouched) {
+                                        if (lang == AppLanguage.QuebecFrench) region = Region.Quebec
+                                        else if (lang == AppLanguage.French && !inCanada) region = Region.France
+                                    }
+                                },
+                            )
                         }
-                        Step.Level -> {
-                            Title(stringResource(R.string.onboarding_level))
-                            Hint(stringResource(R.string.onboarding_level_cefr))
-                            SelfCheck(onSuggest = { level = it })
-                            Options(Level.entries, level, { level = it }) { l -> levelTitle(l) to levelSummary(l) }
-                            Hint(stringResource(R.string.onboarding_level_help))
-                        }
-                        Step.Region -> {
-                            Title(stringResource(R.string.onboarding_region))
-                            Options(listOf(Region.France, Region.Quebec), region, { region = it }) { r ->
+                        Step.French -> {
+                            Title(stringResource(R.string.onboarding_step_french))
+                            Question(stringResource(R.string.onboarding_region))
+                            Options(
+                                listOf(Region.France, Region.Quebec),
+                                region,
+                                {
+                                    region = it
+                                    regionTouched = true
+                                },
+                            ) { r ->
                                 if (r == Region.France) stringResource(R.string.region_france) to stringResource(R.string.onboarding_france_summary)
                                 else stringResource(R.string.region_quebec) to stringResource(R.string.onboarding_quebec_summary)
                             }
                             Hint(stringResource(R.string.onboarding_region_help))
                             Toggle(stringResource(R.string.onboarding_study_other), studyOther) { studyOther = it }
+                            Question(stringResource(R.string.onboarding_level))
+                            Hint(stringResource(R.string.onboarding_level_cefr))
+                            SelfCheck(onSuggest = { level = it })
+                            Options(Level.entries, level, { level = it }) { l -> levelTitle(l) to levelSummary(l) }
+                            Hint(stringResource(R.string.onboarding_level_help))
                         }
-                        Step.Pace -> {
+                        Step.Start -> {
                             Title(stringResource(R.string.onboarding_pace))
                             Options(Pace.entries, pace, { pace = it }) { p -> stringResource(p.title) to stringResource(p.summary) }
                             Hint(stringResource(R.string.onboarding_pace_help))
+                            Toggle(stringResource(R.string.onboarding_remind), remind, stringResource(R.string.onboarding_remind_summary)) { on ->
+                                if (on && !Reminders.canNotify(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                    permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                } else {
+                                    remind = on
+                                }
+                            }
+                            if (level > Level.A1) {
+                                Surface(
+                                    shape = MaterialTheme.shapes.medium,
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text(stringResource(R.string.onboarding_triage), style = MaterialTheme.typography.titleSmall)
+                                        Hint(stringResource(R.string.onboarding_triage_body, level.name))
+                                        OutlinedButton(onClick = { finish(true) }) {
+                                            Text(stringResource(R.string.onboarding_start_triage))
+                                        }
+                                    }
+                                }
+                            }
+                            Surface(
+                                shape = MaterialTheme.shapes.medium,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Row(
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .clickable(role = Role.Button) { step = Step.Customize.ordinal }
+                                        .padding(14.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                ) {
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(stringResource(R.string.onboarding_customize_more), style = MaterialTheme.typography.titleSmall)
+                                        Text(
+                                            stringResource(R.string.onboarding_customize_hint),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                    Text(
+                                        stringResource(R.string.selfcheck_open),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
+                            }
+                            Hint(stringResource(R.string.onboarding_tour))
                         }
-                        Step.Topics -> {
-                            Title(stringResource(R.string.onboarding_topics))
+                        Step.Customize -> {
+                            Title(stringResource(R.string.onboarding_step_customize))
+                            Question(stringResource(R.string.onboarding_topics))
                             Hint(stringResource(R.string.onboarding_topics_help))
                             val all = topics.map { it.id }
-                            // The two buttons wrap onto two lines rather than squeeze, so a long label never breaks.
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedButton(onClick = { focus = all }, enabled = focus.size < all.size) {
                                     Text(stringResource(R.string.onboarding_select_all))
@@ -255,7 +341,6 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                             if (focus.isNotEmpty()) {
                                 Question(stringResource(R.string.onboarding_topics_how))
                                 Options(listOf(false, true), topicsFirst, { topicsFirst = it }) { first ->
-                                    // "This topic" or "these topics": one or several, whatever the language's plural rules.
                                     val one = focus.size == 1
                                     if (first) {
                                         stringResource(if (one) R.string.topics_first else R.string.topics_first_several) to
@@ -266,9 +351,6 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                                     }
                                 }
                             }
-                        }
-                        Step.Practice -> {
-                            Title(stringResource(R.string.onboarding_practice))
                             Question(stringResource(R.string.onboarding_mix))
                             Options(CardMix.entries, mix, { mix = it }) { m -> stringResource(m.title) to stringResource(m.summary) }
                             Hint(stringResource(R.string.onboarding_mix_help))
@@ -285,26 +367,11 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                                 if (m == AnswerMode.Flip) stringResource(R.string.answer_flip) to stringResource(R.string.onboarding_flip_summary)
                                 else stringResource(R.string.answer_type) to stringResource(R.string.onboarding_type_summary)
                             }
-                        }
-                        Step.Finish -> {
-                            Title(stringResource(R.string.onboarding_last))
+                            Question(stringResource(R.string.onboarding_last))
                             Toggle(stringResource(R.string.onboarding_autoplay), autoplay, stringResource(R.string.onboarding_autoplay_summary)) { autoplay = it }
                             Toggle(stringResource(R.string.settings_sounds), sounds, stringResource(R.string.settings_sounds_help)) { sounds = it }
                             Toggle(stringResource(R.string.settings_haptics), vibration, stringResource(R.string.settings_haptics_help)) { vibration = it }
-                            Toggle(stringResource(R.string.onboarding_remind), remind, stringResource(R.string.onboarding_remind_summary)) { on ->
-                                if (on && !Reminders.canNotify(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                                    permission.launch(Manifest.permission.POST_NOTIFICATIONS)
-                                } else {
-                                    remind = on
-                                }
-                            }
                             Hint(stringResource(R.string.onboarding_later))
-                            Hint(stringResource(R.string.onboarding_tour))
-                            if (level > Level.A1) {
-                                Spacer(Modifier.height(8.dp))
-                                Question(stringResource(R.string.onboarding_triage))
-                                Hint(stringResource(R.string.onboarding_triage_body, level.name))
-                            }
                         }
                     }
                     Spacer(Modifier.height(8.dp))
@@ -324,24 +391,14 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                     TextButton(onClick = { step-- }, modifier = secondary) { Text(stringResource(R.string.action_back)) }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (step == 0) {
-                        Button(onClick = { step++ }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    when (Step.entries[step]) {
+                        Step.Welcome -> Button(onClick = { step++ }, modifier = Modifier.heightIn(min = 48.dp)) {
                             Text(stringResource(R.string.onboarding_set_up))
                         }
-                    } else if (step < STEPS - 1) {
-                        val skip = Step.entries[step] == Step.Topics && focus.isEmpty()
-                        Button(onClick = { step++ }, modifier = Modifier.heightIn(min = 48.dp)) {
-                            Text(stringResource(if (skip) R.string.action_skip else R.string.action_next))
+                        Step.French -> Button(onClick = { step++ }, modifier = Modifier.heightIn(min = 48.dp)) {
+                            Text(stringResource(R.string.action_next))
                         }
-                    } else if (level > Level.A1) {
-                        OutlinedButton(onClick = { finish(false) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                            Text(stringResource(R.string.onboarding_skip_triage))
-                        }
-                        Button(onClick = { finish(true) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                            Text(stringResource(R.string.onboarding_start_triage))
-                        }
-                    } else {
-                        Button(onClick = { finish(false) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Step.Start, Step.Customize -> Button(onClick = { finish(false) }, modifier = Modifier.heightIn(min = 48.dp)) {
                             Text(stringResource(R.string.onboarding_start))
                         }
                     }
@@ -491,7 +548,7 @@ private fun Hint(text: String) {
 /** Shown on the first page so someone who prefers French can switch before reading further. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun LanguagePicker() {
+private fun LanguagePicker(onPick: (AppLanguage) -> Unit) {
     val context = LocalContext.current
     var language by remember { mutableStateOf(AppLanguage.current(context)) }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -506,6 +563,7 @@ private fun LanguagePicker() {
                     selected = option == language,
                     onClick = {
                         language = option
+                        onPick(option)
                         context.findActivity()?.let { AppLanguage.set(it, option) }
                     },
                     label = { Text(stringResource(option.label)) },

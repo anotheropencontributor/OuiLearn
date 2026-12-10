@@ -48,14 +48,14 @@ data class Settings(
     val tutorialSeen: Boolean = false,
     val region: Region = Region.France,
     val showOtherRegion: Boolean = true,
-    val studyOtherRegion: Boolean = false,
+    val studyOtherRegion: Boolean = true,
     val directions: StudyDirections = StudyDirections.Both,
     val staggerDirections: Boolean = true,
     val answerMode: AnswerMode = AnswerMode.Flip,
     val strictAccents: Boolean = false,
     val newPerDay: Int = 15,
     val maxReviewsPerDay: Int = 200,
-    val dailyGoal: Int = 30,
+    val dailyGoal: Int = 25,
     val desiredRetention: Float = 0.9f,
     val levels: Set<Level> = Level.entries.toSet(),
     val startLevel: Level = Level.A1,
@@ -63,7 +63,7 @@ data class Settings(
     val newCardOrder: NewCardOrder = NewCardOrder.ByLevel,
     val reviewMastered: Boolean = true,
     /** Let a few unsorted easier words take some of each day's new-card slots. */
-    val mixEasierWords: Boolean = false,
+    val mixEasierWords: Boolean = true,
     val easierPerDay: Int = 5,
     /** Stars, points and a celebration in lessons. On by default; can be turned off in Settings or on Lessons. */
     val lessonRewards: Boolean = true,
@@ -92,7 +92,7 @@ data class Settings(
     /** Confetti for the daily goal, a new best streak and a lesson finished with stars. */
     val celebrations: Boolean = true,
     val haptics: Boolean = true,
-    val soundEffects: Boolean = false,
+    val soundEffects: Boolean = true,
     /** How loud the sound effects are, from 0.1 to 1. */
     val soundVolume: Float = 0.7f,
     /** Swiping sideways changes tabs, leaves a screen, or moves on to the next question. */

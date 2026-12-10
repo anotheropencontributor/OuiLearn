@@ -70,9 +70,15 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     fun setAutoBackupFolder(uri: String) {
         val chosen = { s: Settings -> s.copy(autoBackup = true, autoBackupFolder = uri) }
         val started = runBusy {
-            // Saved first: the backup reads the folder from settings.
-            container.settings.update(chosen)
-            _message.value = if (AutoBackup.run(container.context, container)) R.string.backup_exported else R.string.auto_backup_failed
+            _message.value = try {
+                // Saved first: the backup reads the folder from settings.
+                container.settings.update(chosen)
+                if (AutoBackup.run(container.context, container)) R.string.backup_exported else R.string.auto_backup_failed
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                R.string.auto_backup_failed
+            }
         }
         // Something else is running: keep the folder, and the daily backup will use it.
         if (!started) update(chosen)
@@ -80,12 +86,24 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     /** Writes an automatic backup right away, so the learner sees the folder works. */
     fun backupNow() = runBusy {
-        _message.value = if (AutoBackup.run(container.context, container)) R.string.backup_exported else R.string.auto_backup_failed
+        _message.value = try {
+            if (AutoBackup.run(container.context, container)) R.string.backup_exported else R.string.auto_backup_failed
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            R.string.auto_backup_failed
+        }
     }
 
     fun resetEverything() = runBusy {
-        container.resetEverything()
-        _resetDone.value = true
+        try {
+            container.resetEverything()
+            _resetDone.value = true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            _message.value = R.string.backup_failed
+        }
     }
 
     fun messageShown() {

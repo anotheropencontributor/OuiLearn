@@ -230,12 +230,20 @@ class LessonViewModel(private val container: AppContainer, private val id: Strin
 
     fun review() = _state.update { it.copy(stage = LessonStage.Learn) }
 
+    private var addingWords = false
+
     /** Moves the lesson's unstudied words to the front of the new cards, like "learn it" when sorting. */
     fun learnWords() {
         val ids = _state.value.newWords.map { it.id }
+        if (addingWords || ids.isEmpty()) return
+        addingWords = true
         container.scope.launch {
-            ids.forEach { container.study.prioritise(it) }
-            _state.update { s -> s.copy(wordsAdded = true, words = s.words.map { if (it.id in ids) it.copy(touched = true) else it }) }
+            try {
+                ids.forEach { container.study.prioritise(it) }
+                _state.update { s -> s.copy(wordsAdded = true, words = s.words.map { if (it.id in ids) it.copy(touched = true) else it }) }
+            } finally {
+                addingWords = false
+            }
         }
     }
 

@@ -46,7 +46,7 @@ enum class AppLanguage(val tag: String, @StringRes val label: Int) {
 
         fun current(context: Context): AppLanguage {
             val tag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                context.getSystemService(LocaleManager::class.java).applicationLocales.get(0)?.toLanguageTag().orEmpty()
+                context.getSystemService(LocaleManager::class.java)?.applicationLocales?.get(0)?.toLanguageTag().orEmpty()
             } else {
                 stored(context)
             }
@@ -70,11 +70,13 @@ enum class AppLanguage(val tag: String, @StringRes val label: Int) {
         fun set(activity: Activity, language: AppLanguage) {
             if (current(activity) == language) return
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                activity.getSystemService(LocaleManager::class.java).applicationLocales =
+                activity.getSystemService(LocaleManager::class.java)?.applicationLocales =
                     if (language == System) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(language.tag)
             } else {
                 activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, language.tag).commit()
-                if (language == System) Locale.setDefault(Resources.getSystem().configuration.locales[0])
+                if (language == System) {
+                    Resources.getSystem().configuration.locales.takeIf { !it.isEmpty }?.get(0)?.let(Locale::setDefault)
+                }
                 activity.recreate()
             }
         }
@@ -105,4 +107,4 @@ tailrec fun Context.findActivity(): Activity? = when (this) {
 
 /** True when the interface is showing French, so content with a French title can use it. */
 @Composable
-fun frenchUi(): Boolean = LocalConfiguration.current.locales[0].language == "fr"
+fun frenchUi(): Boolean = LocalConfiguration.current.locales.takeIf { !it.isEmpty }?.get(0)?.language == "fr"

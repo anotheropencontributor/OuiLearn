@@ -563,8 +563,15 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
                         stringResource(R.string.auto_backup),
                         s.autoBackup,
                         { on ->
-                            if (on && s.autoBackupFolder.isEmpty()) folderLauncher.launch(null)
-                            else vm.update { it.copy(autoBackup = on) }
+                            if (on && s.autoBackupFolder.isEmpty()) {
+                                try {
+                                    folderLauncher.launch(null)
+                                } catch (_: android.content.ActivityNotFoundException) {
+                                    vm.showMessage(R.string.auto_backup_failed)
+                                }
+                            } else {
+                                vm.update { it.copy(autoBackup = on) }
+                            }
                         },
                         stringResource(R.string.auto_backup_help, AutoBackup.KEEP),
                     )
@@ -576,14 +583,28 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
                             } else {
                                 stringResource(R.string.auto_backup_never)
                             },
-                        ) { folderLauncher.launch(null) }
+                        ) {
+                            try {
+                                folderLauncher.launch(null)
+                            } catch (_: android.content.ActivityNotFoundException) {
+                                vm.showMessage(R.string.auto_backup_failed)
+                            }
+                        }
                         ActionRow(stringResource(R.string.auto_backup_now)) { vm.backupNow() }
                     }
                     ActionRow(stringResource(R.string.backup_import), stringResource(R.string.backup_import_help)) {
-                        importLauncher.launch(arrayOf("*/*"))
+                        try {
+                            importLauncher.launch(arrayOf("*/*"))
+                        } catch (_: android.content.ActivityNotFoundException) {
+                            vm.showMessage(R.string.backup_failed)
+                        }
                     }
                     ActionRow(stringResource(R.string.anki_export), stringResource(R.string.anki_export_help)) {
-                        ankiLauncher.launch("ouilearn-anki-${LocalDate.now()}.txt")
+                        try {
+                            ankiLauncher.launch("ouilearn-anki-${LocalDate.now()}.txt")
+                        } catch (_: android.content.ActivityNotFoundException) {
+                            vm.showMessage(R.string.backup_failed)
+                        }
                     }
                     ActionRow(stringResource(R.string.reset_title), stringResource(R.string.reset_summary)) { resetDialog = true }
                 }
@@ -618,7 +639,12 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
             onConfirm = { password ->
                 exportDialog = false
                 vm.setExportPassword(password)
-                exportLauncher.launch("ouilearn-${LocalDate.now()}.ouilearn")
+                try {
+                    exportLauncher.launch("ouilearn-${LocalDate.now()}.ouilearn")
+                } catch (_: android.content.ActivityNotFoundException) {
+                    vm.setExportPassword(null)
+                    vm.showMessage(R.string.backup_failed)
+                }
             },
         )
     }

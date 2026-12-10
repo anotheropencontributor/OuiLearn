@@ -28,7 +28,12 @@ import kotlinx.serialization.json.Json
  */
 class WordForms(val forms: Map<String, List<String>>) {
     /** The entries whose forms are listed, so the finder doesn't guess theirs. */
-    val ids: Set<String> by lazy { forms.values.flatMapTo(HashSet()) { it } - GRAMMAR }
+    val ids: Set<String> by lazy {
+        HashSet<String>().apply {
+            forms.values.forEach(::addAll)
+            remove(GRAMMAR)
+        }
+    }
 
     @Serializable
     private data class File(val format: Int, val source: String = "", val forms: Map<String, List<String>>)

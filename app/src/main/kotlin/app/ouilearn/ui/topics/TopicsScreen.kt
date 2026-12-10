@@ -70,6 +70,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
@@ -81,7 +82,7 @@ data class TopicsUi(val topics: List<Topic>, val counts: Map<String, TopicCount>
 class TopicsViewModel(private val container: AppContainer) : ViewModel() {
     val state: StateFlow<TopicsUi?> = combine(
         flow { emit(container.deck.topics()) },
-        container.settings.settings.flatMapLatest { container.deck.observeTopicCounts(it) },
+        container.settings.settings.distinctUntilChangedBy { it.regionsToStudy }.flatMapLatest { container.deck.observeTopicCounts(it) },
         container.settings.settings,
     ) { topics, counts, settings -> TopicsUi(topics, counts, settings) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

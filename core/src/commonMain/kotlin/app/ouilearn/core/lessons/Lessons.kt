@@ -114,7 +114,7 @@ data class Exercise(
 data class LessonScore(val correct: Int, val total: Int) {
     val stars: Int
         get() = when {
-            total == 0 -> 0
+            total <= 0 -> 0
             correct >= total -> 3
             correct * 5 >= total * 4 -> 2
             else -> 1
@@ -125,6 +125,8 @@ data class LessonScore(val correct: Int, val total: Int) {
 
     /** A better run than [other]: a higher share of right answers, or the same share with more of them. */
     fun beats(other: LessonScore): Boolean {
+        if (total <= 0) return false
+        if (other.total <= 0) return true
         val mine = correct.toLong() * other.total
         val theirs = other.correct.toLong() * total
         return mine > theirs || (mine == theirs && correct > other.correct)
@@ -155,6 +157,7 @@ object Lessons {
         }
 
     private val closing = Regex("""\s*([?!.…]+)$""")
+    private val whitespace = Regex("""\s+""")
 
     /** The punctuation that ends [sentence], shown after the tiles rather than as a tile of its own. */
     fun ending(sentence: String): String = closing.find(sentence.trim())?.groupValues?.get(1).orEmpty()
@@ -164,7 +167,7 @@ object Lessons {
      * colon or semicolon) joined to the word before it, and the final ?, ! or full stop left out.
      */
     fun tiles(sentence: String): List<String> {
-        val words = sentence.trim().replace(closing, "").split(Regex("\\s+")).filter { it.isNotEmpty() }
+        val words = sentence.trim().replace(closing, "").split(whitespace).filter { it.isNotEmpty() }
         val out = mutableListOf<String>()
         for (w in words) {
             if (out.isNotEmpty() && w.all { it in ":;!?»…" }) out[out.lastIndex] = out.last() + " " + w
@@ -178,7 +181,7 @@ object Lessons {
     fun shuffledTiles(exercise: Exercise, random: Random): List<String> {
         val tiles = tiles(exercise.answer)
         val all = tiles + exercise.extra
-        if (all.toSet().size < 2) return all
+        if (tiles.isEmpty() || all.toSet().size < 2) return all
         var shuffled: List<String>
         do shuffled = all.shuffled(random) while (shuffled.take(tiles.size) == tiles)
         return shuffled
@@ -216,6 +219,8 @@ object Lessons {
         knownShare: (Lesson) -> Float,
         limit: Int = 3,
     ): List<Lesson> {
+        val cap = limit.coerceAtLeast(0)
+        if (cap == 0) return emptyList()
         val top = Level.C1.ordinal
         val target = minOf(learner.ordinal, top)
         val open = lessons.filter { it.id !in records }
@@ -226,12 +231,13 @@ object Lessons {
                 1 -> 0.3f
                 else -> return -1f
             }
-            return level + 0.8f * knownShare(l)
+            val share = knownShare(l).let { if (it.isFinite()) it else 0f }
+            return level + 0.8f * share
         }
         val ranked = open.map { it to score(it) }.filter { it.second >= 0f }
-            .sortedWith(compareByDescending<Pair<Lesson, Float>> { it.second }.thenBy { lessons.indexOf(it.first) })
+            .sortedByDescending { it.second }
             .map { it.first }
-        return ranked.take(limit)
+        return ranked.take(cap)
     }
 
     /** The lesson after [id] in the library, at any level, that hasn't been done yet. */

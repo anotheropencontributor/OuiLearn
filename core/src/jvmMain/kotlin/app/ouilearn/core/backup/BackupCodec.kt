@@ -82,12 +82,11 @@ class BackupCodec(private val iterations: Int = DEFAULT_ITERATIONS) {
         if (rounds !in BackupFile.ITERATIONS) throw BackupException.Unsupported("Damaged backup header")
         val salt = ByteArray(SALT_BYTES).also(buffer::get)
         val iv = ByteArray(IV_BYTES).also(buffer::get)
-        val sealed = ByteArray(buffer.remaining()).also(buffer::get)
         return try {
             val cipher = Cipher.getInstance(TRANSFORMATION)
             cipher.init(Cipher.DECRYPT_MODE, deriveKey(password, salt, rounds), GCMParameterSpec(TAG_BITS, iv))
             cipher.updateAAD(MAGIC)
-            gunzip(cipher.doFinal(sealed))
+            gunzip(cipher.doFinal(bytes, HEADER_BYTES, bytes.size - HEADER_BYTES))
         } catch (e: GeneralSecurityException) {
             throw BackupException.WrongPassword()
         } catch (e: java.io.IOException) {

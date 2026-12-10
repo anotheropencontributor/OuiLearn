@@ -72,6 +72,8 @@ object Mistakes {
         return DrillResult.Wrong
     }
 
+    private val punctuation = Regex("[«»\"“”.!?,;:—–…-]")
+
     private fun clean(text: String, accents: Boolean) =
-        AnswerChecker.normalize(text.replace(Regex("[«»\"“”.!?,;:—–…-]"), " "), accents)
+        AnswerChecker.normalize(text.replace(punctuation, " "), accents)
 }

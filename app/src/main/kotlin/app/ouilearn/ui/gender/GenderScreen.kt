@@ -360,7 +360,7 @@ private fun Feedback(file: GenderFile, question: GenderQuestion, right: Boolean,
 @Composable
 private fun reason(file: GenderFile, question: GenderQuestion, french: Boolean): String {
     if (question.kind == GenderQuestion.Kind.Double) {
-        val d = file.doubles.first { it.term == question.term }
+        val d = file.doubles.firstOrNull { it.term == question.term } ?: return stringResource(R.string.gender_no_rule)
         return stringResource(
             R.string.gender_double_hint,
             d.term,

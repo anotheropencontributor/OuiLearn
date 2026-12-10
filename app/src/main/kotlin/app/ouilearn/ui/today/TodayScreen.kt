@@ -112,6 +112,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
@@ -149,7 +150,7 @@ class TodayViewModel(private val container: AppContainer) : ViewModel() {
                 val day = StudyDay(dayStartHour)
                 while (true) {
                     val now = System.currentTimeMillis()
-                    emit(texts[(day.date(now).toEpochDay() % texts.size).toInt()])
+                    emit(texts[Math.floorMod(day.date(now).toEpochDay(), texts.size.toLong()).toInt()])
                     // In steps, as a coroutine's delay stops counting while the phone sleeps.
                     delay((day.end(now) - now + 1_000).coerceIn(1_000L, 60_000L))
                 }
@@ -161,7 +162,9 @@ class TodayViewModel(private val container: AppContainer) : ViewModel() {
         combine(
             container.settings.settings,
             container.stats.today(),
-            container.settings.settings.flatMapLatest { container.study.observeUntriaged(it) },
+            container.settings.settings
+                .distinctUntilChangedBy { listOf(it.startLevel, it.decksToStudy, it.topics, it.regionsToStudy) }
+                .flatMapLatest { container.study.observeUntriaged(it) },
             flow { emit(container.deck.topics()) },
             lessons.state,
         ) { s, t, u, topics, l -> TodayUi(s, t, u, topics, l) }

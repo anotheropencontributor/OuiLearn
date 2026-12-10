@@ -75,9 +75,15 @@ class StudyRepository(private val db: OuiDatabase) {
         // they get checked a little at a time instead of in one long sorting session.
         val easier = if (topic != null || newLeft == 0 || !settings.mixEasierWords) emptyList() else {
             val slots = minOf(newLeft, (settings.easierPerDay - db.cards().introducedBelowSince(dayStart, settings.startLevel.name)).coerceAtLeast(0))
-            if (slots == 0) emptyList() else untriaged(settings, slots).mapNotNull { id ->
-                val cards = db.cards().forEntry(id).filter { it.direction.name in directions }
-                cards.firstOrNull { it.direction == Direction.Recognition } ?: cards.firstOrNull()
+            if (slots == 0) emptyList() else {
+                val ids = untriaged(settings, slots)
+                if (ids.isEmpty()) emptyList() else {
+                    val byEntry = db.cards().forEntries(ids).groupBy { it.entryId }
+                    ids.mapNotNull { id ->
+                        val cards = byEntry[id].orEmpty().filter { it.direction.name in directions }
+                        cards.firstOrNull { it.direction == Direction.Recognition } ?: cards.firstOrNull()
+                    }
+                }
             }
         }
         val easierIds = easier.map { it.entryId }.toSet()

@@ -81,12 +81,16 @@ import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -108,7 +112,7 @@ data class FoundWord(val start: Int, val end: Int, val surface: String, val word
  * When [underline] is on, a dashed line marks the words worth noticing: deck words at or above the
  * learner's level that they haven't studied yet, and glossary words. Grammar words never get one.
  */
-class WordMarks(
+data class WordMarks(
     private val marker: WordMarker,
     private val glossary: WordMarker?,
     private val from: Level,
@@ -160,6 +164,7 @@ class WordTools(
 ) {
     private val glossary = MutableStateFlow<List<GlossaryItem>>(emptyList())
     private var sheetJob: Job? = null
+    private var learningId: String? = null
     private val _marks = MutableStateFlow<WordMarks?>(null)
     val marks: StateFlow<WordMarks?> = _marks.asStateFlow()
     private val _sheet = MutableStateFlow<WordSheetUi?>(null)
@@ -169,12 +174,19 @@ class WordTools(
         scope.launch {
             container.deckReady.first { it }
             val marker = container.deck.wordMarker()
-            combine(container.settings.settings, glossary, container.deck.observeKnownIds()) { s, g, k -> Triple(s, g, k) }.collect { (s, g, k) ->
-                val own = g.takeIf { it.isNotEmpty() }?.let { items ->
-                    WordMarker(items.map { MarkWord(WordMarks.GLOSSARY_PREFIX + it.term, it.term, it.en, Level.C2) })
+            val relevantSettings = container.settings.settings
+                .map { it.startLevel to it.markHardWords }
+                .distinctUntilChanged()
+            val glossaryMarker = glossary
+                .map { items ->
+                    items.takeIf { it.isNotEmpty() }?.let {
+                        WordMarker(it.map { item -> MarkWord(WordMarks.GLOSSARY_PREFIX + item.term, item.term, item.en, Level.C2) })
+                    }
                 }
-                _marks.value = WordMarks(marker, own, s.startLevel, k, s.markHardWords)
-            }
+                .flowOn(Dispatchers.Default)
+            combine(relevantSettings, glossaryMarker, container.deck.observeKnownIds()) { (from, underline), own, known ->
+                WordMarks(marker, own, from, known, underline)
+            }.collect { _marks.value = it }
         }
     }
 
@@ -213,11 +225,18 @@ class WordTools(
 
     /** Puts the open word at the front of the new cards, like "learn it" when sorting easier words. */
     fun learn() {
-        val id = _sheet.value?.id ?: return
+        val current = _sheet.value ?: return
+        val id = current.id ?: return
+        if (current.added || learningId == id) return
+        learningId = id
         scope.launch {
-            container.study.prioritise(id)
-            _sheet.update { if (it?.id == id) it.copy(status = WordStatus.Queued, added = true) else it }
-            onLearned(id)
+            try {
+                container.study.prioritise(id)
+                _sheet.update { if (it?.id == id) it.copy(status = WordStatus.Queued, added = true) else it }
+                onLearned(id)
+            } finally {
+                if (learningId == id) learningId = null
+            }
         }
     }
 

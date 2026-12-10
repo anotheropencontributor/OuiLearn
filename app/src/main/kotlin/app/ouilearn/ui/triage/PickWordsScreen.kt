@@ -114,7 +114,8 @@ class PickWordsViewModel(private val container: AppContainer) : ViewModel() {
         // Shown as the card shows them: a learner in Québec sees « gaz », not « essence ».
         val terms = container.deck.regionalTerms(settings.region)
         val words = container.study.untriagedWords(settings).map { w -> terms[w.id]?.let { w.copy(term = it) } ?: w }
-        _state.update { it.copy(loading = false, words = words, selected = it.selected.filterTo(HashSet()) { id -> words.any { w -> w.id == id } }) }
+        val wordIds = words.mapTo(HashSet(words.size)) { it.id }
+        _state.update { it.copy(loading = false, words = words, selected = it.selected.filterTo(HashSet()) { id -> id in wordIds }) }
     }
 
     fun toggle(id: String) = _state.update { s -> s.copy(selected = if (id in s.selected) s.selected - id else s.selected + id) }
@@ -160,16 +161,28 @@ class PickWordsViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     /** Puts a batch back to new, skipping any word studied since. */
-    fun undo(batch: PickBatch) = viewModelScope.launch {
-        withContext(NonCancellable) {
-            batch.ids.forEach { id ->
-                val cards = container.database.cards().forEntry(id)
-                if (TriageHistory.canUndo(cards, batch.sort)) {
-                    container.database.cards().upsertAll(cards.map { CardEntity(entryId = it.entryId, direction = it.direction) })
+    fun undo(batch: PickBatch) {
+        if (applying) return
+        applying = true
+        viewModelScope.launch {
+            try {
+                withContext(NonCancellable) {
+                    val cardsByEntry = batch.ids.chunked(500).flatMap { container.database.cards().forEntries(it) }.groupBy { it.entryId }
+                    val reset = batch.ids.flatMap { id ->
+                        val cards = cardsByEntry[id].orEmpty()
+                        if (TriageHistory.canUndo(cards, batch.sort)) {
+                            cards.map { CardEntity(entryId = it.entryId, direction = it.direction) }
+                        } else {
+                            emptyList()
+                        }
+                    }
+                    if (reset.isNotEmpty()) container.database.cards().upsertAll(reset)
                 }
+                load()
+            } finally {
+                applying = false
             }
         }
-        load()
     }
 }
 

@@ -49,6 +49,10 @@ interface EntryDao {
     @Query("SELECT * FROM entries WHERE json LIKE '%\"variants\"%'")
     suspend fun withVariants(): List<EntryEntity>
 
+    /** Entries tagged with communicative situations (Say it). */
+    @Query("SELECT * FROM entries WHERE json LIKE '%\"uses\"%'")
+    suspend fun withUses(): List<EntryEntity>
+
     /** Plain masculine or feminine words, most frequent first, for the le or la trainer. */
     @Query(
         """
@@ -119,6 +123,13 @@ interface CardDao {
 
     @Query("SELECT * FROM cards WHERE entryId = :entryId")
     suspend fun forEntry(entryId: String): List<CardEntity>
+
+    @Query("SELECT * FROM cards WHERE entryId IN (:entryIds)")
+    suspend fun forEntries(entryIds: List<String>): List<CardEntity>
+
+    /** Cards with any progress, flag or priority: the only ones a backup needs to export. */
+    @Query("SELECT * FROM cards WHERE state != 'New' OR flag != 'None' OR priority != 0")
+    suspend fun touched(): List<CardEntity>
 
     @Query("SELECT * FROM cards WHERE entryId = :entryId")
     fun observeForEntry(entryId: String): Flow<List<CardEntity>>

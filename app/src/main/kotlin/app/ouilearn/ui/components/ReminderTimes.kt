@@ -18,14 +18,18 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
@@ -36,22 +40,48 @@ import androidx.compose.material3.InputChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.ouilearn.R
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import java.util.Locale
 
 const val MAX_REMINDER_TIMES = 5
 
-fun formatReminderTime(minutes: Int): String =
-    LocalTime.of((minutes / 60).coerceIn(0, 23), (minutes % 60).coerceIn(0, 59))
-        .format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+/**
+ * Formats a time of day (minutes from midnight) respecting Android's 24-hour clock setting rather
+ * than forcing the locale's 12-hour AM/PM default.
+ */
+fun formatTimeOfDay(minutes: Int, is24Hour: Boolean, locale: Locale): String {
+    val time = LocalTime.of((minutes / 60).coerceIn(0, 23), (minutes % 60).coerceIn(0, 59))
+    val formatter = if (is24Hour) {
+        DateTimeFormatter.ofPattern("HH:mm", locale)
+    } else {
+        DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)
+    }
+    return time.format(formatter)
+}
+
+@Composable
+fun formatReminderTime(minutes: Int): String {
+    val context = LocalContext.current
+    val locale = LocalLocale.current.platformLocale
+    return formatTimeOfDay(minutes, DateFormat.is24HourFormat(context), locale)
+}
 
 /** Opens Android's per-app notification settings screen so the learner can re-enable notifications. */
 fun openNotificationSettings(context: Context) {
@@ -89,7 +119,7 @@ fun ReminderTimesRow(
         ) {
             times.forEachIndexed { index, minutes ->
                 val formatted = formatReminderTime(minutes)
-                androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     InputChip(
                         selected = false,
                         onClick = { onEdit(index) },
@@ -137,13 +167,37 @@ fun ReminderTimeDialog(
     onDismiss: () -> Unit,
     onSave: (Int) -> Unit,
 ) {
+    val is24Hour = DateFormat.is24HourFormat(LocalContext.current)
     val state = rememberTimePickerState(
         initialHour = (initialMinutes / 60).coerceIn(0, 23),
         initialMinute = (initialMinutes % 60).coerceIn(0, 59),
+        is24Hour = is24Hour,
     )
+    var useKeyboard by rememberSaveable { mutableStateOf(false) }
+    val selectedFormatted = formatReminderTime(state.hour * 60 + state.minute)
+
     AlertDialog(
         onDismissRequest = onDismiss,
-        text = { TimePicker(state) },
+        title = {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    selectedFormatted,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                IconButton(onClick = { useKeyboard = !useKeyboard }) {
+                    Icon(
+                        if (useKeyboard) Icons.Outlined.Schedule else Icons.Outlined.Keyboard,
+                        contentDescription = stringResource(
+                            if (useKeyboard) R.string.reminder_use_dial else R.string.reminder_use_keyboard,
+                        ),
+                    )
+                }
+            }
+        },
+        text = {
+            if (useKeyboard) TimeInput(state) else TimePicker(state)
+        },
         confirmButton = {
             TextButton(onClick = { onSave(state.hour * 60 + state.minute) }) {
                 Text(stringResource(R.string.action_save))

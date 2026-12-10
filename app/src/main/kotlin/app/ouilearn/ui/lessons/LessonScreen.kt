@@ -719,7 +719,7 @@ private fun Tile(text: String, enabled: Boolean, onClick: () -> Unit) {
 
 @Composable
 private fun StreakBadge(streak: Int) {
-    Surface(color = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer, shape = MaterialTheme.shapes.small) {
+    Surface(color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer, shape = MaterialTheme.shapes.small) {
         Row(Modifier.padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Outlined.LocalFireDepartment, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(4.dp))
@@ -814,7 +814,7 @@ private fun FinishedPage(
                 Text(
                     "+" + pluralStringResource(R.plurals.lessons_points, score.points, score.points),
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.tertiary,
+                    color = MaterialTheme.colorScheme.primary,
                 )
                 if (ui.newBest) Text(stringResource(R.string.lesson_new_best), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             }

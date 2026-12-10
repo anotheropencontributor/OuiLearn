@@ -79,8 +79,11 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.AppContainer
 import app.ouilearn.R
@@ -208,7 +211,10 @@ fun TodayScreen(
         },
     ) { padding ->
         val (settings, today, untriaged, topics, lessons) = data ?: return@Scaffold
-        if (!settings.tutorialSeen) TutorialDialog(onDone = vm::tutorialDone)
+        val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+        if (!settings.tutorialSeen && lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+            TutorialDialog(onDone = vm::tutorialDone)
+        }
         Column(
             Modifier
                 .padding(padding)

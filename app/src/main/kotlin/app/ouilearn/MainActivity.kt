@@ -46,9 +46,9 @@ class MainActivity : ComponentActivity() {
         val fromHistory = (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
         if (savedInstanceState == null && !fromHistory) launch.value = Launch.from(intent)
         Shortcuts.publish(this)
-        val settingsFlow = (application as OuiLearnApp).container.settings.settings
+        val settingsFlow = (application as OuiLearnApp).container.settingsState
         setContent {
-            val settings by settingsFlow.collectAsStateWithLifecycle(initialValue = null)
+            val settings by settingsFlow.collectAsStateWithLifecycle()
             val s = settings ?: return@setContent
             OuiLearnTheme(s) {
                 CompositionLocalProvider(LocalRegion provides s.region) {

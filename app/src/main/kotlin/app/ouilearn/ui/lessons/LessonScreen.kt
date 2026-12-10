@@ -79,6 +79,7 @@ import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.AppContainer
 import app.ouilearn.R
@@ -274,26 +275,29 @@ fun LessonScreen(
     // Swiping right leaves the lesson while reading it or once it is finished, and swiping left on
     // the last page opens the next lesson. During the exercises only "next question" is a swipe,
     // so a stray swipe never throws away a round.
-    var leaving by remember { mutableStateOf(false) }
     val swipes = Modifier.sideSwipe(
         accepts = { way ->
-            !leaving && when (ui.stage) {
+            when (ui.stage) {
                 LessonStage.Learn -> way == Swipe.Previous
                 LessonStage.Practise -> false
                 LessonStage.Finished -> way == Swipe.Previous || ui.next != null
             }
         },
     ) { way ->
-        leaving = true
         if (way == Swipe.Previous) onBack() else ui.next?.let { onOpenLesson(it.id) }
     }
     val handleBack: () -> Unit = {
         if (ui.stage == LessonStage.Practise) vm.review() else onBack()
     }
-    androidx.activity.compose.BackHandler(enabled = ui.stage == LessonStage.Practise) { vm.review() }
-    Scaffold(topBar = { BackBar(lesson?.title(french).orEmpty(), handleBack) { InfoButton(FeatureInfo.Lessons) } }) { padding ->
+    val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    androidx.activity.compose.BackHandler(enabled = resumed && ui.stage == LessonStage.Practise) { vm.review() }
+    Scaffold(
+        modifier = swipes,
+        topBar = { BackBar(lesson?.title(french).orEmpty(), handleBack) { InfoButton(FeatureInfo.Lessons) } },
+    ) { padding ->
         if (lesson == null) return@Scaffold
-        Box(Modifier.padding(padding).fillMaxSize().then(swipes)) {
+        Box(Modifier.padding(padding).fillMaxSize()) {
             when (ui.stage) {
                 LessonStage.Learn -> LearnPage(
                     lesson, ui, french, vm::speak, onStart = vm::start, onLearnWords = vm::learnWords,

@@ -131,9 +131,10 @@ fun PractiseScreen(onBack: () -> Unit) {
     val drill by vm.state.collectAsStateWithLifecycle()
     // Nothing here is lost on leaving, so a swipe to the right goes back; once the answers show, a
     // swipe to the left brings another situation.
-    var leaving by remember { mutableStateOf(false) }
-
     Scaffold(
+        modifier = Modifier.sideSwipe(accepts = { it == Swipe.Previous || drill?.revealed == true }) { way ->
+            if (way == Swipe.Previous) onBack() else vm.next()
+        },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.phrasebook_practise)) },
@@ -150,14 +151,6 @@ fun PractiseScreen(onBack: () -> Unit) {
             Modifier
                 .padding(padding)
                 .fillMaxSize()
-                .sideSwipe(accepts = { !leaving && (it == Swipe.Previous || d.revealed) }) { way ->
-                    if (way == Swipe.Previous) {
-                        leaving = true
-                        onBack()
-                    } else {
-                        vm.next()
-                    }
-                }
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),

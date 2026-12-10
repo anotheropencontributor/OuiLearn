@@ -32,8 +32,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -53,6 +56,8 @@ class AppContainer(val context: Context) {
 
     /** For small writes that must finish even when the screen that started them closes. */
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    /** Keeps the latest settings warm across Activity recreations (rotation, language switch) so frame 1 isn't blank. */
+    val settingsState: StateFlow<app.ouilearn.data.Settings?> = settings.settings.stateIn(scope, SharingStarted.Eagerly, null)
     val backups = BackupManager(context.contentResolver, database, deck, settings, versionName(context), deckReady, lessonProgress, genderHistory)
 
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */

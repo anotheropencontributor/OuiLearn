@@ -73,5 +73,5 @@ object Mistakes {
     }
 
     private fun clean(text: String, accents: Boolean) =
-        AnswerChecker.normalize(text.replace(Regex("[«»\"“”.!?,;:—–-]"), " "), accents)
+        AnswerChecker.normalize(text.replace(Regex("[«»\"“”.!?,;:—–…-]"), " "), accents)
 }

@@ -92,9 +92,11 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         val day = StudyDay(s.dayStartHour)
         val today = day.date(now)
         val monthAgo = day.startOf(today.minusDays(29))
+        val directions = s.directions.directions.map { it.name }
+        val regions = s.regionsToStudy.map { it.name }
         combine(
             db.reviews().observeQuarterHours(),
-            db.cards().observeUpcoming(day.startOf(today.plusDays(FORECAST_DAYS.toLong())), s.reviewMastered),
+            db.cards().observeUpcoming(day.startOf(today.plusDays(FORECAST_DAYS.toLong())), directions, regions, s.reviewMastered),
             db.cards().observeMaturity(),
             db.reviews().observeMatureReviews(monthAgo),
             db.reviews().observeMaturePasses(monthAgo),

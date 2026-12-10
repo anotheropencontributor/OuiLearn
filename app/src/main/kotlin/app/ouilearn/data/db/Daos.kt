@@ -331,8 +331,15 @@ interface CardDao {
     @Query("SELECT COUNT(*) FROM cards WHERE introducedAt >= :since")
     fun observeIntroducedSince(since: Long): Flow<Int>
 
-    @Query("SELECT due FROM cards WHERE state != 'New' AND flag != 'Ignored' AND (:includeMastered OR flag != 'Mastered') AND due < :until")
-    fun observeUpcoming(until: Long, includeMastered: Boolean): Flow<List<Long>>
+    @Query(
+        """
+        SELECT c.due FROM cards c JOIN entries e ON e.id = c.entryId
+        WHERE c.state != 'New' AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
+            AND c.direction IN (:directions) AND (e.region IN (:regions) OR c.priority > 0)
+            AND c.due < :until
+        """
+    )
+    fun observeUpcoming(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Long>>
 
     @Query("SELECT state, flag, stability FROM cards")
     fun observeMaturity(): Flow<List<CardMaturity>>

@@ -14,6 +14,7 @@
 
 package app.ouilearn.core.backup
 
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
@@ -76,16 +77,25 @@ object BackupFile {
      * Reads a backup's JSON. Fields this version doesn't know are skipped and missing ones take their
      * defaults, so newer and older backups of the same [Backup.VERSION] both load.
      */
+    @Serializable
+    private data class BackupHeader(val format: String = "", val version: Int = 0)
+
     fun decodeJson(text: String): Backup {
-        val backup = try {
+        val header = try {
+            json.decodeFromString(BackupHeader.serializer(), text)
+        } catch (e: SerializationException) {
+            throw BackupException.Unsupported("Not an OuiLearn backup")
+        } catch (e: IllegalArgumentException) {
+            throw BackupException.Unsupported("Not an OuiLearn backup")
+        }
+        if (header.format != Backup.FORMAT) throw BackupException.Unsupported("Not an OuiLearn backup")
+        if (header.version > Backup.VERSION) throw BackupException.Unsupported("Made by a newer version of OuiLearn")
+        return try {
             json.decodeFromString(Backup.serializer(), text)
         } catch (e: SerializationException) {
             throw BackupException.Unsupported("Not an OuiLearn backup")
         } catch (e: IllegalArgumentException) {
             throw BackupException.Unsupported("Not an OuiLearn backup")
         }
-        if (backup.format != Backup.FORMAT) throw BackupException.Unsupported("Not an OuiLearn backup")
-        if (backup.version > Backup.VERSION) throw BackupException.Unsupported("Made by a newer version of OuiLearn")
-        return backup
     }
 }

@@ -2,6 +2,26 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 1.0.0-rc.6 (versionCode 9)
+
+Bug fixes from a pre-release review of the app, covering answer checking, backups, navigation and study screens.
+
+### Studying and answers
+
+- Typed French answers now match cards that have an ellipsis (*je m'appelle…*), two forms separated by a slash (*s'il vous plaît / s'il te plaît*), an optional feminine ending (*enchanté(e)*), or a grammar hint in brackets (*avoir la flemme (de + infinitif)*).
+- Typed English answers accept verbs whose meaning starts with a capital *To* (*To embark*), and fuzzy matching no longer strips French articles from English meanings.
+- Typed translation exercises in lessons ignore a trailing ellipsis, matching examples such as *Dans l'attente de votre réponse…*.
+- The 14-day forecast in Progress counts only the card directions and regions you study (plus words you added on purpose).
+
+### Backups and your data
+
+- A backup from a newer incompatible format version now always reports that a newer version of OuiLearn is needed, even if its fields changed shape.
+- Unencrypted backups check the 256 MB size limit in the shared codec, and damaged gzip data in an encrypted backup reports a damaged backup instead of an I/O error.
+- Merging a renamed card keeps a flag (*Mastered*, *Shaky*, *Ignored*) from the old card when the new card was only prioritised and never reviewed.
+- The scheduler guards against zero stability or a negative step from a damaged backup instead of crashing.
+- Anki export removes carriage returns (`\r`), so pasted multi-line text never splits a row on import.
+- Regular *-ir* verbs in custom cards now match *-issions*, *-issiez* and *-iraient* when tapped in lessons or stories.
+
 ## 1.0.0-rc.5 (versionCode 8)
 
 Contains fixes from a review of the first release candidate, most of them about keeping your progress and backups safe. Fixes release immutability apk uploads to releases.

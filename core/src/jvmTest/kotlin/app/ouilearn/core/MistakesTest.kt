@@ -63,4 +63,11 @@ class MistakesTest {
         val drill = Drill(prompt = "", answer = "J'ai fini mes devoirs.")
         assertEquals(DrillResult.Correct, Mistakes.check(drill, "J’ai fini mes devoirs"))
     }
+
+    @Test
+    fun ellipsisIsIgnored() {
+        val drill = Drill(prompt = "", answer = "Dans l'attente de votre réponse…")
+        assertEquals(DrillResult.Correct, Mistakes.check(drill, "Dans l'attente de votre réponse"))
+        assertEquals(DrillResult.Correct, Mistakes.check(drill, "Dans l'attente de votre réponse..."))
+    }
 }

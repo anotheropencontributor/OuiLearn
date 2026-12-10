@@ -96,4 +96,17 @@ class FsrsTest {
             assertTrue(result.interval.inWholeDays > 30)
         }
     }
+
+    @Test
+    fun damagedStateDoesNotCrash() {
+        val zeroStability = Memory(state = CardState.Review, stability = 0.0, difficulty = 0.0, lastReview = now, due = now)
+        assertEquals(0.0, fsrs.retrievability(zeroStability, now))
+        val reviewed = fsrs.review(zeroStability, Rating.Good, now + 2.days.inWholeMilliseconds)
+        assertTrue(reviewed.memory.stability > 0.0)
+        assertTrue(reviewed.interval.inWholeDays >= 1)
+
+        val negativeStep = Memory(state = CardState.Learning, step = -1, stability = 1.0, difficulty = 5.0, lastReview = now, due = now)
+        val stepped = fsrs.review(negativeStep, Rating.Hard, now)
+        assertEquals(0, stepped.memory.step)
+    }
 }

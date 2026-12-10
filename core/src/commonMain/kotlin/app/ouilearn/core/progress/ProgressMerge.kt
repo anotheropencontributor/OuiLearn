@@ -39,6 +39,7 @@ object ProgressMerge {
             (moved.lastReview ?: Long.MIN_VALUE) != (current.lastReview ?: Long.MIN_VALUE) ->
                 if ((moved.lastReview ?: Long.MIN_VALUE) > (current.lastReview ?: Long.MIN_VALUE)) moved else current
             moved.reps > current.reps -> moved
+            moved.flag != NO_FLAG && current.flag == NO_FLAG && current.state == NEW -> moved
             else -> current
         }
         return winner.copy(

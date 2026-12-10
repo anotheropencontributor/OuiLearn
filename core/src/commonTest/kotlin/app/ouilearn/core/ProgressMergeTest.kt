@@ -70,6 +70,15 @@ class ProgressMergeTest {
     }
 
     @Test
+    fun aFlagOnMovedCardBeatsAPrioritisedNewCard() {
+        val current = card("new-id", state = "New", lastReview = null, reps = 0, priority = 1)
+        val moved = card("old-id", state = "New", lastReview = null, reps = 0, flag = "Mastered")
+        val merged = ProgressMerge.card(current = current, moved = moved)
+        assertEquals("Mastered", merged.flag)
+        assertEquals(1, merged.priority)
+    }
+
+    @Test
     fun notesAreBothKept() {
         assertEquals("mine\n\nolder", ProgressMerge.note("mine", "older"))
         assertEquals("same", ProgressMerge.note("same", " same "))

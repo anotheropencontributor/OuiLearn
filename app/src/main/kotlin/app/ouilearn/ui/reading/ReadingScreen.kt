@@ -103,7 +103,8 @@ class ReadingListViewModel(container: AppContainer) : ViewModel() {
 fun ReadingList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier) {
     val vm = appViewModel { ReadingListViewModel(it) }
     val ui by vm.state.collectAsStateWithLifecycle()
-    val levels = ui.texts.map { it.level }.distinct()
+    val targetLevel = if (ui.level == Level.C2) Level.C1 else ui.level
+    val levels = ui.texts.map { it.level }.distinct().sortedBy { if (it == targetLevel) -1 else it.ordinal }
     LazyColumn(modifier.fillMaxSize(), contentPadding = contentPadding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Text(

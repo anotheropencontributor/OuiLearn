@@ -287,7 +287,11 @@ fun LessonScreen(
         leaving = true
         if (way == Swipe.Previous) onBack() else ui.next?.let { onOpenLesson(it.id) }
     }
-    Scaffold(topBar = { BackBar(lesson?.title(french).orEmpty(), onBack) { InfoButton(FeatureInfo.Lessons) } }) { padding ->
+    val handleBack: () -> Unit = {
+        if (ui.stage == LessonStage.Practise) vm.review() else onBack()
+    }
+    androidx.activity.compose.BackHandler(enabled = ui.stage == LessonStage.Practise) { vm.review() }
+    Scaffold(topBar = { BackBar(lesson?.title(french).orEmpty(), handleBack) { InfoButton(FeatureInfo.Lessons) } }) { padding ->
         if (lesson == null) return@Scaffold
         Box(Modifier.padding(padding).fillMaxSize().then(swipes)) {
             when (ui.stage) {
@@ -640,9 +644,18 @@ private fun ExerciseCard(
                 }
             }
             ExerciseType.Translate -> {
+                val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+                var field by remember(exercise) {
+                    mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(typed, androidx.compose.ui.text.TextRange(typed.length)))
+                }
                 OutlinedTextField(
-                    value = typed,
-                    onValueChange = { if (result == null) typed = it },
+                    value = field,
+                    onValueChange = {
+                        if (result == null) {
+                            field = it
+                            typed = it.text
+                        }
+                    },
                     label = { Text(stringResource(R.string.mistakes_type_here)) },
                     singleLine = true,
                     readOnly = result != null,
@@ -652,12 +665,26 @@ private fun ExerciseCard(
                         imeAction = ImeAction.Done,
                         hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"),
                     ),
-                    keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) answer(typed, Lessons.check(exercise, typed)) }),
+                    keyboardActions = KeyboardActions(onDone = {
+                        if (typed.isNotBlank()) {
+                            keyboard?.hide()
+                            answer(typed, Lessons.check(exercise, typed))
+                        }
+                    }),
                     modifier = Modifier.fillMaxWidth(),
                 )
                 if (result == null) {
+                    app.ouilearn.ui.components.FrenchAccentBar(
+                        onInsert = { accent ->
+                            field = app.ouilearn.ui.components.insertAccent(field, accent)
+                            typed = field.text
+                        },
+                    )
                     Button(
-                        onClick = { answer(typed, Lessons.check(exercise, typed)) },
+                        onClick = {
+                            keyboard?.hide()
+                            answer(typed, Lessons.check(exercise, typed))
+                        },
                         enabled = typed.isNotBlank(),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                     ) { Text(stringResource(R.string.study_check)) }

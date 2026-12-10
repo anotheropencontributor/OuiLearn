@@ -154,6 +154,9 @@
     <string name="edit_example_fr">Phrase d’exemple (français)</string>
     <string name="edit_example_en">Traduction de l’exemple</string>
     <string name="edit_notes">Notes</string>
+    <string name="edit_discard_title">Abandonner les modifications?</string>
+    <string name="edit_discard_body">Vos modifications de cette carte n’ont pas été enregistrées.</string>
+    <string name="action_discard">Abandonner</string>
 
     <string name="stats_streak">Série</string>
     <string name="stats_best_streak">Meilleure série</string>

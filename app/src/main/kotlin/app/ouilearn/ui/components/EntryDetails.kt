@@ -185,7 +185,14 @@ private fun AlternativeLine(alt: Alternative, settings: Settings, onSpeak: (Stri
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(fr(alt.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                Text(
+                    fr(alt.term),
+                    style = ExampleStyle.copy(
+                        fontFamily = LocalCardFont.current,
+                        fontSize = ExampleStyle.fontSize * settings.cardTextScale,
+                        lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
+                    ),
+                )
                 alt.gender?.let { GenderTag(it) }
                 if (settings.showRegister) alt.register?.let { RegisterTag(it) }
                 RegionTag(alt.region)

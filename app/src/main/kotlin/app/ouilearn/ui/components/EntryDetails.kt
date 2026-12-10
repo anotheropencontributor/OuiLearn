@@ -53,7 +53,11 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = fr(term),
-                style = HeadwordStyle.copy(fontFamily = LocalCardFont.current, fontSize = HeadwordStyle.fontSize * settings.cardTextScale),
+                style = HeadwordStyle.copy(
+                    fontFamily = LocalCardFont.current,
+                    fontSize = HeadwordStyle.fontSize * settings.cardTextScale,
+                    lineHeight = HeadwordStyle.lineHeight * settings.cardTextScale,
+                ),
                 modifier = Modifier.weight(1f, fill = false),
             )
             IconButton(onClick = { onSpeak(term) }) {
@@ -139,7 +143,14 @@ fun EntryDetails(
                 examples.forEach { example ->
                     Row(verticalAlignment = Alignment.Top) {
                         Column(Modifier.weight(1f).padding(top = 8.dp)) {
-                            Text(fr(example.fr), style = ExampleStyle.copy(fontFamily = LocalCardFont.current, fontSize = ExampleStyle.fontSize * settings.cardTextScale))
+                            Text(
+                                fr(example.fr),
+                                style = ExampleStyle.copy(
+                                    fontFamily = LocalCardFont.current,
+                                    fontSize = ExampleStyle.fontSize * settings.cardTextScale,
+                                    lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
+                                ),
+                            )
                             Text(
                                 example.en,
                                 style = MaterialTheme.typography.bodyMedium,

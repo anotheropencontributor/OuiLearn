@@ -63,6 +63,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -268,8 +269,8 @@ fun BrowseScreen(
     val hasCustom by vm.hasCustom.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
     val animate = LocalAnimations.current
-    var showFilters by remember { mutableStateOf(false) }
-    var showSort by remember { mutableStateOf(false) }
+    var showFilters by rememberSaveable { mutableStateOf(false) }
+    var showSort by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         topBar = {

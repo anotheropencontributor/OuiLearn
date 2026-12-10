@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -56,6 +57,7 @@ fun ReportDialog(onDismiss: () -> Unit, onSend: (CardProblem, String) -> Unit) {
                         Row(
                             Modifier
                                 .fillMaxWidth()
+                                .heightIn(min = 48.dp)
                                 .selectable(selected = p == problem, role = Role.RadioButton) { problem = p }
                                 .padding(vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,

@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -735,6 +736,7 @@ private fun GoalsAndRemindersCard(
             Row(
                 Modifier
                     .fillMaxWidth()
+                    .heightIn(min = 48.dp)
                     .toggleable(
                         value = settings.remindersEnabled,
                         role = androidx.compose.ui.semantics.Role.Switch,
@@ -760,14 +762,16 @@ private fun GoalsAndRemindersCard(
 
 @Composable
 private fun StepperRow(label: String, value: Int, min: Int, max: Int, step: Int, onChange: (Int) -> Unit) {
+    val dec = "${stringResource(R.string.action_decrease)}: $label"
+    val inc = "${stringResource(R.string.action_increase)}: $label"
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
         IconButton(onClick = { onChange((value - step).coerceAtLeast(min)) }, enabled = value > min) {
-            Icon(Icons.Outlined.Remove, contentDescription = stringResource(R.string.action_decrease))
+            Icon(Icons.Outlined.Remove, contentDescription = dec)
         }
         Text("$value", style = MaterialTheme.typography.titleSmall)
         IconButton(onClick = { onChange((value + step).coerceAtMost(max)) }, enabled = value < max) {
-            Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.action_increase))
+            Icon(Icons.Outlined.Add, contentDescription = inc)
         }
     }
 }

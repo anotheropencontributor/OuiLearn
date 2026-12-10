@@ -154,6 +154,10 @@ class EntryViewModel(private val container: AppContainer, private val id: String
     fun speak(text: String) = viewModelScope.launch {
         container.speaker.speak(text, container.settings.current())
     }
+
+    override fun onCleared() {
+        container.speaker.stop()
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)

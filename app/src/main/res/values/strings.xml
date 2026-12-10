@@ -360,8 +360,8 @@
     <string name="onboarding_region_help">Cards show your region\'s word first and the other one alongside. Punctuation follows your region too: France writes « Ça va ? », Québec « Ça va? ».</string>
     <string name="onboarding_study_other">Also learn region-specific words from the other region</string>
     <string name="onboarding_step_french">Your French</string>
-    <string name="onboarding_step_customize">Customize more</string>
-    <string name="onboarding_customize_more">Customize topics, cards and audio</string>
+    <string name="onboarding_step_customize">Customise more</string>
+    <string name="onboarding_customize_more">Customise topics, cards and audio</string>
     <string name="onboarding_customize_hint">Optional. Topics, card types, direction, typing and sounds.</string>
     <string name="onboarding_pace">How much time do you have?</string>
     <string name="pace_light">Light</string>

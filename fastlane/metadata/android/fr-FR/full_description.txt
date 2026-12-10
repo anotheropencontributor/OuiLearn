@@ -4,7 +4,7 @@
 
 <p><b>Leçons, lecture et situations</b></p>
 <ul>
-<li>61 leçons de A1 à C1, chacune autour de quelque chose à savoir dire, avec phrases clés, exemples, conversation et exercices, et une sélection adaptée à votre niveau. Étoiles et points en option</li>
+<li>62 leçons de A1 à C1, chacune autour de quelque chose à savoir dire, avec phrases clés, exemples, conversation et exercices, et une sélection adaptée à votre niveau. Étoiles et points en option</li>
 <li>26 textes du domaine public : simples jusqu’au B1 (La Fontaine, Perrault, Daudet), originaux dès le B2 (Pascal, Voltaire, Hugo, Verne, Verlaine, Rimbaud, Baudelaire, Maupassant, Zola, Proust, Louis Hémon)</li>
 <li>Remercier, exprimer un désaccord ou changer de sujet, du plus soutenu au plus familier, avec un exercice sur le registre</li>
 <li>Les erreurs fréquentes des anglophones (<i>je suis 20 ans</i>, <i>actuellement</i>…), et « Le ou la ? », pour reconnaître le genre d’un nom à sa terminaison</li>

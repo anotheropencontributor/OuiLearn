@@ -38,6 +38,10 @@ WORDS = [
     ("e-mails", "courriels"),
     ("e-mail", "courriel"),
     ("mails", "courriels"),
+    ("un bug", "un bogue"),
+    ("des bugs", "des bogues"),
+    ("Faire des courses", "Faire des commissions"),
+    ("des infos", "les nouvelles"),
 ]
 
 # Strings that compare the two styles and must keep France punctuation in their examples.

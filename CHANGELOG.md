@@ -26,6 +26,12 @@ Navigation and gesture fixes, 24-hour clock and UI polish, conjugated verb looku
 - Added an expandable **Conjugations** card on verb entries (using the displayed regional headword) with tense chips, auxiliary/past-participle summary, and per-person audio playback.
 - Added A1 lesson `a1-verbs` (*Essential verbs in the present* / *Les verbes essentiels au présent*) covering `être`, `avoir`, `aller`, `faire`, regular `-er` verbs, modal verbs + infinitive, and 8 exercises.
 
+### Full-app bug hunt
+
+- **Study & FSRS**: fixed `StudyViewModel.undo()` duplicating a returned learning card, cleared stale typed answers on undo via a monotonic card token, cancelled pending learning-step timers during mutations, synced mid-session `Mastered`/`Shaky`/`Ignored` flags from `EntryScreen`, and enforced `strictAccents` in `AnswerChecker` so missing accents are marked `Wrong` instead of `Close`.
+- **Backups, data & reminders**: serialized `AutoBackup.run()` with `AppContainer.restore()` / `resetEverything()`, guarded SAF collision cleanup against deleting the newly written backup, prevented encrypted export from silently writing plaintext if the process was killed during the file picker, rejected non-backup headers before buffering, skipped unknown future direction keys on import, guarded `restoreCustom()` to custom IDs, awaited `deckReady` in `TodayWidget` and `exportAnki()`, synchronized `LessonProgress` / `GenderHistory` / `TriageHistory` (with `PickWordsViewModel.undo()` cleanup and lesson ID sanitization), and fixed DST delay calculation in `Reminders.apply()` on `Dispatchers.IO`.
+- **UI, accessibility & content**: scaled `lineHeight` with card text size, added vertical scrolling to sheets and dialogs, fixed Settings search keyboard insets, enforced 48 dp touch targets and heading/stepper semantics, stopped TTS on `onCleared()` in Settings, Practise and Entry, preserved Browse filter/sort drawers across rotation, fixed French/Québec strings (`quatre-vingts`, `tiens`, silent h notes, `gender.json` examples, feminine `fâchée` answers, Québec swaps, and store lesson count `62`).
+
 ## 1.0.0-rc.7 (versionCode 10)
 
 Polish, onboarding, Progress, Browse and quality-of-life improvements from real-device testing ahead of 1.0.0.

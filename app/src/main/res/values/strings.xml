@@ -686,6 +686,10 @@
     </plurals>
     <string name="stats_less">Less</string>
     <string name="stats_more">More</string>
+    <string name="stats_prev_month">Previous month</string>
+    <string name="stats_next_month">Next month</string>
+    <string name="stats_calendar_studied">Studied</string>
+    <string name="stats_calendar_goal_met">Goal met</string>
     <string name="stats_hard">Words that trip you up</string>
     <string name="stats_hard_help">Forgotten at least twice in the last 30 days. Tap one to look at it again.</string>
     <plurals name="stats_misses">

@@ -254,6 +254,7 @@ private fun LevelHeader(level: Level, lessons: List<Lesson>, records: Map<String
         LinearProgressIndicator(
             progress = { if (lessons.isEmpty()) 0f else done.toFloat() / lessons.size },
             modifier = Modifier.fillMaxWidth(),
+            drawStopIndicator = {},
         )
         if (rewards) {
             val stars = lessons.sumOf { records[it.id]?.stars ?: 0 }

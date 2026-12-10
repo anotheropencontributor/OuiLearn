@@ -297,7 +297,7 @@ fun BrowseScreen(
             OutlinedTextField(
                 value = filter.query,
                 onValueChange = vm::query,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).focusRequester(focus),
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp).focusRequester(focus),
                 singleLine = true,
                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                 trailingIcon = {
@@ -432,7 +432,7 @@ fun BrowseScreen(
                     pluralStringResource(R.plurals.browse_result_count, list.size, list.size),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 )
             }
             if (list != null && list.isEmpty() && grammarHits.isEmpty()) {
@@ -500,7 +500,10 @@ fun BrowseScreen(
                                 }
                             },
                             trailingContent = {
-                                Column(horizontalAlignment = Alignment.End) {
+                                Column(
+                                    horizontalAlignment = Alignment.End,
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
                                     Text(row.level, style = MaterialTheme.typography.labelMedium)
                                     val s = row.status()
                                     if (s != Status.New) {

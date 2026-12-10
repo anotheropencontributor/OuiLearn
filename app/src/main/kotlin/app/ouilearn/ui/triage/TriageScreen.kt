@@ -175,15 +175,25 @@ class TriageViewModel(private val container: AppContainer) : ViewModel() {
 
     /** Takes out words sorted somewhere else since they were queued, such as in Pick from a list. */
     fun dropSorted() {
+        if (saving) return
         val current = _state.value.entry
-        if (saving || (current == null && queue.isEmpty())) return
+        saving = true
         viewModelScope.launch {
-            val touched = container.database.cards().touchedAmong(queue.map { it.id } + listOfNotNull(current?.id)).toSet()
-            if (touched.isEmpty()) return@launch
-            queue.removeAll { it.id in touched }
-            if (current != null && current.id in touched && _state.value.entry == current) {
-                if (queue.isEmpty()) refill()
-                show()
+            try {
+                val ids = queue.map { it.id } + listOfNotNull(current?.id)
+                if (ids.isNotEmpty()) {
+                    val touched = container.database.cards().touchedAmong(ids).toSet()
+                    if (touched.isNotEmpty()) {
+                        queue.removeAll { it.id in touched }
+                        if (current != null && current.id in touched && _state.value.entry == current) {
+                            if (queue.isEmpty()) refill()
+                            show()
+                        }
+                    }
+                }
+                _state.update { it.copy(canUndo = history.all().isNotEmpty()) }
+            } finally {
+                saving = false
             }
         }
     }

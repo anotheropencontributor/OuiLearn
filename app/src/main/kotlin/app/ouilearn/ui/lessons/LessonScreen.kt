@@ -212,8 +212,9 @@ class LessonViewModel(private val container: AppContainer, private val id: Strin
         if (correct) container.sounds.play(Sound.Correct, _state.value.settings)
     }
 
-    fun next() {
+    fun next(fromIndex: Int) {
         val s = _state.value
+        if (s.stage != LessonStage.Practise || s.index != fromIndex) return
         if (s.index + 1 < s.round.size) {
             _state.update { it.copy(index = it.index + 1) }
             return
@@ -286,7 +287,7 @@ fun LessonScreen(
                     lesson, ui, french, vm::speak, onStart = vm::start, onLearnWords = vm::learnWords,
                     marks = marks, onWord = vm.words::open, onWordChip = vm.words::openEntry, onOpenLink = onOpenLink,
                 )
-                LessonStage.Practise -> PractisePage(ui, onAnswered = vm::answered, onNext = vm::next, onSpeak = vm::speak)
+                LessonStage.Practise -> PractisePage(ui, onAnswered = vm::answered, onNext = { vm.next(ui.index) }, onSpeak = vm::speak)
                 LessonStage.Finished -> FinishedPage(
                     ui,
                     french,

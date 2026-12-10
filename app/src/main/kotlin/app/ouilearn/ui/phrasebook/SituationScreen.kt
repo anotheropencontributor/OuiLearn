@@ -110,16 +110,27 @@ class SituationViewModel(private val container: AppContainer, id: String) : View
     init {
         viewModelScope.launch {
             container.deckReady.first { it }
-            val situation = container.deck.situations().first { it.id == id }
-            val settings = container.settings.current()
-            val entries = container.deck.situationEntries()
-                .filter { id in it.uses }
-                .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
-                .sortedWith(compareBy<Entry>({ it.registerRank(settings.region) }, { it.level }))
+            val situation = container.deck.situations().firstOrNull { it.id == id } ?: return@launch
+            val all = container.deck.situationEntries().filter { id in it.uses }
             val lessons = container.deck.lessons().lessons.filter { id in it.situations }
-            val touched = container.database.cards().touchedAmong(entries.map { it.id }).toSet()
-            _state.value = SituationUi(situation, entries, settings, lessons, untouched = entries.map { it.id }.toSet() - touched)
+            container.settings.settings.collect { settings ->
+                val entries = all
+                    .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
+                    .sortedWith(compareBy<Entry>({ it.registerRank(settings.region) }, { it.level }))
+                val touched = container.database.cards().touchedAmong(entries.map { it.id }).toSet()
+                _state.update { prev ->
+                    SituationUi(
+                        situation, entries, settings, lessons,
+                        queued = prev?.queued.orEmpty(),
+                        untouched = entries.map { it.id }.toSet() - touched,
+                    )
+                }
+            }
         }
+    }
+
+    override fun onCleared() {
+        container.speaker.stop()
     }
 }
 

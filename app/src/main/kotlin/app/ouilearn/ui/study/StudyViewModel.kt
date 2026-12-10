@@ -266,7 +266,7 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
 
     /** Shows the next learning card now, without waiting for its step to end. */
     fun studyAhead() {
-        if (_state.value.waitingUntil == null) return
+        if (saving || _state.value.waitingUntil == null) return
         waitJob?.cancel()
         learning.removeFirstOrNull()?.let(::show)
     }

@@ -110,12 +110,14 @@ class EntryViewModel(private val container: AppContainer, private val id: String
     private val _links = MutableStateFlow<List<EntryLink>>(emptyList())
     val links: StateFlow<List<EntryLink>> = _links.asStateFlow()
 
+    private var deleted = false
+
     init {
         viewModelScope.launch {
+            container.deckReady.first { it }
             val entry = container.deck.get(id) ?: return@launch
             val lessons = container.deck.lessons().lessons.filter { id in it.words }
             val situations = container.deck.situations().filter { it.id in entry.uses }
-            container.deckReady.first { it }
             val marker = container.deck.wordMarker()
             val reading = container.deck.reading().texts
             val texts = withContext(Dispatchers.Default) {
@@ -137,9 +139,13 @@ class EntryViewModel(private val container: AppContainer, private val id: String
     fun reset() = viewModelScope.launch { container.study.reset(id) }
 
     /** Saved in the app's scope, so a note typed just before leaving the screen isn't lost. */
-    fun saveNote(text: String) = container.scope.launch { container.deck.saveNote(id, text) }
+    fun saveNote(text: String) {
+        if (deleted) return
+        container.scope.launch { container.deck.saveNote(id, text) }
+    }
 
     fun delete(then: () -> Unit) = viewModelScope.launch {
+        deleted = true
         container.deck.deleteCustom(id)
         then()
     }
@@ -156,9 +162,9 @@ fun EntryScreen(id: String, onBack: () -> Unit, onEdit: (String) -> Unit, onOpen
     val ui by vm.state.collectAsStateWithLifecycle()
     val links by vm.links.collectAsStateWithLifecycle()
     val french = frenchUi()
-    var confirmDelete by remember { mutableStateOf(false) }
-    var confirmReset by remember { mutableStateOf(false) }
-    var reportOpen by remember { mutableStateOf(false) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var confirmReset by rememberSaveable { mutableStateOf(false) }
+    var reportOpen by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
 
     Scaffold(
@@ -202,20 +208,24 @@ fun EntryScreen(id: String, onBack: () -> Unit, onEdit: (String) -> Unit, onOpen
             HorizontalDivider()
             Text(stringResource(R.string.section_my_note), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             var draft by rememberSaveable(state.note) { mutableStateOf(state.note.orEmpty()) }
+            val noteChanged = draft.trim() != state.note.orEmpty()
             // Leaving with Back doesn't always take the focus away first, so unsaved text is saved here too.
-            val unsaved by rememberUpdatedState(draft.takeIf { it != state.note.orEmpty() })
+            val unsaved by rememberUpdatedState(draft.takeIf { noteChanged })
             DisposableEffect(Unit) {
                 onDispose { unsaved?.let(vm::saveNote) }
             }
             OutlinedTextField(
                 value = draft,
                 onValueChange = { draft = it },
-                modifier = Modifier.fillMaxWidth().onFocusChanged { if (!it.isFocused && draft != state.note.orEmpty()) vm.saveNote(draft) },
+                modifier = Modifier.fillMaxWidth().onFocusChanged { if (!it.isFocused && noteChanged) vm.saveNote(draft) },
                 placeholder = { Text(stringResource(R.string.note_hint)) },
                 minLines = 2,
             )
-            if (draft != state.note.orEmpty()) {
-                TextButton(onClick = { vm.saveNote(draft) }) { Text(stringResource(R.string.action_save)) }
+            if (noteChanged) {
+                TextButton(onClick = {
+                    draft = draft.trim()
+                    vm.saveNote(draft)
+                }) { Text(stringResource(R.string.action_save)) }
             }
 
             HorizontalDivider()

@@ -178,10 +178,11 @@
     </plurals>
 
     <string name="settings_region_primary">Votre français</string>
-    <string name="settings_show_other_region">Afficher les mots de l’autre région</string>
+    <string name="settings_show_other_region">Afficher les équivalents régionaux</string>
     <string name="settings_show_other_region_help">Voir les équivalents québécois et français côte à côte sur chaque carte</string>
-    <string name="settings_study_other_region">Étudier les cartes de l’autre région</string>
-    <string name="settings_study_other_region_help">Inclure les mots et expressions employés seulement dans l’autre région</string>
+    <string name="settings_study_other_region">Étudier les cartes propres à l’autre région</string>
+    <string name="settings_study_other_region_help">Inclure les mots et expressions propres à l’autre région</string>
+    <string name="settings_tts_unavailable">Les réglages de synthèse vocale ne sont pas disponibles sur cet appareil</string>
     <string name="settings_study">Étude</string>
     <string name="settings_directions">Sens des cartes</string>
     <string name="settings_stagger">Voir le français d’abord</string>
@@ -306,7 +307,11 @@
     <string name="onboarding_france_summary">Le français standard parlé en France</string>
     <string name="onboarding_quebec_summary">Les mots et expressions québécois d’abord</string>
     <string name="onboarding_region_help">Les cartes montrent d’abord le mot de votre région, et celui de l’autre à côté. La ponctuation suit aussi votre région : en France « Ça va ? », au Québec « Ça va? ».</string>
-    <string name="onboarding_study_other">Apprendre aussi les mots de l’autre région</string>
+    <string name="onboarding_study_other">Apprendre aussi les mots propres à l’autre région</string>
+    <string name="onboarding_step_french">Votre français</string>
+    <string name="onboarding_step_customize">Personnaliser davantage</string>
+    <string name="onboarding_customize_more">Personnaliser thèmes, cartes et audio</string>
+    <string name="onboarding_customize_hint">Facultatif. Thèmes, types de cartes, sens, saisie et sons.</string>
     <string name="onboarding_pace">Combien de temps avez-vous?</string>
     <string name="pace_light">Léger</string>
     <string name="pace_light_summary">Environ 5 minutes par jour · 8 nouvelles cartes</string>

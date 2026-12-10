@@ -186,10 +186,11 @@
     </plurals>
 
     <string name="settings_region_primary">Your French</string>
-    <string name="settings_show_other_region">Show the other region\'s words</string>
+    <string name="settings_show_other_region">Show region-specific equivalents</string>
     <string name="settings_show_other_region_help">See Québec and France equivalents side by side on every card</string>
-    <string name="settings_study_other_region">Study the other region\'s cards</string>
-    <string name="settings_study_other_region_help">Include words and expressions only used in the other region</string>
+    <string name="settings_study_other_region">Study region-specific cards</string>
+    <string name="settings_study_other_region_help">Include words and expressions specific to the other region</string>
+    <string name="settings_tts_unavailable">Text-to-speech settings are not available on this device</string>
     <string name="settings_study">Study</string>
     <string name="settings_directions">Card direction</string>
     <string name="settings_stagger">See the French first</string>
@@ -324,7 +325,11 @@
     <string name="onboarding_france_summary">Standard French as spoken in France</string>
     <string name="onboarding_quebec_summary">Québécois words and expressions first</string>
     <string name="onboarding_region_help">Cards show your region\'s word first and the other one alongside. Punctuation follows your region too: France writes « Ça va ? », Québec « Ça va? ».</string>
-    <string name="onboarding_study_other">Also learn the other region\'s words</string>
+    <string name="onboarding_study_other">Also learn region-specific words from the other region</string>
+    <string name="onboarding_step_french">Your French</string>
+    <string name="onboarding_step_customize">Customize more</string>
+    <string name="onboarding_customize_more">Customize topics, cards and audio</string>
+    <string name="onboarding_customize_hint">Optional. Topics, card types, direction, typing and sounds.</string>
     <string name="onboarding_pace">How much time do you have?</string>
     <string name="pace_light">Light</string>
     <string name="pace_light_summary">About 5 minutes a day · 8 new cards</string>

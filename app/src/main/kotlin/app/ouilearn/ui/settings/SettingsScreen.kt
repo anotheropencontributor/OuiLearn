@@ -471,6 +471,7 @@ fun SettingsScreen(
                         try {
                             context.startActivity(Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                         } catch (_: ActivityNotFoundException) {
+                            vm.showMessage(R.string.settings_tts_unavailable)
                         }
                     }
                 }
@@ -501,12 +502,14 @@ fun SettingsScreen(
                             vm.update { it.copy(dynamicColor = false, palette = Palette.valueOf(key)) }
                         }
                     }
-                    SwitchRow(
-                        stringResource(R.string.settings_pure_black),
-                        s.pureBlack,
-                        { v -> vm.update { it.copy(pureBlack = v) } },
-                        stringResource(R.string.settings_pure_black_help),
-                    )
+                    if (s.theme != ThemeMode.Light) {
+                        SwitchRow(
+                            stringResource(R.string.settings_pure_black),
+                            s.pureBlack,
+                            { v -> vm.update { it.copy(pureBlack = v) } },
+                            stringResource(R.string.settings_pure_black_help),
+                        )
+                    }
                     SwitchRow(
                         stringResource(R.string.settings_high_contrast),
                         s.highContrast,
@@ -536,7 +539,10 @@ fun SettingsScreen(
                     SwitchRow(
                         stringResource(R.string.settings_sounds),
                         s.soundEffects,
-                        { v -> vm.update { it.copy(soundEffects = v) } },
+                        { v ->
+                            vm.update { it.copy(soundEffects = v) }
+                            if (v) vm.previewSound(s.soundVolume)
+                        },
                         stringResource(R.string.settings_sounds_help),
                     )
                     if (s.soundEffects) {

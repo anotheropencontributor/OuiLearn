@@ -153,7 +153,8 @@ fun ActionRow(title: String, summary: String? = null, onClick: () -> Unit) {
 fun <T> ChoiceRow(title: String, value: T, options: List<T>, label: @Composable (T) -> String, onChange: (T) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     val current = label(value)
-    if (!visible(title, current)) return
+    val allLabels = options.map { label(it) }.joinToString(" ")
+    if (!visible(title, allLabels)) return
     ListItem(
         headlineContent = { Text(title) },
         supportingContent = { Text(current) },
@@ -226,7 +227,8 @@ fun SliderRow(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun <T> ChipsRow(title: String, all: List<T>, selected: Set<T>, label: @Composable (T) -> String, onChange: (Set<T>) -> Unit) {
-    if (!visible(title)) return
+    val allLabels = all.map { label(it) }.joinToString(" ")
+    if (!visible(title, allLabels)) return
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(title, style = MaterialTheme.typography.bodyLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -181,7 +181,7 @@ class StudyRepositoryTest {
         DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = harder))
         val b1 = settings.copy(startLevel = Level.B1)
 
-        val off = repo.buildQueue(b1)
+        val off = repo.buildQueue(b1.copy(mixEasierWords = false))
         assertEquals(5, off.size)
         assertTrue("easier words stay out unless asked for", off.none { it.entryId.startsWith("w") })
 

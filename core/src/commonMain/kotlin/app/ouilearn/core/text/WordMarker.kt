@@ -162,12 +162,60 @@ class WordMarker(
         val max = minOf(longest, tokens.size - i)
         for (n in max downTo 2) {
             if (!joinable(text, tokens, i, n)) continue
-            val key = tokens.subList(i, i + n).joinToString(" ") { it.text }
-            val word = index[key]?.let { list -> list.firstOrNull { !it.regional } ?: list.first() } ?: grammar[key] ?: continue
-            return n to word
+            val slice = tokens.subList(i, i + n)
+            val key = slice.joinToString(" ") { it.text }
+            lookupExpression(key)?.let { return n to it }
+            // Match conjugated verbal expressions as one unit: « j'ai beau » -> « avoir beau »,
+            // « j'en ai marre » -> « en avoir marre », « je me rends compte » -> « se rendre compte ».
+            conjugatedExpression(slice)?.let { return n to it }
         }
         return null
     }
+
+    private fun lookupExpression(key: String): MarkWord? =
+        index[key]?.let { list -> list.firstOrNull { !it.regional } ?: list.first() } ?: grammar[key]
+
+    private fun conjugatedExpression(slice: List<Token>): MarkWord? {
+        val first = slice[0].text
+        val rest = slice.drop(1).joinToString(" ") { it.text }
+        for (lemma in verbLemmas(first)) {
+            lookupExpression("$lemma $rest")?.let { return it }
+        }
+        if (first == "en") {
+            val second = slice[1].text
+            val tail = slice.drop(2).joinToString(" ") { it.text }
+            for (lemma in verbLemmas(second)) {
+                val key = if (tail.isEmpty()) "en $lemma" else "en $lemma $tail"
+                lookupExpression(key)?.let { return it }
+            }
+        }
+        if (first in REFLEXIVE_PRONOUNS) {
+            if (slice.size >= 3 && (slice[1].text == "en" || slice[1].text == "y")) {
+                val pronoun = slice[1].text
+                val tail = slice.drop(3).joinToString(" ") { it.text }
+                for (lemma in verbLemmas(slice[2].text)) {
+                    val key = if (tail.isEmpty()) "s $pronoun $lemma" else "s $pronoun $lemma $tail"
+                    lookupExpression(key)?.let { return it }
+                }
+            }
+            if (slice.size >= 3) {
+                val second = slice[1].text
+                val tail = slice.drop(2).joinToString(" ") { it.text }
+                for (lemma in verbLemmas(second)) {
+                    lookupExpression("se $lemma $tail")?.let { return it }
+                    lookupExpression("s $lemma $tail")?.let { return it }
+                }
+            }
+        }
+        return null
+    }
+
+    private fun verbLemmas(token: String): List<String> =
+        candidates(token)
+            .filter { it.isVerb() }
+            .map { REFLEXIVE.replace(it.term.lowercase(), "").trim() }
+            .filter { it.isNotEmpty() && it != token && ' ' !in it }
+            .distinct()
 
     /** What one word means, most likely first: see the class notes on nouns and determiners. */
     private fun single(text: String, determiner: Boolean): MarkWord? {
@@ -256,6 +304,7 @@ class WordMarker(
         )
         /** Words that drop their last vowel before another vowel, and take the apostrophe with them. */
         private val ELIDED = setOf("l", "d", "j", "m", "t", "s", "n", "c", "ç", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu", "presqu")
+        private val REFLEXIVE_PRONOUNS = setOf("me", "m", "te", "t", "se", "s", "nous", "vous")
         private val SKIP = ELIDED
 
         internal fun tokens(text: String): List<Token> =

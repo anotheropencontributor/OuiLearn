@@ -216,7 +216,7 @@ class WordTools(
         val id = _sheet.value?.id ?: return
         scope.launch {
             container.study.prioritise(id)
-            _sheet.update { it?.copy(status = WordStatus.Queued, added = true) }
+            _sheet.update { if (it?.id == id) it.copy(status = WordStatus.Queued, added = true) else it }
             onLearned(id)
         }
     }

@@ -65,6 +65,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.AppContainer
 import app.ouilearn.R
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Situation
 import app.ouilearn.core.deck.SituationGroup
 import app.ouilearn.ui.components.FeatureInfo
@@ -81,7 +82,9 @@ import app.ouilearn.ui.theme.animMs
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 data class Phrasebook(val situations: List<Situation>, val groups: List<SituationGroup>, val counts: Map<String, Int>)
@@ -95,11 +98,14 @@ class PhrasebookViewModel(container: AppContainer) : ViewModel() {
             container.deckReady.first { it }
             val entries = container.deck.situationEntries()
             val list = container.deck.situationList()
-            _state.value = Phrasebook(
-                list.situations,
-                list.groups,
-                entries.flatMap { it.uses }.groupingBy { it }.eachCount(),
-            )
+            container.settings.settings.map { it.region to it.showOtherRegion }.distinctUntilChanged().collect { (region, showOther) ->
+                val visible = entries.filter { showOther || it.region == Region.All || it.region == region }
+                _state.value = Phrasebook(
+                    list.situations,
+                    list.groups,
+                    visible.flatMap { it.uses }.groupingBy { it }.eachCount(),
+                )
+            }
         }
     }
 }

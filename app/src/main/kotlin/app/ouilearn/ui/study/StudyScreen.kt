@@ -319,9 +319,13 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel) {
         if (verdict != null) haptics.answer(verdict.countsAsRight())
     }
     val enter = remember(card.entryId, card.direction) { Animatable(if (animate) 0f else 1f) }
+    val scroll = rememberScrollState()
     val enterMs = animMs(240)
     val revealMs = animMs(200)
-    LaunchedEffect(card.entryId, card.direction) { enter.animateTo(1f, tween(enterMs)) }
+    LaunchedEffect(card.entryId, card.direction) {
+        scroll.scrollTo(0)
+        enter.animateTo(1f, tween(enterMs))
+    }
 
     Column(Modifier.fillMaxSize().imePadding()) {
         Column(
@@ -332,7 +336,7 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel) {
                     alpha = enter.value
                     translationX = (1f - enter.value) * 32.dp.toPx()
                 }
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

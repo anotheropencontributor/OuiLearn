@@ -31,6 +31,16 @@ Bug fixes from a pre-release review of the app, covering answer checking, backup
 - Applying a batch in **Pick from a list** finishes even if you rotate the phone or press Back mid-save, keeps any new ticks made while saving, and searches English glosses without accents.
 - Rotating the phone while resetting the app still returns to setup when the reset finishes, and open Settings dialogs stay open on rotation.
 
+### Learn, study and word pages
+
+- Double-tapping or tapping and swiping **Next** in lessons, Common mistakes drills and **Le or la?** can no longer skip a question or record a finished lesson twice.
+- **Le or la?** waits for the decks to finish installing on a cold start and stops reading aloud when you leave the screen.
+- Toggling **Show the other region's expressions** inside a situation's info sheet updates the list right away, the expression counts on the Situations tab match that setting, and leaving a situation stops speech.
+- Studying resets the scroll position when moving to the next card, and **Study it now** waits if an undo is in progress.
+- Returning to **Sort easier words** from **Pick from a list** refreshes Undo and no longer races with sorting.
+- Deleting your own card while a note is unsaved no longer leaves an orphan note behind, trailing spaces no longer leave the note's **Save** button stuck, and rotating the phone keeps an open card-report dialog.
+- Long headwords wrap instead of pushing the listen button off the screen, Browse adds an ellipsis to long meanings, Reading updates its **Your level** badge when you change level, and tapping **Add to my new cards** on a word sheet only updates that word.
+
 ## 1.0.0-rc.5 (versionCode 8)
 
 Contains fixes from a review of the first release candidate, most of them about keeping your progress and backups safe. Fixes release immutability apk uploads to releases.

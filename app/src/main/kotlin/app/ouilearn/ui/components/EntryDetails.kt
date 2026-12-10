@@ -54,6 +54,7 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
             Text(
                 text = fr(term),
                 style = HeadwordStyle.copy(fontFamily = LocalCardFont.current, fontSize = HeadwordStyle.fontSize * settings.cardTextScale),
+                modifier = Modifier.weight(1f, fill = false),
             )
             IconButton(onClick = { onSpeak(term) }) {
                 Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(R.string.action_listen))

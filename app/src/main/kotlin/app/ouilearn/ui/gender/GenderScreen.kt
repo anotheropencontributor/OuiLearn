@@ -42,6 +42,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -77,6 +78,7 @@ import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlin.random.Random
+import kotlinx.coroutines.flow.first
 
 private const val ROUND_SIZE = 20
 
@@ -173,7 +175,12 @@ fun GenderDrillScreen(onBack: () -> Unit) {
     val file = genderFile()
     val english = !frenchUi()
     val pool by produceState<List<GenderQuestion>?>(null, settings?.levels, settings?.region) {
-        value = settings?.let { container.deck.genderWords(it) }
+        val current = settings ?: return@produceState
+        container.deckReady.first { it }
+        value = container.deck.genderWords(current)
+    }
+    DisposableEffect(Unit) {
+        onDispose { container.speaker.stop() }
     }
     var round by rememberSaveable { mutableIntStateOf(0) }
     val seed by rememberSaveable(round) { mutableIntStateOf(Random.nextInt()) }
@@ -205,26 +212,28 @@ fun GenderDrillScreen(onBack: () -> Unit) {
             if (index >= ids.size) {
                 Finished(score, questions.size, missed.mapNotNull { byId[it] }, onAgain = { round++ }, onDone = onBack)
             } else {
+                val currentIndex = index
                 Question(
                     file = file ?: return@Column,
-                    question = byId.getValue(ids[index]),
-                    key = "$round-$index",
+                    question = byId.getValue(ids[currentIndex]),
+                    key = "$round-$currentIndex",
                     settings = s,
-                    cameBack = ids.take(index).contains(ids[index]),
+                    cameBack = ids.take(currentIndex).contains(ids[currentIndex]),
                     onAnswered = { correct ->
-                        val q = ids[index]
-                        val firstTry = !ids.take(index).contains(q)
+                        val q = ids[currentIndex]
+                        val firstTry = !ids.take(currentIndex).contains(q)
                         if (firstTry) container.genderHistory.record(q, correct)
                         if (correct) {
                             if (firstTry) score++
                             container.sounds.play(Sound.Correct, s)
                         } else if (firstTry) {
                             missedIds = (missed + q).joinToString("\n")
-                            val at = minOf(ids.size, index + 1 + COME_BACK_AFTER)
+                            val at = minOf(ids.size, currentIndex + 1 + COME_BACK_AFTER)
                             order = (ids.take(at) + q + ids.drop(at)).joinToString("\n")
                         }
                     },
                     onNext = {
+                        if (index != currentIndex) return@Question
                         index++
                         if (index >= ids.size) container.sounds.play(Sound.Done, s)
                     },

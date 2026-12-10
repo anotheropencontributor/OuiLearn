@@ -56,6 +56,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -267,7 +268,7 @@ fun BrowseScreen(
                                     row.gender?.let { g -> Gender.entries.firstOrNull { it.name == g }?.let { GenderTag(it) } }
                                 }
                             },
-                            supportingContent = { Text(row.gloss, maxLines = 1) },
+                            supportingContent = { Text(row.gloss, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             trailingContent = {
                                 Column(horizontalAlignment = Alignment.End) {
                                     Text(row.level, style = MaterialTheme.typography.labelMedium)

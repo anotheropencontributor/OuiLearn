@@ -102,10 +102,11 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit) {
             if (index >= drills.size) {
                 Finished(score, drills.size, onAgain = { round++ }, onDone = onBack)
             } else {
+                val currentIndex = index
                 DrillCard(
-                    mistake = drills[index].first,
-                    drill = drills[index].second,
-                    key = "$round-$index",
+                    mistake = drills[currentIndex].first,
+                    drill = drills[currentIndex].second,
+                    key = "$round-$currentIndex",
                     haptics = settings?.haptics == true,
                     onAnswered = { correct ->
                         if (correct) {
@@ -114,6 +115,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit) {
                         }
                     },
                     onNext = {
+                        if (index != currentIndex) return@DrillCard
                         index++
                         if (index >= drills.size) settings?.let { container.sounds.play(Sound.Done, it) }
                     },

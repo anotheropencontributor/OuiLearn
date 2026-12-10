@@ -77,6 +77,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -89,8 +91,9 @@ class ReadingListViewModel(container: AppContainer) : ViewModel() {
     init {
         viewModelScope.launch {
             val texts = container.deck.reading().texts
-            val level = container.settings.current().startLevel
-            _state.value = ReadingListUi(texts, level)
+            container.settings.settings.map { it.startLevel }.distinctUntilChanged().collect { level ->
+                _state.value = ReadingListUi(texts, level)
+            }
         }
     }
 }

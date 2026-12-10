@@ -47,6 +47,12 @@ CI checks that every library in the release APK has a licence compatible with GP
   - *Le lièvre et la tortue*, after Jean de La Fontaine, Fables, livre VI, fable 10 (1668).
   - *La chèvre de monsieur Seguin*, after Alphonse Daudet, Lettres de mon moulin (1869).
   - *Le loup et l'agneau*, after Jean de La Fontaine, Fables, livre I, fable 10 (1668).
+  - *La grenouille et le bœuf*, after Jean de La Fontaine, Fables, livre I, fable 3 (1668).
+  - *Le lion et le rat*, after Jean de La Fontaine, Fables, livre II, fable 11 (1668).
+  - *Le rat de ville et le rat des champs*, after Jean de La Fontaine, Fables, livre I, fable 9 (1668).
+  - *Le Chat botté*, after Charles Perrault, Histoires ou contes du temps passé (1697).
+  - *Le chêne et le roseau*, after Jean de La Fontaine, Fables, livre I, fable 22 (1668).
+  - *Cendrillon*, after Charles Perrault, Histoires ou contes du temps passé (1697).
 
 ## Test-only tools
 

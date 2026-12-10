@@ -97,6 +97,6 @@ OuiLearn is written and maintained by **Adil Amarsi**. Copyright © 2026 Adil Am
 - Card content: [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE), including material adapted from Lexique 4.15, Lexique 3.83 and Wiktionary. The original texts in Reading are in the public domain.
 - Third-party credits: [NOTICE.md](NOTICE.md)
 
-## How this project is made
+## AI disclosure
 
-Parts of OuiLearn, including code and card content, were written with the help of AI tools (Claude, by Anthropic). A human maintainer, Adil Amarsi, directs the project and decides what ships. If you spot an error in a card, please use **Report a problem with this card** in the app or open an issue. Reviews and suggestions are welcome, whether you wrote them yourself or with an AI tool. [CONTRIBUTING.md](CONTRIBUTING.md) explains what a good one includes.
+Parts of OuiLearn, including some code and content, were written with the help of AI tools (Claude and Gemini). A human maintainer, Adil Amarsi, directs the project and decides what ships. If you spot an error in a card, please use **Report a problem with this card** in the app or open an issue. Reviews and suggestions are welcome, whether you wrote them yourself or with an AI tool. [CONTRIBUTING.md](CONTRIBUTING.md) explains what a good one includes.

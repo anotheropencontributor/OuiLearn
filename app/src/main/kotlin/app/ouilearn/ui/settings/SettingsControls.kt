@@ -103,7 +103,7 @@ val LocalSettingsFilter = staticCompositionLocalOf<SettingsFilter?> { null }
 
 /** True when the row should show. While searching, also draws the row's folder name above it. */
 @Composable
-private fun visible(title: String, summary: String? = null): Boolean {
+internal fun visible(title: String, summary: String? = null): Boolean {
     val filter = LocalSettingsFilter.current ?: return true
     if (!filter.matches(title, summary)) return false
     filter.markFound()

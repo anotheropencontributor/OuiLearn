@@ -136,6 +136,8 @@ class BackupManagerTest {
             "reminder_minutes", "decks", "topics",
             // 0.4.0
             "first_topics", "palette", "celebrations", "sound_volume", "swipe_gestures",
+            // 1.0.0-rc.7
+            "reminder_times",
         )
         assertEquals(names, settings.export().keys)
         assertTrue(SettingsRepository.RETIRED.none { it in names })

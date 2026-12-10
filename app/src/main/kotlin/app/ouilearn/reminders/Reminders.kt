@@ -45,7 +45,9 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.flow.first
 
 object Reminders {
-    private const val WORK_NAME = "daily-reminder"
+    private const val LEGACY_WORK_NAME = "daily-reminder"
+    private const val SLOT_PREFIX = "daily-reminder-"
+    private const val SLOT_TAG = "daily-reminder-slot"
     const val CHANNEL_ID = "reminders"
     private const val NOTIFICATION_ID = 1
     private const val DAY_MS = 24 * 60 * 60 * 1000L
@@ -53,20 +55,33 @@ object Reminders {
 
     fun apply(context: Context, settings: Settings) {
         val work = WorkManager.getInstance(context)
+        // Always clear the pre-multi-reminder single job so it never double-fires.
+        work.cancelUniqueWork(LEGACY_WORK_NAME)
         if (!settings.remindersEnabled) {
-            work.cancelUniqueWork(WORK_NAME)
+            work.cancelAllWorkByTag(SLOT_TAG)
             return
         }
+        val desired = settings.reminderTimes.distinct().sorted().ifEmpty { listOf(settings.reminderMinutes) }
+        val desiredTags = desired.map { "time-$it" }.toSet()
+        val existing = runCatching { work.getWorkInfosByTag(SLOT_TAG).get() }.getOrNull().orEmpty()
+        existing.filter { !it.state.isFinished && it.tags.none { tag -> tag in desiredTags } }
+            .forEach { work.cancelWorkById(it.id) }
+
         val now = LocalDateTime.now()
-        var next = now.with(LocalTime.of(settings.reminderMinutes / 60, settings.reminderMinutes % 60))
-        if (!next.isAfter(now)) next = next.plusDays(1)
-        val tag = settings.reminderMinutes.toString()
-        if (alreadyScheduled(work, tag, next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli())) return
-        val request = PeriodicWorkRequestBuilder<ReminderWorker>(1, TimeUnit.DAYS)
-            .setInitialDelay(Duration.between(now, next).toMillis(), TimeUnit.MILLISECONDS)
-            .addTag(tag)
-            .build()
-        work.enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE, request)
+        desired.forEach { minutes ->
+            val workName = "$SLOT_PREFIX$minutes"
+            val tag = "time-$minutes"
+            var next = now.with(LocalTime.of(minutes / 60, minutes % 60))
+            if (!next.isAfter(now)) next = next.plusDays(1)
+            val nextAt = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            if (alreadyScheduled(work, workName, tag, nextAt)) return@forEach
+            val request = PeriodicWorkRequestBuilder<ReminderWorker>(1, TimeUnit.DAYS)
+                .setInitialDelay(Duration.between(now, next).toMillis(), TimeUnit.MILLISECONDS)
+                .addTag(SLOT_TAG)
+                .addTag(tag)
+                .build()
+            work.enqueueUniquePeriodicWork(workName, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE, request)
+        }
     }
 
     /**
@@ -74,8 +89,8 @@ object Reminders {
      * start, and scheduling again then would drop a reminder that Android is running a little late.
      * One that has drifted, after a change to or from summer time or of time zone, is scheduled again.
      */
-    private fun alreadyScheduled(work: WorkManager, tag: String, nextAt: Long): Boolean {
-        val current = runCatching { work.getWorkInfosForUniqueWork(WORK_NAME).get() }.getOrNull()
+    private fun alreadyScheduled(work: WorkManager, workName: String, tag: String, nextAt: Long): Boolean {
+        val current = runCatching { work.getWorkInfosForUniqueWork(workName).get() }.getOrNull()
             ?.firstOrNull { !it.state.isFinished && tag in it.tags } ?: return false
         if (current.state == WorkInfo.State.RUNNING) return true
         val offset = Math.floorMod(current.nextScheduleTimeMillis - nextAt, DAY_MS)

@@ -104,6 +104,7 @@ data class Settings(
     val autoBackupFolder: String = "",
     val lastAutoBackup: Long = 0L,
     val reminderMinutes: Int = 19 * 60,
+    val reminderTimes: List<Int> = listOf(reminderMinutes),
     val decks: Set<String> = setOf("core", "frequency"),
     val topics: Set<String> = emptySet(),
     val deckVersions: Map<String, Int> = emptyMap(),
@@ -113,6 +114,13 @@ data class Settings(
 
     val regionsToStudy: List<Region>
         get() = if (studyOtherRegion) Region.entries else listOf(Region.All, region)
+
+    /** Sets one or more daily reminder times (minutes from midnight), keeping [reminderMinutes] in sync. */
+    fun withReminderTimes(times: List<Int>): Settings {
+        val clean = times.map { it.coerceIn(0, 24 * 60 - 1) }.distinct().sorted().take(5)
+            .ifEmpty { listOf(reminderMinutes.coerceIn(0, 24 * 60 - 1)) }
+        return copy(reminderTimes = clean, reminderMinutes = clean.first())
+    }
 
     /**
      * The same settings with focused topics and chosen decks under their current IDs, for topics and
@@ -132,6 +140,9 @@ data class Settings(
     fun sanitized(): Settings {
         val d = Settings()
         fun Float.clamp(min: Float, max: Float, fallback: Float) = if (isNaN()) fallback else coerceIn(min, max)
+        val fallbackMinutes = reminderMinutes.coerceIn(0, 24 * 60 - 1)
+        val cleanTimes = reminderTimes.map { it.coerceIn(0, 24 * 60 - 1) }.distinct().sorted().take(5)
+            .ifEmpty { listOf(fallbackMinutes) }
         return copy(
             newPerDay = newPerDay.coerceIn(0, 1_000),
             maxReviewsPerDay = maxReviewsPerDay.coerceIn(0, 10_000),
@@ -143,7 +154,8 @@ data class Settings(
             cardTextScale = cardTextScale.clamp(0.8f, 1.5f, d.cardTextScale),
             uiTextScale = uiTextScale.clamp(0.85f, 1.4f, d.uiTextScale),
             dayStartHour = dayStartHour.coerceIn(0, 23),
-            reminderMinutes = reminderMinutes.coerceIn(0, 24 * 60 - 1),
+            reminderMinutes = cleanTimes.first(),
+            reminderTimes = cleanTimes,
             // A topic can only come first while it is focused.
             firstTopics = firstTopics.intersect(topics),
         )

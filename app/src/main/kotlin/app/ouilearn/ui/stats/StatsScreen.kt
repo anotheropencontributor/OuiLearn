@@ -21,12 +21,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +43,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Remove
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -52,15 +53,17 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -70,13 +73,17 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -90,17 +97,20 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.db.HardWord
 import app.ouilearn.data.db.LevelCount
 import app.ouilearn.reminders.Reminders
+import app.ouilearn.ui.components.ReminderTimeDialog
+import app.ouilearn.ui.components.ReminderTimesRow
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.countUp
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.openNotificationSettings
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.rememberGrowth
 import java.text.NumberFormat
 import java.time.LocalDate
-import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
+import java.time.format.TextStyle
+import java.util.Locale
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -133,15 +143,31 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
     val data by vm.overview.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val lessonsDone by vm.lessonsDone.collectAsStateWithLifecycle()
-    var timeDialog by rememberSaveable { mutableStateOf(false) }
+    var editingReminderIndex by rememberSaveable { mutableStateOf<Int?>(null) }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    val permDeniedMsg = stringResource(R.string.reminder_permission_denied)
+    val openSettingsLabel = stringResource(R.string.action_open_settings)
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         vm.updateSettings { it.copy(remindersEnabled = granted) }
+        if (!granted) {
+            scope.launch {
+                val res = snackbar.showSnackbar(message = permDeniedMsg, actionLabel = openSettingsLabel)
+                if (res == SnackbarResult.ActionPerformed) openNotificationSettings(context)
+            }
+        }
     }
 
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.nav_progress)) }) }) { padding ->
+    Scaffold(
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.nav_progress)) }) },
+        snackbarHost = { SnackbarHost(snackbar) },
+    ) { padding ->
         val o = data ?: return@Scaffold
         val reviewedToday = o.daily.lastOrNull()?.second ?: 0
+        val locale = androidx.compose.ui.platform.LocalLocale.current.platformLocale
+        val shortDate = remember(locale) { DateTimeFormatter.ofPattern("MMM d", locale) }
+        val todayDate = o.daily.lastOrNull()?.first ?: LocalDate.now()
         Column(
             Modifier
                 .padding(padding)
@@ -190,26 +216,46 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
                             vm.updateSettings { it.copy(remindersEnabled = on) }
                         }
                     },
-                    onPickTime = { timeDialog = true },
+                    onEditTime = { editingReminderIndex = it },
+                    onRemoveTime = { idx ->
+                        vm.updateSettings { cur ->
+                            cur.withReminderTimes(cur.reminderTimes.filterIndexed { i, _ -> i != idx })
+                        }
+                    },
+                    onAddTime = { editingReminderIndex = -1 },
                     modifier = Modifier.entrance(rememberEntrance(2)),
                 )
             }
 
             CalendarCard(o.calendar, o.dailyGoal, Modifier.entrance(rememberEntrance(3)))
+
+            val dailyDates = o.daily.map { it.first }
+            val dailyStart = dailyDates.firstOrNull()?.format(shortDate) ?: stringResource(R.string.stats_30_days_ago)
+            val dailyMid = dailyDates.getOrNull(dailyDates.size / 2)?.format(shortDate).orEmpty()
             ChartCard(
                 title = stringResource(R.string.stats_last_30),
                 values = o.daily.map { it.second },
+                labels = dailyDates.map { it.format(shortDate) },
                 color = MaterialTheme.colorScheme.primary,
-                startLabel = stringResource(R.string.stats_30_days_ago),
+                startLabel = dailyStart,
+                midLabel = dailyMid,
                 endLabel = stringResource(R.string.nav_today),
+                goalLine = o.dailyGoal,
                 modifier = Modifier.entrance(rememberEntrance(4)),
             )
+
+            val forecastDates = List(o.forecast.size) { todayDate.plusDays(it.toLong()) }
+            val forecastMid = forecastDates.getOrNull(forecastDates.size / 2)?.format(shortDate).orEmpty()
+            val forecastEnd = forecastDates.lastOrNull()?.format(shortDate) ?: stringResource(R.string.stats_in_14_days)
             ChartCard(
                 title = stringResource(R.string.stats_forecast),
                 values = o.forecast,
+                labels = forecastDates.map { it.format(shortDate) },
                 color = MaterialTheme.colorScheme.tertiary,
                 startLabel = stringResource(R.string.nav_today),
-                endLabel = stringResource(R.string.stats_in_14_days),
+                midLabel = forecastMid,
+                endLabel = forecastEnd,
+                goalLine = null,
                 modifier = Modifier.entrance(rememberEntrance(5)),
             )
             if (o.levels.isNotEmpty()) LevelsCard(o.levels, Modifier.entrance(rememberEntrance(6)))
@@ -218,19 +264,23 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
         }
     }
 
-    if (timeDialog) {
-        val minutes = settings?.reminderMinutes ?: (19 * 60)
-        val state = rememberTimePickerState(initialHour = minutes / 60, initialMinute = minutes % 60)
-        AlertDialog(
-            onDismissRequest = { timeDialog = false },
-            text = { TimePicker(state) },
-            confirmButton = {
-                TextButton(onClick = {
-                    timeDialog = false
-                    vm.updateSettings { it.copy(reminderMinutes = state.hour * 60 + state.minute) }
-                }) { Text(stringResource(R.string.action_save)) }
+    editingReminderIndex?.let { idx ->
+        val times = settings?.reminderTimes ?: listOf(19 * 60)
+        val initial = if (idx in times.indices) times[idx] else ((times.lastOrNull() ?: (19 * 60)) + 60) % (24 * 60)
+        ReminderTimeDialog(
+            initialMinutes = initial,
+            onDismiss = { editingReminderIndex = null },
+            onSave = { minutes ->
+                editingReminderIndex = null
+                vm.updateSettings { cur ->
+                    val updated = if (idx in cur.reminderTimes.indices) {
+                        cur.reminderTimes.toMutableList().apply { this[idx] = minutes }
+                    } else {
+                        cur.reminderTimes + minutes
+                    }
+                    cur.withReminderTimes(updated)
+                }
             },
-            dismissButton = { TextButton(onClick = { timeDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }
@@ -245,48 +295,131 @@ private fun Figure(label: String, value: String, modifier: Modifier = Modifier) 
     }
 }
 
+private fun niceChartCeiling(rawMax: Int): Int {
+    if (rawMax <= 4) return 4
+    val step = when {
+        rawMax <= 20 -> 5
+        rawMax <= 50 -> 10
+        rawMax <= 100 -> 20
+        else -> 50
+    }
+    return ((rawMax + step - 1) / step) * step
+}
+
 @Composable
 private fun ChartCard(
     title: String,
     values: List<Int>,
+    labels: List<String>,
     color: Color,
     startLabel: String,
+    midLabel: String,
     endLabel: String,
+    goalLine: Int?,
     modifier: Modifier = Modifier,
 ) {
-    val max = (values.maxOrNull() ?: 0).coerceAtLeast(1)
-    val track = MaterialTheme.colorScheme.surfaceContainerHighest
+    if (values.isEmpty()) return
+    val rawMax = maxOf(values.maxOrNull() ?: 0, goalLine ?: 0)
+    val ceiling = niceChartCeiling(rawMax)
+    val gridColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
+    val goalColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.7f)
     val summary = pluralStringResource(R.plurals.stats_chart_summary, values.sum(), values.sum())
     val growth = rememberGrowth()
+    var selected by remember(values.size) { mutableStateOf<Int?>(null) }
+
     OutlinedCard(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val readout = selected?.let { idx ->
+                    val label = labels.getOrNull(idx).orEmpty()
+                    val count = values.getOrElse(idx) { 0 }
+                    "$label · ${pluralStringResource(R.plurals.stats_chart_summary, count, count)}"
+                } ?: summary
+                Text(
+                    readout,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (selected != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
-            Canvas(
-                Modifier
-                    .fillMaxWidth()
-                    .height(120.dp)
-                    .semantics { contentDescription = "$title: $summary" },
-            ) {
-                val slot = size.width / values.size
-                val barWidth = slot * 0.7f
-                val grown = growth.value
-                values.forEachIndexed { i, v ->
-                    val x = i * slot + (slot - barWidth) / 2
-                    drawRoundRect(track, Offset(x, 0f), Size(barWidth, size.height), CornerRadius(4f, 4f))
-                    if (v > 0) {
-                        // Bars rise one after another, left to right.
-                        val rise = (grown * 1.5f - 0.5f * i / values.size).coerceIn(0f, 1f)
-                        val h = size.height * v / max * rise
-                        drawRoundRect(color, Offset(x, size.height - h), Size(barWidth, h), CornerRadius(4f, 4f))
+            Row(Modifier.fillMaxWidth().height(132.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Y-axis scale labels aligned with the top, middle, and bottom gridlines.
+                Column(
+                    Modifier.width(28.dp).fillMaxHeight(),
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    horizontalAlignment = Alignment.End,
+                ) {
+                    Text("$ceiling", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("${ceiling / 2}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("0", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Canvas(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .pointerInput(values) {
+                            detectTapGestures { offset ->
+                                val idx = ((offset.x / size.width) * values.size).toInt().coerceIn(0, values.lastIndex)
+                                selected = if (selected == idx) null else idx
+                            }
+                        }
+                        .semantics { contentDescription = "$title: $summary" },
+                ) {
+                    // Horizontal gridlines at 0%, 50%, 100%.
+                    val gridStroke = 1.dp.toPx()
+                    listOf(0f, size.height / 2f, size.height - gridStroke / 2f).forEach { y ->
+                        drawLine(gridColor, Offset(0f, y), Offset(size.width, y), strokeWidth = gridStroke)
+                    }
+                    // Dashed daily goal line on the 30-day review chart.
+                    if (goalLine != null && goalLine in 1..ceiling) {
+                        val gy = size.height * (1f - goalLine.toFloat() / ceiling)
+                        drawLine(
+                            color = goalColor,
+                            start = Offset(0f, gy),
+                            end = Offset(size.width, gy),
+                            strokeWidth = 1.5.dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f)),
+                        )
+                    }
+                    val slot = size.width / values.size
+                    val barWidth = (slot * 0.68f).coerceAtLeast(2.dp.toPx())
+                    val grown = growth.value
+                    values.forEachIndexed { i, v ->
+                        if (v > 0) {
+                            val x = i * slot + (slot - barWidth) / 2f
+                            val rise = (grown * 1.5f - 0.5f * i / values.size).coerceIn(0f, 1f)
+                            val h = (size.height * v / ceiling * rise).coerceAtLeast(3.dp.toPx())
+                            val barColor = when {
+                                selected == null || selected == i -> color
+                                else -> color.copy(alpha = 0.35f)
+                            }
+                            drawRoundRect(
+                                barColor,
+                                Offset(x, size.height - h),
+                                Size(barWidth, h),
+                                CornerRadius(4.dp.toPx(), 4.dp.toPx()),
+                            )
+                        }
                     }
                 }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(
+                Modifier.fillMaxWidth().padding(start = 36.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
                 Text(startLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (midLabel.isNotEmpty()) {
+                    Text(midLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 Text(endLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (goalLine != null && goalLine > 0) {
+                Text(
+                    stringResource(R.string.stats_goal_line_legend, goalLine),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 36.dp),
+                )
             }
         }
     }
@@ -303,40 +436,131 @@ private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goal: Int, modifier: 
     val empty = MaterialTheme.colorScheme.surfaceContainerHighest
     val full = MaterialTheme.colorScheme.primary
     val shades = listOf(0.35f, 0.65f, 1f).map { lerp(empty, full, it) }
-    val today = MaterialTheme.colorScheme.onSurface
+    val todayOutline = MaterialTheme.colorScheme.onSurface
+    val selectedOutline = MaterialTheme.colorScheme.tertiary
     val growth = rememberGrowth(durationMs = 800)
+    var selected by remember(days.size) { mutableStateOf<Int?>(null) }
+
+    val locale = androidx.compose.ui.platform.LocalLocale.current.platformLocale
+    val monthFormatter = remember(locale) { DateTimeFormatter.ofPattern("MMM", locale) }
+    val detailFormatter = remember(locale) { DateTimeFormatter.ofPattern("EEE, MMM d", locale) }
+    val weekdayLabels = remember(days.firstOrNull()?.first, locale) {
+        (0 until minOf(7, days.size)).map { i ->
+            days[i].first.dayOfWeek.getDisplayName(TextStyle.NARROW, locale)
+        }
+    }
+    val monthLabels = remember(days, locale) {
+        val out = MutableList<String?>(weeks) { null }
+        var lastMonth = -1
+        var lastLabelWeek = -3
+        for (w in 0 until weeks) {
+            val d = days.getOrNull(w * 7)?.first ?: continue
+            if (d.monthValue != lastMonth) {
+                lastMonth = d.monthValue
+                if (w - lastLabelWeek >= 2) {
+                    out[w] = d.format(monthFormatter)
+                    lastLabelWeek = w
+                }
+            }
+        }
+        out
+    }
+
     OutlinedCard(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Canvas(
-                Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(weeks / 7f)
-                    .semantics { contentDescription = "$title: $summary" },
-            ) {
-                val gap = 3.dp.toPx()
-                val cell = minOf((size.width - gap * (weeks - 1)) / weeks, (size.height - gap * 6) / 7)
-                val radius = CornerRadius(cell * 0.28f, cell * 0.28f)
-                val grown = growth.value
-                days.forEachIndexed { i, (_, count) ->
-                    val week = i / 7
-                    val x = week * (cell + gap)
-                    val y = (i % 7) * (cell + gap)
-                    drawRoundRect(empty, Offset(x, y), Size(cell, cell), radius)
-                    val shade = when {
-                        count <= 0 -> null
-                        count < goal / 2f -> shades[0]
-                        count < goal -> shades[1]
-                        else -> shades[2]
+            val detail = selected?.let { idx ->
+                val (date, count) = days[idx]
+                "${date.format(detailFormatter)} · ${pluralStringResource(R.plurals.stats_chart_summary, count, count)}"
+            } ?: stringResource(R.string.stats_tap_day_hint)
+            Text(
+                detail,
+                style = MaterialTheme.typography.labelMedium,
+                color = if (selected != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            val dayLabelWidth = 18.dp
+            // Month headers aligned to week columns.
+            Row(Modifier.fillMaxWidth().padding(start = dayLabelWidth + 6.dp)) {
+                monthLabels.forEach { label ->
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                        if (label != null) {
+                            Text(
+                                label,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Visible,
+                            )
+                        }
                     }
-                    // Weeks fill in from the oldest to this one.
-                    val shown = (grown * (weeks + 2) - week).coerceIn(0f, 1f)
-                    if (shade != null && shown > 0f) drawRoundRect(shade.copy(alpha = shown), Offset(x, y), Size(cell, cell), radius)
-                    if (i == days.lastIndex) {
-                        drawRoundRect(today, Offset(x, y), Size(cell, cell), radius, style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx()))
+                }
+            }
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val gapDp = 3.dp
+                val gridWidth = (maxWidth - dayLabelWidth - 6.dp).coerceAtLeast(100.dp)
+                val cellDp = ((gridWidth - gapDp * (weeks - 1)) / weeks).coerceAtLeast(6.dp)
+                val gridHeight = cellDp * 7 + gapDp * 6
+                Row(Modifier.fillMaxWidth().height(gridHeight), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(
+                        Modifier.width(dayLabelWidth).fillMaxHeight(),
+                        verticalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        weekdayLabels.forEachIndexed { rowIdx, letter ->
+                            Text(
+                                if (rowIdx % 2 == 0) letter else "",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.End,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+                    }
+                    Canvas(
+                        Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .pointerInput(days) {
+                                detectTapGestures { offset ->
+                                    val gap = gapDp.toPx()
+                                    val cell = minOf((size.width - gap * (weeks - 1)) / weeks, (size.height - gap * 6) / 7)
+                                    val step = cell + gap
+                                    val week = (offset.x / step).toInt().coerceIn(0, weeks - 1)
+                                    val dayRow = (offset.y / step).toInt().coerceIn(0, 6)
+                                    val idx = week * 7 + dayRow
+                                    if (idx in days.indices) {
+                                        selected = if (selected == idx) null else idx
+                                    }
+                                }
+                            }
+                            .semantics { contentDescription = "$title: $summary" },
+                    ) {
+                        val gap = gapDp.toPx()
+                        val cell = minOf((size.width - gap * (weeks - 1)) / weeks, (size.height - gap * 6) / 7)
+                        val radius = CornerRadius(cell * 0.28f, cell * 0.28f)
+                        val grown = growth.value
+                        days.forEachIndexed { i, (_, count) ->
+                            val week = i / 7
+                            val x = week * (cell + gap)
+                            val y = (i % 7) * (cell + gap)
+                            drawRoundRect(empty, Offset(x, y), Size(cell, cell), radius)
+                            val shade = when {
+                                count <= 0 -> null
+                                count < goal / 2f -> shades[0]
+                                count < goal -> shades[1]
+                                else -> shades[2]
+                            }
+                            val shown = (grown * (weeks + 2) - week).coerceIn(0f, 1f)
+                            if (shade != null && shown > 0f) drawRoundRect(shade.copy(alpha = shown), Offset(x, y), Size(cell, cell), radius)
+                            if (i == selected) {
+                                drawRoundRect(selectedOutline, Offset(x, y), Size(cell, cell), radius, style = Stroke(2.dp.toPx()))
+                            } else if (i == days.lastIndex) {
+                                drawRoundRect(todayOutline, Offset(x, y), Size(cell, cell), radius, style = Stroke(1.5.dp.toPx()))
+                            }
+                        }
                     }
                 }
             }
@@ -465,7 +689,9 @@ private fun GoalsAndRemindersCard(
     onDailyGoal: (Int) -> Unit,
     onNewPerDay: (Int) -> Unit,
     onToggleReminder: (Boolean) -> Unit,
-    onPickTime: () -> Unit,
+    onEditTime: (Int) -> Unit,
+    onRemoveTime: (Int) -> Unit,
+    onAddTime: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val goal = settings.dailyGoal.coerceAtLeast(1)
@@ -503,23 +729,16 @@ private fun GoalsAndRemindersCard(
             )
             HorizontalDivider()
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.settings_reminder_enabled), style = MaterialTheme.typography.bodyMedium)
-                    if (settings.remindersEnabled) {
-                        val formatted = LocalTime.of(settings.reminderMinutes / 60, settings.reminderMinutes % 60)
-                            .format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
-                        TextButton(
-                            onClick = onPickTime,
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 0.dp, vertical = 4.dp),
-                        ) {
-                            Text(
-                                "${stringResource(R.string.settings_reminder_time)}: $formatted",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                    }
-                }
+                Text(stringResource(R.string.settings_reminder_enabled), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                 Switch(checked = settings.remindersEnabled, onCheckedChange = onToggleReminder)
+            }
+            if (settings.remindersEnabled) {
+                ReminderTimesRow(
+                    times = settings.reminderTimes,
+                    onEdit = onEditTime,
+                    onRemove = onRemoveTime,
+                    onAdd = onAddTime,
+                )
             }
         }
     }

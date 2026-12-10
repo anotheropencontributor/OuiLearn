@@ -54,7 +54,7 @@ import app.ouilearn.ui.theme.LocalCardFont
 
 /**
  * Expandable verb conjugation card for [EntryScreen]. Shows the auxiliary and past participle at a
- * glance, and expands to the six core tenses with audio playback for each person.
+ * glance, and expands to fourteen tenses and moods with audio playback for each person.
  */
 @Composable
 fun ConjugationSection(
@@ -109,7 +109,7 @@ fun ConjugationSection(
                             .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        VerbTense.entries.forEach { tense ->
+                        conjugation.tenses.keys.forEach { tense ->
                             FilterChip(
                                 selected = selectedTense == tense,
                                 onClick = { selectedTense = tense },
@@ -144,10 +144,7 @@ fun ConjugationSection(
                                 style = formStyle,
                                 modifier = Modifier.weight(0.58f),
                             )
-                            IconButton(
-                                onClick = { onSpeak(line.spoken) },
-                                modifier = Modifier.size(36.dp),
-                            ) {
+                            IconButton(onClick = { onSpeak(line.spoken) }) {
                                 Icon(
                                     Icons.AutoMirrored.Outlined.VolumeUp,
                                     contentDescription = stringResource(R.string.action_listen),
@@ -168,8 +165,16 @@ private fun tenseLabel(tense: VerbTense): String = stringResource(
         VerbTense.Present -> R.string.tense_present
         VerbTense.PasseCompose -> R.string.tense_passe_compose
         VerbTense.Imparfait -> R.string.tense_imparfait
+        VerbTense.FuturProche -> R.string.tense_futur_proche
         VerbTense.FuturSimple -> R.string.tense_futur_simple
+        VerbTense.PlusQueParfait -> R.string.tense_plus_que_parfait
         VerbTense.Conditionnel -> R.string.tense_conditionnel
+        VerbTense.ConditionnelPasse -> R.string.tense_conditionnel_passe
+        VerbTense.FuturAnterieur -> R.string.tense_futur_anterieur
         VerbTense.Subjonctif -> R.string.tense_subjonctif
+        VerbTense.SubjonctifPasse -> R.string.tense_subjonctif_passe
+        VerbTense.Imperatif -> R.string.tense_imperatif
+        VerbTense.PasseRecent -> R.string.tense_passe_recent
+        VerbTense.PasseSimple -> R.string.tense_passe_simple
     },
 )

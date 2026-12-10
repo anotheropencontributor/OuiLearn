@@ -118,7 +118,64 @@ class FrenchConjugatorTest {
         assertEquals("je heurte", heurter.tenses[VerbTense.Present]!![0].spoken)
 
         assertNull(FrenchConjugator.conjugate("maison", pos = "nom"))
+        assertNull(FrenchConjugator.conjugate("boulanger", pos = null))
         assertNull(FrenchConjugator.conjugate("haïr"))
+        assertNull(FrenchConjugator.conjugate("pouvoir")!!.tenses[VerbTense.Imperatif])
+        assertNull(FrenchConjugator.conjugate("falloir")!!.tenses[VerbTense.Imperatif])
+        assertEquals(1, FrenchConjugator.conjugate("neiger")!!.tenses[VerbTense.Present]!!.size)
+        assertEquals("je", FrenchConjugator.conjugate("handicaper")!!.tenses[VerbTense.Present]!![0].pronoun)
+    }
+
+    @Test
+    fun plusQueParfaitPasseSimpleAndImperatif() {
+        val etre = assertNotNull(FrenchConjugator.conjugate("être"))
+        assertEquals(listOf("fus", "fus", "fut", "fûmes", "fûtes", "furent"), etre.tenses[VerbTense.PasseSimple]!!.map { it.form })
+        assertEquals(listOf("sois", "soyons", "soyez"), etre.tenses[VerbTense.Imperatif]!!.map { it.form })
+        assertEquals("j’avais été", etre.tenses[VerbTense.PlusQueParfait]!![0].spoken)
+
+        val avoir = assertNotNull(FrenchConjugator.conjugate("avoir"))
+        assertEquals(listOf("eus", "eus", "eut", "eûmes", "eûtes", "eurent"), avoir.tenses[VerbTense.PasseSimple]!!.map { it.form })
+        assertEquals(listOf("aie", "ayons", "ayez"), avoir.tenses[VerbTense.Imperatif]!!.map { it.form })
+
+        val aller = assertNotNull(FrenchConjugator.conjugate("aller"))
+        assertEquals("j’étais allé", aller.tenses[VerbTense.PlusQueParfait]!![0].spoken)
+        assertEquals("nous étions allés", aller.tenses[VerbTense.PlusQueParfait]!![3].spoken)
+        assertEquals(listOf("va", "allons", "allez"), aller.tenses[VerbTense.Imperatif]!!.map { it.form })
+        assertEquals("alla", aller.tenses[VerbTense.PasseSimple]!![2].form)
+
+        val venir = assertNotNull(FrenchConjugator.conjugate("venir"))
+        assertEquals(listOf("vins", "vins", "vint", "vînmes", "vîntes", "vinrent"), venir.tenses[VerbTense.PasseSimple]!!.map { it.form })
+
+        val manger = assertNotNull(FrenchConjugator.conjugate("manger"))
+        assertEquals(listOf("mangeai", "mangeas", "mangea", "mangeâmes", "mangeâtes", "mangèrent"), manger.tenses[VerbTense.PasseSimple]!!.map { it.form })
+        assertEquals(listOf("mange", "mangeons", "mangez"), manger.tenses[VerbTense.Imperatif]!!.map { it.form })
+
+        val commencer = assertNotNull(FrenchConjugator.conjugate("commencer"))
+        assertEquals("commença", commencer.tenses[VerbTense.PasseSimple]!![2].form)
+        assertEquals("commencèrent", commencer.tenses[VerbTense.PasseSimple]!![5].form)
+
+        val seLever = assertNotNull(FrenchConjugator.conjugate("se lever"))
+        assertEquals("je m’étais levé", seLever.tenses[VerbTense.PlusQueParfait]!![0].spoken)
+        assertEquals("je vais me lever", seLever.tenses[VerbTense.FuturProche]!![0].spoken)
+        assertEquals("je me serai levé", seLever.tenses[VerbTense.FuturAnterieur]!![0].spoken)
+        assertEquals("je me serais levé", seLever.tenses[VerbTense.ConditionnelPasse]!![0].spoken)
+        assertEquals("je viens de me lever", seLever.tenses[VerbTense.PasseRecent]!![0].spoken)
+        assertEquals(listOf("lève-toi", "levons-nous", "levez-vous"), seLever.tenses[VerbTense.Imperatif]!!.map { it.form })
+
+        val arriver = assertNotNull(FrenchConjugator.conjugate("arriver"))
+        assertEquals("je vais arriver", arriver.tenses[VerbTense.FuturProche]!![0].spoken)
+        assertEquals("je serai arrivé", arriver.tenses[VerbTense.FuturAnterieur]!![0].spoken)
+        assertEquals("je serais arrivé", arriver.tenses[VerbTense.ConditionnelPasse]!![0].spoken)
+        assertEquals("je viens d’arriver", arriver.tenses[VerbTense.PasseRecent]!![0].spoken)
+        assertEquals("que je sois arrivé", arriver.tenses[VerbTense.SubjonctifPasse]!![0].spoken)
+        assertEquals("que nous soyons arrivés", arriver.tenses[VerbTense.SubjonctifPasse]!![3].spoken)
+
+        val sAppeler = assertNotNull(FrenchConjugator.conjugate("s'appeler"))
+        assertEquals("je vais m’appeler", sAppeler.tenses[VerbTense.FuturProche]!![0].spoken)
+        assertEquals("je viens de m’appeler", sAppeler.tenses[VerbTense.PasseRecent]!![0].spoken)
+        assertEquals("que je me sois appelé", sAppeler.tenses[VerbTense.SubjonctifPasse]!![0].spoken)
+        assertEquals("que j’aie eu", avoir.tenses[VerbTense.SubjonctifPasse]!![0].spoken)
+        assertEquals("qu’il ait fallu", FrenchConjugator.conjugate("falloir")!!.tenses[VerbTense.SubjonctifPasse]!![0].spoken)
     }
 
     @Test
@@ -143,7 +200,7 @@ class FrenchConjugatorTest {
             val conj = FrenchConjugator.conjugate(entry.term, entry.pos) ?: continue
             supported++
             val lexForms = formsById[entry.id] ?: continue
-            // Check 3rd-person singular present and past participle against Lexique whenever Lexique has a broad set of forms.
+            // Check 3rd-person singular present, past participle, and passé simple 3sg (for verbs with rich Lexique forms).
             if (lexForms.size >= 15) {
                 val pres3 = conj.tenses[VerbTense.Present]!!.let { if (it.size == 1) it[0].form else it[2].form }
                     .substringAfterLast(' ').substringAfterLast('’')
@@ -152,6 +209,13 @@ class FrenchConjugatorTest {
                 }
                 if (conj.pastParticiple !in lexForms && conj.pastParticiple != entry.term && "${entry.id}:${conj.pastParticiple}" !in lexiqueOmissions) {
                     mismatches += "${entry.term} (${entry.id}): pp '${conj.pastParticiple}' not in Lexique"
+                }
+            }
+            if (lexForms.size >= 30) {
+                val ps3 = conj.tenses[VerbTense.PasseSimple]!!.let { if (it.size == 1) it[0].form else it[2].form }
+                    .substringAfterLast(' ').substringAfterLast('’')
+                if (ps3 !in lexForms && ps3 != entry.term && "${entry.id}:$ps3" !in lexiqueOmissions) {
+                    mismatches += "${entry.term} (${entry.id}): passé simple 3sg '$ps3' not in Lexique"
                 }
             }
         }

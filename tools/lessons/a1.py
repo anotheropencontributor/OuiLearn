@@ -496,7 +496,7 @@ _LESSONS = [
                     ]),
             section("Checking any verb's forms", "Vérifier une conjugaison",
                     "Tap any verb in Browse or in a sentence and open its full entry to see its conjugation table across "
-                    "six tenses, with audio for every person.",
+                    "all major tenses and moods, with audio for every person.",
                     [
                         ("J'ai eu de la chance.", "I was lucky."),
                         ("Nous étions en retard.", "We were late."),

@@ -105,9 +105,17 @@
     <string name="tense_present">Present</string>
     <string name="tense_passe_compose">Passé composé</string>
     <string name="tense_imparfait">Imparfait</string>
+    <string name="tense_futur_proche">Near future</string>
+    <string name="tense_plus_que_parfait">Plus-que-parfait</string>
     <string name="tense_futur_simple">Future</string>
     <string name="tense_conditionnel">Conditional</string>
+    <string name="tense_conditionnel_passe">Past conditional</string>
+    <string name="tense_futur_anterieur">Future perfect</string>
     <string name="tense_subjonctif">Subjunctive</string>
+    <string name="tense_subjonctif_passe">Past subjunctive</string>
+    <string name="tense_passe_recent">Recent past</string>
+    <string name="tense_passe_simple">Passé simple</string>
+    <string name="tense_imperatif">Imperative</string>
     <string name="section_my_note">My note</string>
     <string name="note_hint">Add your own note: a mnemonic, a sentence you heard, a reminder</string>
 

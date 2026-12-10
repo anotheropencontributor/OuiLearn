@@ -215,8 +215,10 @@ fun SettingsScreen(
     val trimmedQuery = query.trim()
     var openName by rememberSaveable { mutableStateOf<String?>(null) }
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
+    var handledResetTick by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(resetTick) }
     LaunchedEffect(resetTick) {
-        if (resetTick > 0) {
+        if (resetTick != handledResetTick) {
+            handledResetTick = resetTick
             query = ""
             openName = null
         }
@@ -976,9 +978,10 @@ private fun AppearancePreviewCard(settings: app.ouilearn.data.Settings) {
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
-            Row(
+            androidx.compose.foundation.layout.FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     app.ouilearn.ui.components.fr("la maison"),

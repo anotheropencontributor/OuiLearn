@@ -2,6 +2,30 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 1.0.0-rc.8 (versionCode 11)
+
+Navigation and gesture fixes, 24-hour clock and UI polish, conjugated verb lookup, verb conjugation tables across fourteen tenses and moods, and a new A1 verbs lesson.
+
+### Navigation, gestures and Onboarding
+
+- Fixed swiping back from **Easier words** during first-run setup flashing the main screen and cancelling the gesture: `Check them` now keeps setup underneath until finished, and the intro tour waits for `TodayScreen` to be `RESUMED`.
+- Hardened horizontal swipe gestures with a 24 dp screen-edge exclusion band for Android's back gesture, radial slop detection, and `Initial`-pass consumption so vertical scrolling no longer hijacks horizontal swipes mid-arc.
+- Scoped `BackHandler`s to `RESUMED`, removed duplicate route pushes on double-tap, deduplicated external Look up intents, added swipe-back to Triage, PickWords and LookUp, decoupled bottom-bar height from `NavHost` to eliminate push/pop layout jumps, and eagerly cached `Settings` to prevent blank frames on rotation or language change.
+- Added a subtle scrollbar thumb and bottom fade with a downward chevron (`ScrollCueBox`) to Onboarding steps and the Intro Tour dialog so scrollable content below the fold is immediately visible.
+
+### Clock formatting, theme colours and Appearance preview
+
+- Respected Android's 24-hour clock setting when formatting reminder times, day-start hour, and last auto-backup time across all locales; added a live formatted time header and dial/keyboard toggle to the reminder time picker.
+- Switched Lessons rewards summary, stars, streak badge, and finish points from `tertiary`/`tertiaryContainer` (which matched error red in the Classic theme) to `primary`/`primaryContainer`.
+- Added a live **Card preview** in **Settings > Appearance** that updates with theme, colour palette, pure black, high contrast, card text size, and card font (Serif / Sans-serif).
+
+### Conjugated verb lookup, conjugation tables and A1 verbs lesson
+
+- **Browse**, **Look up**, and external app share/highlight (`ACTION_PROCESS_TEXT` / `ACTION_SEND`) now resolve conjugated verbs (`a` -> `avoir`, `suis` -> `être` and `suivre`, `faisait` -> `faire`, `vont` -> `aller`), irregular plurals/feminines (`yeux` -> `œil`, `belles` -> `beau`), accentless queries (`etait` -> `être`, `etes-vous` -> `être`), elided and multi-word phrases (`j'ai`, `elle est allée`, `j'ai beau`, `pouvez-vous`), and grammar words (`du`, `dont`, `aux`), powered by platform-free `WordMarker.lookup` and `BrowseSearch` in `core/commonMain`.
+- Added platform-free `FrenchConjugator` in `core/commonMain` covering fourteen common tenses and moods (**Présent**, **Passé composé**, **Imparfait**, **Futur proche**, **Futur simple**, **Plus-que-parfait**, **Conditionnel**, **Conditionnel passé**, **Futur antérieur**, **Subjonctif**, **Subjonctif passé**, **Impératif**, **Passé récent**, **Passé simple**) for regular, spelling-change, reflexive, impersonal, and core irregular verbs, cross-checked against Lexique 3.83 across >95% of the 1,763 deck verbs.
+- Added an expandable **Conjugations** card on verb entries (using the displayed regional headword) with tense chips, auxiliary/past-participle summary, and per-person audio playback.
+- Added A1 lesson `a1-verbs` (*Essential verbs in the present* / *Les verbes essentiels au présent*) covering `être`, `avoir`, `aller`, `faire`, regular `-er` verbs, modal verbs + infinitive, and 8 exercises.
+
 ## 1.0.0-rc.7 (versionCode 10)
 
 Polish, onboarding, Progress, Browse and quality-of-life improvements from real-device testing ahead of 1.0.0.

@@ -41,8 +41,8 @@ android {
         applicationId = "io.github.anotheropencontributor.ouilearn"
         minSdk = 26
         targetSdk = 37
-        versionCode = 10
-        versionName = "1.0.0-rc.7"
+        versionCode = 11
+        versionName = "1.0.0-rc.8"
     }
 
     signingConfigs {

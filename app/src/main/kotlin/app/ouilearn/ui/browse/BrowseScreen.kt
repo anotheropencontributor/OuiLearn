@@ -141,40 +141,7 @@ data class BrowseFilter(
         get() = listOf(status != null, level != null, type != null, region != null, customOnly).count { it }
 }
 
-/**
- * Matches the search box against an entry's search text (its term, meanings, variants, synonyms and
- * tags, each normalised and separated by " | "). A word looked up from another app often comes with
- * its article, « la maison » or « l'école », while nouns are stored without one, so the bare noun
- * is searched for too.
- */
-class BrowseSearch(query: String) {
-    private val full = AnswerChecker.normalize(query, accents = false)
-    private val bare = ARTICLE.replaceFirst(full, "").ifBlank { full }
-
-    val isEmpty get() = full.isEmpty()
-
-    fun matches(searchText: String) = isEmpty || full in searchText || bare in searchText
-
-    /** 0 for the entry itself, rising to 5 for a match somewhere inside a word. */
-    fun rank(searchText: String): Int {
-        val fields = searchText.split(" | ")
-        val withArticle = rank(fields, full)
-        return if (bare == full) withArticle else minOf(withArticle, rank(fields, bare) + 1)
-    }
-
-    private fun rank(fields: List<String>, q: String): Int = when {
-        fields.first() == q -> 0
-        fields.any { it == q } -> 1
-        fields.first().startsWith(q) -> 2
-        fields.any { it.startsWith(q) } -> 3
-        fields.any { field -> field.split(' ', '\'', '-').any { it.startsWith(q) } } -> 4
-        else -> 5
-    }
-
-    private companion object {
-        val ARTICLE = Regex("^(?:le|la|les|un|une|des) +|^l'")
-    }
-}
+typealias BrowseSearch = app.ouilearn.core.text.BrowseSearch
 
 data class BrowseRow(
     val row: EntryRow,
@@ -207,15 +174,14 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             container.deck.regionalTerms(region)
         }
 
-    private val wordMarker = flow<WordMarker?> {
-        emit(null)
+    private val wordMarker = flow {
         container.deckReady.first { it }
         emit(container.deck.wordMarker())
     }
 
     val results: StateFlow<BrowseResults?> = combine(allRows, filter, regionalTerms, wordMarker) { rows, f, terms, marker ->
         val search = BrowseSearch(f.query)
-        val lookup = if (!search.isEmpty && marker != null) marker.lookup(f.query) else LookupMatches()
+        val lookup = if (!search.isEmpty) marker.lookup(f.query) else LookupMatches()
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { idx, w -> formRank[w.id] = idx to w.surface }
 

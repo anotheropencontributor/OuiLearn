@@ -214,8 +214,9 @@ fun EntryScreen(
         ) {
             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth())
             EntryDetails(entry, state.settings, { vm.speak(it) })
-            val conjugation = remember(entry.term, entry.pos) {
-                app.ouilearn.core.text.FrenchConjugator.conjugate(entry.term, entry.pos)
+            val headTerm = entry.termFor(state.settings.region)
+            val conjugation = remember(headTerm, entry.pos) {
+                app.ouilearn.core.text.FrenchConjugator.conjugate(headTerm, entry.pos)
             }
             if (conjugation != null) {
                 app.ouilearn.ui.components.ConjugationSection(conjugation, state.settings, { vm.speak(it) })

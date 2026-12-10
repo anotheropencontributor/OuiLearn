@@ -274,8 +274,8 @@
     <string name="about_privacy">OuiLearn n’a pas accès à Internet, n’affiche aucune publicité et ne vous suit pas. Tout reste sur votre appareil, sauf ce que vous exportez.</string>
     <string name="about_content_title">Contenu des cartes</string>
     <string name="about_content_body">Les cartes, les leçons et les traductions sont partagées sous licence CC BY-SA 4.0. Les expressions, tournures, situations et leçons, ainsi que les adaptations en français simple de Lecture, ont été écrites pour OuiLearn avec l’aide d’un modèle d’IA. Les textes originaux de Lecture sont dans le domaine public; chacun reprend l’édition imprimée indiquée sous le texte, telle que transcrite sur Wikisource. La liste de fréquence combine Lexique 4.15 avec des traductions et des exemples du Wiktionary anglais, et les formes qui permettent de toucher n’importe quel mot d’une phrase viennent de Lexique 3.83. Les corrections sont les bienvenues.</string>
-    <string name="about_ai_title">Comment l’application a été faite</string>
-    <string name="about_ai_body">Une partie d’OuiLearn, code et contenu des cartes compris, a été écrite avec l’aide d’outils d’IA (Claude, d’Anthropic). Le projet est dirigé par un mainteneur humain, Adil Amarsi.</string>
+    <string name="about_ai_title">Utilisation de l’IA</string>
+    <string name="about_ai_body">Une partie d’OuiLearn, dont du code et du contenu, a été écrite avec l’aide d’outils d’IA (Claude et Gemini). Le projet est dirigé par un mainteneur humain, Adil Amarsi.</string>
     <string name="about_credits">Réalisé avec</string>
     <!-- About: credits. Library and licence names stay as they are in every language. -->
     <string name="about_credit_lexique">Lexique 4.15 et 3.83 : fréquences, genres et formes des mots (B. New, C. Pallier et al.)</string>

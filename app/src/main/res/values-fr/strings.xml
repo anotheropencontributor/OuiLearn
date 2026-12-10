@@ -116,6 +116,8 @@
     <string name="type_connector">Mot de liaison</string>
 
     <string name="browse_search">Chercher en français ou en anglais</string>
+    <string name="browse_matched_form">Correspond à « %1$s »</string>
+    <string name="browse_grammar_word">Mot grammatical</string>
     <string name="browse_empty">Aucune carte ne correspond.</string>
 
     <string name="status_new">Nouvelle</string>

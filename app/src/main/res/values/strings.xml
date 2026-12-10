@@ -126,6 +126,8 @@
     <string name="type_connector">Linking word</string>
 
     <string name="browse_search">Search French or English</string>
+    <string name="browse_matched_form">Matches “%1$s”</string>
+    <string name="browse_grammar_word">Grammar word</string>
     <string name="browse_empty">No cards match.</string>
 
     <string name="status_new">New</string>

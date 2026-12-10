@@ -56,6 +56,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -87,6 +88,9 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.text.LookupMatches
+import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.Tag
@@ -103,6 +107,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -171,6 +176,17 @@ class BrowseSearch(query: String) {
     }
 }
 
+data class BrowseRow(
+    val row: EntryRow,
+    /** The conjugated or inflected form that matched this entry, when different from its headword. */
+    val matchedForm: String? = null,
+)
+
+data class BrowseResults(
+    val rows: List<BrowseRow>,
+    val grammar: List<MarkWord> = emptyList(),
+)
+
 class BrowseViewModel(container: AppContainer, initialQuery: String = "") : ViewModel() {
     val filter = MutableStateFlow(BrowseFilter(query = initialQuery))
 
@@ -191,23 +207,67 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             container.deck.regionalTerms(region)
         }
 
-    val rows: StateFlow<List<EntryRow>?> = combine(allRows, filter, regionalTerms) { rows, f, terms ->
+    private val wordMarker = flow<WordMarker?> {
+        emit(null)
+        container.deckReady.first { it }
+        emit(container.deck.wordMarker())
+    }
+
+    val results: StateFlow<BrowseResults?> = combine(allRows, filter, regionalTerms, wordMarker) { rows, f, terms, marker ->
         val search = BrowseSearch(f.query)
+        val lookup = if (!search.isEmpty && marker != null) marker.lookup(f.query) else LookupMatches()
+        val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
+        lookup.entries.forEachIndexed { idx, w -> formRank[w.id] = idx to w.surface }
+
         val found = rows.filter { row ->
-            search.matches(row.searchText) &&
+            (search.matches(row.searchText) || row.id in formRank) &&
                 (!f.customOnly || row.custom) &&
                 (f.status == null || row.status() == f.status) &&
                 (f.level == null || row.level == f.level.name) &&
                 (f.type == null || row.type == f.type.name) &&
                 (f.region == null || row.region == f.region.name)
         }.map { row -> terms[row.id]?.let { row.copy(term = it) } ?: row }
-        // Best search matches first; when not searching, apply the learner's chosen sort order.
-        when {
-            !search.isEmpty -> found.sortedBy { search.rank(it.searchText) }
+
+        // Best search matches first (conjugated/inflected form matches by frequency, then exact text matches);
+        // when not searching, apply the learner's chosen sort order.
+        val sorted = when {
+            !search.isEmpty -> found.sortedWith(
+                compareBy<EntryRow>(
+                    { row ->
+                        val formIdx = formRank[row.id]?.first
+                        val textRank = if (search.matches(row.searchText)) search.rank(row.searchText) else Int.MAX_VALUE
+                        when {
+                            formIdx != null -> 0
+                            textRank == 0 -> 1
+                            textRank == 1 -> 2
+                            else -> 3 + textRank
+                        }
+                    },
+                    { row -> formRank[row.id]?.first ?: Int.MAX_VALUE },
+                    { row -> if (search.matches(row.searchText)) search.rank(row.searchText) else Int.MAX_VALUE },
+                ),
+            )
             f.sort == BrowseSort.Alphabetical -> found.sortedBy { AnswerChecker.normalize(it.term, accents = false) }
             f.sort == BrowseSort.Status -> found.sortedBy { it.status().ordinal }
             else -> found
         }
+
+        val browseRows = sorted.map { row ->
+            val surface = formRank[row.id]?.second
+            val showForm = surface != null &&
+                AnswerChecker.normalize(surface, accents = false) != AnswerChecker.normalize(row.term, accents = false)
+            BrowseRow(row, if (showForm) surface else null)
+        }
+
+        val showGrammar = if (f.activeCount > 0 || lookup.grammar.isEmpty()) {
+            emptyList()
+        } else if (browseRows.isEmpty() || lookup.singleWord) {
+            lookup.grammar
+        } else {
+            emptyList()
+        }
+
+        BrowseResults(browseRows, showGrammar)
     }
         // Thousands of rows are filtered on every keystroke: keep that off the main thread.
         .flowOn(Dispatchers.Default)
@@ -237,7 +297,7 @@ fun BrowseScreen(
     onBack: () -> Unit = {},
 ) {
     val vm = appViewModel { BrowseViewModel(it, lookUp.orEmpty()) }
-    val rows by vm.rows.collectAsStateWithLifecycle()
+    val results by vm.results.collectAsStateWithLifecycle()
     val filter by vm.filter.collectAsStateWithLifecycle()
     val hasCustom by vm.hasCustom.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
@@ -398,7 +458,8 @@ fun BrowseScreen(
                     }
                 }
             }
-            val list = rows
+            val list = results?.rows
+            val grammarHits = results?.grammar.orEmpty()
             if (list != null && list.isNotEmpty()) {
                 Text(
                     pluralStringResource(R.plurals.browse_result_count, list.size, list.size),
@@ -407,7 +468,7 @@ fun BrowseScreen(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
                 )
             }
-            if (list != null && list.isEmpty()) {
+            if (list != null && list.isEmpty() && grammarHits.isEmpty()) {
                 Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(stringResource(R.string.browse_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     val query = filter.query.trim()
@@ -427,7 +488,30 @@ fun BrowseScreen(
             val fade = animSpring<Float>(stiffness = Spring.StiffnessMediumLow)
             val move = animSpring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = IntOffset.VisibilityThreshold)
             LazyColumn(contentPadding = PaddingValues(bottom = 88.dp)) {
-                items(list.orEmpty(), key = { it.id }) { row ->
+                items(grammarHits, key = { it.id }) { g ->
+                    OutlinedCard(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 6.dp),
+                    ) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(fr(g.term), style = MaterialTheme.typography.titleMedium)
+                                Tag(
+                                    stringResource(R.string.browse_grammar_word),
+                                    MaterialTheme.colorScheme.surfaceContainerHighest,
+                                    MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Text(g.gloss, style = MaterialTheme.typography.bodyMedium)
+                            g.note?.let {
+                                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+                items(list.orEmpty(), key = { it.row.id }) { item ->
+                    val row = item.row
                     Column(if (animate) Modifier.animateItem(fadeInSpec = fade, placementSpec = move, fadeOutSpec = fade) else Modifier) {
                         ListItem(
                             headlineContent = {
@@ -436,7 +520,18 @@ fun BrowseScreen(
                                     row.gender?.let { g -> Gender.entries.firstOrNull { it.name == g }?.let { GenderTag(it) } }
                                 }
                             },
-                            supportingContent = { Text(row.gloss, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            supportingContent = {
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    Text(row.gloss, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    item.matchedForm?.let { form ->
+                                        Text(
+                                            stringResource(R.string.browse_matched_form, form),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.primary,
+                                        )
+                                    }
+                                }
+                            },
                             trailingContent = {
                                 Column(horizontalAlignment = Alignment.End) {
                                     Text(row.level, style = MaterialTheme.typography.labelMedium)

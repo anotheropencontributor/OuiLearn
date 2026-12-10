@@ -126,6 +126,8 @@
     <string name="type_connector">Mot de liaison</string>
 
     <string name="browse_search">Chercher en français ou en anglais</string>
+    <string name="browse_matched_form">Correspond à « %1$s »</string>
+    <string name="browse_grammar_word">Mot grammatical</string>
     <string name="browse_empty">Aucune carte ne correspond.</string>
 
     <string name="status_new">Nouvelle</string>
@@ -182,6 +184,9 @@
     <string name="reminder_times_hint">Touchez une heure pour la modifier, ou ajoutez-en une autre</string>
     <string name="reminder_add">Ajouter une heure</string>
     <string name="reminder_remove">Supprimer le rappel</string>
+    <string name="reminder_use_dial">Passer au cadran</string>
+    <string name="reminder_use_keyboard">Passer à la saisie clavier</string>
+    <string name="settings_appearance_preview">Aperçu d’une carte</string>
     <string name="reminder_permission_denied">Les notifications sont désactivées pour OuiLearn</string>
     <string name="action_open_settings">Ouvrir les réglages</string>
     <string name="stats_today_goal">Aujourd’hui : %1$d sur %2$d révisions</string>

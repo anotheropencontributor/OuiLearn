@@ -68,11 +68,9 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -93,7 +91,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.R
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -129,7 +130,6 @@ import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animMs
 import app.ouilearn.ui.theme.paletteScheme
 import java.time.LocalDate
-import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import kotlin.math.roundToInt
@@ -142,6 +142,7 @@ fun SettingsScreen(
     onTopics: () -> Unit,
     onTutorial: () -> Unit,
     onResetDone: () -> Unit,
+    resetTick: Int = 0,
 ) {
     val vm = appViewModel { SettingsViewModel(it) }
     val settings by vm.settings.collectAsStateWithLifecycle()
@@ -214,13 +215,24 @@ fun SettingsScreen(
     val trimmedQuery = query.trim()
     var openName by rememberSaveable { mutableStateOf<String?>(null) }
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
-    BackHandler(enabled = trimmedQuery.isNotEmpty() || openFolder != null) {
+    LaunchedEffect(resetTick) {
+        if (resetTick > 0) {
+            query = ""
+            openName = null
+        }
+    }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+    BackHandler(enabled = resumed && (trimmedQuery.isNotEmpty() || openFolder != null)) {
         if (trimmedQuery.isNotEmpty()) query = "" else openName = null
     }
     val animate = LocalAnimations.current
     val ms = animMs(300)
 
     Scaffold(
+        modifier = Modifier.sideSwipe(accepts = { it == Swipe.Previous && (openFolder != null || trimmedQuery.isNotEmpty()) }) {
+            if (trimmedQuery.isNotEmpty()) query = "" else openName = null
+        },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(openFolder?.title ?: R.string.nav_settings)) },
@@ -245,9 +257,7 @@ fun SettingsScreen(
             label = "settings folder",
             modifier = Modifier
                 .padding(padding)
-                .fillMaxSize()
-                // In a folder, swiping right goes back to the list, like the back arrow.
-                .sideSwipe(accepts = { it == Swipe.Previous && openFolder != null && trimmedQuery.isEmpty() }) { openName = null },
+                .fillMaxSize(),
         ) { shown ->
             val match = SearchMatch()
             val nav = SettingsNav(trimmedQuery, shown, match)
@@ -402,7 +412,15 @@ fun SettingsScreen(
                     SliderRow(stringResource(R.string.settings_max_reviews), s.maxReviewsPerDay.toFloat(), 50f..1000f, 18, { "${it.roundToInt()}" }) { v ->
                         vm.update { it.copy(maxReviewsPerDay = v.roundToInt()) }
                     }
-                    SliderRow(stringResource(R.string.settings_day_start), s.dayStartHour.toFloat(), 0f..8f, 7, { hourLabel(it.roundToInt()) }) { v ->
+                    val is24Hour = android.text.format.DateFormat.is24HourFormat(context)
+                    val locale = androidx.compose.ui.platform.LocalLocale.current.platformLocale
+                    SliderRow(
+                        stringResource(R.string.settings_day_start),
+                        s.dayStartHour.toFloat(),
+                        0f..8f,
+                        7,
+                        { app.ouilearn.ui.components.formatTimeOfDay(it.roundToInt() * 60, is24Hour, locale) },
+                    ) { v ->
                         vm.update { it.copy(dayStartHour = v.roundToInt()) }
                     }
                 }
@@ -541,6 +559,9 @@ fun SettingsScreen(
                         { v -> vm.update { it.copy(highContrast = v) } },
                         stringResource(R.string.settings_high_contrast_help),
                     )
+                    if (nav.query.isEmpty()) {
+                        AppearancePreviewCard(s)
+                    }
                     SliderRow(stringResource(R.string.settings_ui_text_size), s.uiTextScale, 0.85f..1.4f, 10, { "${(it * 100).roundToInt()}%" }) { v ->
                         vm.update { it.copy(uiTextScale = (v * 100).roundToInt() / 100f) }
                     }
@@ -936,12 +957,67 @@ private fun paletteLabel(p: Palette) = stringResource(
     },
 )
 
-private fun timeLabel(minutes: Int): String =
-    LocalTime.of(minutes / 60, minutes % 60).format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+@Composable
+private fun AppearancePreviewCard(settings: app.ouilearn.data.Settings) {
+    val headStyle = MaterialTheme.typography.headlineSmall
+    val exampleStyle = app.ouilearn.ui.theme.ExampleStyle
+    val cardFont = app.ouilearn.ui.theme.LocalCardFont.current
+    androidx.compose.material3.OutlinedCard(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        Column(
+            Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                stringResource(R.string.settings_appearance_preview),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    app.ouilearn.ui.components.fr("la maison"),
+                    style = headStyle.copy(
+                        fontFamily = cardFont,
+                        fontSize = headStyle.fontSize * settings.cardTextScale,
+                        lineHeight = headStyle.lineHeight * settings.cardTextScale,
+                    ),
+                )
+                app.ouilearn.ui.components.GenderTag(app.ouilearn.core.deck.Gender.Feminine)
+            }
+            Text(
+                "house; home",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                app.ouilearn.ui.components.fr("J’habite près de la gare."),
+                style = exampleStyle.copy(
+                    fontFamily = cardFont,
+                    fontSize = exampleStyle.fontSize * settings.cardTextScale,
+                    lineHeight = exampleStyle.lineHeight * settings.cardTextScale,
+                ),
+            )
+        }
+    }
+}
 
-private fun dateTimeLabel(millis: Long): String =
-    java.time.Instant.ofEpochMilli(millis).atZone(java.time.ZoneId.systemDefault())
-        .format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT))
-
-private fun hourLabel(hour: Int): String = LocalTime.of(hour, 0).format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+@Composable
+private fun dateTimeLabel(millis: Long): String {
+    val context = LocalContext.current
+    val locale = androidx.compose.ui.platform.LocalLocale.current.platformLocale
+    val zdt = java.time.Instant.ofEpochMilli(millis).atZone(java.time.ZoneId.systemDefault())
+    val date = zdt.toLocalDate().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
+    val time = app.ouilearn.ui.components.formatTimeOfDay(
+        zdt.hour * 60 + zdt.minute,
+        android.text.format.DateFormat.is24HourFormat(context),
+        locale,
+    )
+    return "$date, $time"
+}
 

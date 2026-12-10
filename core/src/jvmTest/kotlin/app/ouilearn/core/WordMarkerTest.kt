@@ -331,4 +331,38 @@ class WordMarkerTest {
         val share = listed.count { it in ids }.toDouble() / listed.size
         assertTrue(share > 0.6, "only ${(share * 100).toInt()}% of lesson words are found in their sentences")
     }
+
+    @Test
+    fun lookupResolvesConjugatedVerbsPhrasesAndGrammarWords() {
+        val marker = bundledMarker()
+
+        // Basic conjugated forms, including single-letter « a » -> « avoir » first.
+        assertEquals("avoir", marker.lookup("a").entries.firstOrNull()?.term)
+        assertEquals("avoir", marker.lookup("ont").entries.firstOrNull()?.term)
+        assertEquals("avoir", marker.lookup("eu").entries.firstOrNull()?.term)
+        assertEquals(listOf("être", "suivre"), marker.lookup("suis").entries.map { it.term }.take(2))
+        assertEquals("faire", marker.lookup("faisait").entries.firstOrNull()?.term)
+        assertEquals("aller", marker.lookup("vont").entries.firstOrNull()?.term)
+        assertEquals("prendre", marker.lookup("pris").entries.firstOrNull()?.term)
+
+        // Accent-insensitive fallback for conjugated forms.
+        assertEquals("être", marker.lookup("etait").entries.firstOrNull()?.term)
+        assertEquals("aller", marker.lookup("alle").entries.firstOrNull()?.term)
+        assertEquals("écrire", marker.lookup("ecrit").entries.firstOrNull()?.term)
+
+        // Irregular nouns and adjectives.
+        assertEquals("œil", marker.lookup("yeux").entries.firstOrNull()?.term)
+        assertEquals("beau", marker.lookup("belles").entries.firstOrNull()?.term)
+
+        // Elisions, hyphenated inversions, and multi-word phrases shared from another app.
+        assertEquals("avoir", marker.lookup("j'ai").entries.firstOrNull()?.term)
+        assertEquals("avoir", marker.lookup("il a").entries.firstOrNull()?.term)
+        assertTrue("aller" in marker.lookup("elle est allée").entries.map { it.term })
+        assertEquals("pouvoir", marker.lookup("pouvez-vous").entries.firstOrNull()?.term)
+        assertTrue("avoir beau + infinitif" in marker.lookup("j'ai beau").entries.map { it.term })
+
+        // Grammar words resolve cleanly too.
+        assertEquals("du", marker.lookup("du").grammar.firstOrNull()?.term)
+        assertEquals("dont", marker.lookup("dont").grammar.firstOrNull()?.term)
+    }
 }

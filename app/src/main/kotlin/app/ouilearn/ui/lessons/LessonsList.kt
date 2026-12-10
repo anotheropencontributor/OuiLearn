@@ -214,8 +214,8 @@ private fun RewardsSummary(data: LessonsUi) {
     Card(
         Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ),
         shape = MaterialTheme.shapes.extraLarge,
     ) {
@@ -325,7 +325,7 @@ fun Stars(count: Int, modifier: Modifier = Modifier, size: Dp = 18.dp) {
             Icon(
                 if (i < count) Icons.Outlined.Star else Icons.Outlined.StarOutline,
                 contentDescription = null,
-                tint = if (i < count) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.outline,
+                tint = if (i < count) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                 modifier = Modifier.size(size),
             )
         }

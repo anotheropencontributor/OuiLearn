@@ -67,26 +67,34 @@ fun Modifier.sideSwipe(accepts: (Swipe) -> Boolean = { true }, onSwipe: (Swipe) 
     if (!enabled) Modifier else Modifier.pointerInput(rtl) { detectSideSwipe(rtl, { accept(it) }, { swipe(it) }) }
 }
 
+private val EDGE_EXCLUSION = 24.dp
+
 private suspend fun PointerInputScope.detectSideSwipe(rtl: Boolean, accepts: (Swipe) -> Boolean, onSwipe: (Swipe) -> Unit) {
     val slop = viewConfiguration.touchSlop
+    val edge = EDGE_EXCLUSION.toPx()
     val distance = SWIPE_DISTANCE.toPx()
     val flickDistance = FLICK_DISTANCE.toPx()
     val flickSpeed = FLICK_SPEED.toPx()
     awaitEachGesture {
         // A button or a word underneath takes the touch first; it lets go once this becomes a swipe.
         val down = awaitFirstDown(requireUnconsumed = false)
+        // Leave the screen edges to Android's system back gesture so sideSwipe never fights it.
+        if (down.position.x < edge || down.position.x > size.width - edge) return@awaitEachGesture
         val tracker = VelocityTracker()
         tracker.addPointerInputChange(down)
         var dx = 0f
         var dy = 0f
         var way: Swipe? = null
         while (true) {
-            val event = awaitPointerEvent()
+            // Before locking, listen on Main so horizontal children (LazyRow, Slider) win first.
+            // Once locked as a horizontal swipe, consume on Initial so verticalScroll stands down.
+            val pass = if (way != null) androidx.compose.ui.input.pointer.PointerEventPass.Initial else androidx.compose.ui.input.pointer.PointerEventPass.Main
+            val event = awaitPointerEvent(pass)
             // A second finger means a pinch or a zoom, not a swipe.
             if (event.changes.size > 1) return@awaitEachGesture
             val change = event.changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
             // Something inside, such as a sideways list, a slider or text selection, took it.
-            if (change.isConsumed) return@awaitEachGesture
+            if (way == null && change.isConsumed) return@awaitEachGesture
             if (!change.pressed) {
                 val decided = way ?: return@awaitEachGesture
                 tracker.addPointerInputChange(change)
@@ -105,17 +113,17 @@ private suspend fun PointerInputScope.detectSideSwipe(rtl: Boolean, accepts: (Sw
             dy += delta.y
             tracker.addPointerInputChange(change)
             if (way == null) {
-                // Up and down first, or too slanted: leave it to scrolling.
-                if (abs(dy) > slop && abs(dy) >= abs(dx)) return@awaitEachGesture
-                if (abs(dx) > slop) {
-                    if (abs(dx) < abs(dy) * 1.5f) return@awaitEachGesture
+                val moved = kotlin.math.hypot(dx.toDouble(), dy.toDouble()).toFloat()
+                if (moved > slop) {
+                    // Up and down, or too slanted: leave it to vertical scrolling.
+                    if (abs(dx) < abs(dy) * 1.4f) return@awaitEachGesture
                     val leftwards = dx < 0
                     val candidate = if (leftwards != rtl) Swipe.Next else Swipe.Previous
                     if (!accepts(candidate)) return@awaitEachGesture
                     way = candidate
                 }
             }
-            // Once it is a swipe, taps and scrolling underneath stand down.
+            // Once locked, consume so taps and vertical scrolling underneath stand down.
             if (way != null) change.consume()
         }
     }

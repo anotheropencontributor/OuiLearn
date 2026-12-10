@@ -57,6 +57,7 @@ import app.ouilearn.core.deck.Register
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.genderLabel
 import app.ouilearn.ui.components.registerLabel
+import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.ui.components.typeLabel
 import kotlinx.coroutines.launch
 
@@ -113,7 +114,9 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
     val handleClose: () -> Unit = {
         if (dirty) confirmDiscard = true else onDone(null)
     }
-    androidx.activity.compose.BackHandler(enabled = dirty) { confirmDiscard = true }
+    val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    androidx.activity.compose.BackHandler(enabled = dirty && resumed) { confirmDiscard = true }
 
     val frenchHint = androidx.compose.foundation.text.KeyboardOptions(
         hintLocales = androidx.compose.ui.text.intl.LocaleList(

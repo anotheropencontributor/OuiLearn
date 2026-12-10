@@ -158,7 +158,13 @@ class EntryViewModel(private val container: AppContainer, private val id: String
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun EntryScreen(id: String, onBack: () -> Unit, onEdit: (String) -> Unit, onOpenLink: (AppLink) -> Unit = {}) {
+fun EntryScreen(
+    id: String,
+    onBack: () -> Unit,
+    onEdit: (String) -> Unit,
+    onOpenLink: (AppLink) -> Unit = {},
+    onNoteFocusChanged: (Boolean) -> Unit = {},
+) {
     val vm = appViewModel(key = id) { EntryViewModel(it, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
     val links by vm.links.collectAsStateWithLifecycle()
@@ -227,7 +233,10 @@ fun EntryScreen(id: String, onBack: () -> Unit, onEdit: (String) -> Unit, onOpen
             OutlinedTextField(
                 value = draft,
                 onValueChange = { draft = it },
-                modifier = Modifier.fillMaxWidth().onFocusChanged { if (!it.isFocused && noteChanged) vm.saveNote(draft) },
+                modifier = Modifier.fillMaxWidth().onFocusChanged {
+                    onNoteFocusChanged(it.isFocused)
+                    if (!it.isFocused && noteChanged) vm.saveNote(draft)
+                },
                 placeholder = { Text(stringResource(R.string.note_hint)) },
                 minLines = 2,
             )

@@ -76,6 +76,7 @@ fun TutorialDialog(onDone: () -> Unit) {
     val animate = LocalAnimations.current
     val ms = animMs(300)
     Dialog(onDismissRequest = onDone, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        androidx.activity.compose.BackHandler(enabled = page > 0) { page-- }
         Surface(
             shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -102,12 +103,22 @@ fun TutorialDialog(onDone: () -> Unit) {
                     },
                     label = "tour",
                 ) { p ->
-                    Column(
-                        Modifier.heightIn(min = 200.dp, max = 420.dp).verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    val scroll = rememberScrollState()
+                    app.ouilearn.ui.components.ScrollCueBox(
+                        state = scroll,
+                        fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp, max = 420.dp),
                     ) {
-                        Text(stringResource(pages[p].title), style = MaterialTheme.typography.headlineSmall)
-                        Text(stringResource(pages[p].body), style = MaterialTheme.typography.bodyLarge)
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .verticalScroll(scroll)
+                                .padding(end = 8.dp, bottom = 20.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Text(stringResource(pages[p].title), style = MaterialTheme.typography.headlineSmall)
+                            Text(stringResource(pages[p].body), style = MaterialTheme.typography.bodyLarge)
+                        }
                     }
                 }
                 Spacer(Modifier.heightIn(min = 16.dp))

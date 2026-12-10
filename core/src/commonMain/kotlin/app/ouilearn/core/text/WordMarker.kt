@@ -14,6 +14,7 @@
 
 package app.ouilearn.core.text
 
+import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.deck.Level
 
 /** A deck entry, or a grammar word, that can be found in running text. */
@@ -42,6 +43,13 @@ data class WordMark(val start: Int, val end: Int, val word: MarkWord)
  * doesn't know, such as a name.
  */
 data class TextWord(val start: Int, val end: Int, val text: String, val word: MarkWord?)
+
+/** Deck entries and grammar words resolved from a search or external Look up query. */
+data class LookupMatches(
+    val entries: List<MarkWord> = emptyList(),
+    val grammar: List<MarkWord> = emptyList(),
+    val singleWord: Boolean = false,
+)
 
 /**
  * Finds deck words and grammar words in French sentences, so the learner can tap any word for its
@@ -113,11 +121,83 @@ class WordMarker(
         if (word !in list) list += word
     }
 
+    /** Accent-folded single-word form index, built once on first search lookup. */
+    private val foldedKeys: Map<String, List<String>> by lazy {
+        val map = HashMap<String, MutableList<String>>()
+        fun addKey(raw: String) {
+            if (' ' in raw) return
+            val folded = AnswerChecker.normalize(raw, accents = false)
+            if (folded.isEmpty() || folded == raw) return
+            val list = map.getOrPut(folded) { ArrayList(1) }
+            if (raw !in list) list += raw
+        }
+        forms?.forms?.keys?.forEach(::addKey)
+        index.keys.forEach(::addKey)
+        this.grammar.keys.forEach(::addKey)
+        map
+    }
+
     /** Deck words found in [text] for which [keep] is true, in order, without overlaps. Grammar words are left out. */
     fun marks(text: String, keep: (MarkWord) -> Boolean = { true }): List<WordMark> =
         find(text).mapNotNull { w ->
             w.word?.takeIf { !it.grammar && keep(it) }?.let { WordMark(w.start, w.end, it) }
         }
+
+    /**
+     * Resolves a search or external Look up query (a conjugated verb like « a », « suis », « faisait »,
+     * an inflected noun/adjective like « yeux » or « belles », an elided or multi-word phrase like
+     * « j'ai », « il a », « elle est allée », « j'ai beau », or a grammar word like « du » or « dont »)
+     * to matching deck entries and grammar words in frequency order.
+     */
+    fun lookup(query: String): LookupMatches {
+        val tokens = tokens(query)
+        if (tokens.isEmpty()) return LookupMatches()
+        val entries = LinkedHashMap<String, MarkWord>()
+        val grammarHits = LinkedHashMap<String, MarkWord>()
+
+        fun addCandidate(word: MarkWord, surface: String) {
+            val withSurface = if (word.surface != null) word else word.copy(surface = surface)
+            if (word.grammar) grammarHits.putIfAbsent(word.id, withSurface)
+            else entries.putIfAbsent(word.id, withSurface)
+        }
+
+        if (tokens.size == 1) {
+            val raw = tokens[0].text
+            candidates(raw).forEach { addCandidate(it, raw) }
+            val folded = AnswerChecker.normalize(raw, accents = false)
+            if (folded != raw) {
+                candidates(folded).forEach { addCandidate(it, raw) }
+            }
+            foldedKeys[folded]?.forEach { accented ->
+                candidates(accented).forEach { addCandidate(it, raw) }
+            }
+            if ('-' in raw && entries.isEmpty()) {
+                for (part in raw.split('-')) {
+                    if (part.isNotEmpty() && part != "t") {
+                        candidates(part).forEach { addCandidate(it, part) }
+                    }
+                }
+            }
+            return LookupMatches(entries.values.toList(), grammarHits.values.toList(), singleWord = true)
+        }
+
+        // Multi-word query: resolve expressions, elisions (« j'ai ») and conjugated phrases via find().
+        val found = find(query)
+        val exactGrammar = grammar[tokens.joinToString(" ") { it.text }]
+        if (exactGrammar != null) addCandidate(exactGrammar, query.trim())
+        for (tw in found) {
+            val w = tw.word
+            if (w != null) {
+                addCandidate(w, tw.text)
+            } else {
+                val folded = AnswerChecker.normalize(tw.text, accents = false)
+                foldedKeys[folded]?.forEach { accented ->
+                    candidates(accented).firstOrNull { !it.grammar }?.let { addCandidate(it, tw.text) }
+                }
+            }
+        }
+        return LookupMatches(entries.values.toList(), grammarHits.values.toList())
+    }
 
     /**
      * Every word in [text], in order, with what it means where OuiLearn knows: a deck entry, an

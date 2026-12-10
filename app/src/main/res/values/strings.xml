@@ -136,6 +136,8 @@
     <string name="type_connector">Linking word</string>
 
     <string name="browse_search">Search French or English</string>
+    <string name="browse_matched_form">Matches “%1$s”</string>
+    <string name="browse_grammar_word">Grammar word</string>
     <string name="browse_empty">No cards match.</string>
 
     <string name="status_new">New</string>
@@ -192,6 +194,9 @@
     <string name="reminder_times_hint">Tap a time to change it, or add another</string>
     <string name="reminder_add">Add time</string>
     <string name="reminder_remove">Remove reminder</string>
+    <string name="reminder_use_dial">Switch to clock dial</string>
+    <string name="reminder_use_keyboard">Switch to text input</string>
+    <string name="settings_appearance_preview">Card preview</string>
     <string name="reminder_permission_denied">Notifications are turned off for OuiLearn</string>
     <string name="action_open_settings">Open settings</string>
     <string name="stats_today_goal">Today: %1$d of %2$d reviews</string>

@@ -15,6 +15,7 @@
 package app.ouilearn.data
 
 import app.ouilearn.data.db.HardWord
+import app.ouilearn.data.db.LevelCount
 import app.ouilearn.data.db.OuiDatabase
 import java.time.LocalDate
 import java.time.temporal.TemporalAdjusters
@@ -49,6 +50,7 @@ data class Overview(
     val calendar: List<Pair<LocalDate, Int>> = emptyList(),
     val dailyGoal: Int = 1,
     val hardWords: List<HardWord> = emptyList(),
+    val levels: List<LevelCount> = emptyList(),
 )
 
 enum class Maturity { New, Learning, Young, Mature, Shaky, Mastered, Ignored }
@@ -123,6 +125,8 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
             )
         }.combine(db.reviews().observeHardWords(monthAgo, HARD_WORDS)) { overview, hard ->
             overview.copy(hardWords = hard)
+        }.combine(db.cards().observeLevelProgress(regions)) { overview, levels ->
+            overview.copy(levels = levels)
         }
     }
 

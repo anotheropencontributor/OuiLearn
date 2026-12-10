@@ -14,6 +14,10 @@
 
 package app.ouilearn.ui.stats
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,16 +38,31 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Remove
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,6 +71,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -66,7 +86,10 @@ import app.ouilearn.AppContainer
 import app.ouilearn.R
 import app.ouilearn.data.Maturity
 import app.ouilearn.data.Overview
+import app.ouilearn.data.Settings
 import app.ouilearn.data.db.HardWord
+import app.ouilearn.data.db.LevelCount
+import app.ouilearn.reminders.Reminders
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.countUp
 import app.ouilearn.ui.components.entrance
@@ -75,13 +98,32 @@ import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.rememberGrowth
 import java.text.NumberFormat
 import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
-class StatsViewModel(container: AppContainer) : ViewModel() {
+class StatsViewModel(private val container: AppContainer) : ViewModel() {
     val overview: StateFlow<Overview?> = container.stats.overview()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    val settings: StateFlow<Settings?> = container.settings.settings
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    val lessonsDone: StateFlow<Pair<Int, Int>> = combine(
+        container.lessonProgress.records,
+        flow { emit(container.deck.lessons().lessons.size) },
+    ) { records, total -> records.size to total }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0 to 0)
+
+    fun updateSettings(transform: (Settings) -> Settings) = viewModelScope.launch {
+        container.settings.update(transform)
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -89,9 +131,17 @@ class StatsViewModel(container: AppContainer) : ViewModel() {
 fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
     val vm = appViewModel { StatsViewModel(it) }
     val data by vm.overview.collectAsStateWithLifecycle()
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    val lessonsDone by vm.lessonsDone.collectAsStateWithLifecycle()
+    var timeDialog by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        vm.updateSettings { it.copy(remindersEnabled = granted) }
+    }
 
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.nav_progress)) }) }) { padding ->
         val o = data ?: return@Scaffold
+        val reviewedToday = o.daily.lastOrNull()?.second ?: 0
         Column(
             Modifier
                 .padding(padding)
@@ -118,16 +168,41 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
             ) {
                 Figure(stringResource(R.string.stats_reviews), "${countUp(o.totalReviews)}", Modifier.weight(1f).fillMaxHeight())
                 Figure(stringResource(R.string.stats_minutes), "${countUp(o.minutesStudied.toInt())}", Modifier.weight(1f).fillMaxHeight())
+                if (lessonsDone.second > 0) {
+                    Figure(
+                        stringResource(R.string.stats_lessons),
+                        "${countUp(lessonsDone.first)}/${lessonsDone.second}",
+                        Modifier.weight(1f).fillMaxHeight(),
+                    )
+                }
             }
 
-            CalendarCard(o.calendar, o.dailyGoal, Modifier.entrance(rememberEntrance(2)))
+            settings?.let { s ->
+                GoalsAndRemindersCard(
+                    settings = s,
+                    reviewedToday = reviewedToday,
+                    onDailyGoal = { goal -> vm.updateSettings { it.copy(dailyGoal = goal) } },
+                    onNewPerDay = { n -> vm.updateSettings { it.copy(newPerDay = n) } },
+                    onToggleReminder = { on ->
+                        if (on && Build.VERSION.SDK_INT >= 33 && !Reminders.canNotify(context)) {
+                            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        } else {
+                            vm.updateSettings { it.copy(remindersEnabled = on) }
+                        }
+                    },
+                    onPickTime = { timeDialog = true },
+                    modifier = Modifier.entrance(rememberEntrance(2)),
+                )
+            }
+
+            CalendarCard(o.calendar, o.dailyGoal, Modifier.entrance(rememberEntrance(3)))
             ChartCard(
                 title = stringResource(R.string.stats_last_30),
                 values = o.daily.map { it.second },
                 color = MaterialTheme.colorScheme.primary,
                 startLabel = stringResource(R.string.stats_30_days_ago),
                 endLabel = stringResource(R.string.nav_today),
-                modifier = Modifier.entrance(rememberEntrance(3)),
+                modifier = Modifier.entrance(rememberEntrance(4)),
             )
             ChartCard(
                 title = stringResource(R.string.stats_forecast),
@@ -135,11 +210,28 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
                 color = MaterialTheme.colorScheme.tertiary,
                 startLabel = stringResource(R.string.nav_today),
                 endLabel = stringResource(R.string.stats_in_14_days),
-                modifier = Modifier.entrance(rememberEntrance(4)),
+                modifier = Modifier.entrance(rememberEntrance(5)),
             )
-            if (o.hardWords.isNotEmpty()) HardWordsCard(o.hardWords, onOpenEntry, Modifier.entrance(rememberEntrance(5)))
-            CardsCard(o.counts, Modifier.entrance(rememberEntrance(6)))
+            if (o.levels.isNotEmpty()) LevelsCard(o.levels, Modifier.entrance(rememberEntrance(6)))
+            if (o.hardWords.isNotEmpty()) HardWordsCard(o.hardWords, onOpenEntry, Modifier.entrance(rememberEntrance(7)))
+            CardsCard(o.counts, Modifier.entrance(rememberEntrance(8)))
         }
+    }
+
+    if (timeDialog) {
+        val minutes = settings?.reminderMinutes ?: (19 * 60)
+        val state = rememberTimePickerState(initialHour = minutes / 60, initialMinute = minutes % 60)
+        AlertDialog(
+            onDismissRequest = { timeDialog = false },
+            text = { TimePicker(state) },
+            confirmButton = {
+                TextButton(onClick = {
+                    timeDialog = false
+                    vm.updateSettings { it.copy(reminderMinutes = state.hour * 60 + state.minute) }
+                }) { Text(stringResource(R.string.action_save)) }
+            },
+            dismissButton = { TextButton(onClick = { timeDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
+        )
     }
 }
 
@@ -364,3 +456,114 @@ private fun maturityLabel(m: Maturity) = stringResource(
         Maturity.Ignored -> R.string.status_ignored
     },
 )
+
+/** Daily goal progress and inline controls for goals and reminders, without hunting through Settings. */
+@Composable
+private fun GoalsAndRemindersCard(
+    settings: Settings,
+    reviewedToday: Int,
+    onDailyGoal: (Int) -> Unit,
+    onNewPerDay: (Int) -> Unit,
+    onToggleReminder: (Boolean) -> Unit,
+    onPickTime: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val goal = settings.dailyGoal.coerceAtLeast(1)
+    val progress = (reviewedToday.toFloat() / goal).coerceIn(0f, 1f)
+    OutlinedCard(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(stringResource(R.string.stats_goals_reminders), style = MaterialTheme.typography.titleMedium)
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    stringResource(R.string.stats_today_goal, reviewedToday, goal),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
+                    trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                )
+            }
+            StepperRow(
+                label = stringResource(R.string.settings_daily_goal),
+                value = settings.dailyGoal,
+                min = 5,
+                max = 200,
+                step = 5,
+                onChange = onDailyGoal,
+            )
+            StepperRow(
+                label = stringResource(R.string.settings_new_per_day),
+                value = settings.newPerDay,
+                min = 0,
+                max = 100,
+                step = 5,
+                onChange = onNewPerDay,
+            )
+            HorizontalDivider()
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.settings_reminder_enabled), style = MaterialTheme.typography.bodyMedium)
+                    if (settings.remindersEnabled) {
+                        val formatted = LocalTime.of(settings.reminderMinutes / 60, settings.reminderMinutes % 60)
+                            .format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+                        Text(
+                            "${stringResource(R.string.settings_reminder_time)}: $formatted",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clickable(onClick = onPickTime).padding(top = 2.dp),
+                        )
+                    }
+                }
+                Switch(checked = settings.remindersEnabled, onCheckedChange = onToggleReminder)
+            }
+        }
+    }
+}
+
+@Composable
+private fun StepperRow(label: String, value: Int, min: Int, max: Int, step: Int, onChange: (Int) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        IconButton(onClick = { onChange((value - step).coerceAtLeast(min)) }, enabled = value > min) {
+            Icon(Icons.Outlined.Remove, contentDescription = stringResource(R.string.action_decrease))
+        }
+        Text("$value", style = MaterialTheme.typography.titleSmall)
+        IconButton(onClick = { onChange((value + step).coerceAtMost(max)) }, enabled = value < max) {
+            Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.action_increase))
+        }
+    }
+}
+
+/** How many words have been started at each CEFR level. */
+@Composable
+private fun LevelsCard(levels: List<LevelCount>, modifier: Modifier = Modifier) {
+    val growth = rememberGrowth(durationMs = 800)
+    val track = MaterialTheme.colorScheme.surfaceContainerHighest
+    val fill = MaterialTheme.colorScheme.primary
+    OutlinedCard(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.stats_by_level), style = MaterialTheme.typography.titleMedium)
+            levels.forEach { row ->
+                val share = if (row.total > 0) (row.started.toFloat() / row.total).coerceIn(0f, 1f) else 0f
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(row.level, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                        Text(
+                            "${row.started} / ${row.total}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    LinearProgressIndicator(
+                        progress = { share * growth.value },
+                        modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
+                        color = fill,
+                        trackColor = track,
+                    )
+                }
+            }
+        }
+    }
+}

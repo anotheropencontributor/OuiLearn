@@ -173,6 +173,12 @@
     <string name="stats_forecast">Next 14 days</string>
     <string name="stats_30_days_ago">30 days ago</string>
     <string name="stats_in_14_days">In 14 days</string>
+    <string name="stats_goals_reminders">Goals and reminders</string>
+    <string name="stats_today_goal">Today: %1$d of %2$d reviews</string>
+    <string name="stats_lessons">Lessons</string>
+    <string name="stats_by_level">Words by level</string>
+    <string name="action_decrease">Decrease</string>
+    <string name="action_increase">Increase</string>
     <string name="stats_cards">Cards</string>
     <plurals name="stats_chart_summary">
         <item quantity="one">%d review</item>

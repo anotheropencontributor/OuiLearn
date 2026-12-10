@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "texts": [
   {
    "id": "corbeau-renard-simple",
@@ -104,6 +104,124 @@
    ],
    "lessons": [
     "a1-weather",
+    "a1-days"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "grenouille-boeuf-simple",
+   "level": "A1",
+   "kind": "retold",
+   "title": "La grenouille et le bœuf",
+   "title_en": "The Frog and the Ox",
+   "author": "Jean de La Fontaine",
+   "work": "Fables, livre I, fable 3",
+   "year": 1668,
+   "paragraphs": [
+    {
+     "fr": "Une petite grenouille voit un bœuf dans un pré. Il est très grand et très fort.",
+     "en": "A little frog sees an ox in a meadow. He is very big and very strong."
+    },
+    {
+     "fr": "La grenouille n'est pas grande : elle est grosse comme un œuf. Mais elle veut être aussi grande que le bœuf.",
+     "en": "The frog is not big: she is the size of an egg. But she wants to be as big as the ox."
+    },
+    {
+     "fr": "Elle respire fort et elle gonfle. « Regarde-moi, ma sœur ! Est-ce que c'est assez ? »",
+     "en": "She breathes in hard and puffs up. \"Look at me, sister! Is that enough?\""
+    },
+    {
+     "fr": "« Non ! » répond sa sœur. La grenouille gonfle encore. « Et maintenant ? » « Pas encore ! »",
+     "en": "\"No!\" replies her sister. The frog puffs up again. \"And now?\" \"Not yet!\""
+    },
+    {
+     "fr": "La grenouille fait un dernier effort… et elle éclate !",
+     "en": "The frog makes one last effort… and she bursts!"
+    },
+    {
+     "fr": "Vouloir être plus grand qu'on ne l'est finit souvent mal.",
+     "en": "Wanting to be bigger than you are often ends badly."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "grenouille",
+     "en": "frog"
+    },
+    {
+     "term": "bœuf",
+     "en": "ox"
+    },
+    {
+     "term": "gonfler",
+     "en": "to puff up, to swell"
+    },
+    {
+     "term": "éclater",
+     "en": "to burst"
+    }
+   ],
+   "lessons": [
+    "a1-family",
+    "a1-likes"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "lion-rat-simple",
+   "level": "A1",
+   "kind": "retold",
+   "title": "Le lion et le rat",
+   "title_en": "The Lion and the Rat",
+   "author": "Jean de La Fontaine",
+   "work": "Fables, livre II, fable 11",
+   "year": 1668,
+   "paragraphs": [
+    {
+     "fr": "Un petit rat sort de terre, juste entre les pattes d'un grand lion.",
+     "en": "A little rat comes out of the ground, right between the paws of a big lion."
+    },
+    {
+     "fr": "Le lion peut manger le rat, mais il le laisse partir. Le rat dit merci et s'en va.",
+     "en": "The lion can eat the rat, but he lets him go. The rat says thank you and leaves."
+    },
+    {
+     "fr": "Quelques jours plus tard, le lion tombe dans un filet. Il crie très fort, mais il ne peut pas sortir.",
+     "en": "A few days later, the lion falls into a net. He roars very loudly, but he cannot get out."
+    },
+    {
+     "fr": "Le petit rat entend le lion. Il arrive vite et il ronge la corde avec ses petites dents.",
+     "en": "The little rat hears the lion. He arrives quickly and gnaws the rope with his little teeth."
+    },
+    {
+     "fr": "Peu à peu, le filet s'ouvre et le lion est libre.",
+     "en": "Little by little, the net opens and the lion is free."
+    },
+    {
+     "fr": "La Fontaine écrit : « On a souvent besoin d'un plus petit que soi. »",
+     "en": "La Fontaine writes: \"We often need someone smaller than ourselves.\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "patte",
+     "en": "paw"
+    },
+    {
+     "term": "filet",
+     "en": "net"
+    },
+    {
+     "term": "ronger",
+     "en": "to gnaw"
+    }
+   ],
+   "lessons": [
+    "a1-greetings",
     "a1-days"
    ],
    "topics": [
@@ -229,6 +347,124 @@
    ]
   },
   {
+   "id": "rat-ville-champs-simple",
+   "level": "A2",
+   "kind": "retold",
+   "title": "Le rat de ville et le rat des champs",
+   "title_en": "The Town Rat and the Country Rat",
+   "author": "Jean de La Fontaine",
+   "work": "Fables, livre I, fable 9",
+   "year": 1668,
+   "paragraphs": [
+    {
+     "fr": "Un jour, le rat de ville a invité son ami, le rat des champs, à dîner chez lui.",
+     "en": "One day, the town rat invited his friend, the country rat, to dinner at his place."
+    },
+    {
+     "fr": "Sur un beau tapis, il y avait des restes de viande et de bons plats. Le repas était magnifique.",
+     "en": "On a fine carpet, there were leftover meats and good dishes. The meal was wonderful."
+    },
+    {
+     "fr": "Mais soudain, ils ont entendu du bruit à la porte. Les deux rats ont eu peur et ils se sont cachés.",
+     "en": "But suddenly, they heard a noise at the door. Both rats were frightened and hid."
+    },
+    {
+     "fr": "Quand le bruit s'est arrêté, le rat de ville a dit : « Reviens, nous pouvons finir notre repas ! »",
+     "en": "When the noise stopped, the town rat said: \"Come back, we can finish our meal!\""
+    },
+    {
+     "fr": "« Non, merci », a répondu le rat des champs. « Demain, viens manger chez moi. Mon repas est simple, mais personne ne vient nous déranger. »",
+     "en": "\"No, thank you,\" replied the country rat. \"Tomorrow, come and eat at my place. My meal is simple, but nobody comes to disturb us.\""
+    },
+    {
+     "fr": "Mieux vaut un repas modeste et tranquille qu'un festin dans la peur.",
+     "en": "A modest meal in peace is better than a feast in fear."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "tapis",
+     "en": "carpet, rug"
+    },
+    {
+     "term": "festin",
+     "en": "feast"
+    },
+    {
+     "term": "déranger",
+     "en": "to disturb"
+    }
+   ],
+   "lessons": [
+    "a2-invite",
+    "a2-restaurant"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "chat-botte-simple",
+   "level": "A2",
+   "kind": "retold",
+   "title": "Le Chat botté",
+   "title_en": "Puss in Boots",
+   "author": "Charles Perrault",
+   "work": "Histoires ou contes du temps passé",
+   "year": 1697,
+   "paragraphs": [
+    {
+     "fr": "Un meunier est mort et a laissé ses biens à ses trois fils : le moulin au premier, l'âne au deuxième, et seulement un chat au plus jeune.",
+     "en": "A miller died and left his belongings to his three sons: the mill to the first, the donkey to the second, and only a cat to the youngest."
+    },
+    {
+     "fr": "Le jeune homme était très triste, mais son chat lui a parlé : « Ne vous inquiétez pas. Donnez-moi un sac et une paire de bottes, et vous verrez. »",
+     "en": "The young man was very sad, but his cat spoke to him: \"Don't worry. Give me a sack and a pair of boots, and you'll see.\""
+    },
+    {
+     "fr": "Avec ses bottes, le chat est allé chasser dans le bois. Il a apporté un lapin au roi, en disant que c'était un cadeau de son maître, le marquis de Carabas.",
+     "en": "In his boots, the cat went hunting in the woods. He brought a rabbit to the king, saying it was a gift from his master, the Marquis of Carabas."
+    },
+    {
+     "fr": "Un jour, le roi se promenait en carrosse avec sa fille près de la rivière. Le chat a fait entrer son maître dans l'eau et a crié que des voleurs avaient pris ses vêtements.",
+     "en": "One day, the king was riding in a carriage with his daughter near the river. The cat had his master get into the water and shouted that thieves had taken his clothes."
+    },
+    {
+     "fr": "Le roi a donné de beaux habits au jeune homme et l'a invité dans son carrosse. Pendant ce temps, le chat a couru devant eux jusqu'au château d'un ogre très riche.",
+     "en": "The king gave fine clothes to the young man and invited him into his carriage. Meanwhile, the cat ran ahead of them to the castle of a very rich ogre."
+    },
+    {
+     "fr": "Le chat a demandé à l'ogre s'il pouvait se transformer en souris. Dès que l'ogre l'a fait, le chat l'a mangé. Ainsi, le fils du meunier a reçu le château et a épousé la princesse.",
+     "en": "The cat asked the ogre if he could turn into a mouse. As soon as the ogre did, the cat ate him. And so the miller's son got the castle and married the princess."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "meunier",
+     "en": "miller"
+    },
+    {
+     "term": "botte",
+     "en": "boot"
+    },
+    {
+     "term": "carrosse",
+     "en": "coach, carriage"
+    },
+    {
+     "term": "ogre",
+     "en": "ogre"
+    }
+   ],
+   "lessons": [
+    "a2-went",
+    "a2-clothes"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
    "id": "chevre-seguin-simple",
    "level": "B1",
    "kind": "retold",
@@ -345,6 +581,124 @@
    "lessons": [
     "b1-agree",
     "b2-debate"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "chene-roseau-simple",
+   "level": "B1",
+   "kind": "retold",
+   "title": "Le chêne et le roseau",
+   "title_en": "The Oak and the Reed",
+   "author": "Jean de La Fontaine",
+   "work": "Fables, livre I, fable 22",
+   "year": 1668,
+   "paragraphs": [
+    {
+     "fr": "Un jour, un grand chêne a dit à un petit roseau qui poussait près de l'eau : « Tu as vraiment de quoi te plaindre de la nature. Le moindre vent te fait plier la tête. »",
+     "en": "One day, a tall oak said to a little reed growing near the water: \"You really have reason to complain about nature. The slightest wind makes you bow your head.\""
+    },
+    {
+     "fr": "« Moi, au contraire, j'arrête les rayons du soleil et je résiste à la tempête. Tout est facile pour moi, alors que tout est dangereux pour toi. »",
+     "en": "\"I, on the other hand, block the rays of the sun and withstand the storm. Everything is easy for me, whereas everything is dangerous for you.\""
+    },
+    {
+     "fr": "Le roseau lui a répondu calmement : « Votre pitié est gentille, mais ne vous inquiétez pas pour moi. Les vents sont moins dangereux pour moi que pour vous : je plie, et ne romps pas. »",
+     "en": "The reed answered him calmly: \"Your pity is kind, but don't worry about me. The winds are less dangerous for me than for you: I bend, and do not break.\""
+    },
+    {
+     "fr": "À peine avait-il fini de parler qu'un vent terrible est arrivé du nord. L'arbre a tenu bon ; le roseau s'est penché jusqu'au sol.",
+     "en": "Hardly had he finished speaking when a terrible wind came from the north. The tree stood firm; the reed bent all the way to the ground."
+    },
+    {
+     "fr": "Le vent a soufflé encore plus fort. Finalement, il a arraché le grand chêne avec ses racines, tandis que le petit roseau s'est redressé une fois l'orage passé.",
+     "en": "The wind blew even harder. At last, it tore up the great oak by its roots, while the little reed straightened back up once the storm had passed."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "chêne",
+     "en": "oak"
+    },
+    {
+     "term": "roseau",
+     "en": "reed"
+    },
+    {
+     "term": "plier",
+     "en": "to bend"
+    },
+    {
+     "term": "rompre",
+     "en": "to break, to snap (literary)"
+    }
+   ],
+   "lessons": [
+    "b1-story",
+    "b1-opinion"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "cendrillon-simple",
+   "level": "B1",
+   "kind": "retold",
+   "title": "Cendrillon",
+   "title_en": "Cinderella",
+   "author": "Charles Perrault",
+   "work": "Histoires ou contes du temps passé",
+   "year": 1697,
+   "paragraphs": [
+    {
+     "fr": "Il était une fois une jeune fille douce et bonne. Après la mort de sa mère, son père s'est remarié avec une femme fière et méchante qui avait deux filles comme elle.",
+     "en": "Once upon a time there was a gentle, kind young girl. After her mother's death, her father remarried a proud, cruel woman who had two daughters just like her."
+    },
+    {
+     "fr": "La belle-mère obligeait la jeune fille à faire tous les travaux de la maison. Le soir, quand elle avait fini, elle s'asseyait près de la cheminée, dans les cendres, ce qui lui a valu le surnom de Cendrillon.",
+     "en": "The stepmother made the girl do all the housework. In the evening, when she had finished, she sat by the fireplace in the ashes, which earned her the nickname Cinderella."
+    },
+    {
+     "fr": "Un jour, le fils du roi a organisé un grand bal. Les deux sœurs ont choisi leurs plus belles robes, mais elles se sont moquées de Cendrillon quand elle a voulu y aller.",
+     "en": "One day, the king's son held a grand ball. The two sisters chose their finest dresses, but they laughed at Cinderella when she wanted to go."
+    },
+    {
+     "fr": "Restée seule en pleurs, Cendrillon a reçu la visite de sa marraine, qui était fée. D'un coup de baguette, elle a transformé une citrouille en carrosse, des souris en chevaux, et les vieux habits de Cendrillon en robe magnifique, avec des pantoufles de verre.",
+     "en": "Left alone in tears, Cinderella was visited by her godmother, who was a fairy. With a wave of her wand, she turned a pumpkin into a carriage, mice into horses, and Cinderella's old clothes into a magnificent dress, with glass slippers."
+    },
+    {
+     "fr": "Sa marraine lui a seulement donné une règle : rentrer avant minuit, car tout redeviendrait comme avant. Au bal, le prince n'a dansé qu'avec elle, mais quand minuit a sonné, Cendrillon s'est enfuie si vite qu'elle a perdu une pantoufle sur l'escalier.",
+     "en": "Her godmother gave her only one rule: come home before midnight, because everything would turn back as it was. At the ball, the prince danced only with her, but when midnight struck, Cinderella fled so fast that she lost a slipper on the stairs."
+    },
+    {
+     "fr": "Le prince a fait essayer la pantoufle à toutes les jeunes filles du royaume. Elle n'allait qu'à Cendrillon. Elle a épousé le prince et, dans le conte de Perrault, elle a même pardonné à ses deux sœurs.",
+     "en": "The prince had every young woman in the kingdom try on the slipper. It fitted only Cinderella. She married the prince and, in Perrault's tale, she even forgave her two sisters."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "cendre",
+     "en": "ash"
+    },
+    {
+     "term": "marraine",
+     "en": "godmother"
+    },
+    {
+     "term": "citrouille",
+     "en": "pumpkin"
+    },
+    {
+     "term": "pantoufle",
+     "en": "slipper"
+    }
+   ],
+   "lessons": [
+    "b1-story",
+    "b1-feelings"
    ],
    "topics": [
     "culture"
@@ -616,6 +970,243 @@
    "lessons": [
     "b1-feelings",
     "a1-weather"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "vingt-mille-lieues",
+   "level": "B2",
+   "kind": "original",
+   "title": "Vingt mille lieues sous les mers (le début)",
+   "title_en": "Twenty Thousand Leagues Under the Seas (the opening)",
+   "author": "Jules Verne",
+   "work": "Vingt mille lieues sous les mers, Ire partie, chapitre 1",
+   "year": 1870,
+   "note": "Jules Verne opens his adventure novel like a newspaper report, piling up real maritime titles to make the mysterious creature feel factual.",
+   "edition": "Vingt mille lieues sous les mers, J. Hetzel, 1870",
+   "paragraphs": [
+    {
+     "fr": "L'année 1866 fut marquée par un événement bizarre, un phénomène inexpliqué et inexplicable que personne n'a sans doute oublié. Sans parler des rumeurs qui agitaient les populations des ports et surexcitaient l'esprit public à l'intérieur des continents, les gens de mer furent particulièrement émus. Les négociants, armateurs, capitaines de navires, skippers et masters de l'Europe et de l'Amérique, officiers des marines militaires de tous pays, et, après eux, les gouvernements des divers États des deux continents, se préoccupèrent de ce fait au plus haut point.",
+     "en": "The year 1866 was marked by a strange event, an unexplained and inexplicable phenomenon that no one has likely forgotten. Leaving aside the rumours that stirred up the port populations and worked up the public inland, seafaring people were especially shaken. Merchants, shipowners, ship captains, skippers and masters in Europe and America, naval officers of every country, and after them the governments of the various states on both continents, took the matter very seriously."
+    },
+    {
+     "fr": "En effet, depuis quelque temps, plusieurs navires s'étaient rencontrés sur mer avec « une chose énorme, » un objet long, fusiforme, parfois phosphorescent, infiniment plus vaste et plus rapide qu'une baleine.",
+     "en": "Indeed, for some time, several ships had encountered at sea \"an enormous thing\", a long, spindle-shaped object, sometimes phosphorescent, infinitely larger and faster than a whale."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "inexpliqué",
+     "en": "unexplained"
+    },
+    {
+     "term": "inexplicable",
+     "en": "inexplicable"
+    },
+    {
+     "term": "surexcitaient",
+     "en": "worked up, agitated (surexciter)"
+    },
+    {
+     "term": "gens de mer",
+     "en": "seafarers, sailors"
+    },
+    {
+     "term": "négociant",
+     "en": "merchant, trader"
+    },
+    {
+     "term": "armateur",
+     "en": "shipowner"
+    },
+    {
+     "term": "skipper",
+     "en": "skipper (English loanword)"
+    },
+    {
+     "term": "master",
+     "en": "master mariner (English loanword)"
+    },
+    {
+     "term": "au plus haut point",
+     "en": "to the highest degree, intensely"
+    },
+    {
+     "term": "fusiforme",
+     "en": "spindle-shaped, streamlined"
+    },
+    {
+     "term": "phosphorescent",
+     "en": "phosphorescent, glowing"
+    },
+    {
+     "term": "baleine",
+     "en": "whale"
+    }
+   ],
+   "lessons": [
+    "b2-anecdote",
+    "c1-passe-simple"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "candide-jardin",
+   "level": "B2",
+   "kind": "original",
+   "title": "Il faut cultiver notre jardin",
+   "title_en": "We must cultivate our garden",
+   "author": "Voltaire",
+   "work": "Candide, ou l'Optimisme, chapitre 30",
+   "year": 1759,
+   "note": "The final lines of Voltaire's satire on philosophical optimism. Notice the long chain of si + plus-que-parfait clauses leading to a conditionnel présent.",
+   "edition": "Candide, ou l'Optimisme, Garnier, 1877",
+   "paragraphs": [
+    {
+     "fr": "« Travaillons sans raisonner, dit Martin ; c'est le seul moyen de rendre la vie supportable. »",
+     "en": "\"Let's work without arguing,\" said Martin; \"it's the only way to make life bearable.\""
+    },
+    {
+     "fr": "Toute la petite société entra dans ce louable dessein ; chacun se mit à exercer ses talents. La petite terre rapporta beaucoup. Cunégonde était, à la vérité, bien laide ; mais elle devint une excellente pâtissière ; Paquette broda ; la vieille eut soin du linge.",
+     "en": "The whole little group joined in this worthy plan; each set about using their talents. The little plot of land yielded plenty. Cunégonde was, in truth, very ugly; but she became an excellent pastry cook; Paquette embroidered; the old woman looked after the linen."
+    },
+    {
+     "fr": "Et Pangloss disait quelquefois à Candide : « Tous les événements sont enchaînés dans le meilleur des mondes possibles : car enfin si vous n'aviez pas été chassé d'un beau château à grands coups de pied dans le derrière pour l'amour de Mlle Cunégonde, si vous n'aviez pas été mis à l'Inquisition, si vous n'aviez pas couru l'Amérique à pied, si vous n'aviez pas donné un bon coup d'épée au baron, si vous n'aviez pas perdu tous vos moutons du bon pays d'Eldorado, vous ne mangeriez pas ici des cédrats confits et des pistaches. — Cela est bien dit, répondit Candide, mais il faut cultiver notre jardin. »",
+     "en": "And Pangloss would sometimes say to Candide: \"All events are linked in the best of all possible worlds: for after all, if you hadn't been kicked out of a fine castle for love of Miss Cunégonde, if you hadn't been put before the Inquisition, if you hadn't crossed America on foot, if you hadn't run the baron through with your sword, if you hadn't lost all your sheep from the good land of Eldorado, you wouldn't be sitting here eating candied citrons and pistachios.\" \"That is well said,\" replied Candide, \"but we must cultivate our garden.\""
+    }
+   ],
+   "glossary": [
+    {
+     "term": "supportable",
+     "en": "bearable"
+    },
+    {
+     "term": "louable",
+     "en": "praiseworthy, worthy"
+    },
+    {
+     "term": "dessein",
+     "en": "plan, purpose (formal)"
+    },
+    {
+     "term": "rapporter",
+     "en": "here: to yield, bring in"
+    },
+    {
+     "term": "pâtissière",
+     "en": "pastry cook (f.)"
+    },
+    {
+     "term": "broda",
+     "en": "embroidered (passé simple of broder)"
+    },
+    {
+     "term": "enchaîné",
+     "en": "linked together"
+    },
+    {
+     "term": "Mlle",
+     "en": "Miss (abbreviation of Mademoiselle)"
+    },
+    {
+     "term": "épée",
+     "en": "sword"
+    },
+    {
+     "term": "cédrat",
+     "en": "citron (citrus fruit)"
+    },
+    {
+     "term": "confit",
+     "en": "candied, preserved"
+    },
+    {
+     "term": "pistache",
+     "en": "pistachio"
+    }
+   ],
+   "lessons": [
+    "c1-irony",
+    "b2-regrets"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "les-miserables-preface",
+   "level": "B2",
+   "kind": "original",
+   "title": "Les Misérables (préface)",
+   "title_en": "Les Misérables (preface)",
+   "author": "Victor Hugo",
+   "work": "Les Misérables, préface",
+   "year": 1862,
+   "note": "The entire preface to Les Misérables is a single sentence built on four clauses starting with « tant que » (so long as), written from exile on Guernsey.",
+   "edition": "Les Misérables, Imprimerie nationale / Ollendorff, 1908",
+   "paragraphs": [
+    {
+     "fr": "Tant qu'il existera, par le fait des lois et des mœurs, une damnation sociale créant artificiellement, en pleine civilisation, des enfers, et compliquant d'une fatalité humaine la destinée qui est divine ; tant que les trois problèmes du siècle, la dégradation de l'homme par le prolétariat, la déchéance de la femme par la faim, l'atrophie de l'enfant par la nuit, ne seront pas résolus ; tant que, dans de certaines régions, l'asphyxie sociale sera possible ; en d'autres termes, et à un point de vue plus étendu encore, tant qu'il y aura sur la terre ignorance et misère, des livres de la nature de celui-ci pourront ne pas être inutiles.",
+     "en": "So long as there exists, by reason of law and custom, a social damnation artificially creating hells in the midst of civilisation and complicating a divine destiny with human fatality; so long as the three problems of the age, the degradation of man by poverty, the ruin of woman by hunger, the stunting of the child by darkness, are not solved; so long as, in certain regions, social asphyxiation remains possible; in other words, and from a still wider point of view, so long as ignorance and misery remain on earth, books of this kind cannot be useless."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "tant que",
+     "en": "so long as"
+    },
+    {
+     "term": "mœurs",
+     "en": "customs, mores"
+    },
+    {
+     "term": "damnation",
+     "en": "damnation"
+    },
+    {
+     "term": "artificiellement",
+     "en": "artificially"
+    },
+    {
+     "term": "fatalité",
+     "en": "fatality, fate"
+    },
+    {
+     "term": "destinée",
+     "en": "destiny"
+    },
+    {
+     "term": "dégradation",
+     "en": "degradation"
+    },
+    {
+     "term": "prolétariat",
+     "en": "proletariat, working-class poverty"
+    },
+    {
+     "term": "déchéance",
+     "en": "downfall, ruin"
+    },
+    {
+     "term": "atrophie",
+     "en": "atrophy, stunting"
+    },
+    {
+     "term": "asphyxie",
+     "en": "asphyxiation, suffocation"
+    },
+    {
+     "term": "étendu",
+     "en": "broad, wide"
+    }
+   ],
+   "lessons": [
+    "b2-debate",
+    "c1-nominal"
    ],
    "topics": [
     "culture"
@@ -915,6 +1506,315 @@
    "lessons": [
     "b1-childhood",
     "c1-passe-simple"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "roseau-pensant",
+   "level": "C1",
+   "kind": "original",
+   "title": "Le roseau pensant",
+   "title_en": "The thinking reed",
+   "author": "Blaise Pascal",
+   "work": "Pensées",
+   "year": 1670,
+   "note": "One of the best-known fragments of Pascal's Pensées, published after his death. Notice « quand » with the conditional (« quand l'univers l'écraserait »: even if the universe were to crush him) and « ne saurions » (could not, formal).",
+   "edition": "Pensées, éd. Ernest Havet, Delagrave, 1852",
+   "paragraphs": [
+    {
+     "fr": "L'homme n'est qu'un roseau, le plus faible de la nature, mais c'est un roseau pensant. Il ne faut pas que l'univers entier s'arme pour l'écraser. Une vapeur, une goutte d'eau, suffit pour le tuer. Mais quand l'univers l'écraserait, l'homme serait encore plus noble que ce qui le tue, parce qu'il sait qu'il meurt, et l'avantage que l'univers a sur lui : l'univers n'en sait rien.",
+     "en": "Man is only a reed, the weakest thing in nature, but he is a thinking reed. The whole universe does not need to arm itself to crush him. A vapour, a drop of water, is enough to kill him. Yet even if the universe were to crush him, man would still be nobler than what kills him, because he knows that he is dying, and knows the advantage the universe has over him: the universe knows nothing of it."
+    },
+    {
+     "fr": "Toute notre dignité consiste donc en la pensée. C'est de là qu'il faut nous relever, non de l'espace et de la durée, que nous ne saurions remplir. Travaillons donc à bien penser : voilà le principe de la morale.",
+     "en": "All our dignity therefore consists in thought. It is from there that we must lift ourselves up, not from space and duration, which we could never fill. Let us work then to think well: that is the principle of morality."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "roseau",
+     "en": "reed"
+    },
+    {
+     "term": "s'armer",
+     "en": "to arm oneself"
+    },
+    {
+     "term": "vapeur",
+     "en": "vapour, mist"
+    },
+    {
+     "term": "dignité",
+     "en": "dignity"
+    },
+    {
+     "term": "consister en",
+     "en": "to consist in"
+    },
+    {
+     "term": "se relever",
+     "en": "to rise, lift oneself up"
+    },
+    {
+     "term": "ne saurions",
+     "en": "could not (formal literary use of savoir)"
+    }
+   ],
+   "lessons": [
+    "b2-concession",
+    "c1-emphasis"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "maria-chapdelaine",
+   "level": "C1",
+   "kind": "original",
+   "title": "Maria Chapdelaine (le début)",
+   "title_en": "Maria Chapdelaine (the opening)",
+   "author": "Louis Hémon",
+   "work": "Maria Chapdelaine, chapitre 1",
+   "year": 1914,
+   "note": "Set in Lac-Saint-Jean, Québec, Maria Chapdelaine is one of the defining novels of Québec literature. Louis Hémon wrote it in 1913 shortly before his death in Ontario; it first appeared in serial form in 1914 and in book form in Montréal in 1916.",
+   "edition": "Maria Chapdelaine, J.-A. LeFebvre, Montréal, 1916",
+   "paragraphs": [
+    {
+     "fr": "« Ite, missa est. » La porte de l'église de Péribonka s'ouvrit et les hommes commencèrent à sortir.",
+     "en": "\"Go, the Mass is ended.\" The door of Péribonka church opened and the men began to come out."
+    },
+    {
+     "fr": "Un instant plus tôt elle avait paru désolée, cette église, juchée au bord du chemin sur la berge haute au-dessus de la rivière Péribonka, dont la nappe glacée et couverte de neige était toute pareille à une plaine. La neige gisait épaisse sur le chemin aussi, et sur les champs, car le soleil d'avril n'envoyait entre les nuages gris que quelques rayons sans chaleur et les grandes pluies de printemps n'étaient pas encore venues.",
+     "en": "A moment earlier it had looked bleak, that church, perched at the edge of the road on the high bank above the Péribonka River, whose frozen, snow-covered sheet looked just like a plain. The snow lay thick on the road as well, and on the fields, for the April sun sent only a few heatless rays through the grey clouds and the heavy spring rains had not yet come."
+    },
+    {
+     "fr": "Toute cette blancheur froide, la petitesse de l'église de bois et des quelques maisons, de bois également, espacées le long du chemin, la lisière sombre de la forêt, si proche qu'elle semblait une menace, tout parlait d'une vie dure dans un pays austère. Mais voici que les hommes et les jeunes gens franchirent la porte de l'église, s'assemblèrent en groupes sur le large perron, et les salutations joviales, les appels moqueurs lancés d'un groupe à l'autre, l'entre-croisement constant des propos sérieux ou gais témoignèrent de suite que ces hommes appartenaient à une race pétrie d'invincible allégresse et que rien ne peut empêcher de rire.",
+     "en": "All that cold whiteness, the smallness of the wooden church and the few houses, also of wood, spaced out along the road, the dark edge of the forest, so close it seemed a threat, everything spoke of a hard life in an austere country. Yet now the men and young fellows came through the church door, gathered in groups on the wide porch, and the cheerful greetings, the teasing calls thrown from one group to another, the steady back-and-forth of serious and light-hearted talk showed at once that these men belonged to a people shaped by an unbreakable cheerfulness whom nothing could stop from laughing."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "Ite, missa est",
+     "en": "Go, the Mass is ended (Latin dismissal at the end of Mass)"
+    },
+    {
+     "term": "juché(e)",
+     "en": "perched"
+    },
+    {
+     "term": "berge",
+     "en": "riverbank"
+    },
+    {
+     "term": "nappe",
+     "en": "here: sheet, expanse (of ice)"
+    },
+    {
+     "term": "gisait",
+     "en": "lay (imperfect of gésir, literary)"
+    },
+    {
+     "term": "blancheur",
+     "en": "whiteness"
+    },
+    {
+     "term": "petitesse",
+     "en": "smallness"
+    },
+    {
+     "term": "espacé(e)",
+     "en": "spaced out"
+    },
+    {
+     "term": "lisière",
+     "en": "edge (of a forest)"
+    },
+    {
+     "term": "austère",
+     "en": "austere, harsh"
+    },
+    {
+     "term": "assemblèrent",
+     "en": "gathered (passé simple of s'assembler)"
+    },
+    {
+     "term": "perron",
+     "en": "front steps, porch"
+    },
+    {
+     "term": "salutation",
+     "en": "greeting"
+    },
+    {
+     "term": "jovial(e)",
+     "en": "jovial, cheerful"
+    },
+    {
+     "term": "moqueur",
+     "en": "teasing, mocking"
+    },
+    {
+     "term": "entre-croisement",
+     "en": "interweaving, back-and-forth"
+    },
+    {
+     "term": "témoigner",
+     "en": "here: to show, bear witness"
+    },
+    {
+     "term": "pétri(e)",
+     "en": "shaped, steeped in (pétrir: to knead)"
+    },
+    {
+     "term": "invincible",
+     "en": "invincible, unbreakable"
+    },
+    {
+     "term": "allégresse",
+     "en": "cheerfulness, joy"
+    }
+   ],
+   "lessons": [
+    "b1-quebec",
+    "c1-passe-simple"
+   ],
+   "topics": [
+    "culture"
+   ]
+  },
+  {
+   "id": "germinal-ouverture",
+   "level": "C1",
+   "kind": "original",
+   "title": "Germinal (le début)",
+   "title_en": "Germinal (the opening)",
+   "author": "Émile Zola",
+   "work": "Germinal, Ire partie, chapitre 1",
+   "year": 1885,
+   "note": "The opening of Zola's novel about coal miners in northern France. Notice the sea imagery applied to a flat northern plain: rafales, mer, jetée, embrun.",
+   "edition": "Germinal, G. Charpentier, 1885",
+   "paragraphs": [
+    {
+     "fr": "Dans la plaine rase, sous la nuit sans étoiles, d'une obscurité et d'une épaisseur d'encre, un homme suivait seul la grande route de Marchiennes à Montsou, dix kilomètres de pavé coupant tout droit, à travers les champs de betteraves. Devant lui, il ne voyait même pas le sol noir, et il n'avait la sensation de l'immense horizon plat que par les souffles du vent de mars, des rafales larges comme sur une mer, glacées d'avoir balayé des lieues de marais et de terres nues. Aucune ombre d'arbre ne tachait le ciel, le pavé se déroulait avec la rectitude d'une jetée, au milieu de l'embrun aveuglant des ténèbres.",
+     "en": "Across the flat open plain, under a starless night as dark and thick as ink, a man walked alone along the main road from Marchiennes to Montsou, ten kilometres of cobblestones cutting straight through the beet fields. Ahead of him he could not even see the black ground, and he sensed the vast flat horizon only from the gusts of the March wind, broad squalls like those at sea, icy from sweeping across leagues of marsh and bare earth. Not a tree's shadow marked the sky; the cobbled road stretched out as straight as a pier through the blinding spray of darkness."
+    },
+    {
+     "fr": "L'homme était parti de Marchiennes vers deux heures. Il marchait d'un pas allongé, grelottant sous le coton aminci de sa veste et de son pantalon de velours. Un petit paquet, noué dans un mouchoir à carreaux, le gênait beaucoup ; et il le serrait contre ses flancs, tantôt d'un coude, tantôt de l'autre, pour glisser au fond de ses poches les deux mains à la fois, des mains gourdes que les lanières du vent d'est faisaient saigner. Une seule idée occupait sa tête vide d'ouvrier sans travail et sans gîte, l'espoir que le froid serait moins vif après le lever du jour.",
+     "en": "The man had left Marchiennes around two in the morning. He walked with a long stride, shivering in the threadbare cotton of his jacket and corduroy trousers. A small bundle, knotted in a checked handkerchief, got in his way; he pressed it against his ribs, first with one elbow, then with the other, so he could slip both hands deep into his pockets at once, stiff numbed hands that the lashes of the east wind made bleed. Only one thought filled his empty head as a worker without a job or a bed: the hope that the cold would ease after daybreak."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "rase",
+     "en": "flat, bare (plaine rase: open flat plain)"
+    },
+    {
+     "term": "obscurité",
+     "en": "darkness"
+    },
+    {
+     "term": "épaisseur",
+     "en": "thickness"
+    },
+    {
+     "term": "pavé",
+     "en": "cobblestone, cobbled road"
+    },
+    {
+     "term": "betterave",
+     "en": "beet, sugar beet"
+    },
+    {
+     "term": "rafale",
+     "en": "gust, squall"
+    },
+    {
+     "term": "balayer",
+     "en": "to sweep"
+    },
+    {
+     "term": "lieue",
+     "en": "league (old unit, about 4 km)"
+    },
+    {
+     "term": "marais",
+     "en": "marsh, swamp"
+    },
+    {
+     "term": "tachait",
+     "en": "stained, marked (tacher)"
+    },
+    {
+     "term": "rectitude",
+     "en": "straightness"
+    },
+    {
+     "term": "jetée",
+     "en": "pier, jetty"
+    },
+    {
+     "term": "embrun",
+     "en": "sea spray"
+    },
+    {
+     "term": "aveuglant",
+     "en": "blinding"
+    },
+    {
+     "term": "ténèbres",
+     "en": "darkness, gloom (literary)"
+    },
+    {
+     "term": "allongé",
+     "en": "lengthened, long (pas allongé: long stride)"
+    },
+    {
+     "term": "grelottant",
+     "en": "shivering (grelotter)"
+    },
+    {
+     "term": "aminci",
+     "en": "thinned, worn thin"
+    },
+    {
+     "term": "noué",
+     "en": "knotted, tied"
+    },
+    {
+     "term": "à carreaux",
+     "en": "checked, plaid"
+    },
+    {
+     "term": "flanc",
+     "en": "side, flank"
+    },
+    {
+     "term": "tantôt… tantôt",
+     "en": "now… now, first… then"
+    },
+    {
+     "term": "gourde",
+     "en": "here: stiff, numb with cold (old adjective gourd)"
+    },
+    {
+     "term": "lanière",
+     "en": "strap, lash"
+    },
+    {
+     "term": "gîte",
+     "en": "shelter, lodging"
+    },
+    {
+     "term": "vif",
+     "en": "here: keen, sharp (of cold)"
+    }
+   ],
+   "lessons": [
+    "c1-passe-simple",
+    "c1-register"
    ],
    "topics": [
     "culture"

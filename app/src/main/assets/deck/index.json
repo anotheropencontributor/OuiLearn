@@ -1,6 +1,6 @@
 {
  "decks": [
-  {"id": "core", "file": "core.json", "version": 6},
+  {"id": "core", "file": "core.json", "version": 7},
   {"id": "frequency", "file": "frequency.json", "version": 8},
   {"id": "topics", "file": "topics.json", "version": 9}
  ]

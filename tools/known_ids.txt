@@ -8246,6 +8246,7 @@ entry sans-ambages
 entry sans-blague
 entry sans-que
 entry se-faire-passer-un-sapin
+entry se-mettre-a
 entry se-mettre-le-doigt-dans-l-oeil
 entry se-rendre-compte
 entry se-serrer-la-ceinture

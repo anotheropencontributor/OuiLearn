@@ -587,6 +587,7 @@
     <!-- Looking up a word selected or shared in another app, launcher shortcuts and the widget -->
     <string name="lookup_title">Rechercher</string>
     <string name="browse_add_own">Créer ma carte pour « %s »</string>
+    <string name="browse_my_cards">Mes cartes</string>
     <string name="shortcut_study">Réviser</string>
     <string name="shortcut_study_long">Commencer à réviser</string>
     <string name="shortcut_lookup">Rechercher</string>

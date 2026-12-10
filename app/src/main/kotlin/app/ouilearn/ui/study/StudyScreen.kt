@@ -64,6 +64,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -465,8 +466,13 @@ private fun TypedAnswer(state: StudyUiState, vm: StudyViewModel) {
                 }
             }
         }
-        Button(onClick = vm::check, modifier = Modifier.fillMaxWidth(), enabled = state.typed.isNotBlank()) {
-            Text(stringResource(R.string.study_check))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = vm::reveal) {
+                Text(stringResource(R.string.study_show_answer))
+            }
+            Button(onClick = vm::check, modifier = Modifier.weight(1f), enabled = state.typed.isNotBlank()) {
+                Text(stringResource(R.string.study_check))
+            }
         }
     }
 }

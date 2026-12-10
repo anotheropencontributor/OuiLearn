@@ -88,34 +88,30 @@ fun ReminderTimesRow(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             times.forEachIndexed { index, minutes ->
-                InputChip(
-                    selected = false,
-                    onClick = { onEdit(index) },
-                    label = { Text(formatReminderTime(minutes)) },
-                    leadingIcon = {
-                        Icon(
-                            Icons.Outlined.Schedule,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    },
-                    trailingIcon = if (times.size > 1) {
-                        {
-                            IconButton(
-                                onClick = { onRemove(index) },
-                                modifier = Modifier.size(20.dp),
-                            ) {
-                                Icon(
-                                    Icons.Outlined.Close,
-                                    contentDescription = stringResource(R.string.reminder_remove),
-                                    modifier = Modifier.size(16.dp),
-                                )
-                            }
+                val formatted = formatReminderTime(minutes)
+                androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    InputChip(
+                        selected = false,
+                        onClick = { onEdit(index) },
+                        label = { Text(formatted) },
+                        leadingIcon = {
+                            Icon(
+                                Icons.Outlined.Schedule,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        },
+                    )
+                    if (times.size > 1) {
+                        IconButton(onClick = { onRemove(index) }) {
+                            Icon(
+                                Icons.Outlined.Close,
+                                contentDescription = "${stringResource(R.string.reminder_remove)} $formatted",
+                                modifier = Modifier.size(18.dp),
+                            )
                         }
-                    } else {
-                        null
-                    },
-                )
+                    }
+                }
             }
             if (times.size < MAX_REMINDER_TIMES) {
                 AssistChip(

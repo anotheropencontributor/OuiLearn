@@ -189,11 +189,12 @@ class SettingsRepository(context: Context) {
             lastAutoBackup = p[Keys.lastAutoBackup] ?: d.lastAutoBackup,
             reminderMinutes = p[Keys.reminderMinutes] ?: d.reminderMinutes,
             reminderTimes = p[Keys.reminderTimes]
-                ?.mapNotNull { it.toIntOrNull() }
+                ?.mapNotNull { it.toIntOrNull()?.coerceIn(0, 24 * 60 - 1) }
                 ?.distinct()
                 ?.sorted()
+                ?.take(5)
                 ?.ifEmpty { null }
-                ?: listOf(p[Keys.reminderMinutes] ?: d.reminderMinutes),
+                ?: listOf((p[Keys.reminderMinutes] ?: d.reminderMinutes).coerceIn(0, 24 * 60 - 1)),
             decks = p[Keys.decks]?.ifEmpty { null } ?: d.decks,
             topics = p[Keys.topics] ?: d.topics,
             deckVersions = p[Keys.deckVersions]?.split(';')?.mapNotNull { part ->
@@ -256,7 +257,12 @@ class SettingsRepository(context: Context) {
         p[Keys.autoBackup] = s.autoBackup
         p[Keys.autoBackupFolder] = s.autoBackupFolder
         p[Keys.lastAutoBackup] = s.lastAutoBackup
-        val cleanTimes = s.reminderTimes.distinct().sorted().ifEmpty { listOf(s.reminderMinutes) }
+        val cleanTimes = s.reminderTimes
+            .map { it.coerceIn(0, 24 * 60 - 1) }
+            .distinct()
+            .sorted()
+            .take(5)
+            .ifEmpty { listOf(s.reminderMinutes.coerceIn(0, 24 * 60 - 1)) }
         p[Keys.reminderMinutes] = cleanTimes.first()
         p[Keys.reminderTimes] = cleanTimes.map { it.toString() }.toSet()
         p[Keys.decks] = s.decks

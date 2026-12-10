@@ -363,8 +363,8 @@ class WordMarker(
             }
             if (word.endsWith("ir") && word.length > 4) {
                 val stem = word.dropLast(2)
-                forms += listOf("is", "it", "i", "ie", "ies", "issons", "issez", "issent", "issais", "issait", "issaient", "issant",
-                    "irai", "iras", "ira", "irons", "irez", "iront", "irais", "irait").map { stem + it }
+                forms += listOf("is", "it", "i", "ie", "ies", "issons", "issez", "issent", "issais", "issait", "issaient", "issions", "issiez", "issant",
+                    "irai", "iras", "ira", "irons", "irez", "iront", "irais", "irait", "iraient").map { stem + it }
             }
             return forms
         }

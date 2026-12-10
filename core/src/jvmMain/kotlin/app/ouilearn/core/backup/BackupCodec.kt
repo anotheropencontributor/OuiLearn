@@ -65,6 +65,7 @@ class BackupCodec(private val iterations: Int = DEFAULT_ITERATIONS) {
             if (password == null || password.isEmpty()) throw BackupException.PasswordRequired()
             decrypt(bytes, password)
         } else {
+            if (bytes.size > MAX_JSON_BYTES) throw BackupException.Unsupported("Backup is too large")
             bytes
         }
         return BackupFile.decodeJson(plain.toString(Charsets.UTF_8))
@@ -89,6 +90,8 @@ class BackupCodec(private val iterations: Int = DEFAULT_ITERATIONS) {
             gunzip(cipher.doFinal(sealed))
         } catch (e: GeneralSecurityException) {
             throw BackupException.WrongPassword()
+        } catch (e: java.io.IOException) {
+            throw BackupException.Unsupported("Damaged backup")
         }
     }
 

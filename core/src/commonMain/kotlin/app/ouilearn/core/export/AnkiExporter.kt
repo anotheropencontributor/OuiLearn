@@ -88,5 +88,5 @@ object AnkiExporter {
 
     private fun escape(text: String) = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
-    private fun clean(text: String) = text.replace('\t', ' ').replace('\n', ' ')
+    private fun clean(text: String) = text.replace('\t', ' ').replace('\r', ' ').replace('\n', ' ')
 }

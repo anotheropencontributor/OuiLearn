@@ -56,34 +56,47 @@ class AnswerChecker(private val strictAccents: Boolean = false) {
         if (typed.isEmpty()) return AnswerResult(Verdict.Wrong, null)
         val options = entry.en.flatMap { splitOptions(it) }
         options.firstOrNull { normalize(it, accents = false) == typed }?.let { return AnswerResult(Verdict.Correct, it) }
-        options.firstOrNull { isClose(typed, it) }?.let { return AnswerResult(Verdict.Close, it) }
+        options.firstOrNull { isClose(typed, it, french = false) }?.let { return AnswerResult(Verdict.Close, it) }
         return AnswerResult(Verdict.Wrong, null)
     }
 
     private fun compare(typed: String, candidate: String): Verdict? {
-        val target = splitArticle(stripPlaceholders(candidate)).second
-        if (normalize(typed, accents = true) == normalize(target, accents = true)) return Verdict.Correct
-        if (normalize(typed, accents = false) == normalize(target, accents = false)) {
+        val forms = expandFrench(candidate)
+        val strict = normalize(typed, accents = true)
+        if (forms.any { normalize(it, accents = true) == strict }) return Verdict.Correct
+        val loose = normalize(typed, accents = false)
+        if (forms.any { normalize(it, accents = false) == loose }) {
             return if (strictAccents) null else Verdict.CorrectWithAccentSlip
         }
         return null
     }
 
-    private fun isClose(typed: String, candidate: String): Boolean {
+    private fun isClose(typed: String, candidate: String, french: Boolean = true): Boolean {
         val a = normalize(typed, accents = false)
-        val b = normalize(splitArticle(stripPlaceholders(candidate)).second, accents = false)
-        if (b.length < 4) return false
-        return levenshtein(a, b) <= if (b.length < 8) 1 else 2
+        val targets = if (french) expandFrench(candidate) else listOf(candidate)
+        return targets.any { target ->
+            val b = normalize(target, accents = false)
+            b.length >= 4 && levenshtein(a, b) <= if (b.length < 8) 1 else 2
+        }
     }
+
+    private fun expandFrench(candidate: String): List<String> =
+        candidate.split(" / ").flatMap { part ->
+            if ("(e)" in part) listOf(part.replace("(e)", ""), part.replace("(e)", "e")) else listOf(part)
+        }.map { splitArticle(stripPlaceholders(it)).second }.filter { it.isNotBlank() }.distinct()
 
     private fun splitOptions(text: String): List<String> =
         (listOf(text) + text.split(';', ',')).flatMap { part ->
             val base = part.replace(Regex("\\(.*?\\)"), "").trim()
-            listOf(part.trim(), base, base.removePrefix("to ").trim())
+            val withoutTo = if (base.startsWith("to ", ignoreCase = true)) base.drop(3).trim() else base
+            listOf(part.trim(), base, withoutTo)
         }.filter { it.isNotBlank() }.distinct()
 
-    private fun stripPlaceholders(text: String) =
-        text.replace(Regex("\\s*\\+\\s*.*$"), "").replace(Regex("\\(.*?\\)"), "").replace("qqn", "").replace("qqch", "").trim()
+    private fun stripPlaceholders(text: String): String {
+        val base = text.replace(Regex("\\(.*?\\)"), "").replace(Regex("\\s*\\+\\s*.*$"), "").trim()
+        val cleaned = base.replace(Regex("\\b(qqn|qqch)\\b"), "").trim()
+        return if (cleaned.any(Char::isLetter)) cleaned else base
+    }
 
     private fun splitArticle(text: String): Pair<String?, String> {
         val lower = text.lowercase()
@@ -105,7 +118,7 @@ class AnswerChecker(private val strictAccents: Boolean = false) {
         fun normalize(text: String, accents: Boolean): String {
             // Trim first, so a final stop followed by a space ("To fall in love. ") is still ignored.
             var s = text.lowercase().replace('’', '\'').replace('\u00A0', ' ').replace('\u202F', ' ').trim()
-                .replace(Regex("[.!?,;:]+$"), "")
+                .replace(Regex("[.!?,;:…]+$"), "")
             if (!accents) {
                 s = stripAccents(s)
                 s = s.replace("œ", "oe").replace("æ", "ae")

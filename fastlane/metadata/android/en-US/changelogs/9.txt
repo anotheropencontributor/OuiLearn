@@ -1,0 +1,1 @@
+Fixes before 1.0. Typed answers now match cards with slashes, (e) endings, ellipses and bracketed grammar hints, and lesson translations ignore ellipses. The 14-day forecast counts only the directions and regions you study. Backups handle newer formats, damaged gzip data, and Anki line endings more cleanly.

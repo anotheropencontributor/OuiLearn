@@ -128,5 +128,28 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Correct, checker.checkFrench("tomber amoureux ! ", inLove, Region.France).verdict)
         val avoir = inLove.copy(en = listOf("to have; to own, to possess"))
         assertEquals(Verdict.Correct, checker.checkEnglish("own", avoir).verdict)
+        val embark = inLove.copy(en = listOf("To embark (upon)"))
+        assertEquals(Verdict.Correct, checker.checkEnglish("embark", embark).verdict)
+    }
+
+    @Test
+    fun bundledCardNotationMatchesTypedAnswers() {
+        val flemme = inLove.copy(term = "avoir la flemme (de + infinitif)")
+        assertEquals(Verdict.Correct, checker.checkFrench("avoir la flemme", flemme, Region.France).verdict)
+
+        val ellipsis = inLove.copy(term = "je m'appelle…")
+        assertEquals(Verdict.Correct, checker.checkFrench("je m'appelle", ellipsis, Region.France).verdict)
+
+        val slash = inLove.copy(term = "s'il vous plaît / s'il te plaît")
+        assertEquals(Verdict.Correct, checker.checkFrench("s'il vous plaît", slash, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("s'il te plaît", slash, Region.France).verdict)
+
+        val feminine = inLove.copy(term = "enchanté(e)")
+        assertEquals(Verdict.Correct, checker.checkFrench("enchanté", feminine, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("enchantée", feminine, Region.France).verdict)
+
+        val qqn = inLove.copy(term = "qqn / qqch")
+        assertEquals(Verdict.Correct, checker.checkFrench("qqn", qqn, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("qqch", qqn, Region.France).verdict)
     }
 }

@@ -58,7 +58,7 @@ class Fsrs(
 
     fun retrievability(memory: Memory, now: Long): Double {
         val last = memory.lastReview ?: return 0.0
-        if (memory.state == CardState.New) return 0.0
+        if (memory.state == CardState.New || memory.stability <= 0.0) return 0.0
         val elapsed = max(0.0, (now - last) / DAY_MS)
         return (1 + factor * elapsed / memory.stability).pow(decay)
     }
@@ -69,8 +69,8 @@ class Fsrs(
     fun review(memory: Memory, rating: Rating, now: Long, fuzz: Boolean = enableFuzz): Scheduled {
         val elapsedDays = memory.lastReview?.let { (now - it) / DAY_MS } ?: 0.0
         val r = retrievability(memory, now)
-        var s = memory.stability
-        var d = memory.difficulty
+        var s = if (memory.state == CardState.New) memory.stability else max(memory.stability, MIN_STABILITY)
+        var d = if (memory.state == CardState.New) memory.difficulty else memory.difficulty.coerceIn(1.0, 10.0)
         val g = rating.grade
 
         when {
@@ -112,21 +112,22 @@ class Fsrs(
         now: Long,
         fuzz: Boolean,
     ): Scheduled {
-        if (steps.isEmpty() || (step >= steps.size && rating != Rating.Again)) return graduate(memory, now, fuzz)
+        val index = step.coerceAtLeast(0)
+        if (steps.isEmpty() || (index >= steps.size && rating != Rating.Again)) return graduate(memory, now, fuzz)
         return when (rating) {
             Rating.Again -> schedule(memory.copy(state = state, step = 0), steps[0], now)
             Rating.Hard -> {
                 val interval = when {
-                    step == 0 && steps.size == 1 -> steps[0] * 1.5
-                    step == 0 -> (steps[0] + steps[1]) / 2
-                    else -> steps[step]
+                    index == 0 && steps.size == 1 -> steps[0] * 1.5
+                    index == 0 -> (steps[0] + steps[1]) / 2
+                    else -> steps[index]
                 }
-                schedule(memory.copy(state = state, step = step), interval, now)
+                schedule(memory.copy(state = state, step = index), interval, now)
             }
-            Rating.Good -> if (step + 1 >= steps.size) {
+            Rating.Good -> if (index + 1 >= steps.size) {
                 graduate(memory, now, fuzz)
             } else {
-                schedule(memory.copy(state = state, step = step + 1), steps[step + 1], now)
+                schedule(memory.copy(state = state, step = index + 1), steps[index + 1], now)
             }
             Rating.Easy -> graduate(memory, now, fuzz)
         }

@@ -118,6 +118,10 @@ class BackupFormatTest {
         val future = String(bytes("0.4.0-alpha.ouilearn"), Charsets.UTF_8).replaceFirst("\"version\":1", "\"version\":2")
         val error = assertFailsWith<BackupException.Unsupported> { BackupFile.decodeJson(future) }
         assertEquals("Made by a newer version of OuiLearn", error.message)
+
+        val incompatible = """{"format":"ouilearn-backup","version":2,"cards":"not-a-list"}"""
+        val incompatibleError = assertFailsWith<BackupException.Unsupported> { BackupFile.decodeJson(incompatible) }
+        assertEquals("Made by a newer version of OuiLearn", incompatibleError.message)
     }
 
     /** When the format gains a field, add a backup from that version and point this test at it. */

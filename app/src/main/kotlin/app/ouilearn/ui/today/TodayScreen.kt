@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
@@ -374,14 +375,24 @@ private fun EasierWordsCard(
                     Text(stringResource(R.string.today_easier_pick), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .toggleable(
+                        value = mixIntoNew,
+                        role = androidx.compose.ui.semantics.Role.Switch,
+                        onValueChange = onToggleMix,
+                    )
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     stringResource(R.string.settings_mix_easier),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f).padding(end = 12.dp),
                 )
-                androidx.compose.material3.Switch(checked = mixIntoNew, onCheckedChange = onToggleMix)
+                androidx.compose.material3.Switch(checked = mixIntoNew, onCheckedChange = null)
             }
         }
     }

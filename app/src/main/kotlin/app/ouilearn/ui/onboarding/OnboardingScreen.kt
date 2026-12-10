@@ -119,14 +119,17 @@ private val CANADIAN_TIME_ZONES = setOf(
     "America/Yellowknife",
 )
 
-private fun isInCanada(appLocales: android.os.LocaleList): Boolean {
-    fun hasCanada(list: android.os.LocaleList): Boolean =
-        (0 until list.size()).any { list[it].country.equals("CA", ignoreCase = true) }
-    if (hasCanada(appLocales)) return true
-    if (hasCanada(android.content.res.Resources.getSystem().configuration.locales)) return true
+private fun hasCanadaLocale(list: android.os.LocaleList): Boolean =
+    (0 until list.size()).any { list[it].country.equals("CA", ignoreCase = true) }
+
+private fun systemInCanada(): Boolean {
+    if (hasCanadaLocale(android.content.res.Resources.getSystem().configuration.locales)) return true
     val tz = java.util.TimeZone.getDefault().id
     return tz.startsWith("Canada/") || tz in CANADIAN_TIME_ZONES
 }
+
+private fun isInCanada(appLocales: android.os.LocaleList): Boolean =
+    hasCanadaLocale(appLocales) || systemInCanada()
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -138,6 +141,7 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
     var level by rememberSaveable { mutableStateOf(Level.A1) }
     // People in Canada most likely want Québec French; everyone else starts on France. Either can be changed.
     val inCanada = isInCanada(LocalConfiguration.current.locales)
+    val inCanadaBySystem = systemInCanada()
     var region by rememberSaveable { mutableStateOf(if (inCanada) Region.Quebec else Region.France) }
     var regionTouched by rememberSaveable { mutableStateOf(false) }
     var studyOther by rememberSaveable { mutableStateOf(true) }
@@ -233,7 +237,7 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                                 onPick = { lang ->
                                     if (!regionTouched) {
                                         if (lang == AppLanguage.QuebecFrench) region = Region.Quebec
-                                        else if (lang == AppLanguage.French && !inCanada) region = Region.France
+                                        else if (lang == AppLanguage.French && !inCanadaBySystem) region = Region.France
                                     }
                                 },
                             )

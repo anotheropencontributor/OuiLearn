@@ -2,6 +2,34 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 1.0.0-rc.7 (versionCode 10)
+
+Polish, onboarding, Progress, Browse and quality-of-life improvements from real-device testing ahead of 1.0.0.
+
+### Onboarding, defaults and Settings
+
+- Streamlined first-run setup into 3 default steps (**Welcome**, **Your French**, **Pace & Start**) plus an optional **Customize more** step, with a single primary **Start** button and a secondary **Check them** button for learners starting above A1.
+- Improved Canada to Québec French auto-detection (checking all app and system locales plus Canadian time zones, and syncing with the Québec French UI picker).
+- Adjusted pace presets to Day-1 reachable daily goals (Light 8/15, Steady 15/25, Intense 30/50) and enabled sound effects, region-specific cards, and mixing easier words by default.
+- Clarified "region-specific" wording across English, France French and Québec French.
+- **Settings** search now matches unselected options and filter chips (e.g. searching `dark`, `Québec`, `A1`, `idioms`); hid **Pure black in dark mode** in Light theme, added a sound preview when enabling sound effects, and added a message when system TTS settings are unavailable.
+
+### Progress and multiple reminders
+
+- Added support for up to 5 daily reminders in both **Progress** and **Settings**, with tap-to-edit time chips, per-slot scheduling, backup compatibility (`reminder_times` synced with `reminder_minutes`), and a snackbar link to Android notification settings if permission is denied.
+- Refreshed the **Study calendar** with month headers, weekday labels, and tap-to-inspect day details.
+- Refreshed the **Last 30 days** and **Next 14 days** charts with Y-axis scale labels, horizontal gridlines, a dashed daily-goal line, X-axis date ticks, and tap-to-inspect bar values.
+
+### Navigation, Browse, Study, Custom cards and Learn
+
+- Fixed **Reset OuiLearn** flickering in a loop and failing to land directly on Onboarding, and cleared saved tab back-stack states on reset.
+- Moved **Learn** to the second bottom-bar tab (**Today**, **Learn**, **Browse**, **Progress**, **Settings**).
+- Redesigned **Browse** with a **Sort** dropdown (By level, A–Z, By status), a **Filters** bottom sheet (Status, Level, Kind, Region, My cards), dismissible active filter chips, and a result count.
+- Tapping a conjugated or inflected word in lessons, reading or situations now shows the form from the text above its dictionary headword.
+- Reused the French accent bar across Study, Lesson translation exercises, Mistakes drills, and Custom Card fields, and automatically hid the keyboard after checking typed answers.
+- New custom cards now default to your starting level, are prioritised for your next session, request a French keyboard, and confirm before discarding unsaved edits.
+- Added a primary **Practise** button at the top of each lesson, routed Back during lesson practise to the lesson page, sorted **Reading** with your own level first, synced **Lessons** level chips with Settings changes, added audio playback on revealed **Situations** practise phrases, and fixed button/card alignment and accessibility across Today, Situations, PickWords, Triage and Entry.
+
 ## 1.0.0-rc.6 (versionCode 9)
 
 Pre-release improvements, expanded Reading library, Progress UX upgrades, code hardening and bug fixes ahead of 1.0.0.

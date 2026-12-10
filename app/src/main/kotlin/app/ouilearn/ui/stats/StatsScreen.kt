@@ -36,7 +36,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -345,13 +347,13 @@ private fun ChartCard(
             Row(Modifier.fillMaxWidth().height(132.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 // Y-axis scale labels aligned with the top, middle, and bottom gridlines.
                 Column(
-                    Modifier.width(28.dp).fillMaxHeight(),
+                    Modifier.widthIn(min = 28.dp).fillMaxHeight().clearAndSetSemantics {},
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.End,
                 ) {
-                    Text("$ceiling", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("${ceiling / 2}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("0", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("$ceiling", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
+                    Text("${ceiling / 2}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
+                    Text("0", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
                 }
                 Canvas(
                     Modifier
@@ -453,11 +455,11 @@ private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goal: Int, modifier: 
         val out = MutableList<String?>(weeks) { null }
         var lastMonth = -1
         var lastLabelWeek = -3
-        for (w in 0 until weeks) {
+        for (w in 0 until weeks - 1) {
             val d = days.getOrNull(w * 7)?.first ?: continue
             if (d.monthValue != lastMonth) {
                 lastMonth = d.monthValue
-                if (w - lastLabelWeek >= 2) {
+                if (w - lastLabelWeek >= 3) {
                     out[w] = d.format(monthFormatter)
                     lastLabelWeek = w
                 }
@@ -483,7 +485,7 @@ private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goal: Int, modifier: 
             )
             val dayLabelWidth = 18.dp
             // Month headers aligned to week columns.
-            Row(Modifier.fillMaxWidth().padding(start = dayLabelWidth + 6.dp)) {
+            Row(Modifier.fillMaxWidth().padding(start = dayLabelWidth + 6.dp).clearAndSetSemantics {}) {
                 monthLabels.forEach { label ->
                     Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                         if (label != null) {
@@ -506,15 +508,17 @@ private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goal: Int, modifier: 
                 val gridHeight = cellDp * 7 + gapDp * 6
                 Row(Modifier.fillMaxWidth().height(gridHeight), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Column(
-                        Modifier.width(dayLabelWidth).fillMaxHeight(),
+                        Modifier.width(dayLabelWidth).fillMaxHeight().clearAndSetSemantics {},
                         verticalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        weekdayLabels.forEachIndexed { rowIdx, letter ->
+                        weekdayLabels.filterIndexed { rowIdx, _ -> rowIdx % 2 == 0 }.forEach { letter ->
                             Text(
-                                if (rowIdx % 2 == 0) letter else "",
+                                letter,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.End,
+                                maxLines = 1,
+                                softWrap = false,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -728,9 +732,19 @@ private fun GoalsAndRemindersCard(
                 onChange = onNewPerDay,
             )
             HorizontalDivider()
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .toggleable(
+                        value = settings.remindersEnabled,
+                        role = androidx.compose.ui.semantics.Role.Switch,
+                        onValueChange = onToggleReminder,
+                    )
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(stringResource(R.string.settings_reminder_enabled), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                Switch(checked = settings.remindersEnabled, onCheckedChange = onToggleReminder)
+                Switch(checked = settings.remindersEnabled, onCheckedChange = null)
             }
             if (settings.remindersEnabled) {
                 ReminderTimesRow(

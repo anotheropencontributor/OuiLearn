@@ -61,7 +61,12 @@ object Reminders {
             work.cancelAllWorkByTag(SLOT_TAG)
             return
         }
-        val desired = settings.reminderTimes.distinct().sorted().ifEmpty { listOf(settings.reminderMinutes) }
+        val desired = settings.reminderTimes
+            .map { it.coerceIn(0, 24 * 60 - 1) }
+            .distinct()
+            .sorted()
+            .take(5)
+            .ifEmpty { listOf(settings.reminderMinutes.coerceIn(0, 24 * 60 - 1)) }
         val desiredTags = desired.map { "time-$it" }.toSet()
         val existing = runCatching { work.getWorkInfosByTag(SLOT_TAG).get() }.getOrNull().orEmpty()
         existing.filter { !it.state.isFinished && it.tags.none { tag -> tag in desiredTags } }

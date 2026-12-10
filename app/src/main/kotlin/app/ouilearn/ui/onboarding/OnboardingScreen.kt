@@ -249,7 +249,6 @@ fun OnboardingScreen(onDone: () -> Unit, onTriage: () -> Unit = {}) {
                             Spacer(Modifier.height(4.dp))
                             Point(stringResource(R.string.onboarding_how_1_title), stringResource(R.string.onboarding_how_1))
                             Point(stringResource(R.string.onboarding_how_2_title), stringResource(R.string.onboarding_how_2))
-                            Point(stringResource(R.string.onboarding_how_3_title), stringResource(R.string.onboarding_how_3))
                             LanguagePicker(
                                 onPick = { lang ->
                                     if (!regionTouched) {
@@ -277,7 +276,7 @@ fun OnboardingScreen(onDone: () -> Unit, onTriage: () -> Unit = {}) {
                             Toggle(stringResource(R.string.onboarding_study_other), studyOther) { studyOther = it }
                             Question(stringResource(R.string.onboarding_level))
                             Hint(stringResource(R.string.onboarding_level_cefr))
-                            SelfCheck(onSuggest = { level = it })
+                            app.ouilearn.ui.components.LevelCheckCard(onSuggest = { level = it })
                             Options(Level.entries, level, { level = it }) { l -> levelTitle(l) to levelSummary(l) }
                             Hint(stringResource(R.string.onboarding_level_help))
                         }
@@ -465,74 +464,6 @@ private fun Point(title: String, body: String) {
     }
 }
 
-private val canDo = listOf(
-    R.string.selfcheck_a1,
-    R.string.selfcheck_a2,
-    R.string.selfcheck_b1,
-    R.string.selfcheck_b2,
-    R.string.selfcheck_c1,
-    R.string.selfcheck_c2,
-)
-
-/**
- * Six "I can…" statements, one per level, roughly as the CEFR describes them. The suggested
- * starting level is the first one the learner can't yet do, so ticking nothing suggests A1.
- */
-@Composable
-private fun SelfCheck(onSuggest: (Level) -> Unit) {
-    var open by rememberSaveable { mutableStateOf(false) }
-    var ticked by rememberSaveable { mutableStateOf(emptyList<Int>()) }
-    Surface(
-        shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Button) { open = !open }
-                    .padding(vertical = 6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(stringResource(R.string.selfcheck_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                Text(
-                    stringResource(if (open) R.string.selfcheck_hide else R.string.selfcheck_open),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-            }
-            if (open) {
-                Text(
-                    stringResource(R.string.selfcheck_intro),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(bottom = 4.dp),
-                )
-                canDo.forEachIndexed { i, text ->
-                    val checked = i in ticked
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .toggleable(checked, role = Role.Checkbox) {
-                                ticked = if (checked) ticked - i else ticked + i
-                                val reached = (0..canDo.lastIndex).takeWhile { it in ticked }.size
-                                onSuggest(Level.entries[reached.coerceAtMost(Level.entries.lastIndex)])
-                            }
-                            .padding(vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Checkbox(checked = checked, onCheckedChange = null)
-                        Spacer(Modifier.width(12.dp))
-                        Text(stringResource(text), style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
-            }
-        }
-    }
-}
 
 @Composable
 private fun Toggle(title: String, checked: Boolean, summary: String? = null, onChange: (Boolean) -> Unit) {

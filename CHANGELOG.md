@@ -29,6 +29,7 @@ Polish, onboarding, Progress, Browse and quality-of-life improvements from real-
 - Reused the French accent bar across Study, Lesson translation exercises, Mistakes drills, and Custom Card fields, and automatically hid the keyboard after checking typed answers.
 - New custom cards now default to your starting level, are prioritised for your next session, request a French keyboard, and confirm before discarding unsaved edits.
 - Added a primary **Practise** button at the top of each lesson, routed Back during lesson practise to the lesson page, sorted **Reading** with your own level first, synced **Lessons** level chips with Settings changes, added audio playback on revealed **Situations** practise phrases, and fixed button/card alignment and accessibility across Today, Situations, PickWords, Triage and Entry.
+- Added `CODE_OF_CONDUCT.md`, `ACCESSIBILITY.md`, an accessibility issue template, and an accessibility checklist item in the pull request template.
 
 ## 1.0.0-rc.6 (versionCode 9)
 

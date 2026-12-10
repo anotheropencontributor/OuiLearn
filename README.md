@@ -36,8 +36,8 @@ Lessons, stories, situations, mistakes and word pages link to each other. From a
 
 ### Keeping going
 
-- **Progress** has a study calendar, **Words that trip you up** (the ones you keep forgetting), your retention and some charts.
-- Daily goals, streaks, a reminder, a home-screen widget and shortcuts on the app icon.
+- **Progress** has a study calendar, **Words that trip you up** (the ones you keep forgetting), your retention, and interactive 30-day and 14-day charts.
+- Daily goals, streaks, up to five daily reminders, a home-screen widget and shortcuts on the app icon.
 - The small **(i)** next to a feature explains what it does and has its settings.
 
 ### Settings and your data

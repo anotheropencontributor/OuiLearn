@@ -219,7 +219,8 @@
     <string name="settings_language">Langue de l’application</string>
     <string name="language_system">Langue du téléphone</string>
     <string name="settings_theme">Thème</string>
-    <string name="theme_system">Comme le système</string>
+    <string name="theme_system_light">Comme le système (clair)</string>
+    <string name="theme_system_dark">Comme le système (sombre)</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
     <string name="settings_reminders">Rappels</string>

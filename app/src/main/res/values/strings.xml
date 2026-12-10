@@ -232,7 +232,8 @@
     <string name="language_french_ca" translatable="false">Français (Québec)</string>
     <string name="onboarding_language" translatable="false">Language · Langue</string>
     <string name="settings_theme">Theme</string>
-    <string name="theme_system">Follow system</string>
+    <string name="theme_system_light">Follow system (light)</string>
+    <string name="theme_system_dark">Follow system (dark)</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="settings_reminders">Reminders</string>

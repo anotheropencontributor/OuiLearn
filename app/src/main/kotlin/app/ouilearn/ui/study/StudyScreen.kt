@@ -46,6 +46,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.TaskAlt
 import androidx.compose.material3.Button
@@ -72,6 +73,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -79,6 +81,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -103,6 +106,7 @@ import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
+import app.ouilearn.feedback.Feedback
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.Headword
@@ -113,6 +117,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.formatInterval
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.typeLabel
+import app.ouilearn.ui.entry.ReportDialog
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animMs
 import app.ouilearn.ui.theme.animSpring
@@ -124,6 +129,8 @@ fun StudyScreen(topic: String?, onClose: () -> Unit, onOpenEntry: (String) -> Un
     val vm = appViewModel(key = "study-$topic") { StudyViewModel(it, topic) }
     val state by vm.state.collectAsStateWithLifecycle()
     var menuOpen by remember { mutableStateOf(false) }
+    var reportOpen by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
     val view = LocalView.current
     DisposableEffect(state.settings.keepScreenOn) {
         view.keepScreenOn = state.settings.keepScreenOn
@@ -148,6 +155,11 @@ fun StudyScreen(topic: String?, onClose: () -> Unit, onOpenEntry: (String) -> Un
                         Icon(Icons.AutoMirrored.Outlined.Undo, contentDescription = stringResource(R.string.action_undo))
                     }
                     if (state.card != null) {
+                        if (state.entry != null) {
+                            IconButton(onClick = { reportOpen = true }) {
+                                Icon(Icons.Outlined.Flag, contentDescription = stringResource(R.string.report_title))
+                            }
+                        }
                         Box {
                             IconButton(onClick = { menuOpen = true }) {
                                 Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.action_more))
@@ -200,6 +212,18 @@ fun StudyScreen(topic: String?, onClose: () -> Unit, onOpenEntry: (String) -> Un
                 if (state.settings.celebrations) Confetti(trigger = c)
                 CelebrationBanner(c, onDismiss = vm::dismissCelebration, modifier = Modifier.align(Alignment.TopCenter))
             }
+        }
+    }
+
+    if (reportOpen) {
+        state.entry?.let { entry ->
+            ReportDialog(
+                onDismiss = { reportOpen = false },
+                onSend = { problem, comment ->
+                    reportOpen = false
+                    Feedback.reportCard(context, entry, problem, comment)
+                },
+            )
         }
     }
 }

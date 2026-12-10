@@ -124,8 +124,8 @@ private class Tab(val route: Any, val label: Int, val icon: ImageVector, val mat
 
 private val tabs = listOf(
     Tab(TodayRoute, R.string.nav_today, Icons.Outlined.WbSunny) { it.hasRoute<TodayRoute>() },
-    Tab(BrowseRoute, R.string.nav_browse, Icons.Outlined.Search) { it.hasRoute<BrowseRoute>() },
     Tab(PhrasebookRoute, R.string.nav_phrasebook, Icons.Outlined.ChatBubbleOutline) { it.hasRoute<PhrasebookRoute>() },
+    Tab(BrowseRoute, R.string.nav_browse, Icons.Outlined.Search) { it.hasRoute<BrowseRoute>() },
     Tab(ProgressRoute, R.string.nav_progress, Icons.Outlined.Insights) { it.hasRoute<ProgressRoute>() },
     Tab(SettingsRoute, R.string.nav_settings, Icons.Outlined.Settings) { it.hasRoute<SettingsRoute>() },
 )
@@ -386,6 +386,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                                 popUpTo<TodayRoute> { saveState = true }
                                 launchSingleTop = true
                                 restoreState = false
+                            }
+                        },
+                        onResetDone = {
+                            nav.navigate(OnboardingRoute) {
+                                popUpTo(nav.graph.id) { inclusive = true }
+                                launchSingleTop = true
                             }
                         },
                     ) }

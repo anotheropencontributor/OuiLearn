@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -169,6 +170,10 @@ class TodayViewModel(private val container: AppContainer) : ViewModel() {
             lessons.state,
         ) { s, t, u, topics, l -> TodayUi(s, t, u, topics, l) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun setMixEasierWords(on: Boolean) {
+        viewModelScope.launch { container.settings.update { it.copy(mixEasierWords = on) } }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -213,9 +218,12 @@ fun TodayScreen(
         ) {
             GoalCard(settings, today, Modifier.entrance(rememberEntrance(0)))
 
-            Row(Modifier.entrance(rememberEntrance(1)), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                CountCard(stringResource(R.string.today_due), today.dueNow, Icons.Outlined.Replay, Modifier.weight(1f))
-                CountCard(stringResource(R.string.today_new), today.newAvailable, Icons.Outlined.AutoAwesome, Modifier.weight(1f))
+            Row(
+                Modifier.entrance(rememberEntrance(1)).height(androidx.compose.foundation.layout.IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                CountCard(stringResource(R.string.today_due), today.dueNow, Icons.Outlined.Replay, Modifier.weight(1f).fillMaxHeight())
+                CountCard(stringResource(R.string.today_new), today.newAvailable, Icons.Outlined.AutoAwesome, Modifier.weight(1f).fillMaxHeight())
             }
 
             val hasWork = today.dueNow + today.newAvailable > 0
@@ -260,7 +268,14 @@ fun TodayScreen(
             }
 
             if (untriaged > 0) {
-                EasierWordsCard(untriaged, onTriage, onPickWords, Modifier.entrance(rememberEntrance(order++)))
+                EasierWordsCard(
+                    count = untriaged,
+                    mixIntoNew = settings.mixEasierWords,
+                    onToggleMix = vm::setMixEasierWords,
+                    onSort = onTriage,
+                    onPick = onPickWords,
+                    modifier = Modifier.entrance(rememberEntrance(order++)),
+                )
             }
 
             val focused = topics.filter { it.id in settings.topics }.joinToString(", ") { it.title(french) }
@@ -308,14 +323,24 @@ private fun LessonCard(lesson: Lesson, lessons: LessonsUi, french: Boolean, onOp
                 Spacer(Modifier.width(12.dp))
                 Text(lesson.level.name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             }
-            TextButton(onClick = onAll, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.today_lessons_all)) }
+            Spacer(Modifier.height(12.dp))
+            OutlinedButton(onClick = onAll, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.today_lessons_all))
+            }
         }
     }
 }
 
 /** Easier words not sorted yet, with both ways to deal with them: one at a time, or ticked from a list. */
 @Composable
-private fun EasierWordsCard(count: Int, onSort: () -> Unit, onPick: () -> Unit, modifier: Modifier = Modifier) {
+private fun EasierWordsCard(
+    count: Int,
+    mixIntoNew: Boolean,
+    onToggleMix: (Boolean) -> Unit,
+    onSort: () -> Unit,
+    onPick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     OutlinedCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -329,9 +354,34 @@ private fun EasierWordsCard(count: Int, onSort: () -> Unit, onPick: () -> Unit, 
                 Text(pluralStringResource(R.plurals.today_triage_count, count, count), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 InfoButton(FeatureInfo.EasierWords)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalButton(onClick = onSort, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.today_easier_sort)) }
-                OutlinedButton(onClick = onPick, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.today_easier_pick)) }
+            Row(
+                Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                val pad = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+                FilledTonalButton(
+                    onClick = onSort,
+                    contentPadding = pad,
+                    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.today_easier_sort), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                }
+                OutlinedButton(
+                    onClick = onPick,
+                    contentPadding = pad,
+                    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.today_easier_pick), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                }
+            }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.settings_mix_easier),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f).padding(end = 12.dp),
+                )
+                androidx.compose.material3.Switch(checked = mixIntoNew, onCheckedChange = onToggleMix)
             }
         }
     }

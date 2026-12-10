@@ -181,14 +181,14 @@ private fun TopicCard(topic: Topic, count: TopicCount?, focused: Boolean, first:
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(
                     selected = focused,
                     onClick = onFocus,
                     label = { Text(stringResource(if (focused) R.string.topics_focused else R.string.topics_focus)) },
                 )
-                Spacer(Modifier.weight(1f).width(8.dp))
-                FilledTonalButton(onClick = onStudy) { Text(stringResource(R.string.topics_study)) }
+                Spacer(Modifier.weight(1f))
+                FilledTonalButton(onClick = onStudy) { Text(stringResource(R.string.topics_study), textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
             }
         }
     }

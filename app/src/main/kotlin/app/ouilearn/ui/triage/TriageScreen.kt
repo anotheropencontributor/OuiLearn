@@ -19,8 +19,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -324,13 +326,13 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                 Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SortButton(R.string.triage_learn, R.string.triage_learn_help, Modifier.weight(1f), filled = true) { sort(Sort.Learn) }
-                    SortButton(R.string.triage_unsure, R.string.triage_unsure_help, Modifier.weight(1f)) { sort(Sort.Unsure) }
+                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SortButton(R.string.triage_learn, R.string.triage_learn_help, Modifier.weight(1f).fillMaxHeight(), filled = true) { sort(Sort.Learn) }
+                    SortButton(R.string.triage_unsure, R.string.triage_unsure_help, Modifier.weight(1f).fillMaxHeight()) { sort(Sort.Unsure) }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SortButton(R.string.triage_familiar, R.string.triage_familiar_help, Modifier.weight(1f)) { sort(Sort.Familiar) }
-                    SortButton(R.string.triage_ignore, R.string.triage_ignore_help, Modifier.weight(1f)) { sort(Sort.Ignore) }
+                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SortButton(R.string.triage_familiar, R.string.triage_familiar_help, Modifier.weight(1f).fillMaxHeight()) { sort(Sort.Familiar) }
+                    SortButton(R.string.triage_ignore, R.string.triage_ignore_help, Modifier.weight(1f).fillMaxHeight()) { sort(Sort.Ignore) }
                 }
             }
         }
@@ -340,6 +342,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
 /** A sorting choice with a one-line reminder of what it does, so no choice is a guess. */
 @Composable
 private fun SortButton(label: Int, help: Int, modifier: Modifier = Modifier, filled: Boolean = false, onClick: () -> Unit) {
+    val pad = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)
     val content: @Composable RowScope.() -> Unit = {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(label), textAlign = TextAlign.Center)
@@ -347,8 +350,8 @@ private fun SortButton(label: Int, help: Int, modifier: Modifier = Modifier, fil
         }
     }
     if (filled) {
-        FilledTonalButton(onClick = onClick, modifier = modifier.heightIn(min = 64.dp), content = content)
+        FilledTonalButton(onClick = onClick, contentPadding = pad, modifier = modifier.heightIn(min = 64.dp), content = content)
     } else {
-        OutlinedButton(onClick = onClick, modifier = modifier.heightIn(min = 64.dp), content = content)
+        OutlinedButton(onClick = onClick, contentPadding = pad, modifier = modifier.heightIn(min = 64.dp), content = content)
     }
 }

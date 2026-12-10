@@ -613,6 +613,20 @@
     <string name="lookup_title">Look up</string>
     <string name="browse_add_own">Add “%s” as your own card</string>
     <string name="browse_my_cards">My cards</string>
+    <string name="browse_filters">Filters</string>
+    <string name="browse_filters_count">Filters (%d)</string>
+    <string name="browse_clear_filters">Clear all</string>
+    <string name="browse_sort_level">Level</string>
+    <string name="browse_sort_az">A–Z</string>
+    <string name="browse_sort_status">Status</string>
+    <string name="browse_filter_status">Status</string>
+    <string name="browse_filter_level">Level</string>
+    <string name="browse_filter_type">Kind</string>
+    <string name="browse_filter_region">Region</string>
+    <plurals name="browse_result_count">
+        <item quantity="one">%d card</item>
+        <item quantity="other">%d cards</item>
+    </plurals>
     <string name="shortcut_study">Study</string>
     <string name="shortcut_study_long">Start studying</string>
     <string name="shortcut_lookup">Look up</string>
@@ -746,6 +760,7 @@
     <string name="settings_mark_words_summary">A dashed line under words at or above your level that you haven\'t learned yet, in lessons, situations and reading. Tap any word to see what it means.</string>
     <string name="word_add">Add to my new cards</string>
     <string name="word_added">Added. It comes first among your new cards.</string>
+    <string name="word_form_in_text">In text: "%s" · form of</string>
     <string name="word_status_new">You haven\'t studied this one yet.</string>
     <string name="word_status_queued">Coming up first in your new cards.</string>
     <string name="word_status_learning">Already in your reviews.</string>

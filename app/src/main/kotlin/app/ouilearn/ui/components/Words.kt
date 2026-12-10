@@ -101,7 +101,7 @@ import kotlinx.coroutines.launch
  */
 data class FoundWord(val start: Int, val end: Int, val surface: String, val word: MarkWord?, val underline: Boolean) {
     /** What opens when it is tapped: the word, or a stand-in that says OuiLearn doesn't have it. */
-    fun tapped(): MarkWord = word ?: MarkWord(WordMarks.UNKNOWN_PREFIX + surface, surface, "", Level.C2)
+    fun tapped(): MarkWord = word?.copy(surface = surface) ?: MarkWord(WordMarks.UNKNOWN_PREFIX + surface, surface, "", Level.C2, surface = surface)
 }
 
 /**
@@ -150,6 +150,8 @@ data class WordSheetUi(
     val added: Boolean = false,
     /** For a grammar word: how it is used, beyond the meaning. */
     val note: String? = null,
+    /** The form as written in the sentence when it differs from the dictionary headword. */
+    val surface: String? = null,
 )
 
 /**
@@ -197,24 +199,24 @@ class WordTools(
     fun open(word: MarkWord) {
         sheetJob?.cancel()
         _sheet.value = when {
-            word.id.startsWith(WordMarks.GLOSSARY_PREFIX) -> WordSheetUi(null, word.term, word.gloss)
+            word.id.startsWith(WordMarks.GLOSSARY_PREFIX) -> WordSheetUi(null, word.term, word.gloss, surface = word.surface)
             word.id.startsWith(WordMarks.UNKNOWN_PREFIX) -> WordSheetUi(null, word.term, "", status = WordStatus.Unknown)
-            word.grammar -> WordSheetUi(null, word.term, word.gloss, status = WordStatus.Grammar, note = word.note)
+            word.grammar -> WordSheetUi(null, word.term, word.gloss, status = WordStatus.Grammar, note = word.note, surface = word.surface)
             else -> {
-                openEntry(word.id)
+                openEntry(word.id, word.surface)
                 return
             }
         }
     }
 
-    fun openEntry(id: String) {
+    fun openEntry(id: String, surface: String? = null) {
         // A word tapped earlier, still loading, must not replace this one.
         sheetJob?.cancel()
         sheetJob = scope.launch {
             val entry = container.deck.get(id) ?: return@launch
             val region = container.settings.current().region
             val cards = container.database.cards().forEntry(id)
-            _sheet.value = WordSheetUi(id, entry.termFor(region), entry.en.joinToString("; "), entry, statusOf(cards))
+            _sheet.value = WordSheetUi(id, entry.termFor(region), entry.en.joinToString("; "), entry, statusOf(cards), surface = surface)
         }
     }
 
@@ -359,6 +361,14 @@ fun WordSheet(
             Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            val formInText = ui.surface?.trim()?.takeIf { it.isNotEmpty() && !it.equals(ui.term.trim(), ignoreCase = true) }
+            if (formInText != null) {
+                Text(
+                    stringResource(R.string.word_form_in_text, formInText),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     fr(ui.term),

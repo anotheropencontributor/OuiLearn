@@ -276,7 +276,7 @@ fun ReadingScreen(
                     Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(stringResource(R.string.reading_glossary), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                         text.glossary.forEach { g ->
-                            Row {
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Text(fr(g.term), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current), modifier = Modifier.weight(0.4f))
                                 Text(g.en, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.6f))
                             }

@@ -18,22 +18,34 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
@@ -42,20 +54,26 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -65,13 +83,17 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.AppContainer
 import app.ouilearn.R
 import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animSpring
 import kotlinx.coroutines.Dispatchers
@@ -99,12 +121,20 @@ fun EntryRow.status(): Status = when (flagRank) {
     }
 }
 
+enum class BrowseSort { Level, Alphabetical, Status }
+
 data class BrowseFilter(
     val query: String = "",
     val status: Status? = null,
     val level: Level? = null,
+    val type: EntryType? = null,
+    val region: Region? = null,
     val customOnly: Boolean = false,
-)
+    val sort: BrowseSort = BrowseSort.Level,
+) {
+    val activeCount: Int
+        get() = listOf(status != null, level != null, type != null, region != null, customOnly).count { it }
+}
 
 /**
  * Matches the search box against an entry's search text (its term, meanings, variants, synonyms and
@@ -167,12 +197,17 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             search.matches(row.searchText) &&
                 (!f.customOnly || row.custom) &&
                 (f.status == null || row.status() == f.status) &&
-                (f.level == null || row.level == f.level.name)
+                (f.level == null || row.level == f.level.name) &&
+                (f.type == null || row.type == f.type.name) &&
+                (f.region == null || row.region == f.region.name)
+        }.map { row -> terms[row.id]?.let { row.copy(term = it) } ?: row }
+        // Best search matches first; when not searching, apply the learner's chosen sort order.
+        when {
+            !search.isEmpty -> found.sortedBy { search.rank(it.searchText) }
+            f.sort == BrowseSort.Alphabetical -> found.sortedBy { AnswerChecker.normalize(it.term, accents = false) }
+            f.sort == BrowseSort.Status -> found.sortedBy { it.status().ordinal }
+            else -> found
         }
-        // Best matches first: the word itself, then words that start with the query. sortedBy is
-        // stable, so each group keeps the usual order by level and frequency.
-        val ordered = if (search.isEmpty) found else found.sortedBy { search.rank(it.searchText) }
-        ordered.map { row -> terms[row.id]?.let { row.copy(term = it) } ?: row }
     }
         // Thousands of rows are filtered on every keystroke: keep that off the main thread.
         .flowOn(Dispatchers.Default)
@@ -181,7 +216,11 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
     fun query(q: String) = filter.update { it.copy(query = q) }
     fun status(s: Status?) = filter.update { it.copy(status = if (it.status == s) null else s) }
     fun level(l: Level?) = filter.update { it.copy(level = if (it.level == l) null else l) }
+    fun type(t: EntryType?) = filter.update { it.copy(type = if (it.type == t) null else t) }
+    fun region(r: Region?) = filter.update { it.copy(region = if (it.region == r) null else r) }
     fun toggleCustom() = filter.update { it.copy(customOnly = !it.customOnly) }
+    fun sort(s: BrowseSort) = filter.update { it.copy(sort = s) }
+    fun clearFilters() = filter.update { it.copy(status = null, level = null, type = null, region = null, customOnly = false) }
 }
 
 /**
@@ -189,7 +228,7 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
  * or shared in another app (or from the launcher shortcut, with an empty [lookUp]). Back then
  * returns to where the learner came from.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun BrowseScreen(
     onOpen: (String) -> Unit,
@@ -203,6 +242,8 @@ fun BrowseScreen(
     val hasCustom by vm.hasCustom.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
     val animate = LocalAnimations.current
+    var showFilters by remember { mutableStateOf(false) }
+    var showSort by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -255,40 +296,125 @@ fun BrowseScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (hasCustom || filter.customOnly) {
+                item {
+                    Box {
+                        FilterChip(
+                            selected = filter.sort != BrowseSort.Level,
+                            onClick = { showSort = true },
+                            label = { Text(sortLabel(filter.sort)) },
+                            leadingIcon = {
+                                Icon(
+                                    Icons.AutoMirrored.Outlined.Sort,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            },
+                        )
+                        DropdownMenu(expanded = showSort, onDismissRequest = { showSort = false }) {
+                            BrowseSort.entries.forEach { s ->
+                                DropdownMenuItem(
+                                    text = { Text(sortLabel(s)) },
+                                    onClick = {
+                                        vm.sort(s)
+                                        showSort = false
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
+                item {
+                    val count = filter.activeCount
+                    FilterChip(
+                        selected = count > 0,
+                        onClick = { showFilters = true },
+                        label = {
+                            Text(
+                                if (count > 0) stringResource(R.string.browse_filters_count, count)
+                                else stringResource(R.string.browse_filters),
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                Icons.Outlined.FilterList,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        },
+                    )
+                }
+                if (filter.customOnly) {
                     item {
                         FilterChip(
-                            selected = filter.customOnly,
+                            selected = true,
                             onClick = vm::toggleCustom,
                             label = { Text(stringResource(R.string.browse_my_cards)) },
+                            trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = null, modifier = Modifier.size(16.dp)) },
                         )
                     }
                 }
-                items(Status.entries) { s ->
-                    FilterChip(
-                        selected = filter.status == s,
-                        onClick = { vm.status(s) },
-                        label = { Text(statusLabel(s)) },
-                    )
+                filter.status?.let { s ->
+                    item {
+                        FilterChip(
+                            selected = true,
+                            onClick = { vm.status(null) },
+                            label = { Text(statusLabel(s)) },
+                            trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                        )
+                    }
                 }
-            }
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                items(Level.entries) { l ->
-                    FilterChip(selected = filter.level == l, onClick = { vm.level(l) }, label = { Text(l.name) })
+                filter.level?.let { l ->
+                    item {
+                        FilterChip(
+                            selected = true,
+                            onClick = { vm.level(null) },
+                            label = { Text(l.name) },
+                            trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                        )
+                    }
+                }
+                filter.type?.let { t ->
+                    item {
+                        FilterChip(
+                            selected = true,
+                            onClick = { vm.type(null) },
+                            label = { Text(typeLabel(t)) },
+                            trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                        )
+                    }
+                }
+                filter.region?.let { r ->
+                    item {
+                        FilterChip(
+                            selected = true,
+                            onClick = { vm.region(null) },
+                            label = { Text(regionLabel(r)) },
+                            trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                        )
+                    }
                 }
             }
             val list = rows
+            if (list != null && list.isNotEmpty()) {
+                Text(
+                    pluralStringResource(R.plurals.browse_result_count, list.size, list.size),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+                )
+            }
             if (list != null && list.isEmpty()) {
                 Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(stringResource(R.string.browse_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     val query = filter.query.trim()
-                    // Nothing in the decks: offer to make it a card of the learner's own, already filled in.
-                    if (query.isNotEmpty() && filter.status == null && filter.level == null && !filter.customOnly) {
+                    if (filter.activeCount > 0) {
+                        OutlinedButton(onClick = vm::clearFilters) {
+                            Text(stringResource(R.string.browse_clear_filters))
+                        }
+                    } else if (query.isNotEmpty()) {
+                        // Nothing in the decks: offer to make it a card of the learner's own, already filled in.
                         OutlinedButton(onClick = { onAdd(query) }) {
-                            Text(stringResource(R.string.browse_add_own, query))
+                            Text(stringResource(R.string.browse_add_own, query), textAlign = TextAlign.Center)
                         }
                     }
                 }
@@ -302,7 +428,7 @@ fun BrowseScreen(
                         ListItem(
                             headlineContent = {
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Text(fr(row.term))
+                                    Text(fr(row.term), modifier = Modifier.weight(1f, fill = false))
                                     row.gender?.let { g -> Gender.entries.firstOrNull { it.name == g }?.let { GenderTag(it) } }
                                 }
                             },
@@ -328,7 +454,131 @@ fun BrowseScreen(
             }
         }
     }
+
+    if (showFilters) {
+        BrowseFilterSheet(
+            filter = filter,
+            hasCustom = hasCustom,
+            onStatus = vm::status,
+            onLevel = vm::level,
+            onType = vm::type,
+            onRegion = vm::region,
+            onToggleCustom = vm::toggleCustom,
+            onClear = vm::clearFilters,
+            onDismiss = { showFilters = false },
+        )
+    }
 }
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun BrowseFilterSheet(
+    filter: BrowseFilter,
+    hasCustom: Boolean,
+    onStatus: (Status?) -> Unit,
+    onLevel: (Level?) -> Unit,
+    onType: (EntryType?) -> Unit,
+    onRegion: (Region?) -> Unit,
+    onToggleCustom: () -> Unit,
+    onClear: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.browse_filters), style = MaterialTheme.typography.titleLarge)
+                if (filter.activeCount > 0) {
+                    TextButton(onClick = onClear) {
+                        Text(stringResource(R.string.browse_clear_filters))
+                    }
+                }
+            }
+
+            FilterSection(stringResource(R.string.browse_filter_status)) {
+                Status.entries.forEach { s ->
+                    FilterChip(
+                        selected = filter.status == s,
+                        onClick = { onStatus(s) },
+                        label = { Text(statusLabel(s)) },
+                    )
+                }
+                if (hasCustom || filter.customOnly) {
+                    FilterChip(
+                        selected = filter.customOnly,
+                        onClick = onToggleCustom,
+                        label = { Text(stringResource(R.string.browse_my_cards)) },
+                    )
+                }
+            }
+
+            FilterSection(stringResource(R.string.browse_filter_level)) {
+                Level.entries.forEach { l ->
+                    FilterChip(
+                        selected = filter.level == l,
+                        onClick = { onLevel(l) },
+                        label = { Text(l.name) },
+                    )
+                }
+            }
+
+            FilterSection(stringResource(R.string.browse_filter_type)) {
+                EntryType.entries.forEach { t ->
+                    FilterChip(
+                        selected = filter.type == t,
+                        onClick = { onType(t) },
+                        label = { Text(typeLabel(t)) },
+                    )
+                }
+            }
+
+            FilterSection(stringResource(R.string.browse_filter_region)) {
+                listOf(Region.France, Region.Quebec).forEach { r ->
+                    FilterChip(
+                        selected = filter.region == r,
+                        onClick = { onRegion(r) },
+                        label = { Text(regionLabel(r)) },
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(4.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FilterSection(title: String, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            content()
+        }
+    }
+}
+
+@Composable
+private fun sortLabel(sort: BrowseSort) = stringResource(
+    when (sort) {
+        BrowseSort.Level -> R.string.browse_sort_level
+        BrowseSort.Alphabetical -> R.string.browse_sort_az
+        BrowseSort.Status -> R.string.browse_sort_status
+    },
+)
 
 @Composable
 fun statusLabel(status: Status) = stringResource(

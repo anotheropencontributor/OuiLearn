@@ -20,8 +20,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -238,10 +240,32 @@ fun PickWordsScreen(onBack: () -> Unit) {
                             )
                             TextButton(onClick = vm::clear) { Text(stringResource(R.string.pick_clear)) }
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(onClick = { act(Sort.Learn) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.pick_learn)) }
-                            OutlinedButton(onClick = { act(Sort.Familiar) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.pick_known)) }
-                            OutlinedButton(onClick = { act(Sort.Ignore) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) { Text(stringResource(R.string.pick_hide)) }
+                        Row(
+                            Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            val pad = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+                            Button(
+                                onClick = { act(Sort.Learn) },
+                                contentPadding = pad,
+                                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                            ) {
+                                Text(stringResource(R.string.pick_learn), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                            }
+                            OutlinedButton(
+                                onClick = { act(Sort.Familiar) },
+                                contentPadding = pad,
+                                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                            ) {
+                                Text(stringResource(R.string.pick_known), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                            }
+                            OutlinedButton(
+                                onClick = { act(Sort.Ignore) },
+                                contentPadding = pad,
+                                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                            ) {
+                                Text(stringResource(R.string.pick_hide), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                            }
                         }
                     }
                 }

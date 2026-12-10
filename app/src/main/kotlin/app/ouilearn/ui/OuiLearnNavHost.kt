@@ -389,6 +389,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                             }
                         },
                         onResetDone = {
+                            tabs.forEach { nav.clearBackStack(it.route) }
                             nav.navigate(OnboardingRoute) {
                                 popUpTo(nav.graph.id) { inclusive = true }
                                 launchSingleTop = true

@@ -15,6 +15,8 @@
 package app.ouilearn.speech
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import app.ouilearn.core.deck.Region
 import app.ouilearn.data.Settings
@@ -22,6 +24,7 @@ import app.ouilearn.data.VoiceAccent
 import java.util.Locale
 
 class Speaker(private val context: Context) {
+    private val main = Handler(Looper.getMainLooper())
     private var tts: TextToSpeech? = null
     private var ready = false
     private var pending: (() -> Unit)? = null
@@ -70,18 +73,24 @@ class Speaker(private val context: Context) {
 
     private fun ensureEngine() {
         if (tts != null) return
-        tts = TextToSpeech(context.applicationContext) { status ->
-            ready = status == TextToSpeech.SUCCESS
-            available = ready
-            if (ready) {
-                pending?.invoke()
-            } else {
-                // No engine yet (still installing, or none set): let the next tap try again.
-                tts?.shutdown()
-                tts = null
+        lateinit var engine: TextToSpeech
+        engine = TextToSpeech(context.applicationContext) { status ->
+            // Post to the main thread so tts is always assigned first and stop()/shutdown() can't race.
+            main.post {
+                if (tts !== engine) return@post
+                ready = status == TextToSpeech.SUCCESS
+                available = ready
+                if (ready) {
+                    pending?.invoke()
+                } else {
+                    // No engine yet (still installing, or none set): let the next tap try again.
+                    engine.shutdown()
+                    tts = null
+                }
+                pending = null
             }
-            pending = null
         }
+        tts = engine
     }
 
     private fun localeFor(settings: Settings): Locale = when (settings.voiceAccent) {
@@ -92,8 +101,8 @@ class Speaker(private val context: Context) {
 
     companion object {
         fun speakable(text: String): String = text
-            .replace(Regex("\\s*\\+\\s*[^,;]*"), "")
             .replace(Regex("\\(.*?\\)"), "")
+            .replace(Regex("\\s*\\+\\s*[^,;]*"), "")
             .replace(Regex("\\bqqn\\b"), "quelqu'un")
             .replace(Regex("\\bqqch\\b"), "quelque chose")
             .replace("…", "")

@@ -137,9 +137,14 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
     val message by vm.message.collectAsStateWithLifecycle()
     val prompt by vm.prompt.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
+    val resetDone by vm.resetDone.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
     var language by remember { mutableStateOf(AppLanguage.current(context)) }
+
+    LaunchedEffect(resetDone) {
+        if (resetDone) context.findActivity()?.recreate()
+    }
 
     val messageText = message?.let { stringResource(it) }
     LaunchedEffect(messageText) {
@@ -162,9 +167,9 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
         vm.update { it.copy(remindersEnabled = granted) }
     }
 
-    var exportDialog by remember { mutableStateOf(false) }
-    var timeDialog by remember { mutableStateOf(false) }
-    var resetDialog by remember { mutableStateOf(false) }
+    var exportDialog by rememberSaveable { mutableStateOf(false) }
+    var timeDialog by rememberSaveable { mutableStateOf(false) }
+    var resetDialog by rememberSaveable { mutableStateOf(false) }
     val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) {
             val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
@@ -628,7 +633,7 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
             },
             onConfirm = {
                 resetDialog = false
-                vm.resetEverything { context.findActivity()?.recreate() }
+                vm.resetEverything()
             },
         )
     }
@@ -744,7 +749,7 @@ private fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit)
 /** Erasing everything needs a deliberate tick, and offers a backup first. */
 @Composable
 private fun ResetDialog(onDismiss: () -> Unit, onBackUpFirst: () -> Unit, onConfirm: () -> Unit) {
-    var understood by remember { mutableStateOf(false) }
+    var understood by rememberSaveable { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Outlined.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },

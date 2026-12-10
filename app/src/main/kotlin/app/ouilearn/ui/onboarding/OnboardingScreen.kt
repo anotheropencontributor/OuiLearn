@@ -134,7 +134,11 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { remind = it }
 
+    var finishing by remember { mutableStateOf(false) }
+
     fun finish(triage: Boolean) {
+        if (finishing) return
+        finishing = true
         scope.launch {
             container.settings.update {
                 it.copy(

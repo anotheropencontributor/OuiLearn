@@ -81,12 +81,15 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.theme.LocalCardFont
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class PickUi(
     val loading: Boolean = true,
@@ -127,17 +130,20 @@ class PickWordsViewModel(private val container: AppContainer) : ViewModel() {
      * Null while a batch is still being saved, so a second tap can't apply the same words twice.
      */
     suspend fun apply(sort: Sort): PickBatch? {
-        if (applying) return null
+        val ids = _state.value.selected.toList()
+        if (applying || ids.isEmpty()) return null
         applying = true
-        try {
-            return save(sort)
-        } finally {
-            applying = false
-        }
+        // Runs in viewModelScope with NonCancellable so rotating or leaving doesn't stop a batch halfway.
+        return viewModelScope.async {
+            try {
+                withContext(NonCancellable) { save(ids, sort) }
+            } finally {
+                applying = false
+            }
+        }.await()
     }
 
-    private suspend fun save(sort: Sort): PickBatch {
-        val ids = _state.value.selected.toList()
+    private suspend fun save(ids: List<String>, sort: Sort): PickBatch {
         val settings: Settings = container.settings.current()
         ids.forEach { id ->
             when (sort) {
@@ -148,16 +154,19 @@ class PickWordsViewModel(private val container: AppContainer) : ViewModel() {
             }
             container.triageHistory.push(id, sort)
         }
-        _state.update { s -> s.copy(words = s.words.filter { it.id !in ids }, selected = emptySet()) }
+        val done = ids.toSet()
+        _state.update { s -> s.copy(words = s.words.filter { it.id !in done }, selected = s.selected - done) }
         return PickBatch(ids, sort)
     }
 
     /** Puts a batch back to new, skipping any word studied since. */
     fun undo(batch: PickBatch) = viewModelScope.launch {
-        batch.ids.forEach { id ->
-            val cards = container.database.cards().forEntry(id)
-            if (TriageHistory.canUndo(cards, batch.sort)) {
-                container.database.cards().upsertAll(cards.map { CardEntity(entryId = it.entryId, direction = it.direction) })
+        withContext(NonCancellable) {
+            batch.ids.forEach { id ->
+                val cards = container.database.cards().forEntry(id)
+                if (TriageHistory.canUndo(cards, batch.sort)) {
+                    container.database.cards().upsertAll(cards.map { CardEntity(entryId = it.entryId, direction = it.direction) })
+                }
             }
         }
         load()
@@ -175,11 +184,15 @@ fun PickWordsScreen(onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
 
-    val levels = ui.words.map { it.level }.distinct().sorted()
-    val needle = AnswerChecker.normalize(query, accents = false)
-    val shown = ui.words.filter { w ->
-        (level.isEmpty() || w.level == level) &&
-            (needle.isEmpty() || AnswerChecker.normalize(w.term, accents = false).contains(needle) || w.gloss.lowercase().contains(needle))
+    val levels = remember(ui.words) { ui.words.map { it.level }.distinct().sorted() }
+    val indexed = remember(ui.words) {
+        ui.words.map { w -> Triple(w, AnswerChecker.normalize(w.term, accents = false), AnswerChecker.normalize(w.gloss, accents = false)) }
+    }
+    val needle = remember(query) { AnswerChecker.normalize(query, accents = false) }
+    val shown = remember(indexed, needle, level) {
+        indexed.mapNotNull { (w, term, gloss) ->
+            w.takeIf { (level.isEmpty() || w.level == level) && (needle.isEmpty() || needle in term || needle in gloss) }
+        }
     }
 
     fun act(sort: Sort) = scope.launch {

@@ -598,6 +598,21 @@
     <string name="lookup_title">Rechercher</string>
     <string name="browse_add_own">Créer ma carte pour « %s »</string>
     <string name="browse_my_cards">Mes cartes</string>
+    <string name="browse_filters">Filtres</string>
+    <string name="browse_filters_count">Filtres (%d)</string>
+    <string name="browse_clear_filters">Tout effacer</string>
+    <string name="browse_sort_level">Niveau</string>
+    <string name="browse_sort_az">A–Z</string>
+    <string name="browse_sort_status">État</string>
+    <string name="browse_filter_status">État</string>
+    <string name="browse_filter_level">Niveau</string>
+    <string name="browse_filter_type">Catégorie</string>
+    <string name="browse_filter_region">Région</string>
+    <plurals name="browse_result_count">
+        <item quantity="one">%d carte</item>
+        <item quantity="many">%d cartes</item>
+        <item quantity="other">%d cartes</item>
+    </plurals>
     <string name="shortcut_study">Réviser</string>
     <string name="shortcut_study_long">Commencer à réviser</string>
     <string name="shortcut_lookup">Rechercher</string>
@@ -745,6 +760,7 @@
     <string name="settings_mark_words_summary">Un trait pointillé sous les mots de votre niveau ou au-dessus que vous n’avez pas encore appris, dans les leçons, les situations et les lectures. Touchez un mot pour voir ce qu’il veut dire.</string>
     <string name="word_add">Ajouter à mes nouvelles cartes</string>
     <string name="word_added">C’est fait. Il passe en tête de vos nouvelles cartes.</string>
+    <string name="word_form_in_text">Dans le texte : « %s » · forme de</string>
     <string name="word_status_new">Vous ne l’avez pas encore étudié.</string>
     <string name="word_status_queued">En tête de vos nouvelles cartes.</string>
     <string name="word_status_learning">Déjà dans vos révisions.</string>

@@ -29,6 +29,8 @@ data class MarkWord(
     val grammar: Boolean = false,
     /** For a grammar word: how it is used, beyond the gloss. */
     val note: String? = null,
+    /** The exact form as it appeared in the sentence when tapped (e.g. "va" for "aller"). */
+    val surface: String? = null,
 )
 
 /** [word] was found at [start] until [end] (exclusive) in the text. */

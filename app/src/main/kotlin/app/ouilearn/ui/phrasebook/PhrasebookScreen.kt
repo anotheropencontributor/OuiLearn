@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -201,9 +202,9 @@ private fun Situations(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Shortcut(stringResource(R.string.mistakes_title), stringResource(R.string.mistakes_short), onMistakes, Modifier.weight(1f))
-                Shortcut(stringResource(R.string.phrasebook_practise), stringResource(R.string.phrasebook_practise_short), onPractise, Modifier.weight(1f))
+            Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Shortcut(stringResource(R.string.mistakes_title), stringResource(R.string.mistakes_short), onMistakes, Modifier.weight(1f).fillMaxHeight())
+                Shortcut(stringResource(R.string.phrasebook_practise), stringResource(R.string.phrasebook_practise_short), onPractise, Modifier.weight(1f).fillMaxHeight())
             }
         }
         item {
@@ -285,9 +286,18 @@ private fun FolderHeader(title: String, count: Int, open: Boolean, onToggle: () 
 @Composable
 private fun Shortcut(title: String, body: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     OutlinedCard(onClick = onClick, modifier = modifier.heightIn(min = 96.dp)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(
+            Modifier.fillMaxSize().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(title, style = MaterialTheme.typography.titleMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Text(
+                body,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
         }
     }
 }

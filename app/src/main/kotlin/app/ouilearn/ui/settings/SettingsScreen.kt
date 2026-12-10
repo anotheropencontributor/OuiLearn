@@ -130,7 +130,13 @@ import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Unit, onTutorial: () -> Unit) {
+fun SettingsScreen(
+    onAbout: () -> Unit,
+    onTriage: () -> Unit,
+    onTopics: () -> Unit,
+    onTutorial: () -> Unit,
+    onResetDone: () -> Unit,
+) {
     val vm = appViewModel { SettingsViewModel(it) }
     val settings by vm.settings.collectAsStateWithLifecycle()
     val message by vm.message.collectAsStateWithLifecycle()
@@ -142,7 +148,10 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
     var language by remember { mutableStateOf(AppLanguage.current(context)) }
 
     LaunchedEffect(resetDone) {
-        if (resetDone) context.findActivity()?.recreate()
+        if (resetDone) {
+            vm.resetHandled()
+            onResetDone()
+        }
     }
 
     val messageText = message?.let { stringResource(it) }

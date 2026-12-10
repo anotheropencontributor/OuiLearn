@@ -106,6 +106,10 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
+    fun resetHandled() {
+        _resetDone.value = false
+    }
+
     fun messageShown() {
         _message.value = null
     }

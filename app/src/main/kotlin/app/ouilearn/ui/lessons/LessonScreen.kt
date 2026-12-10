@@ -340,6 +340,16 @@ private fun LearnPage(
                 if (ui.record != null && ui.settings.lessonRewards) Stars(ui.record.stars)
             }
         }
+        if (lesson.exercises.isNotEmpty()) {
+            item {
+                Button(
+                    onClick = { onStart(false) },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                ) {
+                    Text(pluralStringResource(R.plurals.lesson_start, lesson.exercises.size, lesson.exercises.size))
+                }
+            }
+        }
         item {
             Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

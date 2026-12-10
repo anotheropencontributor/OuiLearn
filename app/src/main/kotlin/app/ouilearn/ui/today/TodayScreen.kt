@@ -367,18 +367,18 @@ private fun EasierWordsCard(
             ) {
                 val pad = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 8.dp)
                 FilledTonalButton(
-                    onClick = onSort,
-                    contentPadding = pad,
-                    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
-                ) {
-                    Text(stringResource(R.string.today_easier_sort), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                }
-                OutlinedButton(
                     onClick = onPick,
                     contentPadding = pad,
                     modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
                 ) {
                     Text(stringResource(R.string.today_easier_pick), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                }
+                OutlinedButton(
+                    onClick = onSort,
+                    contentPadding = pad,
+                    modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.today_easier_sort), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
             Row(

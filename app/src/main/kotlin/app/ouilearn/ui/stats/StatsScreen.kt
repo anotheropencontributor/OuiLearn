@@ -20,6 +20,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +45,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -428,157 +431,187 @@ private fun ChartCard(
     }
 }
 
-/** One square per day for the last few months, darker the closer that day came to the daily goal. */
+/** Monthly study calendar with circular day pills, month navigation, and tap-to-inspect counts. */
 @Composable
 private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goal: Int, modifier: Modifier = Modifier) {
     if (days.isEmpty()) return
-    val weeks = (days.size + 6) / 7
-    val studied = days.count { it.second > 0 }
-    val title = stringResource(R.string.stats_calendar)
-    val summary = pluralStringResource(R.plurals.stats_days_studied, studied, studied)
-    val empty = MaterialTheme.colorScheme.surfaceContainerHighest
-    val full = MaterialTheme.colorScheme.primary
-    val shades = listOf(0.35f, 0.65f, 1f).map { lerp(empty, full, it) }
-    val todayOutline = MaterialTheme.colorScheme.onSurface
-    val selectedOutline = MaterialTheme.colorScheme.tertiary
-    val growth = rememberGrowth(durationMs = 800)
-    var selected by remember(days.size) { mutableStateOf<Int?>(null) }
+    val countsByDate = remember(days) { days.toMap() }
+    val today = days.last().first
+    val firstMonth = remember(days) { java.time.YearMonth.from(days.first().first) }
+    val lastMonth = remember(days) { java.time.YearMonth.from(today) }
+    var monthOffset by rememberSaveable { mutableStateOf(0) }
+    val currentMonth = remember(lastMonth, monthOffset) {
+        val candidate = lastMonth.plusMonths(monthOffset.toLong())
+        when {
+            candidate.isBefore(firstMonth) -> firstMonth
+            candidate.isAfter(lastMonth) -> lastMonth
+            else -> candidate
+        }
+    }
+    var selectedDate by remember(currentMonth) { mutableStateOf<LocalDate?>(null) }
 
     val locale = androidx.compose.ui.platform.LocalLocale.current.platformLocale
-    val monthFormatter = remember(locale) { DateTimeFormatter.ofPattern("MMM", locale) }
+    val monthTitleFormatter = remember(locale) { DateTimeFormatter.ofPattern("LLLL yyyy", locale) }
     val detailFormatter = remember(locale) { DateTimeFormatter.ofPattern("EEE, MMM d", locale) }
-    val weekdayLabels = remember(days.firstOrNull()?.first, locale) {
-        (0 until minOf(7, days.size)).map { i ->
-            days[i].first.dayOfWeek.getDisplayName(TextStyle.NARROW, locale)
-        }
+    val monthTitle = remember(currentMonth, locale) {
+        currentMonth.atDay(1).format(monthTitleFormatter).replaceFirstChar { it.titlecase(locale) }
     }
-    val monthLabels = remember(days, locale) {
-        val out = MutableList<String?>(weeks) { null }
-        var lastMonth = -1
-        var lastLabelWeek = -3
-        for (w in 0 until weeks - 1) {
-            val d = days.getOrNull(w * 7)?.first ?: continue
-            if (d.monthValue != lastMonth) {
-                lastMonth = d.monthValue
-                if (w - lastLabelWeek >= 3) {
-                    out[w] = d.format(monthFormatter)
-                    lastLabelWeek = w
-                }
-            }
-        }
-        out
+    val weekStart = remember(locale) { java.time.temporal.WeekFields.of(locale).firstDayOfWeek }
+    val weekdayHeaders = remember(weekStart, locale) {
+        (0..6).map { offset -> weekStart.plus(offset.toLong()).getDisplayName(TextStyle.NARROW, locale) }
     }
 
+    val daysInMonth = currentMonth.lengthOfMonth()
+    val firstDow = currentMonth.atDay(1).dayOfWeek
+    val leadingBlanks = (firstDow.value - weekStart.value + 7) % 7
+    val totalCells = ((leadingBlanks + daysInMonth + 6) / 7) * 7
+    val monthStudied = remember(currentMonth, countsByDate) {
+        (1..daysInMonth).count { day -> (countsByDate[currentMonth.atDay(day)] ?: 0) > 0 }
+    }
+    val canPrev = currentMonth.isAfter(firstMonth)
+    val canNext = currentMonth.isBefore(lastMonth)
+    val summary = pluralStringResource(R.plurals.stats_days_studied, monthStudied, monthStudied)
+
     OutlinedCard(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.stats_calendar), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            val detail = selected?.let { idx ->
-                val (date, count) = days[idx]
-                "${date.format(detailFormatter)} · ${pluralStringResource(R.plurals.stats_chart_summary, count, count)}"
-            } ?: stringResource(R.string.stats_tap_day_hint)
-            Text(
-                detail,
-                style = MaterialTheme.typography.labelMedium,
-                color = if (selected != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            val dayLabelWidth = 18.dp
-            // Month headers aligned to week columns.
-            Row(Modifier.fillMaxWidth().padding(start = dayLabelWidth + 6.dp).clearAndSetSemantics {}) {
-                monthLabels.forEach { label ->
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                        if (label != null) {
-                            Text(
-                                label,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                softWrap = false,
-                                overflow = TextOverflow.Visible,
-                            )
-                        }
-                    }
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                IconButton(
+                    onClick = { monthOffset -= 1 },
+                    enabled = canPrev,
+                ) {
+                    Icon(
+                        androidx.compose.material.icons.Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
+                        contentDescription = stringResource(R.string.stats_prev_month),
+                    )
+                }
+                Text(monthTitle, style = MaterialTheme.typography.titleSmall)
+                IconButton(
+                    onClick = { monthOffset += 1 },
+                    enabled = canNext,
+                ) {
+                    Icon(
+                        androidx.compose.material.icons.Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                        contentDescription = stringResource(R.string.stats_next_month),
+                    )
                 }
             }
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val gapDp = 3.dp
-                val gridWidth = (maxWidth - dayLabelWidth - 6.dp).coerceAtLeast(100.dp)
-                val cellDp = ((gridWidth - gapDp * (weeks - 1)) / weeks).coerceAtLeast(6.dp)
-                val gridHeight = cellDp * 7 + gapDp * 6
-                Row(Modifier.fillMaxWidth().height(gridHeight), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Column(
-                        Modifier.width(dayLabelWidth).fillMaxHeight().clearAndSetSemantics {},
-                        verticalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        weekdayLabels.filterIndexed { rowIdx, _ -> rowIdx % 2 == 0 }.forEach { letter ->
-                            Text(
-                                letter,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                textAlign = TextAlign.End,
-                                maxLines = 1,
-                                softWrap = false,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                        }
-                    }
-                    Canvas(
-                        Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .pointerInput(days) {
-                                detectTapGestures { offset ->
-                                    val gap = gapDp.toPx()
-                                    val cell = minOf((size.width - gap * (weeks - 1)) / weeks, (size.height - gap * 6) / 7)
-                                    val step = cell + gap
-                                    val week = (offset.x / step).toInt().coerceIn(0, weeks - 1)
-                                    val dayRow = (offset.y / step).toInt().coerceIn(0, 6)
-                                    val idx = week * 7 + dayRow
-                                    if (idx in days.indices) {
-                                        selected = if (selected == idx) null else idx
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics {}) {
+                weekdayHeaders.forEach { letter ->
+                    Text(
+                        letter,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                for (rowStart in 0 until totalCells step 7) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        for (col in 0 until 7) {
+                            val dayNum = rowStart + col - leadingBlanks + 1
+                            if (dayNum !in 1..daysInMonth) {
+                                Spacer(Modifier.weight(1f).height(34.dp))
+                            } else {
+                                val date = currentMonth.atDay(dayNum)
+                                val count = countsByDate[date] ?: 0
+                                val isFuture = date.isAfter(today)
+                                val isToday = date == today
+                                val isSelected = date == selectedDate
+                                val goalMet = count >= goal && goal > 0
+                                val studied = count > 0
+                                val bg = when {
+                                    goalMet -> MaterialTheme.colorScheme.primary
+                                    studied -> MaterialTheme.colorScheme.primaryContainer
+                                    else -> Color.Transparent
+                                }
+                                val fg = when {
+                                    goalMet -> MaterialTheme.colorScheme.onPrimary
+                                    studied -> MaterialTheme.colorScheme.onPrimaryContainer
+                                    isFuture -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                                    else -> MaterialTheme.colorScheme.onSurface
+                                }
+                                val borderColor = when {
+                                    isSelected -> MaterialTheme.colorScheme.tertiary
+                                    isToday -> MaterialTheme.colorScheme.primary
+                                    else -> Color.Transparent
+                                }
+                                val dayDesc = "${date.format(detailFormatter)}: ${pluralStringResource(R.plurals.stats_chart_summary, count, count)}"
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(34.dp)
+                                        .clip(CircleShape)
+                                        .then(
+                                            if (!isFuture) Modifier.clickable {
+                                                selectedDate = if (selectedDate == date) null else date
+                                            } else Modifier,
+                                        )
+                                        .semantics { contentDescription = dayDesc },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(30.dp)
+                                            .clip(CircleShape)
+                                            .background(bg)
+                                            .then(
+                                                if (borderColor != Color.Transparent) {
+                                                    Modifier.border(if (isSelected) 2.dp else 1.5.dp, borderColor, CircleShape)
+                                                } else Modifier,
+                                            ),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Text(
+                                            "$dayNum",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = fg,
+                                        )
                                     }
                                 }
                             }
-                            .semantics { contentDescription = "$title: $summary" },
-                    ) {
-                        val gap = gapDp.toPx()
-                        val cell = minOf((size.width - gap * (weeks - 1)) / weeks, (size.height - gap * 6) / 7)
-                        val radius = CornerRadius(cell * 0.28f, cell * 0.28f)
-                        val grown = growth.value
-                        days.forEachIndexed { i, (_, count) ->
-                            val week = i / 7
-                            val x = week * (cell + gap)
-                            val y = (i % 7) * (cell + gap)
-                            drawRoundRect(empty, Offset(x, y), Size(cell, cell), radius)
-                            val shade = when {
-                                count <= 0 -> null
-                                count < goal / 2f -> shades[0]
-                                count < goal -> shades[1]
-                                else -> shades[2]
-                            }
-                            val shown = (grown * (weeks + 2) - week).coerceIn(0f, 1f)
-                            if (shade != null && shown > 0f) drawRoundRect(shade.copy(alpha = shown), Offset(x, y), Size(cell, cell), radius)
-                            if (i == selected) {
-                                drawRoundRect(selectedOutline, Offset(x, y), Size(cell, cell), radius, style = Stroke(2.dp.toPx()))
-                            } else if (i == days.lastIndex) {
-                                drawRoundRect(todayOutline, Offset(x, y), Size(cell, cell), radius, style = Stroke(1.5.dp.toPx()))
-                            }
                         }
                     }
                 }
             }
+            val detail = selectedDate?.let { date ->
+                val count = countsByDate[date] ?: 0
+                "${date.format(detailFormatter)} · ${pluralStringResource(R.plurals.stats_chart_summary, count, count)}"
+            } ?: stringResource(R.string.stats_tap_day_hint)
             Row(
-                Modifier.align(Alignment.End).clearAndSetSemantics {},
+                Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(stringResource(R.string.stats_less), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                (listOf(empty) + shades).forEach { c ->
-                    Spacer(Modifier.size(10.dp).background(c, RoundedCornerShape(3.dp)))
+                Text(
+                    detail,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (selectedDate != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                )
+                Row(
+                    Modifier.clearAndSetSemantics {},
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Spacer(Modifier.size(10.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape))
+                        Text(stringResource(R.string.stats_calendar_studied), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Spacer(Modifier.size(10.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
+                        Text(stringResource(R.string.stats_calendar_goal_met), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
-                Text(stringResource(R.string.stats_more), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -714,6 +747,7 @@ private fun GoalsAndRemindersCard(
                     progress = { progress },
                     modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
                     trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    drawStopIndicator = {},
                 )
             }
             StepperRow(
@@ -801,6 +835,7 @@ private fun LevelsCard(levels: List<LevelCount>, modifier: Modifier = Modifier) 
                         modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
                         color = fill,
                         trackColor = track,
+                        drawStopIndicator = {},
                     )
                 }
             }

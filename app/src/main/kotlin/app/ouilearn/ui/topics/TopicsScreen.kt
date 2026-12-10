@@ -167,6 +167,7 @@ private fun TopicCard(topic: Topic, count: TopicCount?, focused: Boolean, first:
                 LinearProgressIndicator(
                     progress = { count.started.toFloat() / count.total },
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                    drawStopIndicator = {},
                 )
                 Text(
                     stringResource(R.string.topics_progress, count.started, count.total),

@@ -33,10 +33,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -204,8 +206,20 @@ private fun Situations(
     ) {
         item {
             Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Shortcut(stringResource(R.string.mistakes_title), stringResource(R.string.mistakes_short), onMistakes, Modifier.weight(1f).fillMaxHeight())
-                Shortcut(stringResource(R.string.phrasebook_practise), stringResource(R.string.phrasebook_practise_short), onPractise, Modifier.weight(1f).fillMaxHeight())
+                Shortcut(
+                    icon = Icons.Outlined.ErrorOutline,
+                    title = stringResource(R.string.mistakes_title),
+                    body = stringResource(R.string.mistakes_short),
+                    onClick = onMistakes,
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                )
+                Shortcut(
+                    icon = Icons.Outlined.Quiz,
+                    title = stringResource(R.string.phrasebook_practise),
+                    body = stringResource(R.string.phrasebook_practise_short),
+                    onClick = onPractise,
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                )
             }
         }
         item {
@@ -285,19 +299,24 @@ private fun FolderHeader(title: String, count: Int, open: Boolean, onToggle: () 
 }
 
 @Composable
-private fun Shortcut(title: String, body: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    OutlinedCard(onClick = onClick, modifier = modifier.heightIn(min = 96.dp)) {
+private fun Shortcut(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    body: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    OutlinedCard(onClick = onClick, modifier = modifier) {
         Column(
-            Modifier.fillMaxSize().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            Modifier.fillMaxSize().padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(title, style = MaterialTheme.typography.titleMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Text(title, style = MaterialTheme.typography.titleSmall)
             Text(
                 body,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
             )
         }
     }

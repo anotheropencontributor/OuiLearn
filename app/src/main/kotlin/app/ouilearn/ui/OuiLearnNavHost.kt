@@ -249,7 +249,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     onDone = {
                         nav.navigate(TodayRoute) { popUpTo<OnboardingRoute> { inclusive = true } }
                     },
-                    onTriage = { nav.push(back, TriageRoute) },
+                    onTriage = { nav.push(back, PickWordsRoute) },
                 )
             }
             composable<TodayRoute> { back ->

@@ -105,6 +105,16 @@
     <string name="section_opposites">Contraires</string>
     <string name="section_examples">Exemples</string>
     <string name="section_notes">Remarques d’usage</string>
+    <string name="section_conjugations">Conjugaison</string>
+    <string name="conjugation_summary">Auxiliaire : %1$s · Participe passé : %2$s</string>
+    <string name="conjugation_show">Afficher la conjugaison</string>
+    <string name="conjugation_hide">Masquer la conjugaison</string>
+    <string name="tense_present">Présent</string>
+    <string name="tense_passe_compose">Passé composé</string>
+    <string name="tense_imparfait">Imparfait</string>
+    <string name="tense_futur_simple">Futur simple</string>
+    <string name="tense_conditionnel">Conditionnel</string>
+    <string name="tense_subjonctif">Subjonctif</string>
     <string name="section_my_note">Ma note</string>
     <string name="note_hint">Ajoutez votre propre note : un moyen mnémotechnique, une phrase entendue, un rappel</string>
 

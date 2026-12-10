@@ -98,6 +98,16 @@
     <string name="section_opposites">Opposites</string>
     <string name="section_examples">Examples</string>
     <string name="section_notes">Usage notes</string>
+    <string name="section_conjugations">Conjugations</string>
+    <string name="conjugation_summary">Auxiliary: %1$s · Past participle: %2$s</string>
+    <string name="conjugation_show">Show conjugations</string>
+    <string name="conjugation_hide">Hide conjugations</string>
+    <string name="tense_present">Present</string>
+    <string name="tense_passe_compose">Passé composé</string>
+    <string name="tense_imparfait">Imparfait</string>
+    <string name="tense_futur_simple">Future</string>
+    <string name="tense_conditionnel">Conditional</string>
+    <string name="tense_subjonctif">Subjunctive</string>
     <string name="section_my_note">My note</string>
     <string name="note_hint">Add your own note: a mnemonic, a sentence you heard, a reminder</string>
 

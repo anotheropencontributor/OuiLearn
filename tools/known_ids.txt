@@ -8530,6 +8530,7 @@ lesson a1-likes
 lesson a1-market
 lesson a1-numbers
 lesson a1-time
+lesson a1-verbs
 lesson a1-weather
 lesson a2-clothes
 lesson a2-compare

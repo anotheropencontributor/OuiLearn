@@ -30,6 +30,7 @@ RELATED = {
     "a1-home": ([], ["il-y-a"]),
     "a1-weather": ([], ["chaud-froid", "il-y-a"]),
     "a1-market": (["order", "politeness"], ["pas-de"]),
+    "a1-verbs": ([], ["etre-avoir", "age"]),
     "a2-weekend": (["sequence"], ["etre-avoir", "visiter"]),
     "a2-went": (["sequence"], ["etre-avoir", "rester"]),
     "a2-routine": (["sequence"], []),

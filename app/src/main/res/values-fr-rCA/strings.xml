@@ -162,6 +162,8 @@
     <string name="stats_minutes">Minutes</string>
     <string name="stats_last_30">30 derniers jours</string>
     <string name="stats_forecast">14 prochains jours</string>
+    <string name="stats_30_days_ago">Il y a 30 jours</string>
+    <string name="stats_in_14_days">Dans 14 jours</string>
     <string name="stats_cards">Cartes</string>
     <plurals name="stats_chart_summary">
         <item quantity="one">%d révision</item>

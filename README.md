@@ -36,8 +36,8 @@ Lessons, stories, situations, mistakes and word pages link to each other. From a
 
 ### Keeping going
 
-- **Progress** has a study calendar, **Words that trip you up** (the ones you keep forgetting), your retention and some charts.
-- Daily goals, streaks, a reminder, a home-screen widget and shortcuts on the app icon.
+- **Progress** has a study calendar, **Words that trip you up** (the ones you keep forgetting), your retention, and interactive 30-day and 14-day charts.
+- Daily goals, streaks, up to five daily reminders, a home-screen widget and shortcuts on the app icon.
 - The small **(i)** next to a feature explains what it does and has its settings.
 
 ### Settings and your data
@@ -87,6 +87,8 @@ Card content and your progress are stored separately, linked by permanent card i
 - [docs/PORTING.md](docs/PORTING.md): why the app stays in Kotlin, and what iOS and desktop versions would need
 - [MAINTAINING.md](MAINTAINING.md): releases, signing keys, dependency and data updates, F-Droid
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to report bugs, suggest changes and send pull requests, including AI-assisted ones
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): community standards and how to report unacceptable behaviour
+- [ACCESSIBILITY.md](ACCESSIBILITY.md): screen reader, visual, motion and input support, and how to report accessibility issues
 - [SECURITY.md](SECURITY.md): how to report a security problem privately
 
 ## Licences and credits

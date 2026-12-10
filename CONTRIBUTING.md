@@ -40,4 +40,4 @@ Long lists of generic advice ("consider adding error handling") will be closed. 
 
 ## Conduct
 
-Be kind and assume good faith. Disagreement about code is fine; personal attacks are not.
+Be kind and assume good faith. Disagreement about code is fine; personal attacks are not. Participation in this project is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).

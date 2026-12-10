@@ -50,6 +50,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -147,7 +148,7 @@ fun ActionRow(title: String, summary: String? = null, onClick: () -> Unit) {
 
 @Composable
 fun <T> ChoiceRow(title: String, value: T, options: List<T>, label: @Composable (T) -> String, onChange: (T) -> Unit) {
-    var open by remember { mutableStateOf(false) }
+    var open by rememberSaveable { mutableStateOf(false) }
     val current = label(value)
     if (!visible(title, current)) return
     ListItem(

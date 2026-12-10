@@ -22,6 +22,15 @@ Bug fixes from a pre-release review of the app, covering answer checking, backup
 - Anki export removes carriage returns (`\r`), so pasted multi-line text never splits a row on import.
 - Regular *-ir* verbs in custom cards now match *-issions*, *-issiez* and *-iraient* when tapped in lessons or stories.
 
+### Navigation, speech and reliability
+
+- Switching tabs in the first session after setup now keeps one screen per tab and saves tab state, instead of piling up duplicate tabs on Back.
+- Opening a launcher shortcut, the widget's Study button or a daily reminder while OuiLearn is already open now reuses the open screen instead of recreating the app.
+- Double-tapping Back or Close buttons during a screen transition can no longer pop two screens, and double-tapping a finish button in setup can no longer open Today twice.
+- Text-to-speech initialisation runs its callback on the main thread so it cannot drop the first word or get stuck on startup, and cards such as *avoir la flemme (de + infinitif)* are read without trailing brackets.
+- Applying a batch in **Pick from a list** finishes even if you rotate the phone or press Back mid-save, keeps any new ticks made while saving, and searches English glosses without accents.
+- Rotating the phone while resetting the app still returns to setup when the reset finishes, and open Settings dialogs stay open on rotation.
+
 ## 1.0.0-rc.5 (versionCode 8)
 
 Contains fixes from a review of the first release candidate, most of them about keeping your progress and backups safe. Fixes release immutability apk uploads to releases.

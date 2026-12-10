@@ -49,6 +49,9 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     private val _busy = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = _busy.asStateFlow()
 
+    private val _resetDone = MutableStateFlow(false)
+    val resetDone: StateFlow<Boolean> = _resetDone.asStateFlow()
+
     /** Held from the export dialog until the file picker returns, then wiped. */
     private var exportPassword: CharArray? = null
 
@@ -80,9 +83,9 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         _message.value = if (AutoBackup.run(container.context, container)) R.string.backup_exported else R.string.auto_backup_failed
     }
 
-    fun resetEverything(onDone: () -> Unit) = runBusy {
+    fun resetEverything() = runBusy {
         container.resetEverything()
-        onDone()
+        _resetDone.value = true
     }
 
     fun messageShown() {

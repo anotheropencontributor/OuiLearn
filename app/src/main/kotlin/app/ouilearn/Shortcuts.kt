@@ -43,6 +43,10 @@ object Shortcuts {
             .setShortLabel(context.getString(short))
             .setLongLabel(context.getString(long))
             .setIcon(IconCompat.createWithResource(context, icon))
-            .setIntent(Intent(context, MainActivity::class.java).setAction(action).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+            .setIntent(
+                Intent(context, MainActivity::class.java)
+                    .setAction(action)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            )
             .build()
 }

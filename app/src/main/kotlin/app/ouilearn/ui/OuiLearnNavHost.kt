@@ -56,7 +56,6 @@ import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -169,7 +168,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         if (destination?.let(tab.matches) == true) return
         haptics.tick()
         nav.navigate(tab.route) {
-            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+            popUpTo<TodayRoute> { saveState = true }
             launchSingleTop = true
             restoreState = true
         }
@@ -275,7 +274,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         onReading = { nav.navigate(ReadingRoute(it)) },
                         onLessons = {
                             nav.navigate(PhrasebookRoute) {
-                                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                popUpTo<TodayRoute> { saveState = true }
                                 launchSingleTop = true
                                 restoreState = true
                             }
@@ -283,13 +282,13 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     )
                 }
                 composable<GenderRoute> { back ->
-                    SwipeBack(nav, back) { GenderScreen(onBack = nav::popBackStack, onPractise = { nav.navigate(GenderDrillRoute) }) }
+                    SwipeBack(nav, back) { GenderScreen(onBack = { nav.pop(back) }, onPractise = { nav.navigate(GenderDrillRoute) }) }
                 }
-                composable<GenderDrillRoute> { GenderDrillScreen(onBack = nav::popBackStack) }
+                composable<GenderDrillRoute> { back -> GenderDrillScreen(onBack = { nav.pop(back) }) }
                 composable<MistakesRoute> { back ->
                     SwipeBack(nav, back) {
                         MistakesScreen(
-                            onBack = nav::popBackStack,
+                            onBack = { nav.pop(back) },
                             onOpen = { nav.navigate(MistakeRoute(it)) },
                             onPractiseMix = { nav.navigate(DrillRoute()) },
                             onGender = { nav.navigate(GenderRoute) },
@@ -300,19 +299,19 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     SwipeBack(nav, back) {
                         MistakeScreen(
                             back.toRoute<MistakeRoute>().id,
-                            onBack = nav::popBackStack,
+                            onBack = { nav.pop(back) },
                             onPractise = { nav.navigate(DrillRoute(it)) },
                             onOpenLesson = { nav.navigate(LessonRoute(it)) },
                         )
                     }
                 }
                 composable<DrillRoute> { back ->
-                    DrillScreen(back.toRoute<DrillRoute>().mistakeId, onBack = nav::popBackStack)
+                    DrillScreen(back.toRoute<DrillRoute>().mistakeId, onBack = { nav.pop(back) })
                 }
                 composable<TopicsRoute> { back ->
-                    SwipeBack(nav, back) { TopicsScreen(onBack = nav::popBackStack, onStudy = { nav.navigate(StudyRoute(it)) }) }
+                    SwipeBack(nav, back) { TopicsScreen(onBack = { nav.pop(back) }, onStudy = { nav.navigate(StudyRoute(it)) }) }
                 }
-                composable<TriageRoute> { TriageScreen(onClose = nav::popBackStack, onPickWords = { nav.navigate(PickWordsRoute) }) }
+                composable<TriageRoute> { back -> TriageScreen(onClose = { nav.pop(back) }, onPickWords = { nav.navigate(PickWordsRoute) }) }
                 composable<BrowseRoute> {
                     BrowseScreen(onOpen = { nav.navigate(EntryRoute(it)) }, onAdd = { nav.navigate(EditRoute(term = it)) })
                 }
@@ -322,7 +321,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     // screens goes back to them.
                     val activity = LocalContext.current.findActivity()
                     val leave: () -> Unit = {
-                        if (nav.previousBackStackEntry == null && activity != null) activity.finish() else nav.popBackStack()
+                        if (nav.previousBackStackEntry == null && activity != null) activity.finish() else nav.pop(back)
                     }
                     BackHandler(onBack = leave)
                     BrowseScreen(
@@ -345,7 +344,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     SwipeBack(nav, back) {
                         ReadingScreen(
                             back.toRoute<ReadingRoute>().id,
-                            onBack = nav::popBackStack,
+                            onBack = { nav.pop(back) },
                             onOpenEntry = { nav.navigate(EntryRoute(it)) },
                             onMakeOwn = { nav.navigate(EditRoute(term = it)) },
                             onOpenLink = openLink,
@@ -355,7 +354,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 composable<LessonRoute> { back ->
                     LessonScreen(
                         back.toRoute<LessonRoute>().id,
-                        onBack = nav::popBackStack,
+                        onBack = { nav.pop(back) },
                         // The next lesson replaces this one, so back still returns to the list.
                         onOpenLesson = { next -> nav.navigate(LessonRoute(next)) { popUpTo<LessonRoute> { inclusive = true } } },
                         onOpenLink = openLink,
@@ -363,19 +362,19 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         onMakeOwn = { nav.navigate(EditRoute(term = it)) },
                     )
                 }
-                composable<PickWordsRoute> { PickWordsScreen(onBack = nav::popBackStack) }
+                composable<PickWordsRoute> { back -> PickWordsScreen(onBack = { nav.pop(back) }) }
                 composable<SituationRoute> { back ->
                     SwipeBack(nav, back) {
                         SituationScreen(
                             back.toRoute<SituationRoute>().id,
-                            onBack = nav::popBackStack,
+                            onBack = { nav.pop(back) },
                             onOpenEntry = { nav.navigate(EntryRoute(it)) },
                             onOpenLesson = { nav.navigate(LessonRoute(it)) },
                             onMakeOwn = { nav.navigate(EditRoute(term = it)) },
                         )
                     }
                 }
-                composable<PractiseRoute> { PractiseScreen(onBack = nav::popBackStack) }
+                composable<PractiseRoute> { back -> PractiseScreen(onBack = { nav.pop(back) }) }
                 composable<ProgressRoute> { StatsScreen(onOpenEntry = { nav.navigate(EntryRoute(it)) }) }
                 composable<SettingsRoute> { SettingsScreen(
                         onAbout = { nav.navigate(AboutRoute) },
@@ -383,30 +382,30 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         onTopics = { nav.navigate(TopicsRoute) },
                         onTutorial = {
                             nav.navigate(TodayRoute) {
-                                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                popUpTo<TodayRoute> { saveState = true }
                                 launchSingleTop = true
+                                restoreState = true
                             }
                         },
                     ) }
-                composable<AboutRoute> { back -> SwipeBack(nav, back) { AboutScreen(onBack = nav::popBackStack) } }
+                composable<AboutRoute> { back -> SwipeBack(nav, back) { AboutScreen(onBack = { nav.pop(back) }) } }
                 composable<StudyRoute> { back ->
                     StudyScreen(
                         topic = back.toRoute<StudyRoute>().topic,
-                        onClose = nav::popBackStack,
+                        onClose = { nav.pop(back) },
                         onOpenEntry = { nav.navigate(EntryRoute(it)) },
                     )
                 }
                 composable<EntryRoute> { back ->
                     val route = back.toRoute<EntryRoute>()
                     SwipeBack(nav, back) {
-                        EntryScreen(route.id, onBack = nav::popBackStack, onEdit = { nav.navigate(EditRoute(it)) }, onOpenLink = openLink)
+                        EntryScreen(route.id, onBack = { nav.pop(back) }, onEdit = { nav.navigate(EditRoute(it)) }, onOpenLink = openLink)
                     }
                 }
                 composable<EditRoute> { back ->
                     val route = back.toRoute<EditRoute>()
                     EditEntryScreen(route.id, route.term) { saved ->
-                        nav.popBackStack()
-                        if (saved != null && route.id == null) nav.navigate(EntryRoute(saved))
+                        if (nav.pop(back) && saved != null && route.id == null) nav.navigate(EntryRoute(saved))
                     }
                 }
             }
@@ -448,3 +447,7 @@ private fun SwipeBack(nav: NavController, entry: NavBackStackEntry, content: @Co
         },
     ) { content() }
 }
+
+/** Pops only while [entry] is still on top, so a double tap on Back or Close can't pop two screens. */
+private fun NavController.pop(entry: NavBackStackEntry): Boolean =
+    currentBackStackEntry?.id == entry.id && popBackStack()

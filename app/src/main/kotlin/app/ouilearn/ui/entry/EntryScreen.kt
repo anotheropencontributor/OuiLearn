@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -177,8 +178,10 @@ fun EntryScreen(id: String, onBack: () -> Unit, onEdit: (String) -> Unit, onOpen
                     }
                 },
                 actions = {
-                    IconButton(onClick = { reportOpen = true }) {
-                        Icon(Icons.Outlined.Flag, contentDescription = stringResource(R.string.report_title))
+                    if (!vm.custom) {
+                        IconButton(onClick = { reportOpen = true }) {
+                            Icon(Icons.Outlined.Flag, contentDescription = stringResource(R.string.report_title))
+                        }
                     }
                     if (vm.custom) {
                         IconButton(onClick = { onEdit(id) }) {
@@ -198,6 +201,7 @@ fun EntryScreen(id: String, onBack: () -> Unit, onEdit: (String) -> Unit, onOpen
             Modifier
                 .padding(padding)
                 .fillMaxSize()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -247,7 +251,9 @@ fun EntryScreen(id: String, onBack: () -> Unit, onEdit: (String) -> Unit, onOpen
                 Text(stringResource(R.string.word_status_queued), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
             }
             state.cards.sortedBy { it.direction }.forEach { CardSummary(it) }
-            OutlinedButton(onClick = { confirmReset = true }) { Text(stringResource(R.string.entry_reset)) }
+            if (state.cards.any { it.state != CardState.New || it.flag != Flag.None || it.priority > 0 }) {
+                OutlinedButton(onClick = { confirmReset = true }) { Text(stringResource(R.string.entry_reset)) }
+            }
             if (links.isNotEmpty()) {
                 HorizontalDivider()
                 RelatedLinks(

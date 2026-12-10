@@ -415,10 +415,14 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel) {
 
 @Composable
 private fun ProductionPrompt(entry: Entry, settings: Settings) {
+    val style = MaterialTheme.typography.headlineMedium
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             entry.en.joinToString("; "),
-            style = MaterialTheme.typography.headlineMedium,
+            style = style.copy(
+                fontSize = style.fontSize * settings.cardTextScale,
+                lineHeight = style.lineHeight * settings.cardTextScale,
+            ),
             textAlign = TextAlign.Center,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -439,11 +443,10 @@ private fun ProductionPrompt(entry: Entry, settings: Settings) {
     }
 }
 
-private val ACCENTS = listOf("é", "è", "ê", "à", "â", "ç", "ù", "û", "ô", "î", "ï", "ë", "œ")
-
 @Composable
 private fun TypedAnswer(state: StudyUiState, vm: StudyViewModel) {
     val production = state.card?.direction == Direction.Production
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     // Each new card puts the cursor in the answer field, so the keyboard is ready without a tap.
     val focus = remember { FocusRequester() }
     LaunchedEffect(state.card?.entryId, state.card?.direction) {
@@ -469,28 +472,34 @@ private fun TypedAnswer(state: StudyUiState, vm: StudyViewModel) {
                 imeAction = ImeAction.Done,
                 hintLocales = LocaleList(if (!production) "en" else if (state.settings.region == Region.Quebec) "fr-CA" else "fr-FR"),
             ),
-            keyboardActions = KeyboardActions(onDone = { vm.check() }),
+            keyboardActions = KeyboardActions(onDone = {
+                keyboard?.hide()
+                vm.check()
+            }),
         )
         if (production) {
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(ACCENTS) { accent ->
-                    SuggestionChip(
-                        onClick = {
-                            val at = field.selection
-                            val text = field.text.replaceRange(at.min, at.max, accent)
-                            field = TextFieldValue(text, TextRange(at.min + accent.length))
-                            vm.onTyped(text)
-                        },
-                        label = { Text(accent) },
-                    )
-                }
-            }
+            app.ouilearn.ui.components.FrenchAccentBar(
+                onInsert = { accent ->
+                    field = app.ouilearn.ui.components.insertAccent(field, accent)
+                    vm.onTyped(field.text)
+                },
+            )
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = vm::reveal) {
+            TextButton(onClick = {
+                keyboard?.hide()
+                vm.reveal()
+            }) {
                 Text(stringResource(R.string.study_show_answer))
             }
-            Button(onClick = vm::check, modifier = Modifier.weight(1f), enabled = state.typed.isNotBlank()) {
+            Button(
+                onClick = {
+                    keyboard?.hide()
+                    vm.check()
+                },
+                modifier = Modifier.weight(1f),
+                enabled = state.typed.isNotBlank(),
+            ) {
                 Text(stringResource(R.string.study_check))
             }
         }

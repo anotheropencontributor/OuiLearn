@@ -66,47 +66,67 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
     val container = appContainer()
     val scope = rememberCoroutineScope()
 
-    var loaded by rememberSaveable { mutableStateOf(id == null) }
+    var loaded by rememberSaveable { mutableStateOf(false) }
     // A word looked up from another app and not found arrives here already filled in.
     var term by rememberSaveable { mutableStateOf(if (id == null) initialTerm.orEmpty() else "") }
     var english by rememberSaveable { mutableStateOf("") }
     var type by rememberSaveable { mutableStateOf(EntryType.Word) }
     var gender by rememberSaveable { mutableStateOf<Gender?>(null) }
-    var level by rememberSaveable { mutableStateOf(Level.B2) }
+    var level by rememberSaveable { mutableStateOf(Level.A1) }
     var register by rememberSaveable { mutableStateOf(Register.Neutral) }
     var exampleFr by rememberSaveable { mutableStateOf("") }
     var exampleEn by rememberSaveable { mutableStateOf("") }
     var notes by rememberSaveable { mutableStateOf("") }
     var original by rememberSaveable { mutableStateOf<String?>(null) }
+    var baseline by rememberSaveable { mutableStateOf("") }
+    var confirmDiscard by rememberSaveable { mutableStateOf(false) }
+
+    fun snapshot() = listOf(term, english, type.name, gender?.name.orEmpty(), level.name, register.name, exampleFr, exampleEn, notes).joinToString("\u0000")
 
     LaunchedEffect(id) {
-        if (id != null && !loaded) {
-            container.deck.get(id)?.let { e ->
-                term = e.term
-                english = e.en.joinToString("; ")
-                type = e.type
-                gender = e.gender
-                level = e.level
-                register = e.register
-                exampleFr = e.examples.firstOrNull()?.fr.orEmpty()
-                exampleEn = e.examples.firstOrNull()?.en.orEmpty()
-                notes = e.notes.orEmpty()
-                original = id
+        if (!loaded) {
+            if (id != null) {
+                container.deck.get(id)?.let { e ->
+                    term = e.term
+                    english = e.en.joinToString("; ")
+                    type = e.type
+                    gender = e.gender
+                    level = e.level
+                    register = e.register
+                    exampleFr = e.examples.firstOrNull()?.fr.orEmpty()
+                    exampleEn = e.examples.firstOrNull()?.en.orEmpty()
+                    notes = e.notes.orEmpty()
+                    original = id
+                }
+            } else {
+                level = container.settings.current().startLevel
             }
+            baseline = snapshot()
             loaded = true
         }
     }
 
+    val dirty = loaded && snapshot() != baseline
     val valid = term.isNotBlank() && english.split(';').any { it.isNotBlank() }
     // A second tap while the first save is still running would add the same new card twice.
     var saving by remember { mutableStateOf(false) }
+    val handleClose: () -> Unit = {
+        if (dirty) confirmDiscard = true else onDone(null)
+    }
+    androidx.activity.compose.BackHandler(enabled = dirty) { confirmDiscard = true }
+
+    val frenchHint = androidx.compose.foundation.text.KeyboardOptions(
+        hintLocales = androidx.compose.ui.text.intl.LocaleList(
+            if (app.ouilearn.ui.components.LocalRegion.current == app.ouilearn.core.deck.Region.Quebec) "fr-CA" else "fr-FR",
+        ),
+    )
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(if (id == null) R.string.edit_new_title else R.string.edit_title)) },
                 navigationIcon = {
-                    IconButton(onClick = { onDone(null) }) {
+                    IconButton(onClick = handleClose) {
                         Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_cancel))
                     }
                 },
@@ -137,7 +157,10 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
                                         notes = notes.trim().ifEmpty { null },
                                         tags = listOf("custom"),
                                     )
-                                    onDone(container.deck.saveCustom(entry))
+                                    val savedId = container.deck.saveCustom(entry)
+                                    // Put brand-new custom cards at the front of the learner's next session.
+                                    if (original == null) container.study.prioritise(savedId)
+                                    onDone(savedId)
                                 } finally {
                                     saving = false
                                 }
@@ -149,6 +172,12 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
         },
     ) { padding ->
         if (!loaded) return@Scaffold
+        var termField by remember(loaded) {
+            mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(term, androidx.compose.ui.text.TextRange(term.length)))
+        }
+        var exampleFrField by remember(loaded) {
+            mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(exampleFr, androidx.compose.ui.text.TextRange(exampleFr.length)))
+        }
         Column(
             Modifier
                 .padding(padding)
@@ -158,7 +187,23 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            OutlinedTextField(term, { term = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.edit_french)) }, singleLine = true)
+            OutlinedTextField(
+                value = termField,
+                onValueChange = {
+                    termField = it
+                    term = it.text
+                },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.edit_french)) },
+                singleLine = true,
+                keyboardOptions = frenchHint,
+            )
+            app.ouilearn.ui.components.FrenchAccentBar(
+                onInsert = { accent ->
+                    termField = app.ouilearn.ui.components.insertAccent(termField, accent)
+                    term = termField.text
+                },
+            )
             OutlinedTextField(
                 english, { english = it }, Modifier.fillMaxWidth(),
                 label = { Text(stringResource(R.string.edit_english)) },
@@ -186,10 +231,42 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Register.entries.forEach { r -> FilterChip(register == r, { register = r }, { Text(registerLabel(r)) }) }
             }
-            OutlinedTextField(exampleFr, { exampleFr = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.edit_example_fr)) })
+            OutlinedTextField(
+                value = exampleFrField,
+                onValueChange = {
+                    exampleFrField = it
+                    exampleFr = it.text
+                },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.edit_example_fr)) },
+                keyboardOptions = frenchHint,
+            )
+            app.ouilearn.ui.components.FrenchAccentBar(
+                onInsert = { accent ->
+                    exampleFrField = app.ouilearn.ui.components.insertAccent(exampleFrField, accent)
+                    exampleFr = exampleFrField.text
+                },
+            )
             OutlinedTextField(exampleEn, { exampleEn = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.edit_example_en)) })
             OutlinedTextField(notes, { notes = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.edit_notes)) })
         }
+    }
+
+    if (confirmDiscard) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmDiscard = false },
+            title = { Text(stringResource(R.string.edit_discard_title)) },
+            text = { Text(stringResource(R.string.edit_discard_body)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmDiscard = false
+                    onDone(null)
+                }) { Text(stringResource(R.string.action_discard)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmDiscard = false }) { Text(stringResource(R.string.action_cancel)) }
+            },
+        )
     }
 }
 

@@ -128,14 +128,17 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit) {
 @Composable
 private fun DrillCard(mistake: Mistake, drill: Drill, key: String, haptics: Boolean, onAnswered: (Boolean) -> Unit, onNext: () -> Unit) {
     var typed by rememberSaveable(key) { mutableStateOf("") }
+    var field by remember(key) { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(typed, androidx.compose.ui.text.TextRange(typed.length))) }
     var result by rememberSaveable(key) { mutableStateOf<DrillResult?>(null) }
     var picked by rememberSaveable(key) { mutableStateOf<String?>(null) }
     val feedback = rememberHaptics(haptics)
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     // Region-specific punctuation, except in the lesson that is about punctuation itself.
     val show: @Composable (String) -> String = { if (mistake.verbatim) it else fr(it) }
 
     fun answer(given: String) {
         if (result != null) return
+        keyboard?.hide()
         val r = if (drill.isChoice) (if (given == drill.answer) DrillResult.Correct else DrillResult.Wrong) else Mistakes.check(drill, given)
         picked = given
         result = r
@@ -179,8 +182,13 @@ private fun DrillCard(mistake: Mistake, drill: Drill, key: String, haptics: Bool
             }
         } else {
             OutlinedTextField(
-                value = typed,
-                onValueChange = { if (result == null) typed = it },
+                value = field,
+                onValueChange = {
+                    if (result == null) {
+                        field = it
+                        typed = it.text
+                    }
+                },
                 label = { Text(stringResource(R.string.mistakes_type_here)) },
                 singleLine = true,
                 readOnly = result != null,
@@ -195,6 +203,12 @@ private fun DrillCard(mistake: Mistake, drill: Drill, key: String, haptics: Bool
                 modifier = Modifier.fillMaxWidth(),
             )
             if (result == null) {
+                app.ouilearn.ui.components.FrenchAccentBar(
+                    onInsert = { accent ->
+                        field = app.ouilearn.ui.components.insertAccent(field, accent)
+                        typed = field.text
+                    },
+                )
                 Button(onClick = { answer(typed) }, enabled = typed.isNotBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                     Text(stringResource(R.string.study_check))
                 }

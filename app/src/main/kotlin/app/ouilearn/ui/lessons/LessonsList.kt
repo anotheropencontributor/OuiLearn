@@ -147,7 +147,7 @@ fun LessonsList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
     LaunchedEffect(Unit) { vm.refresh() }
     val data = ui ?: return
     val french = frenchUi()
-    var shownLevel by rememberSaveable { mutableStateOf(lessonLevelFor(data.settings.startLevel).name) }
+    var shownLevel by rememberSaveable(data.settings.startLevel) { mutableStateOf(lessonLevelFor(data.settings.startLevel).name) }
     val level = Level.valueOf(shownLevel)
     val rewards = data.settings.lessonRewards
     val suggested = data.suggested

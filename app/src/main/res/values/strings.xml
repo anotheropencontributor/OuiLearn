@@ -163,6 +163,9 @@
     <string name="edit_example_fr">Example sentence (French)</string>
     <string name="edit_example_en">Example translation</string>
     <string name="edit_notes">Notes</string>
+    <string name="edit_discard_title">Discard changes?</string>
+    <string name="edit_discard_body">Your edits to this card have not been saved.</string>
+    <string name="action_discard">Discard</string>
 
     <string name="stats_streak">Streak</string>
     <string name="stats_best_streak">Best streak</string>

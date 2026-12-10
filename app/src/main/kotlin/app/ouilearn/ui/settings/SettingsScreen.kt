@@ -187,10 +187,11 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
     }
 
     var query by rememberSaveable { mutableStateOf("") }
+    val trimmedQuery = query.trim()
     var openName by rememberSaveable { mutableStateOf<String?>(null) }
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
-    BackHandler(enabled = query.isNotEmpty() || openFolder != null) {
-        if (query.isNotEmpty()) query = "" else openName = null
+    BackHandler(enabled = trimmedQuery.isNotEmpty() || openFolder != null) {
+        if (trimmedQuery.isNotEmpty()) query = "" else openName = null
     }
     val animate = LocalAnimations.current
     val ms = animMs(300)
@@ -200,7 +201,7 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
             TopAppBar(
                 title = { Text(stringResource(openFolder?.title ?: R.string.nav_settings)) },
                 navigationIcon = {
-                    if (openFolder != null && query.isEmpty()) {
+                    if (openFolder != null && trimmedQuery.isEmpty()) {
                         IconButton(onClick = { openName = null }) {
                             Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.action_back))
                         }
@@ -222,10 +223,10 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
                 .padding(padding)
                 .fillMaxSize()
                 // In a folder, swiping right goes back to the list, like the back arrow.
-                .sideSwipe(accepts = { it == Swipe.Previous && openFolder != null && query.isEmpty() }) { openName = null },
+                .sideSwipe(accepts = { it == Swipe.Previous && openFolder != null && trimmedQuery.isEmpty() }) { openName = null },
         ) { shown ->
             val match = SearchMatch()
-            val nav = SettingsNav(query.trim(), shown, match)
+            val nav = SettingsNav(trimmedQuery, shown, match)
             Column(
                 Modifier
                     .fillMaxSize()

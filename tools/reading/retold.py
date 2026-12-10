@@ -277,7 +277,7 @@ RETOLD = [
             ("Le vent a soufflé encore plus fort. Finalement, il a arraché le grand chêne avec ses racines, tandis que le petit roseau s'est redressé une fois l'orage passé.",
              "The wind blew even harder. At last, it tore up the great oak by its roots, while the little reed straightened back up once the storm had passed."),
         ],
-        glossary=[("chêne", "oak"), ("roseau", "reed"), ("plier", "to bend"), ("rompre", "to break, to snap (literary)")],
+        glossary=[("chêne", "oak"), ("roseau", "reed"), ("moindre", "slightest, least"), ("plier", "to bend"), ("rompre", "to break, to snap (literary)")],
         lessons=["b1-story", "b1-opinion"],
     ),
     dict(

@@ -4,42 +4,29 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 1.0.0-rc.6 (versionCode 9)
 
-Bug fixes from a pre-release review of the app, covering answer checking, backups, navigation and study screens.
+Pre-release improvements, expanded Reading library, Progress UX upgrades, code hardening and bug fixes ahead of 1.0.0.
 
-### Studying and answers
+### Reading library and word lookup
 
-- Typed French answers now match cards that have an ellipsis (*je m'appelle…*), two forms separated by a slash (*s'il vous plaît / s'il te plaît*), an optional feminine ending (*enchanté(e)*), or a grammar hint in brackets (*avoir la flemme (de + infinitif)*).
-- Typed English answers accept verbs whose meaning starts with a capital *To* (*To embark*), and fuzzy matching no longer strips French articles from English meanings.
-- Typed translation exercises in lessons ignore a trailing ellipsis, matching examples such as *Dans l'attente de votre réponse…*.
-- The 14-day forecast in Progress counts only the card directions and regions you study (plus words you added on purpose).
+- Added 12 public-domain texts to **Reading** (26 texts in total): 6 A1–B1 retellings of La Fontaine fables and Perrault fairy tales, plus 6 B2–C1 originals from Jules Verne, Voltaire, Victor Hugo (*Les Misérables* preface), Blaise Pascal, Louis Hémon (*Maria Chapdelaine*, set in Québec) and Émile Zola.
+- Tapping or underlining words in lessons, situations and stories now matches conjugated verbal expressions as a single unit (*j'ai beau* → *avoir beau*, *j'en ai marre* → *en avoir marre*, *je me rends compte de* → *se rendre compte*, *il s'y prend* → *s'y prendre*), without stealing prepositions from adjacent phrases.
+- Filled missing literary glossary entries across the B2–C1 originals (including *phénix* in *Le Corbeau et le Renard*, *cigale*, *albatros*, *espacées*, *joviales* and *tantôt*) and fixed feminine-form matching.
 
-### Backups and your data
+### Progress, Today, Browse and Settings
 
-- A backup from a newer incompatible format version now always reports that a newer version of OuiLearn is needed, even if its fields changed shape.
-- Unencrypted backups check the 256 MB size limit in the shared codec, and damaged gzip data in an encrypted backup reports a damaged backup instead of an I/O error.
-- Merging a renamed card keeps a flag (*Mastered*, *Shaky*, *Ignored*) from the old card when the new card was only prioritised and never reviewed.
-- The scheduler guards against zero stability or a negative step from a damaged backup instead of crashing.
-- Anki export removes carriage returns (`\r`), so pasted multi-line text never splits a row on import.
-- Regular *-ir* verbs in custom cards now match *-issions*, *-issiez* and *-iraient* when tapped in lessons or stories.
+- **Progress** now shows inline **Goals and reminders** controls (daily review goal, new cards per day, daily reminder toggle and time picker), a **Lessons** completed count, **Words by level** (CEFR progress bars), and horizontal axis labels on the 30-day and 14-day charts.
+- **Today** has a direct **Add a card** button in the top bar; **Study** has a direct **Report** button on revealed cards and a single **Show answer** action next to **Check** in typing mode.
+- **Browse** displays regional headwords for your French (e.g. *gaz* in Québec) and adds a **My cards** filter chip when you have custom cards.
+- **Settings** search is flicker-free and handles whitespace cleanly, the **Follow system** theme option shows *(dark)* or *(light)*, and **Stars and points in lessons** and **Underline words to learn** are now enabled by default for new installs.
 
-### Navigation, speech and reliability
+### Studying, answers and reliability
 
-- Switching tabs in the first session after setup now keeps one screen per tab and saves tab state, instead of piling up duplicate tabs on Back.
-- Opening a launcher shortcut, the widget's Study button or a daily reminder while OuiLearn is already open now reuses the open screen instead of recreating the app.
-- Double-tapping Back or Close buttons during a screen transition can no longer pop two screens, and double-tapping a finish button in setup can no longer open Today twice.
-- Text-to-speech initialisation runs its callback on the main thread so it cannot drop the first word or get stuck on startup, and cards such as *avoir la flemme (de + infinitif)* are read without trailing brackets.
-- Applying a batch in **Pick from a list** finishes even if you rotate the phone or press Back mid-save, keeps any new ticks made while saving, and searches English glosses without accents.
-- Rotating the phone while resetting the app still returns to setup when the reset finishes, and open Settings dialogs stay open on rotation.
-
-### Learn, study and word pages
-
-- Double-tapping or tapping and swiping **Next** in lessons, Common mistakes drills and **Le or la?** can no longer skip a question or record a finished lesson twice.
-- **Le or la?** waits for the decks to finish installing on a cold start and stops reading aloud when you leave the screen.
-- Toggling **Show the other region's expressions** inside a situation's info sheet updates the list right away, the expression counts on the Situations tab match that setting, and leaving a situation stops speech.
-- Studying resets the scroll position when moving to the next card, and **Study it now** waits if an undo is in progress.
-- Returning to **Sort easier words** from **Pick from a list** refreshes Undo and no longer races with sorting.
-- Deleting your own card while a note is unsaved no longer leaves an orphan note behind, trailing spaces no longer leave the note's **Save** button stuck, and rotating the phone keeps an open card-report dialog.
-- Long headwords wrap instead of pushing the listen button off the screen, Browse adds an ellipsis to long meanings, Reading updates its **Your level** badge when you change level, and tapping **Add to my new cards** on a word sheet only updates that word.
+- Typed French answers now match cards with ellipses (*je m'appelle…*), slashes (*s'il vous plaît / s'il te plaît*, *à plus / A+*), optional *(e)* endings (*enchanté(e)*), trailing link alternatives (*se rendre compte de / que*), and bracketed grammar hints (*avoir la flemme (de + infinitif)*, *avoir le coup de foudre (pour qqn / qqch)*).
+- Typed English answers accept verbs starting with a capital *To*, and fuzzy matching no longer strips French articles from English meanings.
+- Switching bottom tabs rapidly or after setup no longer stacks duplicate screens or breaks swipes; launcher shortcuts, the widget and reminders reuse the open app.
+- Hardened FSRS math against non-finite values, DataStore against corrupt preference files, Android Auto Backup (excluding WorkManager's internal DB), R8 release builds (keeping persisted enum names), SAF file pickers and external links against missing handler apps, and backup encryption checks against large non-backup files.
+- Batched Room queries, reduced recompositions in tap-a-word texts and Settings search, added timeouts on widget broadcast updates, and released TTS when the app moves to the background.
+- Fixed double-tap skips in lessons and drills, rotation safety in batch sorting and Settings reset, speech initialisation, and orphan notes when deleting custom cards.
 
 ## 1.0.0-rc.5 (versionCode 8)
 

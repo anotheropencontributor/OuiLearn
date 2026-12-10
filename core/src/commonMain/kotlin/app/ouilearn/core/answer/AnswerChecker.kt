@@ -81,10 +81,19 @@ class AnswerChecker(private val strictAccents: Boolean = false) {
         }
     }
 
-    private fun expandFrench(candidate: String): List<String> =
-        candidate.split(" / ").flatMap { part ->
+    private fun expandFrench(candidate: String): List<String> {
+        val cleaned = stripPlaceholders(candidate)
+        val rawParts = cleaned.split(" / ").map { it.trim() }.filter { it.isNotEmpty() }
+        val parts = if (rawParts.size == 2 && ' ' in rawParts[0] && ' ' !in rawParts[1] && rawParts[1].lowercase() in TRAILING_LINK) {
+            val base = rawParts[0].substringBeforeLast(' ')
+            listOf(rawParts[0], "$base ${rawParts[1]}", base)
+        } else {
+            rawParts
+        }
+        return parts.flatMap { part ->
             if ("(e)" in part) listOf(part.replace("(e)", ""), part.replace("(e)", "e")) else listOf(part)
-        }.map { splitArticle(stripPlaceholders(it)).second }.filter { it.isNotBlank() }.distinct()
+        }.map { splitArticle(it).second }.filter { it.isNotBlank() }.distinct()
+    }
 
     private fun splitOptions(text: String): List<String> =
         (listOf(text) + text.split(';', ',')).flatMap { part ->
@@ -94,7 +103,7 @@ class AnswerChecker(private val strictAccents: Boolean = false) {
         }.filter { it.isNotBlank() }.distinct()
 
     private fun stripPlaceholders(text: String): String {
-        val base = text.replace(PARENS, "").replace(PLUS_TAIL, "").trim()
+        val base = text.replace(NON_FEM_PARENS, "").replace(PLUS_TAIL, "").trim()
         val cleaned = base.replace(PLACEHOLDER, "").trim()
         return if (cleaned.any(Char::isLetter)) cleaned else base
     }
@@ -115,8 +124,10 @@ class AnswerChecker(private val strictAccents: Boolean = false) {
 
     companion object {
         private val ARTICLES = listOf("le ", "la ", "l'", "l’", "les ", "un ", "une ", "des ")
+        private val TRAILING_LINK = setOf("de", "à", "que", "qu'")
         private val PARENS = Regex("\\(.*?\\)")
-        private val PLUS_TAIL = Regex("\\s*\\+\\s*.*$")
+        private val NON_FEM_PARENS = Regex("\\((?!e\\)).*?\\)")
+        private val PLUS_TAIL = Regex("\\s+\\+\\s+.*$")
         private val PLACEHOLDER = Regex("\\b(qqn|qqch)\\b")
         private val TRAILING_PUNCT = Regex("[.!?,;:…]+$")
         private val MULTI_SPACE = Regex("\\s+")

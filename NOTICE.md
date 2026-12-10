@@ -40,6 +40,12 @@ CI checks that every library in the release APK has a licence compatible with GP
   - Charles Baudelaire, *L'Albatros*, Les Fleurs du mal, 2e édition (1861). Text: Les Fleurs du mal, Poulet-Malassis et de Broise, 1861. Public domain.
   - Guy de Maupassant, *La Parure (le début)*, La Parure, publié dans Le Gaulois (1884). Text: Contes du jour et de la nuit, Marpon et Flammarion, 1885. Public domain.
   - Marcel Proust, *Longtemps, je me suis couché de bonne heure*, Du côté de chez Swann, « Combray » (1913). Text: Du côté de chez Swann, Gallimard, 1946. Public domain.
+  - Jules Verne, *Vingt mille lieues sous les mers (le début)*, Vingt mille lieues sous les mers, Ire partie, chapitre 1 (1870). Text: Vingt mille lieues sous les mers, J. Hetzel, 1870. Public domain.
+  - Voltaire, *Il faut cultiver notre jardin*, Candide, ou l'Optimisme, chapitre 30 (1759). Text: Candide, ou l'Optimisme, Garnier, 1877. Public domain.
+  - Victor Hugo, *Les Misérables (préface)*, Les Misérables, préface (1862). Text: Les Misérables, Imprimerie nationale / Ollendorff, 1908. Public domain.
+  - Blaise Pascal, *Le roseau pensant*, Pensées (1670). Text: Pensées, éd. Ernest Havet, Delagrave, 1852. Public domain.
+  - Louis Hémon, *Maria Chapdelaine (le début)*, Maria Chapdelaine, chapitre 1 (1914). Text: Maria Chapdelaine, J.-A. LeFebvre, Montréal, 1916. Public domain.
+  - Émile Zola, *Germinal (le début)*, Germinal, Ire partie, chapitre 1 (1885). Text: Germinal, G. Charpentier, 1885. Public domain.
 - Retellings in simple French, written for OuiLearn (CC BY-SA 4.0, with their English translations). The stories they follow are in the public domain:
   - *Le corbeau et le renard*, after Jean de La Fontaine, Fables, livre I, fable 2 (1668).
   - *La cigale et la fourmi*, after Jean de La Fontaine, Fables, livre I, fable 1 (1668).

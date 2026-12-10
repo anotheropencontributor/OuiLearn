@@ -165,6 +165,13 @@
     <string name="stats_30_days_ago">Il y a 30 jours</string>
     <string name="stats_in_14_days">Dans 14 jours</string>
     <string name="stats_goals_reminders">Objectifs et rappels</string>
+    <string name="stats_tap_day_hint">Touchez un jour pour les détails</string>
+    <string name="stats_goal_line_legend">Ligne pointillée : objectif quotidien (%d)</string>
+    <string name="reminder_times_hint">Touchez une heure pour la modifier, ou ajoutez-en une autre</string>
+    <string name="reminder_add">Ajouter une heure</string>
+    <string name="reminder_remove">Supprimer le rappel</string>
+    <string name="reminder_permission_denied">Les notifications sont désactivées pour OuiLearn</string>
+    <string name="action_open_settings">Ouvrir les réglages</string>
     <string name="stats_today_goal">Aujourd’hui : %1$d sur %2$d révisions</string>
     <string name="stats_lessons">Leçons</string>
     <string name="stats_by_level">Mots par niveau</string>

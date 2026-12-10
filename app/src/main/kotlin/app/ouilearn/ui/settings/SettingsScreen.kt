@@ -119,6 +119,12 @@ import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.findActivity
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.runtime.rememberCoroutineScope
+import app.ouilearn.ui.components.ReminderTimeDialog
+import app.ouilearn.ui.components.ReminderTimesRow
+import app.ouilearn.ui.components.openNotificationSettings
+import kotlinx.coroutines.launch
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animMs
 import app.ouilearn.ui.theme.paletteScheme
@@ -171,12 +177,21 @@ fun SettingsScreen(
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let(vm::pickedImport)
     }
+    val scope = rememberCoroutineScope()
+    val permDeniedMsg = stringResource(R.string.reminder_permission_denied)
+    val openSettingsLabel = stringResource(R.string.action_open_settings)
     val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         vm.update { it.copy(remindersEnabled = granted) }
+        if (!granted) {
+            scope.launch {
+                val res = snackbar.showSnackbar(message = permDeniedMsg, actionLabel = openSettingsLabel)
+                if (res == SnackbarResult.ActionPerformed) openNotificationSettings(context)
+            }
+        }
     }
 
     var exportDialog by rememberSaveable { mutableStateOf(false) }
-    var timeDialog by rememberSaveable { mutableStateOf(false) }
+    var editingReminderIndex by rememberSaveable { mutableStateOf<Int?>(null) }
     var resetDialog by rememberSaveable { mutableStateOf(false) }
     val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) {
@@ -326,8 +341,18 @@ fun SettingsScreen(
                         },
                         stringResource(R.string.settings_reminder_help),
                     )
-                    if (s.remindersEnabled) {
-                        ActionRow(stringResource(R.string.settings_reminder_time), timeLabel(s.reminderMinutes)) { timeDialog = true }
+                    if (s.remindersEnabled && visible(stringResource(R.string.settings_reminder_time))) {
+                        ReminderTimesRow(
+                            times = s.reminderTimes,
+                            onEdit = { editingReminderIndex = it },
+                            onRemove = { idx ->
+                                vm.update { cur ->
+                                    cur.withReminderTimes(cur.reminderTimes.filterIndexed { i, _ -> i != idx })
+                                }
+                            },
+                            onAdd = { editingReminderIndex = -1 },
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                        )
                     }
                 }
                 Folder(SettingsFolder.Study, nav) {
@@ -679,19 +704,23 @@ fun SettingsScreen(
         )
     }
 
-    if (timeDialog) {
-        val minutes = settings?.reminderMinutes ?: (19 * 60)
-        val state = rememberTimePickerState(initialHour = minutes / 60, initialMinute = minutes % 60)
-        AlertDialog(
-            onDismissRequest = { timeDialog = false },
-            text = { TimePicker(state) },
-            confirmButton = {
-                TextButton(onClick = {
-                    timeDialog = false
-                    vm.update { it.copy(reminderMinutes = state.hour * 60 + state.minute) }
-                }) { Text(stringResource(R.string.action_save)) }
+    editingReminderIndex?.let { idx ->
+        val times = settings?.reminderTimes ?: listOf(19 * 60)
+        val initial = if (idx in times.indices) times[idx] else ((times.lastOrNull() ?: (19 * 60)) + 60) % (24 * 60)
+        ReminderTimeDialog(
+            initialMinutes = initial,
+            onDismiss = { editingReminderIndex = null },
+            onSave = { minutes ->
+                editingReminderIndex = null
+                vm.update { cur ->
+                    val updated = if (idx in cur.reminderTimes.indices) {
+                        cur.reminderTimes.toMutableList().apply { this[idx] = minutes }
+                    } else {
+                        cur.reminderTimes + minutes
+                    }
+                    cur.withReminderTimes(updated)
+                }
             },
-            dismissButton = { TextButton(onClick = { timeDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 

@@ -56,7 +56,7 @@ open class OuiLearnApp : Application() {
         }
         scope.launch {
             container.settings.settings
-                .distinctUntilChangedBy { it.remindersEnabled to it.reminderMinutes }
+                .distinctUntilChangedBy { it.remindersEnabled to it.reminderTimes }
                 .collect { Reminders.apply(this@OuiLearnApp, it) }
         }
         scope.launch {

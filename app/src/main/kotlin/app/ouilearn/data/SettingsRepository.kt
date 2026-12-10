@@ -110,6 +110,12 @@ class SettingsRepository(context: Context) {
             keepScreenOn = values.bool(Keys.keepScreenOn.name, defaults.keepScreenOn),
             remindersEnabled = values.bool(Keys.remindersEnabled.name, defaults.remindersEnabled),
             reminderMinutes = values.int(Keys.reminderMinutes.name, defaults.reminderMinutes),
+            reminderTimes = values.set(Keys.reminderTimes.name)
+                ?.mapNotNull { it.toIntOrNull() }
+                ?.distinct()
+                ?.sorted()
+                ?.ifEmpty { null }
+                ?: listOf(values.int(Keys.reminderMinutes.name, defaults.reminderMinutes)),
             decks = values[Keys.decks.name]?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }?.toSet()?.ifEmpty { null } ?: defaults.decks,
             topics = values.set(Keys.topics.name) ?: defaults.topics,
         )
@@ -182,6 +188,12 @@ class SettingsRepository(context: Context) {
             autoBackupFolder = p[Keys.autoBackupFolder] ?: d.autoBackupFolder,
             lastAutoBackup = p[Keys.lastAutoBackup] ?: d.lastAutoBackup,
             reminderMinutes = p[Keys.reminderMinutes] ?: d.reminderMinutes,
+            reminderTimes = p[Keys.reminderTimes]
+                ?.mapNotNull { it.toIntOrNull() }
+                ?.distinct()
+                ?.sorted()
+                ?.ifEmpty { null }
+                ?: listOf(p[Keys.reminderMinutes] ?: d.reminderMinutes),
             decks = p[Keys.decks]?.ifEmpty { null } ?: d.decks,
             topics = p[Keys.topics] ?: d.topics,
             deckVersions = p[Keys.deckVersions]?.split(';')?.mapNotNull { part ->
@@ -244,7 +256,9 @@ class SettingsRepository(context: Context) {
         p[Keys.autoBackup] = s.autoBackup
         p[Keys.autoBackupFolder] = s.autoBackupFolder
         p[Keys.lastAutoBackup] = s.lastAutoBackup
-        p[Keys.reminderMinutes] = s.reminderMinutes
+        val cleanTimes = s.reminderTimes.distinct().sorted().ifEmpty { listOf(s.reminderMinutes) }
+        p[Keys.reminderMinutes] = cleanTimes.first()
+        p[Keys.reminderTimes] = cleanTimes.map { it.toString() }.toSet()
         p[Keys.decks] = s.decks
         p[Keys.topics] = s.topics
         p[Keys.deckVersions] = s.deckVersions.entries.joinToString(";") { "${it.key}=${it.value}" }
@@ -313,6 +327,7 @@ class SettingsRepository(context: Context) {
         val autoBackupFolder = stringPreferencesKey("auto_backup_folder")
         val lastAutoBackup = longPreferencesKey("last_auto_backup")
         val reminderMinutes = intPreferencesKey("reminder_minutes")
+        val reminderTimes = stringSetPreferencesKey("reminder_times")
         val decks = stringSetPreferencesKey("decks")
         val topics = stringSetPreferencesKey("topics")
         val deckVersions = stringPreferencesKey("deck_versions")

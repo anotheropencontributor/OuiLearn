@@ -121,8 +121,22 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
             }
 
             CalendarCard(o.calendar, o.dailyGoal, Modifier.entrance(rememberEntrance(2)))
-            ChartCard(stringResource(R.string.stats_last_30), o.daily.map { it.second }, MaterialTheme.colorScheme.primary, Modifier.entrance(rememberEntrance(3)))
-            ChartCard(stringResource(R.string.stats_forecast), o.forecast, MaterialTheme.colorScheme.tertiary, Modifier.entrance(rememberEntrance(4)))
+            ChartCard(
+                title = stringResource(R.string.stats_last_30),
+                values = o.daily.map { it.second },
+                color = MaterialTheme.colorScheme.primary,
+                startLabel = stringResource(R.string.stats_30_days_ago),
+                endLabel = stringResource(R.string.nav_today),
+                modifier = Modifier.entrance(rememberEntrance(3)),
+            )
+            ChartCard(
+                title = stringResource(R.string.stats_forecast),
+                values = o.forecast,
+                color = MaterialTheme.colorScheme.tertiary,
+                startLabel = stringResource(R.string.nav_today),
+                endLabel = stringResource(R.string.stats_in_14_days),
+                modifier = Modifier.entrance(rememberEntrance(4)),
+            )
             if (o.hardWords.isNotEmpty()) HardWordsCard(o.hardWords, onOpenEntry, Modifier.entrance(rememberEntrance(5)))
             CardsCard(o.counts, Modifier.entrance(rememberEntrance(6)))
         }
@@ -140,13 +154,20 @@ private fun Figure(label: String, value: String, modifier: Modifier = Modifier) 
 }
 
 @Composable
-private fun ChartCard(title: String, values: List<Int>, color: Color, modifier: Modifier = Modifier) {
+private fun ChartCard(
+    title: String,
+    values: List<Int>,
+    color: Color,
+    startLabel: String,
+    endLabel: String,
+    modifier: Modifier = Modifier,
+) {
     val max = (values.maxOrNull() ?: 0).coerceAtLeast(1)
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
     val summary = pluralStringResource(R.plurals.stats_chart_summary, values.sum(), values.sum())
     val growth = rememberGrowth()
     OutlinedCard(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row {
                 Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -170,6 +191,10 @@ private fun ChartCard(title: String, values: List<Int>, color: Color, modifier: 
                         drawRoundRect(color, Offset(x, size.height - h), Size(barWidth, h), CornerRadius(4f, 4f))
                     }
                 }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(startLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(endLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

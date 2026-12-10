@@ -44,8 +44,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -74,11 +72,14 @@ import androidx.compose.ui.unit.sp
 import app.ouilearn.R
 import java.text.Normalizer
 
+/** Tracks whether any setting matched the current search pass without triggering an extra frame. */
+class SearchMatch(var any: Boolean = false)
+
 /**
  * While the learner searches Settings, each row checks itself against the query and hides when it
  * doesn't match. A matching row shows which folder it lives in, since folders aren't drawn then.
  */
-class SettingsFilter(val query: String, val folder: String, private val found: MutableState<Boolean>) {
+class SettingsFilter(val query: String, val folder: String, private val match: SearchMatch) {
     private val terms = normalize(query).split(' ').filter { it.isNotEmpty() }
 
     fun matches(vararg texts: String?): Boolean {
@@ -87,7 +88,7 @@ class SettingsFilter(val query: String, val folder: String, private val found: M
     }
 
     fun markFound() {
-        if (!found.value) found.value = true
+        match.any = true
     }
 
     companion object {
@@ -103,7 +104,7 @@ val LocalSettingsFilter = staticCompositionLocalOf<SettingsFilter?> { null }
 private fun visible(title: String, summary: String? = null): Boolean {
     val filter = LocalSettingsFilter.current ?: return true
     if (!filter.matches(title, summary)) return false
-    SideEffect { filter.markFound() }
+    filter.markFound()
     Text(
         filter.folder,
         style = MaterialTheme.typography.labelSmall,

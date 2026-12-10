@@ -171,6 +171,8 @@
     <string name="stats_minutes">Minutes</string>
     <string name="stats_last_30">Last 30 days</string>
     <string name="stats_forecast">Next 14 days</string>
+    <string name="stats_30_days_ago">30 days ago</string>
+    <string name="stats_in_14_days">In 14 days</string>
     <string name="stats_cards">Cards</string>
     <plurals name="stats_chart_summary">
         <item quantity="one">%d review</item>

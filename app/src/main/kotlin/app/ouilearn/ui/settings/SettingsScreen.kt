@@ -76,7 +76,6 @@ import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -190,7 +189,6 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
     var query by rememberSaveable { mutableStateOf("") }
     var openName by rememberSaveable { mutableStateOf<String?>(null) }
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
-    val found = remember(query) { mutableStateOf(false) }
     BackHandler(enabled = query.isNotEmpty() || openFolder != null) {
         if (query.isNotEmpty()) query = "" else openName = null
     }
@@ -226,7 +224,8 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
                 // In a folder, swiping right goes back to the list, like the back arrow.
                 .sideSwipe(accepts = { it == Swipe.Previous && openFolder != null && query.isEmpty() }) { openName = null },
         ) { shown ->
-            val nav = SettingsNav(query.trim(), shown, found)
+            val match = SearchMatch()
+            val nav = SettingsNav(query.trim(), shown, match)
             Column(
                 Modifier
                     .fillMaxSize()
@@ -262,14 +261,6 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
                             modifier = Modifier.clickable { openName = folder.name },
                         )
                     }
-                }
-                if (nav.query.isNotEmpty() && !found.value) {
-                    Text(
-                        stringResource(R.string.settings_search_none, nav.query),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(16.dp),
-                    )
                 }
 
                 Folder(SettingsFolder.General, nav) {
@@ -609,6 +600,14 @@ fun SettingsScreen(onAbout: () -> Unit, onTriage: () -> Unit, onTopics: () -> Un
                     }
                     ActionRow(stringResource(R.string.about_title), stringResource(R.string.about_summary), onAbout)
                 }
+                if (nav.query.isNotEmpty() && !match.any) {
+                    Text(
+                        stringResource(R.string.settings_search_none, nav.query),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(16.dp),
+                    )
+                }
             }
         }
     }
@@ -690,14 +689,14 @@ private const val WALLPAPER = "wallpaper"
 /** A colour set's main colour, its second colour and its accent, for its swatch. */
 private fun ColorScheme.swatch(): List<Color> = listOf(primary, secondaryContainer, tertiary)
 
-private class SettingsNav(val query: String, val open: SettingsFolder?, val found: MutableState<Boolean>)
+private class SettingsNav(val query: String, val open: SettingsFolder?, val match: SearchMatch)
 
 /** Shows a folder's rows when it is open, or the rows that match while searching. */
 @Composable
 private fun Folder(folder: SettingsFolder, nav: SettingsNav, content: @Composable () -> Unit) {
     when {
         nav.query.isNotEmpty() -> {
-            val filter = SettingsFilter(nav.query, stringResource(folder.title), nav.found)
+            val filter = SettingsFilter(nav.query, stringResource(folder.title), nav.match)
             CompositionLocalProvider(LocalSettingsFilter provides filter) { content() }
         }
         nav.open == folder -> content()

@@ -255,15 +255,17 @@
     <string name="settings_show_register_help">soutenu, courant, familier and so on</string>
     <string name="settings_show_intervals">Show next review time on buttons</string>
     <string name="settings_text_size">Card text size</string>
-    <string name="settings_pronunciation">Pronunciation</string>
+    <string name="settings_pronunciation">Audio and sound</string>
     <string name="settings_autoplay">Play automatically</string>
     <string name="autoplay_never">Never</string>
     <string name="autoplay_shown">When the French appears</string>
     <string name="autoplay_reveal">After showing the answer</string>
     <string name="settings_voice">Accent</string>
     <string name="voice_follow">Match my region</string>
+    <string name="voice_follow_region">Match my region (%s)</string>
     <string name="settings_speech_rate">Speed</string>
     <string name="settings_test_voice">Test the voice</string>
+    <string name="settings_test_sound">Test sound</string>
     <string name="settings_tts_system">Text-to-speech engine</string>
     <string name="settings_tts_system_help">Install French voices or change engine in system settings</string>
     <string name="settings_appearance">Appearance</string>
@@ -286,8 +288,8 @@
     <string name="settings_about">Help and about</string>
     <string name="settings_general">General</string>
     <string name="settings_folder_general">Language, your French, reminders and gestures</string>
-    <string name="settings_effects">Vibration and effects</string>
-    <string name="settings_folder_effects">Vibration, sounds, animations and celebrations</string>
+    <string name="settings_effects">Motion and vibration</string>
+    <string name="settings_folder_effects">Vibration, animations and celebrations</string>
 
     <string name="backup_export">Export backup</string>
     <string name="backup_export_help">Progress, history, your own cards and settings</string>
@@ -414,11 +416,20 @@
     <string name="selfcheck_b2">Follow most of a film or the news, and argue a point with a native speaker</string>
     <string name="selfcheck_c1">Read novels and work in French; what I miss is mostly idioms and nuance</string>
     <string name="selfcheck_c2">Understand practically everything, including slang and wordplay</string>
+    <string name="selfcheck_step_prompt">Level %1$s (%2$d of %3$d) · Can you read and say something like this comfortably?</string>
+    <string name="selfcheck_start_here">Start at this level</string>
+    <string name="selfcheck_too_easy">Comfortable, next</string>
+    <string name="selfcheck_result">Suggested level: %s</string>
+    <string name="selfcheck_result_hint">You can pick any level below, or change it later in Settings.</string>
+    <string name="selfcheck_restart">Check again</string>
+    <string name="selfcheck_current">Current level: %s</string>
+    <string name="selfcheck_apply">Set level to %s</string>
+    <string name="settings_level_check_summary">Compare sample sentences from A1 to C2 to pick or update your level</string>
     <string name="onboarding_tour">Next, a short tour shows you around. You can skip it and replay it any time from Settings.</string>
     <string name="tour_counter">%1$d of %2$d</string>
     <string name="tour_skip">Skip tutorial</string>
     <string name="tour_done">Get started</string>
-    <string name="tour_today_title">This is Today</string>
+    <string name="tour_today_title">Your daily study screen</string>
     <string name="tour_today_body">The ring shows how many cards you\'ve done against your daily goal. Below it, \"To review\" counts cards you\'ve seen before that are due again, and \"New cards\" counts the ones you haven\'t met yet. Tap Start studying to do both in one session.</string>
     <string name="tour_srs_title">Why cards come back</string>
     <string name="tour_srs_body">OuiLearn uses spaced repetition: it shows each card again just before you would forget it. Each time you remember, the gap grows: a day, then a few days, then weeks. Ten minutes a day is enough. Skipping a day is fine; the cards wait for you.</string>
@@ -518,6 +529,10 @@
     <string name="feedback_feature">Suggest a feature</string>
     <string name="feedback_bug">Report a bug</string>
     <string name="feedback_help">Opens the project\'s issue tracker in your browser</string>
+    <string name="feedback_bug_title_hint">Short summary of the bug</string>
+    <string name="feedback_bug_body_hint">What happened, and how to reproduce it</string>
+    <string name="feedback_feature_title_hint">Short summary of the idea</string>
+    <string name="feedback_feature_body_hint">What you would like OuiLearn to do</string>
 
     <string name="reminder_channel">Study reminders</string>
     <string name="reminder_title">Time for French</string>
@@ -557,7 +572,7 @@
     <string name="settings_folder_study">Card direction, answers and daily limits</string>
     <string name="settings_folder_content">Level, topics, card sets and easier words</string>
     <string name="settings_folder_cards">What cards show, lesson stars and underlined words</string>
-    <string name="settings_folder_pronunciation">Reading aloud, accent and speed</string>
+    <string name="settings_folder_pronunciation">Reading aloud, accent, speed and sound effects</string>
     <string name="settings_folder_appearance">Theme, colours, text size and fonts</string>
     <string name="settings_folder_data">Back up, restore, export to Anki or start over</string>
     <string name="settings_folder_about">Feedback, the tour, licences and credits</string>

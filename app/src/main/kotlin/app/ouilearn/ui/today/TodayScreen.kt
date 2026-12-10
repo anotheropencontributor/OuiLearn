@@ -211,10 +211,6 @@ fun TodayScreen(
         },
     ) { padding ->
         val (settings, today, untriaged, topics, lessons) = data ?: return@Scaffold
-        val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-        if (!settings.tutorialSeen && lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
-            TutorialDialog(onDone = vm::tutorialDone)
-        }
         Column(
             Modifier
                 .padding(padding)

@@ -440,6 +440,70 @@ _LESSONS = [
             translate("I'll take that.", "Je prends ça.", accept=["Je prends celui-là.", "Je prends celle-là."]),
         ],
     ),
+    lesson(
+        "a1-verbs", "Essential verbs in the present", "Les verbes essentiels au présent",
+        "Conjugate être, avoir, aller, faire and regular -er verbs in the present.",
+        "Conjuguer être, avoir, aller, faire et les verbes en -er au présent.",
+        "Most French verbs end in -er and follow one pattern: drop -er and add -e, -es, -e, -ons, -ez, -ent "
+        "(je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent). In speech, the singular forms "
+        "and « ils parlent » all sound identical. Four everyday verbs are irregular and worth learning early: "
+        "être (suis, es, est, sommes, êtes, sont), avoir (ai, as, a, avons, avez, ont), aller (vais, vas, va, "
+        "allons, allez, vont) and faire (fais, fais, fait, faisons, faites, font).",
+        "être avoir aller faire parler habiter travailler vouloir pouvoir",
+        [
+            ("Je suis prêt, et toi ?", "I'm ready, and you?"),
+            ("Nous avons deux billets pour ce soir.", "We have two tickets for tonight."),
+            ("Ils vont au travail en métro.", "They go to work by metro."),
+            ("Qu'est-ce que vous faites dimanche ?", "What are you doing on Sunday?"),
+            ("Elle parle français et anglais.", "She speaks French and English."),
+            ("Nous habitons près de la gare.", "We live near the station."),
+        ],
+        [
+            ("Nadia", "Tu travailles aujourd'hui ?", "Are you working today?"),
+            ("Paul", "Non, je suis libre. Je vais au marché avec ma sœur.", "No, I'm free. I'm going to the market with my sister."),
+            ("Nadia", "Super ! Vous faites un grand repas ce soir ?", "Great! Are you making a big meal tonight?"),
+            ("Paul", "Oui, nous avons des amis à la maison.", "Yes, we have friends over at the house."),
+        ],
+        [
+            gap("Nous ___ français à la maison.", "We speak French at home.", ["parlons", "parle", "parlent"], "parlons",
+                "With « nous », regular -er verbs end in -ons: « nous parlons »."),
+            gap("Ils ___ deux enfants.", "They have two children.", ["ont", "sont", "vont"], "ont",
+                "« Avoir » with « ils » is « ont »: « ils ont »."),
+            gap("Elle ___ à Paris demain.", "She is going to Paris tomorrow.", ["va", "a", "est"], "va",
+                "« Aller » with « il / elle / on » is « va »."),
+            gap("Vous ___ un grand repas ce soir ?", "Are you making a big meal tonight?", ["faites", "faisez", "font"], "faites",
+                "« Faire » with « vous » is irregular: « vous faites », never « faisez »."),
+            gap("Je ___ vous aider ?", "Can I help you?", ["peux", "pouvoir", "peut"], "peux",
+                "« Pouvoir » with « je » is « je peux », followed by the infinitive « aider »."),
+            reply("Qu'est-ce que vous faites ce soir ?", "What are you doing tonight?",
+                  ["Nous allons au cinéma.", "Nous avons vingt ans.", "Je parle anglais."], "Nous allons au cinéma.",
+                  "We're going to the cinema.",
+                  "The question asks about tonight's plans."),
+            build("Ils vont au travail en métro.", "They go to work by metro.", extra=["font"]),
+            translate("We live near the station.", "Nous habitons près de la gare.",
+                      accept=["On habite près de la gare."],
+                      why="Regular -er verbs take -ons with « nous » (nous habitons) and -e with « on » (on habite)."),
+        ],
+        more=[
+            section("Modal verbs + infinitive", "Pouvoir, vouloir, devoir + infinitif",
+                    "« Pouvoir » (can), « vouloir » (want) and « devoir » (must) are followed straight by a second verb "
+                    "in its dictionary form (the infinitive), with no « to » in between: « je peux venir », « tu veux manger ».",
+                    [
+                        ("Je peux vous aider ?", "Can I help you?"),
+                        ("Tu veux un café ?", "Do you want a coffee?"),
+                        ("On doit partir tôt demain.", "We have to leave early tomorrow."),
+                        ("Ils ne peuvent pas venir ce soir.", "They can't come tonight."),
+                    ]),
+            section("Checking any verb's forms", "Vérifier une conjugaison",
+                    "Tap any verb in Browse or in a sentence and open its full entry to see its conjugation table across "
+                    "all major tenses and moods, with audio for every person.",
+                    [
+                        ("J'ai eu de la chance.", "I was lucky."),
+                        ("Nous étions en retard.", "We were late."),
+                        ("Tu viendras demain ?", "Will you come tomorrow?"),
+                    ]),
+        ],
+    ),
 ]
 
 LESSONS = extend(_LESSONS, {

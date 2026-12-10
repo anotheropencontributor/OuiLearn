@@ -154,6 +154,10 @@ class EntryViewModel(private val container: AppContainer, private val id: String
     fun speak(text: String) = viewModelScope.launch {
         container.speaker.speak(text, container.settings.current())
     }
+
+    override fun onCleared() {
+        container.speaker.stop()
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -214,6 +218,13 @@ fun EntryScreen(
         ) {
             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth())
             EntryDetails(entry, state.settings, { vm.speak(it) })
+            val headTerm = entry.termFor(state.settings.region)
+            val conjugation = remember(headTerm, entry.pos) {
+                app.ouilearn.core.text.FrenchConjugator.conjugate(headTerm, entry.pos)
+            }
+            if (conjugation != null) {
+                app.ouilearn.ui.components.ConjugationSection(conjugation, state.settings, { vm.speak(it) })
+            }
 
             HorizontalDivider()
             Text(stringResource(R.string.section_my_note), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)

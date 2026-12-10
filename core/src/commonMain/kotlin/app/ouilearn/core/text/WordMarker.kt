@@ -165,16 +165,25 @@ class WordMarker(
             val raw = tokens[0].text
             candidates(raw).forEach { addCandidate(it, raw) }
             val folded = AnswerChecker.normalize(raw, accents = false)
-            if (folded != raw) {
-                candidates(folded).forEach { addCandidate(it, raw) }
-            }
-            foldedKeys[folded]?.forEach { accented ->
-                candidates(accented).forEach { addCandidate(it, raw) }
+            if (folded == raw || (entries.isEmpty() && grammarHits.isEmpty())) {
+                if (folded != raw) {
+                    candidates(folded).forEach { addCandidate(it, raw) }
+                }
+                foldedKeys[folded]?.forEach { accented ->
+                    candidates(accented).forEach { addCandidate(it, raw) }
+                }
             }
             if ('-' in raw && entries.isEmpty()) {
                 for (part in raw.split('-')) {
                     if (part.isNotEmpty() && part != "t") {
-                        candidates(part).forEach { addCandidate(it, part) }
+                        val partHits = candidates(part)
+                        if (partHits.isNotEmpty()) {
+                            partHits.forEach { addCandidate(it, part) }
+                        } else {
+                            val foldedPart = AnswerChecker.normalize(part, accents = false)
+                            val foldedHits = foldedKeys[foldedPart].orEmpty().flatMap { candidates(it) }
+                            foldedHits.sortedBy { !it.isVerb() }.forEach { addCandidate(it, part) }
+                        }
                     }
                 }
             }

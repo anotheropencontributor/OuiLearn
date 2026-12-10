@@ -104,6 +104,24 @@
     <string name="section_opposites">Contraires</string>
     <string name="section_examples">Exemples</string>
     <string name="section_notes">Remarques d’usage</string>
+    <string name="section_conjugations">Conjugaison</string>
+    <string name="conjugation_summary">Auxiliaire : %1$s · Participe passé : %2$s</string>
+    <string name="conjugation_show">Afficher la conjugaison</string>
+    <string name="conjugation_hide">Masquer la conjugaison</string>
+    <string name="tense_present">Présent</string>
+    <string name="tense_passe_compose">Passé composé</string>
+    <string name="tense_imparfait">Imparfait</string>
+    <string name="tense_futur_proche">Futur proche</string>
+    <string name="tense_plus_que_parfait">Plus-que-parfait</string>
+    <string name="tense_futur_simple">Futur simple</string>
+    <string name="tense_conditionnel">Conditionnel</string>
+    <string name="tense_conditionnel_passe">Conditionnel passé</string>
+    <string name="tense_futur_anterieur">Futur antérieur</string>
+    <string name="tense_subjonctif">Subjonctif</string>
+    <string name="tense_subjonctif_passe">Subjonctif passé</string>
+    <string name="tense_passe_recent">Passé récent</string>
+    <string name="tense_passe_simple">Passé simple</string>
+    <string name="tense_imperatif">Impératif</string>
     <string name="section_my_note">Ma note</string>
     <string name="note_hint">Ajoutez votre propre note : un moyen mnémotechnique, une phrase entendue, un rappel</string>
 
@@ -218,7 +236,7 @@
     <string name="settings_types">Types de cartes</string>
     <string name="settings_decks">Jeux de cartes</string>
     <string name="deck_core">Expressions et tournures</string>
-    <string name="deck_frequency">Les 8 000 mots les plus fréquents</string>
+    <string name="deck_frequency">Les 8\u00a0000 mots les plus fréquents</string>
     <string name="settings_review_mastered">Revoir les cartes maîtrisées</string>
     <string name="settings_review_mastered_help">Les revoir tous les quelques mois, y compris les mots plus faciles marqués Plutôt connu</string>
     <string name="settings_day_start">La journée commence à</string>
@@ -699,7 +717,7 @@
     <string name="settings_lesson_rewards_summary">Jusqu’à trois étoiles par leçon, un total de points et une petite fête à la fin. Seul votre meilleur score compte : vous entraîner encore ne le fait jamais baisser.</string>
     <string name="today_lesson_title">Une leçon pour vous</string>
     <string name="today_reading_title">Quelque chose à lire</string>
-    <string name="today_reading_body">%1$s, de %2$s. Environ %3$d min, à votre niveau.</string>
+    <string name="today_reading_body">%1$s, par %2$s. Environ %3$d min, à votre niveau.</string>
     <string name="today_reading_body_retold">%1$s, en français simple d’après %2$s. Environ %3$d min, à votre niveau.</string>
     <string name="today_lessons_all">Toutes les leçons</string>
     <string name="today_easier_sort">Trier un par un</string>
@@ -794,7 +812,7 @@
     <string name="links_go_further">Pour aller plus loin</string>
     <string name="links_lessons">Les leçons sur ce sujet</string>
     <string name="links_where_used">Où vous le croiserez</string>
-    <string name="info_about">À propos de %s</string>
+    <string name="info_about">À propos\u00a0: %s</string>
     <string name="info_settings">Réglages</string>
     <string name="info_settings_elsewhere">Vous les retrouvez aussi dans Réglages.</string>
     <string name="info_lessons_title">Leçons</string>

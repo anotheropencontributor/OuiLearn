@@ -233,7 +233,7 @@
    "examples": [
     "cuisine",
     "machine",
-    "semaine"
+    "piscine"
    ],
    "exceptions": [
     {
@@ -433,7 +433,7 @@
    "strength": "always",
    "examples": [
     "restaurant",
-    "enfant",
+    "éléphant",
     "instant"
    ],
    "exceptions": []

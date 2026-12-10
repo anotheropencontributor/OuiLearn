@@ -30,11 +30,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -94,11 +94,11 @@ fun ScrollCueBox(
                     .background(Brush.verticalGradient(listOf(Color.Transparent, fadeColor))),
                 contentAlignment = Alignment.BottomCenter,
             ) {
-                Surface(
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.9f),
-                    shadowElevation = 1.dp,
-                    modifier = Modifier.padding(bottom = 2.dp),
+                Box(
+                    Modifier
+                        .padding(bottom = 2.dp)
+                        .shadow(1.dp, CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.9f), CircleShape),
                 ) {
                     Icon(
                         Icons.Outlined.KeyboardArrowDown,

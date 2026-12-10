@@ -90,11 +90,7 @@ class DeckRepository(
         for (file in index) {
             if ((installed[file.id] ?: 0) >= file.version) continue
             installer.install(DeckParser.parse(asset("deck/${file.file}")))
-            meanings = null
-            genderWordsCache = null
-            situationEntriesCache = null
-            markerCache = null
-            regionalCache = null
+            invalidateCaches()
             settings.update { it.copy(deckVersions = it.deckVersions + (file.id to file.version)) }
         }
     }
@@ -305,9 +301,11 @@ class DeckRepository(
     }
 
     suspend fun restoreCustom(entries: List<Entry>) {
+        val custom = entries.filter { it.id.startsWith(CUSTOM_PREFIX) }
+        if (custom.isEmpty()) return
         val now = System.currentTimeMillis()
-        db.entries().upsert(entries.map { it.toEntity(CUSTOM_DECK, custom = true, now) })
-        db.cards().insertIfMissing(entries.flatMap { DeckInstaller.newCards(it.id) })
+        db.entries().upsert(custom.map { it.toEntity(CUSTOM_DECK, custom = true, now) })
+        db.cards().insertIfMissing(custom.flatMap { DeckInstaller.newCards(it.id) })
         meanings = null
     }
 

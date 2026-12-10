@@ -72,16 +72,20 @@ object Reminders {
         existing.filter { !it.state.isFinished && it.tags.none { tag -> tag in desiredTags } }
             .forEach { work.cancelWorkById(it.id) }
 
-        val now = LocalDateTime.now()
+        val zone = ZoneId.systemDefault()
+        val nowZoned = java.time.ZonedDateTime.now(zone)
+        val now = nowZoned.toLocalDateTime()
+        val nowMs = nowZoned.toInstant().toEpochMilli()
         desired.forEach { minutes ->
             val workName = "$SLOT_PREFIX$minutes"
             val tag = "time-$minutes"
             var next = now.with(LocalTime.of(minutes / 60, minutes % 60))
             if (!next.isAfter(now)) next = next.plusDays(1)
-            val nextAt = next.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            val nextAt = next.atZone(zone).toInstant().toEpochMilli()
             if (alreadyScheduled(work, workName, tag, nextAt)) return@forEach
+            val delayMs = (nextAt - nowMs).coerceAtLeast(0L)
             val request = PeriodicWorkRequestBuilder<ReminderWorker>(1, TimeUnit.DAYS)
-                .setInitialDelay(Duration.between(now, next).toMillis(), TimeUnit.MILLISECONDS)
+                .setInitialDelay(delayMs, TimeUnit.MILLISECONDS)
                 .addTag(SLOT_TAG)
                 .addTag(tag)
                 .build()

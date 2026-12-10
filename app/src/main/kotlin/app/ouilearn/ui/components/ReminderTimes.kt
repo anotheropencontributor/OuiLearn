@@ -55,9 +55,9 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.ouilearn.R
+import androidx.compose.foundation.verticalScroll
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import java.util.Locale
 
 const val MAX_REMINDER_TIMES = 5
@@ -68,12 +68,8 @@ const val MAX_REMINDER_TIMES = 5
  */
 fun formatTimeOfDay(minutes: Int, is24Hour: Boolean, locale: Locale): String {
     val time = LocalTime.of((minutes / 60).coerceIn(0, 23), (minutes % 60).coerceIn(0, 59))
-    val formatter = if (is24Hour) {
-        DateTimeFormatter.ofPattern("HH:mm", locale)
-    } else {
-        DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)
-    }
-    return time.format(formatter)
+    val pattern = DateFormat.getBestDateTimePattern(locale, if (is24Hour) "Hm" else "hm")
+    return time.format(DateTimeFormatter.ofPattern(pattern, locale))
 }
 
 @Composable
@@ -196,7 +192,11 @@ fun ReminderTimeDialog(
             }
         },
         text = {
-            if (useKeyboard) TimeInput(state) else TimePicker(state)
+            androidx.compose.foundation.layout.Box(
+                Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()),
+            ) {
+                if (useKeyboard) TimeInput(state) else TimePicker(state)
+            }
         },
         confirmButton = {
             TextButton(onClick = { onSave(state.hour * 60 + state.minute) }) {

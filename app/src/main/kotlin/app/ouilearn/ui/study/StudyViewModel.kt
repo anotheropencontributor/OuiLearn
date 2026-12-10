@@ -60,6 +60,7 @@ data class StudyUiState(
     /** Only learning cards are left and the next one isn't due yet: when it is, in epoch ms. */
     val waitingUntil: Long? = null,
     val celebration: Celebration? = null,
+    val cardToken: Long = 0,
 ) {
     val typing get() = settings.answerMode == AnswerMode.Type
 }
@@ -77,6 +78,7 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
     private val notes = mutableMapOf<String, String>()
     private val undoStack = ArrayDeque<Undo>()
     private var shownAt = 0L
+    private var cardCounter = 0L
     private var saving = false
     private var goalPending = false
     private var reviewedBefore = 0
@@ -176,7 +178,11 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
         busy {
             repo.undo(undo)
             learning.removeAll { it.entryId == undo.before.entryId && it.direction == undo.before.direction }
-            _state.value.card?.let { current -> pushFront(current) }
+            _state.value.card?.let { current ->
+                if (current.entryId != undo.before.entryId || current.direction != undo.before.direction) {
+                    pushFront(current)
+                }
+            }
             show(undo.before)
             _state.update { it.copy(reviewed = (it.reviewed - 1).coerceAtLeast(0)) }
         }
@@ -198,6 +204,7 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
         if (saving) return
         saving = true
         // The change below is this screen's own: the card shown next starts watching again.
+        waitJob?.cancel()
         watchJob?.cancel()
         viewModelScope.launch {
             try {
@@ -276,6 +283,7 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
         waitJob?.cancel()
         val settings = _state.value.settings
         shownAt = System.currentTimeMillis()
+        val token = ++cardCounter
         _state.update {
             it.copy(
                 loading = false,
@@ -290,6 +298,7 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
                 intervals = repo.preview(card, settings).mapValues { (_, v) -> v.interval },
                 remaining = queue.size + learning.size + 1,
                 canUndo = undoStack.isNotEmpty(),
+                cardToken = token,
             )
         }
         if (card.direction == Direction.Recognition && settings.autoplay == Autoplay.WhenShown) {
@@ -322,7 +331,9 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
             undoStack.removeAll { it.before.entryId == id }
         }
         val settings = _state.value.settings
-        if (latest == null || entry == null || latest.flag == Flag.Ignored || (latest.flag == Flag.Mastered && !settings.reviewMastered)) {
+        val flaggedOut = latest != null && latest.flag != shown.flag &&
+            (latest.flag == Flag.Mastered || latest.flag == Flag.Shaky || latest.flag == Flag.Ignored)
+        if (latest == null || entry == null || flaggedOut || latest.flag == Flag.Ignored || (latest.flag == Flag.Mastered && !settings.reviewMastered)) {
             queue.removeAll { it.entryId == id }
             learning.removeAll { it.entryId == id }
             showNext()
@@ -342,6 +353,7 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
                 card = latest,
                 entry = entry,
                 note = note,
+                answer = if (entry != it.entry) null else it.answer,
                 intervals = if (latest == shown) it.intervals else repo.preview(latest, settings).mapValues { (_, v) -> v.interval },
                 canUndo = undoStack.isNotEmpty(),
             )

@@ -128,9 +128,13 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         container.sounds.play(Sound.Correct, container.settings.current().copy(soundEffects = true, soundVolume = volume))
     }
 
-    fun export(uri: Uri) {
+    fun export(uri: Uri, expectEncrypted: Boolean = false) {
         val password = exportPassword
         exportPassword = null
+        if (expectEncrypted && password == null) {
+            _message.value = R.string.backup_failed
+            return
+        }
         val started = work {
             container.backups.export(uri, password)
             R.string.backup_exported
@@ -214,6 +218,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     override fun onCleared() {
+        container.speaker.stop()
         setExportPassword(null)
         (_prompt.value as? BackupPrompt.ConfirmImport)?.password?.fill(' ')
     }

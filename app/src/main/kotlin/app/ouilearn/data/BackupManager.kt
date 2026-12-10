@@ -97,8 +97,8 @@ class BackupManager(
             freshCardsForEveryEntry()
             // Cards whose entry this version doesn't ship are kept too: they stay out of study until
             // an update brings the entry back, and they are exported again with the next backup.
-            db.cards().upsertAll(backup.cards.map { it.toEntity() })
-            db.reviews().insertAll(backup.reviews.map { it.toEntity() })
+            db.cards().upsertAll(backup.cards.mapNotNull { it.toEntityOrNull() })
+            db.reviews().insertAll(backup.reviews.mapNotNull { it.toEntityOrNull() })
             val now = System.currentTimeMillis()
             db.notes().upsert(backup.notes.map { (id, text) -> NoteEntity(id, text, now) })
         }
@@ -128,6 +128,7 @@ class BackupManager(
     }
 
     suspend fun exportAnki(target: Uri, onlyStarted: Boolean) = withContext(Dispatchers.IO) {
+        deckReady.first { it }
         val current = settings.current()
         val entries = deck.allEntries().let { all ->
             if (!onlyStarted) all
@@ -151,9 +152,14 @@ class BackupManager(
 
     private fun read(uri: Uri): ByteArray =
         resolver.openInputStream(uri)?.use { input ->
-            val bytes = input.readNBytesCompat(BackupFile.MAX_JSON_BYTES + 1)
-            require(bytes.size <= BackupFile.MAX_JSON_BYTES) { "File is too large" }
-            bytes
+            // Reject non-backup files before buffering up to MAX_JSON_BYTES into memory.
+            val head = input.readNBytesCompat(BackupFile.MAGIC.size)
+            val looksValid = (head.size >= BackupFile.MAGIC.size && head.copyOf(BackupFile.MAGIC.size).contentEquals(BackupFile.MAGIC)) ||
+                head.firstOrNull { it != ' '.code.toByte() && it != '\n'.code.toByte() && it != '\r'.code.toByte() && it != '\t'.code.toByte() } == '{'.code.toByte()
+            require(looksValid) { "Not a OuiLearn backup file" }
+            val rest = input.readNBytesCompat(BackupFile.MAX_JSON_BYTES - head.size + 1)
+            require(head.size + rest.size <= BackupFile.MAX_JSON_BYTES) { "File is too large" }
+            head + rest
         } ?: error("Cannot open the selected file")
 
     private fun java.io.InputStream.readNBytesCompat(limit: Int): ByteArray {

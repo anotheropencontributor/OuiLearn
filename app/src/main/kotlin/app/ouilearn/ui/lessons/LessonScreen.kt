@@ -432,15 +432,17 @@ private fun LearnPage(
         if (links.isNotEmpty()) {
             item { RelatedLinks(stringResource(R.string.links_go_further), links, onOpenLink, Modifier.padding(top = 8.dp)) }
         }
-        item {
-            Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                val count = lesson.exercises.size
-                Button(onClick = { onStart(false) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                    Text(pluralStringResource(R.plurals.lesson_start, count, count))
-                }
-                if (ui.record != null) {
-                    OutlinedButton(onClick = { onStart(true) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                        Text(stringResource(R.string.lesson_more))
+        if (lesson.exercises.isNotEmpty()) {
+            item {
+                Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    val count = lesson.exercises.size
+                    Button(onClick = { onStart(false) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                        Text(pluralStringResource(R.plurals.lesson_start, count, count))
+                    }
+                    if (ui.record != null) {
+                        OutlinedButton(onClick = { onStart(true) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                            Text(stringResource(R.string.lesson_more))
+                        }
                     }
                 }
             }
@@ -649,7 +651,7 @@ private fun ExerciseCard(
             }
             ExerciseType.Translate -> {
                 val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
-                var field by remember(exercise) {
+                var field by remember(key) {
                     mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(typed, androidx.compose.ui.text.TextRange(typed.length)))
                 }
                 OutlinedTextField(

@@ -646,7 +646,13 @@ LESSONS = [
             build("Mon chum vient souper ce soir.", "My boyfriend is coming for dinner tonight.", extra=["dîner"],
                   why="In Québec, « souper » is the evening meal; « dîner » is lunch."),
             build("Bonne fin de semaine !", "Have a good weekend!", extra=["week-end"]),
-            translate("I'm not angry at all.", "Je suis pas fâché pantoute.", accept=["Je ne suis pas fâché pantoute.", "Je ne suis pas fâché du tout.", "Je suis pas fâché du tout.", "Je ne suis pas du tout fâché.", "Je suis pas du tout fâché."]),
+            translate("I'm not angry at all.", "Je suis pas fâché pantoute.", accept=[
+                "Je ne suis pas fâché pantoute.", "Je ne suis pas fâché du tout.", "Je suis pas fâché du tout.",
+                "Je ne suis pas du tout fâché.", "Je suis pas du tout fâché.",
+                "Je suis pas fâchée pantoute.", "Je ne suis pas fâchée pantoute.",
+                "Je ne suis pas fâchée du tout.", "Je suis pas fâchée du tout.",
+                "Je ne suis pas du tout fâchée.", "Je suis pas du tout fâchée.",
+            ]),
         ],
         more=[
             section("Meals and time", "Les repas et le temps",

@@ -266,7 +266,7 @@ private fun Feedback(result: DrillResult, drill: Drill, mistake: Mistake, picked
 @Composable
 private fun Finished(score: Int, total: Int, onAgain: () -> Unit, onDone: () -> Unit) {
     Column(
-        Modifier.fillMaxSize().padding(32.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(32.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

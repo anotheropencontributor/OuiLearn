@@ -89,6 +89,9 @@ class AppContainer(val context: Context) {
 
     private val replacing = Mutex()
 
+    /** Serializes backups against restore and reset so a backup never reads a half-replaced database. */
+    suspend fun <T> withDataLock(block: suspend () -> T): T = replacing.withLock { block() }
+
     /**
      * Runs a restore or reset in the app's scope, one at a time. Leaving Settings halfway would
      * otherwise stop it after the cards were replaced but before the lesson scores and settings.

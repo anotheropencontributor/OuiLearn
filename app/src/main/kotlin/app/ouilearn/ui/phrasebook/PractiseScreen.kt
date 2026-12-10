@@ -122,6 +122,10 @@ class PractiseViewModel(private val container: AppContainer) : ViewModel() {
     fun speak(text: String) {
         container.speaker.speak(text, settings)
     }
+
+    override fun onCleared() {
+        container.speaker.stop()
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)

@@ -187,7 +187,7 @@ fun GenderDrillScreen(onBack: () -> Unit) {
     // The missed words are read once per round and saved with it: answering changes them, so reading
     // them again after a rotation would build a different round under the saved order and index.
     val missedBefore by rememberSaveable(round) { mutableStateOf(container.genderHistory.missed().joinToString("\n")) }
-    val first = remember(file, pool, seed, missedBefore) {
+    val first = remember(file, pool, seed, missedBefore, english) {
         if (file == null || pool == null) null
         else GenderTrainer.round(file, pool.orEmpty(), missedBefore.split("\n").filter { it.isNotEmpty() }.toSet(), ROUND_SIZE, Random(seed), english)
     }
@@ -205,10 +205,13 @@ fun GenderDrillScreen(onBack: () -> Unit) {
             return@Scaffold
         }
         val byId = remember(questions) { questions.associateBy { it.id } }
-        val ids = order.ifEmpty { questions.joinToString("\n") { it.id } }.split("\n").filter { it in byId }
+        val ids = order.ifEmpty { questions.joinToString("\n") { it.id } }
+            .split("\n")
+            .filter { it in byId }
+            .ifEmpty { questions.map { it.id } }
         val missed = missedIds.split("\n").filter { it in byId }
         Column(Modifier.padding(padding).fillMaxSize()) {
-            LinearProgressIndicator(progress = { index.toFloat() / ids.size }, modifier = Modifier.fillMaxWidth())
+            LinearProgressIndicator(progress = { (index.toFloat() / ids.size.coerceAtLeast(1)).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
             if (index >= ids.size) {
                 Finished(score, questions.size, missed.mapNotNull { byId[it] }, onAgain = { round++ }, onDone = onBack)
             } else {

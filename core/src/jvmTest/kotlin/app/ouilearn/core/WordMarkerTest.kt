@@ -361,8 +361,11 @@ class WordMarkerTest {
         assertEquals("pouvoir", marker.lookup("pouvez-vous").entries.firstOrNull()?.term)
         assertTrue("avoir beau + infinitif" in marker.lookup("j'ai beau").entries.map { it.term })
 
-        // Grammar words resolve cleanly too.
+        // Grammar words resolve cleanly too, and accented « à » does not falsely fold to « avoir ».
         assertEquals("du", marker.lookup("du").grammar.firstOrNull()?.term)
         assertEquals("dont", marker.lookup("dont").grammar.firstOrNull()?.term)
+        assertEquals("à", marker.lookup("à").grammar.firstOrNull()?.term)
+        assertTrue(marker.lookup("à").entries.isEmpty())
+        assertEquals("être", marker.lookup("etes-vous").entries.firstOrNull()?.term)
     }
 }

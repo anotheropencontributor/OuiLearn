@@ -98,6 +98,24 @@
     <string name="section_opposites">Opposites</string>
     <string name="section_examples">Examples</string>
     <string name="section_notes">Usage notes</string>
+    <string name="section_conjugations">Conjugations</string>
+    <string name="conjugation_summary">Auxiliary: %1$s · Past participle: %2$s</string>
+    <string name="conjugation_show">Show conjugations</string>
+    <string name="conjugation_hide">Hide conjugations</string>
+    <string name="tense_present">Present</string>
+    <string name="tense_passe_compose">Passé composé</string>
+    <string name="tense_imparfait">Imparfait</string>
+    <string name="tense_futur_proche">Near future</string>
+    <string name="tense_plus_que_parfait">Plus-que-parfait</string>
+    <string name="tense_futur_simple">Future</string>
+    <string name="tense_conditionnel">Conditional</string>
+    <string name="tense_conditionnel_passe">Past conditional</string>
+    <string name="tense_futur_anterieur">Future perfect</string>
+    <string name="tense_subjonctif">Subjunctive</string>
+    <string name="tense_subjonctif_passe">Past subjunctive</string>
+    <string name="tense_passe_recent">Recent past</string>
+    <string name="tense_passe_simple">Passé simple</string>
+    <string name="tense_imperatif">Imperative</string>
     <string name="section_my_note">My note</string>
     <string name="note_hint">Add your own note: a mnemonic, a sentence you heard, a reminder</string>
 
@@ -342,8 +360,8 @@
     <string name="onboarding_region_help">Cards show your region\'s word first and the other one alongside. Punctuation follows your region too: France writes « Ça va ? », Québec « Ça va? ».</string>
     <string name="onboarding_study_other">Also learn region-specific words from the other region</string>
     <string name="onboarding_step_french">Your French</string>
-    <string name="onboarding_step_customize">Customize more</string>
-    <string name="onboarding_customize_more">Customize topics, cards and audio</string>
+    <string name="onboarding_step_customize">Customise more</string>
+    <string name="onboarding_customize_more">Customise topics, cards and audio</string>
     <string name="onboarding_customize_hint">Optional. Topics, card types, direction, typing and sounds.</string>
     <string name="onboarding_pace">How much time do you have?</string>
     <string name="pace_light">Light</string>

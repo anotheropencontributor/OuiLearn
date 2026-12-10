@@ -2541,6 +2541,214 @@
    ]
   },
   {
+   "id": "a1-verbs",
+   "level": "A1",
+   "title": "Essential verbs in the present",
+   "title_fr": "Les verbes essentiels au présent",
+   "goal": "Conjugate être, avoir, aller, faire and regular -er verbs in the present.",
+   "goal_fr": "Conjuguer être, avoir, aller, faire et les verbes en -er au présent.",
+   "tip": "Most French verbs end in -er and follow one pattern: drop -er and add -e, -es, -e, -ons, -ez, -ent (je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent). In speech, the singular forms and « ils parlent » all sound identical. Four everyday verbs are irregular and worth learning early: être (suis, es, est, sommes, êtes, sont), avoir (ai, as, a, avons, avez, ont), aller (vais, vas, va, allons, allez, vont) and faire (fais, fais, fait, faisons, faites, font).",
+   "words": [
+    "lx-etre-verb",
+    "lx-avoir-verb",
+    "lx-aller-verb",
+    "lx-faire-verb",
+    "lx-parler-verb",
+    "lx-habiter-verb",
+    "lx-travailler-verb",
+    "lx-vouloir-verb",
+    "lx-pouvoir-verb"
+   ],
+   "phrases": [
+    {
+     "fr": "Je suis prêt, et toi ?",
+     "en": "I'm ready, and you?"
+    },
+    {
+     "fr": "Nous avons deux billets pour ce soir.",
+     "en": "We have two tickets for tonight."
+    },
+    {
+     "fr": "Ils vont au travail en métro.",
+     "en": "They go to work by metro."
+    },
+    {
+     "fr": "Qu'est-ce que vous faites dimanche ?",
+     "en": "What are you doing on Sunday?"
+    },
+    {
+     "fr": "Elle parle français et anglais.",
+     "en": "She speaks French and English."
+    },
+    {
+     "fr": "Nous habitons près de la gare.",
+     "en": "We live near the station."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Modal verbs + infinitive",
+     "title_fr": "Pouvoir, vouloir, devoir + infinitif",
+     "text": "« Pouvoir » (can), « vouloir » (want) and « devoir » (must) are followed straight by a second verb in its dictionary form (the infinitive), with no « to » in between: « je peux venir », « tu veux manger ».",
+     "examples": [
+      {
+       "fr": "Je peux vous aider ?",
+       "en": "Can I help you?"
+      },
+      {
+       "fr": "Tu veux un café ?",
+       "en": "Do you want a coffee?"
+      },
+      {
+       "fr": "On doit partir tôt demain.",
+       "en": "We have to leave early tomorrow."
+      },
+      {
+       "fr": "Ils ne peuvent pas venir ce soir.",
+       "en": "They can't come tonight."
+      }
+     ]
+    },
+    {
+     "title": "Checking any verb's forms",
+     "title_fr": "Vérifier une conjugaison",
+     "text": "Tap any verb in Browse or in a sentence and open its full entry to see its conjugation table across all major tenses and moods, with audio for every person.",
+     "examples": [
+      {
+       "fr": "J'ai eu de la chance.",
+       "en": "I was lucky."
+      },
+      {
+       "fr": "Nous étions en retard.",
+       "en": "We were late."
+      },
+      {
+       "fr": "Tu viendras demain ?",
+       "en": "Will you come tomorrow?"
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Nadia",
+     "fr": "Tu travailles aujourd'hui ?",
+     "en": "Are you working today?"
+    },
+    {
+     "speaker": "Paul",
+     "fr": "Non, je suis libre. Je vais au marché avec ma sœur.",
+     "en": "No, I'm free. I'm going to the market with my sister."
+    },
+    {
+     "speaker": "Nadia",
+     "fr": "Super ! Vous faites un grand repas ce soir ?",
+     "en": "Great! Are you making a big meal tonight?"
+    },
+    {
+     "speaker": "Paul",
+     "fr": "Oui, nous avons des amis à la maison.",
+     "en": "Yes, we have friends over at the house."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Nous ___ français à la maison.",
+     "en": "We speak French at home.",
+     "choices": [
+      "parlons",
+      "parle",
+      "parlent"
+     ],
+     "answer": "parlons",
+     "why": "With « nous », regular -er verbs end in -ons: « nous parlons »."
+    },
+    {
+     "type": "gap",
+     "fr": "Ils ___ deux enfants.",
+     "en": "They have two children.",
+     "choices": [
+      "ont",
+      "sont",
+      "vont"
+     ],
+     "answer": "ont",
+     "why": "« Avoir » with « ils » is « ont »: « ils ont »."
+    },
+    {
+     "type": "gap",
+     "fr": "Elle ___ à Paris demain.",
+     "en": "She is going to Paris tomorrow.",
+     "choices": [
+      "va",
+      "a",
+      "est"
+     ],
+     "answer": "va",
+     "why": "« Aller » with « il / elle / on » is « va »."
+    },
+    {
+     "type": "gap",
+     "fr": "Vous ___ un grand repas ce soir ?",
+     "en": "Are you making a big meal tonight?",
+     "choices": [
+      "faites",
+      "faisez",
+      "font"
+     ],
+     "answer": "faites",
+     "why": "« Faire » with « vous » is irregular: « vous faites », never « faisez »."
+    },
+    {
+     "type": "gap",
+     "fr": "Je ___ vous aider ?",
+     "en": "Can I help you?",
+     "choices": [
+      "peux",
+      "pouvoir",
+      "peut"
+     ],
+     "answer": "peux",
+     "why": "« Pouvoir » with « je » is « je peux », followed by the infinitive « aider »."
+    },
+    {
+     "type": "reply",
+     "line": "Qu'est-ce que vous faites ce soir ?",
+     "line_en": "What are you doing tonight?",
+     "choices": [
+      "Nous allons au cinéma.",
+      "Nous avons vingt ans.",
+      "Je parle anglais."
+     ],
+     "answer": "Nous allons au cinéma.",
+     "en": "We're going to the cinema.",
+     "why": "The question asks about tonight's plans."
+    },
+    {
+     "type": "build",
+     "en": "They go to work by metro.",
+     "answer": "Ils vont au travail en métro.",
+     "extra": [
+      "font"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "We live near the station.",
+     "answer": "Nous habitons près de la gare.",
+     "accept": [
+      "On habite près de la gare."
+     ],
+     "why": "Regular -er verbs take -ons with « nous » (nous habitons) and -e with « on » (on habite)."
+    }
+   ],
+   "mistakes": [
+    "etre-avoir",
+    "age"
+   ]
+  },
+  {
    "id": "a2-weekend",
    "level": "A2",
    "title": "Tell what you did",
@@ -7216,7 +7424,13 @@
       "Je ne suis pas fâché du tout.",
       "Je suis pas fâché du tout.",
       "Je ne suis pas du tout fâché.",
-      "Je suis pas du tout fâché."
+      "Je suis pas du tout fâché.",
+      "Je suis pas fâchée pantoute.",
+      "Je ne suis pas fâchée pantoute.",
+      "Je ne suis pas fâchée du tout.",
+      "Je suis pas fâchée du tout.",
+      "Je ne suis pas du tout fâchée.",
+      "Je suis pas du tout fâchée."
      ]
     }
    ]

@@ -61,61 +61,67 @@ object AutoBackup {
     }
 
     /** Writes today's backup now. Returns false if the folder can't be written to any more. */
-    suspend fun run(context: Context, container: AppContainer): Boolean = runLock.withLock { withContext(Dispatchers.IO) {
-        val settings = container.settings.current()
-        if (settings.autoBackupFolder.isEmpty()) return@withContext false
-        val resolver = context.contentResolver
-        val tree = Uri.parse(settings.autoBackupFolder)
-        try {
-            val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
-            val today = "$PREFIX${LocalDate.now()}"
-            val name = "$today$EXTENSION"
-            // Written under a temporary name first, so a failed run never costs today's earlier backup.
-            children(resolver, tree).filter { it.second.endsWith(PARTIAL) }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
-            val partial = DocumentsContract.createDocument(resolver, parent, "application/octet-stream", name + PARTIAL)
-                ?: return@withContext false
-            container.backups.export(partial, null)
-            // An earlier backup from today, which this one replaces once it is safely written. A
-            // folder that couldn't rename may have named it "ouilearn-auto-<date> (1).ouilearn".
-            val earlier = children(resolver, tree).filter { it.second.startsWith(today) && it.second.endsWith(EXTENSION) }
-            val renamed = earlier.none { it.second == name } && rename(resolver, partial, name)
-            // Some folders (often cloud drives) can't rename files: copy the finished backup instead.
-            if (!renamed) {
-                val final = DocumentsContract.createDocument(resolver, parent, "application/octet-stream", name)
-                    ?: return@withContext false
-                val copied = try {
-                    resolver.openInputStream(partial).use { input ->
-                        resolver.openOutputStream(final, "wt").use { output ->
-                            if (input == null || output == null) false else {
-                                input.copyTo(output)
-                                true
+    suspend fun run(context: Context, container: AppContainer, requireEnabled: Boolean = false): Boolean = runLock.withLock {
+        container.withDataLock {
+            withContext(Dispatchers.IO) {
+                val settings = container.settings.current()
+                if ((requireEnabled && !settings.autoBackup) || settings.autoBackupFolder.isEmpty()) return@withContext false
+                val resolver = context.contentResolver
+                val tree = Uri.parse(settings.autoBackupFolder)
+                try {
+                    val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
+                    val today = "$PREFIX${LocalDate.now()}"
+                    val name = "$today$EXTENSION"
+                    // Written under a temporary name first, so a failed run never costs today's earlier backup.
+                    children(resolver, tree).filter { it.second.endsWith(PARTIAL) }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
+                    val partial = DocumentsContract.createDocument(resolver, parent, "application/octet-stream", name + PARTIAL)
+                        ?: return@withContext false
+                    container.backups.export(partial, null)
+                    // An earlier backup from today, which this one replaces once it is safely written. A
+                    // folder that couldn't rename may have named it "ouilearn-auto-<date> (1).ouilearn".
+                    val earlier = children(resolver, tree).filter { it.second.startsWith(today) && it.second.endsWith(EXTENSION) }
+                    val renamed = earlier.none { it.second == name } && rename(resolver, partial, name)
+                    var finalUri: Uri? = null
+                    // Some folders (often cloud drives) can't rename files: copy the finished backup instead.
+                    if (!renamed) {
+                        val final = DocumentsContract.createDocument(resolver, parent, "application/octet-stream", name)
+                            ?: return@withContext false
+                        finalUri = final
+                        val copied = try {
+                            resolver.openInputStream(partial).use { input ->
+                                resolver.openOutputStream(final, "wt").use { output ->
+                                    if (input == null || output == null) false else {
+                                        input.copyTo(output)
+                                        true
+                                    }
+                                }
                             }
+                        } catch (e: Exception) {
+                            if (e is CancellationException) throw e
+                            false
                         }
+                        if (!copied) {
+                            runCatching { DocumentsContract.deleteDocument(resolver, final) }
+                            return@withContext false
+                        }
+                        DocumentsContract.deleteDocument(resolver, partial)
                     }
+                    earlier.filter { it.first != finalUri }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
+                    children(resolver, tree)
+                        .filter { it.second.startsWith(PREFIX) && it.second.endsWith(EXTENSION) }
+                        .sortedByDescending { it.second }
+                        .drop(KEEP)
+                        .forEach { DocumentsContract.deleteDocument(resolver, it.first) }
+                    container.settings.update { it.copy(lastAutoBackup = System.currentTimeMillis()) }
+                    true
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
+                    // Permission revoked, folder deleted or storage full: report it; the next run tries again.
                     false
                 }
-                if (!copied) {
-                    runCatching { DocumentsContract.deleteDocument(resolver, final) }
-                    return@withContext false
-                }
-                DocumentsContract.deleteDocument(resolver, partial)
             }
-            earlier.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
-            children(resolver, tree)
-                .filter { it.second.startsWith(PREFIX) && it.second.endsWith(EXTENSION) }
-                .sortedByDescending { it.second }
-                .drop(KEEP)
-                .forEach { DocumentsContract.deleteDocument(resolver, it.first) }
-            container.settings.update { it.copy(lastAutoBackup = System.currentTimeMillis()) }
-            true
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            // Permission revoked, folder deleted or storage full: report it; the next run tries again.
-            false
         }
-    } }
+    }
 
     private fun rename(resolver: ContentResolver, document: Uri, name: String): Boolean = try {
         DocumentsContract.renameDocument(resolver, document, name) != null
@@ -156,6 +162,6 @@ class AutoBackupWorker(context: Context, params: WorkerParameters) : CoroutineWo
         val settings = container.settings.current()
         if (!settings.autoBackup) return Result.success()
         // A failure waits for the next daily run; retrying sooner won't bring back a revoked folder.
-        return if (AutoBackup.run(applicationContext, container)) Result.success() else Result.failure()
+        return if (AutoBackup.run(applicationContext, container, requireEnabled = true)) Result.success() else Result.failure()
     }
 }

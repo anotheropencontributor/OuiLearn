@@ -78,6 +78,7 @@ object TodayWidget {
     internal fun fit(heightDp: Int): Fit = Fit.entries.last { heightDp >= it.minHeightDp }
 
     internal suspend fun update(app: OuiLearnApp, manager: AppWidgetManager, ids: IntArray) {
+        app.container.deckReady.first { it }
         val settings = app.container.settings.current()
         val today = if (settings.onboarded) app.container.stats.today().first() else null
         // The application context keeps the language it started with; read the current choice.

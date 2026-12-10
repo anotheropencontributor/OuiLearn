@@ -35,6 +35,7 @@ class LessonProgress(context: Context) {
     val records: StateFlow<Map<String, LessonRecord>> = _records.asStateFlow()
 
     /** Records a finished run and says whether it beat the previous best. */
+    @Synchronized
     fun record(id: String, score: LessonScore, now: Long = System.currentTimeMillis()): Boolean {
         val old = _records.value[id]
         val better = old == null || score.beats(old.best)
@@ -47,16 +48,21 @@ class LessonProgress(context: Context) {
         BackupLesson(id, r.best.correct, r.best.total, r.runs, r.lastRun)
     }
 
+    @Synchronized
     fun import(lessons: List<BackupLesson>) {
         write(
-            lessons.filter { it.total > 0 && it.correct in 0..it.total }
-                .associate { it.id to LessonRecord(LessonScore(it.correct, it.total), it.runs.coerceAtLeast(1), it.lastRun) },
+            lessons.filter {
+                it.id.isNotBlank() && '|' !in it.id && '\n' !in it.id && '\r' !in it.id &&
+                    it.total > 0 && it.correct in 0..it.total
+            }.associate { it.id to LessonRecord(LessonScore(it.correct, it.total), it.runs.coerceAtLeast(1), it.lastRun) },
         )
     }
 
+    @Synchronized
     fun clear() = write(emptyMap())
 
     /** Files scores under the current IDs of renamed lessons, merged with any score already there. */
+    @Synchronized
     fun rename(table: IdTable) {
         val all = export()
         if (all.none { table.isOld(it.id) }) return

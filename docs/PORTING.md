@@ -16,7 +16,7 @@ What settles it: a learner's data has to mean the same thing everywhere, and the
 ## How the code is split
 
 - **`core`**, a Kotlin Multiplatform module.
-  - `commonMain`: everything that isn't about Android. The FSRS scheduler, answer checking, the deck model and parser, lessons, reading, common mistakes, the le or la trainer, finding words in text, the Anki export, the backup format, IDs and the merge rules for moved progress. Code here can't use Java or Android APIs, so the compiler keeps it portable.
+  - `commonMain`: everything that isn't about Android. The FSRS scheduler, answer checking, the deck model and parser, lessons, reading, common mistakes, the le or la trainer, finding words in text, verb conjugation, the Anki export, the backup format, IDs and the merge rules for moved progress. Code here can't use Java or Android APIs, so the compiler keeps it portable.
   - `jvmMain`: the two pieces that need the JVM. `Accents.jvm.kt` removes accents with Java's Unicode normalizer, and `BackupCodec` encrypts and compresses backups with Java's cryptography and gzip.
   - `commonTest` runs on every platform; `jvmTest` holds the tests that read the repository's files.
   - Only the JVM target is set up, which serves both Android and desktop. Without a native target, no Kotlin/Native toolchain is downloaded, so the F-Droid build works as before.

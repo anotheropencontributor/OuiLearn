@@ -449,11 +449,11 @@ private fun TypedAnswer(state: StudyUiState, vm: StudyViewModel) {
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     // Each new card puts the cursor in the answer field, so the keyboard is ready without a tap.
     val focus = remember { FocusRequester() }
-    LaunchedEffect(state.card?.entryId, state.card?.direction) {
+    LaunchedEffect(state.card?.entryId, state.card?.direction, state.cardToken) {
         runCatching { focus.requestFocus() }
     }
     // Kept with its cursor, so an accent button types at the cursor and the next letter goes after it.
-    var field by remember(state.card?.entryId, state.card?.direction) {
+    var field by remember(state.card?.entryId, state.card?.direction, state.cardToken) {
         mutableStateOf(TextFieldValue(state.typed, TextRange(state.typed.length)))
     }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {

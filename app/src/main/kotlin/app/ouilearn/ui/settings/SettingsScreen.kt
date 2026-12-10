@@ -30,8 +30,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -169,8 +172,11 @@ fun SettingsScreen(
         }
     }
 
+    var exportExpectEncrypted by rememberSaveable { mutableStateOf(false) }
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
-        if (uri != null) vm.export(uri) else vm.setExportPassword(null)
+        val encrypted = exportExpectEncrypted
+        exportExpectEncrypted = false
+        if (uri != null) vm.export(uri, expectEncrypted = encrypted) else vm.setExportPassword(null)
     }
     val ankiLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
         uri?.let(vm::exportAnki)
@@ -215,8 +221,10 @@ fun SettingsScreen(
     val trimmedQuery = query.trim()
     var openName by rememberSaveable { mutableStateOf<String?>(null) }
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
+    var handledResetTick by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(resetTick) }
     LaunchedEffect(resetTick) {
-        if (resetTick > 0) {
+        if (resetTick != handledResetTick) {
+            handledResetTick = resetTick
             query = ""
             openName = null
         }
@@ -257,6 +265,7 @@ fun SettingsScreen(
             label = "settings folder",
             modifier = Modifier
                 .padding(padding)
+                .consumeWindowInsets(padding)
                 .fillMaxSize(),
         ) { shown ->
             val match = SearchMatch()
@@ -264,6 +273,7 @@ fun SettingsScreen(
             Column(
                 Modifier
                     .fillMaxSize()
+                    .imePadding()
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = 24.dp),
             ) {
@@ -700,10 +710,12 @@ fun SettingsScreen(
             onDismiss = { exportDialog = false },
             onConfirm = { password ->
                 exportDialog = false
+                exportExpectEncrypted = password != null
                 vm.setExportPassword(password)
                 try {
                     exportLauncher.launch("ouilearn-${LocalDate.now()}.ouilearn")
                 } catch (_: android.content.ActivityNotFoundException) {
+                    exportExpectEncrypted = false
                     vm.setExportPassword(null)
                     vm.showMessage(R.string.backup_failed)
                 }
@@ -806,7 +818,7 @@ private fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit)
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.backup_export)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 SwitchRow(stringResource(R.string.backup_encrypt), encrypt, { encrypt = it }, stringResource(R.string.backup_encrypt_help))
                 if (encrypt) {
                     OutlinedTextField(
@@ -846,13 +858,16 @@ private fun ResetDialog(onDismiss: () -> Unit, onBackUpFirst: () -> Unit, onConf
         icon = { Icon(Icons.Outlined.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
         title = { Text(stringResource(R.string.reset_confirm_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.reset_confirm_body))
                 OutlinedButton(onClick = onBackUpFirst, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.reset_backup_first))
                 }
                 Row(
-                    Modifier.fillMaxWidth().toggleable(understood, role = Role.Checkbox) { understood = it },
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .toggleable(understood, role = Role.Checkbox) { understood = it },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Checkbox(checked = understood, onCheckedChange = null)
@@ -976,9 +991,10 @@ private fun AppearancePreviewCard(settings: app.ouilearn.data.Settings) {
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
-            Row(
+            androidx.compose.foundation.layout.FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     app.ouilearn.ui.components.fr("la maison"),

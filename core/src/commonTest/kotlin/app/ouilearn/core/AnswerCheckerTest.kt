@@ -117,6 +117,10 @@ class AnswerCheckerTest {
         assertEquals(Verdict.CorrectWithAccentSlip, checker.checkFrench("s'eprendre", inLove.copy(term = "s'éprendre"), Region.France).verdict)
         assertEquals(Verdict.Close, checker.checkFrench("tomber amoureu", inLove, Region.France).verdict)
         assertEquals(Verdict.Wrong, checker.checkFrench("aimer", inLove, Region.France).verdict)
+        val strict = AnswerChecker(strictAccents = true)
+        assertEquals(Verdict.Wrong, strict.checkFrench("s'eprendre", inLove.copy(term = "s'éprendre"), Region.France).verdict)
+        assertEquals(Verdict.Wrong, strict.checkFrench("cafe", inLove.copy(term = "café"), Region.France).verdict)
+        assertEquals(Verdict.Close, strict.checkFrench("tomber amoureu", inLove, Region.France).verdict)
     }
 
     @Test

@@ -155,8 +155,8 @@ class PickWordsViewModel(private val container: AppContainer) : ViewModel() {
                 Sort.Ignore -> container.study.setFlag(id, Flag.Ignored, settings)
                 Sort.Unsure -> container.study.setFlag(id, Flag.Shaky, settings)
             }
-            container.triageHistory.push(id, sort)
         }
+        container.triageHistory.pushAll(ids, sort)
         val done = ids.toSet()
         _state.update { s -> s.copy(words = s.words.filter { it.id !in done }, selected = s.selected - done) }
         return PickBatch(ids, sort)
@@ -170,15 +170,18 @@ class PickWordsViewModel(private val container: AppContainer) : ViewModel() {
             try {
                 withContext(NonCancellable) {
                     val cardsByEntry = batch.ids.chunked(500).flatMap { container.database.cards().forEntries(it) }.groupBy { it.entryId }
+                    val undoneIds = mutableListOf<String>()
                     val reset = batch.ids.flatMap { id ->
                         val cards = cardsByEntry[id].orEmpty()
                         if (TriageHistory.canUndo(cards, batch.sort)) {
+                            undoneIds += id
                             cards.map { CardEntity(entryId = it.entryId, direction = it.direction) }
                         } else {
                             emptyList()
                         }
                     }
                     if (reset.isNotEmpty()) container.database.cards().upsertAll(reset)
+                    if (undoneIds.isNotEmpty()) container.triageHistory.remove(undoneIds, batch.sort)
                 }
                 load()
             } finally {

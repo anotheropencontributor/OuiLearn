@@ -97,13 +97,13 @@ private suspend fun PointerInputScope.detectSideSwipe(rtl: Boolean, accepts: (Sw
             if (way == null && change.isConsumed) return@awaitEachGesture
             if (!change.pressed) {
                 val decided = way ?: return@awaitEachGesture
+                change.consume()
                 tracker.addPointerInputChange(change)
                 val speed = tracker.calculateVelocity().x
                 val towards = if ((decided == Swipe.Next) != rtl) -1f else 1f
                 val travelled = dx * towards
                 val flicked = travelled >= flickDistance && speed * towards >= flickSpeed
                 if (travelled >= distance || flicked) {
-                    change.consume()
                     onSwipe(decided)
                 }
                 return@awaitEachGesture

@@ -79,6 +79,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -154,7 +155,10 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
     private val regionalTerms = container.settings.settings
         .map { it.region }
         .distinctUntilChanged()
-        .map { container.deck.regionalTerms(it) }
+        .map { region ->
+            container.deckReady.first { it }
+            container.deck.regionalTerms(region)
+        }
 
     val rows: StateFlow<List<EntryRow>?> = combine(allRows, filter, regionalTerms) { rows, f, terms ->
         val search = BrowseSearch(f.query)

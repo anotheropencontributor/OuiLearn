@@ -171,8 +171,8 @@ fun <T> ChoiceRow(title: String, value: T, options: List<T>, label: @Composable 
                             Modifier
                                 .fillMaxWidth()
                                 .selectable(selected = option == value, role = Role.RadioButton) {
-                                    onChange(option)
                                     open = false
+                                    onChange(option)
                                 }
                                 .padding(vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,

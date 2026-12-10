@@ -119,16 +119,21 @@ fun PhrasebookScreen(
     onMistakes: () -> Unit,
     onOpenLesson: (String) -> Unit,
     onOpenReading: (String) -> Unit = {},
+    tab: Int = 0,
+    onTab: (Int) -> Unit = {},
 ) {
     val vm = appViewModel { PhrasebookViewModel(it) }
     val book by vm.state.collectAsStateWithLifecycle()
     // Open folders, kept as one string so it survives rotation and process death.
     var openIds by rememberSaveable { mutableStateOf("") }
     val open = openIds.split(',').filter { it.isNotEmpty() }.toSet()
-    // Lessons first: they are the way into this tab for most learners.
-    var tab by rememberSaveable { mutableIntStateOf(0) }
 
     Scaffold(
+        modifier = Modifier
+            // Swipes move between these three first (including on the header/tab bar); past either end they change the main tab.
+            .sideSwipe(accepts = { (if (it == Swipe.Next) tab + 1 else tab - 1) in 0..2 }) {
+                onTab(tab + if (it == Swipe.Next) 1 else -1)
+            },
         topBar = {
             Column {
                 TopAppBar(
@@ -145,7 +150,7 @@ fun PhrasebookScreen(
                 )
                 PrimaryTabRow(selectedTabIndex = tab) {
                     listOf(R.string.sayit_tab_lessons, R.string.sayit_tab_reading, R.string.sayit_tab_situations).forEachIndexed { i, label ->
-                        Tab(selected = tab == i, onClick = { tab = i }, text = { Text(stringResource(label)) })
+                        Tab(selected = tab == i, onClick = { onTab(i) }, text = { Text(stringResource(label)) })
                     }
                 }
             }
@@ -161,11 +166,7 @@ fun PhrasebookScreen(
             label = "learn tab",
             modifier = Modifier
                 .padding(padding)
-                .fillMaxSize()
-                // Swipes move between these three first; past either end they change the main tab.
-                .sideSwipe(accepts = { (if (it == Swipe.Next) tab + 1 else tab - 1) in 0..2 }) {
-                    tab += if (it == Swipe.Next) 1 else -1
-                },
+                .fillMaxSize(),
         ) { shown ->
             when (shown) {
                 0 -> LessonsList(onOpen = onOpenLesson, contentPadding = PaddingValues(16.dp), modifier = Modifier.fillMaxSize())

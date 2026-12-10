@@ -70,6 +70,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.R
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -133,7 +134,7 @@ private fun isInCanada(appLocales: android.os.LocaleList): Boolean =
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
+fun OnboardingScreen(onDone: () -> Unit, onTriage: () -> Unit = {}) {
     val container = appContainer()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -161,14 +162,14 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
 
     var finishing by remember { mutableStateOf(false) }
 
-    fun finish(triage: Boolean) {
+    fun saveAndGo(complete: Boolean, after: () -> Unit) {
         if (finishing) return
         finishing = true
         scope.launch {
             try {
                 container.settings.update {
                     it.copy(
-                        onboarded = true,
+                        onboarded = complete,
                         startLevel = level,
                         levels = Level.entries.toSet(),
                         region = region,
@@ -186,14 +187,22 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                         firstTopics = if (topicsFirst) focus.toSet() else emptySet(),
                     )
                 }
-                onDone(triage)
+                after()
             } finally {
                 finishing = false
             }
         }
     }
 
-    BackHandler(enabled = step > 0) { step-- }
+    fun finish() = saveAndGo(complete = true, after = onDone)
+
+    // Opening "Check them" saves the chosen level/region without finishing setup, so swiping back
+    // from Easier words returns right here instead of flashing Today or destroying Onboarding.
+    fun openTriage() = saveAndGo(complete = false, after = onTriage)
+
+    val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    BackHandler(enabled = step > 0 && resumed && !finishing) { step-- }
     val animate = LocalAnimations.current
     val ms = animMs(300)
     val totalSteps = if (step >= DEFAULT_STEPS) Step.entries.size else DEFAULT_STEPS
@@ -214,7 +223,7 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                 label = "setup step",
                 modifier = Modifier
                     .weight(1f)
-                    .sideSwipe(accepts = { if (it == Swipe.Next) step < DEFAULT_STEPS - 1 else step > 0 }) {
+                    .sideSwipe(accepts = { !finishing && if (it == Swipe.Next) step < DEFAULT_STEPS - 1 else step > 0 }) {
                         if (it == Swipe.Next) step++ else step--
                     },
             ) { shown ->
@@ -284,7 +293,7 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Text(stringResource(R.string.onboarding_triage), style = MaterialTheme.typography.titleSmall)
                                         Hint(stringResource(R.string.onboarding_triage_body, level.name))
-                                        OutlinedButton(onClick = { finish(true) }) {
+                                        OutlinedButton(onClick = ::openTriage, enabled = !finishing) {
                                             Text(stringResource(R.string.onboarding_start_triage))
                                         }
                                     }
@@ -298,7 +307,7 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                                 Row(
                                     Modifier
                                         .fillMaxWidth()
-                                        .clickable(role = Role.Button) { step = Step.Customize.ordinal }
+                                        .clickable(enabled = !finishing, role = Role.Button) { step = Step.Customize.ordinal }
                                         .padding(14.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -390,19 +399,19 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
             ) {
                 val secondary = Modifier.weight(1f, fill = false).padding(end = 12.dp)
                 if (step == 0) {
-                    TextButton(onClick = { finish(false) }, modifier = secondary) { Text(stringResource(R.string.onboarding_skip_setup)) }
+                    TextButton(onClick = ::finish, enabled = !finishing, modifier = secondary) { Text(stringResource(R.string.onboarding_skip_setup)) }
                 } else {
-                    TextButton(onClick = { step-- }, modifier = secondary) { Text(stringResource(R.string.action_back)) }
+                    TextButton(onClick = { step-- }, enabled = !finishing, modifier = secondary) { Text(stringResource(R.string.action_back)) }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     when (Step.entries[step]) {
-                        Step.Welcome -> Button(onClick = { step++ }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Step.Welcome -> Button(onClick = { step++ }, enabled = !finishing, modifier = Modifier.heightIn(min = 48.dp)) {
                             Text(stringResource(R.string.onboarding_set_up))
                         }
-                        Step.French -> Button(onClick = { step++ }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Step.French -> Button(onClick = { step++ }, enabled = !finishing, modifier = Modifier.heightIn(min = 48.dp)) {
                             Text(stringResource(R.string.action_next))
                         }
-                        Step.Start, Step.Customize -> Button(onClick = { finish(false) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Step.Start, Step.Customize -> Button(onClick = ::finish, enabled = !finishing, modifier = Modifier.heightIn(min = 48.dp)) {
                             Text(stringResource(R.string.onboarding_start))
                         }
                     }

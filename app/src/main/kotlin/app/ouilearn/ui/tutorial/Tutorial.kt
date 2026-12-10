@@ -76,6 +76,7 @@ fun TutorialDialog(onDone: () -> Unit) {
     val animate = LocalAnimations.current
     val ms = animMs(300)
     Dialog(onDismissRequest = onDone, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        androidx.activity.compose.BackHandler(enabled = page > 0) { page-- }
         Surface(
             shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,

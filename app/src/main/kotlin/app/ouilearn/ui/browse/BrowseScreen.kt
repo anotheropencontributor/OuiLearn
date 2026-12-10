@@ -282,13 +282,17 @@ fun BrowseScreen(
                 },
                 placeholder = { Text(stringResource(R.string.browse_search)) },
             )
-            // Opened from the launcher shortcut: the keyboard comes up ready to type.
+            // Opened from the launcher shortcut: the keyboard comes up ready to type once.
             if (lookUp == "") {
+                var requestedFocus by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
                 LaunchedEffect(Unit) {
-                    try {
-                        focus.requestFocus()
-                    } catch (_: IllegalStateException) {
-                        // Not laid out yet: the learner can tap the field.
+                    if (!requestedFocus) {
+                        requestedFocus = true
+                        try {
+                            focus.requestFocus()
+                        } catch (_: IllegalStateException) {
+                            // Not laid out yet: the learner can tap the field.
+                        }
                     }
                 }
             }

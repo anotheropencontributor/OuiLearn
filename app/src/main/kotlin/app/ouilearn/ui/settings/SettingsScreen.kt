@@ -93,7 +93,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.R
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -142,6 +145,7 @@ fun SettingsScreen(
     onTopics: () -> Unit,
     onTutorial: () -> Unit,
     onResetDone: () -> Unit,
+    resetTick: Int = 0,
 ) {
     val vm = appViewModel { SettingsViewModel(it) }
     val settings by vm.settings.collectAsStateWithLifecycle()
@@ -214,13 +218,24 @@ fun SettingsScreen(
     val trimmedQuery = query.trim()
     var openName by rememberSaveable { mutableStateOf<String?>(null) }
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
-    BackHandler(enabled = trimmedQuery.isNotEmpty() || openFolder != null) {
+    LaunchedEffect(resetTick) {
+        if (resetTick > 0) {
+            query = ""
+            openName = null
+        }
+    }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+    BackHandler(enabled = resumed && (trimmedQuery.isNotEmpty() || openFolder != null)) {
         if (trimmedQuery.isNotEmpty()) query = "" else openName = null
     }
     val animate = LocalAnimations.current
     val ms = animMs(300)
 
     Scaffold(
+        modifier = Modifier.sideSwipe(accepts = { it == Swipe.Previous && (openFolder != null || trimmedQuery.isNotEmpty()) }) {
+            if (trimmedQuery.isNotEmpty()) query = "" else openName = null
+        },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(openFolder?.title ?: R.string.nav_settings)) },
@@ -245,9 +260,7 @@ fun SettingsScreen(
             label = "settings folder",
             modifier = Modifier
                 .padding(padding)
-                .fillMaxSize()
-                // In a folder, swiping right goes back to the list, like the back arrow.
-                .sideSwipe(accepts = { it == Swipe.Previous && openFolder != null && trimmedQuery.isEmpty() }) { openName = null },
+                .fillMaxSize(),
         ) { shown ->
             val match = SearchMatch()
             val nav = SettingsNav(trimmedQuery, shown, match)

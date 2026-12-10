@@ -385,7 +385,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                             nav.navigate(TodayRoute) {
                                 popUpTo<TodayRoute> { saveState = true }
                                 launchSingleTop = true
-                                restoreState = true
+                                restoreState = false
                             }
                         },
                     ) }

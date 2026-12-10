@@ -61,7 +61,7 @@ Schemas are exported to `app/schemas/`. There is deliberately no destructive fal
 
 ### Settings
 
-`Settings` is one immutable data class stored in DataStore by `SettingsRepository`. Every setup answer is a field here, so the setup screen and the Settings screen write the same values. Settings are included in backups, except the record of installed deck versions.
+`Settings` is one immutable data class stored in DataStore by `SettingsRepository`. Every setup answer is a field here, so the setup screen and the Settings screen write the same values. Settings are included in backups, except device-only keys (installed deck versions and automatic backup state).
 
 ## Studying
 

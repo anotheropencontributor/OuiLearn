@@ -627,6 +627,10 @@
      "en": "reed"
     },
     {
+     "term": "moindre",
+     "en": "slightest, least"
+    },
+    {
      "term": "plier",
      "en": "to bend"
     },
@@ -1685,7 +1689,7 @@
      "en": "smallness"
     },
     {
-     "term": "espacé(e)",
+     "term": "espacées",
      "en": "spaced out"
     },
     {
@@ -1709,7 +1713,7 @@
      "en": "greeting"
     },
     {
-     "term": "jovial(e)",
+     "term": "joviales",
      "en": "jovial, cheerful"
     },
     {
@@ -1852,8 +1856,8 @@
      "en": "side, flank"
     },
     {
-     "term": "tantôt… tantôt",
-     "en": "now… now, first… then"
+     "term": "tantôt",
+     "en": "now… now, first… then (tantôt… tantôt)"
     },
     {
      "term": "gourde",

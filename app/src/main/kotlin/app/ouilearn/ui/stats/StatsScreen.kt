@@ -497,7 +497,7 @@ private fun GoalsAndRemindersCard(
                 label = stringResource(R.string.settings_new_per_day),
                 value = settings.newPerDay,
                 min = 0,
-                max = 100,
+                max = 60,
                 step = 5,
                 onChange = onNewPerDay,
             )
@@ -508,12 +508,15 @@ private fun GoalsAndRemindersCard(
                     if (settings.remindersEnabled) {
                         val formatted = LocalTime.of(settings.reminderMinutes / 60, settings.reminderMinutes % 60)
                             .format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
-                        Text(
-                            "${stringResource(R.string.settings_reminder_time)}: $formatted",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.clickable(onClick = onPickTime).padding(top = 2.dp),
-                        )
+                        TextButton(
+                            onClick = onPickTime,
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 0.dp, vertical = 4.dp),
+                        ) {
+                            Text(
+                                "${stringResource(R.string.settings_reminder_time)}: $formatted",
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
                     }
                 }
                 Switch(checked = settings.remindersEnabled, onCheckedChange = onToggleReminder)

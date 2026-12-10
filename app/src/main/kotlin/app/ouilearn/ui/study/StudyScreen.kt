@@ -394,22 +394,18 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel) {
             }
         }
 
-        Surface(tonalElevation = 2.dp) {
-            Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp)) {
-                if (!state.revealed) {
-                    if (state.typing) {
-                        FilledTonalButton(onClick = vm::reveal, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                            Text(stringResource(R.string.study_show_answer))
-                        }
-                    } else {
+        if (state.revealed || !state.typing) {
+            Surface(tonalElevation = 2.dp) {
+                Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp)) {
+                    if (!state.revealed) {
                         Button(onClick = vm::reveal, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
                             Text(stringResource(R.string.study_show_answer))
                         }
-                    }
-                } else {
-                    RatingBar(state) { rating ->
-                        haptics.answer(rating != Rating.Again)
-                        vm.grade(rating)
+                    } else {
+                        RatingBar(state) { rating ->
+                            haptics.answer(rating != Rating.Again)
+                            vm.grade(rating)
+                        }
                     }
                 }
             }

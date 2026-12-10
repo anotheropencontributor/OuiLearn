@@ -177,9 +177,11 @@ class WordMarker(
 
     private fun conjugatedExpression(slice: List<Token>): MarkWord? {
         val first = slice[0].text
-        val rest = slice.drop(1).joinToString(" ") { it.text }
-        for (lemma in verbLemmas(first)) {
-            lookupExpression("$lemma $rest")?.let { return it }
+        if (slice.size >= 3 || slice[1].text !in BARE_PREPOSITIONS) {
+            val rest = slice.drop(1).joinToString(" ") { it.text }
+            for (lemma in verbLemmas(first)) {
+                lookupExpression("$lemma $rest")?.let { return it }
+            }
         }
         if (first == "en") {
             val second = slice[1].text
@@ -190,10 +192,10 @@ class WordMarker(
             }
         }
         if (first in REFLEXIVE_PRONOUNS) {
-            if (slice.size >= 3 && (slice[1].text == "en" || slice[1].text == "y")) {
+            if (slice.size >= 3 && first in STRICT_REFLEXIVE && (slice[1].text == "en" || slice[1].text == "y")) {
                 val pronoun = slice[1].text
                 val tail = slice.drop(3).joinToString(" ") { it.text }
-                for (lemma in verbLemmas(slice[2].text)) {
+                for (lemma in verbLemmas(slice[2].text, includeSelf = true)) {
                     val key = if (tail.isEmpty()) "s $pronoun $lemma" else "s $pronoun $lemma $tail"
                     lookupExpression(key)?.let { return it }
                 }
@@ -201,7 +203,7 @@ class WordMarker(
             if (slice.size >= 3) {
                 val second = slice[1].text
                 val tail = slice.drop(2).joinToString(" ") { it.text }
-                for (lemma in verbLemmas(second)) {
+                for (lemma in verbLemmas(second, includeSelf = true)) {
                     lookupExpression("se $lemma $tail")?.let { return it }
                     lookupExpression("s $lemma $tail")?.let { return it }
                 }
@@ -210,11 +212,11 @@ class WordMarker(
         return null
     }
 
-    private fun verbLemmas(token: String): List<String> =
+    private fun verbLemmas(token: String, includeSelf: Boolean = false): List<String> =
         candidates(token)
             .filter { it.isVerb() }
             .map { REFLEXIVE.replace(it.term.lowercase(), "").trim() }
-            .filter { it.isNotEmpty() && it != token && ' ' !in it }
+            .filter { it.isNotEmpty() && (includeSelf || it != token) && ' ' !in it }
             .distinct()
 
     /** What one word means, most likely first: see the class notes on nouns and determiners. */
@@ -304,7 +306,9 @@ class WordMarker(
         )
         /** Words that drop their last vowel before another vowel, and take the apostrophe with them. */
         private val ELIDED = setOf("l", "d", "j", "m", "t", "s", "n", "c", "ç", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu", "presqu")
-        private val REFLEXIVE_PRONOUNS = setOf("me", "m", "te", "t", "se", "s", "nous", "vous")
+        private val STRICT_REFLEXIVE = setOf("me", "m", "te", "t", "se", "s")
+        private val REFLEXIVE_PRONOUNS = STRICT_REFLEXIVE + setOf("nous", "vous")
+        private val BARE_PREPOSITIONS = setOf("à", "de", "d", "en", "par", "pour", "sur")
         private val SKIP = ELIDED
 
         internal fun tokens(text: String): List<Token> =

@@ -26,7 +26,7 @@ The tests that enforce this are listed at the end of the page. Before 0.4.0 the 
 | Sorting history, for Undo | `triage.xml` (SharedPreferences) | No | No |
 | Interface language | Android's own setting from Android 13, `app_language.xml` before | No | No |
 
-Not learner data, and never backed up as such: the bundled entries and topic links, which are rebuilt from the decks in the APK. The sorting history only lets the learner undo their last 50 sorts on this phone, so a restore clears it. Device-only settings stay out of backup files: the installed deck versions, the automatic backup folder and the time of the last automatic backup.
+Not learner data, and never backed up as such: the bundled entries and topic links, which are rebuilt from the decks in the APK. The sorting history only lets the learner undo their last 50 sorts on this phone, so a restore clears it. Device-only settings stay out of backup files: the installed deck versions, the automatic backup toggle, the automatic backup folder and the time of the last automatic backup.
 
 Cards that are new, unflagged and without a priority are left out of backups, since that is how every card starts.
 

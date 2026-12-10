@@ -286,8 +286,8 @@
     <string name="about_privacy">OuiLearn has no internet permission, no ads and no tracking. Everything stays on your device unless you export it.</string>
     <string name="about_content_title">Card content</string>
     <string name="about_content_body">Cards, lessons and translations are shared under CC BY-SA 4.0. The expressions, idioms, situations and lessons, and the simple retellings in Reading, were written for OuiLearn with the help of an AI model. The original texts in Reading are in the public domain, copied from the printed edition named under each one as transcribed on French Wikisource. The frequency word list combines Lexique 4.15 with glosses and examples from Wiktionary, and the word forms that let you tap any word in a sentence come from Lexique 3.83. Corrections are very welcome.</string>
-    <string name="about_ai_title">How this app was made</string>
-    <string name="about_ai_body">Parts of OuiLearn, including code and card content, were written with the help of AI tools (Claude, by Anthropic). A human maintainer, Adil Amarsi, directs the project.</string>
+    <string name="about_ai_title">AI disclosure</string>
+    <string name="about_ai_body">Parts of OuiLearn, including some code and content, were written with the help of AI tools (Claude and Gemini). A human maintainer, Adil Amarsi, directs the project.</string>
     <string name="about_credits">Built with</string>
     <!-- About: credits. Library and licence names stay as they are in every language. -->
     <string name="about_credit_lexique">Lexique 4.15 and 3.83: frequencies, genders and word forms (B. New, C. Pallier et al.)</string>

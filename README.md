@@ -87,6 +87,8 @@ Card content and your progress are stored separately, linked by permanent card i
 - [docs/PORTING.md](docs/PORTING.md): why the app stays in Kotlin, and what iOS and desktop versions would need
 - [MAINTAINING.md](MAINTAINING.md): releases, signing keys, dependency and data updates, F-Droid
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to report bugs, suggest changes and send pull requests, including AI-assisted ones
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): community standards and how to report unacceptable behaviour
+- [ACCESSIBILITY.md](ACCESSIBILITY.md): screen reader, visual, motion and input support, and how to report accessibility issues
 - [SECURITY.md](SECURITY.md): how to report a security problem privately
 
 ## Licences and credits

@@ -92,8 +92,10 @@ class SettingsFilter(val query: String, val folder: String, private val match: S
     }
 
     companion object {
+        private val COMBINING_MARKS = Regex("\\p{Mn}+")
+
         fun normalize(text: String): String =
-            Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").replace('’', '\'')
+            Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD).replace(COMBINING_MARKS, "").replace('’', '\'')
     }
 }
 

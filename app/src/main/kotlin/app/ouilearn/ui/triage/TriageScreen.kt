@@ -74,6 +74,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
@@ -110,7 +111,9 @@ class TriageViewModel(private val container: AppContainer) : ViewModel() {
         }
         viewModelScope.launch {
             container.deckReady.first { it }
-            container.settings.settings.flatMapLatest { container.study.observeUntriaged(it) }
+            container.settings.settings
+                .distinctUntilChangedBy { listOf(it.startLevel, it.decksToStudy, it.topics, it.regionsToStudy) }
+                .flatMapLatest { container.study.observeUntriaged(it) }
                 .collect { n -> _state.update { it.copy(left = n) } }
         }
     }

@@ -31,6 +31,8 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /**
@@ -44,6 +46,7 @@ object AutoBackup {
     private const val EXTENSION = ".ouilearn"
     private const val PARTIAL = ".partial"
     const val KEEP = 7
+    private val runLock = Mutex()
 
     fun apply(context: Context, settings: Settings) {
         val work = WorkManager.getInstance(context)
@@ -58,7 +61,7 @@ object AutoBackup {
     }
 
     /** Writes today's backup now. Returns false if the folder can't be written to any more. */
-    suspend fun run(context: Context, container: AppContainer): Boolean = withContext(Dispatchers.IO) {
+    suspend fun run(context: Context, container: AppContainer): Boolean = runLock.withLock { withContext(Dispatchers.IO) {
         val settings = container.settings.current()
         if (settings.autoBackupFolder.isEmpty()) return@withContext false
         val resolver = context.contentResolver
@@ -112,7 +115,7 @@ object AutoBackup {
             // Permission revoked, folder deleted or storage full: report it; the next run tries again.
             false
         }
-    }
+    } }
 
     private fun rename(resolver: ContentResolver, document: Uri, name: String): Boolean = try {
         DocumentsContract.renameDocument(resolver, document, name) != null

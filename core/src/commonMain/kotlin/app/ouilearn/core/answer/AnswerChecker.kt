@@ -76,7 +76,8 @@ class AnswerChecker(private val strictAccents: Boolean = false) {
         val targets = if (french) expandFrench(candidate) else listOf(candidate)
         return targets.any { target ->
             val b = normalize(target, accents = false)
-            b.length >= 4 && levenshtein(a, b) <= if (b.length < 8) 1 else 2
+            val maxDist = if (b.length < 8) 1 else 2
+            b.length >= 4 && kotlin.math.abs(a.length - b.length) <= maxDist && levenshtein(a, b) <= maxDist
         }
     }
 
@@ -87,14 +88,14 @@ class AnswerChecker(private val strictAccents: Boolean = false) {
 
     private fun splitOptions(text: String): List<String> =
         (listOf(text) + text.split(';', ',')).flatMap { part ->
-            val base = part.replace(Regex("\\(.*?\\)"), "").trim()
+            val base = part.replace(PARENS, "").trim()
             val withoutTo = if (base.startsWith("to ", ignoreCase = true)) base.drop(3).trim() else base
             listOf(part.trim(), base, withoutTo)
         }.filter { it.isNotBlank() }.distinct()
 
     private fun stripPlaceholders(text: String): String {
-        val base = text.replace(Regex("\\(.*?\\)"), "").replace(Regex("\\s*\\+\\s*.*$"), "").trim()
-        val cleaned = base.replace(Regex("\\b(qqn|qqch)\\b"), "").trim()
+        val base = text.replace(PARENS, "").replace(PLUS_TAIL, "").trim()
+        val cleaned = base.replace(PLACEHOLDER, "").trim()
         return if (cleaned.any(Char::isLetter)) cleaned else base
     }
 
@@ -114,28 +115,35 @@ class AnswerChecker(private val strictAccents: Boolean = false) {
 
     companion object {
         private val ARTICLES = listOf("le ", "la ", "l'", "l’", "les ", "un ", "une ", "des ")
+        private val PARENS = Regex("\\(.*?\\)")
+        private val PLUS_TAIL = Regex("\\s*\\+\\s*.*$")
+        private val PLACEHOLDER = Regex("\\b(qqn|qqch)\\b")
+        private val TRAILING_PUNCT = Regex("[.!?,;:…]+$")
+        private val MULTI_SPACE = Regex("\\s+")
 
         fun normalize(text: String, accents: Boolean): String {
             // Trim first, so a final stop followed by a space ("To fall in love. ") is still ignored.
             var s = text.lowercase().replace('’', '\'').replace('\u00A0', ' ').replace('\u202F', ' ').trim()
-                .replace(Regex("[.!?,;:…]+$"), "")
+                .replace(TRAILING_PUNCT, "")
             if (!accents) {
                 s = stripAccents(s)
                 s = s.replace("œ", "oe").replace("æ", "ae")
             }
-            return s.replace(Regex("\\s+"), " ").trim()
+            return s.replace(MULTI_SPACE, " ").trim()
         }
 
         fun levenshtein(a: String, b: String): Int {
             var prev = IntArray(b.length + 1) { it }
+            var cur = IntArray(b.length + 1)
             for (i in 1..a.length) {
-                val cur = IntArray(b.length + 1)
                 cur[0] = i
                 for (j in 1..b.length) {
                     val cost = if (a[i - 1] == b[j - 1]) 0 else 1
                     cur[j] = minOf(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
                 }
+                val tmp = prev
                 prev = cur
+                cur = tmp
             }
             return prev[b.length]
         }

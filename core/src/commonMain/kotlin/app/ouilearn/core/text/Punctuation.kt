@@ -36,7 +36,7 @@ object Punctuation {
     private val beforeClose = Regex("[   ]*»")
 
     fun format(text: String, region: Region): String {
-        if (text.isEmpty()) return text
+        if (text.isEmpty() || text.none { it == '?' || it == '!' || it == ';' || it == ':' || it == '«' || it == '»' }) return text
         var s = text
         s = when (region) {
             Region.Quebec -> beforeTight.replace(s) { it.groupValues[1] }

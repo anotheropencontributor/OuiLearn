@@ -56,6 +56,19 @@ object TodayWidget {
         }
     }
 
+    /** Suspends until the widget is updated, for background workers that must finish before returning. */
+    suspend fun refreshNow(context: Context) {
+        val app = context.applicationContext as OuiLearnApp
+        val manager = AppWidgetManager.getInstance(app) ?: return
+        val ids = manager.getAppWidgetIds(ComponentName(app, TodayWidgetReceiver::class.java))
+        if (ids.isEmpty()) return
+        try {
+            update(app, manager, ids)
+        } catch (_: Exception) {
+            // A widget that can't be refreshed keeps showing its last numbers.
+        }
+    }
+
     /**
      * How much fits: a widget made shorter than its full height drops the app name, then the Study
      * button (the whole widget still opens the app), instead of cutting off what's at the bottom.
@@ -155,7 +168,9 @@ class TodayWidgetReceiver : AppWidgetProvider() {
         val pending = goAsync()
         app.scope.launch {
             try {
-                TodayWidget.update(app, manager, ids)
+                kotlinx.coroutines.withTimeout(8_000L) {
+                    TodayWidget.update(app, manager, ids)
+                }
             } catch (_: Exception) {
                 // Left as it was; the next refresh tries again.
             } finally {

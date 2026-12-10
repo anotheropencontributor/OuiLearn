@@ -50,7 +50,9 @@ class Fsrs(
 ) {
     init {
         require(w.size == 21) { "FSRS-6 needs 21 weights" }
+        require(w.all(Double::isFinite) && w[20] > 0.0) { "FSRS-6 weights must be finite with positive decay" }
         require(desiredRetention in 0.7..0.99)
+        require(maximumInterval in 1 until Int.MAX_VALUE)
     }
 
     private val decay = -w[20]
@@ -58,7 +60,7 @@ class Fsrs(
 
     fun retrievability(memory: Memory, now: Long): Double {
         val last = memory.lastReview ?: return 0.0
-        if (memory.state == CardState.New || memory.stability <= 0.0) return 0.0
+        if (memory.state == CardState.New || !memory.stability.isFinite() || memory.stability <= 0.0) return 0.0
         val elapsed = max(0.0, (now - last) / DAY_MS)
         return (1 + factor * elapsed / memory.stability).pow(decay)
     }
@@ -69,9 +71,17 @@ class Fsrs(
     fun review(memory: Memory, rating: Rating, now: Long, fuzz: Boolean = enableFuzz): Scheduled {
         val elapsedDays = memory.lastReview?.let { (now - it) / DAY_MS } ?: 0.0
         val r = retrievability(memory, now)
-        var s = if (memory.state == CardState.New) memory.stability else max(memory.stability, MIN_STABILITY)
-        var d = if (memory.state == CardState.New) memory.difficulty else memory.difficulty.coerceIn(1.0, 10.0)
         val g = rating.grade
+        var s = when {
+            memory.state == CardState.New -> memory.stability
+            memory.stability.isFinite() -> max(memory.stability, MIN_STABILITY)
+            else -> initialStability(rating)
+        }
+        var d = when {
+            memory.state == CardState.New -> memory.difficulty
+            memory.difficulty.isFinite() -> memory.difficulty.coerceIn(1.0, 10.0)
+            else -> initialDifficulty(g)
+        }
 
         when {
             memory.state == CardState.New -> {
@@ -144,6 +154,7 @@ class Fsrs(
 
     fun nextIntervalDays(stability: Double): Int {
         val raw = stability / factor * (desiredRetention.pow(1 / decay) - 1)
+        if (!raw.isFinite()) return if (raw > 0) maximumInterval else 1
         return raw.roundToInt().coerceIn(1, maximumInterval)
     }
 

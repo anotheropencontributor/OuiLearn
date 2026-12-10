@@ -117,7 +117,7 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
     var step by rememberSaveable { mutableIntStateOf(0) }
     var level by rememberSaveable { mutableStateOf(Level.A1) }
     // People in Canada most likely want Québec French; everyone else starts on France. Either can be changed.
-    val inCanada = LocalConfiguration.current.locales[0].country == "CA"
+    val inCanada = LocalConfiguration.current.locales.takeIf { !it.isEmpty }?.get(0)?.country == "CA"
     var region by rememberSaveable { mutableStateOf(if (inCanada) Region.Quebec else Region.France) }
     var studyOther by rememberSaveable { mutableStateOf(false) }
     var pace by rememberSaveable { mutableStateOf(Pace.Steady) }
@@ -140,27 +140,31 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
         if (finishing) return
         finishing = true
         scope.launch {
-            container.settings.update {
-                it.copy(
-                    onboarded = true,
-                    startLevel = level,
-                    levels = Level.entries.toSet(),
-                    region = region,
-                    studyOtherRegion = studyOther,
-                    newPerDay = pace.newPerDay,
-                    dailyGoal = pace.goal,
-                    directions = directions,
-                    answerMode = mode,
-                    types = mix.types,
-                    autoplay = if (autoplay) Autoplay.WhenShown else Autoplay.Never,
-                    soundEffects = sounds,
-                    haptics = vibration,
-                    remindersEnabled = remind,
-                    topics = focus.toSet(),
-                    firstTopics = if (topicsFirst) focus.toSet() else emptySet(),
-                )
+            try {
+                container.settings.update {
+                    it.copy(
+                        onboarded = true,
+                        startLevel = level,
+                        levels = Level.entries.toSet(),
+                        region = region,
+                        studyOtherRegion = studyOther,
+                        newPerDay = pace.newPerDay,
+                        dailyGoal = pace.goal,
+                        directions = directions,
+                        answerMode = mode,
+                        types = mix.types,
+                        autoplay = if (autoplay) Autoplay.WhenShown else Autoplay.Never,
+                        soundEffects = sounds,
+                        haptics = vibration,
+                        remindersEnabled = remind,
+                        topics = focus.toSet(),
+                        firstTopics = if (topicsFirst) focus.toSet() else emptySet(),
+                    )
+                }
+                onDone(triage)
+            } finally {
+                finishing = false
             }
-            onDone(triage)
         }
     }
 

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
     <include domain="database" path="." />
+    <exclude domain="database" path="androidx.work.workdb" />
+    <exclude domain="database" path="androidx.work.workdb-wal" />
+    <exclude domain="database" path="androidx.work.workdb-shm" />
     <include domain="file" path="datastore/" />
     <include domain="sharedpref" path="lessons.xml" />
     <include domain="sharedpref" path="gender.xml" />

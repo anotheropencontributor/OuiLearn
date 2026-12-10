@@ -116,27 +116,31 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
                         onClick = {
                             saving = true
                             scope.launch {
-                                val previous = original?.let { container.deck.get(it) }
-                                val entry = Entry(
-                                    id = original.orEmpty(),
-                                    type = type,
-                                    level = level,
-                                    term = term.trim(),
-                                    en = english.split(';').map { it.trim() }.filter { it.isNotEmpty() },
-                                    gender = gender.takeIf { type == EntryType.Word },
-                                    register = register,
-                                    examples = if (exampleFr.isNotBlank()) {
-                                        listOf(Example(exampleFr.trim(), exampleEn.trim())) + previous?.examples.orEmpty().drop(1)
-                                    } else {
-                                        previous?.examples.orEmpty().drop(1)
-                                    },
-                                    variants = previous?.variants.orEmpty(),
-                                    synonyms = previous?.synonyms.orEmpty(),
-                                    antonyms = previous?.antonyms.orEmpty(),
-                                    notes = notes.trim().ifEmpty { null },
-                                    tags = listOf("custom"),
-                                )
-                                onDone(container.deck.saveCustom(entry))
+                                try {
+                                    val previous = original?.let { container.deck.get(it) }
+                                    val entry = Entry(
+                                        id = original.orEmpty(),
+                                        type = type,
+                                        level = level,
+                                        term = term.trim(),
+                                        en = english.split(';').map { it.trim() }.filter { it.isNotEmpty() },
+                                        gender = gender.takeIf { type == EntryType.Word },
+                                        register = register,
+                                        examples = if (exampleFr.isNotBlank()) {
+                                            listOf(Example(exampleFr.trim(), exampleEn.trim())) + previous?.examples.orEmpty().drop(1)
+                                        } else {
+                                            previous?.examples.orEmpty().drop(1)
+                                        },
+                                        variants = previous?.variants.orEmpty(),
+                                        synonyms = previous?.synonyms.orEmpty(),
+                                        antonyms = previous?.antonyms.orEmpty(),
+                                        notes = notes.trim().ifEmpty { null },
+                                        tags = listOf("custom"),
+                                    )
+                                    onDone(container.deck.saveCustom(entry))
+                                } finally {
+                                    saving = false
+                                }
                             }
                         },
                     ) { Text(stringResource(R.string.action_save)) }

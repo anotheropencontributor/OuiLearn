@@ -68,8 +68,11 @@ object BackupFile {
         explicitNulls = false
     }
 
-    fun isEncrypted(bytes: ByteArray): Boolean =
-        bytes.size > MAGIC.size && bytes.copyOfRange(0, MAGIC.size).contentEquals(MAGIC)
+    fun isEncrypted(bytes: ByteArray): Boolean {
+        if (bytes.size < MAGIC.size) return false
+        for (i in MAGIC.indices) if (bytes[i] != MAGIC[i]) return false
+        return true
+    }
 
     fun encodeJson(backup: Backup): String = json.encodeToString(Backup.serializer(), backup)
 
@@ -81,6 +84,7 @@ object BackupFile {
     private data class BackupHeader(val format: String = "", val version: Int = 0)
 
     fun decodeJson(text: String): Backup {
+        if (text.length > MAX_JSON_BYTES) throw BackupException.Unsupported("Backup file is too large")
         val header = try {
             json.decodeFromString(BackupHeader.serializer(), text)
         } catch (e: SerializationException) {
@@ -88,7 +92,7 @@ object BackupFile {
         } catch (e: IllegalArgumentException) {
             throw BackupException.Unsupported("Not an OuiLearn backup")
         }
-        if (header.format != Backup.FORMAT) throw BackupException.Unsupported("Not an OuiLearn backup")
+        if (header.format != Backup.FORMAT || header.version < 1) throw BackupException.Unsupported("Not an OuiLearn backup")
         if (header.version > Backup.VERSION) throw BackupException.Unsupported("Made by a newer version of OuiLearn")
         return try {
             json.decodeFromString(Backup.serializer(), text)

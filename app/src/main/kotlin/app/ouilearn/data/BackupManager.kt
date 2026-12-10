@@ -46,6 +46,7 @@ class BackupManager(
     private val codec = BackupCodec()
 
     suspend fun export(target: Uri, password: CharArray?) = withContext(Dispatchers.IO) {
+        deckReady.first { it }
         val bytes = try {
             val exportedSettings = settings.export()
             val exportedLessons = lessons.export()
@@ -55,7 +56,7 @@ class BackupManager(
                 Backup(
                     createdAt = System.currentTimeMillis(),
                     appVersion = appVersion,
-                    cards = db.cards().all().filter { it.state != CardState.New || it.flag != Flag.None || it.priority != 0 }.map { it.toBackup() },
+                    cards = db.cards().touched().map { it.toBackup() },
                     reviews = db.reviews().all().map { it.toBackup() },
                     customEntries = deck.customEntries(),
                     settings = exportedSettings,
@@ -72,7 +73,10 @@ class BackupManager(
     }
 
     suspend fun isEncrypted(source: Uri): Boolean = withContext(Dispatchers.IO) {
-        codec.isEncrypted(read(source))
+        val header = resolver.openInputStream(source)?.use { input ->
+            input.readNBytesCompat(BackupFile.MAGIC.size + 1)
+        } ?: error("Cannot open the selected file")
+        codec.isEncrypted(header)
     }
 
     suspend fun import(source: Uri, password: CharArray?) = withContext(Dispatchers.IO) {

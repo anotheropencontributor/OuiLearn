@@ -51,7 +51,7 @@ data class ReadingText(
     /** Topic lists whose words go with the text. */
     val topics: List<String> = emptyList(),
 ) {
-    val wordCount: Int get() = paragraphs.sumOf { p -> p.fr.split(Regex("""[\s'’]+""")).count { it.any(Char::isLetter) } }
+    val wordCount: Int get() = paragraphs.sumOf { p -> p.fr.split(Reading.WORD_SEP).count { it.any(Char::isLetter) } }
 
     /** Minutes to read it slowly, as a learner would, at about 80 words a minute. */
     val minutes: Int get() = maxOf(1, (wordCount + 40) / 80)
@@ -65,6 +65,7 @@ data class ReadingParagraph(val fr: String, val en: String)
 data class GlossaryItem(val term: String, val en: String)
 
 object Reading {
+    internal val WORD_SEP = Regex("""[\s'’]+""")
     private val json = Json { ignoreUnknownKeys = true }
 
     fun parse(text: String): ReadingFile = json.decodeFromString(ReadingFile.serializer(), text)

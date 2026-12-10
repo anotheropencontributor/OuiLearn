@@ -142,20 +142,30 @@ class DeckRepository(
     @Volatile
     private var markerCache: WordMarker? = null
 
+    private val cacheGeneration = java.util.concurrent.atomic.AtomicLong(0)
+
     /**
      * Finds the words of running text, for tapping and underlining them in lessons, situations and
      * reading: every entry, the learner's own cards included, with its inflected forms from
      * `deck/forms.json`, and the grammar words of `deck/grammar.json`. Built once, off the main thread.
      */
-    suspend fun wordMarker(): WordMarker = markerCache ?: withContext(Dispatchers.Default) {
-        val words = db.entries().markWords().mapNotNull { w ->
-            runCatching { Level.valueOf(w.level) }.getOrNull()?.let {
-                MarkWord(w.id, w.term, w.gloss, it, POS.find(w.json)?.groupValues?.get(1), regional = w.region != Region.All.name)
+    suspend fun wordMarker(): WordMarker = markerCache ?: run {
+        val gen = cacheGeneration.get()
+        val (formsJson, grammarJson) = withContext(Dispatchers.IO) {
+            asset(FORMS_ASSET) to asset(GRAMMAR_ASSET)
+        }
+        withContext(Dispatchers.Default) {
+            val words = db.entries().markWords().mapNotNull { w ->
+                runCatching { Level.valueOf(w.level) }.getOrNull()?.let {
+                    MarkWord(w.id, w.term, w.gloss, it, POS.find(w.json)?.groupValues?.get(1), regional = w.region != Region.All.name)
+                }
+            }
+            val forms = WordForms.parse(formsJson)
+            val grammar = GrammarWords.markWords(GrammarWords.parse(grammarJson))
+            WordMarker(words, forms, grammar).also {
+                if (cacheGeneration.get() == gen) markerCache = it
             }
         }
-        val forms = WordForms.parse(asset(FORMS_ASSET))
-        val grammar = GrammarWords.markWords(GrammarWords.parse(asset(GRAMMAR_ASSET)))
-        WordMarker(words, forms, grammar).also { markerCache = it }
     }
 
     @Volatile
@@ -168,13 +178,14 @@ class DeckRepository(
      */
     suspend fun regionalTerms(region: Region): Map<String, String> {
         regionalCache?.takeIf { it.first == region }?.let { return it.second }
+        val gen = cacheGeneration.get()
         val terms = withContext(Dispatchers.Default) {
             db.entries().withVariants().mapNotNull { row ->
                 val entry = DeckParser.decodeEntry(row.json)
                 entry.termFor(region).takeIf { it != entry.term }?.let { entry.id to it }
             }.toMap()
         }
-        regionalCache = region to terms
+        if (cacheGeneration.get() == gen) regionalCache = region to terms
         return terms
     }
 
@@ -205,6 +216,7 @@ class DeckRepository(
         val levels = settings.levels.ifEmpty { Level.entries.toSet() }.map { it.name }.sorted()
         val key = levels.joinToString(",") + "/" + settings.region
         genderWordsCache?.takeIf { it.first == key }?.let { return@withContext it.second }
+        val gen = cacheGeneration.get()
         val adjectives = db.entries().ungenderedTerms().toHashSet()
         db.entries().gendered(levels).mapNotNull { row ->
             if (row.term in adjectives) return@mapNotNull null
@@ -218,7 +230,7 @@ class DeckRepository(
                 else -> return@mapNotNull null
             }
             GenderQuestion(entry.id, entry.termFor(settings.region), gender, entry.en.firstOrNull().orEmpty())
-        }.also { genderWordsCache = key to it }
+        }.also { if (cacheGeneration.get() == gen) genderWordsCache = key to it }
     }
 
     /** Decoding thousands of entries takes a moment, so the last list is kept until the decks change. */
@@ -255,12 +267,14 @@ class DeckRepository(
      * The entries listed under at least one situation in Say it, about one in fifty. Only those are
      * decoded, off the main thread, and they are kept until the decks change.
      */
-    suspend fun situationEntries(): List<Entry> = situationEntriesCache ?: withContext(Dispatchers.Default) {
-        db.entries().all()
-            .filter { "\"uses\"" in it.json }
-            .map { DeckParser.decodeEntry(it.json) }
-            .filter { it.uses.isNotEmpty() }
-            .also { situationEntriesCache = it }
+    suspend fun situationEntries(): List<Entry> = situationEntriesCache ?: run {
+        val gen = cacheGeneration.get()
+        withContext(Dispatchers.Default) {
+            db.entries().withUses()
+                .map { DeckParser.decodeEntry(it.json) }
+                .filter { it.uses.isNotEmpty() }
+                .also { if (cacheGeneration.get() == gen) situationEntriesCache = it }
+        }
     }
 
     suspend fun customEntries(): List<Entry> = db.entries().custom().map { DeckParser.decodeEntry(it.json) }
@@ -282,6 +296,7 @@ class DeckRepository(
 
     /** Forgets what was worked out from the cards, after a restore or a reset replaced them. */
     fun invalidateCaches() {
+        cacheGeneration.incrementAndGet()
         meanings = null
         genderWordsCache = null
         situationEntriesCache = null

@@ -89,6 +89,8 @@ fun AboutScreen(onBack: () -> Unit) {
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+            val openUrl: (String) -> Unit = { url -> runCatching { uriHandler.openUri(url) } }
             Text("${stringResource(R.string.app_name)} $version", style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(R.string.about_author, AUTHOR), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.about_body), style = MaterialTheme.typography.bodyLarge)
@@ -96,7 +98,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 buildAnnotatedString {
                     append(stringResource(R.string.about_source))
                     append(" ")
-                    withLink(LinkAnnotation.Url(SOURCE_URL, linkStyle)) { append(SOURCE_URL) }
+                    withLink(LinkAnnotation.Url(SOURCE_URL, linkStyle) { openUrl(SOURCE_URL) }) { append(SOURCE_URL) }
                 },
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -119,7 +121,7 @@ fun AboutScreen(onBack: () -> Unit) {
                     Text(
                         buildAnnotatedString {
                             append("$license · ")
-                            withLink(LinkAnnotation.Url(credit.url, linkStyle)) { append(credit.url) }
+                            withLink(LinkAnnotation.Url(credit.url, linkStyle) { openUrl(credit.url) }) { append(credit.url) }
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,

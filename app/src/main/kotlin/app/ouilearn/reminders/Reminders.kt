@@ -126,8 +126,9 @@ object Reminders {
 class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val container = (applicationContext as OuiLearnApp).container
+        container.deckReady.first { it }
         // The reminder time is when the learner is meant to look: bring the widget up to date too.
-        TodayWidget.refresh(applicationContext)
+        TodayWidget.refreshNow(applicationContext)
         val settings = container.settings.current()
         if (!settings.remindersEnabled) return Result.success()
         val progress = container.stats.today().first()

@@ -343,6 +343,19 @@ interface CardDao {
 
     @Query("SELECT state, flag, stability FROM cards")
     fun observeMaturity(): Flow<List<CardMaturity>>
+
+    @Query(
+        """
+        SELECT e.level AS level, COUNT(DISTINCT e.id) AS total,
+            COUNT(DISTINCT CASE WHEN c.state != 'New' OR c.flag = 'Mastered' THEN e.id END) AS started
+        FROM entries e
+        LEFT JOIN cards c ON c.entryId = e.id
+        WHERE e.region IN (:regions) AND e.deck != 'topics'
+        GROUP BY e.level
+        ORDER BY e.level
+        """
+    )
+    fun observeLevelProgress(regions: List<String>): Flow<List<LevelCount>>
 }
 
 data class CardMaturity(val state: String, val flag: String, val stability: Double)

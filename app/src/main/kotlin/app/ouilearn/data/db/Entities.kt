@@ -130,5 +130,8 @@ data class MarkRow(val id: String, val term: String, val gloss: String, val leve
 
 data class TopicCount(val topic: String, val total: Int, val started: Int)
 
+/** Words started out of total words at a CEFR level, for the Progress screen. */
+data class LevelCount(val level: String, val total: Int, val started: Int)
+
 /** A word the learner keeps forgetting, with how many times it was answered "Again". */
 data class HardWord(val id: String, val term: String, val gloss: String, val misses: Int)

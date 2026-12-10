@@ -218,13 +218,19 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                         if (it == Swipe.Next) step++ else step--
                     },
             ) { shown ->
-                Column(
-                    Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                val scroll = rememberScrollState()
+                app.ouilearn.ui.components.ScrollCueBox(
+                    state = scroll,
+                    fadeColor = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.fillMaxSize(),
                 ) {
+                    Column(
+                        Modifier
+                            .fillMaxSize()
+                            .verticalScroll(scroll)
+                            .padding(horizontal = 24.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
                     when (Step.entries[shown]) {
                         Step.Welcome -> {
                             Title(stringResource(R.string.onboarding_title))
@@ -378,7 +384,8 @@ fun OnboardingScreen(onDone: (triage: Boolean) -> Unit) {
                             Hint(stringResource(R.string.onboarding_later))
                         }
                     }
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(24.dp))
+                }
                 }
             }
 

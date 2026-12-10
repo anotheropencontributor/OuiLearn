@@ -219,6 +219,66 @@ class WordMarkerTest {
     }
 
     @Test
+    fun conjugatedVerbalExpressionsMatchAsOneUnit() {
+        val marker = bundledMarker()
+        fun marks(text: String) = marker.marks(text).map { text.substring(it.start, it.end) to it.word.id }
+        assertTrue(("ai beau" to "avoir-beau") in marks("J'ai beau essayer."))
+        assertTrue(("en ai marre de" to "en-avoir-marre") in marks("J'en ai marre de ce bruit."))
+        assertTrue(("en ai marre" to "en-avoir-marre") in marks("J'en ai marre !"))
+        assertTrue(("me rends compte de" to "se-rendre-compte") in marks("Je me rends compte de mon erreur."))
+        assertTrue(("s'y prend" to "s-y-prendre") in marks("Il s'y prend très bien."))
+        assertTrue(("m'y prends" to "s-y-prendre") in marks("Je m'y prends autrement."))
+        assertTrue(("a la flemme" to "avoir-la-flemme") in marks("Elle a la flemme ce soir."))
+        assertTrue(("es dans la lune" to "etre-dans-la-lune") in marks("Tu es dans la lune."))
+        assertTrue(("fait la grasse matinée" to "grasse-matinee") in marks("On fait la grasse matinée dimanche."))
+    }
+
+    @Test
+    fun originalReadingGlossariesCoverRareWords() {
+        val deckDir = deckDir()
+        val baseWords = listOf("core.json", "frequency.json").flatMap { name ->
+            DeckParser.parse(File(deckDir, name).readText()).entries.map {
+                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All)
+            }
+        }
+        val forms = WordForms.parse(File(deckDir, "forms.json").readText())
+        val grammar = GrammarWords.markWords(GrammarWords.parse(File(deckDir, "grammar.json").readText()))
+        val reading = Reading.parse(File(deckDir, "reading.json").readText()).texts.associateBy { it.id }
+
+        fun resolvedIn(textId: String): Set<String> {
+            val text = reading.getValue(textId)
+            val glossary = text.glossary.map { MarkWord("glossary:${it.term}", it.term, it.en, Level.C2) }
+            val marker = WordMarker(baseWords + glossary, forms, grammar)
+            return text.paragraphs.flatMap { marker.tappable(it.fr) }
+                .filter { it.word != null }
+                .map { it.text }
+                .toSet()
+        }
+
+        val corbeau = resolvedIn("corbeau-renard")
+        assertTrue("phénix" in corbeau, "phénix should be resolved in corbeau-renard")
+        assertTrue("perché" in corbeau, "perché should be resolved in corbeau-renard")
+
+        val cigale = resolvedIn("cigale-fourmi")
+        for (w in listOf("cigale", "dépourvue", "prêteuse", "emprunteuse")) {
+            assertTrue(w in cigale, "$w should be resolved in cigale-fourmi")
+        }
+
+        val albatros = resolvedIn("albatros")
+        for (w in listOf("albatros", "piteusement", "ailé", "mime", "infirme", "exilé", "nuées")) {
+            assertTrue(w in albatros, "$w should be resolved in albatros")
+        }
+
+        val parure = resolvedIn("la-parure")
+        for (w in listOf("parée", "déclassée", "caste", "finesse", "native", "souplesse")) {
+            assertTrue(w in parure, "$w should be resolved in la-parure")
+        }
+
+        assertTrue("rivalité" in resolvedIn("combray"))
+        assertTrue("ô" in resolvedIn("il-pleure"))
+    }
+
+    @Test
     fun almostEveryWordInTheLessonsAndStoriesMeansSomething() {
         val marker = bundledMarker()
         val deckDir = deckDir()

@@ -727,7 +727,11 @@
    ],
    "glossary": [
     {
-     "term": "dépourvu",
+     "term": "cigale",
+     "en": "cicada"
+    },
+    {
+     "term": "dépourvu(e)",
      "en": "lacking, without (here: with nothing to eat)"
     },
     {
@@ -755,8 +759,12 @@
      "en": "the sum lent, as opposed to interest"
     },
     {
-     "term": "prêteur",
-     "en": "lender"
+     "term": "prêteuse",
+     "en": "lender (f., m. prêteur)"
+    },
+    {
+     "term": "emprunteuse",
+     "en": "borrower (f., m. emprunteur)"
     },
     {
      "term": "aise",
@@ -801,6 +809,10 @@
    ],
    "glossary": [
     {
+     "term": "perché",
+     "en": "perched"
+    },
+    {
      "term": "alléché",
      "en": "tempted, lured"
     },
@@ -811,6 +823,10 @@
     {
      "term": "plumage",
      "en": "feathers"
+    },
+    {
+     "term": "phénix",
+     "en": "phoenix (here: peerless marvel, finest of all)"
     },
     {
      "term": "hôte",
@@ -941,6 +957,10 @@
     {
      "term": "langueur",
      "en": "listlessness, languor"
+    },
+    {
+     "term": "ô",
+     "en": "oh (poetic address)"
     },
     {
      "term": "s'ennuyer",
@@ -1337,6 +1357,10 @@
      "en": "crew"
     },
     {
+     "term": "albatros",
+     "en": "albatross"
+    },
+    {
      "term": "indolent",
      "en": "idle, lazy"
     },
@@ -1357,8 +1381,16 @@
      "en": "the blue sky (literary)"
     },
     {
+     "term": "piteusement",
+     "en": "pitifully, miserably"
+    },
+    {
      "term": "aviron",
      "en": "oar"
+    },
+    {
+     "term": "ailé",
+     "en": "winged"
     },
     {
      "term": "gauche",
@@ -1377,12 +1409,24 @@
      "en": "short clay pipe (slang of the time)"
     },
     {
+     "term": "mime",
+     "en": "mimics, imitates (mimer)"
+    },
+    {
+     "term": "infirme",
+     "en": "cripple, disabled person"
+    },
+    {
      "term": "Poëte",
      "en": "poet (old spelling of poète)"
     },
     {
      "term": "nuée",
      "en": "cloud (literary)"
+    },
+    {
+     "term": "exilé",
+     "en": "exiled"
     },
     {
      "term": "huée",
@@ -1436,11 +1480,11 @@
      "en": "clerk"
     },
     {
-     "term": "paré",
+     "term": "paré(e)",
      "en": "dressed up, adorned"
     },
     {
-     "term": "déclassé",
+     "term": "déclassé(e)",
      "en": "someone who has lost their social rank"
     },
     {
@@ -1448,8 +1492,20 @@
      "en": "not (literary, = pas)"
     },
     {
-     "term": "natif",
-     "en": "innate, natural"
+     "term": "caste",
+     "en": "caste, social class"
+    },
+    {
+     "term": "finesse",
+     "en": "delicacy, refinement"
+    },
+    {
+     "term": "native",
+     "en": "innate, natural (f. of natif)"
+    },
+    {
+     "term": "souplesse",
+     "en": "suppleness, grace"
     }
    ],
    "lessons": [
@@ -1501,6 +1557,10 @@
     {
      "term": "quatuor",
      "en": "quartet"
+    },
+    {
+     "term": "rivalité",
+     "en": "rivalry"
     }
    ],
    "lessons": [

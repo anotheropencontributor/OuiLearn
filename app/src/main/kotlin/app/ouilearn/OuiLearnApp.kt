@@ -54,7 +54,7 @@ open class OuiLearnApp : Application() {
             container.deck.installBundledDecks()
             container.deckReady.value = true
         }
-        scope.launch {
+        scope.launch(Dispatchers.IO) {
             container.settings.settings
                 .distinctUntilChangedBy { it.remindersEnabled to it.reminderTimes }
                 .collect { Reminders.apply(this@OuiLearnApp, it) }

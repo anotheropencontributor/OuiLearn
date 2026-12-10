@@ -37,8 +37,23 @@ class TriageHistory(context: Context) {
             id to sort
         }
 
+    @Synchronized
     fun push(entryId: String, sort: Sort) = save((all() + (entryId to sort)).takeLast(MAX))
 
+    @Synchronized
+    fun pushAll(entryIds: Collection<String>, sort: Sort) {
+        if (entryIds.isEmpty()) return
+        save((all() + entryIds.map { it to sort }).takeLast(MAX))
+    }
+
+    @Synchronized
+    fun remove(entryIds: Collection<String>, sort: Sort) {
+        if (entryIds.isEmpty()) return
+        val drop = entryIds.toSet()
+        save(all().filterNot { (id, s) -> s == sort && id in drop })
+    }
+
+    @Synchronized
     fun pop(): Pair<String, Sort>? {
         val items = all()
         val last = items.lastOrNull() ?: return null
@@ -46,9 +61,11 @@ class TriageHistory(context: Context) {
         return last
     }
 
+    @Synchronized
     fun clear() = prefs.edit().remove(KEY).apply()
 
     /** Files sorted words under the current IDs of renamed entries, so Undo finds their cards. */
+    @Synchronized
     fun rename(table: IdTable) {
         val items = all()
         if (items.any { table.isOld(it.first) }) save(items.map { (id, sort) -> table.current(id) to sort })

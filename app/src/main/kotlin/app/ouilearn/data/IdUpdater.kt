@@ -66,9 +66,9 @@ class IdUpdater(
     private suspend fun move(from: String, to: String) {
         if (from == to) return
         val waiting = db.cards().forEntry(to).associateBy { it.direction }
-        val cards = db.cards().forEntry(from).map { moved ->
+        val cards = db.cards().forEntry(from).mapNotNull { moved ->
             val current = waiting[moved.direction]
-            if (current == null) moved.copy(entryId = to) else ProgressMerge.card(current.toBackup(), moved.toBackup()).toEntity()
+            if (current == null) moved.copy(entryId = to) else ProgressMerge.card(current.toBackup(), moved.toBackup()).toEntityOrNull()
         }
         db.cards().deleteFor(listOf(from))
         if (cards.isNotEmpty()) db.cards().upsertAll(cards)

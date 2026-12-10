@@ -41,22 +41,25 @@ internal fun CardEntity.toBackup() = BackupCard(
     priority = priority,
 )
 
-internal fun BackupCard.toEntity() = CardEntity(
-    entryId = entryId,
-    direction = Direction.fromKey(direction),
-    state = CardState.entries.firstOrNull { it.name == state } ?: CardState.New,
-    step = step.coerceAtLeast(0),
-    // A hand-edited or damaged file must not give the scheduler a negative or infinite memory.
-    stability = if (stability.isFinite()) stability.coerceAtLeast(0.0) else 0.0,
-    difficulty = if (difficulty.isFinite()) difficulty.coerceIn(0.0, 10.0) else 0.0,
-    due = due,
-    lastReview = lastReview,
-    reps = reps.coerceAtLeast(0),
-    lapses = lapses.coerceAtLeast(0),
-    flag = Flag.entries.firstOrNull { it.name == flag } ?: Flag.None,
-    introducedAt = introducedAt,
-    priority = priority.coerceAtLeast(0),
-)
+internal fun BackupCard.toEntityOrNull(): CardEntity? {
+    val dir = Direction.entries.firstOrNull { it.key == direction } ?: return null
+    return CardEntity(
+        entryId = entryId,
+        direction = dir,
+        state = CardState.entries.firstOrNull { it.name == state } ?: CardState.New,
+        step = step.coerceAtLeast(0),
+        // A hand-edited or damaged file must not give the scheduler a negative or infinite memory.
+        stability = if (stability.isFinite()) stability.coerceAtLeast(0.0) else 0.0,
+        difficulty = if (difficulty.isFinite()) difficulty.coerceIn(0.0, 10.0) else 0.0,
+        due = due,
+        lastReview = lastReview,
+        reps = reps.coerceAtLeast(0),
+        lapses = lapses.coerceAtLeast(0),
+        flag = Flag.entries.firstOrNull { it.name == flag } ?: Flag.None,
+        introducedAt = introducedAt,
+        priority = priority.coerceAtLeast(0),
+    )
+}
 
 internal fun ReviewEntity.toBackup() = BackupReview(
     entryId = entryId,
@@ -68,12 +71,15 @@ internal fun ReviewEntity.toBackup() = BackupReview(
     durationMs = durationMs,
 )
 
-internal fun BackupReview.toEntity() = ReviewEntity(
-    entryId = entryId,
-    direction = Direction.fromKey(direction),
-    reviewedAt = reviewedAt,
-    rating = rating.coerceIn(1, 4),
-    stateBefore = CardState.entries.firstOrNull { it.name == stateBefore } ?: CardState.Review,
-    intervalMinutes = intervalMinutes,
-    durationMs = durationMs,
-)
+internal fun BackupReview.toEntityOrNull(): ReviewEntity? {
+    val dir = Direction.entries.firstOrNull { it.key == direction } ?: return null
+    return ReviewEntity(
+        entryId = entryId,
+        direction = dir,
+        reviewedAt = reviewedAt,
+        rating = rating.coerceIn(1, 4),
+        stateBefore = CardState.entries.firstOrNull { it.name == stateBefore } ?: CardState.Review,
+        intervalMinutes = intervalMinutes,
+        durationMs = durationMs,
+    )
+}

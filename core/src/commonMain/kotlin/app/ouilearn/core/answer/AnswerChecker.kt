@@ -46,7 +46,9 @@ class AnswerChecker(private val strictAccents: Boolean = false) {
             }
             return AnswerResult(verdict, candidate)
         }
-        if (others.any { compare(typedBody, it) != null }) return AnswerResult(Verdict.Alternative, expected)
+        if (others.any { val v = compare(typedBody, it); v == Verdict.Correct || v == Verdict.CorrectWithAccentSlip }) {
+            return AnswerResult(Verdict.Alternative, expected)
+        }
         primary.firstOrNull { isClose(typedBody, it.first) }?.let { return AnswerResult(Verdict.Close, it.first) }
         return AnswerResult(Verdict.Wrong, null)
     }
@@ -66,16 +68,17 @@ class AnswerChecker(private val strictAccents: Boolean = false) {
         if (forms.any { normalize(it, accents = true) == strict }) return Verdict.Correct
         val loose = normalize(typed, accents = false)
         if (forms.any { normalize(it, accents = false) == loose }) {
-            return if (strictAccents) null else Verdict.CorrectWithAccentSlip
+            return if (strictAccents) Verdict.Wrong else Verdict.CorrectWithAccentSlip
         }
         return null
     }
 
     private fun isClose(typed: String, candidate: String, french: Boolean = true): Boolean {
-        val a = normalize(typed, accents = false)
+        val keepAccents = french && strictAccents
+        val a = normalize(typed, accents = keepAccents)
         val targets = if (french) expandFrench(candidate) else listOf(candidate)
         return targets.any { target ->
-            val b = normalize(target, accents = false)
+            val b = normalize(target, accents = keepAccents)
             val maxDist = if (b.length < 8) 1 else 2
             b.length >= 4 && kotlin.math.abs(a.length - b.length) <= maxDist && levenshtein(a, b) <= maxDist
         }

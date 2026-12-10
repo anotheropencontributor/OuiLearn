@@ -26,20 +26,24 @@ class GenderHistory(context: Context) {
 
     fun missed(): Set<String> = prefs.getStringSet(KEY, emptySet()).orEmpty().toSet()
 
+    @Synchronized
     fun record(id: String, correct: Boolean) {
         val now = missed()
         val next = if (correct) now - id else now + id
         if (next != now) prefs.edit().putStringSet(KEY, next.toList().takeLast(MAX).toSet()).apply()
     }
 
+    @Synchronized
     fun clear() = prefs.edit().remove(KEY).apply()
 
     /** Replaces the whole list, for a restore. */
+    @Synchronized
     fun replace(ids: Collection<String>) {
         prefs.edit().putStringSet(KEY, ids.toList().takeLast(MAX).toSet()).apply()
     }
 
     /** Files missed words under the current IDs of renamed entries. */
+    @Synchronized
     fun rename(table: IdTable) {
         val ids = missed()
         if (ids.any(table::isOld)) replace(ids.map(table::current).distinct())

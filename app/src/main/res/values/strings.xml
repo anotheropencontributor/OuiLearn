@@ -603,6 +603,7 @@
     <!-- Looking up a word selected or shared in another app, launcher shortcuts and the widget -->
     <string name="lookup_title">Look up</string>
     <string name="browse_add_own">Add “%s” as your own card</string>
+    <string name="browse_my_cards">My cards</string>
     <string name="shortcut_study">Study</string>
     <string name="shortcut_study_long">Start studying</string>
     <string name="shortcut_lookup">Look up</string>

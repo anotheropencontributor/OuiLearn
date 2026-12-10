@@ -78,7 +78,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
@@ -95,7 +97,12 @@ fun EntryRow.status(): Status = when (flagRank) {
     }
 }
 
-data class BrowseFilter(val query: String = "", val status: Status? = null, val level: Level? = null)
+data class BrowseFilter(
+    val query: String = "",
+    val status: Status? = null,
+    val level: Level? = null,
+    val customOnly: Boolean = false,
+)
 
 /**
  * Matches the search box against an entry's search text (its term, meanings, variants, synonyms and
@@ -135,16 +142,32 @@ class BrowseSearch(query: String) {
 class BrowseViewModel(container: AppContainer, initialQuery: String = "") : ViewModel() {
     val filter = MutableStateFlow(BrowseFilter(query = initialQuery))
 
-    val rows: StateFlow<List<EntryRow>?> = combine(container.database.entries().observeRows(), filter) { rows, f ->
+    private val allRows = container.database.entries().observeRows()
+
+    val hasCustom: StateFlow<Boolean> = allRows
+        .map { rows -> rows.any { it.custom } }
+        .distinctUntilChanged()
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    // Shown as the card shows them: a learner in Québec sees « gaz », not « essence ».
+    private val regionalTerms = container.settings.settings
+        .map { it.region }
+        .distinctUntilChanged()
+        .map { container.deck.regionalTerms(it) }
+
+    val rows: StateFlow<List<EntryRow>?> = combine(allRows, filter, regionalTerms) { rows, f, terms ->
         val search = BrowseSearch(f.query)
         val found = rows.filter { row ->
             search.matches(row.searchText) &&
+                (!f.customOnly || row.custom) &&
                 (f.status == null || row.status() == f.status) &&
                 (f.level == null || row.level == f.level.name)
         }
         // Best matches first: the word itself, then words that start with the query. sortedBy is
         // stable, so each group keeps the usual order by level and frequency.
-        if (search.isEmpty) found else found.sortedBy { search.rank(it.searchText) }
+        val ordered = if (search.isEmpty) found else found.sortedBy { search.rank(it.searchText) }
+        ordered.map { row -> terms[row.id]?.let { row.copy(term = it) } ?: row }
     }
         // Thousands of rows are filtered on every keystroke: keep that off the main thread.
         .flowOn(Dispatchers.Default)
@@ -153,6 +176,7 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
     fun query(q: String) = filter.update { it.copy(query = q) }
     fun status(s: Status?) = filter.update { it.copy(status = if (it.status == s) null else s) }
     fun level(l: Level?) = filter.update { it.copy(level = if (it.level == l) null else l) }
+    fun toggleCustom() = filter.update { it.copy(customOnly = !it.customOnly) }
 }
 
 /**
@@ -171,6 +195,7 @@ fun BrowseScreen(
     val vm = appViewModel { BrowseViewModel(it, lookUp.orEmpty()) }
     val rows by vm.rows.collectAsStateWithLifecycle()
     val filter by vm.filter.collectAsStateWithLifecycle()
+    val hasCustom by vm.hasCustom.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
     val animate = LocalAnimations.current
 
@@ -225,6 +250,15 @@ fun BrowseScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                if (hasCustom || filter.customOnly) {
+                    item {
+                        FilterChip(
+                            selected = filter.customOnly,
+                            onClick = vm::toggleCustom,
+                            label = { Text(stringResource(R.string.browse_my_cards)) },
+                        )
+                    }
+                }
                 items(Status.entries) { s ->
                     FilterChip(
                         selected = filter.status == s,
@@ -247,7 +281,7 @@ fun BrowseScreen(
                     Text(stringResource(R.string.browse_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     val query = filter.query.trim()
                     // Nothing in the decks: offer to make it a card of the learner's own, already filled in.
-                    if (query.isNotEmpty() && filter.status == null && filter.level == null) {
+                    if (query.isNotEmpty() && filter.status == null && filter.level == null && !filter.customOnly) {
                         OutlinedButton(onClick = { onAdd(query) }) {
                             Text(stringResource(R.string.browse_add_own, query))
                         }

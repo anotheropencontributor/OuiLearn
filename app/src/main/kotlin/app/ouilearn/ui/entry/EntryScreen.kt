@@ -123,6 +123,7 @@ class EntryViewModel(private val container: AppContainer, private val id: String
             val entry = container.deck.get(id) ?: return@launch
             val lessons = container.deck.lessons().lessons.filter { id in it.words }
             val situations = container.deck.situations().filter { it.id in entry.uses }
+            val topics = container.deck.topics().filter { id in it.entries }
             val marker = container.deck.wordMarker()
             val reading = container.deck.reading().texts
             val isVerb = entry.pos.orEmpty().lowercase().startsWith("verb")
@@ -142,7 +143,8 @@ class EntryViewModel(private val container: AppContainer, private val id: String
             }
             _links.value = lessons.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) } +
                 situations.map { EntryLink(LinkKind.Situation, it.id, it.title, it.titleFr) } +
-                texts.map { EntryLink(LinkKind.Reading, it.id, it.title, it.title) }
+                texts.map { EntryLink(LinkKind.Reading, it.id, it.title, it.title) } +
+                topics.map { EntryLink(LinkKind.Topic, it.id, it.title, it.titleFr) }
         }
     }
 

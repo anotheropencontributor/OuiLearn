@@ -1422,6 +1422,44 @@
      "why": "Both use « » with a no-break space inside each mark. English-style quotation marks are only used for quotes inside quotes."
     }
    ]
+  },
+  {
+   "id": "poste-position",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Un poste, not usually « une position »",
+   "summary": "For a job or vacancy, French normally uses poste.",
+   "explanation": "English 'position' is often used for a job. In French, « un poste » is the usual word for a job, role or vacancy: « un poste de comptable », « postuler à un poste ». « Une position » usually means a physical, strategic or argued position. It is not impossible in employment contexts, but it is not the everyday equivalent of English 'job position'.",
+   "examples": [
+    {
+     "wrong": "Je cherche une position dans le marketing.",
+     "right": "Je cherche un poste dans le marketing.",
+     "en": "I'm looking for a position in marketing."
+    },
+    {
+     "wrong": "Elle a postulé pour une position de responsable.",
+     "right": "Elle a postulé à un poste de responsable.",
+     "en": "She applied for a manager's position."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "I'm looking for a job in finance.",
+     "answer": "Je cherche un poste dans la finance.",
+     "accept": [
+      "Je cherche un poste en finance."
+     ],
+     "why": "« Un poste » is the normal word for a job or vacancy. « Une position » usually means a physical or strategic position."
+    },
+    {
+     "prompt": "She applied for a manager's position.",
+     "answer": "Elle a postulé à un poste de responsable.",
+     "accept": [
+      "Elle a posé sa candidature à un poste de responsable."
+     ],
+     "why": "Use « postuler à un poste » or « poser sa candidature à un poste ». The preposition is à."
+    }
+   ]
   }
  ]
 }

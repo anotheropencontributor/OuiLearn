@@ -131,7 +131,7 @@ private suspend fun addEndingRuleToFsrs(container: AppContainer, rule: EndingRul
         id = "",
         type = EntryType.Expression,
         term = "-${rule.ending}",
-        en = listOf("$genderLabel ($strengthLabel) — e.g. $examples"),
+        en = listOf("$genderLabel ($strengthLabel): e.g. $examples"),
         level = Level.A2,
         gender = if (rule.gender == NounGender.Masculine) Gender.Masculine else Gender.Feminine,
         notes = exceptions,
@@ -372,7 +372,8 @@ private fun EndingBrowseSheet(
     onAddException: (String, NounGender, String) -> Unit,
     onOpenEntry: (String) -> Unit,
 ) {
-    var addedExceptions by remember { mutableStateOf(emptySet<String>()) }
+    var addedExceptionsRaw by rememberSaveable(rule.ending) { mutableStateOf("") }
+    val addedExceptions = remember(addedExceptionsRaw) { addedExceptionsRaw.split('\n').filter { it.isNotEmpty() }.toSet() }
     LazyColumn(
         Modifier.fillMaxWidth().heightIn(max = 560.dp),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp),
@@ -429,7 +430,7 @@ private fun EndingBrowseSheet(
                     supportingContent = { Text(meaning, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     trailingContent = {
                         QueueButton(queued = queued) {
-                            addedExceptions = addedExceptions + ex.term
+                            addedExceptionsRaw = (addedExceptions + ex.term).joinToString("\n")
                             onAddException(ex.term, ex.gender, meaning)
                         }
                     },
@@ -716,7 +717,7 @@ private fun EndingsFlashcardScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(stringResource(R.string.mistakes_score, correctCount, answered), style = MaterialTheme.typography.headlineSmall)
-                    Button(onClick = { round++; index = 0 }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    Button(onClick = { round++; index = 0; answered = 0; correctCount = 0 }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                         Text(stringResource(R.string.mistakes_again))
                     }
                     OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
@@ -738,6 +739,7 @@ private fun EndingsFlashcardScreen(
                     answered++
                     if (right) {
                         correctCount++
+                        container.activityProgress.recordGenderRight()
                         container.sounds.play(Sound.Correct, s)
                     }
                     haptics.answer(right)

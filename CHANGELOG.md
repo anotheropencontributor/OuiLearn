@@ -2,6 +2,39 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 1.0.0-rc.9 (versionCode 12)
+
+Today and Le or la redesign, Topics word previews, Browse prefix search and grammar/verb-form toggles, conjugation translations with iel, expanded France and Québec vocabulary, CEFR level cleanup, and new Voltaire and Canadian Charter reading excerpts.
+
+### Today, Le or la, Topics and Progress
+
+- Reordered **Today** cards below main FSRS (**Le or la?**, **Fill in the gaps**, **Topics**, **A lesson for you**, **Something to read**), styled **Something to read** like **A lesson for you**, and added a **Continue where you left off** shortcut for the most recently used practice feature.
+- Upgraded **Le or la?**: infinite mode on by default (sprinkling in exceptions with a clear exception badge on flip), optional **Practise ending rules** flashcard mode (off by default), clickable per-ending word and exception mini browse sheets, and one-tap **Add to study queue** (`prioritise`) straight into main FSRS.
+- Upgraded **Topics** with a per-topic **Preview** mini browse sheet, one-tap **Study** per word, and batch **Add 5 to study**; updated Topics descriptions to highlight slang, texting, in the news, and travel.
+- Added a monthly **Study calendar** in Progress, removed trailing dot indicators on zero progress bars, and counted all activities (FSRS reviews, lessons, reading, Le or la, common mistakes, and situations) toward optional **Stars and points** while keeping FSRS as the primary focus.
+- Made **Pick from a list** the primary easier-words flow, added viewport-aware bottom fade + chevron scroll cues (no scrollbar) on main tab screens, and fixed swipe-over-button clicks and Phrasebook folder spacing.
+
+### Settings, Onboarding and Intro Tour
+
+- Regrouped sound effects, volume, and **Test sound** under **Audio and sound** (renaming Effects to **Motion and vibration**), and added active region labels to **Match my region**.
+- Replaced the onboarding level checklist with a reusable **Check your level** card/dialog also accessible from **Settings > Content**.
+- Added prefilled in-app dialogs for **Report a bug** and **Suggest a feature**, made the **Intro Tour** switch tabs live as each page is described, and trimmed setup verbosity.
+
+### Browse, Conjugations, WordMarker, Decks and Reading
+
+- Added fast binary-search prefix matching on conjugated/inflected forms in **Browse** (`aboi` -> `aboyer`, `voudr` -> `vouloir`, `achèt` -> `acheter`, `envoi` -> `envoyer`), plus **Grammar words** and **Verb forms** toggles that interleave alphabetically in A-Z sort.
+- Added `iel` / `iels` to third-person pronouns in `FrenchConjugator` and per-conjugation English translations under each form in the conjugation table.
+- Expanded `WordMarker` multi-word unit recognition across elided conjunctions/prepositions (`parce qu'`, `afin d'`, `est-ce qu'`), idiomatic discontinuous negations including clitics (`ne... que`, `ne... plus`, `ne... guère`, `n'y a point`), periphrastic `venir de` and `être en train de`, compound verbal expressions (`a eu beau`, `s'est mis à`, `s'en est allé`, `se rendre compte d'`), and 24 new entries in `grammar.json`.
+- Applied 236 curated CEFR level overrides (`frequency.json` v10) and added 46 France and Québec regional entries (`core.json` v8).
+- Enriched context notes across all 17 classic excerpts, added short retold descriptions to all 12 simple stories, and added three new Reading excerpts (`reading.json` v4): **Voltaire's *L'Ingénu***, **Voltaire's *Zadig***, and select articles from the **Canadian Charter of Rights and Freedoms** (*Charte canadienne des droits et libertés*).
+
+### Bug hunt
+
+- Fixed nested `sideSwipe` gesture propagation so unaccepted horizontal swipes pass through to outer tab navigation.
+- Guarded `ScrollCueBox` against unmeasured `Int.MAX_VALUE` on frame 1, synced `TopicsScreen` preview sheet across process death, switched `TopicCard` actions to `FlowRow`, and fixed French singular pluralization for `topics_add_next`.
+- Fixed `LevelCheckDialog` restart clearing the previous confirm button, `EndingsFlashcardScreen` resetting scores on replay and recording activity points, and `EndingBrowseSheet` persisting added exceptions across rotation.
+- Fixed `EnglishVerbGloss` modal verbs (`can`/`must`), imperative reflexive pronouns, nested parentheses, CVC consonant doubling, and prefixed irregular verbs.
+
 ## 1.0.0-rc.8 (versionCode 11)
 
 Navigation and gesture fixes, 24-hour clock and UI polish, conjugated verb lookup, verb conjugation tables across fourteen tenses and moods, and a new A1 verbs lesson.

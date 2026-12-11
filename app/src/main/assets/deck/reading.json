@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 4,
  "texts": [
   {
    "id": "corbeau-renard-simple",
@@ -808,6 +808,7 @@
    "author": "Jean de La Fontaine",
    "work": "Fables, livre I, fable 2",
    "year": 1668,
+   "note": "La Fontaine's most famous fable, memorized by generations of French speakers since 1668. Its final lesson on flattery ('tout flatteur vit aux dépens de celui qui l'écoute') is still quoted in everyday French.",
    "edition": "Fables, Bernardin-Béchet, 1874",
    "paragraphs": [
     {
@@ -1436,6 +1437,7 @@
    "author": "Charles Baudelaire",
    "work": "Les Fleurs du mal, 2e édition",
    "year": 1861,
+   "note": "One of the signature poems of Baudelaire's Les Fleurs du mal (1857): the seabird that rules the sky becomes clumsy and mocked on a ship's deck, Baudelaire's image of the poet in ordinary society.",
    "edition": "Les Fleurs du mal, Poulet-Malassis et de Broise, 1861",
    "paragraphs": [
     {

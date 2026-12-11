@@ -147,6 +147,9 @@
     <string name="browse_matched_form">Matches “%1$s”</string>
     <string name="browse_grammar_word">Grammar word</string>
     <string name="browse_include_grammar">Grammar words</string>
+    <string name="browse_include_verb_forms">Verb forms</string>
+    <string name="browse_verb_form">Verb form</string>
+    <string name="browse_verb_form_of">%1$s · %2$s</string>
     <string name="browse_empty">No cards match.</string>
 
     <string name="status_new">New</string>
@@ -655,7 +658,10 @@
         <item quantity="other">%1$d words ending in -%2$s</item>
     </plurals>
     <string name="topics_preview">Preview</string>
-    <string name="topics_add_next">Add %1$d to study</string>
+    <plurals name="topics_add_next">
+        <item quantity="one">Add %1$d to study</item>
+        <item quantity="other">Add %1$d to study</item>
+    </plurals>
     <plurals name="topics_word_count">
         <item quantity="one">%1$d word</item>
         <item quantity="other">%1$d words</item>

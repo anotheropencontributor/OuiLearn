@@ -218,7 +218,7 @@ class WordMarkerTest {
         assertEquals("grammar:de", id("Merci d'être venu.", "d"))
         assertEquals("grammar:ne... que", id("L'homme n'est qu'un roseau.", "n'est qu"))
         assertEquals("grammar:ne... guère", id("La vérité ne perce guère jusqu'aux hommes.", "ne perce guère"))
-        assertEquals("grammar:ne... point", id("Il n'a point de hasard.", "n'a point"))
+        assertEquals("grammar:ne... point", id("Il n'y a point de hasard.", "n'y a point"))
         assertEquals("grammar:ne... plus", id("Je ne veux plus partir.", "ne veux plus"))
         assertEquals("grammar:parce que", id("Il reste parce qu'il pleut.", "parce qu"))
         assertEquals("grammar:afin de", id("Elle étudie afin d'apprendre.", "afin d"))
@@ -227,6 +227,7 @@ class WordMarkerTest {
         assertEquals("il-y-a", id("Il y a du soleil.", "il y a"))
         assertEquals("grammar:il y avait", id("Il y avait du soleil.", "il y avait"))
         assertEquals("avoir-beau", id("Il a eu beau essayer.", "a eu beau"))
+        assertEquals("se-rendre-compte", id("Je me rends compte d'une erreur.", "me rends compte d"))
     }
 
     @Test

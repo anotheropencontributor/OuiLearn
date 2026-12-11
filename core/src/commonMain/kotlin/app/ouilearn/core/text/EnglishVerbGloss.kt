@@ -158,9 +158,35 @@ object EnglishVerbGloss {
         "can" to Irr("can", "could", "been able to"),
     )
 
-    private val SUBJECTS = listOf("I", "you", "he / she / they", "we", "you", "they")
+    private val PREFIXED_IRREGULARS = listOf(
+        "over", "under", "out", "mis", "re", "un", "up", "with", "for", "be",
+    )
+
+    private val DOUBLE_PAST = mapOf(
+        "stop" to "stopped", "plan" to "planned", "hug" to "hugged", "chat" to "chatted",
+        "slip" to "slipped", "drop" to "dropped", "grab" to "grabbed", "rub" to "rubbed",
+        "nod" to "nodded", "skip" to "skipped", "clap" to "clapped", "tap" to "tapped",
+        "wrap" to "wrapped", "snap" to "snapped", "trap" to "trapped", "drag" to "dragged",
+        "beg" to "begged", "sob" to "sobbed", "rob" to "robbed", "ban" to "banned",
+        "scan" to "scanned", "stab" to "stabbed", "step" to "stepped", "rip" to "ripped",
+        "tip" to "tipped", "dip" to "dipped", "sip" to "sipped", "zip" to "zipped",
+        "fit" to "fitted", "pat" to "patted", "rot" to "rotted", "dot" to "dotted",
+        "jog" to "jogged", "log" to "logged", "hop" to "hopped", "pop" to "popped",
+        "mop" to "mopped", "chop" to "chopped", "shop" to "shopped", "spot" to "spotted",
+        "prefer" to "preferred", "permit" to "permitted", "admit" to "admitted",
+        "commit" to "committed", "submit" to "submitted", "transmit" to "transmitted",
+        "omit" to "omitted", "emit" to "emitted", "regret" to "regretted",
+        "occur" to "occurred", "refer" to "referred", "transfer" to "transferred",
+        "confer" to "conferred", "defer" to "deferred", "infer" to "inferred",
+        "control" to "controlled", "patrol" to "patrolled", "compel" to "compelled",
+        "repel" to "repelled", "expel" to "expelled", "excel" to "excelled",
+        "rebel" to "rebelled", "equip" to "equipped", "regret" to "regretted",
+        "travel" to "travelled", "cancel" to "cancelled", "panic" to "panicked",
+        "mimic" to "mimicked", "picnic" to "picnicked", "traffic" to "trafficked",
+    )
+
+    private val SUBJECTS = listOf("I", "you", "he / she / one", "we", "you", "they")
     private val REFL_OBJ = listOf("myself", "yourself", "themselves", "ourselves", "yourselves", "themselves")
-    private val PARENS = Regex("""\s*\([^)]*\)""")
 
     /**
      * Returns an English translation for the [personIndex]-th line of [tense] given [gloss],
@@ -180,7 +206,58 @@ object EnglishVerbGloss {
 
         val idx = if (impersonal) 2 else personIndex.coerceIn(0, 5)
         val subj = if (impersonal) "it" else SUBJECTS[idx]
-        val tail = if (tailRaw.isEmpty()) "" else " " + tailRaw.replace("oneself", REFL_OBJ[idx])
+        val reflPronoun = if (tense == VerbTense.Imperatif) {
+            when (personIndex) {
+                0 -> "yourself"
+                1 -> "ourselves"
+                else -> "yourselves"
+            }
+        } else {
+            REFL_OBJ[idx]
+        }
+        val tail = if (tailRaw.isEmpty()) "" else " " + tailRaw.replace("oneself", reflPronoun)
+
+        // Handle English modals "can" and "must" cleanly across compound/future/conditional tenses.
+        if (verb == "can") {
+            val bePres = when (idx) { 0 -> "am"; 2 -> "is"; else -> "are" }
+            val havePres = if (idx == 2) "has" else "have"
+            return when (tense) {
+                VerbTense.Present -> "$subj can$tail"
+                VerbTense.PasseCompose -> "$subj could$tail / $havePres been able to$tail"
+                VerbTense.Imparfait -> "$subj could$tail / used to be able to$tail"
+                VerbTense.FuturProche -> "$subj $bePres going to be able to$tail"
+                VerbTense.FuturSimple -> "$subj will be able to$tail"
+                VerbTense.PlusQueParfait -> "$subj had been able to$tail"
+                VerbTense.Conditionnel -> "$subj could$tail / would be able to$tail"
+                VerbTense.ConditionnelPasse -> "$subj would have been able to$tail"
+                VerbTense.FuturAnterieur -> "$subj will have been able to$tail"
+                VerbTense.Subjonctif -> "(that) $subj can$tail"
+                VerbTense.SubjonctifPasse -> "(that) $subj $havePres been able to$tail"
+                VerbTense.PasseRecent -> "$subj was just able to$tail"
+                VerbTense.PasseSimple -> "$subj could$tail"
+                VerbTense.Imperatif -> "be able to$tail!"
+            }
+        }
+        if (verb == "must") {
+            val bePres = when (idx) { 0 -> "am"; 2 -> "is"; else -> "are" }
+            val havePres = if (idx == 2) "has" else "have"
+            return when (tense) {
+                VerbTense.Present -> "$subj must$tail"
+                VerbTense.PasseCompose -> "$subj had to$tail / $havePres had to$tail"
+                VerbTense.Imparfait -> "$subj had to$tail / used to have to$tail"
+                VerbTense.FuturProche -> "$subj $bePres going to have to$tail"
+                VerbTense.FuturSimple -> "$subj will have to$tail"
+                VerbTense.PlusQueParfait -> "$subj had had to$tail"
+                VerbTense.Conditionnel -> "$subj should$tail / would have to$tail"
+                VerbTense.ConditionnelPasse -> "$subj should have$tail / would have had to$tail"
+                VerbTense.FuturAnterieur -> "$subj will have had to$tail"
+                VerbTense.Subjonctif -> "(that) $subj must$tail"
+                VerbTense.SubjonctifPasse -> "(that) $subj $havePres had to$tail"
+                VerbTense.PasseRecent -> "$subj just had to$tail"
+                VerbTense.PasseSimple -> "$subj had to$tail"
+                VerbTense.Imperatif -> "have to$tail!"
+            }
+        }
 
         val base = verb + tail
         val s3 = thirdPerson(verb) + tail
@@ -235,8 +312,8 @@ object EnglishVerbGloss {
 
     private fun cleanGloss(gloss: String?): String? {
         if (gloss.isNullOrBlank()) return null
-        val first = gloss
-            .replace(PARENS, "")
+        val noParens = stripParens(gloss)
+        val first = noParens
             .split(';', ',', '/')
             .firstOrNull { it.isNotBlank() }
             ?.trim()
@@ -245,8 +322,34 @@ object EnglishVerbGloss {
         return stripped.takeIf { it.isNotEmpty() }
     }
 
+    private fun stripParens(s: String): String {
+        val sb = StringBuilder(s.length)
+        var depth = 0
+        for (c in s) {
+            when (c) {
+                '(' -> depth++
+                ')' -> if (depth > 0) depth--
+                else -> if (depth == 0) sb.append(c)
+            }
+        }
+        return sb.toString()
+    }
+
+    private fun lookupIrregular(verb: String): Irr? {
+        IRREGULARS[verb]?.let { return it }
+        for (prefix in PREFIXED_IRREGULARS) {
+            if (verb.startsWith(prefix) && verb.length > prefix.length + 1) {
+                val root = verb.removePrefix(prefix)
+                IRREGULARS[root]?.let { base ->
+                    return Irr(prefix + base.s3, prefix + base.past, prefix + base.pp, base.ing?.let { prefix + it })
+                }
+            }
+        }
+        return null
+    }
+
     private fun thirdPerson(verb: String): String {
-        IRREGULARS[verb]?.let { return it.s3 }
+        lookupIrregular(verb)?.let { return it.s3 }
         return when {
             verb.endsWith("ch") || verb.endsWith("sh") || verb.endsWith("ss") || verb.endsWith("x") || verb.endsWith("z") || verb.endsWith("o") -> "${verb}es"
             verb.endsWith("y") && verb.length >= 2 && verb[verb.length - 2] !in "aeiou" -> verb.dropLast(1) + "ies"
@@ -255,18 +358,21 @@ object EnglishVerbGloss {
     }
 
     private fun pastTense(verb: String): String {
-        IRREGULARS[verb]?.let { return it.past }
+        lookupIrregular(verb)?.let { return it.past }
         return regularPast(verb)
     }
 
     private fun pastParticiple(verb: String): String {
-        IRREGULARS[verb]?.let { return it.pp }
+        lookupIrregular(verb)?.let { return it.pp }
         return regularPast(verb)
     }
 
-    private fun regularPast(verb: String): String = when {
-        verb.endsWith("e") -> "${verb}d"
-        verb.endsWith("y") && verb.length >= 2 && verb[verb.length - 2] !in "aeiou" -> verb.dropLast(1) + "ied"
-        else -> "${verb}ed"
+    private fun regularPast(verb: String): String {
+        DOUBLE_PAST[verb]?.let { return it }
+        return when {
+            verb.endsWith("e") -> "${verb}d"
+            verb.endsWith("y") && verb.length >= 2 && verb[verb.length - 2] !in "aeiou" -> verb.dropLast(1) + "ied"
+            else -> "${verb}ed"
+        }
     }
 }

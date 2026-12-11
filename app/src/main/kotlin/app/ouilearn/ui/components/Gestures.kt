@@ -119,13 +119,14 @@ private suspend fun PointerInputScope.detectSideSwipe(rtl: Boolean, accepts: (Sw
                 if (moved > slop) {
                     // Up and down, or too slanted: leave it to vertical scrolling.
                     if (abs(dx) < abs(dy) * 1.4f) return@awaitEachGesture
-                    horizontal = true
                     val leftwards = dx < 0
                     val candidate = if (leftwards != rtl) Swipe.Next else Swipe.Previous
-                    if (accepts(candidate)) way = candidate
+                    if (!accepts(candidate)) return@awaitEachGesture
+                    horizontal = true
+                    way = candidate
                 }
             }
-            // Once locked horizontally, consume so taps on large buttons and vertical scrolling stand down.
+            // Once locked horizontally for an accepted swipe, consume so buttons and verticalScroll stand down.
             if (horizontal) change.consume()
         }
     }

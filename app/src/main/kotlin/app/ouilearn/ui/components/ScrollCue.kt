@@ -65,8 +65,10 @@ fun ScrollCueBox(
     val minOverflowPx = with(LocalDensity.current) { 24.dp.roundToPx() }
     val showMore by remember(state, minOverflowPx) {
         derivedStateOf {
+            val max = state.maxValue
+            if (max == Int.MAX_VALUE || max <= 0) return@derivedStateOf false
             val threshold = maxOf(minOverflowPx, (state.viewportSize * 0.04f).toInt())
-            state.maxValue - state.value >= threshold
+            max - state.value >= threshold
         }
     }
     val boxMod = if (showScrollbar) {
@@ -74,7 +76,7 @@ fun ScrollCueBox(
             drawContent()
             val maxScroll = state.maxValue
             val threshold = maxOf(minOverflowPx, (size.height * 0.04f).toInt())
-            if (maxScroll >= threshold && size.height > 0f) {
+            if (maxScroll in threshold until Int.MAX_VALUE && size.height > 0f) {
                 val trackWidth = 3.dp.toPx()
                 val pad = 4.dp.toPx()
                 val trackHeight = (size.height - pad * 2).coerceAtLeast(1f)

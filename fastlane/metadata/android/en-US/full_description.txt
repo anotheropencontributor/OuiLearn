@@ -5,7 +5,7 @@
 <p><b>Lessons, reading and situations</b></p>
 <ul>
 <li>62 lessons from A1 to C1, each about something you want to be able to say, with key phrases, examples, a conversation and exercises. The app suggests the ones that fit your level and the words you know. Stars and points are optional</li>
-<li>26 public-domain stories, poems and prose passages: retold in simple French up to B1 (La Fontaine, Perrault, Daudet), and originals from B2 (Pascal, Voltaire, Hugo, Verne, Verlaine, Rimbaud, Baudelaire, Maupassant, Zola, Proust, Louis Hémon)</li>
+<li>29 stories, poems, prose passages and civic texts: retold in simple French up to B1 (La Fontaine, Perrault, Daudet), and originals from B2 (Pascal, Voltaire, Hugo, Verne, Verlaine, Rimbaud, Baudelaire, Maupassant, Zola, Proust, Louis Hémon, Canadian Charter of Rights and Freedoms)</li>
 <li>Different ways to thank someone, disagree or change the subject, from formal to casual, with a drill for picking the right register</li>
 <li>Common mistakes English speakers make (<i>je suis 20 ans</i>, <i>actuellement</i>…), and "Le or la?", which teaches the endings that show a noun's gender</li>
 <li>Look up a word from any app by selecting or sharing it, and turn missing words into your own cards</li>

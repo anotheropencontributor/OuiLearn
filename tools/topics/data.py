@@ -563,7 +563,7 @@ TOPICS = [
         "summary": "Moods, emotions, friendship, love and conflict.",
         "title_fr": "Sentiments et relations",
         "summary_fr": "Humeurs, émotions, amitié, amour et conflits.",
-        "words": """heureux triste fâché inquiet fier jaloux déçu gêné colère peur honte fierté confiance ami couple
+        "words": """heureux:adjectif triste fâché inquiet fier jaloux déçu gêné colère peur honte fierté confiance ami couple
             dispute rupture amitié #avoir-le-cafard #avoir-le-trac #en-avoir-marre #tomber-amoureux #poser-un-lapin""",
         "entries": [
             W("soulage", "soulagé", "B2", ["relieved"], pos="adjectif",
@@ -1034,8 +1034,14 @@ TOPICS = [
             #lx-fils-noun #lx-fille-noun #lx-mari-noun #lx-femme-noun #lx-epoux-noun #lx-bebe-noun
             #lx-naissance-noun #lx-grossesse-noun #lx-grand-pere-noun #lx-grand-mere-noun #lx-cousin-noun
             #lx-tante-noun #lx-oncle-noun #lx-neveu-noun #lx-niece-noun #lx-ami-noun #lx-amitie-noun
-            #lx-mariage-noun #lx-divorce-noun #lx-anniversaire-noun #lx-fete-noun #lx-cadeau-noun""",
-        "entries": [],
+            #lx-mariage-noun #lx-divorce-noun #lx-anniversaire-noun #lx-fete-noun #lx-cadeau-noun #lx-beau-pere-noun #lx-belle-mere-noun #lx-beau-frere-noun #lx-demi-frere-noun #lx-partenaire-noun #lx-fiance-noun""",
+        "entries": [
+            E("demi-soeur", "demi-sœur", "A2", ["half-sister"], [X("Ma demi-sœur habite à Lyon.", "My half-sister lives in Lyon.")], type="word", gender="f", pos="nom"),
+            E("enfant-unique", "être enfant unique", "A2", ["to be an only child"], [X("Je suis enfant unique.", "I'm an only child.")], type="construction"),
+            E("vivre-en-couple", "vivre en couple", "B1", ["to live as a couple", "to live with a partner"], [X("Ils vivent en couple depuis trois ans.", "They've been living together as a couple.")]),
+            E("fonder-une-famille", "fonder une famille", "B1", ["to start a family"], [X("Ils aimeraient fonder une famille.", "They'd like to start a family.")]),
+            E("garder-les-enfants", "garder les enfants", "A2", ["to look after the children", "to babysit"], [X("Tu peux garder les enfants samedi soir ?", "Can you look after the kids on Saturday night?")])
+        ],
     },
     {
         "id": "clothing",
@@ -1052,7 +1058,13 @@ TOPICS = [
             #lx-visage-noun #lx-oeil-noun #lx-nez-noun #lx-bouche-noun #lx-barbe-noun #lx-moustache-noun
             #lx-peau-noun #lx-poids-noun #lx-mince-adj #lx-grand-adj #lx-petit-adj #lx-beau-adj #lx-joli-adj
             #lx-laid-adj #lx-age-adj #lx-jeune-adj #lx-blond-adj #lx-roux-adj #lx-chauve-adj #lx-lunette-noun""",
-        "entries": [],
+        "entries": [
+            E("ca-vous-va", "ça vous va ?", "A1", ["does it fit you?", "does it suit you?"], [X("Cette veste vous va ? — Oui, elle me va très bien.", "Does this jacket fit you? — Yes, it fits me very well.")], type="construction"),
+            E("etre-a-sa-taille", "être à sa taille", "A2", ["to be the right size"], [X("Ce pantalon n'est pas à ma taille.", "These trousers aren't my size.")]),
+            E("faire-les-boutiques", "faire les boutiques", "A2", ["to go shopping", "to go round the shops"], [X("On va faire les boutiques cet après-midi.", "We're going shopping this afternoon.")]),
+            E("etre-trop-serre", "être trop serré(e)", "A2", ["to be too tight"], [X("Cette chemise est trop serrée aux épaules.", "This shirt is too tight around the shoulders.")]),
+            E("etre-a-la-mode", "être à la mode", "A2", ["to be fashionable", "to be in fashion"], [X("Les baskets blanches sont toujours à la mode.", "White trainers are still in fashion.")])
+        ],
     },
     {
         "id": "weather",
@@ -1065,7 +1077,13 @@ TOPICS = [
             #lx-froid-noun #lx-chaud-noun #lx-temperature-noun #lx-saison-noun #lx-printemps-noun
             #lx-ete-noun #lx-automne-noun #lx-hiver-noun #lx-pleuvoir-verb #lx-neiger-verb #lx-geler-verb
             #lx-gel-noun #lx-eclair-noun #lx-humide-adj""",
-        "entries": [],
+        "entries": [
+            E("il-fait-beau", "il fait beau", "A1", ["the weather is nice"], [X("Il fait beau aujourd'hui.", "The weather is nice today.")], type="construction"),
+            E("il-fait-mauvais", "il fait mauvais", "A1", ["the weather is bad"], [X("Il fait mauvais, prends un parapluie.", "The weather is bad; take an umbrella.")], type="construction"),
+            E("il-y-a-du-soleil", "il y a du soleil", "A1", ["it's sunny", "there is sunshine"], [X("Il y a du soleil depuis ce matin.", "It's been sunny since this morning.")], type="construction"),
+            E("il-y-a-du-vent", "il y a du vent", "A1", ["it's windy"], [X("Il y a beaucoup de vent sur la côte.", "It's very windy on the coast.")], type="construction"),
+            E("pleuvoir-a-verse", "pleuvoir à verse", "B1", ["to rain heavily", "to pour with rain"], [X("On est restés à la maison parce qu'il pleuvait à verse.", "We stayed home because it was pouring with rain.")])
+        ],
     },
     {
         "id": "sports",
@@ -1076,9 +1094,15 @@ TOPICS = [
         "words": """#lx-sport-noun #lx-football-noun #lx-tennis-noun #lx-basket-noun #lx-natation-noun #lx-course-noun
             #lx-courir-verb #lx-marcher-verb #lx-velo-noun #lx-randonnee-noun #lx-ski-noun #lx-equipe-noun
             #lx-match-noun #lx-joueur-noun #lx-entraineur-noun #lx-gagner-verb #lx-perdre-verb #lx-jeu-noun
-            #lx-jouer-verb #lx-instrument-noun #lx-dessin-noun #lx-lecture-noun #lx-cinema-noun #lx-musique-noun
+            #lx-jouer-verb #lx-instrument-noun #lx-nager-verb #lx-dessin-noun #lx-lecture-noun #lx-cinema-noun #lx-musique-noun
             #lx-promenade-noun #lx-piscine-noun #lx-parc-noun #lx-jardin-noun #lx-danse-noun #lx-concert-noun""",
-        "entries": [],
+        "entries": [
+            E("faire-du-sport", "faire du sport", "A1", ["to do sport", "to exercise"], [X("Je fais du sport deux fois par semaine.", "I exercise twice a week.")]),
+            E("faire-du-velo", "faire du vélo", "A1", ["to ride a bike", "to go cycling"], [X("On fait du vélo le dimanche.", "We go cycling on Sundays.")]),
+            E("entrainer", "s'entraîner", "A2", ["to train", "to practise"], [X("L'équipe s'entraîne trois fois par semaine.", "The team trains three times a week.")], type="word", pos="verbe"),
+            E("etre-en-forme", "être en forme", "A2", ["to be fit", "to be in good shape"], [X("Je marche tous les jours pour rester en forme.", "I walk every day to stay in shape.")]),
+            E("faire-match-nul", "faire match nul", "B1", ["to draw", "to tie a game"], [X("Les deux équipes ont fait match nul.", "The two teams drew.")])
+        ],
     },
     {
         "id": "daily-life",
@@ -1093,7 +1117,14 @@ TOPICS = [
             #lx-travailler-verb #lx-etudier-verb #lx-regarder-verb #lx-ecouter-verb #lx-appeler-verb
             #lx-lire-verb #lx-ecrire-verb #lx-attendre-verb #lx-commencer-verb #lx-finir-verb
             #lx-matin-noun #lx-soir-noun #lx-journee-noun #lx-nuit-noun #lx-habitude-noun #lx-quotidien-noun""",
-        "entries": [],
+        "entries": [
+            E("se-lever", "se lever", "A1", ["to get up"], [X("Je me lève à sept heures en semaine.", "I get up at seven on weekdays.")], type="word", pos="verbe"),
+            E("se-coucher", "se coucher", "A1", ["to go to bed"], [X("Les enfants se couchent à huit heures.", "The children go to bed at eight.")], type="word", pos="verbe"),
+            E("se-reveiller", "se réveiller", "A1", ["to wake up"], [X("Je me réveille avant le réveil.", "I wake up before the alarm.")], type="word", pos="verbe"),
+            E("se-doucher", "se doucher", "A1", ["to shower", "to have a shower"], [X("Je me douche le matin.", "I shower in the morning.")], type="word", pos="verbe"),
+            E("se-brosser-les-dents", "se brosser les dents", "A1", ["to brush one's teeth"], [X("Il faut se brosser les dents après le petit-déjeuner.", "You should brush your teeth after breakfast.")]),
+            E("faire-la-vaisselle", "faire la vaisselle", "A1", ["to do the dishes", "to wash up"], [X("Je fais la vaisselle après le dîner.", "I do the dishes after dinner.")])
+        ],
     },
     {
         "id": "city",
@@ -1109,7 +1140,14 @@ TOPICS = [
             #lx-conduire-verb #lx-traverser-verb #lx-tourner-verb #lx-droite-noun #lx-gauche-adj #lx-droit-adv
             #lx-carrefour-noun #lx-trottoir-noun #lx-arret-noun #lx-parking-noun #lx-embouteillage-noun
             #lx-circulation-noun #lx-permis-noun #lx-garage-noun #lx-panne-noun #lx-reparation-noun""",
-        "entries": [],
+        "entries": [
+            E("en-face-de", "en face de", "A1", ["opposite", "across from"], [X("La pharmacie est en face de la mairie.", "The pharmacy is opposite the town hall.")], type="construction"),
+            E("a-cote-de", "à côté de", "A1", ["next to", "beside"], [X("La banque est à côté de la poste.", "The bank is next to the post office.")], type="construction"),
+            E("au-coin-de-la-rue", "au coin de la rue", "A1", ["at the street corner"], [X("Le café est au coin de la rue.", "The café is on the corner.")]),
+            E("passage-pieton", "passage piéton", "A2", ["pedestrian crossing", "crosswalk"], [X("Traverse au passage piéton.", "Cross at the pedestrian crossing.")], type="word", gender="m", pos="nom"),
+            E("rond-point", "rond-point", "A2", ["roundabout"], [X("Au rond-point, prenez la deuxième sortie.", "At the roundabout, take the second exit.")], type="word", gender="m", pos="nom"),
+            E("feu-rouge", "feu rouge", "A1", ["traffic light", "red light"], [X("Arrête-toi au feu rouge.", "Stop at the red light.")], type="word", gender="m", pos="nom")
+        ],
     },
     {
         "id": "shopping",
@@ -1123,6 +1161,13 @@ TOPICS = [
             #lx-remboursement-noun #lx-echange-noun #lx-reduction-noun #lx-promotion-noun #lx-garantie-noun
             #lx-livraison-noun #lx-commande-noun #lx-commander-verb #lx-reserver-verb #lx-retour-noun
             #lx-article-noun #lx-client-noun #lx-vendeur-noun""",
-        "entries": [],
+        "entries": [
+            E("faire-la-queue", "faire la queue", "A2", ["to queue", "to stand in line"], [X("Il faut faire la queue à la caisse.", "You have to queue at the checkout.")]),
+            E("ca-coute-combien", "ça coûte combien ?", "A1", ["how much does it cost?"], [X("Excusez-moi, ça coûte combien ?", "Excuse me, how much does it cost?")], type="construction"),
+            E("etre-en-promotion", "être en promotion", "A2", ["to be on sale", "to be discounted"], [X("Ces chaussures sont en promotion cette semaine.", "These shoes are on sale this week.")]),
+            E("rendre-un-article", "rendre un article", "A2", ["to return an item"], [X("J'aimerais rendre cet article, s'il vous plaît.", "I'd like to return this item, please.")]),
+            E("ticket-de-caisse", "ticket de caisse", "A2", ["receipt"], [X("Gardez votre ticket de caisse.", "Keep your receipt.")], type="word", gender="m", pos="nom", variants=[A("reçu", region="qc", gender="m")]),
+            E("etre-rembourse", "être remboursé(e)", "A2", ["to get a refund", "to be reimbursed"], [X("Si le produit est défectueux, vous pouvez être remboursé.", "If the product is faulty, you can get a refund.")])
+        ],
     },
 ]

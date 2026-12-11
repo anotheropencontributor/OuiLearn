@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 11,
+ "version": 12,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -13169,9 +13169,9 @@
    "level": "A1",
    "term": "rendez-vous",
    "en": [
-    "date",
-    "rendezvous",
-    "appointment"
+    "appointment",
+    "meeting",
+    "date"
    ],
    "pos": "nom",
    "rank": 547,
@@ -15729,7 +15729,7 @@
    "level": "A1",
    "term": "dîner",
    "en": [
-    "dinner (France); lunch (Québec)",
+    "dinner (France), lunch (Québec)",
     "evening meal"
    ],
    "pos": "nom",
@@ -19878,7 +19878,7 @@
    "term": "bas",
    "en": [
     "bottom, lower part",
-    "sock (Québec); stocking (France)"
+    "sock (Québec), stocking (France)"
    ],
    "pos": "nom",
    "rank": 853,
@@ -22058,7 +22058,7 @@
    "level": "A2",
    "term": "déjeuner",
    "en": [
-    "lunch (France); breakfast (Québec)",
+    "lunch (France), breakfast (Québec)",
     "breakfast (petit-déjeuner)"
    ],
    "pos": "nom",
@@ -23218,9 +23218,9 @@
    "level": "A1",
    "term": "noir",
    "en": [
-    "a black person",
-    "a person whose hair is dark",
-    "dark; darkness"
+    "darkness",
+    "the dark",
+    "black (as a colour)"
    ],
    "pos": "nom",
    "rank": 1013,
@@ -24148,9 +24148,9 @@
    "level": "A2",
    "term": "taille",
    "en": [
-    "the act of cutting, pruning, trimming",
     "size",
-    "waist"
+    "waist",
+    "pruning, trimming"
    ],
    "pos": "nom",
    "rank": 1059,
@@ -28495,9 +28495,9 @@
    "level": "A2",
    "term": "passage",
    "en": [
-    "the act of going through a place or event",
-    "the time when such an act occurs",
-    "Circulation, traffic, movement"
+    "passage",
+    "passageway",
+    "crossing"
    ],
    "pos": "nom",
    "rank": 1265,
@@ -33214,7 +33214,7 @@
    "level": "A2",
    "term": "déjeuner",
    "en": [
-    "to have lunch (France); to have breakfast (Québec)"
+    "to have lunch (France), to have breakfast (Québec)"
    ],
    "pos": "verbe",
    "rank": 1494,
@@ -45680,7 +45680,8 @@
    "level": "B1",
    "term": "neuf",
    "en": [
-    "nine; brand new, very new"
+    "nine",
+    "brand new, very new"
    ],
    "pos": "adjectif",
    "rank": 2134,
@@ -49449,12 +49450,12 @@
   {
    "id": "lx-panne-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "panne",
    "en": [
-    "plush velvet",
     "breakdown",
-    "purlin"
+    "failure",
+    "outage"
    ],
    "pos": "nom",
    "rank": 2329,
@@ -52256,8 +52257,8 @@
    "level": "B1",
    "term": "commissariat",
    "en": [
-    "commissionership",
-    "police station"
+    "police station",
+    "police headquarters"
    ],
    "pos": "nom",
    "rank": 2478,
@@ -68745,7 +68746,7 @@
   {
    "id": "lx-meteo-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "météo",
    "en": [
     "weather (general state of weather)",
@@ -71206,20 +71207,6 @@
      "en": "a woman in her forties"
     }
    ],
-   "tags": [
-    "fréquence"
-   ]
-  },
-  {
-   "id": "lx-ci-adv",
-   "type": "word",
-   "level": "B1",
-   "term": "ci",
-   "en": [
-    "see -ci"
-   ],
-   "pos": "adverbe",
-   "rank": 3490,
    "tags": [
     "fréquence"
    ]
@@ -87925,7 +87912,7 @@
   {
    "id": "lx-bonnet-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "bonnet",
    "en": [
     "beanie",
@@ -88548,21 +88535,6 @@
    ],
    "pos": "nom",
    "rank": 4433,
-   "gender": "m",
-   "tags": [
-    "fréquence"
-   ]
-  },
-  {
-   "id": "lx-if-noun",
-   "type": "word",
-   "level": "C2",
-   "term": "if",
-   "en": [
-    "yew"
-   ],
-   "pos": "nom",
-   "rank": 4434,
    "gender": "m",
    "tags": [
     "fréquence"
@@ -92338,21 +92310,6 @@
    ],
    "pos": "verbe",
    "rank": 4644,
-   "tags": [
-    "fréquence"
-   ]
-  },
-  {
-   "id": "lx-mi-noun",
-   "type": "word",
-   "level": "C2",
-   "term": "mi",
-   "en": [
-    "mi, the note 'E'"
-   ],
-   "pos": "nom",
-   "rank": 4645,
-   "gender": "m",
    "tags": [
     "fréquence"
    ]
@@ -102439,7 +102396,7 @@
   {
    "id": "lx-neiger-verb",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "neiger",
    "en": [
     "to snow"
@@ -104461,17 +104418,37 @@
   {
    "id": "lx-postuler-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "postuler",
    "en": [
-    "to apply for",
-    "to postulate (assume as true)",
-    "to posit"
+    "to apply for a job",
+    "to postulate, to assume as a premise"
    ],
    "pos": "verbe",
    "rank": 5316,
    "tags": [
     "fréquence"
+   ],
+   "notes": "For a job: « postuler à un poste » or « postuler un emploi ». It also means to postulate or assume something as a premise in logic.",
+   "examples": [
+    {
+     "fr": "Elle a postulé à un poste de responsable.",
+     "en": "She applied for a manager's position."
+    },
+    {
+     "fr": "Cette théorie postule que le marché est parfaitement concurrentiel.",
+     "en": "This theory postulates that the market is perfectly competitive."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "poser sa candidature à",
+     "register": "courant"
+    },
+    {
+     "term": "candidater à",
+     "register": "courant"
+    }
    ]
   },
   {
@@ -105297,21 +105274,6 @@
      "term": "féminin"
     }
    ],
-   "tags": [
-    "fréquence"
-   ]
-  },
-  {
-   "id": "lx-wu-noun",
-   "type": "word",
-   "level": "C2",
-   "term": "wu",
-   "en": [
-    "Wu (Sinitic language)"
-   ],
-   "pos": "nom",
-   "rank": 5365,
-   "gender": "m",
    "tags": [
     "fréquence"
    ]
@@ -110129,11 +110091,12 @@
   {
    "id": "lx-malaise-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "malaise",
    "en": [
-    "malaise, uneasiness, cringe",
-    "episode of being taken ill, especially suddenly"
+    "feeling unwell",
+    "discomfort",
+    "unease"
    ],
    "pos": "nom",
    "rank": 5634,
@@ -118519,21 +118482,6 @@
    ]
   },
   {
-   "id": "lx-fa-noun",
-   "type": "word",
-   "level": "C2",
-   "term": "fa",
-   "en": [
-    "fa, the fourth diatonic (or sixth chromatic) note 'F'"
-   ],
-   "pos": "nom",
-   "rank": 6107,
-   "gender": "m",
-   "tags": [
-    "fréquence"
-   ]
-  },
-  {
    "id": "lx-au-dela-noun",
    "type": "word",
    "level": "C1",
@@ -123095,7 +123043,7 @@
   {
    "id": "lx-randonnee-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "randonnée",
    "en": [
     "walk, ramble, trek (for pleasure)"
@@ -126454,7 +126402,7 @@
   {
    "id": "lx-natation-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "natation",
    "en": [
     "swimming, natation"
@@ -128268,12 +128216,12 @@
   {
    "id": "lx-embouteillage-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "embouteillage",
    "en": [
-    "bottling",
-    "blockade",
-    "traffic jam, gridlock, bottleneck"
+    "traffic jam",
+    "gridlock",
+    "bottleneck"
    ],
    "pos": "nom",
    "rank": 6667,
@@ -134164,12 +134112,12 @@
   {
    "id": "lx-boucherie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "boucherie",
    "en": [
-    "butchery, butchering",
-    "butchershop",
-    "bloodbath, slaughter"
+    "butcher's shop",
+    "butchery",
+    "slaughter"
    ],
    "pos": "nom",
    "rank": 7008,
@@ -136515,7 +136463,7 @@
   {
    "id": "lx-carrefour-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "carrefour",
    "en": [
     "crossroads",
@@ -142131,11 +142079,11 @@
   {
    "id": "lx-pointure-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "pointure",
    "en": [
     "shoe size",
-    "master, expert, dab hand; big name"
+    "a leading expert (informal)"
    ],
    "pos": "nom",
    "rank": 7472,

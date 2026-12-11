@@ -50,7 +50,7 @@ TOPICS = [
         "summary_fr": "Emplois, bureau, réunions, contrats et recherche d’emploi.",
         "words": """emploi poste entreprise collègue patron salaire réunion entretien candidature postuler:verbe embaucher
             licencier démissionner chômage contrat stage congé promotion syndicat grève retraite dossier tâche
-            compétence recruter:verbe #lx-boulot-noun""",
+            compétence recruter:verbe #lx-boulot-noun#lx-employeur-noun #lx-employe-noun #lx-directeur-noun #lx-usine-noun #lx-ouvrier-noun #lx-profession-noun #lx-metier-noun #lx-horaire-noun #lx-pause-noun """,
         "entries": [
             W("salarie", "salarié", "B1", ["employee", "salaried worker"], "m", "nom",
               [X("L'entreprise compte deux cents salariés.", "The company has two hundred employees.")],
@@ -129,7 +129,7 @@ TOPICS = [
             sang nerf fracture cancer infection migraine diabète asthme #lx-depression-noun #lx-anxiete-noun
             #lx-ulcere-noun #lx-malaise-noun #lx-saignement-noun #lx-hemorragie-noun #lx-chirurgie-noun
             #lx-guerison-noun #lx-plaie-noun #lx-brulure-noun #lx-nausee-noun #lx-diarrhee-noun
-            #lx-fatigue-noun #lx-insomnie-noun #lx-sommeil-noun #lx-stress-noun #lx-anxieux-adj #lx-deprime-adj""",
+            #lx-fatigue-noun #lx-insomnie-noun #lx-sommeil-noun #lx-stress-noun #lx-anxieux-adj #lx-deprime-adj#lx-cou-noun #lx-epaule-noun #lx-bras-noun #lx-coude-noun #lx-poignet-noun #lx-main-noun #lx-doigt-noun #lx-ongle-noun #lx-poitrine-noun #lx-dos-noun #lx-ventre-noun #lx-hanche-noun #lx-jambe-noun #lx-genou-noun #lx-cheville-noun #lx-pied-noun #lx-orteil-noun #lx-gorge-noun #lx-oreille-noun #lx-dent-noun #lx-langue-noun #lx-medecine-noun #lx-couche-noun #lx-veterinaire-noun """,
         "entries": [
             E("urgences", "les urgences", "A2", ["A&E", "the emergency room"],
               [X("On l'a emmené aux urgences cette nuit.", "They took him to A&E last night.")],
@@ -206,7 +206,7 @@ TOPICS = [
             #lx-metro-noun #lx-bus-noun #lx-train-noun #lx-voiture-noun #lx-velo-noun #lx-taxi-noun
             #lx-conduire-verb #lx-traverser-verb #lx-tourner-verb #lx-droite-noun #lx-gauche-adj
             #lx-droit-adv #lx-carrefour-noun #lx-trottoir-noun #lx-arret-noun #lx-parking-noun
-            #lx-circulation-noun #lx-permis-noun #lx-garage-noun #lx-panne-noun #lx-reparation-noun""",
+            #lx-circulation-noun #lx-permis-noun #lx-garage-noun #lx-panne-noun #lx-reparation-noun#lx-avion-noun #lx-bateau-noun #lx-conducteur-noun #lx-voyager-verb #lx-partir-verb #lx-arriver-verb #lx-retourner-verb #lx-embarquer-verb #lx-debarquer-verb #lx-circuler-verb """,
         "entries": [
             W("hebergement", "hébergement", "B1", ["accommodation", "lodging"], "m", "nom",
               [X("L'hébergement est compris dans le prix.", "Accommodation is included in the price.")]),
@@ -347,7 +347,7 @@ TOPICS = [
         "title_fr": "Argent et banque",
         "summary_fr": "Comptes, paiements, prêts, budget et impôts.",
         "words": """argent banque compte monnaie payer dépenser économiser prêt emprunt intérêt dette facture impôt
-            budget retrait épargne rembourser #couter-les-yeux""",
+            budget retrait épargne rembourser #couter-les-yeux#lx-pauvre-adj #lx-prix-noun #lx-couter-verb #lx-riche-adj #lx-preter-verb #lx-assurance-noun #lx-retraite-noun #lx-emprunter-verb #lx-cheque-noun #lx-credit-noun #lx-epargner-verb #lx-revenu-noun #lx-depense-noun #lx-cout-noun #lx-taxe-noun #lx-facturer-verb #lx-acompte-noun #lx-preteur-noun #lx-richesse-noun #lx-pauvrete-noun """,
         "entries": [
             W("carte-bancaire", "carte bancaire", "A2", ["bank card", "debit card"], "f", "nom",
               [X("Je peux payer par carte bancaire ?", "Can I pay by card?")],
@@ -397,7 +397,7 @@ TOPICS = [
         "title_fr": "Droit et démarches",
         "summary_fr": "Paperasse, droits, tribunaux et démarches officielles.",
         "words": """loi droit avocat juge tribunal procès plainte témoin coupable:adjectif innocent:adjectif amende contravention
-            formulaire démarche mairie permis signer""",
+            formulaire démarche mairie permis signer#lx-police-noun #lx-voler-verb #lx-prison-noun #lx-peine-noun #lx-crime-noun #lx-vol-noun #lx-juger-verb #lx-justice-noun #lx-voleur-noun #lx-etranger-noun #lx-identite-noun #lx-document-noun #lx-frontiere-noun #lx-permission-noun #lx-illegal-adj #lx-officiel-adj #lx-citoyen-noun #lx-legal-adj #lx-jugement-noun #lx-signature-noun #lx-autorisation-noun #lx-reglement-noun #lx-obligation-noun #lx-interdit-adj #lx-legalement-adv #lx-infraction-noun #lx-injustice-noun #lx-prisonnier-noun """,
         "entries": [
             W("justificatif", "justificatif", "B2", ["supporting document", "proof"], "m", "nom",
               [X("Il faut un justificatif de domicile de moins de trois mois.", "You need proof of address less than three months old.")],
@@ -446,7 +446,7 @@ TOPICS = [
         "title_fr": "Technologie et Internet",
         "summary_fr": "Téléphones, ordinateurs, applis, comptes et vie en ligne.",
         "words": """ordinateur portable écran clavier logiciel application fichier télécharger réseau imprimante
-            batterie recharger sauvegarder pirater dossier #courriel""",
+            batterie recharger sauvegarder pirater dossier #courriel#lx-telephone-noun #lx-securite-noun #lx-compte-noun #lx-message-noun #lx-charger-verb #lx-code-noun #lx-eteindre-verb #lx-allumer-verb #lx-donnee-noun #lx-site-noun #lx-virus-noun #lx-connecter-verb #lx-souris-noun #lx-brancher-verb #lx-e-mail-noun #lx-connexion-noun #lx-internet-noun #lx-imprimer-verb #lx-numerique-adj #lx-messagerie-noun #lx-cliquer-verb #lx-coder-verb #lx-sauvegarde-noun #lx-piratage-noun #lx-deconnecter-verb #lx-debrancher-verb """,
         "entries": [
             W("mot-de-passe", "mot de passe", "A2", ["password"], "m", "nom",
               [X("J'ai encore oublié mon mot de passe.", "I've forgotten my password again.")]),
@@ -644,7 +644,7 @@ TOPICS = [
         "title_fr": "Sentiments et relations",
         "summary_fr": "Humeurs, émotions, amitié, amour et conflits.",
         "words": """heureux:adjectif triste fâché inquiet fier jaloux déçu gêné colère peur honte fierté confiance ami couple
-            dispute rupture amitié #avoir-le-cafard #avoir-le-trac #en-avoir-marre #tomber-amoureux #poser-un-lapin""",
+            dispute rupture amitié #avoir-le-cafard #avoir-le-trac #en-avoir-marre #tomber-amoureux #poser-un-lapin#lx-calme-adj #lx-nerveux-adj #lx-timide-adj #lx-gentil-adj #lx-mechant-adj #lx-pardonner-verb #lx-excuser-verb #lx-remercier-verb #lx-rassurer-verb #lx-soulager-verb #lx-amoureux-adj #lx-amour-noun #lx-respect-noun #lx-consoler-verb #lx-pleurer-verb #lx-rire-verb #lx-sourire-verb """,
         "entries": [
             W("soulage", "soulagé", "B2", ["relieved"], pos="adjectif",
               ex=[X("Je suis soulagé que tout se soit bien passé.", "I'm relieved it all went well.")]),
@@ -680,7 +680,7 @@ TOPICS = [
         "title_fr": "École et études",
         "summary_fr": "École, université, examens et apprentissage.",
         "words": """école lycée université étudiant professeur cours examen note bourse inscription réussir échouer
-            réviser apprendre rentrée #lx-fac-noun #lx-bac-noun #lx-matiere-noun #lx-diplome-noun""",
+            réviser apprendre rentrée #lx-fac-noun #lx-bac-noun #lx-matiere-noun #lx-diplome-noun#lx-savoir-verb #lx-devoir-verb #lx-erreur-noun #lx-recherche-noun #lx-information-noun #lx-discours-noun #lx-concours-noun #lx-exposer-verb #lx-proposition-noun #lx-domaine-noun #lx-encourager-verb #lx-parcourir-verb #lx-corriger-verb #lx-connaissance-noun #lx-bibliotheque-noun #lx-cahier-noun #lx-stylo-noun #lx-crayon-noun #lx-lecon-noun """,
         "entries": [
             W("devoirs", "devoirs", "A2", ["homework"], "mpl", "nom",
               [X("Tu as fini tes devoirs ?", "Have you finished your homework?")]),
@@ -1127,7 +1127,7 @@ TOPICS = [
             #lx-fils-noun #lx-fille-noun #lx-mari-noun #lx-femme-noun #lx-epoux-noun #lx-bebe-noun
             #lx-naissance-noun #lx-grossesse-noun #lx-grand-pere-noun #lx-grand-mere-noun #lx-cousin-noun
             #lx-tante-noun #lx-oncle-noun #lx-neveu-noun #lx-niece-noun #lx-ami-noun #lx-amitie-noun
-            #lx-mariage-noun #lx-divorce-noun #lx-anniversaire-noun #lx-fete-noun #lx-cadeau-noun #lx-beau-pere-noun #lx-belle-mere-noun #lx-beau-frere-noun #lx-demi-frere-noun #lx-partenaire-noun #lx-fiance-noun""",
+            #lx-mariage-noun #lx-divorce-noun #lx-anniversaire-noun #lx-fete-noun #lx-cadeau-noun #lx-beau-pere-noun #lx-belle-mere-noun #lx-beau-frere-noun #lx-demi-frere-noun #lx-partenaire-noun #lx-fiance-noun#lx-maman-noun #lx-papa-noun #lx-jumeau-noun #lx-fiancer-verb #lx-epouser-verb #lx-elever-verb """,
         "entries": [
             E("demi-soeur", "demi-sœur", "A2", ["half-sister"], [X("Ma demi-sœur habite à Lyon.", "My half-sister lives in Lyon.")], type="word", gender="f", pos="nom"),
             E("enfant-unique", "être enfant unique", "A2", ["to be an only child"], [X("Je suis enfant unique.", "I'm an only child.")], type="construction"),
@@ -1156,7 +1156,7 @@ TOPICS = [
             #lx-laine-noun #lx-coton-noun #lx-soie-noun #lx-poche-noun #le-la-manche #lx-col-noun #lx-rayure-noun
             #lx-visage-noun #lx-oeil-noun #lx-nez-noun #lx-bouche-noun #lx-barbe-noun #lx-moustache-noun
             #lx-peau-noun #lx-poids-noun #lx-mince-adj #lx-grand-adj #lx-petit-adj #lx-beau-adj #lx-joli-adj
-            #lx-laid-adj #lx-age-adj #lx-jeune-adj #lx-blond-adj #lx-roux-adj #lx-chauve-adj #lx-lunette-noun""",
+            #lx-laid-adj #lx-age-adj #lx-jeune-adj #lx-blond-adj #lx-roux-adj #lx-chauve-adj #lx-lunette-noun#lx-basket-noun #lx-botte-noun #lx-short-noun #lx-chausson-noun #lx-sous-vetement-noun #lx-maillot-noun #lx-laver-verb """,
         "entries": [
             E("ca-vous-va", "ça vous va ?", "A1", ["does it fit you?", "does it suit you?"], [X("Cette veste vous va ? — Oui, elle me va très bien.", "Does this jacket fit you? — Yes, it fits me very well.")], type="construction"),
             E("etre-a-sa-taille", "être à sa taille", "A2", ["to be the right size"], [X("Ce pantalon n'est pas à ma taille.", "These trousers aren't my size.")]),
@@ -1181,7 +1181,7 @@ TOPICS = [
             #lx-nuage-noun #lx-orage-noun #lx-tonnerre-noun #lx-brouillard-noun #lx-chaleur-noun
             #lx-froid-noun #lx-chaud-noun #lx-temperature-noun #lx-saison-noun #lx-printemps-noun
             #lx-ete-noun #lx-automne-noun #lx-hiver-noun #lx-pleuvoir-verb #lx-neiger-verb #lx-geler-verb
-            #lx-gel-noun #lx-eclair-noun #lx-humide-adj""",
+            #lx-gel-noun #lx-eclair-noun #lx-humide-adj#lx-sec-adj #lx-couvert-adj #lx-parapluie-noun #lx-tempete-noun #lx-gelee-noun #lx-chaleureux-adj #lx-refroidir-verb #lx-congeler-verb """,
         "entries": [
             E("il-fait-beau", "il fait beau", "A1", ["the weather is nice"], [X("Il fait beau aujourd'hui.", "The weather is nice today.")], type="construction"),
             E("il-fait-mauvais", "il fait mauvais", "A1", ["the weather is bad"], [X("Il fait mauvais, prends un parapluie.", "The weather is bad; take an umbrella.")], type="construction"),
@@ -1207,7 +1207,7 @@ TOPICS = [
             #lx-courir-verb #lx-marcher-verb #lx-velo-noun #lx-randonnee-noun #lx-ski-noun #lx-equipe-noun
             #lx-match-noun #lx-joueur-noun #lx-entraineur-noun #lx-gagner-verb #lx-perdre-verb #lx-jeu-noun
             #lx-jouer-verb #lx-instrument-noun #lx-nager-verb #lx-dessin-noun #lx-lecture-noun #lx-cinema-noun #lx-musique-noun
-            #lx-promenade-noun #lx-piscine-noun #lx-parc-noun #lx-jardin-noun #lx-danse-noun #lx-concert-noun""",
+            #lx-promenade-noun #lx-piscine-noun #lx-parc-noun #lx-jardin-noun #lx-danse-noun #lx-concert-noun#lx-patiner-verb #lx-golf-noun #lx-boxe-noun #lx-ping-pong-noun #lx-jogging-noun """,
         "entries": [
             E("faire-du-sport", "faire du sport", "A1", ["to do sport", "to exercise"], [X("Je fais du sport deux fois par semaine.", "I exercise twice a week.")]),
             E("faire-du-velo", "faire du vélo", "A1", ["to ride a bike", "to go cycling"], [X("On fait du vélo le dimanche.", "We go cycling on Sundays.")]),
@@ -1236,7 +1236,7 @@ TOPICS = [
             #lx-sortir-verb #lx-rentrer-verb #lx-promener-verb #lx-reposer-verb #lx-repos-noun
             #lx-travailler-verb #lx-etudier-verb #lx-regarder-verb #lx-ecouter-verb #lx-appeler-verb
             #lx-lire-verb #lx-ecrire-verb #lx-attendre-verb #lx-commencer-verb #lx-finir-verb
-            #lx-matin-noun #lx-soir-noun #lx-journee-noun #lx-nuit-noun #lx-habitude-noun #lx-quotidien-noun""",
+            #lx-matin-noun #lx-soir-noun #lx-journee-noun #lx-nuit-noun #lx-habitude-noun #lx-quotidien-noun#lx-baigner-verb #lx-brosser-verb #lx-raser-verb #lx-maquiller-verb #lx-secher-verb #lx-repasser-verb #lx-plier-verb #lx-essuyer-verb #lx-balayer-verb """,
         "entries": [
             E("se-lever", "se lever", "A1", ["to get up"], [X("Je me lève à sept heures en semaine.", "I get up at seven on weekdays.")], type="word", pos="verbe"),
             E("se-coucher", "se coucher", "A1", ["to go to bed"], [X("Les enfants se couchent à huit heures.", "The children go to bed at eight.")], type="word", pos="verbe"),
@@ -1267,7 +1267,7 @@ TOPICS = [
             #lx-metro-noun #lx-bus-noun #lx-train-noun #lx-voiture-noun #lx-velo-noun #lx-taxi-noun
             #lx-conduire-verb #lx-traverser-verb #lx-tourner-verb #lx-droite-noun #lx-gauche-adj #lx-droit-adv
             #lx-carrefour-noun #lx-trottoir-noun #lx-arret-noun #lx-parking-noun #lx-embouteillage-noun
-            #lx-circulation-noun #lx-permis-noun #lx-garage-noun #lx-panne-noun #lx-reparation-noun""",
+            #lx-circulation-noun #lx-permis-noun #lx-garage-noun #lx-panne-noun #lx-reparation-noun#lx-eglise-noun #lx-parc-noun #lx-jardin-noun #lx-piscine-noun #lx-stade-noun #lx-panneau-noun #lx-ruelle-noun #lx-caserne-noun #lx-mosquee-noun #lx-station-service-noun #lx-pharmacien-noun #lx-autobus-noun #lx-stationner-verb #lx-deplacement-noun """,
         "entries": [
             E("en-face-de", "en face de", "A1", ["opposite", "across from"], [X("La pharmacie est en face de la mairie.", "The pharmacy is opposite the town hall.")], type="construction"),
             E("a-cote-de", "à côté de", "A1", ["next to", "beside"], [X("La banque est à côté de la poste.", "The bank is next to the post office.")], type="construction"),
@@ -1296,7 +1296,7 @@ TOPICS = [
             #lx-carte-noun #lx-bancaire-adj #lx-facture-noun #lx-ticket-noun #lx-recu-noun
             #lx-remboursement-noun #lx-echange-noun #lx-reduction-noun #lx-promotion-noun #lx-garantie-noun
             #lx-livraison-noun #lx-commande-noun #lx-commander-verb #lx-reserver-verb #lx-retour-noun
-            #lx-article-noun #lx-client-noun #lx-vendeur-noun""",
+            #lx-article-noun #lx-client-noun #lx-vendeur-noun#lx-qualite-noun #lx-defaut-noun #lx-couleur-noun #lx-emballer-verb #lx-depenser-verb #lx-livrer-verb """,
         "entries": [
             E("faire-la-queue", "faire la queue", "A2", ["to queue", "to stand in line"], [X("Il faut faire la queue à la caisse.", "You have to queue at the checkout.")]),
             E("ca-coute-combien", "ça coûte combien ?", "A1", ["how much does it cost?"], [X("Excusez-moi, ça coûte combien ?", "Excuse me, how much does it cost?")], type="construction"),

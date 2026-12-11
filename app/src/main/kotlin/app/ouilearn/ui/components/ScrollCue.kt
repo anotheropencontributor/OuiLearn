@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
@@ -48,27 +49,32 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 
 /**
- * Wraps a vertically scrollable area with two clear cues whenever meaningful content lies below
- * the fold: a thin trailing scrollbar thumb and a soft bottom fade with a downward chevron that
- * disappears once the learner nears the end.
+ * Wraps a vertically scrollable area with clear cues whenever meaningful content lies below the
+ * fold: an optional thin trailing scrollbar thumb and a soft bottom fade with a downward chevron
+ * that disappears once the learner nears the end.
  */
 @Composable
 fun ScrollCueBox(
     state: ScrollState,
     fadeColor: Color,
     modifier: Modifier = Modifier,
+    showScrollbar: Boolean = true,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val thumbColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
-    val minOverflowPx = with(LocalDensity.current) { 16.dp.roundToPx() }
+    val minOverflowPx = with(LocalDensity.current) { 24.dp.roundToPx() }
     val showMore by remember(state, minOverflowPx) {
-        derivedStateOf { state.maxValue - state.value >= minOverflowPx }
+        derivedStateOf {
+            val threshold = maxOf(minOverflowPx, (state.viewportSize * 0.04f).toInt())
+            state.maxValue - state.value >= threshold
+        }
     }
-    Box(
-        modifier = modifier.drawWithContent {
+    val boxMod = if (showScrollbar) {
+        modifier.drawWithContent {
             drawContent()
             val maxScroll = state.maxValue
-            if (maxScroll >= minOverflowPx && size.height > 0f) {
+            val threshold = maxOf(minOverflowPx, (size.height * 0.04f).toInt())
+            if (maxScroll >= threshold && size.height > 0f) {
                 val trackWidth = 3.dp.toPx()
                 val pad = 4.dp.toPx()
                 val trackHeight = (size.height - pad * 2).coerceAtLeast(1f)
@@ -83,38 +89,77 @@ fun ScrollCueBox(
                     cornerRadius = CornerRadius(trackWidth / 2f, trackWidth / 2f),
                 )
             }
-        },
-    ) {
+        }
+    } else {
+        modifier
+    }
+    Box(modifier = boxMod) {
         content()
-        AnimatedVisibility(
-            visible = showMore,
-            enter = fadeIn(),
-            exit = fadeOut(),
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
+        BottomScrollFade(visible = showMore, fadeColor = fadeColor)
+    }
+}
+
+/**
+ * Wraps a [LazyColumn] with a soft bottom fade and downward chevron whenever meaningful content
+ * remains below the fold (ignoring tiny trailing padding), without drawing a scrollbar.
+ */
+@Composable
+fun LazyScrollCueBox(
+    state: LazyListState,
+    fadeColor: Color,
+    modifier: Modifier = Modifier,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val minOverflowPx = with(LocalDensity.current) { 24.dp.roundToPx() }
+    val showMore by remember(state, minOverflowPx) {
+        derivedStateOf {
+            val info = state.layoutInfo
+            val total = info.totalItemsCount
+            if (total == 0) return@derivedStateOf false
+            val last = info.visibleItemsInfo.lastOrNull() ?: return@derivedStateOf false
+            if (last.index < total - 1) return@derivedStateOf true
+            val contentEnd = last.offset + last.size
+            val viewportContentEnd = info.viewportEndOffset - info.afterContentPadding
+            val threshold = maxOf(minOverflowPx, (info.viewportSize.height * 0.04f).toInt())
+            contentEnd - viewportContentEnd >= threshold
+        }
+    }
+    Box(modifier = modifier) {
+        content()
+        BottomScrollFade(visible = showMore, fadeColor = fadeColor)
+    }
+}
+
+@Composable
+private fun BoxScope.BottomScrollFade(visible: Boolean, fadeColor: Color) {
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(),
+        exit = fadeOut(),
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .fillMaxWidth()
+            .clearAndSetSemantics {},
+    ) {
+        Box(
+            Modifier
                 .fillMaxWidth()
-                .clearAndSetSemantics {},
+                .height(40.dp)
+                .background(Brush.verticalGradient(listOf(Color.Transparent, fadeColor))),
+            contentAlignment = Alignment.BottomCenter,
         ) {
             Box(
                 Modifier
-                    .fillMaxWidth()
-                    .height(40.dp)
-                    .background(Brush.verticalGradient(listOf(Color.Transparent, fadeColor))),
-                contentAlignment = Alignment.BottomCenter,
+                    .padding(bottom = 2.dp)
+                    .shadow(1.dp, CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.9f), CircleShape),
             ) {
-                Box(
-                    Modifier
-                        .padding(bottom = 2.dp)
-                        .shadow(1.dp, CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.9f), CircleShape),
-                ) {
-                    Icon(
-                        Icons.Outlined.KeyboardArrowDown,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(2.dp).size(18.dp),
-                    )
-                }
+                Icon(
+                    Icons.Outlined.KeyboardArrowDown,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(2.dp).size(18.dp),
+                )
             }
         }
     }

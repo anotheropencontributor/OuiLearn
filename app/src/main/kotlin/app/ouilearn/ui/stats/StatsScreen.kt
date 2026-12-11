@@ -174,14 +174,20 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
         val locale = androidx.compose.ui.platform.LocalLocale.current.platformLocale
         val shortDate = remember(locale) { DateTimeFormatter.ofPattern("MMM d", locale) }
         val todayDate = o.daily.lastOrNull()?.first ?: LocalDate.now()
-        Column(
-            Modifier
-                .padding(padding)
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+        val scroll = rememberScrollState()
+        app.ouilearn.ui.components.ScrollCueBox(
+            state = scroll,
+            fadeColor = MaterialTheme.colorScheme.background,
+            showScrollbar = false,
+            modifier = Modifier.padding(padding).fillMaxSize(),
         ) {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scroll)
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
             Row(
                 Modifier.height(IntrinsicSize.Min).entrance(rememberEntrance(0)),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -267,6 +273,7 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
             if (o.levels.isNotEmpty()) LevelsCard(o.levels, Modifier.entrance(rememberEntrance(6)))
             if (o.hardWords.isNotEmpty()) HardWordsCard(o.hardWords, onOpenEntry, Modifier.entrance(rememberEntrance(7)))
             CardsCard(o.counts, Modifier.entrance(rememberEntrance(8)))
+            }
         }
     }
 

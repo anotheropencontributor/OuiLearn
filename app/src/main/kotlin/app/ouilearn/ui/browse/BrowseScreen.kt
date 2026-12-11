@@ -454,70 +454,77 @@ fun BrowseScreen(
             // Rows slide into place as the search narrows, at the learner's animation speed.
             val fade = animSpring<Float>(stiffness = Spring.StiffnessMediumLow)
             val move = animSpring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = IntOffset.VisibilityThreshold)
-            LazyColumn(contentPadding = PaddingValues(bottom = 88.dp)) {
-                items(grammarHits, key = { it.id }) { g ->
-                    OutlinedCard(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 6.dp),
-                    ) {
-                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Text(fr(g.term), style = MaterialTheme.typography.titleMedium)
-                                Tag(
-                                    stringResource(R.string.browse_grammar_word),
-                                    MaterialTheme.colorScheme.surfaceContainerHighest,
-                                    MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Text(g.gloss, style = MaterialTheme.typography.bodyMedium)
-                            g.note?.let {
-                                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+            app.ouilearn.ui.components.LazyScrollCueBox(
+                state = listState,
+                fadeColor = MaterialTheme.colorScheme.background,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+            ) {
+                LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 88.dp)) {
+                    items(grammarHits, key = { it.id }) { g ->
+                        OutlinedCard(
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 6.dp),
+                        ) {
+                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Text(fr(g.term), style = MaterialTheme.typography.titleMedium)
+                                    Tag(
+                                        stringResource(R.string.browse_grammar_word),
+                                        MaterialTheme.colorScheme.surfaceContainerHighest,
+                                        MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                Text(g.gloss, style = MaterialTheme.typography.bodyMedium)
+                                g.note?.let {
+                                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
                             }
                         }
                     }
-                }
-                items(list.orEmpty(), key = { it.row.id }) { item ->
-                    val row = item.row
-                    Column(if (animate) Modifier.animateItem(fadeInSpec = fade, placementSpec = move, fadeOutSpec = fade) else Modifier) {
-                        ListItem(
-                            headlineContent = {
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Text(fr(row.term), modifier = Modifier.weight(1f, fill = false))
-                                    row.gender?.let { g -> Gender.entries.firstOrNull { it.name == g }?.let { GenderTag(it) } }
-                                }
-                            },
-                            supportingContent = {
-                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Text(row.gloss, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                    item.matchedForm?.let { form ->
-                                        Text(
-                                            stringResource(R.string.browse_matched_form, form),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.primary,
-                                        )
+                    items(list.orEmpty(), key = { it.row.id }) { item ->
+                        val row = item.row
+                        Column(if (animate) Modifier.animateItem(fadeInSpec = fade, placementSpec = move, fadeOutSpec = fade) else Modifier) {
+                            ListItem(
+                                headlineContent = {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        Text(fr(row.term), modifier = Modifier.weight(1f, fill = false))
+                                        row.gender?.let { g -> Gender.entries.firstOrNull { it.name == g }?.let { GenderTag(it) } }
                                     }
-                                }
-                            },
-                            trailingContent = {
-                                Column(
-                                    horizontalAlignment = Alignment.End,
-                                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                                ) {
-                                    Text(row.level, style = MaterialTheme.typography.labelMedium)
-                                    val s = row.status()
-                                    if (s != Status.New) {
-                                        Tag(
-                                            statusLabel(s),
-                                            MaterialTheme.colorScheme.surfaceContainerHighest,
-                                            MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
+                                },
+                                supportingContent = {
+                                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(row.gloss, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        item.matchedForm?.let { form ->
+                                            Text(
+                                                stringResource(R.string.browse_matched_form, form),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.primary,
+                                            )
+                                        }
                                     }
-                                }
-                            },
-                            modifier = Modifier.clickable { onOpen(row.id) },
-                        )
-                        HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                                },
+                                trailingContent = {
+                                    Column(
+                                        horizontalAlignment = Alignment.End,
+                                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                                    ) {
+                                        Text(row.level, style = MaterialTheme.typography.labelMedium)
+                                        val s = row.status()
+                                        if (s != Status.New) {
+                                            Tag(
+                                                statusLabel(s),
+                                                MaterialTheme.colorScheme.surfaceContainerHighest,
+                                                MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.clickable { onOpen(row.id) },
+                            )
+                            HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+                        }
                     }
                 }
             }

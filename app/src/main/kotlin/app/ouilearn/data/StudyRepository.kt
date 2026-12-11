@@ -28,6 +28,7 @@ import app.ouilearn.data.db.ReviewEntity
 import kotlin.time.Duration.Companion.days
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 
 data class Undo(val before: CardEntity, val reviewId: Long)
 
@@ -241,6 +242,8 @@ class StudyRepository(private val db: OuiDatabase) {
     }
 
     suspend fun prioritise(entryId: String) = db.cards().setPriority(entryId, 1)
+
+    fun observeInQueue(): Flow<Set<String>> = db.cards().observeInQueue().map { it.toSet() }
 
     suspend fun untriaged(settings: Settings, limit: Int = 50): List<String> =
         db.cards().untriaged(settings.startLevel.name, settings.decksToStudy, settings.topics.toList(), settings.regionsToStudy.map { it.name }, limit)

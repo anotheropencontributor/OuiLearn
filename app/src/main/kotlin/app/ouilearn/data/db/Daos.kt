@@ -127,6 +127,10 @@ interface CardDao {
     @Query("SELECT * FROM cards WHERE entryId IN (:entryIds)")
     suspend fun forEntries(entryIds: List<String>): List<CardEntity>
 
+    /** Entry IDs already started, flagged, or prioritised in the main FSRS queue. */
+    @Query("SELECT DISTINCT entryId FROM cards WHERE priority > 0 OR state != 'New' OR flag != 'None'")
+    fun observeInQueue(): Flow<List<String>>
+
     /** Cards with any progress, flag or priority: the only ones a backup needs to export. */
     @Query("SELECT * FROM cards WHERE state != 'New' OR flag != 'None' OR priority != 0")
     suspend fun touched(): List<CardEntity>
@@ -495,4 +499,21 @@ interface TopicDao {
         """
     )
     fun observeCounts(regions: List<String>): Flow<List<TopicCount>>
+
+    @Query(
+        """
+        SELECT e.id, e.term, e.gloss, e.gender, e.level, e.type, e.region, e.custom, e.searchText,
+            COALESCE(MAX(CASE c.flag WHEN 'Ignored' THEN 3 WHEN 'Mastered' THEN 2 WHEN 'Shaky' THEN 1 ELSE 0 END), 0) AS flagRank,
+            COALESCE(SUM(CASE WHEN c.state = 'New' THEN 1 ELSE 0 END), 0) AS newCards,
+            COALESCE(SUM(CASE WHEN c.state IN ('Learning', 'Relearning') THEN 1 ELSE 0 END), 0) AS learningCards,
+            COUNT(c.entryId) AS totalCards
+        FROM entry_topics t
+        JOIN entries e ON e.id = t.entryId
+        LEFT JOIN cards c ON c.entryId = e.id
+        WHERE t.topic = :topic AND e.region IN (:regions)
+        GROUP BY e.id
+        ORDER BY e.level, COALESCE(e.rank, 999999), e.term COLLATE NOCASE
+        """
+    )
+    fun observeEntries(topic: String, regions: List<String>): Flow<List<EntryRow>>
 }

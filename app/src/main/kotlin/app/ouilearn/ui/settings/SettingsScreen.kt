@@ -272,13 +272,20 @@ fun SettingsScreen(
         ) { shown ->
             val match = SearchMatch()
             val nav = SettingsNav(trimmedQuery, shown, match)
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .imePadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(bottom = 24.dp),
+            val scroll = rememberScrollState()
+            app.ouilearn.ui.components.ScrollCueBox(
+                state = scroll,
+                fadeColor = MaterialTheme.colorScheme.background,
+                showScrollbar = false,
+                modifier = Modifier.fillMaxSize(),
             ) {
+                Column(
+                    Modifier
+                        .fillMaxSize()
+                        .imePadding()
+                        .verticalScroll(scroll)
+                        .padding(bottom = 24.dp),
+                ) {
                 if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
 
                 if (shown == null) {
@@ -707,6 +714,7 @@ fun SettingsScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(16.dp),
                     )
+                }
                 }
             }
         }

@@ -502,9 +502,9 @@
     <string name="topics_mixed_several">Mix them in</string>
     <string name="topics_mixed_help">Its words join your new cards along with everything else.</string>
     <string name="topics_mixed_help_several">Their words join your new cards along with everything else.</string>
-    <string name="today_topics_none">Pick topics like work, health or travel to focus on</string>
+    <string name="today_topics_none">Pick topics like slang, texting, in the news, or travel to focus on</string>
     <string name="today_topics_focus">Focus: %s</string>
-    <string name="settings_topics_summary">Work, health, travel and more: choose what to focus on</string>
+    <string name="settings_topics_summary">Slang, texting, travel, in the news and more: choose what to focus on</string>
     <string name="today_triage_title">Fill in the gaps</string>
     <string name="today_triage_body">Easier words below your level that you haven\'t sorted yet.</string>
 
@@ -632,7 +632,36 @@
     <string name="speed_normal">Normal</string>
     <string name="speed_relaxed">Relaxed</string>
     <string name="gender_title">Le or la?</string>
-    <string name="gender_today_body">Learn which nouns are masculine or feminine from their endings, then the exceptions.</string>
+    <string name="gender_today_body">Practise noun genders endlessly with exceptions, browse endings, and add words to study.</string>
+    <string name="gender_mode_infinite">Infinite mode</string>
+    <string name="gender_mode_infinite_help">Keep practising endlessly, with common exceptions mixed in</string>
+    <string name="gender_mode_endings">Practise ending rules</string>
+    <string name="gender_mode_endings_help">Flashcard masculine and feminine endings themselves</string>
+    <string name="gender_start_infinite">Start practising</string>
+    <string name="gender_start_endings">Practise endings</string>
+    <string name="gender_infinite_status">%1$d right · %2$d answered</string>
+    <string name="gender_browse_ending">Browse words with this ending</string>
+    <string name="gender_ending_prompt">Is this ending masculine or feminine?</string>
+    <string name="gender_exception_badge">Exception</string>
+    <string name="gender_add_to_fsrs">Study</string>
+    <string name="gender_add_word_to_fsrs">Add word to study queue</string>
+    <string name="gender_add_rule_to_fsrs">Add ending rule to study queue</string>
+    <string name="gender_added_to_fsrs">Added to study queue</string>
+    <string name="gender_in_fsrs">In study queue</string>
+    <string name="gender_sheet_exceptions">Exceptions</string>
+    <plurals name="gender_sheet_words">
+        <item quantity="one">%1$d word ending in -%2$s</item>
+        <item quantity="other">%1$d words ending in -%2$s</item>
+    </plurals>
+    <string name="topics_preview">Preview</string>
+    <string name="topics_add_next">Add %1$d to study</string>
+    <plurals name="topics_word_count">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+    <string name="today_continue_where_left_off">Continue where you left off</string>
+    <string name="today_reading_meta">By %1$s · about %2$d min</string>
+    <string name="today_reading_meta_retold">In simple French after %1$s · about %2$d min</string>
     <string name="gender_intro">Most French nouns don’t show their gender, but many endings give it away. Learn these, then the common exceptions, and you’ll get le and la right far more often.</string>
     <string name="gender_start">Practise 20 nouns</string>
     <string name="gender_feminine_endings">Feminine endings</string>

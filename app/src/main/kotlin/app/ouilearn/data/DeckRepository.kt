@@ -229,6 +229,10 @@ class DeckRepository(
         }.also { if (cacheGeneration.get() == gen) genderWordsCache = key to it }
     }
 
+    /** All masculine and feminine nouns across every level, for browsing words under an ending rule. */
+    suspend fun allGenderWords(settings: Settings): List<GenderQuestion> =
+        genderWords(settings.copy(levels = Level.entries.toSet()))
+
     /** Decoding thousands of entries takes a moment, so the last list is kept until the decks change. */
     @Volatile
     private var genderWordsCache: Pair<String, List<GenderQuestion>>? = null
@@ -242,6 +246,9 @@ class DeckRepository(
 
     fun observeTopicCounts(settings: Settings): Flow<Map<String, TopicCount>> =
         db.topics().observeCounts(settings.regionsToStudy.map { it.name }).map { rows -> rows.associateBy { it.topic } }
+
+    fun observeTopicEntries(topic: String, settings: Settings): Flow<List<app.ouilearn.data.db.EntryRow>> =
+        db.topics().observeEntries(topic, settings.regionsToStudy.map { it.name })
 
     fun observe(id: String): Flow<Entry?> = db.entries().observe(id).map { it?.let { e -> DeckParser.decodeEntry(e.json) } }
 

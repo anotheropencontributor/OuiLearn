@@ -99,6 +99,7 @@ import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.IconBadge
 import app.ouilearn.ui.components.InfoButton
+import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.countUp
 import app.ouilearn.ui.components.entrance
@@ -184,6 +185,7 @@ class TodayViewModel(private val container: AppContainer) : ViewModel() {
 @Composable
 fun TodayScreen(
     onStudy: () -> Unit,
+    onStudyTopic: (String) -> Unit = {},
     onTriage: () -> Unit,
     onPickWords: () -> Unit,
     onTopics: () -> Unit,
@@ -193,9 +195,11 @@ fun TodayScreen(
     onReading: (String) -> Unit = {},
     onAddCard: () -> Unit = {},
 ) {
+    val container = app.ouilearn.ui.components.appContainer()
     val vm = appViewModel { TodayViewModel(it) }
     val data by vm.state.collectAsStateWithLifecycle()
     val reading by vm.reading.collectAsStateWithLifecycle()
+    val lastActivity by container.lastActivity.current.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refresh() }
 
     Scaffold(
@@ -211,93 +215,171 @@ fun TodayScreen(
         },
     ) { padding ->
         val (settings, today, untriaged, topics, lessons) = data ?: return@Scaffold
-        Column(
-            Modifier
-                .padding(padding)
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+        val scroll = rememberScrollState()
+        ScrollCueBox(
+            state = scroll,
+            fadeColor = MaterialTheme.colorScheme.background,
+            showScrollbar = false,
+            modifier = Modifier.padding(padding).fillMaxSize(),
         ) {
-            GoalCard(settings, today, Modifier.entrance(rememberEntrance(0)))
-
-            Row(
-                Modifier.entrance(rememberEntrance(1)).height(androidx.compose.foundation.layout.IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scroll)
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                CountCard(stringResource(R.string.today_due), today.dueNow, Icons.Outlined.Replay, Modifier.weight(1f).fillMaxHeight())
-                CountCard(stringResource(R.string.today_new), today.newAvailable, Icons.Outlined.AutoAwesome, Modifier.weight(1f).fillMaxHeight())
-            }
+                GoalCard(settings, today, Modifier.entrance(rememberEntrance(0)))
 
-            val hasWork = today.dueNow + today.newAvailable > 0
-            Column(Modifier.entrance(rememberEntrance(2)), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Button(
-                    onClick = onStudy,
-                    enabled = hasWork,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                Row(
+                    Modifier.entrance(rememberEntrance(1)).height(androidx.compose.foundation.layout.IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Icon(Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text(stringResource(if (today.reviewedToday == 0) R.string.today_start else R.string.today_continue))
+                    CountCard(stringResource(R.string.today_due), today.dueNow, Icons.Outlined.Replay, Modifier.weight(1f).fillMaxHeight())
+                    CountCard(stringResource(R.string.today_new), today.newAvailable, Icons.Outlined.AutoAwesome, Modifier.weight(1f).fillMaxHeight())
                 }
-                if (!hasWork) {
-                    Text(
-                        stringResource(R.string.today_all_caught_up),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+
+                val hasWork = today.dueNow + today.newAvailable > 0
+                Column(Modifier.entrance(rememberEntrance(2)), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Button(
+                        onClick = onStudy,
+                        enabled = hasWork,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                    ) {
+                        Icon(Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                        Text(stringResource(if (today.reviewedToday == 0) R.string.today_start else R.string.today_continue))
+                    }
+                    if (!hasWork) {
+                        Text(
+                            stringResource(R.string.today_all_caught_up),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    lastActivity?.let { last ->
+                        val french = frenchUi()
+                        val (featureLabel, onResume) = when (last.kind) {
+                            app.ouilearn.data.ActivityKind.Gender ->
+                                stringResource(R.string.gender_title) to onGender
+                            app.ouilearn.data.ActivityKind.Topic -> {
+                                val t = topics.firstOrNull { it.id == last.targetId }
+                                val name = t?.let { "${stringResource(R.string.topics_title)} · ${it.title(french)}" }
+                                    ?: stringResource(R.string.topics_title)
+                                name to { if (t != null) onStudyTopic(t.id) else onTopics() }
+                            }
+                            app.ouilearn.data.ActivityKind.Lesson -> {
+                                val l = lessons?.lessons?.firstOrNull { it.id == last.targetId }
+                                val name = l?.title(french) ?: stringResource(R.string.sayit_tab_lessons)
+                                name to { if (l != null) onLesson(l.id) else onLessons() }
+                            }
+                            app.ouilearn.data.ActivityKind.Reading -> {
+                                val id = last.targetId
+                                val name = if (reading?.id == id) {
+                                    reading?.let { fr(it.title) } ?: stringResource(R.string.today_reading_title)
+                                } else {
+                                    stringResource(R.string.today_reading_title)
+                                }
+                                val target = id ?: reading?.id
+                                val action: () -> Unit = { if (target != null) onReading(target) }
+                                name to action
+                            }
+                        }
+                        FilledTonalButton(
+                            onClick = onResume,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.padding(vertical = 2.dp),
+                            ) {
+                                Text(
+                                    stringResource(R.string.today_continue_where_left_off),
+                                    style = MaterialTheme.typography.labelMedium,
+                                )
+                                Text(
+                                    featureLabel,
+                                    style = MaterialTheme.typography.titleSmall,
+                                )
+                            }
+                        }
+                    }
+                }
+
+                val french = frenchUi()
+                var order = 3
+
+                ShortcutCard(
+                    icon = Icons.Outlined.SwapHoriz,
+                    title = stringResource(R.string.gender_title),
+                    body = stringResource(R.string.gender_today_body),
+                    onClick = onGender,
+                    modifier = Modifier.entrance(rememberEntrance(order++)),
+                )
+
+                if (untriaged > 0) {
+                    EasierWordsCard(
+                        count = untriaged,
+                        mixIntoNew = settings.mixEasierWords,
+                        onToggleMix = vm::setMixEasierWords,
+                        onSort = onTriage,
+                        onPick = onPickWords,
+                        modifier = Modifier.entrance(rememberEntrance(order++)),
+                    )
+                }
+
+                val focused = topics.filter { it.id in settings.topics }.joinToString(", ") { it.title(french) }
+                ShortcutCard(
+                    icon = Icons.Outlined.Category,
+                    title = stringResource(R.string.topics_title),
+                    body = if (focused.isEmpty()) stringResource(R.string.today_topics_none)
+                    else stringResource(R.string.today_topics_focus, focused),
+                    onClick = onTopics,
+                    modifier = Modifier.entrance(rememberEntrance(order++)),
+                )
+
+                lessons?.suggested?.firstOrNull()?.let { lesson ->
+                    LessonCard(lesson, lessons, french, onOpen = { onLesson(lesson.id) }, onAll = onLessons, modifier = Modifier.entrance(rememberEntrance(order++)))
+                }
+
+                reading?.let { text ->
+                    ReadingCard(
+                        text = text,
+                        onOpen = { onReading(text.id) },
+                        modifier = Modifier.entrance(rememberEntrance(order)),
                     )
                 }
             }
+        }
+    }
+}
 
-            val french = frenchUi()
-            var order = 3
-            lessons?.suggested?.firstOrNull()?.let { lesson ->
-                LessonCard(lesson, lessons, french, onOpen = { onLesson(lesson.id) }, onAll = onLessons, modifier = Modifier.entrance(rememberEntrance(order++)))
-            }
-
-            reading?.let { text ->
-                ShortcutCard(
-                    icon = Icons.AutoMirrored.Outlined.MenuBook,
-                    title = stringResource(R.string.today_reading_title),
-                    body = stringResource(
-                        if (text.kind == ReadingKind.Retold) R.string.today_reading_body_retold else R.string.today_reading_body,
-                        fr(text.title),
+/** A reading passage at the learner's level, styled like [LessonCard] with the passage title prominent. */
+@Composable
+private fun ReadingCard(text: ReadingText, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    OutlinedCard(onClick = onOpen, modifier = modifier.fillMaxWidth()) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconBadge(Icons.AutoMirrored.Outlined.MenuBook)
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    stringResource(R.string.today_reading_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(fr(text.title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(
+                        if (text.kind == ReadingKind.Retold) R.string.today_reading_meta_retold else R.string.today_reading_meta,
                         text.author,
                         text.minutes,
                     ),
-                    onClick = { onReading(text.id) },
-                    modifier = Modifier.entrance(rememberEntrance(order++)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-
-            if (untriaged > 0) {
-                EasierWordsCard(
-                    count = untriaged,
-                    mixIntoNew = settings.mixEasierWords,
-                    onToggleMix = vm::setMixEasierWords,
-                    onSort = onTriage,
-                    onPick = onPickWords,
-                    modifier = Modifier.entrance(rememberEntrance(order++)),
-                )
-            }
-
-            val focused = topics.filter { it.id in settings.topics }.joinToString(", ") { it.title(french) }
-            ShortcutCard(
-                icon = Icons.Outlined.Category,
-                title = stringResource(R.string.topics_title),
-                body = if (focused.isEmpty()) stringResource(R.string.today_topics_none)
-                else stringResource(R.string.today_topics_focus, focused),
-                onClick = onTopics,
-                modifier = Modifier.entrance(rememberEntrance(order++)),
-            )
-
-            ShortcutCard(
-                icon = Icons.Outlined.SwapHoriz,
-                title = stringResource(R.string.gender_title),
-                body = stringResource(R.string.gender_today_body),
-                onClick = onGender,
-                modifier = Modifier.entrance(rememberEntrance(order)),
-            )
+            Spacer(Modifier.width(12.dp))
+            Text(text.level.name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
     }
 }

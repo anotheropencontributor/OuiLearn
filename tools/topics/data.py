@@ -1051,7 +1051,7 @@ TOPICS = [
             #lx-laine-noun #lx-coton-noun #lx-soie-noun #lx-poche-noun #le-la-manche #lx-col-noun #lx-rayure-noun
             #lx-visage-noun #lx-oeil-noun #lx-nez-noun #lx-bouche-noun #lx-barbe-noun #lx-moustache-noun
             #lx-peau-noun #lx-poids-noun #lx-mince-adj #lx-grand-adj #lx-petit-adj #lx-beau-adj #lx-joli-adj
-            #lx-laid-adj #lx-age-adj #lx-jeune-adj #lx-blond-adj #lx-roux-adj #lx-chauve-adj #lx-lunettes-noun""",
+            #lx-laid-adj #lx-age-adj #lx-jeune-adj #lx-blond-adj #lx-roux-adj #lx-chauve-adj #lx-lunette-noun""",
         "entries": [],
     },
     {

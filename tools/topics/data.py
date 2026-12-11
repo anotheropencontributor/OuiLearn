@@ -839,7 +839,12 @@ TOPICS = [
               ex=[X("— On se voit à huit heures ? — Tiguidou !", "'See you at eight?' 'Perfect!'", "qc")],
               register="familier", region="qc",
               variants=[A("parfait"), A("nickel", "familier", "fr")],
-              notes="Playful and a bit old-fashioned; people often say it with a smile."),
+              notes="Playful and a bit old-fashioned; people often say it with a smile."),,
+            E("se-prendre-la-tete", "se prendre la tête", "B2", ["to get worked up","to argue","to overthink"], [X("Ne te prends pas la tête pour ça.", "Don't get worked up about it.")]),
+            E("avoir-la-peche", "avoir la pêche", "B1", ["to be full of energy","to feel great"], [X("Aujourd'hui, j'ai la pêche !", "I'm full of energy today!")]),
+            E("avoir-la-poisse", "avoir la poisse", "B2", ["to have bad luck","to be unlucky"], [X("J'ai encore raté le bus, j'ai vraiment la poisse.", "I missed the bus again; I'm really unlucky.")]),
+            E("etre-a-la-bourre", "être à la bourre", "B1", ["to be late","to be running behind"], [X("Dépêche-toi, on est à la bourre !", "Hurry up, we're running late.")]),
+            E("ca-me-saoule", "ça me saoule", "B2", ["that annoys me","I'm fed up with that"], [X("Ça me saoule de toujours attendre.", "I'm fed up with always having to wait.")])
         ],
     },
     {
@@ -952,7 +957,12 @@ TOPICS = [
             W("spoiler", "spoiler", "B1", ["to spoil (a plot)", "(nom) a spoiler"], pos="verbe",
               ex=[X("Ne me spoile pas la fin !", "Don't spoil the ending for me!")],
               register="familier",
-              synonyms=[A("divulgâcher", "courant", note="Coined in Québec, now in French dictionaries.")]),
+              synonyms=[A("divulgâcher", "courant", note="Coined in Québec, now in French dictionaries.")]),,
+            E("envoyer-un-vocal", "envoyer un vocal", "A2", ["to send a voice message"], [X("Je t'envoie un vocal, ce sera plus simple.", "I'll send you a voice message; it'll be easier.")]),
+            E("capture-decran", "une capture d'écran", "A2", ["a screenshot"], [X("Fais une capture d'écran pour me montrer le message.", "Take a screenshot to show me the message.")], type="word", gender="f", pos="nom"),
+            E("mettre-en-sourdine", "mettre en sourdine", "B1", ["to mute"], [X("J'ai mis cette conversation en sourdine.", "I muted this conversation.")]),
+            E("partager-une-publication", "partager une publication", "A2", ["to share a post"], [X("Elle a partagé la publication sur son profil.", "She shared the post on her profile.")]),
+            E("se-desabonner", "se désabonner", "B1", ["to unsubscribe","to unfollow"], [X("Je me suis désabonné de cette chaîne.", "I unsubscribed from this channel.")], type="word", pos="verbe")
         ],
     },
     {
@@ -1056,7 +1066,12 @@ TOPICS = [
               notes="A standard phrase in reports before a story is officially confirmed."),
             E("a-l-heure-ou", "à l'heure où", "C1", ["at a time when"],
               [X("À l'heure où les prix augmentent, chaque euro compte.", "At a time when prices are rising, every euro counts.")],
-              type="connector", synonyms=[A("alors que")]),
+              type="connector", synonyms=[A("alors que")]),,
+            E("source-fiable", "une source fiable", "B1", ["a reliable source"], [X("Il faut vérifier l'information auprès d'une source fiable.", "You should check the information with a reliable source.")], type="word", gender="f", pos="nom"),
+            E("selon-les-autorites", "selon les autorités", "B1", ["according to the authorities"], [X("Selon les autorités, la situation est sous contrôle.", "According to the authorities, the situation is under control.")]),
+            E("bilan-provisoire", "un bilan provisoire", "B2", ["a preliminary assessment","a provisional toll"], [X("Le bilan provisoire fait état de plusieurs blessés.", "The preliminary report mentions several injured people.")], type="word", gender="m", pos="nom"),
+            E("dementir-une-information", "démentir une information", "B2", ["to deny a report","to refute information"], [X("Le ministère a démenti cette information.", "The ministry denied the report.")]),
+            E("relayer-une-information", "relayer une information", "B2", ["to pass on information","to report information"], [X("Plusieurs médias ont relayé l'information.", "Several media outlets reported the information.")])
         ],
     },
     {
@@ -1112,7 +1127,12 @@ TOPICS = [
             E("rentree-litteraire", "la rentrée littéraire", "C1", ["the autumn publishing season"],
               [X("Plus de quatre cents romans sortent à la rentrée littéraire.", "More than four hundred novels come out in the autumn publishing season.")],
               gender="f", pos="nom", region="fr",
-              notes="Late August to October in France, when most new novels and the big literary prizes come out."),
+              notes="Late August to October in France, when most new novels and the big literary prizes come out."),,
+            E("assister-a-une-representation", "assister à une représentation", "B1", ["to attend a performance"], [X("Nous avons assisté à une représentation de la pièce.", "We attended a performance of the play.")]),
+            E("adaptation-cinematographique", "une adaptation cinématographique", "B2", ["a film adaptation"], [X("Le roman a fait l'objet d'une adaptation cinématographique.", "The novel was adapted for the screen.")], type="word", gender="f", pos="nom"),
+            E("jouer-un-role", "jouer un rôle", "A2", ["to play a role"], [X("Elle joue le rôle principal dans le film.", "She plays the lead role in the film.")]),
+            E("bande-originale", "une bande originale", "B1", ["a soundtrack"], [X("La bande originale du film a reçu un prix.", "The film soundtrack won an award.")], type="word", gender="f", pos="nom"),
+            E("etre-en-tournee", "être en tournée", "B1", ["to be on tour"], [X("Le groupe est en tournée au Canada cet été.", "The band is touring Canada this summer.")])
         ],
     },
 

@@ -367,7 +367,12 @@ class WordMarker(
             }
             if (negKey != null) {
                 val mid = slice.subList(1, slice.size - 1).dropWhile { it.text in NEG_CLITICS }
-                val matches = (mid.size == 1 && verbLemmas(mid[0].text, includeSelf = true).isNotEmpty()) ||
+                val middleLemmas = mid.singleOrNull()?.let { verbLemmas(it.text, includeSelf = true) }.orEmpty()
+                // In « n'allait que », keep the elided ne and lexical verb separately tappable,
+                // so « allait » resolves to aller. Auxiliary constructions such as « n'est que »
+                // and « n'a que » remain a single negation expression.
+                val matches = (mid.size == 1 && middleLemmas.isNotEmpty() &&
+                    (negKey != "ne que" || middleLemmas.any { it == "être" || it == "avoir" })) ||
                     (mid.size == 2 && mid[0].text in COMPOUND_AUX && verbLemmas(mid[1].text, includeSelf = true).isNotEmpty())
                 if (matches) {
                     lookupExpression(negKey)?.let { return it }

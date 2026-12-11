@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 11,
+ "version": 12,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -5199,6 +5199,619 @@
    ],
    "gender": "f",
    "pos": "nom"
+  },
+  {
+   "id": "tp-demi-soeur",
+   "type": "word",
+   "level": "A2",
+   "term": "demi-sœur",
+   "en": [
+    "half-sister"
+   ],
+   "examples": [
+    {
+     "fr": "Ma demi-sœur habite à Lyon.",
+     "en": "My half-sister lives in Lyon."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-enfant-unique",
+   "type": "construction",
+   "level": "A2",
+   "term": "être enfant unique",
+   "en": [
+    "to be an only child"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis enfant unique.",
+     "en": "I'm an only child."
+    }
+   ]
+  },
+  {
+   "id": "tp-vivre-en-couple",
+   "type": "expression",
+   "level": "B1",
+   "term": "vivre en couple",
+   "en": [
+    "to live as a couple",
+    "to live with a partner"
+   ],
+   "examples": [
+    {
+     "fr": "Ils vivent en couple depuis trois ans.",
+     "en": "They've been living together as a couple."
+    }
+   ]
+  },
+  {
+   "id": "tp-fonder-une-famille",
+   "type": "expression",
+   "level": "B1",
+   "term": "fonder une famille",
+   "en": [
+    "to start a family"
+   ],
+   "examples": [
+    {
+     "fr": "Ils aimeraient fonder une famille.",
+     "en": "They'd like to start a family."
+    }
+   ]
+  },
+  {
+   "id": "tp-garder-les-enfants",
+   "type": "expression",
+   "level": "A2",
+   "term": "garder les enfants",
+   "en": [
+    "to look after the children",
+    "to babysit"
+   ],
+   "examples": [
+    {
+     "fr": "Tu peux garder les enfants samedi soir ?",
+     "en": "Can you look after the kids on Saturday night?"
+    }
+   ]
+  },
+  {
+   "id": "tp-ca-vous-va",
+   "type": "construction",
+   "level": "A1",
+   "term": "ça vous va ?",
+   "en": [
+    "does it fit you?",
+    "does it suit you?"
+   ],
+   "examples": [
+    {
+     "fr": "Cette veste vous va ? — Oui, elle me va très bien.",
+     "en": "Does this jacket fit you? — Yes, it fits me very well."
+    }
+   ]
+  },
+  {
+   "id": "tp-etre-a-sa-taille",
+   "type": "expression",
+   "level": "A2",
+   "term": "être à sa taille",
+   "en": [
+    "to be the right size"
+   ],
+   "examples": [
+    {
+     "fr": "Ce pantalon n'est pas à ma taille.",
+     "en": "These trousers aren't my size."
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-les-boutiques",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire les boutiques",
+   "en": [
+    "to go shopping",
+    "to go round the shops"
+   ],
+   "examples": [
+    {
+     "fr": "On va faire les boutiques cet après-midi.",
+     "en": "We're going shopping this afternoon."
+    }
+   ]
+  },
+  {
+   "id": "tp-etre-trop-serre",
+   "type": "expression",
+   "level": "A2",
+   "term": "être trop serré(e)",
+   "en": [
+    "to be too tight"
+   ],
+   "examples": [
+    {
+     "fr": "Cette chemise est trop serrée aux épaules.",
+     "en": "This shirt is too tight around the shoulders."
+    }
+   ]
+  },
+  {
+   "id": "tp-etre-a-la-mode",
+   "type": "expression",
+   "level": "A2",
+   "term": "être à la mode",
+   "en": [
+    "to be fashionable",
+    "to be in fashion"
+   ],
+   "examples": [
+    {
+     "fr": "Les baskets blanches sont toujours à la mode.",
+     "en": "White trainers are still in fashion."
+    }
+   ]
+  },
+  {
+   "id": "tp-il-fait-beau",
+   "type": "construction",
+   "level": "A1",
+   "term": "il fait beau",
+   "en": [
+    "the weather is nice"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait beau aujourd'hui.",
+     "en": "The weather is nice today."
+    }
+   ]
+  },
+  {
+   "id": "tp-il-fait-mauvais",
+   "type": "construction",
+   "level": "A1",
+   "term": "il fait mauvais",
+   "en": [
+    "the weather is bad"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait mauvais, prends un parapluie.",
+     "en": "The weather is bad; take an umbrella."
+    }
+   ]
+  },
+  {
+   "id": "tp-il-y-a-du-soleil",
+   "type": "construction",
+   "level": "A1",
+   "term": "il y a du soleil",
+   "en": [
+    "it's sunny",
+    "there is sunshine"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a du soleil depuis ce matin.",
+     "en": "It's been sunny since this morning."
+    }
+   ]
+  },
+  {
+   "id": "tp-il-y-a-du-vent",
+   "type": "construction",
+   "level": "A1",
+   "term": "il y a du vent",
+   "en": [
+    "it's windy"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a beaucoup de vent sur la côte.",
+     "en": "It's very windy on the coast."
+    }
+   ]
+  },
+  {
+   "id": "tp-pleuvoir-a-verse",
+   "type": "expression",
+   "level": "B1",
+   "term": "pleuvoir à verse",
+   "en": [
+    "to rain heavily",
+    "to pour with rain"
+   ],
+   "examples": [
+    {
+     "fr": "On est restés à la maison parce qu'il pleuvait à verse.",
+     "en": "We stayed home because it was pouring with rain."
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-du-sport",
+   "type": "expression",
+   "level": "A1",
+   "term": "faire du sport",
+   "en": [
+    "to do sport",
+    "to exercise"
+   ],
+   "examples": [
+    {
+     "fr": "Je fais du sport deux fois par semaine.",
+     "en": "I exercise twice a week."
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-du-velo",
+   "type": "expression",
+   "level": "A1",
+   "term": "faire du vélo",
+   "en": [
+    "to ride a bike",
+    "to go cycling"
+   ],
+   "examples": [
+    {
+     "fr": "On fait du vélo le dimanche.",
+     "en": "We go cycling on Sundays."
+    }
+   ]
+  },
+  {
+   "id": "tp-entrainer",
+   "type": "word",
+   "level": "A2",
+   "term": "s'entraîner",
+   "en": [
+    "to train",
+    "to practise"
+   ],
+   "examples": [
+    {
+     "fr": "L'équipe s'entraîne trois fois par semaine.",
+     "en": "The team trains three times a week."
+    }
+   ],
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-etre-en-forme",
+   "type": "expression",
+   "level": "A2",
+   "term": "être en forme",
+   "en": [
+    "to be fit",
+    "to be in good shape"
+   ],
+   "examples": [
+    {
+     "fr": "Je marche tous les jours pour rester en forme.",
+     "en": "I walk every day to stay in shape."
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-match-nul",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire match nul",
+   "en": [
+    "to draw",
+    "to tie a game"
+   ],
+   "examples": [
+    {
+     "fr": "Les deux équipes ont fait match nul.",
+     "en": "The two teams drew."
+    }
+   ]
+  },
+  {
+   "id": "tp-se-lever",
+   "type": "word",
+   "level": "A1",
+   "term": "se lever",
+   "en": [
+    "to get up"
+   ],
+   "examples": [
+    {
+     "fr": "Je me lève à sept heures en semaine.",
+     "en": "I get up at seven on weekdays."
+    }
+   ],
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-se-coucher",
+   "type": "word",
+   "level": "A1",
+   "term": "se coucher",
+   "en": [
+    "to go to bed"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants se couchent à huit heures.",
+     "en": "The children go to bed at eight."
+    }
+   ],
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-se-reveiller",
+   "type": "word",
+   "level": "A1",
+   "term": "se réveiller",
+   "en": [
+    "to wake up"
+   ],
+   "examples": [
+    {
+     "fr": "Je me réveille avant le réveil.",
+     "en": "I wake up before the alarm."
+    }
+   ],
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-se-doucher",
+   "type": "word",
+   "level": "A1",
+   "term": "se doucher",
+   "en": [
+    "to shower",
+    "to have a shower"
+   ],
+   "examples": [
+    {
+     "fr": "Je me douche le matin.",
+     "en": "I shower in the morning."
+    }
+   ],
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-se-brosser-les-dents",
+   "type": "expression",
+   "level": "A1",
+   "term": "se brosser les dents",
+   "en": [
+    "to brush one's teeth"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut se brosser les dents après le petit-déjeuner.",
+     "en": "You should brush your teeth after breakfast."
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-la-vaisselle",
+   "type": "expression",
+   "level": "A1",
+   "term": "faire la vaisselle",
+   "en": [
+    "to do the dishes",
+    "to wash up"
+   ],
+   "examples": [
+    {
+     "fr": "Je fais la vaisselle après le dîner.",
+     "en": "I do the dishes after dinner."
+    }
+   ]
+  },
+  {
+   "id": "tp-en-face-de",
+   "type": "construction",
+   "level": "A1",
+   "term": "en face de",
+   "en": [
+    "opposite",
+    "across from"
+   ],
+   "examples": [
+    {
+     "fr": "La pharmacie est en face de la mairie.",
+     "en": "The pharmacy is opposite the town hall."
+    }
+   ]
+  },
+  {
+   "id": "tp-a-cote-de",
+   "type": "construction",
+   "level": "A1",
+   "term": "à côté de",
+   "en": [
+    "next to",
+    "beside"
+   ],
+   "examples": [
+    {
+     "fr": "La banque est à côté de la poste.",
+     "en": "The bank is next to the post office."
+    }
+   ]
+  },
+  {
+   "id": "tp-au-coin-de-la-rue",
+   "type": "expression",
+   "level": "A1",
+   "term": "au coin de la rue",
+   "en": [
+    "at the street corner"
+   ],
+   "examples": [
+    {
+     "fr": "Le café est au coin de la rue.",
+     "en": "The café is on the corner."
+    }
+   ]
+  },
+  {
+   "id": "tp-passage-pieton",
+   "type": "word",
+   "level": "A2",
+   "term": "passage piéton",
+   "en": [
+    "pedestrian crossing",
+    "crosswalk"
+   ],
+   "examples": [
+    {
+     "fr": "Traverse au passage piéton.",
+     "en": "Cross at the pedestrian crossing."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-rond-point",
+   "type": "word",
+   "level": "A2",
+   "term": "rond-point",
+   "en": [
+    "roundabout"
+   ],
+   "examples": [
+    {
+     "fr": "Au rond-point, prenez la deuxième sortie.",
+     "en": "At the roundabout, take the second exit."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-feu-rouge",
+   "type": "word",
+   "level": "A1",
+   "term": "feu rouge",
+   "en": [
+    "traffic light",
+    "red light"
+   ],
+   "examples": [
+    {
+     "fr": "Arrête-toi au feu rouge.",
+     "en": "Stop at the red light."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-faire-la-queue",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire la queue",
+   "en": [
+    "to queue",
+    "to stand in line"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut faire la queue à la caisse.",
+     "en": "You have to queue at the checkout."
+    }
+   ]
+  },
+  {
+   "id": "tp-ca-coute-combien",
+   "type": "construction",
+   "level": "A1",
+   "term": "ça coûte combien ?",
+   "en": [
+    "how much does it cost?"
+   ],
+   "examples": [
+    {
+     "fr": "Excusez-moi, ça coûte combien ?",
+     "en": "Excuse me, how much does it cost?"
+    }
+   ]
+  },
+  {
+   "id": "tp-etre-en-promotion",
+   "type": "expression",
+   "level": "A2",
+   "term": "être en promotion",
+   "en": [
+    "to be on sale",
+    "to be discounted"
+   ],
+   "examples": [
+    {
+     "fr": "Ces chaussures sont en promotion cette semaine.",
+     "en": "These shoes are on sale this week."
+    }
+   ]
+  },
+  {
+   "id": "tp-rendre-un-article",
+   "type": "expression",
+   "level": "A2",
+   "term": "rendre un article",
+   "en": [
+    "to return an item"
+   ],
+   "examples": [
+    {
+     "fr": "J'aimerais rendre cet article, s'il vous plaît.",
+     "en": "I'd like to return this item, please."
+    }
+   ]
+  },
+  {
+   "id": "tp-ticket-de-caisse",
+   "type": "word",
+   "level": "A2",
+   "term": "ticket de caisse",
+   "en": [
+    "receipt"
+   ],
+   "examples": [
+    {
+     "fr": "Gardez votre ticket de caisse.",
+     "en": "Keep your receipt."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "variants": [
+    {
+     "term": "reçu",
+     "gender": "m",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "tp-etre-rembourse",
+   "type": "expression",
+   "level": "A2",
+   "term": "être remboursé(e)",
+   "en": [
+    "to get a refund",
+    "to be reimbursed"
+   ],
+   "examples": [
+    {
+     "fr": "Si le produit est défectueux, vous pouvez être remboursé.",
+     "en": "If the product is faulty, you can get a refund."
+    }
+   ]
   }
  ],
  "topics": [
@@ -5790,7 +6403,7 @@
    "title": "Feelings and relationships",
    "summary": "Moods, emotions, friendship, love and conflict.",
    "entries": [
-    "lx-heureux-noun",
+    "lx-heureux-adj",
     "lx-triste-adj",
     "lx-fache-adj",
     "lx-inquiet-adj",
@@ -6139,7 +6752,18 @@
     "lx-divorce-noun",
     "lx-anniversaire-noun",
     "lx-fete-noun",
-    "lx-cadeau-noun"
+    "lx-cadeau-noun",
+    "lx-beau-pere-noun",
+    "lx-belle-mere-noun",
+    "lx-beau-frere-noun",
+    "lx-demi-frere-noun",
+    "lx-partenaire-noun",
+    "lx-fiance-noun",
+    "tp-demi-soeur",
+    "tp-enfant-unique",
+    "tp-vivre-en-couple",
+    "tp-fonder-une-famille",
+    "tp-garder-les-enfants"
    ]
   },
   {
@@ -6201,7 +6825,12 @@
     "lx-blond-adj",
     "lx-roux-adj",
     "lx-chauve-adj",
-    "lx-lunette-noun"
+    "lx-lunette-noun",
+    "tp-ca-vous-va",
+    "tp-etre-a-sa-taille",
+    "tp-faire-les-boutiques",
+    "tp-etre-trop-serre",
+    "tp-etre-a-la-mode"
    ]
   },
   {
@@ -6235,7 +6864,12 @@
     "lx-geler-verb",
     "lx-gel-noun",
     "lx-eclair-noun",
-    "lx-humide-adj"
+    "lx-humide-adj",
+    "tp-il-fait-beau",
+    "tp-il-fait-mauvais",
+    "tp-il-y-a-du-soleil",
+    "tp-il-y-a-du-vent",
+    "tp-pleuvoir-a-verse"
    ]
   },
   {
@@ -6274,7 +6908,13 @@
     "lx-parc-noun",
     "lx-jardin-noun",
     "lx-danse-noun",
-    "lx-concert-noun"
+    "lx-concert-noun",
+    "lx-nager-verb",
+    "tp-faire-du-sport",
+    "tp-faire-du-velo",
+    "tp-entrainer",
+    "tp-etre-en-forme",
+    "tp-faire-match-nul"
    ]
   },
   {
@@ -6289,7 +6929,6 @@
     "lx-coucher-verb",
     "lx-dormir-verb",
     "lx-laver-verb",
-    "lx-doucher-verb",
     "lx-douche-noun",
     "lx-habiller-verb",
     "lx-deshabiller-verb",
@@ -6320,7 +6959,14 @@
     "lx-journee-noun",
     "lx-nuit-noun",
     "lx-habitude-noun",
-    "lx-quotidien-noun"
+    "lx-quotidien-noun",
+    "grasse-matinee",
+    "tp-se-lever",
+    "tp-se-coucher",
+    "tp-se-reveiller",
+    "tp-se-doucher",
+    "tp-se-brosser-les-dents",
+    "tp-faire-la-vaisselle"
    ]
   },
   {
@@ -6373,7 +7019,13 @@
     "lx-permis-noun",
     "lx-garage-noun",
     "lx-panne-noun",
-    "lx-reparation-noun"
+    "lx-reparation-noun",
+    "tp-en-face-de",
+    "tp-a-cote-de",
+    "tp-au-coin-de-la-rue",
+    "tp-passage-pieton",
+    "tp-rond-point",
+    "tp-feu-rouge"
    ]
   },
   {
@@ -6411,7 +7063,13 @@
     "lx-retour-noun",
     "lx-article-noun",
     "lx-client-noun",
-    "lx-vendeur-noun"
+    "lx-vendeur-noun",
+    "tp-faire-la-queue",
+    "tp-ca-coute-combien",
+    "tp-etre-en-promotion",
+    "tp-rendre-un-article",
+    "tp-ticket-de-caisse",
+    "tp-etre-rembourse"
    ]
   }
  ]

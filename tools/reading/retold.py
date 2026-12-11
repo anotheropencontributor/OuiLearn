@@ -160,7 +160,7 @@ RETOLD = [
              "And the wolf carried him off into the forest to eat him, without further ado. The fable's moral comes at the very start: \"The strongest are always right.\""),
         ],
         note="Retold in simple B1 French after La Fontaine's sharp 1668 fable about power and unfair excuses: 'La raison du plus fort est toujours la meilleure.'",
-        glossary=[("agneau", "lamb"), ("affamé", "starving"), ("salir", "to make dirty"), ("sans autre forme de procès", "without further ado (literally: without any other kind of trial)")],
+        glossary=[("agneau", "lamb"), ("affamé", "starving"), ("salir", "to make dirty"), ("fable", "fable, short moral story"), ("sans autre forme de procès", "without further ado (literally: without any other kind of trial)")],
         lessons=["b1-agree", "b2-debate"],
     ),
     dict(

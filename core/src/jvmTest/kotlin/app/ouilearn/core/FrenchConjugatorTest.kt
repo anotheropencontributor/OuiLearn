@@ -241,4 +241,42 @@ class FrenchConjugatorTest {
         assertEquals("wash yourself!", app.ouilearn.core.text.EnglishVerbGloss.translate("to wash oneself", VerbTense.Imperatif, 0))
         assertEquals("let’s wash ourselves!", app.ouilearn.core.text.EnglishVerbGloss.translate("to wash oneself", VerbTense.Imperatif, 1))
     }
+
+    @Test
+    fun englishVerbGlossCleanAcrossAllBundledVerbs() {
+        val deckDir = generateSequence(File("").canonicalFile) { it.parentFile }
+            .map { File(it, "app/src/main/assets/deck") }
+            .first { File(it, "core.json").isFile }
+        val verbs = listOf("core.json", "frequency.json").flatMap { name ->
+            DeckParser.parse(File(deckDir, name).readText()).entries
+        }.filter { it.pos.orEmpty().lowercase().startsWith("verb") }
+
+        val badPatterns = listOf(
+            Regex("""[()]"""),
+            Regex("""\bmusts\b"""),
+            Regex("""\b(?:will|would|used to) (?:can|must)\b"""),
+            Regex("""\b(?:stoped|planed|prefered|droped|sliped|grabed|chated)\b"""),
+        )
+        val issues = mutableListOf<String>()
+        for (entry in verbs) {
+            val conj = FrenchConjugator.conjugate(entry.term, entry.pos) ?: continue
+            val en = entry.en.firstOrNull().orEmpty()
+            for ((tense, rows) in conj.tenses) {
+                for (i in rows.indices) {
+                    val gloss = app.ouilearn.core.text.EnglishVerbGloss.translate(en, tense, i)
+                    if (gloss.isNullOrBlank()) continue
+                    val body = gloss.removePrefix("(that) ")
+                    for (pat in badPatterns) {
+                        if (pat.containsMatchIn(body)) {
+                            issues += "${entry.id} ($en) $tense[$i]: '$gloss'"
+                        }
+                    }
+                    if (tense == VerbTense.Imperatif && "myself!" in gloss) {
+                        issues += "${entry.id} ($en) Imperatif[$i]: '$gloss'"
+                    }
+                }
+            }
+        }
+        assertTrue(issues.isEmpty(), "EnglishVerbGloss issues (${issues.size}):\n${issues.take(25).joinToString("\n")}")
+    }
 }

@@ -66,7 +66,7 @@ class WordMarkerTest {
     fun elisionsArticlesAndApostrophes() {
         assertEquals(listOf("école" to "ecole"), found("Je vais à l'école."))
         assertEquals(listOf("aujourd’hui" to "aujourdhui"), found("aujourd’hui"))
-        assertEquals(listOf("lever" to "lever"), found("Je vais me lever."))
+        assertEquals(listOf("me lever" to "lever"), found("Je vais me lever."))
     }
 
     @Test
@@ -194,10 +194,16 @@ class WordMarkerTest {
         }
         assertEquals("lx-pas-adv", id("Je ne sais pas.", "pas"))
         assertEquals("lx-pas-noun", id("Il a fait un pas en avant.", "pas"))
-        assertEquals("lx-etre-verb", id("Je suis allé au marché.", "suis"))
-        assertEquals("lx-aller-verb", id("Je suis allé au marché.", "allé"))
+        assertEquals("lx-etre-verb", id("Je suis ici.", "suis"))
+        assertEquals("lx-aller-verb", id("Je suis allé au marché.", "suis allé"))
+        assertEquals("lx-envoyer-verb", id("Oromase t'a envoyé.", "a envoyé"))
+        assertEquals("lx-souvenir-verb", id("Souviens-toi de ce pêcheur.", "Souviens-toi"))
+        assertEquals("lx-souvenir-verb", id("Il se souvient de tout.", "se souvient"))
+        assertEquals("grammar:se", id("Il se croyait sage.", "se"))
+        assertEquals("lx-croire-verb", id("Il se croyait sage.", "croyait"))
+        assertEquals("independamment-de", id("Indépendamment de toute discrimination.", "Indépendamment de"))
         assertEquals("lx-aller-verb", id("Il va pleuvoir.", "va"))
-        assertEquals("lx-etre-verb", id("J'ai été malade.", "été"))
+        assertEquals("lx-etre-verb", id("J'ai été malade.", "ai été"))
         assertEquals("lx-ete-noun", id("Cet été, on part.", "été"))
         assertEquals("lx-porter-verb", id("Il porte un manteau.", "porte"))
         assertEquals("lx-porte-noun", id("Ferme la porte.", "porte"))
@@ -290,6 +296,53 @@ class WordMarkerTest {
 
         assertTrue("rivalité" in resolvedIn("combray"))
         assertTrue("ô" in resolvedIn("il-pleure"))
+
+        // Every non-proper-noun word across all 29 reading texts must be covered by the decks + passage glossary.
+        val properNouns = setOf(
+            "amérique", "babylone", "blanquette", "canada", "candide", "carabas", "cendrillon",
+            "chapdelaine", "charles", "combray", "cunégonde", "césar", "eldorado", "etienne",
+            "europe", "françois", "français", "gordon", "harfleur", "horace", "ier", "ite",
+            "jesrad", "léon", "léonie", "louise", "marc", "marchiennes", "maria", "martin",
+            "maupassant", "missa", "moabdar", "montréal", "montsou", "méditerranée", "oromase",
+            "pangloss", "paquette", "paris", "perrault", "proust", "péribonka", "quint", "québec",
+            "renaude", "saint-laurent", "samuel", "seguin", "suède", "voltaire", "zadig", "étienne",
+        )
+        val uncovered = mutableListOf<String>()
+        val deadGloss = mutableListOf<String>()
+        for (text in reading.values) {
+            val glossary = text.glossary.map { MarkWord("glossary:${it.term}", it.term, it.en, Level.C2) }
+            val glossOnly = WordMarker(glossary, forms, emptyList())
+            val matchedGlossIds = text.paragraphs.flatMap { glossOnly.marks(it.fr) }.map { it.word.id }.toSet()
+            val joinedLower = (listOf(text.title) + text.paragraphs.map { it.fr })
+                .joinToString("\n").lowercase().replace('’', '\'')
+            for (g in text.glossary) {
+                val gid = "glossary:${g.term}"
+                if (gid !in matchedGlossIds) {
+                    val words = g.term.lowercase().replace('’', '\'')
+                        .replace(Regex("\\([^)]*\\)"), "")
+                        .replace("…", " ")
+                        .replace("...", " ")
+                        .split(Regex("\\s+"))
+                        .filter { it.length >= 3 && it !in setOf("dans", "avec", "pour", "faire", "avoir", "être", "sans", "plus", "tout", "pas", "son", "une", "des", "les") }
+                    val stemFound = words.isNotEmpty() && words.any { w -> w.take(minOf(w.length, 3)) in joinedLower }
+                    if (!stemFound) {
+                        deadGloss += "${text.id}: '${g.term}'"
+                    }
+                }
+            }
+            val marker = WordMarker(baseWords + glossary, forms, grammar)
+            val allTokens = text.paragraphs.flatMap { marker.tappable(it.fr) }
+            for (tok in allTokens) {
+                if (tok.word == null) {
+                    val lower = tok.text.lowercase()
+                    if (lower !in properNouns && lower.length > 1) {
+                        uncovered += "${text.id}: '${tok.text}'"
+                    }
+                }
+            }
+        }
+        assertTrue(deadGloss.isEmpty(), "Unused reading glossary terms (${deadGloss.size}):\n${deadGloss.joinToString("\n")}")
+        assertTrue(uncovered.isEmpty(), "Uncovered reading words (${uncovered.size}):\n${uncovered.distinct().joinToString("\n")}")
     }
 
     @Test

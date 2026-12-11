@@ -147,7 +147,13 @@
     <string name="browse_matched_form">Matches “%1$s”</string>
     <string name="browse_grammar_word">Grammar word</string>
     <string name="browse_include_grammar">Grammar words</string>
-    <string name="browse_include_verb_forms">Verb forms</string>
+    <string name="browse_include_grammar_help">Articles, pronouns, prepositions, and connectors</string>
+    <string name="browse_include_grammar_chip">+ Grammar words</string>
+    <string name="browse_include_verb_forms">Conjugated verb forms</string>
+    <string name="browse_include_verb_forms_help">Conjugated forms like aboie, irai, or suis alongside base verbs</string>
+    <string name="browse_include_verb_forms_chip">+ Verb forms</string>
+    <string name="browse_also_include">Also include in list</string>
+    <string name="browse_also_include_help">Adds extra entries to the list instead of narrowing it.</string>
     <string name="browse_verb_form">Verb form</string>
     <string name="browse_verb_form_of">%1$s · %2$s</string>
     <string name="browse_empty">No cards match.</string>
@@ -475,7 +481,10 @@
     <string name="mistakes_intro">Each one explains the mistake and the fix, with a few quick drills. Start with the ones you recognise in your own French.</string>
     <string name="mistakes_practise_mix">Practise a mix</string>
     <string name="mistakes_mix_title">Mixed practice</string>
-    <string name="mistakes_practise_this">Practise this (%d questions)</string>
+    <plurals name="mistakes_practise_this">
+        <item quantity="one">Practise this (%d question)</item>
+        <item quantity="other">Practise this (%d questions)</item>
+    </plurals>
     <string name="mistakes_right">Correct</string>
     <string name="mistakes_wrong">Incorrect</string>
     <string name="mistakes_type_here">Your answer</string>
@@ -514,7 +523,14 @@
 
     <string name="phrasebook_intro">Pick a situation to see the expressions that fit it, from formal to casual.</string>
     <string name="phrasebook_practise">Practise situations</string>
-    <string name="practise_question">What could you say? Try a %s way first, then think of others.</string>
+    <string name="practise_question">What could you say? Try %s first, then think of others.</string>
+    <string name="practise_register_formal">a formal way</string>
+    <string name="practise_register_neutral">an everyday way</string>
+    <string name="practise_register_informal">a casual way</string>
+    <string name="practise_register_slang">a slang way</string>
+    <string name="practise_register_vulgar">a blunt way</string>
+    <string name="practise_register_literary">a literary way</string>
+    <string name="practise_register_technical">a technical way</string>
     <string name="practise_reveal">Show expressions</string>
     <string name="practise_next">Next situation</string>
     <string name="practise_hint">Say your answer out loud before you reveal. To browse every situation, open Situations in the Learn tab.</string>
@@ -637,10 +653,13 @@
     <string name="speed_relaxed">Relaxed</string>
     <string name="gender_title">Le or la?</string>
     <string name="gender_today_body">Practise noun genders endlessly with exceptions, browse endings, and add words to study.</string>
-    <string name="gender_mode_infinite">Infinite mode</string>
-    <string name="gender_mode_infinite_help">Keep practising endlessly, with common exceptions mixed in</string>
-    <string name="gender_mode_endings">Practise ending rules</string>
-    <string name="gender_mode_endings_help">Flashcard masculine and feminine endings themselves</string>
+    <string name="gender_mode_title">Practice mode</string>
+    <string name="gender_mode_infinite">Infinite nouns</string>
+    <string name="gender_mode_infinite_help">Keep practising endlessly, with common exceptions mixed in and explained</string>
+    <string name="gender_mode_round">12-word round</string>
+    <string name="gender_mode_round_help">A short 12-noun quiz with a score at the end</string>
+    <string name="gender_mode_endings">Ending rules</string>
+    <string name="gender_mode_endings_help">Flashcard the masculine and feminine endings themselves</string>
     <string name="gender_start_infinite">Start practising</string>
     <string name="gender_start_endings">Practise endings</string>
     <string name="gender_infinite_status">%1$d right · %2$d answered</string>

@@ -98,6 +98,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit) {
             LinearProgressIndicator(
                 progress = { index.toFloat() / drills.size },
                 modifier = Modifier.fillMaxWidth(),
+                drawStopIndicator = {},
             )
             if (index >= drills.size) {
                 Finished(score, drills.size, onAgain = { round++ }, onDone = onBack)

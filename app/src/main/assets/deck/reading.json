@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "texts": [
   {
    "id": "corbeau-renard-simple",
@@ -584,6 +584,10 @@
      "en": "to make dirty"
     },
     {
+     "term": "fable",
+     "en": "fable, short moral story"
+    },
+    {
      "term": "sans autre forme de procès",
      "en": "without further ado (literally: without any other kind of trial)"
     }
@@ -789,6 +793,14 @@
     {
      "term": "à tout venant",
      "en": "to anyone who came by"
+    },
+    {
+     "term": "moindre",
+     "en": "least, slightest"
+    },
+    {
+     "term": "eh",
+     "en": "well, hey"
     }
    ],
    "lessons": [
@@ -825,6 +837,10 @@
     }
    ],
    "glossary": [
+    {
+     "term": "hé",
+     "en": "hey, ah"
+    },
     {
      "term": "perché",
      "en": "perched"
@@ -1002,6 +1018,10 @@
     {
      "term": "peine",
      "en": "sorrow, pain"
+    },
+    {
+     "term": "écœure",
+     "en": "sickens, disheartens (écœurer)"
     }
    ],
    "lessons": [
@@ -1164,6 +1184,10 @@
     {
      "term": "pistache",
      "en": "pistachio"
+    },
+    {
+     "term": "Inquisition",
+     "en": "the Inquisition"
     }
    ],
    "lessons": [
@@ -1326,6 +1350,22 @@
     {
      "term": "quant à",
      "en": "as for, regarding"
+    },
+    {
+     "term": "acception",
+     "en": "distinction, bias (ne faire acception de personne: to treat all equally)"
+    },
+    {
+     "term": "Charte",
+     "en": "Charter (f.)"
+    },
+    {
+     "term": "canadienne",
+     "en": "Canadian (f., m. canadien)"
+    },
+    {
+     "term": "justification",
+     "en": "justification (f.)"
     }
    ],
    "lessons": [
@@ -1418,6 +1458,10 @@
     {
      "term": "narine",
      "en": "nostril"
+    },
+    {
+     "term": "chaudement",
+     "en": "warmly"
     }
    ],
    "lessons": [
@@ -2063,6 +2107,10 @@
     {
      "term": "ne... guère",
      "en": "hardly, scarcely"
+    },
+    {
+     "term": "métamorphoses",
+     "en": "metamorphoses, transformations (métamorphose)"
     }
    ],
    "lessons": [
@@ -2095,10 +2143,6 @@
     }
    ],
    "glossary": [
-    {
-     "term": "point",
-     "en": "not at all (ne… point, literary equivalent of ne… pas)"
-    },
     {
      "term": "hasard",
      "en": "chance, randomness"
@@ -2138,6 +2182,14 @@
     {
      "term": "se soumit",
      "en": "submitted (se soumettre, passé simple)"
+    },
+    {
+     "term": "dixième",
+     "en": "tenth"
+    },
+    {
+     "term": "Providence",
+     "en": "Providence, divine guidance"
     }
    ],
    "lessons": [

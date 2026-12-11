@@ -77,6 +77,7 @@ import app.ouilearn.core.deck.Register
 import app.ouilearn.core.reading.GlossaryItem
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.TextWord
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
@@ -121,8 +122,33 @@ data class WordMarks(
     val underline: Boolean,
 ) {
     fun find(text: String): List<FoundWord> {
-        val own = glossary?.marks(text).orEmpty()
-        val rest = marker.tappable(text).filter { w -> own.none { it.start < w.end && w.start < it.end } }
+        val own = glossary?.marks(text).orEmpty().sortedBy { it.start }
+        val rest = ArrayList<TextWord>()
+        for (w in marker.tappable(text)) {
+            val overlaps = own.filter { it.start < w.end && w.start < it.end }
+            if (overlaps.isEmpty()) {
+                rest += w
+            } else {
+                // Re-mark any uncovered sub-ranges of this multi-word span so no word becomes dead text
+                // (e.g. glossary « point » overlapping « n'y a point » still leaves « n' », « y », « a » tappable).
+                var cursor = w.start
+                for (g in overlaps) {
+                    if (g.start > cursor) {
+                        val gap = text.substring(cursor, g.start)
+                        marker.tappable(gap).forEach { sub ->
+                            rest += sub.copy(start = sub.start + cursor, end = sub.end + cursor)
+                        }
+                    }
+                    cursor = maxOf(cursor, g.end)
+                }
+                if (cursor < w.end) {
+                    val gap = text.substring(cursor, w.end)
+                    marker.tappable(gap).forEach { sub ->
+                        rest += sub.copy(start = sub.start + cursor, end = sub.end + cursor)
+                    }
+                }
+            }
+        }
         return (
             own.map { FoundWord(it.start, it.end, text.substring(it.start, it.end), it.word, underline) } +
                 rest.map { w ->
@@ -226,19 +252,48 @@ class WordTools(
         _sheet.value = null
     }
 
-    /** Puts the open word at the front of the new cards, like "learn it" when sorting easier words. */
+    /** Puts the open word at the front of the new cards, creating a custom card for glossary terms. */
     fun learn() {
         val current = _sheet.value ?: return
-        val id = current.id ?: return
-        if (current.added || learningId == id) return
-        learningId = id
-        scope.launch {
-            try {
-                container.study.prioritise(id)
-                _sheet.update { if (it?.id == id) it.copy(status = WordStatus.Queued, added = true) else it }
-                onLearned(id)
-            } finally {
-                if (learningId == id) learningId = null
+        if (current.added) return
+        val id = current.id
+        if (id != null) {
+            if (learningId == id) return
+            learningId = id
+            scope.launch {
+                try {
+                    container.study.prioritise(id)
+                    _sheet.update { if (it?.id == id) it.copy(status = WordStatus.Queued, added = true) else it }
+                    onLearned(id)
+                } finally {
+                    if (learningId == id) learningId = null
+                }
+            }
+        } else if (current.status == WordStatus.NotInDeck && current.gloss.isNotBlank()) {
+            val key = "glossary:${current.term}"
+            if (learningId == key) return
+            learningId = key
+            scope.launch {
+                try {
+                    val level = container.settings.current().startLevel
+                    val entry = app.ouilearn.core.deck.Entry(
+                        id = "",
+                        type = if (' ' in current.term.trim()) app.ouilearn.core.deck.EntryType.Expression else app.ouilearn.core.deck.EntryType.Word,
+                        term = current.term,
+                        en = listOf(current.gloss),
+                        level = level,
+                    )
+                    val savedId = container.deck.saveCustom(entry)
+                    container.study.prioritise(savedId)
+                    _sheet.update {
+                        if (it?.id == null && it?.term == current.term) {
+                            it.copy(id = savedId, status = WordStatus.Queued, added = true)
+                        } else it
+                    }
+                    onLearned(savedId)
+                } finally {
+                    if (learningId == key) learningId = null
+                }
             }
         }
     }
@@ -423,7 +478,8 @@ fun WordSheet(
                 color = if (ui.added) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
-            if (ui.status == WordStatus.New && !ui.added) {
+            val canQuickAdd = (ui.status == WordStatus.New || (ui.status == WordStatus.NotInDeck && ui.gloss.isNotBlank())) && !ui.added
+            if (canQuickAdd) {
                 Button(onClick = onLearn, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.word_add)) }
             }
             if (ui.id != null && onOpenEntry != null) {
@@ -431,7 +487,7 @@ fun WordSheet(
                     Text(stringResource(R.string.word_open))
                 }
             }
-            if (ui.id == null && ui.status != WordStatus.Grammar && onMakeOwn != null) {
+            if (ui.id == null && ui.status != WordStatus.Grammar && !canQuickAdd && !ui.added && onMakeOwn != null) {
                 Button(onClick = { onMakeOwn(ui.term) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text(stringResource(R.string.word_make_own))
                 }

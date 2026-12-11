@@ -487,7 +487,11 @@ private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMark
 private fun PractisePage(ui: LessonUi, onAnswered: (Boolean) -> Unit, onNext: () -> Unit, onSpeak: (String) -> Unit) {
     val exercise = ui.round.getOrNull(ui.index) ?: return
     Column(Modifier.fillMaxSize().imePadding()) {
-        LinearProgressIndicator(progress = { ui.index.toFloat() / ui.round.size }, modifier = Modifier.fillMaxWidth())
+        LinearProgressIndicator(
+            progress = { ui.index.toFloat() / ui.round.size },
+            modifier = Modifier.fillMaxWidth(),
+            drawStopIndicator = {},
+        )
         ExerciseCard(
             exercise = exercise,
             key = "${ui.roundId}-${ui.index}",

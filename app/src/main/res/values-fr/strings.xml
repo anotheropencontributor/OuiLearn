@@ -137,7 +137,13 @@
     <string name="browse_matched_form">Correspond à « %1$s »</string>
     <string name="browse_grammar_word">Mot grammatical</string>
     <string name="browse_include_grammar">Mots grammaticaux</string>
-    <string name="browse_include_verb_forms">Formes verbales</string>
+    <string name="browse_include_grammar_help">Articles, pronoms, prépositions et connecteurs</string>
+    <string name="browse_include_grammar_chip">+ Mots grammaticaux</string>
+    <string name="browse_include_verb_forms">Formes verbales conjuguées</string>
+    <string name="browse_include_verb_forms_help">Formes conjuguées comme aboie, irai ou suis avec les verbes de base</string>
+    <string name="browse_include_verb_forms_chip">+ Formes verbales</string>
+    <string name="browse_also_include">Inclure aussi dans la liste</string>
+    <string name="browse_also_include_help">Ajoute des entrées supplémentaires au lieu de filtrer la liste.</string>
     <string name="browse_verb_form">Forme verbale</string>
     <string name="browse_verb_form_of">%1$s · %2$s</string>
     <string name="browse_empty">Aucune carte ne correspond.</string>
@@ -456,7 +462,10 @@
     <string name="mistakes_intro">Chaque fiche explique l’erreur et la bonne tournure, avec quelques exercices rapides. Les explications sont en anglais. Commencez par celles que vous reconnaissez dans votre propre français.</string>
     <string name="mistakes_practise_mix">S’entraîner sur un mélange</string>
     <string name="mistakes_mix_title">Entraînement mélangé</string>
-    <string name="mistakes_practise_this">S’entraîner (%d questions)</string>
+    <plurals name="mistakes_practise_this">
+        <item quantity="one">S’entraîner (%d question)</item>
+        <item quantity="other">S’entraîner (%d questions)</item>
+    </plurals>
     <string name="mistakes_right">Correct</string>
     <string name="mistakes_wrong">Incorrect</string>
     <string name="mistakes_type_here">Votre réponse</string>
@@ -495,7 +504,14 @@
 
     <string name="phrasebook_intro">Choisissez une situation pour voir les expressions qui conviennent, du soutenu au familier.</string>
     <string name="phrasebook_practise">S’entraîner aux situations</string>
-    <string name="practise_question">Que pourriez-vous dire ? Essayez d’abord en registre %s, puis pensez aux autres façons de le dire.</string>
+    <string name="practise_question">Que pourriez-vous dire ? Cherchez d’abord %s, puis pensez aux autres façons de le dire.</string>
+    <string name="practise_register_formal">une tournure soutenue</string>
+    <string name="practise_register_neutral">une tournure courante</string>
+    <string name="practise_register_informal">une tournure familière</string>
+    <string name="practise_register_slang">une tournure argotique</string>
+    <string name="practise_register_vulgar">une tournure vulgaire</string>
+    <string name="practise_register_literary">une tournure littéraire</string>
+    <string name="practise_register_technical">une tournure technique</string>
     <string name="practise_reveal">Voir les expressions</string>
     <string name="practise_next">Situation suivante</string>
     <string name="practise_hint">Dites votre réponse à voix haute avant de la révéler. Pour voir toutes les situations, ouvrez Situations dans l’onglet Apprendre.</string>
@@ -623,9 +639,12 @@
     <string name="speed_relaxed">Posée</string>
     <string name="gender_title">Le ou la ?</string>
     <string name="gender_today_body">Entraînez-vous au genre des noms en continu avec les exceptions, parcourez les terminaisons et ajoutez des mots à étudier.</string>
-    <string name="gender_mode_infinite">Mode infini</string>
-    <string name="gender_mode_infinite_help">Continuez à pratiquer sans limite, avec les exceptions courantes</string>
-    <string name="gender_mode_endings">Réviser les terminaisons</string>
+    <string name="gender_mode_title">Mode d’entraînement</string>
+    <string name="gender_mode_infinite">Noms en continu</string>
+    <string name="gender_mode_infinite_help">Pratiquez sans limite, avec les exceptions courantes expliquées au verso</string>
+    <string name="gender_mode_round">Série de 12 mots</string>
+    <string name="gender_mode_round_help">Une courte série de 12 noms avec un score à la fin</string>
+    <string name="gender_mode_endings">Règles de terminaison</string>
     <string name="gender_mode_endings_help">Révisez directement les terminaisons masculines et féminines</string>
     <string name="gender_start_infinite">Commencer la pratique</string>
     <string name="gender_start_endings">Réviser les terminaisons</string>

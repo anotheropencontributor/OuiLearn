@@ -34,6 +34,7 @@ class ReadingTest {
         assertEquals(texts.size, texts.map { it.id }.toSet().size)
         texts.forEach { t ->
             assertTrue(t.author.isNotBlank() && t.work.isNotBlank(), "${t.id}: needs an author and a work")
+            assertTrue(!t.note.isNullOrBlank(), "${t.id}: needs a short context note")
             assertTrue(t.paragraphs.isNotEmpty() && t.paragraphs.all { it.fr.isNotBlank() && it.en.isNotBlank() }, "${t.id}: empty paragraph")
             // Public domain everywhere OuiLearn is distributed (published before 1930) or official federal law open to reproduction.
             val openLaw = t.edition?.contains("Reproduction of Federal Law Order") == true

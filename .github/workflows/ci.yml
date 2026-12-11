@@ -24,12 +24,13 @@ jobs:
           persist-credentials: false
 
       # Quick checks first, so a stale file fails in seconds rather than after the build.
-      - name: Check Québec French strings, asset licences, source file notices and store text
+      - name: Check Québec French strings, asset licences, source file notices, repo checks and store text
         run: |
           python3 tools/build_quebec_strings.py --check
           python3 tools/check_assets.py
           python3 tools/license_headers.py --check
           python3 tools/check_store_text.py
+          python3 tools/check_repo.py
 
       - uses: ./.github/actions/android
 

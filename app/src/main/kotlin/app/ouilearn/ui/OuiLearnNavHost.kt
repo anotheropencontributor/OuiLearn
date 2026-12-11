@@ -106,7 +106,7 @@ import kotlinx.serialization.Serializable
 @Serializable object BrowseRoute
 @Serializable object ProgressRoute
 @Serializable object SettingsRoute
-@Serializable data class StudyRoute(val topic: String? = null)
+@Serializable data class StudyRoute(val topic: String? = null, val mode: String = app.ouilearn.data.StudyMode.All.name)
 @Serializable object TopicsRoute
 @Serializable object MistakesRoute
 @Serializable data class MistakeRoute(val id: String)
@@ -259,6 +259,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 Box(Modifier.fillMaxSize().padding(tabBottomPadding).consumeWindowInsets(tabBottomPadding)) {
                     TodayScreen(
                         onStudy = { nav.push(back, StudyRoute()) },
+                        onStudyReviews = { nav.push(back, StudyRoute(mode = app.ouilearn.data.StudyMode.ReviewsOnly.name)) },
+                        onStudyNew = { nav.push(back, StudyRoute(mode = app.ouilearn.data.StudyMode.NewOnly.name)) },
                         onStudyTopic = { nav.push(back, StudyRoute(it)) },
                         onTriage = { nav.push(back, TriageRoute) },
                         onPickWords = { nav.push(back, PickWordsRoute) },
@@ -460,8 +462,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             }
             composable<AboutRoute> { back -> SwipeBack(nav, back) { AboutScreen(onBack = { nav.pop(back) }) } }
             composable<StudyRoute> { back ->
+                val route = back.toRoute<StudyRoute>()
+                val mode = app.ouilearn.data.StudyMode.entries.firstOrNull { it.name == route.mode } ?: app.ouilearn.data.StudyMode.All
                 StudyScreen(
-                    topic = back.toRoute<StudyRoute>().topic,
+                    topic = route.topic,
+                    mode = mode,
                     onClose = { nav.pop(back) },
                     onOpenEntry = { nav.push(back, EntryRoute(it)) },
                 )

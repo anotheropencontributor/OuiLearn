@@ -126,8 +126,13 @@ import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun StudyScreen(topic: String?, onClose: () -> Unit, onOpenEntry: (String) -> Unit) {
-    val vm = appViewModel(key = "study-$topic") { StudyViewModel(it, topic) }
+fun StudyScreen(
+    topic: String?,
+    mode: app.ouilearn.data.StudyMode = app.ouilearn.data.StudyMode.All,
+    onClose: () -> Unit,
+    onOpenEntry: (String) -> Unit,
+) {
+    val vm = appViewModel(key = "study-$topic-${mode.name}") { StudyViewModel(it, topic, mode) }
     val state by vm.state.collectAsStateWithLifecycle()
     var menuOpen by remember { mutableStateOf(false) }
     var reportOpen by rememberSaveable { mutableStateOf(false) }
@@ -143,7 +148,13 @@ fun StudyScreen(topic: String?, onClose: () -> Unit, onOpenEntry: (String) -> Un
             TopAppBar(
                 title = {
                     if (!state.finished && !state.loading && state.waitingUntil == null) {
-                        Text(pluralStringResource(R.plurals.cards_left, state.remaining, state.remaining))
+                        val left = pluralStringResource(R.plurals.cards_left, state.remaining, state.remaining)
+                        val prefix = when (mode) {
+                            app.ouilearn.data.StudyMode.ReviewsOnly -> stringResource(R.string.study_mode_reviews)
+                            app.ouilearn.data.StudyMode.NewOnly -> stringResource(R.string.study_mode_new)
+                            app.ouilearn.data.StudyMode.All -> null
+                        }
+                        Text(if (prefix != null) "$prefix · $left" else left)
                     }
                 },
                 navigationIcon = {
@@ -204,7 +215,13 @@ fun StudyScreen(topic: String?, onClose: () -> Unit, onOpenEntry: (String) -> Un
             }
             when {
                 state.loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
-                state.finished -> Finished(state.reviewed, onClose)
+                state.finished -> Finished(
+                    state.reviewed,
+                    mode,
+                    state.settings.celebrations && state.celebration == null,
+                    state.settings.haptics,
+                    onClose,
+                )
                 state.waitingUntil != null -> Waiting(state.waitingUntil ?: 0L, state.remaining, vm::studyAhead, onClose)
                 else -> CardView(state, vm)
             }
@@ -293,42 +310,61 @@ private fun Waiting(until: Long, left: Int, onStudyNow: () -> Unit, onClose: () 
 }
 
 @Composable
-private fun Finished(reviewed: Int, onClose: () -> Unit) {
-    // A check mark that springs into place above the summary.
+private fun Finished(
+    reviewed: Int,
+    mode: app.ouilearn.data.StudyMode,
+    celebrations: Boolean,
+    hapticsEnabled: Boolean,
+    onClose: () -> Unit,
+) {
+    // A check mark that springs into place above the summary, with confetti when cards were completed.
     val animate = LocalAnimations.current
     val badge = remember { Animatable(if (animate) 0f else 1f) }
     val bounce = animSpring<Float>(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)
+    val haptics = rememberHaptics(hapticsEnabled)
     LaunchedEffect(Unit) {
+        if (reviewed > 0) haptics.confirm()
         badge.animateTo(1f, bounce)
     }
-    Column(
-        Modifier.fillMaxSize().padding(32.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        IconBadge(
-            Icons.Outlined.TaskAlt,
-            container = MaterialTheme.colorScheme.primaryContainer,
-            content = MaterialTheme.colorScheme.onPrimaryContainer,
-            size = 96.dp,
-            modifier = Modifier.graphicsLayer {
-                scaleX = badge.value
-                scaleY = badge.value
-                alpha = badge.value.coerceIn(0f, 1f)
-            },
-        )
-        Spacer(Modifier.height(24.dp))
-        Text(stringResource(R.string.study_done_title), style = MaterialTheme.typography.headlineSmall)
-        Spacer(Modifier.height(8.dp))
-        Text(
-            if (reviewed == 0) stringResource(R.string.study_nothing_due)
-            else pluralStringResource(R.plurals.study_done_body, reviewed, reviewed),
-            style = MaterialTheme.typography.bodyLarge,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(24.dp))
-        Button(onClick = onClose) { Text(stringResource(R.string.action_done)) }
+    val titleRes = when {
+        reviewed == 0 -> R.string.study_done_title
+        mode == app.ouilearn.data.StudyMode.ReviewsOnly -> R.string.study_done_reviews
+        mode == app.ouilearn.data.StudyMode.NewOnly -> R.string.study_done_new
+        else -> R.string.study_done_title
+    }
+    Box(Modifier.fillMaxSize()) {
+        if (reviewed > 0 && celebrations) {
+            Confetti(trigger = "study-finished-${mode.name}-$reviewed")
+        }
+        Column(
+            Modifier.fillMaxSize().padding(32.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            IconBadge(
+                Icons.Outlined.TaskAlt,
+                container = MaterialTheme.colorScheme.primaryContainer,
+                content = MaterialTheme.colorScheme.onPrimaryContainer,
+                size = 96.dp,
+                modifier = Modifier.graphicsLayer {
+                    scaleX = badge.value
+                    scaleY = badge.value
+                    alpha = badge.value.coerceIn(0f, 1f)
+                },
+            )
+            Spacer(Modifier.height(24.dp))
+            Text(stringResource(titleRes), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(8.dp))
+            Text(
+                if (reviewed == 0) stringResource(R.string.study_nothing_due)
+                else pluralStringResource(R.plurals.study_done_body, reviewed, reviewed),
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(24.dp))
+            Button(onClick = onClose) { Text(stringResource(R.string.action_done)) }
+        }
     }
 }
 

@@ -67,7 +67,11 @@ data class StudyUiState(
 
 data class Celebration(val streak: Int, val record: Boolean)
 
-class StudyViewModel(private val container: AppContainer, private val topic: String? = null) : ViewModel() {
+class StudyViewModel(
+    private val container: AppContainer,
+    private val topic: String? = null,
+    private val mode: app.ouilearn.data.StudyMode = app.ouilearn.data.StudyMode.All,
+) : ViewModel() {
     private val repo = container.study
     private val _state = MutableStateFlow(StudyUiState())
     val state: StateFlow<StudyUiState> = _state.asStateFlow()
@@ -95,7 +99,7 @@ class StudyViewModel(private val container: AppContainer, private val topic: Str
             bestBefore = today.streak.best
             val settings = container.settings.current()
             _state.update { it.copy(settings = settings) }
-            val cards = repo.buildQueue(settings, topic)
+            val cards = repo.buildQueue(settings, topic, mode)
             entries.putAll(container.deck.getAll(cards.map { it.entryId }.toSet()))
             notes.putAll(container.deck.notesFor(entries.keys))
             cards.filter { it.entryId in entries }.forEach { card ->

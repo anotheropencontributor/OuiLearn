@@ -32,20 +32,31 @@ import kotlinx.coroutines.flow.map
 
 data class Undo(val before: CardEntity, val reviewId: Long)
 
+/** Which slice of today's single FSRS queue to study in a session. */
+enum class StudyMode { All, ReviewsOnly, NewOnly }
+
 class StudyRepository(private val db: OuiDatabase) {
 
     fun scheduler(settings: Settings) = Fsrs(desiredRetention = settings.desiredRetention.toDouble().coerceIn(0.7, 0.99))
 
-    suspend fun buildQueue(settings: Settings, topic: String? = null, now: Long = System.currentTimeMillis()): List<CardEntity> {
+    suspend fun buildQueue(
+        settings: Settings,
+        topic: String? = null,
+        mode: StudyMode = StudyMode.All,
+        now: Long = System.currentTimeMillis(),
+    ): List<CardEntity> {
         val day = StudyDay(settings.dayStartHour)
         val dayStart = day.start(now)
         val directions = settings.directions.directions.map { it.name }
         val regions = settings.regionsToStudy.map { it.name }
 
+        val includeReviews = mode != StudyMode.NewOnly
+        val includeNew = mode != StudyMode.ReviewsOnly
+
         // Only reviews of graduated cards count against the limit, so the steps of today's new cards
         // and of forgotten cards never crowd out the reviews that are due.
-        val reviewsLeft = (settings.maxReviewsPerDay - db.reviews().countGraduatedSince(dayStart)).coerceAtLeast(0)
-        val learning = db.cards().learning(
+        val reviewsLeft = if (!includeReviews) 0 else (settings.maxReviewsPerDay - db.reviews().countGraduatedSince(dayStart)).coerceAtLeast(0)
+        val learning = if (!includeReviews) emptyList() else db.cards().learning(
             until = day.end(now),
             directions = directions,
             regions = regions,
@@ -66,6 +77,8 @@ class StudyRepository(private val db: OuiDatabase) {
             limit = reviewsLeft * 2 + learningIds.size,
         ).filter { it.entryId !in learningIds }.distinctBy { it.entryId }.shuffled().take(reviewsLeft)
         val busy = learningIds + reviews.map { it.entryId }
+
+        if (!includeNew) return learning + reviews
 
         val introduced = db.cards().introducedSince(dayStart)
         // A topic session is something the learner asked for, so it gets a few new cards even

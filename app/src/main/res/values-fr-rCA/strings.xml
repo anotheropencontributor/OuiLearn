@@ -26,6 +26,10 @@
 
     <string name="today_due">À revoir</string>
     <string name="today_new">Nouvelles cartes</string>
+    <string name="today_review_only">Révisions seules</string>
+    <string name="today_new_only">Nouveaux seuls</string>
+    <string name="today_all_done_short">À jour</string>
+    <string name="today_section_explore">Pratiquer et explorer</string>
     <string name="today_start">Commencer</string>
     <string name="today_continue">Continuer</string>
     <string name="today_all_caught_up">C’est tout pour aujourd’hui. De nouvelles cartes arrivent demain, ou vous pouvez augmenter la limite quotidienne dans les réglages.</string>
@@ -71,7 +75,11 @@
     <string name="study_in_french">Comment le dit-on en français?</string>
     <string name="study_type_french">Votre réponse en français</string>
     <string name="study_type_english">Votre réponse en anglais</string>
+    <string name="study_mode_reviews">Révisions</string>
+    <string name="study_mode_new">Nouvelles cartes</string>
     <string name="study_done_title">C’est tout pour l’instant</string>
+    <string name="study_done_reviews">Toutes les révisions sont terminées!</string>
+    <string name="study_done_new">Nouvelles cartes terminées!</string>
     <string name="study_nothing_due">Rien à revoir pour le moment.</string>
     <plurals name="study_done_body">
         <item quantity="one">Vous avez révisé %d carte pendant cette séance.</item>

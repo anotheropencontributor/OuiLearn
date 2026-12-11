@@ -35,8 +35,9 @@ class ReadingTest {
         texts.forEach { t ->
             assertTrue(t.author.isNotBlank() && t.work.isNotBlank(), "${t.id}: needs an author and a work")
             assertTrue(t.paragraphs.isNotEmpty() && t.paragraphs.all { it.fr.isNotBlank() && it.en.isNotBlank() }, "${t.id}: empty paragraph")
-            // Public domain everywhere OuiLearn is distributed: published before 1930.
-            assertTrue(t.year < 1930, "${t.id}: ${t.year} is too recent to be sure it is in the public domain")
+            // Public domain everywhere OuiLearn is distributed (published before 1930) or official federal law open to reproduction.
+            val openLaw = t.edition?.contains("Reproduction of Federal Law Order") == true
+            assertTrue(t.year < 1930 || openLaw, "${t.id}: ${t.year} is too recent to be sure it is in the public domain")
             if (t.kind == ReadingKind.Original) assertTrue(!t.edition.isNullOrBlank(), "${t.id}: an original names its edition")
         }
     }

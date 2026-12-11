@@ -140,7 +140,6 @@ data class BrowseFilter(
     val type: EntryType? = null,
     val region: Region? = null,
     val customOnly: Boolean = false,
-    val includeGrammar: Boolean = true,
     val includeVerbForms: Boolean = false,
     val sort: BrowseSort = BrowseSort.Alphabetical,
 ) {
@@ -148,7 +147,7 @@ data class BrowseFilter(
         get() = status != null || type != null || region != null || customOnly
 
     val activeCount: Int
-        get() = listOf(status != null, level != null, type != null, region != null, customOnly, !includeGrammar, includeVerbForms).count { it }
+        get() = listOf(status != null, level != null, type != null, region != null, customOnly, includeVerbForms).count { it }
 
     val canReset: Boolean
         get() = activeCount > 0 || sort != BrowseSort.Alphabetical
@@ -315,18 +314,15 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
         val grammarItems = when {
             f.hidesReferenceWords -> emptyList()
             !search.isEmpty -> {
-                if (lookup.grammar.isNotEmpty() && (entryItems.isEmpty() || lookup.singleWord || f.includeGrammar)) {
+                if (lookup.grammar.isNotEmpty() && (entryItems.isEmpty() || lookup.singleWord)) {
                     lookup.grammar
-                } else if (f.includeGrammar) {
+                } else {
                     marker.allGrammarWords().filter { g ->
                         search.matches("${g.term} ${g.gloss} ${g.note.orEmpty()}")
                     }
-                } else {
-                    emptyList()
                 }
             }
-            f.includeGrammar -> marker.allGrammarWords()
-            else -> emptyList()
+            else -> marker.allGrammarWords()
         }.filter { g ->
             (f.level == null || g.level == f.level) &&
                 g.term.lowercase().replace('’', '\'') !in deckTerms
@@ -374,7 +370,6 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
     fun type(t: EntryType?) = filter.update { it.copy(type = if (it.type == t) null else t) }
     fun region(r: Region?) = filter.update { it.copy(region = if (it.region == r) null else r) }
     fun toggleCustom() = filter.update { it.copy(customOnly = !it.customOnly) }
-    fun toggleGrammar() = filter.update { it.copy(includeGrammar = !it.includeGrammar) }
     fun toggleVerbForms() = filter.update { it.copy(includeVerbForms = !it.includeVerbForms) }
     fun sort(s: BrowseSort) = filter.update { it.copy(sort = s) }
     fun clearFilters() = filter.update {
@@ -384,7 +379,6 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             type = null,
             region = null,
             customOnly = false,
-            includeGrammar = true,
             includeVerbForms = false,
             sort = BrowseSort.Alphabetical,
         )
@@ -755,7 +749,6 @@ fun BrowseScreen(
             onType = vm::type,
             onRegion = vm::region,
             onToggleCustom = vm::toggleCustom,
-            onToggleGrammar = vm::toggleGrammar,
             onToggleVerbForms = vm::toggleVerbForms,
             onClear = vm::clearFilters,
             onDismiss = { showFilters = false },
@@ -773,7 +766,6 @@ private fun BrowseFilterSheet(
     onType: (EntryType?) -> Unit,
     onRegion: (Region?) -> Unit,
     onToggleCustom: () -> Unit,
-    onToggleGrammar: () -> Unit,
     onToggleVerbForms: () -> Unit,
     onClear: () -> Unit,
     onDismiss: () -> Unit,
@@ -859,12 +851,6 @@ private fun BrowseFilterSheet(
                     stringResource(R.string.browse_also_include_help),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                IncludeToggleRow(
-                    title = stringResource(R.string.browse_include_grammar),
-                    summary = stringResource(R.string.browse_include_grammar_help),
-                    checked = filter.includeGrammar,
-                    onToggle = onToggleGrammar,
                 )
                 IncludeToggleRow(
                     title = stringResource(R.string.browse_include_verb_forms),

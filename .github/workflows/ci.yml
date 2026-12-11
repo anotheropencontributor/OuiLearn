@@ -71,11 +71,15 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: Name debug APK for direct download
+        if: success()
+        run: cp app/build/outputs/apk/debug/*.apk build/ouilearn-debug.apk
+
       - uses: actions/upload-artifact@v7
         if: success()
         with:
-          name: ouilearn-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: build/ouilearn-debug.apk
+          archive: false
           retention-days: 14
 
       - uses: actions/upload-artifact@v7

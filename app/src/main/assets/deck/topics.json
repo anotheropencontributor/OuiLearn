@@ -5830,7 +5830,7 @@
   },
   {
    "id": "tp-periode-dessai",
-   "term": "une période d'essai",
+   "term": "période d'essai",
    "level": "B1",
    "en": [
     "a probationary period"
@@ -5877,7 +5877,7 @@
   },
   {
    "id": "tp-fiche-de-poste",
-   "term": "une fiche de poste",
+   "term": "fiche de poste",
    "level": "B2",
    "en": [
     "a job description"
@@ -5909,7 +5909,7 @@
   },
   {
    "id": "tp-augmentation-salaire",
-   "term": "une augmentation de salaire",
+   "term": "augmentation de salaire",
    "level": "B1",
    "en": [
     "a pay rise",
@@ -6003,7 +6003,7 @@
   },
   {
    "id": "tp-effet-secondaire",
-   "term": "un effet secondaire",
+   "term": "effet secondaire",
    "level": "B1",
    "en": [
     "a side effect"
@@ -6020,7 +6020,7 @@
   },
   {
    "id": "tp-salle-dattente",
-   "term": "une salle d'attente",
+   "term": "salle d'attente",
    "level": "A2",
    "en": [
     "a waiting room"
@@ -6068,7 +6068,7 @@
   },
   {
    "id": "tp-douleur-chronique",
-   "term": "une douleur chronique",
+   "term": "douleur chronique",
    "level": "B2",
    "en": [
     "chronic pain"
@@ -6085,7 +6085,7 @@
   },
   {
    "id": "tp-soins-dentaires",
-   "term": "les soins dentaires",
+   "term": "soins dentaires",
    "level": "B1",
    "en": [
     "dental care"
@@ -6102,7 +6102,7 @@
   },
   {
    "id": "tp-bagage-a-main",
-   "term": "un bagage à main",
+   "term": "bagage à main",
    "level": "A2",
    "en": [
     "hand luggage",
@@ -6120,7 +6120,7 @@
   },
   {
    "id": "tp-carte-embarquement",
-   "term": "une carte d'embarquement",
+   "term": "carte d'embarquement",
    "level": "A2",
    "en": [
     "a boarding pass"
@@ -6184,7 +6184,7 @@
   },
   {
    "id": "tp-chambre-double",
-   "term": "une chambre double",
+   "term": "chambre double",
    "level": "A2",
    "en": [
     "a double room"
@@ -6201,7 +6201,7 @@
   },
   {
    "id": "tp-taxe-de-sejour",
-   "term": "une taxe de séjour",
+   "term": "taxe de séjour",
    "level": "B1",
    "en": [
     "a tourist tax",
@@ -6313,7 +6313,7 @@
   },
   {
    "id": "tp-allergie-alimentaire",
-   "term": "une allergie alimentaire",
+   "term": "allergie alimentaire",
    "level": "B1",
    "en": [
     "a food allergy"
@@ -6346,7 +6346,7 @@
   },
   {
    "id": "tp-depot-de-garantie",
-   "term": "un dépôt de garantie",
+   "term": "dépôt de garantie",
    "level": "B1",
    "en": [
     "a security deposit"
@@ -6363,7 +6363,7 @@
   },
   {
    "id": "tp-preavis",
-   "term": "un préavis",
+   "term": "préavis",
    "level": "B2",
    "en": [
     "notice period",
@@ -6381,7 +6381,7 @@
   },
   {
    "id": "tp-fuite-deau",
-   "term": "une fuite d'eau",
+   "term": "fuite d'eau",
    "level": "A2",
    "en": [
     "a water leak"
@@ -6398,7 +6398,7 @@
   },
   {
    "id": "tp-panne-de-chauffage",
-   "term": "une panne de chauffage",
+   "term": "panne de chauffage",
    "level": "B1",
    "en": [
     "a heating breakdown"
@@ -6445,7 +6445,7 @@
   },
   {
    "id": "tp-voisinage",
-   "term": "le voisinage",
+   "term": "voisinage",
    "level": "B1",
    "en": [
     "the neighbourhood",
@@ -6463,7 +6463,7 @@
   },
   {
    "id": "tp-carte-de-debit",
-   "term": "une carte de débit",
+   "term": "carte de débit",
    "level": "A2",
    "en": [
     "a debit card"
@@ -6480,7 +6480,7 @@
   },
   {
    "id": "tp-carte-de-credit",
-   "term": "une carte de crédit",
+   "term": "carte de crédit",
    "level": "A2",
    "en": [
     "a credit card"
@@ -6497,7 +6497,7 @@
   },
   {
    "id": "tp-paiement-sans-contact",
-   "term": "un paiement sans contact",
+   "term": "paiement sans contact",
    "level": "B1",
    "en": [
     "a contactless payment"
@@ -6514,7 +6514,7 @@
   },
   {
    "id": "tp-releve-bancaire",
-   "term": "un relevé bancaire",
+   "term": "relevé bancaire",
    "level": "B1",
    "en": [
     "a bank statement"
@@ -6531,7 +6531,7 @@
   },
   {
    "id": "tp-prelevement-automatique",
-   "term": "un prélèvement automatique",
+   "term": "prélèvement automatique",
    "level": "B2",
    "en": [
     "a direct debit",
@@ -6549,7 +6549,7 @@
   },
   {
    "id": "tp-frais-bancaires",
-   "term": "les frais bancaires",
+   "term": "frais bancaires",
    "level": "B1",
    "en": [
     "bank charges",
@@ -6567,7 +6567,7 @@
   },
   {
    "id": "tp-facture-impayee",
-   "term": "une facture impayée",
+   "term": "facture impayée",
    "level": "B2",
    "en": [
     "an unpaid bill"
@@ -6599,7 +6599,7 @@
   },
   {
    "id": "tp-taux-interet",
-   "term": "un taux d'intérêt",
+   "term": "taux d'intérêt",
    "level": "B2",
    "en": [
     "an interest rate"
@@ -6631,7 +6631,7 @@
   },
   {
    "id": "tp-justificatif-domicile",
-   "term": "un justificatif de domicile",
+   "term": "justificatif de domicile",
    "level": "B1",
    "en": [
     "proof of address",
@@ -6649,7 +6649,7 @@
   },
   {
    "id": "tp-acte-naissance",
-   "term": "un acte de naissance",
+   "term": "acte de naissance",
    "level": "B1",
    "en": [
     "a birth certificate"
@@ -6666,7 +6666,7 @@
   },
   {
    "id": "tp-piece-identite",
-   "term": "une pièce d'identité",
+   "term": "pièce d'identité",
    "level": "A2",
    "en": [
     "an identity document",
@@ -6684,7 +6684,7 @@
   },
   {
    "id": "tp-casier-judiciaire",
-   "term": "un casier judiciaire",
+   "term": "casier judiciaire",
    "level": "B2",
    "en": [
     "a criminal record"
@@ -6732,7 +6732,7 @@
   },
   {
    "id": "tp-garde-a-vue",
-   "term": "une garde à vue",
+   "term": "garde à vue",
    "level": "B2",
    "en": [
     "police custody"
@@ -6749,7 +6749,7 @@
   },
   {
    "id": "tp-date-limite",
-   "term": "une date limite",
+   "term": "date limite",
    "level": "A2",
    "en": [
     "a deadline",
@@ -6800,7 +6800,7 @@
   },
   {
    "id": "tp-nom-utilisateur",
-   "term": "un nom d'utilisateur",
+   "term": "nom d'utilisateur",
    "level": "A2",
    "en": [
     "a username"
@@ -6817,7 +6817,7 @@
   },
   {
    "id": "tp-identifiant",
-   "term": "un identifiant",
+   "term": "identifiant",
    "level": "B1",
    "en": [
     "a login",
@@ -6835,7 +6835,7 @@
   },
   {
    "id": "tp-lien-hypertexte",
-   "term": "un lien hypertexte",
+   "term": "lien hypertexte",
    "level": "B1",
    "en": [
     "a hyperlink"
@@ -6852,7 +6852,7 @@
   },
   {
    "id": "tp-mode-avion",
-   "term": "le mode avion",
+   "term": "mode avion",
    "level": "A2",
    "en": [
     "airplane mode"
@@ -6869,7 +6869,7 @@
   },
   {
    "id": "tp-hameconnage",
-   "term": "l'hameçonnage",
+   "term": "hameçonnage",
    "level": "C1",
    "en": [
     "phishing"
@@ -6886,7 +6886,7 @@
   },
   {
    "id": "tp-stockage-en-ligne",
-   "term": "le stockage en ligne",
+   "term": "stockage en ligne",
    "level": "B1",
    "en": [
     "online storage",
@@ -6904,7 +6904,7 @@
   },
   {
    "id": "tp-biodiversite",
-   "term": "la biodiversité",
+   "term": "biodiversité",
    "level": "B2",
    "en": [
     "biodiversity"
@@ -6921,7 +6921,7 @@
   },
   {
    "id": "tp-espece-menacee",
-   "term": "une espèce menacée",
+   "term": "espèce menacée",
    "level": "B1",
    "en": [
     "an endangered species"
@@ -6938,7 +6938,7 @@
   },
   {
    "id": "tp-dechets-menagers",
-   "term": "les déchets ménagers",
+   "term": "déchets ménagers",
    "level": "B1",
    "en": [
     "household waste"
@@ -6955,7 +6955,7 @@
   },
   {
    "id": "tp-compost",
-   "term": "le compost",
+   "term": "compost",
    "level": "A2",
    "en": [
     "compost"
@@ -6972,7 +6972,7 @@
   },
   {
    "id": "tp-energies-fossiles",
-   "term": "les énergies fossiles",
+   "term": "énergies fossiles",
    "level": "B2",
    "en": [
     "fossil fuels"
@@ -6989,7 +6989,7 @@
   },
   {
    "id": "tp-panneau-solaire",
-   "term": "un panneau solaire",
+   "term": "panneau solaire",
    "level": "B1",
    "en": [
     "a solar panel"
@@ -7006,7 +7006,7 @@
   },
   {
    "id": "tp-tri-selectif",
-   "term": "le tri sélectif",
+   "term": "tri sélectif",
    "level": "B1",
    "en": [
     "recycling",
@@ -7024,7 +7024,7 @@
   },
   {
    "id": "tp-voie-cyclable",
-   "term": "une voie cyclable",
+   "term": "voie cyclable",
    "level": "B1",
    "en": [
     "a cycle lane",
@@ -7042,7 +7042,7 @@
   },
   {
    "id": "tp-vote-blanc",
-   "term": "un vote blanc",
+   "term": "vote blanc",
    "level": "B2",
    "en": [
     "a blank vote"
@@ -7059,7 +7059,7 @@
   },
   {
    "id": "tp-taux-participation",
-   "term": "un taux de participation",
+   "term": "taux de participation",
    "level": "B2",
    "en": [
     "a voter turnout rate"
@@ -7076,7 +7076,7 @@
   },
   {
    "id": "tp-campagne-electorale",
-   "term": "une campagne électorale",
+   "term": "campagne électorale",
    "level": "B1",
    "en": [
     "an election campaign"
@@ -7093,7 +7093,7 @@
   },
   {
    "id": "tp-droit-de-vote",
-   "term": "le droit de vote",
+   "term": "droit de vote",
    "level": "A2",
    "en": [
     "the right to vote"
@@ -7110,7 +7110,7 @@
   },
   {
    "id": "tp-pouvoir-executif",
-   "term": "le pouvoir exécutif",
+   "term": "pouvoir exécutif",
    "level": "B2",
    "en": [
     "the executive branch"
@@ -7127,7 +7127,7 @@
   },
   {
    "id": "tp-collectivite-territoriale",
-   "term": "une collectivité territoriale",
+   "term": "collectivité territoriale",
    "level": "C1",
    "en": [
     "a local authority"
@@ -7235,7 +7235,7 @@
   },
   {
    "id": "tp-emploi-du-temps",
-   "term": "un emploi du temps",
+   "term": "emploi du temps",
    "level": "A2",
    "en": [
     "a timetable",
@@ -7253,7 +7253,7 @@
   },
   {
    "id": "tp-salle-de-classe",
-   "term": "une salle de classe",
+   "term": "salle de classe",
    "level": "A1",
    "en": [
     "a classroom"
@@ -7270,7 +7270,7 @@
   },
   {
    "id": "tp-expose-oral",
-   "term": "un exposé oral",
+   "term": "exposé oral",
    "level": "B1",
    "en": [
     "an oral presentation"
@@ -7318,7 +7318,7 @@
   },
   {
    "id": "tp-frais-de-scolarite",
-   "term": "les frais de scolarité",
+   "term": "frais de scolarité",
    "level": "B2",
    "en": [
     "tuition fees"
@@ -7335,7 +7335,7 @@
   },
   {
    "id": "tp-travaux-pratiques",
-   "term": "les travaux pratiques",
+   "term": "travaux pratiques",
    "level": "B1",
    "en": [
     "practical classes",
@@ -7353,7 +7353,7 @@
   },
   {
    "id": "tp-famille-recomposee",
-   "term": "une famille recomposée",
+   "term": "famille recomposée",
    "level": "B2",
    "en": [
     "a blended family",
@@ -7371,7 +7371,7 @@
   },
   {
    "id": "tp-garde-partagee",
-   "term": "la garde partagée",
+   "term": "garde partagée",
    "level": "B1",
    "en": [
     "shared custody"
@@ -7388,7 +7388,7 @@
   },
   {
    "id": "tp-petit-enfant",
-   "term": "un petit-enfant",
+   "term": "petit-enfant",
    "level": "A2",
    "en": [
     "a grandchild"
@@ -7436,7 +7436,7 @@
   },
   {
    "id": "tp-conge-parental",
-   "term": "un congé parental",
+   "term": "congé parental",
    "level": "B2",
    "en": [
     "parental leave"
@@ -7453,7 +7453,7 @@
   },
   {
    "id": "tp-cabine-dessayage",
-   "term": "une cabine d'essayage",
+   "term": "cabine d'essayage",
    "level": "A2",
    "en": [
     "a fitting room",
@@ -7501,7 +7501,7 @@
   },
   {
    "id": "tp-fermeture-eclair",
-   "term": "une fermeture éclair",
+   "term": "fermeture éclair",
    "level": "A2",
    "en": [
     "a zip",
@@ -7519,7 +7519,7 @@
   },
   {
    "id": "tp-impermeable",
-   "term": "un imperméable",
+   "term": "imperméable",
    "level": "A2",
    "en": [
     "a raincoat"
@@ -7551,7 +7551,7 @@
   },
   {
    "id": "tp-ciel-couvert",
-   "term": "un ciel couvert",
+   "term": "ciel couvert",
    "level": "A2",
    "en": [
     "an overcast sky"
@@ -7568,7 +7568,7 @@
   },
   {
    "id": "tp-eclaircie",
-   "term": "une éclaircie",
+   "term": "éclaircie",
    "level": "B1",
    "en": [
     "a sunny spell",
@@ -7586,7 +7586,7 @@
   },
   {
    "id": "tp-averse",
-   "term": "une averse",
+   "term": "averse",
    "level": "A2",
    "en": [
     "a shower",
@@ -7604,7 +7604,7 @@
   },
   {
    "id": "tp-verglas",
-   "term": "le verglas",
+   "term": "verglas",
    "level": "B1",
    "en": [
     "black ice",
@@ -7622,7 +7622,7 @@
   },
   {
    "id": "tp-previsions-meteo",
-   "term": "les prévisions météo",
+   "term": "prévisions météo",
    "level": "A2",
    "en": [
     "the weather forecast"
@@ -7639,7 +7639,7 @@
   },
   {
    "id": "tp-temperature-ressentie",
-   "term": "la température ressentie",
+   "term": "température ressentie",
    "level": "B2",
    "en": [
     "the feels-like temperature",
@@ -7657,7 +7657,7 @@
   },
   {
    "id": "tp-coup-de-vent",
-   "term": "un coup de vent",
+   "term": "coup de vent",
    "level": "B1",
    "en": [
     "a gust of wind"
@@ -7751,7 +7751,7 @@
   },
   {
    "id": "tp-arbitre",
-   "term": "un arbitre",
+   "term": "arbitre",
    "level": "A2",
    "en": [
     "a referee",
@@ -7769,7 +7769,7 @@
   },
   {
    "id": "tp-prolongation",
-   "term": "les prolongations",
+   "term": "prolongations",
    "level": "B1",
    "en": [
     "extra time"
@@ -7924,7 +7924,7 @@
   },
   {
    "id": "tp-horaires-ouverture",
-   "term": "les horaires d'ouverture",
+   "term": "horaires d'ouverture",
    "level": "A2",
    "en": [
     "opening hours"
@@ -7941,7 +7941,7 @@
   },
   {
    "id": "tp-guichet",
-   "term": "un guichet",
+   "term": "guichet",
    "level": "B1",
    "en": [
     "a counter",
@@ -7959,7 +7959,7 @@
   },
   {
    "id": "tp-zone-pietonne",
-   "term": "une zone piétonne",
+   "term": "zone piétonne",
    "level": "B1",
    "en": [
     "a pedestrian zone"
@@ -7976,7 +7976,7 @@
   },
   {
    "id": "tp-sens-interdit",
-   "term": "un sens interdit",
+   "term": "sens interdit",
    "level": "A2",
    "en": [
     "no entry",
@@ -7994,7 +7994,7 @@
   },
   {
    "id": "tp-arret-de-bus",
-   "term": "un arrêt de bus",
+   "term": "arrêt de bus",
    "level": "A1",
    "en": [
     "a bus stop"
@@ -8011,7 +8011,7 @@
   },
   {
    "id": "tp-collecte-dechets",
-   "term": "la collecte des déchets",
+   "term": "collecte des déchets",
    "level": "B1",
    "en": [
     "waste collection"
@@ -8028,7 +8028,7 @@
   },
   {
    "id": "tp-dechetterie",
-   "term": "une déchetterie",
+   "term": "déchetterie",
    "level": "B1",
    "en": [
     "a recycling centre",
@@ -8046,7 +8046,7 @@
   },
   {
    "id": "tp-voie-sans-issue",
-   "term": "une voie sans issue",
+   "term": "voie sans issue",
    "level": "A2",
    "en": [
     "a dead-end street",
@@ -8064,7 +8064,7 @@
   },
   {
    "id": "tp-frais-de-port",
-   "term": "les frais de port",
+   "term": "frais de port",
    "level": "A2",
    "en": [
     "shipping costs",
@@ -8097,7 +8097,7 @@
   },
   {
    "id": "tp-bon-reduction",
-   "term": "un bon de réduction",
+   "term": "bon de réduction",
    "level": "A2",
    "en": [
     "a discount voucher",
@@ -8115,7 +8115,7 @@
   },
   {
    "id": "tp-service-apres-vente",
-   "term": "le service après-vente",
+   "term": "service après-vente",
    "level": "B1",
    "en": [
     "after-sales service",
@@ -8133,7 +8133,7 @@
   },
   {
    "id": "tp-delai-livraison",
-   "term": "un délai de livraison",
+   "term": "délai de livraison",
    "level": "B1",
    "en": [
     "delivery time"
@@ -8180,7 +8180,7 @@
   },
   {
    "id": "tp-garantie-legale",
-   "term": "la garantie légale",
+   "term": "garantie légale",
    "level": "B2",
    "en": [
     "the statutory warranty",

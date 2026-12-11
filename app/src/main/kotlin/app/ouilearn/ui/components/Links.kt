@@ -101,23 +101,77 @@ fun RelatedLinks(title: String, links: List<AppLink>, onOpen: (AppLink) -> Unit,
     }
 }
 
-/** A setting that can be changed right from a feature's info sheet. */
+/** A boolean setting that can be toggled right from a feature's info sheet. */
 enum class InfoSetting(val title: Int, val summary: Int, val get: (Settings) -> Boolean, val set: (Settings, Boolean) -> Settings) {
     LessonRewards(R.string.settings_lesson_rewards, R.string.settings_lesson_rewards_summary, { it.lessonRewards }, { s, v -> s.copy(lessonRewards = v) }),
     MarkWords(R.string.settings_mark_words, R.string.settings_mark_words_summary, { it.markHardWords }, { s, v -> s.copy(markHardWords = v) }),
     OtherRegion(R.string.settings_show_other_region, R.string.settings_show_other_region_help, { it.showOtherRegion }, { s, v -> s.copy(showOtherRegion = v) }),
     MixEasier(R.string.settings_mix_easier, R.string.settings_mix_easier_help, { it.mixEasierWords }, { s, v -> s.copy(mixEasierWords = v) }),
+    StrictAccents(R.string.settings_strict_accents, R.string.settings_strict_accents_help, { it.strictAccents }, { s, v -> s.copy(strictAccents = v) }),
+    ShowRegister(R.string.settings_show_register, R.string.settings_show_register_help, { it.showRegister }, { s, v -> s.copy(showRegister = v) }),
+    SoundEffects(R.string.settings_sounds, R.string.settings_sounds_help, { it.soundEffects }, { s, v -> s.copy(soundEffects = v) }),
+    KeepScreenOn(R.string.settings_keep_screen_on, R.string.settings_keep_screen_on_help, { it.keepScreenOn }, { s, v -> s.copy(keepScreenOn = v) }),
+}
+
+/** A continuous setting (slider) that can be adjusted right from a feature's info sheet. */
+enum class InfoSlider(
+    val title: Int,
+    val range: ClosedFloatingPointRange<Float>,
+    val steps: Int,
+    val format: (Float) -> String,
+    val get: (Settings) -> Float,
+    val set: (Settings, Float) -> Settings,
+) {
+    UiTextScale(
+        title = R.string.settings_ui_text_size,
+        range = 0.85f..1.4f,
+        steps = 10,
+        format = { "${kotlin.math.round(it * 100).toInt()}%" },
+        get = { it.uiTextScale },
+        set = { s, v -> s.copy(uiTextScale = (kotlin.math.round(v * 100) / 100f).coerceIn(0.85f, 1.4f)) },
+    ),
+    SpeechRate(
+        title = R.string.settings_speech_rate,
+        range = 0.5f..1.5f,
+        steps = 9,
+        format = { v ->
+            val tenths = kotlin.math.round(v * 10).toInt()
+            "${tenths / 10}.${tenths % 10}×"
+        },
+        get = { it.speechRate },
+        set = { s, v -> s.copy(speechRate = (kotlin.math.round(v * 10) / 10f).coerceIn(0.5f, 1.5f)) },
+    ),
 }
 
 /** What the info button next to a feature explains, and the settings it offers. */
-enum class FeatureInfo(val title: Int, val body: Int, val settings: List<InfoSetting> = emptyList()) {
-    Lessons(R.string.info_lessons_title, R.string.info_lessons_body, listOf(InfoSetting.MarkWords, InfoSetting.LessonRewards)),
-    Situations(R.string.info_situations_title, R.string.info_situations_body, listOf(InfoSetting.MarkWords, InfoSetting.OtherRegion)),
-    Reading(R.string.info_reading_title, R.string.info_reading_body, listOf(InfoSetting.MarkWords)),
+enum class FeatureInfo(
+    val title: Int,
+    val body: Int,
+    val settings: List<InfoSetting> = emptyList(),
+    val sliders: List<InfoSlider> = emptyList(),
+) {
+    Lessons(
+        R.string.info_lessons_title,
+        R.string.info_lessons_body,
+        listOf(InfoSetting.MarkWords, InfoSetting.LessonRewards, InfoSetting.StrictAccents),
+        listOf(InfoSlider.SpeechRate),
+    ),
+    Situations(
+        R.string.info_situations_title,
+        R.string.info_situations_body,
+        listOf(InfoSetting.MarkWords, InfoSetting.OtherRegion, InfoSetting.ShowRegister),
+        listOf(InfoSlider.SpeechRate),
+    ),
+    Reading(
+        R.string.info_reading_title,
+        R.string.info_reading_body,
+        listOf(InfoSetting.MarkWords, InfoSetting.KeepScreenOn),
+        listOf(InfoSlider.UiTextScale, InfoSlider.SpeechRate),
+    ),
     EasierWords(R.string.info_easier_title, R.string.info_easier_body, listOf(InfoSetting.MixEasier)),
-    Mistakes(R.string.info_mistakes_title, R.string.info_mistakes_body),
-    Gender(R.string.info_gender_title, R.string.info_gender_body),
-    Topics(R.string.info_topics_title, R.string.info_topics_body),
+    Mistakes(R.string.info_mistakes_title, R.string.info_mistakes_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    Gender(R.string.info_gender_title, R.string.info_gender_body, listOf(InfoSetting.SoundEffects, InfoSetting.OtherRegion)),
+    Topics(R.string.info_topics_title, R.string.info_topics_body, listOf(InfoSetting.OtherRegion)),
 }
 
 class InfoViewModel(private val container: AppContainer) : ViewModel() {
@@ -125,6 +179,7 @@ class InfoViewModel(private val container: AppContainer) : ViewModel() {
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun set(setting: InfoSetting, on: Boolean) = viewModelScope.launch { container.settings.update { setting.set(it, on) } }
+    fun setSlider(slider: InfoSlider, value: Float) = viewModelScope.launch { container.settings.update { slider.set(it, value) } }
 }
 
 /** A small (i) button that opens a sheet explaining [info], with its settings to hand. */
@@ -157,7 +212,7 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
             Text(stringResource(info.title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Text(stringResource(info.body), style = MaterialTheme.typography.bodyLarge)
             val s = settings
-            if (info.settings.isNotEmpty() && s != null) {
+            if ((info.settings.isNotEmpty() || info.sliders.isNotEmpty()) && s != null) {
                 Text(
                     stringResource(R.string.info_settings),
                     style = MaterialTheme.typography.labelLarge,
@@ -173,6 +228,28 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         modifier = Modifier.toggleable(value = on, role = Role.Switch, onValueChange = { vm.set(setting, it) }),
                     )
+                }
+                info.sliders.forEach { slider ->
+                    val current = slider.get(s).coerceIn(slider.range.start, slider.range.endInclusive)
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                        androidx.compose.foundation.layout.Row(
+                            Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(stringResource(slider.title), style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                slider.format(current),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        androidx.compose.material3.Slider(
+                            value = current,
+                            onValueChange = { vm.setSlider(slider, it) },
+                            valueRange = slider.range,
+                            steps = slider.steps,
+                        )
+                    }
                 }
                 Text(
                     stringResource(R.string.info_settings_elsewhere),

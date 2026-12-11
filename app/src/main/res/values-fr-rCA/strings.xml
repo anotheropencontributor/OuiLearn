@@ -17,6 +17,7 @@
     <string name="action_done">Terminé</string>
     <string name="action_edit">Modifier</string>
     <string name="action_listen">Écouter</string>
+    <string name="action_stop_audio">Arrêter la lecture</string>
     <string name="action_more">Plus d’options</string>
     <string name="action_open_entry">Ouvrir la fiche complète</string>
     <string name="action_save">Enregistrer</string>

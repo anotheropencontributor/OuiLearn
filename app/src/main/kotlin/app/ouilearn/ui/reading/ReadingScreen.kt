@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -205,6 +206,13 @@ fun ReadingScreen(
     val ui by vm.state.collectAsStateWithLifecycle()
     val marks by vm.words.marks.collectAsStateWithLifecycle()
     val sheet by vm.words.sheet.collectAsStateWithLifecycle()
+    val speaking by container.speaker.speaking.collectAsStateWithLifecycle()
+    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    val view = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.DisposableEffect(settings?.keepScreenOn) {
+        view.keepScreenOn = settings?.keepScreenOn == true
+        onDispose { view.keepScreenOn = false }
+    }
     var english by rememberSaveable { mutableStateOf(false) }
     val french = frenchUi()
 
@@ -264,6 +272,7 @@ fun ReadingScreen(
                 )
             }
             items(text.paragraphs) { p ->
+                val playing = speaking == app.ouilearn.speech.Speaker.speakable(p.fr)
                 Row(verticalAlignment = Alignment.Top) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         MarkedText(
@@ -277,7 +286,15 @@ fun ReadingScreen(
                         }
                     }
                     IconButton(onClick = { vm.speak(p.fr) }) {
-                        Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(R.string.action_listen))
+                        if (playing) {
+                            Icon(
+                                Icons.Outlined.Stop,
+                                contentDescription = stringResource(R.string.action_stop_audio),
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        } else {
+                            Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(R.string.action_listen))
+                        }
                     }
                 }
             }

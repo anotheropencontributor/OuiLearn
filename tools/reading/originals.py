@@ -51,7 +51,7 @@ ORIGINALS = [
                   ("hôte", "here: inhabitant (also host or guest)"), ("ne pas se sentir de joie", "to be beside oneself with joy"),
                   ("proie", "prey"), ("se saisir de", "to grab"), ("aux dépens de", "at the expense of"),
                   ("on ne l'y prendrait plus", "he wouldn't fall for it again")],
-        note="La Fontaine's most famous fable, memorized by generations of French speakers since 1668. Its final lesson on flattery ('tout flatteur vit aux dépens de celui qui l'écoute') is still quoted in everyday French.",
+        note="La Fontaine's most famous fable, memorized by generations of French speakers since 1668. Its final lesson on flattery ('tout flatteur vit aux dépens de celui qui l'écoute') is still quoted in everyday French. Notice the lowercase words after exclamation marks ('Hé ! bonjour', 'joli ! que'): in French, a word stays lowercase after ! or ? when the sentence continues.",
         edition="Fables, Bernardin-Béchet, 1874",
         lessons=["c1-irony", "c1-passe-simple"],
     ),

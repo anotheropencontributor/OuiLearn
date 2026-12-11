@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 12,
+ "version": 13,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -72358,7 +72358,7 @@
   {
    "id": "lx-amende-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "amende",
    "en": [
     "fine (payment)"
@@ -72983,7 +72983,7 @@
   {
    "id": "lx-correspondance-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "correspondance",
    "en": [
     "correspondence",
@@ -74065,7 +74065,7 @@
   {
    "id": "lx-reparation-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "réparation",
    "en": [
     "fix, repair"
@@ -74141,7 +74141,7 @@
   {
    "id": "lx-grippe-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "grippe",
    "en": [
     "influenza; flu"
@@ -74718,7 +74718,7 @@
   {
    "id": "lx-bancaire-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "bancaire",
    "en": [
     "bank, banking"
@@ -74830,7 +74830,7 @@
   {
    "id": "lx-eclair-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "éclair",
    "en": [
     "lightning bolt",
@@ -75615,7 +75615,7 @@
   {
    "id": "lx-mairie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "mairie",
    "en": [
     "mayor’s office, mayoralty",
@@ -75636,7 +75636,7 @@
   {
    "id": "lx-migraine-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "migraine",
    "en": [
     "migraine"
@@ -75721,7 +75721,7 @@
   {
    "id": "lx-humide-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "humide",
    "en": [
     "moist, humid",
@@ -75776,7 +75776,7 @@
   {
    "id": "lx-beau-pere-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "beau-père",
    "en": [
     "a father-in-law, the father of one's spouse",
@@ -75930,7 +75930,7 @@
   {
    "id": "lx-garantie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "garantie",
    "en": [
     "guarantee"
@@ -76021,7 +76021,7 @@
   {
    "id": "lx-boeuf-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A1",
    "term": "bœuf",
    "en": [
     "beef",
@@ -76579,7 +76579,7 @@
   {
    "id": "lx-brulure-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "brûlure",
    "en": [
     "burn (to the skin)"
@@ -76957,7 +76957,7 @@
   {
    "id": "lx-tortue-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "tortue",
    "en": [
     "turtle or tortoise"
@@ -77865,7 +77865,7 @@
   {
    "id": "lx-epicerie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A1",
    "term": "épicerie",
    "en": [
     "bodega, convenience store"
@@ -77997,7 +77997,7 @@
   {
    "id": "lx-decu-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "déçu",
    "en": [
     "disappointed"
@@ -78554,7 +78554,7 @@
   {
    "id": "lx-soie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "soie",
    "en": [
     "silk",
@@ -78714,7 +78714,7 @@
   {
    "id": "lx-logement-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "logement",
    "en": [
     "housing, dwelling",
@@ -79167,7 +79167,7 @@
   {
    "id": "lx-vaccin-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "vaccin",
    "en": [
     "vaccine"
@@ -80618,7 +80618,7 @@
   {
    "id": "lx-reviser-verb",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "réviser",
    "en": [
     "to revise, review"
@@ -80701,7 +80701,7 @@
   {
    "id": "lx-armoire-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "armoire",
    "en": [
     "wardrobe (British), closet (US), a cabinet",
@@ -81064,7 +81064,7 @@
   {
    "id": "lx-matelas-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "matelas",
    "en": [
     "mattress",
@@ -81536,7 +81536,7 @@
   {
    "id": "lx-logiciel-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "logiciel",
    "en": [
     "software",
@@ -81596,7 +81596,7 @@
   {
    "id": "lx-reservation-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "réservation",
    "en": [
     "reservation",
@@ -82038,7 +82038,7 @@
   {
    "id": "lx-frire-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "frire",
    "en": [
     "to fry (to cook in hot fat)"
@@ -82083,7 +82083,7 @@
   {
    "id": "lx-jambon-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A1",
    "term": "jambon",
    "en": [
     "ham"
@@ -82548,7 +82548,7 @@
   {
    "id": "lx-avenue-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "avenue",
    "en": [
     "avenue",
@@ -83382,7 +83382,7 @@
   {
    "id": "lx-ski-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "ski",
    "en": [
     "ski",
@@ -84118,7 +84118,7 @@
   {
    "id": "lx-chomage-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "chômage",
    "en": [
     "unemployment"
@@ -84199,7 +84199,7 @@
   {
    "id": "lx-belle-mere-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "belle-mère",
    "en": [
     "mother-in-law",
@@ -84363,7 +84363,7 @@
   {
    "id": "lx-rhume-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "rhume",
    "en": [
     "cold (illness)"
@@ -84480,7 +84480,7 @@
   {
    "id": "lx-locataire-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "locataire",
    "en": [
     "renter, tenant, lessee"
@@ -85216,7 +85216,7 @@
   {
    "id": "lx-guerison-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "guérison",
    "en": [
     "recovery, healing"
@@ -86123,7 +86123,7 @@
   {
    "id": "lx-bouillir-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "bouillir",
    "en": [
     "to boil",
@@ -86417,7 +86417,7 @@
   {
    "id": "lx-reduction-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "réduction",
    "en": [
     "reduction",
@@ -86641,7 +86641,7 @@
   {
    "id": "lx-stage-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "stage",
    "en": [
     "internship",
@@ -87025,7 +87025,7 @@
   {
    "id": "lx-inscription-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "inscription",
    "en": [
     "registration, enrolment",
@@ -87362,7 +87362,7 @@
   {
    "id": "lx-nausee-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "nausée",
    "en": [
     "nausea"
@@ -87656,7 +87656,7 @@
   {
    "id": "lx-application-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "application",
    "en": [
     "application",
@@ -87733,7 +87733,7 @@
   {
    "id": "lx-retrait-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "retrait",
    "en": [
     "retreat",
@@ -87978,7 +87978,7 @@
   {
    "id": "lx-renard-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "renard",
    "en": [
     "fox (small carnivore)",
@@ -88935,7 +88935,7 @@
   {
    "id": "lx-reconcilier-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "réconcilier",
    "en": [
     "to reconcile",
@@ -90013,7 +90013,7 @@
   {
    "id": "lx-saignement-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "saignement",
    "en": [
     "bleeding"
@@ -91946,7 +91946,7 @@
   {
    "id": "lx-coton-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "coton",
    "en": [
     "cotton (material)"
@@ -92198,7 +92198,7 @@
   {
    "id": "lx-allergie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "allergie",
    "en": [
     "allergy"
@@ -93998,7 +93998,7 @@
   {
    "id": "lx-bac-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "bac",
    "en": [
     "ferry",
@@ -96614,7 +96614,7 @@
   {
    "id": "lx-climat-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "climat",
    "en": [
     "climate"
@@ -96849,7 +96849,7 @@
   {
    "id": "lx-douane-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "douane",
    "en": [
     "customs",
@@ -97402,7 +97402,7 @@
   {
    "id": "lx-itineraire-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "itinéraire",
    "en": [
     "itinerary, route"
@@ -97683,7 +97683,7 @@
   {
    "id": "lx-chauffage-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "chauffage",
    "en": [
     "heating"
@@ -98047,7 +98047,7 @@
   {
    "id": "lx-poule-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "poule",
    "en": [
     "hen (female chicken)",
@@ -99361,7 +99361,7 @@
   {
    "id": "lx-candidature-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "candidature",
    "en": [
     "application; candidacy"
@@ -100624,7 +100624,7 @@
   {
    "id": "lx-fatigue-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "fatigue",
    "en": [
     "tiredness",
@@ -100887,7 +100887,7 @@
   {
    "id": "lx-evier-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "évier",
    "en": [
     "sink, basin"
@@ -101441,7 +101441,7 @@
   {
    "id": "lx-centre-ville-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "centre-ville",
    "en": [
     "town centre, city center, downtown"
@@ -102416,7 +102416,7 @@
   {
    "id": "lx-recharger-verb",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "recharger",
    "en": [
     "to recharge (add more electricity to)",
@@ -104196,7 +104196,7 @@
   {
    "id": "lx-robinet-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "robinet",
    "en": [
     "tap (UK), faucet (US)"
@@ -104883,7 +104883,7 @@
   {
    "id": "lx-farine-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "farine",
    "en": [
     "flour, specifically wheat flour",
@@ -107237,7 +107237,7 @@
   {
    "id": "lx-anxieux-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "anxieux",
    "en": [
     "anxious",
@@ -108951,7 +108951,7 @@
   {
    "id": "lx-demarche-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "démarche",
    "en": [
     "gait, walk",
@@ -110071,7 +110071,7 @@
   {
    "id": "lx-gene-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "gêné",
    "en": [
     "embarrassed, awkward",
@@ -110108,7 +110108,7 @@
   {
    "id": "lx-anxiete-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "anxiété",
    "en": [
     "anxiety"
@@ -110579,7 +110579,7 @@
   {
    "id": "lx-emprunt-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "emprunt",
    "en": [
     "loan",
@@ -111119,7 +111119,7 @@
   {
    "id": "lx-deprime-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "déprimé",
    "en": [
     "depressed, dejected"
@@ -112131,7 +112131,7 @@
   {
    "id": "lx-gel-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "gel",
    "en": [
     "frost",
@@ -113074,7 +113074,7 @@
   {
    "id": "lx-laine-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "laine",
    "en": [
     "wool"
@@ -113691,7 +113691,7 @@
   {
    "id": "lx-casserole-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "casserole",
    "en": [
     "saucepan (utensil)",
@@ -114248,7 +114248,7 @@
   {
    "id": "lx-rentree-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "rentrée",
    "en": [
     "start of the school year",
@@ -115384,7 +115384,7 @@
   {
    "id": "lx-poele-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "poêle",
    "en": [
     "pan",
@@ -115702,7 +115702,7 @@
   {
    "id": "lx-aspirateur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "aspirateur",
    "en": [
     "vacuum cleaner",
@@ -120617,7 +120617,7 @@
   {
    "id": "lx-diabete-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "diabète",
    "en": [
     "diabetes"
@@ -122049,7 +122049,7 @@
   {
    "id": "lx-inondation-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "inondation",
    "en": [
     "flood (overflow of water)",
@@ -124474,7 +124474,7 @@
   {
    "id": "lx-asthme-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "asthme",
    "en": [
     "asthma"
@@ -126652,7 +126652,7 @@
   {
    "id": "lx-diarrhee-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "diarrhée",
    "en": [
     "diarrhea (medical condition)"
@@ -127767,7 +127767,7 @@
   {
    "id": "lx-recycler-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "recycler",
    "en": [
     "to recycle"
@@ -128888,7 +128888,7 @@
   {
    "id": "lx-rayure-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "rayure",
    "en": [
     "scratch",
@@ -129641,7 +129641,7 @@
   {
    "id": "lx-remboursement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "remboursement",
    "en": [
     "reimbursement, refund"
@@ -130406,7 +130406,7 @@
   {
    "id": "lx-aller-retour-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "aller-retour",
    "en": [
     "round trip",
@@ -132883,7 +132883,7 @@
   {
    "id": "lx-rechauffement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "réchauffement",
    "en": [
     "reheating, heating, warming"
@@ -134898,7 +134898,7 @@
   {
    "id": "lx-ulcere-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "ulcère",
    "en": [
     "ulcer (an open sore)"
@@ -138474,7 +138474,7 @@
   {
    "id": "lx-durable-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "durable",
    "en": [
     "durable",
@@ -138718,7 +138718,7 @@
   {
    "id": "lx-demi-frere-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "demi-frère",
    "en": [
     "half-brother"
@@ -140496,7 +140496,7 @@
   {
    "id": "lx-insomnie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "insomnie",
    "en": [
     "insomnia (sleeping disorder)"
@@ -142032,7 +142032,7 @@
   {
    "id": "lx-imprimante-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "imprimante",
    "en": [
     "printer"
@@ -142246,7 +142246,7 @@
   {
    "id": "lx-pharmacien-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "pharmacien",
    "en": [
     "pharmacist",
@@ -142767,7 +142767,7 @@
   {
    "id": "lx-jetable-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "jetable",
    "en": [
     "disposable"
@@ -144676,7 +144676,7 @@
   {
    "id": "lx-pollution-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "pollution",
    "en": [
     "pollution"
@@ -144969,7 +144969,7 @@
   {
    "id": "lx-sauvegarder-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "sauvegarder",
    "en": [
     "to safeguard; to protect",
@@ -148294,7 +148294,7 @@
   {
    "id": "lx-contravention-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "contravention",
    "en": [
     "act of contravening",
@@ -150830,7 +150830,7 @@
   {
    "id": "lx-epargne-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "épargne",
    "en": [
     "savings"

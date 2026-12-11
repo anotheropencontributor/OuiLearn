@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 15,
+ "version": 16,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -8141,6 +8141,327 @@
    "type": "word",
    "gender": "f",
    "pos": "nom"
+  },
+  {
+   "id": "tp-envoyer-un-vocal",
+   "term": "envoyer un vocal",
+   "level": "A2",
+   "en": [
+    "to send a voice message"
+   ],
+   "examples": [
+    {
+     "fr": "Je t'envoie un vocal, ce sera plus simple.",
+     "en": "I'll send you a voice message; it'll be easier."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-capture-decran",
+   "term": "une capture d'écran",
+   "level": "A2",
+   "en": [
+    "a screenshot"
+   ],
+   "examples": [
+    {
+     "fr": "Fais une capture d'écran pour me montrer le message.",
+     "en": "Take a screenshot to show me the message."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-mettre-en-sourdine",
+   "term": "mettre en sourdine",
+   "level": "B1",
+   "en": [
+    "to mute"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai mis cette conversation en sourdine.",
+     "en": "I muted this conversation."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-partager-une-publication",
+   "term": "partager une publication",
+   "level": "A2",
+   "en": [
+    "to share a post"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a partagé la publication sur son profil.",
+     "en": "She shared the post on her profile."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-se-desabonner",
+   "term": "se désabonner",
+   "level": "B1",
+   "en": [
+    "to unsubscribe",
+    "to unfollow"
+   ],
+   "examples": [
+    {
+     "fr": "Je me suis désabonné de cette chaîne.",
+     "en": "I unsubscribed from this channel."
+    }
+   ],
+   "type": "word",
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-source-fiable",
+   "term": "une source fiable",
+   "level": "B1",
+   "en": [
+    "a reliable source"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut vérifier l'information auprès d'une source fiable.",
+     "en": "You should check the information with a reliable source."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-selon-les-autorites",
+   "term": "selon les autorités",
+   "level": "B1",
+   "en": [
+    "according to the authorities"
+   ],
+   "examples": [
+    {
+     "fr": "Selon les autorités, la situation est sous contrôle.",
+     "en": "According to the authorities, the situation is under control."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-bilan-provisoire",
+   "term": "un bilan provisoire",
+   "level": "B2",
+   "en": [
+    "a preliminary assessment",
+    "a provisional toll"
+   ],
+   "examples": [
+    {
+     "fr": "Le bilan provisoire fait état de plusieurs blessés.",
+     "en": "The preliminary report mentions several injured people."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-dementir-une-information",
+   "term": "démentir une information",
+   "level": "B2",
+   "en": [
+    "to deny a report",
+    "to refute information"
+   ],
+   "examples": [
+    {
+     "fr": "Le ministère a démenti cette information.",
+     "en": "The ministry denied the report."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-relayer-une-information",
+   "term": "relayer une information",
+   "level": "B2",
+   "en": [
+    "to pass on information",
+    "to report information"
+   ],
+   "examples": [
+    {
+     "fr": "Plusieurs médias ont relayé l'information.",
+     "en": "Several media outlets reported the information."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-assister-a-une-representation",
+   "term": "assister à une représentation",
+   "level": "B1",
+   "en": [
+    "to attend a performance"
+   ],
+   "examples": [
+    {
+     "fr": "Nous avons assisté à une représentation de la pièce.",
+     "en": "We attended a performance of the play."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-adaptation-cinematographique",
+   "term": "une adaptation cinématographique",
+   "level": "B2",
+   "en": [
+    "a film adaptation"
+   ],
+   "examples": [
+    {
+     "fr": "Le roman a fait l'objet d'une adaptation cinématographique.",
+     "en": "The novel was adapted for the screen."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-jouer-un-role",
+   "term": "jouer un rôle",
+   "level": "A2",
+   "en": [
+    "to play a role"
+   ],
+   "examples": [
+    {
+     "fr": "Elle joue le rôle principal dans le film.",
+     "en": "She plays the lead role in the film."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-bande-originale",
+   "term": "une bande originale",
+   "level": "B1",
+   "en": [
+    "a soundtrack"
+   ],
+   "examples": [
+    {
+     "fr": "La bande originale du film a reçu un prix.",
+     "en": "The film soundtrack won an award."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-etre-en-tournee",
+   "term": "être en tournée",
+   "level": "B1",
+   "en": [
+    "to be on tour"
+   ],
+   "examples": [
+    {
+     "fr": "Le groupe est en tournée au Canada cet été.",
+     "en": "The band is touring Canada this summer."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-se-prendre-la-tete",
+   "term": "se prendre la tête",
+   "level": "B2",
+   "en": [
+    "to get worked up",
+    "to argue",
+    "to overthink"
+   ],
+   "examples": [
+    {
+     "fr": "Ne te prends pas la tête pour ça.",
+     "en": "Don't get worked up about it."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-avoir-la-peche",
+   "term": "avoir la pêche",
+   "level": "B1",
+   "en": [
+    "to be full of energy",
+    "to feel great"
+   ],
+   "examples": [
+    {
+     "fr": "Aujourd'hui, j'ai la pêche !",
+     "en": "I'm full of energy today!"
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-avoir-la-poisse",
+   "term": "avoir la poisse",
+   "level": "B2",
+   "en": [
+    "to have bad luck",
+    "to be unlucky"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai encore raté le bus, j'ai vraiment la poisse.",
+     "en": "I missed the bus again; I'm really unlucky."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-etre-a-la-bourre",
+   "term": "être à la bourre",
+   "level": "B1",
+   "en": [
+    "to be late",
+    "to be running behind"
+   ],
+   "examples": [
+    {
+     "fr": "Dépêche-toi, on est à la bourre !",
+     "en": "Hurry up, we're running late."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-ca-me-saoule",
+   "term": "ça me saoule",
+   "level": "B2",
+   "en": [
+    "that annoys me",
+    "I'm fed up with that"
+   ],
+   "examples": [
+    {
+     "fr": "Ça me saoule de toujours attendre.",
+     "en": "I'm fed up with always having to wait."
+    }
+   ],
+   "type": "expression"
   }
  ],
  "topics": [
@@ -9101,7 +9422,12 @@
     "tp-etre-brule",
     "tp-checker",
     "tp-pogner",
-    "tp-tiguidou"
+    "tp-tiguidou",
+    "tp-se-prendre-la-tete",
+    "tp-avoir-la-peche",
+    "tp-avoir-la-poisse",
+    "tp-etre-a-la-bourre",
+    "tp-ca-me-saoule"
    ],
    "title_fr": "Argot et expressions actuelles",
    "summary_fr": "Le français familier d’aujourd’hui entre amis, en France et au Québec, avec une note sur le registre de chaque mot."
@@ -9149,7 +9475,12 @@
     "tp-hashtag",
     "tp-podcast",
     "tp-selfie",
-    "tp-spoiler"
+    "tp-spoiler",
+    "tp-envoyer-un-vocal",
+    "tp-capture-decran",
+    "tp-mettre-en-sourdine",
+    "tp-partager-une-publication",
+    "tp-se-desabonner"
    ],
    "title_fr": "Textos, abréviations et vie en ligne",
    "summary_fr": "Abréviations, raccourcis de texto, formes courtes comme resto et RDV, et mots des applis et des réseaux sociaux."
@@ -9214,7 +9545,12 @@
     "tp-bras-de-fer",
     "tp-monter-au-creneau",
     "tp-selon-nos-informations",
-    "tp-a-l-heure-ou"
+    "tp-a-l-heure-ou",
+    "tp-source-fiable",
+    "tp-selon-les-autorites",
+    "tp-bilan-provisoire",
+    "tp-dementir-une-information",
+    "tp-relayer-une-information"
    ],
    "title_fr": "Dans l’actualité",
    "summary_fr": "Les mots qui reviennent sans cesse dans l’actualité : économie, travail, santé, migrations, climat et technologie."
@@ -9288,7 +9624,12 @@
     "tp-conte-de-fees",
     "tp-a-l-affiche",
     "tp-faire-un-tabac",
-    "tp-rentree-litteraire"
+    "tp-rentree-litteraire",
+    "tp-assister-a-une-representation",
+    "tp-adaptation-cinematographique",
+    "tp-jouer-un-role",
+    "tp-bande-originale",
+    "tp-etre-en-tournee"
    ],
    "title_fr": "Arts et culture",
    "summary_fr": "Livres, théâtre, cinéma, musique, musées, et les mots pour parler d’un récit ou d’un poème."

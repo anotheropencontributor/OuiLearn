@@ -169,8 +169,12 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
             Spacer(Modifier.height(4.dp))
             TextButton(
                 onClick = {
-                    scope.launch { container.settings.update { it.copy(lessonRewards = false) } }
-                    onDismiss()
+                    // Persist before dismissing: removing this sheet from composition can cancel
+                    // its coroutine, which previously made the toggle appear unreliable.
+                    scope.launch {
+                        container.settings.update { it.copy(lessonRewards = false) }
+                        onDismiss()
+                    }
                 },
                 modifier = Modifier.fillMaxWidth(),
             ) {

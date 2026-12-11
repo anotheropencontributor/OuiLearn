@@ -62,6 +62,30 @@ class BundledDeckTest {
     }
 
     @Test
+    fun lowValueFragmentsAreNotReviewCards() {
+        val retired = setOf("lx-ci-adv", "lx-fa-noun", "lx-mi-noun", "lx-wu-noun", "lx-if-noun")
+        assertTrue(all.none { it.id in retired }, "Standalone fragments and specialist tokens should not enter FSRS")
+    }
+
+    @Test
+    fun commonGlossesAndCurriculumLevelsAreSensible() {
+        val byId = all.associateBy { it.id }
+        assertTrue(byId["lx-postuler-verb"]?.en?.first() == "to apply for a job")
+        assertTrue(byId["lx-postuler-verb"]?.examples?.any { it.fr.contains("postulé à un poste") } == true)
+        assertTrue(byId["lx-panne-noun"]?.en?.first() == "breakdown")
+        assertTrue(byId["lx-commissariat-noun"]?.en?.first() == "police station")
+        assertTrue(byId["lx-embouteillage-noun"]?.en?.first() == "traffic jam")
+        assertTrue(byId["lx-pointure-noun"]?.level?.name == "A2")
+        assertTrue(byId["lx-postuler-verb"]?.level?.name == "B1")
+    }
+
+    @Test
+    fun everydayTopicsCoverCoreLifeDomains() {
+        val topicIds = decks.single { it.id == "topics" }.topics.map { it.id }.toSet()
+        assertTrue(setOf("family", "clothing", "weather", "sports", "daily-life", "city", "shopping").all { it in topicIds })
+    }
+
+    @Test
     fun onlyTheTopicsDeckDefinesTopics() {
         // DeckInstaller replaces every topic link when it installs the deck that has topics.
         assertTrue(decks.filter { it.topics.isNotEmpty() }.all { it.id == "topics" }, "Only topics.json may list topics")

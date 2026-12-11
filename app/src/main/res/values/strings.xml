@@ -27,6 +27,10 @@
 
     <string name="today_due">To review</string>
     <string name="today_new">New cards</string>
+    <string name="today_review_only">Review only</string>
+    <string name="today_new_only">New only</string>
+    <string name="today_all_done_short">All caught up</string>
+    <string name="today_section_explore">Practice and explore</string>
     <string name="today_start">Start studying</string>
     <string name="today_continue">Keep going</string>
     <string name="today_all_caught_up">Nothing left for today. New cards unlock tomorrow, or you can raise the daily limit in Settings.</string>
@@ -65,7 +69,11 @@
     <string name="study_in_french">How do you say it in French?</string>
     <string name="study_type_french">Your answer in French</string>
     <string name="study_type_english">Your answer in English</string>
+    <string name="study_mode_reviews">Reviews</string>
+    <string name="study_mode_new">New cards</string>
     <string name="study_done_title">That\'s all for now</string>
+    <string name="study_done_reviews">All reviews done!</string>
+    <string name="study_done_new">New cards done!</string>
     <string name="study_nothing_due">Nothing is due right now.</string>
     <plurals name="study_done_body">
         <item quantity="one">You reviewed %d card this session.</item>

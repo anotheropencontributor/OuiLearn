@@ -319,4 +319,22 @@ class StudyRepositoryTest {
         assertEquals(listOf("w1" to 3, "w2" to 2), hard.map { it.id to it.misses })
         assertEquals("mot1", hard.first().term)
     }
+
+    @Test
+    fun studyModesSliceTheSingleQueue() = runBlocking {
+        makeReview("w1", Direction.Recognition, noon - day)
+        makeReview("w2", Direction.Recognition, noon - day)
+        val s = settings.copy(newPerDay = 3, maxReviewsPerDay = 10)
+
+        val reviewsOnly = repo.buildQueue(s, mode = StudyMode.ReviewsOnly, now = noon)
+        assertEquals(2, reviewsOnly.size)
+        assertTrue(reviewsOnly.all { it.state != CardState.New })
+
+        val newOnly = repo.buildQueue(s, mode = StudyMode.NewOnly, now = noon)
+        assertEquals(3, newOnly.size)
+        assertTrue(newOnly.all { it.state == CardState.New })
+
+        val all = repo.buildQueue(s, mode = StudyMode.All, now = noon)
+        assertEquals(5, all.size)
+    }
 }

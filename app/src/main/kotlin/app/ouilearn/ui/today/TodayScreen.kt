@@ -77,6 +77,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -190,6 +192,8 @@ class TodayViewModel(private val container: AppContainer) : ViewModel() {
 @Composable
 fun TodayScreen(
     onStudy: () -> Unit,
+    onStudyReviews: () -> Unit = onStudy,
+    onStudyNew: () -> Unit = onStudy,
     onStudyTopic: (String) -> Unit = {},
     onTriage: () -> Unit,
     onPickWords: () -> Unit,
@@ -242,8 +246,22 @@ fun TodayScreen(
                     Modifier.entrance(rememberEntrance(1)).height(androidx.compose.foundation.layout.IntrinsicSize.Min),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    CountCard(stringResource(R.string.today_due), today.dueNow, Icons.Outlined.Replay, Modifier.weight(1f).fillMaxHeight())
-                    CountCard(stringResource(R.string.today_new), today.newAvailable, Icons.Outlined.AutoAwesome, Modifier.weight(1f).fillMaxHeight())
+                    CountCard(
+                        label = stringResource(R.string.today_due),
+                        actionHint = stringResource(R.string.today_review_only),
+                        value = today.dueNow,
+                        icon = Icons.Outlined.Replay,
+                        onClick = onStudyReviews,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                    CountCard(
+                        label = stringResource(R.string.today_new),
+                        actionHint = stringResource(R.string.today_new_only),
+                        value = today.newAvailable,
+                        icon = Icons.Outlined.AutoAwesome,
+                        onClick = onStudyNew,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
                 }
 
                 val hasWork = today.dueNow + today.newAvailable > 0
@@ -316,6 +334,13 @@ fun TodayScreen(
 
                 val french = frenchUi()
                 var order = 3
+
+                Text(
+                    stringResource(R.string.today_section_explore),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp).semantics { heading() },
+                )
 
                 ShortcutCard(
                     icon = Icons.Outlined.SwapHoriz,
@@ -585,15 +610,56 @@ private fun GoalCard(settings: Settings, today: TodayProgress, modifier: Modifie
 }
 
 @Composable
-private fun CountCard(label: String, value: Int, icon: ImageVector, modifier: Modifier = Modifier) {
-    // Read as one item by TalkBack ("12, Due"), not a bare number and then its label.
-    OutlinedCard(modifier.semantics(mergeDescendants = true) {}) {
-        Column(Modifier.padding(16.dp)) {
-            IconBadge(icon, size = 32.dp)
+private fun CountCard(
+    label: String,
+    actionHint: String,
+    value: Int,
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val active = value > 0
+    val container = if (active) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLow
+    // Read as one item by TalkBack ("12, To review, Review only"), not bare fragments.
+    Card(
+        onClick = onClick,
+        enabled = active,
+        colors = CardDefaults.cardColors(
+            containerColor = container,
+            disabledContainerColor = container,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        ),
+        modifier = modifier.semantics(mergeDescendants = true) {},
+    ) {
+        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                IconBadge(
+                    icon = if (active) icon else Icons.Outlined.Check,
+                    container = if (active) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+                    content = if (active) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                    size = 32.dp,
+                )
+                Spacer(Modifier.weight(1f))
+                if (active) {
+                    Icon(
+                        androidx.compose.material.icons.Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+            }
             Spacer(Modifier.height(10.dp))
             Text("${countUp(value)}", style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(2.dp))
             Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(2.dp))
+            Text(
+                if (active) actionHint else stringResource(R.string.today_all_done_short),
+                style = MaterialTheme.typography.labelSmall,
+                color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

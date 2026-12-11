@@ -193,11 +193,7 @@ lx-violet-adj	A1	# violet (B2)
 lx-violet-noun	A1	# violet (B2)
 lx-go-noun	C1	# go (A2)
 lx-bonne-noun	B2	# bonne (A2)
-lx-wu-noun	C2	# wu (B2)
-lx-fa-noun	C2	# fa (C1)
-lx-mi-noun	C2	# mi (B2)
 lx-do-noun	C1	# do (B1)
-lx-if-noun	C2	# if (B2)
 lx-fraise-noun	A2	# fraise (B2)
 lx-carotte-noun	A2	# carotte (B2)
 lx-ail-noun	A2	# ail (B2)
@@ -234,3 +230,15 @@ lx-noce-noun	B1	# noce (B2)
 lx-amer-adj	B1	# amer (B2)
 lx-bouchon-noun	B1	# bouchon (B2)
 lx-bandage-noun	B1	# bandage (C1)
+lx-postuler-verb	B1	# curriculum review
+lx-pointure-noun	A2	# curriculum review
+lx-embouteillage-noun	B1	# curriculum review
+lx-boucherie-noun	A2	# curriculum review
+lx-carrefour-noun	A2	# curriculum review
+lx-randonnee-noun	B1	# curriculum review
+lx-natation-noun	B1	# curriculum review
+lx-bonnet-noun	A2	# curriculum review
+lx-neiger-verb	A2	# curriculum review
+lx-meteo-noun	A2	# curriculum review
+lx-panne-noun	A2	# curriculum review
+lx-malaise-noun	B1	# curriculum review

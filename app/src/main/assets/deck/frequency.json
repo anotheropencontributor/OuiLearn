@@ -77868,7 +77868,8 @@
    "level": "A1",
    "term": "épicerie",
    "en": [
-    "bodega, convenience store"
+    "grocery store",
+    "groceries"
    ],
    "pos": "nom",
    "rank": 3850,
@@ -94002,8 +94003,8 @@
    "term": "bac",
    "en": [
     "ferry",
-    "vat",
-    "tray (at the airport)"
+    "school-leaving exam (short for baccalauréat, in France)",
+    "tray; container; tank"
    ],
    "pos": "nom",
    "rank": 4736,

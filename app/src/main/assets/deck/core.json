@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 10,
+ "version": 11,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -5249,7 +5249,7 @@
     "genre",
     "homonyme"
    ],
-   "notes": "Masculine: a job, a position, an extension, a set. Feminine: the post office, the postal service."
+   "notes": "Masculine: a job, a post, an extension, or a set. Feminine: the post office or postal service. For a job, anglophones may say « une position », but « un poste » is the usual French word; « position » usually means a physical or strategic position."
   },
   {
    "id": "le-la-manche",

@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "categories": [
   {
    "id": "calques",
@@ -1458,6 +1458,234 @@
       "Elle a posé sa candidature à un poste de responsable."
      ],
      "why": "Use « postuler à un poste » or « poser sa candidature à un poste ». The preposition is à."
+    }
+   ]
+  },
+  {
+   "id": "location",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Une location is a rental, not a location",
+   "summary": "Use « lieu » or « emplacement » for where something is.",
+   "explanation": "In French, « une location » is the act of renting or something rented (a car, flat, holiday home). For the place where something is, use « l'emplacement », « le lieu » or « l'endroit ». For an address, ask « Quelle est l'adresse ? ».",
+   "examples": [
+    {
+     "wrong": "Quelle est la location de votre hôtel ?",
+     "right": "Où se trouve votre hôtel ?",
+     "en": "Where is your hotel located?"
+    },
+    {
+     "wrong": "La location du restaurant est parfaite.",
+     "right": "L'emplacement du restaurant est idéal.",
+     "en": "The restaurant's location is ideal."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "The location of the office is convenient.",
+     "answer": "L'emplacement du bureau est pratique.",
+     "accept": [
+      "La situation du bureau est pratique."
+     ],
+     "why": "« Location » means rental in French. For a place, use « emplacement », « lieu » or « situation »."
+    }
+   ]
+  },
+  {
+   "id": "prevenir",
+   "category": "false-friends",
+   "level": "B1",
+   "title": "Prévenir means to warn, not to prevent",
+   "summary": "« Prévenir » is to warn or inform; « empêcher » is to prevent.",
+   "explanation": "Despite its resemblance to English 'prevent', French « prévenir » usually means to warn, notify or let someone know. To stop something from happening, use « empêcher » or « éviter ».",
+   "examples": [
+    {
+     "wrong": "Cette mesure prévient les accidents.",
+     "right": "Cette mesure empêche les accidents.",
+     "en": "This measure prevents accidents."
+    },
+    {
+     "wrong": "Je vais te prévenir dès que j'arrive.",
+     "right": "Je vais te prévenir dès que j'arrive.",
+     "en": "I'll let you know as soon as I arrive."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "We must prevent another accident.",
+     "answer": "Nous devons empêcher un autre accident.",
+     "accept": [
+      "Il faut éviter un autre accident."
+     ],
+     "why": "Use « empêcher » or « éviter » for preventing an event. « Prévenir » means to warn or notify someone."
+    }
+   ]
+  },
+  {
+   "id": "attendre",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Attendre means to wait, not to attend",
+   "summary": "For attending an event or class, use « assister à » or « suivre ».",
+   "explanation": "French « attendre » means to wait (for). English 'to attend' an event is « assister à »; to attend a course or class regularly is often « suivre un cours ».",
+   "examples": [
+    {
+     "wrong": "J'ai attendu la réunion hier.",
+     "right": "J'ai assisté à la réunion hier.",
+     "en": "I attended the meeting yesterday."
+    },
+    {
+     "wrong": "Je t'attends devant le cinéma.",
+     "right": "Je t'attends devant le cinéma.",
+     "en": "I'm waiting for you outside the cinema."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "She attended the lecture.",
+     "answer": "Elle a assisté à la conférence.",
+     "accept": [
+      "Elle a suivi le cours."
+     ],
+     "why": "« Attendre » means wait. « Assister à » means attend an event; « suivre » works for a course."
+    }
+   ]
+  },
+  {
+   "id": "deception",
+   "category": "false-friends",
+   "level": "B1",
+   "title": "Déception means disappointment, not deception",
+   "summary": "« Une déception » is a disappointment; deception is « une tromperie ».",
+   "explanation": "French « déception » describes the feeling or event of being disappointed. English 'deception' is « tromperie », « mensonge » or « duperie », depending on context.",
+   "examples": [
+    {
+     "wrong": "C'était une déception bien organisée.",
+     "right": "C'était une tromperie bien organisée.",
+     "en": "It was a carefully planned deception."
+    },
+    {
+     "wrong": "Quelle déception de ne pas vous voir !",
+     "right": "Quelle déception de ne pas vous voir !",
+     "en": "What a disappointment not to see you!"
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "He felt deep disappointment.",
+     "answer": "Il a ressenti une profonde déception.",
+     "why": "« Déception » means disappointment. For deception, use « tromperie » or « mensonge »."
+    }
+   ]
+  },
+  {
+   "id": "blesser",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Blesser means to injure, not to bless",
+   "summary": "To bless someone is « bénir ».",
+   "explanation": "French « blesser » means to hurt or injure someone physically or emotionally. English 'to bless' is « bénir ».",
+   "examples": [
+    {
+     "wrong": "Que Dieu te blesse.",
+     "right": "Que Dieu te bénisse.",
+     "en": "God bless you."
+    },
+    {
+     "wrong": "Il s'est blessé au genou.",
+     "right": "Il s'est blessé au genou.",
+     "en": "He injured his knee."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "The priest blessed the child.",
+     "answer": "Le prêtre a béni l'enfant.",
+     "why": "« Blesser » means injure; « bénir » means bless."
+    }
+   ]
+  },
+  {
+   "id": "college",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Collège is not usually college",
+   "summary": "In France, « collège » is lower secondary school; Québec usage differs.",
+   "explanation": "In France, « le collège » is the school attended after primary school and before lycée (roughly ages 11–15). In Québec, « un collège » often refers to a CEGEP or another postsecondary institution. For an English-language university, use « l'université »; for a French middle school, « le collège ».",
+   "examples": [
+    {
+     "wrong": "Ma sœur étudie au collège à Paris (she is at university).",
+     "right": "Ma sœur étudie à l'université à Paris.",
+     "en": "My sister is at university in Paris."
+    },
+    {
+     "wrong": "Mon fils entre au collège à onze ans.",
+     "right": "Mon fils entre au collège à onze ans.",
+     "en": "My son starts middle school at eleven."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "She is studying at university in Lyon.",
+     "answer": "Elle étudie à l'université à Lyon.",
+     "why": "In France, « collège » is middle school, not university. Québec also uses « collège » for CEGEP-level institutions."
+    }
+   ]
+  },
+  {
+   "id": "preservatif",
+   "category": "false-friends",
+   "level": "B1",
+   "title": "Un préservatif is a condom, not a food preservative",
+   "summary": "A food preservative is « un conservateur ».",
+   "explanation": "French « un préservatif » means a condom. For a substance added to food to stop it spoiling, use « un conservateur » or « un agent de conservation ».",
+   "examples": [
+    {
+     "wrong": "Ce produit contient des préservatifs.",
+     "right": "Ce produit contient des conservateurs.",
+     "en": "This product contains preservatives."
+    },
+    {
+     "wrong": "Il faut utiliser un préservatif.",
+     "right": "Il faut utiliser un préservatif.",
+     "en": "You need to use a condom."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "This food contains no preservatives.",
+     "answer": "Cet aliment ne contient pas de conservateurs.",
+     "why": "« Préservatif » means condom. A food preservative is « un conservateur »."
+    }
+   ]
+  },
+  {
+   "id": "journee-journey",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Une journée is a day, not a journey",
+   "summary": "A journey is « un voyage » or « un trajet ».",
+   "explanation": "« Une journée » is a day considered as a period of activity or experience. English 'journey' is « un voyage » or « un trajet » (the route from one place to another).",
+   "examples": [
+    {
+     "wrong": "Le trajet était long, quelle journée ! (meaning journey)",
+     "right": "Le voyage était long.",
+     "en": "The journey was long."
+    },
+    {
+     "wrong": "J'ai passé une excellente journée.",
+     "right": "J'ai passé une excellente journée.",
+     "en": "I had a wonderful day."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "The journey takes three hours.",
+     "answer": "Le trajet dure trois heures.",
+     "accept": [
+      "Le voyage dure trois heures."
+     ],
+     "why": "« Journée » means day. Use « trajet » for the route or « voyage » for a journey."
     }
    ]
   }

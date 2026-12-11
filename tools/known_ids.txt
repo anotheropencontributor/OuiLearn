@@ -8327,6 +8327,7 @@ entry tp-a-point
 entry tp-abonne
 entry tp-abstention
 entry tp-acte-naissance
+entry tp-adaptation-cinematographique
 entry tp-adopter-une-loi
 entry tp-allergie-alimentaire
 entry tp-appli
@@ -8335,6 +8336,7 @@ entry tp-arret-de-bus
 entry tp-arret-maladie
 entry tp-articulation
 entry tp-assemblee-nationale
+entry tp-assister-a-une-representation
 entry tp-attraper-froid
 entry tp-au-coin-de-la-rue
 entry tp-augmentation-salaire
@@ -8345,6 +8347,8 @@ entry tp-avoir-de-la-misere
 entry tp-avoir-des-vertiges
 entry tp-avoir-honte-de
 entry tp-avoir-la-moyenne
+entry tp-avoir-la-peche
+entry tp-avoir-la-poisse
 entry tp-avoir-le-droit-de
 entry tp-avoir-le-seum
 entry tp-avoir-mal-a
@@ -8352,9 +8356,11 @@ entry tp-avoir-un-petit-creux
 entry tp-bachoter
 entry tp-bagage-a-main
 entry tp-bande-dessinee
+entry tp-bande-originale
 entry tp-bcp
 entry tp-bd
 entry tp-bg
+entry tp-bilan-provisoire
 entry tp-biodiversite
 entry tp-bon-appetit
 entry tp-bon-reduction
@@ -8366,12 +8372,14 @@ entry tp-c-est-malade
 entry tp-c-est-mort
 entry tp-c-est-par-ou
 entry tp-ca-coute-combien
+entry tp-ca-me-saoule
 entry tp-ca-passe-creme
 entry tp-ca-vous-va
 entry tp-cabine-dessayage
 entry tp-campagne-electorale
 entry tp-candidature-spontanee
 entry tp-canicule
+entry tp-capture-decran
 entry tp-carte-bancaire
 entry tp-carte-de-credit
 entry tp-carte-de-debit
@@ -8419,6 +8427,7 @@ entry tp-deficit
 entry tp-delai-de-retractation
 entry tp-delai-livraison
 entry tp-demandeur-d-asile
+entry tp-dementir-une-information
 entry tp-demi-soeur
 entry tp-deposer-un-cheque
 entry tp-depot-de-garantie
@@ -8449,11 +8458,13 @@ entry tp-enfant-unique
 entry tp-enregistrer-bagages
 entry tp-entorse
 entry tp-entrainer
+entry tp-envoyer-un-vocal
 entry tp-espece-menacee
 entry tp-especes
 entry tp-etat-des-lieux
 entry tp-etendre-le-linge
 entry tp-etre-a-jeun
+entry tp-etre-a-la-bourre
 entry tp-etre-a-la-mode
 entry tp-etre-a-sa-taille
 entry tp-etre-allergique-a
@@ -8465,6 +8476,7 @@ entry tp-etre-en-conge-parental
 entry tp-etre-en-forme
 entry tp-etre-en-pls
 entry tp-etre-en-promotion
+entry tp-etre-en-tournee
 entry tp-etre-enceinte
 entry tp-etre-essouffle
 entry tp-etre-fauche
@@ -8545,6 +8557,7 @@ entry tp-influenceur
 entry tp-integration
 entry tp-j-avoue
 entry tp-je-me-permets-de-vous-relancer
+entry tp-jouer-un-role
 entry tp-jpp
 entry tp-jsp
 entry tp-jtm
@@ -8564,6 +8577,7 @@ entry tp-mdr
 entry tp-menages
 entry tp-mener-campagne
 entry tp-metteur-en-scene
+entry tp-mettre-en-sourdine
 entry tp-mettre-le-reveil
 entry tp-meuble
 entry tp-mise-a-jour
@@ -8589,6 +8603,7 @@ entry tp-pandemie
 entry tp-panne-de-chauffage
 entry tp-panneau-solaire
 entry tp-paperasse
+entry tp-partager-une-publication
 entry tp-passage-pieton
 entry tp-passer-un-entretien
 entry tp-passer-un-examen
@@ -8642,6 +8657,7 @@ entry tp-rechauffement-climatique
 entry tp-referendum
 entry tp-reforme-des-retraites
 entry tp-reglementer
+entry tp-relayer-une-information
 entry tp-releve-bancaire
 entry tp-relou
 entry tp-remaniement
@@ -8673,11 +8689,13 @@ entry tp-se-casser
 entry tp-se-connecter-a
 entry tp-se-coucher
 entry tp-se-deconnecter
+entry tp-se-desabonner
 entry tp-se-doucher
 entry tp-se-faire-du-souci
 entry tp-se-faire-vacciner
 entry tp-se-lever
 entry tp-se-mettre-en-colere
+entry tp-se-prendre-la-tete
 entry tp-se-preparer
 entry tp-se-presenter
 entry tp-se-reconcilier
@@ -8691,6 +8709,7 @@ entry tp-sechauffer
 entry tp-secher-un-cours
 entry tp-secheresse
 entry tp-selfie
+entry tp-selon-les-autorites
 entry tp-selon-nos-informations
 entry tp-senat
 entry tp-sens-interdit
@@ -8703,6 +8722,7 @@ entry tp-soccuper-de
 entry tp-soins-dentaires
 entry tp-sortir-les-poubelles
 entry tp-soulage
+entry tp-source-fiable
 entry tp-souverainiste
 entry tp-spoiler
 entry tp-stockage-en-ligne

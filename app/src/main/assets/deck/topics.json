@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 13,
+ "version": 14,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -8254,7 +8254,16 @@
     "tp-fiche-de-poste",
     "tp-prendre-ses-fonctions",
     "tp-augmentation-salaire",
-    "tp-etre-en-conge-parental"
+    "tp-etre-en-conge-parental",
+    "lx-employeur-noun",
+    "lx-employe-noun",
+    "lx-directeur-noun",
+    "lx-usine-noun",
+    "lx-ouvrier-noun",
+    "lx-profession-noun",
+    "lx-metier-noun",
+    "lx-horaire-noun",
+    "lx-pause-noun"
    ],
    "title_fr": "Travail et carrière",
    "summary_fr": "Emplois, bureau, réunions, contrats et recherche d’emploi."
@@ -8352,7 +8361,31 @@
     "tp-avoir-des-vertiges",
     "tp-etre-essouffle",
     "tp-douleur-chronique",
-    "tp-soins-dentaires"
+    "tp-soins-dentaires",
+    "lx-cou-noun",
+    "lx-epaule-noun",
+    "lx-bras-noun",
+    "lx-coude-noun",
+    "lx-poignet-noun",
+    "lx-main-noun",
+    "lx-doigt-noun",
+    "lx-ongle-noun",
+    "lx-poitrine-noun",
+    "lx-dos-noun",
+    "lx-ventre-noun",
+    "lx-hanche-noun",
+    "lx-jambe-noun",
+    "lx-genou-noun",
+    "lx-cheville-noun",
+    "lx-pied-noun",
+    "lx-orteil-noun",
+    "lx-gorge-noun",
+    "lx-oreille-noun",
+    "lx-dent-noun",
+    "lx-langue-noun",
+    "lx-medecine-noun",
+    "lx-couche-noun",
+    "lx-veterinaire-noun"
    ],
    "title_fr": "Santé et médecine",
    "summary_fr": "Chez le médecin, symptômes, pharmacie et hôpital."
@@ -8420,7 +8453,17 @@
     "tp-monter-dans",
     "tp-etre-complet",
     "tp-chambre-double",
-    "tp-taxe-de-sejour"
+    "tp-taxe-de-sejour",
+    "lx-avion-noun",
+    "lx-bateau-noun",
+    "lx-conducteur-noun",
+    "lx-voyager-verb",
+    "lx-partir-verb",
+    "lx-arriver-verb",
+    "lx-retourner-verb",
+    "lx-embarquer-verb",
+    "lx-debarquer-verb",
+    "lx-circuler-verb"
    ],
    "title_fr": "Voyages et transports",
    "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements."
@@ -8617,7 +8660,27 @@
     "tp-facture-impayee",
     "tp-payer-en-plusieurs-fois",
     "tp-taux-interet",
-    "tp-deposer-un-cheque"
+    "tp-deposer-un-cheque",
+    "lx-pauvre-adj",
+    "lx-prix-noun",
+    "lx-couter-verb",
+    "lx-riche-adj",
+    "lx-preter-verb",
+    "lx-assurance-noun",
+    "lx-retraite-noun",
+    "lx-emprunter-verb",
+    "lx-cheque-noun",
+    "lx-credit-noun",
+    "lx-epargner-verb",
+    "lx-revenu-noun",
+    "lx-depense-noun",
+    "lx-cout-noun",
+    "lx-taxe-noun",
+    "lx-facturer-verb",
+    "lx-acompte-noun",
+    "lx-preteur-noun",
+    "lx-richesse-noun",
+    "lx-pauvrete-noun"
    ],
    "title_fr": "Argent et banque",
    "summary_fr": "Comptes, paiements, prêts, budget et impôts."
@@ -8661,7 +8724,35 @@
     "tp-faire-appel",
     "tp-etre-condamne",
     "tp-garde-a-vue",
-    "tp-date-limite"
+    "tp-date-limite",
+    "lx-police-noun",
+    "lx-voler-verb",
+    "lx-prison-noun",
+    "lx-peine-noun",
+    "lx-crime-noun",
+    "lx-vol-noun",
+    "lx-juger-verb",
+    "lx-justice-noun",
+    "lx-voleur-noun",
+    "lx-etranger-noun",
+    "lx-identite-noun",
+    "lx-document-noun",
+    "lx-frontiere-noun",
+    "lx-permission-noun",
+    "lx-illegal-adj",
+    "lx-officiel-adj",
+    "lx-citoyen-noun",
+    "lx-legal-adj",
+    "lx-jugement-noun",
+    "lx-signature-noun",
+    "lx-autorisation-noun",
+    "lx-reglement-noun",
+    "lx-obligation-noun",
+    "lx-interdit-adj",
+    "lx-legalement-adv",
+    "lx-infraction-noun",
+    "lx-injustice-noun",
+    "lx-prisonnier-noun"
    ],
    "title_fr": "Droit et démarches",
    "summary_fr": "Paperasse, droits, tribunaux et démarches officielles."
@@ -8703,7 +8794,33 @@
     "tp-lien-hypertexte",
     "tp-mode-avion",
     "tp-hameconnage",
-    "tp-stockage-en-ligne"
+    "tp-stockage-en-ligne",
+    "lx-telephone-noun",
+    "lx-securite-noun",
+    "lx-compte-noun",
+    "lx-message-noun",
+    "lx-charger-verb",
+    "lx-code-noun",
+    "lx-eteindre-verb",
+    "lx-allumer-verb",
+    "lx-donnee-noun",
+    "lx-site-noun",
+    "lx-virus-noun",
+    "lx-connecter-verb",
+    "lx-souris-noun",
+    "lx-brancher-verb",
+    "lx-e-mail-noun",
+    "lx-connexion-noun",
+    "lx-internet-noun",
+    "lx-imprimer-verb",
+    "lx-numerique-adj",
+    "lx-messagerie-noun",
+    "lx-cliquer-verb",
+    "lx-coder-verb",
+    "lx-sauvegarde-noun",
+    "lx-piratage-noun",
+    "lx-deconnecter-verb",
+    "lx-debrancher-verb"
    ],
    "title_fr": "Technologie et Internet",
    "summary_fr": "Téléphones, ordinateurs, applis, comptes et vie en ligne."
@@ -8900,7 +9017,24 @@
     "tp-avoir-honte-de",
     "tp-se-sentir-coupable",
     "tp-prendre-ses-distances",
-    "tp-se-remettre-ensemble"
+    "tp-se-remettre-ensemble",
+    "lx-calme-adj",
+    "lx-nerveux-adj",
+    "lx-timide-adj",
+    "lx-gentil-adj",
+    "lx-mechant-adj",
+    "lx-pardonner-verb",
+    "lx-excuser-verb",
+    "lx-remercier-verb",
+    "lx-rassurer-verb",
+    "lx-soulager-verb",
+    "lx-amoureux-adj",
+    "lx-amour-noun",
+    "lx-respect-noun",
+    "lx-consoler-verb",
+    "lx-pleurer-verb",
+    "lx-rire-verb",
+    "lx-sourire-verb"
    ],
    "title_fr": "Sentiments et relations",
    "summary_fr": "Humeurs, émotions, amitié, amour et conflits."
@@ -8941,7 +9075,26 @@
     "tp-rendre-un-devoir",
     "tp-obtenir-un-diplome",
     "tp-frais-de-scolarite",
-    "tp-travaux-pratiques"
+    "tp-travaux-pratiques",
+    "lx-savoir-verb",
+    "lx-devoir-verb",
+    "lx-erreur-noun",
+    "lx-recherche-noun",
+    "lx-information-noun",
+    "lx-discours-noun",
+    "lx-concours-noun",
+    "lx-exposer-verb",
+    "lx-proposition-noun",
+    "lx-domaine-noun",
+    "lx-encourager-verb",
+    "lx-parcourir-verb",
+    "lx-corriger-verb",
+    "lx-connaissance-noun",
+    "lx-bibliotheque-noun",
+    "lx-cahier-noun",
+    "lx-stylo-noun",
+    "lx-crayon-noun",
+    "lx-lecon-noun"
    ],
    "title_fr": "École et études",
    "summary_fr": "École, université, examens et apprentissage."
@@ -9245,7 +9398,13 @@
     "tp-petit-enfant",
     "tp-prendre-soin-de",
     "tp-soccuper-de",
-    "tp-conge-parental"
+    "tp-conge-parental",
+    "lx-maman-noun",
+    "lx-papa-noun",
+    "lx-jumeau-noun",
+    "lx-fiancer-verb",
+    "lx-epouser-verb",
+    "lx-elever-verb"
    ]
   },
   {
@@ -9318,7 +9477,14 @@
     "tp-taille-en-dessous",
     "tp-fermeture-eclair",
     "tp-impermeable",
-    "tp-faire-retoucher"
+    "tp-faire-retoucher",
+    "lx-basket-noun",
+    "lx-botte-noun",
+    "lx-short-noun",
+    "lx-chausson-noun",
+    "lx-sous-vetement-noun",
+    "lx-maillot-noun",
+    "lx-laver-verb"
    ]
   },
   {
@@ -9364,7 +9530,15 @@
     "tp-verglas",
     "tp-previsions-meteo",
     "tp-temperature-ressentie",
-    "tp-coup-de-vent"
+    "tp-coup-de-vent",
+    "lx-sec-adj",
+    "lx-couvert-adj",
+    "lx-parapluie-noun",
+    "lx-tempete-noun",
+    "lx-gelee-noun",
+    "lx-chaleureux-adj",
+    "lx-refroidir-verb",
+    "lx-congeler-verb"
    ]
   },
   {
@@ -9417,7 +9591,12 @@
     "tp-se-blesser",
     "tp-arbitre",
     "tp-prolongation",
-    "tp-supporter-une-equipe"
+    "tp-supporter-une-equipe",
+    "lx-patiner-verb",
+    "lx-golf-noun",
+    "lx-boxe-noun",
+    "lx-ping-pong-noun",
+    "lx-jogging-noun"
    ]
   },
   {
@@ -9477,7 +9656,16 @@
     "tp-etendre-le-linge",
     "tp-plier-le-linge",
     "tp-sortir-les-poubelles",
-    "tp-faire-le-lit"
+    "tp-faire-le-lit",
+    "lx-baigner-verb",
+    "lx-brosser-verb",
+    "lx-raser-verb",
+    "lx-maquiller-verb",
+    "lx-secher-verb",
+    "lx-repasser-verb",
+    "lx-plier-verb",
+    "lx-essuyer-verb",
+    "lx-balayer-verb"
    ]
   },
   {
@@ -9544,7 +9732,21 @@
     "tp-arret-de-bus",
     "tp-collecte-dechets",
     "tp-dechetterie",
-    "tp-voie-sans-issue"
+    "tp-voie-sans-issue",
+    "lx-eglise-noun",
+    "lx-parc-noun",
+    "lx-jardin-noun",
+    "lx-piscine-noun",
+    "lx-stade-noun",
+    "lx-panneau-noun",
+    "lx-ruelle-noun",
+    "lx-caserne-noun",
+    "lx-mosquee-noun",
+    "lx-station-service-noun",
+    "lx-pharmacien-noun",
+    "lx-autobus-noun",
+    "lx-stationner-verb",
+    "lx-deplacement-noun"
    ]
   },
   {
@@ -9596,7 +9798,13 @@
     "tp-delai-livraison",
     "tp-comparer-les-prix",
     "tp-commander-en-ligne",
-    "tp-garantie-legale"
+    "tp-garantie-legale",
+    "lx-qualite-noun",
+    "lx-defaut-noun",
+    "lx-couleur-noun",
+    "lx-emballer-verb",
+    "lx-depenser-verb",
+    "lx-livrer-verb"
    ]
   }
  ]

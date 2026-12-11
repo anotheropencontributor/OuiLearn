@@ -217,6 +217,16 @@ class WordMarkerTest {
         assertEquals("lx-pleuvoir-verb", id("Je reste parce qu'il pleut.", "pleut"))
         assertEquals("grammar:de", id("Merci d'être venu.", "d"))
         assertEquals("grammar:ne... que", id("L'homme n'est qu'un roseau.", "n'est qu"))
+        assertEquals("grammar:ne... guère", id("La vérité ne perce guère jusqu'aux hommes.", "ne perce guère"))
+        assertEquals("grammar:ne... point", id("Il n'a point de hasard.", "n'a point"))
+        assertEquals("grammar:ne... plus", id("Je ne veux plus partir.", "ne veux plus"))
+        assertEquals("grammar:parce que", id("Il reste parce qu'il pleut.", "parce qu"))
+        assertEquals("grammar:afin de", id("Elle étudie afin d'apprendre.", "afin d"))
+        assertEquals("grammar:venir de", id("Il vient de partir.", "vient de"))
+        assertEquals("grammar:être en train de", id("Je suis en train de lire.", "suis en train de"))
+        assertEquals("il-y-a", id("Il y a du soleil.", "il y a"))
+        assertEquals("grammar:il y avait", id("Il y avait du soleil.", "il y avait"))
+        assertEquals("avoir-beau", id("Il a eu beau essayer.", "a eu beau"))
     }
 
     @Test

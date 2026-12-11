@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 9,
+ "version": 10,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -20362,10 +20362,10 @@
   {
    "id": "lx-a-noun",
    "type": "word",
-   "level": "A2",
+   "level": "C2",
    "term": "a",
    "en": [
-    "a, the name of the Latin-script letter A"
+    "the letter A (note: 'a' is also the he/she/it form of avoir)"
    ],
    "pos": "nom",
    "rank": 878,
@@ -20674,7 +20674,7 @@
   {
    "id": "lx-bonne-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "bonne",
    "en": [
     "maid (dated)"
@@ -41416,7 +41416,7 @@
   {
    "id": "lx-go-noun",
    "type": "word",
-   "level": "A2",
+   "level": "C1",
    "term": "go",
    "en": [
     "go (board game)"
@@ -57851,7 +57851,7 @@
   {
    "id": "lx-do-noun",
    "type": "word",
-   "level": "B1",
+   "level": "C1",
    "term": "do",
    "en": [
     "do, the note 'C'"
@@ -74785,7 +74785,7 @@
   {
    "id": "lx-trottoir-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "trottoir",
    "en": [
     "sidewalk, pavement, footpath"
@@ -75900,7 +75900,7 @@
   {
    "id": "lx-balai-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "balai",
    "en": [
     "broom",
@@ -76295,7 +76295,7 @@
   {
    "id": "lx-abeille-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "abeille",
    "en": [
     "bee, honey bee",
@@ -76503,7 +76503,7 @@
   {
    "id": "lx-foudre-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "foudre",
    "en": [
     "lightning"
@@ -76695,7 +76695,7 @@
   {
    "id": "lx-gilet-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "gilet",
    "en": [
     "waistcoat, vest",
@@ -76736,7 +76736,7 @@
   {
    "id": "lx-noce-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "noce",
    "en": [
     "wedding",
@@ -77392,7 +77392,7 @@
   {
    "id": "lx-raisin-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "raisin",
    "en": [
     "grape",
@@ -80025,7 +80025,7 @@
   {
    "id": "lx-brouillard-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "brouillard",
    "en": [
     "fog, mist",
@@ -80235,7 +80235,7 @@
   {
    "id": "lx-telecharger-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "télécharger",
    "en": [
     "to download",
@@ -81849,7 +81849,7 @@
   {
    "id": "lx-lessive-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "lessive",
    "en": [
     "lye, alkaline solution; detergent",
@@ -83289,7 +83289,7 @@
   {
    "id": "lx-ampoule-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "ampoule",
    "en": [
     "light bulb",
@@ -83323,7 +83323,7 @@
   {
    "id": "lx-fraise-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "fraise",
    "en": [
     "strawberry",
@@ -83395,7 +83395,7 @@
   {
    "id": "lx-tonnerre-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "tonnerre",
    "en": [
     "thunder"
@@ -83623,7 +83623,7 @@
   {
    "id": "lx-carotte-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "carotte",
    "en": [
     "carrot (vegetable)",
@@ -85290,7 +85290,7 @@
   {
    "id": "lx-colle-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "colle",
    "en": [
     "glue",
@@ -85805,7 +85805,7 @@
   {
    "id": "lx-ecureuil-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "écureuil",
    "en": [
     "squirrel"
@@ -86121,7 +86121,7 @@
   {
    "id": "lx-amer-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "amer",
    "en": [
     "bitter",
@@ -86306,7 +86306,7 @@
   {
    "id": "lx-bouchon-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "bouchon",
    "en": [
     "cork, bung, stopper, plug",
@@ -86834,7 +86834,7 @@
   {
    "id": "lx-tousser-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "tousser",
    "en": [
     "to cough"
@@ -88571,7 +88571,7 @@
   {
    "id": "lx-if-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C2",
    "term": "if",
    "en": [
     "yew"
@@ -92360,7 +92360,7 @@
   {
    "id": "lx-mi-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C2",
    "term": "mi",
    "en": [
     "mi, the note 'E'"
@@ -94547,7 +94547,7 @@
   {
    "id": "lx-pansement-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "pansement",
    "en": [
     "bandage, dressing, sticking plaster"
@@ -95546,7 +95546,7 @@
   {
    "id": "lx-dauphin-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "dauphin",
    "en": [
     "dolphin",
@@ -96387,7 +96387,7 @@
   {
    "id": "lx-cerise-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "cerise",
    "en": [
     "cherry (fruit)",
@@ -96787,7 +96787,7 @@
   {
    "id": "lx-pingouin-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "pingouin",
    "en": [
     "auk, razorbill",
@@ -97159,7 +97159,7 @@
   {
    "id": "lx-chuchoter-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "chuchoter",
    "en": [
     "to whisper",
@@ -102986,7 +102986,7 @@
   {
    "id": "lx-toux-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "toux",
    "en": [
     "cough"
@@ -105183,7 +105183,7 @@
   {
    "id": "lx-ail-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "ail",
    "en": [
     "garlic"
@@ -105319,7 +105319,7 @@
   {
    "id": "lx-wu-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C2",
    "term": "wu",
    "en": [
     "Wu (Sinitic language)"
@@ -105913,7 +105913,7 @@
   {
    "id": "lx-moustique-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "moustique",
    "en": [
     "mosquito",
@@ -108691,7 +108691,7 @@
   {
    "id": "lx-ronfler-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "ronfler",
    "en": [
     "to snore",
@@ -109678,7 +109678,7 @@
   {
    "id": "lx-bandage-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "bandage",
    "en": [
     "bandage"
@@ -109944,7 +109944,7 @@
   {
    "id": "lx-poire-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "poire",
    "en": [
     "pear",
@@ -110036,7 +110036,7 @@
   {
    "id": "lx-crampe-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "crampe",
    "en": [
     "cramp (muscular contraction)",
@@ -118536,7 +118536,7 @@
   {
    "id": "lx-fa-noun",
    "type": "word",
-   "level": "C1",
+   "level": "C2",
    "term": "fa",
    "en": [
     "fa, the fourth diatonic (or sixth chromatic) note 'F'"
@@ -119797,7 +119797,7 @@
   {
    "id": "lx-arc-en-ciel-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "arc-en-ciel",
    "en": [
     "rainbow"
@@ -120871,7 +120871,7 @@
   {
    "id": "lx-scooter-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "scooter",
    "en": [
     "scooter"
@@ -121769,7 +121769,7 @@
   {
    "id": "lx-clavier-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "clavier",
    "en": [
     "keyboard (of a computer)",
@@ -125234,7 +125234,7 @@
   {
    "id": "lx-chouette-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "chouette",
    "en": [
     "owl"
@@ -126659,7 +126659,7 @@
   {
    "id": "lx-refrigerateur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "réfrigérateur",
    "en": [
     "refrigerator"

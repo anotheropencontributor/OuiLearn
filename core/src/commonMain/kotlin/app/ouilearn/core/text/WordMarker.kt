@@ -315,9 +315,15 @@ class WordMarker(
             val slice = tokens.subList(i, i + n)
             val key = slice.joinToString(" ") { it.text }
             lookupExpression(key)?.let { return n to it }
+            // Elided trailing particle on multi-word conjunctions/prepositions:
+            // « parce qu'il » -> « parce que », « afin d'aller » -> « afin de », « est-ce qu'on » -> « est-ce que ».
+            if (slice.last().text in ELIDED_FINAL) {
+                lookupExpression("${key}e")?.let { return n to it }
+            }
             // Match conjugated verbal expressions as one unit: « j'ai beau » -> « avoir beau »,
             // « j'en ai marre » -> « en avoir marre », « je me rends compte » -> « se rendre compte »,
-            // « chacun se mit à » -> « se mettre à », « n'est qu' » -> « ne... que ».
+            // « chacun se mit à » -> « se mettre à », « il a eu beau » -> « avoir beau »,
+            // « il vient de » -> « venir de », « n'est qu' » -> « ne... que », « n'a point » -> « ne... point ».
             conjugatedExpression(slice)?.let { return n to it }
         }
         return null
@@ -328,22 +334,55 @@ class WordMarker(
 
     private fun conjugatedExpression(slice: List<Token>): MarkWord? {
         val first = slice[0].text
-        // Discontinuous restrictive « ne ... que » (« n'est qu' », « ne fait que », « n'a fait que »).
+        // Discontinuous idiomatic negations where the second word's standalone meaning misleads:
+        // « ne ... que » (only), « ne ... plus » (no longer), « ne ... guère » (hardly), « ne ... point » (not at all).
         if (first == "ne" || first == "n") {
             val last = slice.last().text
-            if (last == "que" || last == "qu") {
+            val negKey = when (last) {
+                "que", "qu" -> "ne que"
+                "plus" -> "ne plus"
+                "guère" -> "ne guère"
+                "point" -> "ne point"
+                else -> null
+            }
+            if (negKey != null) {
                 if (slice.size == 3 && verbLemmas(slice[1].text, includeSelf = true).isNotEmpty()) {
-                    lookupExpression("ne que")?.let { return it }
+                    lookupExpression(negKey)?.let { return it }
                 }
                 if (slice.size == 4 && slice[1].text in COMPOUND_AUX && verbLemmas(slice[2].text, includeSelf = true).isNotEmpty()) {
-                    lookupExpression("ne que")?.let { return it }
+                    lookupExpression(negKey)?.let { return it }
                 }
             }
         }
+        // Periphrastic « venir de / d' » (« vient de », « venait d' ») and « être en train de / d' ».
+        if (slice.size == 2 && (slice[1].text == "de" || slice[1].text == "d")) {
+            if ("venir" in verbLemmas(first)) {
+                lookupExpression("venir de")?.let { return it }
+            }
+        }
+        if (slice.size == 4 && slice[1].text == "en" && slice[2].text == "train" && (slice[3].text == "de" || slice[3].text == "d")) {
+            if ("être" in verbLemmas(first)) {
+                lookupExpression("être en train de")?.let { return it }
+            }
+        }
+        // Simple-tense verbal expressions (« j'ai beau », « il fait semblant », « elle a envie de »).
         if (slice.size >= 3 || slice[1].text !in BARE_PREPOSITIONS) {
             val rest = slice.drop(1).joinToString(" ") { it.text }
+            val restElided = if (slice.last().text in ELIDED_FINAL) "${rest}e" else null
             for (lemma in verbLemmas(first)) {
                 lookupExpression("$lemma $rest")?.let { return it }
+                if (restElided != null) lookupExpression("$lemma $restElided")?.let { return it }
+            }
+        }
+        // Compound-tense non-reflexive verbal expressions (« il a eu beau », « elle a fait semblant », « il a pris soin de »).
+        if (slice.size >= 3 && first in COMPOUND_AUX) {
+            val tail = slice.drop(2).joinToString(" ") { it.text }
+            val tailElided = if (slice.last().text in ELIDED_FINAL) "${tail}e" else null
+            if (slice.size >= 4 || slice[2].text !in BARE_PREPOSITIONS) {
+                for (lemma in verbLemmas(slice[1].text, includeSelf = true)) {
+                    lookupExpression("$lemma $tail")?.let { return it }
+                    if (tailElided != null) lookupExpression("$lemma $tailElided")?.let { return it }
+                }
             }
         }
         if (first == "en") {
@@ -355,6 +394,15 @@ class WordMarker(
             }
         }
         if (first in REFLEXIVE_PRONOUNS) {
+            // Compound-tense reflexive + clitic « en » / « y » (« il s'en est allé », « je m'en suis rendu compte »).
+            if (slice.size >= 4 && first in STRICT_REFLEXIVE && (slice[1].text == "en" || slice[1].text == "y") && slice[2].text in ETRE_AUX) {
+                val pronoun = slice[1].text
+                val tail = slice.drop(4).joinToString(" ") { it.text }
+                for (lemma in verbLemmas(slice[3].text, includeSelf = true)) {
+                    val key = if (tail.isEmpty()) "s $pronoun $lemma" else "s $pronoun $lemma $tail"
+                    lookupExpression(key)?.let { return it }
+                }
+            }
             if (slice.size >= 3 && first in STRICT_REFLEXIVE && (slice[1].text == "en" || slice[1].text == "y")) {
                 val pronoun = slice[1].text
                 val tail = slice.drop(3).joinToString(" ") { it.text }
@@ -476,6 +524,7 @@ class WordMarker(
         )
         /** Words that drop their last vowel before another vowel, and take the apostrophe with them. */
         private val ELIDED = setOf("l", "d", "j", "m", "t", "s", "n", "c", "ç", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu", "presqu")
+        private val ELIDED_FINAL = setOf("qu", "d", "l", "s")
         private val STRICT_REFLEXIVE = setOf("me", "m", "te", "t", "se", "s")
         private val REFLEXIVE_PRONOUNS = STRICT_REFLEXIVE + setOf("nous", "vous")
         private val ETRE_AUX = setOf(

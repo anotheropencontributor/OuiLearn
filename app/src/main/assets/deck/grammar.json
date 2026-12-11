@@ -1,203 +1,1141 @@
-{"format":1,
-"words":[
-{"term": "le", "en": "the (before a masculine noun); him, it (before a verb: je le vois, I see him)"},
-{"term": "la", "en": "the (before a feminine noun); her, it (before a verb: je la vois, I see her)"},
-{"term": "l'", "en": "the, or him, her, it, before a vowel or a silent h (le or la: l'ami, je l'aime)"},
-{"term": "les", "en": "the (plural); them (before a verb: je les vois, I see them)"},
-{"term": "un", "en": "a, an (before a masculine noun); one"},
-{"term": "une", "en": "a, an (before a feminine noun); one"},
-{"term": "des", "en": "some (the plural of un and une); of the, from the (de + les)"},
-{"term": "du", "en": "some (before a masculine noun: du pain, some bread); of the, from the (de + le)"},
-{"term": "de", "en": "of, from; some, any (after a negative: pas de sucre, no sugar)", "forms": ["d'"], "note": "De + le makes du, de + les makes des."},
-{"term": "à", "en": "to, at, in (à Paris); with (une glace à la vanille, a vanilla ice cream)", "note": "À + le makes au, à + les makes aux."},
-{"term": "au", "en": "to the, at the, in the (à + le: au café, au Canada)"},
-{"term": "aux", "en": "to the, at the, in the (à + les: aux États-Unis); with (aux yeux bleus, with blue eyes)"},
-{"term": "je", "en": "I", "forms": ["j'"]},
-{"term": "tu", "en": "you (one person you know well)", "note": "In everyday Québec French, -tu after a verb also turns a sentence into a yes or no question: c'est-tu loin, is it far."},
-{"term": "il", "en": "he, it; also it or there in set phrases: il y a (there is), il faut (you have to), il pleut (it's raining)"},
-{"term": "elle", "en": "she, it; her (after a preposition: avec elle, with her)"},
-{"term": "on", "en": "we (in everyday speech); one, you, people; someone"},
-{"term": "nous", "en": "we, us; to us; ourselves, each other"},
-{"term": "vous", "en": "you (polite, or more than one person); to you; yourself, yourselves"},
-{"term": "ils", "en": "they (men, a mixed group, or masculine things)"},
-{"term": "elles", "en": "they (women, or feminine things); them (after a preposition)"},
-{"term": "me", "en": "me, to me, myself", "forms": ["m'"]},
-{"term": "te", "en": "you, to you, yourself", "forms": ["t'"]},
-{"term": "se", "en": "himself, herself, itself, themselves; each other", "forms": ["s'"], "note": "S' can also be si (if) before il and ils: s'il pleut, if it rains."},
-{"term": "lui", "en": "him; to him, to her (je lui parle, I'm talking to him or to her)"},
-{"term": "leur", "en": "to them (je leur parle, I'm talking to them); their (before a noun: leur maison, their house)"},
-{"term": "leurs", "en": "their (before a plural noun)"},
-{"term": "y", "en": "there; it, about it (for à + a thing: j'y pense, I'm thinking about it)", "note": "In il y a: there is, there are."},
-{"term": "en", "en": "in, to, by (en France, en mai, en train); some, of it, of them (j'en veux, I want some)"},
-{"term": "moi", "en": "me, I (stressed: moi aussi, me too; avec moi, with me)"},
-{"term": "toi", "en": "you (stressed: c'est toi, it's you; avec toi, with you)"},
-{"term": "soi", "en": "oneself (chez soi, at home)"},
-{"term": "eux", "en": "them (stressed, for men or a mixed group: avec eux, with them)"},
-{"term": "ce", "en": "this, that (before a masculine noun); it, that (c'est, it is; ce que, what)", "forms": ["c'", "ç'"]},
-{"term": "cet", "en": "this, that (before a masculine noun starting with a vowel or a silent h)"},
-{"term": "cette", "en": "this, that (before a feminine noun)"},
-{"term": "ces", "en": "these, those"},
-{"term": "ça", "en": "that, this, it (everyday speech)"},
-{"term": "cela", "en": "that, it (more formal than ça)"},
-{"term": "ceci", "en": "this"},
-{"term": "celui", "en": "the one, the ones (celui, celle, ceux, celles); with -ci, this one; with -là, that one", "forms": ["celle", "ceux", "celles", "celui-ci", "celui-là", "celle-ci", "celle-là", "ceux-ci", "ceux-là", "celles-ci", "celles-là"]},
-{"term": "mon", "en": "my (before a masculine noun, or a feminine one starting with a vowel or a silent h)"},
-{"term": "ma", "en": "my (before a feminine noun)"},
-{"term": "mes", "en": "my (before a plural noun)"},
-{"term": "ton", "en": "your, for one person you know well (before a masculine noun, or a feminine one starting with a vowel or a silent h)"},
-{"term": "ta", "en": "your, for one person you know well (before a feminine noun)"},
-{"term": "tes", "en": "your, for one person you know well (before a plural noun)"},
-{"term": "son", "en": "his, her, its (before a masculine noun, or a feminine one starting with a vowel or a silent h)"},
-{"term": "sa", "en": "his, her, its (before a feminine noun)"},
-{"term": "ses", "en": "his, her, its (before a plural noun)"},
-{"term": "notre", "en": "our"},
-{"term": "nos", "en": "our (before a plural noun)"},
-{"term": "votre", "en": "your (polite, or more than one person)"},
-{"term": "vos", "en": "your (polite, or more than one person; before a plural noun)"},
-{"term": "mien", "en": "mine (le mien, la mienne, les miens, les miennes)", "forms": ["mienne", "miens", "miennes"]},
-{"term": "tien", "en": "yours, for one person you know well (le tien, la tienne)", "forms": ["tienne", "tiens", "tiennes"]},
-{"term": "sien", "en": "his, hers, its (le sien, la sienne)", "forms": ["sienne", "siens", "siennes"]},
-{"term": "nôtre", "en": "ours (le nôtre, la nôtre, les nôtres)", "forms": ["nôtres"]},
-{"term": "vôtre", "en": "yours, polite or plural (le vôtre, la vôtre, les vôtres)", "forms": ["vôtres"]},
-{"term": "qui", "en": "who, whom; which, that (as the subject: le train qui part, the train that's leaving)"},
-{"term": "que", "en": "that, which, whom (le livre que je lis, the book I'm reading); what; than (plus grand que, taller than)", "forms": ["qu'"], "note": "Ne... que means only: je n'ai que dix euros, I only have ten euros."},
-{"term": "quoi", "en": "what (on its own, or after a preposition: de quoi, à quoi)"},
-{"term": "dont", "en": "whose, of which, of whom (le livre dont je parle, the book I'm talking about)"},
-{"term": "où", "en": "where; when (le jour où, the day when)"},
-{"term": "quel", "en": "which, what (quel jour, what day; quelle heure, what time)", "forms": ["quelle", "quels", "quelles"]},
-{"term": "lequel", "en": "which one; which (after a preposition: avec lequel, with which)", "forms": ["laquelle", "lesquels", "lesquelles", "auquel", "auxquels", "auxquelles", "duquel", "desquels", "desquelles"]},
-{"term": "quand", "en": "when"},
-{"term": "comme", "en": "like, as (comme toi, like you); as, since (comme il pleut, as it's raining); how (comme c'est beau, how beautiful it is)"},
-{"term": "et", "en": "and"},
-{"term": "ou", "en": "or (ou bien, or else)"},
-{"term": "mais", "en": "but"},
-{"term": "donc", "en": "so, therefore; then (in a question or a request: dis-moi donc, tell me then)"},
-{"term": "ni", "en": "nor, neither (ni... ni..., neither... nor...)"},
-{"term": "car", "en": "because, for (more formal than parce que)"},
-{"term": "lorsque", "en": "when (more formal than quand)", "forms": ["lorsqu'"]},
-{"term": "puisque", "en": "since, seeing that", "forms": ["puisqu'"]},
-{"term": "quoique", "en": "although", "forms": ["quoiqu'"]},
-{"term": "parce que", "en": "because", "forms": ["parce qu'"]},
-{"term": "pendant que", "en": "while", "forms": ["pendant qu'"]},
-{"term": "tandis que", "en": "while, whereas", "forms": ["tandis qu'"]},
-{"term": "bien que", "en": "although (followed by the subjunctive)", "forms": ["bien qu'"]},
-{"term": "pour que", "en": "so that (followed by the subjunctive)", "forms": ["pour qu'"]},
-{"term": "afin que", "en": "so that (followed by the subjunctive)", "forms": ["afin qu'"]},
-{"term": "dès que", "en": "as soon as", "forms": ["dès qu'"]},
-{"term": "depuis que", "en": "since, ever since", "forms": ["depuis qu'"]},
-{"term": "avant que", "en": "before (followed by the subjunctive)", "forms": ["avant qu'"]},
-{"term": "après que", "en": "after", "forms": ["après qu'"]},
-{"term": "sans que", "en": "without (followed by the subjunctive)", "forms": ["sans qu'"]},
-{"term": "à moins que", "en": "unless (followed by the subjunctive)", "forms": ["à moins qu'"]},
-{"term": "jusqu'à ce que", "en": "until (followed by the subjunctive)", "forms": ["jusqu'à ce qu'"]},
-{"term": "même si", "en": "even if", "forms": ["même s'"]},
-{"term": "ainsi que", "en": "as well as; as", "forms": ["ainsi qu'"]},
-{"term": "c'est-à-dire", "en": "that is, I mean, in other words"},
-{"term": "est-ce que", "en": "turns a statement into a question (est-ce que tu viens, are you coming)", "forms": ["est-ce qu'"]},
-{"term": "qu'est-ce que", "en": "what, as the object (qu'est-ce que tu fais, what are you doing)", "forms": ["qu'est-ce qu'"]},
-{"term": "qu'est-ce qui", "en": "what, as the subject (qu'est-ce qui se passe, what's happening)"},
-{"term": "n'est-ce pas", "en": "isn't it, don't you, right (asking someone to agree)"},
-{"term": "ne", "en": "not: goes with pas, plus, jamais, rien or personne (ne... pas, not; ne... plus, no longer)", "forms": ["n'"], "note": "In everyday speech ne is often dropped: je sais pas."},
-{"term": "ne... que", "en": "only (wraps a verb: l'homme n'est qu'un roseau, man is only a reed; je n'ai que dix euros, I only have ten euros)", "note": "More concise and idiomatic than seulement; in everyday speech ne is often dropped (j'ai que dix euros)."},
-{"term": "rien", "en": "nothing, anything (ne... rien, nothing; de rien, you're welcome)"},
-{"term": "personne", "en": "nobody, anybody (ne... personne, nobody); a person (une personne)"},
-{"term": "aucun", "en": "no, not any, none (ne... aucun)", "forms": ["aucune"]},
-{"term": "nul", "en": "no, not one (nul ne sait, nobody knows); useless, rubbish (everyday speech: c'est nul)", "forms": ["nulle", "nuls", "nulles"]},
-{"term": "nulle part", "en": "nowhere (ne... nulle part)"},
-{"term": "n'importe", "en": "any... at all (n'importe quoi, anything; n'importe où, anywhere; n'importe qui, anyone)"},
-{"term": "tout", "en": "all, every, everything (tout le temps, all the time); very, quite (tout seul, all alone)"},
-{"term": "tous", "en": "all, every (tous les jours, every day); everyone, all of them"},
-{"term": "toute", "en": "all, every, whole (before a feminine noun: toute la journée, all day)", "forms": ["toutes"]},
-{"term": "tout le monde", "en": "everybody, everyone"},
-{"term": "chaque", "en": "each, every"},
-{"term": "chacun", "en": "each one, everyone", "forms": ["chacune"]},
-{"term": "quelque", "en": "some, a few (quelques jours, a few days)", "forms": ["quelques", "quelques-uns", "quelques-unes"]},
-{"term": "quelque chose", "en": "something, anything"},
-{"term": "quelqu'un", "en": "someone, somebody, anyone"},
-{"term": "plusieurs", "en": "several"},
-{"term": "certains", "en": "some, certain (certains jours, some days); some people", "forms": ["certaines"]},
-{"term": "tel", "en": "such, such a (un tel bruit, such a noise); like (tel quel, as it is)", "forms": ["telle", "tels", "telles"]},
-{"term": "dans", "en": "in, inside; in (ahead in time: dans deux jours, in two days)"},
-{"term": "sur", "en": "on, onto; about (un livre sur Paris, a book about Paris); out of (un sur dix, one in ten)"},
-{"term": "sous", "en": "under, beneath"},
-{"term": "pour", "en": "for; to, in order to (before a verb)"},
-{"term": "par", "en": "by, through; per (deux fois par jour, twice a day)"},
-{"term": "avec", "en": "with"},
-{"term": "sans", "en": "without"},
-{"term": "chez", "en": "at the home of, at (chez moi, at my place; chez le médecin, at the doctor's)"},
-{"term": "vers", "en": "towards; around, about (vers midi, around noon)"},
-{"term": "entre", "en": "between, among"},
-{"term": "contre", "en": "against; for, in exchange for (échanger contre, swap for)"},
-{"term": "depuis", "en": "since, for (depuis lundi, since Monday; depuis deux ans, for two years); from"},
-{"term": "pendant", "en": "during; for (a length of time: pendant deux heures, for two hours)"},
-{"term": "durant", "en": "during, for (a little more formal than pendant)"},
-{"term": "avant", "en": "before"},
-{"term": "après", "en": "after; afterwards"},
-{"term": "devant", "en": "in front of; before"},
-{"term": "derrière", "en": "behind"},
-{"term": "près", "en": "near, close (près de la gare, near the station)"},
-{"term": "selon", "en": "according to"},
-{"term": "malgré", "en": "despite, in spite of"},
-{"term": "parmi", "en": "among"},
-{"term": "jusque", "en": "until, up to, as far as (jusqu'à demain, until tomorrow)", "forms": ["jusqu'", "jusqu'à"]},
-{"term": "dès", "en": "from, as early as (dès demain, from tomorrow on)"},
-{"term": "envers", "en": "towards, to (in feelings: gentil envers moi, kind to me)"},
-{"term": "hors", "en": "out of, outside (hors de la ville, out of town)"},
-{"term": "sauf", "en": "except, but; safe (sain et sauf, safe and sound)"},
-{"term": "voici", "en": "here is, here are"},
-{"term": "voilà", "en": "there is, there are; here you are; that's it"},
-{"term": "outre", "en": "besides, in addition to (en outre, moreover)"},
-{"term": "concernant", "en": "concerning, about"},
-{"term": "grâce à", "en": "thanks to", "forms": ["grâce au", "grâce aux"]},
-{"term": "à cause de", "en": "because of", "forms": ["à cause du", "à cause des", "à cause d'"]},
-{"term": "au lieu de", "en": "instead of", "forms": ["au lieu du", "au lieu des", "au lieu d'"]},
-{"term": "à côté de", "en": "next to, beside", "forms": ["à côté du", "à côté des", "à côté d'"]},
-{"term": "en face de", "en": "opposite, across from", "forms": ["en face du", "en face des", "en face d'"]},
-{"term": "autour de", "en": "around", "forms": ["autour du", "autour des", "autour d'"]},
-{"term": "à partir de", "en": "from, starting (à partir de lundi, from Monday on)", "forms": ["à partir du", "à partir des", "à partir d'"]},
-{"term": "d'après", "en": "according to; based on"},
-{"term": "au-delà", "en": "beyond (au-delà de)"},
-{"term": "au-dessus", "en": "above (au-dessus de)"},
-{"term": "au-dessous", "en": "below, underneath (au-dessous de)"},
-{"term": "à travers", "en": "through, across"},
-{"term": "afin de", "en": "in order to", "forms": ["afin d'"]},
-{"term": "deux", "en": "two"},
-{"term": "trois", "en": "three"},
-{"term": "quatre", "en": "four"},
-{"term": "cinq", "en": "five"},
-{"term": "six", "en": "six"},
-{"term": "sept", "en": "seven"},
-{"term": "huit", "en": "eight"},
-{"term": "dix", "en": "ten"},
-{"term": "onze", "en": "eleven"},
-{"term": "douze", "en": "twelve"},
-{"term": "treize", "en": "thirteen"},
-{"term": "quatorze", "en": "fourteen"},
-{"term": "quinze", "en": "fifteen"},
-{"term": "seize", "en": "sixteen"},
-{"term": "dix-sept", "en": "seventeen"},
-{"term": "dix-huit", "en": "eighteen"},
-{"term": "dix-neuf", "en": "nineteen"},
-{"term": "trente", "en": "thirty"},
-{"term": "quarante", "en": "forty"},
-{"term": "cinquante", "en": "fifty"},
-{"term": "soixante", "en": "sixty"},
-{"term": "soixante-dix", "en": "seventy"},
-{"term": "quatre-vingt-dix", "en": "ninety"},
-{"term": "mille", "en": "a thousand"},
-{"term": "neuf", "en": "nine; new, brand new (un vélo neuf, a brand new bike)"},
-{"term": "vingt", "en": "twenty", "forms": ["vingts"]},
-{"term": "quatre-vingts", "en": "eighty", "forms": ["quatre-vingt"]},
-{"term": "cent", "en": "a hundred; a cent (a hundredth of a euro or a dollar)", "forms": ["cents"]},
-{"term": "oh", "en": "oh"},
-{"term": "ouf", "en": "phew"},
-{"term": "h", "en": "hours, o'clock (in times: 8 h 30, half past eight)"},
-{"term": "ah", "en": "ah, oh"},
-{"term": "hein", "en": "eh, right, huh (asking someone to agree, or to say it again)"},
-{"term": "ben", "en": "well (everyday speech, from bien: ben oui, well yes); really, very (in Québec: ben content, really happy)"},
-{"term": "bah", "en": "well, meh (with a shrug)"},
-{"term": "euh", "en": "um, er (while thinking)"},
-{"term": "ouais", "en": "yeah"},
-{"term": "allô", "en": "hello (on the phone)"},
-{"term": "pis", "en": "and, and then (everyday Québec speech, from puis); worse (tant pis, too bad)"}
-]}
+{
+ "format": 1,
+ "words": [
+  {
+   "term": "le",
+   "en": "the (before a masculine noun); him, it (before a verb: je le vois, I see him)"
+  },
+  {
+   "term": "la",
+   "en": "the (before a feminine noun); her, it (before a verb: je la vois, I see her)"
+  },
+  {
+   "term": "l'",
+   "en": "the, or him, her, it, before a vowel or a silent h (le or la: l'ami, je l'aime)"
+  },
+  {
+   "term": "les",
+   "en": "the (plural); them (before a verb: je les vois, I see them)"
+  },
+  {
+   "term": "un",
+   "en": "a, an (before a masculine noun); one"
+  },
+  {
+   "term": "une",
+   "en": "a, an (before a feminine noun); one"
+  },
+  {
+   "term": "des",
+   "en": "some (the plural of un and une); of the, from the (de + les)"
+  },
+  {
+   "term": "du",
+   "en": "some (before a masculine noun: du pain, some bread); of the, from the (de + le)"
+  },
+  {
+   "term": "de",
+   "en": "of, from; some, any (after a negative: pas de sucre, no sugar)",
+   "forms": [
+    "d'"
+   ],
+   "note": "De + le makes du, de + les makes des."
+  },
+  {
+   "term": "à",
+   "en": "to, at, in (à Paris); with (une glace à la vanille, a vanilla ice cream)",
+   "note": "À + le makes au, à + les makes aux."
+  },
+  {
+   "term": "au",
+   "en": "to the, at the, in the (à + le: au café, au Canada)"
+  },
+  {
+   "term": "aux",
+   "en": "to the, at the, in the (à + les: aux États-Unis); with (aux yeux bleus, with blue eyes)"
+  },
+  {
+   "term": "je",
+   "en": "I",
+   "forms": [
+    "j'"
+   ]
+  },
+  {
+   "term": "tu",
+   "en": "you (one person you know well)",
+   "note": "In everyday Québec French, -tu after a verb also turns a sentence into a yes or no question: c'est-tu loin, is it far."
+  },
+  {
+   "term": "il",
+   "en": "he, it; also it or there in set phrases: il y a (there is), il faut (you have to), il pleut (it's raining)"
+  },
+  {
+   "term": "elle",
+   "en": "she, it; her (after a preposition: avec elle, with her)"
+  },
+  {
+   "term": "on",
+   "en": "we (in everyday speech); one, you, people; someone"
+  },
+  {
+   "term": "nous",
+   "en": "we, us; to us; ourselves, each other"
+  },
+  {
+   "term": "vous",
+   "en": "you (polite, or more than one person); to you; yourself, yourselves"
+  },
+  {
+   "term": "ils",
+   "en": "they (men, a mixed group, or masculine things)"
+  },
+  {
+   "term": "elles",
+   "en": "they (women, or feminine things); them (after a preposition)"
+  },
+  {
+   "term": "me",
+   "en": "me, to me, myself",
+   "forms": [
+    "m'"
+   ]
+  },
+  {
+   "term": "te",
+   "en": "you, to you, yourself",
+   "forms": [
+    "t'"
+   ]
+  },
+  {
+   "term": "se",
+   "en": "himself, herself, itself, themselves; each other",
+   "forms": [
+    "s'"
+   ],
+   "note": "S' can also be si (if) before il and ils: s'il pleut, if it rains."
+  },
+  {
+   "term": "lui",
+   "en": "him; to him, to her (je lui parle, I'm talking to him or to her)"
+  },
+  {
+   "term": "leur",
+   "en": "to them (je leur parle, I'm talking to them); their (before a noun: leur maison, their house)"
+  },
+  {
+   "term": "leurs",
+   "en": "their (before a plural noun)"
+  },
+  {
+   "term": "y",
+   "en": "there; it, about it (for à + a thing: j'y pense, I'm thinking about it)",
+   "note": "In il y a: there is, there are."
+  },
+  {
+   "term": "en",
+   "en": "in, to, by (en France, en mai, en train); some, of it, of them (j'en veux, I want some)"
+  },
+  {
+   "term": "moi",
+   "en": "me, I (stressed: moi aussi, me too; avec moi, with me)"
+  },
+  {
+   "term": "toi",
+   "en": "you (stressed: c'est toi, it's you; avec toi, with you)"
+  },
+  {
+   "term": "soi",
+   "en": "oneself (chez soi, at home)"
+  },
+  {
+   "term": "eux",
+   "en": "them (stressed, for men or a mixed group: avec eux, with them)"
+  },
+  {
+   "term": "ce",
+   "en": "this, that (before a masculine noun); it, that (c'est, it is; ce que, what)",
+   "forms": [
+    "c'",
+    "ç'"
+   ]
+  },
+  {
+   "term": "cet",
+   "en": "this, that (before a masculine noun starting with a vowel or a silent h)"
+  },
+  {
+   "term": "cette",
+   "en": "this, that (before a feminine noun)"
+  },
+  {
+   "term": "ces",
+   "en": "these, those"
+  },
+  {
+   "term": "ça",
+   "en": "that, this, it (everyday speech)"
+  },
+  {
+   "term": "cela",
+   "en": "that, it (more formal than ça)"
+  },
+  {
+   "term": "ceci",
+   "en": "this"
+  },
+  {
+   "term": "celui",
+   "en": "the one, the ones (celui, celle, ceux, celles); with -ci, this one; with -là, that one",
+   "forms": [
+    "celle",
+    "ceux",
+    "celles",
+    "celui-ci",
+    "celui-là",
+    "celle-ci",
+    "celle-là",
+    "ceux-ci",
+    "ceux-là",
+    "celles-ci",
+    "celles-là"
+   ]
+  },
+  {
+   "term": "mon",
+   "en": "my (before a masculine noun, or a feminine one starting with a vowel or a silent h)"
+  },
+  {
+   "term": "ma",
+   "en": "my (before a feminine noun)"
+  },
+  {
+   "term": "mes",
+   "en": "my (before a plural noun)"
+  },
+  {
+   "term": "ton",
+   "en": "your, for one person you know well (before a masculine noun, or a feminine one starting with a vowel or a silent h)"
+  },
+  {
+   "term": "ta",
+   "en": "your, for one person you know well (before a feminine noun)"
+  },
+  {
+   "term": "tes",
+   "en": "your, for one person you know well (before a plural noun)"
+  },
+  {
+   "term": "son",
+   "en": "his, her, its (before a masculine noun, or a feminine one starting with a vowel or a silent h)"
+  },
+  {
+   "term": "sa",
+   "en": "his, her, its (before a feminine noun)"
+  },
+  {
+   "term": "ses",
+   "en": "his, her, its (before a plural noun)"
+  },
+  {
+   "term": "notre",
+   "en": "our"
+  },
+  {
+   "term": "nos",
+   "en": "our (before a plural noun)"
+  },
+  {
+   "term": "votre",
+   "en": "your (polite, or more than one person)"
+  },
+  {
+   "term": "vos",
+   "en": "your (polite, or more than one person; before a plural noun)"
+  },
+  {
+   "term": "mien",
+   "en": "mine (le mien, la mienne, les miens, les miennes)",
+   "forms": [
+    "mienne",
+    "miens",
+    "miennes"
+   ]
+  },
+  {
+   "term": "tien",
+   "en": "yours, for one person you know well (le tien, la tienne)",
+   "forms": [
+    "tienne",
+    "tiens",
+    "tiennes"
+   ]
+  },
+  {
+   "term": "sien",
+   "en": "his, hers, its (le sien, la sienne)",
+   "forms": [
+    "sienne",
+    "siens",
+    "siennes"
+   ]
+  },
+  {
+   "term": "nôtre",
+   "en": "ours (le nôtre, la nôtre, les nôtres)",
+   "forms": [
+    "nôtres"
+   ]
+  },
+  {
+   "term": "vôtre",
+   "en": "yours, polite or plural (le vôtre, la vôtre, les vôtres)",
+   "forms": [
+    "vôtres"
+   ]
+  },
+  {
+   "term": "qui",
+   "en": "who, whom; which, that (as the subject: le train qui part, the train that's leaving)"
+  },
+  {
+   "term": "que",
+   "en": "that, which, whom (le livre que je lis, the book I'm reading); what; than (plus grand que, taller than)",
+   "forms": [
+    "qu'"
+   ],
+   "note": "Ne... que means only: je n'ai que dix euros, I only have ten euros."
+  },
+  {
+   "term": "quoi",
+   "en": "what (on its own, or after a preposition: de quoi, à quoi)"
+  },
+  {
+   "term": "dont",
+   "en": "whose, of which, of whom (le livre dont je parle, the book I'm talking about)"
+  },
+  {
+   "term": "où",
+   "en": "where; when (le jour où, the day when)"
+  },
+  {
+   "term": "quel",
+   "en": "which, what (quel jour, what day; quelle heure, what time)",
+   "forms": [
+    "quelle",
+    "quels",
+    "quelles"
+   ]
+  },
+  {
+   "term": "lequel",
+   "en": "which one; which (after a preposition: avec lequel, with which)",
+   "forms": [
+    "laquelle",
+    "lesquels",
+    "lesquelles",
+    "auquel",
+    "auxquels",
+    "auxquelles",
+    "duquel",
+    "desquels",
+    "desquelles"
+   ]
+  },
+  {
+   "term": "quand",
+   "en": "when"
+  },
+  {
+   "term": "comme",
+   "en": "like, as (comme toi, like you); as, since (comme il pleut, as it's raining); how (comme c'est beau, how beautiful it is)"
+  },
+  {
+   "term": "et",
+   "en": "and"
+  },
+  {
+   "term": "ou",
+   "en": "or (ou bien, or else)"
+  },
+  {
+   "term": "mais",
+   "en": "but"
+  },
+  {
+   "term": "donc",
+   "en": "so, therefore; then (in a question or a request: dis-moi donc, tell me then)"
+  },
+  {
+   "term": "ni",
+   "en": "nor, neither (ni... ni..., neither... nor...)"
+  },
+  {
+   "term": "car",
+   "en": "because, for (more formal than parce que)"
+  },
+  {
+   "term": "lorsque",
+   "en": "when (more formal than quand)",
+   "forms": [
+    "lorsqu'"
+   ]
+  },
+  {
+   "term": "puisque",
+   "en": "since, seeing that",
+   "forms": [
+    "puisqu'"
+   ]
+  },
+  {
+   "term": "quoique",
+   "en": "although",
+   "forms": [
+    "quoiqu'"
+   ]
+  },
+  {
+   "term": "parce que",
+   "en": "because",
+   "forms": [
+    "parce qu'"
+   ]
+  },
+  {
+   "term": "pendant que",
+   "en": "while",
+   "forms": [
+    "pendant qu'"
+   ]
+  },
+  {
+   "term": "tandis que",
+   "en": "while, whereas",
+   "forms": [
+    "tandis qu'"
+   ]
+  },
+  {
+   "term": "bien que",
+   "en": "although (followed by the subjunctive)",
+   "forms": [
+    "bien qu'"
+   ]
+  },
+  {
+   "term": "pour que",
+   "en": "so that (followed by the subjunctive)",
+   "forms": [
+    "pour qu'"
+   ]
+  },
+  {
+   "term": "afin que",
+   "en": "so that (followed by the subjunctive)",
+   "forms": [
+    "afin qu'"
+   ]
+  },
+  {
+   "term": "dès que",
+   "en": "as soon as",
+   "forms": [
+    "dès qu'"
+   ]
+  },
+  {
+   "term": "depuis que",
+   "en": "since, ever since",
+   "forms": [
+    "depuis qu'"
+   ]
+  },
+  {
+   "term": "avant que",
+   "en": "before (followed by the subjunctive)",
+   "forms": [
+    "avant qu'"
+   ]
+  },
+  {
+   "term": "après que",
+   "en": "after",
+   "forms": [
+    "après qu'"
+   ]
+  },
+  {
+   "term": "sans que",
+   "en": "without (followed by the subjunctive)",
+   "forms": [
+    "sans qu'"
+   ]
+  },
+  {
+   "term": "à moins que",
+   "en": "unless (followed by the subjunctive)",
+   "forms": [
+    "à moins qu'"
+   ]
+  },
+  {
+   "term": "jusqu'à ce que",
+   "en": "until (followed by the subjunctive)",
+   "forms": [
+    "jusqu'à ce qu'"
+   ]
+  },
+  {
+   "term": "même si",
+   "en": "even if",
+   "forms": [
+    "même s'"
+   ]
+  },
+  {
+   "term": "ainsi que",
+   "en": "as well as; as",
+   "forms": [
+    "ainsi qu'"
+   ]
+  },
+  {
+   "term": "c'est-à-dire",
+   "en": "that is, I mean, in other words"
+  },
+  {
+   "term": "est-ce que",
+   "en": "turns a statement into a question (est-ce que tu viens, are you coming)",
+   "forms": [
+    "est-ce qu'"
+   ]
+  },
+  {
+   "term": "qu'est-ce que",
+   "en": "what, as the object (qu'est-ce que tu fais, what are you doing)",
+   "forms": [
+    "qu'est-ce qu'"
+   ]
+  },
+  {
+   "term": "qu'est-ce qui",
+   "en": "what, as the subject (qu'est-ce qui se passe, what's happening)"
+  },
+  {
+   "term": "n'est-ce pas",
+   "en": "isn't it, don't you, right (asking someone to agree)"
+  },
+  {
+   "term": "ne",
+   "en": "not: goes with pas, plus, jamais, rien or personne (ne... pas, not; ne... plus, no longer)",
+   "forms": [
+    "n'"
+   ],
+   "note": "In everyday speech ne is often dropped: je sais pas."
+  },
+  {
+   "term": "ne... que",
+   "en": "only (wraps a verb: l'homme n'est qu'un roseau, man is only a reed; je n'ai que dix euros, I only have ten euros)",
+   "note": "More concise and idiomatic than seulement; in everyday speech ne is often dropped (j'ai que dix euros)."
+  },
+  {
+   "term": "rien",
+   "en": "nothing, anything (ne... rien, nothing; de rien, you're welcome)"
+  },
+  {
+   "term": "personne",
+   "en": "nobody, anybody (ne... personne, nobody); a person (une personne)"
+  },
+  {
+   "term": "aucun",
+   "en": "no, not any, none (ne... aucun)",
+   "forms": [
+    "aucune"
+   ]
+  },
+  {
+   "term": "nul",
+   "en": "no, not one (nul ne sait, nobody knows); useless, rubbish (everyday speech: c'est nul)",
+   "forms": [
+    "nulle",
+    "nuls",
+    "nulles"
+   ]
+  },
+  {
+   "term": "nulle part",
+   "en": "nowhere (ne... nulle part)"
+  },
+  {
+   "term": "n'importe",
+   "en": "any... at all (n'importe quoi, anything; n'importe où, anywhere; n'importe qui, anyone)"
+  },
+  {
+   "term": "tout",
+   "en": "all, every, everything (tout le temps, all the time); very, quite (tout seul, all alone)"
+  },
+  {
+   "term": "tous",
+   "en": "all, every (tous les jours, every day); everyone, all of them"
+  },
+  {
+   "term": "toute",
+   "en": "all, every, whole (before a feminine noun: toute la journée, all day)",
+   "forms": [
+    "toutes"
+   ]
+  },
+  {
+   "term": "tout le monde",
+   "en": "everybody, everyone"
+  },
+  {
+   "term": "chaque",
+   "en": "each, every"
+  },
+  {
+   "term": "chacun",
+   "en": "each one, everyone",
+   "forms": [
+    "chacune"
+   ]
+  },
+  {
+   "term": "quelque",
+   "en": "some, a few (quelques jours, a few days)",
+   "forms": [
+    "quelques",
+    "quelques-uns",
+    "quelques-unes"
+   ]
+  },
+  {
+   "term": "quelque chose",
+   "en": "something, anything"
+  },
+  {
+   "term": "quelqu'un",
+   "en": "someone, somebody, anyone"
+  },
+  {
+   "term": "plusieurs",
+   "en": "several"
+  },
+  {
+   "term": "certains",
+   "en": "some, certain (certains jours, some days); some people",
+   "forms": [
+    "certaines"
+   ]
+  },
+  {
+   "term": "tel",
+   "en": "such, such a (un tel bruit, such a noise); like (tel quel, as it is)",
+   "forms": [
+    "telle",
+    "tels",
+    "telles"
+   ]
+  },
+  {
+   "term": "dans",
+   "en": "in, inside; in (ahead in time: dans deux jours, in two days)"
+  },
+  {
+   "term": "sur",
+   "en": "on, onto; about (un livre sur Paris, a book about Paris); out of (un sur dix, one in ten)"
+  },
+  {
+   "term": "sous",
+   "en": "under, beneath"
+  },
+  {
+   "term": "pour",
+   "en": "for; to, in order to (before a verb)"
+  },
+  {
+   "term": "par",
+   "en": "by, through; per (deux fois par jour, twice a day)"
+  },
+  {
+   "term": "avec",
+   "en": "with"
+  },
+  {
+   "term": "sans",
+   "en": "without"
+  },
+  {
+   "term": "chez",
+   "en": "at the home of, at (chez moi, at my place; chez le médecin, at the doctor's)"
+  },
+  {
+   "term": "vers",
+   "en": "towards; around, about (vers midi, around noon)"
+  },
+  {
+   "term": "entre",
+   "en": "between, among"
+  },
+  {
+   "term": "contre",
+   "en": "against; for, in exchange for (échanger contre, swap for)"
+  },
+  {
+   "term": "depuis",
+   "en": "since, for (depuis lundi, since Monday; depuis deux ans, for two years); from"
+  },
+  {
+   "term": "pendant",
+   "en": "during; for (a length of time: pendant deux heures, for two hours)"
+  },
+  {
+   "term": "durant",
+   "en": "during, for (a little more formal than pendant)"
+  },
+  {
+   "term": "avant",
+   "en": "before"
+  },
+  {
+   "term": "après",
+   "en": "after; afterwards"
+  },
+  {
+   "term": "devant",
+   "en": "in front of; before"
+  },
+  {
+   "term": "derrière",
+   "en": "behind"
+  },
+  {
+   "term": "près",
+   "en": "near, close (près de la gare, near the station)"
+  },
+  {
+   "term": "selon",
+   "en": "according to"
+  },
+  {
+   "term": "malgré",
+   "en": "despite, in spite of"
+  },
+  {
+   "term": "parmi",
+   "en": "among"
+  },
+  {
+   "term": "jusque",
+   "en": "until, up to, as far as (jusqu'à demain, until tomorrow)",
+   "forms": [
+    "jusqu'",
+    "jusqu'à"
+   ]
+  },
+  {
+   "term": "dès",
+   "en": "from, as early as (dès demain, from tomorrow on)"
+  },
+  {
+   "term": "envers",
+   "en": "towards, to (in feelings: gentil envers moi, kind to me)"
+  },
+  {
+   "term": "hors",
+   "en": "out of, outside (hors de la ville, out of town)"
+  },
+  {
+   "term": "sauf",
+   "en": "except, but; safe (sain et sauf, safe and sound)"
+  },
+  {
+   "term": "voici",
+   "en": "here is, here are"
+  },
+  {
+   "term": "voilà",
+   "en": "there is, there are; here you are; that's it"
+  },
+  {
+   "term": "outre",
+   "en": "besides, in addition to (en outre, moreover)"
+  },
+  {
+   "term": "concernant",
+   "en": "concerning, about"
+  },
+  {
+   "term": "grâce à",
+   "en": "thanks to",
+   "forms": [
+    "grâce au",
+    "grâce aux"
+   ]
+  },
+  {
+   "term": "à cause de",
+   "en": "because of",
+   "forms": [
+    "à cause du",
+    "à cause des",
+    "à cause d'"
+   ]
+  },
+  {
+   "term": "au lieu de",
+   "en": "instead of",
+   "forms": [
+    "au lieu du",
+    "au lieu des",
+    "au lieu d'"
+   ]
+  },
+  {
+   "term": "à côté de",
+   "en": "next to, beside",
+   "forms": [
+    "à côté du",
+    "à côté des",
+    "à côté d'"
+   ]
+  },
+  {
+   "term": "en face de",
+   "en": "opposite, across from",
+   "forms": [
+    "en face du",
+    "en face des",
+    "en face d'"
+   ]
+  },
+  {
+   "term": "autour de",
+   "en": "around",
+   "forms": [
+    "autour du",
+    "autour des",
+    "autour d'"
+   ]
+  },
+  {
+   "term": "à partir de",
+   "en": "from, starting (à partir de lundi, from Monday on)",
+   "forms": [
+    "à partir du",
+    "à partir des",
+    "à partir d'"
+   ]
+  },
+  {
+   "term": "d'après",
+   "en": "according to; based on"
+  },
+  {
+   "term": "au-delà",
+   "en": "beyond (au-delà de)"
+  },
+  {
+   "term": "au-dessus",
+   "en": "above (au-dessus de)"
+  },
+  {
+   "term": "au-dessous",
+   "en": "below, underneath (au-dessous de)"
+  },
+  {
+   "term": "à travers",
+   "en": "through, across"
+  },
+  {
+   "term": "afin de",
+   "en": "in order to",
+   "forms": [
+    "afin d'"
+   ]
+  },
+  {
+   "term": "deux",
+   "en": "two"
+  },
+  {
+   "term": "trois",
+   "en": "three"
+  },
+  {
+   "term": "quatre",
+   "en": "four"
+  },
+  {
+   "term": "cinq",
+   "en": "five"
+  },
+  {
+   "term": "six",
+   "en": "six"
+  },
+  {
+   "term": "sept",
+   "en": "seven"
+  },
+  {
+   "term": "huit",
+   "en": "eight"
+  },
+  {
+   "term": "dix",
+   "en": "ten"
+  },
+  {
+   "term": "onze",
+   "en": "eleven"
+  },
+  {
+   "term": "douze",
+   "en": "twelve"
+  },
+  {
+   "term": "treize",
+   "en": "thirteen"
+  },
+  {
+   "term": "quatorze",
+   "en": "fourteen"
+  },
+  {
+   "term": "quinze",
+   "en": "fifteen"
+  },
+  {
+   "term": "seize",
+   "en": "sixteen"
+  },
+  {
+   "term": "dix-sept",
+   "en": "seventeen"
+  },
+  {
+   "term": "dix-huit",
+   "en": "eighteen"
+  },
+  {
+   "term": "dix-neuf",
+   "en": "nineteen"
+  },
+  {
+   "term": "trente",
+   "en": "thirty"
+  },
+  {
+   "term": "quarante",
+   "en": "forty"
+  },
+  {
+   "term": "cinquante",
+   "en": "fifty"
+  },
+  {
+   "term": "soixante",
+   "en": "sixty"
+  },
+  {
+   "term": "soixante-dix",
+   "en": "seventy"
+  },
+  {
+   "term": "quatre-vingt-dix",
+   "en": "ninety"
+  },
+  {
+   "term": "mille",
+   "en": "a thousand"
+  },
+  {
+   "term": "neuf",
+   "en": "nine; new, brand new (un vélo neuf, a brand new bike)"
+  },
+  {
+   "term": "vingt",
+   "en": "twenty",
+   "forms": [
+    "vingts"
+   ]
+  },
+  {
+   "term": "quatre-vingts",
+   "en": "eighty",
+   "forms": [
+    "quatre-vingt"
+   ]
+  },
+  {
+   "term": "cent",
+   "en": "a hundred; a cent (a hundredth of a euro or a dollar)",
+   "forms": [
+    "cents"
+   ]
+  },
+  {
+   "term": "oh",
+   "en": "oh"
+  },
+  {
+   "term": "ouf",
+   "en": "phew"
+  },
+  {
+   "term": "h",
+   "en": "hours, o'clock (in times: 8 h 30, half past eight)"
+  },
+  {
+   "term": "ah",
+   "en": "ah, oh"
+  },
+  {
+   "term": "hein",
+   "en": "eh, right, huh (asking someone to agree, or to say it again)"
+  },
+  {
+   "term": "ben",
+   "en": "well (everyday speech, from bien: ben oui, well yes); really, very (in Québec: ben content, really happy)"
+  },
+  {
+   "term": "bah",
+   "en": "well, meh (with a shrug)"
+  },
+  {
+   "term": "euh",
+   "en": "um, er (while thinking)"
+  },
+  {
+   "term": "ouais",
+   "en": "yeah"
+  },
+  {
+   "term": "allô",
+   "en": "hello (on the phone)"
+  },
+  {
+   "term": "pis",
+   "en": "and, and then (everyday Québec speech, from puis); worse (tant pis, too bad)"
+  },
+  {
+   "term": "ne... plus",
+   "en": "no longer, not anymore (wraps a verb: je ne veux plus, I don't want to anymore)"
+  },
+  {
+   "term": "ne... guère",
+   "en": "hardly, scarcely (literary/formal: il n'a guère le temps, he hardly has time)"
+  },
+  {
+   "term": "ne... point",
+   "en": "not at all (literary equivalent of ne... pas, common in classic French)"
+  },
+  {
+   "term": "venir de",
+   "en": "to have just done something (il vient de partir, he just left)"
+  },
+  {
+   "term": "être en train de",
+   "en": "to be in the middle of doing something (je suis en train de lire, I'm reading right now)"
+  },
+  {
+   "term": "sur le point de",
+   "en": "about to (il était sur le point de partir, he was about to leave)"
+  },
+  {
+   "term": "il y a",
+   "en": "there is, there are; ago (il y a deux ans, two years ago)"
+  },
+  {
+   "term": "il y avait",
+   "en": "there was, there were"
+  },
+  {
+   "term": "il y aura",
+   "en": "there will be"
+  },
+  {
+   "term": "quant à",
+   "en": "as for, regarding"
+  },
+  {
+   "term": "lors de",
+   "en": "during, at the time of"
+  },
+  {
+   "term": "au fur et à mesure",
+   "en": "gradually, as things go along"
+  },
+  {
+   "term": "de plus en plus",
+   "en": "more and more"
+  },
+  {
+   "term": "de moins en moins",
+   "en": "less and less"
+  },
+  {
+   "term": "tant pis",
+   "en": "too bad, never mind"
+  },
+  {
+   "term": "tant mieux",
+   "en": "all the better, good"
+  },
+  {
+   "term": "peu importe",
+   "en": "no matter, it doesn't matter"
+  },
+  {
+   "term": "tout à coup",
+   "en": "suddenly, all of a sudden"
+  },
+  {
+   "term": "tout de suite",
+   "en": "right away, immediately"
+  },
+  {
+   "term": "à peine",
+   "en": "barely, hardly, scarcely"
+  },
+  {
+   "term": "du coup",
+   "en": "so, as a result (very common in everyday spoken French)"
+  },
+  {
+   "term": "en fait",
+   "en": "in fact, actually"
+  },
+  {
+   "term": "au moins",
+   "en": "at least"
+  },
+  {
+   "term": "au plus",
+   "en": "at most"
+  },
+  {
+   "term": "d'ailleurs",
+   "en": "besides, moreover, by the way"
+  },
+  {
+   "term": "en revanche",
+   "en": "on the other hand, however"
+  },
+  {
+   "term": "par contre",
+   "en": "on the other hand, however"
+  },
+  {
+   "term": "quand même",
+   "en": "still, anyway, all the same"
+  },
+  {
+   "term": "tout de même",
+   "en": "all the same, even so"
+  }
+ ]
+}

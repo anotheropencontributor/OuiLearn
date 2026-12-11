@@ -35,6 +35,7 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 
 POS = {"NOM": ("noun", "nom"), "VER": ("verb", "verbe"), "ADJ": ("adj", "adjectif"), "ADV": ("adv", "adverbe")}
 LEVELS = [(800, "A1"), (2000, "A2"), (3500, "B1"), (5500, "B2"), (8000, "C1")]
+LEVEL_OVERRIDES = {"parier": "A2"}  # Frequency rank alone overstates how early learners need this verb.
 OFFENSIVE = {"offensive", "derogatory", "pejorative", "slur", "ethnic", "vulgar"}
 SKIP_TAGS = {"form-of", "alt-of", "obsolete", "archaic", "rare", "abbreviation", "misspelling", "nonstandard", "historical"}
 # Homographs where Wiktionary's entry order puts the rarer gender first.
@@ -120,7 +121,9 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
-def level_for(rank):
+def level_for(rank, lemma=None):
+    if lemma in LEVEL_OVERRIDES:
+        return LEVEL_OVERRIDES[lemma]
     for limit, level in LEVELS:
         if rank <= limit:
             return level
@@ -343,6 +346,11 @@ def examples_for(senses):
 
 
 def build_entry(lemma, cgram, rank, kaikki, genders):
+    # A standalone letter is a spelling fact, not useful vocabulary. The form « a »
+    # remains discoverable as third-person singular avoir through the conjugation index.
+    if lemma == "a" and cgram == "NOM":
+        return None
+
     gender, note = None, None
     if cgram == "NOM":
         gender, note, kaikki = noun_gender(lemma, kaikki, genders.get(lemma, set()))
@@ -370,7 +378,7 @@ def build_entry(lemma, cgram, rank, kaikki, genders):
     entry = {
         "id": f"lx-{slug(lemma)}-{POS[cgram][0]}",
         "type": "word",
-        "level": level_for(rank),
+        "level": level_for(rank, lemma),
         "term": pronominal(lemma, kaikki) if cgram == "VER" else lemma,
         "en": glosses,
         "pos": POS[cgram][1],

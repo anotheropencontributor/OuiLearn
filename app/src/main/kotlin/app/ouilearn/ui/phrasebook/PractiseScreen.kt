@@ -117,7 +117,11 @@ class PractiseViewModel(private val container: AppContainer) : ViewModel() {
         )
     }
 
-    fun reveal() = _state.update { it?.copy(revealed = true) }
+    fun reveal() {
+        val wasRevealed = _state.value?.revealed == true
+        _state.update { it?.copy(revealed = true) }
+        if (!wasRevealed) container.activityProgress.recordSituationDrill()
+    }
 
     fun speak(text: String) {
         container.speaker.speak(text, settings)

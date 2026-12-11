@@ -199,6 +199,8 @@ fun ReadingScreen(
     onMakeOwn: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit,
 ) {
+    val container = app.ouilearn.ui.components.appContainer()
+    androidx.compose.runtime.LaunchedEffect(id) { container.activityProgress.recordReading(id) }
     val vm = appViewModel(key = "reading-$id") { ReadingViewModel(it, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
     val marks by vm.words.marks.collectAsStateWithLifecycle()

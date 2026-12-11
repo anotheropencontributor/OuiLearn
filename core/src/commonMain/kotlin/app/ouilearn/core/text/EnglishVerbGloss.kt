@@ -1,0 +1,272 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.core.text
+
+/**
+ * Generates concise English translations for each conjugated person and tense in a verb table from
+ * the verb's primary English gloss (e.g. "to speak", "to go", "to wash oneself"). Platform-free.
+ */
+object EnglishVerbGloss {
+
+    private data class Irr(val s3: String, val past: String, val pp: String, val ing: String? = null)
+
+    private val IRREGULARS = mapOf(
+        "be" to Irr("is", "was", "been", "being"),
+        "have" to Irr("has", "had", "had", "having"),
+        "do" to Irr("does", "did", "done", "doing"),
+        "go" to Irr("goes", "went", "gone", "going"),
+        "say" to Irr("says", "said", "said"),
+        "make" to Irr("makes", "made", "made", "making"),
+        "know" to Irr("knows", "knew", "known"),
+        "take" to Irr("takes", "took", "taken", "taking"),
+        "see" to Irr("sees", "saw", "seen", "seeing"),
+        "come" to Irr("comes", "came", "come", "coming"),
+        "think" to Irr("thinks", "thought", "thought"),
+        "give" to Irr("gives", "gave", "given", "giving"),
+        "find" to Irr("finds", "found", "found"),
+        "tell" to Irr("tells", "told", "told"),
+        "become" to Irr("becomes", "became", "become", "becoming"),
+        "leave" to Irr("leaves", "left", "left", "leaving"),
+        "feel" to Irr("feels", "felt", "felt"),
+        "put" to Irr("puts", "put", "put", "putting"),
+        "bring" to Irr("brings", "brought", "brought"),
+        "begin" to Irr("begins", "began", "begun", "beginning"),
+        "keep" to Irr("keeps", "kept", "kept"),
+        "hold" to Irr("holds", "held", "held"),
+        "write" to Irr("writes", "wrote", "written", "writing"),
+        "stand" to Irr("stands", "stood", "stood"),
+        "hear" to Irr("hears", "heard", "heard"),
+        "let" to Irr("lets", "let", "let", "letting"),
+        "mean" to Irr("means", "meant", "meant"),
+        "set" to Irr("sets", "set", "set", "setting"),
+        "meet" to Irr("meets", "met", "met"),
+        "run" to Irr("runs", "ran", "run", "running"),
+        "pay" to Irr("pays", "paid", "paid"),
+        "sit" to Irr("sits", "sat", "sat", "sitting"),
+        "speak" to Irr("speaks", "spoke", "spoken"),
+        "lie" to Irr("lies", "lay", "lain", "lying"),
+        "lead" to Irr("leads", "led", "led"),
+        "read" to Irr("reads", "read", "read"),
+        "grow" to Irr("grows", "grew", "grown"),
+        "lose" to Irr("loses", "lost", "lost", "losing"),
+        "fall" to Irr("falls", "fell", "fallen"),
+        "send" to Irr("sends", "sent", "sent"),
+        "build" to Irr("builds", "built", "built"),
+        "understand" to Irr("understands", "understood", "understood"),
+        "draw" to Irr("draws", "drew", "drawn"),
+        "break" to Irr("breaks", "broke", "broken"),
+        "spend" to Irr("spends", "spent", "spent"),
+        "cut" to Irr("cuts", "cut", "cut", "cutting"),
+        "rise" to Irr("rises", "rose", "risen", "rising"),
+        "drive" to Irr("drives", "drove", "driven", "driving"),
+        "buy" to Irr("buys", "bought", "bought"),
+        "wear" to Irr("wears", "wore", "worn"),
+        "choose" to Irr("chooses", "chose", "chosen", "choosing"),
+        "eat" to Irr("eats", "ate", "eaten"),
+        "drink" to Irr("drinks", "drank", "drunk"),
+        "sleep" to Irr("sleeps", "slept", "slept"),
+        "sing" to Irr("sings", "sang", "sung"),
+        "swim" to Irr("swims", "swam", "swum", "swimming"),
+        "fly" to Irr("flies", "flew", "flown"),
+        "forget" to Irr("forgets", "forgot", "forgotten", "forgetting"),
+        "forgive" to Irr("forgives", "forgave", "forgiven", "forgiving"),
+        "get" to Irr("gets", "got", "gotten", "getting"),
+        "win" to Irr("wins", "won", "won", "winning"),
+        "sell" to Irr("sells", "sold", "sold"),
+        "teach" to Irr("teaches", "taught", "taught"),
+        "catch" to Irr("catches", "caught", "caught"),
+        "fight" to Irr("fights", "fought", "fought"),
+        "throw" to Irr("throws", "threw", "thrown"),
+        "hide" to Irr("hides", "hid", "hidden", "hiding"),
+        "bite" to Irr("bites", "bit", "bitten", "biting"),
+        "blow" to Irr("blows", "blew", "blown"),
+        "burn" to Irr("burns", "burnt", "burnt"),
+        "cost" to Irr("costs", "cost", "cost"),
+        "deal" to Irr("deals", "dealt", "dealt"),
+        "dig" to Irr("digs", "dug", "dug", "digging"),
+        "dream" to Irr("dreams", "dreamt", "dreamt"),
+        "feed" to Irr("feeds", "fed", "fed"),
+        "freeze" to Irr("freezes", "froze", "frozen", "freezing"),
+        "hang" to Irr("hangs", "hung", "hung"),
+        "hit" to Irr("hits", "hit", "hit", "hitting"),
+        "hurt" to Irr("hurts", "hurt", "hurt"),
+        "lend" to Irr("lends", "lent", "lent"),
+        "light" to Irr("lights", "lit", "lit"),
+        "ride" to Irr("rides", "rode", "ridden", "riding"),
+        "ring" to Irr("rings", "rang", "rung"),
+        "shake" to Irr("shakes", "shook", "shaken", "shaking"),
+        "shine" to Irr("shines", "shone", "shone", "shining"),
+        "shoot" to Irr("shoots", "shot", "shot"),
+        "show" to Irr("shows", "showed", "shown"),
+        "shut" to Irr("shuts", "shut", "shut", "shutting"),
+        "sink" to Irr("sinks", "sank", "sunk"),
+        "slide" to Irr("slides", "slid", "slid", "sliding"),
+        "smell" to Irr("smells", "smelt", "smelt"),
+        "steal" to Irr("steals", "stole", "stolen"),
+        "stick" to Irr("sticks", "stuck", "stuck"),
+        "strike" to Irr("strikes", "struck", "struck", "striking"),
+        "swear" to Irr("swears", "swore", "sworn"),
+        "sweep" to Irr("sweeps", "swept", "swept"),
+        "tear" to Irr("tears", "tore", "torn"),
+        "wake" to Irr("wakes", "woke", "woken", "waking"),
+        "weep" to Irr("weeps", "wept", "wept"),
+        "bear" to Irr("bears", "bore", "borne"),
+        "beat" to Irr("beats", "beat", "beaten"),
+        "bend" to Irr("bends", "bent", "bent"),
+        "bet" to Irr("bets", "bet", "bet", "betting"),
+        "bind" to Irr("binds", "bound", "bound"),
+        "bleed" to Irr("bleeds", "bled", "bled"),
+        "breed" to Irr("breeds", "bred", "bred"),
+        "burst" to Irr("bursts", "burst", "burst"),
+        "cast" to Irr("casts", "cast", "cast"),
+        "cling" to Irr("clings", "clung", "clung"),
+        "creep" to Irr("creeps", "crept", "crept"),
+        "flee" to Irr("flees", "fled", "fled", "fleeing"),
+        "forbid" to Irr("forbids", "forbade", "forbidden", "forbidding"),
+        "grind" to Irr("grinds", "ground", "ground"),
+        "kneel" to Irr("kneels", "knelt", "knelt"),
+        "lay" to Irr("lays", "laid", "laid"),
+        "lean" to Irr("leans", "leant", "leant"),
+        "leap" to Irr("leaps", "leapt", "leapt"),
+        "seek" to Irr("seeks", "sought", "sought"),
+        "sew" to Irr("sews", "sewed", "sewn"),
+        "shrink" to Irr("shrinks", "shrank", "shrunk"),
+        "spin" to Irr("spins", "spun", "spun", "spinning"),
+        "spit" to Irr("spits", "spat", "spat", "spitting"),
+        "split" to Irr("splits", "split", "split", "splitting"),
+        "spread" to Irr("spreads", "spread", "spread"),
+        "spring" to Irr("springs", "sprang", "sprung"),
+        "sting" to Irr("stings", "stung", "stung"),
+        "stink" to Irr("stinks", "stank", "stunk"),
+        "stride" to Irr("strides", "strode", "stridden", "striding"),
+        "swing" to Irr("swings", "swung", "swung"),
+        "weave" to Irr("weaves", "wove", "woven", "weaving"),
+        "wind" to Irr("winds", "wound", "wound"),
+        "wring" to Irr("wrings", "wrung", "wrung"),
+        "can" to Irr("can", "could", "been able to"),
+    )
+
+    private val SUBJECTS = listOf("I", "you", "he / she / they", "we", "you", "they")
+    private val REFL_OBJ = listOf("myself", "yourself", "themselves", "ourselves", "yourselves", "themselves")
+    private val PARENS = Regex("""\s*\([^)]*\)""")
+
+    /**
+     * Returns an English translation for the [personIndex]-th line of [tense] given [gloss],
+     * or null when [gloss] is blank or not translatable.
+     */
+    fun translate(
+        gloss: String?,
+        tense: VerbTense,
+        personIndex: Int,
+        impersonal: Boolean = false,
+    ): String? {
+        val raw = cleanGloss(gloss) ?: return null
+        val parts = raw.split(' ', limit = 2)
+        val verb = parts[0].lowercase()
+        val tailRaw = parts.getOrNull(1).orEmpty()
+        if (verb.isEmpty() || !verb.all { it.isLetter() || it == '-' }) return null
+
+        val idx = if (impersonal) 2 else personIndex.coerceIn(0, 5)
+        val subj = if (impersonal) "it" else SUBJECTS[idx]
+        val tail = if (tailRaw.isEmpty()) "" else " " + tailRaw.replace("oneself", REFL_OBJ[idx])
+
+        val base = verb + tail
+        val s3 = thirdPerson(verb) + tail
+        val past = pastTense(verb) + tail
+        val pp = pastParticiple(verb) + tail
+
+        if (tense == VerbTense.Imperatif) {
+            return when (personIndex) {
+                0 -> "$base!"
+                1 -> "let’s $base!"
+                else -> "$base!"
+            }
+        }
+
+        val isBe = verb == "be"
+        val presForm = when {
+            isBe && idx == 0 -> "am$tail"
+            isBe && idx == 2 -> "is$tail"
+            isBe -> "are$tail"
+            idx == 2 -> s3
+            else -> base
+        }
+        val bePres = when (idx) {
+            0 -> "am"
+            2 -> "is"
+            else -> "are"
+        }
+        val havePres = if (idx == 2) "has" else "have"
+        val pastBe = if (isBe) {
+            if (idx == 0 || idx == 2) "was$tail" else "were$tail"
+        } else {
+            past
+        }
+
+        return when (tense) {
+            VerbTense.Present -> "$subj $presForm"
+            VerbTense.PasseCompose -> "$subj $pastBe / $havePres $pp"
+            VerbTense.Imparfait -> if (isBe) "$subj $pastBe" else "$subj used to $base"
+            VerbTense.FuturProche -> "$subj $bePres going to $base"
+            VerbTense.FuturSimple -> "$subj will $base"
+            VerbTense.PlusQueParfait -> "$subj had $pp"
+            VerbTense.Conditionnel -> "$subj would $base"
+            VerbTense.ConditionnelPasse -> "$subj would have $pp"
+            VerbTense.FuturAnterieur -> "$subj will have $pp"
+            VerbTense.Subjonctif -> "(that) $subj $presForm"
+            VerbTense.SubjonctifPasse -> "(that) $subj $havePres $pp"
+            VerbTense.PasseRecent -> "$subj just $pastBe"
+            VerbTense.PasseSimple -> "$subj $pastBe"
+            VerbTense.Imperatif -> "$base!"
+        }
+    }
+
+    private fun cleanGloss(gloss: String?): String? {
+        if (gloss.isNullOrBlank()) return null
+        val first = gloss
+            .replace(PARENS, "")
+            .split(';', ',', '/')
+            .firstOrNull { it.isNotBlank() }
+            ?.trim()
+            ?: return null
+        val stripped = if (first.startsWith("to ", ignoreCase = true)) first.drop(3).trim() else first
+        return stripped.takeIf { it.isNotEmpty() }
+    }
+
+    private fun thirdPerson(verb: String): String {
+        IRREGULARS[verb]?.let { return it.s3 }
+        return when {
+            verb.endsWith("ch") || verb.endsWith("sh") || verb.endsWith("ss") || verb.endsWith("x") || verb.endsWith("z") || verb.endsWith("o") -> "${verb}es"
+            verb.endsWith("y") && verb.length >= 2 && verb[verb.length - 2] !in "aeiou" -> verb.dropLast(1) + "ies"
+            else -> "${verb}s"
+        }
+    }
+
+    private fun pastTense(verb: String): String {
+        IRREGULARS[verb]?.let { return it.past }
+        return regularPast(verb)
+    }
+
+    private fun pastParticiple(verb: String): String {
+        IRREGULARS[verb]?.let { return it.pp }
+        return regularPast(verb)
+    }
+
+    private fun regularPast(verb: String): String = when {
+        verb.endsWith("e") -> "${verb}d"
+        verb.endsWith("y") && verb.length >= 2 && verb[verb.length - 2] !in "aeiou" -> verb.dropLast(1) + "ied"
+        else -> "${verb}ed"
+    }
+}

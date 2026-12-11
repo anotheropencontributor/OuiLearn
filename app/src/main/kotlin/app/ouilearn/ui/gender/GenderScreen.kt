@@ -625,7 +625,10 @@ fun GenderDrillScreen(
                             if (correct) totalCorrect++
                         }
                         if (correct) {
-                            if (firstTry) score++
+                            if (firstTry) {
+                                score++
+                                container.activityProgress.recordGenderRight()
+                            }
                             container.sounds.play(Sound.Correct, s)
                         } else if (firstTry) {
                             missedIds = (missed + q).joinToString("\n")

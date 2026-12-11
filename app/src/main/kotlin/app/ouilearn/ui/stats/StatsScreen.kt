@@ -121,6 +121,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -137,6 +138,13 @@ class StatsViewModel(private val container: AppContainer) : ViewModel() {
     ) { records, total -> records.size to total }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0 to 0)
 
+    val lessonRewardsTotals: StateFlow<Pair<Int, Int>> = container.lessonProgress.records
+        .map { records -> records.values.sumOf { it.points } to records.values.sumOf { it.stars } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0 to 0)
+
+    val activityTotals: StateFlow<app.ouilearn.data.ActivityTotals> = container.activityProgress.totals
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), app.ouilearn.data.ActivityTotals())
+
     fun updateSettings(transform: (Settings) -> Settings) = viewModelScope.launch {
         container.settings.update(transform)
     }
@@ -149,6 +157,8 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
     val data by vm.overview.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val lessonsDone by vm.lessonsDone.collectAsStateWithLifecycle()
+    val lessonRewards by vm.lessonRewardsTotals.collectAsStateWithLifecycle()
+    val activity by vm.activityTotals.collectAsStateWithLifecycle()
     var editingReminderIndex by rememberSaveable { mutableStateOf<Int?>(null) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -212,6 +222,37 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
                         "${countUp(lessonsDone.first)}/${lessonsDone.second}",
                         Modifier.weight(1f).fillMaxHeight(),
                     )
+                }
+            }
+
+            if (settings?.lessonRewards == true) {
+                val fsrsPoints = o.totalReviews * 2
+                val totalPoints = fsrsPoints + lessonRewards.first + activity.practicePoints
+                val totalStars = lessonRewards.second + activity.practiceStars
+                OutlinedCard(Modifier.fillMaxWidth().entrance(rememberEntrance(2))) {
+                    Row(
+                        Modifier.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                stringResource(R.string.stats_rewards_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                            Text(
+                                pluralStringResource(R.plurals.lessons_points, totalPoints, totalPoints) + " · " +
+                                    pluralStringResource(R.plurals.lessons_stars_total, totalStars, totalStars),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                stringResource(R.string.stats_rewards_breakdown),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
                 }
             }
 

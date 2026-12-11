@@ -137,6 +137,7 @@
     <string name="browse_search">Chercher en français ou en anglais</string>
     <string name="browse_matched_form">Correspond à « %1$s »</string>
     <string name="browse_grammar_word">Mot grammatical</string>
+    <string name="browse_include_grammar">Mots grammaticaux</string>
     <string name="browse_empty">Aucune carte ne correspond.</string>
 
     <string name="status_new">Nouvelle</string>
@@ -762,8 +763,10 @@
     <string name="lesson_next">Ensuite : %s</string>
     <string name="lesson_back_to_list">Retour aux leçons</string>
     <string name="lesson_review">Relire la leçon</string>
-    <string name="settings_lesson_rewards">Étoiles et points dans les leçons</string>
-    <string name="settings_lesson_rewards_summary">Jusqu’à trois étoiles par leçon, un total de points et une petite fête à la fin. Seul votre meilleur score compte : vous entraîner encore ne le fait jamais baisser.</string>
+    <string name="settings_lesson_rewards">Étoiles et points</string>
+    <string name="settings_lesson_rewards_summary">Étoiles et points facultatifs pour vos révisions, leçons, lectures et exercices. La répétition espacée reste votre priorité.</string>
+    <string name="stats_rewards_title">Étoiles et points</string>
+    <string name="stats_rewards_breakdown">Révisions, leçons, lectures, Le ou la et exercices</string>
     <string name="today_lesson_title">Une leçon pour vous</string>
     <string name="today_reading_title">Quelque chose à lire</string>
     <string name="today_reading_body">%1$s, par %2$s. Environ %3$d min, à votre niveau.</string>

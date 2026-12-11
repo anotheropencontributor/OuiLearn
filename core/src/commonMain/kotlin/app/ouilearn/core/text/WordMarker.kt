@@ -137,6 +137,29 @@ class WordMarker(
         map
     }
 
+    /**
+     * Sorted (accent-folded, raw) single-word form keys for O(log N) prefix search on stem-changing
+     * and irregular verbs (e.g. "aboi" -> "aboie" -> "aboyer", "voudr" -> "voudrai" -> "vouloir").
+     */
+    private val sortedFormKeys: List<Pair<String, String>> by lazy {
+        val seen = HashSet<String>()
+        val pairs = ArrayList<Pair<String, String>>()
+        fun addKey(raw: String) {
+            if (' ' in raw || raw.length < 3) return
+            if (!seen.add(raw)) return
+            val folded = AnswerChecker.normalize(raw, accents = false)
+            if (folded.length >= 3) pairs += folded to raw
+        }
+        forms?.forms?.keys?.forEach(::addKey)
+        index.keys.forEach(::addKey)
+        pairs.sortWith(compareBy<Pair<String, String>>({ it.first }, { it.second.length }))
+        pairs
+    }
+
+    /** Every distinct grammar word known to the marker (e.g. « à », « de », « le », « ne... que »). */
+    fun allGrammarWords(): List<MarkWord> =
+        grammar.values.distinctBy { it.id }
+
     /** Deck words found in [text] for which [keep] is true, in order, without overlaps. Grammar words are left out. */
     fun marks(text: String, keep: (MarkWord) -> Boolean = { true }): List<WordMark> =
         find(text).mapNotNull { w ->
@@ -145,9 +168,9 @@ class WordMarker(
 
     /**
      * Resolves a search or external Look up query (a conjugated verb like « a », « suis », « faisait »,
-     * an inflected noun/adjective like « yeux » or « belles », an elided or multi-word phrase like
-     * « j'ai », « il a », « elle est allée », « j'ai beau », or a grammar word like « du » or « dont »)
-     * to matching deck entries and grammar words in frequency order.
+     * a stem prefix like « aboi » -> « aboyer », an inflected noun/adjective like « yeux » or « belles »,
+     * an elided or multi-word phrase like « j'ai », « il a », « elle est allée », « j'ai beau », or a
+     * grammar word like « du » or « dont ») to matching deck entries and grammar words in frequency order.
      */
     fun lookup(query: String): LookupMatches {
         val tokens = tokens(query)
@@ -171,6 +194,11 @@ class WordMarker(
                 }
                 foldedKeys[folded]?.forEach { accented ->
                     candidates(accented).forEach { addCandidate(it, raw) }
+                }
+            }
+            if (folded.length >= 3) {
+                prefixFormMatches(folded).forEach { (surface, word) ->
+                    addCandidate(word, surface)
                 }
             }
             if ('-' in raw && entries.isEmpty()) {
@@ -206,6 +234,37 @@ class WordMarker(
             }
         }
         return LookupMatches(entries.values.toList(), grammarHits.values.toList())
+    }
+
+    /**
+     * Finds deck entries whose conjugated or inflected form starts with [prefix] (accent-folded),
+     * so partial stem-changing queries like « aboi » find « aboyer » (matching « aboie »).
+     */
+    private fun prefixFormMatches(prefix: String): List<Pair<String, MarkWord>> {
+        val keys = sortedFormKeys
+        var lo = 0
+        var hi = keys.size
+        while (lo < hi) {
+            val mid = (lo + hi) ushr 1
+            if (keys[mid].first < prefix) lo = mid + 1 else hi = mid
+        }
+        val out = ArrayList<Pair<String, MarkWord>>()
+        val seenIds = HashSet<String>()
+        var i = lo
+        var scanned = 0
+        while (i < keys.size && scanned < 60 && keys[i].first.startsWith(prefix)) {
+            val (folded, raw) = keys[i]
+            if (folded != prefix) {
+                for (w in candidates(raw)) {
+                    if (!w.grammar && seenIds.add(w.id)) {
+                        out += raw to w
+                    }
+                }
+                scanned++
+            }
+            i++
+        }
+        return out
     }
 
     /**

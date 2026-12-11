@@ -370,5 +370,12 @@ class WordMarkerTest {
         assertEquals("à", marker.lookup("à").grammar.firstOrNull()?.term)
         assertTrue(marker.lookup("à").entries.isEmpty())
         assertEquals("être", marker.lookup("etes-vous").entries.firstOrNull()?.term)
+
+        // Prefix search on stem-changing and irregular conjugated forms.
+        assertTrue("aboyer" in marker.lookup("aboi").entries.map { it.term })
+        assertTrue("vouloir" in marker.lookup("voudr").entries.map { it.term })
+        assertTrue("acheter" in marker.lookup("achèt").entries.map { it.term })
+        assertTrue("envoyer" in marker.lookup("envoi").entries.map { it.term })
+        assertTrue(marker.allGrammarWords().any { it.term == "à" })
     }
 }

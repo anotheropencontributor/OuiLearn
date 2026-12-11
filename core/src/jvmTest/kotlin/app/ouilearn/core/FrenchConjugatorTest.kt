@@ -222,4 +222,17 @@ class FrenchConjugatorTest {
         assertTrue(supported > entries.size * 0.95, "Expected >95% verb coverage, got $supported / ${entries.size}")
         assertTrue(mismatches.isEmpty(), "Conjugator mismatches against Lexique (${mismatches.size}):\n${mismatches.take(30).joinToString("\n")}")
     }
+
+    @Test
+    fun includesIelAndTranslatesConjugations() {
+        val conj = FrenchConjugator.conjugate("parler", "verbe")!!
+        val present = conj.tenses[VerbTense.Present]!!
+        assertEquals("il / elle / on / iel", present[2].pronoun)
+        assertEquals("ils / elles / iels", present[5].pronoun)
+        assertEquals("I speak", app.ouilearn.core.text.EnglishVerbGloss.translate("to speak", VerbTense.Present, 0))
+        assertEquals("he / she / they speaks", app.ouilearn.core.text.EnglishVerbGloss.translate("to speak", VerbTense.Present, 2))
+        assertEquals("I spoke / have spoken", app.ouilearn.core.text.EnglishVerbGloss.translate("to speak", VerbTense.PasseCompose, 0))
+        assertEquals("I am", app.ouilearn.core.text.EnglishVerbGloss.translate("to be", VerbTense.Present, 0))
+        assertEquals("I will go", app.ouilearn.core.text.EnglishVerbGloss.translate("to go", VerbTense.FuturSimple, 0))
+    }
 }

@@ -36,6 +36,8 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 POS = {"NOM": ("noun", "nom"), "VER": ("verb", "verbe"), "ADJ": ("adj", "adjectif"), "ADV": ("adv", "adverbe")}
 LEVELS = [(800, "A1"), (2000, "A2"), (3500, "B1"), (5500, "B2"), (8000, "C1")]
 LEVEL_OVERRIDES = {"parier": "A2"}  # Frequency rank alone overstates how early learners need this verb.
+# Standalone fragments and niche proper/specialist terms that add little to a learner deck.
+EXCLUDED = {("ci", "ADV"), ("fa", "NOM"), ("mi", "NOM"), ("wu", "NOM"), ("if", "NOM")}
 OFFENSIVE = {"offensive", "derogatory", "pejorative", "slur", "ethnic", "vulgar"}
 SKIP_TAGS = {"form-of", "alt-of", "obsolete", "archaic", "rare", "abbreviation", "misspelling", "nonstandard", "historical"}
 # Homographs where Wiktionary's entry order puts the rarer gender first.
@@ -346,6 +348,8 @@ def examples_for(senses):
 
 
 def build_entry(lemma, cgram, rank, kaikki, genders):
+    if (lemma, cgram) in EXCLUDED:
+        return None
     # A standalone letter is a spelling fact, not useful vocabulary. The form « a »
     # remains discoverable as third-person singular avoir through the conjugation index.
     if lemma == "a" and cgram == "NOM":

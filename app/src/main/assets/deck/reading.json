@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "texts": [
   {
    "id": "corbeau-renard-simple",
@@ -1246,7 +1246,7 @@
     },
     {
      "term": "prolétariat",
-     "en": "proletariat, working-class poverty"
+     "en": "the proletariat; the working class (here, working-class deprivation)"
     },
     {
      "term": "déchéance",
@@ -1282,7 +1282,7 @@
    "author": "Loi constitutionnelle du Canada",
    "work": "Charte canadienne des droits et libertés (articles 1, 2, 7, 15, 16)",
    "year": 1982,
-   "note": "Selected key articles from Canada's 1982 constitutional Charter, drafted simultaneously in French and English. Both versions carry equal force of law: a great window into modern formal French and Canadian civic vocabulary.",
+   "note": "Selected key articles from Canada's 1982 constitutional Charter. The English paragraphs reproduce the official English text, not a translation written for OuiLearn. Both language versions carry equal force of law.",
    "edition": "Loi constitutionnelle de 1982 (Reproduction of Federal Law Order, SI/97-5)",
    "paragraphs": [
     {

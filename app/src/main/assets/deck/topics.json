@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 9,
+ "version": 10,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -5032,6 +5032,207 @@
    "pos": "nom",
    "region": "fr",
    "notes": "Late August to October in France, when most new novels and the big literary prizes come out."
+  },
+  {
+   "id": "tp-poser-sa-candidature",
+   "type": "expression",
+   "level": "B1",
+   "term": "poser sa candidature",
+   "en": [
+    "to apply for a job",
+    "to submit an application"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai posé ma candidature au poste de responsable.",
+     "en": "I applied for the manager's position."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "présenter sa candidature",
+     "register": "soutenu"
+    }
+   ]
+  },
+  {
+   "id": "tp-offre-emploi",
+   "type": "word",
+   "level": "A2",
+   "term": "offre d'emploi",
+   "en": [
+    "a job vacancy",
+    "a job posting"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai répondu à une offre d'emploi publiée hier.",
+     "en": "I replied to a job posting published yesterday."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-candidature-spontanee",
+   "type": "word",
+   "level": "B2",
+   "term": "candidature spontanée",
+   "en": [
+    "an unsolicited job application"
+   ],
+   "examples": [
+    {
+     "fr": "Même sans poste vacant, elle a envoyé une candidature spontanée.",
+     "en": "Even without a vacancy, she sent an unsolicited application."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "notes": "An application sent to an employer without replying to a specific job posting."
+  },
+  {
+   "id": "tp-repondre-a-une-offre",
+   "type": "expression",
+   "level": "B1",
+   "term": "répondre à une offre d'emploi",
+   "en": [
+    "to apply for a job opening"
+   ],
+   "examples": [
+    {
+     "fr": "Il a répondu à trois offres d'emploi cette semaine.",
+     "en": "He applied for three job openings this week."
+    }
+   ]
+  },
+  {
+   "id": "tp-fiche-de-paie",
+   "type": "word",
+   "level": "B1",
+   "term": "fiche de paie",
+   "en": [
+    "a payslip",
+    "a pay stub"
+   ],
+   "examples": [
+    {
+     "fr": "La fiche de paie est disponible sur l'intranet.",
+     "en": "The payslip is available on the intranet."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "variants": [
+    {
+     "term": "bulletin de salaire",
+     "gender": "m"
+    }
+   ]
+  },
+  {
+   "id": "tp-hypertension",
+   "type": "word",
+   "level": "B2",
+   "term": "hypertension artérielle",
+   "en": [
+    "high blood pressure",
+    "hypertension"
+   ],
+   "examples": [
+    {
+     "fr": "Le médecin surveille son hypertension artérielle.",
+     "en": "The doctor is monitoring her high blood pressure."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-diabete",
+   "type": "word",
+   "level": "B2",
+   "term": "diabète",
+   "en": [
+    "diabetes"
+   ],
+   "examples": [
+    {
+     "fr": "Le diabète nécessite un suivi médical régulier.",
+     "en": "Diabetes requires regular medical follow-up."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-asthme",
+   "type": "word",
+   "level": "B2",
+   "term": "asthme",
+   "en": [
+    "asthma"
+   ],
+   "examples": [
+    {
+     "fr": "Il utilise un inhalateur pour traiter son asthme.",
+     "en": "He uses an inhaler to treat his asthma."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-entorse",
+   "type": "word",
+   "level": "A2",
+   "term": "entorse",
+   "en": [
+    "a sprain"
+   ],
+   "examples": [
+    {
+     "fr": "Elle s'est fait une entorse à la cheville.",
+     "en": "She sprained her ankle."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-tension-arterielle",
+   "type": "word",
+   "level": "B1",
+   "term": "tension artérielle",
+   "en": [
+    "blood pressure"
+   ],
+   "examples": [
+    {
+     "fr": "L'infirmière prend ma tension artérielle.",
+     "en": "The nurse is taking my blood pressure."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "notes": "In everyday French, « prendre la tension » is also common."
+  },
+  {
+   "id": "tp-articulation",
+   "type": "word",
+   "level": "B1",
+   "term": "articulation",
+   "en": [
+    "a joint (in the body)"
+   ],
+   "examples": [
+    {
+     "fr": "L'arthrose touche souvent les articulations des mains.",
+     "en": "Osteoarthritis often affects the joints in the hands."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
   }
  ],
  "topics": [
@@ -5049,6 +5250,7 @@
     "lx-reunion-noun",
     "lx-entretien-noun",
     "lx-candidature-noun",
+    "lx-postuler-verb",
     "lx-embaucher-verb",
     "lx-licencier-verb",
     "lx-demissionner-verb",
@@ -5063,6 +5265,7 @@
     "lx-dossier-noun",
     "lx-tache-noun",
     "lx-competence-noun",
+    "lx-recruter-verb",
     "lx-boulot-noun",
     "tp-salarie",
     "tp-cv",
@@ -5076,7 +5279,12 @@
     "tp-faire-le-point",
     "tp-ordre-du-jour",
     "tp-je-me-permets-de-vous-relancer",
-    "tp-cordialement"
+    "tp-cordialement",
+    "tp-poser-sa-candidature",
+    "tp-offre-emploi",
+    "tp-candidature-spontanee",
+    "tp-repondre-a-une-offre",
+    "tp-fiche-de-paie"
    ],
    "title_fr": "Travail et carrière",
    "summary_fr": "Emplois, bureau, réunions, contrats et recherche d’emploi."
@@ -5124,7 +5332,29 @@
     "tp-se-faire-vacciner",
     "tp-etre-enceinte",
     "tp-prise-de-sang",
-    "tp-se-casser"
+    "tp-se-casser",
+    "lx-coeur-noun",
+    "lx-cerveau-noun",
+    "lx-peau-noun",
+    "lx-os-noun",
+    "lx-organe-noun",
+    "lx-poumon-noun",
+    "lx-foie-noun",
+    "lx-rein-noun",
+    "lx-estomac-noun",
+    "lx-muscle-noun",
+    "lx-sang-noun",
+    "lx-nerf-noun",
+    "lx-fracture-noun",
+    "lx-cancer-noun",
+    "lx-infection-noun",
+    "lx-migraine-noun",
+    "tp-hypertension",
+    "tp-diabete",
+    "tp-asthme",
+    "tp-entorse",
+    "tp-tension-arterielle",
+    "tp-articulation"
    ],
    "title_fr": "Santé et médecine",
    "summary_fr": "Chez le médecin, symptômes, pharmacie et hôpital."

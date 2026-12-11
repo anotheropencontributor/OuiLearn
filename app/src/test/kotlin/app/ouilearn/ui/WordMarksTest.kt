@@ -97,21 +97,38 @@ class WordMarksTest {
 
         val lessons = Lessons.parse(File(deckDir, "lessons.json").readText()).lessons
         val lessonMarks = WordMarks(marker, null, Level.A1, emptySet(), underline = true)
+        fun assertAllLettersTappable(source: String, fr: String) {
+            val found = lessonMarks.find(fr)
+            val covered = BooleanArray(fr.length)
+            for (fw in found) {
+                for (i in fw.start until fw.end) covered[i] = true
+            }
+            for (i in fr.indices) {
+                if (fr[i].isLetter()) {
+                    assertTrue(
+                        "Uncovered letter '${fr[i]}' in $source: '$fr'",
+                        covered[i],
+                    )
+                }
+            }
+        }
         for (lesson in lessons) {
             for (ex in lesson.examples) {
-                val found = lessonMarks.find(ex.fr)
-                val covered = BooleanArray(ex.fr.length)
-                for (fw in found) {
-                    for (i in fw.start until fw.end) covered[i] = true
+                assertAllLettersTappable("lesson '${lesson.id}'", ex.fr)
+            }
+        }
+        for (deckName in listOf("core.json", "topics.json")) {
+            val entries = DeckParser.parse(File(deckDir, deckName).readText()).entries
+            for (entry in entries) {
+                for (ex in entry.examples) {
+                    assertAllLettersTappable("$deckName '${entry.id}'", ex.fr)
                 }
-                for (i in ex.fr.indices) {
-                    if (ex.fr[i].isLetter()) {
-                        assertTrue(
-                            "Uncovered letter '${ex.fr[i]}' in lesson '${lesson.id}' example '${ex.fr}'",
-                            covered[i],
-                        )
-                    }
-                }
+            }
+        }
+        val mistakes = app.ouilearn.core.mistakes.Mistakes.parse(File(deckDir, "mistakes.json").readText()).mistakes
+        for (m in mistakes) {
+            for (ex in m.examples) {
+                assertAllLettersTappable("mistake '${m.id}' right", ex.right)
             }
         }
     }

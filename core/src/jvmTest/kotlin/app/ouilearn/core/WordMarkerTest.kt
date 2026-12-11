@@ -308,8 +308,28 @@ class WordMarkerTest {
             "renaude", "saint-laurent", "samuel", "seguin", "suède", "voltaire", "zadig", "étienne",
         )
         val uncovered = mutableListOf<String>()
+        val deadGloss = mutableListOf<String>()
         for (text in reading.values) {
             val glossary = text.glossary.map { MarkWord("glossary:${it.term}", it.term, it.en, Level.C2) }
+            val glossOnly = WordMarker(glossary, forms, emptyList())
+            val matchedGlossIds = text.paragraphs.flatMap { glossOnly.marks(it.fr) }.map { it.word.id }.toSet()
+            val joinedLower = (listOf(text.title) + text.paragraphs.map { it.fr })
+                .joinToString("\n").lowercase().replace('’', '\'')
+            for (g in text.glossary) {
+                val gid = "glossary:${g.term}"
+                if (gid !in matchedGlossIds) {
+                    val words = g.term.lowercase().replace('’', '\'')
+                        .replace(Regex("\\([^)]*\\)"), "")
+                        .replace("…", " ")
+                        .replace("...", " ")
+                        .split(Regex("\\s+"))
+                        .filter { it.length >= 3 && it !in setOf("dans", "avec", "pour", "faire", "avoir", "être", "sans", "plus", "tout", "pas", "son", "une", "des", "les") }
+                    val stemFound = words.isNotEmpty() && words.any { w -> w.take(minOf(w.length, 3)) in joinedLower }
+                    if (!stemFound) {
+                        deadGloss += "${text.id}: '${g.term}'"
+                    }
+                }
+            }
             val marker = WordMarker(baseWords + glossary, forms, grammar)
             val allTokens = text.paragraphs.flatMap { marker.tappable(it.fr) }
             for (tok in allTokens) {
@@ -321,6 +341,7 @@ class WordMarkerTest {
                 }
             }
         }
+        assertTrue(deadGloss.isEmpty(), "Unused reading glossary terms (${deadGloss.size}):\n${deadGloss.joinToString("\n")}")
         assertTrue(uncovered.isEmpty(), "Uncovered reading words (${uncovered.size}):\n${uncovered.distinct().joinToString("\n")}")
     }
 

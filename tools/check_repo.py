@@ -109,17 +109,31 @@ def check_strings(errors: list[tuple[str, str]]) -> None:
             if re.search(r'(?<!\\)"', val):
                 errors.append(("English XML quotes", f"values/strings.xml:{key}[{qty}] has unescaped ASCII quote; use curly “…”"))
 
-    # French XML rules: curly apostrophes, no hardcoded plural nouns with %d in <string>.
+    # French XML rules: curly apostrophes, no hardcoded plural nouns with %d in <string>, and FR vs FR-CA spacing.
+    # Strip URLs (https://...) before checking space before ':'.
+    url_re = re.compile(r"https?://\S+")
+    fr_bad_space = re.compile(r"(?<!\u00A0) [?!;:]|« | »")
+    ca_bad_space = re.compile(r"[ \u00A0][?!;]")
     for label, lang_s, lang_p in [("values-fr", fr_s, fr_p), ("values-fr-rCA", ca_s, ca_p)]:
         for key, (val, _) in lang_s.items():
             if "'" in val:
                 errors.append(("French typography", f"{label}/strings.xml:{key} uses straight apostrophe; use curly ’"))
             if FR_HARDCODED_PLURAL.search(val):
                 errors.append(("French plurals", f"{label}/strings.xml:{key} uses %d with a hardcoded plural noun; use <plurals>"))
+            cleaned = url_re.sub("", val)
+            if label == "values-fr" and fr_bad_space.search(cleaned):
+                errors.append(("French typography", f"{label}/strings.xml:{key} uses regular space before : ; ? ! or inside « »; use non-breaking space"))
+            if label == "values-fr-rCA" and ca_bad_space.search(cleaned):
+                errors.append(("Québec typography", f"{label}/strings.xml:{key} has space before ? ! ; (Québec French omits it)"))
         for key, items in lang_p.items():
             for qty, val in items.items():
                 if "'" in val:
                     errors.append(("French typography", f"{label}/strings.xml:{key}[{qty}] uses straight apostrophe; use curly ’"))
+                cleaned = url_re.sub("", val)
+                if label == "values-fr" and fr_bad_space.search(cleaned):
+                    errors.append(("French typography", f"{label}/strings.xml:{key}[{qty}] uses regular space before : ; ? ! or inside « »; use non-breaking space"))
+                if label == "values-fr-rCA" and ca_bad_space.search(cleaned):
+                    errors.append(("Québec typography", f"{label}/strings.xml:{key}[{qty}] has space before ? ! ; (Québec French omits it)"))
 
 
 def check_decks(errors: list[tuple[str, str]]) -> None:
@@ -186,6 +200,36 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
                 errors.append(("CEFR overrides", f"tools/cefr_overrides.tsv:{lineno}: {eid} is {entry.get('level')} in deck, expected {level} (run apply_cefr_overrides.py)"))
 
 
+def check_settings_and_docs(errors: list[tuple[str, str]]) -> None:
+    # 1. Every DataStore key in SettingsRepository.Keys must be both read() and write() so backups never drop a setting.
+    sr_text = (ROOT / "app/src/main/kotlin/app/ouilearn/data/SettingsRepository.kt").read_text(encoding="utf-8")
+    read_match = re.search(r"private fun read\(.*?\n    \}", sr_text, re.DOTALL)
+    write_match = re.search(r"private fun write\(.*?\n    \}", sr_text, re.DOTALL)
+    keys_match = re.search(r"private object Keys \{.*?\n    \}", sr_text, re.DOTALL)
+    if read_match and write_match and keys_match:
+        read_body = read_match.group(0)
+        write_body = write_match.group(0)
+        for m in re.finditer(r"val\s+(\w+)\s*=\s*\w+PreferencesKey\(\"([^\"]+)\"\)", keys_match.group(0)):
+            prop, _key = m.group(1), m.group(2)
+            ref = f"Keys.{prop}"
+            if ref not in read_body:
+                errors.append(("Settings backup", f"SettingsRepository.kt: {ref} is never read in read()"))
+            if ref not in write_body:
+                errors.append(("Settings backup", f"SettingsRepository.kt: {ref} is never written in write()"))
+
+    # 2. README.md and English full_description.txt lesson/reading counts must match lessons.json and reading.json.
+    lesson_count = len(json.loads((DECK_DIR / "lessons.json").read_text(encoding="utf-8")).get("lessons", []))
+    reading_count = len(json.loads((DECK_DIR / "reading.json").read_text(encoding="utf-8")).get("texts", []))
+    for doc_rel in ("README.md", "fastlane/metadata/android/en-US/full_description.txt"):
+        doc = (ROOT / doc_rel).read_text(encoding="utf-8")
+        for m in re.finditer(r"\b(\d+)\s+lessons\b", doc):
+            if int(m.group(1)) != lesson_count:
+                errors.append(("Doc counts", f"{doc_rel}: says '{m.group(0)}', but lessons.json has {lesson_count}"))
+        for m in re.finditer(r"\b(\d+)\s+stories\b", doc):
+            if int(m.group(1)) != reading_count:
+                errors.append(("Doc counts", f"{doc_rel}: says '{m.group(0)}', but reading.json has {reading_count}"))
+
+
 def check_architecture_and_compose(errors: list[tuple[str, str]]) -> None:
     # 1. core/src/commonMain must stay platform-free.
     common_main = ROOT / "core/src/commonMain"
@@ -214,7 +258,7 @@ def check_architecture_and_compose(errors: list[tuple[str, str]]) -> None:
             if ".recreate()" in stripped or "recreate()" in stripped and "Activity" in text:
                 errors.append(("Navigation", f"{rel}:{lineno}: avoid Activity.recreate(); navigate cleanly instead"))
 
-    # 4. Compose UI checks under app/src/main/kotlin/app/ouilearn/ui/.
+    # 4. Compose UI & accessibility checks under app/src/main/kotlin/app/ouilearn/ui/.
     ui_dir = app_kt / "app/ouilearn/ui"
     for kt in sorted(ui_dir.rglob("*.kt")):
         rel = kt.relative_to(ROOT)
@@ -226,6 +270,12 @@ def check_architecture_and_compose(errors: list[tuple[str, str]]) -> None:
                 continue
             if "Locale.getDefault(" in stripped:
                 errors.append(("Compose lint", f"{rel}:{lineno}: use LocalLocale.current instead of Locale.getDefault()"))
+            if "context.getString(" in stripped:
+                errors.append(("Compose lint", f"{rel}:{lineno}: use stringResource() instead of context.getString()"))
+            if "IconButton(" in stripped:
+                window = "\n".join(lines[lineno - 1 : min(len(lines), lineno + 5)])
+                if "contentDescription = null" in window:
+                    errors.append(("Accessibility", f"{rel}:{lineno}: IconButton icon must have a localised contentDescription"))
             if "LinearProgressIndicator(" in stripped:
                 # Look ahead up to 12 lines for the matching call block to see if it's determinate and sets drawStopIndicator.
                 window = "\n".join(lines[lineno - 1 : min(len(lines), lineno + 12)])
@@ -237,6 +287,7 @@ def main() -> int:
     errors: list[tuple[str, str]] = []
     check_strings(errors)
     check_decks(errors)
+    check_settings_and_docs(errors)
     check_architecture_and_compose(errors)
     for title, msg in errors:
         print(f"::error title={title}::{msg}")

@@ -295,16 +295,36 @@ class WordMarker(
             if (word != null || '-' !in token.text) {
                 out += TextWord(token.start, token.end, token.text, word)
             } else {
-                // « pouvez-vous », « dit-elle », « va-t-on »: the parts, without the « t » added for sound.
-                var at = token.start
-                for (part in token.text.split('-')) {
-                    if (part.isNotEmpty() && part != "t") out += TextWord(at, at + part.length, part, single(part, determiner = false))
-                    at += part.length + 1
+                val reflImp = reflexiveImperative(token.text)
+                if (reflImp != null) {
+                    out += TextWord(token.start, token.end, token.text, reflImp)
+                } else {
+                    // « pouvez-vous », « dit-elle », « va-t-on »: the parts, without the « t » added for sound.
+                    var at = token.start
+                    for (part in token.text.split('-')) {
+                        if (part.isNotEmpty() && part != "t") out += TextWord(at, at + part.length, part, single(part, determiner = false))
+                        at += part.length + 1
+                    }
                 }
             }
             i++
         }
         return out
+    }
+
+    /** Matches affirmative reflexive imperatives (« souviens-toi » -> « se souvenir », « lève-toi » -> « se lever »). */
+    private fun reflexiveImperative(hyphenated: String): MarkWord? {
+        val parts = hyphenated.split('-')
+        if (parts.size != 2 || parts[1] !in REFLEXIVE_IMPERATIVE_PRONOUNS) return null
+        val verbPart = parts[0]
+        if (verbPart.isEmpty()) return null
+        val cands = candidates(verbPart)
+        cands.firstOrNull { it.isVerb() && REFLEXIVE.containsMatchIn(it.term) }?.let { return it }
+        for (lemma in verbLemmas(verbPart, includeSelf = true)) {
+            lookupExpression("se $lemma")?.takeIf { it.isVerb() }?.let { return it }
+            lookupExpression("s $lemma")?.takeIf { it.isVerb() }?.let { return it }
+        }
+        return null
     }
 
     /** The longest expression of two words or more starting at token [i]: a deck one, or else a grammar one. */
@@ -429,6 +449,18 @@ class WordMarker(
                     }
                 }
             }
+            if (slice.size == 3 && slice[1].text in ETRE_AUX) {
+                for (lemma in verbLemmas(slice[2].text, includeSelf = true)) {
+                    lookupExpression("se $lemma")?.takeIf { it.isVerb() }?.let { return it }
+                    lookupExpression("s $lemma")?.takeIf { it.isVerb() }?.let { return it }
+                }
+            }
+            if (slice.size == 2) {
+                for (lemma in verbLemmas(slice[1].text, includeSelf = true)) {
+                    lookupExpression("se $lemma")?.takeIf { it.isVerb() }?.let { return it }
+                    lookupExpression("s $lemma")?.takeIf { it.isVerb() }?.let { return it }
+                }
+            }
             if (slice.size >= 3) {
                 val second = slice[1].text
                 val tail = slice.drop(2).joinToString(" ") { it.text }
@@ -443,7 +475,44 @@ class WordMarker(
                 }
             }
         }
+        // Compound tenses of ordinary verbs: « a envoyé » -> « envoyer », « suis allé » -> « aller ».
+        if (slice.size == 2) {
+            if (first in AVOIR_AUX) {
+                pastParticipleVerb(slice[1].text, etreOnly = false)?.let { return it }
+            } else if (first in ETRE_AUX) {
+                pastParticipleVerb(slice[1].text, etreOnly = true)?.let { return it }
+            }
+        }
         return null
+    }
+
+    /**
+     * Resolves [token] to a verb if [token] is its past participle (including -e/-s/-es agreement),
+     * verified via [FrenchConjugator] so nouns like « peur » or « faim » after « avoir » never merge.
+     */
+    private fun pastParticipleVerb(token: String, etreOnly: Boolean): MarkWord? {
+        val cands = candidates(token)
+        val first = cands.firstOrNull() ?: return null
+        if (first.grammar) return null
+        // Skip unambiguous noun/adjective-first words after être (« est content », « est grand »).
+        if (etreOnly && !first.isVerb()) return null
+        for (w in cands) {
+            if (!w.isVerb()) continue
+            val lemma = REFLEXIVE.replace(w.term.lowercase(), "").trim()
+            if (lemma.isEmpty() || ' ' in lemma) continue
+            if (etreOnly && lemma !in ETRE_MOTION_VERBS) continue
+            val conj = FrenchConjugator.conjugate(lemma, "verbe") ?: continue
+            val pp = conj.pastParticiple
+            if (matchesParticiple(token, pp)) return w
+        }
+        return null
+    }
+
+    private fun matchesParticiple(token: String, pp: String): Boolean {
+        if (token == pp) return true
+        if (token == "${pp}e" || token == "${pp}es") return true
+        if (!pp.endsWith("s") && !pp.endsWith("x") && token == "${pp}s") return true
+        return false
     }
 
     private fun verbLemmas(token: String, includeSelf: Boolean = false): List<String> =
@@ -542,6 +611,13 @@ class WordMarker(
         private val ELIDED = setOf("l", "d", "j", "m", "t", "s", "n", "c", "ç", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu", "presqu")
         private val ELIDED_FINAL = setOf("qu", "d", "l", "s")
         private val NEG_CLITICS = setOf("y", "en", "le", "la", "les", "l", "me", "m", "te", "t", "se", "s", "lui", "leur", "nous", "vous")
+        private val REFLEXIVE_IMPERATIVE_PRONOUNS = setOf("toi", "nous", "vous")
+        private val ETRE_MOTION_VERBS = setOf(
+            "aller", "arriver", "descendre", "devenir", "entrer", "monter", "mourir", "naître",
+            "partir", "passer", "rentrer", "rester", "retourner", "revenir", "sortir", "tomber",
+            "venir", "apparaître", "parvenir", "intervenir", "repartir", "redevenir", "ressortir",
+            "retomber", "décéder", "redescendre", "remonter", "survenir", "advenir",
+        )
         private val STRICT_REFLEXIVE = setOf("me", "m", "te", "t", "se", "s")
         private val REFLEXIVE_PRONOUNS = STRICT_REFLEXIVE + setOf("nous", "vous")
         private val ETRE_AUX = setOf(

@@ -199,6 +199,7 @@ fun StudyScreen(topic: String?, onClose: () -> Unit, onOpenEntry: (String) -> Un
                     progress = { shown },
                     modifier = Modifier.fillMaxWidth().align(Alignment.TopCenter),
                     trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    drawStopIndicator = {},
                 )
             }
             when {

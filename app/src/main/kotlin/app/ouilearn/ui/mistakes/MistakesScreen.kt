@@ -181,7 +181,7 @@ fun MistakeScreen(id: String, onBack: () -> Unit, onPractise: (String) -> Unit, 
             }
             Spacer(Modifier.height(4.dp))
             OutlinedButton(onClick = { onPractise(m.id) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(stringResource(R.string.mistakes_practise_this, m.drills.size))
+                Text(androidx.compose.ui.res.pluralStringResource(R.plurals.mistakes_practise_this, m.drills.size, m.drills.size))
             }
             RelatedLinks(
                 stringResource(R.string.links_lessons),

@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -36,6 +37,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
@@ -59,9 +61,11 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.LaunchedEffect
@@ -140,8 +144,11 @@ data class BrowseFilter(
     val includeVerbForms: Boolean = false,
     val sort: BrowseSort = BrowseSort.Level,
 ) {
+    val hasNarrowingFilter: Boolean
+        get() = status != null || level != null || type != null || region != null || customOnly
+
     val activeCount: Int
-        get() = listOf(status != null, level != null, type != null, region != null, customOnly).count { it }
+        get() = listOf(status != null, level != null, type != null, region != null, customOnly, includeGrammar, includeVerbForms).count { it }
 }
 
 typealias BrowseSearch = app.ouilearn.core.text.BrowseSearch
@@ -171,12 +178,13 @@ sealed interface BrowseItem {
 
     data class VerbForm(
         val form: String,
-        val infinitive: String,
-        val gloss: String,
-        val entryId: String,
-        val level: String,
+        val row: EntryRow,
     ) : BrowseItem {
-        override val key: String get() = "vf:$form:$entryId"
+        val infinitive: String get() = row.term
+        val gloss: String get() = row.gloss
+        val entryId: String get() = row.id
+        val level: String get() = row.level
+        override val key: String get() = "vf:$form:${row.id}"
         override val sortKey: String get() = AnswerChecker.normalize(form, accents = false)
         override val displayTerm: String get() = form
     }
@@ -212,27 +220,34 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
         emit(container.deck.wordMarker())
     }
 
-    /** Present-tense conjugated forms for common A1/A2 verbs, built lazily off the main thread. */
-    private val commonVerbForms: StateFlow<List<BrowseItem.VerbForm>> = allRows
+    /** Conjugated verb forms across all levels and simple tenses, built off the main thread when needed. */
+    private val allVerbForms: StateFlow<List<BrowseItem.VerbForm>> = allRows
         .map { rows ->
+            val simpleTenses = listOf(
+                app.ouilearn.core.text.VerbTense.Present,
+                app.ouilearn.core.text.VerbTense.Imparfait,
+                app.ouilearn.core.text.VerbTense.FuturSimple,
+                app.ouilearn.core.text.VerbTense.PasseSimple,
+                app.ouilearn.core.text.VerbTense.Conditionnel,
+                app.ouilearn.core.text.VerbTense.Subjonctif,
+                app.ouilearn.core.text.VerbTense.Imperatif,
+            )
             val seen = HashSet<String>()
             val out = ArrayList<BrowseItem.VerbForm>()
             for (row in rows) {
                 if (row.type != EntryType.Word.name || row.gender != null) continue
-                if (row.level != Level.A1.name && row.level != Level.A2.name) continue
                 val conj = app.ouilearn.core.text.FrenchConjugator.conjugate(row.term, "verbe") ?: continue
-                val present = conj.tenses[app.ouilearn.core.text.VerbTense.Present].orEmpty()
-                for (line in present) {
-                    val f = line.form.trim()
-                    if (f.isEmpty() || ' ' in f || f.equals(row.term, ignoreCase = true)) continue
-                    if (seen.add(f.lowercase())) {
-                        out += BrowseItem.VerbForm(
-                            form = f,
-                            infinitive = row.term,
-                            gloss = row.gloss,
-                            entryId = row.id,
-                            level = row.level,
-                        )
+                fun addForm(raw: String) {
+                    val f = raw.trim()
+                    if (f.isEmpty() || ' ' in f || f.equals(row.term, ignoreCase = true)) return
+                    if (seen.add("${f.lowercase()}|${row.id}")) {
+                        out += BrowseItem.VerbForm(form = f, row = row)
+                    }
+                }
+                addForm(conj.pastParticiple)
+                for (tense in simpleTenses) {
+                    for (line in conj.tenses[tense].orEmpty()) {
+                        addForm(line.form)
                     }
                 }
             }
@@ -241,19 +256,21 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    val results: StateFlow<BrowseResults?> = combine(allRows, filter, regionalTerms, wordMarker, commonVerbForms) { rows, f, terms, marker, verbForms ->
+    val results: StateFlow<BrowseResults?> = combine(allRows, filter, regionalTerms, wordMarker, allVerbForms) { rows, f, terms, marker, verbForms ->
         val search = BrowseSearch(f.query)
         val lookup = if (!search.isEmpty) marker.lookup(f.query) else LookupMatches()
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { idx, w -> formRank[w.id] = idx to w.surface }
 
-        val found = rows.filter { row ->
-            (search.matches(row.searchText) || row.id in formRank) &&
-                (!f.customOnly || row.custom) &&
+        fun matchesFilters(row: EntryRow): Boolean =
+            (!f.customOnly || row.custom) &&
                 (f.status == null || row.status() == f.status) &&
                 (f.level == null || row.level == f.level.name) &&
                 (f.type == null || row.type == f.type.name) &&
                 (f.region == null || row.region == f.region.name)
+
+        val found = rows.filter { row ->
+            (search.matches(row.searchText) || row.id in formRank) && matchesFilters(row)
         }.map { row -> terms[row.id]?.let { row.copy(term = it) } ?: row }
 
         // Best search matches first (conjugated/inflected form matches by frequency, then exact text matches);
@@ -288,7 +305,7 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
         }
 
         val grammarItems = when {
-            f.activeCount > 0 -> emptyList()
+            f.hasNarrowingFilter -> emptyList()
             !search.isEmpty -> {
                 if (lookup.grammar.isNotEmpty() && (entryItems.isEmpty() || lookup.singleWord || f.includeGrammar)) {
                     lookup.grammar
@@ -304,9 +321,10 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             else -> emptyList()
         }.map { BrowseItem.Grammar(it) }
 
-        val verbFormItems = if (f.includeVerbForms && f.activeCount == 0) {
-            if (search.isEmpty) verbForms
-            else verbForms.filter { search.matches("${it.form} ${it.infinitive} ${it.gloss}") }
+        val verbFormItems = if (f.includeVerbForms) {
+            verbForms.filter { vf ->
+                matchesFilters(vf.row) && (search.isEmpty || search.matches("${vf.form} ${vf.infinitive} ${vf.gloss}"))
+            }
         } else {
             emptyList()
         }
@@ -463,19 +481,25 @@ fun BrowseScreen(
                         },
                     )
                 }
-                item {
-                    FilterChip(
-                        selected = filter.includeGrammar,
-                        onClick = vm::toggleGrammar,
-                        label = { Text(stringResource(R.string.browse_include_grammar)) },
-                    )
+                if (filter.includeGrammar) {
+                    item {
+                        FilterChip(
+                            selected = true,
+                            onClick = vm::toggleGrammar,
+                            label = { Text(stringResource(R.string.browse_include_grammar_chip)) },
+                            trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                        )
+                    }
                 }
-                item {
-                    FilterChip(
-                        selected = filter.includeVerbForms,
-                        onClick = vm::toggleVerbForms,
-                        label = { Text(stringResource(R.string.browse_include_verb_forms)) },
-                    )
+                if (filter.includeVerbForms) {
+                    item {
+                        FilterChip(
+                            selected = true,
+                            onClick = vm::toggleVerbForms,
+                            label = { Text(stringResource(R.string.browse_include_verb_forms_chip)) },
+                            trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                        )
+                    }
                 }
                 if (filter.customOnly) {
                     item {
@@ -676,6 +700,8 @@ fun BrowseScreen(
             onType = vm::type,
             onRegion = vm::region,
             onToggleCustom = vm::toggleCustom,
+            onToggleGrammar = vm::toggleGrammar,
+            onToggleVerbForms = vm::toggleVerbForms,
             onClear = vm::clearFilters,
             onDismiss = { showFilters = false },
         )
@@ -692,6 +718,8 @@ private fun BrowseFilterSheet(
     onType: (EntryType?) -> Unit,
     onRegion: (Region?) -> Unit,
     onToggleCustom: () -> Unit,
+    onToggleGrammar: () -> Unit,
+    onToggleVerbForms: () -> Unit,
     onClear: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -764,8 +792,53 @@ private fun BrowseFilterSheet(
                 }
             }
 
+            HorizontalDivider()
+
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    stringResource(R.string.browse_also_include),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    stringResource(R.string.browse_also_include_help),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                IncludeToggleRow(
+                    title = stringResource(R.string.browse_include_grammar),
+                    summary = stringResource(R.string.browse_include_grammar_help),
+                    checked = filter.includeGrammar,
+                    onToggle = onToggleGrammar,
+                )
+                IncludeToggleRow(
+                    title = stringResource(R.string.browse_include_verb_forms),
+                    summary = stringResource(R.string.browse_include_verb_forms_help),
+                    checked = filter.includeVerbForms,
+                    onToggle = onToggleVerbForms,
+                )
+            }
+
             Spacer(Modifier.height(4.dp))
         }
+    }
+}
+
+@Composable
+private fun IncludeToggleRow(title: String, summary: String, checked: Boolean, onToggle: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(value = checked, role = Role.Switch, onValueChange = { onToggle() })
+            .padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

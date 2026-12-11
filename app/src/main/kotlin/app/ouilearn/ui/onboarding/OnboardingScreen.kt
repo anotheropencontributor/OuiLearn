@@ -214,6 +214,7 @@ fun OnboardingScreen(onDone: () -> Unit, onTriage: () -> Unit = {}) {
             LinearProgressIndicator(
                 progress = { (step + 1f) / totalSteps },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
+                drawStopIndicator = {},
             )
             // Steps slide sideways, and a swipe moves between them like the Back and Next buttons.
             // The last step needs a button press, so setup never finishes by accident.

@@ -168,6 +168,7 @@ entry il-n-empeche
 entry il-s-agit-de
 entry il-s-en-faut-de-peu
 entry il-y-a
+entry independamment-de
 entry intervalle
 entry interview
 entry j-ai-faim

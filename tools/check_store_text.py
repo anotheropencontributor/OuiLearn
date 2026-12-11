@@ -21,6 +21,7 @@ from fastlane/metadata/android/<language>/. Text over these limits is cut off or
     full_description.txt   4,000 characters
     changelogs/<n>.txt     500 characters
 """
+import re
 import sys
 from pathlib import Path
 
@@ -29,19 +30,33 @@ LIMITS = {"title.txt": 50, "short_description.txt": 80, "full_description.txt": 
 CHANGELOG_LIMIT = 500
 
 
+def current_version_code() -> int | None:
+    gradle = (ROOT / "app/build.gradle.kts").read_text(encoding="utf-8")
+    m = re.search(r"\bversionCode\s*=\s*(\d+)", gradle)
+    return int(m.group(1)) if m else None
+
+
 def main() -> int:
     problems = []
+    version_code = current_version_code()
     languages = sorted(p for p in (ROOT / "fastlane/metadata/android").iterdir() if p.is_dir())
     for lang in languages:
         files = [(lang / name, limit) for name, limit in LIMITS.items()]
         files += [(f, CHANGELOG_LIMIT) for f in sorted((lang / "changelogs").glob("*.txt"))]
+        if version_code is not None:
+            current_log = lang / "changelogs" / f"{version_code}.txt"
+            if not current_log.exists():
+                problems.append(f"{current_log.relative_to(ROOT)} is missing for versionCode {version_code}")
         for path, limit in files:
             if not path.exists():
                 problems.append(f"{path.relative_to(ROOT)} is missing")
                 continue
-            length = len(path.read_text(encoding="utf-8").strip())
+            text = path.read_text(encoding="utf-8").strip()
+            length = len(text)
             if length > limit:
                 problems.append(f"{path.relative_to(ROOT)} has {length} characters, over the limit of {limit}")
+            if lang.name.startswith("en") and "—" in text:
+                problems.append(f"{path.relative_to(ROOT)} contains an em dash (—)")
     for p in problems:
         print(f"::error title=Store text::{p}")
     return 1 if problems else 0

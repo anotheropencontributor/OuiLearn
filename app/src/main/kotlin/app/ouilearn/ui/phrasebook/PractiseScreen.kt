@@ -166,7 +166,20 @@ fun PractiseScreen(onBack: () -> Unit) {
             Text(d.situation.title(frenchUi()), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Text(d.situation.prompt(frenchUi()), style = MaterialTheme.typography.headlineSmall)
             Text(
-                stringResource(R.string.practise_question, registerLabel(d.register)),
+                stringResource(
+                    R.string.practise_question,
+                    stringResource(
+                        when (d.register) {
+                            Register.Formal -> R.string.practise_register_formal
+                            Register.Neutral -> R.string.practise_register_neutral
+                            Register.Informal -> R.string.practise_register_informal
+                            Register.Slang -> R.string.practise_register_slang
+                            Register.Vulgar -> R.string.practise_register_vulgar
+                            Register.Literary -> R.string.practise_register_literary
+                            Register.Technical -> R.string.practise_register_technical
+                        },
+                    ),
+                ),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

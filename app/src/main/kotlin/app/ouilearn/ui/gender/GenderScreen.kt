@@ -30,7 +30,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -174,17 +174,19 @@ fun GenderScreen(
         container.deckReady.first { it }
         value = container.deck.allGenderWords(s)
     }
-    var infinite by rememberSaveable { mutableStateOf(true) }
-    var endingsMode by rememberSaveable { mutableStateOf(false) }
+    var mode by rememberSaveable { mutableStateOf(GenderPracticeMode.Infinite) }
     var browsingEnding by rememberSaveable { mutableStateOf<String?>(null) }
     var addedRules by rememberSaveable { mutableStateOf("") }
     val addedRuleSet = remember(addedRules) { addedRules.split(',').filter { it.isNotEmpty() }.toSet() }
     val scope = rememberCoroutineScope()
 
-    val startLabel = when {
-        endingsMode -> stringResource(R.string.gender_start_endings)
-        infinite -> stringResource(R.string.gender_start_infinite)
-        else -> stringResource(R.string.gender_start)
+    val startLabel = when (mode) {
+        GenderPracticeMode.Endings -> stringResource(R.string.gender_start_endings)
+        GenderPracticeMode.Infinite -> stringResource(R.string.gender_start_infinite)
+        GenderPracticeMode.Round -> stringResource(R.string.gender_start)
+    }
+    val launchPractice = {
+        onPractise(mode == GenderPracticeMode.Infinite, mode == GenderPracticeMode.Endings)
     }
 
     Scaffold(topBar = { BackBar(stringResource(R.string.gender_title), onBack) { InfoButton(FeatureInfo.Gender) } }) { padding ->
@@ -196,24 +198,36 @@ fun GenderScreen(
 
             OutlinedCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    ModeToggleRow(
+                    Text(
+                        stringResource(R.string.gender_mode_title),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    ModeOptionRow(
                         title = stringResource(R.string.gender_mode_infinite),
                         summary = stringResource(R.string.gender_mode_infinite_help),
-                        checked = infinite,
-                        onCheckedChange = { infinite = it },
+                        selected = mode == GenderPracticeMode.Infinite,
+                        onSelect = { mode = GenderPracticeMode.Infinite },
                     )
                     HorizontalDivider()
-                    ModeToggleRow(
+                    ModeOptionRow(
+                        title = stringResource(R.string.gender_mode_round),
+                        summary = stringResource(R.string.gender_mode_round_help),
+                        selected = mode == GenderPracticeMode.Round,
+                        onSelect = { mode = GenderPracticeMode.Round },
+                    )
+                    HorizontalDivider()
+                    ModeOptionRow(
                         title = stringResource(R.string.gender_mode_endings),
                         summary = stringResource(R.string.gender_mode_endings_help),
-                        checked = endingsMode,
-                        onCheckedChange = { endingsMode = it },
+                        selected = mode == GenderPracticeMode.Endings,
+                        onSelect = { mode = GenderPracticeMode.Endings },
                     )
                 }
             }
 
             Button(
-                onClick = { onPractise(infinite, endingsMode) },
+                onClick = launchPractice,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
             ) {
                 Text(startLabel)
@@ -243,7 +257,7 @@ fun GenderScreen(
             Text(stringResource(R.string.gender_elision_body), style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(8.dp))
             OutlinedButton(
-                onClick = { onPractise(infinite, endingsMode) },
+                onClick = launchPractice,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
             ) {
                 Text(startLabel)
@@ -296,20 +310,23 @@ fun GenderScreen(
     }
 }
 
+private enum class GenderPracticeMode { Infinite, Round, Endings }
+
 @Composable
-private fun ModeToggleRow(title: String, summary: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+private fun ModeOptionRow(title: String, summary: String, selected: Boolean, onSelect: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+            .heightIn(min = 48.dp)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        androidx.compose.material3.RadioButton(selected = selected, onClick = null)
+        Column(Modifier.weight(1f).padding(start = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

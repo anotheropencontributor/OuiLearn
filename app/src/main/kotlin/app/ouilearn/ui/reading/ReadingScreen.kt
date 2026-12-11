@@ -105,30 +105,37 @@ fun ReadingList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
     val ui by vm.state.collectAsStateWithLifecycle()
     val targetLevel = if (ui.level == Level.C2) Level.C1 else ui.level
     val levels = ui.texts.map { it.level }.distinct().sortedBy { if (it == targetLevel) -1 else it.ordinal }
-    LazyColumn(modifier.fillMaxSize(), contentPadding = contentPadding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item {
-            Text(
-                stringResource(R.string.reading_intro),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        levels.forEach { level ->
-            item(key = "level-$level") {
-                Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "${level.name} · ${levelTitle(level)}",
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.weight(1f).semantics { heading() },
-                    )
-                    if (level == ui.level || (ui.level == Level.C2 && level == Level.C1)) {
-                        val colors = MaterialTheme.colorScheme
-                        Tag(stringResource(R.string.lessons_your_level), colors.primaryContainer, colors.onPrimaryContainer)
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    app.ouilearn.ui.components.LazyScrollCueBox(
+        state = listState,
+        fadeColor = MaterialTheme.colorScheme.background,
+        modifier = modifier.fillMaxSize(),
+    ) {
+        LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = contentPadding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item {
+                Text(
+                    stringResource(R.string.reading_intro),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            levels.forEach { level ->
+                item(key = "level-$level") {
+                    Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "${level.name} · ${levelTitle(level)}",
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.weight(1f).semantics { heading() },
+                        )
+                        if (level == ui.level || (ui.level == Level.C2 && level == Level.C1)) {
+                            val colors = MaterialTheme.colorScheme
+                            Tag(stringResource(R.string.lessons_your_level), colors.primaryContainer, colors.onPrimaryContainer)
+                        }
                     }
                 }
-            }
-            items(ui.texts.filter { it.level == level }, key = { it.id }) { text ->
-                ReadingCard(text) { onOpen(text.id) }
+                items(ui.texts.filter { it.level == level }, key = { it.id }) { text ->
+                    ReadingCard(text) { onOpen(text.id) }
+                }
             }
         }
     }

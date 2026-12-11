@@ -152,56 +152,64 @@ fun LessonsList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
     val rewards = data.settings.lessonRewards
     val suggested = data.suggested
 
-    LazyColumn(
-        modifier.fillMaxSize(),
-        contentPadding = contentPadding,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    app.ouilearn.ui.components.LazyScrollCueBox(
+        state = listState,
+        fadeColor = MaterialTheme.colorScheme.background,
+        modifier = modifier.fillMaxSize(),
     ) {
-        item {
-            Text(
-                stringResource(R.string.lessons_intro),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        if (rewards) item { RewardsSummary(data) }
-        if (suggested.isNotEmpty()) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = contentPadding,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             item {
-                Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(stringResource(R.string.lessons_for_you), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                    Text(
-                        stringResource(R.string.lessons_for_you_help),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                Text(
+                    stringResource(R.string.lessons_intro),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (rewards) item { RewardsSummary(data) }
+            if (suggested.isNotEmpty()) {
+                item {
+                    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(stringResource(R.string.lessons_for_you), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                        Text(
+                            stringResource(R.string.lessons_for_you_help),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                items(suggested, key = { "for-you-${it.id}" }) { lesson ->
+                    LessonCard(lesson, data, french, rewards, highlighted = true, onClick = { onOpen(lesson.id) })
                 }
             }
-            items(suggested, key = { "for-you-${it.id}" }) { lesson ->
-                LessonCard(lesson, data, french, rewards, highlighted = true, onClick = { onOpen(lesson.id) })
-            }
-        }
-        item {
-            Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                LessonLevels.forEach { l ->
-                    FilterChip(
-                        selected = l == level,
-                        onClick = { shownLevel = l.name },
-                        label = { Text(l.name) },
-                    )
+            item {
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    LessonLevels.forEach { l ->
+                        FilterChip(
+                            selected = l == level,
+                            onClick = { shownLevel = l.name },
+                            label = { Text(l.name) },
+                        )
+                    }
                 }
             }
-        }
-        val atLevel = data.lessons.filter { it.level == level }
-        item { LevelHeader(level, atLevel, data.records, rewards) }
-        items(atLevel, key = { it.id }) { lesson ->
-            LessonCard(lesson, data, french, rewards, highlighted = false, onClick = { onOpen(lesson.id) })
-        }
-        item {
-            TextButton(onClick = { vm.setRewards(!rewards) }, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(if (rewards) R.string.lessons_rewards_turn_off else R.string.lessons_rewards_turn_on))
+            val atLevel = data.lessons.filter { it.level == level }
+            item { LevelHeader(level, atLevel, data.records, rewards) }
+            items(atLevel, key = { it.id }) { lesson ->
+                LessonCard(lesson, data, french, rewards, highlighted = false, onClick = { onOpen(lesson.id) })
+            }
+            item {
+                TextButton(onClick = { vm.setRewards(!rewards) }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(if (rewards) R.string.lessons_rewards_turn_off else R.string.lessons_rewards_turn_on))
+                }
             }
         }
     }

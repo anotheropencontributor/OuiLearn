@@ -14,8 +14,10 @@
 
 package app.ouilearn.ui.gender
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,40 +25,64 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.AppContainer
 import app.ouilearn.R
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.gender.EndingRule
 import app.ouilearn.core.gender.GenderFile
 import app.ouilearn.core.gender.GenderQuestion
@@ -69,6 +95,7 @@ import app.ouilearn.sound.Sound
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.Swipe
+import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.rememberHaptics
@@ -79,6 +106,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlin.random.Random
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 private const val ROUND_SIZE = 20
 
@@ -92,25 +120,114 @@ private fun genderFile(): GenderFile? {
     return file
 }
 
+private suspend fun addEndingRuleToFsrs(container: AppContainer, rule: EndingRule): String {
+    val genderLabel = if (rule.gender == NounGender.Masculine) "masculine" else "feminine"
+    val strengthLabel = if (rule.strength == Strength.Always) "almost always" else "usually"
+    val examples = rule.examples.take(3).joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) }
+    val exceptions = if (rule.exceptions.isNotEmpty()) {
+        "Exceptions: " + rule.exceptions.take(4).joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }
+    } else null
+    val entry = Entry(
+        id = "",
+        type = EntryType.Expression,
+        term = "-${rule.ending}",
+        en = listOf("$genderLabel ($strengthLabel) — e.g. $examples"),
+        level = Level.A2,
+        gender = if (rule.gender == NounGender.Masculine) Gender.Masculine else Gender.Feminine,
+        notes = exceptions,
+    )
+    val id = container.deck.saveCustom(entry)
+    container.study.prioritise(id)
+    return id
+}
+
+private suspend fun addExceptionToFsrs(container: AppContainer, term: String, gender: NounGender, meaning: String): String {
+    val entry = Entry(
+        id = "",
+        type = EntryType.Word,
+        term = term,
+        en = listOf(meaning.ifBlank { GenderTrainer.withArticle(term, gender) }),
+        level = Level.A2,
+        gender = if (gender == NounGender.Masculine) Gender.Masculine else Gender.Feminine,
+        pos = "nom",
+    )
+    val id = container.deck.saveCustom(entry)
+    container.study.prioritise(id)
+    return id
+}
+
 /** The lesson: endings that give the gender away, their exceptions, and the words that change meaning. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GenderScreen(onBack: () -> Unit, onPractise: () -> Unit) {
+fun GenderScreen(
+    onBack: () -> Unit,
+    onPractise: (infinite: Boolean, endingsMode: Boolean) -> Unit,
+    onOpenEntry: (String) -> Unit = {},
+) {
+    val container = appContainer()
     val file = genderFile()
     val french = frenchUi()
+    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
+    val allNouns by produceState<List<GenderQuestion>>(emptyList(), settings?.region) {
+        val s = settings ?: return@produceState
+        container.deckReady.first { it }
+        value = container.deck.allGenderWords(s)
+    }
+    var infinite by rememberSaveable { mutableStateOf(true) }
+    var endingsMode by rememberSaveable { mutableStateOf(false) }
+    var browsingEnding by rememberSaveable { mutableStateOf<String?>(null) }
+    var addedRules by rememberSaveable { mutableStateOf("") }
+    val addedRuleSet = remember(addedRules) { addedRules.split(',').filter { it.isNotEmpty() }.toSet() }
+    val scope = rememberCoroutineScope()
+
+    val startLabel = when {
+        endingsMode -> stringResource(R.string.gender_start_endings)
+        infinite -> stringResource(R.string.gender_start_infinite)
+        else -> stringResource(R.string.gender_start)
+    }
+
     Scaffold(topBar = { BackBar(stringResource(R.string.gender_title), onBack) { InfoButton(FeatureInfo.Gender) } }) { padding ->
         Column(
             Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(stringResource(R.string.gender_intro), style = MaterialTheme.typography.bodyLarge)
-            Button(onClick = onPractise, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text(stringResource(R.string.gender_start))
+
+            OutlinedCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ModeToggleRow(
+                        title = stringResource(R.string.gender_mode_infinite),
+                        summary = stringResource(R.string.gender_mode_infinite_help),
+                        checked = infinite,
+                        onCheckedChange = { infinite = it },
+                    )
+                    HorizontalDivider()
+                    ModeToggleRow(
+                        title = stringResource(R.string.gender_mode_endings),
+                        summary = stringResource(R.string.gender_mode_endings_help),
+                        checked = endingsMode,
+                        onCheckedChange = { endingsMode = it },
+                    )
+                }
+            }
+
+            Button(
+                onClick = { onPractise(infinite, endingsMode) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            ) {
+                Text(startLabel)
             }
             if (file == null) return@Column
+
             Section(stringResource(R.string.gender_feminine_endings))
-            file.endings.filter { it.gender == NounGender.Feminine }.forEach { RuleRow(it) }
+            file.endings.filter { it.gender == NounGender.Feminine }.forEach { rule ->
+                RuleRow(rule, onClick = { browsingEnding = rule.ending })
+            }
             Section(stringResource(R.string.gender_masculine_endings))
-            file.endings.filter { it.gender == NounGender.Masculine }.forEach { RuleRow(it) }
+            file.endings.filter { it.gender == NounGender.Masculine }.forEach { rule ->
+                RuleRow(rule, onClick = { browsingEnding = rule.ending })
+            }
 
             Section(stringResource(R.string.gender_doubles))
             Text(stringResource(R.string.gender_doubles_body), style = MaterialTheme.typography.bodyMedium)
@@ -125,10 +242,74 @@ fun GenderScreen(onBack: () -> Unit, onPractise: () -> Unit) {
             Section(stringResource(R.string.gender_elision))
             Text(stringResource(R.string.gender_elision_body), style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(8.dp))
-            OutlinedButton(onClick = onPractise, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text(stringResource(R.string.gender_start))
+            OutlinedButton(
+                onClick = { onPractise(infinite, endingsMode) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            ) {
+                Text(startLabel)
             }
         }
+    }
+
+    val selectedRule = file?.endings?.firstOrNull { it.ending == browsingEnding }
+    if (selectedRule != null && file != null) {
+        val byTerm = remember(allNouns) { allNouns.associateBy { it.term.trim().lowercase() } }
+        val matchingWords = remember(selectedRule, file, allNouns) {
+            allNouns.filter { q ->
+                val hint = GenderTrainer.hint(file, q.term, q.gender)
+                hint != null && hint.rule.ending == selectedRule.ending && hint.follows
+            }
+        }
+        val ruleAdded = selectedRule.ending in addedRuleSet
+        ModalBottomSheet(onDismissRequest = { browsingEnding = null }) {
+            EndingBrowseSheet(
+                rule = selectedRule,
+                words = matchingWords,
+                byTerm = byTerm,
+                inQueue = inQueue,
+                french = french,
+                ruleAdded = ruleAdded,
+                onAddRule = {
+                    if (!ruleAdded) {
+                        scope.launch {
+                            addEndingRuleToFsrs(container, selectedRule)
+                            addedRules = (addedRuleSet + selectedRule.ending).joinToString(",")
+                        }
+                    }
+                },
+                onAddWord = { entryId ->
+                    scope.launch { container.study.prioritise(entryId) }
+                },
+                onAddException = { term, gender, meaning ->
+                    scope.launch {
+                        val existing = byTerm[term.trim().lowercase()]
+                        if (existing != null) container.study.prioritise(existing.id)
+                        else addExceptionToFsrs(container, term, gender, meaning)
+                    }
+                },
+                onOpenEntry = { id ->
+                    browsingEnding = null
+                    onOpenEntry(id)
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun ModeToggleRow(title: String, summary: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 
@@ -143,42 +324,204 @@ private fun Section(title: String) {
 }
 
 @Composable
-private fun RuleRow(rule: EndingRule) {
-    OutlinedCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("-${rule.ending}", style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), fontWeight = FontWeight.Medium)
-                Spacer(Modifier.width(12.dp))
-                Text(
-                    stringResource(if (rule.strength == Strength.Always) R.string.gender_always else R.string.gender_usually),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+private fun RuleRow(rule: EndingRule, onClick: () -> Unit) {
+    OutlinedCard(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("-${rule.ending}", style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), fontWeight = FontWeight.Medium)
+                    Spacer(Modifier.width(12.dp))
+                    Text(
+                        stringResource(if (rule.strength == Strength.Always) R.string.gender_always else R.string.gender_usually),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) }, style = MaterialTheme.typography.bodyLarge)
+                if (rule.exceptions.isNotEmpty()) {
+                    Text(
+                        stringResource(R.string.gender_exceptions, rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.tertiary,
+                    )
+                }
             }
-            Text(rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) }, style = MaterialTheme.typography.bodyLarge)
-            if (rule.exceptions.isNotEmpty()) {
-                Text(
-                    stringResource(R.string.gender_exceptions, rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.tertiary,
-                )
-            }
+            Spacer(Modifier.width(8.dp))
+            Icon(
+                Icons.Outlined.ChevronRight,
+                contentDescription = stringResource(R.string.gender_browse_ending),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
 
-/** A round of le or la questions, with the reason after each answer. */
 @Composable
-fun GenderDrillScreen(onBack: () -> Unit) {
+private fun EndingBrowseSheet(
+    rule: EndingRule,
+    words: List<GenderQuestion>,
+    byTerm: Map<String, GenderQuestion>,
+    inQueue: Set<String>,
+    french: Boolean,
+    ruleAdded: Boolean,
+    onAddRule: () -> Unit,
+    onAddWord: (String) -> Unit,
+    onAddException: (String, NounGender, String) -> Unit,
+    onOpenEntry: (String) -> Unit,
+) {
+    var addedExceptions by remember { mutableStateOf(emptySet<String>()) }
+    LazyColumn(
+        Modifier.fillMaxWidth().heightIn(max = 560.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        "-${rule.ending}",
+                        style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
+                    )
+                    Tag(
+                        stringResource(if (rule.gender == NounGender.Masculine) R.string.gender_masculine else R.string.gender_feminine),
+                        MaterialTheme.colorScheme.primaryContainer,
+                        MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                    Text(
+                        stringResource(if (rule.strength == Strength.Always) R.string.gender_always else R.string.gender_usually),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                OutlinedButton(
+                    onClick = onAddRule,
+                    enabled = !ruleAdded,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Icon(
+                        if (ruleAdded) Icons.Outlined.Check else Icons.Outlined.Add,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(if (ruleAdded) R.string.gender_added_to_fsrs else R.string.gender_add_rule_to_fsrs))
+                }
+            }
+        }
+        if (rule.exceptions.isNotEmpty()) {
+            item {
+                Text(
+                    stringResource(R.string.gender_sheet_exceptions),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.tertiary,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            }
+            items(rule.exceptions, key = { "ex-${it.term}" }) { ex ->
+                val deckEntry = byTerm[ex.term.trim().lowercase()]
+                val queued = (deckEntry != null && deckEntry.id in inQueue) || ex.term in addedExceptions
+                val meaning = if (french) ex.fr else ex.en
+                ListItem(
+                    headlineContent = { Text(fr(GenderTrainer.withArticle(ex.term, ex.gender))) },
+                    supportingContent = { Text(meaning, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    trailingContent = {
+                        QueueButton(queued = queued) {
+                            addedExceptions = addedExceptions + ex.term
+                            onAddException(ex.term, ex.gender, meaning)
+                        }
+                    },
+                    modifier = if (deckEntry != null) Modifier.clickable { onOpenEntry(deckEntry.id) } else Modifier,
+                )
+                HorizontalDivider()
+            }
+        }
+        item {
+            Text(
+                pluralStringResource(R.plurals.gender_sheet_words, words.size, words.size, rule.ending),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+        }
+        items(words, key = { it.id }) { word ->
+            val queued = word.id in inQueue
+            ListItem(
+                headlineContent = { Text(fr(GenderTrainer.withArticle(word.term, word.gender))) },
+                supportingContent = {
+                    if (word.meaning.isNotBlank()) {
+                        Text(word.meaning, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                },
+                trailingContent = {
+                    QueueButton(queued = queued) { onAddWord(word.id) }
+                },
+                modifier = Modifier.clickable { onOpenEntry(word.id) },
+            )
+            HorizontalDivider()
+        }
+    }
+}
+
+@Composable
+private fun QueueButton(queued: Boolean, onAdd: () -> Unit) {
+    if (queued) {
+        Tag(
+            stringResource(R.string.gender_in_fsrs),
+            MaterialTheme.colorScheme.secondaryContainer,
+            MaterialTheme.colorScheme.onSecondaryContainer,
+        )
+    } else {
+        FilledTonalButton(
+            onClick = onAdd,
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+        ) {
+            Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(4.dp))
+            Text(stringResource(R.string.gender_add_to_fsrs), style = MaterialTheme.typography.labelMedium)
+        }
+    }
+}
+
+/** A round (or endless stream) of le or la questions, with the reason and FSRS integration after each answer. */
+@Composable
+fun GenderDrillScreen(
+    onBack: () -> Unit,
+    infinite: Boolean = true,
+    endingsMode: Boolean = false,
+) {
     val container = appContainer()
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
     val file = genderFile()
     val english = !frenchUi()
+    val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
+    val scope = rememberCoroutineScope()
+
+    if (endingsMode) {
+        EndingsFlashcardScreen(
+            file = file,
+            settings = settings,
+            infinite = infinite,
+            onBack = onBack,
+            onAddRule = { rule -> scope.launch { addEndingRuleToFsrs(container, rule) } },
+        )
+        return
+    }
+
     val pool by produceState<List<GenderQuestion>?>(null, settings?.levels, settings?.region) {
         val current = settings ?: return@produceState
         container.deckReady.first { it }
         value = container.deck.genderWords(current)
     }
+    val allNouns by produceState<List<GenderQuestion>>(emptyList(), settings?.region) {
+        val current = settings ?: return@produceState
+        container.deckReady.first { it }
+        value = container.deck.allGenderWords(current)
+    }
+    val byTerm = remember(allNouns) { allNouns.associateBy { it.term.trim().lowercase() } }
+
     DisposableEffect(Unit) {
         onDispose { container.speaker.stop() }
     }
@@ -195,9 +538,19 @@ fun GenderDrillScreen(onBack: () -> Unit) {
     var order by rememberSaveable(round) { mutableStateOf("") }
     var index by rememberSaveable(round) { mutableIntStateOf(0) }
     var score by rememberSaveable(round) { mutableIntStateOf(0) }
+    var totalAnswered by rememberSaveable { mutableIntStateOf(0) }
+    var totalCorrect by rememberSaveable { mutableIntStateOf(0) }
     var missedIds by rememberSaveable(round) { mutableStateOf("") }
 
-    Scaffold(topBar = { BackBar(stringResource(R.string.gender_title), onBack) }) { padding ->
+    Scaffold(
+        topBar = {
+            BackBar(stringResource(R.string.gender_title), onBack) {
+                if (infinite && totalAnswered > 0) {
+                    TextButton(onClick = onBack) { Text(stringResource(R.string.action_done)) }
+                }
+            }
+        },
+    ) { padding ->
         val s = settings ?: return@Scaffold
         val questions = first ?: return@Scaffold
         if (questions.isEmpty()) {
@@ -211,36 +564,295 @@ fun GenderDrillScreen(onBack: () -> Unit) {
             .ifEmpty { questions.map { it.id } }
         val missed = missedIds.split("\n").filter { it in byId }
         Column(Modifier.padding(padding).fillMaxSize()) {
-            LinearProgressIndicator(progress = { (index.toFloat() / ids.size.coerceAtLeast(1)).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-            if (index >= ids.size) {
+            if (infinite) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.gender_infinite_status, totalCorrect, totalAnswered),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(
+                        stringResource(R.string.gender_mode_infinite),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                HorizontalDivider()
+            } else {
+                LinearProgressIndicator(
+                    progress = { (index.toFloat() / ids.size.coerceAtLeast(1)).coerceIn(0f, 1f) },
+                    modifier = Modifier.fillMaxWidth(),
+                    drawStopIndicator = {},
+                )
+            }
+            if (!infinite && index >= ids.size) {
                 Finished(score, questions.size, missed.mapNotNull { byId[it] }, onAgain = { round++ }, onDone = onBack)
             } else {
-                val currentIndex = index
+                val safeIndex = index.coerceIn(0, (ids.size - 1).coerceAtLeast(0))
+                val question = byId.getValue(ids[safeIndex])
+                val deckEntryId = when (question.kind) {
+                    GenderQuestion.Kind.Word -> question.id
+                    else -> byTerm[question.term.trim().lowercase()]?.id
+                }
+                var addedHere by rememberSaveable("$round-$safeIndex") { mutableStateOf(false) }
+                val isQueued = addedHere || (deckEntryId != null && deckEntryId in inQueue)
                 Question(
                     file = file ?: return@Column,
-                    question = byId.getValue(ids[currentIndex]),
-                    key = "$round-$currentIndex",
+                    question = question,
+                    key = "$round-$safeIndex",
                     settings = s,
-                    cameBack = ids.take(currentIndex).contains(ids[currentIndex]),
+                    cameBack = ids.take(safeIndex).contains(ids[safeIndex]),
+                    inFsrs = isQueued,
+                    onAddToFsrs = {
+                        if (!isQueued) {
+                            addedHere = true
+                            scope.launch {
+                                if (deckEntryId != null) container.study.prioritise(deckEntryId)
+                                else addExceptionToFsrs(container, question.term, question.gender, question.meaning)
+                            }
+                        }
+                    },
                     onAnswered = { correct ->
-                        val q = ids[currentIndex]
-                        val firstTry = !ids.take(currentIndex).contains(q)
-                        if (firstTry) container.genderHistory.record(q, correct)
+                        val q = ids[safeIndex]
+                        val firstTry = !ids.take(safeIndex).contains(q)
+                        if (firstTry) {
+                            container.genderHistory.record(q, correct)
+                            totalAnswered++
+                            if (correct) totalCorrect++
+                        }
                         if (correct) {
                             if (firstTry) score++
                             container.sounds.play(Sound.Correct, s)
                         } else if (firstTry) {
                             missedIds = (missed + q).joinToString("\n")
-                            val at = minOf(ids.size, currentIndex + 1 + COME_BACK_AFTER)
+                            val at = minOf(ids.size, safeIndex + 1 + COME_BACK_AFTER)
                             order = (ids.take(at) + q + ids.drop(at)).joinToString("\n")
                         }
                     },
                     onNext = {
-                        if (index != currentIndex) return@Question
-                        index++
-                        if (index >= ids.size) container.sounds.play(Sound.Done, s)
+                        if (index != safeIndex) return@Question
+                        if (infinite && safeIndex + 1 >= ids.size) {
+                            round++
+                            index = 0
+                            order = ""
+                            missedIds = ""
+                        } else {
+                            index++
+                            if (!infinite && index >= ids.size) container.sounds.play(Sound.Done, s)
+                        }
                     },
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EndingsFlashcardScreen(
+    file: GenderFile?,
+    settings: Settings?,
+    infinite: Boolean,
+    onBack: () -> Unit,
+    onAddRule: (EndingRule) -> Unit,
+) {
+    val container = appContainer()
+    var round by rememberSaveable { mutableIntStateOf(0) }
+    val seed by rememberSaveable(round) { mutableIntStateOf(Random.nextInt()) }
+    val rules = remember(file, seed) { file?.endings?.shuffled(Random(seed)).orEmpty() }
+    var index by rememberSaveable(round) { mutableIntStateOf(0) }
+    var answered by rememberSaveable { mutableIntStateOf(0) }
+    var correctCount by rememberSaveable { mutableIntStateOf(0) }
+    var addedEndings by rememberSaveable { mutableStateOf("") }
+    val addedSet = remember(addedEndings) { addedEndings.split(',').filter { it.isNotEmpty() }.toSet() }
+
+    Scaffold(
+        topBar = {
+            BackBar(stringResource(R.string.gender_mode_endings), onBack) {
+                if (infinite && answered > 0) {
+                    TextButton(onClick = onBack) { Text(stringResource(R.string.action_done)) }
+                }
+            }
+        },
+    ) { padding ->
+        val s = settings ?: return@Scaffold
+        if (rules.isEmpty()) return@Scaffold
+        Column(Modifier.padding(padding).fillMaxSize()) {
+            if (infinite) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        stringResource(R.string.gender_infinite_status, correctCount, answered),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(
+                        stringResource(R.string.gender_mode_infinite),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                HorizontalDivider()
+            } else {
+                LinearProgressIndicator(
+                    progress = { (index.toFloat() / rules.size.coerceAtLeast(1)).coerceIn(0f, 1f) },
+                    modifier = Modifier.fillMaxWidth(),
+                    drawStopIndicator = {},
+                )
+            }
+            if (!infinite && index >= rules.size) {
+                Column(
+                    Modifier.fillMaxSize().padding(32.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(stringResource(R.string.mistakes_score, correctCount, answered), style = MaterialTheme.typography.headlineSmall)
+                    Button(onClick = { round++; index = 0 }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                        Text(stringResource(R.string.mistakes_again))
+                    }
+                    OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                        Text(stringResource(R.string.action_done))
+                    }
+                }
+            } else {
+                val safeIndex = index.coerceIn(0, rules.lastIndex)
+                val rule = rules[safeIndex]
+                val key = "end-$round-$safeIndex"
+                var picked by rememberSaveable(key) { mutableStateOf<NounGender?>(null) }
+                val haptics = rememberHaptics(s.haptics)
+                val ruleAdded = rule.ending in addedSet
+
+                fun answer(g: NounGender) {
+                    if (picked != null) return
+                    picked = g
+                    val right = g == rule.gender
+                    answered++
+                    if (right) {
+                        correctCount++
+                        container.sounds.play(Sound.Correct, s)
+                    }
+                    haptics.answer(right)
+                }
+
+                Column(
+                    Modifier
+                        .fillMaxSize()
+                        .sideSwipe(accepts = { it == Swipe.Next && picked != null }) {
+                            if (infinite && safeIndex + 1 >= rules.size) { round++; index = 0 } else index++
+                        }
+                        .verticalScroll(rememberScrollState())
+                        .padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        "-${rule.ending}",
+                        style = MaterialTheme.typography.displayMedium.copy(fontFamily = LocalCardFont.current),
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                    )
+                    Text(
+                        stringResource(R.string.gender_ending_prompt),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    GenderChoiceRow(picked = picked, correct = rule.gender, onPick = ::answer)
+                    picked?.let { p ->
+                        val right = p == rule.gender
+                        Surface(
+                            color = if (right) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer,
+                            contentColor = if (right) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onErrorContainer,
+                            shape = MaterialTheme.shapes.medium,
+                            modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+                        ) {
+                            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(stringResource(if (right) R.string.mistakes_correct else R.string.mistakes_incorrect), style = MaterialTheme.typography.titleSmall)
+                                Text(
+                                    stringResource(
+                                        when {
+                                            rule.gender == NounGender.Masculine && rule.strength == Strength.Always -> R.string.gender_rule_always_m
+                                            rule.gender == NounGender.Masculine -> R.string.gender_rule_usually_m
+                                            rule.strength == Strength.Always -> R.string.gender_rule_always_f
+                                            else -> R.string.gender_rule_usually_f
+                                        },
+                                        rule.ending,
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                                Text(
+                                    rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) },
+                                    style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
+                                )
+                                if (rule.exceptions.isNotEmpty()) {
+                                    Text(
+                                        stringResource(R.string.gender_exceptions, rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }),
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
+                                }
+                            }
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                if (!ruleAdded) {
+                                    addedEndings = (addedSet + rule.ending).joinToString(",")
+                                    onAddRule(rule)
+                                }
+                            },
+                            enabled = !ruleAdded,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Icon(if (ruleAdded) Icons.Outlined.Check else Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(if (ruleAdded) R.string.gender_added_to_fsrs else R.string.gender_add_rule_to_fsrs))
+                        }
+                        Button(
+                            onClick = {
+                                if (infinite && safeIndex + 1 >= rules.size) { round++; index = 0 } else index++
+                            },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                        ) {
+                            Text(stringResource(R.string.action_next))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GenderChoiceRow(picked: NounGender?, correct: NounGender, onPick: (NounGender) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        for (gender in NounGender.entries) {
+            val label = stringResource(if (gender == NounGender.Masculine) R.string.gender_pick_m else R.string.gender_pick_f)
+            val name = stringResource(if (gender == NounGender.Masculine) R.string.gender_masculine else R.string.gender_feminine)
+            val colors = when {
+                picked != null && gender == correct -> ButtonDefaults.outlinedButtonColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                )
+                picked == gender -> ButtonDefaults.outlinedButtonColors(
+                    containerColor = MaterialTheme.colorScheme.errorContainer,
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                )
+                else -> ButtonDefaults.outlinedButtonColors()
+            }
+            OutlinedButton(
+                onClick = { onPick(gender) },
+                colors = colors,
+                modifier = Modifier.weight(1f).heightIn(min = 72.dp).semantics { contentDescription = "$name, $label" },
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(label, style = MaterialTheme.typography.titleLarge)
+                    Text(name, style = MaterialTheme.typography.labelMedium)
+                }
             }
         }
     }
@@ -253,6 +865,8 @@ private fun Question(
     key: String,
     settings: Settings,
     cameBack: Boolean,
+    inFsrs: Boolean,
+    onAddToFsrs: () -> Unit,
     onAnswered: (Boolean) -> Unit,
     onNext: () -> Unit,
 ) {
@@ -301,35 +915,22 @@ private fun Question(
             )
         }
         Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            for (gender in NounGender.entries) {
-                val label = stringResource(if (gender == NounGender.Masculine) R.string.gender_pick_m else R.string.gender_pick_f)
-                val name = stringResource(if (gender == NounGender.Masculine) R.string.gender_masculine else R.string.gender_feminine)
-                val colors = when {
-                    picked != null && gender == question.gender -> ButtonDefaults.outlinedButtonColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    )
-                    picked == gender -> ButtonDefaults.outlinedButtonColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                    )
-                    else -> ButtonDefaults.outlinedButtonColors()
-                }
-                OutlinedButton(
-                    onClick = { answer(gender) },
-                    colors = colors,
-                    modifier = Modifier.weight(1f).heightIn(min = 72.dp).semantics { contentDescription = "$name, $label" },
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(label, style = MaterialTheme.typography.titleLarge)
-                        Text(name, style = MaterialTheme.typography.labelMedium)
-                    }
-                }
-            }
-        }
+        GenderChoiceRow(picked = picked, correct = question.gender, onPick = ::answer)
         picked?.let { p ->
             Feedback(file, question, right = p == question.gender, cameBack = cameBack)
+            OutlinedButton(
+                onClick = onAddToFsrs,
+                enabled = !inFsrs,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Icon(
+                    if (inFsrs) Icons.Outlined.Check else Icons.Outlined.Add,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(if (inFsrs) R.string.gender_in_fsrs else R.string.gender_add_word_to_fsrs))
+            }
             Button(onClick = onNext, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                 Text(stringResource(R.string.action_next))
             }
@@ -340,6 +941,8 @@ private fun Question(
 @Composable
 private fun Feedback(file: GenderFile, question: GenderQuestion, right: Boolean, cameBack: Boolean) {
     val french = frenchUi()
+    val hint = remember(file, question) { GenderTrainer.hint(file, question.term, question.gender) }
+    val isException = question.kind == GenderQuestion.Kind.Exception || (hint != null && !hint.follows)
     Surface(
         color = if (right) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer,
         contentColor = if (right) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onErrorContainer,
@@ -347,7 +950,16 @@ private fun Feedback(file: GenderFile, question: GenderQuestion, right: Boolean,
         modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(if (right) R.string.mistakes_correct else R.string.mistakes_incorrect), style = MaterialTheme.typography.titleSmall)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(if (right) R.string.mistakes_correct else R.string.mistakes_incorrect), style = MaterialTheme.typography.titleSmall)
+                if (isException) {
+                    Tag(
+                        stringResource(R.string.gender_exception_badge),
+                        MaterialTheme.colorScheme.tertiaryContainer,
+                        MaterialTheme.colorScheme.onTertiaryContainer,
+                    )
+                }
+            }
             Text(GenderTrainer.withArticle(question.term, question.gender), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
             Text(reason(file, question, french), style = MaterialTheme.typography.bodyMedium)
             // h is left out: before an aspirated h (le héros) the article stays whole.
@@ -402,8 +1014,12 @@ private fun Finished(score: Int, total: Int, missed: List<GenderQuestion>, onAga
                 )
             }
         }
-        Spacer(Modifier.height(8.dp))
-        Button(onClick = onAgain, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.mistakes_again)) }
-        OutlinedButton(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.action_done)) }
+        Spacer(Modifier.height(12.dp))
+        Button(onClick = onAgain, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(stringResource(R.string.mistakes_again))
+        }
+        OutlinedButton(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(stringResource(R.string.action_done))
+        }
     }
 }

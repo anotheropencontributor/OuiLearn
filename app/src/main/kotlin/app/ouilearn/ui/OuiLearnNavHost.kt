@@ -112,7 +112,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class MistakeRoute(val id: String)
 @Serializable data class DrillRoute(val mistakeId: String? = null)
 @Serializable object GenderRoute
-@Serializable object GenderDrillRoute
+@Serializable data class GenderDrillRoute(val infinite: Boolean = true, val endingsMode: Boolean = false)
 @Serializable object AboutRoute
 @Serializable object PhrasebookRoute
 @Serializable object PractiseRoute
@@ -150,6 +150,7 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.tabStep(): Int {
 
 @Composable
 fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = null, onLaunchHandled: () -> Unit = {}) {
+    val container = app.ouilearn.ui.components.appContainer()
     val animate = LocalAnimations.current
     val fade = animMs(300)
     val slide = animMs(350)
@@ -258,6 +259,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 Box(Modifier.fillMaxSize().padding(tabBottomPadding).consumeWindowInsets(tabBottomPadding)) {
                     TodayScreen(
                         onStudy = { nav.push(back, StudyRoute()) },
+                        onStudyTopic = { nav.push(back, StudyRoute(it)) },
                         onTriage = { nav.push(back, TriageRoute) },
                         onPickWords = { nav.push(back, PickWordsRoute) },
                         onTopics = { nav.push(back, TopicsRoute) },
@@ -273,9 +275,23 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 }
             }
             composable<GenderRoute> { back ->
-                SwipeBack(nav, back) { GenderScreen(onBack = { nav.pop(back) }, onPractise = { nav.push(back, GenderDrillRoute) }) }
+                SwipeBack(nav, back) {
+                    GenderScreen(
+                        onBack = { nav.pop(back) },
+                        onPractise = { infinite, endingsMode -> nav.push(back, GenderDrillRoute(infinite, endingsMode)) },
+                        onOpenEntry = { nav.push(back, EntryRoute(it)) },
+                    )
+                }
             }
-            composable<GenderDrillRoute> { back -> GenderDrillScreen(onBack = { nav.pop(back) }) }
+            composable<GenderDrillRoute> { back ->
+                val route = back.toRoute<GenderDrillRoute>()
+                LaunchedEffect(Unit) { container.lastActivity.record(app.ouilearn.data.ActivityKind.Gender) }
+                GenderDrillScreen(
+                    onBack = { nav.pop(back) },
+                    infinite = route.infinite,
+                    endingsMode = route.endingsMode,
+                )
+            }
             composable<MistakesRoute> { back ->
                 SwipeBack(nav, back) {
                     MistakesScreen(
@@ -300,7 +316,16 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 DrillScreen(back.toRoute<DrillRoute>().mistakeId, onBack = { nav.pop(back) })
             }
             composable<TopicsRoute> { back ->
-                SwipeBack(nav, back) { TopicsScreen(onBack = { nav.pop(back) }, onStudy = { nav.push(back, StudyRoute(it)) }) }
+                SwipeBack(nav, back) {
+                    TopicsScreen(
+                        onBack = { nav.pop(back) },
+                        onStudy = { topicId ->
+                            container.lastActivity.record(app.ouilearn.data.ActivityKind.Topic, topicId)
+                            nav.push(back, StudyRoute(topicId))
+                        },
+                        onOpenEntry = { nav.push(back, EntryRoute(it)) },
+                    )
+                }
             }
             composable<TriageRoute> { back ->
                 SwipeBack(nav, back) {
@@ -343,9 +368,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 }
             }
             composable<ReadingRoute> { back ->
+                val id = back.toRoute<ReadingRoute>().id
+                LaunchedEffect(id) { container.lastActivity.record(app.ouilearn.data.ActivityKind.Reading, id) }
                 SwipeBack(nav, back) {
                     ReadingScreen(
-                        back.toRoute<ReadingRoute>().id,
+                        id,
                         onBack = { nav.pop(back) },
                         onOpenEntry = { nav.push(back, EntryRoute(it)) },
                         onMakeOwn = { nav.push(back, EditRoute(term = it)) },
@@ -354,8 +381,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 }
             }
             composable<LessonRoute> { back ->
+                val id = back.toRoute<LessonRoute>().id
+                LaunchedEffect(id) { container.lastActivity.record(app.ouilearn.data.ActivityKind.Lesson, id) }
                 LessonScreen(
-                    back.toRoute<LessonRoute>().id,
+                    id,
                     onBack = { nav.pop(back) },
                     // The next lesson replaces this one, so back still returns to the list.
                     onOpenLesson = { next ->

@@ -484,9 +484,9 @@
     <string name="topics_mixed_several">Les mêler au reste</string>
     <string name="topics_mixed_help">Ses mots s’ajoutent à vos nouvelles cartes, avec tout le reste.</string>
     <string name="topics_mixed_help_several">Leurs mots s’ajoutent à vos nouvelles cartes, avec tout le reste.</string>
-    <string name="today_topics_none">Choisissez des thèmes comme le travail, la santé ou le voyage</string>
+    <string name="today_topics_none">Choisissez des thèmes comme l’argot, les textos, l’actualité ou le voyage</string>
     <string name="today_topics_focus">Thèmes : %s</string>
-    <string name="settings_topics_summary">Travail, santé, voyage et plus : choisissez vos priorités</string>
+    <string name="settings_topics_summary">Argot, textos, voyage, actualité et plus : choisissez vos priorités</string>
     <string name="today_triage_title">Combler les lacunes</string>
     <string name="today_triage_body">Des mots plus faciles, sous votre niveau, que vous n’avez pas encore triés.</string>
 
@@ -619,7 +619,36 @@
     <string name="speed_normal">Normale</string>
     <string name="speed_relaxed">Posée</string>
     <string name="gender_title">Le ou la?</string>
-    <string name="gender_today_body">Apprenez le genre des noms grâce à leurs terminaisons, puis leurs exceptions.</string>
+    <string name="gender_today_body">Entraînez-vous au genre des noms en continu avec les exceptions, parcourez les terminaisons et ajoutez des mots à étudier.</string>
+    <string name="gender_mode_infinite">Mode infini</string>
+    <string name="gender_mode_infinite_help">Continuez à pratiquer sans limite, avec les exceptions courantes</string>
+    <string name="gender_mode_endings">Réviser les terminaisons</string>
+    <string name="gender_mode_endings_help">Révisez directement les terminaisons masculines et féminines</string>
+    <string name="gender_start_infinite">Commencer la pratique</string>
+    <string name="gender_start_endings">Réviser les terminaisons</string>
+    <string name="gender_infinite_status">%1$d juste(s) · %2$d répondu(s)</string>
+    <string name="gender_browse_ending">Parcourir les mots avec cette terminaison</string>
+    <string name="gender_ending_prompt">Cette terminaison est-elle masculine ou féminine?</string>
+    <string name="gender_exception_badge">Exception</string>
+    <string name="gender_add_to_fsrs">Étudier</string>
+    <string name="gender_add_word_to_fsrs">Ajouter ce mot à ma file d’étude</string>
+    <string name="gender_add_rule_to_fsrs">Ajouter cette règle à ma file d’étude</string>
+    <string name="gender_added_to_fsrs">Ajouté à la file d’étude</string>
+    <string name="gender_in_fsrs">Dans la file</string>
+    <string name="gender_sheet_exceptions">Exceptions</string>
+    <plurals name="gender_sheet_words">
+        <item quantity="one">%1$d mot en -%2$s</item>
+        <item quantity="other">%1$d mots en -%2$s</item>
+    </plurals>
+    <string name="topics_preview">Aperçu</string>
+    <string name="topics_add_next">Ajouter %1$d mots</string>
+    <plurals name="topics_word_count">
+        <item quantity="one">%1$d mot</item>
+        <item quantity="other">%1$d mots</item>
+    </plurals>
+    <string name="today_continue_where_left_off">Reprendre là où vous en étiez</string>
+    <string name="today_reading_meta">Par %1$s · environ %2$d min</string>
+    <string name="today_reading_meta_retold">En français simple d’après %1$s · environ %2$d min</string>
     <string name="gender_intro">La plupart des noms ne montrent pas leur genre, mais beaucoup de terminaisons le trahissent. Apprenez-les, puis les exceptions courantes, et vous choisirez bien plus souvent le bon article.</string>
     <string name="gender_start">S’entraîner sur 20 noms</string>
     <string name="gender_feminine_endings">Terminaisons féminines</string>

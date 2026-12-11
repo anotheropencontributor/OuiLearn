@@ -52,6 +52,7 @@ class AppContainer(val context: Context) {
     val triageHistory = TriageHistory(context)
     val genderHistory = GenderHistory(context)
     val lessonProgress = LessonProgress(context)
+    val lastActivity = app.ouilearn.data.LastActivityStore(context)
     val deckReady = MutableStateFlow(false)
 
     /** For small writes that must finish even when the screen that started them closes. */
@@ -79,12 +80,14 @@ class AppContainer(val context: Context) {
         // A backup from an older version can use IDs that have been renamed since.
         ids.update()
         triageHistory.clear()
+        lastActivity.clear()
     }
 
     /** Back to a fresh install. The caller restarts the activity so setup runs again. */
     suspend fun resetEverything() = replacingData {
         backups.reset()
         triageHistory.clear()
+        lastActivity.clear()
     }
 
     private val replacing = Mutex()

@@ -199,64 +199,73 @@ private fun Situations(
 ) {
     val french = frenchUi()
     val otherTitle = stringResource(R.string.phrasebook_other)
-    LazyColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    app.ouilearn.ui.components.LazyScrollCueBox(
+        state = listState,
+        fadeColor = MaterialTheme.colorScheme.background,
+        modifier = Modifier.fillMaxSize(),
     ) {
-        item {
-            Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Shortcut(
-                    icon = Icons.Outlined.ErrorOutline,
-                    title = stringResource(R.string.mistakes_title),
-                    body = stringResource(R.string.mistakes_short),
-                    onClick = onMistakes,
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                )
-                Shortcut(
-                    icon = Icons.Outlined.Quiz,
-                    title = stringResource(R.string.phrasebook_practise),
-                    body = stringResource(R.string.phrasebook_practise_short),
-                    onClick = onPractise,
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item {
+                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Shortcut(
+                        icon = Icons.Outlined.ErrorOutline,
+                        title = stringResource(R.string.mistakes_title),
+                        body = stringResource(R.string.mistakes_short),
+                        onClick = onMistakes,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                    Shortcut(
+                        icon = Icons.Outlined.Quiz,
+                        title = stringResource(R.string.phrasebook_practise),
+                        body = stringResource(R.string.phrasebook_practise_short),
+                        onClick = onPractise,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                }
+            }
+            item {
+                Text(
+                    stringResource(R.string.phrasebook_intro),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 8.dp),
                 )
             }
-        }
-        item {
-            Text(
-                stringResource(R.string.phrasebook_intro),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp),
-            )
-        }
-        // Situations are grouped into folders; any without a known folder go in a last one.
-        val known = b.groups.map { it.id }.toSet()
-        val folders = b.groups.map { g -> g.id to g.title(french) } +
-            listOfNotNull(if (b.situations.any { it.group !in known }) OTHER to otherTitle else null)
-        folders.forEach { (id, title) ->
-            val inFolder = b.situations.filter { if (id == OTHER) it.group !in known else it.group == id }
-            val isOpen = id in open
-            item(key = "folder-$id") {
-                FolderHeader(title, inFolder.size, isOpen) { onToggle(id) }
-            }
-            if (isOpen) {
-                items(inFolder, key = { it.id }) { s ->
-                    OutlinedCard(onClick = { onOpen(s.id) }, modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(16.dp)) {
-                            Row {
-                                Text(s.title(french), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                                val count = b.counts[s.id] ?: 0
-                                val spoken = pluralStringResource(R.plurals.phrasebook_expression_count, count, count)
-                                Text(
-                                    "$count",
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.semantics { contentDescription = spoken },
-                                )
+            // Situations are grouped into folders; any without a known folder go in a last one.
+            val known = b.groups.map { it.id }.toSet()
+            val folders = b.groups.map { g -> g.id to g.title(french) } +
+                listOfNotNull(if (b.situations.any { it.group !in known }) OTHER to otherTitle else null)
+            folders.forEach { (id, title) ->
+                val inFolder = b.situations.filter { if (id == OTHER) it.group !in known else it.group == id }
+                val isOpen = id in open
+                item(key = "folder-$id") {
+                    FolderHeader(title, inFolder.size, isOpen) { onToggle(id) }
+                }
+                if (isOpen) {
+                    items(inFolder, key = { it.id }) { s ->
+                        OutlinedCard(onClick = { onOpen(s.id) }, modifier = Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(16.dp)) {
+                                Row {
+                                    Text(s.title(french), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                                    Spacer(Modifier.width(12.dp))
+                                    val count = b.counts[s.id] ?: 0
+                                    val spoken = pluralStringResource(R.plurals.phrasebook_expression_count, count, count)
+                                    Text(
+                                        "$count",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.semantics { contentDescription = spoken },
+                                    )
+                                }
+                                Spacer(Modifier.height(4.dp))
+                                Text(s.prompt(french), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            Spacer(Modifier.height(4.dp))
-                            Text(s.prompt(french), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -284,10 +293,12 @@ private fun FolderHeader(title: String, count: Int, open: Boolean, onToggle: () 
             )
             Spacer(Modifier.width(12.dp))
             Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Spacer(Modifier.width(12.dp))
             Text(
                 pluralStringResource(R.plurals.phrasebook_folder_count, count, count),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
             )
             Icon(
                 if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,

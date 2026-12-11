@@ -52,6 +52,7 @@ class AppContainer(val context: Context) {
     val triageHistory = TriageHistory(context)
     val genderHistory = GenderHistory(context)
     val lessonProgress = LessonProgress(context)
+    val activityProgress = app.ouilearn.data.ActivityProgress(context)
     val lastActivity = app.ouilearn.data.LastActivityStore(context)
     val deckReady = MutableStateFlow(false)
 
@@ -81,6 +82,7 @@ class AppContainer(val context: Context) {
         ids.update()
         triageHistory.clear()
         lastActivity.clear()
+        activityProgress.clear()
     }
 
     /** Back to a fresh install. The caller restarts the activity so setup runs again. */
@@ -88,6 +90,7 @@ class AppContainer(val context: Context) {
         backups.reset()
         triageHistory.clear()
         lastActivity.clear()
+        activityProgress.clear()
     }
 
     private val replacing = Mutex()

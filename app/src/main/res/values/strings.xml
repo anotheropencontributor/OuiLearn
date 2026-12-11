@@ -146,6 +146,7 @@
     <string name="browse_search">Search French or English</string>
     <string name="browse_matched_form">Matches “%1$s”</string>
     <string name="browse_grammar_word">Grammar word</string>
+    <string name="browse_include_grammar">Grammar words</string>
     <string name="browse_empty">No cards match.</string>
 
     <string name="status_new">New</string>
@@ -774,8 +775,10 @@
     <string name="lesson_next">Next: %s</string>
     <string name="lesson_back_to_list">Back to lessons</string>
     <string name="lesson_review">Read the lesson again</string>
-    <string name="settings_lesson_rewards">Stars and points in lessons</string>
-    <string name="settings_lesson_rewards_summary">Up to three stars for each lesson, a points total, and a small celebration at the end. Your best run counts, so practising again never lowers your score.</string>
+    <string name="settings_lesson_rewards">Stars and points</string>
+    <string name="settings_lesson_rewards_summary">Optional stars and points across reviews, lessons, reading, and practice drills. Flashcard scheduling always stays your main focus.</string>
+    <string name="stats_rewards_title">Stars and points</string>
+    <string name="stats_rewards_breakdown">Reviews, lessons, reading, Le or la, and drills</string>
     <string name="today_lesson_title">A lesson for you</string>
     <string name="today_reading_title">Something to read</string>
     <string name="today_reading_body">%1$s, by %2$s. About %3$d min, at your level.</string>

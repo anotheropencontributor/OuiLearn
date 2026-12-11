@@ -117,7 +117,10 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit) {
                     onNext = {
                         if (index != currentIndex) return@DrillCard
                         index++
-                        if (index >= drills.size) settings?.let { container.sounds.play(Sound.Done, it) }
+                        if (index >= drills.size) {
+                            container.activityProgress.recordMistakeDrill()
+                            settings?.let { container.sounds.play(Sound.Done, it) }
+                        }
                     },
                 )
             }

@@ -136,6 +136,7 @@ data class BrowseFilter(
     val type: EntryType? = null,
     val region: Region? = null,
     val customOnly: Boolean = false,
+    val includeGrammar: Boolean = false,
     val sort: BrowseSort = BrowseSort.Level,
 ) {
     val activeCount: Int
@@ -226,12 +227,21 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             BrowseRow(row, if (showForm) surface else null)
         }
 
-        val showGrammar = if (f.activeCount > 0 || lookup.grammar.isEmpty()) {
-            emptyList()
-        } else if (browseRows.isEmpty() || lookup.singleWord) {
-            lookup.grammar
-        } else {
-            emptyList()
+        val showGrammar = when {
+            f.activeCount > 0 -> emptyList()
+            !search.isEmpty -> {
+                if (lookup.grammar.isNotEmpty() && (browseRows.isEmpty() || lookup.singleWord || f.includeGrammar)) {
+                    lookup.grammar
+                } else if (f.includeGrammar) {
+                    marker.allGrammarWords().filter { g ->
+                        search.matches("${g.term} ${g.gloss} ${g.note.orEmpty()}")
+                    }
+                } else {
+                    emptyList()
+                }
+            }
+            f.includeGrammar -> marker.allGrammarWords().sortedBy { AnswerChecker.normalize(it.term, accents = false) }
+            else -> emptyList()
         }
 
         BrowseResults(browseRows, showGrammar)
@@ -246,8 +256,9 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
     fun type(t: EntryType?) = filter.update { it.copy(type = if (it.type == t) null else t) }
     fun region(r: Region?) = filter.update { it.copy(region = if (it.region == r) null else r) }
     fun toggleCustom() = filter.update { it.copy(customOnly = !it.customOnly) }
+    fun toggleGrammar() = filter.update { it.copy(includeGrammar = !it.includeGrammar) }
     fun sort(s: BrowseSort) = filter.update { it.copy(sort = s) }
-    fun clearFilters() = filter.update { it.copy(status = null, level = null, type = null, region = null, customOnly = false) }
+    fun clearFilters() = filter.update { it.copy(status = null, level = null, type = null, region = null, customOnly = false, includeGrammar = false) }
 }
 
 /**
@@ -372,6 +383,13 @@ fun BrowseScreen(
                                 modifier = Modifier.size(18.dp),
                             )
                         },
+                    )
+                }
+                item {
+                    FilterChip(
+                        selected = filter.includeGrammar,
+                        onClick = vm::toggleGrammar,
+                        label = { Text(stringResource(R.string.browse_include_grammar)) },
                     )
                 }
                 if (filter.customOnly) {

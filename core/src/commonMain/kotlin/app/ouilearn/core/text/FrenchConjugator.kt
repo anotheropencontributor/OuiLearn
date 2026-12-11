@@ -209,7 +209,7 @@ object FrenchConjugator {
             val form = "${auxForms[2]} ${tail(null)}"
             return listOf(ConjugatedLine("il", form, "il $form"))
         }
-        val subjects = listOf("je", "tu", "il / elle / on", "nous", "vous", "ils / elles")
+        val subjects = listOf("je", "tu", "il / elle / on / iel", "nous", "vous", "ils / elles / iels")
         val spokenSubjects = listOf("je", "tu", "il", "nous", "vous", "ils")
         val refl = listOf("me", "te", "se", "nous", "vous", "se")
         return List(6) { i ->
@@ -237,9 +237,9 @@ object FrenchConjugator {
             return listOf(ConjugatedLine(p, f, "$p $f"))
         }
         val subjects = if (subjunctive) {
-            listOf("que je", "que tu", "qu’il / elle / on", "que nous", "que vous", "qu’ils / elles")
+            listOf("que je", "que tu", "qu’il / elle / on / iel", "que nous", "que vous", "qu’ils / elles / iels")
         } else {
-            listOf("je", "tu", "il / elle / on", "nous", "vous", "ils / elles")
+            listOf("je", "tu", "il / elle / on / iel", "nous", "vous", "ils / elles / iels")
         }
         val spokenSubjects = if (subjunctive) {
             listOf("que je", "que tu", "qu’il", "que nous", "que vous", "qu’ils")
@@ -286,9 +286,9 @@ object FrenchConjugator {
         }
         val pluralPp = if (aux == VerbAuxiliary.Etre && !pp.endsWith("s") && !pp.endsWith("x")) "${pp}s" else pp
         val subjects = if (subjunctive) {
-            listOf("que je", "que tu", "qu’il / elle / on", "que nous", "que vous", "qu’ils / elles")
+            listOf("que je", "que tu", "qu’il / elle / on / iel", "que nous", "que vous", "qu’ils / elles / iels")
         } else {
-            listOf("je", "tu", "il / elle / on", "nous", "vous", "ils / elles")
+            listOf("je", "tu", "il / elle / on / iel", "nous", "vous", "ils / elles / iels")
         }
         val spokenSubjects = if (subjunctive) {
             listOf("que je", "que tu", "qu’il", "que nous", "que vous", "qu’ils")

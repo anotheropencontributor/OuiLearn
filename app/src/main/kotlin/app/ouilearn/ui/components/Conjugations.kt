@@ -62,6 +62,7 @@ fun ConjugationSection(
     settings: Settings,
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier,
+    englishGloss: String? = null,
 ) {
     var expanded by rememberSaveable(conjugation.infinitive) { mutableStateOf(false) }
     var selectedTense by rememberSaveable(conjugation.infinitive) { mutableStateOf(VerbTense.Present) }
@@ -118,6 +119,7 @@ fun ConjugationSection(
                         }
                     }
                     val lines = conjugation.tenses[selectedTense].orEmpty()
+                    val impersonal = lines.size == 1 && selectedTense != VerbTense.Imperatif
                     val cardFont = LocalCardFont.current
                     val formStyle = ExampleStyle.copy(
                         fontFamily = cardFont,
@@ -126,6 +128,12 @@ fun ConjugationSection(
                     )
                     lines.forEachIndexed { idx, line ->
                         if (idx > 0) HorizontalDivider()
+                        val translation = app.ouilearn.core.text.EnglishVerbGloss.translate(
+                            gloss = englishGloss,
+                            tense = selectedTense,
+                            personIndex = idx,
+                            impersonal = impersonal,
+                        )
                         Row(
                             Modifier
                                 .fillMaxWidth()
@@ -139,11 +147,16 @@ fun ConjugationSection(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.weight(0.42f),
                             )
-                            Text(
-                                fr(line.form),
-                                style = formStyle,
-                                modifier = Modifier.weight(0.58f),
-                            )
+                            Column(Modifier.weight(0.58f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(fr(line.form), style = formStyle)
+                                if (translation != null) {
+                                    Text(
+                                        translation,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
                             IconButton(onClick = { onSpeak(line.spoken) }) {
                                 Icon(
                                     Icons.AutoMirrored.Outlined.VolumeUp,

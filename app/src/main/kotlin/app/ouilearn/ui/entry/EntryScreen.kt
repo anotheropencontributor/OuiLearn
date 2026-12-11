@@ -223,7 +223,12 @@ fun EntryScreen(
                 app.ouilearn.core.text.FrenchConjugator.conjugate(headTerm, entry.pos)
             }
             if (conjugation != null) {
-                app.ouilearn.ui.components.ConjugationSection(conjugation, state.settings, { vm.speak(it) })
+                app.ouilearn.ui.components.ConjugationSection(
+                    conjugation = conjugation,
+                    settings = state.settings,
+                    onSpeak = { vm.speak(it) },
+                    englishGloss = entry.en.firstOrNull(),
+                )
             }
 
             HorizontalDivider()

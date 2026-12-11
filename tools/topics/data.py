@@ -106,7 +106,15 @@ TOPICS = [
             E("fiche-de-paie", "une fiche de paie", "B1", ["a payslip", "a pay stub"],
               [X("La fiche de paie est disponible sur l'intranet.", "The payslip is available on the intranet.")],
               type="word", gender="f", pos="nom",
-              variants=[A("un bulletin de salaire", gender="m")]),
+              variants=[A("un bulletin de salaire", gender="m")]),,
+            E("passer-un-entretien", "passer un entretien", "A2", ["to have an interview"], [X("J'ai un entretien d'embauche mardi.", "I've got a job interview on Tuesday.")]),
+            E("periode-dessai", "une période d'essai", "B1", ["a probationary period"], [X("La période d'essai dure deux mois.", "The probationary period lasts two months.")], type="word", gender="f", pos="nom"),
+            E("temps-plein", "à temps plein", "A2", ["full-time"], [X("Elle travaille à temps plein depuis janvier.", "She's been working full-time since January.")]),
+            E("temps-partiel", "à temps partiel", "A2", ["part-time"], [X("Il cherche un emploi à temps partiel.", "He's looking for a part-time job.")]),
+            E("fiche-de-poste", "une fiche de poste", "B2", ["a job description"], [X("La fiche de poste précise les responsabilités.", "The job description sets out the responsibilities.")], type="word", gender="f", pos="nom"),
+            E("prendre-ses-fonctions", "prendre ses fonctions", "B2", ["to take up a post"], [X("La nouvelle directrice prendra ses fonctions lundi.", "The new director takes up her post on Monday.")]),
+            E("augmentation-salaire", "une augmentation de salaire", "B1", ["a pay rise","a raise"], [X("J'ai demandé une augmentation de salaire.", "I asked for a pay rise.")], type="word", gender="f", pos="nom"),
+            E("etre-en-conge-parental", "être en congé parental", "B2", ["to be on parental leave"], [X("Il est en congé parental jusqu'en septembre.", "He's on parental leave until September.")])
         ],
     },
     {
@@ -174,7 +182,17 @@ TOPICS = [
               notes="In everyday French, « prendre la tension » is also common."),
             E("articulation", "une articulation", "B1", ["a joint (in the body)"],
               [X("L'arthrose touche souvent les articulations des mains.", "Osteoarthritis often affects the joints in the hands.")],
-              type="word", gender="f", pos="nom"),
+              type="word", gender="f", pos="nom"),,
+            E("avoir-de-la-fievre", "avoir de la fièvre", "A2", ["to have a fever"], [X("Elle a de la fièvre depuis hier.", "She's had a fever since yesterday.")]),
+            E("etre-allergique-a", "être allergique à", "A2", ["to be allergic to"], [X("Je suis allergique aux arachides.", "I'm allergic to peanuts.")]),
+            E("prendre-sa-temperature", "prendre sa température", "A2", ["to take one's temperature"], [X("Prends ta température avant d'appeler le médecin.", "Take your temperature before calling the doctor.")]),
+            E("etre-a-jeun", "être à jeun", "B1", ["to be fasting","to have an empty stomach"], [X("Il faut être à jeun avant la prise de sang.", "You have to fast before the blood test.")]),
+            E("effet-secondaire", "un effet secondaire", "B1", ["a side effect"], [X("Ce médicament peut provoquer des effets secondaires.", "This medicine can cause side effects.")], type="word", gender="m", pos="nom"),
+            E("salle-dattente", "une salle d'attente", "A2", ["a waiting room"], [X("La salle d'attente est au premier étage.", "The waiting room is on the first floor.")], type="word", gender="f", pos="nom"),
+            E("avoir-des-vertiges", "avoir des vertiges", "B1", ["to feel dizzy","to have vertigo"], [X("J'ai des vertiges quand je me lève trop vite.", "I feel dizzy when I stand up too quickly.")]),
+            E("etre-essouffle", "être essoufflé(e)", "B1", ["to be out of breath"], [X("Je suis essoufflée après avoir monté les escaliers.", "I'm out of breath after climbing the stairs.")]),
+            E("douleur-chronique", "une douleur chronique", "B2", ["chronic pain"], [X("Il souffre de douleurs chroniques au dos.", "He suffers from chronic back pain.")], type="word", gender="f", pos="nom"),
+            E("soins-dentaires", "les soins dentaires", "B1", ["dental care"], [X("Les soins dentaires peuvent coûter cher.", "Dental care can be expensive.")], type="word", gender="mpl", pos="nom")
         ],
     },
     {
@@ -213,7 +231,14 @@ TOPICS = [
               type="word", pos="adverbe"),
             E("heure-de-pointe", "l'heure de pointe", "B1", ["rush hour"],
               [X("Évite le métro à l'heure de pointe.", "Avoid the metro at rush hour.")],
-              type="word", gender="f", pos="nom"),
+              type="word", gender="f", pos="nom"),,
+            E("bagage-a-main", "un bagage à main", "A2", ["hand luggage","carry-on baggage"], [X("Vous pouvez garder un bagage à main avec vous.", "You can keep one piece of hand luggage with you.")], type="word", gender="m", pos="nom"),
+            E("carte-embarquement", "une carte d'embarquement", "A2", ["a boarding pass"], [X("Présentez votre carte d'embarquement à la porte.", "Show your boarding pass at the gate.")], type="word", gender="f", pos="nom"),
+            E("louer-une-voiture", "louer une voiture", "A2", ["to rent a car"], [X("Nous allons louer une voiture à l'aéroport.", "We're going to rent a car at the airport.")]),
+            E("monter-dans", "monter dans (un véhicule)", "A2", ["to get on","to board"], [X("Elle est montée dans le mauvais bus.", "She got on the wrong bus.")]),
+            E("etre-complet", "être complet / complète", "B1", ["to be fully booked","to be sold out"], [X("Désolé, le train de 18 h est complet.", "Sorry, the 6 p.m. train is full.")]),
+            E("chambre-double", "une chambre double", "A2", ["a double room"], [X("Avez-vous une chambre double pour deux nuits ?", "Do you have a double room for two nights ?")], type="word", gender="f", pos="nom"),
+            E("taxe-de-sejour", "une taxe de séjour", "B1", ["a tourist tax","a visitor's tax"], [X("La taxe de séjour n'est pas comprise dans le prix.", "The tourist tax isn't included in the price.")], type="word", gender="f", pos="nom")
         ],
     },
     {
@@ -256,7 +281,14 @@ TOPICS = [
             E("carte-menu", "la carte / le menu", "A2", ["the menu / the set menu"],
               [X("Je prends le menu du jour.", "I'll have today's set menu."),
                X("On peut voir la carte ?", "Can we see the menu?")],
-              notes="La carte is the full list of dishes; le menu is a fixed-price set of courses.", uses=["order"]),
+              notes="La carte is the full list of dishes; le menu is a fixed-price set of courses.", uses=["order"]),,
+            E("raper", "râper", "A2", ["to grate"], [X("Râpez le fromage au-dessus du plat.", "Grate the cheese over the dish.")], type="word", pos="verbe"),
+            E("hacher", "hacher", "B1", ["to chop","to mince"], [X("Hachez finement l'oignon.", "Finely chop the onion.")], type="word", pos="verbe"),
+            E("a-feu-doux", "à feu doux", "B1", ["over a low heat"], [X("Laissez mijoter à feu doux pendant vingt minutes.", "Leave to simmer over a low heat for twenty minutes.")]),
+            E("une-pincee-de", "une pincée de", "A2", ["a pinch of"], [X("Ajoutez une pincée de sel.", "Add a pinch of salt.")], type="construction"),
+            E("un-filet-de", "un filet de", "B1", ["a drizzle of"], [X("Ajoutez un filet d'huile d'olive.", "Add a drizzle of olive oil.")], type="construction"),
+            E("sans-gluten", "sans gluten", "A2", ["gluten-free","without gluten"], [X("Avez-vous un dessert sans gluten ?", "Do you have a gluten-free dessert ?")]),
+            E("allergie-alimentaire", "une allergie alimentaire", "B1", ["a food allergy"], [X("Signalez toute allergie alimentaire au personnel.", "Tell the staff about any food allergy.")], type="word", gender="f", pos="nom")
         ],
     },
     {
@@ -297,7 +329,15 @@ TOPICS = [
               [X("On fait le ménage tous les samedis.", "We clean the house every Saturday.")]),
             E("se-sentir-chez-soi", "se sentir chez soi", "B1", ["to feel at home"],
               [X("Après six mois, je me sens enfin chez moi à Montréal.", "After six months, I finally feel at home in Montréal.")],
-              notes="« Fais comme chez toi » is what you say to a guest.", uses=["welcome"]),
+              notes="« Fais comme chez toi » is what you say to a guest.", uses=["welcome"]),,
+            E("charges-comprises", "charges comprises", "B1", ["utilities included","charges included"], [X("Le loyer est de 900 euros, charges comprises.", "The rent is 900 euros, including utilities.")]),
+            E("depot-de-garantie", "un dépôt de garantie", "B1", ["a security deposit"], [X("Le dépôt de garantie est égal à un mois de loyer.", "The security deposit is equal to one month's rent.")], type="word", gender="m", pos="nom"),
+            E("preavis", "un préavis", "B2", ["notice period","notice"], [X("Le locataire doit respecter un préavis de trois mois.", "The tenant must give three months' notice.")], type="word", gender="m", pos="nom"),
+            E("fuite-deau", "une fuite d'eau", "A2", ["a water leak"], [X("Il y a une fuite d'eau sous l'évier.", "There's a water leak under the sink.")], type="word", gender="f", pos="nom"),
+            E("panne-de-chauffage", "une panne de chauffage", "B1", ["a heating breakdown"], [X("Nous n'avons plus de chauffage à cause d'une panne.", "We have no heating because of a breakdown.")], type="word", gender="f", pos="nom"),
+            E("faire-reparer", "faire réparer", "A2", ["to have something repaired"], [X("Je dois faire réparer le lave-linge.", "I need to have the washing machine repaired.")]),
+            E("non-meuble", "non meublé(e)", "B1", ["unfurnished"], [X("L'appartement est loué non meublé.", "The apartment is rented unfurnished.")]),
+            E("voisinage", "le voisinage", "B1", ["the neighbourhood","the neighbours"], [X("Le voisinage est calme et agréable.", "The neighbourhood is quiet and pleasant.")], type="word", gender="m", pos="nom")
         ],
     },
     {
@@ -337,7 +377,17 @@ TOPICS = [
             E("rib", "un RIB", "B1", ["bank details (account and IBAN)"],
               [X("Envoyez-moi votre RIB pour le remboursement.", "Send me your bank details for the refund.")],
               type="word", gender="m", pos="nom", region="fr",
-              notes="Relevé d'identité bancaire. In Québec you'd give « un spécimen de chèque » or your « numéro de compte »."),
+              notes="Relevé d'identité bancaire. In Québec you'd give « un spécimen de chèque » or your « numéro de compte »."),,
+            E("carte-de-debit", "une carte de débit", "A2", ["a debit card"], [X("Je paie avec ma carte de débit.", "I'll pay with my debit card.")], type="word", gender="f", pos="nom"),
+            E("carte-de-credit", "une carte de crédit", "A2", ["a credit card"], [X("Vous acceptez les cartes de crédit ?", "Do you accept credit cards ?")], type="word", gender="f", pos="nom"),
+            E("paiement-sans-contact", "un paiement sans contact", "B1", ["a contactless payment"], [X("Le paiement sans contact est accepté ici.", "Contactless payment is accepted here.")], type="word", gender="m", pos="nom"),
+            E("releve-bancaire", "un relevé bancaire", "B1", ["a bank statement"], [X("Vérifiez votre relevé bancaire chaque mois.", "Check your bank statement every month.")], type="word", gender="m", pos="nom"),
+            E("prelevement-automatique", "un prélèvement automatique", "B2", ["a direct debit","an automatic payment"], [X("Le loyer est payé par prélèvement automatique.", "The rent is paid by direct debit.")], type="word", gender="m", pos="nom"),
+            E("frais-bancaires", "les frais bancaires", "B1", ["bank charges","bank fees"], [X("Cette banque facture peu de frais bancaires.", "This bank charges low fees.")], type="word", gender="mpl", pos="nom"),
+            E("facture-impayee", "une facture impayée", "B2", ["an unpaid bill"], [X("Il a reçu un rappel pour une facture impayée.", "He received a reminder about an unpaid bill.")], type="word", gender="f", pos="nom"),
+            E("payer-en-plusieurs-fois", "payer en plusieurs fois", "B1", ["to pay in instalments"], [X("Vous pouvez payer en trois fois sans frais.", "You can pay in three instalments at no extra cost.")]),
+            E("taux-interet", "un taux d'intérêt", "B2", ["an interest rate"], [X("Le taux d'intérêt de ce prêt est fixe.", "The interest rate on this loan is fixed.")], type="word", gender="m", pos="nom"),
+            E("deposer-un-cheque", "déposer un chèque", "A2", ["to deposit a cheque"], [X("Je vais déposer le chèque à la banque.", "I'm going to deposit the cheque at the bank.")])
         ],
     },
     {
@@ -378,7 +428,15 @@ TOPICS = [
               register="soutenu"),
             E("delai-de-retractation", "un délai de rétractation", "C1", ["a cooling-off period"],
               [X("Vous disposez d'un délai de rétractation de quatorze jours.", "You have a fourteen-day cooling-off period.")],
-              type="word", gender="m", pos="nom", register="soutenu"),
+              type="word", gender="m", pos="nom", register="soutenu"),,
+            E("justificatif-domicile", "un justificatif de domicile", "B1", ["proof of address","proof of residence"], [X("Une facture récente peut servir de justificatif de domicile.", "A recent bill can serve as proof of address.")], type="word", gender="m", pos="nom"),
+            E("acte-naissance", "un acte de naissance", "B1", ["a birth certificate"], [X("Joignez une copie de votre acte de naissance.", "Attach a copy of your birth certificate.")], type="word", gender="m", pos="nom"),
+            E("piece-identite", "une pièce d'identité", "A2", ["an identity document","ID"], [X("Veuillez présenter une pièce d'identité.", "Please show an identity document.")], type="word", gender="f", pos="nom"),
+            E("casier-judiciaire", "un casier judiciaire", "B2", ["a criminal record"], [X("Certains emplois exigent un extrait de casier judiciaire.", "Some jobs require a criminal-record certificate.")], type="word", gender="m", pos="nom"),
+            E("faire-appel", "faire appel", "B2", ["to appeal"], [X("L'avocat a décidé de faire appel du jugement.", "The lawyer decided to appeal the judgment.")]),
+            E("etre-condamne", "être condamné(e)", "B2", ["to be convicted","to be sentenced"], [X("Il a été condamné à une peine de prison.", "He was sentenced to a prison term.")]),
+            E("garde-a-vue", "une garde à vue", "B2", ["police custody"], [X("Le suspect a été placé en garde à vue.", "The suspect was placed in police custody.")], type="word", gender="f", pos="nom"),
+            E("date-limite", "une date limite", "A2", ["a deadline","a closing date"], [X("La date limite de dépôt du dossier est vendredi.", "The deadline for submitting the application is Friday.")], type="word", gender="f", pos="nom")
         ],
     },
     {
@@ -412,7 +470,15 @@ TOPICS = [
               [X("Tu peux brancher mon téléphone ?", "Can you plug my phone in?")],
               type="word", pos="verbe"),
             E("cliquer-sur", "cliquer sur", "A2", ["to click on"],
-              [X("Cliquez sur le lien pour confirmer.", "Click the link to confirm.")]),
+              [X("Cliquez sur le lien pour confirmer.", "Click the link to confirm.")]),,
+            E("se-connecter-a", "se connecter à", "A2", ["to log in to","to connect to"], [X("Je n'arrive pas à me connecter au réseau.", "I can't connect to the network.")]),
+            E("se-deconnecter", "se déconnecter", "A2", ["to log out","to disconnect"], [X("Pensez à vous déconnecter après usage.", "Remember to log out after use.")], type="word", pos="verbe"),
+            E("nom-utilisateur", "un nom d'utilisateur", "A2", ["a username"], [X("Saisissez votre nom d'utilisateur.", "Enter your username.")], type="word", gender="m", pos="nom"),
+            E("identifiant", "un identifiant", "B1", ["a login","a user ID"], [X("Votre identifiant figure dans le courriel de confirmation.", "Your login is in the confirmation email.")], type="word", gender="m", pos="nom"),
+            E("lien-hypertexte", "un lien hypertexte", "B1", ["a hyperlink"], [X("Cliquez sur le lien hypertexte pour ouvrir la page.", "Click the hyperlink to open the page.")], type="word", gender="m", pos="nom"),
+            E("mode-avion", "le mode avion", "A2", ["airplane mode"], [X("Activez le mode avion pendant le vol.", "Turn on airplane mode during the flight.")], type="word", gender="m", pos="nom"),
+            E("hameconnage", "l'hameçonnage", "C1", ["phishing"], [X("Méfiez-vous des courriels d'hameçonnage.", "Beware of phishing emails.")], type="word", gender="m", pos="nom"),
+            E("stockage-en-ligne", "le stockage en ligne", "B1", ["online storage","cloud storage"], [X("Le stockage en ligne permet d'accéder aux fichiers partout.", "Online storage lets you access files anywhere.")], type="word", gender="m", pos="nom")
         ],
     },
     {
@@ -453,7 +519,15 @@ TOPICS = [
               type="word", gender="f", pos="nom"),
             E("canicule", "une canicule", "B1", ["a heatwave"],
               [X("Pendant la canicule, buvez beaucoup d'eau.", "During the heatwave, drink plenty of water.")],
-              type="word", gender="f", pos="nom", synonyms=[A("une vague de chaleur")]),
+              type="word", gender="f", pos="nom", synonyms=[A("une vague de chaleur")]),,
+            E("biodiversite", "la biodiversité", "B2", ["biodiversity"], [X("La biodiversité est menacée par la destruction des habitats.", "Biodiversity is threatened by habitat destruction.")], type="word", gender="f", pos="nom"),
+            E("espece-menacee", "une espèce menacée", "B1", ["an endangered species"], [X("Le panda géant est une espèce menacée.", "The giant panda is an endangered species.")], type="word", gender="f", pos="nom"),
+            E("dechets-menagers", "les déchets ménagers", "B1", ["household waste"], [X("Les déchets ménagers doivent être triés.", "Household waste must be sorted.")], type="word", gender="mpl", pos="nom"),
+            E("compost", "le compost", "A2", ["compost"], [X("Les épluchures peuvent aller dans le compost.", "Vegetable peelings can go in the compost.")], type="word", gender="m", pos="nom"),
+            E("energies-fossiles", "les énergies fossiles", "B2", ["fossil fuels"], [X("Il faut réduire notre dépendance aux énergies fossiles.", "We need to reduce our dependence on fossil fuels.")], type="word", gender="fpl", pos="nom"),
+            E("panneau-solaire", "un panneau solaire", "B1", ["a solar panel"], [X("Ils ont installé des panneaux solaires sur le toit.", "They installed solar panels on the roof.")], type="word", gender="m", pos="nom"),
+            E("tri-selectif", "le tri sélectif", "B1", ["recycling","waste sorting"], [X("Le tri sélectif est obligatoire dans cette commune.", "Waste sorting is compulsory in this municipality.")], type="word", gender="m", pos="nom"),
+            E("voie-cyclable", "une voie cyclable", "B1", ["a cycle lane","a bike path"], [X("La ville aménage une nouvelle voie cyclable.", "The city is building a new cycle lane.")], type="word", gender="f", pos="nom")
         ],
     },
     {
@@ -554,7 +628,13 @@ TOPICS = [
             W("mairesse", "mairesse", "B1", ["mayor (woman)"], "f", "nom",
               [X("La mairesse de Montréal a fait une annonce ce matin.", "The mayor of Montréal made an announcement this morning.", "qc")],
               region="qc", variants=[A("maire", region="fr", gender="f", note="« La maire » in France.")],
-              notes="Standard in Québec. In France « la mairesse » was once the mayor's wife, so « la maire » is used instead."),
+              notes="Standard in Québec. In France « la mairesse » was once the mayor's wife, so « la maire » is used instead."),,
+            E("vote-blanc", "un vote blanc", "B2", ["a blank vote"], [X("Le vote blanc est comptabilisé séparément des suffrages exprimés.", "Blank votes are counted separately from valid votes.")], type="word", gender="m", pos="nom"),
+            E("taux-participation", "un taux de participation", "B2", ["a voter turnout rate"], [X("Le taux de participation a augmenté.", "Voter turnout has increased.")], type="word", gender="m", pos="nom"),
+            E("campagne-electorale", "une campagne électorale", "B1", ["an election campaign"], [X("La campagne électorale commence officiellement lundi.", "The election campaign officially begins on Monday.")], type="word", gender="f", pos="nom"),
+            E("droit-de-vote", "le droit de vote", "A2", ["the right to vote"], [X("Le droit de vote est un droit fondamental.", "The right to vote is a fundamental right.")], type="word", gender="m", pos="nom"),
+            E("pouvoir-executif", "le pouvoir exécutif", "B2", ["the executive branch"], [X("Le pouvoir exécutif met en œuvre les lois.", "The executive branch implements the laws.")], type="word", gender="m", pos="nom"),
+            E("collectivite-territoriale", "une collectivité territoriale", "C1", ["a local authority"], [X("Les collectivités territoriales gèrent certains services publics.", "Local authorities manage some public services.")], type="word", gender="f", pos="nom")
         ],
     },
     {
@@ -584,7 +664,13 @@ TOPICS = [
               [X("Je te présente ma blonde, Julie.", "This is my girlfriend, Julie.")],
               region="qc", register="familier",
               variants=[A("mon copain / ma copine", "courant", "fr"), A("mon mec / ma meuf", "familier", "fr")],
-              notes="In Québec « un chum » can also mean a male friend; context makes it clear."),
+              notes="In Québec « un chum » can also mean a male friend; context makes it clear."),,
+            E("avoir-confiance-en", "avoir confiance en", "A2", ["to trust","to have confidence in"], [X("J'ai confiance en toi.", "I trust you.")]),
+            E("se-mettre-en-colere", "se mettre en colère", "A2", ["to get angry"], [X("Il s'est mis en colère pour un détail.", "He got angry over a small thing.")]),
+            E("avoir-honte-de", "avoir honte de", "A2", ["to be ashamed of"], [X("Elle a honte de son comportement.", "She's ashamed of her behaviour.")]),
+            E("se-sentir-coupable", "se sentir coupable", "B1", ["to feel guilty"], [X("Je me sens coupable de ne pas l'avoir appelé.", "I feel guilty for not calling him.")]),
+            E("prendre-ses-distances", "prendre ses distances", "B2", ["to distance oneself"], [X("Après la dispute, elle a pris ses distances.", "After the argument, she distanced herself.")]),
+            E("se-remettre-ensemble", "se remettre ensemble", "B1", ["to get back together"], [X("Ils se sont remis ensemble après six mois.", "They got back together after six months.")])
         ],
     },
     {
@@ -612,7 +698,14 @@ TOPICS = [
               type="word", pos="verbe", register="familier", synonyms=[A("réviser à fond")]),
             E("avoir-la-moyenne", "avoir la moyenne", "B1", ["to get a pass mark"],
               [X("Il a eu tout juste la moyenne en anglais.", "He only just passed in English.")],
-              region="fr", notes="French marks are out of 20; the pass mark is 10."),
+              region="fr", notes="French marks are out of 20; the pass mark is 10."),,
+            E("emploi-du-temps", "un emploi du temps", "A2", ["a timetable","a schedule"], [X("Mon emploi du temps change chaque semaine.", "My timetable changes every week.")], type="word", gender="m", pos="nom"),
+            E("salle-de-classe", "une salle de classe", "A1", ["a classroom"], [X("Les élèves entrent dans la salle de classe.", "The pupils enter the classroom.")], type="word", gender="f", pos="nom"),
+            E("expose-oral", "un exposé oral", "B1", ["an oral presentation"], [X("Je dois préparer un exposé oral sur Molière.", "I have to prepare an oral presentation on Molière.")], type="word", gender="m", pos="nom"),
+            E("rendre-un-devoir", "rendre un devoir", "A2", ["to hand in an assignment"], [X("Vous devez rendre le devoir avant vendredi.", "You must hand in the assignment by Friday.")]),
+            E("obtenir-un-diplome", "obtenir un diplôme", "A2", ["to obtain a qualification","to earn a degree"], [X("Elle a obtenu son diplôme en juin.", "She graduated in June.")]),
+            E("frais-de-scolarite", "les frais de scolarité", "B2", ["tuition fees"], [X("Les frais de scolarité varient selon l'établissement.", "Tuition fees vary depending on the institution.")], type="word", gender="mpl", pos="nom"),
+            E("travaux-pratiques", "les travaux pratiques", "B1", ["practical classes","lab work"], [X("Les travaux pratiques ont lieu le mercredi.", "The practical classes take place on Wednesdays.")], type="word", gender="mpl", pos="nom")
         ],
     },
     {
@@ -1040,7 +1133,13 @@ TOPICS = [
             E("enfant-unique", "être enfant unique", "A2", ["to be an only child"], [X("Je suis enfant unique.", "I'm an only child.")], type="construction"),
             E("vivre-en-couple", "vivre en couple", "B1", ["to live as a couple", "to live with a partner"], [X("Ils vivent en couple depuis trois ans.", "They've been living together as a couple.")]),
             E("fonder-une-famille", "fonder une famille", "B1", ["to start a family"], [X("Ils aimeraient fonder une famille.", "They'd like to start a family.")]),
-            E("garder-les-enfants", "garder les enfants", "A2", ["to look after the children", "to babysit"], [X("Tu peux garder les enfants samedi soir ?", "Can you look after the kids on Saturday night?")])
+            E("garder-les-enfants", "garder les enfants", "A2", ["to look after the children", "to babysit"], [X("Tu peux garder les enfants samedi soir ?", "Can you look after the kids on Saturday night?")]),
+            E("famille-recomposee", "une famille recomposée", "B2", ["a blended family","a stepfamily"], [X("Ils vivent dans une famille recomposée.", "They live in a blended family.")], type="word", gender="f", pos="nom"),
+            E("garde-partagee", "la garde partagée", "B1", ["shared custody"], [X("Les parents ont choisi la garde partagée.", "The parents chose shared custody.")], type="word", gender="f", pos="nom"),
+            E("petit-enfant", "un petit-enfant", "A2", ["a grandchild"], [X("Ils ont trois petits-enfants.", "They have three grandchildren.")], type="word", gender="m", pos="nom"),
+            E("prendre-soin-de", "prendre soin de", "A2", ["to take care of"], [X("Elle prend soin de sa mère âgée.", "She takes care of her elderly mother.")]),
+            E("soccuper-de", "s'occuper de", "A1", ["to look after","to take care of"], [X("Je m'occupe des enfants cet après-midi.", "I'm looking after the children this afternoon.")]),
+            E("conge-parental", "un congé parental", "B2", ["parental leave"], [X("Le père a pris un congé parental de six mois.", "The father took six months of parental leave.")], type="word", gender="m", pos="nom")
         ],
     },
     {
@@ -1063,7 +1162,13 @@ TOPICS = [
             E("etre-a-sa-taille", "être à sa taille", "A2", ["to be the right size"], [X("Ce pantalon n'est pas à ma taille.", "These trousers aren't my size.")]),
             E("faire-les-boutiques", "faire les boutiques", "A2", ["to go shopping", "to go round the shops"], [X("On va faire les boutiques cet après-midi.", "We're going shopping this afternoon.")]),
             E("etre-trop-serre", "être trop serré(e)", "A2", ["to be too tight"], [X("Cette chemise est trop serrée aux épaules.", "This shirt is too tight around the shoulders.")]),
-            E("etre-a-la-mode", "être à la mode", "A2", ["to be fashionable", "to be in fashion"], [X("Les baskets blanches sont toujours à la mode.", "White trainers are still in fashion.")])
+            E("etre-a-la-mode", "être à la mode", "A2", ["to be fashionable", "to be in fashion"], [X("Les baskets blanches sont toujours à la mode.", "White trainers are still in fashion.")]),
+            E("cabine-dessayage", "une cabine d'essayage", "A2", ["a fitting room","a changing room"], [X("Les cabines d'essayage sont au fond du magasin.", "The fitting rooms are at the back of the shop.")], type="word", gender="f", pos="nom"),
+            E("taille-au-dessus", "une taille au-dessus", "A2", ["one size up"], [X("Vous auriez cette robe une taille au-dessus ?", "Would you have this dress one size up ?")], type="construction"),
+            E("taille-en-dessous", "une taille en dessous", "A2", ["one size down"], [X("Je vais essayer une taille en dessous.", "I'll try one size down.")], type="construction"),
+            E("fermeture-eclair", "une fermeture éclair", "A2", ["a zip","a zipper"], [X("La fermeture éclair de mon manteau est cassée.", "The zip on my coat is broken.")], type="word", gender="f", pos="nom"),
+            E("impermeable", "un imperméable", "A2", ["a raincoat"], [X("Prends ton imperméable, il va pleuvoir.", "Take your raincoat; it's going to rain.")], type="word", gender="m", pos="nom"),
+            E("faire-retoucher", "faire retoucher", "B1", ["to have something altered"], [X("Je vais faire retoucher ce pantalon.", "I'm going to have these trousers altered.")])
         ],
     },
     {
@@ -1082,7 +1187,14 @@ TOPICS = [
             E("il-fait-mauvais", "il fait mauvais", "A1", ["the weather is bad"], [X("Il fait mauvais, prends un parapluie.", "The weather is bad; take an umbrella.")], type="construction"),
             E("il-y-a-du-soleil", "il y a du soleil", "A1", ["it's sunny", "there is sunshine"], [X("Il y a du soleil depuis ce matin.", "It's been sunny since this morning.")], type="construction"),
             E("il-y-a-du-vent", "il y a du vent", "A1", ["it's windy"], [X("Il y a beaucoup de vent sur la côte.", "It's very windy on the coast.")], type="construction"),
-            E("pleuvoir-a-verse", "pleuvoir à verse", "B1", ["to rain heavily", "to pour with rain"], [X("On est restés à la maison parce qu'il pleuvait à verse.", "We stayed home because it was pouring with rain.")])
+            E("pleuvoir-a-verse", "pleuvoir à verse", "B1", ["to rain heavily", "to pour with rain"], [X("On est restés à la maison parce qu'il pleuvait à verse.", "We stayed home because it was pouring with rain.")]),
+            E("ciel-couvert", "un ciel couvert", "A2", ["an overcast sky"], [X("Le ciel est couvert depuis ce matin.", "The sky has been overcast since this morning.")], type="word", gender="m", pos="nom"),
+            E("eclaircie", "une éclaircie", "B1", ["a sunny spell","a break in the clouds"], [X("Une éclaircie est prévue dans l'après-midi.", "A sunny spell is expected in the afternoon.")], type="word", gender="f", pos="nom"),
+            E("averse", "une averse", "A2", ["a shower","a downpour"], [X("Une forte averse a surpris les promeneurs.", "A heavy shower caught the walkers by surprise.")], type="word", gender="f", pos="nom"),
+            E("verglas", "le verglas", "B1", ["black ice","ice on the road"], [X("Attention au verglas sur les routes.", "Watch out for black ice on the roads.")], type="word", gender="m", pos="nom"),
+            E("previsions-meteo", "les prévisions météo", "A2", ["the weather forecast"], [X("Les prévisions météo annoncent de la neige.", "The weather forecast predicts snow.")], type="word", gender="fpl", pos="nom"),
+            E("temperature-ressentie", "la température ressentie", "B2", ["the feels-like temperature","wind chill"], [X("La température ressentie est de moins dix degrés.", "The feels-like temperature is minus ten degrees.")], type="word", gender="f", pos="nom"),
+            E("coup-de-vent", "un coup de vent", "B1", ["a gust of wind"], [X("Un coup de vent a fait tomber les branches.", "A gust of wind brought the branches down.")], type="word", gender="m", pos="nom")
         ],
     },
     {
@@ -1101,7 +1213,15 @@ TOPICS = [
             E("faire-du-velo", "faire du vélo", "A1", ["to ride a bike", "to go cycling"], [X("On fait du vélo le dimanche.", "We go cycling on Sundays.")]),
             E("entrainer", "s'entraîner", "A2", ["to train", "to practise"], [X("L'équipe s'entraîne trois fois par semaine.", "The team trains three times a week.")], type="word", pos="verbe"),
             E("etre-en-forme", "être en forme", "A2", ["to be fit", "to be in good shape"], [X("Je marche tous les jours pour rester en forme.", "I walk every day to stay in shape.")]),
-            E("faire-match-nul", "faire match nul", "B1", ["to draw", "to tie a game"], [X("Les deux équipes ont fait match nul.", "The two teams drew.")])
+            E("faire-match-nul", "faire match nul", "B1", ["to draw", "to tie a game"], [X("Les deux équipes ont fait match nul.", "The two teams drew.")]),
+            E("faire-une-randonnee", "faire une randonnée", "A2", ["to go hiking"], [X("Nous faisons une randonnée dans les Alpes.", "We're going hiking in the Alps.")]),
+            E("faire-du-jogging", "faire du jogging", "A2", ["to go jogging"], [X("Elle fait du jogging avant le travail.", "She goes jogging before work.")]),
+            E("sinscrire-a-un-club", "s'inscrire à un club", "A2", ["to join a club"], [X("Il s'est inscrit à un club de natation.", "He joined a swimming club.")]),
+            E("sechauffer", "s'échauffer", "B1", ["to warm up"], [X("Les joueurs s'échauffent avant le match.", "The players warm up before the match.")], type="word", pos="verbe"),
+            E("se-blesser", "se blesser", "A2", ["to injure oneself"], [X("Elle s'est blessée pendant l'entraînement.", "She injured herself during training.")], type="word", pos="verbe"),
+            E("arbitre", "un arbitre", "A2", ["a referee","an umpire"], [X("L'arbitre a sifflé la fin du match.", "The referee blew the final whistle.")], type="word", gender="m", pos="nom"),
+            E("prolongation", "les prolongations", "B1", ["extra time"], [X("Le match est allé en prolongation.", "The match went into extra time.")], type="word", gender="fpl", pos="nom"),
+            E("supporter-une-equipe", "supporter une équipe", "A2", ["to support a team","to cheer for a team"], [X("Je supporte l'équipe de Montréal.", "I support the Montreal team.")])
         ],
     },
     {
@@ -1123,7 +1243,15 @@ TOPICS = [
             E("se-reveiller", "se réveiller", "A1", ["to wake up"], [X("Je me réveille avant le réveil.", "I wake up before the alarm.")], type="word", pos="verbe"),
             E("se-doucher", "se doucher", "A1", ["to shower", "to have a shower"], [X("Je me douche le matin.", "I shower in the morning.")], type="word", pos="verbe"),
             E("se-brosser-les-dents", "se brosser les dents", "A1", ["to brush one's teeth"], [X("Il faut se brosser les dents après le petit-déjeuner.", "You should brush your teeth after breakfast.")]),
-            E("faire-la-vaisselle", "faire la vaisselle", "A1", ["to do the dishes", "to wash up"], [X("Je fais la vaisselle après le dîner.", "I do the dishes after dinner.")])
+            E("faire-la-vaisselle", "faire la vaisselle", "A1", ["to do the dishes", "to wash up"], [X("Je fais la vaisselle après le dîner.", "I do the dishes after dinner.")]),
+            E("mettre-le-reveil", "mettre le réveil", "A1", ["to set the alarm"], [X("Je mets le réveil à six heures et demie.", "I set the alarm for half past six.")]),
+            E("prendre-le-petit-dejeuner", "prendre le petit-déjeuner", "A1", ["to have breakfast"], [X("On prend le petit-déjeuner ensemble.", "We have breakfast together.")]),
+            E("se-preparer", "se préparer", "A1", ["to get ready"], [X("Je me prépare en dix minutes.", "I get ready in ten minutes.")], type="word", pos="verbe"),
+            E("faire-une-lessive", "faire une lessive", "A2", ["to do a load of laundry"], [X("Je dois faire une lessive ce soir.", "I need to do a load of laundry tonight.")]),
+            E("etendre-le-linge", "étendre le linge", "B1", ["to hang out the washing"], [X("Elle étend le linge sur le balcon.", "She hangs the washing out on the balcony.")]),
+            E("plier-le-linge", "plier le linge", "A2", ["to fold the laundry"], [X("Les enfants apprennent à plier le linge.", "The children are learning to fold the laundry.")]),
+            E("sortir-les-poubelles", "sortir les poubelles", "A2", ["to take out the rubbish","to take out the trash"], [X("N'oublie pas de sortir les poubelles.", "Don't forget to take out the rubbish.")]),
+            E("faire-le-lit", "faire le lit", "A1", ["to make the bed"], [X("Les enfants font leur lit chaque matin.", "The children make their beds every morning.")])
         ],
     },
     {
@@ -1146,7 +1274,15 @@ TOPICS = [
             E("au-coin-de-la-rue", "au coin de la rue", "A1", ["at the street corner"], [X("Le café est au coin de la rue.", "The café is on the corner.")]),
             E("passage-pieton", "passage piéton", "A2", ["pedestrian crossing", "crosswalk"], [X("Traverse au passage piéton.", "Cross at the pedestrian crossing.")], type="word", gender="m", pos="nom"),
             E("rond-point", "rond-point", "A2", ["roundabout"], [X("Au rond-point, prenez la deuxième sortie.", "At the roundabout, take the second exit.")], type="word", gender="m", pos="nom"),
-            E("feu-rouge", "feu rouge", "A1", ["traffic light", "red light"], [X("Arrête-toi au feu rouge.", "Stop at the red light.")], type="word", gender="m", pos="nom")
+            E("feu-rouge", "feu rouge", "A1", ["traffic light", "red light"], [X("Arrête-toi au feu rouge.", "Stop at the red light.")], type="word", gender="m", pos="nom"),
+            E("horaires-ouverture", "les horaires d'ouverture", "A2", ["opening hours"], [X("Quels sont les horaires d'ouverture de la mairie ?", "What are the town hall's opening hours ?")], type="word", gender="mpl", pos="nom"),
+            E("guichet", "un guichet", "B1", ["a counter","a service window"], [X("Vous pouvez retirer le formulaire au guichet.", "You can collect the form at the counter.")], type="word", gender="m", pos="nom"),
+            E("zone-pietonne", "une zone piétonne", "B1", ["a pedestrian zone"], [X("La circulation est interdite dans la zone piétonne.", "Traffic is prohibited in the pedestrian zone.")], type="word", gender="f", pos="nom"),
+            E("sens-interdit", "un sens interdit", "A2", ["no entry","one-way restriction"], [X("Attention, cette rue est en sens interdit.", "Careful, this street is no entry.")], type="word", gender="m", pos="nom"),
+            E("arret-de-bus", "un arrêt de bus", "A1", ["a bus stop"], [X("L'arrêt de bus est juste devant la gare.", "The bus stop is right in front of the station.")], type="word", gender="m", pos="nom"),
+            E("collecte-dechets", "la collecte des déchets", "B1", ["waste collection"], [X("La collecte des déchets a lieu le mardi.", "Waste collection takes place on Tuesdays.")], type="word", gender="f", pos="nom"),
+            E("dechetterie", "une déchetterie", "B1", ["a recycling centre","a waste disposal site"], [X("Les meubles usagés peuvent être déposés à la déchetterie.", "Used furniture can be taken to the recycling centre.")], type="word", gender="f", pos="nom"),
+            E("voie-sans-issue", "une voie sans issue", "A2", ["a dead-end street","a no-through road"], [X("La rue se termine par une voie sans issue.", "The street ends in a dead end.")], type="word", gender="f", pos="nom")
         ],
     },
     {
@@ -1167,7 +1303,15 @@ TOPICS = [
             E("etre-en-promotion", "être en promotion", "A2", ["to be on sale", "to be discounted"], [X("Ces chaussures sont en promotion cette semaine.", "These shoes are on sale this week.")]),
             E("rendre-un-article", "rendre un article", "A2", ["to return an item"], [X("J'aimerais rendre cet article, s'il vous plaît.", "I'd like to return this item, please.")]),
             E("ticket-de-caisse", "ticket de caisse", "A2", ["receipt"], [X("Gardez votre ticket de caisse.", "Keep your receipt.")], type="word", gender="m", pos="nom", variants=[A("reçu", region="qc", gender="m")]),
-            E("etre-rembourse", "être remboursé(e)", "A2", ["to get a refund", "to be reimbursed"], [X("Si le produit est défectueux, vous pouvez être remboursé.", "If the product is faulty, you can get a refund.")])
+            E("etre-rembourse", "être remboursé(e)", "A2", ["to get a refund", "to be reimbursed"], [X("Si le produit est défectueux, vous pouvez être remboursé.", "If the product is faulty, you can get a refund.")]),
+            E("frais-de-port", "les frais de port", "A2", ["shipping costs","postage"], [X("Les frais de port sont offerts à partir de cinquante euros.", "Shipping is free on orders over fifty euros.")], type="word", gender="mpl", pos="nom"),
+            E("en-rupture-stock", "être en rupture de stock", "B1", ["to be out of stock"], [X("Le modèle bleu est en rupture de stock.", "The blue model is out of stock.")]),
+            E("bon-reduction", "un bon de réduction", "A2", ["a discount voucher","a coupon"], [X("J'ai un bon de réduction de dix pour cent.", "I've got a ten-percent-off voucher.")], type="word", gender="m", pos="nom"),
+            E("service-apres-vente", "le service après-vente", "B1", ["after-sales service","customer support"], [X("Contactez le service après-vente en cas de problème.", "Contact after-sales service if there's a problem.")], type="word", gender="m", pos="nom"),
+            E("delai-livraison", "un délai de livraison", "B1", ["delivery time"], [X("Le délai de livraison est de trois à cinq jours.", "Delivery takes three to five days.")], type="word", gender="m", pos="nom"),
+            E("comparer-les-prix", "comparer les prix", "A2", ["to compare prices"], [X("Il vaut mieux comparer les prix avant d'acheter.", "It's best to compare prices before buying.")]),
+            E("commander-en-ligne", "commander en ligne", "A2", ["to order online"], [X("Vous pouvez commander en ligne ou par téléphone.", "You can order online or by phone.")]),
+            E("garantie-legale", "la garantie légale", "B2", ["the statutory warranty","legal guarantee"], [X("La garantie légale protège les consommateurs.", "The statutory warranty protects consumers.")], type="word", gender="f", pos="nom")
         ],
     },
 ]

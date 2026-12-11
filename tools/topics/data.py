@@ -303,7 +303,7 @@ TOPICS = [
             #lx-lampe-noun #lx-rideau-noun #lx-tapis-noun #lx-drap-noun #lx-couverture-noun
             #lx-oreiller-noun #lx-matelas-noun #lx-meuble-noun #lx-plomberie-noun #lx-robinet-noun
             #lx-evier-noun #lx-lavabo-noun #lx-baignoire-noun #lx-chaudiere-noun #lx-aspirateur-noun
-            #lx-frigo-noun #lx-refrigerateur-noun #lx-reparer-verb #lx-nettoyer-verb #lx-ranger-verb""",
+            #lx-frigo-noun #lx-refrigerateur-noun #lx-reparer-verb #lx-nettoyer-verb #lx-ranger-verb#lx-voisinage-noun """,
         "entries": [
             W("salle-de-bains", "salle de bains", "A1", ["bathroom"], "f", "nom",
               [X("La salle de bains est au fond du couloir.", "The bathroom is at the end of the hall.")],
@@ -337,7 +337,6 @@ TOPICS = [
             E("panne-de-chauffage", "une panne de chauffage", "B1", ["a heating breakdown"], [X("Nous n'avons plus de chauffage à cause d'une panne.", "We have no heating because of a breakdown.")], type="word", gender="f", pos="nom"),
             E("faire-reparer", "faire réparer", "A2", ["to have something repaired"], [X("Je dois faire réparer le lave-linge.", "I need to have the washing machine repaired.")]),
             E("non-meuble", "non meublé(e)", "B1", ["unfurnished"], [X("L'appartement est loué non meublé.", "The apartment is rented unfurnished.")]),
-            E("voisinage", "le voisinage", "B1", ["the neighbourhood","the neighbours"], [X("Le voisinage est calme et agréable.", "The neighbourhood is quiet and pleasant.")], type="word", gender="m", pos="nom")
         ],
     },
     {
@@ -1207,7 +1206,7 @@ TOPICS = [
             #lx-courir-verb #lx-marcher-verb #lx-velo-noun #lx-randonnee-noun #lx-ski-noun #lx-equipe-noun
             #lx-match-noun #lx-joueur-noun #lx-entraineur-noun #lx-gagner-verb #lx-perdre-verb #lx-jeu-noun
             #lx-jouer-verb #lx-instrument-noun #lx-nager-verb #lx-dessin-noun #lx-lecture-noun #lx-cinema-noun #lx-musique-noun
-            #lx-promenade-noun #lx-piscine-noun #lx-parc-noun #lx-jardin-noun #lx-danse-noun #lx-concert-noun#lx-patiner-verb #lx-golf-noun #lx-boxe-noun #lx-ping-pong-noun #lx-jogging-noun """,
+            #lx-promenade-noun #lx-piscine-noun #lx-parc-noun #lx-jardin-noun #lx-danse-noun #lx-concert-noun#lx-patiner-verb #lx-golf-noun #lx-boxe-noun #lx-ping-pong-noun #lx-jogging-noun #lx-arbitre-noun """,
         "entries": [
             E("faire-du-sport", "faire du sport", "A1", ["to do sport", "to exercise"], [X("Je fais du sport deux fois par semaine.", "I exercise twice a week.")]),
             E("faire-du-velo", "faire du vélo", "A1", ["to ride a bike", "to go cycling"], [X("On fait du vélo le dimanche.", "We go cycling on Sundays.")]),
@@ -1219,7 +1218,6 @@ TOPICS = [
             E("sinscrire-a-un-club", "s'inscrire à un club", "A2", ["to join a club"], [X("Il s'est inscrit à un club de natation.", "He joined a swimming club.")]),
             E("sechauffer", "s'échauffer", "B1", ["to warm up"], [X("Les joueurs s'échauffent avant le match.", "The players warm up before the match.")], type="word", pos="verbe"),
             E("se-blesser", "se blesser", "A2", ["to injure oneself"], [X("Elle s'est blessée pendant l'entraînement.", "She injured herself during training.")], type="word", pos="verbe"),
-            E("arbitre", "un arbitre", "A2", ["a referee","an umpire"], [X("L'arbitre a sifflé la fin du match.", "The referee blew the final whistle.")], type="word", gender="m", pos="nom"),
             E("prolongation", "les prolongations", "B1", ["extra time"], [X("Le match est allé en prolongation.", "The match went into extra time.")], type="word", gender="fpl", pos="nom"),
             E("supporter-une-equipe", "supporter une équipe", "A2", ["to support a team","to cheer for a team"], [X("Je supporte l'équipe de Montréal.", "I support the Montreal team.")])
         ],
@@ -1267,7 +1265,7 @@ TOPICS = [
             #lx-metro-noun #lx-bus-noun #lx-train-noun #lx-voiture-noun #lx-velo-noun #lx-taxi-noun
             #lx-conduire-verb #lx-traverser-verb #lx-tourner-verb #lx-droite-noun #lx-gauche-adj #lx-droit-adv
             #lx-carrefour-noun #lx-trottoir-noun #lx-arret-noun #lx-parking-noun #lx-embouteillage-noun
-            #lx-circulation-noun #lx-permis-noun #lx-garage-noun #lx-panne-noun #lx-reparation-noun#lx-eglise-noun #lx-parc-noun #lx-jardin-noun #lx-piscine-noun #lx-stade-noun #lx-panneau-noun #lx-ruelle-noun #lx-caserne-noun #lx-mosquee-noun #lx-station-service-noun #lx-pharmacien-noun #lx-autobus-noun #lx-stationner-verb #lx-deplacement-noun """,
+            #lx-circulation-noun #lx-permis-noun #lx-garage-noun #lx-panne-noun #lx-reparation-noun#lx-eglise-noun #lx-parc-noun #lx-jardin-noun #lx-piscine-noun #lx-stade-noun #lx-panneau-noun #lx-ruelle-noun #lx-caserne-noun #lx-mosquee-noun #lx-station-service-noun #lx-pharmacien-noun #lx-autobus-noun #lx-stationner-verb #lx-deplacement-noun #lx-guichet-noun """,
         "entries": [
             E("en-face-de", "en face de", "A1", ["opposite", "across from"], [X("La pharmacie est en face de la mairie.", "The pharmacy is opposite the town hall.")], type="construction"),
             E("a-cote-de", "à côté de", "A1", ["next to", "beside"], [X("La banque est à côté de la poste.", "The bank is next to the post office.")], type="construction"),
@@ -1276,7 +1274,6 @@ TOPICS = [
             E("rond-point", "rond-point", "A2", ["roundabout"], [X("Au rond-point, prenez la deuxième sortie.", "At the roundabout, take the second exit.")], type="word", gender="m", pos="nom"),
             E("feu-rouge", "feu rouge", "A1", ["traffic light", "red light"], [X("Arrête-toi au feu rouge.", "Stop at the red light.")], type="word", gender="m", pos="nom"),
             E("horaires-ouverture", "les horaires d'ouverture", "A2", ["opening hours"], [X("Quels sont les horaires d'ouverture de la mairie ?", "What are the town hall's opening hours ?")], type="word", gender="mpl", pos="nom"),
-            E("guichet", "un guichet", "B1", ["a counter","a service window"], [X("Vous pouvez retirer le formulaire au guichet.", "You can collect the form at the counter.")], type="word", gender="m", pos="nom"),
             E("zone-pietonne", "une zone piétonne", "B1", ["a pedestrian zone"], [X("La circulation est interdite dans la zone piétonne.", "Traffic is prohibited in the pedestrian zone.")], type="word", gender="f", pos="nom"),
             E("sens-interdit", "un sens interdit", "A2", ["no entry","one-way restriction"], [X("Attention, cette rue est en sens interdit.", "Careful, this street is no entry.")], type="word", gender="m", pos="nom"),
             E("arret-de-bus", "un arrêt de bus", "A1", ["a bus stop"], [X("L'arrêt de bus est juste devant la gare.", "The bus stop is right in front of the station.")], type="word", gender="m", pos="nom"),

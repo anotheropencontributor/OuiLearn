@@ -1475,7 +1475,7 @@
      "en": "Where is your hotel located?"
     },
     {
-     "wrong": "La location du restaurant est parfaite.",
+     "wrong": "La location du restaurant est idéale.",
      "right": "L'emplacement du restaurant est idéal.",
      "en": "The restaurant's location is ideal."
     }
@@ -1493,31 +1493,40 @@
   },
   {
    "id": "prevenir",
-   "category": "false-friends",
+   "category": "verbs",
    "level": "B1",
-   "title": "Prévenir means to warn, not to prevent",
-   "summary": "« Prévenir » is to warn or inform; « empêcher » is to prevent.",
-   "explanation": "Despite its resemblance to English 'prevent', French « prévenir » usually means to warn, notify or let someone know. To stop something from happening, use « empêcher » or « éviter ».",
+   "title": "Prévenir can mean to warn or to prevent",
+   "summary": "The context determines whether « prévenir » means to notify someone or to avert something.",
+   "explanation": "French « prévenir » has both senses: « prévenir quelqu'un » means to inform or warn someone, while « prévenir une maladie / une catastrophe » means to prevent it. For the English verb 'prevent', « empêcher » and « éviter » are also common choices. Do not assume that « prévenir » only means 'warn'.",
    "examples": [
     {
-     "wrong": "Cette mesure prévient les accidents.",
-     "right": "Cette mesure empêche les accidents.",
-     "en": "This measure prevents accidents."
-    },
-    {
-     "wrong": "Je vais te prévenir dès que j'arrive.",
+     "wrong": "Je vais t'empêcher dès que j'arrive.",
      "right": "Je vais te prévenir dès que j'arrive.",
      "en": "I'll let you know as soon as I arrive."
+    },
+    {
+     "wrong": "La vaccination avertit certaines maladies.",
+     "right": "La vaccination prévient certaines maladies.",
+     "en": "Vaccination prevents certain diseases."
     }
    ],
    "drills": [
     {
-     "prompt": "We must prevent another accident.",
-     "answer": "Nous devons empêcher un autre accident.",
+     "prompt": "I'll let you know when I get there.",
+     "answer": "Je te préviendrai quand j'arriverai.",
      "accept": [
-      "Il faut éviter un autre accident."
+      "Je te préviens quand j'arrive."
      ],
-     "why": "Use « empêcher » or « éviter » for preventing an event. « Prévenir » means to warn or notify someone."
+     "why": "« Prévenir quelqu'un » means to inform or warn them."
+    },
+    {
+     "prompt": "These measures prevent accidents.",
+     "answer": "Ces mesures préviennent les accidents.",
+     "accept": [
+      "Ces mesures empêchent les accidents.",
+      "Ces mesures évitent les accidents."
+     ],
+     "why": "« Prévenir » can also mean to prevent an undesirable event."
     }
    ]
   },
@@ -1533,11 +1542,6 @@
      "wrong": "J'ai attendu la réunion hier.",
      "right": "J'ai assisté à la réunion hier.",
      "en": "I attended the meeting yesterday."
-    },
-    {
-     "wrong": "Je t'attends devant le cinéma.",
-     "right": "Je t'attends devant le cinéma.",
-     "en": "I'm waiting for you outside the cinema."
     }
    ],
    "drills": [
@@ -1560,14 +1564,9 @@
    "explanation": "French « déception » describes the feeling or event of being disappointed. English 'deception' is « tromperie », « mensonge » or « duperie », depending on context.",
    "examples": [
     {
-     "wrong": "C'était une déception bien organisée.",
-     "right": "C'était une tromperie bien organisée.",
-     "en": "It was a carefully planned deception."
-    },
-    {
-     "wrong": "Quelle déception de ne pas vous voir !",
-     "right": "Quelle déception de ne pas vous voir !",
-     "en": "What a disappointment not to see you!"
+     "wrong": "Il m'a déçu sur mon âge.",
+     "right": "Il m'a trompé sur mon âge.",
+     "en": "He deceived me about my age."
     }
    ],
    "drills": [
@@ -1590,11 +1589,6 @@
      "wrong": "Que Dieu te blesse.",
      "right": "Que Dieu te bénisse.",
      "en": "God bless you."
-    },
-    {
-     "wrong": "Il s'est blessé au genou.",
-     "right": "Il s'est blessé au genou.",
-     "en": "He injured his knee."
     }
    ],
    "drills": [
@@ -1614,14 +1608,9 @@
    "explanation": "In France, « le collège » is the school attended after primary school and before lycée (roughly ages 11–15). In Québec, « un collège » often refers to a CEGEP or another postsecondary institution. For an English-language university, use « l'université »; for a French middle school, « le collège ».",
    "examples": [
     {
-     "wrong": "Ma sœur étudie au collège à Paris (she is at university).",
-     "right": "Ma sœur étudie à l'université à Paris.",
+     "wrong": "Ma sœur est au collège à Paris.",
+     "right": "Ma sœur est à l'université à Paris.",
      "en": "My sister is at university in Paris."
-    },
-    {
-     "wrong": "Mon fils entre au collège à onze ans.",
-     "right": "Mon fils entre au collège à onze ans.",
-     "en": "My son starts middle school at eleven."
     }
    ],
    "drills": [
@@ -1644,11 +1633,6 @@
      "wrong": "Ce produit contient des préservatifs.",
      "right": "Ce produit contient des conservateurs.",
      "en": "This product contains preservatives."
-    },
-    {
-     "wrong": "Il faut utiliser un préservatif.",
-     "right": "Il faut utiliser un préservatif.",
-     "en": "You need to use a condom."
     }
    ],
    "drills": [
@@ -1668,14 +1652,9 @@
    "explanation": "« Une journée » is a day considered as a period of activity or experience. English 'journey' is « un voyage » or « un trajet » (the route from one place to another).",
    "examples": [
     {
-     "wrong": "Le trajet était long, quelle journée ! (meaning journey)",
-     "right": "Le voyage était long.",
-     "en": "The journey was long."
-    },
-    {
-     "wrong": "J'ai passé une excellente journée.",
-     "right": "J'ai passé une excellente journée.",
-     "en": "I had a wonderful day."
+     "wrong": "Ma journée de Montréal à Québec a duré trois heures.",
+     "right": "Le trajet de Montréal à Québec a duré trois heures.",
+     "en": "The journey from Montreal to Quebec City took three hours."
     }
    ],
    "drills": [

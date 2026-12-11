@@ -412,6 +412,7 @@ fun BrowseScreen(
     val animate = LocalAnimations.current
     var showFilters by rememberSaveable { mutableStateOf(false) }
     var showSort by rememberSaveable { mutableStateOf(false) }
+    var selectedReference by remember { mutableStateOf<MarkWord?>(null) }
 
     Scaffold(
         topBar = {
@@ -627,11 +628,6 @@ fun BrowseScreen(
                                         headlineContent = {
                                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                                                 Text(fr(g.term), modifier = Modifier.weight(1f, fill = false))
-                                                Tag(
-                                                    stringResource(R.string.browse_grammar_word),
-                                                    MaterialTheme.colorScheme.surfaceContainerHighest,
-                                                    MaterialTheme.colorScheme.onSurfaceVariant,
-                                                )
                                             }
                                         },
                                         supportingContent = {
@@ -651,6 +647,7 @@ fun BrowseScreen(
                                         trailingContent = {
                                             Text(g.level.name, style = MaterialTheme.typography.labelMedium)
                                         },
+                                        modifier = Modifier.clickable { selectedReference = g },
                                     )
                                     HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                                 }
@@ -730,6 +727,21 @@ fun BrowseScreen(
                         }
                     }
                 }
+            }
+        }
+    }
+
+    selectedReference?.let { word ->
+        ModalBottomSheet(onDismissRequest = { selectedReference = null }) {
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(fr(word.term), style = MaterialTheme.typography.headlineSmall)
+                Text(word.gloss, style = MaterialTheme.typography.bodyLarge)
+                word.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                Text(word.level.name, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.height(12.dp))
             }
         }
     }

@@ -48,9 +48,9 @@ TOPICS = [
         "summary": "Jobs, the office, meetings, contracts and job hunting.",
         "title_fr": "Travail et carrière",
         "summary_fr": "Emplois, bureau, réunions, contrats et recherche d’emploi.",
-        "words": """emploi poste entreprise collègue patron salaire réunion entretien candidature embaucher
+        "words": """emploi poste entreprise collègue patron salaire réunion entretien candidature postuler:verbe embaucher
             licencier démissionner chômage contrat stage congé promotion syndicat grève retraite dossier tâche
-            compétence #lx-boulot-noun""",
+            compétence recruter:verbe #lx-boulot-noun""",
         "entries": [
             W("salarie", "salarié", "B1", ["employee", "salaried worker"], "m", "nom",
               [X("L'entreprise compte deux cents salariés.", "The company has two hundred employees.")],
@@ -91,6 +91,22 @@ TOPICS = [
             E("cordialement", "cordialement", "A2", ["kind regards", "best regards"],
               [X("Dans l'attente de votre réponse, cordialement, Julie Martin.", "Looking forward to your reply. Kind regards, Julie Martin.")],
               notes="The everyday sign-off for work emails. « Bien à vous » is a little warmer; « Veuillez agréer… » is for formal letters."),
+            E("poser-sa-candidature", "poser sa candidature", "B1", ["to apply for a job", "to submit an application"],
+              [X("J'ai posé ma candidature au poste de responsable.", "I applied for the manager's position.")],
+              synonyms=[A("présenter sa candidature", "soutenu")]),
+            E("offre-emploi", "une offre d'emploi", "A2", ["a job vacancy", "a job posting"],
+              [X("J'ai répondu à une offre d'emploi publiée hier.", "I replied to a job posting published yesterday.")],
+              type="word", gender="f", pos="nom"),
+            E("candidature-spontanee", "une candidature spontanée", "B2", ["an unsolicited job application"],
+              [X("Même sans poste vacant, elle a envoyé une candidature spontanée.", "Even without a vacancy, she sent an unsolicited application.")],
+              type="word", gender="f", pos="nom",
+              notes="An application sent to an employer without replying to a specific job posting."),
+            E("repondre-a-une-offre", "répondre à une offre d'emploi", "B1", ["to apply for a job opening"],
+              [X("Il a répondu à trois offres d'emploi cette semaine.", "He applied for three job openings this week.")]),
+            E("fiche-de-paie", "une fiche de paie", "B1", ["a payslip", "a pay stub"],
+              [X("La fiche de paie est disponible sur l'intranet.", "The payslip is available on the intranet.")],
+              type="word", gender="f", pos="nom",
+              variants=[A("un bulletin de salaire", gender="m")]),
         ],
     },
     {
@@ -101,7 +117,8 @@ TOPICS = [
         "summary_fr": "Chez le médecin, symptômes, pharmacie et hôpital.",
         "words": """médecin santé maladie douleur fièvre rhume grippe toux blessure ordonnance médicament pharmacie
             hôpital infirmier patient traitement symptôme guérir soigner vaccin piqûre allergie chirurgien
-            opération diagnostic tension cicatrice""",
+            opération diagnostic tension cicatrice cœur cerveau peau os organe poumon foie rein estomac muscle
+            sang nerf fracture cancer infection migraine""",
         "entries": [
             E("urgences", "les urgences", "A2", ["A&E", "the emergency room"],
               [X("On l'a emmené aux urgences cette nuit.", "They took him to A&E last night.")],
@@ -142,6 +159,25 @@ TOPICS = [
               [X("Il s'est cassé la jambe au ski.", "He broke his leg skiing.")],
               notes="French uses the definite article for body parts: se casser la jambe, not « sa jambe ».",
               synonyms=[A("se fracturer", "soutenu")]),
+            E("hypertension", "l'hypertension artérielle", "B2", ["high blood pressure", "hypertension"],
+              [X("Le médecin surveille son hypertension artérielle.", "The doctor is monitoring her high blood pressure.")],
+              type="word", gender="f", pos="nom"),
+            E("diabete", "le diabète", "B2", ["diabetes"],
+              [X("Le diabète nécessite un suivi médical régulier.", "Diabetes requires regular medical follow-up.")],
+              type="word", gender="m", pos="nom"),
+            E("asthme", "l'asthme", "B2", ["asthma"],
+              [X("Il utilise un inhalateur pour traiter son asthme.", "He uses an inhaler to treat his asthma.")],
+              type="word", gender="m", pos="nom"),
+            E("entorse", "une entorse", "A2", ["a sprain"],
+              [X("Elle s'est fait une entorse à la cheville.", "She sprained her ankle.")],
+              type="word", gender="f", pos="nom"),
+            E("tension-arterielle", "la tension artérielle", "B1", ["blood pressure"],
+              [X("L'infirmière prend ma tension artérielle.", "The nurse is taking my blood pressure.")],
+              type="word", gender="f", pos="nom",
+              notes="In everyday French, « prendre la tension » is also common."),
+            E("articulation", "une articulation", "B1", ["a joint (in the body)"],
+              [X("L'arthrose touche souvent les articulations des mains.", "Osteoarthritis often affects the joints in the hands.")],
+              type="word", gender="f", pos="nom"),
         ],
     },
     {

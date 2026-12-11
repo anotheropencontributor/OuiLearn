@@ -5149,40 +5149,6 @@
    "pos": "nom"
   },
   {
-   "id": "tp-diabete",
-   "type": "word",
-   "level": "B2",
-   "term": "diabète",
-   "en": [
-    "diabetes"
-   ],
-   "examples": [
-    {
-     "fr": "Le diabète nécessite un suivi médical régulier.",
-     "en": "Diabetes requires regular medical follow-up."
-    }
-   ],
-   "gender": "m",
-   "pos": "nom"
-  },
-  {
-   "id": "tp-asthme",
-   "type": "word",
-   "level": "B2",
-   "term": "asthme",
-   "en": [
-    "asthma"
-   ],
-   "examples": [
-    {
-     "fr": "Il utilise un inhalateur pour traiter son asthme.",
-     "en": "He uses an inhaler to treat his asthma."
-    }
-   ],
-   "gender": "m",
-   "pos": "nom"
-  },
-  {
    "id": "tp-entorse",
    "type": "word",
    "level": "A2",
@@ -5349,9 +5315,9 @@
     "lx-cancer-noun",
     "lx-infection-noun",
     "lx-migraine-noun",
+    "lx-diabete-noun",
+    "lx-asthme-noun",
     "tp-hypertension",
-    "tp-diabete",
-    "tp-asthme",
     "tp-entorse",
     "tp-tension-arterielle",
     "tp-articulation"

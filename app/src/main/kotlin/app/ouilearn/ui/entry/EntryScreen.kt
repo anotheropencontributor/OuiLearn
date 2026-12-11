@@ -111,6 +111,10 @@ class EntryViewModel(private val container: AppContainer, private val id: String
     private val _links = MutableStateFlow<List<EntryLink>>(emptyList())
     val links: StateFlow<List<EntryLink>> = _links.asStateFlow()
 
+    /** Verb entries whose conjugated form matches this non-verb headword (e.g. est -> être). */
+    private val _verbHomographs = MutableStateFlow<List<app.ouilearn.core.text.MarkWord>>(emptyList())
+    val verbHomographs: StateFlow<List<app.ouilearn.core.text.MarkWord>> = _verbHomographs.asStateFlow()
+
     private var deleted = false
 
     init {
@@ -121,6 +125,18 @@ class EntryViewModel(private val container: AppContainer, private val id: String
             val situations = container.deck.situations().filter { it.id in entry.uses }
             val marker = container.deck.wordMarker()
             val reading = container.deck.reading().texts
+            val isVerb = entry.pos.orEmpty().lowercase().startsWith("verb")
+            val homographs = if (!isVerb && ' ' !in entry.term.trim()) {
+                withContext(Dispatchers.Default) {
+                    marker.lookup(entry.term).entries
+                        .filter { it.id != id && it.pos.orEmpty().lowercase().startsWith("verb") }
+                        .distinctBy { it.id }
+                        .take(3)
+                }
+            } else {
+                emptyList()
+            }
+            _verbHomographs.value = homographs
             val texts = withContext(Dispatchers.Default) {
                 reading.filter { t -> t.paragraphs.any { p -> marker.marks(p.fr).any { it.word.id == id } } }
             }
@@ -172,6 +188,7 @@ fun EntryScreen(
     val vm = appViewModel(key = id) { EntryViewModel(it, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
     val links by vm.links.collectAsStateWithLifecycle()
+    val verbHomographs by vm.verbHomographs.collectAsStateWithLifecycle()
     val french = frenchUi()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
@@ -217,6 +234,23 @@ fun EntryScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth())
+            if (verbHomographs.isNotEmpty()) {
+                val summary = verbHomographs.joinToString(", ") { w ->
+                    if (w.gloss.isNotBlank()) "${w.term} (${w.gloss})" else w.term
+                }
+                androidx.compose.material3.Surface(
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        stringResource(R.string.entry_also_verb_form, summary),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    )
+                }
+            }
             EntryDetails(entry, state.settings, { vm.speak(it) })
             val headTerm = entry.termFor(state.settings.region)
             val conjugation = remember(headTerm, entry.pos) {

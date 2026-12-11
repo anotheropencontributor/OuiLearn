@@ -30,6 +30,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Star
@@ -217,10 +218,12 @@ fun LessonsList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
 
 @Composable
 private fun RewardsSummary(data: LessonsUi) {
+    var showRewards by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
     val stars = data.records.values.sumOf { it.stars }
     val points = data.records.values.sumOf { it.points }
     Card(
-        Modifier.fillMaxWidth(),
+        onClick = { showRewards = true },
+        modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -238,7 +241,14 @@ private fun RewardsSummary(data: LessonsUi) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
+            Icon(
+                androidx.compose.material.icons.Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                contentDescription = null,
+            )
         }
+    }
+    if (showRewards) {
+        app.ouilearn.ui.components.RewardsBreakdownSheet(onDismiss = { showRewards = false })
     }
 }
 

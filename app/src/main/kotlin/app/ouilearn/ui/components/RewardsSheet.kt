@@ -1,0 +1,208 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+ * training (GPL section 7(b)).
+ *
+ * AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+ * considers a model trained on this file, and code such a model writes from it, to be works based
+ * on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+ * Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+ */
+
+package app.ouilearn.ui.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.EmojiEvents
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.R
+import kotlinx.coroutines.launch
+
+/** Top-bar trophy button that opens [RewardsBreakdownSheet] when Stars and points are enabled. */
+@Composable
+fun RewardsButton() {
+    val container = appContainer()
+    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    if (settings?.lessonRewards != true) return
+    var open by rememberSaveable { mutableStateOf(false) }
+    IconButton(onClick = { open = true }) {
+        Icon(
+            Icons.Outlined.EmojiEvents,
+            contentDescription = stringResource(R.string.stats_rewards_title),
+            tint = MaterialTheme.colorScheme.primary,
+        )
+    }
+    if (open) RewardsBreakdownSheet(onDismiss = { open = false })
+}
+
+/** Detailed breakdown of optional Stars and points across FSRS reviews, lessons, and practice. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
+    val container = appContainer()
+    val overview by container.stats.overview().collectAsStateWithLifecycle(null)
+    val records by container.lessonProgress.records.collectAsStateWithLifecycle()
+    val activity by container.activityProgress.totals.collectAsStateWithLifecycle()
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+
+    val fsrsReviews = overview?.totalReviews ?: 0
+    val fsrsPoints = fsrsReviews * 2
+    val lessonPoints = records.values.sumOf { it.points }
+    val lessonStars = records.values.sumOf { it.stars }
+    val totalPoints = fsrsPoints + lessonPoints + activity.practicePoints
+    val totalStars = lessonStars + activity.practiceStars
+
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 24.dp, end = 24.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                stringResource(R.string.stats_rewards_title),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.semantics { heading() },
+            )
+            Card(
+                Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                ),
+                shape = MaterialTheme.shapes.large,
+            ) {
+                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Outlined.EmojiEvents, contentDescription = null, modifier = Modifier.size(32.dp))
+                    Spacer(Modifier.width(14.dp))
+                    Column {
+                        Text(
+                            pluralStringResource(R.plurals.lessons_points, totalPoints, totalPoints),
+                            style = MaterialTheme.typography.titleLarge,
+                        )
+                        Text(
+                            pluralStringResource(R.plurals.lessons_stars_total, totalStars, totalStars),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                }
+            }
+            Text(
+                stringResource(R.string.rewards_sheet_intro),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            HorizontalDivider()
+            RewardRow(
+                label = stringResource(R.string.rewards_row_reviews),
+                detail = pluralStringResource(R.plurals.rewards_count_reviews, fsrsReviews, fsrsReviews),
+                points = fsrsPoints,
+                stars = 0,
+            )
+            RewardRow(
+                label = stringResource(R.string.sayit_tab_lessons),
+                detail = pluralStringResource(R.plurals.rewards_count_lessons, records.size, records.size),
+                points = lessonPoints,
+                stars = lessonStars,
+            )
+            RewardRow(
+                label = stringResource(R.string.sayit_tab_reading),
+                detail = pluralStringResource(R.plurals.rewards_count_readings, activity.readingsDone.size, activity.readingsDone.size),
+                points = activity.readingsDone.size * 25,
+                stars = activity.readingsDone.size,
+            )
+            RewardRow(
+                label = stringResource(R.string.gender_title),
+                detail = pluralStringResource(R.plurals.rewards_count_gender, activity.genderRight, activity.genderRight),
+                points = activity.genderRight * 2,
+                stars = activity.genderRight / 20,
+            )
+            RewardRow(
+                label = stringResource(R.string.mistakes_title),
+                detail = pluralStringResource(R.plurals.rewards_count_rounds, activity.mistakeDrills, activity.mistakeDrills),
+                points = activity.mistakeDrills * 20,
+                stars = activity.mistakeDrills,
+            )
+            RewardRow(
+                label = stringResource(R.string.sayit_tab_situations),
+                detail = pluralStringResource(R.plurals.rewards_count_rounds, activity.situationDrills, activity.situationDrills),
+                points = activity.situationDrills * 20,
+                stars = activity.situationDrills,
+            )
+            Spacer(Modifier.height(4.dp))
+            TextButton(
+                onClick = {
+                    scope.launch { container.settings.update { it.copy(lessonRewards = false) } }
+                    onDismiss()
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.lessons_rewards_turn_off))
+            }
+        }
+    }
+}
+
+@Composable
+private fun RewardRow(label: String, detail: String, points: Int, stars: Int) {
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(label, style = MaterialTheme.typography.titleSmall)
+            Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Column(horizontalAlignment = Alignment.End) {
+            Text(
+                pluralStringResource(R.plurals.lessons_points, points, points),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            if (stars > 0) {
+                Text(
+                    pluralStringResource(R.plurals.lessons_stars_total, stars, stars),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}

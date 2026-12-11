@@ -189,7 +189,14 @@ fun GenderScreen(
         onPractise(mode == GenderPracticeMode.Infinite, mode == GenderPracticeMode.Endings)
     }
 
-    Scaffold(topBar = { BackBar(stringResource(R.string.gender_title), onBack) { InfoButton(FeatureInfo.Gender) } }) { padding ->
+    Scaffold(
+        topBar = {
+            BackBar(stringResource(R.string.gender_title), onBack) {
+                app.ouilearn.ui.components.RewardsButton()
+                InfoButton(FeatureInfo.Gender)
+            }
+        },
+    ) { padding ->
         Column(
             Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

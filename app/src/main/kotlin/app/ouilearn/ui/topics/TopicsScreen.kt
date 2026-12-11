@@ -174,7 +174,10 @@ fun TopicsScreen(
                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.action_back))
                     }
                 },
-                actions = { InfoButton(FeatureInfo.Topics) },
+                actions = {
+                    app.ouilearn.ui.components.RewardsButton()
+                    InfoButton(FeatureInfo.Topics)
+                },
             )
         },
     ) { padding ->

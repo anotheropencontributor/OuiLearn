@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 9,
+ "version": 10,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -658,8 +658,9 @@
    "level": "B2",
    "term": "à force de + infinitif / nom",
    "en": [
-    "by dint of",
-    "through constant (doing)"
+    "by repeatedly (doing)",
+    "through sheer / constant",
+    "by dint of"
    ],
    "pos": "préposition",
    "examples": [

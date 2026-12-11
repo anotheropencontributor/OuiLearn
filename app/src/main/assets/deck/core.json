@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 7,
+ "version": 8,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -8362,6 +8362,1120 @@
     {
      "fr": "Elle s'est mise à lire dès le matin.",
      "en": "She started reading first thing in the morning."
+    }
+   ]
+  },
+  {
+   "id": "fr-keuf",
+   "type": "word",
+   "level": "B2",
+   "term": "keuf",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "cop, police officer (verlan for flic)"
+   ],
+   "variants": [
+    {
+     "term": "policier",
+     "gender": "m",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les keufs sont arrivés vite.",
+     "en": "The cops arrived quickly."
+    }
+   ]
+  },
+  {
+   "id": "fr-teuf",
+   "type": "word",
+   "level": "B1",
+   "term": "teuf",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "party (verlan for fête)"
+   ],
+   "variants": [
+    {
+     "term": "fête",
+     "gender": "f",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On fait une grosse teuf samedi.",
+     "en": "We are throwing a big party on Saturday."
+    }
+   ]
+  },
+  {
+   "id": "fr-chanme",
+   "type": "word",
+   "level": "B2",
+   "term": "chanmé",
+   "pos": "adjectif",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "awesome, wicked (verlan for méchant)"
+   ],
+   "variants": [
+    {
+     "term": "génial",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce concert était chanmé !",
+     "en": "That concert was awesome!"
+    }
+   ]
+  },
+  {
+   "id": "fr-zarbi",
+   "type": "word",
+   "level": "B2",
+   "term": "zarbi",
+   "pos": "adjectif",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "weird, strange (verlan for bizarre)"
+   ],
+   "variants": [
+    {
+     "term": "bizarre",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il a une réaction un peu zarbi.",
+     "en": "He has a slightly weird reaction."
+    }
+   ]
+  },
+  {
+   "id": "fr-reuf",
+   "type": "word",
+   "level": "B1",
+   "term": "reuf",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "brother, close friend (verlan for frère)"
+   ],
+   "variants": [
+    {
+     "term": "frère",
+     "gender": "m",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "C’est mon reuf depuis le collège.",
+     "en": "He has been my bro since middle school."
+    }
+   ]
+  },
+  {
+   "id": "fr-reum",
+   "type": "word",
+   "level": "B2",
+   "term": "reum",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "mum, mom (verlan for mère)"
+   ],
+   "variants": [
+    {
+     "term": "mère",
+     "gender": "f",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ma reum m’a appelé ce matin.",
+     "en": "My mum called me this morning."
+    }
+   ]
+  },
+  {
+   "id": "fr-reup",
+   "type": "word",
+   "level": "B2",
+   "term": "reup",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "dad (verlan for père)"
+   ],
+   "variants": [
+    {
+     "term": "père",
+     "gender": "m",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mon reup rentre tard ce soir.",
+     "en": "My dad is getting home late tonight."
+    }
+   ]
+  },
+  {
+   "id": "fr-cimer",
+   "type": "word",
+   "level": "B1",
+   "term": "cimer",
+   "pos": "interjection",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "thanks (verlan for merci)"
+   ],
+   "variants": [
+    {
+     "term": "merci",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Cimer pour le coup de main !",
+     "en": "Thanks for the helping hand!"
+    }
+   ]
+  },
+  {
+   "id": "fr-galerer",
+   "type": "word",
+   "level": "B1",
+   "term": "galérer",
+   "pos": "verbe",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "to struggle, to have a hard time"
+   ],
+   "variants": [
+    {
+     "term": "avoir du mal",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J’ai galéré pour trouver le chemin.",
+     "en": "I struggled to find the way."
+    }
+   ]
+  },
+  {
+   "id": "fr-taf",
+   "type": "word",
+   "level": "B1",
+   "term": "taf",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "job, work (informal)"
+   ],
+   "variants": [
+    {
+     "term": "travail",
+     "gender": "m",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J’ai plein de taf cette semaine.",
+     "en": "I have loads of work this week."
+    }
+   ]
+  },
+  {
+   "id": "fr-darons",
+   "type": "word",
+   "level": "B2",
+   "term": "darons",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "parents (slang; singular daron / daronne)"
+   ],
+   "variants": [
+    {
+     "term": "parents",
+     "gender": "m",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je dîne chez mes darons dimanche.",
+     "en": "I am having dinner at my parents’ on Sunday."
+    }
+   ]
+  },
+  {
+   "id": "fr-blase",
+   "type": "word",
+   "level": "B2",
+   "term": "blase",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "name, nickname (slang)"
+   ],
+   "variants": [
+    {
+     "term": "nom",
+     "gender": "m",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "C’est quoi son blase déjà ?",
+     "en": "What is his name again?"
+    }
+   ]
+  },
+  {
+   "id": "fr-du-coup",
+   "type": "expression",
+   "level": "B1",
+   "term": "du coup",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "so, as a result, therefore (very common filler in France)"
+   ],
+   "variants": [
+    {
+     "term": "donc",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il pleuvait, du coup on est restés à la maison.",
+     "en": "It was raining, so we stayed home."
+    }
+   ]
+  },
+  {
+   "id": "fr-trop-bien",
+   "type": "expression",
+   "level": "A2",
+   "term": "trop bien",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "so good, awesome (colloquial use of trop = very)"
+   ],
+   "variants": [
+    {
+     "term": "très bien",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce film était trop bien !",
+     "en": "That film was so good!"
+    }
+   ]
+  },
+  {
+   "id": "fr-c-est-carre",
+   "type": "expression",
+   "level": "B2",
+   "term": "c’est carré",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "it’s all sorted, solid, well done (modern slang in France)"
+   ],
+   "variants": [
+    {
+     "term": "c’est bien réglé",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Tout est prêt pour demain, c’est carré.",
+     "en": "Everything is ready for tomorrow, all sorted."
+    }
+   ]
+  },
+  {
+   "id": "fr-avoir-la-dalle",
+   "type": "expression",
+   "level": "B1",
+   "term": "avoir la dalle",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "to be starving, to be really hungry"
+   ],
+   "variants": [
+    {
+     "term": "avoir très faim",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J’ai trop la dalle, on mange quand ?",
+     "en": "I am starving, when are we eating?"
+    }
+   ]
+  },
+  {
+   "id": "fr-se-taper-l-affiche",
+   "type": "expression",
+   "level": "B2",
+   "term": "se taper l’affiche",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "to embarrass oneself, to make a fool of oneself"
+   ],
+   "variants": [
+    {
+     "term": "se ridiculiser",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je me suis tapé l’affiche devant toute la classe.",
+     "en": "I embarrassed myself in front of the whole class."
+    }
+   ]
+  },
+  {
+   "id": "fr-laisser-beton",
+   "type": "expression",
+   "level": "B2",
+   "term": "laisser béton",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "to drop it, to give up (verlan for laisser tomber)"
+   ],
+   "variants": [
+    {
+     "term": "laisser tomber",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Laisse béton, il ne changera pas d’avis.",
+     "en": "Drop it, he won’t change his mind."
+    }
+   ]
+  },
+  {
+   "id": "fr-un-truc-de-ouf",
+   "type": "expression",
+   "level": "B1",
+   "term": "un truc de ouf",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "something crazy, incredible (verlan ouf = fou)"
+   ],
+   "variants": [
+    {
+     "term": "quelque chose d’incroyable",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il m’est arrivé un truc de ouf ce matin !",
+     "en": "Something crazy happened to me this morning!"
+    }
+   ]
+  },
+  {
+   "id": "fr-faire-la-bise",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire la bise",
+   "region": "fr",
+   "en": [
+    "to greet with cheek kisses (customary in France)"
+   ],
+   "variants": [
+    {
+     "term": "saluer",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "En France, on se fait la bise entre amis.",
+     "en": "In France, friends greet each other with cheek kisses."
+    }
+   ]
+  },
+  {
+   "id": "fr-poser-un-lapin",
+   "type": "expression",
+   "level": "B2",
+   "term": "poser un lapin",
+   "register": "familier",
+   "region": "fr",
+   "en": [
+    "to stand someone up"
+   ],
+   "variants": [
+    {
+     "term": "ne pas venir au rendez-vous",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il m’a posé un lapin hier soir.",
+     "en": "He stood me up last night."
+    }
+   ]
+  },
+  {
+   "id": "qc-breuvage",
+   "type": "word",
+   "level": "A2",
+   "term": "breuvage",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "drink, beverage (common on menus in Québec)"
+   ],
+   "variants": [
+    {
+     "term": "boisson",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Voulez-vous un breuvage avec votre repas ?",
+     "en": "Would you like a drink with your meal?"
+    }
+   ]
+  },
+  {
+   "id": "qc-abreuvoir",
+   "type": "word",
+   "level": "B1",
+   "term": "abreuvoir",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "drinking fountain, water fountain"
+   ],
+   "variants": [
+    {
+     "term": "fontaine à eau",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il y a un abreuvoir au bout du couloir.",
+     "en": "There is a water fountain at the end of the hall."
+    }
+   ]
+  },
+  {
+   "id": "qc-chandail",
+   "type": "word",
+   "level": "A2",
+   "term": "chandail",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "sweater, jumper, T-shirt (everyday in Québec)"
+   ],
+   "variants": [
+    {
+     "term": "pull",
+     "gender": "m",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mets un chandail chaud, il fait froid dehors.",
+     "en": "Put on a warm sweater, it is cold outside."
+    }
+   ]
+  },
+  {
+   "id": "qc-espadrilles",
+   "type": "word",
+   "level": "A2",
+   "term": "espadrilles",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "running shoes, sneakers, trainers (in Québec)"
+   ],
+   "variants": [
+    {
+     "term": "baskets",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "J’ai acheté des nouvelles espadrilles pour courir.",
+     "en": "I bought new running shoes for jogging."
+    }
+   ]
+  },
+  {
+   "id": "qc-gougounes",
+   "type": "word",
+   "level": "B1",
+   "term": "gougounes",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "flip-flops (tongs in France)"
+   ],
+   "variants": [
+    {
+     "term": "tongs",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "N’oublie pas tes gougounes pour la plage.",
+     "en": "Don’t forget your flip-flops for the beach."
+    }
+   ]
+  },
+  {
+   "id": "qc-debarbouillette",
+   "type": "word",
+   "level": "B1",
+   "term": "débarbouillette",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "washcloth, face flannel (gant de toilette in France)"
+   ],
+   "variants": [
+    {
+     "term": "gant de toilette",
+     "gender": "m",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les serviettes et les débarbouillettes sont dans l’armoire.",
+     "en": "The towels and washcloths are in the cupboard."
+    }
+   ]
+  },
+  {
+   "id": "qc-balayeuse",
+   "type": "word",
+   "level": "B1",
+   "term": "balayeuse",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "vacuum cleaner (aspirateur in France)"
+   ],
+   "variants": [
+    {
+     "term": "aspirateur",
+     "gender": "m",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je vais passer la balayeuse dans le salon.",
+     "en": "I am going to vacuum the living room."
+    }
+   ]
+  },
+  {
+   "id": "qc-bleuet",
+   "type": "word",
+   "level": "A2",
+   "term": "bleuet",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "blueberry (myrtille in France)"
+   ],
+   "variants": [
+    {
+     "term": "myrtille",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La tarte aux bleuets du Lac-Saint-Jean est délicieuse.",
+     "en": "Lac-Saint-Jean blueberry pie is delicious."
+    }
+   ]
+  },
+  {
+   "id": "qc-ble-d-inde",
+   "type": "word",
+   "level": "B1",
+   "term": "blé d’Inde",
+   "pos": "nom",
+   "gender": "m",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "corn, sweetcorn (maïs in France)"
+   ],
+   "variants": [
+    {
+     "term": "maïs",
+     "gender": "m",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "En août, on mange du blé d’Inde presque chaque soir.",
+     "en": "In August, we eat sweetcorn almost every evening."
+    }
+   ]
+  },
+  {
+   "id": "qc-creme-glacee",
+   "type": "word",
+   "level": "A2",
+   "term": "crème glacée",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "ice cream (glace in France)"
+   ],
+   "variants": [
+    {
+     "term": "glace",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On va chercher une crème glacée après le souper.",
+     "en": "We are going to get ice cream after dinner."
+    }
+   ]
+  },
+  {
+   "id": "qc-poutine",
+   "type": "word",
+   "level": "A2",
+   "term": "poutine",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "poutine (fries, cheese curds and gravy)"
+   ],
+   "variants": [
+    {
+     "term": "poutine",
+     "gender": "f",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Tu dois goûter à une vraie poutine à Montréal.",
+     "en": "You have to try a real poutine in Montréal."
+    }
+   ]
+  },
+  {
+   "id": "qc-cabane-a-sucre",
+   "type": "word",
+   "level": "B1",
+   "term": "cabane à sucre",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "sugar shack (maple syrup cabin visited in spring)"
+   ],
+   "variants": [
+    {
+     "term": "érablière",
+     "gender": "f",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Chaque printemps, la famille va à la cabane à sucre.",
+     "en": "Every spring, the family goes to the sugar shack."
+    }
+   ]
+  },
+  {
+   "id": "qc-poudrerie",
+   "type": "word",
+   "level": "B2",
+   "term": "poudrerie",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "blowing snow, drifting snow in wind"
+   ],
+   "variants": [
+    {
+     "term": "neige soufflée",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Fais attention sur l’autoroute, il y a de la poudrerie.",
+     "en": "Be careful on the highway, there is blowing snow."
+    }
+   ]
+  },
+  {
+   "id": "qc-frette",
+   "type": "word",
+   "level": "B1",
+   "term": "frette",
+   "pos": "adjectif",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "freezing cold (il fait frette)"
+   ],
+   "variants": [
+    {
+     "term": "glacial",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il fait vraiment frette ce matin !",
+     "en": "It is really freezing this morning!"
+    }
+   ]
+  },
+  {
+   "id": "qc-tannant",
+   "type": "word",
+   "level": "B1",
+   "term": "tannant(e)",
+   "pos": "adjectif",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "annoying, mischievous, cheeky"
+   ],
+   "variants": [
+    {
+     "term": "embêtant(e)",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ce petit chien est mignon mais un peu tannant.",
+     "en": "That little dog is cute but a bit mischievous."
+    }
+   ]
+  },
+  {
+   "id": "qc-ecoeurant",
+   "type": "word",
+   "level": "B2",
+   "term": "écœurant(e)",
+   "pos": "adjectif",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "amazing, awesome (positive in Québec); or disgusting (depending on tone)"
+   ],
+   "variants": [
+    {
+     "term": "génial(e)",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le spectacle était vraiment écœurant !",
+     "en": "The show was truly awesome!"
+    }
+   ]
+  },
+  {
+   "id": "qc-parler-a-travers-son-chapeau",
+   "type": "expression",
+   "level": "B2",
+   "term": "parler à travers son chapeau",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "to talk nonsense, to talk without knowing what you are saying"
+   ],
+   "variants": [
+    {
+     "term": "dire n’importe quoi",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Il parle à travers son chapeau, il n’a même pas lu le rapport.",
+     "en": "He is talking nonsense, he has not even read the report."
+    }
+   ]
+  },
+  {
+   "id": "qc-prendre-une-marche",
+   "type": "expression",
+   "level": "A2",
+   "term": "prendre une marche",
+   "region": "qc",
+   "en": [
+    "to go for a walk (faire une promenade in France)"
+   ],
+   "variants": [
+    {
+     "term": "faire une promenade",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On va prendre une marche au parc après le dîner.",
+     "en": "We are going for a walk in the park after lunch."
+    }
+   ]
+  },
+  {
+   "id": "qc-faire-l-epicerie",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire l’épicerie",
+   "region": "qc",
+   "en": [
+    "to do the grocery shopping (faire les courses in France)"
+   ],
+   "variants": [
+    {
+     "term": "faire les courses",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je dois faire l’épicerie avant de rentrer.",
+     "en": "I have to do the grocery shopping before going home."
+    }
+   ]
+  },
+  {
+   "id": "qc-barrer-la-porte",
+   "type": "expression",
+   "level": "B1",
+   "term": "barrer la porte",
+   "region": "qc",
+   "en": [
+    "to lock the door (fermer la porte à clé in France)"
+   ],
+   "variants": [
+    {
+     "term": "fermer la porte à clé",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "N’oublie pas de barrer la porte en partant.",
+     "en": "Don’t forget to lock the door when leaving."
+    }
+   ]
+  },
+  {
+   "id": "qc-chicaner",
+   "type": "word",
+   "level": "B1",
+   "term": "chicaner",
+   "pos": "verbe",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "to scold; (se chicaner) to argue, to quarrel"
+   ],
+   "variants": [
+    {
+     "term": "se disputer",
+     "region": "all"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants arrêtent pas de se chicaner.",
+     "en": "The kids will not stop arguing."
+    }
+   ]
+  },
+  {
+   "id": "qc-placoter",
+   "type": "word",
+   "level": "B2",
+   "term": "placoter",
+   "pos": "verbe",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "to chat, to gossip"
+   ],
+   "variants": [
+    {
+     "term": "papoter",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "On a placoté pendant deux heures autour d’un café.",
+     "en": "We chatted for two hours over coffee."
+    }
+   ]
+  },
+  {
+   "id": "qc-ben-voyons",
+   "type": "expression",
+   "level": "B1",
+   "term": "ben voyons !",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "come on!, no way!, of course! (expresses disbelief or surprise)"
+   ],
+   "variants": [
+    {
+     "term": "allons donc !",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Ben voyons, tu peux pas être sérieux !",
+     "en": "Come on, you cannot be serious!"
+    }
+   ]
+  },
+  {
+   "id": "qc-en-arriere",
+   "type": "expression",
+   "level": "B1",
+   "term": "en arrière",
+   "region": "qc",
+   "en": [
+    "in the back, behind (derrière in France)"
+   ],
+   "variants": [
+    {
+     "term": "derrière",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le parc est juste en arrière de l’école.",
+     "en": "The park is right behind the school."
+    }
+   ]
+  },
+  {
+   "id": "qc-etre-de-bonne-heure",
+   "type": "expression",
+   "level": "B1",
+   "term": "être de bonne heure",
+   "region": "qc",
+   "en": [
+    "to be early (être en avance in France)"
+   ],
+   "variants": [
+    {
+     "term": "être en avance",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Tu es de bonne heure aujourd’hui !",
+     "en": "You are early today!"
     }
    ]
   }

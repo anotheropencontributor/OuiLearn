@@ -2,6 +2,31 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 1.0.0-rc.10 (versionCode 13)
+
+Clickable Today review/new cards with focused single-queue study modes and session confetti, Reading word-marking and coverage fixes, stoppable TTS playback, clearer Browse and Le or la UI, expanded feature `(i)` quick settings, classic back navigation, and preventative CI checks.
+
+### Today, Study and Feature Info
+
+- Made Today's **To review** and **New cards** cards clickable tonal cards that launch **Reviews only** or **New cards only** sessions on the same single FSRS queue, with confetti and mode-specific completion titles (gated on Settings > Celebrations), plus a **Practice and explore** section heading.
+- Fixed **Continue where you left off** to record visits to **Le or la?** and **Topics** and resume directly into the last used **Le or la?** practice mode (`Infinite nouns`, `12-word round`, or `Ending rules`).
+- Added relevant quick settings (toggles and sliders for app text size, voice speed, keep screen on, strict accents, register labels, region-specific words, and sound effects) to feature `(i)` info sheets, and wired `keepScreenOn` in Reading.
+- Added stop/toggle playback tracking in `Speaker` so tapping a playing paragraph or audio line stops TTS immediately, with a **Stop** icon on the active paragraph in Reading.
+
+### Word Marking, Reading, Browse, Le or la and Situations
+
+- Fixed `WordMarks.find` to re-tokenize uncovered sub-ranges when a passage glossary overlaps part of a multi-word `WordMarker` span (fixing unclickable `n'y` and `a` in Zadig).
+- Grouped affirmative reflexive imperatives (`souviens-toi`, `lève-toi`), compound tenses (`a envoyé`, `suis allé`, `ai été`), and reflexive verbs with dedicated deck entries (`se souvient`, `s'est levé`) as single tappable units in `WordMarker`.
+- Added `indépendamment de` (`core.json` v9), covered all remaining unglossed non-proper-noun words across all 29 reading texts, enabled one-tap **Add to my new cards** on glossary words in `WordSheet`, and noted French lowercase-after-exclamation punctuation in *Le Corbeau et le Renard* (`reading.json` v6).
+- Expanded Browse conjugated verb forms to all levels (A1 to C2) and all simple tenses plus past participles (including `aboie`), moved **Grammar words** and **Conjugated verb forms** into a separate **Also include in list** switch section inside Filters (prefixed with `+` when active), and applied active filters to verb forms.
+- Replaced the two switches on **Le or la?** with a mutually exclusive 3-way mode selector, used plain English register wording in Situations practice prompts (*"an everyday way"*, *"a formal way"*), fixed button spacing in the Topics preview sheet and Situations shortcut cards, and set `android:enableOnBackInvokedCallback="false"` for classic back transitions.
+
+### Preventative CI Checks and Tooling
+
+- Added `tools/check_repo.py` and expanded `tools/check_store_text.py`, `WordMarkerTest`, `FrenchConjugatorTest`, and `WordMarksTest` to guard strings/plurals parity, French/Québec typography, em dashes, deck/CEFR integrity, `SettingsRepository` backup completeness, doc counts, `core/commonMain` purity, privacy, Compose/a11y rules, full-deck `EnglishVerbGloss`, and tappable-text coverage.
+- Fixed 4 determinate `LinearProgressIndicator` bars missing `drawStopIndicator = {}` and converted `mistakes_practise_this` to `<plurals>`.
+- Uploaded CI debug APKs directly unzipped as `ouilearn-debug.apk`.
+
 ## 1.0.0-rc.9 (versionCode 12)
 
 Today and Le or la redesign, Topics word previews, Browse prefix search and grammar/verb-form toggles, conjugation translations with iel, expanded France and Québec vocabulary, CEFR level cleanup, and new Voltaire and Canadian Charter reading excerpts.

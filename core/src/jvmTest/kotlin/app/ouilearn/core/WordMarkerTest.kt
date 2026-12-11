@@ -442,4 +442,14 @@ class WordMarkerTest {
         assertTrue("envoyer" in marker.lookup("envoi").entries.map { it.term })
         assertTrue(marker.allGrammarWords().any { it.term == "à" })
     }
+    @Test
+    fun neAllaitQueKeepsVerbAndElidedNegationSeparate() {
+        val marker = bundledMarker()
+        val words = marker.tappable("Il n'allait que là.")
+        val allait = words.first { it.text == "allait" }
+        assertEquals("lx-aller-verb", allait.word?.id)
+        assertEquals("allait", "Il n'allait que là.".substring(allait.start, allait.end))
+        assertEquals("grammar:ne", words.first { it.text == "n" }.word?.id)
+    }
+
 }

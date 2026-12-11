@@ -212,20 +212,20 @@ private fun Situations(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
-                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Shortcut(
                         icon = Icons.Outlined.ErrorOutline,
                         title = stringResource(R.string.mistakes_title),
                         body = stringResource(R.string.mistakes_short),
                         onClick = onMistakes,
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        modifier = Modifier.fillMaxWidth(),
                     )
                     Shortcut(
                         icon = Icons.Outlined.Quiz,
                         title = stringResource(R.string.phrasebook_practise),
                         body = stringResource(R.string.phrasebook_practise_short),
                         onClick = onPractise,
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
             }
@@ -318,17 +318,20 @@ private fun Shortcut(
     modifier: Modifier = Modifier,
 ) {
     OutlinedCard(onClick = onClick, modifier = modifier) {
-        Column(
-            Modifier.fillMaxSize().padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+        Row(
+            Modifier.fillMaxWidth().padding(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            Text(title, style = MaterialTheme.typography.titleSmall)
-            Text(
-                body,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(title, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    body,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }

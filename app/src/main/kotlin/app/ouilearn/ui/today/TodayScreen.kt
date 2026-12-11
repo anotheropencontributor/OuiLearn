@@ -195,6 +195,7 @@ fun TodayScreen(
     onPickWords: () -> Unit,
     onTopics: () -> Unit,
     onGender: () -> Unit,
+    onGenderDrill: (infinite: Boolean, endingsMode: Boolean) -> Unit = { _, _ -> onGender() },
     onLesson: (String) -> Unit,
     onLessons: () -> Unit,
     onReading: (String) -> Unit = {},
@@ -266,8 +267,12 @@ fun TodayScreen(
                     lastActivity?.let { last ->
                         val french = frenchUi()
                         val (featureLabel, onResume) = when (last.kind) {
-                            app.ouilearn.data.ActivityKind.Gender ->
-                                stringResource(R.string.gender_title) to onGender
+                            app.ouilearn.data.ActivityKind.Gender -> when (last.targetId) {
+                                "endings" -> "${stringResource(R.string.gender_title)} · ${stringResource(R.string.gender_mode_endings)}" to { onGenderDrill(false, true) }
+                                "infinite" -> "${stringResource(R.string.gender_title)} · ${stringResource(R.string.gender_mode_infinite)}" to { onGenderDrill(true, false) }
+                                "round" -> "${stringResource(R.string.gender_title)} · ${stringResource(R.string.gender_mode_round)}" to { onGenderDrill(false, false) }
+                                else -> stringResource(R.string.gender_title) to onGender
+                            }
                             app.ouilearn.data.ActivityKind.Topic -> {
                                 val t = topics.firstOrNull { it.id == last.targetId }
                                 val name = t?.let { "${stringResource(R.string.topics_title)} · ${it.title(french)}" }

@@ -344,17 +344,17 @@ private fun TopicBrowseSheet(
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                    FilledTonalButton(onClick = onStudy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                        Text(stringResource(R.string.topics_study))
+                    }
                     if (unqueued.isNotEmpty()) {
                         val batch = unqueued.take(5).map { it.id }
-                        OutlinedButton(onClick = { onAddBatch(batch) }, modifier = Modifier.weight(1f)) {
+                        OutlinedButton(onClick = { onAddBatch(batch) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                             Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(Modifier.width(4.dp))
+                            Spacer(Modifier.width(6.dp))
                             Text(pluralStringResource(R.plurals.topics_add_next, batch.size, batch.size))
                         }
-                    }
-                    FilledTonalButton(onClick = onStudy, modifier = Modifier.weight(1f)) {
-                        Text(stringResource(R.string.topics_study))
                     }
                 }
             }

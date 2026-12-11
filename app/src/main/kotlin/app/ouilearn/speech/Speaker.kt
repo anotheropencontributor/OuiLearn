@@ -18,10 +18,14 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import app.ouilearn.core.deck.Region
 import app.ouilearn.data.Settings
 import app.ouilearn.data.VoiceAccent
 import java.util.Locale
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 class Speaker(private val context: Context) {
     private val main = Handler(Looper.getMainLooper())
@@ -29,6 +33,12 @@ class Speaker(private val context: Context) {
     private var ready = false
     private var pending: (() -> Unit)? = null
     private var currentLocale: Locale? = null
+    private var utteranceCounter = 0L
+    private var activeUtteranceId: String? = null
+
+    private val _speaking = MutableStateFlow<String?>(null)
+    /** The normalized text currently being read aloud, or null when idle. */
+    val speaking: StateFlow<String?> = _speaking.asStateFlow()
 
     var available: Boolean = true
         private set
@@ -36,6 +46,13 @@ class Speaker(private val context: Context) {
     fun speak(text: String, settings: Settings) {
         val spoken = speakable(text)
         if (spoken.isBlank()) return
+        if (_speaking.value == spoken) {
+            stop()
+            return
+        }
+        val utteranceId = "u-${++utteranceCounter}"
+        activeUtteranceId = utteranceId
+        _speaking.value = spoken
         val action = {
             tts?.let { engine ->
                 val locale = localeFor(settings)
@@ -47,7 +64,11 @@ class Speaker(private val context: Context) {
                     currentLocale = locale
                 }
                 engine.setSpeechRate(settings.speechRate)
-                engine.speak(spoken, TextToSpeech.QUEUE_FLUSH, null, spoken.hashCode().toString())
+                val status = engine.speak(spoken, TextToSpeech.QUEUE_FLUSH, null, utteranceId)
+                if (status != TextToSpeech.SUCCESS && activeUtteranceId == utteranceId) {
+                    activeUtteranceId = null
+                    _speaking.value = null
+                }
             }
             Unit
         }
@@ -60,11 +81,15 @@ class Speaker(private val context: Context) {
     fun stop() {
         // A word asked for while the engine was still starting must not play after the screen closed.
         pending = null
+        activeUtteranceId = null
+        _speaking.value = null
         tts?.stop()
     }
 
     fun shutdown() {
         pending = null
+        activeUtteranceId = null
+        _speaking.value = null
         tts?.shutdown()
         tts = null
         ready = false
@@ -81,9 +106,21 @@ class Speaker(private val context: Context) {
                 ready = status == TextToSpeech.SUCCESS
                 available = ready
                 if (ready) {
+                    engine.setOnUtteranceProgressListener(
+                        object : UtteranceProgressListener() {
+                            override fun onStart(utteranceId: String?) = Unit
+                            override fun onDone(utteranceId: String?) = clearIfCurrent(utteranceId)
+                            @Deprecated("Deprecated in Java")
+                            override fun onError(utteranceId: String?) = clearIfCurrent(utteranceId)
+                            override fun onError(utteranceId: String?, errorCode: Int) = clearIfCurrent(utteranceId)
+                            override fun onStop(utteranceId: String?, interrupted: Boolean) = clearIfCurrent(utteranceId)
+                        },
+                    )
                     pending?.invoke()
                 } else {
                     // No engine yet (still installing, or none set): let the next tap try again.
+                    activeUtteranceId = null
+                    _speaking.value = null
                     engine.shutdown()
                     tts = null
                 }
@@ -91,6 +128,15 @@ class Speaker(private val context: Context) {
             }
         }
         tts = engine
+    }
+
+    private fun clearIfCurrent(utteranceId: String?) {
+        main.post {
+            if (utteranceId != null && utteranceId == activeUtteranceId) {
+                activeUtteranceId = null
+                _speaking.value = null
+            }
+        }
     }
 
     private fun localeFor(settings: Settings): Locale = when (settings.voiceAccent) {

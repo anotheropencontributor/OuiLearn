@@ -264,6 +264,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         onPickWords = { nav.push(back, PickWordsRoute) },
                         onTopics = { nav.push(back, TopicsRoute) },
                         onGender = { nav.push(back, GenderRoute) },
+                        onGenderDrill = { infinite, endingsMode -> nav.push(back, GenderDrillRoute(infinite, endingsMode)) },
                         onLesson = { nav.push(back, LessonRoute(it)) },
                         onReading = { nav.push(back, ReadingRoute(it)) },
                         onAddCard = { nav.push(back, EditRoute()) },
@@ -275,6 +276,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 }
             }
             composable<GenderRoute> { back ->
+                LaunchedEffect(Unit) {
+                    if (container.lastActivity.current.value?.kind != app.ouilearn.data.ActivityKind.Gender) {
+                        container.lastActivity.record(app.ouilearn.data.ActivityKind.Gender)
+                    }
+                }
                 SwipeBack(nav, back) {
                     GenderScreen(
                         onBack = { nav.pop(back) },
@@ -285,7 +291,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             }
             composable<GenderDrillRoute> { back ->
                 val route = back.toRoute<GenderDrillRoute>()
-                LaunchedEffect(Unit) { container.lastActivity.record(app.ouilearn.data.ActivityKind.Gender) }
+                val modeKey = when {
+                    route.endingsMode -> "endings"
+                    route.infinite -> "infinite"
+                    else -> "round"
+                }
+                LaunchedEffect(modeKey) { container.lastActivity.record(app.ouilearn.data.ActivityKind.Gender, modeKey) }
                 GenderDrillScreen(
                     onBack = { nav.pop(back) },
                     infinite = route.infinite,
@@ -316,6 +327,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 DrillScreen(back.toRoute<DrillRoute>().mistakeId, onBack = { nav.pop(back) })
             }
             composable<TopicsRoute> { back ->
+                LaunchedEffect(Unit) {
+                    if (container.lastActivity.current.value?.kind != app.ouilearn.data.ActivityKind.Topic) {
+                        container.lastActivity.record(app.ouilearn.data.ActivityKind.Topic)
+                    }
+                }
                 SwipeBack(nav, back) {
                     TopicsScreen(
                         onBack = { nav.pop(back) },

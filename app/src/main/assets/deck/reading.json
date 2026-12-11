@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "texts": [
   {
    "id": "corbeau-renard-simple",
@@ -820,7 +820,7 @@
    "author": "Jean de La Fontaine",
    "work": "Fables, livre I, fable 2",
    "year": 1668,
-   "note": "La Fontaine's most famous fable, memorized by generations of French speakers since 1668. Its final lesson on flattery ('tout flatteur vit aux dépens de celui qui l'écoute') is still quoted in everyday French.",
+   "note": "La Fontaine's most famous fable, memorized by generations of French speakers since 1668. Its final lesson on flattery ('tout flatteur vit aux dépens de celui qui l'écoute') is still quoted in everyday French. Notice the lowercase words after exclamation marks ('Hé ! bonjour', 'joli ! que'): in French, a word stays lowercase after ! or ? when the sentence continues.",
    "edition": "Fables, Bernardin-Béchet, 1874",
    "paragraphs": [
     {

@@ -118,7 +118,10 @@ TOPICS = [
         "words": """médecin santé maladie douleur fièvre rhume grippe toux blessure ordonnance médicament pharmacie
             hôpital infirmier patient traitement symptôme guérir soigner vaccin piqûre allergie chirurgien
             opération diagnostic tension cicatrice cœur cerveau peau os organe poumon foie rein estomac muscle
-            sang nerf fracture cancer infection migraine diabète asthme""",
+            sang nerf fracture cancer infection migraine diabète asthme #lx-depression-noun #lx-anxiete-noun
+            #lx-ulcere-noun #lx-malaise-noun #lx-saignement-noun #lx-hemorragie-noun #lx-chirurgie-noun
+            #lx-guerison-noun #lx-plaie-noun #lx-brulure-noun #lx-nausee-noun #lx-diarrhee-noun
+            #lx-fatigue-noun #lx-insomnie-noun #lx-sommeil-noun #lx-stress-noun #lx-anxieux-adj #lx-deprime-adj""",
         "entries": [
             E("urgences", "les urgences", "A2", ["A&E", "the emergency room"],
               [X("On l'a emmené aux urgences cette nuit.", "They took him to A&E last night.")],
@@ -181,7 +184,11 @@ TOPICS = [
         "title_fr": "Voyages et transports",
         "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements.",
         "words": """voyage billet gare aéroport vol valise bagage passeport réservation correspondance quai retard
-            douane séjour étranger carte itinéraire embouteillage location annuler #lx-aller-retour-noun #char""",
+            douane séjour étranger carte itinéraire embouteillage location annuler #lx-aller-retour-noun #char
+            #lx-metro-noun #lx-bus-noun #lx-train-noun #lx-voiture-noun #lx-velo-noun #lx-taxi-noun
+            #lx-conduire-verb #lx-traverser-verb #lx-tourner-verb #lx-droite-noun #lx-gauche-adj
+            #lx-droit-adv #lx-carrefour-noun #lx-trottoir-noun #lx-arret-noun #lx-parking-noun
+            #lx-circulation-noun #lx-permis-noun #lx-garage-noun #lx-panne-noun #lx-reparation-noun""",
         "entries": [
             W("hebergement", "hébergement", "B1", ["accommodation", "lodging"], "m", "nom",
               [X("L'hébergement est compris dans le prix.", "Accommodation is included in the price.")]),
@@ -216,7 +223,13 @@ TOPICS = [
         "title_fr": "Cuisine et alimentation",
         "summary_fr": "Repas, courses, recettes et restaurants.",
         "words": """repas petit-déjeuner déjeuner dîner cuisine recette plat entrée dessert boulangerie épicerie
-            légume viande poisson fromage goût cuire four casserole poêle addition pourboire #depanneur #bon-appetit""",
+            légume viande poisson fromage goût cuire four casserole poêle addition pourboire #depanneur #bon-appetit
+            #lx-huile-noun #lx-farine-noun #lx-oignon-noun #lx-ail-noun #lx-oeuf-noun #lx-beurre-noun
+            #lx-sel-noun #lx-poivre-noun #lx-sucre-noun #lx-lait-noun #lx-pain-noun #lx-fruit-noun
+            #lx-pomme-noun #lx-tomate-noun #lx-carotte-noun #lx-fraise-noun #lx-poire-noun
+            #lx-cerise-noun #lx-raisin-noun #lx-riz-noun #lx-poulet-noun #lx-porc-noun #lx-boeuf-noun
+            #lx-jambon-noun #lx-salade-noun #lx-couper-verb #lx-ajouter-verb #lx-melanger-verb
+            #lx-verser-verb #lx-bouillir-verb #lx-frire-verb #lx-griller-verb""",
         "entries": [
             E("repas-quebec", "déjeuner, dîner, souper", "A2", ["breakfast, lunch, dinner (in Québec)"],
               [X("On soupe à six heures chez nous.", "We have dinner at six at our place.")],
@@ -253,7 +266,12 @@ TOPICS = [
         "title_fr": "Logement et maison",
         "summary_fr": "Location, déménagement, pièces et petits travaux.",
         "words": """logement appartement loyer propriétaire locataire bail déménager quartier voisin chambre salon
-            étage ascenseur chauffage fuite caution emménager bricoler""",
+            étage ascenseur chauffage fuite caution emménager bricoler #lx-lit-noun #lx-table-noun
+            #lx-chaise-noun #lx-canape-noun #lx-fauteuil-noun #lx-armoire-noun #lx-placard-noun
+            #lx-lampe-noun #lx-rideau-noun #lx-tapis-noun #lx-drap-noun #lx-couverture-noun
+            #lx-oreiller-noun #lx-matelas-noun #lx-meuble-noun #lx-plomberie-noun #lx-robinet-noun
+            #lx-evier-noun #lx-lavabo-noun #lx-baignoire-noun #lx-chaudiere-noun #lx-aspirateur-noun
+            #lx-frigo-noun #lx-refrigerateur-noun #lx-reparer-verb #lx-nettoyer-verb #lx-ranger-verb""",
         "entries": [
             W("salle-de-bains", "salle de bains", "A1", ["bathroom"], "f", "nom",
               [X("La salle de bains est au fond du couloir.", "The bathroom is at the end of the hall.")],
@@ -997,5 +1015,104 @@ TOPICS = [
               gender="f", pos="nom", region="fr",
               notes="Late August to October in France, when most new novels and the big literary prizes come out."),
         ],
+    },
+
+    {
+        "id": "family",
+        "title": "Family and relationships",
+        "summary": "Family members, relatives, life events and relationships.",
+        "title_fr": "Famille et relations",
+        "summary_fr": "Membres de la famille, parenté, étapes de la vie et relations.",
+        "words": """#lx-famille-noun #lx-enfant-noun #lx-pere-noun #lx-mere-noun #lx-frere-noun #lx-soeur-noun
+            #lx-fils-noun #lx-fille-noun #lx-mari-noun #lx-femme-noun #lx-epoux-noun #lx-bebe-noun
+            #lx-naissance-noun #lx-grossesse-noun #lx-grand-pere-noun #lx-grand-mere-noun #lx-cousin-noun
+            #lx-tante-noun #lx-oncle-noun #lx-neveu-noun #lx-niece-noun #lx-ami-noun #lx-amitie-noun
+            #lx-mariage-noun #lx-divorce-noun #lx-anniversaire-noun #lx-fete-noun #lx-cadeau-noun""",
+        "entries": [],
+    },
+    {
+        "id": "clothing",
+        "title": "Clothing and appearance",
+        "summary": "Clothes, fabrics, sizes and getting dressed.",
+        "title_fr": "Vêtements et apparence",
+        "summary_fr": "Vêtements, matières, tailles et habillement.",
+        "words": """#lx-vetement-noun #lx-habit-noun #lx-chemise-noun #lx-pantalon-noun #lx-jupe-noun #lx-robe-noun
+            #lx-manteau-noun #lx-veste-noun #lx-pull-noun #lx-chaussure-noun #lx-chaussette-noun
+            #lx-chapeau-noun #lx-bonnet-noun #lx-gant-noun #lx-echarpe-noun #lx-ceinture-noun
+            #lx-pointure-noun #lx-taille-noun #lx-porter-verb #lx-essayer-verb #lx-mettre-verb
+            #lx-enlever-verb #lx-habiller-verb #lx-deshabiller-verb #lx-bouton-noun #lx-tissu-noun
+            #lx-laine-noun #lx-coton-noun #lx-soie-noun #lx-poche-noun #le-la-manche #lx-col-noun #lx-rayure-noun""",
+        "entries": [],
+    },
+    {
+        "id": "weather",
+        "title": "Weather and seasons",
+        "summary": "Forecasts, temperatures, seasons and common weather conditions.",
+        "title_fr": "Météo et saisons",
+        "summary_fr": "Prévisions, températures, saisons et phénomènes météorologiques.",
+        "words": """#lx-meteo-noun #lx-temps-noun #lx-soleil-noun #lx-pluie-noun #lx-neige-noun #lx-vent-noun
+            #lx-nuage-noun #lx-orage-noun #lx-tonnerre-noun #lx-brouillard-noun #lx-chaleur-noun
+            #lx-froid-noun #lx-chaud-noun #lx-temperature-noun #lx-saison-noun #lx-printemps-noun
+            #lx-ete-noun #lx-automne-noun #lx-hiver-noun #lx-pleuvoir-verb #lx-neiger-verb #lx-geler-verb
+            #lx-gel-noun #lx-eclair-noun #lx-humide-adj #lx-canicule-noun #lx-secheresse-noun""",
+        "entries": [],
+    },
+    {
+        "id": "sports",
+        "title": "Sports and leisure",
+        "summary": "Sports, exercise, games and free-time activities.",
+        "title_fr": "Sports et loisirs",
+        "summary_fr": "Sports, activité physique, jeux et activités de loisir.",
+        "words": """#lx-sport-noun #lx-football-noun #lx-tennis-noun #lx-basket-noun #lx-natation-noun #lx-course-noun
+            #lx-courir-verb #lx-marcher-verb #lx-velo-noun #lx-randonnee-noun #lx-ski-noun #lx-equipe-noun
+            #lx-match-noun #lx-joueur-noun #lx-entraineur-noun #lx-gagner-verb #lx-perdre-verb #lx-jeu-noun
+            #lx-jouer-verb #lx-instrument-noun #lx-dessin-noun #lx-lecture-noun #lx-cinema-noun #lx-musique-noun
+            #lx-promenade-noun #lx-piscine-noun #lx-parc-noun #lx-jardin-noun #lx-danse-noun #lx-concert-noun""",
+        "entries": [],
+    },
+    {
+        "id": "daily-life",
+        "title": "Daily life and routines",
+        "summary": "Everyday actions, personal care, meals and the rhythm of the day.",
+        "title_fr": "Vie quotidienne et habitudes",
+        "summary_fr": "Gestes du quotidien, soins personnels, repas et rythme de la journée.",
+        "words": """#lx-reveiller-verb #lx-lever-verb #lx-coucher-verb #lx-dormir-verb #lx-laver-verb #lx-doucher-verb
+            #lx-douche-noun #lx-habiller-verb #lx-deshabiller-verb #lx-dejeuner-verb #lx-diner-verb
+            #lx-cuisine-noun #lx-cuisiner-verb #lx-menage-noun #lx-nettoyer-verb #lx-ranger-verb
+            #lx-sortir-verb #lx-rentrer-verb #lx-promener-verb #lx-reposer-verb #lx-repos-noun
+            #lx-travailler-verb #lx-etudier-verb #lx-regarder-verb #lx-ecouter-verb #lx-appeler-verb
+            #lx-lire-verb #lx-ecrire-verb #lx-attendre-verb #lx-commencer-verb #lx-finir-verb
+            #lx-matin-noun #lx-soir-noun #lx-journee-noun #lx-nuit-noun #lx-habitude-noun #lx-quotidien-noun""",
+        "entries": [],
+    },
+    {
+        "id": "city",
+        "title": "The city and public services",
+        "summary": "Places in town, public services, directions and getting around.",
+        "title_fr": "Ville et services publics",
+        "summary_fr": "Lieux en ville, services publics, directions et déplacements.",
+        "words": """#lx-ville-noun #lx-rue-noun #lx-avenue-noun #lx-place-noun #lx-quartier-noun #lx-centre-ville-noun
+            #lx-mairie-noun #le-la-poste #lx-banque-noun #lx-bibliotheque-noun #lx-ecole-noun #lx-hopital-noun
+            #lx-commissariat-noun #lx-police-noun #lx-pompier-noun #lx-pharmacie-noun #lx-boulangerie-noun
+            #lx-boucherie-noun #lx-marche-noun #lx-supermarche-noun #lx-magasin-noun #lx-station-noun
+            #lx-metro-noun #lx-bus-noun #lx-train-noun #lx-voiture-noun #lx-velo-noun #lx-taxi-noun
+            #lx-conduire-verb #lx-traverser-verb #lx-tourner-verb #lx-droite-noun #lx-gauche-adj #lx-droit-adv
+            #lx-carrefour-noun #lx-trottoir-noun #lx-arret-noun #lx-parking-noun #lx-embouteillage-noun
+            #lx-circulation-noun #lx-permis-noun #lx-garage-noun #lx-panne-noun #lx-reparation-noun""",
+        "entries": [],
+    },
+    {
+        "id": "shopping",
+        "title": "Shopping and consumer life",
+        "summary": "Buying things, paying, prices, deliveries and returns.",
+        "title_fr": "Achats et consommation",
+        "summary_fr": "Achats, paiements, prix, livraisons et retours.",
+        "words": """#lx-acheter-verb #lx-vendre-verb #lx-payer-verb #lx-prix-noun #lx-couter-verb #lx-cher-adj
+            #lx-marche-noun #lx-magasin-noun #lx-boutique-noun #lx-supermarche-noun #lx-caisse-noun
+            #lx-carte-noun #lx-bancaire-adj #lx-facture-noun #lx-ticket-noun #lx-recu-noun
+            #lx-remboursement-noun #lx-echange-noun #lx-reduction-noun #lx-promotion-noun #lx-garantie-noun
+            #lx-livraison-noun #lx-commande-noun #lx-commander-verb #lx-reserver-verb #lx-retour-noun
+            #lx-article-noun #lx-client-noun #lx-vendeur-noun""",
+        "entries": [],
     },
 ]

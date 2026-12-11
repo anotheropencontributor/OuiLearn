@@ -138,6 +138,9 @@
     <string name="browse_matched_form">Correspond à « %1$s »</string>
     <string name="browse_grammar_word">Mot grammatical</string>
     <string name="browse_include_grammar">Mots grammaticaux</string>
+    <string name="browse_include_verb_forms">Formes verbales</string>
+    <string name="browse_verb_form">Forme verbale</string>
+    <string name="browse_verb_form_of">%1$s · %2$s</string>
     <string name="browse_empty">Aucune carte ne correspond.</string>
 
     <string name="status_new">Nouvelle</string>
@@ -642,7 +645,10 @@
         <item quantity="other">%1$d mots en -%2$s</item>
     </plurals>
     <string name="topics_preview">Aperçu</string>
-    <string name="topics_add_next">Ajouter %1$d mots</string>
+    <plurals name="topics_add_next">
+        <item quantity="one">Ajouter %1$d mot</item>
+        <item quantity="other">Ajouter %1$d mots</item>
+    </plurals>
     <plurals name="topics_word_count">
         <item quantity="one">%1$d mot</item>
         <item quantity="other">%1$d mots</item>

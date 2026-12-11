@@ -164,6 +164,11 @@ class TodayViewModel(private val container: AppContainer) : ViewModel() {
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    val readingTitles: StateFlow<Map<String, String>> = flow {
+        container.deckReady.first { it }
+        emit(container.deck.reading().texts.associate { it.id to it.title })
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
     val state: StateFlow<TodayUi?> =
         combine(
             container.settings.settings,
@@ -199,6 +204,7 @@ fun TodayScreen(
     val vm = appViewModel { TodayViewModel(it) }
     val data by vm.state.collectAsStateWithLifecycle()
     val reading by vm.reading.collectAsStateWithLifecycle()
+    val readingTitles by vm.readingTitles.collectAsStateWithLifecycle()
     val lastActivity by container.lastActivity.current.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refresh() }
 
@@ -275,11 +281,8 @@ fun TodayScreen(
                             }
                             app.ouilearn.data.ActivityKind.Reading -> {
                                 val id = last.targetId
-                                val name = if (reading?.id == id) {
-                                    reading?.let { fr(it.title) } ?: stringResource(R.string.today_reading_title)
-                                } else {
-                                    stringResource(R.string.today_reading_title)
-                                }
+                                val title = id?.let { readingTitles[it] } ?: reading?.takeIf { it.id == id }?.title
+                                val name = title?.let { fr(it) } ?: stringResource(R.string.today_reading_title)
                                 val target = id ?: reading?.id
                                 val action: () -> Unit = { if (target != null) onReading(target) }
                                 name to action

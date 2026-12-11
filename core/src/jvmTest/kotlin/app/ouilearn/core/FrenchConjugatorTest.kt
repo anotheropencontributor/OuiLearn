@@ -230,9 +230,15 @@ class FrenchConjugatorTest {
         assertEquals("il / elle / on / iel", present[2].pronoun)
         assertEquals("ils / elles / iels", present[5].pronoun)
         assertEquals("I speak", app.ouilearn.core.text.EnglishVerbGloss.translate("to speak", VerbTense.Present, 0))
-        assertEquals("he / she / they speaks", app.ouilearn.core.text.EnglishVerbGloss.translate("to speak", VerbTense.Present, 2))
+        assertEquals("he / she / one speaks", app.ouilearn.core.text.EnglishVerbGloss.translate("to speak", VerbTense.Present, 2))
         assertEquals("I spoke / have spoken", app.ouilearn.core.text.EnglishVerbGloss.translate("to speak", VerbTense.PasseCompose, 0))
         assertEquals("I am", app.ouilearn.core.text.EnglishVerbGloss.translate("to be", VerbTense.Present, 0))
         assertEquals("I will go", app.ouilearn.core.text.EnglishVerbGloss.translate("to go", VerbTense.FuturSimple, 0))
+        assertEquals("I will be able to", app.ouilearn.core.text.EnglishVerbGloss.translate("can, to be able to", VerbTense.FuturSimple, 0))
+        assertEquals("I had to / have had to", app.ouilearn.core.text.EnglishVerbGloss.translate("must, to have to", VerbTense.PasseCompose, 0))
+        assertEquals("I stopped / have stopped", app.ouilearn.core.text.EnglishVerbGloss.translate("to stop", VerbTense.PasseCompose, 0))
+        assertEquals("I borrow", app.ouilearn.core.text.EnglishVerbGloss.translate("to borrow (~ à (\"from\"))", VerbTense.Present, 0))
+        assertEquals("wash yourself!", app.ouilearn.core.text.EnglishVerbGloss.translate("to wash oneself", VerbTense.Imperatif, 0))
+        assertEquals("let’s wash ourselves!", app.ouilearn.core.text.EnglishVerbGloss.translate("to wash oneself", VerbTense.Imperatif, 1))
     }
 }

@@ -163,6 +163,7 @@ fun TopicsScreen(
     // The topic whose focus is being chosen, if any.
     var choosing by rememberSaveable { mutableStateOf<String?>(null) }
     var previewing by rememberSaveable { mutableStateOf<String?>(null) }
+    androidx.compose.runtime.LaunchedEffect(previewing) { vm.setPreview(previewing) }
 
     Scaffold(
         topBar = {
@@ -289,7 +290,12 @@ private fun TopicCard(
                     color = MaterialTheme.colorScheme.primary,
                 )
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.foundation.layout.FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
                 FilterChip(
                     selected = focused,
                     onClick = onFocus,
@@ -303,7 +309,6 @@ private fun TopicCard(
                     Spacer(Modifier.width(4.dp))
                     Text(stringResource(R.string.topics_preview))
                 }
-                Spacer(Modifier.weight(1f))
                 FilledTonalButton(onClick = onStudy) { Text(stringResource(R.string.topics_study), textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
             }
         }
@@ -345,7 +350,7 @@ private fun TopicBrowseSheet(
                         OutlinedButton(onClick = { onAddBatch(batch) }, modifier = Modifier.weight(1f)) {
                             Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text(stringResource(R.string.topics_add_next, batch.size))
+                            Text(pluralStringResource(R.plurals.topics_add_next, batch.size, batch.size))
                         }
                     }
                     FilledTonalButton(onClick = onStudy, modifier = Modifier.weight(1f)) {

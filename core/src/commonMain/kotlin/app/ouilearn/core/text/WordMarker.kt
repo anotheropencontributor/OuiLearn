@@ -252,7 +252,7 @@ class WordMarker(
         val seenIds = HashSet<String>()
         var i = lo
         var scanned = 0
-        while (i < keys.size && scanned < 60 && keys[i].first.startsWith(prefix)) {
+        while (i < keys.size && scanned < 600 && out.size < 40 && keys[i].first.startsWith(prefix)) {
             val (folded, raw) = keys[i]
             if (folded != prefix) {
                 for (w in candidates(raw)) {
@@ -346,10 +346,10 @@ class WordMarker(
                 else -> null
             }
             if (negKey != null) {
-                if (slice.size == 3 && verbLemmas(slice[1].text, includeSelf = true).isNotEmpty()) {
-                    lookupExpression(negKey)?.let { return it }
-                }
-                if (slice.size == 4 && slice[1].text in COMPOUND_AUX && verbLemmas(slice[2].text, includeSelf = true).isNotEmpty()) {
+                val mid = slice.subList(1, slice.size - 1).dropWhile { it.text in NEG_CLITICS }
+                val matches = (mid.size == 1 && verbLemmas(mid[0].text, includeSelf = true).isNotEmpty()) ||
+                    (mid.size == 2 && mid[0].text in COMPOUND_AUX && verbLemmas(mid[1].text, includeSelf = true).isNotEmpty())
+                if (matches) {
                     lookupExpression(negKey)?.let { return it }
                 }
             }
@@ -388,9 +388,11 @@ class WordMarker(
         if (first == "en") {
             val second = slice[1].text
             val tail = slice.drop(2).joinToString(" ") { it.text }
+            val tailElided = if (tail.isNotEmpty() && slice.last().text in ELIDED_FINAL) "${tail}e" else null
             for (lemma in verbLemmas(second)) {
                 val key = if (tail.isEmpty()) "en $lemma" else "en $lemma $tail"
                 lookupExpression(key)?.let { return it }
+                if (tailElided != null) lookupExpression("en $lemma $tailElided")?.let { return it }
             }
         }
         if (first in REFLEXIVE_PRONOUNS) {
@@ -398,32 +400,46 @@ class WordMarker(
             if (slice.size >= 4 && first in STRICT_REFLEXIVE && (slice[1].text == "en" || slice[1].text == "y") && slice[2].text in ETRE_AUX) {
                 val pronoun = slice[1].text
                 val tail = slice.drop(4).joinToString(" ") { it.text }
+                val tailElided = if (tail.isNotEmpty() && slice.last().text in ELIDED_FINAL) "${tail}e" else null
                 for (lemma in verbLemmas(slice[3].text, includeSelf = true)) {
                     val key = if (tail.isEmpty()) "s $pronoun $lemma" else "s $pronoun $lemma $tail"
                     lookupExpression(key)?.let { return it }
+                    if (tailElided != null) lookupExpression("s $pronoun $lemma $tailElided")?.let { return it }
                 }
             }
             if (slice.size >= 3 && first in STRICT_REFLEXIVE && (slice[1].text == "en" || slice[1].text == "y")) {
                 val pronoun = slice[1].text
                 val tail = slice.drop(3).joinToString(" ") { it.text }
+                val tailElided = if (tail.isNotEmpty() && slice.last().text in ELIDED_FINAL) "${tail}e" else null
                 for (lemma in verbLemmas(slice[2].text, includeSelf = true)) {
                     val key = if (tail.isEmpty()) "s $pronoun $lemma" else "s $pronoun $lemma $tail"
                     lookupExpression(key)?.let { return it }
+                    if (tailElided != null) lookupExpression("s $pronoun $lemma $tailElided")?.let { return it }
                 }
             }
             if (slice.size >= 4 && slice[1].text in ETRE_AUX) {
                 val tail = slice.drop(3).joinToString(" ") { it.text }
+                val tailElided = if (tail.isNotEmpty() && slice.last().text in ELIDED_FINAL) "${tail}e" else null
                 for (lemma in verbLemmas(slice[2].text, includeSelf = true)) {
                     lookupExpression("se $lemma $tail")?.let { return it }
                     lookupExpression("s $lemma $tail")?.let { return it }
+                    if (tailElided != null) {
+                        lookupExpression("se $lemma $tailElided")?.let { return it }
+                        lookupExpression("s $lemma $tailElided")?.let { return it }
+                    }
                 }
             }
             if (slice.size >= 3) {
                 val second = slice[1].text
                 val tail = slice.drop(2).joinToString(" ") { it.text }
+                val tailElided = if (tail.isNotEmpty() && slice.last().text in ELIDED_FINAL) "${tail}e" else null
                 for (lemma in verbLemmas(second, includeSelf = true)) {
                     lookupExpression("se $lemma $tail")?.let { return it }
                     lookupExpression("s $lemma $tail")?.let { return it }
+                    if (tailElided != null) {
+                        lookupExpression("se $lemma $tailElided")?.let { return it }
+                        lookupExpression("s $lemma $tailElided")?.let { return it }
+                    }
                 }
             }
         }
@@ -525,6 +541,7 @@ class WordMarker(
         /** Words that drop their last vowel before another vowel, and take the apostrophe with them. */
         private val ELIDED = setOf("l", "d", "j", "m", "t", "s", "n", "c", "ç", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu", "presqu")
         private val ELIDED_FINAL = setOf("qu", "d", "l", "s")
+        private val NEG_CLITICS = setOf("y", "en", "le", "la", "les", "l", "me", "m", "te", "t", "se", "s", "lui", "leur", "nous", "vous")
         private val STRICT_REFLEXIVE = setOf("me", "m", "te", "t", "se", "s")
         private val REFLEXIVE_PRONOUNS = STRICT_REFLEXIVE + setOf("nous", "vous")
         private val ETRE_AUX = setOf(

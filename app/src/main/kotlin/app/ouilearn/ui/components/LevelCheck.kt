@@ -114,7 +114,7 @@ fun LevelCheckDialog(current: Level, onDismiss: () -> Unit, onApply: (Level) -> 
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                LevelCheckStepper(onResult = { picked = it })
+                LevelCheckStepper(onResult = { picked = it }, onRestart = { picked = null })
             }
         },
         confirmButton = {
@@ -131,7 +131,7 @@ fun LevelCheckDialog(current: Level, onDismiss: () -> Unit, onApply: (Level) -> 
 }
 
 @Composable
-private fun LevelCheckStepper(onResult: (Level) -> Unit) {
+private fun LevelCheckStepper(onResult: (Level) -> Unit, onRestart: () -> Unit = {}) {
     var index by rememberSaveable { mutableIntStateOf(0) }
     var suggested by rememberSaveable { mutableStateOf<Level?>(null) }
 
@@ -153,6 +153,7 @@ private fun LevelCheckStepper(onResult: (Level) -> Unit) {
                 onClick = {
                     index = 0
                     suggested = null
+                    onRestart()
                 },
             ) {
                 Text(stringResource(R.string.selfcheck_restart))

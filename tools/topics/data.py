@@ -118,7 +118,7 @@ TOPICS = [
         "words": """médecin santé maladie douleur fièvre rhume grippe toux blessure ordonnance médicament pharmacie
             hôpital infirmier patient traitement symptôme guérir soigner vaccin piqûre allergie chirurgien
             opération diagnostic tension cicatrice cœur cerveau peau os organe poumon foie rein estomac muscle
-            sang nerf fracture cancer infection migraine""",
+            sang nerf fracture cancer infection migraine diabète asthme""",
         "entries": [
             E("urgences", "les urgences", "A2", ["A&E", "the emergency room"],
               [X("On l'a emmené aux urgences cette nuit.", "They took him to A&E last night.")],
@@ -162,12 +162,6 @@ TOPICS = [
             E("hypertension", "l'hypertension artérielle", "B2", ["high blood pressure", "hypertension"],
               [X("Le médecin surveille son hypertension artérielle.", "The doctor is monitoring her high blood pressure.")],
               type="word", gender="f", pos="nom"),
-            E("diabete", "le diabète", "B2", ["diabetes"],
-              [X("Le diabète nécessite un suivi médical régulier.", "Diabetes requires regular medical follow-up.")],
-              type="word", gender="m", pos="nom"),
-            E("asthme", "l'asthme", "B2", ["asthma"],
-              [X("Il utilise un inhalateur pour traiter son asthme.", "He uses an inhaler to treat his asthma.")],
-              type="word", gender="m", pos="nom"),
             E("entorse", "une entorse", "A2", ["a sprain"],
               [X("Elle s'est fait une entorse à la cheville.", "She sprained her ankle.")],
               type="word", gender="f", pos="nom"),

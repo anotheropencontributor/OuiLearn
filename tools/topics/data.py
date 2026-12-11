@@ -1054,7 +1054,7 @@ TOPICS = [
             #lx-nuage-noun #lx-orage-noun #lx-tonnerre-noun #lx-brouillard-noun #lx-chaleur-noun
             #lx-froid-noun #lx-chaud-noun #lx-temperature-noun #lx-saison-noun #lx-printemps-noun
             #lx-ete-noun #lx-automne-noun #lx-hiver-noun #lx-pleuvoir-verb #lx-neiger-verb #lx-geler-verb
-            #lx-gel-noun #lx-eclair-noun #lx-humide-adj #lx-canicule-noun #lx-secheresse-noun""",
+            #lx-gel-noun #lx-eclair-noun #lx-humide-adj""",
         "entries": [],
     },
     {

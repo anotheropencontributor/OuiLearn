@@ -131,7 +131,7 @@ fun EntryRow.status(): Status = when (flagRank) {
     }
 }
 
-enum class BrowseSort { Level, Alphabetical, Status }
+enum class BrowseSort { Alphabetical, Level, Status }
 
 data class BrowseFilter(
     val query: String = "",
@@ -142,16 +142,16 @@ data class BrowseFilter(
     val customOnly: Boolean = false,
     val includeGrammar: Boolean = true,
     val includeVerbForms: Boolean = false,
-    val sort: BrowseSort = BrowseSort.Level,
+    val sort: BrowseSort = BrowseSort.Alphabetical,
 ) {
-    val hasNarrowingFilter: Boolean
-        get() = status != null || level != null || type != null || region != null || customOnly
+    val hidesReferenceWords: Boolean
+        get() = status != null || type != null || region != null || customOnly
 
     val activeCount: Int
         get() = listOf(status != null, level != null, type != null, region != null, customOnly, !includeGrammar, includeVerbForms).count { it }
 
     val canReset: Boolean
-        get() = activeCount > 0 || sort != BrowseSort.Level
+        get() = activeCount > 0 || sort != BrowseSort.Alphabetical
 }
 
 typealias BrowseSearch = app.ouilearn.core.text.BrowseSearch
@@ -166,17 +166,20 @@ sealed interface BrowseItem {
     val key: String
     val sortKey: String
     val displayTerm: String
+    val levelOrdinal: Int
 
     data class Entry(val browseRow: BrowseRow) : BrowseItem {
         override val key: String get() = browseRow.row.id
         override val sortKey: String get() = AnswerChecker.normalize(browseRow.row.term, accents = false)
         override val displayTerm: String get() = browseRow.row.term
+        override val levelOrdinal: Int get() = Level.entries.indexOfFirst { it.name == browseRow.row.level }.let { if (it < 0) Int.MAX_VALUE else it }
     }
 
     data class Grammar(val word: MarkWord) : BrowseItem {
         override val key: String get() = word.id
         override val sortKey: String get() = AnswerChecker.normalize(word.term, accents = false)
         override val displayTerm: String get() = word.term
+        override val levelOrdinal: Int get() = word.level.ordinal
     }
 
     data class VerbForm(
@@ -190,6 +193,7 @@ sealed interface BrowseItem {
         override val key: String get() = "vf:$form:${row.id}"
         override val sortKey: String get() = AnswerChecker.normalize(form, accents = false)
         override val displayTerm: String get() = form
+        override val levelOrdinal: Int get() = Level.entries.indexOfFirst { it.name == row.level }.let { if (it < 0) Int.MAX_VALUE else it }
     }
 }
 
@@ -309,7 +313,7 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
 
         val deckTerms = rememberDeckTerms(rows)
         val grammarItems = when {
-            f.hasNarrowingFilter -> emptyList()
+            f.hidesReferenceWords -> emptyList()
             !search.isEmpty -> {
                 if (lookup.grammar.isNotEmpty() && (entryItems.isEmpty() || lookup.singleWord || f.includeGrammar)) {
                     lookup.grammar
@@ -323,8 +327,10 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             }
             f.includeGrammar -> marker.allGrammarWords()
             else -> emptyList()
-        }.filter { g -> g.term.lowercase().replace('’', '\'') !in deckTerms }
-            .map { BrowseItem.Grammar(it) }
+        }.filter { g ->
+            (f.level == null || g.level == f.level) &&
+                g.term.lowercase().replace('’', '\'') !in deckTerms
+        }.map { BrowseItem.Grammar(it) }
 
         val verbFormItems = if (f.includeVerbForms) {
             verbForms.filter { vf ->
@@ -334,12 +340,21 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             emptyList()
         }
 
-        val combined: List<BrowseItem> = if (search.isEmpty && f.sort == BrowseSort.Alphabetical) {
-            (entryItems + grammarItems + verbFormItems).sortedWith(
+        val combined: List<BrowseItem> = when {
+            !search.isEmpty -> {
+                if (lookup.singleWord && lookup.grammar.isNotEmpty()) {
+                    grammarItems + entryItems + verbFormItems
+                } else {
+                    entryItems + grammarItems + verbFormItems
+                }
+            }
+            f.sort == BrowseSort.Alphabetical -> (entryItems + grammarItems + verbFormItems).sortedWith(
                 compareBy<BrowseItem>({ it.sortKey }, { it.displayTerm.lowercase() }),
             )
-        } else {
-            grammarItems + entryItems + verbFormItems
+            f.sort == BrowseSort.Level -> (entryItems + grammarItems + verbFormItems).sortedWith(
+                compareBy<BrowseItem>({ it.levelOrdinal }, { it.sortKey }, { it.displayTerm.lowercase() }),
+            )
+            else -> entryItems + verbFormItems + grammarItems
         }
 
         BrowseResults(combined, combined.size)
@@ -371,7 +386,7 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             customOnly = false,
             includeGrammar = true,
             includeVerbForms = false,
-            sort = BrowseSort.Level,
+            sort = BrowseSort.Alphabetical,
         )
     }
 }
@@ -632,6 +647,9 @@ fun BrowseScreen(
                                                     )
                                                 }
                                             }
+                                        },
+                                        trailingContent = {
+                                            Text(g.level.name, style = MaterialTheme.typography.labelMedium)
                                         },
                                     )
                                     HorizontalDivider(Modifier.padding(horizontal = 16.dp))

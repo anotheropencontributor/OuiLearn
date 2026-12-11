@@ -178,10 +178,9 @@
 
     <string name="browse_search">Search French or English</string>
     <string name="browse_matched_form">Matches “%1$s”</string>
-    <string name="browse_grammar_word">Grammar word</string>
-    <string name="browse_include_grammar">Grammar words</string>
-    <string name="browse_include_grammar_help">Articles, pronouns, prepositions, and connectors</string>
-    <string name="browse_include_grammar_chip">+ Grammar words</string>
+    <string name="browse_grammar_word">Reference</string>
+    <string name="browse_include_grammar">Reference words</string>
+    <string name="browse_include_grammar_help">Function words, numbers, and common expressions not in the flashcard decks</string>
     <string name="browse_include_verb_forms">Conjugated verb forms</string>
     <string name="browse_include_verb_forms_help">Conjugated forms like aboie, irai, or suis alongside base verbs</string>
     <string name="browse_include_verb_forms_chip">+ Verb forms</string>
@@ -478,8 +477,8 @@
     <string name="tour_srs_body">OuiLearn uses spaced repetition: it shows each card again just before you would forget it. Each time you remember, the gap grows: a day, then a few days, then weeks. Ten minutes a day is enough. Skipping a day is fine; the cards wait for you.</string>
     <string name="tour_grading_title">How to answer</string>
     <string name="tour_grading_body">Try to recall the answer, or type it if you chose typing. Then tap Show answer and be honest.\n\nAgain: you didn\'t know it. It comes back in a few minutes.\nHard: you got it, with effort.\nGood: you knew it. Use this most of the time.\nEasy: too easy; wait longer next time.\n\nThe small time under each button tells you when the card will come back.</string>
-    <string name="tour_states_title">Marking cards</string>
-    <string name="tour_states_body">While studying, the menu at the top right (⋮) lets you tell the app what you already know. The same choices are on each card\'s page in Browse.\n\nI know this well: the card is marked mastered and comes back rarely, just to check.\nI know it, but not well: the card is marked shaky and comes back tomorrow.\nDon\'t show this again: the card is set aside. You can bring it back from its page in Browse.\n\nIf a translation looks wrong or incomplete, open the card\'s page and tap the flag icon to report it.</string>
+    <string name="tour_states_title">Browse and mark cards</string>
+    <string name="tour_states_body">Search any French or English word, including conjugated forms like suis or aboie. Tap a word to see its examples, conjugations and lessons, or tap + to add your own card.\n\nOn any card\'s page, or from the menu (⋮) while studying, you can tell the app what you already know: Mastered (comes back rarely), Shaky (comes back tomorrow), or Don\'t show again (hidden until you bring it back here).\n\nIf a translation looks wrong or incomplete, open the card and tap the flag icon to report it.</string>
     <string name="tour_more_title">More ways to practise</string>
     <string name="tour_more_body">Learn: lessons from A1 to C1, each built around something you want to say, with examples, a short conversation and practice. The ones that fit your level and the words you know are picked out for you. The same tab has stories and poems to read, and expressions for real situations, from formal to casual. Tap any word there to see what it means and add it to your cards.\n\nCommon mistakes, under Situations: the errors English speakers make most, explained, with quick drills.\n\nTopics: focus on vocabulary for work, health, travel and more, from Today or Settings.\n\nBrowse: search every card and add your own.\n\nSwipe left or right to move between tabs.</string>
     <string name="tour_settings_title">Make it yours</string>

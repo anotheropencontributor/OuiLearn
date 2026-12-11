@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 7,
+ "version": 8,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -8343,6 +8343,26 @@
    ],
    "uses": [
     "encourage"
+   ]
+  },
+  {
+   "id": "se-mettre-a",
+   "type": "construction",
+   "level": "B1",
+   "term": "se mettre à",
+   "en": [
+    "to start, to begin to (doing something)"
+   ],
+   "note": "Followed by an infinitive or a noun: il s'est mis à pleuvoir, it started to rain; chacun se mit à travailler, everyone set to work.",
+   "examples": [
+    {
+     "fr": "Tout à coup, il s'est mis à pleuvoir.",
+     "en": "Suddenly, it started to rain."
+    },
+    {
+     "fr": "Elle s'est mise à lire dès le matin.",
+     "en": "She started reading first thing in the morning."
+    }
    ]
   },
   {

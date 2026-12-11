@@ -178,7 +178,7 @@ class WordMarkerTest {
             words("Marie habite à Montréal."),
         )
         // An elided word takes its apostrophe, and a grammar expression is one word to tap.
-        assertEquals(listOf("J'" to "je", "habite" to "habiter", "parce qu" to "parce que", "il" to null), words("J'habite parce qu'il…"))
+        assertEquals(listOf("J'" to "je", "habite" to "habiter", "parce qu'" to "parce que", "il" to null), words("J'habite parce qu'il…"))
         // A hyphenated word nobody knows as a whole is split, without the « t » added for sound.
         assertEquals(listOf("habite" to "habiter", "vous" to "vous"), words("habite-t-vous"))
         // Grammar words are never deck words.
@@ -216,6 +216,7 @@ class WordMarkerTest {
         assertEquals("grammar:parce que", id("Je reste parce qu'il pleut.", "parce qu"))
         assertEquals("lx-pleuvoir-verb", id("Je reste parce qu'il pleut.", "pleut"))
         assertEquals("grammar:de", id("Merci d'être venu.", "d"))
+        assertEquals("grammar:ne... que", id("L'homme n'est qu'un roseau.", "n'est qu"))
     }
 
     @Test
@@ -231,6 +232,8 @@ class WordMarkerTest {
         assertTrue(("a la flemme" to "avoir-la-flemme") in marks("Elle a la flemme ce soir."))
         assertTrue(("es dans la lune" to "etre-dans-la-lune") in marks("Tu es dans la lune."))
         assertTrue(("fait la grasse matinée" to "grasse-matinee") in marks("On fait la grasse matinée dimanche."))
+        assertTrue(("se mit à" to "se-mettre-a") in marks("Chacun se mit à exercer ses talents."))
+        assertTrue(("s'est mis à" to "se-mettre-a") in marks("Il s'est mis à pleuvoir."))
     }
 
     @Test

@@ -85,19 +85,21 @@ private suspend fun PointerInputScope.detectSideSwipe(rtl: Boolean, accepts: (Sw
         var dx = 0f
         var dy = 0f
         var way: Swipe? = null
+        var horizontal = false
         while (true) {
             // Before locking, listen on Main so horizontal children (LazyRow, Slider) win first.
-            // Once locked as a horizontal swipe, consume on Initial so verticalScroll stands down.
-            val pass = if (way != null) androidx.compose.ui.input.pointer.PointerEventPass.Initial else androidx.compose.ui.input.pointer.PointerEventPass.Main
+            // Once locked as a horizontal swipe, consume on Initial so buttons and verticalScroll stand down.
+            val pass = if (horizontal) androidx.compose.ui.input.pointer.PointerEventPass.Initial else androidx.compose.ui.input.pointer.PointerEventPass.Main
             val event = awaitPointerEvent(pass)
             // A second finger means a pinch or a zoom, not a swipe.
             if (event.changes.size > 1) return@awaitEachGesture
             val change = event.changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
             // Something inside, such as a sideways list, a slider or text selection, took it.
-            if (way == null && change.isConsumed) return@awaitEachGesture
+            if (!horizontal && change.isConsumed) return@awaitEachGesture
             if (!change.pressed) {
-                val decided = way ?: return@awaitEachGesture
+                if (!horizontal) return@awaitEachGesture
                 change.consume()
+                val decided = way ?: return@awaitEachGesture
                 tracker.addPointerInputChange(change)
                 val speed = tracker.calculateVelocity().x
                 val towards = if ((decided == Swipe.Next) != rtl) -1f else 1f
@@ -112,19 +114,19 @@ private suspend fun PointerInputScope.detectSideSwipe(rtl: Boolean, accepts: (Sw
             dx += delta.x
             dy += delta.y
             tracker.addPointerInputChange(change)
-            if (way == null) {
+            if (!horizontal) {
                 val moved = kotlin.math.hypot(dx.toDouble(), dy.toDouble()).toFloat()
                 if (moved > slop) {
                     // Up and down, or too slanted: leave it to vertical scrolling.
                     if (abs(dx) < abs(dy) * 1.4f) return@awaitEachGesture
+                    horizontal = true
                     val leftwards = dx < 0
                     val candidate = if (leftwards != rtl) Swipe.Next else Swipe.Previous
-                    if (!accepts(candidate)) return@awaitEachGesture
-                    way = candidate
+                    if (accepts(candidate)) way = candidate
                 }
             }
-            // Once locked, consume so taps and vertical scrolling underneath stand down.
-            if (way != null) change.consume()
+            // Once locked horizontally, consume so taps on large buttons and vertical scrolling stand down.
+            if (horizontal) change.consume()
         }
     }
 }

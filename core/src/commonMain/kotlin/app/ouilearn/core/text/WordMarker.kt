@@ -215,7 +215,7 @@ class WordMarker(
      * into the words it is made of (« pouvez-vous », « dit-elle »).
      */
     fun tappable(text: String): List<TextWord> = find(text).map { w ->
-        val end = if (w.end < text.length && text[w.end] in APOSTROPHES && w.text in ELIDED) w.end + 1 else w.end
+        val end = if (w.end < text.length && text[w.end] in APOSTROPHES && w.text.substringAfterLast(' ') in ELIDED) w.end + 1 else w.end
         if (end == w.end) w else w.copy(end = end)
     }
 
@@ -257,7 +257,8 @@ class WordMarker(
             val key = slice.joinToString(" ") { it.text }
             lookupExpression(key)?.let { return n to it }
             // Match conjugated verbal expressions as one unit: « j'ai beau » -> « avoir beau »,
-            // « j'en ai marre » -> « en avoir marre », « je me rends compte » -> « se rendre compte ».
+            // « j'en ai marre » -> « en avoir marre », « je me rends compte » -> « se rendre compte »,
+            // « chacun se mit à » -> « se mettre à », « n'est qu' » -> « ne... que ».
             conjugatedExpression(slice)?.let { return n to it }
         }
         return null
@@ -268,6 +269,18 @@ class WordMarker(
 
     private fun conjugatedExpression(slice: List<Token>): MarkWord? {
         val first = slice[0].text
+        // Discontinuous restrictive « ne ... que » (« n'est qu' », « ne fait que », « n'a fait que »).
+        if (first == "ne" || first == "n") {
+            val last = slice.last().text
+            if (last == "que" || last == "qu") {
+                if (slice.size == 3 && verbLemmas(slice[1].text, includeSelf = true).isNotEmpty()) {
+                    lookupExpression("ne que")?.let { return it }
+                }
+                if (slice.size == 4 && slice[1].text in COMPOUND_AUX && verbLemmas(slice[2].text, includeSelf = true).isNotEmpty()) {
+                    lookupExpression("ne que")?.let { return it }
+                }
+            }
+        }
         if (slice.size >= 3 || slice[1].text !in BARE_PREPOSITIONS) {
             val rest = slice.drop(1).joinToString(" ") { it.text }
             for (lemma in verbLemmas(first)) {
@@ -289,6 +302,13 @@ class WordMarker(
                 for (lemma in verbLemmas(slice[2].text, includeSelf = true)) {
                     val key = if (tail.isEmpty()) "s $pronoun $lemma" else "s $pronoun $lemma $tail"
                     lookupExpression(key)?.let { return it }
+                }
+            }
+            if (slice.size >= 4 && slice[1].text in ETRE_AUX) {
+                val tail = slice.drop(3).joinToString(" ") { it.text }
+                for (lemma in verbLemmas(slice[2].text, includeSelf = true)) {
+                    lookupExpression("se $lemma $tail")?.let { return it }
+                    lookupExpression("s $lemma $tail")?.let { return it }
                 }
             }
             if (slice.size >= 3) {
@@ -399,6 +419,23 @@ class WordMarker(
         private val ELIDED = setOf("l", "d", "j", "m", "t", "s", "n", "c", "ç", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu", "presqu")
         private val STRICT_REFLEXIVE = setOf("me", "m", "te", "t", "se", "s")
         private val REFLEXIVE_PRONOUNS = STRICT_REFLEXIVE + setOf("nous", "vous")
+        private val ETRE_AUX = setOf(
+            "suis", "es", "est", "sommes", "êtes", "sont",
+            "étais", "était", "étions", "étiez", "étaient",
+            "fus", "fut", "fûmes", "fûtes", "furent",
+            "serai", "seras", "sera", "serons", "serez", "seront",
+            "serais", "serait", "serions", "seriez", "seraient",
+            "sois", "soit", "soyons", "soyez", "soient",
+        )
+        private val AVOIR_AUX = setOf(
+            "ai", "as", "a", "avons", "avez", "ont",
+            "avais", "avait", "avions", "aviez", "avaient",
+            "eus", "eut", "eûmes", "eûtes", "eurent",
+            "aurai", "auras", "aura", "aurons", "aurez", "auront",
+            "aurais", "aurait", "aurions", "auriez", "auraient",
+            "aie", "aies", "ait", "ayons", "ayez", "aient",
+        )
+        private val COMPOUND_AUX = ETRE_AUX + AVOIR_AUX
         private val BARE_PREPOSITIONS = setOf("à", "de", "d", "en", "par", "pour", "sur")
         private val SKIP = ELIDED
 

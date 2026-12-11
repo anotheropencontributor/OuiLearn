@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 1,
  "texts": [
   {
    "id": "corbeau-renard-simple",
@@ -1008,7 +1008,7 @@
    "author": "Jules Verne",
    "work": "Vingt mille lieues sous les mers, Ire partie, chapitre 1",
    "year": 1870,
-   "note": "Jules Verne opens his adventure novel like a newspaper report, piling up real maritime titles to make the mysterious creature feel factual.",
+   "note": "The opening of the 1870 novel that helped invent modern science fiction and introduced Captain Nemo and the Nautilus. Verne writes like a newspaper dispatch, piling up real maritime titles to make the mysterious creature feel factual.",
    "edition": "Vingt mille lieues sous les mers, J. Hetzel, 1870",
    "paragraphs": [
     {
@@ -1087,7 +1087,7 @@
    "author": "Voltaire",
    "work": "Candide, ou l'Optimisme, chapitre 30",
    "year": 1759,
-   "note": "The final lines of Voltaire's satire on philosophical optimism. Notice the long chain of si + plus-que-parfait clauses leading to a conditionnel présent.",
+   "note": "The famous closing of Voltaire's 1759 Enlightenment satire, which gave both French and English 'the best of all possible worlds' and 'cultivate our garden'. Notice the comic chain of si + plus-que-parfait clauses leading to a conditionnel présent.",
    "edition": "Candide, ou l'Optimisme, Garnier, 1877",
    "paragraphs": [
     {
@@ -1170,7 +1170,7 @@
    "author": "Victor Hugo",
    "work": "Les Misérables, préface",
    "year": 1862,
-   "note": "The entire preface to Les Misérables is a single sentence built on four clauses starting with « tant que » (so long as), written from exile on Guernsey.",
+   "note": "The entire preface to Les Misérables (1862), written by Hugo during his political exile on Guernsey. One of the most famous single-sentence manifestos in French, built on four rising clauses starting with « tant que » (so long as).",
    "edition": "Les Misérables, Imprimerie nationale / Ollendorff, 1908",
    "paragraphs": [
     {
@@ -1529,7 +1529,7 @@
    "author": "Marcel Proust",
    "work": "Du côté de chez Swann, « Combray »",
    "year": 1913,
-   "note": "The first sentence of À la recherche du temps perdu, one of the most quoted in French. Notice how Proust moves between the passé composé, the imparfait and the plus-que-parfait.",
+   "note": "The opening of À la recherche du temps perdu (1913), arguably the most famous first sentence in French literature. You are reading Proust in the original: notice how he shifts between the passé composé, the imparfait and the plus-que-parfait to blur waking and sleep.",
    "edition": "Du côté de chez Swann, Gallimard, 1946",
    "paragraphs": [
     {
@@ -1584,7 +1584,7 @@
    "author": "Blaise Pascal",
    "work": "Pensées",
    "year": 1670,
-   "note": "One of the best-known fragments of Pascal's Pensées, published after his death. Notice « quand » with the conditional (« quand l'univers l'écraserait »: even if the universe were to crush him) and « ne saurions » (could not, formal).",
+   "note": "One of the defining passages of 17th-century French philosophy, from Pascal's posthumous Pensées (1670) and still taught in French schools. Notice « quand » with the conditional (« quand l'univers l'écraserait »: even if the universe were to crush him) and « ne saurions » (could not, formal).",
    "edition": "Pensées, éd. Ernest Havet, Delagrave, 1852",
    "paragraphs": [
     {
@@ -1758,7 +1758,7 @@
    "author": "Émile Zola",
    "work": "Germinal, Ire partie, chapitre 1",
    "year": 1885,
-   "note": "The opening of Zola's novel about coal miners in northern France. Notice the sea imagery applied to a flat northern plain: rafales, mer, jetée, embrun.",
+   "note": "The opening of Zola's 1885 masterpiece about coal miners in northern France, a cornerstone of French Naturalism. Notice how Zola turns a flat northern plain into a dark ocean: rafales, mer, jetée, embrun.",
    "edition": "Germinal, G. Charpentier, 1885",
    "paragraphs": [
     {

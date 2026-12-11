@@ -31,6 +31,9 @@ import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -40,13 +43,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 
 /**
- * Wraps a vertically scrollable area with two clear cues whenever more content lies below the fold:
- * a thin trailing scrollbar thumb and a soft bottom fade with a downward chevron that disappears
- * once the learner scrolls to the end.
+ * Wraps a vertically scrollable area with two clear cues whenever meaningful content lies below
+ * the fold: a thin trailing scrollbar thumb and a soft bottom fade with a downward chevron that
+ * disappears once the learner nears the end.
  */
 @Composable
 fun ScrollCueBox(
@@ -56,11 +60,15 @@ fun ScrollCueBox(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val thumbColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
+    val minOverflowPx = with(LocalDensity.current) { 16.dp.roundToPx() }
+    val showMore by remember(state, minOverflowPx) {
+        derivedStateOf { state.maxValue - state.value >= minOverflowPx }
+    }
     Box(
         modifier = modifier.drawWithContent {
             drawContent()
             val maxScroll = state.maxValue
-            if (maxScroll > 0 && size.height > 0f) {
+            if (maxScroll >= minOverflowPx && size.height > 0f) {
                 val trackWidth = 3.dp.toPx()
                 val pad = 4.dp.toPx()
                 val trackHeight = (size.height - pad * 2).coerceAtLeast(1f)
@@ -79,7 +87,7 @@ fun ScrollCueBox(
     ) {
         content()
         AnimatedVisibility(
-            visible = state.canScrollForward,
+            visible = showMore,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier

@@ -98,6 +98,7 @@
 {"term": "qu'est-ce qui", "en": "what, as the subject (qu'est-ce qui se passe, what's happening)"},
 {"term": "n'est-ce pas", "en": "isn't it, don't you, right (asking someone to agree)"},
 {"term": "ne", "en": "not: goes with pas, plus, jamais, rien or personne (ne... pas, not; ne... plus, no longer)", "forms": ["n'"], "note": "In everyday speech ne is often dropped: je sais pas."},
+{"term": "ne... que", "en": "only (wraps a verb: l'homme n'est qu'un roseau, man is only a reed; je n'ai que dix euros, I only have ten euros)", "note": "More concise and idiomatic than seulement; in everyday speech ne is often dropped (j'ai que dix euros)."},
 {"term": "rien", "en": "nothing, anything (ne... rien, nothing; de rien, you're welcome)"},
 {"term": "personne", "en": "nobody, anybody (ne... personne, nobody); a person (une personne)"},
 {"term": "aucun", "en": "no, not any, none (ne... aucun)", "forms": ["aucune"]},

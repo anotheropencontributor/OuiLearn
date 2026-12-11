@@ -247,15 +247,17 @@
     <string name="settings_show_register_help">soutenu, courant, familier, etc.</string>
     <string name="settings_show_intervals">Afficher la prochaine révision sur les boutons</string>
     <string name="settings_text_size">Taille du texte des cartes</string>
-    <string name="settings_pronunciation">Prononciation</string>
+    <string name="settings_pronunciation">Audio et son</string>
     <string name="settings_autoplay">Lecture automatique</string>
     <string name="autoplay_never">Jamais</string>
     <string name="autoplay_shown">Quand le français s’affiche</string>
     <string name="autoplay_reveal">Après avoir vu la réponse</string>
     <string name="settings_voice">Accent</string>
     <string name="voice_follow">Selon ma région</string>
+    <string name="voice_follow_region">Selon ma région (%s)</string>
     <string name="settings_speech_rate">Vitesse</string>
     <string name="settings_test_voice">Tester la voix</string>
+    <string name="settings_test_sound">Tester le son</string>
     <string name="settings_tts_system">Moteur de synthèse vocale</string>
     <string name="settings_tts_system_help">Installer des voix françaises ou changer de moteur dans les réglages du système</string>
     <string name="settings_appearance">Apparence</string>
@@ -274,8 +276,8 @@
     <string name="settings_about">Aide et à propos</string>
     <string name="settings_general">Général</string>
     <string name="settings_folder_general">Langue, votre français, rappels et gestes</string>
-    <string name="settings_effects">Vibrations et effets</string>
-    <string name="settings_folder_effects">Vibrations, sons, animations et célébrations</string>
+    <string name="settings_effects">Mouvement et vibrations</string>
+    <string name="settings_folder_effects">Vibrations, animations et célébrations</string>
 
     <string name="backup_export">Exporter une sauvegarde</string>
     <string name="backup_export_help">Progression, historique, vos propres cartes et réglages</string>
@@ -396,11 +398,20 @@
     <string name="selfcheck_b2">Suivre la plupart d’un film ou les nouvelles, et défendre un point de vue face à un francophone</string>
     <string name="selfcheck_c1">Lire des romans et travailler en français; il me manque surtout des expressions et des nuances</string>
     <string name="selfcheck_c2">Comprendre pratiquement tout, argot et jeux de mots compris</string>
+    <string name="selfcheck_step_prompt">Niveau %1$s (%2$d sur %3$d) · Pouvez-vous lire et dire ce genre de phrase à l’aise?</string>
+    <string name="selfcheck_start_here">Commencer ici</string>
+    <string name="selfcheck_too_easy">À l’aise, suivant</string>
+    <string name="selfcheck_result">Niveau proposé : %s</string>
+    <string name="selfcheck_result_hint">Vous pouvez choisir n’importe quel niveau ci-dessous, ou le changer plus tard dans les réglages.</string>
+    <string name="selfcheck_restart">Recommencer</string>
+    <string name="selfcheck_current">Niveau actuel : %s</string>
+    <string name="selfcheck_apply">Passer au niveau %s</string>
+    <string name="settings_level_check_summary">Comparer des phrases exemples de A1 à C2 pour choisir ou ajuster votre niveau</string>
     <string name="onboarding_tour">Ensuite, une courte visite guidée vous fait faire le tour. Vous pouvez la passer et la revoir à tout moment depuis les réglages.</string>
     <string name="tour_counter">%1$d sur %2$d</string>
     <string name="tour_skip">Passer le tutoriel</string>
     <string name="tour_done">C’est parti</string>
-    <string name="tour_today_title">Voici Aujourd’hui</string>
+    <string name="tour_today_title">Votre écran du jour</string>
     <string name="tour_today_body">L’anneau montre combien de cartes vous avez faites par rapport à votre objectif du jour. En dessous, « À revoir » compte les cartes déjà vues qui reviennent aujourd’hui, et « Nouvelles cartes » celles que vous n’avez pas encore rencontrées. Touchez Commencer pour faire les deux dans une même séance.</string>
     <string name="tour_srs_title">Pourquoi les cartes reviennent</string>
     <string name="tour_srs_body">OuiLearn utilise la répétition espacée : chaque carte revient juste avant que vous ne l’oubliiez. Chaque fois que vous vous en souvenez, l’écart grandit : un jour, puis quelques jours, puis des semaines. Dix minutes par jour suffisent. Sauter un jour n’est pas grave : les cartes vous attendent.</string>
@@ -500,6 +511,10 @@
     <string name="feedback_feature">Proposer une fonctionnalité</string>
     <string name="feedback_bug">Signaler un bogue</string>
     <string name="feedback_help">Ouvre le suivi des tickets du projet dans votre navigateur</string>
+    <string name="feedback_bug_title_hint">Résumé court du bug</string>
+    <string name="feedback_bug_body_hint">Ce qui s’est passé et comment le reproduire</string>
+    <string name="feedback_feature_title_hint">Résumé court de l’idée</string>
+    <string name="feedback_feature_body_hint">Ce que vous aimeriez que OuiLearn fasse</string>
 
     <string name="reminder_channel">Rappels d’étude</string>
     <string name="reminder_title">C’est l’heure du français</string>
@@ -541,7 +556,7 @@
     <string name="settings_folder_study">Sens des cartes, réponses et limites quotidiennes</string>
     <string name="settings_folder_content">Niveau, thèmes, jeux de cartes et mots plus faciles</string>
     <string name="settings_folder_cards">Ce que montrent les cartes, étoiles des leçons et mots soulignés</string>
-    <string name="settings_folder_pronunciation">Lecture à voix haute, accent et vitesse</string>
+    <string name="settings_folder_pronunciation">Lecture à voix haute, accent, vitesse et effets sonores</string>
     <string name="settings_folder_appearance">Thème, couleurs, taille du texte et polices</string>
     <string name="settings_folder_data">Sauvegarder, restaurer, exporter vers Anki ou tout recommencer</string>
     <string name="settings_folder_about">Avis, visite guidée, licences et crédits</string>
@@ -673,6 +688,10 @@
     </plurals>
     <string name="stats_less">Moins</string>
     <string name="stats_more">Plus</string>
+    <string name="stats_prev_month">Mois précédent</string>
+    <string name="stats_next_month">Mois suivant</string>
+    <string name="stats_calendar_studied">Révisé</string>
+    <string name="stats_calendar_goal_met">Objectif atteint</string>
     <string name="stats_hard">Les mots qui vous font trébucher</string>
     <string name="stats_hard_help">Oubliés au moins deux fois ces 30 derniers jours. Touchez-en un pour le revoir.</string>
     <plurals name="stats_misses">

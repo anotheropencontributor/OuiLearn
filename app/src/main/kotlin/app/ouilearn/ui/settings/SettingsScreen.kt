@@ -200,6 +200,8 @@ fun SettingsScreen(
     var exportDialog by rememberSaveable { mutableStateOf(false) }
     var editingReminderIndex by rememberSaveable { mutableStateOf<Int?>(null) }
     var resetDialog by rememberSaveable { mutableStateOf(false) }
+    var levelCheckDialog by rememberSaveable { mutableStateOf(false) }
+    var feedbackDialog by rememberSaveable { mutableStateOf<Boolean?>(null) }
     val folderLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) {
             val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
@@ -441,6 +443,10 @@ fun SettingsScreen(
                         Level.entries,
                         { "${it.name} · ${levelTitle(it)}" },
                     ) { l -> vm.update { it.copy(startLevel = l) } }
+                    ActionRow(
+                        stringResource(R.string.selfcheck_title),
+                        stringResource(R.string.settings_level_check_summary),
+                    ) { levelCheckDialog = true }
                     ActionRow(stringResource(R.string.topics_title), stringResource(R.string.settings_topics_summary), onTopics)
                     if (s.startLevel > Level.A1) {
                         ActionRow(stringResource(R.string.today_triage_title), stringResource(R.string.settings_triage_summary), onTriage)
@@ -514,7 +520,7 @@ fun SettingsScreen(
                         stringResource(R.string.settings_voice),
                         s.voiceAccent,
                         VoiceAccent.entries,
-                        { voiceLabel(it) },
+                        { voiceLabel(it, s.region) },
                     ) { a -> vm.update { it.copy(voiceAccent = a) } }
                     SliderRow(stringResource(R.string.settings_speech_rate), s.speechRate, 0.5f..1.5f, 9, { "%.1f×".format(it) }) { v ->
                         vm.update { it.copy(speechRate = (v * 10).roundToInt() / 10f) }
@@ -526,6 +532,23 @@ fun SettingsScreen(
                         } catch (_: ActivityNotFoundException) {
                             vm.showMessage(R.string.settings_tts_unavailable)
                         }
+                    }
+                    SwitchRow(
+                        stringResource(R.string.settings_sounds),
+                        s.soundEffects,
+                        { v ->
+                            vm.update { it.copy(soundEffects = v) }
+                            if (v) vm.previewSound(s.soundVolume)
+                        },
+                        stringResource(R.string.settings_sounds_help),
+                    )
+                    if (s.soundEffects) {
+                        SliderRow(stringResource(R.string.settings_sound_volume), s.soundVolume, 0.1f..1f, 8, { "${(it * 100).roundToInt()}%" }) { v ->
+                            val volume = (v * 10).roundToInt() / 10f
+                            vm.update { it.copy(soundVolume = volume) }
+                            vm.previewSound(volume)
+                        }
+                        ActionRow(stringResource(R.string.settings_test_sound)) { vm.previewSound(s.soundVolume) }
                     }
                 }
                 Folder(SettingsFolder.Appearance, nav) {
@@ -592,22 +615,6 @@ fun SettingsScreen(
                         { v -> vm.update { it.copy(haptics = v) } },
                         stringResource(R.string.settings_haptics_help),
                     )
-                    SwitchRow(
-                        stringResource(R.string.settings_sounds),
-                        s.soundEffects,
-                        { v ->
-                            vm.update { it.copy(soundEffects = v) }
-                            if (v) vm.previewSound(s.soundVolume)
-                        },
-                        stringResource(R.string.settings_sounds_help),
-                    )
-                    if (s.soundEffects) {
-                        SliderRow(stringResource(R.string.settings_sound_volume), s.soundVolume, 0.1f..1f, 8, { "${(it * 100).roundToInt()}%" }) { v ->
-                            val volume = (v * 10).roundToInt() / 10f
-                            vm.update { it.copy(soundVolume = volume) }
-                            vm.previewSound(volume)
-                        }
-                    }
                     SwitchRow(
                         stringResource(R.string.settings_animations),
                         s.animations,
@@ -682,10 +689,10 @@ fun SettingsScreen(
                 }
                 Folder(SettingsFolder.About, nav) {
                     ActionRow(stringResource(R.string.feedback_feature), stringResource(R.string.feedback_help)) {
-                        Feedback.general(context, featureRequest = true)
+                        feedbackDialog = true
                     }
                     ActionRow(stringResource(R.string.feedback_bug), stringResource(R.string.feedback_help)) {
-                        Feedback.general(context, featureRequest = false)
+                        feedbackDialog = false
                     }
                     ActionRow(stringResource(R.string.settings_replay_tour), stringResource(R.string.settings_replay_tour_summary)) {
                         vm.update { it.copy(tutorialSeen = false) }
@@ -753,6 +760,29 @@ fun SettingsScreen(
                     }
                     cur.withReminderTimes(updated)
                 }
+            },
+        )
+    }
+
+    if (levelCheckDialog) {
+        val current = settings?.startLevel ?: Level.A1
+        app.ouilearn.ui.components.LevelCheckDialog(
+            current = current,
+            onDismiss = { levelCheckDialog = false },
+            onApply = { level ->
+                levelCheckDialog = false
+                vm.update { it.copy(startLevel = level) }
+            },
+        )
+    }
+
+    feedbackDialog?.let { isFeature ->
+        FeedbackDialog(
+            featureRequest = isFeature,
+            onDismiss = { feedbackDialog = null },
+            onSend = { title, details ->
+                feedbackDialog = null
+                Feedback.general(context, featureRequest = isFeature, title = title, details = details)
             },
         )
     }
@@ -931,13 +961,11 @@ private fun autoplayLabel(a: Autoplay) = stringResource(
 )
 
 @Composable
-private fun voiceLabel(v: VoiceAccent) = stringResource(
-    when (v) {
-        VoiceAccent.FollowRegion -> R.string.voice_follow
-        VoiceAccent.France -> R.string.region_france
-        VoiceAccent.Quebec -> R.string.region_quebec
-    },
-)
+private fun voiceLabel(v: VoiceAccent, region: Region) = when (v) {
+    VoiceAccent.FollowRegion -> stringResource(R.string.voice_follow_region, regionLabel(region))
+    VoiceAccent.France -> stringResource(R.string.region_france)
+    VoiceAccent.Quebec -> stringResource(R.string.region_quebec)
+}
 
 @Composable
 private fun speedLabel(a: AnimationSpeed) = stringResource(

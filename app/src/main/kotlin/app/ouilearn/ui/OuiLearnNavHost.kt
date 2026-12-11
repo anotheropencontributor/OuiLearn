@@ -55,6 +55,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
@@ -63,6 +64,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import kotlinx.coroutines.launch
 import androidx.navigation.toRoute
 import app.ouilearn.Launch
 import app.ouilearn.R
@@ -249,7 +251,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     onDone = {
                         nav.navigate(TodayRoute) { popUpTo<OnboardingRoute> { inclusive = true } }
                     },
-                    onTriage = { nav.push(back, TriageRoute) },
+                    onTriage = { nav.push(back, PickWordsRoute) },
                 )
             }
             composable<TodayRoute> { back ->
@@ -465,6 +467,22 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     )
                 }
             }
+        }
+
+        val container = (androidx.compose.ui.platform.LocalContext.current.applicationContext as app.ouilearn.OuiLearnApp).container
+        val liveSettings by container.settingsState.collectAsStateWithLifecycle()
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        if (onboarded && showBar && liveSettings?.tutorialSeen == false) {
+            app.ouilearn.ui.tutorial.TutorialDialog(
+                onDone = {
+                    scope.launch { container.settings.update { it.copy(tutorialSeen = true) } }
+                },
+                onShowTab = { idx ->
+                    tabs.getOrNull(idx)?.let { tab ->
+                        if (tabNow != idx) goToTab(tab)
+                    }
+                },
+            )
         }
     }
 

@@ -57,25 +57,32 @@ import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animMs
 
-private class Page(val title: Int, val body: Int)
+private class Page(val title: Int, val body: Int, val tabIndex: Int)
 
-/** In the order a new learner meets things: today's plan, a session, then everything else. */
+/** In the order a new learner meets things: today's plan, a session, then each tab in turn. */
 private val pages = listOf(
-    Page(R.string.tour_today_title, R.string.tour_today_body),
-    Page(R.string.tour_srs_title, R.string.tour_srs_body),
-    Page(R.string.tour_grading_title, R.string.tour_grading_body),
-    Page(R.string.tour_states_title, R.string.tour_states_body),
-    Page(R.string.tour_more_title, R.string.tour_more_body),
-    Page(R.string.tour_settings_title, R.string.tour_settings_body),
+    Page(R.string.tour_today_title, R.string.tour_today_body, tabIndex = 0),
+    Page(R.string.tour_srs_title, R.string.tour_srs_body, tabIndex = 0),
+    Page(R.string.tour_grading_title, R.string.tour_grading_body, tabIndex = 0),
+    Page(R.string.tour_states_title, R.string.tour_states_body, tabIndex = 2),
+    Page(R.string.tour_more_title, R.string.tour_more_body, tabIndex = 1),
+    Page(R.string.tour_settings_title, R.string.tour_settings_body, tabIndex = 4),
 )
 
 /** A short tour shown once after setup, and again from Settings. Every page can be skipped. */
 @Composable
-fun TutorialDialog(onDone: () -> Unit) {
+fun TutorialDialog(onDone: () -> Unit, onShowTab: (Int) -> Unit = {}) {
     var page by rememberSaveable { mutableIntStateOf(0) }
     val animate = LocalAnimations.current
     val ms = animMs(300)
-    Dialog(onDismissRequest = onDone, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    androidx.compose.runtime.LaunchedEffect(page) {
+        onShowTab(pages[page].tabIndex)
+    }
+    fun finish() {
+        onShowTab(0)
+        onDone()
+    }
+    Dialog(onDismissRequest = ::finish, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         androidx.activity.compose.BackHandler(enabled = page > 0) { page-- }
         Surface(
             shape = MaterialTheme.shapes.extraLarge,
@@ -128,7 +135,7 @@ fun TutorialDialog(onDone: () -> Unit) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     val secondary = Modifier.weight(1f, fill = false).padding(end = 4.dp)
                     if (page < pages.lastIndex) {
-                        TextButton(onClick = onDone, modifier = secondary) { Text(stringResource(R.string.tour_skip)) }
+                        TextButton(onClick = ::finish, modifier = secondary) { Text(stringResource(R.string.tour_skip)) }
                     } else if (page > 0) {
                         TextButton(onClick = { page-- }, modifier = secondary) { Text(stringResource(R.string.action_back)) }
                     }
@@ -138,7 +145,7 @@ fun TutorialDialog(onDone: () -> Unit) {
                             Spacer(Modifier.width(4.dp))
                         }
                         Button(
-                            onClick = { if (page < pages.lastIndex) page++ else onDone() },
+                            onClick = { if (page < pages.lastIndex) page++ else finish() },
                             modifier = Modifier.heightIn(min = 48.dp),
                         ) {
                             Text(stringResource(if (page < pages.lastIndex) R.string.action_next else R.string.tour_done))

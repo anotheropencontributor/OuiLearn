@@ -49,14 +49,15 @@ object Feedback {
         open(context, issueUrl("Card: ${entry.term} – ${problem.english.lowercase()}", body, "content"))
     }
 
-    fun general(context: Context, featureRequest: Boolean) {
+    fun general(context: Context, featureRequest: Boolean, title: String = "", details: String = "") {
         val body = buildString {
             appendLine(if (featureRequest) "**What would you like OuiLearn to do?**" else "**What happened?**")
             appendLine()
+            appendLine(details.ifBlank { if (featureRequest) "_Describe your idea._" else "_Describe what happened and how to reproduce it._" })
             appendLine()
             append(environment(context))
         }
-        open(context, issueUrl("", body, if (featureRequest) "enhancement" else "bug"))
+        open(context, issueUrl(title, body, if (featureRequest) "enhancement" else "bug"))
     }
 
     private fun environment(context: Context): String {

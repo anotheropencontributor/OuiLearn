@@ -219,10 +219,16 @@ fun SettingsScreen(
         }
     }
 
-    var query by rememberSaveable { mutableStateOf("") }
+    var query by remember { mutableStateOf("") }
     val trimmedQuery = query.trim()
-    var openName by rememberSaveable { mutableStateOf<String?>(null) }
+    var openName by remember { mutableStateOf<String?>(null) }
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose {
+            query = ""
+            openName = null
+        }
+    }
     var handledResetTick by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(resetTick) }
     LaunchedEffect(resetTick) {
         if (resetTick != handledResetTick) {
@@ -1048,7 +1054,7 @@ private fun AppearancePreviewCard(settings: app.ouilearn.data.Settings) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                app.ouilearn.ui.components.fr("J’habite près de la gare."),
+                app.ouilearn.ui.components.fr("Notre maison est près de la gare."),
                 style = exampleStyle.copy(
                     fontFamily = cardFont,
                     fontSize = exampleStyle.fontSize * settings.cardTextScale,

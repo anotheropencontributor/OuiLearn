@@ -226,10 +226,14 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
             }
 
             if (settings?.lessonRewards == true) {
+                var showRewards by rememberSaveable { mutableStateOf(false) }
                 val fsrsPoints = o.totalReviews * 2
                 val totalPoints = fsrsPoints + lessonRewards.first + activity.practicePoints
                 val totalStars = lessonRewards.second + activity.practiceStars
-                OutlinedCard(Modifier.fillMaxWidth().entrance(rememberEntrance(2))) {
+                OutlinedCard(
+                    onClick = { showRewards = true },
+                    modifier = Modifier.fillMaxWidth().entrance(rememberEntrance(2)),
+                ) {
                     Row(
                         Modifier.padding(16.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -252,7 +256,15 @@ fun StatsScreen(onOpenEntry: (String) -> Unit = {}) {
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
+                        Icon(
+                            androidx.compose.material.icons.Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
+                }
+                if (showRewards) {
+                    app.ouilearn.ui.components.RewardsBreakdownSheet(onDismiss = { showRewards = false })
                 }
             }
 

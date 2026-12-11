@@ -19,6 +19,7 @@
     <string name="action_edit">Edit</string>
     <string name="action_listen">Listen</string>
     <string name="action_stop_audio">Stop reading</string>
+    <string name="action_scroll_down">Scroll down</string>
     <string name="action_more">More options</string>
     <string name="action_open_entry">Open full entry</string>
     <string name="action_save">Save</string>
@@ -103,11 +104,34 @@
     <string name="flag_ignored_action">Don\'t show this again</string>
 
     <string name="section_regional">In France and Québec</string>
-    <string name="section_other_ways">Other ways to say it</string>
+    <string name="section_other_ways">Synonyms</string>
     <string name="section_opposites">Opposites</string>
     <string name="section_examples">Examples</string>
     <string name="section_notes">Usage notes</string>
     <string name="section_conjugations">Conjugations</string>
+    <string name="entry_also_verb_form">Also a verb form of %1$s</string>
+    <string name="rewards_sheet_intro">Optional points and stars earned across your daily reviews, lessons, and practice. Spaced repetition remains your main study queue.</string>
+    <string name="rewards_row_reviews">Card reviews (FSRS)</string>
+    <plurals name="rewards_count_reviews">
+        <item quantity="one">%d review</item>
+        <item quantity="other">%d reviews</item>
+    </plurals>
+    <plurals name="rewards_count_lessons">
+        <item quantity="one">%d lesson completed</item>
+        <item quantity="other">%d lessons completed</item>
+    </plurals>
+    <plurals name="rewards_count_readings">
+        <item quantity="one">%d passage read</item>
+        <item quantity="other">%d passages read</item>
+    </plurals>
+    <plurals name="rewards_count_gender">
+        <item quantity="one">%d correct answer</item>
+        <item quantity="other">%d correct answers</item>
+    </plurals>
+    <plurals name="rewards_count_rounds">
+        <item quantity="one">%d round completed</item>
+        <item quantity="other">%d rounds completed</item>
+    </plurals>
     <string name="conjugation_summary">Auxiliary: %1$s · Past participle: %2$s</string>
     <string name="conjugation_show">Show conjugations</string>
     <string name="conjugation_hide">Hide conjugations</string>

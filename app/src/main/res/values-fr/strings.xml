@@ -17,6 +17,7 @@
     <string name="action_edit">Modifier</string>
     <string name="action_listen">Écouter</string>
     <string name="action_stop_audio">Arrêter la lecture</string>
+    <string name="action_scroll_down">Défiler vers le bas</string>
     <string name="action_more">Plus d’options</string>
     <string name="action_open_entry">Ouvrir la fiche complète</string>
     <string name="action_save">Enregistrer</string>
@@ -109,11 +110,34 @@
     <string name="flag_ignored_action">Ne plus afficher</string>
 
     <string name="section_regional">En France et au Québec</string>
-    <string name="section_other_ways">D’autres façons de le dire</string>
+    <string name="section_other_ways">Synonymes</string>
     <string name="section_opposites">Contraires</string>
     <string name="section_examples">Exemples</string>
     <string name="section_notes">Remarques d’usage</string>
     <string name="section_conjugations">Conjugaison</string>
+    <string name="entry_also_verb_form">Aussi une forme verbale de %1$s</string>
+    <string name="rewards_sheet_intro">Points et étoiles facultatifs gagnés au fil de vos révisions, leçons et exercices. La répétition espacée reste votre file principale.</string>
+    <string name="rewards_row_reviews">Révisions de cartes (FSRS)</string>
+    <plurals name="rewards_count_reviews">
+        <item quantity="one">%d révision</item>
+        <item quantity="other">%d révisions</item>
+    </plurals>
+    <plurals name="rewards_count_lessons">
+        <item quantity="one">%d leçon terminée</item>
+        <item quantity="other">%d leçons terminées</item>
+    </plurals>
+    <plurals name="rewards_count_readings">
+        <item quantity="one">%d texte lu</item>
+        <item quantity="other">%d textes lus</item>
+    </plurals>
+    <plurals name="rewards_count_gender">
+        <item quantity="one">%d bonne réponse</item>
+        <item quantity="other">%d bonnes réponses</item>
+    </plurals>
+    <plurals name="rewards_count_rounds">
+        <item quantity="one">%d série terminée</item>
+        <item quantity="other">%d séries terminées</item>
+    </plurals>
     <string name="conjugation_summary">Auxiliaire : %1$s · Participe passé : %2$s</string>
     <string name="conjugation_show">Afficher la conjugaison</string>
     <string name="conjugation_hide">Masquer la conjugaison</string>

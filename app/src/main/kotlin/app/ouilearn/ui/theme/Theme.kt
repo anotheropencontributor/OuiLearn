@@ -148,10 +148,11 @@ private fun ColorScheme.black() = copy(
     background = Color.Black,
     surface = Color.Black,
     surfaceContainerLowest = Color.Black,
-    surfaceContainerLow = Color(0xFF0A0A0C),
-    surfaceContainer = Color(0xFF111114),
-    surfaceContainerHigh = Color(0xFF18181C),
-    surfaceContainerHighest = Color(0xFF202024),
+    surfaceContainerLow = Color(0xFF141418),
+    surfaceContainer = Color(0xFF1B1B20),
+    surfaceContainerHigh = Color(0xFF24242B),
+    surfaceContainerHighest = Color(0xFF2E2E37),
+    outlineVariant = Color(0xFF3E3E4A),
 )
 
 private fun ColorScheme.contrasted() = copy(

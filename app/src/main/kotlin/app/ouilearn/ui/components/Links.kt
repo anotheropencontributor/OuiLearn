@@ -231,6 +231,7 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
                 }
                 info.sliders.forEach { slider ->
                     val current = slider.get(s).coerceIn(slider.range.start, slider.range.endInclusive)
+                    var local by androidx.compose.runtime.remember(current) { androidx.compose.runtime.mutableFloatStateOf(current) }
                     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
                         androidx.compose.foundation.layout.Row(
                             Modifier.fillMaxWidth(),
@@ -238,14 +239,15 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
                         ) {
                             Text(stringResource(slider.title), style = MaterialTheme.typography.bodyLarge)
                             Text(
-                                slider.format(current),
+                                slider.format(local),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.primary,
                             )
                         }
                         androidx.compose.material3.Slider(
-                            value = current,
-                            onValueChange = { vm.setSlider(slider, it) },
+                            value = local,
+                            onValueChange = { local = it },
+                            onValueChangeFinished = { vm.setSlider(slider, local) },
                             valueRange = slider.range,
                             steps = slider.steps,
                         )

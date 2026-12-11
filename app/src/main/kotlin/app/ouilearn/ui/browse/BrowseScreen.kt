@@ -140,7 +140,7 @@ data class BrowseFilter(
     val type: EntryType? = null,
     val region: Region? = null,
     val customOnly: Boolean = false,
-    val includeGrammar: Boolean = false,
+    val includeGrammar: Boolean = true,
     val includeVerbForms: Boolean = false,
     val sort: BrowseSort = BrowseSort.Level,
 ) {
@@ -148,7 +148,10 @@ data class BrowseFilter(
         get() = status != null || level != null || type != null || region != null || customOnly
 
     val activeCount: Int
-        get() = listOf(status != null, level != null, type != null, region != null, customOnly, includeGrammar, includeVerbForms).count { it }
+        get() = listOf(status != null, level != null, type != null, region != null, customOnly, !includeGrammar, includeVerbForms).count { it }
+
+    val canReset: Boolean
+        get() = activeCount > 0 || sort != BrowseSort.Level
 }
 
 typealias BrowseSearch = app.ouilearn.core.text.BrowseSearch
@@ -304,6 +307,7 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             BrowseItem.Entry(BrowseRow(row, if (showForm) surface else null))
         }
 
+        val deckTerms = rememberDeckTerms(rows)
         val grammarItems = when {
             f.hasNarrowingFilter -> emptyList()
             !search.isEmpty -> {
@@ -319,7 +323,8 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             }
             f.includeGrammar -> marker.allGrammarWords()
             else -> emptyList()
-        }.map { BrowseItem.Grammar(it) }
+        }.filter { g -> g.term.lowercase().replace('’', '\'') !in deckTerms }
+            .map { BrowseItem.Grammar(it) }
 
         val verbFormItems = if (f.includeVerbForms) {
             verbForms.filter { vf ->
@@ -343,6 +348,11 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    private fun rememberDeckTerms(rows: List<EntryRow>): Set<String> =
+        rows.mapTo(HashSet(rows.size)) {
+            it.term.lowercase().replace('’', '\'').substringBefore(" +").substringBefore(" (").trim()
+        }
+
     fun query(q: String) = filter.update { it.copy(query = q) }
     fun status(s: Status?) = filter.update { it.copy(status = if (it.status == s) null else s) }
     fun level(l: Level?) = filter.update { it.copy(level = if (it.level == l) null else l) }
@@ -353,7 +363,16 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
     fun toggleVerbForms() = filter.update { it.copy(includeVerbForms = !it.includeVerbForms) }
     fun sort(s: BrowseSort) = filter.update { it.copy(sort = s) }
     fun clearFilters() = filter.update {
-        it.copy(status = null, level = null, type = null, region = null, customOnly = false, includeGrammar = false, includeVerbForms = false)
+        it.copy(
+            status = null,
+            level = null,
+            type = null,
+            region = null,
+            customOnly = false,
+            includeGrammar = true,
+            includeVerbForms = false,
+            sort = BrowseSort.Level,
+        )
     }
 }
 
@@ -437,7 +456,7 @@ fun BrowseScreen(
                 item {
                     Box {
                         FilterChip(
-                            selected = filter.sort != BrowseSort.Level,
+                            selected = false,
                             onClick = { showSort = true },
                             label = { Text(sortLabel(filter.sort)) },
                             leadingIcon = {
@@ -481,14 +500,11 @@ fun BrowseScreen(
                         },
                     )
                 }
-                if (filter.includeGrammar) {
+                if (filter.canReset) {
                     item {
-                        FilterChip(
-                            selected = true,
-                            onClick = vm::toggleGrammar,
-                            label = { Text(stringResource(R.string.browse_include_grammar_chip)) },
-                            trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                        )
+                        TextButton(onClick = vm::clearFilters) {
+                            Text(stringResource(R.string.browse_clear_filters))
+                        }
                     }
                 }
                 if (filter.includeVerbForms) {
@@ -591,25 +607,34 @@ fun BrowseScreen(
                         when (item) {
                             is BrowseItem.Grammar -> {
                                 val g = item.word
-                                OutlinedCard(
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = 16.dp, vertical = 6.dp),
-                                ) {
-                                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                            Text(fr(g.term), style = MaterialTheme.typography.titleMedium)
-                                            Tag(
-                                                stringResource(R.string.browse_grammar_word),
-                                                MaterialTheme.colorScheme.surfaceContainerHighest,
-                                                MaterialTheme.colorScheme.onSurfaceVariant,
-                                            )
-                                        }
-                                        Text(g.gloss, style = MaterialTheme.typography.bodyMedium)
-                                        g.note?.let {
-                                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        }
-                                    }
+                                Column(if (animate) Modifier.animateItem(fadeInSpec = fade, placementSpec = move, fadeOutSpec = fade) else Modifier) {
+                                    ListItem(
+                                        headlineContent = {
+                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                                                Text(fr(g.term), modifier = Modifier.weight(1f, fill = false))
+                                                Tag(
+                                                    stringResource(R.string.browse_grammar_word),
+                                                    MaterialTheme.colorScheme.surfaceContainerHighest,
+                                                    MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                            }
+                                        },
+                                        supportingContent = {
+                                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                                Text(g.gloss, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                                g.note?.let {
+                                                    Text(
+                                                        it,
+                                                        style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                        maxLines = 2,
+                                                        overflow = TextOverflow.Ellipsis,
+                                                    )
+                                                }
+                                            }
+                                        },
+                                    )
+                                    HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                                 }
                             }
                             is BrowseItem.VerbForm -> {

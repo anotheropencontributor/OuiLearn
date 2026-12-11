@@ -41,8 +41,12 @@ class Sounds(context: Context) {
     private val app = context.applicationContext
     private val audio = app.getSystemService(AudioManager::class.java)
     private var pool: SoundPool? = null
+    private var previewPool: SoundPool? = null
     private val ids = mutableMapOf<Sound, Int>()
     private val loaded = mutableSetOf<Int>()
+    private var previewId: Int? = null
+    private var previewLoaded = false
+    private var previewWaiting: Pair<Float, Long>? = null
 
     /** A sound asked for before it had loaded: its sample, volume and when it was asked for. */
     private var waiting: Triple<Int, Float, Long>? = null
@@ -57,6 +61,34 @@ class Sounds(context: Context) {
         // SoundPool loads in the background and quietly drops a sound played before it is ready,
         // which lost the first sound after the app started. That one now waits for its file.
         if (id in loaded) p.play(id, volume, volume, 1, 0, 1f) else waiting = Triple(id, volume, SystemClock.uptimeMillis())
+    }
+
+    /**
+     * Explicit sound test from Settings: plays on the media stream (like voice playback) so the
+     * learner can always hear the volume they picked even if their ringer is on vibrate.
+     */
+    @Synchronized
+    fun preview(volume: Float) {
+        val level = (Sound.Correct.volume * volume).coerceIn(0f, 1f)
+        val p = previewPool ?: run {
+            val attrs = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_MEDIA)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
+            SoundPool.Builder().setMaxStreams(1).setAudioAttributes(attrs).build().also { created ->
+                created.setOnLoadCompleteListener { loader, sample, status ->
+                    onPreviewLoaded(loader, sample, status)
+                }
+                previewId = created.load(app, Sound.Correct.res, 1)
+                previewPool = created
+            }
+        }
+        val id = previewId ?: return
+        if (previewLoaded) {
+            p.play(id, level, level, 1, 0, 1f)
+        } else {
+            previewWaiting = level to SystemClock.uptimeMillis()
+        }
     }
 
     /** Loads the sounds, ahead of time when they're on, so learners who keep them off pay nothing. */
@@ -85,7 +117,17 @@ class Sounds(context: Context) {
         if (SystemClock.uptimeMillis() - askedAt < LATE_MS) loader.play(id, volume, volume, 1, 0, 1f)
     }
 
+    @Synchronized
+    private fun onPreviewLoaded(loader: SoundPool, sample: Int, status: Int) {
+        if (status != 0 || sample != previewId) return
+        previewLoaded = true
+        val (volume, askedAt) = previewWaiting ?: return
+        previewWaiting = null
+        if (SystemClock.uptimeMillis() - askedAt < PREVIEW_LATE_MS) loader.play(sample, volume, volume, 1, 0, 1f)
+    }
+
     private companion object {
         const val LATE_MS = 600L
+        const val PREVIEW_LATE_MS = 2_000L
     }
 }

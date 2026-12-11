@@ -124,8 +124,8 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     /** Plays the right-answer sound at [volume], so the learner hears the volume they picked. */
-    fun previewSound(volume: Float) = viewModelScope.launch {
-        container.sounds.play(Sound.Correct, container.settings.current().copy(soundEffects = true, soundVolume = volume))
+    fun previewSound(volume: Float) {
+        container.sounds.preview(volume)
     }
 
     fun export(uri: Uri, expectEncrypted: Boolean = false) {

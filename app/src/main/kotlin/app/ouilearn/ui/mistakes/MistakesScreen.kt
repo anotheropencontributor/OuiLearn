@@ -92,7 +92,14 @@ internal fun BackBar(title: String, onBack: () -> Unit, actions: @Composable Row
 @Composable
 fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: () -> Unit, onGender: () -> Unit) {
     val file = mistakeFile()
-    Scaffold(topBar = { BackBar(stringResource(R.string.mistakes_title), onBack) { InfoButton(FeatureInfo.Mistakes) } }) { padding ->
+    Scaffold(
+        topBar = {
+            BackBar(stringResource(R.string.mistakes_title), onBack) {
+                app.ouilearn.ui.components.RewardsButton()
+                InfoButton(FeatureInfo.Mistakes)
+            }
+        },
+    ) { padding ->
         val data = file ?: return@Scaffold
         LazyColumn(
             Modifier.padding(padding).fillMaxSize(),

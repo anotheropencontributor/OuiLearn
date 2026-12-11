@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -57,16 +58,16 @@ import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animMs
 
-private class Page(val title: Int, val body: Int, val tabIndex: Int)
+private class Page(val title: Int, val body: Int, val tabIndex: Int, val tabLabel: Int)
 
 /** In the order a new learner meets things: today's plan, a session, then each tab in turn. */
 private val pages = listOf(
-    Page(R.string.tour_today_title, R.string.tour_today_body, tabIndex = 0),
-    Page(R.string.tour_srs_title, R.string.tour_srs_body, tabIndex = 0),
-    Page(R.string.tour_grading_title, R.string.tour_grading_body, tabIndex = 0),
-    Page(R.string.tour_states_title, R.string.tour_states_body, tabIndex = 2),
-    Page(R.string.tour_more_title, R.string.tour_more_body, tabIndex = 1),
-    Page(R.string.tour_settings_title, R.string.tour_settings_body, tabIndex = 4),
+    Page(R.string.tour_today_title, R.string.tour_today_body, tabIndex = 0, tabLabel = R.string.nav_today),
+    Page(R.string.tour_srs_title, R.string.tour_srs_body, tabIndex = 0, tabLabel = R.string.nav_today),
+    Page(R.string.tour_grading_title, R.string.tour_grading_body, tabIndex = 0, tabLabel = R.string.nav_today),
+    Page(R.string.tour_states_title, R.string.tour_states_body, tabIndex = 2, tabLabel = R.string.nav_browse),
+    Page(R.string.tour_more_title, R.string.tour_more_body, tabIndex = 1, tabLabel = R.string.nav_phrasebook),
+    Page(R.string.tour_settings_title, R.string.tour_settings_body, tabIndex = 4, tabLabel = R.string.nav_settings),
 )
 
 /** A short tour shown once after setup, and again from Settings. Every page can be skipped. */
@@ -82,73 +83,103 @@ fun TutorialDialog(onDone: () -> Unit, onShowTab: (Int) -> Unit = {}) {
         onShowTab(0)
         onDone()
     }
-    Dialog(onDismissRequest = ::finish, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(
+        onDismissRequest = ::finish,
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+    ) {
+        // Keep the scrim light and dock the card near the bottom so the learner can see the live
+        // tab switching above it instead of a dark overlay hiding the screen.
+        val dialogWindow = (androidx.compose.ui.platform.LocalView.current.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window
+        androidx.compose.runtime.SideEffect {
+            dialogWindow?.setDimAmount(0.22f)
+        }
         androidx.activity.compose.BackHandler(enabled = page > 0) { page-- }
-        Surface(
-            shape = MaterialTheme.shapes.extraLarge,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            modifier = Modifier.padding(24.dp).fillMaxWidth(),
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight()
+                .padding(start = 16.dp, end = 16.dp, bottom = 92.dp),
+            contentAlignment = Alignment.BottomCenter,
         ) {
-            // Swiping turns the pages too, like the Next and Back buttons.
-            Column(
-                Modifier
-                    .sideSwipe(accepts = { (if (it == Swipe.Next) page + 1 else page - 1) in pages.indices }) {
-                        page += if (it == Swipe.Next) 1 else -1
-                    }
-                    .padding(24.dp),
+            Surface(
+                shape = MaterialTheme.shapes.extraLarge,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                tonalElevation = 6.dp,
+                shadowElevation = 8.dp,
+                modifier = Modifier.fillMaxWidth(),
             ) {
-                Text(
-                    stringResource(R.string.tour_counter, page + 1, pages.size),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(Modifier.heightIn(min = 8.dp))
-                AnimatedContent(
-                    targetState = page,
-                    transitionSpec = {
-                        if (animate) sideStep(targetState > initialState, ms) else EnterTransition.None togetherWith ExitTransition.None
-                    },
-                    label = "tour",
-                ) { p ->
-                    val scroll = rememberScrollState()
-                    app.ouilearn.ui.components.ScrollCueBox(
-                        state = scroll,
-                        fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp, max = 420.dp),
+                // Swiping turns the pages too, like the Next and Back buttons.
+                Column(
+                    Modifier
+                        .sideSwipe(accepts = { (if (it == Swipe.Next) page + 1 else page - 1) in pages.indices }) {
+                            page += if (it == Swipe.Next) 1 else -1
+                        }
+                        .padding(20.dp),
+                ) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Column(
-                            Modifier
-                                .fillMaxWidth()
-                                .verticalScroll(scroll)
-                                .padding(end = 8.dp, bottom = 20.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        app.ouilearn.ui.components.Tag(
+                            stringResource(pages[page].tabLabel),
+                            MaterialTheme.colorScheme.primaryContainer,
+                            MaterialTheme.colorScheme.onPrimaryContainer,
+                        )
+                        Text(
+                            stringResource(R.string.tour_counter, page + 1, pages.size),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Spacer(Modifier.heightIn(min = 10.dp))
+                    AnimatedContent(
+                        targetState = page,
+                        transitionSpec = {
+                            if (animate) sideStep(targetState > initialState, ms) else EnterTransition.None togetherWith ExitTransition.None
+                        },
+                        label = "tour",
+                    ) { p ->
+                        val scroll = rememberScrollState()
+                        app.ouilearn.ui.components.ScrollCueBox(
+                            state = scroll,
+                            fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 110.dp, max = 230.dp),
                         ) {
-                            Text(stringResource(pages[p].title), style = MaterialTheme.typography.headlineSmall)
-                            Text(stringResource(pages[p].body), style = MaterialTheme.typography.bodyLarge)
+                            Column(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .verticalScroll(scroll)
+                                    .padding(end = 8.dp, bottom = 16.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Text(stringResource(pages[p].title), style = MaterialTheme.typography.titleLarge)
+                                Text(stringResource(pages[p].body), style = MaterialTheme.typography.bodyMedium)
+                            }
                         }
                     }
-                }
-                Spacer(Modifier.heightIn(min = 16.dp))
-                Dots(page)
-                Spacer(Modifier.heightIn(min = 16.dp))
-                // The left button gives way first, so Next never breaks mid-word in French or at large text sizes.
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    val secondary = Modifier.weight(1f, fill = false).padding(end = 4.dp)
-                    if (page < pages.lastIndex) {
-                        TextButton(onClick = ::finish, modifier = secondary) { Text(stringResource(R.string.tour_skip)) }
-                    } else if (page > 0) {
-                        TextButton(onClick = { page-- }, modifier = secondary) { Text(stringResource(R.string.action_back)) }
-                    }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (page > 0 && page < pages.lastIndex) {
-                            TextButton(onClick = { page-- }) { Text(stringResource(R.string.action_back)) }
-                            Spacer(Modifier.width(4.dp))
+                    Spacer(Modifier.heightIn(min = 12.dp))
+                    Dots(page)
+                    Spacer(Modifier.heightIn(min = 12.dp))
+                    // The left button gives way first, so Next never breaks mid-word in French or at large text sizes.
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                        val secondary = Modifier.weight(1f, fill = false).padding(end = 4.dp)
+                        if (page < pages.lastIndex) {
+                            TextButton(onClick = ::finish, modifier = secondary) { Text(stringResource(R.string.tour_skip)) }
+                        } else if (page > 0) {
+                            TextButton(onClick = { page-- }, modifier = secondary) { Text(stringResource(R.string.action_back)) }
                         }
-                        Button(
-                            onClick = { if (page < pages.lastIndex) page++ else finish() },
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(if (page < pages.lastIndex) R.string.action_next else R.string.tour_done))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (page > 0 && page < pages.lastIndex) {
+                                TextButton(onClick = { page-- }) { Text(stringResource(R.string.action_back)) }
+                                Spacer(Modifier.width(4.dp))
+                            }
+                            Button(
+                                onClick = { if (page < pages.lastIndex) page++ else finish() },
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) {
+                                Text(stringResource(if (page < pages.lastIndex) R.string.action_next else R.string.tour_done))
+                            }
                         }
                     }
                 }

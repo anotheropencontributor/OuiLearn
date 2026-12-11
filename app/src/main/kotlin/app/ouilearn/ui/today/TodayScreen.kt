@@ -269,6 +269,10 @@ fun TodayScreen(
                     Button(
                         onClick = onStudy,
                         enabled = hasWork,
+                        colors = ButtonDefaults.buttonColors(
+                            disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                     ) {
                         Icon(Icons.Outlined.PlayArrow, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
@@ -396,7 +400,7 @@ private fun ReadingCard(text: ReadingText, onOpen: () -> Unit, modifier: Modifie
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    stringResource(R.string.today_reading_title),
+                    "${stringResource(R.string.today_reading_title)} · ${text.level.name}",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -411,8 +415,6 @@ private fun ReadingCard(text: ReadingText, onOpen: () -> Unit, modifier: Modifie
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Spacer(Modifier.width(12.dp))
-            Text(text.level.name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
     }
 }
@@ -427,7 +429,11 @@ private fun LessonCard(lesson: Lesson, lessons: LessonsUi, french: Boolean, onOp
                 IconBadge(Icons.Outlined.School)
                 Spacer(Modifier.width(16.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(stringResource(R.string.today_lesson_title), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text(
+                        "${stringResource(R.string.today_lesson_title)} · ${lesson.level.name}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
                     Text(lesson.title(french), style = MaterialTheme.typography.titleMedium)
                     Text(lesson.goal(french), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (known > 0) {
@@ -438,8 +444,6 @@ private fun LessonCard(lesson: Lesson, lessons: LessonsUi, french: Boolean, onOp
                         )
                     }
                 }
-                Spacer(Modifier.width(12.dp))
-                Text(lesson.level.name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             }
             Spacer(Modifier.height(12.dp))
             OutlinedButton(onClick = onAll, modifier = Modifier.fillMaxWidth()) {
@@ -460,18 +464,25 @@ private fun EasierWordsCard(
     modifier: Modifier = Modifier,
 ) {
     OutlinedCard(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconBadge(Icons.Outlined.FilterList)
-                Spacer(Modifier.width(16.dp))
+                Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(stringResource(R.string.today_triage_title), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.today_triage_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        pluralStringResource(R.plurals.today_triage_count, count, count),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
                 }
-                Spacer(Modifier.width(12.dp))
-                Text(pluralStringResource(R.plurals.today_triage_count, count, count), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 InfoButton(FeatureInfo.EasierWords)
             }
+            Text(
+                stringResource(R.string.today_triage_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Row(
                 Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -484,7 +495,7 @@ private fun EasierWordsCard(
                 ) {
                     Text(stringResource(R.string.today_easier_pick), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 }
-                OutlinedButton(
+                FilledTonalButton(
                     onClick = onSort,
                     contentPadding = pad,
                     modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),

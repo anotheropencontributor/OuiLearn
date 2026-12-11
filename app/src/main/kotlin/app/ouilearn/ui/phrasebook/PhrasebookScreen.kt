@@ -141,6 +141,7 @@ fun PhrasebookScreen(
                 TopAppBar(
                     title = { Text(stringResource(R.string.nav_phrasebook)) },
                     actions = {
+                        app.ouilearn.ui.components.RewardsButton()
                         InfoButton(
                             when (tab) {
                                 0 -> FeatureInfo.Lessons

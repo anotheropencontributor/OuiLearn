@@ -8638,10 +8638,14 @@ lesson c1-presentation
 lesson c1-register
 lesson c1-slang
 lesson c1-subjunctive
+topic city
+topic clothing
 topic culture
+topic daily-life
 topic education
 topic emotions
 topic environment
+topic family
 topic food
 topic health
 topic housing
@@ -8649,8 +8653,11 @@ topic law
 topic money
 topic news
 topic politics
+topic shopping
 topic slang
+topic sports
 topic tech
 topic texting
 topic travel
+topic weather
 topic work

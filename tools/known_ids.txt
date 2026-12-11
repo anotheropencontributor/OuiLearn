@@ -8327,6 +8327,7 @@ entry tp-abstention
 entry tp-adopter-une-loi
 entry tp-appli
 entry tp-arret-maladie
+entry tp-articulation
 entry tp-assemblee-nationale
 entry tp-attraper-froid
 entry tp-avoir-de-la-misere
@@ -8349,6 +8350,7 @@ entry tp-c-est-malade
 entry tp-c-est-mort
 entry tp-c-est-par-ou
 entry tp-ca-passe-creme
+entry tp-candidature-spontanee
 entry tp-canicule
 entry tp-carte-bancaire
 entry tp-carte-menu
@@ -8395,6 +8397,7 @@ entry tp-en-mode
 entry tp-en-vigueur
 entry tp-energies-renouvelables
 entry tp-enregistrer-bagages
+entry tp-entorse
 entry tp-especes
 entry tp-etat-des-lieux
 entry tp-etre-brule
@@ -8414,6 +8417,7 @@ entry tp-faire-les-courses
 entry tp-faire-revenir
 entry tp-faire-un-tabac
 entry tp-feux-de-foret
+entry tp-fiche-de-paie
 entry tp-fin-du-mois
 entry tp-flambee-des-prix
 entry tp-fonction-publique
@@ -8428,6 +8432,7 @@ entry tp-hashtag
 entry tp-hebergement
 entry tp-heure-de-pointe
 entry tp-horaires
+entry tp-hypertension
 entry tp-ia
 entry tp-ia-generative
 entry tp-il-etait-une-fois
@@ -8464,6 +8469,7 @@ entry tp-mtn
 entry tp-navigateur
 entry tp-neutralite-carbone
 entry tp-oeuvre
+entry tp-offre-emploi
 entry tp-ordre-du-jour
 entry tp-ouf
 entry tp-pandemie
@@ -8480,6 +8486,7 @@ entry tp-podcast
 entry tp-pogner
 entry tp-polemique
 entry tp-porter-plainte
+entry tp-poser-sa-candidature
 entry tp-poser-un-conge
 entry tp-poser-un-lapin
 entry tp-pouvoir-d-achat
@@ -8506,6 +8513,7 @@ entry tp-remaniement
 entry tp-remplir-un-formulaire
 entry tp-rentree-litteraire
 entry tp-repas-quebec
+entry tp-repondre-a-une-offre
 entry tp-reseaux-sociaux
 entry tp-rib
 entry tp-romancier
@@ -8544,6 +8552,7 @@ entry tp-systeme-de-sante
 entry tp-taux-d-interet
 entry tp-teletravail
 entry tp-temps-d-attente
+entry tp-tension-arterielle
 entry tp-tiguidou
 entry tp-titre-de-sejour
 entry tp-tkt

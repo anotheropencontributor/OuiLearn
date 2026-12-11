@@ -168,10 +168,9 @@
 
     <string name="browse_search">Chercher en français ou en anglais</string>
     <string name="browse_matched_form">Correspond à « %1$s »</string>
-    <string name="browse_grammar_word">Mot grammatical</string>
-    <string name="browse_include_grammar">Mots grammaticaux</string>
-    <string name="browse_include_grammar_help">Articles, pronoms, prépositions et connecteurs</string>
-    <string name="browse_include_grammar_chip">+ Mots grammaticaux</string>
+    <string name="browse_grammar_word">Référence</string>
+    <string name="browse_include_grammar">Mots de référence</string>
+    <string name="browse_include_grammar_help">Mots-outils, nombres et expressions courantes hors des paquets de cartes</string>
     <string name="browse_include_verb_forms">Formes verbales conjuguées</string>
     <string name="browse_include_verb_forms_help">Formes conjuguées comme aboie, irai ou suis avec les verbes de base</string>
     <string name="browse_include_verb_forms_chip">+ Formes verbales</string>
@@ -459,8 +458,8 @@
     <string name="tour_srs_body">OuiLearn utilise la répétition espacée : chaque carte revient juste avant que vous ne l’oubliiez. Chaque fois que vous vous en souvenez, l’écart grandit : un jour, puis quelques jours, puis des semaines. Dix minutes par jour suffisent. Sauter un jour n’est pas grave : les cartes vous attendent.</string>
     <string name="tour_grading_title">Comment répondre</string>
     <string name="tour_grading_body">Essayez de retrouver la réponse, ou tapez-la si vous avez choisi de taper. Touchez ensuite Voir la réponse, et soyez honnête.\n\nÀ revoir : vous ne saviez pas. Elle revient dans quelques minutes.\nDifficile : vous l’avez trouvée, avec effort.\nCorrect : vous la saviez. C’est le choix le plus fréquent.\nFacile : trop facile ; elle attendra plus longtemps.\n\nLe petit délai sous chaque bouton indique quand la carte reviendra.</string>
-    <string name="tour_states_title">Marquer les cartes</string>
-    <string name="tour_states_body">Pendant l’étude, le menu en haut à droite (⋮) permet de dire à l’application ce que vous savez déjà. Les mêmes choix se trouvent sur la page de chaque carte dans Parcourir.\n\nJe le connais bien : la carte est marquée maîtrisée et ne revient que rarement, pour vérifier.\nJe le connais, mais pas bien : la carte est marquée fragile et revient demain.\nNe plus afficher : la carte est mise de côté. Vous pouvez la récupérer depuis sa page dans Parcourir.\n\nSi une traduction semble fausse ou incomplète, ouvrez la page de la carte et touchez l’icône de drapeau pour la signaler.</string>
+    <string name="tour_states_title">Parcourir et marquer</string>
+    <string name="tour_states_body">Cherchez n’importe quel mot en français ou en anglais, y compris les formes conjuguées comme suis ou aboie. Touchez un mot pour voir ses exemples, sa conjugaison et ses leçons, ou touchez + pour ajouter votre propre carte.\n\nSur la page d’une carte, ou depuis le menu (⋮) pendant l’étude, vous pouvez indiquer ce que vous savez déjà : Maîtrisé (revient rarement), Fragile (revient demain) ou Ne plus afficher (mis de côté jusqu’à ce que vous le réactiviez ici).\n\nSi une traduction semble fausse ou incomplète, ouvrez la carte et touchez le drapeau pour la signaler.</string>
     <string name="tour_more_title">D’autres façons de pratiquer</string>
     <string name="tour_more_body">Apprendre : des leçons de A1 à C1, chacune autour de quelque chose que vous voulez savoir dire, avec des exemples, une courte conversation et des exercices. Celles qui correspondent à votre niveau et aux mots que vous connaissez sont mises en avant. Le même onglet propose des contes et des poèmes à lire, et des expressions pour des situations réelles, du soutenu au familier. Touchez un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.\n\nErreurs fréquentes, sous Situations : les fautes les plus courantes des anglophones, expliquées, avec de petits exercices.\n\nThèmes : le vocabulaire du travail, de la santé, du voyage et plus, depuis Aujourd’hui ou les réglages.\n\nParcourir : cherchez dans toutes les cartes et ajoutez les vôtres.\n\nBalayez vers la gauche ou la droite pour passer d’un onglet à l’autre.</string>
     <string name="tour_settings_title">À votre façon</string>

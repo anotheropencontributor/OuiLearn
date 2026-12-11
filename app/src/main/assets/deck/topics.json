@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 12,
+ "version": 13,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -5812,6 +5812,2389 @@
      "en": "If the product is faulty, you can get a refund."
     }
    ]
+  },
+  {
+   "id": "tp-passer-un-entretien",
+   "term": "passer un entretien",
+   "level": "A2",
+   "en": [
+    "to have an interview"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai un entretien d'embauche mardi.",
+     "en": "I've got a job interview on Tuesday."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-periode-dessai",
+   "term": "une période d'essai",
+   "level": "B1",
+   "en": [
+    "a probationary period"
+   ],
+   "examples": [
+    {
+     "fr": "La période d'essai dure deux mois.",
+     "en": "The probationary period lasts two months."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-temps-plein",
+   "term": "à temps plein",
+   "level": "A2",
+   "en": [
+    "full-time"
+   ],
+   "examples": [
+    {
+     "fr": "Elle travaille à temps plein depuis janvier.",
+     "en": "She's been working full-time since January."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-temps-partiel",
+   "term": "à temps partiel",
+   "level": "A2",
+   "en": [
+    "part-time"
+   ],
+   "examples": [
+    {
+     "fr": "Il cherche un emploi à temps partiel.",
+     "en": "He's looking for a part-time job."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-fiche-de-poste",
+   "term": "une fiche de poste",
+   "level": "B2",
+   "en": [
+    "a job description"
+   ],
+   "examples": [
+    {
+     "fr": "La fiche de poste précise les responsabilités.",
+     "en": "The job description sets out the responsibilities."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-prendre-ses-fonctions",
+   "term": "prendre ses fonctions",
+   "level": "B2",
+   "en": [
+    "to take up a post"
+   ],
+   "examples": [
+    {
+     "fr": "La nouvelle directrice prendra ses fonctions lundi.",
+     "en": "The new director takes up her post on Monday."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-augmentation-salaire",
+   "term": "une augmentation de salaire",
+   "level": "B1",
+   "en": [
+    "a pay rise",
+    "a raise"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai demandé une augmentation de salaire.",
+     "en": "I asked for a pay rise."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-etre-en-conge-parental",
+   "term": "être en congé parental",
+   "level": "B2",
+   "en": [
+    "to be on parental leave"
+   ],
+   "examples": [
+    {
+     "fr": "Il est en congé parental jusqu'en septembre.",
+     "en": "He's on parental leave until September."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-avoir-de-la-fievre",
+   "term": "avoir de la fièvre",
+   "level": "A2",
+   "en": [
+    "to have a fever"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a de la fièvre depuis hier.",
+     "en": "She's had a fever since yesterday."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-etre-allergique-a",
+   "term": "être allergique à",
+   "level": "A2",
+   "en": [
+    "to be allergic to"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis allergique aux arachides.",
+     "en": "I'm allergic to peanuts."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-prendre-sa-temperature",
+   "term": "prendre sa température",
+   "level": "A2",
+   "en": [
+    "to take one's temperature"
+   ],
+   "examples": [
+    {
+     "fr": "Prends ta température avant d'appeler le médecin.",
+     "en": "Take your temperature before calling the doctor."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-etre-a-jeun",
+   "term": "être à jeun",
+   "level": "B1",
+   "en": [
+    "to be fasting",
+    "to have an empty stomach"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut être à jeun avant la prise de sang.",
+     "en": "You have to fast before the blood test."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-effet-secondaire",
+   "term": "un effet secondaire",
+   "level": "B1",
+   "en": [
+    "a side effect"
+   ],
+   "examples": [
+    {
+     "fr": "Ce médicament peut provoquer des effets secondaires.",
+     "en": "This medicine can cause side effects."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-salle-dattente",
+   "term": "une salle d'attente",
+   "level": "A2",
+   "en": [
+    "a waiting room"
+   ],
+   "examples": [
+    {
+     "fr": "La salle d'attente est au premier étage.",
+     "en": "The waiting room is on the first floor."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-avoir-des-vertiges",
+   "term": "avoir des vertiges",
+   "level": "B1",
+   "en": [
+    "to feel dizzy",
+    "to have vertigo"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai des vertiges quand je me lève trop vite.",
+     "en": "I feel dizzy when I stand up too quickly."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-etre-essouffle",
+   "term": "être essoufflé(e)",
+   "level": "B1",
+   "en": [
+    "to be out of breath"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis essoufflée après avoir monté les escaliers.",
+     "en": "I'm out of breath after climbing the stairs."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-douleur-chronique",
+   "term": "une douleur chronique",
+   "level": "B2",
+   "en": [
+    "chronic pain"
+   ],
+   "examples": [
+    {
+     "fr": "Il souffre de douleurs chroniques au dos.",
+     "en": "He suffers from chronic back pain."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-soins-dentaires",
+   "term": "les soins dentaires",
+   "level": "B1",
+   "en": [
+    "dental care"
+   ],
+   "examples": [
+    {
+     "fr": "Les soins dentaires peuvent coûter cher.",
+     "en": "Dental care can be expensive."
+    }
+   ],
+   "type": "word",
+   "gender": "mpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-bagage-a-main",
+   "term": "un bagage à main",
+   "level": "A2",
+   "en": [
+    "hand luggage",
+    "carry-on baggage"
+   ],
+   "examples": [
+    {
+     "fr": "Vous pouvez garder un bagage à main avec vous.",
+     "en": "You can keep one piece of hand luggage with you."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-carte-embarquement",
+   "term": "une carte d'embarquement",
+   "level": "A2",
+   "en": [
+    "a boarding pass"
+   ],
+   "examples": [
+    {
+     "fr": "Présentez votre carte d'embarquement à la porte.",
+     "en": "Show your boarding pass at the gate."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-louer-une-voiture",
+   "term": "louer une voiture",
+   "level": "A2",
+   "en": [
+    "to rent a car"
+   ],
+   "examples": [
+    {
+     "fr": "Nous allons louer une voiture à l'aéroport.",
+     "en": "We're going to rent a car at the airport."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-monter-dans",
+   "term": "monter dans (un véhicule)",
+   "level": "A2",
+   "en": [
+    "to get on",
+    "to board"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est montée dans le mauvais bus.",
+     "en": "She got on the wrong bus."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-etre-complet",
+   "term": "être complet / complète",
+   "level": "B1",
+   "en": [
+    "to be fully booked",
+    "to be sold out"
+   ],
+   "examples": [
+    {
+     "fr": "Désolé, le train de 18 h est complet.",
+     "en": "Sorry, the 6 p.m. train is full."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-chambre-double",
+   "term": "une chambre double",
+   "level": "A2",
+   "en": [
+    "a double room"
+   ],
+   "examples": [
+    {
+     "fr": "Avez-vous une chambre double pour deux nuits ?",
+     "en": "Do you have a double room for two nights ?"
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-taxe-de-sejour",
+   "term": "une taxe de séjour",
+   "level": "B1",
+   "en": [
+    "a tourist tax",
+    "a visitor's tax"
+   ],
+   "examples": [
+    {
+     "fr": "La taxe de séjour n'est pas comprise dans le prix.",
+     "en": "The tourist tax isn't included in the price."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-raper",
+   "term": "râper",
+   "level": "A2",
+   "en": [
+    "to grate"
+   ],
+   "examples": [
+    {
+     "fr": "Râpez le fromage au-dessus du plat.",
+     "en": "Grate the cheese over the dish."
+    }
+   ],
+   "type": "word",
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-hacher",
+   "term": "hacher",
+   "level": "B1",
+   "en": [
+    "to chop",
+    "to mince"
+   ],
+   "examples": [
+    {
+     "fr": "Hachez finement l'oignon.",
+     "en": "Finely chop the onion."
+    }
+   ],
+   "type": "word",
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-a-feu-doux",
+   "term": "à feu doux",
+   "level": "B1",
+   "en": [
+    "over a low heat"
+   ],
+   "examples": [
+    {
+     "fr": "Laissez mijoter à feu doux pendant vingt minutes.",
+     "en": "Leave to simmer over a low heat for twenty minutes."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-une-pincee-de",
+   "term": "une pincée de",
+   "level": "A2",
+   "en": [
+    "a pinch of"
+   ],
+   "examples": [
+    {
+     "fr": "Ajoutez une pincée de sel.",
+     "en": "Add a pinch of salt."
+    }
+   ],
+   "type": "construction"
+  },
+  {
+   "id": "tp-un-filet-de",
+   "term": "un filet de",
+   "level": "B1",
+   "en": [
+    "a drizzle of"
+   ],
+   "examples": [
+    {
+     "fr": "Ajoutez un filet d'huile d'olive.",
+     "en": "Add a drizzle of olive oil."
+    }
+   ],
+   "type": "construction"
+  },
+  {
+   "id": "tp-sans-gluten",
+   "term": "sans gluten",
+   "level": "A2",
+   "en": [
+    "gluten-free",
+    "without gluten"
+   ],
+   "examples": [
+    {
+     "fr": "Avez-vous un dessert sans gluten ?",
+     "en": "Do you have a gluten-free dessert ?"
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-allergie-alimentaire",
+   "term": "une allergie alimentaire",
+   "level": "B1",
+   "en": [
+    "a food allergy"
+   ],
+   "examples": [
+    {
+     "fr": "Signalez toute allergie alimentaire au personnel.",
+     "en": "Tell the staff about any food allergy."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-charges-comprises",
+   "term": "charges comprises",
+   "level": "B1",
+   "en": [
+    "utilities included",
+    "charges included"
+   ],
+   "examples": [
+    {
+     "fr": "Le loyer est de 900 euros, charges comprises.",
+     "en": "The rent is 900 euros, including utilities."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-depot-de-garantie",
+   "term": "un dépôt de garantie",
+   "level": "B1",
+   "en": [
+    "a security deposit"
+   ],
+   "examples": [
+    {
+     "fr": "Le dépôt de garantie est égal à un mois de loyer.",
+     "en": "The security deposit is equal to one month's rent."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-preavis",
+   "term": "un préavis",
+   "level": "B2",
+   "en": [
+    "notice period",
+    "notice"
+   ],
+   "examples": [
+    {
+     "fr": "Le locataire doit respecter un préavis de trois mois.",
+     "en": "The tenant must give three months' notice."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-fuite-deau",
+   "term": "une fuite d'eau",
+   "level": "A2",
+   "en": [
+    "a water leak"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a une fuite d'eau sous l'évier.",
+     "en": "There's a water leak under the sink."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-panne-de-chauffage",
+   "term": "une panne de chauffage",
+   "level": "B1",
+   "en": [
+    "a heating breakdown"
+   ],
+   "examples": [
+    {
+     "fr": "Nous n'avons plus de chauffage à cause d'une panne.",
+     "en": "We have no heating because of a breakdown."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-faire-reparer",
+   "term": "faire réparer",
+   "level": "A2",
+   "en": [
+    "to have something repaired"
+   ],
+   "examples": [
+    {
+     "fr": "Je dois faire réparer le lave-linge.",
+     "en": "I need to have the washing machine repaired."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-non-meuble",
+   "term": "non meublé(e)",
+   "level": "B1",
+   "en": [
+    "unfurnished"
+   ],
+   "examples": [
+    {
+     "fr": "L'appartement est loué non meublé.",
+     "en": "The apartment is rented unfurnished."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-voisinage",
+   "term": "le voisinage",
+   "level": "B1",
+   "en": [
+    "the neighbourhood",
+    "the neighbours"
+   ],
+   "examples": [
+    {
+     "fr": "Le voisinage est calme et agréable.",
+     "en": "The neighbourhood is quiet and pleasant."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-carte-de-debit",
+   "term": "une carte de débit",
+   "level": "A2",
+   "en": [
+    "a debit card"
+   ],
+   "examples": [
+    {
+     "fr": "Je paie avec ma carte de débit.",
+     "en": "I'll pay with my debit card."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-carte-de-credit",
+   "term": "une carte de crédit",
+   "level": "A2",
+   "en": [
+    "a credit card"
+   ],
+   "examples": [
+    {
+     "fr": "Vous acceptez les cartes de crédit ?",
+     "en": "Do you accept credit cards ?"
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-paiement-sans-contact",
+   "term": "un paiement sans contact",
+   "level": "B1",
+   "en": [
+    "a contactless payment"
+   ],
+   "examples": [
+    {
+     "fr": "Le paiement sans contact est accepté ici.",
+     "en": "Contactless payment is accepted here."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-releve-bancaire",
+   "term": "un relevé bancaire",
+   "level": "B1",
+   "en": [
+    "a bank statement"
+   ],
+   "examples": [
+    {
+     "fr": "Vérifiez votre relevé bancaire chaque mois.",
+     "en": "Check your bank statement every month."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-prelevement-automatique",
+   "term": "un prélèvement automatique",
+   "level": "B2",
+   "en": [
+    "a direct debit",
+    "an automatic payment"
+   ],
+   "examples": [
+    {
+     "fr": "Le loyer est payé par prélèvement automatique.",
+     "en": "The rent is paid by direct debit."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-frais-bancaires",
+   "term": "les frais bancaires",
+   "level": "B1",
+   "en": [
+    "bank charges",
+    "bank fees"
+   ],
+   "examples": [
+    {
+     "fr": "Cette banque facture peu de frais bancaires.",
+     "en": "This bank charges low fees."
+    }
+   ],
+   "type": "word",
+   "gender": "mpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-facture-impayee",
+   "term": "une facture impayée",
+   "level": "B2",
+   "en": [
+    "an unpaid bill"
+   ],
+   "examples": [
+    {
+     "fr": "Il a reçu un rappel pour une facture impayée.",
+     "en": "He received a reminder about an unpaid bill."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-payer-en-plusieurs-fois",
+   "term": "payer en plusieurs fois",
+   "level": "B1",
+   "en": [
+    "to pay in instalments"
+   ],
+   "examples": [
+    {
+     "fr": "Vous pouvez payer en trois fois sans frais.",
+     "en": "You can pay in three instalments at no extra cost."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-taux-interet",
+   "term": "un taux d'intérêt",
+   "level": "B2",
+   "en": [
+    "an interest rate"
+   ],
+   "examples": [
+    {
+     "fr": "Le taux d'intérêt de ce prêt est fixe.",
+     "en": "The interest rate on this loan is fixed."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-deposer-un-cheque",
+   "term": "déposer un chèque",
+   "level": "A2",
+   "en": [
+    "to deposit a cheque"
+   ],
+   "examples": [
+    {
+     "fr": "Je vais déposer le chèque à la banque.",
+     "en": "I'm going to deposit the cheque at the bank."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-justificatif-domicile",
+   "term": "un justificatif de domicile",
+   "level": "B1",
+   "en": [
+    "proof of address",
+    "proof of residence"
+   ],
+   "examples": [
+    {
+     "fr": "Une facture récente peut servir de justificatif de domicile.",
+     "en": "A recent bill can serve as proof of address."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-acte-naissance",
+   "term": "un acte de naissance",
+   "level": "B1",
+   "en": [
+    "a birth certificate"
+   ],
+   "examples": [
+    {
+     "fr": "Joignez une copie de votre acte de naissance.",
+     "en": "Attach a copy of your birth certificate."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-piece-identite",
+   "term": "une pièce d'identité",
+   "level": "A2",
+   "en": [
+    "an identity document",
+    "ID"
+   ],
+   "examples": [
+    {
+     "fr": "Veuillez présenter une pièce d'identité.",
+     "en": "Please show an identity document."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-casier-judiciaire",
+   "term": "un casier judiciaire",
+   "level": "B2",
+   "en": [
+    "a criminal record"
+   ],
+   "examples": [
+    {
+     "fr": "Certains emplois exigent un extrait de casier judiciaire.",
+     "en": "Some jobs require a criminal-record certificate."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-faire-appel",
+   "term": "faire appel",
+   "level": "B2",
+   "en": [
+    "to appeal"
+   ],
+   "examples": [
+    {
+     "fr": "L'avocat a décidé de faire appel du jugement.",
+     "en": "The lawyer decided to appeal the judgment."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-etre-condamne",
+   "term": "être condamné(e)",
+   "level": "B2",
+   "en": [
+    "to be convicted",
+    "to be sentenced"
+   ],
+   "examples": [
+    {
+     "fr": "Il a été condamné à une peine de prison.",
+     "en": "He was sentenced to a prison term."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-garde-a-vue",
+   "term": "une garde à vue",
+   "level": "B2",
+   "en": [
+    "police custody"
+   ],
+   "examples": [
+    {
+     "fr": "Le suspect a été placé en garde à vue.",
+     "en": "The suspect was placed in police custody."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-date-limite",
+   "term": "une date limite",
+   "level": "A2",
+   "en": [
+    "a deadline",
+    "a closing date"
+   ],
+   "examples": [
+    {
+     "fr": "La date limite de dépôt du dossier est vendredi.",
+     "en": "The deadline for submitting the application is Friday."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-se-connecter-a",
+   "term": "se connecter à",
+   "level": "A2",
+   "en": [
+    "to log in to",
+    "to connect to"
+   ],
+   "examples": [
+    {
+     "fr": "Je n'arrive pas à me connecter au réseau.",
+     "en": "I can't connect to the network."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-se-deconnecter",
+   "term": "se déconnecter",
+   "level": "A2",
+   "en": [
+    "to log out",
+    "to disconnect"
+   ],
+   "examples": [
+    {
+     "fr": "Pensez à vous déconnecter après usage.",
+     "en": "Remember to log out after use."
+    }
+   ],
+   "type": "word",
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-nom-utilisateur",
+   "term": "un nom d'utilisateur",
+   "level": "A2",
+   "en": [
+    "a username"
+   ],
+   "examples": [
+    {
+     "fr": "Saisissez votre nom d'utilisateur.",
+     "en": "Enter your username."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-identifiant",
+   "term": "un identifiant",
+   "level": "B1",
+   "en": [
+    "a login",
+    "a user ID"
+   ],
+   "examples": [
+    {
+     "fr": "Votre identifiant figure dans le courriel de confirmation.",
+     "en": "Your login is in the confirmation email."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-lien-hypertexte",
+   "term": "un lien hypertexte",
+   "level": "B1",
+   "en": [
+    "a hyperlink"
+   ],
+   "examples": [
+    {
+     "fr": "Cliquez sur le lien hypertexte pour ouvrir la page.",
+     "en": "Click the hyperlink to open the page."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-mode-avion",
+   "term": "le mode avion",
+   "level": "A2",
+   "en": [
+    "airplane mode"
+   ],
+   "examples": [
+    {
+     "fr": "Activez le mode avion pendant le vol.",
+     "en": "Turn on airplane mode during the flight."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-hameconnage",
+   "term": "l'hameçonnage",
+   "level": "C1",
+   "en": [
+    "phishing"
+   ],
+   "examples": [
+    {
+     "fr": "Méfiez-vous des courriels d'hameçonnage.",
+     "en": "Beware of phishing emails."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-stockage-en-ligne",
+   "term": "le stockage en ligne",
+   "level": "B1",
+   "en": [
+    "online storage",
+    "cloud storage"
+   ],
+   "examples": [
+    {
+     "fr": "Le stockage en ligne permet d'accéder aux fichiers partout.",
+     "en": "Online storage lets you access files anywhere."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-biodiversite",
+   "term": "la biodiversité",
+   "level": "B2",
+   "en": [
+    "biodiversity"
+   ],
+   "examples": [
+    {
+     "fr": "La biodiversité est menacée par la destruction des habitats.",
+     "en": "Biodiversity is threatened by habitat destruction."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-espece-menacee",
+   "term": "une espèce menacée",
+   "level": "B1",
+   "en": [
+    "an endangered species"
+   ],
+   "examples": [
+    {
+     "fr": "Le panda géant est une espèce menacée.",
+     "en": "The giant panda is an endangered species."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-dechets-menagers",
+   "term": "les déchets ménagers",
+   "level": "B1",
+   "en": [
+    "household waste"
+   ],
+   "examples": [
+    {
+     "fr": "Les déchets ménagers doivent être triés.",
+     "en": "Household waste must be sorted."
+    }
+   ],
+   "type": "word",
+   "gender": "mpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-compost",
+   "term": "le compost",
+   "level": "A2",
+   "en": [
+    "compost"
+   ],
+   "examples": [
+    {
+     "fr": "Les épluchures peuvent aller dans le compost.",
+     "en": "Vegetable peelings can go in the compost."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-energies-fossiles",
+   "term": "les énergies fossiles",
+   "level": "B2",
+   "en": [
+    "fossil fuels"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut réduire notre dépendance aux énergies fossiles.",
+     "en": "We need to reduce our dependence on fossil fuels."
+    }
+   ],
+   "type": "word",
+   "gender": "fpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-panneau-solaire",
+   "term": "un panneau solaire",
+   "level": "B1",
+   "en": [
+    "a solar panel"
+   ],
+   "examples": [
+    {
+     "fr": "Ils ont installé des panneaux solaires sur le toit.",
+     "en": "They installed solar panels on the roof."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-tri-selectif",
+   "term": "le tri sélectif",
+   "level": "B1",
+   "en": [
+    "recycling",
+    "waste sorting"
+   ],
+   "examples": [
+    {
+     "fr": "Le tri sélectif est obligatoire dans cette commune.",
+     "en": "Waste sorting is compulsory in this municipality."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-voie-cyclable",
+   "term": "une voie cyclable",
+   "level": "B1",
+   "en": [
+    "a cycle lane",
+    "a bike path"
+   ],
+   "examples": [
+    {
+     "fr": "La ville aménage une nouvelle voie cyclable.",
+     "en": "The city is building a new cycle lane."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-vote-blanc",
+   "term": "un vote blanc",
+   "level": "B2",
+   "en": [
+    "a blank vote"
+   ],
+   "examples": [
+    {
+     "fr": "Le vote blanc est comptabilisé séparément des suffrages exprimés.",
+     "en": "Blank votes are counted separately from valid votes."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-taux-participation",
+   "term": "un taux de participation",
+   "level": "B2",
+   "en": [
+    "a voter turnout rate"
+   ],
+   "examples": [
+    {
+     "fr": "Le taux de participation a augmenté.",
+     "en": "Voter turnout has increased."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-campagne-electorale",
+   "term": "une campagne électorale",
+   "level": "B1",
+   "en": [
+    "an election campaign"
+   ],
+   "examples": [
+    {
+     "fr": "La campagne électorale commence officiellement lundi.",
+     "en": "The election campaign officially begins on Monday."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-droit-de-vote",
+   "term": "le droit de vote",
+   "level": "A2",
+   "en": [
+    "the right to vote"
+   ],
+   "examples": [
+    {
+     "fr": "Le droit de vote est un droit fondamental.",
+     "en": "The right to vote is a fundamental right."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-pouvoir-executif",
+   "term": "le pouvoir exécutif",
+   "level": "B2",
+   "en": [
+    "the executive branch"
+   ],
+   "examples": [
+    {
+     "fr": "Le pouvoir exécutif met en œuvre les lois.",
+     "en": "The executive branch implements the laws."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-collectivite-territoriale",
+   "term": "une collectivité territoriale",
+   "level": "C1",
+   "en": [
+    "a local authority"
+   ],
+   "examples": [
+    {
+     "fr": "Les collectivités territoriales gèrent certains services publics.",
+     "en": "Local authorities manage some public services."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-avoir-confiance-en",
+   "term": "avoir confiance en",
+   "level": "A2",
+   "en": [
+    "to trust",
+    "to have confidence in"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai confiance en toi.",
+     "en": "I trust you."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-se-mettre-en-colere",
+   "term": "se mettre en colère",
+   "level": "A2",
+   "en": [
+    "to get angry"
+   ],
+   "examples": [
+    {
+     "fr": "Il s'est mis en colère pour un détail.",
+     "en": "He got angry over a small thing."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-avoir-honte-de",
+   "term": "avoir honte de",
+   "level": "A2",
+   "en": [
+    "to be ashamed of"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a honte de son comportement.",
+     "en": "She's ashamed of her behaviour."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-se-sentir-coupable",
+   "term": "se sentir coupable",
+   "level": "B1",
+   "en": [
+    "to feel guilty"
+   ],
+   "examples": [
+    {
+     "fr": "Je me sens coupable de ne pas l'avoir appelé.",
+     "en": "I feel guilty for not calling him."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-prendre-ses-distances",
+   "term": "prendre ses distances",
+   "level": "B2",
+   "en": [
+    "to distance oneself"
+   ],
+   "examples": [
+    {
+     "fr": "Après la dispute, elle a pris ses distances.",
+     "en": "After the argument, she distanced herself."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-se-remettre-ensemble",
+   "term": "se remettre ensemble",
+   "level": "B1",
+   "en": [
+    "to get back together"
+   ],
+   "examples": [
+    {
+     "fr": "Ils se sont remis ensemble après six mois.",
+     "en": "They got back together after six months."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-emploi-du-temps",
+   "term": "un emploi du temps",
+   "level": "A2",
+   "en": [
+    "a timetable",
+    "a schedule"
+   ],
+   "examples": [
+    {
+     "fr": "Mon emploi du temps change chaque semaine.",
+     "en": "My timetable changes every week."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-salle-de-classe",
+   "term": "une salle de classe",
+   "level": "A1",
+   "en": [
+    "a classroom"
+   ],
+   "examples": [
+    {
+     "fr": "Les élèves entrent dans la salle de classe.",
+     "en": "The pupils enter the classroom."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-expose-oral",
+   "term": "un exposé oral",
+   "level": "B1",
+   "en": [
+    "an oral presentation"
+   ],
+   "examples": [
+    {
+     "fr": "Je dois préparer un exposé oral sur Molière.",
+     "en": "I have to prepare an oral presentation on Molière."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-rendre-un-devoir",
+   "term": "rendre un devoir",
+   "level": "A2",
+   "en": [
+    "to hand in an assignment"
+   ],
+   "examples": [
+    {
+     "fr": "Vous devez rendre le devoir avant vendredi.",
+     "en": "You must hand in the assignment by Friday."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-obtenir-un-diplome",
+   "term": "obtenir un diplôme",
+   "level": "A2",
+   "en": [
+    "to obtain a qualification",
+    "to earn a degree"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a obtenu son diplôme en juin.",
+     "en": "She graduated in June."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-frais-de-scolarite",
+   "term": "les frais de scolarité",
+   "level": "B2",
+   "en": [
+    "tuition fees"
+   ],
+   "examples": [
+    {
+     "fr": "Les frais de scolarité varient selon l'établissement.",
+     "en": "Tuition fees vary depending on the institution."
+    }
+   ],
+   "type": "word",
+   "gender": "mpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-travaux-pratiques",
+   "term": "les travaux pratiques",
+   "level": "B1",
+   "en": [
+    "practical classes",
+    "lab work"
+   ],
+   "examples": [
+    {
+     "fr": "Les travaux pratiques ont lieu le mercredi.",
+     "en": "The practical classes take place on Wednesdays."
+    }
+   ],
+   "type": "word",
+   "gender": "mpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-famille-recomposee",
+   "term": "une famille recomposée",
+   "level": "B2",
+   "en": [
+    "a blended family",
+    "a stepfamily"
+   ],
+   "examples": [
+    {
+     "fr": "Ils vivent dans une famille recomposée.",
+     "en": "They live in a blended family."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-garde-partagee",
+   "term": "la garde partagée",
+   "level": "B1",
+   "en": [
+    "shared custody"
+   ],
+   "examples": [
+    {
+     "fr": "Les parents ont choisi la garde partagée.",
+     "en": "The parents chose shared custody."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-petit-enfant",
+   "term": "un petit-enfant",
+   "level": "A2",
+   "en": [
+    "a grandchild"
+   ],
+   "examples": [
+    {
+     "fr": "Ils ont trois petits-enfants.",
+     "en": "They have three grandchildren."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-prendre-soin-de",
+   "term": "prendre soin de",
+   "level": "A2",
+   "en": [
+    "to take care of"
+   ],
+   "examples": [
+    {
+     "fr": "Elle prend soin de sa mère âgée.",
+     "en": "She takes care of her elderly mother."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-soccuper-de",
+   "term": "s'occuper de",
+   "level": "A1",
+   "en": [
+    "to look after",
+    "to take care of"
+   ],
+   "examples": [
+    {
+     "fr": "Je m'occupe des enfants cet après-midi.",
+     "en": "I'm looking after the children this afternoon."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-conge-parental",
+   "term": "un congé parental",
+   "level": "B2",
+   "en": [
+    "parental leave"
+   ],
+   "examples": [
+    {
+     "fr": "Le père a pris un congé parental de six mois.",
+     "en": "The father took six months of parental leave."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-cabine-dessayage",
+   "term": "une cabine d'essayage",
+   "level": "A2",
+   "en": [
+    "a fitting room",
+    "a changing room"
+   ],
+   "examples": [
+    {
+     "fr": "Les cabines d'essayage sont au fond du magasin.",
+     "en": "The fitting rooms are at the back of the shop."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-taille-au-dessus",
+   "term": "une taille au-dessus",
+   "level": "A2",
+   "en": [
+    "one size up"
+   ],
+   "examples": [
+    {
+     "fr": "Vous auriez cette robe une taille au-dessus ?",
+     "en": "Would you have this dress one size up ?"
+    }
+   ],
+   "type": "construction"
+  },
+  {
+   "id": "tp-taille-en-dessous",
+   "term": "une taille en dessous",
+   "level": "A2",
+   "en": [
+    "one size down"
+   ],
+   "examples": [
+    {
+     "fr": "Je vais essayer une taille en dessous.",
+     "en": "I'll try one size down."
+    }
+   ],
+   "type": "construction"
+  },
+  {
+   "id": "tp-fermeture-eclair",
+   "term": "une fermeture éclair",
+   "level": "A2",
+   "en": [
+    "a zip",
+    "a zipper"
+   ],
+   "examples": [
+    {
+     "fr": "La fermeture éclair de mon manteau est cassée.",
+     "en": "The zip on my coat is broken."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-impermeable",
+   "term": "un imperméable",
+   "level": "A2",
+   "en": [
+    "a raincoat"
+   ],
+   "examples": [
+    {
+     "fr": "Prends ton imperméable, il va pleuvoir.",
+     "en": "Take your raincoat; it's going to rain."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-faire-retoucher",
+   "term": "faire retoucher",
+   "level": "B1",
+   "en": [
+    "to have something altered"
+   ],
+   "examples": [
+    {
+     "fr": "Je vais faire retoucher ce pantalon.",
+     "en": "I'm going to have these trousers altered."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-ciel-couvert",
+   "term": "un ciel couvert",
+   "level": "A2",
+   "en": [
+    "an overcast sky"
+   ],
+   "examples": [
+    {
+     "fr": "Le ciel est couvert depuis ce matin.",
+     "en": "The sky has been overcast since this morning."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-eclaircie",
+   "term": "une éclaircie",
+   "level": "B1",
+   "en": [
+    "a sunny spell",
+    "a break in the clouds"
+   ],
+   "examples": [
+    {
+     "fr": "Une éclaircie est prévue dans l'après-midi.",
+     "en": "A sunny spell is expected in the afternoon."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-averse",
+   "term": "une averse",
+   "level": "A2",
+   "en": [
+    "a shower",
+    "a downpour"
+   ],
+   "examples": [
+    {
+     "fr": "Une forte averse a surpris les promeneurs.",
+     "en": "A heavy shower caught the walkers by surprise."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-verglas",
+   "term": "le verglas",
+   "level": "B1",
+   "en": [
+    "black ice",
+    "ice on the road"
+   ],
+   "examples": [
+    {
+     "fr": "Attention au verglas sur les routes.",
+     "en": "Watch out for black ice on the roads."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-previsions-meteo",
+   "term": "les prévisions météo",
+   "level": "A2",
+   "en": [
+    "the weather forecast"
+   ],
+   "examples": [
+    {
+     "fr": "Les prévisions météo annoncent de la neige.",
+     "en": "The weather forecast predicts snow."
+    }
+   ],
+   "type": "word",
+   "gender": "fpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-temperature-ressentie",
+   "term": "la température ressentie",
+   "level": "B2",
+   "en": [
+    "the feels-like temperature",
+    "wind chill"
+   ],
+   "examples": [
+    {
+     "fr": "La température ressentie est de moins dix degrés.",
+     "en": "The feels-like temperature is minus ten degrees."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-coup-de-vent",
+   "term": "un coup de vent",
+   "level": "B1",
+   "en": [
+    "a gust of wind"
+   ],
+   "examples": [
+    {
+     "fr": "Un coup de vent a fait tomber les branches.",
+     "en": "A gust of wind brought the branches down."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-faire-une-randonnee",
+   "term": "faire une randonnée",
+   "level": "A2",
+   "en": [
+    "to go hiking"
+   ],
+   "examples": [
+    {
+     "fr": "Nous faisons une randonnée dans les Alpes.",
+     "en": "We're going hiking in the Alps."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-faire-du-jogging",
+   "term": "faire du jogging",
+   "level": "A2",
+   "en": [
+    "to go jogging"
+   ],
+   "examples": [
+    {
+     "fr": "Elle fait du jogging avant le travail.",
+     "en": "She goes jogging before work."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-sinscrire-a-un-club",
+   "term": "s'inscrire à un club",
+   "level": "A2",
+   "en": [
+    "to join a club"
+   ],
+   "examples": [
+    {
+     "fr": "Il s'est inscrit à un club de natation.",
+     "en": "He joined a swimming club."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-sechauffer",
+   "term": "s'échauffer",
+   "level": "B1",
+   "en": [
+    "to warm up"
+   ],
+   "examples": [
+    {
+     "fr": "Les joueurs s'échauffent avant le match.",
+     "en": "The players warm up before the match."
+    }
+   ],
+   "type": "word",
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-se-blesser",
+   "term": "se blesser",
+   "level": "A2",
+   "en": [
+    "to injure oneself"
+   ],
+   "examples": [
+    {
+     "fr": "Elle s'est blessée pendant l'entraînement.",
+     "en": "She injured herself during training."
+    }
+   ],
+   "type": "word",
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-arbitre",
+   "term": "un arbitre",
+   "level": "A2",
+   "en": [
+    "a referee",
+    "an umpire"
+   ],
+   "examples": [
+    {
+     "fr": "L'arbitre a sifflé la fin du match.",
+     "en": "The referee blew the final whistle."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-prolongation",
+   "term": "les prolongations",
+   "level": "B1",
+   "en": [
+    "extra time"
+   ],
+   "examples": [
+    {
+     "fr": "Le match est allé en prolongation.",
+     "en": "The match went into extra time."
+    }
+   ],
+   "type": "word",
+   "gender": "fpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-supporter-une-equipe",
+   "term": "supporter une équipe",
+   "level": "A2",
+   "en": [
+    "to support a team",
+    "to cheer for a team"
+   ],
+   "examples": [
+    {
+     "fr": "Je supporte l'équipe de Montréal.",
+     "en": "I support the Montreal team."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-mettre-le-reveil",
+   "term": "mettre le réveil",
+   "level": "A1",
+   "en": [
+    "to set the alarm"
+   ],
+   "examples": [
+    {
+     "fr": "Je mets le réveil à six heures et demie.",
+     "en": "I set the alarm for half past six."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-prendre-le-petit-dejeuner",
+   "term": "prendre le petit-déjeuner",
+   "level": "A1",
+   "en": [
+    "to have breakfast"
+   ],
+   "examples": [
+    {
+     "fr": "On prend le petit-déjeuner ensemble.",
+     "en": "We have breakfast together."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-se-preparer",
+   "term": "se préparer",
+   "level": "A1",
+   "en": [
+    "to get ready"
+   ],
+   "examples": [
+    {
+     "fr": "Je me prépare en dix minutes.",
+     "en": "I get ready in ten minutes."
+    }
+   ],
+   "type": "word",
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-faire-une-lessive",
+   "term": "faire une lessive",
+   "level": "A2",
+   "en": [
+    "to do a load of laundry"
+   ],
+   "examples": [
+    {
+     "fr": "Je dois faire une lessive ce soir.",
+     "en": "I need to do a load of laundry tonight."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-etendre-le-linge",
+   "term": "étendre le linge",
+   "level": "B1",
+   "en": [
+    "to hang out the washing"
+   ],
+   "examples": [
+    {
+     "fr": "Elle étend le linge sur le balcon.",
+     "en": "She hangs the washing out on the balcony."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-plier-le-linge",
+   "term": "plier le linge",
+   "level": "A2",
+   "en": [
+    "to fold the laundry"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants apprennent à plier le linge.",
+     "en": "The children are learning to fold the laundry."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-sortir-les-poubelles",
+   "term": "sortir les poubelles",
+   "level": "A2",
+   "en": [
+    "to take out the rubbish",
+    "to take out the trash"
+   ],
+   "examples": [
+    {
+     "fr": "N'oublie pas de sortir les poubelles.",
+     "en": "Don't forget to take out the rubbish."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-faire-le-lit",
+   "term": "faire le lit",
+   "level": "A1",
+   "en": [
+    "to make the bed"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants font leur lit chaque matin.",
+     "en": "The children make their beds every morning."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-horaires-ouverture",
+   "term": "les horaires d'ouverture",
+   "level": "A2",
+   "en": [
+    "opening hours"
+   ],
+   "examples": [
+    {
+     "fr": "Quels sont les horaires d'ouverture de la mairie ?",
+     "en": "What are the town hall's opening hours ?"
+    }
+   ],
+   "type": "word",
+   "gender": "mpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-guichet",
+   "term": "un guichet",
+   "level": "B1",
+   "en": [
+    "a counter",
+    "a service window"
+   ],
+   "examples": [
+    {
+     "fr": "Vous pouvez retirer le formulaire au guichet.",
+     "en": "You can collect the form at the counter."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-zone-pietonne",
+   "term": "une zone piétonne",
+   "level": "B1",
+   "en": [
+    "a pedestrian zone"
+   ],
+   "examples": [
+    {
+     "fr": "La circulation est interdite dans la zone piétonne.",
+     "en": "Traffic is prohibited in the pedestrian zone."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-sens-interdit",
+   "term": "un sens interdit",
+   "level": "A2",
+   "en": [
+    "no entry",
+    "one-way restriction"
+   ],
+   "examples": [
+    {
+     "fr": "Attention, cette rue est en sens interdit.",
+     "en": "Careful, this street is no entry."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-arret-de-bus",
+   "term": "un arrêt de bus",
+   "level": "A1",
+   "en": [
+    "a bus stop"
+   ],
+   "examples": [
+    {
+     "fr": "L'arrêt de bus est juste devant la gare.",
+     "en": "The bus stop is right in front of the station."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-collecte-dechets",
+   "term": "la collecte des déchets",
+   "level": "B1",
+   "en": [
+    "waste collection"
+   ],
+   "examples": [
+    {
+     "fr": "La collecte des déchets a lieu le mardi.",
+     "en": "Waste collection takes place on Tuesdays."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-dechetterie",
+   "term": "une déchetterie",
+   "level": "B1",
+   "en": [
+    "a recycling centre",
+    "a waste disposal site"
+   ],
+   "examples": [
+    {
+     "fr": "Les meubles usagés peuvent être déposés à la déchetterie.",
+     "en": "Used furniture can be taken to the recycling centre."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-voie-sans-issue",
+   "term": "une voie sans issue",
+   "level": "A2",
+   "en": [
+    "a dead-end street",
+    "a no-through road"
+   ],
+   "examples": [
+    {
+     "fr": "La rue se termine par une voie sans issue.",
+     "en": "The street ends in a dead end."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-frais-de-port",
+   "term": "les frais de port",
+   "level": "A2",
+   "en": [
+    "shipping costs",
+    "postage"
+   ],
+   "examples": [
+    {
+     "fr": "Les frais de port sont offerts à partir de cinquante euros.",
+     "en": "Shipping is free on orders over fifty euros."
+    }
+   ],
+   "type": "word",
+   "gender": "mpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-en-rupture-stock",
+   "term": "être en rupture de stock",
+   "level": "B1",
+   "en": [
+    "to be out of stock"
+   ],
+   "examples": [
+    {
+     "fr": "Le modèle bleu est en rupture de stock.",
+     "en": "The blue model is out of stock."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-bon-reduction",
+   "term": "un bon de réduction",
+   "level": "A2",
+   "en": [
+    "a discount voucher",
+    "a coupon"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai un bon de réduction de dix pour cent.",
+     "en": "I've got a ten-percent-off voucher."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-service-apres-vente",
+   "term": "le service après-vente",
+   "level": "B1",
+   "en": [
+    "after-sales service",
+    "customer support"
+   ],
+   "examples": [
+    {
+     "fr": "Contactez le service après-vente en cas de problème.",
+     "en": "Contact after-sales service if there's a problem."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-delai-livraison",
+   "term": "un délai de livraison",
+   "level": "B1",
+   "en": [
+    "delivery time"
+   ],
+   "examples": [
+    {
+     "fr": "Le délai de livraison est de trois à cinq jours.",
+     "en": "Delivery takes three to five days."
+    }
+   ],
+   "type": "word",
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-comparer-les-prix",
+   "term": "comparer les prix",
+   "level": "A2",
+   "en": [
+    "to compare prices"
+   ],
+   "examples": [
+    {
+     "fr": "Il vaut mieux comparer les prix avant d'acheter.",
+     "en": "It's best to compare prices before buying."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-commander-en-ligne",
+   "term": "commander en ligne",
+   "level": "A2",
+   "en": [
+    "to order online"
+   ],
+   "examples": [
+    {
+     "fr": "Vous pouvez commander en ligne ou par téléphone.",
+     "en": "You can order online or by phone."
+    }
+   ],
+   "type": "expression"
+  },
+  {
+   "id": "tp-garantie-legale",
+   "term": "la garantie légale",
+   "level": "B2",
+   "en": [
+    "the statutory warranty",
+    "legal guarantee"
+   ],
+   "examples": [
+    {
+     "fr": "La garantie légale protège les consommateurs.",
+     "en": "The statutory warranty protects consumers."
+    }
+   ],
+   "type": "word",
+   "gender": "f",
+   "pos": "nom"
   }
  ],
  "topics": [
@@ -5863,7 +8246,15 @@
     "tp-offre-emploi",
     "tp-candidature-spontanee",
     "tp-repondre-a-une-offre",
-    "tp-fiche-de-paie"
+    "tp-fiche-de-paie",
+    "tp-passer-un-entretien",
+    "tp-periode-dessai",
+    "tp-temps-plein",
+    "tp-temps-partiel",
+    "tp-fiche-de-poste",
+    "tp-prendre-ses-fonctions",
+    "tp-augmentation-salaire",
+    "tp-etre-en-conge-parental"
    ],
    "title_fr": "Travail et carrière",
    "summary_fr": "Emplois, bureau, réunions, contrats et recherche d’emploi."
@@ -5951,7 +8342,17 @@
     "lx-sommeil-noun",
     "lx-stress-noun",
     "lx-anxieux-adj",
-    "lx-deprime-adj"
+    "lx-deprime-adj",
+    "tp-avoir-de-la-fievre",
+    "tp-etre-allergique-a",
+    "tp-prendre-sa-temperature",
+    "tp-etre-a-jeun",
+    "tp-effet-secondaire",
+    "tp-salle-dattente",
+    "tp-avoir-des-vertiges",
+    "tp-etre-essouffle",
+    "tp-douleur-chronique",
+    "tp-soins-dentaires"
    ],
    "title_fr": "Santé et médecine",
    "summary_fr": "Chez le médecin, symptômes, pharmacie et hôpital."
@@ -6012,7 +8413,14 @@
     "lx-permis-noun",
     "lx-garage-noun",
     "lx-panne-noun",
-    "lx-reparation-noun"
+    "lx-reparation-noun",
+    "tp-bagage-a-main",
+    "tp-carte-embarquement",
+    "tp-louer-une-voiture",
+    "tp-monter-dans",
+    "tp-etre-complet",
+    "tp-chambre-double",
+    "tp-taxe-de-sejour"
    ],
    "title_fr": "Voyages et transports",
    "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements."
@@ -6085,7 +8493,14 @@
     "lx-verser-verb",
     "lx-bouillir-verb",
     "lx-frire-verb",
-    "lx-griller-verb"
+    "lx-griller-verb",
+    "tp-raper",
+    "tp-hacher",
+    "tp-a-feu-doux",
+    "tp-une-pincee-de",
+    "tp-un-filet-de",
+    "tp-sans-gluten",
+    "tp-allergie-alimentaire"
    ],
    "title_fr": "Cuisine et alimentation",
    "summary_fr": "Repas, courses, recettes et restaurants."
@@ -6148,7 +8563,15 @@
     "lx-refrigerateur-noun",
     "lx-reparer-verb",
     "lx-nettoyer-verb",
-    "lx-ranger-verb"
+    "lx-ranger-verb",
+    "tp-charges-comprises",
+    "tp-depot-de-garantie",
+    "tp-preavis",
+    "tp-fuite-deau",
+    "tp-panne-de-chauffage",
+    "tp-faire-reparer",
+    "tp-non-meuble",
+    "tp-voisinage"
    ],
    "title_fr": "Logement et maison",
    "summary_fr": "Location, déménagement, pièces et petits travaux."
@@ -6184,7 +8607,17 @@
     "tp-etre-fauche",
     "tp-pret-immobilier",
     "tp-decouvert",
-    "tp-rib"
+    "tp-rib",
+    "tp-carte-de-debit",
+    "tp-carte-de-credit",
+    "tp-paiement-sans-contact",
+    "tp-releve-bancaire",
+    "tp-prelevement-automatique",
+    "tp-frais-bancaires",
+    "tp-facture-impayee",
+    "tp-payer-en-plusieurs-fois",
+    "tp-taux-interet",
+    "tp-deposer-un-cheque"
    ],
    "title_fr": "Argent et banque",
    "summary_fr": "Comptes, paiements, prêts, budget et impôts."
@@ -6220,7 +8653,15 @@
     "tp-paperasse",
     "tp-avoir-le-droit-de",
     "tp-en-vigueur",
-    "tp-delai-de-retractation"
+    "tp-delai-de-retractation",
+    "tp-justificatif-domicile",
+    "tp-acte-naissance",
+    "tp-piece-identite",
+    "tp-casier-judiciaire",
+    "tp-faire-appel",
+    "tp-etre-condamne",
+    "tp-garde-a-vue",
+    "tp-date-limite"
    ],
    "title_fr": "Droit et démarches",
    "summary_fr": "Paperasse, droits, tribunaux et démarches officielles."
@@ -6254,7 +8695,15 @@
     "tp-en-ligne",
     "tp-planter",
     "tp-brancher",
-    "tp-cliquer-sur"
+    "tp-cliquer-sur",
+    "tp-se-connecter-a",
+    "tp-se-deconnecter",
+    "tp-nom-utilisateur",
+    "tp-identifiant",
+    "tp-lien-hypertexte",
+    "tp-mode-avion",
+    "tp-hameconnage",
+    "tp-stockage-en-ligne"
    ],
    "title_fr": "Technologie et Internet",
    "summary_fr": "Téléphones, ordinateurs, applis, comptes et vie en ligne."
@@ -6326,7 +8775,15 @@
     "lx-renard-noun",
     "lx-serpent-noun",
     "lx-grenouille-noun",
-    "lx-tortue-noun"
+    "lx-tortue-noun",
+    "tp-biodiversite",
+    "tp-espece-menacee",
+    "tp-dechets-menagers",
+    "tp-compost",
+    "tp-energies-fossiles",
+    "tp-panneau-solaire",
+    "tp-tri-selectif",
+    "tp-voie-cyclable"
    ],
    "title_fr": "Nature et environnement",
    "summary_fr": "Climat, pollution, recyclage et monde naturel."
@@ -6393,7 +8850,13 @@
     "tp-fonction-publique",
     "tp-referendum",
     "tp-souverainiste",
-    "tp-mairesse"
+    "tp-mairesse",
+    "tp-vote-blanc",
+    "tp-taux-participation",
+    "tp-campagne-electorale",
+    "tp-droit-de-vote",
+    "tp-pouvoir-executif",
+    "tp-collectivite-territoriale"
    ],
    "title_fr": "Politique et institutions",
    "summary_fr": "Élections, parlements et gouvernements en France, au Québec et au Canada, et le vocabulaire du débat politique."
@@ -6431,7 +8894,13 @@
     "tp-s-entendre-bien",
     "tp-se-faire-du-souci",
     "tp-se-reconcilier",
-    "tp-chum-blonde"
+    "tp-chum-blonde",
+    "tp-avoir-confiance-en",
+    "tp-se-mettre-en-colere",
+    "tp-avoir-honte-de",
+    "tp-se-sentir-coupable",
+    "tp-prendre-ses-distances",
+    "tp-se-remettre-ensemble"
    ],
    "title_fr": "Sentiments et relations",
    "summary_fr": "Humeurs, émotions, amitié, amour et conflits."
@@ -6465,7 +8934,14 @@
     "tp-secher-un-cours",
     "tp-prendre-des-notes",
     "tp-bachoter",
-    "tp-avoir-la-moyenne"
+    "tp-avoir-la-moyenne",
+    "tp-emploi-du-temps",
+    "tp-salle-de-classe",
+    "tp-expose-oral",
+    "tp-rendre-un-devoir",
+    "tp-obtenir-un-diplome",
+    "tp-frais-de-scolarite",
+    "tp-travaux-pratiques"
    ],
    "title_fr": "École et études",
    "summary_fr": "École, université, examens et apprentissage."
@@ -6763,7 +9239,13 @@
     "tp-enfant-unique",
     "tp-vivre-en-couple",
     "tp-fonder-une-famille",
-    "tp-garder-les-enfants"
+    "tp-garder-les-enfants",
+    "tp-famille-recomposee",
+    "tp-garde-partagee",
+    "tp-petit-enfant",
+    "tp-prendre-soin-de",
+    "tp-soccuper-de",
+    "tp-conge-parental"
    ]
   },
   {
@@ -6830,7 +9312,13 @@
     "tp-etre-a-sa-taille",
     "tp-faire-les-boutiques",
     "tp-etre-trop-serre",
-    "tp-etre-a-la-mode"
+    "tp-etre-a-la-mode",
+    "tp-cabine-dessayage",
+    "tp-taille-au-dessus",
+    "tp-taille-en-dessous",
+    "tp-fermeture-eclair",
+    "tp-impermeable",
+    "tp-faire-retoucher"
    ]
   },
   {
@@ -6869,7 +9357,14 @@
     "tp-il-fait-mauvais",
     "tp-il-y-a-du-soleil",
     "tp-il-y-a-du-vent",
-    "tp-pleuvoir-a-verse"
+    "tp-pleuvoir-a-verse",
+    "tp-ciel-couvert",
+    "tp-eclaircie",
+    "tp-averse",
+    "tp-verglas",
+    "tp-previsions-meteo",
+    "tp-temperature-ressentie",
+    "tp-coup-de-vent"
    ]
   },
   {
@@ -6914,7 +9409,15 @@
     "tp-faire-du-velo",
     "tp-entrainer",
     "tp-etre-en-forme",
-    "tp-faire-match-nul"
+    "tp-faire-match-nul",
+    "tp-faire-une-randonnee",
+    "tp-faire-du-jogging",
+    "tp-sinscrire-a-un-club",
+    "tp-sechauffer",
+    "tp-se-blesser",
+    "tp-arbitre",
+    "tp-prolongation",
+    "tp-supporter-une-equipe"
    ]
   },
   {
@@ -6966,7 +9469,15 @@
     "tp-se-reveiller",
     "tp-se-doucher",
     "tp-se-brosser-les-dents",
-    "tp-faire-la-vaisselle"
+    "tp-faire-la-vaisselle",
+    "tp-mettre-le-reveil",
+    "tp-prendre-le-petit-dejeuner",
+    "tp-se-preparer",
+    "tp-faire-une-lessive",
+    "tp-etendre-le-linge",
+    "tp-plier-le-linge",
+    "tp-sortir-les-poubelles",
+    "tp-faire-le-lit"
    ]
   },
   {
@@ -7025,7 +9536,15 @@
     "tp-au-coin-de-la-rue",
     "tp-passage-pieton",
     "tp-rond-point",
-    "tp-feu-rouge"
+    "tp-feu-rouge",
+    "tp-horaires-ouverture",
+    "tp-guichet",
+    "tp-zone-pietonne",
+    "tp-sens-interdit",
+    "tp-arret-de-bus",
+    "tp-collecte-dechets",
+    "tp-dechetterie",
+    "tp-voie-sans-issue"
    ]
   },
   {
@@ -7069,7 +9588,15 @@
     "tp-etre-en-promotion",
     "tp-rendre-un-article",
     "tp-ticket-de-caisse",
-    "tp-etre-rembourse"
+    "tp-etre-rembourse",
+    "tp-frais-de-port",
+    "tp-en-rupture-stock",
+    "tp-bon-reduction",
+    "tp-service-apres-vente",
+    "tp-delai-livraison",
+    "tp-comparer-les-prix",
+    "tp-commander-en-ligne",
+    "tp-garantie-legale"
    ]
   }
  ]

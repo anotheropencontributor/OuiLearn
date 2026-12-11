@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 14,
+ "version": 15,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -6444,24 +6444,6 @@
    "type": "expression"
   },
   {
-   "id": "tp-voisinage",
-   "term": "voisinage",
-   "level": "B1",
-   "en": [
-    "the neighbourhood",
-    "the neighbours"
-   ],
-   "examples": [
-    {
-     "fr": "Le voisinage est calme et agréable.",
-     "en": "The neighbourhood is quiet and pleasant."
-    }
-   ],
-   "type": "word",
-   "gender": "m",
-   "pos": "nom"
-  },
-  {
    "id": "tp-carte-de-debit",
    "term": "carte de débit",
    "level": "A2",
@@ -7750,24 +7732,6 @@
    "pos": "verbe"
   },
   {
-   "id": "tp-arbitre",
-   "term": "arbitre",
-   "level": "A2",
-   "en": [
-    "a referee",
-    "an umpire"
-   ],
-   "examples": [
-    {
-     "fr": "L'arbitre a sifflé la fin du match.",
-     "en": "The referee blew the final whistle."
-    }
-   ],
-   "type": "word",
-   "gender": "m",
-   "pos": "nom"
-  },
-  {
    "id": "tp-prolongation",
    "term": "prolongations",
    "level": "B1",
@@ -7937,24 +7901,6 @@
    ],
    "type": "word",
    "gender": "mpl",
-   "pos": "nom"
-  },
-  {
-   "id": "tp-guichet",
-   "term": "guichet",
-   "level": "B1",
-   "en": [
-    "a counter",
-    "a service window"
-   ],
-   "examples": [
-    {
-     "fr": "Vous pouvez retirer le formulaire au guichet.",
-     "en": "You can collect the form at the counter."
-    }
-   ],
-   "type": "word",
-   "gender": "m",
    "pos": "nom"
   },
   {
@@ -8614,7 +8560,7 @@
     "tp-panne-de-chauffage",
     "tp-faire-reparer",
     "tp-non-meuble",
-    "tp-voisinage"
+    "lx-voisinage-noun"
    ],
    "title_fr": "Logement et maison",
    "summary_fr": "Location, déménagement, pièces et petits travaux."
@@ -9589,7 +9535,7 @@
     "tp-sinscrire-a-un-club",
     "tp-sechauffer",
     "tp-se-blesser",
-    "tp-arbitre",
+    "lx-arbitre-noun",
     "tp-prolongation",
     "tp-supporter-une-equipe",
     "lx-patiner-verb",
@@ -9726,7 +9672,7 @@
     "tp-rond-point",
     "tp-feu-rouge",
     "tp-horaires-ouverture",
-    "tp-guichet",
+    "lx-guichet-noun",
     "tp-zone-pietonne",
     "tp-sens-interdit",
     "tp-arret-de-bus",

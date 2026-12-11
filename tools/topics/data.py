@@ -422,7 +422,14 @@ TOPICS = [
         "title_fr": "Nature et environnement",
         "summary_fr": "Climat, pollution, recyclage et monde naturel.",
         "words": """environnement nature climat réchauffement pollution déchet recycler énergie ressource espèce
-            forêt inondation tempête carbone durable gaspiller protéger jetable""",
+            forêt inondation tempête carbone durable gaspiller protéger jetable
+            #lx-animal-noun #lx-chien-noun #lx-chat-noun #lx-oiseau-noun #lx-poisson-noun #lx-arbre-noun
+            #lx-fleur-noun #lx-plante-noun #lx-herbe-noun #lx-feuille-noun #lx-terre-noun #lx-mer-noun
+            #lx-montagne-noun #lx-riviere-noun #lx-lac-noun #lx-plage-noun #lx-ile-noun #lx-campagne-noun
+            #lx-insecte-noun #lx-abeille-noun #lx-moustique-noun #lx-papillon-noun #lx-ecureuil-noun
+            #lx-dauphin-noun #lx-requin-noun #lx-ours-noun #lx-loup-noun #lx-cheval-noun #lx-vache-noun
+            #lx-mouton-noun #lx-cochon-noun #lx-poule-noun #lx-canard-noun #lx-renard-noun #lx-serpent-noun
+            #lx-grenouille-noun #lx-tortue-noun""",
         "entries": [
             W("secheresse", "sécheresse", "B2", ["drought"], "f", "nom",
               [X("La sécheresse menace les récoltes.", "The drought is threatening the harvest.")]),
@@ -1041,7 +1048,10 @@ TOPICS = [
             #lx-chapeau-noun #lx-bonnet-noun #lx-gant-noun #lx-echarpe-noun #lx-ceinture-noun
             #lx-pointure-noun #lx-taille-noun #lx-porter-verb #lx-essayer-verb #lx-mettre-verb
             #lx-enlever-verb #lx-habiller-verb #lx-deshabiller-verb #lx-bouton-noun #lx-tissu-noun
-            #lx-laine-noun #lx-coton-noun #lx-soie-noun #lx-poche-noun #le-la-manche #lx-col-noun #lx-rayure-noun""",
+            #lx-laine-noun #lx-coton-noun #lx-soie-noun #lx-poche-noun #le-la-manche #lx-col-noun #lx-rayure-noun
+            #lx-visage-noun #lx-oeil-noun #lx-nez-noun #lx-bouche-noun #lx-barbe-noun #lx-moustache-noun
+            #lx-peau-noun #lx-poids-noun #lx-mince-adj #lx-grand-adj #lx-petit-adj #lx-beau-adj #lx-joli-adj
+            #lx-laid-adj #lx-age-adj #lx-jeune-adj #lx-blond-adj #lx-roux-adj #lx-chauve-adj #lx-lunettes-noun""",
         "entries": [],
     },
     {

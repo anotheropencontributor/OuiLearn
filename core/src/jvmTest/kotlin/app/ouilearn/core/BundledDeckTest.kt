@@ -50,6 +50,18 @@ class BundledDeckTest {
     }
 
     @Test
+    fun standaloneLetterIsNotAReviewCard() {
+        assertTrue(all.none { it.term == "a" && it.pos == "nom" }, "A standalone letter must not enter FSRS")
+    }
+
+    @Test
+    fun commonWordSensesAndLevelOverridesArePreserved() {
+        val neuf = all.single { it.term == "neuf" }
+        assertTrue(neuf.en.any { "nine" in it }, "neuf must include its number meaning")
+        assertTrue(all.single { it.term == "parier" }.level.name == "A2", "parier is placed at A2")
+    }
+
+    @Test
     fun onlyTheTopicsDeckDefinesTopics() {
         // DeckInstaller replaces every topic link when it installs the deck that has topics.
         assertTrue(decks.filter { it.topics.isNotEmpty() }.all { it.id == "topics" }, "Only topics.json may list topics")

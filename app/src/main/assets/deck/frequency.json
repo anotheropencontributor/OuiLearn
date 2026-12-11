@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 10,
+ "version": 11,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -16048,7 +16048,7 @@
   {
    "id": "lx-parier-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "parier",
    "en": [
     "to bet"
@@ -20355,21 +20355,6 @@
      "term": "flush"
     }
    ],
-   "tags": [
-    "fréquence"
-   ]
-  },
-  {
-   "id": "lx-a-noun",
-   "type": "word",
-   "level": "C2",
-   "term": "a",
-   "en": [
-    "the letter A (note: 'a' is also the he/she/it form of avoir)"
-   ],
-   "pos": "nom",
-   "rank": 878,
-   "gender": "m",
    "tags": [
     "fréquence"
    ]
@@ -45695,7 +45680,7 @@
    "level": "B1",
    "term": "neuf",
    "en": [
-    "brand new, very new"
+    "nine; brand new, very new"
    ],
    "pos": "adjectif",
    "rank": 2134,

@@ -3380,7 +3380,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « personne »: nobody, anybody."
   },
   {
    "id": "lx-mec-noun",
@@ -5165,7 +5166,7 @@
   {
    "id": "lx-tout-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "tout",
    "en": [
     "the whole"
@@ -5181,7 +5182,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « tout »: all, every, everything."
   },
   {
    "id": "lx-endroit-noun",
@@ -13544,7 +13546,7 @@
   {
    "id": "lx-avec-adv",
    "type": "word",
-   "level": "A1",
+   "level": "B2",
    "term": "avec",
    "en": [
     "with it (familiar: faire avec, to make do)"
@@ -24559,7 +24561,7 @@
   {
    "id": "lx-ton-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "ton",
    "en": [
     "tone (of voice)",
@@ -24581,7 +24583,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « ton »: your, for one person you know well."
   },
   {
    "id": "lx-courage-noun",
@@ -27038,7 +27041,6 @@
    "term": "son",
    "en": [
     "sound",
-    "A piece (of music); a (musical) work; an opus.",
     "bran"
    ],
    "pos": "nom",
@@ -27064,7 +27066,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « son »: his, her, its."
   },
   {
    "id": "lx-discours-noun",
@@ -42607,7 +42610,7 @@
   {
    "id": "lx-moi-noun",
    "type": "word",
-   "level": "A2",
+   "level": "C1",
    "term": "moi",
    "en": [
     "the self, the ego (le moi)"
@@ -42617,7 +42620,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « moi »: me, I."
   },
   {
    "id": "lx-lutter-verb",
@@ -45637,7 +45641,8 @@
    "rank": 2134,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « neuf »: nine."
   },
   {
    "id": "lx-sauce-noun",
@@ -48339,7 +48344,7 @@
   {
    "id": "lx-vers-noun",
    "type": "word",
-   "level": "B1",
+   "level": "B2",
    "term": "vers",
    "en": [
     "verse"
@@ -48349,7 +48354,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « vers »: towards."
   },
   {
    "id": "lx-laboratoire-noun",
@@ -50491,7 +50497,7 @@
   {
    "id": "lx-mille-noun",
    "type": "word",
-   "level": "B1",
+   "level": "B2",
    "term": "mille",
    "en": [
     "mile (abbreviation mi)",
@@ -50502,7 +50508,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « mille »: a thousand."
   },
   {
    "id": "lx-divin-adj",
@@ -54109,7 +54116,7 @@
   {
    "id": "lx-nul-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "nul",
    "en": [
     "of poor quality, lousy, rubbish",
@@ -54119,7 +54126,8 @@
    "rank": 2579,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « nul »: no, not one."
   },
   {
    "id": "lx-particulierement-adv",
@@ -58767,7 +58775,8 @@
    "rank": 2827,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « sauf »: except, but."
   },
   {
    "id": "lx-plier-verb",
@@ -61831,7 +61840,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « envers »: towards, to."
   },
   {
    "id": "lx-guide-noun",
@@ -71881,7 +71891,7 @@
   {
    "id": "lx-cent-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "cent",
    "en": [
     "cent"
@@ -71906,7 +71916,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « cent »: a hundred."
   },
   {
    "id": "lx-replique-noun",
@@ -72130,7 +72141,7 @@
   {
    "id": "lx-par-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "par",
    "en": [
     "par (in golf)"
@@ -72140,7 +72151,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « par »: by, through."
   },
   {
    "id": "lx-predire-verb",
@@ -72830,7 +72842,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « avant »: before."
   },
   {
    "id": "lx-jalousie-noun",
@@ -76354,7 +76367,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « derrière »: behind."
   },
   {
    "id": "lx-aussitot-adv",
@@ -90490,7 +90504,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « rien »: nothing, anything."
   },
   {
    "id": "lx-tank-noun",
@@ -98178,7 +98193,7 @@
   {
    "id": "lx-car-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "car",
    "en": [
     "coach (long-distance bus)"
@@ -98199,7 +98214,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « car »: because, for."
   },
   {
    "id": "lx-contagieux-adj",
@@ -100134,7 +100150,7 @@
   {
    "id": "lx-contre-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C1",
    "term": "contre",
    "en": [
     "double"
@@ -100144,7 +100160,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « contre »: against."
   },
   {
    "id": "lx-spectaculaire-adj",
@@ -103123,7 +103140,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « devant »: in front of."
   },
   {
    "id": "lx-divulguer-verb",
@@ -106356,7 +106374,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « nul »: no, not one."
   },
   {
    "id": "lx-participation-noun",
@@ -118471,7 +118490,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « au-delà »: beyond."
   },
   {
    "id": "lx-alternatif-adj",
@@ -119234,7 +119254,8 @@
    "rank": 6154,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « pendant »: during."
   },
   {
    "id": "lx-remballer-verb",
@@ -122349,7 +122370,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « outre »: besides, in addition to."
   },
   {
    "id": "lx-doublure-noun",

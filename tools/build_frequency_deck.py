@@ -358,6 +358,25 @@ def examples_for(senses):
     return examples
 
 
+def grammar_meanings():
+    """The first meaning of each word in grammar.json: « neuf » is nine before it is brand new."""
+    words = json.loads((DECK_DIR / "grammar.json").read_text(encoding="utf-8")).get("words", [])
+    return {w["term"].lower(): re.sub(r"\s*\([^)]*\)", "", w["en"]).split(";")[0].strip() for w in words if w.get("term") and w.get("en")}
+
+
+# Cards for a rarer word spelled like a grammar word: the card says so, or a learner who looks up
+# « mille » meets only "mile". Adverbs and prepositions with the same meaning need no note.
+GRAMMAR_HOMOGRAPH_POS = {"nom", "adjectif"}
+
+
+def grammar_note(entry, meanings):
+    meaning = meanings.get(entry["term"].lower())
+    if not meaning or entry.get("pos") not in GRAMMAR_HOMOGRAPH_POS or meaning in entry["en"][0]:
+        return
+    note = f"Also the grammar word « {entry['term']} »: {meaning}."
+    entry["notes"] = f"{entry['notes']} {note}" if entry.get("notes") else note
+
+
 def build_entry(lemma, cgram, rank, kaikki, genders):
     gender, note = None, None
     if cgram == "NOM":
@@ -440,6 +459,7 @@ def main():
     candidates = [(spelled.get(l, l), c) for l, c in candidates]
 
     entries, ids = [], set()
+    meanings = grammar_meanings()
     for lemma, cgram in candidates:
         found = kaikki.get((lemma, POS[cgram][0]))
         if not found:
@@ -448,6 +468,7 @@ def main():
         if not entry or entry["id"] in ids:
             continue
         ids.add(entry["id"])
+        grammar_note(entry, meanings)
         entries.append(entry)
         if len(entries) == args.limit:
             break

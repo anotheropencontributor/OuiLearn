@@ -47,6 +47,7 @@ import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.TopicCount
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -79,8 +80,10 @@ class DeckRepository(
         ids.chunked(QUERY_CHUNK).flatMap { db.notes().forEntries(it) }.associate { it.entryId to it.text }
 
     suspend fun saveNote(id: String, text: String) {
-        if (text.isBlank()) db.notes().delete(id)
-        else db.notes().upsert(listOf(NoteEntity(id, text.trim(), System.currentTimeMillis())))
+        withContext(NonCancellable) {
+            if (text.isBlank()) db.notes().delete(id)
+            else db.notes().upsert(listOf(NoteEntity(id, text.trim(), System.currentTimeMillis())))
+        }
     }
 
     suspend fun installBundledDecks() = withContext(Dispatchers.IO) {
@@ -240,7 +243,7 @@ class DeckRepository(
             val entry = DeckParser.decodeEntry(row.json)
             if (entry.region != Region.All && entry.region != settings.region && entry.variantFor(settings.region) == null) return@mapNotNull null
             if (entry.registerFor(settings.region) in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
-            val gloss = entry.en.firstOrNull()?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+            val gloss = ConjugationVerb.glossFor(entry.en) ?: return@mapNotNull null
             ConjugationVerb(entry.id, entry.termFor(settings.region), gloss, entry.level)
         }.distinctBy { it.infinitive }
     }
@@ -303,9 +306,11 @@ class DeckRepository(
     suspend fun saveCustom(entry: Entry): String {
         val id = entry.id.ifBlank { CUSTOM_PREFIX + UUID.randomUUID().toString() }
         val saved = entry.copy(id = id)
-        db.withTransaction {
-            db.entries().upsert(listOf(saved.toEntity(CUSTOM_DECK, custom = true, System.currentTimeMillis())))
-            db.cards().insertIfMissing(DeckInstaller.newCards(id))
+        withContext(NonCancellable) {
+            db.withTransaction {
+                db.entries().upsert(listOf(saved.toEntity(CUSTOM_DECK, custom = true, System.currentTimeMillis())))
+                db.cards().insertIfMissing(DeckInstaller.newCards(id))
+            }
         }
         // After the change is saved, so a list built meanwhile can't be kept with the old cards.
         // A card made from a tapped word is found in texts opened from now on.
@@ -333,10 +338,12 @@ class DeckRepository(
     }
 
     suspend fun deleteCustom(id: String) {
-        db.withTransaction {
-            db.cards().deleteFor(listOf(id))
-            db.entries().delete(listOf(id))
-            db.notes().delete(id)
+        withContext(NonCancellable) {
+            db.withTransaction {
+                db.cards().deleteFor(listOf(id))
+                db.entries().delete(listOf(id))
+                db.notes().delete(id)
+            }
         }
         invalidateCaches()
     }

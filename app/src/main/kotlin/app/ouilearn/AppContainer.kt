@@ -64,7 +64,7 @@ class AppContainer(val context: Context) {
     val backups = BackupManager(context.contentResolver, database, deck, settings, versionName(context), deckReady, lessonProgress, genderHistory, activityProgress)
 
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */
-    val ids = IdUpdater(database, settings, lessonProgress, genderHistory, triageHistory, deck::idChanges)
+    val ids = IdUpdater(database, settings, lessonProgress, genderHistory, triageHistory, activityProgress, deck::idChanges)
 
     init {
         // Sounds load as soon as they are turned on, so even the first one plays on time.

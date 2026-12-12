@@ -51,12 +51,14 @@ class IdUpdaterTest {
     private lateinit var lessons: LessonProgress
     private lateinit var gender: GenderHistory
     private lateinit var triage: TriageHistory
+    private lateinit var activity: ActivityProgress
     private lateinit var updater: IdUpdater
 
     private val changes = IdChanges(
         entries = IdTable(renamed = mapOf("tp-old" to "new", "tp-oldest" to "tp-old"), retired = listOf("gone")),
         lessons = IdTable(renamed = mapOf("a1-old" to "a1-new")),
         topics = IdTable(renamed = mapOf("old-topic" to "new-topic")),
+        readings = IdTable(renamed = mapOf("old-text" to "new-text")),
     )
 
     @Before
@@ -66,7 +68,8 @@ class IdUpdaterTest {
         lessons = LessonProgress(app).apply { clear() }
         gender = GenderHistory(app).apply { clear() }
         triage = TriageHistory(app).apply { clear() }
-        updater = IdUpdater(db, settings, lessons, gender, triage) { changes }
+        activity = ActivityProgress(app).apply { clear() }
+        updater = IdUpdater(db, settings, lessons, gender, triage, activity) { changes }
     }
 
     @After
@@ -172,5 +175,15 @@ class IdUpdaterTest {
         assertEquals(setOf("new"), gender.missed())
         assertEquals(listOf("new" to Sort.Familiar), triage.all())
         assertEquals(setOf("new-topic", "food"), settings.current().topics)
+    }
+
+    @Test
+    fun finishedReadingsFollowTheirIds() = runBlocking {
+        activity.recordReading("old-text")
+        activity.recordReading("albatros")
+
+        updater.update()
+
+        assertEquals(setOf("new-text", "albatros"), activity.totals.value.readingsDone)
     }
 }

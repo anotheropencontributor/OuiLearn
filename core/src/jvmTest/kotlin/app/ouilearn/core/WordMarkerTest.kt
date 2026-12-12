@@ -241,6 +241,11 @@ class WordMarkerTest {
         assertEquals("ce-n-est-que", id("Ce n'est qu'à minuit qu'il est rentré.", "Ce n'est qu"))
         assertEquals("il-n-y-a-que", id("Il n'y a que toi qui comprends.", "Il n'y a que"))
         assertEquals("il-n-y-a-qu-a", id("Il n'y a qu'à demander.", "Il n'y a qu'à"))
+        // The same expressions in another tense, while a plain « il n'avait que » stays ne… que around avoir.
+        assertEquals("il-n-y-a-que", id("Il n'y avait que toi.", "Il n'y avait que"))
+        assertEquals("il-n-y-a-qu-a", id("Il n'y aura qu'à attendre.", "Il n'y aura qu'à"))
+        assertEquals("ce-n-est-que", id("Ce n'était qu'un rêve.", "Ce n'était qu"))
+        assertEquals("lx-avoir-verb", id("Il n'avait que dix ans.", "avait"))
         assertEquals("grammar:ne... plus que", id("Elle ne mange plus que des légumes.", "plus"))
         assertEquals("grammar:ne... plus que", id("Elle ne mange plus que des légumes.", "que"))
         assertEquals("lx-manger-verb", id("Elle ne mange plus que des légumes.", "mange"))

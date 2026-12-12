@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 1.0.0-rc.11 (versionCode 14)
 
-Grammar words listed and tappable like any word in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, six new topics and about 600 topic words, seven false friends, endless conjugation practice, and practice counts kept in backups.
+Grammar words listed and tappable like any word in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, six new topics and about 600 topic words, seven false friends, endless conjugation practice, practice counts kept in backups, and progress that is saved even when you leave a screen at once.
 
 ### Words and taps
 
@@ -12,11 +12,12 @@ Grammar words listed and tappable like any word in Browse, word taps that split 
 - In **n'allait que**, tapping **n'** or **que** explains *ne… que*, and tapping **allait** shows *aller*. The same holds for *ne… plus*, *ne… guère* and *ne… point*, also around compound tenses.
 - A negation that is an expression of its own stays one word to tap: **tu n'as qu'à**, **il ne fait que**, and the new cards **ce n'est que** (it's only, not until), **il n'y a que** and **il n'y a qu'à**. *Ne… plus que* (now only) is recognised too.
 - **J'ai plus de temps** no longer reads as *plaire*, and **au plus jeune** no longer reads as *au plus* (at most).
+- **Il n'y avait que**, **il n'y aura qu'à** and **ce n'était que** are recognised as the expressions *il n'y a que*, *il n'y a qu'à* and *ce n'est que* in any tense, not only the present.
 
 ### Levels and content
 
 - The frequency deck's levels were reviewed across the whole deck: everyday words (weekdays, food, clothes, nationalities) moved down, and words that film subtitles made look common (parier, capitaine, vaisseau) moved up. Levels remain OuiLearn's own estimate, not an official CEFR list.
-- Cards that owed their place to a more common word spelled the same were fixed: **as** (ace) no longer counts the *as* of *tu as*, and **bouge**, **aura** and **mets** moved up. Heraldry senses no longer come first for **parti** and **coupé**, and entries that came from names in film subtitles (**wu**) are left out of new cards. About 25 other glosses that led with a rare sense now lead with the everyday one (**taille** is size, **touche** is a key, **coordonnées** are contact details).
+- Cards that owed their place to a more common word spelled the same were fixed: **as** (ace) no longer counts the *as* of *tu as*, and **bouge**, **aura** and **mets** moved up. Heraldry senses no longer come first for **parti** and **coupé**, and entries that came from names in film subtitles (**wu**) are left out of new cards. About 25 other glosses that led with a rare sense now lead with the everyday one (**taille** is size, **touche** is a key, **coordonnées** are contact details). 57 common verbs got the same fix: **garer** is to park, not to cover, **assister** is to attend before it is to assist, and **ignorer** is not to know before it is to ignore. **Lover** (to coil a rope) is left out of new cards, and **damer** and **saurer** moved up to C1 and C2.
 - Swear words and the letter **a** are left out of new cards, levels, topics and Le or la. They can still be found by searching Browse and added by hand. Cards already started are paused, with a button to keep reviewing them.
 - Glosses that were dictionary definitions or spelling notes now give the meaning (noël, foi, soûler, quincaillerie and others), and sexual or swearing senses were removed from cards for everyday words.
 - Reading: the Canadian Charter's English is credited as the official text, and articles 2 and 15 (1) are quoted in full. *Prolétariat* in the *Misérables* preface is now translated as proletariat.
@@ -38,9 +39,12 @@ Grammar words listed and tappable like any word in Browse, word taps that split 
 - **Count it as right** overrules a mark you disagree with, and **Make a card** adds the form you just saw, with its translation, to your new cards. **Study** puts the verb itself first in your new cards.
 - Each right first answer is worth 2 points, and every 20 earn a star on the trophy sheet.
 
-### Backups
+### Backups and saving
 
 - Practice counts that give stars and points (readings done, Le or la, Common mistakes, situation drills, conjugation) are now saved in backup files and in Android's own backup. Restoring a backup no longer resets them. Backups made before 1.0.0-rc.11 leave the counts on the phone as they are.
+- A card graded, flagged or reset, a note, a card you made and a settings change are saved even when you leave the screen at once. Before, grading the last card of a session and leaving straight away could lose that review.
+- Settings are checked against their allowed ranges every time they are read or saved, not only when a backup is restored.
+- Reading passages keep their IDs for good, like cards and lessons, so the passages you read stay counted if one is renamed in a later version.
 
 ### Google Play
 

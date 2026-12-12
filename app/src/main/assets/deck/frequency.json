@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 12,
+ "version": 13,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -8609,8 +8609,8 @@
    "level": "B1",
    "term": "ignorer",
    "en": [
-    "to ignore",
-    "to be unaware of, to be ignorant of"
+    "not to know, to be unaware of",
+    "to ignore"
    ],
    "pos": "verbe",
    "rank": 349,
@@ -10915,9 +10915,7 @@
    "level": "A2",
    "term": "réfléchir",
    "en": [
-    "to reflect",
-    "to reflect, to manifest, to show",
-    "to ponder, to reflect"
+    "to think (about), to reflect"
    ],
    "pos": "verbe",
    "rank": 448,
@@ -15718,8 +15716,6 @@
    "level": "A2",
    "term": "remarquer",
    "en": [
-    "to observe",
-    "to point out, remark upon",
     "to notice"
    ],
    "pos": "verbe",
@@ -15919,8 +15915,8 @@
    "level": "A2",
    "term": "dépêcher",
    "en": [
-    "to send, dispatch (urgently)",
-    "to hasten, to hurry up"
+    "to hurry (se dépêcher)",
+    "to dispatch"
    ],
    "pos": "verbe",
    "rank": 672,
@@ -16169,9 +16165,8 @@
    "level": "A1",
    "term": "reposer",
    "en": [
-    "to put down, to place",
-    "to rest",
-    "to rest, to repose"
+    "to rest (se reposer)",
+    "to put back down"
    ],
    "pos": "verbe",
    "rank": 684,
@@ -16654,9 +16649,8 @@
    "level": "B1",
    "term": "engager",
    "en": [
-    "to pledge, commit",
-    "to hire, sign, snap up",
-    "to involve"
+    "to hire, to take on",
+    "to commit (s'engager)"
    ],
    "pos": "verbe",
    "rank": 705,
@@ -17642,9 +17636,9 @@
    "level": "B1",
    "term": "filer",
    "en": [
-    "to spin (a web)",
-    "to thread through (a crowd)",
-    "to spin a thread"
+    "to dash off, to run",
+    "to give (familiar)",
+    "to spin (a thread)"
    ],
    "pos": "verbe",
    "rank": 753,
@@ -18677,9 +18671,8 @@
    "level": "B1",
    "term": "impliquer",
    "en": [
-    "to implicate, to accuse",
-    "to imply",
-    "to involve"
+    "to involve",
+    "to imply"
    ],
    "pos": "verbe",
    "rank": 797,
@@ -21346,9 +21339,7 @@
    "level": "B1",
    "term": "avouer",
    "en": [
-    "to avow",
-    "to confess",
-    "to approve"
+    "to admit, to confess"
    ],
    "pos": "verbe",
    "rank": 927,
@@ -21740,9 +21731,8 @@
    "level": "A2",
    "term": "renvoyer",
    "en": [
-    "to resend, retransmit; to send again",
     "to send back",
-    "to give back, throw back, post back, bounce back"
+    "to dismiss, to fire"
    ],
    "pos": "verbe",
    "rank": 946,
@@ -22124,9 +22114,7 @@
    "level": "A2",
    "term": "éloigner",
    "en": [
-    "to remove",
-    "to distance, to draw or pull away from",
-    "to distance oneself, to pull oneself away from"
+    "to move away, to take away"
    ],
    "pos": "verbe",
    "rank": 965,
@@ -22600,8 +22588,8 @@
    "level": "A2",
    "term": "plaindre",
    "en": [
-    "to pity",
-    "to complain"
+    "to complain (se plaindre)",
+    "to pity"
    ],
    "pos": "verbe",
    "rank": 986,
@@ -27342,8 +27330,8 @@
    "level": "A2",
    "term": "débrouiller",
    "en": [
-    "to disentangle (threads)",
-    "to get by, to manage; to bootstrap"
+    "to manage, to get by (se débrouiller)",
+    "to untangle"
    ],
    "pos": "verbe",
    "rank": 1212,
@@ -27748,9 +27736,8 @@
    "level": "A2",
    "term": "indiquer",
    "en": [
-    "to connote",
-    "to show, indicate",
-    "to prescribe"
+    "to show, to indicate",
+    "to point out"
    ],
    "pos": "verbe",
    "rank": 1231,
@@ -29637,9 +29624,9 @@
    "level": "B1",
    "term": "abattre",
    "en": [
-    "to butcher; to slaughter for meat",
-    "to shoot dead",
-    "to cut down (a tree)"
+    "to knock down, to cut down",
+    "to shoot down",
+    "to slaughter"
    ],
    "pos": "verbe",
    "rank": 1323,
@@ -31988,9 +31975,8 @@
    "level": "A2",
    "term": "presser",
    "en": [
-    "to urge",
-    "to squeeze, to squash",
-    "to hurry, to hurry up"
+    "to press, to squeeze",
+    "to hurry (se presser)"
    ],
    "pos": "verbe",
    "rank": 1437,
@@ -33343,9 +33329,8 @@
    "level": "A2",
    "term": "assister",
    "en": [
-    "to assist, to aid",
-    "to attend, to be present",
-    "to witness, to observe"
+    "to attend (assister à)",
+    "to assist"
    ],
    "pos": "verbe",
    "rank": 1503,
@@ -33546,9 +33531,7 @@
    "level": "A2",
    "term": "rapprocher",
    "en": [
-    "to reapproach, to approach again",
-    "to come closer to",
-    "to bring (something or someone) closer to"
+    "to bring closer, to move closer"
    ],
    "pos": "verbe",
    "rank": 1513,
@@ -33592,9 +33575,8 @@
    "level": "A2",
    "term": "convenir",
    "en": [
-    "to admit; to agree",
-    "to suit; to be convenient for",
-    "to be appropriate or admissible"
+    "to suit",
+    "to agree (convenir de)"
    ],
    "pos": "verbe",
    "rank": 1516,
@@ -33618,8 +33600,7 @@
    "level": "A2",
    "term": "renoncer",
    "en": [
-    "to resign, to quit",
-    "to renounce, to waive (legal; right)"
+    "to give up (renoncer à)"
    ],
    "pos": "verbe",
    "rank": 1517,
@@ -35061,9 +35042,8 @@
    "level": "A2",
    "term": "ordonner",
    "en": [
-    "to arrange, to organise, sort out (put in order)",
-    "to prescribe (e.g. medicine)",
-    "to prescribe, to order (give an order)"
+    "to order, to command",
+    "to arrange"
    ],
    "pos": "verbe",
    "rank": 1590,
@@ -36614,9 +36594,7 @@
    "level": "A2",
    "term": "repérer",
    "en": [
-    "to map out, to mark, to reference",
-    "to spot, to detect, to pick out",
-    "to get one's bearings, to work out where one is"
+    "to spot, to locate"
    ],
    "pos": "verbe",
    "rank": 1670,
@@ -36857,9 +36835,7 @@
    "level": "A2",
    "term": "raccrocher",
    "en": [
-    "to hang again; to hang back up",
-    "to hang up (end a phone call)",
-    "to cling (to)"
+    "to hang up (the phone)"
    ],
    "pos": "verbe",
    "rank": 1683,
@@ -37180,9 +37156,7 @@
    "level": "A2",
    "term": "saluer",
    "en": [
-    "to greet",
-    "to wave to (as a greeting)",
-    "to say goodbye to"
+    "to greet, to say hello to"
    ],
    "pos": "verbe",
    "rank": 1702,
@@ -37285,9 +37259,7 @@
    "level": "A2",
    "term": "rejeter",
    "en": [
-    "to throw back (a fish, etc.)",
-    "to discharge, spew out",
-    "to reject (an appeal, a lover etc.)"
+    "to reject"
    ],
    "pos": "verbe",
    "rank": 1707,
@@ -38054,9 +38026,7 @@
    "level": "A2",
    "term": "garer",
    "en": [
-    "to cover, shelter",
-    "to park (a vehicle)",
-    "to dock (a vessel)"
+    "to park"
    ],
    "pos": "verbe",
    "rank": 1746,
@@ -38364,9 +38334,7 @@
    "level": "A2",
    "term": "établir",
    "en": [
-    "to make out (a bill), to draw up (a document etc.)",
-    "to establish, to set up",
-    "to demonstrate, establish (a fact, responsibility)"
+    "to establish, to set up"
    ],
    "pos": "verbe",
    "rank": 1761,
@@ -38622,9 +38590,8 @@
    "level": "A2",
    "term": "comporter",
    "en": [
-    "to include",
-    "to consist of, comprise",
-    "to entail (formal, risk), involve"
+    "to behave (se comporter)",
+    "to include"
    ],
    "pos": "verbe",
    "rank": 1774,
@@ -39094,9 +39061,8 @@
    "level": "A2",
    "term": "parer",
    "en": [
-    "to adorn; to bedeck",
-    "to fend off",
-    "to parry"
+    "to ward off, to parry",
+    "to adorn"
    ],
    "pos": "verbe",
    "rank": 1798,
@@ -39294,9 +39260,8 @@
    "level": "A2",
    "term": "décrocher",
    "en": [
-    "to unhook, remove from a hook",
-    "to pick up, pick up the phone",
-    "to stall"
+    "to pick up (the phone)",
+    "to unhook"
    ],
    "pos": "verbe",
    "rank": 1807,
@@ -39492,8 +39457,7 @@
    "level": "A2",
    "term": "avérer",
    "en": [
-    "to uncover, to reveal",
-    "to prove (to be); to transpire"
+    "to turn out (to be) (s'avérer)"
    ],
    "pos": "verbe",
    "rank": 1817,
@@ -39726,9 +39690,9 @@
    "level": "A2",
    "term": "foncer",
    "en": [
-    "to darken",
-    "to tear along (of person, vehicle etc.)",
-    "to get a move on, go for it"
+    "to rush, to charge",
+    "to go for it",
+    "to darken (a colour)"
    ],
    "pos": "verbe",
    "rank": 1828,
@@ -40671,9 +40635,7 @@
    "level": "A2",
    "term": "tendre",
    "en": [
-    "to tighten",
-    "to stretch out",
-    "to hand"
+    "to hold out, to stretch out"
    ],
    "pos": "verbe",
    "rank": 1879,
@@ -41465,9 +41427,8 @@
    "level": "A2",
    "term": "affecter",
    "en": [
-    "to feign, affect (an emotion, etc.)",
-    "to allocate (something)",
-    "to assign someone, to post someone"
+    "to affect",
+    "to assign"
    ],
    "pos": "verbe",
    "rank": 1918,
@@ -42128,9 +42089,7 @@
    "level": "A2",
    "term": "défoncer",
    "en": [
-    "to deep-plough",
-    "to smash in, smash up, break, break open (destroy violently)",
-    "to rip, rip apart, tear apart"
+    "to smash in, to break down"
    ],
    "pos": "verbe",
    "rank": 1953,
@@ -42182,8 +42141,7 @@
    "level": "A2",
    "term": "navrer",
    "en": [
-    "to cause great pain or affliction",
-    "to upset; dismay"
+    "to be sorry (être navré)"
    ],
    "pos": "verbe",
    "rank": 1956,
@@ -45267,7 +45225,7 @@
   {
    "id": "lx-saurer-verb",
    "type": "word",
-   "level": "B1",
+   "level": "C2",
    "term": "saurer",
    "en": [
     "to smoke (food etc.)"
@@ -47210,9 +47168,8 @@
    "level": "B1",
    "term": "larguer",
    "en": [
-    "to unfurl",
-    "to ease (a line)",
-    "to drop (a bomb, parachute)"
+    "to drop",
+    "to dump (a partner, familiar)"
    ],
    "pos": "verbe",
    "rank": 2216,
@@ -47750,8 +47707,7 @@
    "level": "B1",
    "term": "tarder",
    "en": [
-    "to tarry",
-    "to be slow to do something"
+    "to take a long time, to delay"
    ],
    "pos": "verbe",
    "rank": 2242,
@@ -48031,8 +47987,6 @@
    "level": "B1",
    "term": "épuiser",
    "en": [
-    "to dry up",
-    "to squeeze out",
     "to exhaust, to wear out"
    ],
    "pos": "verbe",
@@ -48264,9 +48218,7 @@
    "level": "B1",
    "term": "réclamer",
    "en": [
-    "to protest",
-    "to object",
-    "to claim, reclaim"
+    "to ask for, to claim, to demand"
    ],
    "pos": "verbe",
    "rank": 2268,
@@ -49810,8 +49762,8 @@
    "level": "B1",
    "term": "renseigner",
    "en": [
-    "to advise; to inform",
-    "to inquire; to find out"
+    "to inform",
+    "to find out (se renseigner)"
    ],
    "pos": "verbe",
    "rank": 2352,
@@ -51255,9 +51207,7 @@
    "level": "B1",
    "term": "détacher",
    "en": [
-    "to remove spots, stains",
-    "to detach, unbind or untie",
-    "to come off"
+    "to untie, to detach"
    ],
    "pos": "verbe",
    "rank": 2428,
@@ -53351,9 +53301,8 @@
    "level": "B1",
    "term": "mater",
    "en": [
-    "to checkmate",
-    "to suppress, quell",
-    "to ogle, to check out, to watch"
+    "to check out, to watch (familiar)",
+    "to subdue"
    ],
    "pos": "verbe",
    "rank": 2540,
@@ -54937,7 +54886,8 @@
    "rank": 2622,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-defier-verb",
@@ -55425,9 +55375,8 @@
    "level": "B1",
    "term": "contrarier",
    "en": [
-    "to thwart",
-    "to upset",
-    "to stand in the way of"
+    "to upset, to annoy",
+    "to thwart"
    ],
    "pos": "verbe",
    "rank": 2648,
@@ -58647,9 +58596,7 @@
    "level": "B1",
    "term": "effectuer",
    "en": [
-    "to effect",
-    "to work out (a calculation)",
-    "to carry out (an experiment)"
+    "to carry out"
    ],
    "pos": "verbe",
    "rank": 2820,
@@ -59496,9 +59443,7 @@
    "level": "B1",
    "term": "choquer",
    "en": [
-    "to hit, to collide",
-    "to shock (surprise, startle)",
-    "to offend, to anger (especially in reflexive)"
+    "to shock"
    ],
    "pos": "verbe",
    "rank": 2867,
@@ -60409,9 +60354,7 @@
    "level": "B1",
    "term": "songer",
    "en": [
-    "to dream",
-    "to think (about), consider (that)",
-    "to ponder, to imagine, to consider"
+    "to think (about), to consider"
    ],
    "pos": "verbe",
    "rank": 2916,
@@ -60683,9 +60626,8 @@
    "level": "B1",
    "term": "éprouver",
    "en": [
-    "to put to the test, test, try",
-    "to feel, experience",
-    "to experience, go through"
+    "to feel, to experience",
+    "to test"
    ],
    "pos": "verbe",
    "rank": 2930,
@@ -60954,9 +60896,7 @@
    "level": "B1",
    "term": "clocher",
    "en": [
-    "to ring a bell",
-    "to limp",
-    "to wobble"
+    "to be wrong, not to add up (quelque chose cloche)"
    ],
    "pos": "verbe",
    "rank": 2942,
@@ -62578,8 +62518,6 @@
    "level": "B1",
    "term": "gratter",
    "en": [
-    "to scrub",
-    "to scrape",
     "to scratch"
    ],
    "pos": "verbe",
@@ -64178,8 +64116,7 @@
    "level": "B1",
    "term": "marrer",
    "en": [
-    "to laugh; to be amused",
-    "to hoe (dig using a hoe)"
+    "to have a laugh (se marrer)"
    ],
    "pos": "verbe",
    "rank": 3116,
@@ -65084,8 +65021,7 @@
    "level": "B1",
    "term": "vexer",
    "en": [
-    "to irritate; to annoy",
-    "to offend, to hurt"
+    "to offend, to upset"
    ],
    "pos": "verbe",
    "rank": 3166,
@@ -65316,7 +65252,7 @@
   {
    "id": "lx-damer-verb",
    "type": "word",
-   "level": "B1",
+   "level": "C1",
    "term": "damer",
    "en": [
     "to queen",
@@ -66447,9 +66383,7 @@
    "level": "B1",
    "term": "exercer",
    "en": [
-    "to instruct, to command",
-    "to exercise",
-    "to practise, to do"
+    "to exercise, to practise (a profession)"
    ],
    "pos": "verbe",
    "rank": 3237,
@@ -67483,9 +67417,8 @@
    "level": "B1",
    "term": "interpréter",
    "en": [
-    "to translate",
     "to interpret",
-    "to construe"
+    "to perform (a role, a song)"
    ],
    "pos": "verbe",
    "rank": 3294,
@@ -68510,9 +68443,8 @@
    "level": "B1",
    "term": "assommer",
    "en": [
-    "to slaughter (an animal)",
-    "to stun, knock out, poleaxe, sandbag",
-    "to hit (someone)"
+    "to knock out",
+    "to bore stiff"
    ],
    "pos": "verbe",
    "rank": 3349,
@@ -94063,9 +93995,7 @@
    "level": "A2",
    "term": "coiffer",
    "en": [
-    "to cover the head",
-    "to give a haircut; to do the hair of",
-    "to do one's own hair"
+    "to do (someone's) hair"
    ],
    "pos": "verbe",
    "rank": 4747,
@@ -132764,9 +132694,7 @@
    "level": "A2",
    "term": "bronzer",
    "en": [
-    "to bronze (plate with bronze)",
-    "to tan, bronze",
-    "to tan, bronze, catch a tan"
+    "to tan, to get a tan"
    ],
    "pos": "verbe",
    "rank": 6932,

@@ -30,7 +30,19 @@ enum class ConjugationMode { Conjugate, Translate }
 enum class TranslationDirection { ToEnglish, ToFrench, Both }
 
 /** A verb the drill can ask about: a card's ID, its infinitive, the first English meaning and its level. */
-data class ConjugationVerb(val id: String, val infinitive: String, val gloss: String, val level: Level = Level.A1)
+data class ConjugationVerb(val id: String, val infinitive: String, val gloss: String, val level: Level = Level.A1) {
+    companion object {
+        private val OTHER_VERB = Regex("""\((se |s'|s’|être )""")
+
+        /**
+         * The first meaning that belongs to the verb as written. « to hurry (se dépêcher) » on the card
+         * for dépêcher is the meaning of se dépêcher, and « je dépêche » doesn't mean "I hurry", so
+         * senses marked as another verb are skipped. Null when every sense is one of those.
+         */
+        fun glossFor(senses: List<String>): String? =
+            senses.map { it.trim() }.firstOrNull { it.isNotEmpty() && !OTHER_VERB.containsMatchIn(it) }
+    }
+}
 
 /**
  * One question. [person] is the line in the tense's table (0 to 5, 0 to 2 in the imperative, 0 for

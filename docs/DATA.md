@@ -50,7 +50,7 @@ Hand-written entries use a slug of the term (`avoir-beau`), the word list `lx-` 
 2. **An ID that leaves goes into `app/src/main/assets/deck/ids.json`**, under its kind:
    - `renamed`, mapped to the ID that replaces it, when its card or lesson lives on under another ID (two duplicate cards merged into one, or a card rebuilt under a new ID). On the next start, the app moves the learner's progress to the new ID, merging it with any progress there.
    - `retired`, when nothing replaces it. A learner who studied it keeps the card, since deck updates never delete studied cards; nobody else sees it again.
-3. **`tools/known_ids.txt` lists every ID that has ever been in the content**, from every release tag and from `main`. After changing decks, lessons or topics, run `python3 tools/update_ids.py`: it records the new IDs and lists any that left without an entry in `ids.json`. `IdRegistryTest` fails CI until both are done.
+3. **`tools/known_ids.txt` lists every ID that has ever been in the content**, from every release tag and from `main`. After changing decks, lessons, topics or reading passages, run `python3 tools/update_ids.py`: it records the new IDs and lists any that left without an entry in `ids.json`. `IdRegistryTest` fails CI until both are done.
 
 A split (one card becoming two) is a rename to the closer of the two, plus a new ID for the other. Renaming a deck is possible but costly: the installer treats it as a new deck, so avoid it.
 
@@ -65,7 +65,8 @@ A split (one card becoming two) is a rename to the closer of the two, plus a new
  },
  "lessons": { "renamed": {}, "retired": [] },
  "topics": { "renamed": {}, "retired": [] },
- "decks": { "renamed": {}, "retired": [] }
+ "decks": { "renamed": {}, "retired": [] },
+ "readings": { "renamed": {}, "retired": [] }
 }
 ```
 
@@ -73,7 +74,7 @@ Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later
 
 ### What happens to moved progress
 
-`IdUpdater` in the app runs on every start, before the decks install, and after every restore. For each renamed entry it finds, it moves the cards, reviews, note, missed gender and sorting history to the new ID, and deletes the old entry. Lessons, topics and decks are renamed in their own stores. When the learner had progress under both IDs, `ProgressMerge` in core decides what stays, so every platform merges the same way:
+`IdUpdater` in the app runs on every start, before the decks install, and after every restore. For each renamed entry it finds, it moves the cards, reviews, note, missed gender and sorting history to the new ID, and deletes the old entry. Lessons, topics, decks and the passages read are renamed in their own stores. When the learner had progress under both IDs, `ProgressMerge` in core decides what stays, so every platform merges the same way:
 
 - **Cards**, direction by direction: a card the learner never touched gives way to one they did. Between two studied cards, the one reviewed last wins, since it has the newest memory state, then the one reviewed more often. A priority set on either is kept.
 - **Reviews**: all of them, from both IDs.

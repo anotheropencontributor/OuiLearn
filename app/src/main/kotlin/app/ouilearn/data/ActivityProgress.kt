@@ -16,6 +16,7 @@ package app.ouilearn.data
 
 import android.content.Context
 import app.ouilearn.core.backup.BackupActivity
+import app.ouilearn.core.progress.IdTable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -93,6 +94,13 @@ class ActivityProgress(context: Context) {
                 conjugationRight = backup.conjugationRight.coerceAtLeast(0),
             ),
         )
+    }
+
+    /** Files finished readings under the current IDs of renamed texts. */
+    @Synchronized
+    fun rename(table: IdTable) {
+        val done = _totals.value.readingsDone
+        if (done.any(table::isOld)) write(_totals.value.copy(readingsDone = done.mapTo(LinkedHashSet(), table::current)))
     }
 
     @Synchronized

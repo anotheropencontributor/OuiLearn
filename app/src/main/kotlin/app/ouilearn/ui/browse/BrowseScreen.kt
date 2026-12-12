@@ -99,6 +99,8 @@ import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.WordSheetHost
+import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.regionLabel
@@ -363,10 +365,25 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    /**
+     * Terms of the hand-written and own cards. A grammar word with one of these spellings is the same
+     * word as the card (« puisque », « afin de »), so it isn't listed twice. A frequency or topic card
+     * that shares a spelling is another word (« car », a coach, is not « car », because), and the
+     * grammar word stays.
+     */
     private fun rememberDeckTerms(rows: List<EntryRow>): Set<String> =
-        rows.mapTo(HashSet(rows.size)) {
-            it.term.lowercase().replace('’', '\'').substringBefore(" +").substringBefore(" (").trim()
-        }
+        rows.filter { !it.id.startsWith(FREQUENCY_PREFIX) && !it.id.startsWith(TOPIC_PREFIX) }
+            .mapTo(HashSet()) {
+                it.term.lowercase().replace('’', '\'').substringBefore(" +").substringBefore(" (").trim()
+            }
+
+    /** The sheet a grammar word opens when tapped, the same as in a lesson or a story. */
+    val words = WordTools(container, viewModelScope)
+
+    private companion object {
+        const val FREQUENCY_PREFIX = "lx-"
+        const val TOPIC_PREFIX = "tp-"
+    }
 
     fun query(q: String) = filter.update { it.copy(query = q) }
     fun status(s: Status?) = filter.update { it.copy(status = if (it.status == s) null else s) }
@@ -408,6 +425,7 @@ fun BrowseScreen(
     val results by vm.results.collectAsStateWithLifecycle()
     val filter by vm.filter.collectAsStateWithLifecycle()
     val hasCustom by vm.hasCustom.collectAsStateWithLifecycle()
+    val wordSheet by vm.words.sheet.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
     val animate = LocalAnimations.current
     var showFilters by rememberSaveable { mutableStateOf(false) }
@@ -651,6 +669,7 @@ fun BrowseScreen(
                                         trailingContent = {
                                             Text(g.level.name, style = MaterialTheme.typography.labelMedium)
                                         },
+                                        modifier = Modifier.clickable { vm.words.open(g) },
                                     )
                                     HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                                 }
@@ -733,6 +752,8 @@ fun BrowseScreen(
             }
         }
     }
+
+    WordSheetHost(vm.words, wordSheet, onOpenEntry = onOpen, onMakeOwn = { term -> onAdd(term) })
 
     if (showFilters) {
         BrowseFilterSheet(

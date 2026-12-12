@@ -168,9 +168,9 @@
 
     <string name="browse_search">Chercher en français ou en anglais</string>
     <string name="browse_matched_form">Correspond à « %1$s »</string>
-    <string name="browse_grammar_word">Référence</string>
-    <string name="browse_include_grammar">Mots de référence</string>
-    <string name="browse_include_grammar_help">Mots-outils, nombres et expressions courantes hors des paquets de cartes</string>
+    <string name="browse_grammar_word">Mot grammatical</string>
+    <string name="browse_include_grammar">Mots grammaticaux</string>
+    <string name="browse_include_grammar_help">Petits mots comme de, que ou neuf, expliqués quand vous les touchez. Ils n’entrent dans vos révisions que si vous les ajoutez.</string>
     <string name="browse_include_verb_forms">Formes verbales conjuguées</string>
     <string name="browse_include_verb_forms_help">Formes conjuguées comme aboie, irai ou suis avec les verbes de base</string>
     <string name="browse_include_verb_forms_chip">+ Formes verbales</string>
@@ -914,7 +914,7 @@
     <string name="word_not_in_deck">Ce mot n’est pas dans les cartes. Vous pouvez en faire votre propre carte.</string>
     <string name="word_open">Ouvrir le mot</string>
     <string name="word_make_own">En faire ma carte</string>
-    <string name="word_grammar">Ce mot n’a pas sa propre carte. Les leçons montrent comment l’employer.</string>
+    <string name="word_grammar">Ce petit mot s’apprend dans les leçons plutôt qu’en carte. Vous pouvez quand même l’ajouter à vos nouvelles cartes.</string>
     <string name="word_unknown">Ce mot n’est pas dans les listes de mots. C’est peut-être un nom propre ou un mot rare.</string>
     <string name="word_action_meaning">Sens de « %1$s »</string>
     <string name="links_go_further">Pour aller plus loin</string>

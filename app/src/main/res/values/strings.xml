@@ -178,9 +178,9 @@
 
     <string name="browse_search">Search French or English</string>
     <string name="browse_matched_form">Matches “%1$s”</string>
-    <string name="browse_grammar_word">Reference</string>
-    <string name="browse_include_grammar">Reference words</string>
-    <string name="browse_include_grammar_help">Function words, numbers, and common expressions not in the flashcard decks</string>
+    <string name="browse_grammar_word">Grammar word</string>
+    <string name="browse_include_grammar">Grammar words</string>
+    <string name="browse_include_grammar_help">Small words such as de, que or neuf, explained when you tap them. They aren’t picked for your reviews unless you add them.</string>
     <string name="browse_include_verb_forms">Conjugated verb forms</string>
     <string name="browse_include_verb_forms_help">Conjugated forms like aboie, irai, or suis alongside base verbs</string>
     <string name="browse_include_verb_forms_chip">+ Verb forms</string>
@@ -915,7 +915,7 @@
     <string name="word_not_in_deck">This one isn\'t in the cards. You can make it your own.</string>
     <string name="word_open">Open the word</string>
     <string name="word_make_own">Make it my own card</string>
-    <string name="word_grammar">This word has no card of its own. The lessons show how it\'s used.</string>
+    <string name="word_grammar">This small word is taught in lessons rather than as a card. You can still add it to your new cards.</string>
     <string name="word_unknown">This word isn\'t in the word lists. It may be a name or a rare word.</string>
     <string name="word_action_meaning">Meaning of %1$s</string>
     <string name="links_go_further">Go further</string>

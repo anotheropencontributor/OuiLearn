@@ -286,7 +286,19 @@ class WordMarker(
             val expression = expressionAt(text, tokens, i)
             if (expression != null) {
                 val (n, word) = expression
-                out += TextWord(tokens[i].start, tokens[i + n - 1].end, tokens.subList(i, i + n).joinToString(" ") { it.text }, word)
+                if (word.id in SPLIT_NEGATIONS && n >= 3) {
+                    // « n'allait que »: n' and que are the negation, and the verb between them keeps
+                    // its own meaning, so each can be tapped on its own.
+                    out += TextWord(tokens[i].start, tokens[i].end, tokens[i].text, word)
+                    for (j in i + 1 until i + n - 1) {
+                        val t = tokens[j]
+                        out += TextWord(t.start, t.end, t.text, single(t.text, determinerBefore(text, tokens, j)))
+                    }
+                    val last = tokens[i + n - 1]
+                    out += TextWord(last.start, last.end, last.text, word)
+                } else {
+                    out += TextWord(tokens[i].start, tokens[i + n - 1].end, tokens.subList(i, i + n).joinToString(" ") { it.text }, word)
+                }
                 i += n
                 continue
             }
@@ -610,6 +622,12 @@ class WordMarker(
         /** Words that drop their last vowel before another vowel, and take the apostrophe with them. */
         private val ELIDED = setOf("l", "d", "j", "m", "t", "s", "n", "c", "ç", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu", "presqu")
         private val ELIDED_FINAL = setOf("qu", "d", "l", "s")
+        private val SPLIT_NEGATIONS = setOf(
+            GrammarWords.PREFIX + "ne... que",
+            GrammarWords.PREFIX + "ne... plus",
+            GrammarWords.PREFIX + "ne... guère",
+            GrammarWords.PREFIX + "ne... point",
+        )
         private val NEG_CLITICS = setOf("y", "en", "le", "la", "les", "l", "me", "m", "te", "t", "se", "s", "lui", "leur", "nous", "vous")
         private val REFLEXIVE_IMPERATIVE_PRONOUNS = setOf("toi", "nous", "vous")
         private val ETRE_MOTION_VERBS = setOf(

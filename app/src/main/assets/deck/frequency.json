@@ -2692,7 +2692,7 @@
   {
    "id": "lx-raison-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "raison",
    "en": [
     "reason",
@@ -2940,7 +2940,7 @@
   {
    "id": "lx-desoler-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "désoler",
    "en": [
     "to upset, to distress",
@@ -3157,7 +3157,7 @@
   {
    "id": "lx-affaire-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "affaire",
    "en": [
     "matter, affair",
@@ -3239,7 +3239,7 @@
   {
    "id": "lx-gars-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "gars",
    "en": [
     "lad, guy",
@@ -3390,7 +3390,7 @@
   {
    "id": "lx-mec-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "mec",
    "en": [
     "guy, bloke",
@@ -3779,7 +3779,7 @@
   {
    "id": "lx-coup-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "coup",
    "en": [
     "blow, hit",
@@ -3990,7 +3990,7 @@
   {
    "id": "lx-occuper-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "occuper",
    "en": [
     "to occupy, to take up",
@@ -4051,7 +4051,7 @@
   {
    "id": "lx-mort-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "mort",
    "en": [
     "death"
@@ -4292,7 +4292,7 @@
   {
    "id": "lx-tant-adv",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "tant",
    "en": [
     "so much",
@@ -4983,7 +4983,7 @@
   {
    "id": "lx-sembler-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "sembler",
    "en": [
     "to seem, to resemble, to look like",
@@ -5019,7 +5019,7 @@
   {
    "id": "lx-type-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "type",
    "en": [
     "guy, bloke",
@@ -5447,7 +5447,7 @@
   {
    "id": "lx-sauver-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "sauver",
    "en": [
     "to save, rescue; to protect",
@@ -6025,7 +6025,7 @@
   {
    "id": "lx-emmener-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "emmener",
    "en": [
     "to take (someone) along"
@@ -6217,7 +6217,7 @@
   {
    "id": "lx-voler-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "voler",
    "en": [
     "to fly",
@@ -6238,7 +6238,7 @@
   {
    "id": "lx-inquieter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "inquiéter",
    "en": [
     "to worry",
@@ -6310,7 +6310,7 @@
   {
    "id": "lx-battre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "battre",
    "en": [
     "to beat; to defeat",
@@ -6490,7 +6490,7 @@
   {
    "id": "lx-prier-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "prier",
    "en": [
     "to pray",
@@ -6590,7 +6590,7 @@
   {
    "id": "lx-cause-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "cause",
    "en": [
     "cause",
@@ -6611,7 +6611,7 @@
   {
    "id": "lx-plutot-adv",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "plutôt",
    "en": [
     "rather, instead (indicating preference)",
@@ -6637,7 +6637,7 @@
   {
    "id": "lx-compter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "compter",
    "en": [
     "to count",
@@ -6663,7 +6663,7 @@
   {
    "id": "lx-poser-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "poser",
    "en": [
     "to put down",
@@ -6697,7 +6697,7 @@
   {
    "id": "lx-chef-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "chef",
    "en": [
     "boss, head",
@@ -6741,7 +6741,7 @@
   {
    "id": "lx-propos-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "propos",
    "en": [
     "remark, words",
@@ -6773,7 +6773,7 @@
   {
    "id": "lx-boulot-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "boulot",
    "en": [
     "work",
@@ -6822,7 +6822,7 @@
   {
    "id": "lx-mentir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "mentir",
    "en": [
     "to lie (say something untrue)"
@@ -6892,7 +6892,7 @@
   {
    "id": "lx-confiance-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "confiance",
    "en": [
     "confidence",
@@ -6919,7 +6919,7 @@
   {
    "id": "lx-verite-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "vérité",
    "en": [
     "truth"
@@ -6934,7 +6934,7 @@
   {
    "id": "lx-cacher-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "cacher",
    "en": [
     "to hide",
@@ -7081,7 +7081,7 @@
   {
    "id": "lx-agir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "agir",
    "en": [
     "to act",
@@ -7141,7 +7141,7 @@
   {
    "id": "lx-equipe-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "équipe",
    "en": [
     "team"
@@ -7176,7 +7176,7 @@
   {
    "id": "lx-amener-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "amener",
    "en": [
     "to bring (someone)"
@@ -7299,7 +7299,7 @@
   {
    "id": "lx-plan-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "plan",
    "en": [
     "plan",
@@ -7378,7 +7378,7 @@
   {
    "id": "lx-bouger-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "bouger",
    "en": [
     "to move (in general)",
@@ -7403,7 +7403,7 @@
   {
    "id": "lx-droit-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "droit",
    "en": [
     "right (entitlement)",
@@ -7465,7 +7465,7 @@
   {
    "id": "lx-agent-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "agent",
    "en": [
     "agent"
@@ -7567,7 +7567,7 @@
   {
    "id": "lx-supposer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "supposer",
    "en": [
     "to suppose, to think, to reckon, to surmise",
@@ -7582,7 +7582,7 @@
   {
    "id": "lx-securite-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "sécurité",
    "en": [
     "security, safety"
@@ -7597,7 +7597,7 @@
   {
    "id": "lx-promettre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "promettre",
    "en": [
     "to promise",
@@ -7623,7 +7623,7 @@
   {
    "id": "lx-ramener-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "ramener",
    "en": [
     "to take back, bring back, restore",
@@ -7676,7 +7676,7 @@
   {
    "id": "lx-valoir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "valoir",
    "en": [
     "to be worth"
@@ -7876,7 +7876,7 @@
   {
    "id": "lx-capitaine-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "capitaine",
    "en": [
     "captain"
@@ -8012,7 +8012,7 @@
   {
    "id": "lx-ressembler-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "ressembler",
    "en": [
     "to resemble",
@@ -8122,7 +8122,7 @@
   {
    "id": "lx-ordre-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "ordre",
    "en": [
     "order",
@@ -8248,7 +8248,7 @@
   {
    "id": "lx-proteger-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "protéger",
    "en": [
     "to protect",
@@ -8324,7 +8324,7 @@
   {
    "id": "lx-enlever-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "enlever",
    "en": [
     "to remove, to take off",
@@ -8394,7 +8394,7 @@
   {
    "id": "lx-suffire-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "suffire",
    "en": [
     "to be enough, to suffice"
@@ -8418,7 +8418,7 @@
   {
    "id": "lx-decouvrir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "découvrir",
    "en": [
     "to discover",
@@ -8516,7 +8516,7 @@
   {
    "id": "lx-ainsi-adv",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "ainsi",
    "en": [
     "in this way, thus"
@@ -8555,7 +8555,7 @@
   {
    "id": "lx-peine-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "peine",
    "en": [
     "punishment",
@@ -8594,7 +8594,7 @@
   {
    "id": "lx-disparaitre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "disparaître",
    "en": [
     "to disappear"
@@ -8613,7 +8613,7 @@
   {
    "id": "lx-ignorer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "ignorer",
    "en": [
     "to ignore",
@@ -8628,7 +8628,7 @@
   {
    "id": "lx-autant-adv",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "autant",
    "en": [
     "so much",
@@ -8749,7 +8749,7 @@
   {
    "id": "lx-instant-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "instant",
    "en": [
     "instant, minute, moment"
@@ -8949,7 +8949,7 @@
   {
    "id": "lx-presenter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "présenter",
    "en": [
     "to introduce",
@@ -9037,7 +9037,7 @@
   {
    "id": "lx-compte-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "compte",
    "en": [
     "account (bank or user account)",
@@ -9114,7 +9114,7 @@
   {
    "id": "lx-faute-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "faute",
    "en": [
     "error, mistake",
@@ -9193,7 +9193,7 @@
   {
    "id": "lx-esprit-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "esprit",
    "en": [
     "mind",
@@ -9249,7 +9249,7 @@
   {
    "id": "lx-verifier-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "vérifier",
    "en": [
     "to check, to verify"
@@ -9398,7 +9398,7 @@
   {
    "id": "lx-sujet-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "sujet",
    "en": [
     "subject, topic"
@@ -9468,7 +9468,7 @@
   {
    "id": "lx-etat-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "état",
    "en": [
     "state, condition"
@@ -9522,7 +9522,7 @@
   {
    "id": "lx-lacher-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "lâcher",
    "en": [
     "to let go (of)",
@@ -9538,7 +9538,7 @@
   {
    "id": "lx-permettre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "permettre",
    "en": [
     "to permit, to allow",
@@ -9589,7 +9589,7 @@
   {
    "id": "lx-victime-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "victime",
    "en": [
     "victim"
@@ -9604,7 +9604,7 @@
   {
    "id": "lx-rapport-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "rapport",
    "en": [
     "report",
@@ -9631,7 +9631,7 @@
   {
    "id": "lx-appel-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "appel",
    "en": [
     "call",
@@ -9754,7 +9754,7 @@
   {
    "id": "lx-preuve-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "preuve",
    "en": [
     "evidence, proof"
@@ -9784,7 +9784,7 @@
   {
    "id": "lx-reussir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "réussir",
    "en": [
     "to succeed",
@@ -9827,7 +9827,7 @@
   {
    "id": "lx-assurer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "assurer",
    "en": [
     "to ensure",
@@ -9849,7 +9849,7 @@
   {
    "id": "lx-sorte-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "sorte",
    "en": [
     "sort, kind, type",
@@ -9865,7 +9865,7 @@
   {
    "id": "lx-remettre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "remettre",
    "en": [
     "to put back, replace",
@@ -9970,7 +9970,7 @@
   {
    "id": "lx-obtenir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "obtenir",
    "en": [
     "to get, to obtain"
@@ -10115,7 +10115,7 @@
   {
    "id": "lx-faux-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "faux",
    "en": [
     "false",
@@ -10166,7 +10166,7 @@
   {
    "id": "lx-detruire-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "détruire",
    "en": [
     "to destroy",
@@ -10224,7 +10224,7 @@
   {
    "id": "lx-president-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "président",
    "en": [
     "president",
@@ -10256,7 +10256,7 @@
   {
    "id": "lx-revoir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "revoir",
    "en": [
     "to see again",
@@ -10271,7 +10271,7 @@
   {
    "id": "lx-amuser-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "amuser",
    "en": [
     "to amuse, to entertain",
@@ -10301,7 +10301,7 @@
   {
    "id": "lx-abandonner-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "abandonner",
    "en": [
     "to give up",
@@ -10411,7 +10411,7 @@
   {
    "id": "lx-force-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "force",
    "en": [
     "force",
@@ -10438,7 +10438,7 @@
   {
    "id": "lx-surement-adv",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "sûrement",
    "en": [
     "surely, certainly",
@@ -10477,7 +10477,7 @@
   {
    "id": "lx-seigneur-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B2",
    "term": "seigneur",
    "en": [
     "lord",
@@ -10591,7 +10591,7 @@
   {
    "id": "lx-refuser-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "refuser",
    "en": [
     "to refuse"
@@ -10662,7 +10662,7 @@
   {
    "id": "lx-effet-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "effet",
    "en": [
     "effect",
@@ -10720,7 +10720,7 @@
   {
    "id": "lx-dessus-adv",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "dessus",
    "en": [
     "on (it)",
@@ -10762,7 +10762,7 @@
   {
    "id": "lx-roi-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "roi",
    "en": [
     "king"
@@ -10783,7 +10783,7 @@
   {
    "id": "lx-attraper-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "attraper",
    "en": [
     "to catch"
@@ -10821,7 +10821,7 @@
   {
    "id": "lx-sens-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "sens",
    "en": [
     "meaning, sense",
@@ -10874,7 +10874,7 @@
   {
    "id": "lx-maintenir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "maintenir",
    "en": [
     "to maintain",
@@ -10889,7 +10889,7 @@
   {
    "id": "lx-face-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "face",
    "en": [
     "face",
@@ -10921,7 +10921,7 @@
   {
    "id": "lx-reflechir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "réfléchir",
    "en": [
     "to reflect",
@@ -11048,7 +11048,7 @@
   {
    "id": "lx-crime-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "crime",
    "en": [
     "crime"
@@ -11094,7 +11094,7 @@
   {
    "id": "lx-calmer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "calmer",
    "en": [
     "to calm, pacify, soothe",
@@ -11136,7 +11136,7 @@
   {
    "id": "lx-apprecier-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "apprécier",
    "en": [
     "to appreciate",
@@ -11152,7 +11152,7 @@
   {
    "id": "lx-tromper-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "tromper",
    "en": [
     "to deceive",
@@ -11183,7 +11183,7 @@
   {
    "id": "lx-blesser-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "blesser",
    "en": [
     "to wound, to injure",
@@ -11214,7 +11214,7 @@
   {
    "id": "lx-patron-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "patron",
    "en": [
     "boss, employer",
@@ -11273,7 +11273,7 @@
   {
    "id": "lx-courant-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "courant",
    "en": [
     "current"
@@ -11288,7 +11288,7 @@
   {
    "id": "lx-interesser-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "intéresser",
    "en": [
     "to interest; to make interested",
@@ -11363,7 +11363,7 @@
   {
    "id": "lx-honneur-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "honneur",
    "en": [
     "honour"
@@ -11586,7 +11586,7 @@
   {
    "id": "lx-empecher-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "empêcher",
    "en": [
     "to prevent, to stop"
@@ -11611,7 +11611,7 @@
   {
    "id": "lx-meriter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "mériter",
    "en": [
     "to deserve, merit"
@@ -11681,7 +11681,7 @@
   {
    "id": "lx-jurer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "jurer",
    "en": [
     "to swear (to promise by oath)",
@@ -11741,7 +11741,7 @@
   {
    "id": "lx-recuperer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "récupérer",
    "en": [
     "to get back, to recover, to recuperate",
@@ -11797,7 +11797,7 @@
   {
    "id": "lx-exister-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "exister",
    "en": [
     "to exist"
@@ -11830,7 +11830,7 @@
   {
    "id": "lx-pardonner-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "pardonner",
    "en": [
     "to pardon, forgive",
@@ -11845,7 +11845,7 @@
   {
    "id": "lx-sale-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "sale",
    "en": [
     "dirty",
@@ -11914,7 +11914,7 @@
   {
    "id": "lx-taire-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "taire",
    "en": [
     "(se taire) to be quiet",
@@ -11950,7 +11950,7 @@
   {
    "id": "lx-interieur-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "intérieur",
    "en": [
     "interior, inside"
@@ -11996,7 +11996,7 @@
   {
    "id": "lx-probablement-adv",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "probablement",
    "en": [
     "probably"
@@ -12062,7 +12062,7 @@
   {
    "id": "lx-pousser-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "pousser",
    "en": [
     "to push",
@@ -12088,7 +12088,7 @@
   {
    "id": "lx-pote-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "pote",
    "en": [
     "mate (UK), buddy (US)"
@@ -12104,7 +12104,7 @@
   {
    "id": "lx-maitre-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "maître",
    "en": [
     "master",
@@ -12120,7 +12120,7 @@
   {
    "id": "lx-dossier-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "dossier",
    "en": [
     "file, folder",
@@ -12137,7 +12137,7 @@
   {
    "id": "lx-scene-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "scène",
    "en": [
     "stage",
@@ -12171,7 +12171,7 @@
   {
    "id": "lx-ligne-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "ligne",
    "en": [
     "line",
@@ -12204,7 +12204,7 @@
   {
    "id": "lx-situation-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "situation",
    "en": [
     "situation"
@@ -12219,7 +12219,7 @@
   {
    "id": "lx-recherche-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "recherche",
    "en": [
     "research",
@@ -12235,7 +12235,7 @@
   {
    "id": "lx-systeme-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "système",
    "en": [
     "system"
@@ -12376,7 +12376,7 @@
   {
    "id": "lx-moyen-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "moyen",
    "en": [
     "means, way",
@@ -12392,7 +12392,7 @@
   {
    "id": "lx-creer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "créer",
    "en": [
     "to create"
@@ -12504,7 +12504,7 @@
   {
    "id": "lx-rejoindre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "rejoindre",
    "en": [
     "to join, to join up",
@@ -12526,7 +12526,7 @@
   {
    "id": "lx-reconnaitre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "reconnaître",
    "en": [
     "to recognise",
@@ -12542,7 +12542,7 @@
   {
    "id": "lx-bout-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "bout",
    "en": [
     "end, tip",
@@ -12678,7 +12678,7 @@
   {
    "id": "lx-prevenir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "prévenir",
    "en": [
     "to warn, to let know",
@@ -12703,7 +12703,7 @@
   {
    "id": "lx-pire-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "pire",
    "en": [
     "worse",
@@ -12737,7 +12737,7 @@
   {
    "id": "lx-humain-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "humain",
    "en": [
     "human",
@@ -12770,7 +12770,7 @@
   {
    "id": "lx-prouver-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "prouver",
    "en": [
     "to prove"
@@ -12784,7 +12784,7 @@
   {
    "id": "lx-conseil-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "conseil",
    "en": [
     "piece of advice",
@@ -12800,7 +12800,7 @@
   {
    "id": "lx-realiser-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "réaliser",
    "en": [
     "to carry out, to achieve",
@@ -12892,7 +12892,7 @@
   {
    "id": "lx-embrasser-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "embrasser",
    "en": [
     "to hug, embrace",
@@ -12922,7 +12922,7 @@
   {
    "id": "lx-arranger-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "arranger",
    "en": [
     "to arrange",
@@ -13018,7 +13018,7 @@
   {
    "id": "lx-ressentir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "ressentir",
    "en": [
     "to feel",
@@ -13038,7 +13038,7 @@
   {
    "id": "lx-loi-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "loi",
    "en": [
     "law (legal code)",
@@ -13089,7 +13089,7 @@
   {
    "id": "lx-traiter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "traiter",
    "en": [
     "to treat",
@@ -13122,7 +13122,7 @@
   {
    "id": "lx-craindre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "craindre",
    "en": [
     "to fear",
@@ -13204,7 +13204,7 @@
   {
    "id": "lx-mener-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "mener",
    "en": [
     "to lead, to take",
@@ -13356,7 +13356,7 @@
   {
    "id": "lx-doute-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "doute",
    "en": [
     "doubt"
@@ -13377,7 +13377,7 @@
   {
    "id": "lx-completement-adv",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "complètement",
    "en": [
     "completely"
@@ -13413,7 +13413,7 @@
   {
    "id": "lx-signer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "signer",
    "en": [
     "to sign (put a signature on)",
@@ -13429,7 +13429,7 @@
   {
    "id": "lx-approcher-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "approcher",
    "en": [
     "to approach, to come close to, to move towards"
@@ -13449,7 +13449,7 @@
   {
    "id": "lx-eviter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "éviter",
    "en": [
     "to avoid",
@@ -13465,7 +13465,7 @@
   {
    "id": "lx-gamin-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "gamin",
    "en": [
     "kid"
@@ -13488,7 +13488,7 @@
   {
    "id": "lx-discuter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "discuter",
    "en": [
     "to talk, to discuss",
@@ -13503,7 +13503,7 @@
   {
    "id": "lx-pareil-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "pareil",
    "en": [
     "such",
@@ -13533,7 +13533,7 @@
   {
    "id": "lx-epouser-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "épouser",
    "en": [
     "to marry (someone)"
@@ -13547,7 +13547,7 @@
   {
    "id": "lx-est-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "est",
    "en": [
     "east"
@@ -13585,7 +13585,7 @@
   {
    "id": "lx-ficher-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "ficher",
    "en": [
     "(s'en ficher) not to care",
@@ -13625,7 +13625,7 @@
   {
    "id": "lx-dangereux-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "dangereux",
    "en": [
     "dangerous"
@@ -13639,7 +13639,7 @@
   {
    "id": "lx-inspecteur-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "inspecteur",
    "en": [
     "inspector",
@@ -13723,7 +13723,7 @@
   {
    "id": "lx-impression-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "impression",
    "en": [
     "an impression, the overall effect of something",
@@ -13739,7 +13739,7 @@
   {
    "id": "lx-virer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "virer",
    "en": [
     "to fire (someone)",
@@ -13765,7 +13765,7 @@
   {
    "id": "lx-cense-adj",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "censé",
    "en": [
     "supposed to, meant to"
@@ -13839,7 +13839,7 @@
   {
    "id": "lx-regle-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "règle",
    "en": [
     "rule",
@@ -13906,7 +13906,7 @@
   {
    "id": "lx-temoin-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "témoin",
    "en": [
     "witness",
@@ -13954,7 +13954,7 @@
   {
    "id": "lx-absolument-adv",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "absolument",
    "en": [
     "absolutely; totally; completely",
@@ -13999,7 +13999,7 @@
   {
    "id": "lx-prevoir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "prévoir",
    "en": [
     "to plan",
@@ -14028,7 +14028,7 @@
   {
    "id": "lx-tueur-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "tueur",
    "en": [
     "killer",
@@ -14049,7 +14049,7 @@
   {
    "id": "lx-degager-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "dégager",
    "en": [
     "to clear",
@@ -14065,7 +14065,7 @@
   {
    "id": "lx-mission-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "mission",
    "en": [
     "mission",
@@ -14081,7 +14081,7 @@
   {
    "id": "lx-souhaiter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "souhaiter",
    "en": [
     "to wish (for); to hope (for)",
@@ -14096,7 +14096,7 @@
   {
    "id": "lx-surveiller-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "surveiller",
    "en": [
     "to monitor, to survey, to watch"
@@ -14110,7 +14110,7 @@
   {
    "id": "lx-colere-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "colère",
    "en": [
     "anger, rage",
@@ -14141,7 +14141,7 @@
   {
    "id": "lx-risquer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "risquer",
    "en": [
     "to risk, to put at risk",
@@ -14172,7 +14172,7 @@
   {
    "id": "lx-decision-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "décision",
    "en": [
     "decision"
@@ -14193,7 +14193,7 @@
   {
    "id": "lx-signifier-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "signifier",
    "en": [
     "to signify, mean"
@@ -14215,7 +14215,7 @@
   {
    "id": "lx-paix-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "paix",
    "en": [
     "peace"
@@ -14230,7 +14230,7 @@
   {
    "id": "lx-soin-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "soin",
    "en": [
     "care"
@@ -14245,7 +14245,7 @@
   {
    "id": "lx-retirer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "retirer",
    "en": [
     "to take off",
@@ -14276,7 +14276,7 @@
   {
    "id": "lx-lancer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "lancer",
    "en": [
     "to throw",
@@ -14300,7 +14300,7 @@
   {
    "id": "lx-exact-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "exact",
    "en": [
     "exact; precise"
@@ -14343,7 +14343,7 @@
   {
    "id": "lx-ancien-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "ancien",
    "en": [
     "former",
@@ -14384,7 +14384,7 @@
   {
    "id": "lx-maniere-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "manière",
    "en": [
     "manner, way"
@@ -14500,7 +14500,7 @@
   {
    "id": "lx-camp-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "camp",
    "en": [
     "camp",
@@ -14569,7 +14569,7 @@
   {
    "id": "lx-armee-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "armée",
    "en": [
     "army",
@@ -14652,7 +14652,7 @@
   {
    "id": "lx-information-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "information",
    "en": [
     "piece of information]",
@@ -14741,7 +14741,7 @@
   {
    "id": "lx-vol-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "vol",
    "en": [
     "flight",
@@ -14767,7 +14767,7 @@
   {
    "id": "lx-fond-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "fond",
    "en": [
     "back",
@@ -14789,7 +14789,7 @@
   {
    "id": "lx-vaisseau-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B2",
    "term": "vaisseau",
    "en": [
     "ship, vessel",
@@ -14805,7 +14805,7 @@
   {
    "id": "lx-tenter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "tenter",
    "en": [
     "to attempt",
@@ -14839,7 +14839,7 @@
   {
    "id": "lx-regler-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "régler",
    "en": [
     "to sort out, to settle (a problem, a bill)",
@@ -14880,7 +14880,7 @@
   {
    "id": "lx-tranquille-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "tranquille",
    "en": [
     "calm, quiet, tranquil, still, peaceful, serene"
@@ -14907,7 +14907,7 @@
   {
    "id": "lx-ame-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "âme",
    "en": [
     "soul",
@@ -14930,7 +14930,7 @@
   {
    "id": "lx-gosse-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "gosse",
    "en": [
     "kid (France)",
@@ -14952,7 +14952,7 @@
   {
    "id": "lx-patient-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "patient",
    "en": [
     "patient"
@@ -14967,7 +14967,7 @@
   {
    "id": "lx-diriger-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "diriger",
    "en": [
     "to run; to direct (be the director of)",
@@ -15037,7 +15037,7 @@
   {
    "id": "lx-echapper-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "échapper",
    "en": [
     "to escape (from), evade",
@@ -15063,7 +15063,7 @@
   {
    "id": "lx-partager-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "partager",
    "en": [
     "to share",
@@ -15089,7 +15089,7 @@
   {
    "id": "lx-ravir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "ravir",
    "en": [
     "to delight",
@@ -15104,7 +15104,7 @@
   {
    "id": "lx-vue-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "vue",
    "en": [
     "sight (something seen)",
@@ -15131,7 +15131,7 @@
   {
    "id": "lx-fier-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "fier",
    "en": [
     "proud, gratified, honoured",
@@ -15161,7 +15161,7 @@
   {
    "id": "lx-avancer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "avancer",
    "en": [
     "to advance, to go forward",
@@ -15240,7 +15240,7 @@
   {
    "id": "lx-bruler-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "brûler",
    "en": [
     "to burn",
@@ -15357,7 +15357,7 @@
   {
    "id": "lx-interet-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "intérêt",
    "en": [
     "interest",
@@ -15380,7 +15380,7 @@
   {
    "id": "lx-souffrir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "souffrir",
    "en": [
     "to suffer",
@@ -15409,7 +15409,7 @@
   {
    "id": "lx-sentiment-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "sentiment",
    "en": [
     "a sentiment, general thought, sense or feeling",
@@ -15440,7 +15440,7 @@
   {
    "id": "lx-couvrir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "couvrir",
    "en": [
     "to cover up, to cover (put a cover over)",
@@ -15487,7 +15487,7 @@
   {
    "id": "lx-forme-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "forme",
    "en": [
     "shape",
@@ -15504,7 +15504,7 @@
   {
    "id": "lx-general-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "général",
    "en": [
     "general"
@@ -15552,7 +15552,7 @@
   {
    "id": "lx-capable-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "capable",
    "en": [
     "able, capable"
@@ -15597,7 +15597,7 @@
   {
    "id": "lx-obliger-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "obliger",
    "en": [
     "to oblige, to require, to compel, to force",
@@ -15629,7 +15629,7 @@
   {
    "id": "lx-controle-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "contrôle",
    "en": [
     "control (all senses)",
@@ -15670,7 +15670,7 @@
   {
    "id": "lx-danger-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "danger",
    "en": [
     "danger",
@@ -15742,7 +15742,7 @@
   {
    "id": "lx-remarquer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "remarquer",
    "en": [
     "to observe",
@@ -15758,7 +15758,7 @@
   {
    "id": "lx-traverser-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "traverser",
    "en": [
     "to cross, to go across"
@@ -15811,7 +15811,7 @@
   {
    "id": "lx-dame-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "dame",
    "en": [
     "lady",
@@ -15839,7 +15839,7 @@
   {
    "id": "lx-doucement-adv",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "doucement",
    "en": [
     "softly",
@@ -15860,7 +15860,7 @@
   {
    "id": "lx-charger-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "charger",
    "en": [
     "to load (up) (vehicle, animal etc.)",
@@ -15902,7 +15902,7 @@
   {
    "id": "lx-blague-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "blague",
    "en": [
     "joke",
@@ -15928,7 +15928,7 @@
   {
    "id": "lx-etrange-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "étrange",
    "en": [
     "strange (bizarre, odd, abnormal)",
@@ -15943,7 +15943,7 @@
   {
    "id": "lx-depecher-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "dépêcher",
    "en": [
     "to send, dispatch (urgently)",
@@ -15998,7 +15998,7 @@
   {
    "id": "lx-appartenir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "appartenir",
    "en": [
     "to belong",
@@ -16013,7 +16013,7 @@
   {
    "id": "lx-parole-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "parole",
    "en": [
     "speech, language",
@@ -16048,7 +16048,7 @@
   {
    "id": "lx-parier-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "parier",
    "en": [
     "to bet"
@@ -16077,7 +16077,7 @@
   {
    "id": "lx-operation-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "opération",
    "en": [
     "operation",
@@ -16115,7 +16115,7 @@
   {
    "id": "lx-compagnie-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "compagnie",
    "en": [
     "company"
@@ -16152,7 +16152,7 @@
   {
    "id": "lx-douter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "douter",
    "en": [
     "to doubt",
@@ -16177,7 +16177,7 @@
   {
    "id": "lx-test-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "test",
    "en": [
     "test",
@@ -16231,7 +16231,7 @@
   {
    "id": "lx-bord-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "bord",
    "en": [
     "border, edge, limit; boundary",
@@ -16310,7 +16310,7 @@
   {
    "id": "lx-plaisanter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "plaisanter",
    "en": [
     "to joke (make a joke)"
@@ -16324,7 +16324,7 @@
   {
    "id": "lx-but-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "but",
    "en": [
     "aim",
@@ -16371,7 +16371,7 @@
   {
    "id": "lx-ferme-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "ferme",
    "en": [
     "farm",
@@ -16388,7 +16388,7 @@
   {
    "id": "lx-signe-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "signe",
    "en": [
     "sign",
@@ -16422,7 +16422,7 @@
   {
    "id": "lx-deviner-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "deviner",
    "en": [
     "to guess; to work out, figure out",
@@ -16437,7 +16437,7 @@
   {
    "id": "lx-travers-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "travers",
    "en": [
     "quirk, failing",
@@ -16469,7 +16469,7 @@
   {
    "id": "lx-entier-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "entier",
    "en": [
     "whole",
@@ -16542,7 +16542,7 @@
   {
    "id": "lx-liberer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "libérer",
    "en": [
     "to liberate, to set free, to release from captivity",
@@ -16604,7 +16604,7 @@
   {
    "id": "lx-moitie-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "moitié",
    "en": [
     "half",
@@ -16620,7 +16620,7 @@
   {
    "id": "lx-rater-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "rater",
    "en": [
     "to miss (an event or a thing)",
@@ -16676,7 +16676,7 @@
   {
    "id": "lx-engager-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "engager",
    "en": [
     "to pledge, commit",
@@ -16729,7 +16729,7 @@
   {
    "id": "lx-excuse-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "excuse",
    "en": [
     "excuse"
@@ -16759,7 +16759,7 @@
   {
    "id": "lx-respirer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "respirer",
    "en": [
     "to breathe"
@@ -16773,7 +16773,7 @@
   {
    "id": "lx-survivre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "survivre",
    "en": [
     "to survive",
@@ -16949,7 +16949,7 @@
   {
    "id": "lx-cerveau-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "cerveau",
    "en": [
     "brain (organ of thought)"
@@ -16969,7 +16969,7 @@
   {
    "id": "lx-controler-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "contrôler",
    "en": [
     "to check or examine",
@@ -16984,7 +16984,7 @@
   {
    "id": "lx-fonctionner-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "fonctionner",
    "en": [
     "to function, to work"
@@ -17042,7 +17042,7 @@
   {
    "id": "lx-combat-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "combat",
    "en": [
     "combat (hostile interaction)",
@@ -17147,7 +17147,7 @@
   {
    "id": "lx-risque-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "risque",
    "en": [
     "risk"
@@ -17177,7 +17177,7 @@
   {
    "id": "lx-membre-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "membre",
    "en": [
     "member",
@@ -17218,7 +17218,7 @@
   {
    "id": "lx-enquete-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "enquête",
    "en": [
     "inquest, investigation, examination",
@@ -17250,7 +17250,7 @@
   {
    "id": "lx-parfaire-verb",
    "type": "word",
-   "level": "A1",
+   "level": "C1",
    "term": "parfaire",
    "en": [
     "to finish, to complete",
@@ -17286,7 +17286,7 @@
   {
    "id": "lx-bosser-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "bosser",
    "en": [
     "to work",
@@ -17364,7 +17364,7 @@
   {
    "id": "lx-lieutenant-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B2",
    "term": "lieutenant",
    "en": [
     "lieutenant",
@@ -17385,7 +17385,7 @@
   {
    "id": "lx-base-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "base",
    "en": [
     "base (bottom part of something)",
@@ -17402,7 +17402,7 @@
   {
    "id": "lx-heros-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "héros",
    "en": [
     "hero"
@@ -17427,7 +17427,7 @@
   {
    "id": "lx-experience-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "expérience",
    "en": [
     "experiment, trial, test",
@@ -17508,7 +17508,7 @@
   {
    "id": "lx-mignon-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "mignon",
    "en": [
     "cute",
@@ -17574,7 +17574,7 @@
   {
    "id": "lx-juge-noun",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "juge",
    "en": [
     "judge",
@@ -17595,7 +17595,7 @@
   {
    "id": "lx-prince-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "prince",
    "en": [
     "prince"
@@ -17610,7 +17610,7 @@
   {
    "id": "lx-retenir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "retenir",
    "en": [
     "to hold back, rein in",
@@ -17669,7 +17669,7 @@
   {
    "id": "lx-filer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "filer",
    "en": [
     "to spin (a web)",
@@ -17709,7 +17709,7 @@
   {
    "id": "lx-milieu-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "milieu",
    "en": [
     "middle; center",
@@ -17726,7 +17726,7 @@
   {
    "id": "lx-enfuir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "s'enfuir",
    "en": [
     "to escape (somewhere)",
@@ -17882,7 +17882,7 @@
   {
    "id": "lx-la-dedans-adv",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "là-dedans",
    "en": [
     "inside there",
@@ -17903,7 +17903,7 @@
   {
    "id": "lx-societe-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "société",
    "en": [
     "company, frequentation",
@@ -18016,7 +18016,7 @@
   {
    "id": "lx-urgence-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "urgence",
    "en": [
     "emergency, urgency"
@@ -18041,7 +18041,7 @@
   {
    "id": "lx-forcer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "forcer",
    "en": [
     "to force"
@@ -18055,7 +18055,7 @@
   {
    "id": "lx-atteindre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "atteindre",
    "en": [
     "to attain",
@@ -18071,7 +18071,7 @@
   {
    "id": "lx-gerer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "gérer",
    "en": [
     "to manage",
@@ -18086,7 +18086,7 @@
   {
    "id": "lx-americain-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "américain",
    "en": [
     "of or pertaining to America; American"
@@ -18100,7 +18100,7 @@
   {
    "id": "lx-droit-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "droit",
    "en": [
     "right (on the right-hand side)",
@@ -18207,7 +18207,7 @@
   {
    "id": "lx-gouvernement-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "gouvernement",
    "en": [
     "government"
@@ -18228,7 +18228,7 @@
   {
    "id": "lx-honte-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "honte",
    "en": [
     "shame (feeling)",
@@ -18285,7 +18285,7 @@
   {
    "id": "lx-fuir-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "fuir",
    "en": [
     "to escape",
@@ -18307,7 +18307,7 @@
   {
    "id": "lx-poursuivre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "poursuivre",
    "en": [
     "to pursue, to chase",
@@ -18343,7 +18343,7 @@
   {
    "id": "lx-niveau-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "niveau",
    "en": [
     "level (general)",
@@ -18410,7 +18410,7 @@
   {
    "id": "lx-position-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "position",
    "en": [
     "position"
@@ -18442,7 +18442,7 @@
   {
    "id": "lx-profiter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "profiter",
    "en": [
     "to take advantage of, make the most of, enjoy",
@@ -18464,7 +18464,7 @@
   {
    "id": "lx-machine-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "machine",
    "en": [
     "machine, device",
@@ -18499,7 +18499,7 @@
   {
    "id": "lx-action-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "action",
    "en": [
     "action, act, deed",
@@ -18526,7 +18526,7 @@
   {
    "id": "lx-remonter-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "remonter",
    "en": [
     "to go back up, to come back up, to climb again, to reclimb",
@@ -18605,7 +18605,7 @@
   {
    "id": "lx-peuple-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "peuple",
    "en": [
     "people",
@@ -18631,7 +18631,7 @@
   {
    "id": "lx-epoque-noun",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "époque",
    "en": [
     "epoch",
@@ -18706,7 +18706,7 @@
   {
    "id": "lx-impliquer-verb",
    "type": "word",
-   "level": "A1",
+   "level": "B1",
    "term": "impliquer",
    "en": [
     "to implicate, to accuse",
@@ -18722,7 +18722,7 @@
   {
    "id": "lx-merveilleux-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "merveilleux",
    "en": [
     "marvelous, brilliant"
@@ -18843,7 +18843,7 @@
   {
    "id": "lx-surprendre-verb",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "surprendre",
    "en": [
     "to surprise",
@@ -18870,7 +18870,7 @@
   {
    "id": "lx-moyen-adj",
    "type": "word",
-   "level": "A1",
+   "level": "A2",
    "term": "moyen",
    "en": [
     "middle",
@@ -19266,7 +19266,7 @@
   {
    "id": "lx-monstre-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "monstre",
    "en": [
     "monster",
@@ -19371,7 +19371,7 @@
   {
    "id": "lx-officier-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "officier",
    "en": [
     "officer"
@@ -20125,7 +20125,7 @@
   {
    "id": "lx-colonel-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "colonel",
    "en": [
     "a colonel, highest commissioned officer below generals",
@@ -20141,7 +20141,7 @@
   {
    "id": "lx-exploser-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "exploser",
    "en": [
     "to explode",
@@ -20298,7 +20298,7 @@
   {
    "id": "lx-sexe-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "sexe",
    "en": [
     "sex (the biological category)",
@@ -20362,7 +20362,7 @@
   {
    "id": "lx-a-noun",
    "type": "word",
-   "level": "C2",
+   "level": "A1",
    "term": "a",
    "en": [
     "the letter A (note: 'a' is also the he/she/it form of avoir)"
@@ -20496,7 +20496,7 @@
   {
    "id": "lx-dingue-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "dingue",
    "en": [
     "mad, crazy, nuts",
@@ -20804,7 +20804,7 @@
   {
    "id": "lx-proces-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "procès",
    "en": [
     "lawsuit",
@@ -21309,7 +21309,7 @@
   {
    "id": "lx-accuser-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "accuser",
    "en": [
     "to accuse",
@@ -21372,7 +21372,7 @@
   {
    "id": "lx-avouer-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "avouer",
    "en": [
     "to avow",
@@ -21537,7 +21537,7 @@
   {
    "id": "lx-fric-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "fric",
    "en": [
     "dosh, dough, bread (money)"
@@ -21893,7 +21893,7 @@
   {
    "id": "lx-coupable-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "coupable",
    "en": [
     "guilty",
@@ -22245,7 +22245,7 @@
   {
    "id": "lx-suspect-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "suspect",
    "en": [
     "a suspect"
@@ -22328,7 +22328,7 @@
   {
    "id": "lx-justice-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "justice",
    "en": [
     "justice"
@@ -22386,7 +22386,7 @@
   {
    "id": "lx-sexuel-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "sexuel",
    "en": [
     "sexual"
@@ -22410,7 +22410,7 @@
   {
    "id": "lx-cible-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "cible",
    "en": [
     "target",
@@ -22447,7 +22447,7 @@
   {
    "id": "lx-fantome-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "fantôme",
    "en": [
     "ghost"
@@ -23192,7 +23192,7 @@
   {
    "id": "lx-menacer-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "menacer",
    "en": [
     "to threaten",
@@ -23748,7 +23748,7 @@
   {
    "id": "lx-enterrer-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "enterrer",
    "en": [
     "to bury (put underground); to inter",
@@ -23802,7 +23802,7 @@
   {
    "id": "lx-commandant-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "commandant",
    "en": [
     "commander (function)",
@@ -24548,7 +24548,7 @@
   {
    "id": "lx-combattre-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "combattre",
    "en": [
     "to fight, to combat (against)",
@@ -24680,7 +24680,7 @@
   {
    "id": "lx-interroger-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "interroger",
    "en": [
     "to question, interrogate"
@@ -25314,7 +25314,7 @@
   {
    "id": "lx-trahir-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "trahir",
    "en": [
     "to betray",
@@ -25504,7 +25504,7 @@
   {
    "id": "lx-chasser-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "chasser",
    "en": [
     "to hunt",
@@ -25526,7 +25526,7 @@
   {
    "id": "lx-cellule-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "cellule",
    "en": [
     "cell",
@@ -25700,7 +25700,7 @@
   {
    "id": "lx-commettre-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "commettre",
    "en": [
     "to commit"
@@ -25924,7 +25924,7 @@
   {
    "id": "lx-demon-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "démon",
    "en": [
     "demon",
@@ -26001,7 +26001,7 @@
   {
    "id": "lx-tribunal-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "tribunal",
    "en": [
     "tribunal",
@@ -26226,7 +26226,7 @@
   {
    "id": "lx-menace-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "menace",
    "en": [
     "threat"
@@ -26580,7 +26580,7 @@
   {
    "id": "lx-sherif-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "shérif",
    "en": [
     "sheriff (all meanings)"
@@ -27042,7 +27042,7 @@
   {
    "id": "lx-anglais-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "anglais",
    "en": [
     "English (language)"
@@ -27414,7 +27414,7 @@
   {
    "id": "lx-labo-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "labo",
    "en": [
     "lab (laboratory)"
@@ -27495,7 +27495,7 @@
   {
    "id": "lx-ministre-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "ministre",
    "en": [
     "minister",
@@ -27974,7 +27974,7 @@
   {
    "id": "lx-flingue-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "flingue",
    "en": [
     "shooter, pistol, gat (gun)"
@@ -28004,7 +28004,7 @@
   {
    "id": "lx-majeste-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "majesté",
    "en": [
     "majesty (greatness)",
@@ -28159,7 +28159,7 @@
   {
    "id": "lx-detective-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "détective",
    "en": [
     "detective"
@@ -28262,7 +28262,7 @@
   {
    "id": "lx-piege-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "piège",
    "en": [
     "trap, snare, booby trap",
@@ -28770,7 +28770,7 @@
   {
    "id": "lx-sorcier-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "sorcier",
    "en": [
     "sorcerer, magician, warlock"
@@ -28983,7 +28983,7 @@
   {
    "id": "lx-pieger-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "piéger",
    "en": [
     "to trap (catch in a trap), to trick, to set up"
@@ -29144,7 +29144,7 @@
   {
    "id": "lx-bataille-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "bataille",
    "en": [
     "battle",
@@ -29516,7 +29516,7 @@
   {
    "id": "lx-crever-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "crever",
    "en": [
     "to pop, burst",
@@ -29604,7 +29604,7 @@
   {
    "id": "lx-tir-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "tir",
    "en": [
     "shot, shooting (of a weapon)",
@@ -29671,7 +29671,7 @@
   {
    "id": "lx-abattre-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "abattre",
    "en": [
     "to butcher; to slaughter for meat",
@@ -29757,7 +29757,7 @@
   {
    "id": "lx-militaire-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "militaire",
    "en": [
     "military, militaristic"
@@ -30182,7 +30182,7 @@
   {
    "id": "lx-chasse-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "chasse",
    "en": [
     "hunt, hunting"
@@ -30260,7 +30260,7 @@
   {
    "id": "lx-mine-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "mine",
    "en": [
     "mine (excavation or explosive)",
@@ -30312,7 +30312,7 @@
   {
    "id": "lx-vampire-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "vampire",
    "en": [
     "vampire"
@@ -30426,7 +30426,7 @@
   {
    "id": "lx-prisonnier-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "prisonnier",
    "en": [
     "prisoner"
@@ -30530,7 +30530,7 @@
   {
    "id": "lx-imbecile-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "imbécile",
    "en": [
     "imbecile"
@@ -31468,7 +31468,7 @@
   {
    "id": "lx-mandat-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "mandat",
    "en": [
     "mandate",
@@ -31625,7 +31625,7 @@
   {
    "id": "lx-condamner-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "condamner",
    "en": [
     "to condemn",
@@ -31708,7 +31708,7 @@
   {
    "id": "lx-foutu-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "foutu",
    "en": [
     "done for, screwed, fucked, doomed",
@@ -31955,7 +31955,7 @@
   {
    "id": "lx-piger-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "piger",
    "en": [
     "to understand; to get, to catch on, to twig, to cotton on",
@@ -31976,7 +31976,7 @@
   {
    "id": "lx-enqueter-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "enquêter",
    "en": [
     "to investigate",
@@ -32971,7 +32971,7 @@
   {
    "id": "lx-explosion-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "explosion",
    "en": [
     "explosion"
@@ -33037,7 +33037,7 @@
   {
    "id": "lx-venger-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "venger",
    "en": [
     "to avenge, to take revenge (upon)"
@@ -33091,7 +33091,7 @@
   {
    "id": "lx-pendre-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "pendre",
    "en": [
     "to hang",
@@ -33279,7 +33279,7 @@
   {
    "id": "lx-cardiaque-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "cardiaque",
    "en": [
     "cardiac",
@@ -33351,7 +33351,7 @@
   {
    "id": "lx-benir-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "bénir",
    "en": [
     "to bless"
@@ -33420,7 +33420,7 @@
   {
    "id": "lx-epee-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "épée",
    "en": [
     "sword",
@@ -33847,7 +33847,7 @@
   {
    "id": "lx-pretre-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "prêtre",
    "en": [
     "priest"
@@ -34250,7 +34250,7 @@
   {
    "id": "lx-fiston-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "fiston",
    "en": [
     "boy, son, sonny, lad, young man (as a form of address)"
@@ -34279,7 +34279,7 @@
   {
    "id": "lx-jury-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "jury",
    "en": [
     "jury"
@@ -34326,7 +34326,7 @@
   {
    "id": "lx-sergent-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "sergent",
    "en": [
     "sergeant"
@@ -34407,7 +34407,7 @@
   {
    "id": "lx-accusation-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "accusation",
    "en": [
     "accusation"
@@ -34422,7 +34422,7 @@
   {
    "id": "lx-peter-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "péter",
    "en": [
     "to blow off, fart",
@@ -34609,7 +34609,7 @@
   {
    "id": "lx-arrestation-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "arrestation",
    "en": [
     "arrest"
@@ -34624,7 +34624,7 @@
   {
    "id": "lx-francais-adj",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "français",
    "en": [
     "French"
@@ -35058,7 +35058,7 @@
   {
    "id": "lx-saigner-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "saigner",
    "en": [
     "to bleed, to be bleeding",
@@ -35279,7 +35279,7 @@
   {
    "id": "lx-cretin-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "crétin",
    "en": [
     "cretin"
@@ -35663,7 +35663,7 @@
   {
    "id": "lx-deconner-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "déconner",
    "en": [
     "to talk rubbish, talk bollocks, kid, joke",
@@ -36368,7 +36368,7 @@
   {
    "id": "lx-suicider-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "se suicider",
    "en": [
     "to commit suicide, to kill oneself, suicide"
@@ -37043,7 +37043,7 @@
   {
    "id": "lx-anglais-adj",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "anglais",
    "en": [
     "English"
@@ -37194,7 +37194,7 @@
   {
    "id": "lx-gouverneur-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "gouverneur",
    "en": [
     "governor"
@@ -37521,7 +37521,7 @@
   {
    "id": "lx-sous-titrage-noun",
    "type": "word",
-   "level": "A2",
+   "level": "C1",
    "term": "sous-titrage",
    "en": [
     "subtitling"
@@ -37696,7 +37696,7 @@
   {
    "id": "lx-maudit-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "maudit",
    "en": [
     "damn; cursed; goddamn",
@@ -37738,7 +37738,7 @@
   {
    "id": "lx-nana-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "nana",
    "en": [
     "chick, bird"
@@ -38153,7 +38153,7 @@
   {
    "id": "lx-troupe-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "troupe",
    "en": [
     "troop"
@@ -38364,7 +38364,7 @@
   {
    "id": "lx-francais-noun",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "français",
    "en": [
     "French (language)"
@@ -38426,7 +38426,7 @@
   {
    "id": "lx-abri-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "abri",
    "en": [
     "a shelter or refuge against the elements or physical danger"
@@ -38502,7 +38502,7 @@
   {
    "id": "lx-crane-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "crâne",
    "en": [
     "skull, cranium"
@@ -38690,7 +38690,7 @@
   {
    "id": "lx-empreinte-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "empreinte",
    "en": [
     "imprint"
@@ -39438,7 +39438,7 @@
   {
    "id": "lx-fichu-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "fichu",
    "en": [
     "lousy, rotten, hell of a",
@@ -39608,7 +39608,7 @@
   {
    "id": "lx-commissaire-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "commissaire",
    "en": [
     "commissioner",
@@ -39624,7 +39624,7 @@
   {
    "id": "lx-rencard-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "rencard",
    "en": [
     "appointment",
@@ -39690,7 +39690,7 @@
   {
    "id": "lx-noyer-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "noyer",
    "en": [
     "to drown; to drown oneself",
@@ -40003,7 +40003,7 @@
   {
    "id": "lx-armer-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "armer",
    "en": [
     "to arm (equip with weapons)",
@@ -40071,7 +40071,7 @@
   {
    "id": "lx-federal-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "fédéral",
    "en": [
     "federal"
@@ -40125,7 +40125,7 @@
   {
    "id": "lx-dragon-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "dragon",
    "en": [
     "a dragon, creature",
@@ -40414,7 +40414,7 @@
   {
    "id": "lx-flipper-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "flipper",
    "en": [
     "to freak out"
@@ -40544,7 +40544,7 @@
   {
    "id": "lx-capturer-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "capturer",
    "en": [
     "to capture"
@@ -40573,7 +40573,7 @@
   {
    "id": "lx-peche-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "péché",
    "en": [
     "sin"
@@ -40659,7 +40659,7 @@
   {
    "id": "lx-executer-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "exécuter",
    "en": [
     "to execute; to carry out",
@@ -40989,7 +40989,7 @@
   {
    "id": "lx-bouffer-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "bouffer",
    "en": [
     "to eat",
@@ -41065,7 +41065,7 @@
   {
    "id": "lx-alliance-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "alliance",
    "en": [
     "alliance, union",
@@ -41601,7 +41601,7 @@
   {
    "id": "lx-arme-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "armé",
    "en": [
     "armed (having weapons)"
@@ -41706,7 +41706,7 @@
   {
    "id": "lx-mortel-adj",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "mortel",
    "en": [
     "mortal",
@@ -41804,7 +41804,7 @@
   {
    "id": "lx-renfort-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "renfort",
    "en": [
     "reinforcement",
@@ -41923,7 +41923,7 @@
   {
    "id": "lx-royaume-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "royaume",
    "en": [
     "kingdom"
@@ -42058,7 +42058,7 @@
   {
    "id": "lx-lady-noun",
    "type": "word",
-   "level": "A2",
+   "level": "C1",
    "term": "lady",
    "en": [
     "lady"
@@ -42148,7 +42148,7 @@
   {
    "id": "lx-tireur-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "tireur",
    "en": [
     "one who pulls",
@@ -42511,7 +42511,7 @@
   {
    "id": "lx-abruti-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "abruti",
    "en": [
     "moron, idiot, fool"
@@ -42527,7 +42527,7 @@
   {
    "id": "lx-foirer-verb",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "foirer",
    "en": [
     "to screw up, mess up"
@@ -42898,7 +42898,7 @@
   {
    "id": "lx-vengeance-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "vengeance",
    "en": [
     "revenge, vengeance"
@@ -43009,7 +43009,7 @@
   {
    "id": "lx-coupable-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "coupable",
    "en": [
     "culprit"
@@ -43204,7 +43204,7 @@
   {
    "id": "lx-sou-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "sou",
    "en": [
     "money; cash",
@@ -43549,7 +43549,7 @@
   {
    "id": "lx-ennuyeux-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "ennuyeux",
    "en": [
     "dull, boring, tedious, tiresome, monotonous",
@@ -43613,7 +43613,7 @@
   {
    "id": "lx-age-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "âgé",
    "en": [
     "old; elderly"
@@ -43885,7 +43885,7 @@
   {
    "id": "lx-ferme-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "ferme",
    "en": [
     "firm"
@@ -44298,7 +44298,7 @@
   {
    "id": "lx-allemand-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "allemand",
    "en": [
     "German",
@@ -44323,7 +44323,7 @@
   {
    "id": "lx-russe-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "russe",
    "en": [
     "Russian language"
@@ -44508,7 +44508,7 @@
   {
    "id": "lx-invitation-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "invitation",
    "en": [
     "invitation"
@@ -44523,7 +44523,7 @@
   {
    "id": "lx-allemand-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "allemand",
    "en": [
     "German (The German language)"
@@ -44746,7 +44746,7 @@
   {
    "id": "lx-courrier-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "courrier",
    "en": [
     "mail"
@@ -44921,7 +44921,7 @@
   {
    "id": "lx-soif-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "soif",
    "en": [
     "thirst",
@@ -44961,7 +44961,7 @@
   {
    "id": "lx-genereux-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "généreux",
    "en": [
     "generous, kind"
@@ -44991,7 +44991,7 @@
   {
    "id": "lx-lentement-adv",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "lentement",
    "en": [
     "slowly"
@@ -45216,7 +45216,7 @@
   {
    "id": "lx-monnaie-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "monnaie",
    "en": [
     "change",
@@ -45392,7 +45392,7 @@
   {
    "id": "lx-sable-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "sable",
    "en": [
     "sand",
@@ -45706,7 +45706,7 @@
   {
    "id": "lx-sauce-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "sauce",
    "en": [
     "sauce"
@@ -45901,7 +45901,7 @@
   {
    "id": "lx-roue-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "roue",
    "en": [
     "a wheel",
@@ -45940,7 +45940,7 @@
   {
    "id": "lx-miel-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "miel",
    "en": [
     "honey (sticky sweet substance)"
@@ -46033,7 +46033,7 @@
   {
    "id": "lx-television-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A1",
    "term": "télévision",
    "en": [
     "television"
@@ -46169,7 +46169,7 @@
   {
    "id": "lx-kilo-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "kilo",
    "en": [
     "kilo",
@@ -46229,7 +46229,7 @@
   {
    "id": "lx-tarte-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "tarte",
    "en": [
     "pie, tart",
@@ -46533,7 +46533,7 @@
   {
    "id": "lx-football-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "football",
    "en": [
     "association football, soccer",
@@ -46609,7 +46609,7 @@
   {
    "id": "lx-piano-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "piano",
    "en": [
     "piano"
@@ -46630,7 +46630,7 @@
   {
    "id": "lx-foot-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "foot",
    "en": [
     "association football; football, soccer",
@@ -46693,7 +46693,7 @@
   {
    "id": "lx-celibataire-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "célibataire",
    "en": [
     "single (without a life partner)"
@@ -46814,7 +46814,7 @@
   {
    "id": "lx-vendeur-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "vendeur",
    "en": [
     "salesman",
@@ -47055,7 +47055,7 @@
   {
    "id": "lx-huile-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "huile",
    "en": [
     "oil (liquid fat)",
@@ -47197,7 +47197,7 @@
   {
    "id": "lx-passeport-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "passeport",
    "en": [
     "passport (official document)"
@@ -47291,7 +47291,7 @@
   {
    "id": "lx-portefeuille-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "portefeuille",
    "en": [
     "wallet",
@@ -47315,7 +47315,7 @@
   {
    "id": "lx-fievre-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "fièvre",
    "en": [
     "fever"
@@ -47399,7 +47399,7 @@
   {
    "id": "lx-temperature-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "température",
    "en": [
     "temperature"
@@ -47610,7 +47610,7 @@
   {
    "id": "lx-chouette-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "chouette",
    "en": [
     "great, cool, swell"
@@ -47757,7 +47757,7 @@
   {
    "id": "lx-lampe-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "lampe",
    "en": [
     "lamp, light",
@@ -48063,7 +48063,7 @@
   {
    "id": "lx-plante-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "plante",
    "en": [
     "sole of the foot",
@@ -48171,7 +48171,7 @@
   {
    "id": "lx-golf-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "golf",
    "en": [
     "golf",
@@ -48310,7 +48310,7 @@
   {
    "id": "lx-cuire-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "cuire",
    "en": [
     "to cook"
@@ -48733,7 +48733,7 @@
   {
    "id": "lx-requin-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "requin",
    "en": [
     "shark"
@@ -48947,7 +48947,7 @@
   {
    "id": "lx-mamie-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "mamie",
    "en": [
     "granny, grandma",
@@ -49254,7 +49254,7 @@
   {
    "id": "lx-chinois-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "chinois",
    "en": [
     "Chinese (language)",
@@ -49654,7 +49654,7 @@
   {
    "id": "lx-mince-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "mince",
    "en": [
     "thin, slim, slender"
@@ -49829,7 +49829,7 @@
   {
    "id": "lx-fauteuil-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "fauteuil",
    "en": [
     "armchair",
@@ -49969,7 +49969,7 @@
   {
    "id": "lx-secher-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "sécher",
    "en": [
     "to dry",
@@ -50004,7 +50004,7 @@
   {
    "id": "lx-melanger-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "mélanger",
    "en": [
     "to mix, to mix up"
@@ -50138,7 +50138,7 @@
   {
    "id": "lx-patient-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "patient",
    "en": [
     "patient"
@@ -50223,7 +50223,7 @@
   {
    "id": "lx-chanteur-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "chanteur",
    "en": [
     "(male) singer"
@@ -50336,7 +50336,7 @@
   {
    "id": "lx-ecrivain-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "écrivain",
    "en": [
     "writer"
@@ -50779,7 +50779,7 @@
   {
    "id": "lx-coucou-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "coucou",
    "en": [
     "cuckoo (the bird)",
@@ -50978,7 +50978,7 @@
   {
    "id": "lx-lecture-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "lecture",
    "en": [
     "reading",
@@ -51113,7 +51113,7 @@
   {
    "id": "lx-douzaine-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "douzaine",
    "en": [
     "twelve; dozen",
@@ -51179,7 +51179,7 @@
   {
    "id": "lx-matinee-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "matinée",
    "en": [
     "morning",
@@ -51303,7 +51303,7 @@
   {
    "id": "lx-basket-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "basket",
    "en": [
     "basketball"
@@ -51439,7 +51439,7 @@
   {
    "id": "lx-classique-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "classique",
    "en": [
     "classic",
@@ -51540,7 +51540,7 @@
   {
    "id": "lx-cave-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "cave",
    "en": [
     "a cellar or basement",
@@ -51671,7 +51671,7 @@
   {
    "id": "lx-moderne-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "moderne",
    "en": [
     "modern"
@@ -51943,7 +51943,7 @@
   {
    "id": "lx-frigo-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "frigo",
    "en": [
     "fridge; refrigerator"
@@ -52005,7 +52005,7 @@
   {
    "id": "lx-danseur-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "danseur",
    "en": [
     "dancer, including",
@@ -52388,7 +52388,7 @@
   {
    "id": "lx-lent-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "lent",
    "en": [
     "slow"
@@ -52643,7 +52643,7 @@
   {
    "id": "lx-lion-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "lion",
    "en": [
     "lion",
@@ -52760,7 +52760,7 @@
   {
    "id": "lx-guitare-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "guitare",
    "en": [
     "guitar",
@@ -53054,7 +53054,7 @@
   {
    "id": "lx-canard-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "canard",
    "en": [
     "duck (of either sex)",
@@ -53630,7 +53630,7 @@
   {
    "id": "lx-bougie-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "bougie",
    "en": [
     "candle",
@@ -53902,7 +53902,7 @@
   {
    "id": "lx-cookie-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "cookie",
    "en": [
     "cookie (American-style biscuit)",
@@ -54348,7 +54348,7 @@
   {
    "id": "lx-cravate-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "cravate",
    "en": [
     "necktie",
@@ -54713,7 +54713,7 @@
   {
    "id": "lx-ingenieur-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "ingénieur",
    "en": [
     "engineer"
@@ -54728,7 +54728,7 @@
   {
    "id": "lx-rideau-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "rideau",
    "en": [
     "curtain",
@@ -54799,7 +54799,7 @@
   {
    "id": "lx-traduire-verb",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "traduire",
    "en": [
     "to translate",
@@ -55057,7 +55057,7 @@
   {
    "id": "lx-italien-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "italien",
    "en": [
     "Italian"
@@ -55285,7 +55285,7 @@
   {
    "id": "lx-mail-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "mail",
    "en": [
     "maul",
@@ -55563,7 +55563,7 @@
   {
    "id": "lx-texte-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "texte",
    "en": [
     "text (piece of writing)",
@@ -55580,7 +55580,7 @@
   {
    "id": "lx-e-mail-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "e-mail",
    "en": [
     "An e-mail"
@@ -55609,7 +55609,7 @@
   {
    "id": "lx-carton-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "carton",
    "en": [
     "cardboard",
@@ -55656,7 +55656,7 @@
   {
    "id": "lx-japonais-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "japonais",
    "en": [
     "Japanese"
@@ -55695,7 +55695,7 @@
   {
    "id": "lx-tente-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "tente",
    "en": [
     "tent"
@@ -55845,7 +55845,7 @@
   {
    "id": "lx-insecte-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "insecte",
    "en": [
     "insect"
@@ -55886,7 +55886,7 @@
   {
    "id": "lx-dessert-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "dessert",
    "en": [
     "dessert, pudding"
@@ -56032,7 +56032,7 @@
   {
    "id": "lx-biscuit-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "biscuit",
    "en": [
     "biscuit (cookie)"
@@ -56108,7 +56108,7 @@
   {
    "id": "lx-riche-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "riche",
    "en": [
     "rich person"
@@ -56144,7 +56144,7 @@
   {
    "id": "lx-pompier-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "pompier",
    "en": [
     "fireman, firefighter",
@@ -56160,7 +56160,7 @@
   {
    "id": "lx-appetit-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "appétit",
    "en": [
     "appetite"
@@ -56395,7 +56395,7 @@
   {
    "id": "lx-college-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "collège",
    "en": [
     "academy",
@@ -56595,7 +56595,7 @@
   {
    "id": "lx-culotte-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "culotte",
    "en": [
     "panties, knickers",
@@ -56787,7 +56787,7 @@
   {
    "id": "lx-reveil-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "réveil",
    "en": [
     "waking, awakening, waking up",
@@ -56858,7 +56858,7 @@
   {
    "id": "lx-four-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "four",
    "en": [
     "oven",
@@ -56891,7 +56891,7 @@
   {
    "id": "lx-noix-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "noix",
    "en": [
     "walnut",
@@ -57629,7 +57629,7 @@
   {
    "id": "lx-recette-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "recette",
    "en": [
     "recipe",
@@ -57803,7 +57803,7 @@
   {
    "id": "lx-calin-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "câlin",
    "en": [
     "hug, cuddle"
@@ -58176,7 +58176,7 @@
   {
    "id": "lx-internet-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "internet",
    "en": [
     "the Internet"
@@ -58315,7 +58315,7 @@
   {
    "id": "lx-panier-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "panier",
    "en": [
     "basket",
@@ -58399,7 +58399,7 @@
   {
    "id": "lx-aimable-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "aimable",
    "en": [
     "likeable, amiable"
@@ -58544,7 +58544,7 @@
   {
    "id": "lx-cocktail-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "cocktail",
    "en": [
     "cocktail",
@@ -58588,7 +58588,7 @@
   {
    "id": "lx-blond-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "blond",
    "en": [
     "blond (all senses)"
@@ -58681,7 +58681,7 @@
   {
    "id": "lx-interieur-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "intérieur",
    "en": [
     "interior"
@@ -58700,7 +58700,7 @@
   {
    "id": "lx-bisou-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "bisou",
    "en": [
     "kiss (friendly kiss)",
@@ -58935,7 +58935,7 @@
   {
    "id": "lx-indien-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "indien",
    "en": [
     "Indian",
@@ -58970,7 +58970,7 @@
   {
    "id": "lx-menu-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "menu",
    "en": [
     "detailed list",
@@ -58986,7 +58986,7 @@
   {
    "id": "lx-mobile-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "mobile",
    "en": [
     "moving body",
@@ -59167,7 +59167,7 @@
   {
    "id": "lx-timide-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "timide",
    "en": [
     "shy, timid"
@@ -59311,7 +59311,7 @@
   {
    "id": "lx-oignon-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "oignon",
    "en": [
     "onion (Allium cepa)",
@@ -59464,7 +59464,7 @@
   {
    "id": "lx-meuble-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "meuble",
    "en": [
     "piece of furniture",
@@ -59807,7 +59807,7 @@
   {
    "id": "lx-soda-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "soda",
    "en": [
     "soda, soft drink"
@@ -59937,7 +59937,7 @@
   {
    "id": "lx-steak-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "steak",
    "en": [
     "steak (of meat or fish)"
@@ -60088,7 +60088,7 @@
   {
    "id": "lx-ouvrier-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "ouvrier",
    "en": [
     "worker, labourer (manual worker); workman",
@@ -60320,7 +60320,7 @@
   {
    "id": "lx-resto-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "resto",
    "en": [
     "resto, restaurant"
@@ -60589,7 +60589,7 @@
   {
    "id": "lx-confortable-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "confortable",
    "en": [
     "comfortable, providing comfort",
@@ -60637,7 +60637,7 @@
   {
    "id": "lx-blond-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "blond",
    "en": [
     "blond (of a pale golden colour)",
@@ -60696,7 +60696,7 @@
   {
    "id": "lx-pipi-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "pipi",
    "en": [
     "wee, wee-wee, pee"
@@ -60731,7 +60731,7 @@
   {
    "id": "lx-enveloppe-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "enveloppe",
    "en": [
     "envelope (wrapper for mailing)",
@@ -61013,7 +61013,7 @@
   {
    "id": "lx-saucisse-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "saucisse",
    "en": [
     "sausage (hot dog style)"
@@ -61129,7 +61129,7 @@
   {
    "id": "lx-elephant-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "éléphant",
    "en": [
     "elephant",
@@ -61557,7 +61557,7 @@
   {
    "id": "lx-papillon-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "papillon",
    "en": [
     "butterfly",
@@ -61584,7 +61584,7 @@
   {
    "id": "lx-tigre-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "tigre",
    "en": [
     "tiger"
@@ -61944,7 +61944,7 @@
   {
    "id": "lx-espagnol-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "espagnol",
    "en": [
     "Spanish language"
@@ -62145,7 +62145,7 @@
   {
    "id": "lx-cuisinier-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "cuisinier",
    "en": [
     "cook; chef (someone who cooks)"
@@ -62567,7 +62567,7 @@
   {
    "id": "lx-horloge-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "horloge",
    "en": [
     "clock"
@@ -63270,7 +63270,7 @@
   {
    "id": "lx-photographe-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "photographe",
    "en": [
     "photographer"
@@ -63369,7 +63369,7 @@
   {
    "id": "lx-festival-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "festival",
    "en": [
     "festival"
@@ -63384,7 +63384,7 @@
   {
    "id": "lx-japonais-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "japonais",
    "en": [
     "the Japanese language"
@@ -63414,7 +63414,7 @@
   {
    "id": "lx-sieste-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "sieste",
    "en": [
     "siesta"
@@ -63887,7 +63887,7 @@
   {
    "id": "lx-britannique-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "britannique",
    "en": [
     "British"
@@ -64025,7 +64025,7 @@
   {
    "id": "lx-promenade-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "promenade",
    "en": [
     "walk; stroll (walk for enjoyment)"
@@ -64225,7 +64225,7 @@
   {
    "id": "lx-araignee-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "araignée",
    "en": [
     "spider"
@@ -64272,7 +64272,7 @@
   {
    "id": "lx-oreiller-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "oreiller",
    "en": [
     "pillow"
@@ -64366,7 +64366,7 @@
   {
    "id": "lx-pigeon-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "pigeon",
    "en": [
     "pigeon",
@@ -64792,7 +64792,7 @@
   {
    "id": "lx-euro-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "euro",
    "en": [
     "euro (currency)"
@@ -64992,7 +64992,7 @@
   {
    "id": "lx-zoo-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "zoo",
    "en": [
     "zoo"
@@ -65131,7 +65131,7 @@
   {
    "id": "lx-plafond-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "plafond",
    "en": [
     "ceiling",
@@ -65298,7 +65298,7 @@
   {
    "id": "lx-facteur-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "facteur",
    "en": [
     "factor; element",
@@ -66247,7 +66247,7 @@
   {
    "id": "lx-adolescent-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "adolescent",
    "en": [
     "adolescent"
@@ -66569,7 +66569,7 @@
   {
    "id": "lx-dentiste-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "dentiste",
    "en": [
     "dentist"
@@ -66612,7 +66612,7 @@
   {
    "id": "lx-achat-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "achat",
    "en": [
     "buy, purchase"
@@ -66881,7 +66881,7 @@
   {
    "id": "lx-maillot-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "maillot",
    "en": [
     "vest",
@@ -66981,7 +66981,7 @@
   {
    "id": "lx-rond-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "rond",
    "en": [
     "round (shape)",
@@ -67419,7 +67419,7 @@
   {
    "id": "lx-tennis-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "tennis",
    "en": [
     "tennis",
@@ -67780,7 +67780,7 @@
   {
    "id": "lx-courant-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "courant",
    "en": [
     "current, present",
@@ -67801,7 +67801,7 @@
   {
    "id": "lx-sous-vetement-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "sous-vêtement",
    "en": [
     "undergarment, piece of underwear"
@@ -68410,7 +68410,7 @@
   {
    "id": "lx-banc-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "banc",
    "en": [
     "bench (seat)",
@@ -68519,7 +68519,7 @@
   {
    "id": "lx-pyjama-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "pyjama",
    "en": [
     "pyjamas"
@@ -68680,7 +68680,7 @@
   {
    "id": "lx-espagnol-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "espagnol",
    "en": [
     "Spanish, from or otherwise related to Spain, its people etc."
@@ -68700,7 +68700,7 @@
   {
    "id": "lx-touriste-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "touriste",
    "en": [
     "tourist, holidaymaker, sightseer"
@@ -68760,7 +68760,7 @@
   {
    "id": "lx-meteo-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "météo",
    "en": [
     "weather (general state of weather)",
@@ -68852,7 +68852,7 @@
   {
    "id": "lx-chevre-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "chèvre",
    "en": [
     "goat (species)",
@@ -69203,7 +69203,7 @@
   {
    "id": "lx-carnet-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "carnet",
    "en": [
     "booklet, notebook"
@@ -69244,7 +69244,7 @@
   {
    "id": "lx-baignoire-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "baignoire",
    "en": [
     "bath (British), bathtub, tub (especially US)"
@@ -69443,7 +69443,7 @@
   {
    "id": "lx-champignon-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "champignon",
    "en": [
     "mushroom",
@@ -69696,7 +69696,7 @@
   {
    "id": "lx-grenouille-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "grenouille",
    "en": [
     "frog"
@@ -70174,7 +70174,7 @@
   {
    "id": "lx-laid-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "laid",
    "en": [
     "physically ugly",
@@ -70226,7 +70226,7 @@
   {
    "id": "lx-trajet-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "trajet",
    "en": [
     "route, course, trajectory",
@@ -70342,7 +70342,7 @@
   {
    "id": "lx-haricot-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "haricot",
    "en": [
     "A stew of lamb and vegetables.",
@@ -70473,7 +70473,7 @@
   {
    "id": "lx-orage-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "orage",
    "en": [
     "thunderstorm",
@@ -70592,7 +70592,7 @@
   {
    "id": "lx-italien-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "italien",
    "en": [
     "Italian (language)"
@@ -70607,7 +70607,7 @@
   {
    "id": "lx-mexicain-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "mexicain",
    "en": [
     "Mexican"
@@ -70621,7 +70621,7 @@
   {
    "id": "lx-barbecue-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "barbecue",
    "en": [
     "barbecue"
@@ -70780,7 +70780,7 @@
   {
    "id": "lx-petit-fils-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "petit-fils",
    "en": [
     "grandson"
@@ -71008,7 +71008,7 @@
   {
    "id": "lx-musicien-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "musicien",
    "en": [
     "musician"
@@ -71160,7 +71160,7 @@
   {
    "id": "lx-rond-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "rond",
    "en": [
     "circle",
@@ -71182,7 +71182,7 @@
   {
    "id": "lx-hamburger-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "hamburger",
    "en": [
     "hamburger"
@@ -71577,7 +71577,7 @@
   {
    "id": "lx-gras-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "gras",
    "en": [
     "fat",
@@ -71772,7 +71772,7 @@
   {
    "id": "lx-allergique-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "allergique",
    "en": [
     "allergic (having an allergy)"
@@ -71893,7 +71893,7 @@
   {
    "id": "lx-militaire-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "militaire",
    "en": [
     "military",
@@ -72335,7 +72335,7 @@
   {
    "id": "lx-base-ball-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "base-ball",
    "en": [
     "baseball (ball game)"
@@ -72366,7 +72366,7 @@
   {
    "id": "lx-coiffeur-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "coiffeur",
    "en": [
     "hairdresser"
@@ -72427,7 +72427,7 @@
   {
    "id": "lx-citron-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "citron",
    "en": [
     "lemon",
@@ -73390,7 +73390,7 @@
   {
    "id": "lx-fermier-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "fermier",
    "en": [
     "farmer"
@@ -73632,7 +73632,7 @@
   {
    "id": "lx-jazz-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "jazz",
    "en": [
     "jazz (music style)"
@@ -73807,7 +73807,7 @@
   {
    "id": "lx-quatrieme-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "quatrième",
    "en": [
     "fourth"
@@ -74039,7 +74039,7 @@
   {
    "id": "lx-tetu-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "têtu",
    "en": [
     "stubborn, headstrong"
@@ -74169,7 +74169,7 @@
   {
    "id": "lx-grippe-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "grippe",
    "en": [
     "influenza; flu"
@@ -74485,7 +74485,7 @@
   {
    "id": "lx-jean-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "jean",
    "en": [
     "a pair of jeans"
@@ -74631,7 +74631,7 @@
   {
    "id": "lx-hockey-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "hockey",
    "en": [
     "hockey",
@@ -74842,7 +74842,7 @@
   {
    "id": "lx-vaisselle-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "vaisselle",
    "en": [
     "crockery, dishes, dishware",
@@ -74901,7 +74901,7 @@
   {
    "id": "lx-mais-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "maïs",
    "en": [
     "corn, maize"
@@ -75643,7 +75643,7 @@
   {
    "id": "lx-mairie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "mairie",
    "en": [
     "mayor’s office, mayoralty",
@@ -75664,7 +75664,7 @@
   {
    "id": "lx-migraine-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "migraine",
    "en": [
     "migraine"
@@ -75749,7 +75749,7 @@
   {
    "id": "lx-humide-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "humide",
    "en": [
     "moist, humid",
@@ -75804,7 +75804,7 @@
   {
    "id": "lx-beau-pere-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "beau-père",
    "en": [
     "a father-in-law, the father of one's spouse",
@@ -76049,7 +76049,7 @@
   {
    "id": "lx-boeuf-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "bœuf",
    "en": [
     "beef",
@@ -76135,7 +76135,7 @@
   {
    "id": "lx-naif-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "naïf",
    "en": [
     "naive, dewy-eyed; gullible"
@@ -76267,7 +76267,7 @@
   {
    "id": "lx-tranquillement-adv",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "tranquillement",
    "en": [
     "calmly, peacefully, quietly, serenely, tranquilly"
@@ -76409,7 +76409,7 @@
   {
    "id": "lx-celibataire-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "célibataire",
    "en": [
     "a single (person who is single)"
@@ -76474,7 +76474,7 @@
   {
    "id": "lx-officier-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "officier",
    "en": [
     "to officiate"
@@ -76628,7 +76628,7 @@
   {
    "id": "lx-lecteur-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "lecteur",
    "en": [
     "reader",
@@ -76970,7 +76970,7 @@
   {
    "id": "lx-casquette-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "casquette",
    "en": [
     "cap, baseball cap, flat cap"
@@ -76985,7 +76985,7 @@
   {
    "id": "lx-tortue-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "tortue",
    "en": [
     "turtle or tortoise"
@@ -77127,7 +77127,7 @@
   {
    "id": "lx-puzzle-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "puzzle",
    "en": [
     "jigsaw puzzle"
@@ -77157,7 +77157,7 @@
   {
    "id": "lx-bowling-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "bowling",
    "en": [
     "bowling",
@@ -77453,7 +77453,7 @@
   {
    "id": "lx-legerement-adv",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "légèrement",
    "en": [
     "lightly",
@@ -77468,7 +77468,7 @@
   {
    "id": "lx-sympathique-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "sympathique",
    "en": [
     "nice, kind, friendly, likeable"
@@ -77540,7 +77540,7 @@
   {
    "id": "lx-mignon-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "mignon",
    "en": [
     "a small pastry"
@@ -77614,7 +77614,7 @@
   {
    "id": "lx-boxe-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "boxe",
    "en": [
     "boxing"
@@ -77651,7 +77651,7 @@
   {
    "id": "lx-ado-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "ado",
    "en": [
     "teen, teenager"
@@ -77893,7 +77893,7 @@
   {
    "id": "lx-epicerie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "épicerie",
    "en": [
     "bodega, convenience store"
@@ -77919,7 +77919,7 @@
   {
    "id": "lx-frite-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "frite",
    "en": [
     "chips, French fries",
@@ -78148,7 +78148,7 @@
   {
    "id": "lx-classique-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "classique",
    "en": [
     "classic",
@@ -79002,7 +79002,7 @@
   {
    "id": "lx-sportif-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "sportif",
    "en": [
     "athletic; enjoying and frequently participating in sports",
@@ -79322,7 +79322,7 @@
   {
    "id": "lx-horaire-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "horaire",
    "en": [
     "schedule"
@@ -79381,7 +79381,7 @@
   {
    "id": "lx-mouchoir-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "mouchoir",
    "en": [
     "handkerchief"
@@ -79396,7 +79396,7 @@
   {
    "id": "lx-gratuitement-adv",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "gratuitement",
    "en": [
     "freely, for free",
@@ -79467,7 +79467,7 @@
   {
    "id": "lx-violon-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "violon",
    "en": [
     "violin",
@@ -79489,7 +79489,7 @@
   {
    "id": "lx-photographier-verb",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "photographier",
    "en": [
     "to photograph"
@@ -79562,7 +79562,7 @@
   {
    "id": "lx-arroser-verb",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "arroser",
    "en": [
     "to water (e.g. plants)",
@@ -80400,7 +80400,7 @@
   {
    "id": "lx-noel-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "noël",
    "en": [
     "A Christmas gift.",
@@ -80598,7 +80598,7 @@
   {
    "id": "lx-crevette-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "crevette",
    "en": [
     "shrimp"
@@ -80729,7 +80729,7 @@
   {
    "id": "lx-armoire-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "armoire",
    "en": [
     "wardrobe (British), closet (US), a cabinet",
@@ -80831,7 +80831,7 @@
   {
    "id": "lx-maigre-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "maigre",
    "en": [
     "meagre, skinny",
@@ -80943,7 +80943,7 @@
   {
    "id": "lx-informatique-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "informatique",
    "en": [
     "computer science"
@@ -81133,7 +81133,7 @@
   {
    "id": "lx-electronique-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "électronique",
    "en": [
     "electronic"
@@ -81564,7 +81564,7 @@
   {
    "id": "lx-logiciel-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "logiciel",
    "en": [
     "software",
@@ -81624,7 +81624,7 @@
   {
    "id": "lx-reservation-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "réservation",
    "en": [
     "reservation",
@@ -81785,7 +81785,7 @@
   {
    "id": "lx-centimetre-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "centimètre",
    "en": [
     "centimetre"
@@ -81800,7 +81800,7 @@
   {
    "id": "lx-bruyant-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "bruyant",
    "en": [
     "noisy (making a noise)"
@@ -82066,7 +82066,7 @@
   {
    "id": "lx-frire-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "frire",
    "en": [
     "to fry (to cook in hot fat)"
@@ -82111,7 +82111,7 @@
   {
    "id": "lx-jambon-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "jambon",
    "en": [
     "ham"
@@ -82126,7 +82126,7 @@
   {
    "id": "lx-coca-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "coca",
    "en": [
     "Coke (serving of Coca-Cola)",
@@ -82158,7 +82158,7 @@
   {
    "id": "lx-faux-adv",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "faux",
    "en": [
     "badly; inaccurately; untruly"
@@ -82304,7 +82304,7 @@
   {
    "id": "lx-calendrier-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "calendrier",
    "en": [
     "calendar",
@@ -82438,7 +82438,7 @@
   {
    "id": "lx-papi-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "papi",
    "en": [
     "grandad, grandpa"
@@ -82576,7 +82576,7 @@
   {
    "id": "lx-avenue-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "avenue",
    "en": [
     "avenue",
@@ -82639,7 +82639,7 @@
   {
    "id": "lx-grec-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "grec",
    "en": [
     "Greek"
@@ -82959,7 +82959,7 @@
   {
    "id": "lx-dentaire-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "dentaire",
    "en": [
     "dental"
@@ -83018,7 +83018,7 @@
   {
    "id": "lx-balcon-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "balcon",
    "en": [
     "balcony"
@@ -83410,7 +83410,7 @@
   {
    "id": "lx-ski-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "ski",
    "en": [
     "ski",
@@ -83502,7 +83502,7 @@
   {
    "id": "lx-colis-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "colis",
    "en": [
     "parcel, package",
@@ -83890,7 +83890,7 @@
   {
    "id": "lx-yoga-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "yoga",
    "en": [
     "yoga"
@@ -84227,7 +84227,7 @@
   {
    "id": "lx-belle-mere-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "belle-mère",
    "en": [
     "mother-in-law",
@@ -84330,7 +84330,7 @@
   {
    "id": "lx-voyageur-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "voyageur",
    "en": [
     "traveller"
@@ -84391,7 +84391,7 @@
   {
    "id": "lx-rhume-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "rhume",
    "en": [
     "cold (illness)"
@@ -84528,7 +84528,7 @@
   {
    "id": "lx-agenda-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "agenda",
    "en": [
     "organiser, appointment book, engagement book"
@@ -84838,7 +84838,7 @@
   {
    "id": "lx-voisinage-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "voisinage",
    "en": [
     "proximity, vicinity",
@@ -85092,7 +85092,7 @@
   {
    "id": "lx-chaton-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "chaton",
    "en": [
     "kitten, kitty (baby cat)",
@@ -85199,7 +85199,7 @@
   {
    "id": "lx-ados-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "ados",
    "en": [
     "a sloping mound of earth, against a wall, used for sowing"
@@ -85214,7 +85214,7 @@
   {
    "id": "lx-pareil-adv",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "pareil",
    "en": [
     "the same; alike",
@@ -85534,7 +85534,7 @@
   {
    "id": "lx-sapin-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "sapin",
    "en": [
     "fir, fir tree"
@@ -85949,7 +85949,7 @@
   {
    "id": "lx-fontaine-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "fontaine",
    "en": [
     "fountain",
@@ -86136,7 +86136,7 @@
   {
    "id": "lx-coq-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "coq",
    "en": [
     "male chicken, rooster, cockerel, cock"
@@ -86151,7 +86151,7 @@
   {
    "id": "lx-bouillir-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "bouillir",
    "en": [
     "to boil",
@@ -86248,7 +86248,7 @@
   {
    "id": "lx-aine-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "aîné",
    "en": [
     "eldest boy",
@@ -86535,7 +86535,7 @@
   {
    "id": "lx-slip-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "slip",
    "en": [
     "briefs (men's underpants)"
@@ -86654,7 +86654,7 @@
   {
    "id": "lx-pique-nique-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "pique-nique",
    "en": [
     "picnic (a meal eaten outdoors)"
@@ -86766,7 +86766,7 @@
   {
    "id": "lx-fourmi-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "fourmi",
    "en": [
     "ant",
@@ -86947,7 +86947,7 @@
   {
    "id": "lx-email-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "email",
    "en": [
     "email"
@@ -87019,7 +87019,7 @@
   {
    "id": "lx-irlandais-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "irlandais",
    "en": [
     "Irish"
@@ -87173,7 +87173,7 @@
   {
    "id": "lx-baguette-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "baguette",
    "en": [
     "stick, rod, any long thin object",
@@ -87200,7 +87200,7 @@
   {
    "id": "lx-regulierement-adv",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "régulièrement",
    "en": [
     "regularly, on a regular basis, frequently",
@@ -87309,7 +87309,7 @@
   {
    "id": "lx-continent-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "continent",
    "en": [
     "continent"
@@ -87390,7 +87390,7 @@
   {
    "id": "lx-nausee-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "nausée",
    "en": [
     "nausea"
@@ -87684,7 +87684,7 @@
   {
    "id": "lx-application-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "application",
    "en": [
     "application",
@@ -87814,7 +87814,7 @@
   {
    "id": "lx-dinosaure-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "dinosaure",
    "en": [
     "dinosaur"
@@ -87971,7 +87971,7 @@
   {
    "id": "lx-tonton-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "tonton",
    "en": [
     "uncle",
@@ -88006,7 +88006,7 @@
   {
    "id": "lx-renard-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "renard",
    "en": [
     "fox (small carnivore)",
@@ -88123,7 +88123,7 @@
   {
    "id": "lx-hot-dog-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "hot-dog",
    "en": [
     "hot dog (frankfurter in a bun)"
@@ -88383,7 +88383,7 @@
   {
    "id": "lx-ballet-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "ballet",
    "en": [
     "ballet"
@@ -88680,7 +88680,7 @@
   {
    "id": "lx-cuit-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "cuit",
    "en": [
     "cooked",
@@ -88731,7 +88731,7 @@
   {
    "id": "lx-hotesse-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "hôtesse",
    "en": [
     "hostess"
@@ -88939,7 +88939,7 @@
   {
    "id": "lx-grec-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "grec",
    "en": [
     "Ancient Greek",
@@ -89213,7 +89213,7 @@
   {
    "id": "lx-est-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "est",
    "en": [
     "east"
@@ -89258,7 +89258,7 @@
   {
    "id": "lx-aspirine-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "aspirine",
    "en": [
     "an aspirin (analgesic drug)"
@@ -89570,7 +89570,7 @@
   {
    "id": "lx-nouille-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "nouille",
    "en": [
     "noodle (string or strip of pasta)",
@@ -89694,7 +89694,7 @@
   {
    "id": "lx-impoli-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "impoli",
    "en": [
     "rude; impolite (bad-mannered)"
@@ -89745,7 +89745,7 @@
   {
    "id": "lx-brosser-verb",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "brosser",
    "en": [
     "to brush",
@@ -89797,7 +89797,7 @@
   {
    "id": "lx-maladroit-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "maladroit",
    "en": [
     "awkward; clumsy; maladroit"
@@ -89866,7 +89866,7 @@
   {
    "id": "lx-poney-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "poney",
    "en": [
     "pony"
@@ -89978,7 +89978,7 @@
   {
    "id": "lx-pancake-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "pancake",
    "en": [
     "pancake"
@@ -90092,7 +90092,7 @@
   {
    "id": "lx-muffin-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "muffin",
    "en": [
     "muffin"
@@ -90107,7 +90107,7 @@
   {
    "id": "lx-vitamine-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "vitamine",
    "en": [
     "vitamin"
@@ -90609,7 +90609,7 @@
   {
    "id": "lx-banlieue-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "banlieue",
    "en": [
     "suburb"
@@ -92241,7 +92241,7 @@
   {
    "id": "lx-allergie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "allergie",
    "en": [
     "allergy"
@@ -92256,7 +92256,7 @@
   {
    "id": "lx-bouquet-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "bouquet",
    "en": [
     "bouquet, bunch",
@@ -92497,7 +92497,7 @@
   {
    "id": "lx-irlandais-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "irlandais",
    "en": [
     "Irish, the Irish language"
@@ -92678,7 +92678,7 @@
   {
    "id": "lx-camping-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "camping",
    "en": [
     "camping",
@@ -92880,7 +92880,7 @@
   {
    "id": "lx-short-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "short",
    "en": [
     "shorts, short trousers (UK)"
@@ -92943,7 +92943,7 @@
   {
    "id": "lx-petite-fille-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "petite-fille",
    "en": [
     "granddaughter (daughter of one's child)"
@@ -92973,7 +92973,7 @@
   {
    "id": "lx-coussin-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "coussin",
    "en": [
     "cushion"
@@ -93369,7 +93369,7 @@
   {
    "id": "lx-weekend-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "weekend",
    "en": [
     "post-1990 spelling of week-end"
@@ -93681,7 +93681,7 @@
   {
    "id": "lx-buffet-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "buffet",
    "en": [
     "sideboard, dresser (a piece of furniture)",
@@ -93905,7 +93905,7 @@
   {
    "id": "lx-chauve-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "chauve",
    "en": [
     "bald (devoid of hair)",
@@ -93970,7 +93970,7 @@
   {
    "id": "lx-cine-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "ciné",
    "en": [
     "cinema; movie theater"
@@ -94129,7 +94129,7 @@
   {
    "id": "lx-aine-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "aîné",
    "en": [
     "oldest, elder"
@@ -94149,7 +94149,7 @@
   {
    "id": "lx-coiffer-verb",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "coiffer",
    "en": [
     "to cover the head",
@@ -94165,7 +94165,7 @@
   {
    "id": "lx-doucher-verb",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "doucher",
    "en": [
     "to shower",
@@ -94257,7 +94257,7 @@
   {
    "id": "lx-enseignant-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "enseignant",
    "en": [
     "teacher"
@@ -94751,7 +94751,7 @@
   {
    "id": "lx-europeen-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "européen",
    "en": [
     "European"
@@ -95232,7 +95232,7 @@
   {
    "id": "lx-indien-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "indien",
    "en": [
     "Indian (Amerind)"
@@ -95357,7 +95357,7 @@
   {
    "id": "lx-cinquieme-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "cinquième",
    "en": [
     "fifth"
@@ -95563,7 +95563,7 @@
   {
    "id": "lx-chaleureux-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "chaleureux",
    "en": [
     "agreeable for its own qualities.",
@@ -95767,7 +95767,7 @@
   {
    "id": "lx-quatrieme-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "quatrième",
    "en": [
     "fourth"
@@ -96295,7 +96295,7 @@
   {
    "id": "lx-mobile-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "mobile",
    "en": [
     "mobile",
@@ -96722,7 +96722,7 @@
   {
    "id": "lx-salutation-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "salutation",
    "en": [
     "greeting",
@@ -97104,7 +97104,7 @@
   {
    "id": "lx-sushi-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "sushi",
    "en": [
     "sushi"
@@ -97211,7 +97211,7 @@
   {
    "id": "lx-plan-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "plan",
    "en": [
     "planar"
@@ -97282,7 +97282,7 @@
   {
    "id": "lx-souper-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "souper",
    "en": [
     "supper, evening meal (Québec)",
@@ -97726,7 +97726,7 @@
   {
    "id": "lx-mortel-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "mortel",
    "en": [
     "human, mortal"
@@ -97741,7 +97741,7 @@
   {
    "id": "lx-chauffage-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "chauffage",
    "en": [
     "heating"
@@ -97766,7 +97766,7 @@
   {
    "id": "lx-jardinier-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "jardinier",
    "en": [
     "gardener"
@@ -97816,7 +97816,7 @@
   {
    "id": "lx-spaghetti-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "spaghetti",
    "en": [
     "spaghetti",
@@ -97832,7 +97832,7 @@
   {
    "id": "lx-timbre-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "timbre",
    "en": [
     "small bell",
@@ -97965,7 +97965,7 @@
   {
    "id": "lx-menthe-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "menthe",
    "en": [
     "mint"
@@ -98105,7 +98105,7 @@
   {
    "id": "lx-poule-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "poule",
    "en": [
     "hen (female chicken)",
@@ -98483,7 +98483,7 @@
   {
    "id": "lx-crepe-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "crêpe",
    "en": [
     "pancake, crêpe"
@@ -98614,7 +98614,7 @@
   {
    "id": "lx-apres-demain-adv",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "après-demain",
    "en": [
     "the day after tomorrow"
@@ -98818,7 +98818,7 @@
   {
    "id": "lx-soutien-gorge-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "soutien-gorge",
    "en": [
     "bra"
@@ -98919,7 +98919,7 @@
   {
    "id": "lx-confiture-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "confiture",
    "en": [
     "jam (UK), jelly (US)",
@@ -99377,7 +99377,7 @@
   {
    "id": "lx-gramme-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "gramme",
    "en": [
     "gram (unit of mass)"
@@ -99755,7 +99755,7 @@
   {
    "id": "lx-vegetarien-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "végétarien",
    "en": [
     "vegetarian"
@@ -99784,7 +99784,7 @@
   {
    "id": "lx-enceinte-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "enceinte",
    "en": [
     "enclosure, compound",
@@ -100427,7 +100427,7 @@
   {
    "id": "lx-telecommande-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "télécommande",
    "en": [
     "remote control"
@@ -100600,7 +100600,7 @@
   {
    "id": "lx-canadien-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "canadien",
    "en": [
     "Canadian"
@@ -100728,7 +100728,7 @@
   {
    "id": "lx-terrasse-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "terrasse",
    "en": [
     "terrace"
@@ -100779,7 +100779,7 @@
   {
    "id": "lx-africain-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "africain",
    "en": [
     "of Africa; African"
@@ -101499,7 +101499,7 @@
   {
    "id": "lx-centre-ville-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "centre-ville",
    "en": [
     "town centre, city center, downtown"
@@ -101692,7 +101692,7 @@
   {
    "id": "lx-poli-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "poli",
    "en": [
     "polite",
@@ -102028,7 +102028,7 @@
   {
    "id": "lx-ordi-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "ordi",
    "en": [
     "computer"
@@ -102866,7 +102866,7 @@
   {
    "id": "lx-faux-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "faux",
    "en": [
     "fabrication, forgery"
@@ -103169,7 +103169,7 @@
   {
    "id": "lx-coreen-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "coréen",
    "en": [
     "of Korea; Korean"
@@ -103241,7 +103241,7 @@
   {
    "id": "lx-lyceen-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "lycéen",
    "en": [
     "a student at a lycée"
@@ -103485,7 +103485,7 @@
   {
    "id": "lx-loisir-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "loisir",
    "en": [
     "leisure, hobby"
@@ -103719,7 +103719,7 @@
   {
    "id": "lx-gymnase-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "gymnase",
    "en": [
     "gymnasium (Roman hall)",
@@ -103859,7 +103859,7 @@
   {
    "id": "lx-saumon-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "saumon",
    "en": [
     "salmon (fish)",
@@ -104224,7 +104224,7 @@
   {
    "id": "lx-surf-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "surf",
    "en": [
     "surfing"
@@ -104556,7 +104556,7 @@
   {
    "id": "lx-cafeteria-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "cafétéria",
    "en": [
     "cafeteria"
@@ -104765,7 +104765,7 @@
   {
    "id": "lx-epice-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "épice",
    "en": [
     "spice"
@@ -104891,7 +104891,7 @@
   {
    "id": "lx-latin-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "latin",
    "en": [
     "the Latin language",
@@ -104921,7 +104921,7 @@
   {
    "id": "lx-farine-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "farine",
    "en": [
     "flour, specifically wheat flour",
@@ -104937,7 +104937,7 @@
   {
    "id": "lx-peigne-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "peigne",
    "en": [
     "comb (toothed implement)"
@@ -105882,7 +105882,7 @@
   {
    "id": "lx-cinquieme-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "cinquième",
    "en": [
     "fifth"
@@ -106061,7 +106061,7 @@
   {
    "id": "lx-omelette-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "omelette",
    "en": [
     "omelette"
@@ -106461,7 +106461,7 @@
   {
    "id": "lx-plongee-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "plongée",
    "en": [
     "dive",
@@ -106681,7 +106681,7 @@
   {
    "id": "lx-olive-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "olive",
    "en": [
     "olive"
@@ -106871,7 +106871,7 @@
   {
    "id": "lx-ketchup-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "ketchup",
    "en": [
     "ketchup"
@@ -107502,7 +107502,7 @@
   {
    "id": "lx-roux-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "roux",
    "en": [
     "russet",
@@ -107662,7 +107662,7 @@
   {
    "id": "lx-epeler-verb",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "épeler",
    "en": [
     "to spell"
@@ -107836,7 +107836,7 @@
   {
    "id": "lx-yaourt-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "yaourt",
    "en": [
     "yoghurt"
@@ -107932,7 +107932,7 @@
   {
    "id": "lx-citrouille-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "citrouille",
    "en": [
     "pumpkin (fruit and plant)"
@@ -107982,7 +107982,7 @@
   {
    "id": "lx-patisserie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "pâtisserie",
    "en": [
     "cakeshop",
@@ -108654,7 +108654,7 @@
   {
    "id": "lx-consommation-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "consommation",
    "en": [
     "consumption",
@@ -108707,7 +108707,7 @@
   {
    "id": "lx-emballage-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "emballage",
    "en": [
     "wrapping",
@@ -109800,7 +109800,7 @@
   {
    "id": "lx-crocodile-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "crocodile",
    "en": [
     "crocodile"
@@ -109876,7 +109876,7 @@
   {
    "id": "lx-natal-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "natal",
    "en": [
     "native"
@@ -109928,7 +109928,7 @@
   {
    "id": "lx-perroquet-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "perroquet",
    "en": [
     "parrot (bird)",
@@ -109979,7 +109979,7 @@
   {
    "id": "lx-mecanicien-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "mécanicien",
    "en": [
     "mechanic",
@@ -110305,7 +110305,7 @@
   {
    "id": "lx-cornichon-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "cornichon",
    "en": [
     "gherkin",
@@ -110550,7 +110550,7 @@
   {
    "id": "lx-sachet-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "sachet",
    "en": [
     "bag"
@@ -111043,7 +111043,7 @@
   {
    "id": "lx-brochure-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "brochure",
    "en": [
     "brocade",
@@ -111241,7 +111241,7 @@
   {
    "id": "lx-pop-corn-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "pop-corn",
    "en": [
     "popcorn"
@@ -111280,7 +111280,7 @@
   {
    "id": "lx-melon-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "melon",
    "en": [
     "melon (fruit)"
@@ -111691,7 +111691,7 @@
   {
    "id": "lx-annuaire-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "annuaire",
    "en": [
     "annual; year book (yearly publication)",
@@ -112008,7 +112008,7 @@
   {
    "id": "lx-informatique-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "informatique",
    "en": [
     "computer science",
@@ -112183,7 +112183,7 @@
   {
    "id": "lx-gel-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "gel",
    "en": [
     "frost",
@@ -112210,7 +112210,7 @@
   {
    "id": "lx-sujet-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "sujet",
    "en": [
     "subject"
@@ -112298,7 +112298,7 @@
   {
    "id": "lx-trimestre-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "trimestre",
    "en": [
     "quarter (period of three months)",
@@ -113381,7 +113381,7 @@
   {
    "id": "lx-texto-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "texto",
    "en": [
     "text (SMS message)"
@@ -113743,7 +113743,7 @@
   {
    "id": "lx-casserole-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "casserole",
    "en": [
     "saucepan (utensil)",
@@ -113959,7 +113959,7 @@
   {
    "id": "lx-aquarium-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "aquarium",
    "en": [
     "aquarium",
@@ -114005,7 +114005,7 @@
   {
    "id": "lx-jogging-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "jogging",
    "en": [
     "jogging (exercise)",
@@ -114237,7 +114237,7 @@
   {
    "id": "lx-boulevard-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "boulevard",
    "en": [
     "bulwark, rampart",
@@ -114300,7 +114300,7 @@
   {
    "id": "lx-rentree-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "rentrée",
    "en": [
     "start of the school year",
@@ -114398,7 +114398,7 @@
   {
    "id": "lx-gaufre-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "gaufre",
    "en": [
     "honeycomb",
@@ -114457,7 +114457,7 @@
   {
    "id": "lx-comedien-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "comédien",
    "en": [
     "actor"
@@ -114750,7 +114750,7 @@
   {
    "id": "lx-cantine-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "cantine",
    "en": [
     "canteen"
@@ -114796,7 +114796,7 @@
   {
    "id": "lx-marathon-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "marathon",
    "en": [
     "marathon"
@@ -114894,7 +114894,7 @@
   {
    "id": "lx-actualite-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "actualité",
    "en": [
     "topic; topicality",
@@ -115130,7 +115130,7 @@
   {
    "id": "lx-comique-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "comique",
    "en": [
     "comic"
@@ -115230,7 +115230,7 @@
   {
    "id": "lx-entier-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "entier",
    "en": [
     "integer, whole number"
@@ -115265,7 +115265,7 @@
   {
    "id": "lx-huitre-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "huître",
    "en": [
     "oyster"
@@ -115436,7 +115436,7 @@
   {
    "id": "lx-poele-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "poêle",
    "en": [
     "pan",
@@ -115555,7 +115555,7 @@
   {
    "id": "lx-doctorat-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "doctorat",
    "en": [
     "doctorate"
@@ -115754,7 +115754,7 @@
   {
    "id": "lx-aspirateur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "aspirateur",
    "en": [
     "vacuum cleaner",
@@ -115824,7 +115824,7 @@
   {
    "id": "lx-blouson-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "blouson",
    "en": [
     "blouson"
@@ -116141,7 +116141,7 @@
   {
    "id": "lx-cygne-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "cygne",
    "en": [
     "swan"
@@ -116234,7 +116234,7 @@
   {
    "id": "lx-nage-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "nage",
    "en": [
     "swimming"
@@ -116564,7 +116564,7 @@
   {
    "id": "lx-gendarme-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "gendarme",
    "en": [
     "a member of the gendarmerie",
@@ -117070,7 +117070,7 @@
   {
    "id": "lx-pin-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "pin",
    "en": [
     "pine, pine tree (Pinus)"
@@ -117209,7 +117209,7 @@
   {
    "id": "lx-chene-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "chêne",
    "en": [
     "oak (tree), oak tree",
@@ -117278,7 +117278,7 @@
   {
    "id": "lx-comique-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "comique",
    "en": [
     "comedy",
@@ -117446,7 +117446,7 @@
   {
    "id": "lx-hobby-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "hobby",
    "en": [
     "hobby (activity)"
@@ -117837,7 +117837,7 @@
   {
    "id": "lx-moutarde-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "moutarde",
    "en": [
     "mustard"
@@ -118586,7 +118586,7 @@
   {
    "id": "lx-caramel-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "caramel",
    "en": [
     "fudge; caramel (confection)"
@@ -118601,7 +118601,7 @@
   {
    "id": "lx-foulard-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "foulard",
    "en": [
     "headscarf"
@@ -118616,7 +118616,7 @@
   {
    "id": "lx-piment-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "piment",
    "en": [
     "chili, chili pepper",
@@ -118646,7 +118646,7 @@
   {
    "id": "lx-sucre-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "sucré",
    "en": [
     "sugared; with sugar",
@@ -118894,7 +118894,7 @@
   {
    "id": "lx-adolescent-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "adolescent",
    "en": [
     "adolescent"
@@ -118923,7 +118923,7 @@
   {
    "id": "lx-meme-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "mémé",
    "en": [
     "grandma, granny, nana"
@@ -119069,7 +119069,7 @@
   {
    "id": "lx-vanille-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "vanille",
    "en": [
     "vanilla (plant)",
@@ -119175,7 +119175,7 @@
   {
    "id": "lx-suisse-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "suisse",
    "en": [
     "Swiss"
@@ -119189,7 +119189,7 @@
   {
    "id": "lx-ouvrier-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "ouvrier",
    "en": [
     "workers', working class"
@@ -120503,7 +120503,7 @@
   {
    "id": "lx-tee-shirt-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "tee-shirt",
    "en": [
     "T-shirt"
@@ -120523,7 +120523,7 @@
   {
    "id": "lx-roux-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "roux",
    "en": [
     "redhead (man)",
@@ -120974,7 +120974,7 @@
   {
    "id": "lx-gendre-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "gendre",
    "en": [
     "son-in-law"
@@ -121754,7 +121754,7 @@
   {
    "id": "lx-carnaval-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "carnaval",
    "en": [
     "the carnival, last festive occasion before Lent"
@@ -121942,7 +121942,7 @@
   {
    "id": "lx-sportif-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "sportif",
    "en": [
     "sportsman"
@@ -122470,7 +122470,7 @@
   {
    "id": "lx-instant-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "instant",
    "en": [
     "pressing, insistent"
@@ -122797,7 +122797,7 @@
   {
    "id": "lx-lasagne-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "lasagne",
    "en": [
     "lasagna"
@@ -122976,7 +122976,7 @@
   {
    "id": "lx-polonais-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "polonais",
    "en": [
     "Polish"
@@ -123110,7 +123110,7 @@
   {
    "id": "lx-randonnee-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "randonnée",
    "en": [
     "walk, ramble, trek (for pleasure)"
@@ -123347,7 +123347,7 @@
   {
    "id": "lx-panda-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "panda",
    "en": [
     "panda"
@@ -123471,7 +123471,7 @@
   {
    "id": "lx-reveillon-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "réveillon",
    "en": [
     "eve",
@@ -124055,7 +124055,7 @@
   {
    "id": "lx-cubain-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "cubain",
    "en": [
     "of Cuba; Cuban"
@@ -124666,7 +124666,7 @@
   {
    "id": "lx-brunch-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "brunch",
    "en": [
     "brunch"
@@ -125139,7 +125139,7 @@
   {
    "id": "lx-sud-est-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "sud-est",
    "en": [
     "south-east"
@@ -125315,7 +125315,7 @@
   {
    "id": "lx-congelateur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "congélateur",
    "en": [
     "freezer"
@@ -125882,7 +125882,7 @@
   {
    "id": "lx-suedois-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "suédois",
    "en": [
     "Swedish"
@@ -125939,7 +125939,7 @@
   {
    "id": "lx-station-service-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "station-service",
    "en": [
     "gas station, service station"
@@ -126244,7 +126244,7 @@
   {
    "id": "lx-latin-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "latin",
    "en": [
     "Latin",
@@ -126469,7 +126469,7 @@
   {
    "id": "lx-natation-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "natation",
    "en": [
     "swimming, natation"
@@ -126494,7 +126494,7 @@
   {
    "id": "lx-roti-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "rôti",
    "en": [
     "roast (roast meat)"
@@ -126766,7 +126766,7 @@
   {
    "id": "lx-chauve-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "chauve",
    "en": [
     "a bald person"
@@ -126796,7 +126796,7 @@
   {
    "id": "lx-turc-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "turc",
    "en": [
     "of Turkey; Turkish"
@@ -126930,7 +126930,7 @@
   {
    "id": "lx-coreen-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "coréen",
    "en": [
     "Korean, the Korean language"
@@ -127197,7 +127197,7 @@
   {
    "id": "lx-hibou-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "hibou",
    "en": [
     "owl"
@@ -127398,7 +127398,7 @@
   {
    "id": "lx-karaoke-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "karaoké",
    "en": [
     "karaoke"
@@ -127559,7 +127559,7 @@
   {
    "id": "lx-veterinaire-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "vétérinaire",
    "en": [
     "veterinarian, veterinary surgeon, vet"
@@ -128283,7 +128283,7 @@
   {
    "id": "lx-embouteillage-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "embouteillage",
    "en": [
     "bottling",
@@ -128435,7 +128435,7 @@
   {
    "id": "lx-caissier-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "caissier",
    "en": [
     "cashier"
@@ -128589,7 +128589,7 @@
   {
    "id": "lx-notaire-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "notaire",
    "en": [
     "notary",
@@ -129267,7 +129267,7 @@
   {
    "id": "lx-eternuer-verb",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "éternuer",
    "en": [
     "to sneeze"
@@ -130162,7 +130162,7 @@
   {
    "id": "lx-tong-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "tong",
    "en": [
     "flip-flop, thong"
@@ -130473,7 +130473,7 @@
   {
    "id": "lx-aller-retour-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "aller-retour",
    "en": [
     "round trip",
@@ -131006,7 +131006,7 @@
   {
    "id": "lx-escargot-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "escargot",
    "en": [
     "snail"
@@ -131234,7 +131234,7 @@
   {
    "id": "lx-chocolat-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "chocolat",
    "en": [
     "chocolate; chocolate-coloured",
@@ -131483,7 +131483,7 @@
   {
    "id": "lx-fleuriste-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "fleuriste",
    "en": [
     "florist"
@@ -131498,7 +131498,7 @@
   {
    "id": "lx-receptionniste-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "réceptionniste",
    "en": [
     "receptionist"
@@ -131513,7 +131513,7 @@
   {
    "id": "lx-epice-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "épicé",
    "en": [
     "hot, spicy (having a spicy taste)"
@@ -131706,7 +131706,7 @@
   {
    "id": "lx-calorie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "calorie",
    "en": [
     "calorie"
@@ -131788,7 +131788,7 @@
   {
    "id": "lx-horaire-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "horaire",
    "en": [
     "hourly",
@@ -131819,7 +131819,7 @@
   {
    "id": "lx-ananas-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "ananas",
    "en": [
     "pineapple"
@@ -131909,7 +131909,7 @@
   {
    "id": "lx-commercant-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "commerçant",
    "en": [
     "trader, retailer",
@@ -132520,7 +132520,7 @@
   {
    "id": "lx-cotelette-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "côtelette",
    "en": [
     "cutlet; chop"
@@ -132550,7 +132550,7 @@
   {
    "id": "lx-cheeseburger-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "cheeseburger",
    "en": [
     "cheeseburger"
@@ -132587,7 +132587,7 @@
   {
    "id": "lx-chemisier-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "chemisier",
    "en": [
     "shirtmaker",
@@ -132875,7 +132875,7 @@
   {
    "id": "lx-bronzer-verb",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "bronzer",
    "en": [
     "to bronze (plate with bronze)",
@@ -133583,7 +133583,7 @@
   {
    "id": "lx-skate-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "skate",
    "en": [
     "skateboard",
@@ -133599,7 +133599,7 @@
   {
    "id": "lx-skier-verb",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "skier",
    "en": [
     "to ski"
@@ -133881,7 +133881,7 @@
   {
    "id": "lx-guichet-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "guichet",
    "en": [
     "hatch, grill (in cell etc.)",
@@ -134135,7 +134135,7 @@
   {
    "id": "lx-tournevis-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "tournevis",
    "en": [
     "screwdriver"
@@ -134179,7 +134179,7 @@
   {
    "id": "lx-boucherie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "boucherie",
    "en": [
     "butchery, butchering",
@@ -134297,7 +134297,7 @@
   {
    "id": "lx-ventilateur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "ventilateur",
    "en": [
     "ventilator, fan",
@@ -134499,7 +134499,7 @@
   {
    "id": "lx-dictionnaire-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "dictionnaire",
    "en": [
     "dictionary",
@@ -134608,7 +134608,7 @@
   {
    "id": "lx-vocabulaire-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "vocabulaire",
    "en": [
     "vocabulary"
@@ -134673,7 +134673,7 @@
   {
    "id": "lx-ecolier-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "écolier",
    "en": [
     "schoolboy"
@@ -134801,7 +134801,7 @@
   {
    "id": "lx-egyptien-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "égyptien",
    "en": [
     "of Egypt; Egyptian"
@@ -134918,7 +134918,7 @@
   {
    "id": "lx-pantoufle-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "pantoufle",
    "en": [
     "slipper, house slipper (footwear)"
@@ -134948,7 +134948,7 @@
   {
    "id": "lx-croissant-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "croissant",
    "en": [
     "croissant",
@@ -135278,7 +135278,7 @@
   {
    "id": "lx-gobelet-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "gobelet",
    "en": [
     "goblet, cup",
@@ -135483,7 +135483,7 @@
   {
    "id": "lx-nageur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "nageur",
    "en": [
     "swimmer (one who swims)"
@@ -135673,7 +135673,7 @@
   {
    "id": "lx-fast-food-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "fast-food",
    "en": [
     "fast food",
@@ -136326,7 +136326,7 @@
   {
    "id": "lx-gouter-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "goûter",
    "en": [
     "nuncheon",
@@ -136530,7 +136530,7 @@
   {
    "id": "lx-carrefour-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "carrefour",
    "en": [
     "crossroads",
@@ -136639,7 +136639,7 @@
   {
    "id": "lx-sofa-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "sofa",
    "en": [
     "couch; sofa"
@@ -136931,7 +136931,7 @@
   {
    "id": "lx-bijouterie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "bijouterie",
    "en": [
     "jeweller's; jewellery shop"
@@ -137007,7 +137007,7 @@
   {
    "id": "lx-orthographe-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "orthographe",
    "en": [
     "orthography; spelling"
@@ -137545,7 +137545,7 @@
   {
    "id": "lx-ecossais-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "écossais",
    "en": [
     "Scottish"
@@ -137605,7 +137605,7 @@
   {
    "id": "lx-souriant-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "souriant",
    "en": [
     "smiling (tending to smile a lot)"
@@ -137619,7 +137619,7 @@
   {
    "id": "lx-tabouret-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "tabouret",
    "en": [
     "stool",
@@ -137675,7 +137675,7 @@
   {
    "id": "lx-store-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "store",
    "en": [
     "blind, shade (for a window)"
@@ -137820,7 +137820,7 @@
   {
    "id": "lx-hamster-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "hamster",
    "en": [
     "hamster"
@@ -137835,7 +137835,7 @@
   {
    "id": "lx-israelien-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "israélien",
    "en": [
     "of Israel; Israeli"
@@ -138750,7 +138750,7 @@
   {
    "id": "lx-bibliothecaire-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "bibliothécaire",
    "en": [
     "librarian"
@@ -138765,7 +138765,7 @@
   {
    "id": "lx-curry-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "curry",
    "en": [
     "curry"
@@ -138845,7 +138845,7 @@
   {
    "id": "lx-radiateur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "radiateur",
    "en": [
     "radiator (heating appliance)"
@@ -139874,7 +139874,7 @@
   {
    "id": "lx-amande-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "amande",
    "en": [
     "almond (the nut)",
@@ -139906,7 +139906,7 @@
   {
    "id": "lx-lavabo-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "lavabo",
    "en": [
     "washbasin"
@@ -140042,7 +140042,7 @@
   {
    "id": "lx-truite-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "truite",
    "en": [
     "trout"
@@ -140302,7 +140302,7 @@
   {
    "id": "lx-polonais-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "polonais",
    "en": [
     "Polish, the Polish language"
@@ -140690,7 +140690,7 @@
   {
    "id": "lx-sardine-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "sardine",
    "en": [
     "sardine, pilchard",
@@ -141132,7 +141132,7 @@
   {
    "id": "lx-bicyclette-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "bicyclette",
    "en": [
     "bicycle",
@@ -141172,7 +141172,7 @@
   {
    "id": "lx-flocon-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "flocon",
    "en": [
     "a flock (as of wool)",
@@ -141478,7 +141478,7 @@
   {
    "id": "lx-dose-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "dose",
    "en": [
     "proportion",
@@ -141509,7 +141509,7 @@
   {
    "id": "lx-myrtille-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "myrtille",
    "en": [
     "blueberry (fruit), bilberry"
@@ -141670,7 +141670,7 @@
   {
    "id": "lx-suedois-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "suédois",
    "en": [
     "Swedish, the Swedish language"
@@ -141756,7 +141756,7 @@
   {
    "id": "lx-laverie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "laverie",
    "en": [
     "laundry",
@@ -141780,7 +141780,7 @@
   {
    "id": "lx-pasteque-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "pastèque",
    "en": [
     "watermelon (plant)",
@@ -141808,7 +141808,7 @@
   {
    "id": "lx-soucoupe-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "soucoupe",
    "en": [
     "saucer"
@@ -141966,7 +141966,7 @@
   {
    "id": "lx-fermier-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "fermier",
    "en": [
     "farmer"
@@ -141980,7 +141980,7 @@
   {
    "id": "lx-jument-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "jument",
    "en": [
     "mare (female horse)",
@@ -142099,7 +142099,7 @@
   {
    "id": "lx-imprimante-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "imprimante",
    "en": [
     "printer"
@@ -142146,7 +142146,7 @@
   {
    "id": "lx-pointure-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "pointure",
    "en": [
     "shoe size",
@@ -142313,7 +142313,7 @@
   {
    "id": "lx-pharmacien-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "pharmacien",
    "en": [
     "pharmacist",
@@ -142384,7 +142384,7 @@
   {
    "id": "lx-panthere-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "panthère",
    "en": [
     "panther"
@@ -142399,7 +142399,7 @@
   {
    "id": "lx-autocollant-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "autocollant",
    "en": [
     "sticker (adhesive label or decal)"
@@ -142920,7 +142920,7 @@
   {
    "id": "lx-dentifrice-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "dentifrice",
    "en": [
     "toothpaste"
@@ -143179,7 +143179,7 @@
   {
    "id": "lx-girafe-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "girafe",
    "en": [
     "giraffe (mammal)",
@@ -143312,7 +143312,7 @@
   {
    "id": "lx-noisette-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "noisette",
    "en": [
     "hazelnut",
@@ -143495,7 +143495,7 @@
   {
    "id": "lx-brioche-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "brioche",
    "en": [
     "brioche",
@@ -143595,7 +143595,7 @@
   {
    "id": "lx-rez-de-chaussee-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "rez-de-chaussée",
    "en": [
     "ground floor"
@@ -143815,7 +143815,7 @@
   {
    "id": "lx-alphabet-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "alphabet",
    "en": [
     "alphabet"
@@ -143830,7 +143830,7 @@
   {
    "id": "lx-bouillon-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "bouillon",
    "en": [
     "bubble rising from a boiling liquid",
@@ -144262,7 +144262,7 @@
   {
    "id": "lx-cerf-volant-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "cerf-volant",
    "en": [
     "stag beetle",
@@ -144441,7 +144441,7 @@
   {
    "id": "lx-chimpanze-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "chimpanzé",
    "en": [
     "chimpanzee (ape)"
@@ -144490,7 +144490,7 @@
   {
    "id": "lx-nappe-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "nappe",
    "en": [
     "tablecloth",
@@ -144601,7 +144601,7 @@
   {
    "id": "lx-macaroni-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "macaroni",
    "en": [
     "macaroni"
@@ -144772,7 +144772,7 @@
   {
    "id": "lx-prune-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "prune",
    "en": [
     "plum",
@@ -145196,7 +145196,7 @@
   {
    "id": "lx-sud-ouest-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "sud-ouest",
    "en": [
     "south-west"
@@ -145628,7 +145628,7 @@
   {
    "id": "lx-abonnement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "abonnement",
    "en": [
     "subscription"
@@ -145976,7 +145976,7 @@
   {
    "id": "lx-guitariste-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "guitariste",
    "en": [
     "guitarist"
@@ -146282,7 +146282,7 @@
   {
    "id": "lx-cannelle-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "cannelle",
    "en": [
     "cinnamon (the spice)"
@@ -146353,7 +146353,7 @@
   {
    "id": "lx-balancoire-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "balançoire",
    "en": [
     "swing",
@@ -146658,7 +146658,7 @@
   {
    "id": "lx-kiosque-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "kiosque",
    "en": [
     "kiosk (enclosed structure)",
@@ -146689,7 +146689,7 @@
   {
    "id": "lx-quincaillerie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "quincaillerie",
    "en": [
     "Hardware: metal implements, taken collectively.",
@@ -146902,7 +146902,7 @@
   {
    "id": "lx-roller-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "roller",
    "en": [
     "in-line skate, rollerblade",
@@ -147031,7 +147031,7 @@
   {
    "id": "lx-concombre-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "concombre",
    "en": [
     "cucumber (plant)",
@@ -147173,7 +147173,7 @@
   {
    "id": "lx-mathematique-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "mathématique",
    "en": [
     "mathematical"
@@ -147340,7 +147340,7 @@
   {
    "id": "lx-moineau-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "moineau",
    "en": [
     "sparrow",
@@ -147630,7 +147630,7 @@
   {
    "id": "lx-snack-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "snack",
    "en": [
     "snack bar"
@@ -147766,7 +147766,7 @@
   {
    "id": "lx-sweat-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "sweat",
    "en": [
     "sweatshirt"
@@ -148751,7 +148751,7 @@
   {
    "id": "lx-australien-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "australien",
    "en": [
     "of Australia; Australian"
@@ -148795,7 +148795,7 @@
   {
    "id": "lx-mayonnaise-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "mayonnaise",
    "en": [
     "mayonnaise",
@@ -149297,7 +149297,7 @@
   {
    "id": "lx-cappuccino-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "cappuccino",
    "en": [
     "cappuccino"
@@ -149448,7 +149448,7 @@
   {
    "id": "lx-lievre-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "lièvre",
    "en": [
     "hare",
@@ -149464,7 +149464,7 @@
   {
    "id": "lx-clim-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "clim",
    "en": [
     "air-con"
@@ -149617,7 +149617,7 @@
   {
    "id": "lx-grille-pain-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "grille-pain",
    "en": [
     "toaster"
@@ -149711,7 +149711,7 @@
   {
    "id": "lx-pediatre-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "pédiatre",
    "en": [
     "pediatrician"
@@ -149764,7 +149764,7 @@
   {
    "id": "lx-nouveau-ne-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "nouveau-né",
    "en": [
     "newborn"
@@ -150129,7 +150129,7 @@
   {
    "id": "lx-chomeur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "chômeur",
    "en": [
     "an unemployed person"
@@ -150475,7 +150475,7 @@
   {
    "id": "lx-gourmand-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "gourmand",
    "en": [
     "eating a lot",
@@ -150490,7 +150490,7 @@
   {
    "id": "lx-gras-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "gras",
    "en": [
     "fat"
@@ -150505,7 +150505,7 @@
   {
    "id": "lx-hollandais-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "hollandais",
    "en": [
     "Hollandish",
@@ -151051,7 +151051,7 @@
   {
    "id": "lx-ping-pong-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "ping-pong",
    "en": [
     "ping pong; table tennis"

@@ -28,9 +28,10 @@ import org.robolectric.annotation.Config
 class SettingsRepositoryTest {
     private val settings = SettingsRepository(RuntimeEnvironment.getApplication())
 
+    // The settings store is one per process, so other tests may have left focused topics in it.
     @Test
     fun aValueOutOfRangeIsNeverStored() = runBlocking {
-        settings.update { it.copy(dayStartHour = 30, newPerDay = -3, desiredRetention = 2f, firstTopics = setOf("food")) }
+        settings.update { it.copy(dayStartHour = 30, newPerDay = -3, desiredRetention = 2f, topics = emptySet(), firstTopics = setOf("food")) }
 
         val stored = settings.current()
         assertEquals(23, stored.dayStartHour)

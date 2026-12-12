@@ -2,6 +2,27 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## Unreleased
+
+### Words and taps
+
+- Grammar words in Browse can be tapped, and a card spelled like a grammar word keeps the grammar meaning beside it: **neuf** shows nine as well as brand new, and the same goes for mille, cent, car, moi, par, contre and others.
+- In **n'allait que**, tapping **n'** or **que** explains *ne… que*, and tapping **allait** shows *aller*. The same holds for *ne… plus*, *ne… guère* and *ne… point*, also around compound tenses.
+- **J'ai plus de temps** no longer reads as *plaire*, and **au plus jeune** no longer reads as *au plus* (at most).
+
+### Levels and content
+
+- The frequency deck's levels were reviewed across the whole deck: everyday words (weekdays, food, clothes, nationalities) moved down, and words that film subtitles made look common (parier, capitaine, vaisseau) moved up. Levels remain OuiLearn's own estimate, not an official CEFR list.
+- Swear words and the letter **a** are left out of new cards, levels, topics and Le or la. They can still be found by searching Browse and added by hand. Cards already started are paused, with a button to keep reviewing them.
+- Glosses that were dictionary definitions or spelling notes now give the meaning (noël, foi, soûler, quincaillerie and others), and sexual or swearing senses were removed from cards for everyday words.
+- Reading: the Canadian Charter's English is credited as the official text, and articles 2 and 15 (1) are quoted in full. *Prolétariat* in the *Misérables* preface is now translated as proletariat.
+
+### Stars and points
+
+- Turning stars and points off from the trophy sheet now always sticks.
+- The trophy sheet shows reviews of words in your topics on their own line.
+- Topics' description now reads "Pick topics like health, texting, travel, or in the news to focus on".
+
 ## 1.0.0-rc.10 (versionCode 13)
 
 Clickable Today review/new cards with focused single-queue study modes and session confetti, Reading word-marking and coverage fixes, stoppable TTS playback, clearer Browse and Le or la UI, expanded feature `(i)` quick settings, classic back navigation, and preventative CI checks.

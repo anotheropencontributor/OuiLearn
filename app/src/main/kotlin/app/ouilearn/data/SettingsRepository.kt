@@ -31,9 +31,11 @@ import androidx.datastore.preferences.preferencesDataStore
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
     name = "settings",
@@ -43,12 +45,15 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
 class SettingsRepository(context: Context) {
     private val store = context.dataStore
 
+    // Every read and write goes through Settings.sanitized, so a value from an older version, a
+    // damaged file or a slider bug can't reach the scheduler or the layout out of range.
     val settings: Flow<Settings> = store.data.map(::read)
 
     suspend fun current(): Settings = settings.first()
 
+    /** Finishes even when the screen that asked for it closes, so a change made just before leaving sticks. */
     suspend fun update(transform: (Settings) -> Settings) {
-        store.edit { prefs -> write(prefs, transform(read(prefs))) }
+        withContext(NonCancellable) { store.edit { prefs -> write(prefs, transform(read(prefs)).sanitized()) } }
     }
 
     suspend fun export(): Map<String, String> =
@@ -201,7 +206,7 @@ class SettingsRepository(context: Context) {
                 val (id, v) = part.split('=').takeIf { it.size == 2 } ?: return@mapNotNull null
                 v.toIntOrNull()?.let { id to it }
             }?.toMap() ?: d.deckVersions,
-        )
+        ).sanitized()
     }
 
     private fun write(p: MutablePreferences, s: Settings) {

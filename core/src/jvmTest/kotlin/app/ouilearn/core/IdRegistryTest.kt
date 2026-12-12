@@ -18,6 +18,7 @@ import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.IdTable
+import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.text.WordForms
 import java.io.File
 import kotlin.test.Test
@@ -48,6 +49,7 @@ class IdRegistryTest {
             "entry" to decks.flatMap { d -> d.entries.map { it.id } }.toSet(),
             "topic" to decks.flatMap { d -> d.topics.map { it.id } }.toSet(),
             "lesson" to Lessons.parse(File(deckDir, "lessons.json").readText()).lessons.map { it.id }.toSet(),
+            "reading" to Reading.parse(File(deckDir, "reading.json").readText()).texts.map { it.id }.toSet(),
         )
     }
 
@@ -56,13 +58,14 @@ class IdRegistryTest {
         "entry" -> changes.entries
         "lesson" -> changes.lessons
         "topic" -> changes.topics
+        "reading" -> changes.readings
         else -> error("Unknown kind $kind in known_ids.txt")
     }
 
     @Test
     fun theFileIsOneWeCanRead() {
         assertEquals(IdChanges.FORMAT, changes.format)
-        assertEquals(setOf("deck", "entry", "lesson", "topic"), known.keys)
+        assertEquals(setOf("deck", "entry", "lesson", "reading", "topic"), known.keys)
     }
 
     @Test

@@ -26,9 +26,11 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import kotlin.time.Duration.Companion.days
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 
 data class Undo(val before: CardEntity, val reviewId: Long)
 
@@ -193,68 +195,76 @@ class StudyRepository(private val db: OuiDatabase) {
             updated = updated.copy(flag = Flag.None)
         }
         var reviewId = 0L
-        db.withTransaction {
-            db.cards().upsert(updated)
-            reviewId = db.reviews().insert(
-                ReviewEntity(
-                    entryId = card.entryId,
-                    direction = card.direction,
-                    reviewedAt = now,
-                    rating = rating.grade,
-                    stateBefore = card.state,
-                    intervalMinutes = result.interval.inWholeMinutes,
-                    durationMs = durationMs.coerceIn(0, MAX_COUNTED_MS),
-                ),
-            )
+        // Progress writes finish even when the screen that asked for them closes: grading the last
+        // card and leaving at once would otherwise roll the review back.
+        withContext(NonCancellable) {
+            db.withTransaction {
+                db.cards().upsert(updated)
+                reviewId = db.reviews().insert(
+                    ReviewEntity(
+                        entryId = card.entryId,
+                        direction = card.direction,
+                        reviewedAt = now,
+                        rating = rating.grade,
+                        stateBefore = card.state,
+                        intervalMinutes = result.interval.inWholeMinutes,
+                        durationMs = durationMs.coerceIn(0, MAX_COUNTED_MS),
+                    ),
+                )
+            }
         }
         return updated to Undo(card, reviewId)
     }
 
-    suspend fun undo(undo: Undo) = db.withTransaction {
-        db.cards().upsert(undo.before)
-        db.reviews().delete(undo.reviewId)
+    suspend fun undo(undo: Undo) = withContext(NonCancellable) {
+        db.withTransaction {
+            db.cards().upsert(undo.before)
+            db.reviews().delete(undo.reviewId)
+        }
     }
 
     suspend fun setFlag(entryId: String, flag: Flag, settings: Settings, now: Long = System.currentTimeMillis()) {
         val fsrs = scheduler(settings)
-        db.withTransaction {
-            val cards = db.cards().forEntry(entryId)
-            val updated = cards.map { card ->
-                when (flag) {
-                    Flag.Mastered -> card.withMemory(
-                        Memory(
-                            state = CardState.Review,
-                            stability = maxOf(card.stability, MASTERED_STABILITY),
-                            difficulty = if (card.state == CardState.New) 2.0 else card.difficulty,
-                            due = now + fsrs.nextIntervalDays(maxOf(card.stability, MASTERED_STABILITY)).days.inWholeMilliseconds,
-                            lastReview = now,
-                            reps = card.reps,
-                            lapses = card.lapses,
-                        ),
-                    ).copy(flag = flag)
-                    Flag.Shaky -> if (card.state == CardState.New || card.stability > SHAKY_STABILITY) {
-                        card.withMemory(
+        withContext(NonCancellable) {
+            db.withTransaction {
+                val cards = db.cards().forEntry(entryId)
+                val updated = cards.map { card ->
+                    when (flag) {
+                        Flag.Mastered -> card.withMemory(
                             Memory(
                                 state = CardState.Review,
-                                stability = SHAKY_STABILITY,
-                                difficulty = if (card.state == CardState.New) 6.0 else maxOf(card.difficulty, 6.0),
-                                due = now + 1.days.inWholeMilliseconds,
+                                stability = maxOf(card.stability, MASTERED_STABILITY),
+                                difficulty = if (card.state == CardState.New) 2.0 else card.difficulty,
+                                due = now + fsrs.nextIntervalDays(maxOf(card.stability, MASTERED_STABILITY)).days.inWholeMilliseconds,
                                 lastReview = now,
                                 reps = card.reps,
                                 lapses = card.lapses,
                             ),
                         ).copy(flag = flag)
-                    } else {
-                        card.copy(flag = flag)
+                        Flag.Shaky -> if (card.state == CardState.New || card.stability > SHAKY_STABILITY) {
+                            card.withMemory(
+                                Memory(
+                                    state = CardState.Review,
+                                    stability = SHAKY_STABILITY,
+                                    difficulty = if (card.state == CardState.New) 6.0 else maxOf(card.difficulty, 6.0),
+                                    due = now + 1.days.inWholeMilliseconds,
+                                    lastReview = now,
+                                    reps = card.reps,
+                                    lapses = card.lapses,
+                                ),
+                            ).copy(flag = flag)
+                        } else {
+                            card.copy(flag = flag)
+                        }
+                        Flag.Ignored, Flag.None -> card.copy(flag = flag)
                     }
-                    Flag.Ignored, Flag.None -> card.copy(flag = flag)
                 }
+                db.cards().upsertAll(updated)
             }
-            db.cards().upsertAll(updated)
         }
     }
 
-    suspend fun prioritise(entryId: String) = db.cards().setPriority(entryId, 1)
+    suspend fun prioritise(entryId: String) = withContext(NonCancellable) { db.cards().setPriority(entryId, 1) }
 
     fun observeInQueue(): Flow<Set<String>> = db.cards().observeInQueue().map { it.toSet() }
 
@@ -268,7 +278,9 @@ class StudyRepository(private val db: OuiDatabase) {
         db.cards().observeUntriaged(settings.startLevel.name, settings.decksToStudy, settings.topics.toList(), settings.regionsToStudy.map { it.name })
 
     suspend fun reset(entryId: String) {
-        db.cards().upsertAll(db.cards().forEntry(entryId).map { CardEntity(entryId = it.entryId, direction = it.direction) })
+        withContext(NonCancellable) {
+            db.cards().upsertAll(db.cards().forEntry(entryId).map { CardEntity(entryId = it.entryId, direction = it.direction) })
+        }
     }
 
     fun observeCards(entryId: String): Flow<List<CardEntity>> = db.cards().observeForEntry(entryId)

@@ -42,6 +42,11 @@ Grammar words listed and tappable like any word in Browse, word taps that split 
 
 - Practice counts that give stars and points (readings done, Le or la, Common mistakes, situation drills, conjugation) are now saved in backup files and in Android's own backup. Restoring a backup no longer resets them. Backups made before 1.0.0-rc.11 leave the counts on the phone as they are.
 
+### Google Play
+
+- The release workflow also builds a signed app bundle for Google Play, kept with the workflow run. The store listing has a feature graphic, and [docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md) lists what the Play Console asks for and the steps to publish there.
+- The privacy policy links to the repository and says that Android's own device backup can include OuiLearn's data.
+
 ### Stars and points
 
 - Turning stars and points off from the trophy sheet now always sticks.

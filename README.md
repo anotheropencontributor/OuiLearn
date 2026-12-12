@@ -87,6 +87,7 @@ Card content and your progress are stored separately, linked by permanent card i
 - [docs/DATA.md](docs/DATA.md): what the app stores about you, the backup format, and the rules that keep updates from losing progress
 - [docs/PORTING.md](docs/PORTING.md): why the app stays in Kotlin, and what iOS and desktop versions would need
 - [MAINTAINING.md](MAINTAINING.md): releases, signing keys, dependency and data updates, F-Droid
+- [docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md): what the Google Play listing needs and the steps in the Play Console
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to report bugs, suggest changes and send pull requests, including AI-assisted ones
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): community standards and how to report unacceptable behaviour
 - [ACCESSIBILITY.md](ACCESSIBILITY.md): screen reader, visual, motion and input support, and how to report accessibility issues

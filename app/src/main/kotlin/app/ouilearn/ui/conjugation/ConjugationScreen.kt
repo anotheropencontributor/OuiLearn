@@ -142,7 +142,7 @@ class ConjugationViewModel(private val container: AppContainer) : ViewModel() {
     /** Forms the learner made cards for in this session, by their French text. */
     private val _made = MutableStateFlow<Set<String>>(emptySet())
     val made: StateFlow<Set<String>> = _made.asStateFlow()
-    private var asked = 0
+    private var askedCount = 0
 
     fun loadVerbs(settings: Settings) {
         val key = settings.levels.sorted().joinToString() + "/" + settings.region
@@ -163,7 +163,7 @@ class ConjugationViewModel(private val container: AppContainer) : ViewModel() {
         session = ConjugationSession(ConjugationDrill(verbs, c.tenses, c.mode, c.direction))
         _score.value = 0 to 0
         _started.value = true
-        asked = 0
+        askedCount = 0
         advance()
     }
 
@@ -221,8 +221,8 @@ class ConjugationViewModel(private val container: AppContainer) : ViewModel() {
             return
         }
         _ranOut.value = false
-        asked++
-        _asked.value = AskedQuestion(question, asked)
+        askedCount++
+        _asked.value = AskedQuestion(question, askedCount)
     }
 
     fun studyVerb(id: String) {

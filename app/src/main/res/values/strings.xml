@@ -373,7 +373,7 @@
     <string name="about_source">Free software under the GNU GPL v3. Source code:</string>
     <string name="about_privacy">OuiLearn has no internet permission, no ads and no tracking. Everything stays on your device unless you export it.</string>
     <string name="about_content_title">Card content</string>
-    <string name="about_content_body">Cards, lessons and translations are shared under CC BY-SA 4.0. The expressions, idioms, situations and lessons, and the simple retellings in Reading, were written for OuiLearn with the help of an AI model. The original texts in Reading are in the public domain, copied from the printed edition named under each one as transcribed on French Wikisource. The frequency word list combines Lexique 4.15 with glosses and examples from Wiktionary, and the word forms that let you tap any word in a sentence come from Lexique 3.83. Corrections are very welcome.</string>
+    <string name="about_content_body">Cards, lessons and translations are shared under CC BY-SA 4.0. The expressions, idioms, situations and lessons, and the simple retellings in Reading, were written for OuiLearn with the help of an AI model. The original texts in Reading are in the public domain, copied from the printed edition named under each one as transcribed on French Wikisource. The Canadian Charter of Rights and Freedoms is the exception: it is reproduced in both its official languages under Canada’s Reproduction of Federal Law Order. The frequency word list combines Lexique 4.15 with glosses and examples from Wiktionary, and the word forms that let you tap any word in a sentence come from Lexique 3.83. Corrections are very welcome.</string>
     <string name="about_ai_title">AI disclosure</string>
     <string name="about_ai_body">Parts of OuiLearn, including some code and content, were written with the help of AI tools (Claude and Gemini). A human maintainer, Adil Amarsi, directs the project.</string>
     <string name="about_credits">Built with</string>
@@ -961,6 +961,7 @@
     <string name="reading_tap_hint">Tap a word for its meaning. Tap the speaker to hear a paragraph.</string>
     <string name="reading_glossary">Words to know</string>
     <string name="reading_source_retold">Retold for OuiLearn after %1$s, %2$s (%3$d), which is in the public domain. This retelling and the English translation: CC BY-SA 4.0.</string>
+    <string name="reading_source_law">%1$s, %2$s (%3$d). The French and the English are both the law’s own wording, reproduced under Canada’s Reproduction of Federal Law Order. This copy is not an official version.</string>
     <string name="reading_source_original">%1$s, %2$s (%3$d). Public domain. English translation written for OuiLearn: CC BY-SA 4.0.</string>
     <string name="reading_edition">Text as printed in %1$s, transcribed on Wikisource.</string>
 </resources>

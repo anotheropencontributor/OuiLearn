@@ -4,6 +4,10 @@ Every author here died more than 70 years ago and none was declared « mort pour
 texts are in the public domain in France, the EU and, being published before 1930, the United States.
 The English translations are new, written for OuiLearn (CC BY-SA 4.0). Poems keep their line breaks:
 each paragraph is a stanza, lines separated by \\n.
+
+The exception is the Canadian Charter (law=True): both languages are the law's own wording, copied
+from the Justice Laws Website under Canada's Reproduction of Federal Law Order (SI/97-5), which lets
+anyone reproduce federal laws if the copy is accurate and not presented as an official version.
 """
 
 ORIGINALS = [
@@ -397,22 +401,24 @@ ORIGINALS = [
         paragraphs=[
             ("1. La Charte canadienne des droits et libertés garantit les droits et libertés qui y sont énoncés. Ils ne peuvent être restreints que par une règle de droit, dans des limites qui soient raisonnables et dont la justification puisse se démontrer dans le cadre d'une société libre et démocratique.",
              "1. The Canadian Charter of Rights and Freedoms guarantees the rights and freedoms set out in it subject only to such reasonable limits prescribed by law as can be demonstrably justified in a free and democratic society."),
-            ("2. Chacun a les libertés fondamentales suivantes : liberté de conscience et de religion ; liberté de pensée, de croyance, d'opinion et d'expression, y compris la liberté de la presse et des autres moyens de communication ; liberté de réunion pacifique ; liberté d'association.",
-             "2. Everyone has the following fundamental freedoms: freedom of conscience and religion; freedom of thought, belief, opinion and expression, including freedom of the press and other media of communication; freedom of peaceful assembly; and freedom of association."),
+            ("2. Chacun a les libertés fondamentales suivantes : a) liberté de conscience et de religion ; b) liberté de pensée, de croyance, d'opinion et d'expression, y compris la liberté de la presse et des autres moyens de communication ; c) liberté de réunion pacifique ; d) liberté d'association.",
+             "2. Everyone has the following fundamental freedoms: (a) freedom of conscience and religion; (b) freedom of thought, belief, opinion and expression, including freedom of the press and other media of communication; (c) freedom of peaceful assembly; and (d) freedom of association."),
             ("7. Chacun a droit à la vie, à la liberté et à la sécurité de sa personne ; il ne peut être porté atteinte à ce droit qu'en conformité avec les principes de justice fondamentale.",
              "7. Everyone has the right to life, liberty and security of the person and the right not to be deprived thereof except in accordance with the principles of fundamental justice."),
-            ("15 (1). La loi ne fait acception de personne et s'applique également à tous, et tous ont droit à la même protection et au même bénéfice de la loi, indépendamment de toute discrimination.",
-             "15 (1). Every individual is equal before and under the law and has the right to the equal protection and equal benefit of the law without discrimination."),
+            ("15 (1). La loi ne fait acception de personne et s'applique également à tous, et tous ont droit à la même protection et au même bénéfice de la loi, indépendamment de toute discrimination, notamment des discriminations fondées sur la race, l'origine nationale ou ethnique, la couleur, la religion, le sexe, l'âge ou les déficiences mentales ou physiques.",
+             "15 (1). Every individual is equal before and under the law and has the right to the equal protection and equal benefit of the law without discrimination and, in particular, without discrimination based on race, national or ethnic origin, colour, religion, sex, age or mental or physical disability."),
             ("16 (1). Le français et l'anglais sont les langues officielles du Canada ; ils ont un statut et des droits et privilèges égaux quant à leur usage dans les institutions du Parlement et du gouvernement du Canada.",
              "16 (1). English and French are the official languages of Canada and have equality of status and equal rights and privileges as to their use in all institutions of the Parliament and government of Canada."),
         ],
-        note="Selected key articles from Canada's 1982 constitutional Charter, drafted simultaneously in French and English. Both versions carry equal force of law: a great window into modern formal French and Canadian civic vocabulary.",
+        note="Five articles of the Charter that Canada added to its Constitution in 1982. It was written in French and English, and both versions are equally the law, so the English here is the official wording, not a translation made for OuiLearn.",
         glossary=[("énoncé", "set out, stated (énoncer)"), ("restreint", "restricted, limited (restreindre)"),
                   ("dans le cadre de", "within the framework of"), ("croyance", "belief"), ("y compris", "including"),
                   ("réunion pacifique", "peaceful assembly"), ("porter atteinte à", "to infringe upon, violate"),
                   ("en conformité avec", "in accordance with"), ("ne faire acception de personne", "to show no favouritism, treat all equally"),
-                  ("indépendamment de", "regardless of, independently of"), ("quant à", "as for, regarding"), ("acception", "distinction, bias (ne faire acception de personne: to treat all equally)"), ('Charte', 'Charter (f.)'), ('canadienne', 'Canadian (f., m. canadien)'), ('justification', 'justification (f.)')],
-        edition="Loi constitutionnelle de 1982 (Reproduction of Federal Law Order, SI/97-5)",
+                  ("indépendamment de", "regardless of, independently of"), ("quant à", "as for, regarding"), ("acception", "distinction, bias (ne faire acception de personne: to treat all equally)"), ('Charte', 'Charter (f.)'), ('canadienne', 'Canadian (f., m. canadien)'), ('justification', 'justification (f.)'),
+                  ('ethnique', 'ethnic'), ('déficiences', 'disabilities (déficience)')],
+        edition="Loi constitutionnelle de 1982, partie I, on the Justice Laws Website (laws-lois.justice.gc.ca)",
+        law=True,
         lessons=["b2-debate", "b2-concession"],
         topics=["news", "culture"],
     ),

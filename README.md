@@ -96,7 +96,7 @@ Card content and your progress are stored separately, linked by permanent card i
 OuiLearn is written and maintained by **Adil Amarsi**. Copyright © 2026 Adil Amarsi.
 
 - App code: [GNU GPL v3](LICENSE). Each of our source files starts with a copyright and licence notice, with a paragraph on AI: tools that help with the code are welcome, and the GPL applies to models trained on it. [AI-TRAINING.md](AI-TRAINING.md) explains.
-- Card content: [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE), including material adapted from Lexique 4.15, Lexique 3.83 and Wiktionary. The original texts in Reading are in the public domain.
+- Card content: [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE), including material adapted from Lexique 4.15, Lexique 3.83 and Wiktionary. The original texts in Reading are in the public domain, apart from the Canadian Charter of Rights and Freedoms, reproduced in both its official languages under Canada's Reproduction of Federal Law Order.
 - Third-party credits: [NOTICE.md](NOTICE.md)
 
 ## AI disclosure

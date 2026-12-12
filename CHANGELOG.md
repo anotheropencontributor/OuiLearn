@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 1.0.0-rc.11 (versionCode 14)
 
-Grammar words listed and tappable like any word in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, and a Topics line on the trophy sheet.
+Grammar words listed and tappable like any word in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, six new topics and about 600 topic words, seven false friends, endless conjugation practice, and practice counts kept in backups.
 
 ### Words and taps
 
@@ -20,6 +20,32 @@ Grammar words listed and tappable like any word in Browse, word taps that split 
 - Swear words and the letter **a** are left out of new cards, levels, topics and Le or la. They can still be found by searching Browse and added by hand. Cards already started are paused, with a button to keep reviewing them.
 - Glosses that were dictionary definitions or spelling notes now give the meaning (noël, foi, soûler, quincaillerie and others), and sexual or swearing senses were removed from cards for everyday words.
 - Reading: the Canadian Charter's English is credited as the official text, and articles 2 and 15 (1) are quoted in full. *Prolétariat* in the *Misérables* preface is now translated as proletariat.
+
+### Topics
+
+- Six new topics follow the everyday themes of the Council of Europe's CEFR: **Introducing yourself and others**, **Daily life and routine**, **In town and finding the way**, **Shopping and services**, **Weather and seasons** and **Sport and free time**. There are now 22.
+- The existing topics gained about 600 words and expressions. **Work and careers** has *postuler*, *poser sa candidature* (with a note on *appliquer*), *entretien d'embauche* and *alternance*; **Health and medicine** has organs, conditions and the people you see (*angine*, *entorse*, *mutuelle*, *kinésithérapeute*, *sage-femme*); travel, food, housing, money, law, technology, the environment and school grew too.
+- Topic words that led with a rare meaning now lead with the one a learner needs (*panne* is a breakdown, *assiette* a plate, *plante* a plant), and topic words that subtitles had placed at C1 (*autobus*, *gomme*, *chargeur*) moved down.
+
+### Common mistakes
+
+- Seven new false friends, each with examples and drills: **un poste** and **postuler**, not *une position* and *appliquer*; **agenda** (a diary; a meeting has an *ordre du jour*); **large** (wide); **location** (a rental); **supporter** (to put up with); **sympathique** (nice); and **la monnaie** (change, not money).
+
+### Conjugation
+
+- **Conjugation** on Today is endless practice of verb forms. Pick the tenses (present, passé composé, imparfait and futur by default, any of 14), then either give the form of a verb for a subject or translate a conjugated verb from French to English, English to French, or both. Answer by typing, with an accent bar, or on flip cards.
+- Answers accept *il*, *elle*, *on* and *iel*, with or without the subject, and every agreement *être* allows (*elle est allée*, *ils sont allés*). Endings must be exact. A missing accent counts as right unless strict accents are on. A missed form comes back three questions later.
+- **Count it as right** overrules a mark you disagree with, and **Make a card** adds the form you just saw, with its translation, to your new cards. **Study** puts the verb itself first in your new cards.
+- Each right first answer is worth 2 points, and every 20 earn a star on the trophy sheet.
+
+### Backups
+
+- Practice counts that give stars and points (readings done, Le or la, Common mistakes, situation drills, conjugation) are now saved in backup files and in Android's own backup. Restoring a backup no longer resets them. Backups made before 1.0.0-rc.11 leave the counts on the phone as they are.
+
+### Google Play
+
+- The release workflow also builds a signed app bundle for Google Play, kept with the workflow run. The store listing has a feature graphic, and [docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md) lists what the Play Console asks for and the steps to publish there.
+- The privacy policy links to the repository and says that Android's own device backup can include OuiLearn's data.
 
 ### Stars and points
 

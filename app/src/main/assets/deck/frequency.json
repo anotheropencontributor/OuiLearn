@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 11,
+ "version": 12,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -4233,7 +4233,7 @@
    "en": [
     "story",
     "history",
-    "lie, fantasy, invention"
+    "(une histoire) fuss, trouble"
    ],
    "pos": "nom",
    "rank": 164,
@@ -6720,8 +6720,8 @@
    "level": "A1",
    "term": "bureau",
    "en": [
+    "office",
     "desk",
-    "office (room)",
     "ticket office"
    ],
    "pos": "nom",
@@ -8551,9 +8551,9 @@
    "level": "B1",
    "term": "peine",
    "en": [
-    "punishment",
-    "psychological pain, sorrow",
-    "effort, trouble"
+    "sentence, punishment",
+    "sorrow, grief",
+    "effort, trouble (à peine: hardly)"
    ],
    "pos": "nom",
    "rank": 346,
@@ -9051,7 +9051,7 @@
    "en": [
     "room",
     "coin",
-    "piece",
+    "piece, part",
     "play"
    ],
    "pos": "nom",
@@ -10358,8 +10358,8 @@
    "level": "A1",
    "term": "cher",
    "en": [
-    "dear, beloved",
-    "expensive, costly"
+    "expensive, costly",
+    "dear, beloved"
    ],
    "pos": "adjectif",
    "rank": 422,
@@ -11103,9 +11103,8 @@
    "level": "A1",
    "term": "lettre",
    "en": [
-    "letter (written character)",
-    "letter (written message)",
-    "the literal meaning, the plain meaning of something"
+    "letter",
+    "(les lettres) literature, humanities"
    ],
    "pos": "nom",
    "rank": 457,
@@ -12098,8 +12097,8 @@
    "level": "A2",
    "term": "maître",
    "en": [
-    "master",
-    "primary-school teacher"
+    "primary-school teacher",
+    "master"
    ],
    "pos": "nom",
    "rank": 499,
@@ -14719,7 +14718,7 @@
    "term": "vol",
    "en": [
     "flight",
-    "stealing, theft, robbery"
+    "theft, robbery"
    ],
    "pos": "nom",
    "rank": 617,
@@ -15606,9 +15605,9 @@
    "level": "A2",
    "term": "contrôle",
    "en": [
-    "control (all senses)",
-    "verification, checking",
-    "test"
+    "test (at school)",
+    "check, inspection",
+    "control"
    ],
    "pos": "nom",
    "rank": 657,
@@ -16302,8 +16301,8 @@
    "level": "A2",
    "term": "but",
    "en": [
-    "aim",
-    "goal"
+    "goal (in sport)",
+    "aim, purpose"
    ],
    "pos": "nom",
    "rank": 690,
@@ -17039,9 +17038,9 @@
    "level": "A1",
    "term": "course",
    "en": [
-    "run, running",
     "race",
-    "errand"
+    "run, running",
+    "errand (les courses: shopping)"
    ],
    "pos": "nom",
    "rank": 726,
@@ -17402,9 +17401,8 @@
    "level": "A2",
    "term": "expérience",
    "en": [
-    "experiment, trial, test",
     "experience",
-    "experience, knowledge and skills"
+    "experiment"
    ],
    "pos": "nom",
    "rank": 742,
@@ -17458,8 +17456,7 @@
    "level": "A1",
    "term": "habiter",
    "en": [
-    "to live in, to occupy (to have as a home.)",
-    "to live (in)"
+    "to live (in), to reside"
    ],
    "pos": "verbe",
    "rank": 744,
@@ -17876,8 +17873,7 @@
    "level": "A2",
    "term": "société",
    "en": [
-    "company, frequentation",
-    "group of people",
+    "company, firm",
     "society"
    ],
    "pos": "nom",
@@ -20145,9 +20141,10 @@
    "level": "A2",
    "term": "doux",
    "en": [
-    "sweet",
     "soft",
-    "mild"
+    "mild (weather)",
+    "gentle",
+    "sweet"
    ],
    "pos": "adjectif",
    "rank": 870,
@@ -20884,8 +20881,9 @@
    "level": "A2",
    "term": "billet",
    "en": [
-    "note, a brief message",
-    "ticket"
+    "ticket",
+    "banknote, note, bill",
+    "short note"
    ],
    "pos": "nom",
    "rank": 905,
@@ -20957,7 +20955,9 @@
    "level": "A2",
    "term": "portable",
    "en": [
-    "portable"
+    "portable",
+    "(un portable) mobile phone, cell phone",
+    "laptop"
    ],
    "pos": "adjectif",
    "rank": 908,
@@ -21075,9 +21075,9 @@
    "level": "A2",
    "term": "note",
    "en": [
-    "note (written or spoken)",
-    "mark (UK), grade (US)",
-    "bill (UK, US), check (US)"
+    "mark, grade",
+    "note",
+    "bill, check"
    ],
    "pos": "nom",
    "rank": 914,
@@ -21321,7 +21321,7 @@
    "term": "devoir",
    "en": [
     "duty",
-    "exercise, assignment (set for homework)"
+    "(les devoirs) homework"
    ],
    "pos": "nom",
    "rank": 926,
@@ -22316,9 +22316,9 @@
    "level": "A2",
    "term": "entrée",
    "en": [
-    "entry, act of entering",
     "entrance, way in",
-    "starter (of a meal)"
+    "starter, first course (of a meal)",
+    "entry, admission"
    ],
    "pos": "nom",
    "rank": 974,
@@ -23150,7 +23150,7 @@
    "level": "A1",
    "term": "gâteau",
    "en": [
-    "a sponge cake"
+    "cake"
    ],
    "pos": "nom",
    "rank": 1010,
@@ -23562,7 +23562,6 @@
    "level": "A2",
    "term": "carrière",
    "en": [
-    "racecourse",
     "career",
     "quarry"
    ],
@@ -23595,8 +23594,8 @@
    "level": "A2",
    "term": "langue",
    "en": [
-    "tongue",
-    "language"
+    "language",
+    "tongue"
    ],
    "pos": "nom",
    "rank": 1034,
@@ -23635,8 +23634,8 @@
    "level": "A2",
    "term": "nerveux",
    "en": [
-    "nerve; nervous",
-    "nervous, anxious"
+    "nervous, anxious",
+    "nervous (of the nerves)"
    ],
    "pos": "adjectif",
    "rank": 1036,
@@ -25440,8 +25439,9 @@
    "level": "A2",
    "term": "arrêt",
    "en": [
-    "stopping, checking, arrest",
-    "stop (place)",
+    "stop (bus or tram stop)",
+    "stopping, halt",
+    "arrest",
     "judgment, ruling"
    ],
    "pos": "nom",
@@ -26361,8 +26361,8 @@
    "level": "A2",
    "term": "examen",
    "en": [
-    "examination, inspection, study, analysis",
-    "exam, test"
+    "exam, test",
+    "examination (medical)"
    ],
    "pos": "nom",
    "rank": 1166,
@@ -28679,8 +28679,9 @@
    "level": "A2",
    "term": "disputer",
    "en": [
-    "to dispute",
-    "to take part in"
+    "(se disputer) to argue, to quarrel",
+    "to play, to compete in (a match)",
+    "to tell off"
    ],
    "pos": "verbe",
    "rank": 1275,
@@ -28807,9 +28808,10 @@
    "level": "A2",
    "term": "ranger",
    "en": [
-    "to order, to arrange",
-    "to put away, to put aside, to stack away, to stow",
-    "to park (a car)"
+    "to tidy (up)",
+    "to put away",
+    "to park (a car)",
+    "(se ranger) to settle down"
    ],
    "pos": "verbe",
    "rank": 1281,
@@ -29445,9 +29447,8 @@
    "level": "A2",
    "term": "former",
    "en": [
-    "to form (generic sense)",
-    "to shape",
-    "to train; to educate"
+    "to train, to educate",
+    "to form, to shape"
    ],
    "pos": "verbe",
    "rank": 1314,
@@ -30292,9 +30293,9 @@
    "level": "A2",
    "term": "tableau",
    "en": [
-    "painting",
-    "picture (a captured image)",
-    "writing board"
+    "board (in a classroom)",
+    "painting, picture",
+    "table, chart"
    ],
    "pos": "nom",
    "rank": 1357,
@@ -33274,9 +33275,8 @@
    "level": "A2",
    "term": "caisse",
    "en": [
-    "box, crate",
-    "cash register",
-    "checkout (in a supermarket)"
+    "checkout, till, cash register",
+    "box, crate"
    ],
    "pos": "nom",
    "rank": 1499,
@@ -33834,8 +33834,9 @@
    "level": "A2",
    "term": "fuite",
    "en": [
-    "escape; getaway; flight (e.g. from prison)",
-    "leak; the act of leaking"
+    "leak",
+    "escape, getaway",
+    "flight (running away)"
    ],
    "pos": "nom",
    "rank": 1528,
@@ -34728,8 +34729,9 @@
    "level": "A2",
    "term": "plat",
    "en": [
-    "a flat area of ground; a flat thing",
-    "dish or course"
+    "dish (of food)",
+    "course (of a meal)",
+    "flat part"
    ],
    "pos": "nom",
    "rank": 1571,
@@ -36001,8 +36003,7 @@
    "level": "A2",
    "term": "escalier",
    "en": [
-    "step, stair",
-    "staircase"
+    "stairs, staircase"
    ],
    "pos": "nom",
    "rank": 1638,
@@ -37908,9 +37909,7 @@
    "level": "A1",
    "term": "neige",
    "en": [
-    "snow, crystalline frozen precipitation",
-    "cocaine, crack",
-    "snow, pattern of dots seen on an untuned television set"
+    "snow"
    ],
    "pos": "nom",
    "rank": 1739,
@@ -39768,9 +39767,9 @@
    "level": "A2",
    "term": "entretien",
    "en": [
-    "upkeep (maintenance)",
-    "welfare, well-being",
-    "interview (dialogue)"
+    "interview",
+    "upkeep, maintenance",
+    "conversation"
    ],
    "pos": "nom",
    "rank": 1830,
@@ -40401,9 +40400,7 @@
    "level": "A2",
    "term": "boisson",
    "en": [
-    "drinking",
-    "drink (consumable liquid)",
-    "drink (a serving of drink)"
+    "drink"
    ],
    "pos": "nom",
    "rank": 1863,
@@ -42148,7 +42145,7 @@
    "term": "tension",
    "en": [
     "tension",
-    "blood pressure",
+    "(la tension) blood pressure",
     "voltage"
    ],
    "pos": "nom",
@@ -42170,7 +42167,7 @@
    "level": "A1",
    "term": "jeudi",
    "en": [
-    "Thursday (day of the week)"
+    "Thursday"
    ],
    "pos": "nom",
    "rank": 1955,
@@ -42228,9 +42225,8 @@
    "level": "A2",
    "term": "inscrire",
    "en": [
-    "to inscribe (engrave)",
-    "to inscribe; jot down (make notes on paper)",
-    "to inscribe"
+    "to enrol, to register",
+    "to write down"
    ],
    "pos": "verbe",
    "rank": 1958,
@@ -44666,9 +44662,9 @@
    "level": "B1",
    "term": "matière",
    "en": [
+    "(school) subject",
     "material",
-    "matter",
-    "matter (that which is thought)"
+    "matter"
    ],
    "pos": "nom",
    "rank": 2080,
@@ -44749,7 +44745,7 @@
    "term": "annonce",
    "en": [
     "announcement",
-    "advertisement"
+    "advertisement, ad"
    ],
    "pos": "nom",
    "rank": 2084,
@@ -44986,9 +44982,8 @@
    "level": "B1",
    "term": "souffle",
    "en": [
-    "blowing",
-    "a breeze, a gust (movement of wind)",
-    "a breath, or the act of breathing"
+    "breath",
+    "blowing, gust (of wind)"
    ],
    "pos": "nom",
    "rank": 2098,
@@ -45203,7 +45198,7 @@
    "level": "B1",
    "term": "dispute",
    "en": [
-    "dispute"
+    "argument, quarrel"
    ],
    "pos": "nom",
    "rank": 2109,
@@ -47182,7 +47177,8 @@
    "level": "B1",
    "term": "cabine",
    "en": [
-    "cabin (aeroplane)"
+    "cabin (of a plane or ship)",
+    "booth, cubicle (cabine d'essayage: fitting room)"
    ],
    "pos": "nom",
    "rank": 2214,
@@ -47363,9 +47359,9 @@
    "level": "B1",
    "term": "bourse",
    "en": [
-    "coin purse",
-    "a purseful of money; by extension",
-    "financial grant"
+    "grant, scholarship",
+    "stock exchange",
+    "purse"
    ],
    "pos": "nom",
    "rank": 2224,
@@ -47482,9 +47478,7 @@
    "level": "A1",
    "term": "souris",
    "en": [
-    "mouse (rodent)",
-    "computer mouse",
-    "a part of a leg of lamb"
+    "mouse (animal or computer)"
    ],
    "pos": "nom",
    "rank": 2229,
@@ -47911,9 +47905,8 @@
    "level": "B1",
    "term": "stade",
    "en": [
-    "stadium (Greek race course)",
-    "stadium (sports arena)",
-    "stage"
+    "stadium",
+    "stage, phase"
    ],
    "pos": "nom",
    "rank": 2250,
@@ -48000,8 +47993,8 @@
    "level": "A2",
    "term": "plante",
    "en": [
-    "sole of the foot",
-    "plant"
+    "plant",
+    "sole of the foot"
    ],
    "pos": "nom",
    "rank": 2255,
@@ -49404,9 +49397,8 @@
    "level": "B1",
    "term": "panne",
    "en": [
-    "plush velvet",
-    "breakdown",
-    "purlin"
+    "breakdown (of a car or machine)",
+    "être en panne: to be out of order"
    ],
    "pos": "nom",
    "rank": 2329,
@@ -50542,9 +50534,8 @@
    "level": "B1",
    "term": "caractère",
    "en": [
-    "character (written symbol)",
-    "nature",
-    "character, demeanour"
+    "character, personality, temper",
+    "(written) character"
    ],
    "pos": "nom",
    "rank": 2389,
@@ -50674,9 +50665,9 @@
    "level": "B1",
    "term": "promotion",
    "en": [
-    "promotion (career advancement)",
-    "promotion, advertising",
-    "special offer, discount, special, sale"
+    "promotion (at work)",
+    "special offer",
+    "promotion, advertising"
    ],
    "pos": "nom",
    "rank": 2397,
@@ -51779,8 +51770,7 @@
    "level": "B1",
    "term": "formation",
    "en": [
-    "formation, forming, development",
-    "education; training",
+    "training, education",
     "formation"
    ],
    "pos": "nom",
@@ -52077,9 +52067,8 @@
    "level": "B1",
    "term": "régime",
    "en": [
-    "regime",
-    "kind of political system; regimen",
-    "object"
+    "diet",
+    "regime, system of government"
    ],
    "pos": "nom",
    "rank": 2472,
@@ -52281,8 +52270,8 @@
    "level": "B1",
    "term": "maîtresse",
    "en": [
-    "mistress",
-    "female teacher (in a primary school)"
+    "(primary-school) teacher",
+    "mistress"
    ],
    "pos": "nom",
    "rank": 2482,
@@ -53782,9 +53771,9 @@
    "level": "B1",
    "term": "caution",
    "en": [
-    "caution, guaranty, bail",
-    "deposit",
-    "security deposit"
+    "deposit, security deposit",
+    "guarantee",
+    "caution"
    ],
    "pos": "nom",
    "rank": 2562,
@@ -53967,9 +53956,7 @@
    "level": "A1",
    "term": "assiette",
    "en": [
-    "seat",
-    "trim, attitude, pitch attitude",
-    "basis"
+    "plate"
    ],
    "pos": "nom",
    "rank": 2571,
@@ -55471,9 +55458,9 @@
    "level": "B1",
    "term": "pressé",
    "en": [
-    "quick, eager, impatient",
-    "pressing, urgent",
-    "lacking (pressed for)"
+    "in a hurry, rushed",
+    "urgent",
+    "(of juice) freshly squeezed"
    ],
    "pos": "adjectif",
    "rank": 2650,
@@ -56333,8 +56320,8 @@
    "level": "A2",
    "term": "collège",
    "en": [
-    "academy",
-    "junior high school"
+    "secondary school (in France, ages 11 to 15)",
+    "college"
    ],
    "pos": "nom",
    "rank": 2698,
@@ -56725,9 +56712,8 @@
    "level": "A2",
    "term": "réveil",
    "en": [
-    "waking, awakening, waking up",
-    "reveille",
-    "alarm clock"
+    "alarm clock",
+    "waking up"
    ],
    "pos": "nom",
    "rank": 2719,
@@ -56921,7 +56907,6 @@
    "level": "A1",
    "term": "sel",
    "en": [
-    "table salt, i.e. sodium chloride (NaCl)",
     "salt",
     "smelling salts"
    ],
@@ -57351,9 +57336,9 @@
    "level": "B1",
    "term": "cadre",
    "en": [
-    "frame (of a door or picture)",
-    "backbone (of an organization)",
-    "box, square (on a printed page)"
+    "executive, manager (in a company)",
+    "setting, surroundings",
+    "frame (of a door or picture)"
    ],
    "pos": "nom",
    "rank": 2751,
@@ -58905,8 +58890,8 @@
    "level": "A2",
    "term": "menu",
    "en": [
-    "detailed list",
-    "menu; a set meal on a menu"
+    "menu",
+    "set meal"
    ],
    "pos": "nom",
    "rank": 2835,
@@ -59725,8 +59710,9 @@
    "level": "B1",
    "term": "prime",
    "en": [
-    "reward; prize; bonus",
-    "premium (insurance policy)"
+    "bonus (in pay)",
+    "premium (insurance)",
+    "reward"
    ],
    "pos": "nom",
    "rank": 2880,
@@ -60543,9 +60529,9 @@
    "level": "B1",
    "term": "chariot",
    "en": [
-    "A car/carriage or wagon",
-    "carriage (of a computer printer)",
-    "shopping cart"
+    "trolley, (shopping) cart",
+    "cart, wagon",
+    "carriage (of a printer)"
    ],
    "pos": "nom",
    "rank": 2922,
@@ -61461,7 +61447,9 @@
    "level": "B1",
    "term": "administration",
    "en": [
-    "management"
+    "administration",
+    "management",
+    "civil service"
    ],
    "pos": "nom",
    "rank": 2968,
@@ -62264,8 +62252,8 @@
    "level": "B1",
    "term": "quai",
    "en": [
-    "quay, wharf",
-    "platform (of a station)"
+    "platform (of a station)",
+    "quay, wharf"
    ],
    "pos": "nom",
    "rank": 3013,
@@ -64419,9 +64407,8 @@
    "level": "B1",
    "term": "présentation",
    "en": [
-    "the act of presenting",
-    "introduction",
-    "presentation"
+    "presentation",
+    "introduction"
    ],
    "pos": "nom",
    "rank": 3128,
@@ -65215,9 +65202,9 @@
    "level": "B1",
    "term": "linge",
    "en": [
+    "laundry, washing",
     "linen",
-    "cloth",
-    "laundry"
+    "cloth"
    ],
    "pos": "nom",
    "rank": 3171,
@@ -65232,9 +65219,8 @@
    "level": "A2",
    "term": "facteur",
    "en": [
-    "factor; element",
-    "factor",
-    "postman (UK); mailman (US)"
+    "postman, mail carrier",
+    "factor, element"
    ],
    "pos": "nom",
    "rank": 3172,
@@ -65350,8 +65336,7 @@
    "term": "colonne",
    "en": [
     "column, pillar",
-    "column",
-    "file"
+    "(la colonne vertébrale) spine"
    ],
    "pos": "nom",
    "rank": 3178,
@@ -66712,7 +66697,8 @@
    "level": "B1",
    "term": "physique",
    "en": [
-    "physique"
+    "physics (la physique)",
+    "build, physique (le physique)"
    ],
    "pos": "nom",
    "rank": 3251,
@@ -68692,8 +68678,8 @@
    "level": "A2",
    "term": "météo",
    "en": [
-    "weather (general state of weather)",
-    "weather forecast"
+    "weather forecast",
+    "weather"
    ],
    "pos": "nom",
    "rank": 3359,
@@ -69150,7 +69136,7 @@
    "level": "B1",
    "term": "délai",
    "en": [
-    "time limit",
+    "deadline, time limit",
     "extension"
    ],
    "pos": "nom",
@@ -69410,8 +69396,7 @@
    "level": "A1",
    "term": "tomate",
    "en": [
-    "tomato (plant)",
-    "tomato (fruit)"
+    "tomato"
    ],
    "pos": "nom",
    "rank": 3395,
@@ -70274,9 +70259,8 @@
    "level": "A2",
    "term": "haricot",
    "en": [
-    "A stew of lamb and vegetables.",
-    "A bean; a green bean.",
-    "A kidney dish."
+    "bean",
+    "green bean (haricot vert)"
    ],
    "pos": "nom",
    "rank": 3441,
@@ -70908,9 +70892,9 @@
    "level": "B1",
    "term": "distributeur",
    "en": [
-    "distributor",
+    "cash machine, ATM",
     "vending machine",
-    "ATM"
+    "distributor"
    ],
    "pos": "nom",
    "rank": 3476,
@@ -71203,7 +71187,7 @@
   {
    "id": "lx-fache-adj",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "fâché",
    "en": [
     "angry"
@@ -71836,7 +71820,7 @@
   {
    "id": "lx-majorite-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "majorité",
    "en": [
     "majority",
@@ -71872,7 +71856,7 @@
   {
    "id": "lx-evaluer-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "évaluer",
    "en": [
     "to assess"
@@ -72314,7 +72298,7 @@
   {
    "id": "lx-amende-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "amende",
    "en": [
     "fine (payment)"
@@ -72590,7 +72574,7 @@
   {
    "id": "lx-cuisse-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "cuisse",
    "en": [
     "thigh"
@@ -72739,7 +72723,7 @@
   {
    "id": "lx-augmentation-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "augmentation",
    "en": [
     "an increase, a raise",
@@ -72768,7 +72752,7 @@
   {
    "id": "lx-certificat-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "certificat",
    "en": [
     "certificate, certification, credentials",
@@ -72942,12 +72926,12 @@
   {
    "id": "lx-correspondance-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "correspondance",
    "en": [
-    "correspondence",
-    "match",
-    "connection, transfer"
+    "connection, transfer (train, flight)",
+    "correspondence, letters",
+    "match"
    ],
    "pos": "nom",
    "rank": 3586,
@@ -73238,7 +73222,7 @@
   {
    "id": "lx-hanche-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "hanche",
    "en": [
     "hip",
@@ -73357,7 +73341,7 @@
   {
    "id": "lx-brun-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "brun",
    "en": [
     "brown (color/colour)"
@@ -73420,9 +73404,8 @@
    "level": "B2",
    "term": "licence",
    "en": [
-    "licence",
-    "permit, certificate",
-    "bachelor's degree (three-year long)"
+    "bachelor's degree (in France, three years)",
+    "licence, permit"
    ],
    "pos": "nom",
    "rank": 3613,
@@ -73642,7 +73625,7 @@
   {
    "id": "lx-agneau-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "agneau",
    "en": [
     "lamb (young sheep)",
@@ -73899,7 +73882,7 @@
   {
    "id": "lx-travailleur-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "travailleur",
    "en": [
     "worker, one who works"
@@ -74024,7 +74007,7 @@
   {
    "id": "lx-reparation-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "réparation",
    "en": [
     "fix, repair"
@@ -74039,11 +74022,11 @@
   {
    "id": "lx-piqure-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "piqûre",
    "en": [
-    "injection",
-    "sting"
+    "injection, jab",
+    "sting, bite"
    ],
    "pos": "nom",
    "rank": 3648,
@@ -74789,7 +74772,7 @@
   {
    "id": "lx-eclair-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "éclair",
    "en": [
     "lightning bolt",
@@ -75084,7 +75067,7 @@
   {
    "id": "lx-etiquette-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "étiquette",
    "en": [
     "tag, label",
@@ -75194,7 +75177,7 @@
   {
    "id": "lx-revenu-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "revenu",
    "en": [
     "revenue",
@@ -75237,7 +75220,7 @@
   {
    "id": "lx-capitale-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "capitale",
    "en": [
     "capital, capital city",
@@ -75321,7 +75304,7 @@
   {
    "id": "lx-score-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "score",
    "en": [
     "score (in a sport, game)"
@@ -75534,7 +75517,7 @@
   {
    "id": "lx-centime-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "centime",
    "en": [
     "centime",
@@ -77821,7 +77804,8 @@
    "level": "A2",
    "term": "épicerie",
    "en": [
-    "bodega, convenience store"
+    "grocer's, grocery shop, convenience store",
+    "groceries"
    ],
    "pos": "nom",
    "rank": 3854,
@@ -77950,7 +77934,7 @@
   {
    "id": "lx-decu-adj",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "déçu",
    "en": [
     "disappointed"
@@ -78667,7 +78651,7 @@
   {
    "id": "lx-logement-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "logement",
    "en": [
     "housing, dwelling",
@@ -79120,7 +79104,7 @@
   {
    "id": "lx-vaccin-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "vaccin",
    "en": [
     "vaccine"
@@ -80571,7 +80555,7 @@
   {
    "id": "lx-reviser-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "réviser",
    "en": [
     "to revise, review"
@@ -80978,12 +80962,11 @@
   {
    "id": "lx-profession-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "profession",
    "en": [
-    "profession, public declaration",
-    "profession, public declaration of faith",
-    "profession, occupation, trade, craft, activity"
+    "profession, occupation",
+    "profession (of faith)"
    ],
    "pos": "nom",
    "rank": 4026,
@@ -81274,8 +81257,8 @@
    "level": "B2",
    "term": "grenier",
    "en": [
-    "granary",
-    "attic, garret"
+    "attic, loft",
+    "granary"
    ],
    "pos": "nom",
    "rank": 4041,
@@ -81777,8 +81760,8 @@
    "level": "B1",
    "term": "lessive",
    "en": [
-    "lye, alkaline solution; detergent",
-    "laundry"
+    "laundry detergent",
+    "laundry, washing"
    ],
    "pos": "nom",
    "rank": 4071,
@@ -82851,7 +82834,7 @@
   {
    "id": "lx-photographie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "photographie",
    "en": [
     "photography",
@@ -84073,7 +84056,7 @@
   {
    "id": "lx-chomage-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "chômage",
    "en": [
     "unemployment"
@@ -84435,7 +84418,7 @@
   {
    "id": "lx-locataire-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "locataire",
    "en": [
     "renter, tenant, lessee"
@@ -84458,7 +84441,7 @@
    "level": "A2",
    "term": "agenda",
    "en": [
-    "organiser, appointment book, engagement book"
+    "diary, planner, appointment book"
    ],
    "pos": "nom",
    "rank": 4214,
@@ -84643,7 +84626,7 @@
   {
    "id": "lx-gerant-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "gérant",
    "en": [
     "manager"
@@ -84864,7 +84847,7 @@
   {
    "id": "lx-addition-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "addition",
    "en": [
     "bill, check (in a restaurant)",
@@ -85778,9 +85761,8 @@
    "level": "B2",
    "term": "fiche",
    "en": [
-    "record",
-    "card (in a file)",
-    "plug"
+    "form, record card",
+    "(electric) plug"
    ],
    "pos": "nom",
    "rank": 4283,
@@ -86371,7 +86353,7 @@
   {
    "id": "lx-reduction-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "réduction",
    "en": [
     "reduction",
@@ -86393,7 +86375,7 @@
   {
    "id": "lx-demission-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "démission",
    "en": [
     "resignation",
@@ -86595,7 +86577,7 @@
   {
    "id": "lx-stage-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "stage",
    "en": [
     "internship",
@@ -86979,7 +86961,7 @@
   {
    "id": "lx-inscription-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "inscription",
    "en": [
     "registration, enrolment",
@@ -87102,8 +87084,8 @@
    "level": "A2",
    "term": "baguette",
    "en": [
-    "stick, rod, any long thin object",
     "baguette, French stick",
+    "stick, rod",
     "chopstick"
    ],
    "pos": "nom",
@@ -87361,7 +87343,7 @@
   {
    "id": "lx-taxe-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "taxe",
    "en": [
     "tax"
@@ -87512,7 +87494,7 @@
   {
    "id": "lx-manifestation-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "manifestation",
    "en": [
     "protest, demonstration",
@@ -87687,12 +87669,12 @@
   {
    "id": "lx-retrait-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "retrait",
    "en": [
+    "withdrawal (of money)",
     "retreat",
-    "withdrawal",
-    "out"
+    "withdrawal (from something)"
    ],
    "pos": "nom",
    "rank": 4387,
@@ -87830,7 +87812,7 @@
   {
    "id": "lx-chimie-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "chimie",
    "en": [
     "chemistry (the science)"
@@ -88103,9 +88085,9 @@
    "level": "B2",
    "term": "bulletin",
    "en": [
+    "school report, report card",
     "bulletin",
-    "newsletter",
-    "report card, school report"
+    "newsletter"
    ],
    "pos": "nom",
    "rank": 4411,
@@ -88352,8 +88334,8 @@
    "level": "B2",
    "term": "bio",
    "en": [
-    "biological",
-    "organic"
+    "organic",
+    "biological"
    ],
    "pos": "adjectif",
    "rank": 4426,
@@ -88660,7 +88642,8 @@
    "level": "A2",
    "term": "hôtesse",
    "en": [
-    "hostess"
+    "hostess",
+    "flight attendant (hôtesse de l'air)"
    ],
    "pos": "nom",
    "rank": 4443,
@@ -89855,7 +89838,7 @@
   {
    "id": "lx-entrepreneur-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "entrepreneur",
    "en": [
     "entrepreneur"
@@ -90365,7 +90348,7 @@
   {
    "id": "lx-vertige-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "vertige",
    "en": [
     "dizziness, vertigo"
@@ -91712,10 +91695,10 @@
   {
    "id": "lx-wagon-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "wagon",
    "en": [
-    "railway carriage"
+    "carriage, car (of a train)"
    ],
    "pos": "nom",
    "rank": 4614,
@@ -92094,12 +92077,11 @@
   {
    "id": "lx-sonnette-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "sonnette",
    "en": [
-    "bell, handbell",
     "doorbell",
-    "pile driver"
+    "bell"
    ],
    "pos": "nom",
    "rank": 4634,
@@ -92220,8 +92202,8 @@
    "level": "B2",
    "term": "solde",
    "en": [
-    "balance",
-    "sale"
+    "balance (of an account)",
+    "(les soldes) the sales"
    ],
    "pos": "nom",
    "rank": 4641,
@@ -92410,7 +92392,7 @@
   {
    "id": "lx-ingredient-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "ingrédient",
    "en": [
     "ingredient"
@@ -93508,7 +93490,7 @@
   {
    "id": "lx-thon-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "thon",
    "en": [
     "tuna"
@@ -93545,7 +93527,7 @@
   {
    "id": "lx-employeur-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "employeur",
    "en": [
     "employer"
@@ -93987,9 +93969,9 @@
    "level": "B2",
    "term": "bac",
    "en": [
+    "(le bac) baccalauréat, French school-leaving exam",
     "ferry",
-    "vat",
-    "tray (at the airport)"
+    "tray, tub"
    ],
    "pos": "nom",
    "rank": 4742,
@@ -94017,10 +93999,11 @@
   {
    "id": "lx-sirop-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "sirop",
    "en": [
-    "syrup"
+    "syrup",
+    "cough mixture"
    ],
    "pos": "nom",
    "rank": 4744,
@@ -95919,7 +95902,7 @@
    "level": "A1",
    "term": "parapluie",
    "en": [
-    "umbrella for rain"
+    "umbrella"
    ],
    "pos": "nom",
    "rank": 4848,
@@ -96595,7 +96578,7 @@
   {
    "id": "lx-climat-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "climat",
    "en": [
     "climate"
@@ -96830,7 +96813,7 @@
   {
    "id": "lx-douane-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "douane",
    "en": [
     "customs",
@@ -97012,7 +96995,7 @@
   {
    "id": "lx-plombier-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "plombier",
    "en": [
     "plumber"
@@ -97382,7 +97365,7 @@
   {
    "id": "lx-itineraire-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "itinéraire",
    "en": [
     "itinerary, route"
@@ -97758,9 +97741,9 @@
    "level": "A2",
    "term": "timbre",
    "en": [
-    "small bell",
     "stamp, postage stamp",
-    "stamp (mark)"
+    "tone (of voice)",
+    "small bell"
    ],
    "pos": "nom",
    "rank": 4949,
@@ -98509,7 +98492,7 @@
   {
    "id": "lx-psychologue-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "psychologue",
    "en": [
     "psychologist"
@@ -99345,7 +99328,7 @@
   {
    "id": "lx-candidature-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "candidature",
    "en": [
     "application; candidacy"
@@ -99713,9 +99696,9 @@
    "level": "A2",
    "term": "enceinte",
    "en": [
-    "enclosure, compound",
-    "interior",
-    "speaker, amplifier"
+    "speaker (loudspeaker)",
+    "enclosure",
+    "city walls"
    ],
    "pos": "nom",
    "rank": 5055,
@@ -100242,7 +100225,7 @@
   {
    "id": "lx-licencier-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "licencier",
    "en": [
     "to fire, to sack",
@@ -100608,7 +100591,7 @@
   {
    "id": "lx-fatigue-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "fatigue",
    "en": [
     "tiredness",
@@ -102380,7 +102363,7 @@
   {
    "id": "lx-neiger-verb",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "neiger",
    "en": [
     "to snow"
@@ -102400,7 +102383,7 @@
   {
    "id": "lx-recharger-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "recharger",
    "en": [
     "to recharge (add more electricity to)",
@@ -102943,11 +102926,11 @@
   {
    "id": "lx-numerique-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "numérique",
    "en": [
-    "number, numeric, numerical",
-    "digital"
+    "digital",
+    "numerical"
    ],
    "pos": "adjectif",
    "rank": 5233,
@@ -103650,8 +103633,7 @@
    "level": "A2",
    "term": "gymnase",
    "en": [
-    "gymnasium (Roman hall)",
-    "gymnasium (sports hall)"
+    "gym, sports hall"
    ],
    "pos": "nom",
    "rank": 5273,
@@ -104404,7 +104386,7 @@
   {
    "id": "lx-postuler-verb",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "postuler",
    "en": [
     "to apply for",
@@ -104789,7 +104771,7 @@
   {
    "id": "lx-tarif-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "tarif",
    "en": [
     "price (usually of a service)"
@@ -104852,8 +104834,7 @@
    "level": "A2",
    "term": "farine",
    "en": [
-    "flour, specifically wheat flour",
-    "feed, animal food"
+    "flour"
    ],
    "pos": "nom",
    "rank": 5343,
@@ -106814,9 +106795,8 @@
    "level": "B2",
    "term": "mutation",
    "en": [
-    "substitution",
-    "mutation",
-    "transfer, move"
+    "transfer (to another post or place)",
+    "mutation"
    ],
    "pos": "nom",
    "rank": 5454,
@@ -107005,7 +106985,7 @@
   {
    "id": "lx-monument-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "monument",
    "en": [
     "monument"
@@ -107458,7 +107438,7 @@
   {
    "id": "lx-stagiaire-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "stagiaire",
    "en": [
     "trainee",
@@ -108256,7 +108236,7 @@
   {
    "id": "lx-parlement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "parlement",
    "en": [
     "parliament"
@@ -108790,12 +108770,11 @@
   {
    "id": "lx-chargeur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "chargeur",
    "en": [
-    "stoker, fireman",
-    "cassette, film-holder",
-    "loader, shipper, freighter, shipping agent"
+    "charger (for a phone or battery)",
+    "magazine (of a gun)"
    ],
    "pos": "nom",
    "rank": 5564,
@@ -108931,12 +108910,12 @@
   {
    "id": "lx-demarche-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "démarche",
    "en": [
-    "gait, walk",
-    "step, procedure, move, intervention",
-    "reasoning"
+    "step, procedure (paperwork)",
+    "approach",
+    "gait, walk"
    ],
    "pos": "nom",
    "rank": 5572,
@@ -109418,7 +109397,7 @@
   {
    "id": "lx-biologie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "biologie",
    "en": [
     "biology"
@@ -110051,7 +110030,7 @@
   {
    "id": "lx-gene-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "gêné",
    "en": [
     "embarrassed, awkward",
@@ -110087,7 +110066,7 @@
   {
    "id": "lx-anxiete-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "anxiété",
    "en": [
     "anxiety"
@@ -110328,7 +110307,7 @@
   {
    "id": "lx-apprenti-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "apprenti",
    "en": [
     "apprentice, trainee"
@@ -110558,7 +110537,7 @@
   {
    "id": "lx-emprunt-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "emprunt",
    "en": [
     "loan",
@@ -111346,7 +111325,7 @@
   {
    "id": "lx-paresseux-adj",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "paresseux",
    "en": [
     "lazy"
@@ -112676,7 +112655,7 @@
   {
    "id": "lx-bavard-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "bavard",
    "en": [
     "chatty, talkative, garrulous"
@@ -114008,7 +113987,7 @@
   {
    "id": "lx-passe-temps-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "passe-temps",
    "en": [
     "hobby; pastime"
@@ -114160,9 +114139,7 @@
    "level": "A2",
    "term": "boulevard",
    "en": [
-    "bulwark, rampart",
-    "boulevard, avenue",
-    "causeway"
+    "boulevard, avenue"
    ],
    "pos": "nom",
    "rank": 5859,
@@ -114987,11 +114964,11 @@
   {
    "id": "lx-platre-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "plâtre",
    "en": [
-    "plaster, plaster of Paris (the building material)",
-    "plaster, cast"
+    "plaster cast",
+    "plaster"
    ],
    "pos": "nom",
    "rank": 5905,
@@ -115706,7 +115683,7 @@
   {
    "id": "lx-embarquement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "embarquement",
    "en": [
     "boarding",
@@ -115974,7 +115951,7 @@
   {
    "id": "lx-demenagement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "déménagement",
    "en": [
     "move, house move"
@@ -116247,7 +116224,7 @@
   {
    "id": "lx-autobus-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "autobus",
    "en": [
     "bus, coach (vehicle)"
@@ -118569,8 +118546,8 @@
    "level": "A2",
    "term": "sucré",
    "en": [
-    "sugared; with sugar",
-    "sweet"
+    "sweet",
+    "sugared"
    ],
    "pos": "adjectif",
    "rank": 6114,
@@ -118679,7 +118656,7 @@
   {
    "id": "lx-volet-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "volet",
    "en": [
     "shutter",
@@ -118903,7 +118880,7 @@
   {
    "id": "lx-anesthesie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "anesthésie",
    "en": [
     "anesthesia"
@@ -120164,7 +120141,7 @@
   {
    "id": "lx-hygiene-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "hygiène",
    "en": [
     "hygiene"
@@ -120602,7 +120579,7 @@
   {
    "id": "lx-diabete-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "diabète",
    "en": [
     "diabetes"
@@ -120988,7 +120965,7 @@
   {
    "id": "lx-reforme-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "réforme",
    "en": [
     "reform (change)"
@@ -121119,7 +121096,7 @@
   {
    "id": "lx-eplucher-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "éplucher",
    "en": [
     "to peel",
@@ -121941,11 +121918,11 @@
   {
    "id": "lx-handicap-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "handicap",
    "en": [
-    "handicap",
-    "disability"
+    "disability",
+    "handicap"
    ],
    "pos": "nom",
    "rank": 6312,
@@ -122019,10 +121996,10 @@
   {
    "id": "lx-handicape-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "handicapé",
    "en": [
-    "handicapped person"
+    "disabled person"
    ],
    "pos": "nom",
    "rank": 6317,
@@ -122034,7 +122011,7 @@
   {
    "id": "lx-inondation-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "inondation",
    "en": [
     "flood (overflow of water)",
@@ -122167,7 +122144,7 @@
   {
    "id": "lx-embauche-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "embauche",
    "en": [
     "hiring, employment, taking-on",
@@ -123545,12 +123522,11 @@
   {
    "id": "lx-patin-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "patin",
    "en": [
-    "slipper",
-    "skate; blade; runner",
-    "brake pad"
+    "skate (patin à glace: ice skate)",
+    "faire du patin: to skate"
    ],
    "pos": "nom",
    "rank": 6401,
@@ -124142,11 +124118,11 @@
   {
    "id": "lx-apprentissage-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "apprentissage",
    "en": [
-    "apprenticeship",
-    "learning"
+    "learning",
+    "apprenticeship"
    ],
    "pos": "nom",
    "rank": 6431,
@@ -124275,7 +124251,7 @@
   {
    "id": "lx-excursion-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "excursion",
    "en": [
     "excursion",
@@ -124461,7 +124437,7 @@
   {
    "id": "lx-asthme-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "asthme",
    "en": [
     "asthma"
@@ -125190,7 +125166,7 @@
   {
    "id": "lx-ferry-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "ferry",
    "en": [
     "ferry"
@@ -127259,7 +127235,7 @@
   {
    "id": "lx-licenciement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "licenciement",
    "en": [
     "sacking (termination of work)"
@@ -127433,7 +127409,7 @@
   {
    "id": "lx-hierarchie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "hiérarchie",
    "en": [
     "hierarchy"
@@ -127671,12 +127647,11 @@
   {
    "id": "lx-gomme-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "gomme",
    "en": [
-    "gum (adhesive on an envelope)",
-    "natural rubber",
-    "synthetic rubber"
+    "eraser, rubber",
+    "gum"
    ],
    "pos": "nom",
    "rank": 6635,
@@ -127756,7 +127731,7 @@
   {
    "id": "lx-recycler-verb",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "recycler",
    "en": [
     "to recycle"
@@ -128208,9 +128183,8 @@
    "level": "B1",
    "term": "embouteillage",
    "en": [
-    "bottling",
-    "blockade",
-    "traffic jam, gridlock, bottleneck"
+    "traffic jam, gridlock",
+    "bottling"
    ],
    "pos": "nom",
    "rank": 6667,
@@ -129436,7 +129410,7 @@
   {
    "id": "lx-cathedrale-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "cathédrale",
    "en": [
     "cathedral"
@@ -129481,7 +129455,7 @@
   {
    "id": "lx-vinaigre-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "vinaigre",
    "en": [
     "vinegar"
@@ -129630,7 +129604,7 @@
   {
    "id": "lx-remboursement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "remboursement",
    "en": [
     "reimbursement, refund"
@@ -129726,11 +129700,11 @@
   {
    "id": "lx-retablissement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "rétablissement",
    "en": [
-    "reestablishment, reinstating",
-    "recovery"
+    "recovery",
+    "restoration"
    ],
    "pos": "nom",
    "rank": 6751,
@@ -130241,7 +130215,7 @@
   {
    "id": "lx-recrutement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "recrutement",
    "en": [
     "recruitment"
@@ -132664,7 +132638,7 @@
   {
    "id": "lx-glacier-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "glacier",
    "en": [
     "glacier",
@@ -132756,7 +132730,7 @@
   {
    "id": "lx-tourisme-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "tourisme",
    "en": [
     "tourism"
@@ -132862,10 +132836,11 @@
   {
    "id": "lx-rechauffement-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "réchauffement",
    "en": [
-    "reheating, heating, warming"
+    "warming (le réchauffement climatique: global warming)",
+    "reheating"
    ],
    "pos": "nom",
    "rank": 6937,
@@ -133465,7 +133440,7 @@
   {
    "id": "lx-bricoler-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "bricoler",
    "en": [
     "to do DIY",
@@ -133797,9 +133772,8 @@
    "level": "B1",
    "term": "guichet",
    "en": [
-    "hatch, grill (in cell etc.)",
-    "ticket office, box office, ticket booth",
-    "counter"
+    "counter, window (in a bank, station or post office)",
+    "ticket office"
    ],
    "pos": "nom",
    "rank": 6990,
@@ -134095,9 +134069,8 @@
    "level": "A2",
    "term": "boucherie",
    "en": [
-    "butchery, butchering",
-    "butchershop",
-    "bloodbath, slaughter"
+    "butcher's (shop)",
+    "slaughter, bloodbath"
    ],
    "pos": "nom",
    "rank": 7008,
@@ -134383,7 +134356,7 @@
   {
    "id": "lx-comprime-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "comprimé",
    "en": [
     "pill, tablet"
@@ -135433,12 +135406,11 @@
   {
    "id": "lx-enfler-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "enfler",
    "en": [
-    "to inflate",
-    "to fill",
-    "to build up (an emotion)"
+    "to swell",
+    "to inflate"
    ],
    "pos": "verbe",
    "rank": 7085,
@@ -135621,11 +135593,11 @@
   {
    "id": "lx-indemnite-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "indemnité",
    "en": [
-    "indemnity",
-    "compensation"
+    "compensation, allowance",
+    "indemnity"
    ],
    "pos": "nom",
    "rank": 7096,
@@ -136006,7 +135978,7 @@
   {
    "id": "lx-polluer-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "polluer",
    "en": [
     "to pollute (create pollution)",
@@ -136242,8 +136214,7 @@
    "level": "A2",
    "term": "goûter",
    "en": [
-    "nuncheon",
-    "meal similar to breakfast taken around 4 P.M"
+    "afternoon snack"
    ],
    "pos": "nom",
    "rank": 7133,
@@ -137338,10 +137309,10 @@
   {
    "id": "lx-echographie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "échographie",
    "en": [
-    "echography"
+    "ultrasound (scan)"
    ],
    "pos": "nom",
    "rank": 7197,
@@ -138456,11 +138427,11 @@
   {
    "id": "lx-durable-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "durable",
    "en": [
-    "durable",
-    "sustainable"
+    "sustainable",
+    "lasting, durable"
    ],
    "pos": "adjectif",
    "rank": 7261,
@@ -140385,7 +140356,7 @@
   {
    "id": "lx-qualification-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "qualification",
    "en": [
     "qualification (all senses)"
@@ -140477,7 +140448,7 @@
   {
    "id": "lx-insomnie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "insomnie",
    "en": [
     "insomnia (sleeping disorder)"
@@ -141288,7 +141259,7 @@
   {
    "id": "lx-patiner-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "patiner",
    "en": [
     "to ice-skate",
@@ -142743,7 +142714,7 @@
   {
    "id": "lx-jetable-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "jetable",
    "en": [
     "disposable"
@@ -144416,7 +144387,7 @@
   {
    "id": "lx-rotir-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "rôtir",
    "en": [
     "to roast"
@@ -144652,7 +144623,7 @@
   {
    "id": "lx-pollution-noun",
    "type": "word",
-   "level": "C1",
+   "level": "A2",
    "term": "pollution",
    "en": [
     "pollution"
@@ -144945,12 +144916,11 @@
   {
    "id": "lx-sauvegarder-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "sauvegarder",
    "en": [
-    "to safeguard; to protect",
-    "to preserve, to keep intact",
-    "to save"
+    "to save, to back up (a file)",
+    "to safeguard, to protect"
    ],
    "pos": "verbe",
    "rank": 7639,
@@ -146684,7 +146654,7 @@
   {
    "id": "lx-autonome-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "autonome",
    "en": [
     "autonomous"
@@ -148265,12 +148235,11 @@
   {
    "id": "lx-contravention-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "contravention",
    "en": [
-    "act of contravening",
-    "traffic ticket, traffic fine",
-    "infraction, infringement, minor offence"
+    "parking ticket, traffic fine",
+    "minor offence"
    ],
    "pos": "nom",
    "rank": 7834,
@@ -148399,7 +148368,7 @@
   {
    "id": "lx-ponctuel-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "ponctuel",
    "en": [
     "punctual, on time",
@@ -148594,11 +148563,11 @@
   {
    "id": "lx-bequille-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "béquille",
    "en": [
-    "kickstand",
-    "crutch"
+    "crutch",
+    "kickstand"
    ],
    "pos": "nom",
    "rank": 7853,
@@ -149886,7 +149855,7 @@
   {
    "id": "lx-stationner-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "stationner",
    "en": [
     "to park (bring to a halt)",
@@ -150585,11 +150554,11 @@
   {
    "id": "lx-redoubler-verb",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "redoubler",
    "en": [
-    "to increase; to augment; to redouble",
-    "to repeat a year"
+    "to repeat a year (at school)",
+    "to redouble, to increase"
    ],
    "pos": "verbe",
    "rank": 7973,
@@ -150792,7 +150761,7 @@
   {
    "id": "lx-epargne-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "épargne",
    "en": [
     "savings"

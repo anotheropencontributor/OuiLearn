@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "categories": [
   {
    "id": "calques",
@@ -887,6 +887,281 @@
      ],
      "answer": "exige",
      "why": "« Demande » would also be correct, but weaker: it's a request, not a demand."
+    }
+   ]
+  },
+  {
+   "id": "poste-position",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Postuler à un poste, not « appliquer pour une position »",
+   "summary": "Applying for a job.",
+   "explanation": "A job or role is « un poste »: « un poste de comptable », « un poste à temps plein ». « Une position » is a posture, a place in a ranking or a stance on an issue (« prendre position »). To apply for a job, say « postuler à un poste » or « poser sa candidature ». « Appliquer » means to apply a rule, a method or a cream, and « s'appliquer » means to take care over your work or to apply to someone (« cette règle s'applique à tous »).",
+   "examples": [
+    {
+     "wrong": "J'ai appliqué pour une position chez Renault.",
+     "right": "J'ai postulé à un poste chez Renault.",
+     "en": "I applied for a position at Renault."
+    },
+    {
+     "wrong": "Je cherche une position dans le marketing.",
+     "right": "Je cherche un poste dans le marketing.",
+     "en": "I'm looking for a job in marketing."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "She applied for the job. → Elle a ___ au poste.",
+     "choices": [
+      "appliqué",
+      "postulé",
+      "demandé"
+     ],
+     "answer": "postulé",
+     "why": "Applying for a job is postuler (à un poste). Appliquer is for applying a rule or a cream, and « elle a demandé le poste » would be asking for it outright."
+    },
+    {
+     "prompt": "an engineering position → un ___ d'ingénieur",
+     "choices": [
+      "poste",
+      "position"
+     ],
+     "answer": "poste",
+     "why": "A job is un poste. Une position is a posture, a ranking or a stance, so « une position d'ingénieur » sounds like a way of standing."
+    },
+    {
+     "prompt": "I'm applying for the accountant job.",
+     "answer": "Je postule au poste de comptable.",
+     "accept": [
+      "Je postule pour le poste de comptable.",
+      "Je pose ma candidature au poste de comptable.",
+      "Je pose ma candidature pour le poste de comptable."
+     ],
+     "why": "Postuler à (or pour) un poste, or poser sa candidature. « J'applique pour la position » copies the English word for word."
+    }
+   ]
+  },
+  {
+   "id": "agenda",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Agenda = diary, planner",
+   "summary": "A meeting's agenda is l'ordre du jour.",
+   "explanation": "« Un agenda » is the diary or planner where you write your appointments, on paper or on your phone: « je note ça dans mon agenda ». The list of points for a meeting is « l'ordre du jour ». A diary you write your thoughts in is « un journal intime ».",
+   "examples": [
+    {
+     "wrong": "Quel est l'agenda de la réunion ?",
+     "right": "Quel est l'ordre du jour de la réunion ?",
+     "en": "What's on the agenda for the meeting?"
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "Let's move on to the next item on the agenda. → Passons au point suivant de ___.",
+     "choices": [
+      "l'agenda",
+      "l'ordre du jour"
+     ],
+     "answer": "l'ordre du jour",
+     "why": "The points of a meeting make up l'ordre du jour. L'agenda is your own diary of appointments."
+    },
+    {
+     "prompt": "I'll check my diary. → Je regarde mon ___.",
+     "choices": [
+      "agenda",
+      "journal",
+      "ordre du jour"
+     ],
+     "answer": "agenda",
+     "why": "Your planner for appointments is un agenda. Un journal is a newspaper or a diary you write your thoughts in, and l'ordre du jour belongs to a meeting."
+    }
+   ]
+  },
+  {
+   "id": "large",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Large = wide",
+   "summary": "For large, use grand.",
+   "explanation": "« Large » means wide or broad: « une rue large », « des épaules larges ». For size in general, use « grand »: « une grande maison », « une grande pizza ». Clothes that are too big are « trop grands », or « trop larges » if they are loose.",
+   "examples": [
+    {
+     "wrong": "Je voudrais une large pizza.",
+     "right": "Je voudrais une grande pizza.",
+     "en": "I'd like a large pizza."
+    },
+    {
+     "wrong": "Ils ont une très large maison.",
+     "right": "Ils ont une très grande maison.",
+     "en": "They have a very large house."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "a large house → une ___ maison",
+     "choices": [
+      "large",
+      "grande",
+      "grosse"
+     ],
+     "answer": "grande",
+     "why": "Grand covers size in general. Large means wide, and grosse means big in the sense of bulky."
+    },
+    {
+     "prompt": "« Cette route est large » means…",
+     "choices": [
+      "This road is wide.",
+      "This road is long.",
+      "This road is big."
+     ],
+     "answer": "This road is wide.",
+     "why": "Large describes width. A long road is longue, and a big one is grande."
+    }
+   ]
+  },
+  {
+   "id": "location",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Location = rental",
+   "summary": "A place is un endroit or un lieu.",
+   "explanation": "« Une location » is a rental: « une location de voiture », « une location de vacances ». « Louer » means to rent and « un locataire » is a tenant. For a place, say « un endroit » or « un lieu », and for the exact spot where something is or will go, « un emplacement ».",
+   "examples": [
+    {
+     "wrong": "C'est une belle location pour un restaurant.",
+     "right": "C'est un bel endroit pour un restaurant.",
+     "en": "It's a nice location for a restaurant."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "car rental → la ___ de voitures",
+     "choices": [
+      "location",
+      "loyer"
+     ],
+     "answer": "location",
+     "why": "Une location is a rental. Le loyer is the rent you pay each month for your home."
+    },
+    {
+     "prompt": "The location is perfect. → ___ est parfait.",
+     "choices": [
+      "La location",
+      "L'endroit"
+     ],
+     "answer": "L'endroit",
+     "why": "A place is un endroit. « La location est parfaite » would mean the rental is perfect."
+    }
+   ]
+  },
+  {
+   "id": "supporter",
+   "category": "false-friends",
+   "level": "B1",
+   "title": "Supporter = to put up with",
+   "summary": "To support someone is soutenir.",
+   "explanation": "« Supporter » usually means to bear or to tolerate: « je ne supporte pas le bruit » (I can't stand noise). To support a person, a cause or a project, use « soutenir » or « appuyer ». In sport, « supporter une équipe » is accepted, and a fan is « un supporter ». In Québec, « supporter » in the sense of support is common in speech but frowned on in writing.",
+   "examples": [
+    {
+     "wrong": "Mes parents me supportent dans mes études.",
+     "right": "Mes parents me soutiennent dans mes études.",
+     "en": "My parents support me in my studies."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "I can't stand his jokes. → Je ne ___ pas ses blagues.",
+     "choices": [
+      "supporte",
+      "soutiens"
+     ],
+     "answer": "supporte",
+     "why": "Ne pas supporter means you can't stand something. Soutenir is to back someone or something."
+    },
+    {
+     "prompt": "We support this project. → Nous ___ ce projet.",
+     "choices": [
+      "supportons",
+      "soutenons"
+     ],
+     "answer": "soutenons",
+     "why": "Soutenir is to support an idea, a person or a project. « Nous supportons ce projet » would mean we're putting up with it."
+    }
+   ]
+  },
+  {
+   "id": "sympathique",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "Sympathique = nice, likeable",
+   "summary": "Sympathetic is compréhensif.",
+   "explanation": "« Sympathique », usually shortened to « sympa », means nice, friendly or likeable: « ton frère est très sympa ». For sympathetic in the sense of understanding, use « compréhensif ». To agree with a cause, say you support it: « il soutient notre cause ». After a death, say « toutes mes condoléances ».",
+   "examples": [
+    {
+     "wrong": "Je suis sympathique à ta situation.",
+     "right": "Je comprends ta situation.",
+     "en": "I'm sympathetic to your situation."
+    },
+    {
+     "wrong": "Il est très sympathique à notre cause.",
+     "right": "Il soutient notre cause.",
+     "en": "He's very sympathetic to our cause."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "« Elle est sympa » means…",
+     "choices": [
+      "She's nice.",
+      "She's sympathetic.",
+      "She's sad."
+     ],
+     "answer": "She's nice.",
+     "why": "Sympa, short for sympathique, means nice or friendly. It says nothing about understanding your problems."
+    },
+    {
+     "prompt": "She was very understanding. → Elle a été très ___.",
+     "choices": [
+      "sympathique",
+      "compréhensive"
+     ],
+     "answer": "compréhensive",
+     "why": "Compréhensif (compréhensive for a woman) means understanding. Sympathique would only say she was nice."
+    }
+   ]
+  },
+  {
+   "id": "monnaie",
+   "category": "false-friends",
+   "level": "A2",
+   "title": "La monnaie = change, coins",
+   "summary": "Money in general is l'argent.",
+   "explanation": "« La monnaie » is the change you get back, or coins: « vous avez de la monnaie ? », « gardez la monnaie ». It also means a currency: « l'euro est la monnaie de la France ». Money in general is « l'argent ».",
+   "examples": [
+    {
+     "wrong": "Je n'ai pas assez de monnaie pour acheter une voiture.",
+     "right": "Je n'ai pas assez d'argent pour acheter une voiture.",
+     "en": "I don't have enough money to buy a car."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "Keep the change! → Gardez la ___ !",
+     "choices": [
+      "monnaie",
+      "change",
+      "argent"
+     ],
+     "answer": "monnaie",
+     "why": "The change a shop gives back is la monnaie. Le change is currency exchange, as in « un bureau de change », and l'argent is money in general."
+    },
+    {
+     "prompt": "I need money for the rent.",
+     "answer": "J'ai besoin d'argent pour le loyer.",
+     "accept": [
+      "Il me faut de l'argent pour le loyer."
+     ],
+     "why": "Money in general is l'argent: j'ai besoin d'argent. « J'ai besoin de monnaie » would mean you need coins or change."
     }
    ]
   },

@@ -79,6 +79,7 @@ import app.ouilearn.ui.components.sideStepOut
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.EditEntryScreen
 import app.ouilearn.ui.entry.EntryScreen
+import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.gender.GenderDrillScreen
 import app.ouilearn.ui.gender.GenderScreen
 import app.ouilearn.ui.lessons.LessonScreen
@@ -112,6 +113,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class MistakeRoute(val id: String)
 @Serializable data class DrillRoute(val mistakeId: String? = null)
 @Serializable object GenderRoute
+@Serializable object ConjugationRoute
 @Serializable data class GenderDrillRoute(val infinite: Boolean = true, val endingsMode: Boolean = false)
 @Serializable object AboutRoute
 @Serializable object PhrasebookRoute
@@ -267,6 +269,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         onTopics = { nav.push(back, TopicsRoute) },
                         onGender = { nav.push(back, GenderRoute) },
                         onGenderDrill = { infinite, endingsMode -> nav.push(back, GenderDrillRoute(infinite, endingsMode)) },
+                        onConjugation = { nav.push(back, ConjugationRoute) },
                         onLesson = { nav.push(back, LessonRoute(it)) },
                         onReading = { nav.push(back, ReadingRoute(it)) },
                         onAddCard = { nav.push(back, EditRoute()) },
@@ -290,6 +293,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         onOpenEntry = { nav.push(back, EntryRoute(it)) },
                     )
                 }
+            }
+            composable<ConjugationRoute> { back ->
+                LaunchedEffect(Unit) { container.lastActivity.record(app.ouilearn.data.ActivityKind.Conjugation) }
+                ConjugationScreen(onBack = { nav.pop(back) })
             }
             composable<GenderDrillRoute> { back ->
                 val route = back.toRoute<GenderDrillRoute>()

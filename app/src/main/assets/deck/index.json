@@ -8,12 +8,12 @@
   {
    "id": "frequency",
    "file": "frequency.json",
-   "version": 11
+   "version": 12
   },
   {
    "id": "topics",
    "file": "topics.json",
-   "version": 10
+   "version": 11
   }
  ]
 }

@@ -47,6 +47,11 @@ data class Backup(
     val lessons: List<BackupLesson> = emptyList(),
     /** Entry IDs of the nouns missed in Le or la, to bring back. Missing from backups made before 0.4.0. */
     val genderMissed: List<String> = emptyList(),
+    /**
+     * The practice counts behind the optional points and stars. Missing from backups made before
+     * 1.0.0-rc.11; restoring one of those leaves the device's counts as they are.
+     */
+    val activity: BackupActivity? = null,
 ) {
     companion object {
         const val FORMAT = "ouilearn-backup"
@@ -101,4 +106,19 @@ data class BackupLesson(
     val total: Int,
     val runs: Int = 1,
     val lastRun: Long = 0,
+)
+
+/** What the learner has done outside FSRS reviews and lessons, counted for points and stars. */
+@Serializable
+data class BackupActivity(
+    /** IDs of the reading passages finished. */
+    val readingsDone: List<String> = emptyList(),
+    /** Right answers in Le or la. */
+    val genderRight: Int = 0,
+    /** Rounds finished in Common mistakes. */
+    val mistakeDrills: Int = 0,
+    /** Rounds finished in Situations. */
+    val situationDrills: Int = 0,
+    /** Right answers in Conjugation practice, first try only. */
+    val conjugationRight: Int = 0,
 )

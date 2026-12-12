@@ -50,7 +50,6 @@ rendre	verbe	to give back, to return; to make (+ adjective); to throw up
 moins	adverbe	less; fewer; minus
 air	nom	air; tune; look, appearance (avoir l'air)
 tenir	verbe	to hold; to keep; to last
-affaire	nom	matter, affair; deal; (legal) case; business
 désolé	adjectif	sorry; desolate
 mec	nom	guy, bloke; boyfriend
 changer	verbe	to change; to exchange
@@ -196,7 +195,6 @@ bouffer	verbe	to eat; to eat up, to take up (time, space)
 grève	nom	strike; shore, bank (of a river)
 chômage	nom	unemployment
 bilan	nom	assessment, review; (death) toll; balance sheet
-annonce	nom	announcement; advertisement
 # 0.3.0 review: first meanings a learner needs, and the œ words
 truc	nom	thing, thingy; trick, knack; what's-his-name (for a person)
 prix	nom	price; prize, award
@@ -337,6 +335,72 @@ frais	nom	(les frais) costs, expenses, fees
 économie	nom	economy; economics; (les économies) savings
 pâte	nom	(les pâtes) pasta, noodles; dough, pastry, batter; paste
 
+# Glosses whose first sense came from a rare or old etymology (panne as velvet, assiette as seat), and topic words.
+carrière	nom	career; quarry
+cadre	nom	executive, manager (in a company); setting, surroundings; frame (of a door or picture)
+expérience	nom	experience; experiment
+formation	nom	training, education; formation
+mutation	nom	transfer (to another post or place); mutation
+panne	nom	breakdown (of a car or machine); être en panne: to be out of order
+assiette	nom	plate
+haricot	nom	bean; green bean (haricot vert)
+chargeur	nom	charger (for a phone or battery); magazine (of a gun)
+plante	nom	plant; sole of the foot
+grenier	nom	attic, loft; granary
+enceinte	nom	speaker (loudspeaker); enclosure; city walls
+béquille	nom	crutch; kickstand
+goûter	nom	afternoon snack
+bourse	nom	grant, scholarship; stock exchange; purse
+nerveux	adjectif	nervous, anxious; nervous (of the nerves)
+souffle	nom	breath; blowing, gust (of wind)
+collège	nom	secondary school (in France, ages 11 to 15); college
+maîtresse	nom	(primary-school) teacher; mistress
+gomme	nom	eraser, rubber; gum
+redoubler	verbe	to repeat a year (at school); to redouble, to increase
+physique	nom	physics (la physique); build, physique (le physique)
+régime	nom	diet; regime, system of government
+billet	nom	ticket; banknote, bill; short note
+gâteau	nom	cake
+baguette	nom	baguette, French stick; stick, rod; chopstick
+boisson	nom	drink
+sucré	adjectif	sweet; sugared
+solde	nom	balance (of an account); (les soldes) the sales
+sonnette	nom	doorbell; bell
+lessive	nom	laundry detergent; laundry, washing
+linge	nom	laundry, washing; linen; cloth
+enfler	verbe	to swell; to inflate
+rétablissement	nom	recovery; restoration
+échographie	nom	ultrasound (scan)
+contrôle	nom	check, inspection; test (at school); control
+licence	nom	bachelor's degree (in France, three years); licence, permit
+menu	nom	menu; set meal
+distributeur	nom	cash machine, ATM; vending machine; distributor
+guichet	nom	counter, window (in a bank, station or post office); ticket office
+administration	nom	administration; management; civil service
+tableau	nom	painting, picture; board (in a classroom); table, chart
+colonne	nom	column, pillar; (la colonne vertébrale) spine
+former	verbe	to train, to educate; to form, to shape
+profession	nom	profession, occupation; profession (of faith)
+société	nom	company, firm; society
+devoir	nom	duty; (les devoirs) homework
+disputer	verbe	to tell off, to scold; to compete in (a match); se disputer: to argue
+examen	nom	exam, test; examination (medical)
+présentation	nom	presentation; introduction
+annonce	nom	announcement; advertisement, ad
+délai	nom	deadline, time limit; extension
+prime	nom	bonus (in pay); premium (insurance); reward
+apprentissage	nom	learning; apprenticeship
+bulletin	nom	school report, report card; bulletin; newsletter
+inscrire	verbe	to enrol, to register; to write down
+hôtesse	nom	hostess; flight attendant (hôtesse de l'air)
+bio	adjectif	organic; biological
+escalier	nom	stairs, staircase
+numérique	adjectif	digital; numerical
+sauvegarder	verbe	to save, to back up (a file); to safeguard, to protect
+plâtre	nom	plaster cast; plaster
+agenda	nom	diary, planner, appointment book
+fiche	nom	form, record card; (electric) plug
+
 # Cards whose frequency came from a much more common word spelled the same (tu as, il bouge), or whose first sense was a rare one.
 as	nom	ace (card); ace (expert)
 bouge	nom	hovel, dive; bulge
@@ -377,3 +441,74 @@ profiter	verbe	to take advantage of, make the most of, enjoy; to be profitable o
 sous-titre	nom	subtitle; caption
 évoquer	verbe	to evoke, to bring to mind; to mention
 régulier	adjectif	regular (conforming to rules); regular, steady
+
+# Topic words: lead with the sense the topic teaches
+entretien	nom	interview; upkeep, maintenance; conversation
+bureau	nom	office; desk; ticket office
+tension	nom	tension; (la tension) blood pressure; voltage
+handicapé	nom	disabled person
+handicap	nom	disability; handicap
+correspondance	nom	connection, transfer (train, flight); correspondence, letters; match
+quai	nom	platform (of a station); quay, wharf
+embouteillage	nom	traffic jam, gridlock; bottling
+arrêt	nom	stop (bus or tram stop); stopping, halt; arrest; judgment, ruling
+plat	nom	dish (of food); course (of a meal); flat part
+entrée	nom	entrance, way in; starter, first course (of a meal); entry, admission
+sel	nom	salt; smelling salts
+farine	nom	flour
+épicerie	nom	grocer's, grocery shop, convenience store; groceries
+tomate	nom	tomato
+boucherie	nom	butcher's (shop); slaughter, bloodbath
+fuite	nom	leak; escape, getaway; flight (running away)
+caution	nom	deposit, security deposit; guarantee; caution
+ranger	verbe	to tidy (up); to put away; to park (a car); (se ranger) to settle down
+retrait	nom	withdrawal (of money); retreat; withdrawal (from something)
+billet	nom	ticket; banknote, note, bill; short note
+pièce	nom	room; coin; piece, part; play
+promotion	nom	promotion (at work); special offer; promotion, advertising
+cher	adjectif	expensive, costly; dear, beloved
+contravention	nom	parking ticket, traffic fine; minor offence
+démarche	nom	step, procedure (paperwork); approach; gait, walk
+vol	nom	flight; theft, robbery
+peine	nom	sentence, punishment; sorrow, grief; effort, trouble (à peine: hardly)
+portable	adjectif	portable; (un portable) mobile phone, cell phone; laptop
+souris	nom	mouse (animal or computer)
+réchauffement	nom	warming (le réchauffement climatique: global warming); reheating
+durable	adjectif	sustainable; lasting, durable
+dispute	nom	argument, quarrel
+disputer	verbe	(se disputer) to argue, to quarrel; to play, to compete in (a match); to tell off
+bac	nom	(le bac) baccalauréat, French school-leaving exam; ferry; tray, tub
+note	nom	mark, grade; note; bill, check
+matière	nom	(school) subject; material; matter
+maître	nom	primary-school teacher; master
+contrôle	nom	test (at school); check, inspection; control
+histoire	nom	story; history; (une histoire) fuss, trouble
+langue	nom	language; tongue
+règle	nom	rule; ruler
+tableau	nom	board (in a classroom); painting, picture; table, chart
+caractère	nom	character, personality, temper; (written) character
+habiter	verbe	to live (in), to reside
+course	nom	race; run, running; errand (les courses: shopping)
+pressé	adjectif	in a hurry, rushed; urgent; (of juice) freshly squeezed
+jeudi	nom	Thursday
+réveil	nom	alarm clock; waking up
+boulevard	nom	boulevard, avenue
+caisse	nom	checkout, till, cash register; box, crate
+cabine	nom	cabin (of a plane or ship); booth, cubicle (cabine d'essayage: fitting room)
+chariot	nom	trolley, (shopping) cart; cart, wagon; carriage (of a printer)
+timbre	nom	stamp, postage stamp; tone (of voice); small bell
+facteur	nom	postman, mail carrier; factor, element
+lettre	nom	letter; (les lettres) literature, humanities
+neige	nom	snow
+doux	adjectif	soft; mild (weather); gentle; sweet
+météo	nom	weather forecast; weather
+parapluie	nom	umbrella
+patin	nom	skate (patin à glace: ice skate); faire du patin: to skate
+stade	nom	stadium; stage, phase
+gymnase	nom	gym, sports hall
+but	nom	goal (in sport); aim, purpose
+apprentissage	nom	learning; apprenticeship
+indemnité	nom	compensation, allowance; indemnity
+piqûre	nom	injection, jab; sting, bite
+sirop	nom	syrup; cough mixture
+wagon	nom	carriage, car (of a train)

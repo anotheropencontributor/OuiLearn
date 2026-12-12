@@ -17,6 +17,7 @@ package app.ouilearn.data
 import android.content.Context
 import androidx.room.withTransaction
 import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Gender
@@ -227,6 +228,21 @@ class DeckRepository(
             }
             GenderQuestion(entry.id, entry.termFor(settings.region), gender, entry.en.firstOrNull().orEmpty())
         }.also { if (cacheGeneration.get() == gen) genderWordsCache = key to it }
+    }
+
+    /**
+     * Verbs at the learner's levels for Conjugation practice, most frequent first, in the form their
+     * region uses. Slang and vulgar verbs are left out, like unlisted ones, as in Le or la.
+     */
+    suspend fun conjugationVerbs(settings: Settings): List<ConjugationVerb> = withContext(Dispatchers.IO) {
+        val levels = settings.levels.ifEmpty { Level.entries.toSet() }.map { it.name }
+        db.entries().verbs(levels).mapNotNull { row ->
+            val entry = DeckParser.decodeEntry(row.json)
+            if (entry.region != Region.All && entry.region != settings.region && entry.variantFor(settings.region) == null) return@mapNotNull null
+            if (entry.registerFor(settings.region) in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
+            val gloss = entry.en.firstOrNull()?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+            ConjugationVerb(entry.id, entry.termFor(settings.region), gloss, entry.level)
+        }.distinctBy { it.infinitive }
     }
 
     /** All masculine and feminine nouns across every level, for browsing words under an ending rule. */

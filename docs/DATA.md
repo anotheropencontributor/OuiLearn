@@ -23,6 +23,8 @@ The tests that enforce this are listed at the end of the page. Before 0.4.0 the 
 | Settings | DataStore `settings` | `settings` | Yes |
 | Lesson scores | `lessons.xml` (SharedPreferences) | `lessons` | Yes |
 | Nouns missed in Le or la | `gender.xml` (SharedPreferences) | `genderMissed` | Yes, from 0.4.0 |
+| Practice counts behind the points and stars: passages read, right answers in Le or la and Conjugation, finished rounds of Common mistakes and Situations | `activity_progress.xml` (SharedPreferences) | `activity` | Yes, from 1.0.0-rc.11 |
+| Conjugation practice choices: exercise, direction, answer style, tenses | `conjugation_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.11 |
 | Sorting history, for Undo | `triage.xml` (SharedPreferences) | No | No |
 | Interface language | Android's own setting from Android 13, `app_language.xml` before | No | No |
 
@@ -36,6 +38,7 @@ Progress points at content by ID:
 
 - **Entries**: cards, reviews, notes, missed genders and the sorting history.
 - **Lessons**: lesson scores.
+- **Reading passages**: the passages read, in the practice counts.
 - **Topics**: the focused topics in settings, and the ones the learner put first.
 - **Decks**: the chosen decks and the installed deck versions in settings.
 
@@ -113,6 +116,7 @@ Settings go into backups under their DataStore keys (`new_per_day`, `region`, `l
 | `notes` | entry ID to text | 0.1.0 | The learner's notes |
 | `lessons` | list | 0.3.0 | Each lesson's best run |
 | `genderMissed` | list of entry IDs | 0.4.0 | Nouns missed in Le or la, to bring back |
+| `activity` | object | 1.0.0-rc.11 | The practice counts behind the points and stars |
 
 Times are milliseconds since 1 January 1970, UTC.
 
@@ -121,6 +125,8 @@ A **card** has `entryId`; `direction`; `state`; `step` (the learning or relearni
 A **review** has `entryId`, `direction`, `reviewedAt`, `rating`, `stateBefore` (the card's state just before it), `intervalMinutes` (the interval it gave) and `durationMs` (how long the answer took).
 
 A **lesson** has `id`, `correct` and `total` (the best run), `runs` and `lastRun`.
+
+The **activity** object has `readingsDone` (the IDs of the passages read), `genderRight` (right answers in Le or la), `conjugationRight` (right answers on the first try in Conjugation), and `mistakeDrills` and `situationDrills` (finished rounds). Counts below zero are read as zero. A backup made before 1.0.0-rc.11 has no `activity`, and restoring it leaves the counts on the phone as they are; before that version a restore set them to zero.
 
 Readers skip fields they don't know and give missing ones their default. A field left out means empty, zero or null.
 

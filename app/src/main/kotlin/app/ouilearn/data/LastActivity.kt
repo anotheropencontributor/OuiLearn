@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-enum class ActivityKind { Gender, Topic, Lesson, Reading }
+enum class ActivityKind { Gender, Topic, Lesson, Reading, Conjugation }
 
 data class LastActivity(val kind: ActivityKind, val targetId: String? = null)
 

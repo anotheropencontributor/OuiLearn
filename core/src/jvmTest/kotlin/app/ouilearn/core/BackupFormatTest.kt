@@ -25,6 +25,7 @@ import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -91,6 +92,26 @@ class BackupFormatTest {
     }
 
     @Test
+    fun backupsFrom100Rc11LoadWithPracticeCounts() {
+        val backup = read("1.0.0-rc.11.ouilearn")
+        checkCommonParts(backup)
+        assertEquals(listOf("lx-chose-noun", "lx-vie-noun"), backup.genderMissed)
+        val activity = assertNotNull(backup.activity)
+        assertEquals(listOf("cigale-fourmi-simple", "corbeau-renard-simple"), activity.readingsDone)
+        assertEquals(47, activity.genderRight)
+        assertEquals(3, activity.mistakeDrills)
+        assertEquals(2, activity.situationDrills)
+        assertEquals(25, activity.conjugationRight)
+    }
+
+    @Test
+    fun backupsBefore100Rc11HaveNoPracticeCounts() {
+        listOf("0.1.0-alpha.ouilearn", "0.3.0-alpha.ouilearn", "0.4.0-alpha.ouilearn").forEach {
+            assertNull(read(it).activity, it)
+        }
+    }
+
+    @Test
     fun encryptedBackupsLoadWithTheirPassword() {
         assertTrue(codec.isEncrypted(bytes("0.4.0-alpha-encrypted.ouilearn")))
         assertEquals(read("0.4.0-alpha.ouilearn"), read("0.4.0-alpha-encrypted.ouilearn", "correct horse battery staple"))
@@ -127,8 +148,8 @@ class BackupFormatTest {
     /** When the format gains a field, add a backup from that version and point this test at it. */
     @Test
     fun theAppWritesTheNewestFormat() {
-        val backup = read("0.4.0-alpha.ouilearn")
+        val backup = read("1.0.0-rc.11.ouilearn")
         assertEquals(backup, codec.decode(codec.encode(backup)))
-        assertEquals(String(bytes("0.4.0-alpha.ouilearn"), Charsets.UTF_8), BackupFile.encodeJson(backup))
+        assertEquals(String(bytes("1.0.0-rc.11.ouilearn"), Charsets.UTF_8), BackupFile.encodeJson(backup))
     }
 }

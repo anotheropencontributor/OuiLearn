@@ -61,7 +61,7 @@ jobs:
           trap 'rm -f release.jks' EXIT
           echo "$KEYSTORE" | base64 -d > release.jks
           export OUILEARN_STORE_FILE=release.jks
-          ./gradlew --no-build-cache :core:jvmTest :app:assembleRelease
+          ./gradlew --no-build-cache :core:jvmTest :app:assembleRelease :app:bundleRelease
 
       - name: Attach APK and publish release
         env:
@@ -73,3 +73,15 @@ jobs:
 
           gh release upload "$TAG" "$apk" "$apk.sha256" --repo "$GITHUB_REPOSITORY" --clobber
           gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+
+      # Google Play takes an app bundle, not an APK. It is kept with the workflow run rather than the
+      # release, so people downloading from GitHub only see the APK they can install.
+      - name: Name app bundle for Google Play
+        run: cp app/build/outputs/bundle/release/app-release.aab "OuiLearn-${TAG}.aab"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: google-play-bundle
+          path: OuiLearn-${{ inputs.tag }}.aab
+          if-no-files-found: error
+          retention-days: 90

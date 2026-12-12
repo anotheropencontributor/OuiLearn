@@ -18,6 +18,7 @@ import android.app.Application
 import android.net.Uri
 import androidx.room.Room
 import app.ouilearn.core.backup.Backup
+import app.ouilearn.core.backup.BackupActivity
 import app.ouilearn.core.backup.BackupCard
 import app.ouilearn.core.backup.BackupCodec
 import app.ouilearn.core.backup.BackupException
@@ -55,6 +56,7 @@ class BackupManagerTest {
     private lateinit var settings: SettingsRepository
     private lateinit var lessons: LessonProgress
     private lateinit var gender: GenderHistory
+    private lateinit var activity: ActivityProgress
 
     @Before
     fun setUp() {
@@ -62,7 +64,8 @@ class BackupManagerTest {
         settings = SettingsRepository(app)
         lessons = LessonProgress(app).apply { clear() }
         gender = GenderHistory(app).apply { clear() }
-        manager = BackupManager(app.contentResolver, db, DeckRepository(app, db, settings), settings, "test", deckReady, lessons, gender)
+        activity = ActivityProgress(app).apply { clear() }
+        manager = BackupManager(app.contentResolver, db, DeckRepository(app, db, settings), settings, "test", deckReady, lessons, gender, activity)
     }
 
     @After
@@ -73,11 +76,12 @@ class BackupManagerTest {
         stability = 30.0, difficulty = 5.0, due = 1L, lastReview = 1L, reps = 4, lapses = 0, flag = "None", introducedAt = 1L,
     )
 
-    private fun backupFile(vararg cards: BackupCard): Uri {
+    private fun backupFile(vararg cards: BackupCard, activity: BackupActivity? = BackupActivity(listOf("cigale-fourmi-simple"), 40, 2, 1, 21)): Uri {
         val backup = Backup(
             createdAt = 1L, appVersion = "test", cards = cards.toList(), reviews = emptyList(), notes = mapOf("bundled" to "rhymes with bus"),
             lessons = listOf(BackupLesson("a1-cafe", correct = 8, total = 9, runs = 2, lastRun = 5L)),
             genderMissed = listOf("bundled"),
+            activity = activity,
         )
         val file = File.createTempFile("backup", ".json", app.cacheDir).apply { writeBytes(BackupCodec().encode(backup)) }
         return Uri.fromFile(file)
@@ -102,6 +106,34 @@ class BackupManagerTest {
         assertEquals(8, lessons.records.value.getValue("a1-cafe").best.correct)
         assertEquals(2, lessons.records.value.getValue("a1-cafe").runs)
         assertEquals(setOf("bundled"), gender.missed())
+        assertEquals(ActivityTotals(setOf("cigale-fourmi-simple"), 40, 2, 1, 21), activity.totals.value)
+    }
+
+    @Test
+    fun practiceCountsGoIntoBackups() = runBlocking {
+        deckReady.value = true
+        activity.recordReading("corbeau-renard-simple")
+        activity.recordConjugationRight()
+        activity.recordGenderRight()
+        val file = File.createTempFile("export", ".ouilearn", app.cacheDir)
+        manager.export(Uri.fromFile(file), null)
+        val saved = BackupCodec().decode(file.readBytes(), null).activity
+        assertEquals(BackupActivity(listOf("corbeau-renard-simple"), 1, 0, 0, 1), saved)
+    }
+
+    @Test
+    fun aBackupWithoutPracticeCountsKeepsTheDevicesCounts() = runBlocking {
+        deckReady.value = true
+        activity.recordConjugationRight()
+        manager.import(backupFile(activity = null), null)
+        assertEquals(1, activity.totals.value.conjugationRight)
+    }
+
+    @Test
+    fun negativePracticeCountsFromABackupAreClamped() = runBlocking {
+        deckReady.value = true
+        manager.import(backupFile(activity = BackupActivity(genderRight = -5, conjugationRight = -1)), null)
+        assertEquals(ActivityTotals(), activity.totals.value)
     }
 
     @Test

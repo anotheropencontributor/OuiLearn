@@ -1,13 +1,14 @@
 <p>OuiLearn est un cours de français fondé sur la répétition espacée (FSRS), des premiers mots jusqu’au C2. Il propose des leçons, des contes et poèmes célèbres, et des expressions de tous les jours. Touchez un mot inconnu pour voir son sens et l’ajouter à vos cartes. FSRS le fait ensuite revenir au moment où vous risqueriez de l’oublier.</p>
 
-<p>Une courte configuration vous demande votre niveau, votre région et votre rythme. Les cartes sont traduites en anglais. Les débutants commencent par des leçons courtes et des contes connus racontés simplement. Si vous avez des bases, triez les mots plus faciles un par un ou choisissez-les dans une liste.</p>
+<p>La configuration demande votre niveau, votre région et votre rythme. Les cartes sont traduites en anglais. Les débutants commencent par des leçons courtes et des contes connus racontés simplement. Si vous avez des bases, triez les mots plus faciles un par un ou choisissez-les dans une liste.</p>
 
 <p><b>Leçons, lecture et situations</b></p>
 <ul>
-<li>62 leçons de A1 à C1, chacune autour de quelque chose à savoir dire, avec phrases clés, exemples, conversation et exercices, et une sélection adaptée à votre niveau. Étoiles et points en option</li>
+<li>62 leçons de A1 à C1 sur ce qu’on veut savoir dire, avec phrases clés, exemples, conversation et exercices, et une sélection adaptée à votre niveau. Étoiles et points en option</li>
 <li>29 textes : simples jusqu’au B1 (La Fontaine, Perrault, Daudet), originaux dès le B2 (Pascal, Voltaire, Hugo, Verne, Verlaine, Rimbaud, Baudelaire, Maupassant, Zola, Proust, Louis Hémon, Charte canadienne des droits et libertés)</li>
 <li>Remercier, exprimer un désaccord ou changer de sujet, du plus soutenu au plus familier, avec un exercice sur le registre</li>
 <li>Les erreurs fréquentes des anglophones (<i>je suis 20 ans</i>, <i>actuellement</i>…), et « Le ou la ? », pour reconnaître le genre d’un nom à sa terminaison</li>
+<li>La conjugaison sans fin, dans les temps choisis</li>
 <li>Cherchez un mot depuis toute appli en le sélectionnant ou en le partageant</li>
 </ul>
 
@@ -15,8 +16,8 @@
 <ul>
 <li>Touchez n’importe quel mot d’une leçon, d’un texte ou d’une situation pour voir son sens, son genre, sa nature et son registre, puis ajoutez-le à vos cartes. Un soulignement en pointillé, en option, signale les mots pas encore appris</li>
 <li>Environ 8 000 mots courants, et des expressions, constructions (<i>avoir beau</i>, <i>quitte à</i>…), mots de liaison et expressions idiomatiques écrits pour OuiLearn</li>
-<li>Seize thèmes, dont arts et culture, l’argot actuel (<i>avoir le seum</i>, <i>relou</i>) et les textos (<i>mdr</i>, <i>tkt</i>). Un thème peut passer en premier</li>
-<li>Le français de France et du Québec : les mots et l’accent de votre région d’abord, l’autre toujours visible</li>
+<li>22 thèmes, des courses et de la météo aux arts, à l’argot actuel (<i>avoir le seum</i>) et aux textos. Un thème peut passer en premier</li>
+<li>Le français de France et du Québec : votre région et son accent d’abord, les mots régionaux toujours visibles</li>
 </ul>
 
 <p><b>Révisions</b></p>

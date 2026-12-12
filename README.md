@@ -16,6 +16,7 @@ These three are tabs under **Learn**.
 - **Reading**: 29 stories, poems, philosophical excerpts and civic texts (public domain, plus official bilingual excerpts from the Canadian Charter of Rights and Freedoms). Up to B1 they are retold in simple French (La Fontaine's fables, Perrault's fairy tales, Daudet's *Monsieur Seguin's Goat*). From B2 you read the originals by La Fontaine, Pascal, Voltaire, Hugo, Verne, Verlaine, Rimbaud, Baudelaire, Maupassant, Zola, Proust, Louis Hémon (*Maria Chapdelaine*, set in Québec) and the Canadian Charter. Old words have their own glossary, and a button shows the English under each paragraph.
 - **Situations**: different ways to thank someone, disagree, reassure or change the subject, sorted from formal to casual, with a drill for picking the right register.
 - **Common mistakes** that English speakers make in French, explained and practised, and **Le or la?**, which teaches the noun endings that give away a word's gender.
+- **Conjugation**: endless practice of verb forms in the tenses you pick, typed or on flip cards, or translating conjugated verbs between French and English. A verb, or one of its forms, can go to your new cards in one tap.
 
 Lessons, stories, situations, mistakes and word pages link to each other. From a lesson you can go to the story or the situations that use it, and a word's page lists the lessons where it comes up.
 
@@ -23,7 +24,7 @@ Lessons, stories, situations, mistakes and word pages link to each other. From a
 
 - About 8,000 of the most common French words (from Lexique and Wiktionary), plus hand-written cards for expressions, constructions such as *avoir beau* and *quitte à*, linking words and idioms. Cards have translations, examples, synonyms, opposites and register labels.
 - Tap any word in a lesson, story or situation to see its meaning, level, gender, type and register, and add it to your new cards. A lesson can add all of its words at once. With **Underline words to learn** turned on, the words you haven't learned yet have a dashed line under them.
-- 16 **Topics**, including **Arts and culture**, slang and texting. When you focus on a topic, you choose how its words join your new cards: **This topic first**, before everything except words you added yourself, until you've started them all, or **Mix it in** with the rest. You can also practise a topic on its own.
+- 22 **Topics**, which cover the everyday themes of the Council of Europe's CEFR (introducing yourself, daily life, shopping, the weather, free time) as well as work, health, **Arts and culture**, slang and texting. When you focus on a topic, you choose how its words join your new cards: **This topic first**, before everything except words you added yourself, until you've started them all, or **Mix it in** with the rest. You can also practise a topic on its own.
 - **Easier words**: if you start above A1, Today offers **Sort one by one** and **Pick from a list** for the words below your level, so you only learn the ones you don't know yet.
 - Study French → English, English → French, or both. Flip the card and grade yourself, or type the answer and get checks for gender and accents.
 - Mark any card **Mastered**, **Shaky** or **Ignored**. Mastered cards come back every few months and shaky ones the next day.
@@ -86,6 +87,7 @@ Card content and your progress are stored separately, linked by permanent card i
 - [docs/DATA.md](docs/DATA.md): what the app stores about you, the backup format, and the rules that keep updates from losing progress
 - [docs/PORTING.md](docs/PORTING.md): why the app stays in Kotlin, and what iOS and desktop versions would need
 - [MAINTAINING.md](MAINTAINING.md): releases, signing keys, dependency and data updates, F-Droid
+- [docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md): what the Google Play listing needs and the steps in the Play Console
 - [CONTRIBUTING.md](CONTRIBUTING.md): how to report bugs, suggest changes and send pull requests, including AI-assisted ones
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): community standards and how to report unacceptable behaviour
 - [ACCESSIBILITY.md](ACCESSIBILITY.md): screen reader, visual, motion and input support, and how to report accessibility issues

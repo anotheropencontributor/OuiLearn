@@ -4,10 +4,11 @@
 
 <p><b>Lessons, reading and situations</b></p>
 <ul>
-<li>62 lessons from A1 to C1, each about something you want to be able to say, with key phrases, examples, a conversation and exercises. The app suggests the ones that fit your level and the words you know. Stars and points are optional</li>
+<li>62 lessons from A1 to C1 on things you want to say, with key phrases, examples, a conversation and exercises, suggested by your level and the words you know. Stars and points are optional</li>
 <li>29 stories, poems, prose passages and civic texts: retold in simple French up to B1 (La Fontaine, Perrault, Daudet), and originals from B2 (Pascal, Voltaire, Hugo, Verne, Verlaine, Rimbaud, Baudelaire, Maupassant, Zola, Proust, Louis Hémon, Canadian Charter of Rights and Freedoms)</li>
 <li>Different ways to thank someone, disagree or change the subject, from formal to casual, with a drill for picking the right register</li>
 <li>Common mistakes English speakers make (<i>je suis 20 ans</i>, <i>actuellement</i>…), and "Le or la?", which teaches the endings that show a noun's gender</li>
+<li>Endless conjugation practice in the tenses you pick</li>
 <li>Look up a word from any app by selecting or sharing it, and turn missing words into your own cards</li>
 </ul>
 
@@ -15,8 +16,8 @@
 <ul>
 <li>Tap any word in a lesson, story or situation for its meaning, gender, type and register, then add it to your new cards. An optional dashed underline shows the words you haven't learned yet</li>
 <li>About 8,000 common words, plus hand-written expressions, constructions (<i>avoir beau</i>, <i>quitte à</i>…), linking words and idioms, with examples, synonyms and register labels</li>
-<li>Sixteen topics, including arts and culture, current slang (<i>avoir le seum</i>, <i>relou</i>) and texting (<i>mdr</i>, <i>tkt</i>). Learn a topic first or mix it in</li>
-<li>France and Québec French: your region's words and accent come first, and the other region's are still shown</li>
+<li>22 topics, from shopping and the weather to arts and culture, current slang (<i>avoir le seum</i>) and texting. Learn a topic first or mix it in</li>
+<li>France and Québec French: your region's words and accent come first, and region-specific words show too</li>
 </ul>
 
 <p><b>Reviews</b></p>

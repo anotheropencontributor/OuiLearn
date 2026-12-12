@@ -45,6 +45,7 @@ import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Replay
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -200,6 +201,7 @@ fun TodayScreen(
     onTopics: () -> Unit,
     onGender: () -> Unit,
     onGenderDrill: (infinite: Boolean, endingsMode: Boolean) -> Unit = { _, _ -> onGender() },
+    onConjugation: () -> Unit = {},
     onLesson: (String) -> Unit,
     onLessons: () -> Unit,
     onReading: (String) -> Unit = {},
@@ -301,6 +303,7 @@ fun TodayScreen(
                                     ?: stringResource(R.string.topics_title)
                                 name to { if (t != null) onStudyTopic(t.id) else onTopics() }
                             }
+                            app.ouilearn.data.ActivityKind.Conjugation -> stringResource(R.string.conj_title) to onConjugation
                             app.ouilearn.data.ActivityKind.Lesson -> {
                                 val l = lessons?.lessons?.firstOrNull { it.id == last.targetId }
                                 val name = l?.title(french) ?: stringResource(R.string.sayit_tab_lessons)
@@ -372,6 +375,14 @@ fun TodayScreen(
                     body = if (focused.isEmpty()) stringResource(R.string.today_topics_none)
                     else stringResource(R.string.today_topics_focus, focused),
                     onClick = onTopics,
+                    modifier = Modifier.entrance(rememberEntrance(order++)),
+                )
+
+                ShortcutCard(
+                    icon = Icons.Outlined.Translate,
+                    title = stringResource(R.string.conj_title),
+                    body = stringResource(R.string.conj_today_body),
+                    onClick = onConjugation,
                     modifier = Modifier.entrance(rememberEntrance(order++)),
                 )
 

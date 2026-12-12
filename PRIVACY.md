@@ -11,6 +11,7 @@ OuiLearn has no `INTERNET` permission in its Android manifest (`app/src/main/And
 All study progress, FSRS card scheduling history, custom cards, and settings are stored locally on your device using AndroidX Room and DataStore (see [docs/DATA.md](docs/DATA.md) for the exact schema and storage details).
 
 - **Manual and scheduled backups**: When you export a backup or enable daily folder backups under **Settings → Backups and data**, OuiLearn writes the archive (optionally encrypted with AES-256-GCM if you set a password) only to the local folder you choose via Android's Storage Access Framework.
+- **Android device backup**: Android can include OuiLearn's progress and settings in the device backup it keeps in your Google account, and restore them on a new phone. This is run by Android, not by OuiLearn, and you can turn it off in your device settings.
 - **Anki exports**: Deck exports, which only you can initiate, are saved locally to the location you select. You retain full control over where exported files are kept or shared.
 
 ## Permissions
@@ -19,4 +20,4 @@ All study progress, FSRS card scheduling history, custom cards, and settings are
 
 ## Contact
 
-Because OuiLearn is open-source software, anyone can inspect the complete repository to verify these practices at <https://github.com>. For questions about this policy or the app, open an issue on GitHub or contact the maintainer at **amarsiadil@gmail.com**.
+Because OuiLearn is open-source software, anyone can inspect the complete repository to verify these practices at <https://github.com/anotheropencontributor/OuiLearn>. For questions about this policy or the app, open an issue on GitHub or contact the maintainer at **amarsiadil@gmail.com**.

@@ -346,6 +346,8 @@ class WordMarker(
             if (!joinable(text, tokens, i, n)) continue
             val slice = tokens.subList(i, i + n)
             val key = slice.joinToString(" ") { it.text }
+            // « au plus jeune » is the superlative, not « au plus » (at most).
+            if (key == "au plus" && tokens.getOrNull(i + n)?.let { next -> next.text !in grammar && candidates(next.text).any { it.pos in COMPARABLE } } == true) continue
             lookupExpression(key)?.let { return n to it }
             // Elided trailing particle on multi-word conjunctions/prepositions:
             // « parce qu'il » -> « parce que », « afin d'aller » -> « afin de », « est-ce qu'on » -> « est-ce que ».
@@ -515,6 +517,8 @@ class WordMarker(
             if (etreOnly && lemma !in ETRE_MOTION_VERBS) continue
             val conj = FrenchConjugator.conjugate(lemma, "verbe") ?: continue
             val pp = conj.pastParticiple
+            // An agreed participle must be read as the verb first: « j'ai plus de temps » is not « plaire ».
+            if (token != pp && !first.isVerb()) continue
             if (matchesParticiple(token, pp)) return w
         }
         return null
@@ -628,6 +632,7 @@ class WordMarker(
             GrammarWords.PREFIX + "ne... guère",
             GrammarWords.PREFIX + "ne... point",
         )
+        private val COMPARABLE = setOf("adjectif", "adverbe")
         private val NEG_CLITICS = setOf("y", "en", "le", "la", "les", "l", "me", "m", "te", "t", "se", "s", "lui", "leur", "nous", "vous")
         private val REFLEXIVE_IMPERATIVE_PRONOUNS = setOf("toi", "nous", "vous")
         private val ETRE_MOTION_VERBS = setOf(

@@ -242,6 +242,11 @@ class WordMarkerTest {
         assertEquals("grammar:il y avait", id("Il y avait du soleil.", "il y avait"))
         assertEquals("avoir-beau", id("Il a eu beau essayer.", "a eu beau"))
         assertEquals("se-rendre-compte", id("Je me rends compte d'une erreur.", "me rends compte d"))
+        // A grammar word after avoir is not a participle agreeing in the plural: « plus » is not « plu ».
+        assertEquals("lx-avoir-verb", id("J'ai plus de temps que toi.", "ai"))
+        assertEquals("lx-manger-verb", id("La pomme, il l'a mangée.", "a mangée"))
+        // « au plus » (at most) is not the superlative « au plus jeune ».
+        assertEquals("lx-jeune-adj", id("Il donna un chat au plus jeune.", "jeune"))
     }
 
     @Test

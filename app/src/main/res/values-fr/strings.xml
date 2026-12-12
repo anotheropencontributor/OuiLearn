@@ -138,6 +138,16 @@
         <item quantity="one">%d série terminée</item>
         <item quantity="other">%d séries terminées</item>
     </plurals>
+    <string name="rewards_row_topics">Thèmes</string>
+    <plurals name="rewards_count_topic_reviews">
+        <item quantity="one">%d révision de mots de vos thèmes</item>
+        <item quantity="other">%d révisions de mots de vos thèmes</item>
+    </plurals>
+    <plurals name="rewards_count_other_reviews">
+        <item quantity="one">%d révision d’autres mots</item>
+        <item quantity="other">%d révisions d’autres mots</item>
+    </plurals>
+    <string name="rewards_topics_none">Choisissez des thèmes dans Aujourd’hui pour voir ici les révisions de leurs mots</string>
     <string name="conjugation_summary">Auxiliaire : %1$s · Participe passé : %2$s</string>
     <string name="conjugation_show">Afficher la conjugaison</string>
     <string name="conjugation_hide">Masquer la conjugaison</string>

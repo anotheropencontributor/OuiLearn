@@ -132,6 +132,16 @@
         <item quantity="one">%d round completed</item>
         <item quantity="other">%d rounds completed</item>
     </plurals>
+    <string name="rewards_row_topics">Topics</string>
+    <plurals name="rewards_count_topic_reviews">
+        <item quantity="one">%d review of words in your topics</item>
+        <item quantity="other">%d reviews of words in your topics</item>
+    </plurals>
+    <plurals name="rewards_count_other_reviews">
+        <item quantity="one">%d review of other words</item>
+        <item quantity="other">%d reviews of other words</item>
+    </plurals>
+    <string name="rewards_topics_none">Pick topics in Today, and reviews of their words show up here</string>
     <string name="conjugation_summary">Auxiliary: %1$s · Past participle: %2$s</string>
     <string name="conjugation_show">Show conjugations</string>
     <string name="conjugation_hide">Hide conjugations</string>

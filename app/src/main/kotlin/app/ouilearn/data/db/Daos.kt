@@ -432,6 +432,10 @@ interface ReviewDao {
     )
     fun observeQuarterHours(): Flow<List<DayCount>>
 
+    /** Reviews of words in any of [topics], so Stars and points can show topics apart from other reviews. */
+    @Query("SELECT COUNT(*) FROM reviews WHERE entryId IN (SELECT entryId FROM entry_topics WHERE topic IN (:topics))")
+    fun observeTopicReviews(topics: List<String>): Flow<Int>
+
     @Query("SELECT * FROM reviews WHERE entryId = :entryId ORDER BY reviewedAt DESC")
     fun observeForEntry(entryId: String): Flow<List<ReviewEntity>>
 

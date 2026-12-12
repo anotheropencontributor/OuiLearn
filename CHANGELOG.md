@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 1.0.0-rc.11 (versionCode 14)
 
-Grammar words listed and tappable like any word in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, six new topics and about 600 topic words, seven false friends, endless conjugation practice, and practice counts kept in backups.
+Grammar words listed and tappable like any word in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, six new topics and about 600 topic words, seven false friends, endless conjugation practice, practice counts kept in backups, and progress that is saved even when you leave a screen at once.
 
 ### Words and taps
 
@@ -39,9 +39,12 @@ Grammar words listed and tappable like any word in Browse, word taps that split 
 - **Count it as right** overrules a mark you disagree with, and **Make a card** adds the form you just saw, with its translation, to your new cards. **Study** puts the verb itself first in your new cards.
 - Each right first answer is worth 2 points, and every 20 earn a star on the trophy sheet.
 
-### Backups
+### Backups and saving
 
 - Practice counts that give stars and points (readings done, Le or la, Common mistakes, situation drills, conjugation) are now saved in backup files and in Android's own backup. Restoring a backup no longer resets them. Backups made before 1.0.0-rc.11 leave the counts on the phone as they are.
+- A card graded, flagged or reset, a note, a card you made and a settings change are saved even when you leave the screen at once. Before, grading the last card of a session and leaving straight away could lose that review.
+- Settings are checked against their allowed ranges every time they are read or saved, not only when a backup is restored.
+- Reading passages keep their IDs for good, like cards and lessons, so the passages you read stay counted if one is renamed in a later version.
 
 ### Google Play
 

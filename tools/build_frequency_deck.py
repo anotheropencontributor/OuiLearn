@@ -358,6 +358,13 @@ def examples_for(senses):
     return examples
 
 
+# Notes for nouns whose everyday meaning is the plural one, kept with the gloss fixes in frequency_fixes.tsv.
+PLURAL_NOTES = {
+    "lunette": "For glasses, French uses the plural: des lunettes, mes lunettes de soleil.",
+    "économie": "Faire des économies: to save money.",
+}
+
+
 def grammar_meanings():
     """The first meaning of each word in grammar.json: « neuf » is nine before it is brand new."""
     words = json.loads((DECK_DIR / "grammar.json").read_text(encoding="utf-8")).get("words", [])
@@ -416,6 +423,8 @@ def build_entry(lemma, cgram, rank, kaikki, genders):
             entry["gender"] = gender
         if note:
             entry["notes"] = note
+        if lemma in PLURAL_NOTES:
+            entry["notes"] = f"{entry['notes']} {PLURAL_NOTES[lemma]}" if entry.get("notes") else PLURAL_NOTES[lemma]
     register = register_for(first_tags)
     if register:
         entry["register"] = register

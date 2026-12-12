@@ -3156,9 +3156,9 @@
    "term": "affaire",
    "en": [
     "matter, affair",
-    "deal",
+    "deal, bargain",
     "(legal) case",
-    "business"
+    "(les affaires) business, belongings"
    ],
    "pos": "nom",
    "rank": 121,
@@ -18871,9 +18871,8 @@
    "level": "A2",
    "term": "toilette",
    "en": [
-    "toilet",
-    "the toilet, lavatory",
-    "routine of grooming or cleaning"
+    "(les toilettes) toilet, restroom",
+    "washing and getting ready"
    ],
    "pos": "nom",
    "rank": 805,
@@ -28404,7 +28403,8 @@
    "level": "A2",
    "term": "donnée",
    "en": [
-    "datum (item of data)"
+    "(les données) data",
+    "a piece of data, a given fact"
    ],
    "pos": "nom",
    "rank": 1262,
@@ -34416,8 +34416,8 @@
    "level": "A2",
    "term": "lunette",
    "en": [
-    "telescope (refracting telescope)",
-    "lunette",
+    "(les lunettes) glasses, spectacles",
+    "telescope",
     "toilet seat"
    ],
    "pos": "nom",
@@ -34425,7 +34425,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "For glasses, French uses the plural: des lunettes, mes lunettes de soleil."
   },
   {
    "id": "lx-voiler-verb",
@@ -44435,7 +44436,7 @@
    "level": "B1",
    "term": "frais",
    "en": [
-    "cost, charge"
+    "(les frais) costs, expenses, fees"
    ],
    "pos": "nom",
    "rank": 2070,
@@ -48755,7 +48756,7 @@
    "en": [
     "economy",
     "economics",
-    "economy (frugal use of resources)"
+    "(les économies) savings"
    ],
    "pos": "nom",
    "rank": 2296,
@@ -48772,7 +48773,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Faire des économies: to save money."
   },
   {
    "id": "lx-franc-adj",
@@ -62678,9 +62680,9 @@
    "level": "B1",
    "term": "pâte",
    "en": [
-    "paste (a soft moist mixture)",
-    "pastry, dough, batter",
-    "pasta, noodles"
+    "(les pâtes) pasta, noodles",
+    "dough, pastry, batter",
+    "paste"
    ],
    "pos": "nom",
    "rank": 3036,

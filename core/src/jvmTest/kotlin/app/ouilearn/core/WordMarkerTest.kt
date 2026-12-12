@@ -469,5 +469,8 @@ class WordMarkerTest {
         assertTrue("acheter" in marker.lookup("achèt").entries.map { it.term })
         assertTrue("envoyer" in marker.lookup("envoi").entries.map { it.term })
         assertTrue(marker.allGrammarWords().any { it.term == "à" })
+
+        // A card spelled like a grammar word keeps the grammar meaning beside it: « neuf » is nine too.
+        assertTrue(marker.lookup("neuf").grammar.any { "nine" in it.gloss })
     }
 }

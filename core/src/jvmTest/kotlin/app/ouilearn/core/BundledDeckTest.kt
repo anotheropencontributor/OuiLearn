@@ -71,6 +71,14 @@ class BundledDeckTest {
     }
 
     @Test
+    fun aSingleLetterIsNeverACardToLearn() {
+        // The letter « a » once came out of the frequency list as a C2 card. A letter isn't a word to
+        // learn, so any that a deck rebuild brings back has to be unlisted.
+        val letters = all.filter { it.term.trim().length == 1 }
+        letters.filter { !it.unlisted }.forEach { fail("${it.id} « ${it.term} » is a single letter and isn't unlisted") }
+    }
+
+    @Test
     fun onlyTheTopicsDeckDefinesTopics() {
         // DeckInstaller replaces every topic link when it installs the deck that has topics.
         assertTrue(decks.filter { it.topics.isNotEmpty() }.all { it.id == "topics" }, "Only topics.json may list topics")

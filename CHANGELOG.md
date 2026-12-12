@@ -21,6 +21,12 @@ Grammar words listed and tappable like any word in Browse, word taps that split 
 - Glosses that were dictionary definitions or spelling notes now give the meaning (noël, foi, soûler, quincaillerie and others), and sexual or swearing senses were removed from cards for everyday words.
 - Reading: the Canadian Charter's English is credited as the official text, and articles 2 and 15 (1) are quoted in full. *Prolétariat* in the *Misérables* preface is now translated as proletariat.
 
+### Topics
+
+- Six new topics follow the everyday themes of the Council of Europe's CEFR: **Introducing yourself and others**, **Daily life and routine**, **In town and finding the way**, **Shopping and services**, **Weather and seasons** and **Sport and free time**. There are now 22.
+- The existing topics gained about 600 words and expressions. **Work and careers** has *postuler*, *poser sa candidature* (with a note on *appliquer*), *entretien d'embauche* and *alternance*; **Health and medicine** has organs, conditions and the people you see (*angine*, *entorse*, *mutuelle*, *kinésithérapeute*, *sage-femme*); travel, food, housing, money, law, technology, the environment and school grew too.
+- Topic words that led with a rare meaning now lead with the one a learner needs (*panne* is a breakdown, *assiette* a plate, *plante* a plant), and topic words that subtitles had placed at C1 (*autobus*, *gomme*, *chargeur*) moved down.
+
 ### Stars and points
 
 - Turning stars and points off from the trophy sheet now always sticks.

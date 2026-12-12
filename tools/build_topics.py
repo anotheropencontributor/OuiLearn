@@ -51,6 +51,9 @@ def without_articles(entry):
     return entry
 
 
+LEVELS = {level: i for i, level in enumerate(("A1", "A2", "B1", "B2", "C1", "C2"))}
+
+
 def load(name):
     return json.loads((DECK_DIR / name).read_text(encoding="utf-8"))["entries"]
 
@@ -82,11 +85,13 @@ def main(version):
 
     entries, topics, problems = [], [], []
     seen = set()
+    # A topic can also list a card that another topic defines, by its tp- id.
+    topic_entries = {entry["id"] for topic in TOPICS for entry in topic["entries"]}
     for topic in TOPICS:
         ids = []
         for word in topic["words"].split():
             if word.startswith("#"):
-                if word[1:] not in by_id:
+                if word[1:] not in by_id and word[1:] not in topic_entries:
                     problems.append(f"{topic['id']}: no entry with id {word[1:]}")
                 ids.append(word[1:])
                 continue
@@ -94,7 +99,10 @@ def main(version):
             found = existing.get(term.lower(), [])
             if pos:
                 found = [e for e in found if e.get("pos") == pos]
-            found.sort(key=lambda e: (e.get("pos") != "nom", e["id"].startswith("lx-")))
+            # The easiest card wins, so heureux is happy and not "a happy person", and lire is to
+            # read, not the lira. On a tie the noun wins. Add :nom, :verbe or :adjectif to choose.
+            found.sort(key=lambda e: (e["id"].startswith("lx-"), LEVELS.get(e.get("level"), len(LEVELS)),
+                                      e.get("pos") != "nom"))
             if not found:
                 problems.append(f"{topic['id']}: '{word}' is not in core or frequency; add it to entries")
                 continue
@@ -115,6 +123,8 @@ def main(version):
             seen.add(entry["id"])
             entries.append(entry)
             ids.append(entry["id"])
+        for word_id in sorted({i for i in ids if ids.count(i) > 1}):
+            problems.append(f"{topic['id']}: lists {word_id} twice")
         out = {"id": topic["id"], "title": topic["title"], "summary": topic["summary"], "entries": ids}
         for key in ("title_fr", "summary_fr"):
             if key in topic:

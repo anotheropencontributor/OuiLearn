@@ -15,8 +15,8 @@
 <ul>
 <li>Tap any word in a lesson, story or situation for its meaning, gender, type and register, then add it to your new cards. An optional dashed underline shows the words you haven't learned yet</li>
 <li>About 8,000 common words, plus hand-written expressions, constructions (<i>avoir beau</i>, <i>quitte à</i>…), linking words and idioms, with examples, synonyms and register labels</li>
-<li>Sixteen topics, including arts and culture, current slang (<i>avoir le seum</i>, <i>relou</i>) and texting (<i>mdr</i>, <i>tkt</i>). Learn a topic first or mix it in</li>
-<li>France and Québec French: your region's words and accent come first, and the other region's are still shown</li>
+<li>22 topics, from shopping and the weather to arts and culture, current slang (<i>avoir le seum</i>) and texting (<i>mdr</i>, <i>tkt</i>). Learn a topic first or mix it in</li>
+<li>France and Québec French: your region's words and accent come first, and region-specific words show too</li>
 </ul>
 
 <p><b>Reviews</b></p>

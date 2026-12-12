@@ -88,10 +88,10 @@ Two small hand-kept tables live in the script's folder and are worth checking wh
 Built from `tools/topics/data.py` by
 
 ```sh
-python3 tools/build_topics.py 6
+python3 tools/build_topics.py 11
 ```
 
-(the argument is the deck version). Each topic has a `words` list and an `entries` list. `words` names entries that already exist in `core.json` or `frequency.json`, by term (add `:nom`, `:verbe`, `:adjectif` to pick a part of speech) or by id with a `#` prefix. `entries` are new cards that exist only in the topics deck. The script refuses to add a card whose term already exists elsewhere, or one that repeats a hand-written expression from `core.json` written slightly differently (« en avoir marre » next to « en avoir marre (de) », « bon appétit » next to « bon appétit ! »), so nothing is learned twice; list the core entry by its id instead. Rebuild topics after rebuilding the frequency deck, since topics link to its ids.
+(the argument is the deck version). Each topic has a `words` list and an `entries` list. `words` names entries that already exist in `core.json` or `frequency.json`, by term (add `:nom`, `:verbe`, `:adjectif` to pick a part of speech) or by id with a `#` prefix. A `#tp-…` id can point at an entry that another topic defines, so a card shared by two topics is written once. `entries` are new cards that exist only in the topics deck. The script refuses to add a card whose term already exists elsewhere, or one that repeats a hand-written expression from `core.json` written slightly differently (« en avoir marre » next to « en avoir marre (de) », « bon appétit » next to « bon appétit ! »), so nothing is learned twice; list the core entry by its id instead. Rebuild topics after rebuilding the frequency deck, since topics link to its ids.
 
 Cards from the topics deck are only studied when their topic is focused, or in a session started from that topic.
 

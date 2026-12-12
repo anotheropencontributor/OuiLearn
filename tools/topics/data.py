@@ -43,6 +43,143 @@ def E(id, term, level, en, ex, type="expression", **kw):
 
 TOPICS = [
     {
+        "id": "people",
+        "title": "Introducing yourself and others",
+        "summary": "Names, age, family situation, looks and personality.",
+        "title_fr": "Se présenter et présenter quelqu’un",
+        "summary_fr": "Nom, âge, situation de famille, physique et caractère.",
+        "words": """nom prénom âge:nom adresse anniversaire naissance célibataire:adjectif marié:adjectif veuf naître
+            homme femme garçon fille bébé enfant adolescent ado adulte personne:nom gens voisin
+            grand:adjectif petit:adjectif mince gros:adjectif maigre beau:adjectif joli laid jeune:adjectif vieux:adjectif âgé blond:adjectif brun roux:adjectif chauve:adjectif barbe moustache cheveu œil
+            gentil sympa sympathique drôle sérieux timide bavard généreux paresseux courageux intelligent poli impoli honnête
+            caractère personnalité ressembler décrire présenter appeler habiter""",
+        "entries": [
+            W("ne", "né", "A1", ["born"], None, "adjectif",
+              [X("Je suis né à Lyon en 1998.", "I was born in Lyon in 1998.")],
+              notes="From naître. Feminine: née. Être né is used for the date and place of birth."),
+            W("divorce-adj", "divorcé", "A2", ["divorced"], None, "adjectif",
+              [X("Ses parents sont divorcés depuis longtemps.", "Their parents have been divorced for a long time.")]),
+            E("avoir-ans", "avoir … ans", "A1", ["to be … years old"],
+              [X("J'ai vingt-cinq ans.", "I'm twenty-five.")], type="construction",
+              notes="French uses avoir, not être, for age: not « je suis vingt-cinq »."),
+
+        ],
+    },
+    {
+        "id": "daily",
+        "title": "Daily life and routine",
+        "summary": "The time of day, the week, getting up, chores and habits.",
+        "title_fr": "Vie quotidienne",
+        "summary_fr": "Moments de la journée, semaine, lever, tâches ménagères et habitudes.",
+        "words": """journée matin matinée midi après-midi soir soirée nuit heure minute semaine week-end lundi mardi mercredi jeudi vendredi samedi dimanche
+            réveil réveiller lever:verbe laver brosser habiller doucher coucher:verbe dormir endormir douche bain brosse dentifrice savon serviette
+            habitude routine quotidien ménage course vaisselle cuisiner préparer rentrer sortir:verbe partir commencer finir
+            parfois rarement tôt tard pressé retard calendrier date aujourd'hui demain hier""",
+        "entries": [
+
+        ],
+    },
+    {
+        "id": "town",
+        "title": "In town and finding the way",
+        "summary": "Places in town, asking the way and following directions.",
+        "title_fr": "En ville",
+        "summary_fr": "Lieux de la ville, demander son chemin et suivre un itinéraire.",
+        "words": """ville rue avenue boulevard place quartier centre mairie église cathédrale gare poste:nom banque pharmacie boulangerie musée parc pont
+            coin carrefour feu trottoir immeuble bâtiment tour:nom monument statue fontaine marché:nom hôpital école bibliothèque
+            droite gauche tourner traverser continuer suivre monter descendre près loin plan carte chemin direction perdu""",
+        "entries": [
+
+        ],
+    },
+    {
+        "id": "shopping",
+        "title": "Shopping and services",
+        "summary": "Shops, sizes, paying and returns, clothes, the post office and repairs.",
+        "title_fr": "Achats et services",
+        "summary_fr": "Magasins, tailles, paiement et retours, vêtements, la poste et les réparations.",
+        "words": """magasin boutique commerce centre vendeur client caisse caissier prix étiquette taille pointure essayer cabine
+            acheter payer rembourser remboursement échanger réduction ticket reçu:nom sac panier chariot livraison livrer commander commande
+            vêtement chemise pantalon jupe robe chaussure botte manteau pull veste chaussette cravate ceinture chapeau gant écharpe
+            lettre colis timbre enveloppe facteur coiffeur réparation #tp-faire-les-courses""",
+        "entries": [
+            W("soldes", "soldes", "A2", ["the sales"], "fpl", "nom",
+              [X("Les soldes commencent mercredi.", "The sales start on Wednesday.")], notes="In France the dates of the winter and summer sales are set by law."),
+            W("baskets", "baskets", "A2", ["trainers, sneakers"], "fpl", "nom",
+              [X("J'ai acheté une nouvelle paire de baskets.", "I bought a new pair of trainers.")], region="fr",
+              notes="In Québec: des espadrilles. One shoe is une basket."),
+            W("sandale", "sandale", "A2", ["sandal"], "f", "nom",
+              [X("Il fait chaud, je mets des sandales.", "It's hot, I'm wearing sandals.")]),
+            W("cordonnier", "cordonnier", "B1", ["shoe repairer, cobbler"], "m", "nom",
+              [X("J'ai porté mes bottes chez le cordonnier.", "I took my boots to the shoe repairer.")]),
+            E("ca-fait-combien", "ça fait combien ?", "A1", ["how much is that?", "how much does that come to?"],
+              [X("Bonjour, ça fait combien pour les deux ?", "Hello, how much is it for both?")]),
+            E("quelle-taille", "vous faites quelle taille ?", "A2", ["what size are you?"],
+              [X("Vous faites quelle taille ? — Du 38.", "What size are you? — A 38.")],
+              notes="For shoes, ask about la pointure: vous faites quelle pointure ?"),
+
+        ],
+    },
+    {
+        "id": "weather",
+        "title": "Weather and seasons",
+        "summary": "The forecast, rain and sun, heat and cold, and the four seasons.",
+        "title_fr": "Météo et saisons",
+        "summary_fr": "Prévisions, pluie et soleil, chaleur et froid, et les quatre saisons.",
+        "words": """temps météo soleil pluie pleuvoir neige neiger vent nuage orage tempête brouillard éclair tonnerre chaud:adjectif froid:adjectif frais:adjectif doux
+            humide sec température degré saison printemps été automne hiver ciel climat glace chaleur gel geler
+            parapluie beau:adjectif mauvais #tp-canicule #pleuvoir-des-cordes""",
+        "entries": [
+            W("grele", "grêle", "B1", ["hail"], "f", "nom",
+              [X("La grêle a abîmé les vignes.", "The hail damaged the vines.")], notes="Il grêle: it's hailing."),
+            W("verglas", "verglas", "B1", ["black ice, glaze"], "m", "nom",
+              [X("Attention, il y a du verglas sur la route.", "Careful, there's black ice on the road.")]),
+            W("impermeable", "imperméable", "A2", ["raincoat"], "m", "nom",
+              [X("Prends ton imperméable, il va pleuvoir.", "Take your raincoat, it's going to rain.")], notes="As an adjective: waterproof."),
+            W("ensoleille", "ensoleillé", "A2", ["sunny"], None, "adjectif",
+              [X("Demain, le temps sera ensoleillé.", "Tomorrow will be sunny.")]),
+            W("nuageux", "nuageux", "A2", ["cloudy"], None, "adjectif",
+              [X("Le ciel est nuageux ce matin.", "The sky is cloudy this morning.")]),
+            W("pluvieux", "pluvieux", "A2", ["rainy, wet"], None, "adjectif",
+              [X("L'automne a été très pluvieux.", "The autumn was very wet.")]),
+            W("averse", "averse", "B1", ["shower (of rain)"], "f", "nom",
+              [X("Des averses sont prévues dans l'après-midi.", "Showers are expected in the afternoon.")]),
+            W("orageux", "orageux", "B1", ["stormy, thundery"], None, "adjectif",
+              [X("Le temps est lourd et orageux.", "The weather is close and thundery.")]),
+            E("il-fait-beau", "il fait beau", "A1", ["the weather is nice"],
+              [X("Il fait beau aujourd'hui, on mange dehors ?", "The weather's nice today, shall we eat outside?")], type="construction",
+              notes="Weather uses il fait: il fait chaud, froid, mauvais, il fait 20 degrés. But il pleut, il neige, il y a du vent."),
+
+        ],
+    },
+    {
+        "id": "leisure",
+        "title": "Sport and free time",
+        "summary": "Sports, games, hobbies, going out and holidays.",
+        "title_fr": "Sport et loisirs",
+        "summary_fr": "Sports, jeux, passe-temps, sorties et vacances.",
+        "words": """loisir sport football foot tennis natation nager courir course match équipe joueur entraîneur entraînement stade piscine
+            gymnase vélo randonnée marcher promenade ski skier patin patiner hockey basket ballon balle but gagner perdre score
+            jeu carte musique instrument guitare piano chanter danser lire lecture dessin dessiner peindre photo photographie
+            cinéma soirée fête invité invitation spectacle concert passe-temps vacance camping chasse""",
+        "entries": [
+            W("echecs", "échecs", "A2", ["chess"], "mpl", "nom",
+              [X("On joue aux échecs le dimanche.", "We play chess on Sundays.")], notes="Always plural for the game: jouer aux échecs."),
+            W("jardinage", "jardinage", "A2", ["gardening"], "m", "nom",
+              [X("Mon grand-père adore le jardinage.", "My grandfather loves gardening.")]),
+            W("bricolage", "bricolage", "B1", ["DIY, odd jobs around the house"], "m", "nom",
+              [X("Il fait du bricolage tout le week-end.", "He does DIY all weekend.")], notes="Bricoler: to do odd jobs, to tinker."),
+            W("musculation", "musculation", "B1", ["weight training, bodybuilding"], "f", "nom",
+              [X("Elle fait de la musculation deux fois par semaine.", "She does weight training twice a week.")], notes="Often shortened to la muscu."),
+            W("tricot", "tricot", "B1", ["knitting", "knitted top"], "m", "nom",
+              [X("Ma sœur s'est mise au tricot.", "My sister has taken up knitting.")]),
+            E("faire-du-sport", "faire du sport", "A1", ["to do sport, to exercise"],
+              [X("Je fais du sport tous les matins.", "I exercise every morning.")], type="construction",
+              notes="Faire de + a sport (faire du vélo, de la natation); jouer à + a game (jouer au foot, aux cartes); jouer de + an instrument (jouer du piano)."),
+
+        ],
+    },
+    {
         "id": "work",
         "title": "Work and careers",
         "summary": "Jobs, the office, meetings, contracts and job hunting.",
@@ -50,7 +187,13 @@ TOPICS = [
         "summary_fr": "Emplois, bureau, réunions, contrats et recherche d’emploi.",
         "words": """emploi poste entreprise collègue patron salaire réunion entretien candidature embaucher
             licencier démissionner chômage contrat stage congé promotion syndicat grève retraite dossier tâche
-            compétence #lx-boulot-noun""",
+            compétence #lx-boulot-noun
+            métier profession carrière employeur employé travailleur cadre directeur gérant responsable équipe bureau usine atelier
+            entrepreneur client fournisseur société commerce horaire pause cantine postuler recruter recrutement embauche démission
+            licenciement mission projet objectif délai rapport présentation conférence formation expérience diplôme qualification
+            profil annonce offre:nom prime augmentation paie négociation accord conflit travail agenda courriel signature
+            collaborer gérer diriger organiser planifier négocier convaincre superviser former évaluer compétent efficace sérieux
+            ponctuel disponible autonome stagiaire apprenti apprentissage chômeur indemnité mutation hiérarchie supérieur:nom""",
         "entries": [
             W("salarie", "salarié", "B1", ["employee", "salaried worker"], "m", "nom",
               [X("L'entreprise compte deux cents salariés.", "The company has two hundred employees.")],
@@ -91,17 +234,58 @@ TOPICS = [
             E("cordialement", "cordialement", "A2", ["kind regards", "best regards"],
               [X("Dans l'attente de votre réponse, cordialement, Julie Martin.", "Looking forward to your reply. Kind regards, Julie Martin.")],
               notes="The everyday sign-off for work emails. « Bien à vous » is a little warmer; « Veuillez agréer… » is for formal letters."),
+            E("poser-sa-candidature", "poser sa candidature", "B1", ["to apply (for a job)", "to put oneself forward"],
+              [X("J'ai posé ma candidature pour le poste de comptable.", "I applied for the accountant job.")],
+              notes="Postuler à un poste means the same. Not « appliquer », which is to apply a rule, a method or a cream."),
+            E("entretien-d-embauche", "un entretien d'embauche", "A2", ["a job interview"],
+              [X("J'ai un entretien d'embauche jeudi matin.", "I have a job interview on Thursday morning.")],
+              type="word", gender="m", pos="nom"),
+            W("compte-rendu", "compte rendu", "B1", ["report", "minutes (of a meeting)"], "m", "nom",
+              [X("Qui rédige le compte rendu de la réunion ?", "Who is writing up the minutes of the meeting?")]),
+            W("remuneration", "rémunération", "B2", ["pay", "remuneration"], "f", "nom",
+              [X("La rémunération dépend de l'expérience.", "Pay depends on experience.")]),
+            W("filiale", "filiale", "B2", ["subsidiary (company)"], "f", "nom",
+              [X("Le groupe a une filiale au Canada.", "The group has a subsidiary in Canada.")]),
+            W("interim", "intérim", "B2", ["temping, temporary agency work", "interim (period)"], "m", "nom",
+              [X("Il travaille en intérim depuis six mois.", "He has been temping for six months.")]),
+            W("alternance", "alternance", "B2", ["work-study (alternating between school and a company)"], "f", "nom",
+              [X("Elle fait son master en alternance.", "She is doing her master's as a work-study programme.")], region="fr"),
+            W("motive", "motivé", "A2", ["motivated"], None, "adjectif",
+              [X("Nous cherchons une personne motivée.", "We are looking for a motivated person.")]),
+            W("polyvalent", "polyvalent", "B2", ["versatile", "multi-skilled"], None, "adjectif",
+              [X("Le poste demande quelqu'un de polyvalent.", "The job needs someone versatile.")]),
+            W("deleguer", "déléguer", "B2", ["to delegate"], None, "verbe",
+              [X("Un bon chef sait déléguer.", "A good manager knows how to delegate.")]),
+            W("anciennete", "ancienneté", "B2", ["seniority, length of service"], "f", "nom",
+              [X("Les congés augmentent avec l'ancienneté.", "Leave goes up with length of service.")]),
+            W("retraite-personne", "retraité", "B1", ["retired person, retiree"], "m", "nom",
+              [X("Mon père est retraité depuis l'an dernier.", "My father has been retired since last year.")], notes="Feminine: retraitée."),
+            W("cotisation", "cotisation", "B2", ["contribution (to social security or a pension)", "membership fee"], "f", "nom",
+              [X("Les cotisations sont prélevées sur le salaire.", "Contributions are taken out of your salary.")]),
+            W("classeur", "classeur", "A2", ["ring binder", "filing cabinet"], "m", "nom",
+              [X("Range ces feuilles dans le classeur.", "Put these sheets in the binder.")],
+              notes="In Québec, a ring binder is un cartable, and un classeur is a filing cabinet."),
+            W("photocopieuse", "photocopieuse", "B1", ["photocopier"], "f", "nom",
+              [X("La photocopieuse est encore en panne.", "The photocopier is broken again.")]),
         ],
     },
     {
         "id": "health",
         "title": "Health and medicine",
-        "summary": "Seeing a doctor, symptoms, the pharmacy and the hospital.",
+        "summary": "The body, symptoms and illnesses, seeing a doctor, the pharmacy and the hospital.",
         "title_fr": "Santé et médecine",
-        "summary_fr": "Chez le médecin, symptômes, pharmacie et hôpital.",
+        "summary_fr": "Le corps, symptômes et maladies, chez le médecin, pharmacie et hôpital.",
         "words": """médecin santé maladie douleur fièvre rhume grippe toux blessure ordonnance médicament pharmacie
             hôpital infirmier patient traitement symptôme guérir soigner vaccin piqûre allergie chirurgien
-            opération diagnostic tension cicatrice""",
+            opération diagnostic tension cicatrice
+            malade:adjectif docteur pharmacien clinique urgence ambulance pilule comprimé sirop injection chirurgie anesthésie asthme diabète
+            cancer infection virus bactérie blessé plaie brûlure fracture pansement plâtre béquille handicap handicapé
+            corps tête cerveau visage œil oreille nez bouche dent langue gorge cou épaule bras coude poignet main doigt ongle
+            poitrine cœur poumon estomac ventre foie rein intestin vessie peau os muscle sang veine artère nerf dos genou
+            jambe cheville pied orteil hanche cuisse pouls respiration souffle sommeil insomnie fatigue stress dépression anxiété
+            traiter souffrir tousser saigner vomir respirer avaler enfler opérer examiner prescrire consulter consultation
+            examen analyse échographie remède régime hygiène repos rétablissement guérison accouchement grossesse
+            dentiste psychologue psychiatre pédiatre spécialiste lunette migraine nausée vertige""",
         "entries": [
             E("urgences", "les urgences", "A2", ["A&E", "the emergency room"],
               [X("On l'a emmené aux urgences cette nuit.", "They took him to A&E last night.")],
@@ -142,6 +326,29 @@ TOPICS = [
               [X("Il s'est cassé la jambe au ski.", "He broke his leg skiing.")],
               notes="French uses the definite article for body parts: se casser la jambe, not « sa jambe ».",
               synonyms=[A("se fracturer", "soutenu")]),
+            W("angine", "angine", "B1", ["throat infection, tonsillitis, strep throat"], "f", "nom",
+              [X("Il a une angine, il doit rester au lit.", "He has a throat infection and has to stay in bed.")],
+              notes="Not angina: the heart condition is une angine de poitrine."),
+            W("entorse", "entorse", "B1", ["sprain"], "f", "nom",
+              [X("Je me suis fait une entorse à la cheville.", "I sprained my ankle.")]),
+            W("mutuelle", "mutuelle", "B1", ["top-up health insurance"], "f", "nom",
+              [X("Ma mutuelle rembourse une partie des lunettes.", "My top-up insurance pays back part of the cost of glasses.")], region="fr",
+              notes="It pays what the state health insurance (la Sécurité sociale) does not."),
+            W("sage-femme", "sage-femme", "B1", ["midwife"], "f", "nom",
+              [X("La sage-femme a suivi toute la grossesse.", "The midwife followed the whole pregnancy.")],
+              notes="Plural: sages-femmes. The word is also used for men who do the job."),
+            W("radiographie", "radiographie", "B1", ["X-ray (the exam or the image)"], "f", "nom",
+              [X("Le médecin a demandé une radiographie du poignet.", "The doctor asked for an X-ray of the wrist.")],
+              notes="Often shortened to une radio."),
+            W("kinesitherapeute", "kinésithérapeute", "B2", ["physiotherapist, physical therapist"], "m", "nom",
+              [X("Après l'opération, il voit un kinésithérapeute deux fois par semaine.", "After the operation he sees a physiotherapist twice a week.")],
+              region="fr", notes="Usually shortened to kiné. In Québec: physiothérapeute, or physio."),
+            W("ophtalmologue", "ophtalmologue", "B2", ["eye doctor, ophthalmologist"], "m", "nom",
+              [X("J'ai rendez-vous chez l'ophtalmologue mardi.", "I have an eye doctor's appointment on Tuesday.")],
+              notes="Often shortened to ophtalmo. In Québec, routine eye tests are usually done by an optométriste."),
+            W("tension-arterielle", "tension artérielle", "B2", ["blood pressure"], "f", "nom",
+              [X("L'infirmière prend votre tension artérielle.", "The nurse takes your blood pressure.")],
+              notes="Day to day, people just say la tension: avoir de la tension, to have high blood pressure."),
         ],
     },
     {
@@ -151,7 +358,11 @@ TOPICS = [
         "title_fr": "Voyages et transports",
         "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements.",
         "words": """voyage billet gare aéroport vol valise bagage passeport réservation correspondance quai retard
-            douane séjour étranger carte itinéraire embouteillage location annuler #lx-aller-retour-noun #char""",
+            douane séjour étranger carte itinéraire embouteillage location annuler #lx-aller-retour-noun #char
+            vacance voyager touriste tourisme excursion visite guide destination aller:nom retour ticket réserver visa frontière avion
+            décoller atterrir embarquement pilote hôtesse train wagon métro bus autobus arrêt station taxi voiture conducteur
+            permis autoroute route essence parking stationner panne bateau ferry port croisière vélo moto trottoir carrefour
+            hôtel auberge camping accueil réception plage montagne mer campagne capitale région départ arrivée direction""",
         "entries": [
             W("hebergement", "hébergement", "B1", ["accommodation", "lodging"], "m", "nom",
               [X("L'hébergement est compris dans le prix.", "Accommodation is included in the price.")]),
@@ -177,6 +388,16 @@ TOPICS = [
             E("heure-de-pointe", "l'heure de pointe", "B1", ["rush hour"],
               [X("Évite le métro à l'heure de pointe.", "Avoid the metro at rush hour.")],
               type="word", gender="f", pos="nom"),
+            W("escale", "escale", "B1", ["stopover, layover"], "f", "nom",
+              [X("Le vol fait une escale à Montréal.", "The flight has a stopover in Montréal.")]),
+            W("tramway", "tramway", "A2", ["tram, streetcar"], "m", "nom",
+              [X("Prenez le tramway jusqu'au centre.", "Take the tram to the centre.")], notes="Often shortened to tram."),
+            W("peage", "péage", "B1", ["toll", "toll booth"], "m", "nom",
+              [X("Il y a un péage sur cette autoroute.", "There is a toll on this motorway.")]),
+            W("pieton", "piéton", "A2", ["pedestrian"], "m", "nom",
+              [X("Cette rue est réservée aux piétons.", "This street is for pedestrians only.")]),
+            W("rond-point", "rond-point", "A2", ["roundabout, traffic circle"], "m", "nom",
+              [X("Au rond-point, prenez la deuxième sortie.", "At the roundabout, take the second exit.")]),
         ],
     },
     {
@@ -186,7 +407,13 @@ TOPICS = [
         "title_fr": "Cuisine et alimentation",
         "summary_fr": "Repas, courses, recettes et restaurants.",
         "words": """repas petit-déjeuner déjeuner dîner cuisine recette plat entrée dessert boulangerie épicerie
-            légume viande poisson fromage goût cuire four casserole poêle addition pourboire #depanneur #bon-appetit""",
+            légume viande poisson fromage goût cuire four casserole poêle addition pourboire #depanneur #bon-appetit
+            nourriture souper goûter:nom cuisinier ingrédient menu pain baguette croissant beurre lait yaourt œuf bœuf porc poulet
+            agneau jambon saumon thon fruit pomme poire banane orange citron fraise cerise raisin ananas carotte tomate salade
+            oignon ail haricot riz farine sucre sel poivre huile vinaigre moutarde sauce soupe gâteau tarte chocolat bonbon
+            confiture miel café thé jus vin bière boisson bouillir frire griller rôtir mélanger éplucher verser assiette verre tasse
+            bol fourchette couteau frigo réfrigérateur congélateur restaurant serveur boucherie supermarché délicieux sucré amer
+            épicé végétarien bio pâte""",
         "entries": [
             E("repas-quebec", "déjeuner, dîner, souper", "A2", ["breakfast, lunch, dinner (in Québec)"],
               [X("On soupe à six heures chez nous.", "We have dinner at six at our place.")],
@@ -214,6 +441,19 @@ TOPICS = [
               [X("Je prends le menu du jour.", "I'll have today's set menu."),
                X("On peut voir la carte ?", "Can we see the menu?")],
               notes="La carte is the full list of dishes; le menu is a fixed-price set of courses.", uses=["order"]),
+            W("saucisson", "saucisson", "A2", ["dry-cured sausage"], "m", "nom",
+              [X("On a pris du pain, du fromage et du saucisson.", "We got bread, cheese and dry sausage.")]),
+            W("sale", "salé", "A2", ["salty", "savoury"], None, "adjectif",
+              [X("Tu préfères le sucré ou le salé ?", "Do you prefer sweet or savoury?")]),
+            W("cuillere", "cuillère", "A1", ["spoon"], "f", "nom",
+              [X("Il me faut une cuillère pour la soupe.", "I need a spoon for the soup.")], notes="Also spelled cuiller. Une cuillère à soupe: a tablespoon."),
+            W("petits-pois", "petits pois", "A2", ["peas"], "mpl", "nom",
+              [X("Je fais des petits pois avec des carottes.", "I'm making peas and carrots.")]),
+            W("peche-fruit", "pêche", "A2", ["peach", "fishing"], "f", "nom",
+              [X("Les pêches sont bien mûres cette semaine.", "The peaches are nice and ripe this week.")],
+              notes="The same word means fishing: aller à la pêche, to go fishing."),
+            W("vegan", "végan", "B1", ["vegan"], None, "adjectif",
+              [X("Ce restaurant a un menu végan.", "This restaurant has a vegan menu.")], notes="Also végétalien."),
         ],
     },
     {
@@ -223,7 +463,11 @@ TOPICS = [
         "title_fr": "Logement et maison",
         "summary_fr": "Location, déménagement, pièces et petits travaux.",
         "words": """logement appartement loyer propriétaire locataire bail déménager quartier voisin chambre salon
-            étage ascenseur chauffage fuite caution emménager bricoler""",
+            étage ascenseur chauffage fuite caution emménager bricoler
+            maison immeuble agence déménagement couloir escalier rez-de-chaussée cave grenier garage jardin balcon terrasse toit mur
+            plafond porte fenêtre volet serrure sonnette meuble lit chaise fauteuil canapé armoire placard lampe tapis rideau
+            miroir électricité gaz facture réparer plombier banlieue ménage aspirateur balai poubelle nettoyer ranger:verbe
+            repasser lessive linge toilette""",
         "entries": [
             W("salle-de-bains", "salle de bains", "A1", ["bathroom"], "f", "nom",
               [X("La salle de bains est au fond du couloir.", "The bathroom is at the end of the hall.")],
@@ -250,6 +494,10 @@ TOPICS = [
             E("se-sentir-chez-soi", "se sentir chez soi", "B1", ["to feel at home"],
               [X("Après six mois, je me sens enfin chez moi à Montréal.", "After six months, I finally feel at home in Montréal.")],
               notes="« Fais comme chez toi » is what you say to a guest.", uses=["welcome"]),
+            W("etagere", "étagère", "A2", ["shelf", "shelving unit"], "f", "nom",
+              [X("Pose les livres sur l'étagère.", "Put the books on the shelf.")]),
+            W("electricien", "électricien", "A2", ["electrician"], "m", "nom",
+              [X("On a appelé un électricien pour la panne.", "We called an electrician about the power cut.")]),
         ],
     },
     {
@@ -258,8 +506,10 @@ TOPICS = [
         "summary": "Bank accounts, payments, loans, budgets and taxes.",
         "title_fr": "Argent et banque",
         "summary_fr": "Comptes, paiements, prêts, budget et impôts.",
-        "words": """argent banque compte monnaie payer dépenser économiser prêt emprunt intérêt dette facture impôt
-            budget retrait épargne rembourser #couter-les-yeux""",
+        "words": """argent banque compte monnaie payer dépenser économiser prêt:nom emprunt intérêt dette facture impôt
+            budget retrait épargne rembourser #couter-les-yeux
+            billet pièce euro dollar centime crédit taux chèque distributeur guichet coûter acheter vendre emprunter prêter prix
+            tarif réduction solde promotion revenu taxe frais:nom cher riche:adjectif pauvre:adjectif gratuit investir investissement bourse économie""",
         "entries": [
             W("carte-bancaire", "carte bancaire", "A2", ["bank card", "debit card"], "f", "nom",
               [X("Je peux payer par carte bancaire ?", "Can I pay by card?")],
@@ -299,7 +549,9 @@ TOPICS = [
         "title_fr": "Droit et démarches",
         "summary_fr": "Paperasse, droits, tribunaux et démarches officielles.",
         "words": """loi droit avocat juge tribunal procès plainte témoin coupable:adjectif innocent:adjectif amende contravention
-            formulaire démarche mairie permis signer""",
+            formulaire démarche mairie permis signer
+            justice police policier gendarme crime délit vol voleur victime accusé prison peine condamner arrêter enquête preuve contrat
+            demande administration déclaration document certificat citoyen étranger papier""",
         "entries": [
             W("justificatif", "justificatif", "B2", ["supporting document", "proof"], "m", "nom",
               [X("Il faut un justificatif de domicile de moins de trois mois.", "You need proof of address less than three months old.")],
@@ -331,6 +583,12 @@ TOPICS = [
             E("delai-de-retractation", "un délai de rétractation", "C1", ["a cooling-off period"],
               [X("Vous disposez d'un délai de rétractation de quatorze jours.", "You have a fourteen-day cooling-off period.")],
               type="word", gender="m", pos="nom", register="soutenu"),
+            W("nationalite", "nationalité", "A2", ["nationality, citizenship"], "f", "nom",
+              [X("Elle a la double nationalité.", "She has dual citizenship.")]),
+            W("attestation", "attestation", "B1", ["certificate, written proof", "statement"], "f", "nom",
+              [X("Demandez une attestation à votre employeur.", "Ask your employer for a written certificate.")]),
+            W("carte-d-identite", "carte d'identité", "A2", ["identity card"], "f", "nom",
+              [X("Vous avez une carte d'identité ou un passeport ?", "Do you have an identity card or a passport?")]),
         ],
     },
     {
@@ -340,7 +598,9 @@ TOPICS = [
         "title_fr": "Technologie et Internet",
         "summary_fr": "Téléphones, ordinateurs, applis, comptes et vie en ligne.",
         "words": """ordinateur portable écran clavier logiciel application fichier télécharger réseau imprimante
-            batterie recharger sauvegarder pirater dossier #courriel""",
+            batterie recharger sauvegarder pirater dossier #courriel
+            téléphone souris internet site message compte connexion connecter installer photo vidéo caméra appareil chargeur câble
+            programme code informatique intelligence robot numérique donnée""",
         "entries": [
             W("mot-de-passe", "mot de passe", "A2", ["password"], "m", "nom",
               [X("J'ai encore oublié mon mot de passe.", "I've forgotten my password again.")]),
@@ -365,6 +625,17 @@ TOPICS = [
               type="word", pos="verbe"),
             E("cliquer-sur", "cliquer sur", "A2", ["to click on"],
               [X("Cliquez sur le lien pour confirmer.", "Click the link to confirm.")]),
+            W("wifi", "wifi", "A1", ["Wi-Fi"], "m", "nom",
+              [X("Quel est le mot de passe du wifi ?", "What's the Wi-Fi password?")], notes="Also written wi-fi."),
+            W("identifiant", "identifiant", "B1", ["username, login"], "m", "nom",
+              [X("Entrez votre identifiant et votre mot de passe.", "Enter your username and password.")]),
+            W("informaticien", "informaticien", "B1", ["IT specialist, computer scientist"], "m", "nom",
+              [X("Mon frère est informaticien dans une banque.", "My brother works in IT at a bank.")], notes="Feminine: informaticienne."),
+            W("cle-usb", "clé USB", "A2", ["USB stick, flash drive"], "f", "nom",
+              [X("J'ai mis le fichier sur une clé USB.", "I put the file on a USB stick.")]),
+            E("mettre-a-jour", "mettre à jour", "B1", ["to update"],
+              [X("Il faut mettre à jour l'application.", "You need to update the app.")], type="word", pos="verbe",
+              notes="The noun is une mise à jour, an update."),
         ],
     },
     {
@@ -374,7 +645,9 @@ TOPICS = [
         "title_fr": "Nature et environnement",
         "summary_fr": "Climat, pollution, recyclage et monde naturel.",
         "words": """environnement nature climat réchauffement pollution déchet recycler énergie ressource espèce
-            forêt inondation tempête carbone durable gaspiller protéger jetable""",
+            forêt inondation tempête carbone durable gaspiller protéger jetable
+            planète terre polluer soleil vent arbre fleur plante herbe animal oiseau insecte océan rivière lac désert glacier île
+            parc sauvegarder""",
         "entries": [
             W("secheresse", "sécheresse", "B2", ["drought"], "f", "nom",
               [X("La sécheresse menace les récoltes.", "The drought is threatening the harvest.")]),
@@ -399,6 +672,12 @@ TOPICS = [
             E("canicule", "une canicule", "B1", ["a heatwave"],
               [X("Pendant la canicule, buvez beaucoup d'eau.", "During the heatwave, drink plenty of water.")],
               type="word", gender="f", pos="nom", synonyms=[A("une vague de chaleur")]),
+            W("recyclage", "recyclage", "B1", ["recycling"], "m", "nom",
+              [X("Le verre va au recyclage.", "Glass goes in the recycling.")]),
+            W("ecologie", "écologie", "B1", ["ecology", "environmentalism"], "f", "nom",
+              [X("L'écologie est au cœur du débat.", "The environment is at the heart of the debate.")]),
+            W("ecologique", "écologique", "B1", ["ecological", "environmentally friendly"], None, "adjectif",
+              [X("Le vélo est un moyen de transport écologique.", "Cycling is an environmentally friendly way to get around.")]),
         ],
     },
     {
@@ -509,7 +788,10 @@ TOPICS = [
         "title_fr": "Sentiments et relations",
         "summary_fr": "Humeurs, émotions, amitié, amour et conflits.",
         "words": """heureux triste fâché inquiet fier jaloux déçu gêné colère peur honte fierté confiance ami couple
-            dispute rupture amitié #avoir-le-cafard #avoir-le-trac #en-avoir-marre #tomber-amoureux #poser-un-lapin""",
+            dispute rupture amitié #avoir-le-cafard #avoir-le-trac #en-avoir-marre #tomber-amoureux #poser-un-lapin
+            amour copain mari femme époux mariage divorce famille parent père mère frère sœur enfant fils fille cousin oncle tante
+            grand-père grand-mère content timide nerveux calme:adjectif surpris aimer adorer détester haïr embrasser disputer
+            pardonner rire:verbe pleurer sourire:verbe""",
         "entries": [
             W("soulage", "soulagé", "B2", ["relieved"], pos="adjectif",
               ex=[X("Je suis soulagé que tout se soit bien passé.", "I'm relieved it all went well.")]),
@@ -530,6 +812,9 @@ TOPICS = [
               region="qc", register="familier",
               variants=[A("mon copain / ma copine", "courant", "fr"), A("mon mec / ma meuf", "familier", "fr")],
               notes="In Québec « un chum » can also mean a male friend; context makes it clear."),
+            W("petit-ami", "petit ami", "A2", ["boyfriend"], "m", "nom",
+              [X("Elle nous a présenté son petit ami.", "She introduced us to her boyfriend.")],
+              notes="Feminine: petite amie. In Québec, people say mon chum and ma blonde."),
         ],
     },
     {
@@ -539,7 +824,10 @@ TOPICS = [
         "title_fr": "École et études",
         "summary_fr": "École, université, examens et apprentissage.",
         "words": """école lycée université étudiant professeur cours examen note bourse inscription réussir échouer
-            réviser apprendre rentrée #lx-fac-noun #lx-bac-noun #lx-matiere-noun #lx-diplome-noun""",
+            réviser apprendre rentrée #lx-fac-noun #lx-bac-noun #lx-matiere-noun #lx-diplome-noun
+            collège élève prof maître maîtresse classe leçon devoir:nom exercice contrôle bulletin licence master doctorat histoire
+            physique:nom chimie biologie langue cahier stylo crayon gomme règle tableau bibliothèque étudier enseigner redoubler
+            inscrire science""",
         "entries": [
             W("devoirs", "devoirs", "A2", ["homework"], "mpl", "nom",
               [X("Tu as fini tes devoirs ?", "Have you finished your homework?")]),
@@ -558,6 +846,15 @@ TOPICS = [
             E("avoir-la-moyenne", "avoir la moyenne", "B1", ["to get a pass mark"],
               [X("Il a eu tout juste la moyenne en anglais.", "He only just passed in English.")],
               region="fr", notes="French marks are out of 20; the pass mark is 10."),
+            W("maths", "maths", "A1", ["maths, math"], "fpl", "nom",
+              [X("J'ai un contrôle de maths demain.", "I have a maths test tomorrow.")], notes="Short for les mathématiques."),
+            W("geographie", "géographie", "A2", ["geography"], "f", "nom",
+              [X("En géographie, on étudie les fleuves.", "In geography we are studying rivers.")]),
+            W("recreation", "récréation", "A2", ["break, recess (at school)"], "f", "nom",
+              [X("Les enfants jouent dans la cour pendant la récréation.", "The children play in the yard at break.")], notes="Usually shortened to la récré."),
+            W("cartable", "cartable", "A2", ["school bag, satchel"], "m", "nom",
+              [X("Il a oublié son cartable dans le bus.", "He left his school bag on the bus.")],
+              notes="In Québec, un cartable is a ring binder, and a school bag is un sac d'école."),
         ],
     },
     {

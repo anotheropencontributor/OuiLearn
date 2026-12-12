@@ -113,6 +113,23 @@ class StudyRepositoryTest {
     }
 
     @Test
+    fun swearWordsNeverComeUpUnasked() = runBlocking {
+        // Children use the app: an unlisted word is never a new card or part of a level until the
+        // learner adds it themselves from Browse.
+        val swear = Entry(id = "s1", type = EntryType.Word, level = Level.A2, term = "juron", en = listOf("swear word"), unlisted = true)
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = listOf(swear)))
+        val plenty = settings.copy(newPerDay = 30, levels = setOf(Level.A2), types = setOf(EntryType.Word))
+        val regions = plenty.regionsToStudy.map { it.name }
+        assertTrue(repo.buildQueue(plenty).none { it.entryId == "s1" })
+        assertEquals(20, freshCount(plenty))
+        assertEquals(20, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
+
+        repo.prioritise("s1")
+        assertEquals("s1", repo.buildQueue(plenty).first().entryId)
+        assertEquals(21, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
+    }
+
+    @Test
     fun topicsChosenFirstComeBeforeEverythingElse() = runBlocking {
         val health = (1..3).map { Entry(id = "h$it", type = EntryType.Word, level = Level.B1, term = "santé$it", en = listOf("health $it")) }
         val work = (1..3).map { Entry(id = "k$it", type = EntryType.Word, level = Level.A2, term = "travail$it", en = listOf("work $it")) }

@@ -73,6 +73,7 @@ entry ca-va-bien
 entry ca-va-bien-aller
 entry capoter
 entry casser-les-pieds
+entry ce-n-est-que
 entry cela-dit
 entry cellulaire
 entry cerne
@@ -165,6 +166,8 @@ entry hemisphere
 entry icone
 entry il-me-semble
 entry il-n-empeche
+entry il-n-y-a-qu-a
+entry il-n-y-a-que
 entry il-s-agit-de
 entry il-s-en-faut-de-peu
 entry il-y-a

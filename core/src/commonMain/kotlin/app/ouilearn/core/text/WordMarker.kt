@@ -292,7 +292,8 @@ class WordMarker(
                     out += TextWord(tokens[i].start, tokens[i].end, tokens[i].text, word)
                     for (j in i + 1 until i + n - 1) {
                         val t = tokens[j]
-                        out += TextWord(t.start, t.end, t.text, single(t.text, determinerBefore(text, tokens, j)))
+                        val part = t.text == "plus" && j == i + n - 2 && word.id == GrammarWords.PREFIX + "ne... plus que"
+                        out += TextWord(t.start, t.end, t.text, if (part) word else single(t.text, determinerBefore(text, tokens, j)))
                     }
                     val last = tokens[i + n - 1]
                     out += TextWord(last.start, last.end, last.text, word)
@@ -371,16 +372,32 @@ class WordMarker(
         // Discontinuous idiomatic negations where the second word's standalone meaning misleads:
         // « ne ... que » (only), « ne ... plus » (no longer), « ne ... guère » (hardly), « ne ... point » (not at all).
         if (first == "ne" || first == "n") {
+            // A negation that is its own expression stays one unit: « tu n'as qu'à » is « n'avoir qu'à »
+            // and « il ne fait que » is « ne faire que », not ne… que around a verb.
+            val clitics = slice.drop(1).takeWhile { it.text in NEG_CLITICS }.joinToString("") { it.text + " " }
+            val verbAt = 1 + slice.drop(1).takeWhile { it.text in NEG_CLITICS }.size
+            if (verbAt < slice.size - 1) {
+                val rest = slice.drop(verbAt + 1).joinToString(" ") { it.text }
+                for (lemma in verbLemmas(slice[verbAt].text, includeSelf = true)) {
+                    for (ne in listOf("ne", "n")) {
+                        lookupExpression("$ne $clitics$lemma $rest")?.let { return it }
+                        if (slice.last().text in ELIDED_FINAL) lookupExpression("$ne $clitics$lemma ${rest}e")?.let { return it }
+                    }
+                }
+            }
             val last = slice.last().text
-            val negKey = when (last) {
-                "que", "qu" -> "ne que"
-                "plus" -> "ne plus"
-                "guère" -> "ne guère"
-                "point" -> "ne point"
+            // « elle ne mange plus que des légumes »: plus and que together are « now only ».
+            val plusQue = (last == "que" || last == "qu") && slice.size >= 4 && slice[slice.size - 2].text == "plus"
+            val negKey = when {
+                plusQue -> "ne plus que"
+                last == "que" || last == "qu" -> "ne que"
+                last == "plus" -> "ne plus"
+                last == "guère" -> "ne guère"
+                last == "point" -> "ne point"
                 else -> null
             }
             if (negKey != null) {
-                val mid = slice.subList(1, slice.size - 1).dropWhile { it.text in NEG_CLITICS }
+                val mid = slice.subList(1, slice.size - if (plusQue) 2 else 1).dropWhile { it.text in NEG_CLITICS }
                 val matches = (mid.size == 1 && verbLemmas(mid[0].text, includeSelf = true).isNotEmpty()) ||
                     (mid.size == 2 && mid[0].text in COMPOUND_AUX && verbLemmas(mid[1].text, includeSelf = true).isNotEmpty())
                 if (matches) {
@@ -631,6 +648,7 @@ class WordMarker(
             GrammarWords.PREFIX + "ne... plus",
             GrammarWords.PREFIX + "ne... guère",
             GrammarWords.PREFIX + "ne... point",
+            GrammarWords.PREFIX + "ne... plus que",
         )
         private val COMPARABLE = setOf("adjectif", "adverbe")
         private val NEG_CLITICS = setOf("y", "en", "le", "la", "les", "l", "me", "m", "te", "t", "se", "s", "lui", "leur", "nous", "vous")

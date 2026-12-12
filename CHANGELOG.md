@@ -10,6 +10,7 @@ Grammar words tappable in Browse, word taps that split *ne… que* from its verb
 
 - Grammar words in Browse can be tapped, and a card spelled like a grammar word keeps the grammar meaning beside it: **neuf** shows nine as well as brand new, and the same goes for mille, cent, car, moi, par, contre and others.
 - In **n'allait que**, tapping **n'** or **que** explains *ne… que*, and tapping **allait** shows *aller*. The same holds for *ne… plus*, *ne… guère* and *ne… point*, also around compound tenses.
+- A negation that is an expression of its own stays one word to tap: **tu n'as qu'à**, **il ne fait que**, and the new cards **ce n'est que** (it's only, not until), **il n'y a que** and **il n'y a qu'à**. *Ne… plus que* (now only) is recognised too.
 - **J'ai plus de temps** no longer reads as *plaire*, and **au plus jeune** no longer reads as *au plus* (at most).
 
 ### Levels and content

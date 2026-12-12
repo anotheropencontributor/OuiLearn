@@ -15,6 +15,13 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -43,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.ouilearn.R
 import app.ouilearn.core.text.VerbAuxiliary
@@ -50,7 +58,9 @@ import app.ouilearn.core.text.VerbConjugation
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.theme.ExampleStyle
+import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.animMs
 
 /**
  * Expandable verb conjugation card for [EntryScreen]. Shows the auxiliary and past participle at a
@@ -73,7 +83,10 @@ fun ConjugationSection(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clickable { expanded = !expanded }
+                    .clickable(
+                        onClickLabel = stringResource(if (expanded) R.string.conjugation_hide else R.string.conjugation_show),
+                        role = Role.Button,
+                    ) { expanded = !expanded }
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -92,12 +105,16 @@ fun ConjugationSection(
                 }
                 Icon(
                     if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = stringResource(
-                        if (expanded) R.string.conjugation_hide else R.string.conjugation_show,
-                    ),
+                    contentDescription = null,
                 )
             }
-            AnimatedVisibility(visible = expanded) {
+            val animate = LocalAnimations.current
+            val ms = animMs(250)
+            AnimatedVisibility(
+                visible = expanded,
+                enter = if (animate) fadeIn(tween(ms)) + expandVertically(tween(ms)) else EnterTransition.None,
+                exit = if (animate) fadeOut(tween(ms)) + shrinkVertically(tween(ms)) else ExitTransition.None,
+            ) {
                 Column(
                     Modifier
                         .fillMaxWidth()

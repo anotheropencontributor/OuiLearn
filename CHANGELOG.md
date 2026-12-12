@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 1.0.0-rc.11 (versionCode 14)
 
-Grammar words listed and tappable like any word in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, six new topics and about 600 topic words, seven false friends, endless conjugation practice, practice counts kept in backups, and progress that is saved even when you leave a screen at once.
+Grammar words listed and tappable like any word in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards and lists, clearer glosses, the Canadian Charter credited and quoted in full, six new topics and about 600 topic words, seven false friends, endless conjugation practice, practice counts kept in backups, and progress that is saved even when you leave a screen at once.
 
 ### Words and taps
 
@@ -13,6 +13,9 @@ Grammar words listed and tappable like any word in Browse, word taps that split 
 - A negation that is an expression of its own stays one word to tap: **tu n'as qu'à**, **il ne fait que**, and the new cards **ce n'est que** (it's only, not until), **il n'y a que** and **il n'y a qu'à**. *Ne… plus que* (now only) is recognised too.
 - **J'ai plus de temps** no longer reads as *plaire*, and **au plus jeune** no longer reads as *au plus* (at most).
 - **Il n'y avait que**, **il n'y aura qu'à** and **ce n'était que** are recognised as the expressions *il n'y a que*, *il n'y a qu'à* and *ce n'est que* in any tense, not only the present.
+- Browse finds accented verb forms and grammar words however they are typed: **été** and **fûmes** now show *être* when verb forms are listed. Before, a search with an accent missed them unless the infinitive happened to contain the same letters.
+- Swear words show in Browse only when the whole word or one of its meanings is searched for, or once started. Before, typing a single letter listed them among the results.
+- The **Conjugations** header on a word's page tells screen readers it is a button that shows or hides the tables, and it and the scroll arrow on long screens follow the **Animations** setting.
 
 ### Levels and content
 

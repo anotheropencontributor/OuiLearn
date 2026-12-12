@@ -55,4 +55,20 @@ class BrowseSearchTest {
         assertTrue(BrowseSearch("la").matches(text("la", "the")))
         assertFalse(BrowseSearch("le").isEmpty)
     }
+
+    @Test
+    fun writtenTextIsComparedWithoutAccentsOrCapitals() {
+        assertTrue(BrowseSearch("été").matchesText("été | être | to be"))
+        assertTrue(BrowseSearch("Fûmes").matchesText("fûmes"))
+    }
+
+    @Test
+    fun aFewLettersAreNotTheWholeWord() {
+        assertTrue(BrowseSearch("maison").isWhole(maison))
+        assertTrue(BrowseSearch("house").isWhole(maison))
+        assertTrue(BrowseSearch("la maison").isWhole(maison))
+        assertFalse(BrowseSearch("mai").isWhole(maison))
+        assertFalse(BrowseSearch("hou").isWhole(maison))
+        assertFalse(BrowseSearch("").isWhole(maison))
+    }
 }

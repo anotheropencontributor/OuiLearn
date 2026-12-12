@@ -15,6 +15,9 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.ScrollState
@@ -25,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
@@ -51,6 +55,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.ouilearn.R
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.animMs
 import kotlinx.coroutines.launch
 
 /**
@@ -67,6 +73,7 @@ fun ScrollCueBox(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val animate = LocalAnimations.current
     val thumbColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
     val minOverflowPx = with(LocalDensity.current) { 24.dp.roundToPx() }
     val fallbackStepPx = with(LocalDensity.current) { 260.dp.roundToPx() }
@@ -111,7 +118,7 @@ fun ScrollCueBox(
                 val step = if (state.viewportSize > 0) (state.viewportSize * 0.72f).toInt() else fallbackStepPx
                 scope.launch {
                     val target = (state.value + step).coerceAtMost(state.maxValue)
-                    state.animateScrollTo(target)
+                    if (animate) state.animateScrollTo(target) else state.scrollTo(target)
                 }
             },
         )
@@ -130,6 +137,7 @@ fun LazyScrollCueBox(
     content: @Composable BoxScope.() -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    val animate = LocalAnimations.current
     val minOverflowPx = with(LocalDensity.current) { 24.dp.roundToPx() }
     val fallbackStepPx = with(LocalDensity.current) { 260.dp.toPx() }
     val showMore by remember(state, minOverflowPx) {
@@ -153,7 +161,7 @@ fun LazyScrollCueBox(
             onScrollDown = {
                 val vp = state.layoutInfo.viewportSize.height
                 val step = if (vp > 0) vp * 0.72f else fallbackStepPx
-                scope.launch { state.animateScrollBy(step) }
+                scope.launch { if (animate) state.animateScrollBy(step) else state.scrollBy(step) }
             },
         )
     }
@@ -165,10 +173,12 @@ private fun BoxScope.BottomScrollFade(
     fadeColor: Color,
     onScrollDown: () -> Unit,
 ) {
+    val animate = LocalAnimations.current
+    val ms = animMs(200)
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(),
-        exit = fadeOut(),
+        enter = if (animate) fadeIn(tween(ms)) else EnterTransition.None,
+        exit = if (animate) fadeOut(tween(ms)) else ExitTransition.None,
         modifier = Modifier
             .align(Alignment.BottomCenter)
             .fillMaxWidth(),

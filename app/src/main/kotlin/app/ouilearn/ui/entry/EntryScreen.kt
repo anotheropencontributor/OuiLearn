@@ -309,6 +309,19 @@ fun EntryScreen(
             } else if (WordTools.statusOf(state.cards) == WordStatus.Queued) {
                 Text(stringResource(R.string.word_status_queued), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
             }
+            if (entry.unlisted && state.cards.none { it.priority > 0 }) {
+                val started = state.cards.any { it.state != CardState.New }
+                Text(
+                    stringResource(if (started) R.string.entry_unlisted_paused else R.string.entry_unlisted),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (started) {
+                    OutlinedButton(onClick = vm::learn, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                        Text(stringResource(R.string.entry_unlisted_keep))
+                    }
+                }
+            }
             state.cards.sortedBy { it.direction }.forEach { CardSummary(it) }
             if (state.cards.any { it.state != CardState.New || it.flag != Flag.None || it.priority > 0 }) {
                 OutlinedButton(onClick = { confirmReset = true }) { Text(stringResource(R.string.entry_reset)) }

@@ -76,6 +76,21 @@ SYNONYM_FIXES = {
     ("baby-sitter", "gardien m"): {"term": "gardien", "region": "qc"},
     ("tong", "gougonne"): {"term": "gougoune", "register": "familier", "region": "qc"},
 }
+# Examples are left out when the English swears or the French uses a word from tools/unlisted.tsv,
+# so cards a child may see stay clean. The swearing words themselves are unlisted cards.
+SWEARING = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|cunt|dick|cock|pussy|arse\w*|asshole|bastard|whore|slut|piss\w*|"
+                      r"bollocks|wank\w*|tits?|boobs?|twat|crap\w*|damn\w*|goddamn|bloody|penis|horny)\b", re.IGNORECASE)
+UNLISTED_TERMS = {line.split("#", 1)[1].split("(")[0].strip()
+                  for line in (Path(__file__).with_name("unlisted.tsv")).read_text(encoding="utf-8").splitlines()
+                  if line.strip() and not line.startswith("#") and "#" in line} - {"a", "baiser", "cochon", "monté"}
+# (Those four have a listed homograph: a, avoir; un baiser, a kiss; un cochon, a pig; monté, climbed.)
+WORD = re.compile(r"[a-zàâäçéèêëîïôöùûüÿœæ]+")
+
+
+def swears(fr, en):
+    return bool(SWEARING.search(en)) or any(w in UNLISTED_TERMS for w in WORD.findall(fr.lower()))
+
+
 # Synonyms no longer in use, such as « aéroplane » for « avion ».
 OLD_TAGS = {"obsolete", "archaic"}
 RARE_TAGS = {"slang", "colloquial", "dated", "regional", "dialectal", "Quebec", "Louisiana", "Belgium", "Switzerland", "Africa"}
@@ -228,7 +243,8 @@ def alternatives(items, term, limit):
             continue
         seen.add(word)
         tags = set(item.get("tags", []))
-        if tags & OLD_TAGS or elsewhere(tags) or SYNONYM_FIXES.get((term, word), word) is None:
+        if tags & OLD_TAGS or "vulgar" in tags or word in UNLISTED_TERMS or elsewhere(tags) \
+                or SYNONYM_FIXES.get((term, word), word) is None:
             continue
         if (term, word) in SYNONYM_FIXES:
             fixed = SYNONYM_FIXES[(term, word)]
@@ -335,7 +351,7 @@ def examples_for(senses):
             en = dialogue(en)
             if not en:
                 continue
-            if len(fr) <= 140 and len(en) <= 160:
+            if len(fr) <= 140 and len(en) <= 160 and not swears(fr, en):
                 examples.append({"fr": fr, "en": en})
             if len(examples) == 2:
                 return examples

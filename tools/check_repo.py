@@ -200,6 +200,33 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
                 errors.append(("CEFR overrides", f"tools/cefr_overrides.tsv:{lineno}: {eid} is {entry.get('level')} in deck, expected {level} (run apply_cefr_overrides.py)"))
 
 
+    # Unlisted entries (tools/unlisted.tsv) must be marked in the decks and kept out of topics.
+    unlisted_path = ROOT / "tools/unlisted.tsv"
+    if unlisted_path.exists():
+        listed_ids = {line.split("\t")[0].strip() for line in unlisted_path.read_text(encoding="utf-8").splitlines()
+                      if line.strip() and not line.startswith("#")}
+        for eid in sorted(listed_ids):
+            if eid not in all_entries:
+                errors.append(("Unlisted", f"tools/unlisted.tsv: unknown entry {eid}"))
+            elif not all_entries[eid].get("unlisted"):
+                errors.append(("Unlisted", f"{eid} is in tools/unlisted.tsv but not marked (run apply_unlisted.py)"))
+        for eid, entry in all_entries.items():
+            if entry.get("unlisted") and eid not in listed_ids:
+                errors.append(("Unlisted", f"{eid} is marked unlisted but not in tools/unlisted.tsv"))
+        for eid, entry in all_entries.items():
+            if entry.get("unlisted"):
+                continue
+            for field in ("synonyms", "antonyms", "variants"):
+                for alt in entry.get(field, []):
+                    if alt.get("register") == "vulgaire":
+                        errors.append(("Unlisted", f"{eid} lists the vulgar {field[:-1]} « {alt['term']} »; vulgar words only go on unlisted cards"))
+        topics = json.loads((DECK_DIR / "topics.json").read_text(encoding="utf-8"))
+        for topic in topics.get("topics", []):
+            for eid in topic["entries"]:
+                if eid in listed_ids:
+                    errors.append(("Unlisted", f"topic {topic['id']} lists the unlisted entry {eid}"))
+
+
 def check_settings_and_docs(errors: list[tuple[str, str]]) -> None:
     # 1. Every DataStore key in SettingsRepository.Keys must be both read() and write() so backups never drop a setting.
     sr_text = (ROOT / "app/src/main/kotlin/app/ouilearn/data/SettingsRepository.kt").read_text(encoding="utf-8")

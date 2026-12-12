@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 10,
+ "version": 11,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -2174,11 +2174,6 @@
    "synonyms": [
     {
      "term": "énormément"
-    },
-    {
-     "term": "en câlisse",
-     "register": "vulgaire",
-     "region": "qc"
     }
    ],
    "tags": [
@@ -3611,9 +3606,6 @@
     },
     {
      "term": "caisse"
-    },
-    {
-     "term": "chiotte"
     },
     {
      "term": "char"
@@ -5113,7 +5105,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-rappeler-verb",
@@ -5166,7 +5159,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-tout-noun",
@@ -5315,9 +5309,6 @@
    "synonyms": [
     {
      "term": "problème"
-    },
-    {
-     "term": "emmerde"
     },
     {
      "term": "misère"
@@ -7546,8 +7537,7 @@
    "level": "A1",
    "term": "chien",
    "en": [
-    "dog",
-    "cock, hammer (of a firearm)"
+    "dog"
    ],
    "pos": "nom",
    "rank": 305,
@@ -8195,7 +8185,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-lieu-noun",
@@ -10102,9 +10093,6 @@
      "term": "bouille"
     },
     {
-     "term": "gueule"
-    },
-    {
      "term": "figure"
     }
    ],
@@ -10532,7 +10520,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-soiree-noun",
@@ -12714,10 +12703,6 @@
    "register": "familier",
    "examples": [
     {
-     "fr": "C'est moins pire de se casser la gueule que de se la péter.",
-     "en": "It's better (less bad, serious) to trip than to break your neck."
-    },
-    {
      "fr": "C'est lequel le plus pire ?",
      "en": "Which is the worst?"
     }
@@ -12991,11 +12976,6 @@
    ],
    "pos": "adjectif",
    "rank": 539,
-   "synonyms": [
-    {
-     "term": "con"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -13130,12 +13110,6 @@
    ],
    "pos": "verbe",
    "rank": 545,
-   "examples": [
-    {
-     "fr": "J'ai perdu mon portefeuille. — Merde, ça craint.",
-     "en": "'I've lost my wallet.' 'Shit, that sucks.'"
-    }
-   ],
    "synonyms": [
     {
      "term": "avoir peur"
@@ -13609,9 +13583,6 @@
      "term": "se moquer de"
     },
     {
-     "term": "se foutre de"
-    },
-    {
      "term": "faire"
     },
     {
@@ -13703,7 +13674,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-chanson-noun",
@@ -14933,8 +14905,7 @@
    "level": "B1",
    "term": "gosse",
    "en": [
-    "kid (France)",
-    "testicle (Québec, vulgar)"
+    "kid (France)"
    ],
    "pos": "nom",
    "rank": 625,
@@ -14947,7 +14918,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "In Québec, « gosse » is a vulgar word for a testicle: say « enfant » or « jeune » there."
   },
   {
    "id": "lx-patient-noun",
@@ -16226,7 +16198,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-bord-noun",
@@ -16599,7 +16572,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-moitie-noun",
@@ -16624,8 +16598,8 @@
    "term": "rater",
    "en": [
     "to miss (an event or a thing)",
-    "to screw up; to mess up",
-    "to fail to fire; to misfire"
+    "to fail, to mess up",
+    "to fail to fire, to misfire"
    ],
    "pos": "verbe",
    "rank": 703,
@@ -16636,7 +16610,7 @@
     },
     {
      "fr": "J'ai raté ma vie.",
-     "en": "I screwed up my life."
+     "en": "I've made a mess of my life."
     }
    ],
    "tags": [
@@ -16709,7 +16683,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-appartement-noun",
@@ -17128,10 +17103,6 @@
      "register": "familier"
     },
     {
-     "term": "bordel",
-     "register": "vulgaire"
-    },
-    {
      "term": "ouï-dire"
     }
    ],
@@ -17181,8 +17152,7 @@
    "term": "membre",
    "en": [
     "member",
-    "limb, member",
-    "member, penis"
+    "limb"
    ],
    "pos": "nom",
    "rank": 731,
@@ -17512,7 +17482,7 @@
    "term": "mignon",
    "en": [
     "cute",
-    "cute (sexually attractive)"
+    "sweet, kind"
    ],
    "pos": "adjectif",
    "rank": 745,
@@ -17643,7 +17613,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-camera-noun",
@@ -17815,9 +17786,6 @@
    "rank": 759,
    "gender": "f",
    "synonyms": [
-    {
-     "term": "gueule"
-    },
     {
      "term": "clapet"
     }
@@ -18173,7 +18141,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-personnel-adj",
@@ -18374,8 +18343,8 @@
    "term": "chaud",
    "en": [
     "warm, hot",
-    "on heat",
-    "horny, randy"
+    "heated, fierce",
+    "up for it, keen (informal)"
    ],
    "pos": "adjectif",
    "rank": 784,
@@ -20302,8 +20271,7 @@
    "term": "sexe",
    "en": [
     "sex (the biological category)",
-    "sex (men or women)",
-    "sex (the act)"
+    "sex (men or women)"
    ],
    "pos": "nom",
    "rank": 875,
@@ -20372,7 +20340,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-arbre-noun",
@@ -21627,9 +21596,8 @@
    "level": "A2",
    "term": "couple",
    "en": [
-    "two partners in a romantic or sexual relationship",
-    "a force couple; a pure moment",
-    "an ordered pair"
+    "couple (two partners)",
+    "couple, pair"
    ],
    "pos": "nom",
    "rank": 939,
@@ -23294,7 +23262,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-devant-adv",
@@ -26221,7 +26190,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-menace-noun",
@@ -26288,10 +26258,6 @@
      "term": "boule",
      "register": "populaire",
      "region": "qc"
-    },
-    {
-     "term": "nichon",
-     "register": "populaire"
     },
     {
      "term": "nibard"
@@ -28379,9 +28345,6 @@
      "term": "ficher"
     },
     {
-     "term": "foutre"
-    },
-    {
      "term": "branler"
     }
    ],
@@ -28669,7 +28632,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-employe-noun",
@@ -29224,10 +29188,6 @@
      "term": "arrière-train"
     },
     {
-     "term": "cul",
-     "register": "vulgaire"
-    },
-    {
      "term": "derrière"
     },
     {
@@ -29550,8 +29510,7 @@
    "level": "A1",
    "term": "viande",
    "en": [
-    "meat",
-    "an object of sexual desire; a piece of meat"
+    "meat"
    ],
    "pos": "nom",
    "rank": 1317,
@@ -31738,7 +31697,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-prof-noun",
@@ -32705,8 +32665,7 @@
    "term": "conclure",
    "en": [
     "to conclude",
-    "to attain, to reach",
-    "to score, to get it on (to have sex)"
+    "to reach (an agreement), to close (a deal)"
    ],
    "pos": "verbe",
    "rank": 1469,
@@ -33323,9 +33282,6 @@
    "synonyms": [
     {
      "term": "voiture"
-    },
-    {
-     "term": "chiotte"
     }
    ],
    "tags": [
@@ -33976,7 +33932,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-adulte-noun",
@@ -34357,7 +34314,8 @@
    "register": "populaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-bouge-noun",
@@ -34969,7 +34927,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-suivant-adj",
@@ -35511,14 +35470,6 @@
     },
     {
      "term": "agacer"
-    },
-    {
-     "term": "briser les couilles",
-     "register": "vulgaire"
-    },
-    {
-     "term": "casser les burnes",
-     "register": "vulgaire"
     }
    ],
    "tags": [
@@ -35666,17 +35617,13 @@
    "level": "B1",
    "term": "déconner",
    "en": [
-    "to talk rubbish, talk bollocks, kid, joke",
-    "to mess up, act up, malfunction"
+    "to talk nonsense, to joke around",
+    "to mess up, to act up (of a machine)"
    ],
    "pos": "verbe",
    "rank": 1617,
    "register": "populaire",
    "examples": [
-    {
-     "fr": "J'ai volé cette voiture uniquement pour déconner.",
-     "en": "I just stole this car for shits and giggles."
-    },
     {
      "fr": "On déconne pas avec la loi !",
      "en": "You don't mess with the law!"
@@ -35791,9 +35738,9 @@
    "level": "A2",
    "term": "déchirer",
    "en": [
-    "to tear; to rip up",
-    "to tear up emotionally",
-    "to kick arse, to kick ass, to kick butt, to rock, to rule"
+    "to tear, to rip up",
+    "to tear apart emotionally",
+    "to be amazing, to rock (informal)"
    ],
    "pos": "verbe",
    "rank": 1624,
@@ -36639,7 +36586,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-declaration-noun",
@@ -37699,15 +37647,15 @@
    "level": "B2",
    "term": "maudit",
    "en": [
-    "damn; cursed; goddamn",
-    "damn (used in a positive way)"
+    "cursed",
+    "(Québec) darn, flipping (a mild swear)"
    ],
    "pos": "adjectif",
    "rank": 1725,
    "examples": [
     {
      "fr": "Mario est un maudit bon joueur.",
-     "en": "Mario is a damn good player."
+     "en": "Mario is a darn good player."
     }
    ],
    "tags": [
@@ -38148,7 +38096,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-troupe-noun",
@@ -40865,7 +40814,7 @@
    "level": "A2",
    "term": "gaffe",
    "en": [
-    "gaffe, blunder, goof-up (North American), cock-up (British)",
+    "gaffe, blunder, slip-up",
     "boathook"
    ],
    "pos": "nom",
@@ -41278,9 +41227,6 @@
    "synonyms": [
     {
      "term": "sottise"
-    },
-    {
-     "term": "connerie"
     }
    ],
    "tags": [
@@ -41342,9 +41288,6 @@
    "synonyms": [
     {
      "term": "pénible"
-    },
-    {
-     "term": "chiant"
     },
     {
      "term": "relou"
@@ -42530,7 +42473,7 @@
    "level": "B2",
    "term": "foirer",
    "en": [
-    "to screw up, mess up"
+    "to mess up, to go wrong"
    ],
    "pos": "verbe",
    "rank": 1971,
@@ -43568,10 +43511,6 @@
     {
      "term": "casse-pied",
      "register": "familier"
-    },
-    {
-     "term": "chiant",
-     "register": "vulgaire"
     }
    ],
    "tags": [
@@ -43723,15 +43662,12 @@
    "level": "B1",
    "term": "débile",
    "en": [
-    "dumb, stupid, retarded"
+    "dumb, stupid, idiotic"
    ],
    "pos": "adjectif",
    "rank": 2034,
    "register": "familier",
    "synonyms": [
-    {
-     "term": "con"
-    },
     {
      "term": "stupide"
     },
@@ -46461,12 +46397,6 @@
    "pos": "adjectif",
    "rank": 2173,
    "register": "familier",
-   "examples": [
-    {
-     "fr": "Putain, qu'est-ce qu'elle est moche!",
-     "en": "Fuck, is she ugly!"
-    }
-   ],
    "synonyms": [
     {
      "term": "laid"
@@ -47449,9 +47379,6 @@
     },
     {
      "term": "testicules"
-    },
-    {
-     "term": "couilles"
     }
    ],
    "tags": [
@@ -49459,7 +49386,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-panne-noun",
@@ -50815,8 +50743,7 @@
    "term": "draguer",
    "en": [
     "to dredge",
-    "to chat up (to talk to flirtatiously), to flirt",
-    "to cruise for sexual partners"
+    "to chat up, to flirt (with)"
    ],
    "pos": "verbe",
    "rank": 2401,
@@ -50876,10 +50803,6 @@
     {
      "fr": "pour des motifs qui échappent à tout le monde, à toute logique, à notre appréciation",
      "en": "for motives that escape everyone, all logic, our appreciation"
-    },
-    {
-     "fr": "Pour un motif qui m'échappe, un certain merdeux s'est mis à feindre de s'intéresser à mon bien-etre.",
-     "en": "For some motive that escapes me, some shit started pretending to be interested in my well-being."
     }
    ],
    "tags": [
@@ -52240,7 +52163,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-tube-noun",
@@ -53241,7 +53165,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-girl-noun",
@@ -54369,7 +54294,7 @@
    "term": "abuser",
    "en": [
     "to mislead",
-    "to take advantage [with de ‘of’] (especially sexually)",
+    "to take advantage [with de ‘of’]",
     "to abuse (use improperly)"
    ],
    "pos": "verbe",
@@ -54911,8 +54836,7 @@
    "level": "B1",
    "term": "chauffer",
    "en": [
-    "to heat, warm, warm up",
-    "to tease, entice sexually; to arouse",
+    "to heat, to warm up",
     "to drive (a vehicle)"
    ],
    "pos": "verbe",
@@ -58446,9 +58370,6 @@
    "synonyms": [
     {
      "term": "caisse"
-    },
-    {
-     "term": "chiotte"
     }
    ],
    "tags": [
@@ -58526,7 +58447,7 @@
    "level": "B1",
    "term": "canon",
    "en": [
-    "hot, sexy"
+    "gorgeous, stunning (informal)"
    ],
    "pos": "adjectif",
    "rank": 2810,
@@ -61733,7 +61654,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-gaspiller-verb",
@@ -63075,8 +62997,8 @@
    "level": "B1",
    "term": "excité",
    "en": [
-    "horny; excited",
-    "excited"
+    "excited",
+    "worked up"
    ],
    "pos": "adjectif",
    "rank": 3054,
@@ -63838,8 +63760,8 @@
    "level": "B1",
    "term": "dégueulasse",
    "en": [
-    "bloody disgusting; rank; yucky; gross",
-    "cool, wicked, amazing"
+    "disgusting, gross",
+    "rotten, nasty (of behaviour)"
    ],
    "pos": "adjectif",
    "rank": 3094,
@@ -64243,8 +64165,7 @@
    "level": "B1",
    "term": "graine",
    "en": [
-    "seed (fertilized grain)",
-    "dick, penis"
+    "seed (fertilized grain)"
    ],
    "pos": "nom",
    "rank": 3115,
@@ -66690,9 +66611,6 @@
      "term": "éjaculat"
     },
     {
-     "term": "foutre"
-    },
-    {
      "term": "semence"
     }
    ],
@@ -68224,7 +68142,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-flirter-verb",
@@ -69617,8 +69536,8 @@
    "level": "B1",
    "term": "bousiller",
    "en": [
-    "to wreck, smash up",
-    "to botch, screw up",
+    "to wreck, to smash up",
+    "to botch, to mess up",
     "to kill"
    ],
    "pos": "verbe",
@@ -71463,7 +71382,8 @@
    "register": "populaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-barman-noun",
@@ -71735,9 +71655,6 @@
     },
     {
      "term": "marché"
-    },
-    {
-     "term": "bordel"
     }
    ],
    "tags": [
@@ -72459,7 +72376,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-jupe-noun",
@@ -72640,7 +72558,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-yang-noun",
@@ -75214,7 +75133,7 @@
    "level": "B2",
    "term": "satané",
    "en": [
-    "damn, darn, dang"
+    "darned, wretched (a mild swear)"
    ],
    "pos": "adjectif",
    "rank": 3708,
@@ -75222,7 +75141,7 @@
    "examples": [
     {
      "fr": "Je me suis encore tapé le pied contre cette satanée table.",
-     "en": "I banged my foot against that damn table again."
+     "en": "I banged my foot against that darned table again."
     }
    ],
    "synonyms": [
@@ -75231,9 +75150,6 @@
     },
     {
      "term": "fichu"
-    },
-    {
-     "term": "foutu"
     },
     {
      "term": "maudit"
@@ -75379,10 +75295,6 @@
     {
      "fr": "frein de la langue",
      "en": "frenulum linguae"
-    },
-    {
-     "fr": "frein du prépuce",
-     "en": "frenulum preputii penis"
     }
    ],
    "synonyms": [
@@ -76081,7 +75993,8 @@
    "register": "populaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-fusion-noun",
@@ -78418,7 +78331,7 @@
    "en": [
     "a fair, an exposition",
     "artisans' market",
-    "fuckup, mess"
+    "shambles, mess"
    ],
    "pos": "nom",
    "rank": 3885,
@@ -79978,7 +79891,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-fugitif-noun",
@@ -81026,7 +80940,7 @@
    "level": "B2",
    "term": "débile",
    "en": [
-    "retard"
+    "idiot, moron"
    ],
    "pos": "nom",
    "rank": 4025,
@@ -81197,7 +81111,7 @@
    "level": "B2",
    "term": "sacrément",
    "en": [
-    "bloody, incredibly, really"
+    "really, incredibly, darned"
    ],
    "pos": "adverbe",
    "rank": 4034,
@@ -83534,7 +83448,8 @@
    "register": "populaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-perspective-noun",
@@ -83707,7 +83622,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-overdose-noun",
@@ -83827,7 +83743,7 @@
    "level": "B2",
    "term": "vachement",
    "en": [
-    "bloody, extremely"
+    "really, very (informal)"
    ],
    "pos": "adverbe",
    "rank": 4177,
@@ -83835,7 +83751,7 @@
    "examples": [
     {
      "fr": "Il est vachement beau.",
-     "en": "He is bloody handsome."
+     "en": "He's really handsome."
     }
    ],
    "tags": [
@@ -84967,7 +84883,7 @@
    "level": "B2",
    "term": "dégueu",
    "en": [
-    "bloody disgusting; rank; yucky"
+    "gross, disgusting"
    ],
    "pos": "adjectif",
    "rank": 4238,
@@ -85087,7 +85003,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-chaton-noun",
@@ -85731,9 +85648,6 @@
      "term": "face"
     },
     {
-     "term": "gueule"
-    },
-    {
      "term": "tête"
     }
    ],
@@ -86139,7 +86053,7 @@
    "level": "A2",
    "term": "coq",
    "en": [
-    "male chicken, rooster, cockerel, cock"
+    "rooster, cockerel"
    ],
    "pos": "nom",
    "rank": 4296,
@@ -86243,7 +86157,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-aine-noun",
@@ -88043,7 +87958,7 @@
    "en": [
     "rigged",
     "phoney, sham",
-    "crap"
+    "rubbish, useless"
    ],
    "pos": "adjectif",
    "rank": 4404,
@@ -89082,7 +88997,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-epouvantable-adj",
@@ -92139,8 +92055,8 @@
    "level": "B2",
    "term": "crotte",
    "en": [
-    "excrement of human or animal origin; dropping; turd; dung",
-    "a miserable or dangerous situation; shit"
+    "dropping, poo, dung",
+    "a mess, a tight spot"
    ],
    "pos": "nom",
    "rank": 4632,
@@ -94626,7 +94542,7 @@
    "term": "pervers",
    "en": [
     "perverse",
-    "sexually perverted, raunchy"
+    "perverted"
    ],
    "pos": "adjectif",
    "rank": 4774,
@@ -95688,7 +95604,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-blues-noun",
@@ -96109,8 +96026,7 @@
    "level": "B2",
    "term": "minou",
    "en": [
-    "kitty, pussy, a small cat",
-    "pussy, kitty, quim",
+    "kitty, pussycat",
     "darling"
    ],
    "pos": "nom",
@@ -96236,9 +96152,6 @@
     },
     {
      "term": "porcherie"
-    },
-    {
-     "term": "bordel"
     }
    ],
    "tags": [
@@ -97138,8 +97051,7 @@
    "level": "B2",
    "term": "téton",
    "en": [
-    "nipple (usually human)",
-    "tit, boob"
+    "nipple"
    ],
    "pos": "nom",
    "rank": 4911,
@@ -97721,7 +97633,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-mortel-noun",
@@ -98996,7 +98909,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-halluciner-verb",
@@ -101144,7 +101058,7 @@
    "level": "B2",
    "term": "raté",
    "en": [
-    "failed, screwed up",
+    "failed, botched",
     "missed"
    ],
    "pos": "adjectif",
@@ -102703,7 +102617,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-beneficier-verb",
@@ -106499,11 +106414,6 @@
      "term": "fèces"
     },
     {
-     "term": "marde",
-     "register": "vulgaire",
-     "region": "qc"
-    },
-    {
      "term": "matière fécale"
     }
    ],
@@ -107151,7 +107061,8 @@
    "level": "B2",
    "term": "défoncé",
    "en": [
-    "screwed up, wasted, stoned, high (on drugs)"
+    "smashed in, wrecked",
+    "stoned, high (on drugs)"
    ],
    "pos": "adjectif",
    "rank": 5468,
@@ -107621,7 +107532,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-controleur-noun",
@@ -110962,14 +110874,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "branler",
-     "register": "vulgaire"
-    },
-    {
-     "term": "se branler",
-     "register": "vulgaire"
-    },
     {
      "term": "se pignoler"
     }
@@ -115929,8 +115833,7 @@
    "level": "C1",
    "term": "étalon",
    "en": [
-    "stallion (uncastrated male horse)",
-    "stallion (sexually active man)",
+    "stallion",
     "standard, reference sample"
    ],
    "pos": "nom",
@@ -116683,7 +116586,7 @@
    "examples": [
     {
      "fr": "petit veinard",
-     "en": "lucky bastard"
+     "en": "lucky devil"
     }
    ],
    "tags": [
@@ -116941,7 +116844,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-partenariat-noun",
@@ -117433,8 +117337,7 @@
    "term": "grue",
    "en": [
     "crane (bird)",
-    "crane (machine)",
-    "prostitute, hooker"
+    "crane (machine)"
    ],
    "pos": "nom",
    "rank": 6043,
@@ -117803,8 +117706,8 @@
    "level": "C1",
    "term": "hot",
    "en": [
-    "involving or characterized by sex",
-    "interesting"
+    "hot, steamy",
+    "interesting, exciting"
    ],
    "pos": "adjectif",
    "rank": 6065,
@@ -117832,7 +117735,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-moutarde-noun",
@@ -119506,9 +119410,6 @@
    ],
    "synonyms": [
     {
-     "term": "branleur"
-    },
-    {
      "term": "branque"
     },
     {
@@ -119962,7 +119863,7 @@
    "level": "C1",
    "term": "peloter",
    "en": [
-    "to touch up, feel up (sexually)",
+    "to grope",
     "to make out"
    ],
    "pos": "verbe",
@@ -122283,7 +122184,7 @@
    "level": "C1",
    "term": "crête",
    "en": [
-    "crest (on a bird); comb (on a cock)",
+    "crest (on a bird), comb (on a rooster)",
     "ridge, crest, top, peak"
    ],
    "pos": "nom",
@@ -122610,9 +122511,9 @@
    "level": "C1",
    "term": "blindé",
    "en": [
-    "armoured, armour-plated; reinforced",
+    "armoured, armour-plated, reinforced",
     "hardened, immune",
-    "pissed, hammered (drunk)"
+    "plastered (drunk)"
    ],
    "pos": "adjectif",
    "rank": 6343,
@@ -123342,7 +123243,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-panda-noun",
@@ -125013,7 +124915,8 @@
    "rank": 6474,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-injonction-noun",
@@ -125795,7 +125698,7 @@
    "term": "tuerie",
    "en": [
     "killing (massacre)",
-    "a killer, the shit"
+    "something amazing (informal)"
    ],
    "pos": "nom",
    "rank": 6518,
@@ -125803,7 +125706,7 @@
    "examples": [
     {
      "fr": "C'est une tuerie !",
-     "en": "This is the shit! This is awesome!"
+     "en": "This is amazing!"
     }
    ],
    "synonyms": [
@@ -126331,7 +126234,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-epanouir-verb",
@@ -126442,7 +126346,7 @@
    "term": "cochonnerie",
    "en": [
     "rubbish, junk",
-    "dirt, muck, crap"
+    "dirt, muck"
    ],
    "pos": "nom",
    "rank": 6556,
@@ -128254,7 +128158,7 @@
    "level": "C1",
    "term": "pourri",
    "en": [
-    "swine, bastard",
+    "rotter, swine",
     "bent copper, dirty cop"
    ],
    "pos": "nom",
@@ -128850,7 +128754,8 @@
    "register": "populaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-speculation-noun",
@@ -132164,16 +132069,6 @@
    "pos": "nom",
    "rank": 6889,
    "gender": "m",
-   "examples": [
-    {
-     "fr": "décalotter le gland",
-     "en": "to uncover the glans penis or glans clitoridis by pulling back the foreskin or clitoral hood"
-    },
-    {
-     "fr": "recalotter le gland",
-     "en": "to cover again the glans penis or glans clitoridis by pulling forward the foreskin or clitoral hood"
-    }
-   ],
    "synonyms": [
     {
      "term": "balane, balanus"
@@ -133032,7 +132927,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-insultant-adj",
@@ -137490,7 +137386,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-entuber-verb",
@@ -137505,7 +137402,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-fausser-verb",
@@ -139893,7 +139791,7 @@
    "level": "C1",
    "term": "foireux",
    "en": [
-    "crappy",
+    "rubbish, botched",
     "ineffective, half-baked"
    ],
    "pos": "adjectif",
@@ -140645,8 +140543,7 @@
    "level": "C1",
    "term": "glander",
    "en": [
-    "to do",
-    "to loaf around, to bum around, to cabbage"
+    "to loaf around, to laze about"
    ],
    "pos": "verbe",
    "rank": 7384,
@@ -140658,9 +140555,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "foutre"
-    },
     {
      "term": "fabriquer"
     },
@@ -141784,8 +141678,7 @@
    "term": "pastèque",
    "en": [
     "watermelon (plant)",
-    "watermelon (fruit)",
-    "boob (female breast)"
+    "watermelon (fruit)"
    ],
    "pos": "nom",
    "rank": 7450,
@@ -142044,7 +141937,8 @@
    "register": "vulgaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-clemence-noun",
@@ -142132,9 +142026,8 @@
    "level": "C1",
    "term": "minet",
    "en": [
-    "kitty; puss or pussy (cat)",
-    "adolescent male, kid",
-    "twink"
+    "kitty, pussycat",
+    "trendy young man"
    ],
    "pos": "nom",
    "rank": 7471,
@@ -144134,9 +144027,9 @@
    "level": "C1",
    "term": "cartonner",
    "en": [
-    "to cover with cardboard; (of a book) to print in hardcover",
-    "to attack, vigorously critique",
-    "to possess sexually"
+    "to be a big hit",
+    "to slam, to criticise harshly",
+    "to bind in hardcover"
    ],
    "pos": "verbe",
    "rank": 7586,
@@ -146128,18 +146021,12 @@
    "level": "C1",
    "term": "couillon",
    "en": [
-    "idiot, jerk",
-    "coward",
-    "testicle (dated)"
+    "idiot, fool",
+    "coward"
    ],
    "pos": "nom",
    "rank": 7702,
    "gender": "m",
-   "synonyms": [
-    {
-     "term": "couille"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -147662,7 +147549,8 @@
    "register": "littéraire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-couver-verb",
@@ -150088,18 +149976,10 @@
    "gender": "m",
    "synonyms": [
     {
-     "term": "trou du cul",
-     "register": "vulgaire"
-    },
-    {
      "term": "trou de balle"
     },
     {
      "term": "antre"
-    },
-    {
-     "term": "bagouse",
-     "register": "vulgaire"
     }
    ],
    "tags": [
@@ -151185,7 +151065,8 @@
    "rank": 8002,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-gag-noun",

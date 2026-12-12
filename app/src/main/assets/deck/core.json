@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 10,
+ "version": 11,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2230,10 +2230,6 @@
     {
      "term": "taper sur les nerfs de qqn",
      "register": "familier"
-    },
-    {
-     "term": "casser les couilles à qqn",
-     "register": "vulgaire"
     }
    ],
    "uses": [
@@ -6203,10 +6199,6 @@
      "register": "familier"
     },
     {
-     "term": "je m'en fous",
-     "register": "vulgaire"
-    },
-    {
      "term": "ça ne me fait ni chaud ni froid"
     }
    ],
@@ -7309,10 +7301,6 @@
      "term": "ça m'achale",
      "register": "familier",
      "region": "qc"
-    },
-    {
-     "term": "ça me fait chier",
-     "register": "vulgaire"
     }
    ],
    "uses": [
@@ -8335,11 +8323,6 @@
     },
     {
      "term": "je croise les doigts pour toi"
-    },
-    {
-     "term": "merde !",
-     "register": "familier",
-     "note": "Theatre and exams; like 'break a leg'."
     }
    ],
    "uses": [

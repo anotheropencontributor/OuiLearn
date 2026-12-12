@@ -104,6 +104,8 @@ data class EntryRow(
     val region: String,
     val custom: Boolean,
     val searchText: String,
+    /** Kept out of lists until searched for: see Entry.unlisted. */
+    val unlisted: Boolean,
     val flagRank: Int,
     val newCards: Int,
     val learningCards: Int,

@@ -278,8 +278,11 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
                 (f.type == null || row.type == f.type.name) &&
                 (f.region == null || row.region == f.region.name)
 
+        // Profanity and the like are listed only for someone searching for them, or once started.
+        fun listed(row: EntryRow) = !row.unlisted || !search.isEmpty || row.newCards < row.totalCards || row.flagRank > 0
+
         val found = rows.filter { row ->
-            (search.matches(row.searchText) || row.id in formRank) && matchesFilters(row)
+            (search.matches(row.searchText) || row.id in formRank) && matchesFilters(row) && listed(row)
         }.map { row -> terms[row.id]?.let { row.copy(term = it) } ?: row }
 
         // Best search matches first (conjugated/inflected form matches by frequency, then exact text matches);
@@ -336,7 +339,7 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
 
         val verbFormItems = if (f.includeVerbForms) {
             verbForms.filter { vf ->
-                matchesFilters(vf.row) && (search.isEmpty || search.matches("${vf.form} ${vf.infinitive} ${vf.gloss}"))
+                matchesFilters(vf.row) && listed(vf.row) && (search.isEmpty || search.matches("${vf.form} ${vf.infinitive} ${vf.gloss}"))
             }
         } else {
             emptyList()

@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 9,
+ "version": 10,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2746,7 +2746,7 @@
    "level": "B2",
    "term": "vénère",
    "en": [
-    "really annoyed, pissed off"
+    "really annoyed, fed up"
    ],
    "pos": "adjectif",
    "examples": [

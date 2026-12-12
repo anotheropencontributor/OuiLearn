@@ -528,9 +528,9 @@
     <string name="topics_mixed_several">Les mêler au reste</string>
     <string name="topics_mixed_help">Ses mots s’ajoutent à vos nouvelles cartes, avec tout le reste.</string>
     <string name="topics_mixed_help_several">Leurs mots s’ajoutent à vos nouvelles cartes, avec tout le reste.</string>
-    <string name="today_topics_none">Choisissez des thèmes comme l’argot, les textos, l’actualité ou le voyage</string>
+    <string name="today_topics_none">Choisissez des thèmes comme la santé, les textos, le voyage ou l’actualité</string>
     <string name="today_topics_focus">Thèmes : %s</string>
-    <string name="settings_topics_summary">Argot, textos, voyage, actualité et plus : choisissez vos priorités</string>
+    <string name="settings_topics_summary">Santé, textos, voyage, actualité et plus : choisissez vos priorités</string>
     <string name="today_triage_title">Combler les lacunes</string>
     <string name="today_triage_body">Des mots plus faciles, sous votre niveau, que vous n’avez pas encore triés.</string>
 
@@ -908,6 +908,9 @@
     <string name="word_form_in_text">Dans le texte : « %s » · forme de</string>
     <string name="word_status_new">Vous ne l’avez pas encore étudié.</string>
     <string name="word_status_queued">En tête de vos nouvelles cartes.</string>
+    <string name="entry_unlisted">Ce mot est exclu de vos niveaux et de vos thèmes : il n’apparaît que si vous l’ajoutez.</string>
+    <string name="entry_unlisted_paused">Ce mot est désormais exclu de vos niveaux et de vos thèmes, donc ses révisions sont en pause. Votre progression est conservée.</string>
+    <string name="entry_unlisted_keep">Continuer à le réviser</string>
     <string name="word_status_learning">Déjà dans vos révisions.</string>
     <string name="word_status_mastered">Vous l’avez marqué comme connu.</string>
     <string name="word_status_ignored">Vous avez masqué ce mot. Ouvrez-le pour le retrouver.</string>

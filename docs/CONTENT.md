@@ -20,13 +20,15 @@
   "antonyms": [],
   "notes": "…",
   "tags": [],
-  "uses": ["concede"]
+  "uses": ["concede"],
+  "unlisted": true
 }
 ```
 
 - `type` is one of `word`, `expression`, `construction`, `idiom`, `connector`.
 - `variants` are the same thing said in the other region; the app shows the learner's region first. A variant of a noun needs its own `gender` (*essence* is feminine, Québec *gaz* is masculine).
 - Nouns are written without their article (*courriel*, not *un courriel*); the gender tag shows it.
+- `unlisted: true` keeps an entry out of everything the app picks words from: new cards, level progress, topics and Le or la. Browse lists it only for someone searching for it, and it reaches a learner's reviews only if they add it. Profanity, slurs and sexual slang are unlisted so the app is safe for children; so is anything that isn't a word to learn, such as the letter *a*. The list lives in `tools/unlisted.tsv` and `python3 tools/apply_unlisted.py` marks the decks from it. A listed card never shows a vulgar word: not in its glosses, examples or alternatives (`check_repo.py` and `BundledDeckTest` check this). A learner who had already started an unlisted card has its reviews paused, with progress kept, until they choose to keep it on the card's page.
 - `uses` links an entry to situations in `situations.json` for **Learn** → **Situations**. Each situation there has a `group`, one of the folders listed under `groups`.
 
 `./gradlew :core:jvmTest` validates the decks: unique ids, no blank fields, no word in two decks, nouns without articles, a gender on every regional form a learner is shown, every Québec-only hand-written entry has an equivalent elsewhere, every situation is used, and every topic points at real entries.
@@ -71,9 +73,11 @@ then set the same version in `index.json`. Words already in `core.json` are skip
 
 A full rebuild today does not give back the shipped file exactly: the sources have moved on since the deck was first built, so ranks and some meanings change. Fixes made since then were applied to the shipped file in place and are also in the script, so the next rebuild keeps them. Read the rebuild's diff before shipping it.
 
+Levels start from the frequency rank (the 800 most frequent words are A1, then A2 to 2,000, B1 to 3,500, B2 to 5,500 and C1 above). They are OuiLearn's own estimate, not an official CEFR list: no free list of French words by CEFR level can be used here (FLELex, the best known, is CC BY-NC-SA). Lexique's ranks come from film subtitles, which put crime and fantasy words (*parier*, *capitaine*, *victime*, *vampire*) far too low and everyday words (weekdays, food, clothes, the house, shops, school, nationalities) far too high, so every A1 and A2 word and the everyday vocabulary at higher levels has been checked by hand. Each change is a line in `tools/cefr_overrides.tsv` (`entry_id`, level, and the term with its old level), applied with `python3 tools/apply_cefr_overrides.py` after a rebuild. A level change keeps the learner's progress, since cards are stored by id. Then run `python3 tools/apply_unlisted.py`.
+
 Two small hand-kept tables live in the script's folder and are worth checking when the sources change:
 
-- `tools/frequency_fixes.tsv`: hand-checked glosses that replace Wiktionary's, used for the most common words and wherever the first sense is not the useful one (*addition* is "the bill" in a restaurant). Up to four per word.
+- `tools/frequency_fixes.tsv`: hand-checked glosses that replace Wiktionary's, used for the most common words, wherever the first sense is not the useful one (*addition* is "the bill" in a restaurant), and where Wiktionary gives a sexual or swearing sense a listed card shouldn't show. Up to four per word. The script also drops Wiktionary synonyms tagged vulgar or listed in `tools/unlisted.tsv`, and examples that swear in either language.
 - `PRONOMINAL` and `H_ASPIRE` in the script: verbs that are only used pronominally (*se souvenir*) even though Wiktionary lists a rare other sense, and verbs whose aspirated *h* keeps *se* unelided.
 - `MAIN_GENDER` and `NO_NOTE` in the script: homographs where the most common gender is not the one Wiktionary lists first, and homograph notes that are too obscure to show.
 - `NO_SYNONYMS` and `NO_EXAMPLES` in the script: words whose Wiktionary synonyms or examples don't fit the card (*pas*, *avec*).

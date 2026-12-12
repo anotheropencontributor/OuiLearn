@@ -50,6 +50,27 @@ class BundledDeckTest {
     }
 
     @Test
+    fun unlistedWordsStayOutOfWhatTheAppPicks() {
+        // Profanity is unlisted so children never get it unasked: it can't be in a topic, a lesson,
+        // or the examples and alternatives of a card that is listed.
+        val unlisted = all.filter { it.unlisted }
+        assertTrue(unlisted.any { it.term == "putain" } && unlisted.any { it.id == "lx-a-noun" }, "The unlisted marks are missing")
+        val ids = unlisted.map { it.id }.toSet()
+        decks.flatMap { it.topics }.forEach { t -> t.entries.filter { it in ids }.forEach { fail("Topic ${t.id} lists the unlisted $it") } }
+        val homographs = setOf("a", "baiser", "cochon", "monté")
+        val swearing = unlisted.map { it.term.lowercase() }.filter { it !in homographs && ' ' !in it }.toSet()
+        val word = Regex("[a-zàâäçéèêëîïôöùûüÿœæ]+")
+        for (e in all.filter { !it.unlisted }) {
+            e.examples.forEach { ex ->
+                word.findAll(ex.fr.lowercase()).map { it.value }.firstOrNull { it in swearing }?.let { fail("${e.id}: example uses « $it »") }
+            }
+            (e.synonyms + e.antonyms + e.variants).forEach { alt ->
+                if (alt.term.lowercase() in swearing) fail("${e.id} lists the unlisted « ${alt.term} »")
+            }
+        }
+    }
+
+    @Test
     fun onlyTheTopicsDeckDefinesTopics() {
         // DeckInstaller replaces every topic link when it installs the deck that has topics.
         assertTrue(decks.filter { it.topics.isNotEmpty() }.all { it.id == "topics" }, "Only topics.json may list topics")

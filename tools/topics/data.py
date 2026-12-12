@@ -590,7 +590,7 @@ TOPICS = [
               ex=[X("Il y a un type chelou devant l'immeuble.", "There's a dodgy-looking guy outside the building.", "fr")],
               register="familier", region="fr", synonyms=[A("bizarre"), A("louche")],
               notes="Verlan of « louche » (shady). Casual, widely used in France."),
-            W("venere", "vénère", "B2", ["really annoyed, pissed off"], pos="adjectif",
+            W("venere", "vénère", "B2", ["really annoyed, fed up"], pos="adjectif",
               ex=[X("Elle était vénère qu'on arrive en retard.", "She was really annoyed that we turned up late.", "fr")],
               register="populaire", region="fr", synonyms=[A("énervé"), A("furax", "familier")],
               notes="Verlan of « énervé ». Slangier than « énervé »; keep it for friends."),

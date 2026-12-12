@@ -56,8 +56,8 @@ interface EntryDao {
     /** Plain masculine or feminine words, most frequent first, for the le or la trainer. */
     @Query(
         """
-        SELECT * FROM entries
-        WHERE type = 'Word' AND gender IN ('Masculine', 'Feminine') AND level IN (:levels)
+        SELECT * FROM entries e
+        WHERE type = 'Word' AND gender IN ('Masculine', 'Feminine') AND level IN (:levels) AND NOT ($UNLISTED)
         ORDER BY COALESCE(rank, 999999), term
         """,
     )
@@ -85,7 +85,7 @@ interface EntryDao {
 
     @Query(
         """
-        SELECT e.id, e.term, e.gloss, e.gender, e.level, e.type, e.region, e.custom, e.searchText,
+        SELECT e.id, e.term, e.gloss, e.gender, e.level, e.type, e.region, e.custom, e.searchText, ($UNLISTED) AS unlisted,
             COALESCE(MAX(CASE c.flag WHEN 'Ignored' THEN 3 WHEN 'Mastered' THEN 2 WHEN 'Shaky' THEN 1 ELSE 0 END), 0) AS flagRank,
             COALESCE(SUM(CASE WHEN c.state = 'New' THEN 1 ELSE 0 END), 0) AS newCards,
             COALESCE(SUM(CASE WHEN c.state IN ('Learning', 'Relearning') THEN 1 ELSE 0 END), 0) AS learningCards,
@@ -97,6 +97,13 @@ interface EntryDao {
     )
     fun observeRows(): Flow<List<EntryRow>>
 }
+
+/**
+ * True for an entry the decks keep out of every list (profanity, the letter a). It is stored in the
+ * entry's JSON only when true, so the test needs no column of its own. A learner who adds one on
+ * purpose (priority above 0) or has already started it still gets it.
+ */
+private const val UNLISTED = """e.json LIKE '%"unlisted":true%'"""
 
 /**
  * True when the other direction of card `c`'s word, in a direction being studied, is in its learning
@@ -171,6 +178,7 @@ interface CardDao {
         WHERE e.level < :below AND e.deck IN (:decks) AND e.region IN (:regions)
             AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
             AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
+            AND NOT ($UNLISTED)
         ORDER BY e.level, e.deck != 'core', COALESCE(e.rank, 999999), e.id
         """
     )
@@ -182,6 +190,7 @@ interface CardDao {
         WHERE e.level < :below AND e.deck IN (:decks) AND e.region IN (:regions)
             AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
             AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
+            AND NOT ($UNLISTED)
         ORDER BY e.level, e.deck != 'core', COALESCE(e.rank, 999999), e.id
         LIMIT :limit
         """
@@ -194,6 +203,7 @@ interface CardDao {
         WHERE e.level < :below AND e.deck IN (:decks) AND e.region IN (:regions)
             AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
             AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
+            AND NOT ($UNLISTED)
         """
     )
     fun observeUntriaged(below: String, decks: List<String>, topics: List<String>, regions: List<String>): Flow<Int>
@@ -207,13 +217,14 @@ interface CardDao {
      * One direction of a word per day: a card waits while the word's other direction is in its
      * learning steps or was already reviewed since [dayStart], since « chat » just before "cat"
      * would give the answer away. It comes up on a later day instead. Words from a region the learner
-     * doesn't study only come back if they added them on purpose (priority above 0), as in [fresh].
+     * doesn't study, and words kept out of the lists (profanity), only come back if they added them on
+     * purpose (priority above 0), as in [fresh].
      */
     @Query(
         """
         SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state = 'Review' AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
-            AND c.direction IN (:directions) AND c.due <= :until AND (e.region IN (:regions) OR c.priority > 0)
+            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
             AND (:topic IS NULL OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic))
             AND NOT EXISTS ($SIBLING_BUSY)
         ORDER BY c.due
@@ -235,7 +246,7 @@ interface CardDao {
         """
         SELECT COUNT(DISTINCT c.entryId) FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state = 'Review' AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
-            AND c.direction IN (:directions) AND c.due <= :until AND (e.region IN (:regions) OR c.priority > 0)
+            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
             AND NOT EXISTS ($SIBLING_BUSY)
         """
     )
@@ -249,7 +260,7 @@ interface CardDao {
         """
         SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
-            AND c.direction IN (:directions) AND c.due <= :until AND (e.region IN (:regions) OR c.priority > 0)
+            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
             AND (:topic IS NULL OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic))
         ORDER BY c.due
         """
@@ -261,7 +272,7 @@ interface CardDao {
         """
         SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
-            AND c.direction IN (:directions) AND c.due <= :until AND (e.region IN (:regions) OR c.priority > 0)
+            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
         """
     )
     fun observeLearningCount(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<Int>
@@ -277,8 +288,9 @@ interface CardDao {
         SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state = 'New' AND c.flag = 'None' AND c.direction IN (:directions)
             AND CASE WHEN :topic IS NULL THEN c.priority > 0 OR (e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions)
-                    AND e.deck IN (:decks) AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics))))
-                ELSE e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions)
+                    AND e.deck IN (:decks) AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
+                    AND NOT ($UNLISTED))
+                ELSE e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions) AND NOT ($UNLISTED)
                     AND EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic) END
             AND (c.direction = 'Recognition' OR NOT :staggered OR EXISTS (
                 SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction = 'Recognition'
@@ -317,7 +329,8 @@ interface CardDao {
         SELECT COUNT(DISTINCT c.entryId) FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state = 'New' AND c.flag = 'None' AND c.direction IN (:directions)
             AND (c.priority > 0 OR (e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions) AND e.deck IN (:decks)
-                AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))))
+                AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
+                AND NOT ($UNLISTED)))
             AND (c.direction = 'Recognition' OR NOT :staggered OR EXISTS (
                 SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction = 'Recognition'
                     AND s.state != 'New' AND s.introducedAt < :dayStart))
@@ -350,7 +363,7 @@ interface CardDao {
         """
         SELECT c.due FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state != 'New' AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
-            AND c.direction IN (:directions) AND (e.region IN (:regions) OR c.priority > 0)
+            AND c.direction IN (:directions) AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
             AND c.due < :until
         """
     )
@@ -366,6 +379,7 @@ interface CardDao {
         FROM entries e
         LEFT JOIN cards c ON c.entryId = e.id
         WHERE e.region IN (:regions) AND e.deck != 'topics'
+            AND (NOT ($UNLISTED) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND (s.state != 'New' OR s.flag = 'Mastered' OR s.priority > 0)))
         GROUP BY e.level
         ORDER BY e.level
         """
@@ -502,7 +516,7 @@ interface TopicDao {
 
     @Query(
         """
-        SELECT e.id, e.term, e.gloss, e.gender, e.level, e.type, e.region, e.custom, e.searchText,
+        SELECT e.id, e.term, e.gloss, e.gender, e.level, e.type, e.region, e.custom, e.searchText, ($UNLISTED) AS unlisted,
             COALESCE(MAX(CASE c.flag WHEN 'Ignored' THEN 3 WHEN 'Mastered' THEN 2 WHEN 'Shaky' THEN 1 ELSE 0 END), 0) AS flagRank,
             COALESCE(SUM(CASE WHEN c.state = 'New' THEN 1 ELSE 0 END), 0) AS newCards,
             COALESCE(SUM(CASE WHEN c.state IN ('Learning', 'Relearning') THEN 1 ELSE 0 END), 0) AS learningCards,

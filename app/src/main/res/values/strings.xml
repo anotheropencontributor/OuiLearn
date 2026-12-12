@@ -547,9 +547,9 @@
     <string name="topics_mixed_several">Mix them in</string>
     <string name="topics_mixed_help">Its words join your new cards along with everything else.</string>
     <string name="topics_mixed_help_several">Their words join your new cards along with everything else.</string>
-    <string name="today_topics_none">Pick topics like slang, texting, in the news, or travel to focus on</string>
+    <string name="today_topics_none">Pick topics like health, texting, travel, or in the news to focus on</string>
     <string name="today_topics_focus">Focus: %s</string>
-    <string name="settings_topics_summary">Slang, texting, travel, in the news and more: choose what to focus on</string>
+    <string name="settings_topics_summary">Health, texting, travel, in the news and more: choose what to focus on</string>
     <string name="today_triage_title">Fill in the gaps</string>
     <string name="today_triage_body">Easier words below your level that you haven\'t sorted yet.</string>
 
@@ -909,6 +909,9 @@
     <string name="word_form_in_text">In text: “%s” · form of</string>
     <string name="word_status_new">You haven\'t studied this one yet.</string>
     <string name="word_status_queued">Coming up first in your new cards.</string>
+    <string name="entry_unlisted">This word is left out of your levels and topics, so it only comes up if you add it.</string>
+    <string name="entry_unlisted_paused">This word is now left out of your levels and topics, so its reviews are paused. Your progress is kept.</string>
+    <string name="entry_unlisted_keep">Keep reviewing it</string>
     <string name="word_status_learning">Already in your reviews.</string>
     <string name="word_status_mastered">You marked this one as known.</string>
     <string name="word_status_ignored">You hid this word. Open it to bring it back.</string>

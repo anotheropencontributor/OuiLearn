@@ -322,6 +322,8 @@ fun ReadingScreen(
                     Text(
                         if (text.kind == ReadingKind.Retold) {
                             stringResource(R.string.reading_source_retold, text.author, text.work, text.year)
+                        } else if (text.law) {
+                            stringResource(R.string.reading_source_law, text.author, text.work, text.year)
                         } else {
                             stringResource(R.string.reading_source_original, text.author, text.work, text.year)
                         },

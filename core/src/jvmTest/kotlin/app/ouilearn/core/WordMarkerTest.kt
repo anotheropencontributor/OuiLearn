@@ -222,10 +222,28 @@ class WordMarkerTest {
         assertEquals("grammar:parce que", id("Je reste parce qu'il pleut.", "parce qu"))
         assertEquals("lx-pleuvoir-verb", id("Je reste parce qu'il pleut.", "pleut"))
         assertEquals("grammar:de", id("Merci d'être venu.", "d"))
-        assertEquals("grammar:ne... que", id("L'homme n'est qu'un roseau.", "n'est qu"))
-        assertEquals("grammar:ne... guère", id("La vérité ne perce guère jusqu'aux hommes.", "ne perce guère"))
-        assertEquals("grammar:ne... point", id("Il n'y a point de hasard.", "n'y a point"))
-        assertEquals("grammar:ne... plus", id("Je ne veux plus partir.", "ne veux plus"))
+        // The two halves of a negation are one meaning, and the verb between them keeps its own.
+        assertEquals("grammar:ne... que", id("L'homme n'est qu'un roseau.", "n"))
+        assertEquals("lx-etre-verb", id("L'homme n'est qu'un roseau.", "est"))
+        assertEquals("grammar:ne... que", id("L'homme n'est qu'un roseau.", "qu"))
+        assertEquals("grammar:ne... que", id("Il n'allait que rarement en ville.", "n"))
+        assertEquals("lx-aller-verb", id("Il n'allait que rarement en ville.", "allait"))
+        assertEquals("grammar:ne... que", id("Il n'allait que rarement en ville.", "que"))
+        assertEquals("grammar:ne... guère", id("La vérité ne perce guère jusqu'aux hommes.", "guère"))
+        assertEquals("grammar:ne... point", id("Il n'y a point de hasard.", "point"))
+        assertEquals("lx-avoir-verb", id("Il n'y a point de hasard.", "a"))
+        assertEquals("grammar:ne... plus", id("Je ne veux plus partir.", "ne"))
+        assertEquals("lx-vouloir-verb", id("Je ne veux plus partir.", "veux"))
+        // A negation that is an expression of its own stays one unit; any other verb keeps its own meaning.
+        assertEquals("n-avoir-qu-a", id("Tu n'as qu'à venir demain.", "n'as qu'à"))
+        assertEquals("n-avoir-qu-a", id("Il n'avait qu'à faire attention.", "n'avait qu'à"))
+        assertEquals("ne-faire-que", id("Il ne fait que dormir.", "ne fait que"))
+        assertEquals("ce-n-est-que", id("Ce n'est qu'à minuit qu'il est rentré.", "Ce n'est qu"))
+        assertEquals("il-n-y-a-que", id("Il n'y a que toi qui comprends.", "Il n'y a que"))
+        assertEquals("il-n-y-a-qu-a", id("Il n'y a qu'à demander.", "Il n'y a qu'à"))
+        assertEquals("grammar:ne... plus que", id("Elle ne mange plus que des légumes.", "plus"))
+        assertEquals("grammar:ne... plus que", id("Elle ne mange plus que des légumes.", "que"))
+        assertEquals("lx-manger-verb", id("Elle ne mange plus que des légumes.", "mange"))
         assertEquals("grammar:parce que", id("Il reste parce qu'il pleut.", "parce qu"))
         assertEquals("grammar:afin de", id("Elle étudie afin d'apprendre.", "afin d"))
         assertEquals("grammar:venir de", id("Il vient de partir.", "vient de"))
@@ -234,6 +252,11 @@ class WordMarkerTest {
         assertEquals("grammar:il y avait", id("Il y avait du soleil.", "il y avait"))
         assertEquals("avoir-beau", id("Il a eu beau essayer.", "a eu beau"))
         assertEquals("se-rendre-compte", id("Je me rends compte d'une erreur.", "me rends compte d"))
+        // A grammar word after avoir is not a participle agreeing in the plural: « plus » is not « plu ».
+        assertEquals("lx-avoir-verb", id("J'ai plus de temps que toi.", "ai"))
+        assertEquals("lx-manger-verb", id("La pomme, il l'a mangée.", "a mangée"))
+        // « au plus » (at most) is not the superlative « au plus jeune ».
+        assertEquals("lx-jeune-adj", id("Il donna un chat au plus jeune.", "jeune"))
     }
 
     @Test

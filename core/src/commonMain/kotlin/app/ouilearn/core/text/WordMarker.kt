@@ -286,7 +286,20 @@ class WordMarker(
             val expression = expressionAt(text, tokens, i)
             if (expression != null) {
                 val (n, word) = expression
-                out += TextWord(tokens[i].start, tokens[i + n - 1].end, tokens.subList(i, i + n).joinToString(" ") { it.text }, word)
+                if (word.id in SPLIT_NEGATIONS && n >= 3) {
+                    // « n'allait que »: n' and que are the negation, and the verb between them keeps
+                    // its own meaning, so each can be tapped on its own.
+                    out += TextWord(tokens[i].start, tokens[i].end, tokens[i].text, word)
+                    for (j in i + 1 until i + n - 1) {
+                        val t = tokens[j]
+                        val part = t.text == "plus" && j == i + n - 2 && word.id == GrammarWords.PREFIX + "ne... plus que"
+                        out += TextWord(t.start, t.end, t.text, if (part) word else single(t.text, determinerBefore(text, tokens, j)))
+                    }
+                    val last = tokens[i + n - 1]
+                    out += TextWord(last.start, last.end, last.text, word)
+                } else {
+                    out += TextWord(tokens[i].start, tokens[i + n - 1].end, tokens.subList(i, i + n).joinToString(" ") { it.text }, word)
+                }
                 i += n
                 continue
             }
@@ -334,6 +347,8 @@ class WordMarker(
             if (!joinable(text, tokens, i, n)) continue
             val slice = tokens.subList(i, i + n)
             val key = slice.joinToString(" ") { it.text }
+            // « au plus jeune » is the superlative, not « au plus » (at most).
+            if (key == "au plus" && tokens.getOrNull(i + n)?.let { next -> next.text !in grammar && candidates(next.text).any { it.pos in COMPARABLE } } == true) continue
             lookupExpression(key)?.let { return n to it }
             // Elided trailing particle on multi-word conjunctions/prepositions:
             // « parce qu'il » -> « parce que », « afin d'aller » -> « afin de », « est-ce qu'on » -> « est-ce que ».
@@ -357,16 +372,32 @@ class WordMarker(
         // Discontinuous idiomatic negations where the second word's standalone meaning misleads:
         // « ne ... que » (only), « ne ... plus » (no longer), « ne ... guère » (hardly), « ne ... point » (not at all).
         if (first == "ne" || first == "n") {
+            // A negation that is its own expression stays one unit: « tu n'as qu'à » is « n'avoir qu'à »
+            // and « il ne fait que » is « ne faire que », not ne… que around a verb.
+            val clitics = slice.drop(1).takeWhile { it.text in NEG_CLITICS }.joinToString("") { it.text + " " }
+            val verbAt = 1 + slice.drop(1).takeWhile { it.text in NEG_CLITICS }.size
+            if (verbAt < slice.size - 1) {
+                val rest = slice.drop(verbAt + 1).joinToString(" ") { it.text }
+                for (lemma in verbLemmas(slice[verbAt].text, includeSelf = true)) {
+                    for (ne in listOf("ne", "n")) {
+                        lookupExpression("$ne $clitics$lemma $rest")?.let { return it }
+                        if (slice.last().text in ELIDED_FINAL) lookupExpression("$ne $clitics$lemma ${rest}e")?.let { return it }
+                    }
+                }
+            }
             val last = slice.last().text
-            val negKey = when (last) {
-                "que", "qu" -> "ne que"
-                "plus" -> "ne plus"
-                "guère" -> "ne guère"
-                "point" -> "ne point"
+            // « elle ne mange plus que des légumes »: plus and que together are « now only ».
+            val plusQue = (last == "que" || last == "qu") && slice.size >= 4 && slice[slice.size - 2].text == "plus"
+            val negKey = when {
+                plusQue -> "ne plus que"
+                last == "que" || last == "qu" -> "ne que"
+                last == "plus" -> "ne plus"
+                last == "guère" -> "ne guère"
+                last == "point" -> "ne point"
                 else -> null
             }
             if (negKey != null) {
-                val mid = slice.subList(1, slice.size - 1).dropWhile { it.text in NEG_CLITICS }
+                val mid = slice.subList(1, slice.size - if (plusQue) 2 else 1).dropWhile { it.text in NEG_CLITICS }
                 val matches = (mid.size == 1 && verbLemmas(mid[0].text, includeSelf = true).isNotEmpty()) ||
                     (mid.size == 2 && mid[0].text in COMPOUND_AUX && verbLemmas(mid[1].text, includeSelf = true).isNotEmpty())
                 if (matches) {
@@ -503,6 +534,8 @@ class WordMarker(
             if (etreOnly && lemma !in ETRE_MOTION_VERBS) continue
             val conj = FrenchConjugator.conjugate(lemma, "verbe") ?: continue
             val pp = conj.pastParticiple
+            // An agreed participle must be read as the verb first: « j'ai plus de temps » is not « plaire ».
+            if (token != pp && !first.isVerb()) continue
             if (matchesParticiple(token, pp)) return w
         }
         return null
@@ -610,6 +643,14 @@ class WordMarker(
         /** Words that drop their last vowel before another vowel, and take the apostrophe with them. */
         private val ELIDED = setOf("l", "d", "j", "m", "t", "s", "n", "c", "ç", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu", "presqu")
         private val ELIDED_FINAL = setOf("qu", "d", "l", "s")
+        private val SPLIT_NEGATIONS = setOf(
+            GrammarWords.PREFIX + "ne... que",
+            GrammarWords.PREFIX + "ne... plus",
+            GrammarWords.PREFIX + "ne... guère",
+            GrammarWords.PREFIX + "ne... point",
+            GrammarWords.PREFIX + "ne... plus que",
+        )
+        private val COMPARABLE = setOf("adjectif", "adverbe")
         private val NEG_CLITICS = setOf("y", "en", "le", "la", "les", "l", "me", "m", "te", "t", "se", "s", "lui", "leur", "nous", "vous")
         private val REFLEXIVE_IMPERATIVE_PRONOUNS = setOf("toi", "nous", "vous")
         private val ETRE_MOTION_VERBS = setOf(

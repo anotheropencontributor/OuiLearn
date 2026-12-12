@@ -41,6 +41,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -79,10 +80,13 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
     val overview by container.stats.overview().collectAsStateWithLifecycle(null)
     val records by container.lessonProgress.records.collectAsStateWithLifecycle()
     val activity by container.activityProgress.totals.collectAsStateWithLifecycle()
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    val topics = settings?.topics.orEmpty().sorted()
+    val topicReviews by remember(topics) { container.database.reviews().observeTopicReviews(topics) }.collectAsStateWithLifecycle(0)
 
     val fsrsReviews = overview?.totalReviews ?: 0
     val fsrsPoints = fsrsReviews * 2
+    val otherReviews = (fsrsReviews - topicReviews).coerceAtLeast(0)
     val lessonPoints = records.values.sumOf { it.points }
     val lessonStars = records.values.sumOf { it.stars }
     val totalPoints = fsrsPoints + lessonPoints + activity.practicePoints
@@ -132,8 +136,22 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
             HorizontalDivider()
             RewardRow(
                 label = stringResource(R.string.rewards_row_reviews),
-                detail = pluralStringResource(R.plurals.rewards_count_reviews, fsrsReviews, fsrsReviews),
-                points = fsrsPoints,
+                detail = if (topics.isEmpty()) {
+                    pluralStringResource(R.plurals.rewards_count_reviews, otherReviews, otherReviews)
+                } else {
+                    pluralStringResource(R.plurals.rewards_count_other_reviews, otherReviews, otherReviews)
+                },
+                points = otherReviews * 2,
+                stars = 0,
+            )
+            RewardRow(
+                label = stringResource(R.string.rewards_row_topics),
+                detail = if (topics.isEmpty()) {
+                    stringResource(R.string.rewards_topics_none)
+                } else {
+                    pluralStringResource(R.plurals.rewards_count_topic_reviews, fsrsReviews - otherReviews, fsrsReviews - otherReviews)
+                },
+                points = (fsrsReviews - otherReviews) * 2,
                 stars = 0,
             )
             RewardRow(
@@ -168,8 +186,9 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
             )
             Spacer(Modifier.height(4.dp))
             TextButton(
+                // The app's scope, not the sheet's: closing the sheet would cancel the write half done.
                 onClick = {
-                    scope.launch { container.settings.update { it.copy(lessonRewards = false) } }
+                    container.scope.launch { container.settings.update { it.copy(lessonRewards = false) } }
                     onDismiss()
                 },
                 modifier = Modifier.fillMaxWidth(),

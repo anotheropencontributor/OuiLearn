@@ -44,6 +44,12 @@ data class ReadingText(
     val note: String? = null,
     /** For an original: the printed edition the text was checked against (as transcribed on Wikisource). */
     val edition: String? = null,
+    /**
+     * A law printed in both its official languages, like the Canadian Charter: the English is the
+     * law's own wording, not a translation, and the text is reproduced under the government's
+     * permission rather than being in the public domain.
+     */
+    val law: Boolean = false,
     val paragraphs: List<ReadingParagraph>,
     val glossary: List<GlossaryItem> = emptyList(),
     /** Lessons that practise what the text uses. */

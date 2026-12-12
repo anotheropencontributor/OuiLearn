@@ -37,8 +37,7 @@ class ReadingTest {
             assertTrue(!t.note.isNullOrBlank(), "${t.id}: needs a short context note")
             assertTrue(t.paragraphs.isNotEmpty() && t.paragraphs.all { it.fr.isNotBlank() && it.en.isNotBlank() }, "${t.id}: empty paragraph")
             // Public domain everywhere OuiLearn is distributed (published before 1930) or official federal law open to reproduction.
-            val openLaw = t.edition?.contains("Reproduction of Federal Law Order") == true
-            assertTrue(t.year < 1930 || openLaw, "${t.id}: ${t.year} is too recent to be sure it is in the public domain")
+            assertTrue(t.year < 1930 || t.law, "${t.id}: ${t.year} is too recent to be sure it is in the public domain")
             if (t.kind == ReadingKind.Original) assertTrue(!t.edition.isNullOrBlank(), "${t.id}: an original names its edition")
         }
     }

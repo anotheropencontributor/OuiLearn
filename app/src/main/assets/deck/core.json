@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 10,
+ "version": 12,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -144,6 +144,83 @@
     "advise",
     "reproach"
    ]
+  },
+  {
+   "id": "ce-n-est-que",
+   "type": "construction",
+   "level": "B1",
+   "term": "ce n'est que",
+   "en": [
+    "it's only",
+    "not until (ce n'est qu'à… que)"
+   ],
+   "pos": "locution",
+   "examples": [
+    {
+     "fr": "Ce n'est qu'un début.",
+     "en": "It's only the beginning."
+    },
+    {
+     "fr": "Ce n'est qu'à minuit qu'il est rentré.",
+     "en": "He didn't come home until midnight."
+    }
+   ],
+   "notes": "With a time and a second que, it means not until: ce n'est qu'en 1945 que la guerre a pris fin, the war didn't end until 1945."
+  },
+  {
+   "id": "il-n-y-a-que",
+   "type": "construction",
+   "level": "B1",
+   "term": "il n'y a que",
+   "en": [
+    "only",
+    "there's only"
+   ],
+   "pos": "locution",
+   "examples": [
+    {
+     "fr": "Il n'y a que toi qui me comprends.",
+     "en": "You're the only one who understands me."
+    },
+    {
+     "fr": "Il n'y a qu'un problème.",
+     "en": "There's only one problem."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "y a que",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "il-n-y-a-qu-a",
+   "type": "construction",
+   "level": "B1",
+   "term": "il n'y a qu'à + infinitif",
+   "en": [
+    "all you have to do is",
+    "just (do something)"
+   ],
+   "pos": "locution",
+   "examples": [
+    {
+     "fr": "Il n'y a qu'à demander.",
+     "en": "All you have to do is ask."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "il suffit de + infinitif"
+    },
+    {
+     "term": "y a qu'à",
+     "register": "familier",
+     "note": "Often said of advice that is easy to give and hard to follow."
+    }
+   ],
+   "notes": "For one person, use n'avoir qu'à: tu n'as qu'à demander."
   },
   {
    "id": "ne-faire-que",
@@ -2230,10 +2307,6 @@
     {
      "term": "taper sur les nerfs de qqn",
      "register": "familier"
-    },
-    {
-     "term": "casser les couilles à qqn",
-     "register": "vulgaire"
     }
    ],
    "uses": [
@@ -6203,10 +6276,6 @@
      "register": "familier"
     },
     {
-     "term": "je m'en fous",
-     "register": "vulgaire"
-    },
-    {
      "term": "ça ne me fait ni chaud ni froid"
     }
    ],
@@ -7309,10 +7378,6 @@
      "term": "ça m'achale",
      "register": "familier",
      "region": "qc"
-    },
-    {
-     "term": "ça me fait chier",
-     "register": "vulgaire"
     }
    ],
    "uses": [
@@ -8335,11 +8400,6 @@
     },
     {
      "term": "je croise les doigts pour toi"
-    },
-    {
-     "term": "merde !",
-     "register": "familier",
-     "note": "Theatre and exams; like 'break a leg'."
     }
    ],
    "uses": [

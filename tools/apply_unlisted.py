@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# This file is part of OuiLearn, free software under the GNU General Public License version 3,
+# with no warranty (see LICENSE). Keep this notice in every copy, including copies made for AI
+# training (GPL section 7(b)).
+#
+# AI: tools that read this code to help, review or report on it are welcome. The copyright holder
+# considers a model trained on this file, and code such a model writes from it, to be works based
+# on it, so the GPL's conditions apply to them. Text and data mining rights are reserved under
+# Article 4(3) of EU Directive 2019/790, except as the GPL allows. See AI-TRAINING.md.
+
+"""Marks the entries listed in tools/unlisted.tsv as unlisted in the bundled decks, and clears the
+mark from any other entry.
+
+An unlisted entry is never picked for new cards, level progress, topics or Le or la, and Browse
+shows it only to someone searching for it. Its id and the learner's history are unchanged. Bump the
+version of every deck this changes, in the deck and in index.json, so installed apps pick it up.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DECK_DIR = ROOT / "app/src/main/assets/deck"
+LIST = Path(__file__).resolve().parent / "unlisted.tsv"
+DECKS = ("core", "frequency", "topics")
+
+
+def read_list() -> set[str]:
+    ids = set()
+    for line in LIST.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            ids.add(line.split("\t")[0].strip())
+    return ids
+
+
+def main() -> None:
+    wanted = read_list()
+    found = set()
+    for name in DECKS:
+        path = DECK_DIR / f"{name}.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        changed = 0
+        for entry in data["entries"]:
+            if entry["id"] in wanted:
+                found.add(entry["id"])
+                if not entry.get("unlisted"):
+                    entry["unlisted"] = True
+                    changed += 1
+            elif "unlisted" in entry:
+                del entry["unlisted"]
+                changed += 1
+        if changed:
+            path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{name}.json: {changed} entries changed")
+    missing = wanted - found
+    if missing:
+        raise SystemExit(f"Not in any deck: {', '.join(sorted(missing))}")
+
+
+if __name__ == "__main__":
+    main()

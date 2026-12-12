@@ -20,13 +20,15 @@
   "antonyms": [],
   "notes": "…",
   "tags": [],
-  "uses": ["concede"]
+  "uses": ["concede"],
+  "unlisted": true
 }
 ```
 
 - `type` is one of `word`, `expression`, `construction`, `idiom`, `connector`.
 - `variants` are the same thing said in the other region; the app shows the learner's region first. A variant of a noun needs its own `gender` (*essence* is feminine, Québec *gaz* is masculine).
 - Nouns are written without their article (*courriel*, not *un courriel*); the gender tag shows it.
+- `unlisted: true` keeps an entry out of everything the app picks words from: new cards, level progress, topics and Le or la. Browse lists it only for someone searching for it, and it reaches a learner's reviews only if they add it. Profanity, slurs and sexual slang are unlisted so the app is safe for children; so is anything that isn't a word to learn, such as the letter *a*. The list lives in `tools/unlisted.tsv` and `python3 tools/apply_unlisted.py` marks the decks from it. A listed card never shows a vulgar word: not in its glosses, examples or alternatives (`check_repo.py` and `BundledDeckTest` check this). A learner who had already started an unlisted card has its reviews paused, with progress kept, until they choose to keep it on the card's page.
 - `uses` links an entry to situations in `situations.json` for **Learn** → **Situations**. Each situation there has a `group`, one of the folders listed under `groups`.
 
 `./gradlew :core:jvmTest` validates the decks: unique ids, no blank fields, no word in two decks, nouns without articles, a gender on every regional form a learner is shown, every Québec-only hand-written entry has an equivalent elsewhere, every situation is used, and every topic points at real entries.
@@ -71,9 +73,11 @@ then set the same version in `index.json`. Words already in `core.json` are skip
 
 A full rebuild today does not give back the shipped file exactly: the sources have moved on since the deck was first built, so ranks and some meanings change. Fixes made since then were applied to the shipped file in place and are also in the script, so the next rebuild keeps them. Read the rebuild's diff before shipping it.
 
+Levels start from the frequency rank (the 800 most frequent words are A1, then A2 to 2,000, B1 to 3,500, B2 to 5,500 and C1 above). They are OuiLearn's own estimate, not an official CEFR list: no free list of French words by CEFR level can be used here (FLELex, the best known, is CC BY-NC-SA). Lexique's ranks come from film subtitles, which put crime and fantasy words (*parier*, *capitaine*, *victime*, *vampire*) far too low and everyday words (weekdays, food, clothes, the house, shops, school, nationalities) far too high, so every A1 and A2 word and the everyday vocabulary at higher levels has been checked by hand. Each change is a line in `tools/cefr_overrides.tsv` (`entry_id`, level, and the term with its old level), applied with `python3 tools/apply_cefr_overrides.py` after a rebuild. A level change keeps the learner's progress, since cards are stored by id. Then run `python3 tools/apply_unlisted.py`.
+
 Two small hand-kept tables live in the script's folder and are worth checking when the sources change:
 
-- `tools/frequency_fixes.tsv`: hand-checked glosses that replace Wiktionary's, used for the most common words and wherever the first sense is not the useful one (*addition* is "the bill" in a restaurant). Up to four per word.
+- `tools/frequency_fixes.tsv`: hand-checked glosses that replace Wiktionary's, used for the most common words, wherever the first sense is not the useful one (*addition* is "the bill" in a restaurant), and where Wiktionary gives a sexual or swearing sense a listed card shouldn't show. Up to four per word. The script also drops Wiktionary synonyms tagged vulgar or listed in `tools/unlisted.tsv`, and examples that swear in either language.
 - `PRONOMINAL` and `H_ASPIRE` in the script: verbs that are only used pronominally (*se souvenir*) even though Wiktionary lists a rare other sense, and verbs whose aspirated *h* keeps *se* unelided.
 - `MAIN_GENDER` and `NO_NOTE` in the script: homographs where the most common gender is not the one Wiktionary lists first, and homograph notes that are too obscure to show.
 - `NO_SYNONYMS` and `NO_EXAMPLES` in the script: words whose Wiktionary synonyms or examples don't fit the card (*pas*, *avec*).
@@ -129,7 +133,7 @@ Write like a person talking: short sentences, real situations, the French people
 
 Built by `python3 tools/build_reading.py VERSION` from `tools/reading/originals.py` (public-domain texts as published) and `tools/reading/retold.py` (simple retellings written for OuiLearn). Each text has an `id`, a `level`, `kind` (`original` or `retold`), `title` and `title_en`, `author`, `work` and `year`, an optional `note`, `paragraphs` (`fr` and `en`; poems keep one stanza per paragraph and line breaks as `\n`, with the same number of lines in both languages), a `glossary` for old or literary words the decks don't have or have with another meaning, `lessons` that practise what it uses, and `topics` (Arts and culture by default).
 
-Only texts whose authors died more than 70 years ago, were not declared « mort pour la France », and were published before 1930 can be added, so they are in the public domain in France, the EU and the US; `ReadingTest` checks the year. Copy the text word for word from a printed edition transcribed on French Wikisource, keep its spelling and punctuation, and name that edition in the text's `edition` field; the build refuses an original without one, and the reading screen shows it under the credit. Below B2, retell the story in your own words rather than simplifying the original line by line, and keep the moral or the famous line if there is one. Every text is credited on screen and in `NOTICE.md`.
+Only texts whose authors died more than 70 years ago, were not declared « mort pour la France », and were published before 1930 can be added, so they are in the public domain in France, the EU and the US; `ReadingTest` checks the year. Copy the text word for word from a printed edition transcribed on French Wikisource, keep its spelling and punctuation, and name that edition in the text's `edition` field; the build refuses an original without one, and the reading screen shows it under the credit. Below B2, retell the story in your own words rather than simplifying the original line by line, and keep the moral or the famous line if there is one. Every text is credited on screen and in `NOTICE.md`. A law published in both of Canada's official languages, such as the Canadian Charter of Rights and Freedoms, can be added with `law=True`: both languages are then the law's own wording, copied from the Justice Laws Website under the Reproduction of Federal Law Order, and the credit says so instead of calling the English a OuiLearn translation.
 
 ### grammar.json
 

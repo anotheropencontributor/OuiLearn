@@ -67,6 +67,7 @@ def main(version):
                 "year": t["year"],
                 **({"note": t["note"]} if t.get("note") else {}),
                 **({"edition": t["edition"]} if t.get("edition") else {}),
+                **({"law": True} if t.get("law") else {}),
                 "paragraphs": [{"fr": fr, "en": en} for fr, en in t["paragraphs"]],
                 "glossary": [{"term": a, "en": b} for a, b in t.get("glossary", [])],
                 "lessons": t.get("lessons", []),

@@ -99,6 +99,9 @@ def main(version):
                 problems.append(f"{topic['id']}: '{word}' is not in core or frequency; add it to entries")
                 continue
             ids.append(found[0]["id"])
+        for word_id in ids:
+            if by_id.get(word_id, {}).get("unlisted"):
+                problems.append(f"{topic['id']}: {word_id} is unlisted (tools/unlisted.tsv), so it can't be in a topic")
         for entry in topic["entries"]:
             entry = without_articles(entry)
             if entry["id"] in seen:

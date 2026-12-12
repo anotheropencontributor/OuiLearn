@@ -14,6 +14,8 @@
 
 package app.ouilearn.core.deck
 
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -92,6 +94,15 @@ data class Entry(
     val tags: List<String> = emptyList(),
     val uses: List<String> = emptyList(),
     val rank: Int? = null,
+    /**
+     * Kept out of every list the app picks words from (new cards, levels, topics, Le or la), so a
+     * learner only meets it by searching Browse and adding it. Used for profanity and for entries
+     * that aren't words to learn, such as the letter a. Written only when true, so backups and the
+     * stored JSON of every other entry stay as they were.
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val unlisted: Boolean = false,
 ) {
     /**
      * The variant a learner in [region] should produce instead of the headword, or null when the

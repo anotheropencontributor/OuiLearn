@@ -76,6 +76,21 @@ SYNONYM_FIXES = {
     ("baby-sitter", "gardien m"): {"term": "gardien", "region": "qc"},
     ("tong", "gougonne"): {"term": "gougoune", "register": "familier", "region": "qc"},
 }
+# Examples are left out when the English swears or the French uses a word from tools/unlisted.tsv,
+# so cards a child may see stay clean. The swearing words themselves are unlisted cards.
+SWEARING = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|cunt|dick|cock|pussy|arse\w*|asshole|bastard|whore|slut|piss\w*|"
+                      r"bollocks|wank\w*|tits?|boobs?|twat|crap\w*|damn\w*|goddamn|bloody|penis|horny)\b", re.IGNORECASE)
+UNLISTED_TERMS = {line.split("#", 1)[1].split("(")[0].strip()
+                  for line in (Path(__file__).with_name("unlisted.tsv")).read_text(encoding="utf-8").splitlines()
+                  if line.strip() and not line.startswith("#") and "#" in line} - {"a", "baiser", "cochon", "monté"}
+# (Those four have a listed homograph: a, avoir; un baiser, a kiss; un cochon, a pig; monté, climbed.)
+WORD = re.compile(r"[a-zàâäçéèêëîïôöùûüÿœæ]+")
+
+
+def swears(fr, en):
+    return bool(SWEARING.search(en)) or any(w in UNLISTED_TERMS for w in WORD.findall(fr.lower()))
+
+
 # Synonyms no longer in use, such as « aéroplane » for « avion ».
 OLD_TAGS = {"obsolete", "archaic"}
 RARE_TAGS = {"slang", "colloquial", "dated", "regional", "dialectal", "Quebec", "Louisiana", "Belgium", "Switzerland", "Africa"}
@@ -201,6 +216,9 @@ def clean_gloss(gloss):
         cut = max(gloss.rfind(",", 0, MAX_GLOSS), gloss.rfind(";", 0, MAX_GLOSS))
         if cut > 0:
             gloss = gloss[:cut]
+    # A cut inside a bracket leaves it open: « subtitle (textual versions of the dialogue in films ».
+    while gloss.count("(") > gloss.count(")"):
+        gloss = gloss[: gloss.rfind("(")].strip(" ;,")
     return gloss
 
 
@@ -228,7 +246,8 @@ def alternatives(items, term, limit):
             continue
         seen.add(word)
         tags = set(item.get("tags", []))
-        if tags & OLD_TAGS or elsewhere(tags) or SYNONYM_FIXES.get((term, word), word) is None:
+        if tags & OLD_TAGS or "vulgar" in tags or word in UNLISTED_TERMS or elsewhere(tags) \
+                or SYNONYM_FIXES.get((term, word), word) is None:
             continue
         if (term, word) in SYNONYM_FIXES:
             fixed = SYNONYM_FIXES[(term, word)]
@@ -335,11 +354,37 @@ def examples_for(senses):
             en = dialogue(en)
             if not en:
                 continue
-            if len(fr) <= 140 and len(en) <= 160:
+            if len(fr) <= 140 and len(en) <= 160 and not swears(fr, en):
                 examples.append({"fr": fr, "en": en})
             if len(examples) == 2:
                 return examples
     return examples
+
+
+# Notes for nouns whose everyday meaning is the plural one, kept with the gloss fixes in frequency_fixes.tsv.
+PLURAL_NOTES = {
+    "lunette": "For glasses, French uses the plural: des lunettes, mes lunettes de soleil.",
+    "économie": "Faire des économies: to save money.",
+}
+
+
+def grammar_meanings():
+    """The first meaning of each word in grammar.json: « neuf » is nine before it is brand new."""
+    words = json.loads((DECK_DIR / "grammar.json").read_text(encoding="utf-8")).get("words", [])
+    return {w["term"].lower(): re.sub(r"\s*\([^)]*\)", "", w["en"]).split(";")[0].strip() for w in words if w.get("term") and w.get("en")}
+
+
+# Cards for a rarer word spelled like a grammar word: the card says so, or a learner who looks up
+# « mille » meets only "mile". Adverbs and prepositions with the same meaning need no note.
+GRAMMAR_HOMOGRAPH_POS = {"nom", "adjectif"}
+
+
+def grammar_note(entry, meanings):
+    meaning = meanings.get(entry["term"].lower())
+    if not meaning or entry.get("pos") not in GRAMMAR_HOMOGRAPH_POS or meaning in entry["en"][0]:
+        return
+    note = f"Also the grammar word « {entry['term']} »: {meaning}."
+    entry["notes"] = f"{entry['notes']} {note}" if entry.get("notes") else note
 
 
 def build_entry(lemma, cgram, rank, kaikki, genders):
@@ -381,6 +426,8 @@ def build_entry(lemma, cgram, rank, kaikki, genders):
             entry["gender"] = gender
         if note:
             entry["notes"] = note
+        if lemma in PLURAL_NOTES:
+            entry["notes"] = f"{entry['notes']} {PLURAL_NOTES[lemma]}" if entry.get("notes") else PLURAL_NOTES[lemma]
     register = register_for(first_tags)
     if register:
         entry["register"] = register
@@ -424,6 +471,7 @@ def main():
     candidates = [(spelled.get(l, l), c) for l, c in candidates]
 
     entries, ids = [], set()
+    meanings = grammar_meanings()
     for lemma, cgram in candidates:
         found = kaikki.get((lemma, POS[cgram][0]))
         if not found:
@@ -432,6 +480,7 @@ def main():
         if not entry or entry["id"] in ids:
             continue
         ids.add(entry["id"])
+        grammar_note(entry, meanings)
         entries.append(entry)
         if len(entries) == args.limit:
             break

@@ -2,16 +2,20 @@ OuiLearn card content
 
 All files in this folder are licensed under the Creative Commons Attribution-ShareAlike 4.0
 International licence (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
-Only the original French texts in reading.json are different: they are in the public domain.
+Only the original texts in reading.json are different: the literary ones are in the public domain,
+and the Canadian Charter is reproduced under Canada's Reproduction of Federal Law Order.
 
 core.json, topics.json, situations.json, mistakes.json, gender.json, lessons.json, grammar.json
   Written for OuiLearn by Adil Amarsi and OuiLearn contributors, drafted with the help of an
   AI model (Claude, by Anthropic).
 
 reading.json
-  The simple retellings and all the English translations were written for OuiLearn in the same
-  way (CC BY-SA 4.0). The original texts are in the public domain. Each one is copied from the
-  printed edition named with it, as transcribed on French Wikisource (fr.wikisource.org).
+  The simple retellings and the English translations were written for OuiLearn in the same
+  way (CC BY-SA 4.0). The original literary texts are in the public domain. Each one is copied
+  from the printed edition named with it, as transcribed on French Wikisource (fr.wikisource.org).
+  The Canadian Charter of Rights and Freedoms, in French and English, is the law's own wording
+  from the Justice Laws Website, reproduced under the Reproduction of Federal Law Order (SI/97-5).
+  It is not an official version and is not covered by CC BY-SA 4.0.
   Authors, works and editions are listed in NOTICE.md at the project root.
 
 frequency.json

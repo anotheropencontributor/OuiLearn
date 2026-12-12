@@ -132,6 +132,16 @@
         <item quantity="one">%d round completed</item>
         <item quantity="other">%d rounds completed</item>
     </plurals>
+    <string name="rewards_row_topics">Topics</string>
+    <plurals name="rewards_count_topic_reviews">
+        <item quantity="one">%d review of words in your topics</item>
+        <item quantity="other">%d reviews of words in your topics</item>
+    </plurals>
+    <plurals name="rewards_count_other_reviews">
+        <item quantity="one">%d review of other words</item>
+        <item quantity="other">%d reviews of other words</item>
+    </plurals>
+    <string name="rewards_topics_none">Pick topics in Today, and reviews of their words show up here</string>
     <string name="conjugation_summary">Auxiliary: %1$s · Past participle: %2$s</string>
     <string name="conjugation_show">Show conjugations</string>
     <string name="conjugation_hide">Hide conjugations</string>
@@ -178,9 +188,6 @@
 
     <string name="browse_search">Search French or English</string>
     <string name="browse_matched_form">Matches “%1$s”</string>
-    <string name="browse_grammar_word">Reference</string>
-    <string name="browse_include_grammar">Reference words</string>
-    <string name="browse_include_grammar_help">Function words, numbers, and common expressions not in the flashcard decks</string>
     <string name="browse_include_verb_forms">Conjugated verb forms</string>
     <string name="browse_include_verb_forms_help">Conjugated forms like aboie, irai, or suis alongside base verbs</string>
     <string name="browse_include_verb_forms_chip">+ Verb forms</string>
@@ -363,7 +370,7 @@
     <string name="about_source">Free software under the GNU GPL v3. Source code:</string>
     <string name="about_privacy">OuiLearn has no internet permission, no ads and no tracking. Everything stays on your device unless you export it.</string>
     <string name="about_content_title">Card content</string>
-    <string name="about_content_body">Cards, lessons and translations are shared under CC BY-SA 4.0. The expressions, idioms, situations and lessons, and the simple retellings in Reading, were written for OuiLearn with the help of an AI model. The original texts in Reading are in the public domain, copied from the printed edition named under each one as transcribed on French Wikisource. The frequency word list combines Lexique 4.15 with glosses and examples from Wiktionary, and the word forms that let you tap any word in a sentence come from Lexique 3.83. Corrections are very welcome.</string>
+    <string name="about_content_body">Cards, lessons and translations are shared under CC BY-SA 4.0. The expressions, idioms, situations and lessons, and the simple retellings in Reading, were written for OuiLearn with the help of an AI model. The original texts in Reading are in the public domain, copied from the printed edition named under each one as transcribed on French Wikisource. The Canadian Charter of Rights and Freedoms is the exception: it is reproduced in both its official languages under Canada’s Reproduction of Federal Law Order. The frequency word list combines Lexique 4.15 with glosses and examples from Wiktionary, and the word forms that let you tap any word in a sentence come from Lexique 3.83. Corrections are very welcome.</string>
     <string name="about_ai_title">AI disclosure</string>
     <string name="about_ai_body">Parts of OuiLearn, including some code and content, were written with the help of AI tools (Claude and Gemini). A human maintainer, Adil Amarsi, directs the project.</string>
     <string name="about_credits">Built with</string>
@@ -547,9 +554,9 @@
     <string name="topics_mixed_several">Mix them in</string>
     <string name="topics_mixed_help">Its words join your new cards along with everything else.</string>
     <string name="topics_mixed_help_several">Their words join your new cards along with everything else.</string>
-    <string name="today_topics_none">Pick topics like slang, texting, in the news, or travel to focus on</string>
+    <string name="today_topics_none">Pick topics like health, texting, travel, or in the news to focus on</string>
     <string name="today_topics_focus">Focus: %s</string>
-    <string name="settings_topics_summary">Slang, texting, travel, in the news and more: choose what to focus on</string>
+    <string name="settings_topics_summary">Health, texting, travel, in the news and more: choose what to focus on</string>
     <string name="today_triage_title">Fill in the gaps</string>
     <string name="today_triage_body">Easier words below your level that you haven\'t sorted yet.</string>
 
@@ -909,13 +916,16 @@
     <string name="word_form_in_text">In text: “%s” · form of</string>
     <string name="word_status_new">You haven\'t studied this one yet.</string>
     <string name="word_status_queued">Coming up first in your new cards.</string>
+    <string name="entry_unlisted">This word is left out of your levels and topics, so it only comes up if you add it.</string>
+    <string name="entry_unlisted_paused">This word is now left out of your levels and topics, so its reviews are paused. Your progress is kept.</string>
+    <string name="entry_unlisted_keep">Keep reviewing it</string>
     <string name="word_status_learning">Already in your reviews.</string>
     <string name="word_status_mastered">You marked this one as known.</string>
     <string name="word_status_ignored">You hid this word. Open it to bring it back.</string>
     <string name="word_not_in_deck">This one isn\'t in the cards. You can make it your own.</string>
     <string name="word_open">Open the word</string>
     <string name="word_make_own">Make it my own card</string>
-    <string name="word_grammar">This word has no card of its own. The lessons show how it\'s used.</string>
+    <string name="word_grammar">This small word is taught in lessons rather than as a card. You can still add it to your new cards.</string>
     <string name="word_unknown">This word isn\'t in the word lists. It may be a name or a rare word.</string>
     <string name="word_action_meaning">Meaning of %1$s</string>
     <string name="links_go_further">Go further</string>
@@ -948,6 +958,7 @@
     <string name="reading_tap_hint">Tap a word for its meaning. Tap the speaker to hear a paragraph.</string>
     <string name="reading_glossary">Words to know</string>
     <string name="reading_source_retold">Retold for OuiLearn after %1$s, %2$s (%3$d), which is in the public domain. This retelling and the English translation: CC BY-SA 4.0.</string>
+    <string name="reading_source_law">%1$s, %2$s (%3$d). The French and the English are both the law’s own wording, reproduced under Canada’s Reproduction of Federal Law Order. This copy is not an official version.</string>
     <string name="reading_source_original">%1$s, %2$s (%3$d). Public domain. English translation written for OuiLearn: CC BY-SA 4.0.</string>
     <string name="reading_edition">Text as printed in %1$s, transcribed on Wikisource.</string>
 </resources>

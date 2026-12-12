@@ -99,6 +99,8 @@ import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.WordSheetHost
+import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.regionLabel
@@ -140,15 +142,18 @@ data class BrowseFilter(
     val type: EntryType? = null,
     val region: Region? = null,
     val customOnly: Boolean = false,
-    val includeGrammar: Boolean = true,
     val includeVerbForms: Boolean = false,
     val sort: BrowseSort = BrowseSort.Alphabetical,
 ) {
-    val hidesReferenceWords: Boolean
-        get() = status != null || type != null || region != null || customOnly
+    /**
+     * Grammar words (de, que, neuf as nine) are listed like any other word, but they are not cards:
+     * they have no progress, aren't the learner's own, and belong to every region.
+     */
+    val hidesGrammarWords: Boolean
+        get() = status != null || customOnly || (type != null && type != EntryType.Word) || region != null
 
     val activeCount: Int
-        get() = listOf(status != null, level != null, type != null, region != null, customOnly, !includeGrammar, includeVerbForms).count { it }
+        get() = listOf(status != null, level != null, type != null, region != null, customOnly, includeVerbForms).count { it }
 
     val canReset: Boolean
         get() = activeCount > 0 || sort != BrowseSort.Alphabetical
@@ -276,8 +281,11 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
                 (f.type == null || row.type == f.type.name) &&
                 (f.region == null || row.region == f.region.name)
 
+        // Profanity and the like are listed only for someone searching for them, or once started.
+        fun listed(row: EntryRow) = !row.unlisted || !search.isEmpty || row.newCards < row.totalCards || row.flagRank > 0
+
         val found = rows.filter { row ->
-            (search.matches(row.searchText) || row.id in formRank) && matchesFilters(row)
+            (search.matches(row.searchText) || row.id in formRank) && matchesFilters(row) && listed(row)
         }.map { row -> terms[row.id]?.let { row.copy(term = it) } ?: row }
 
         // Best search matches first (conjugated/inflected form matches by frequency, then exact text matches);
@@ -313,20 +321,11 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
 
         val deckTerms = rememberDeckTerms(rows)
         val grammarItems = when {
-            f.hidesReferenceWords -> emptyList()
-            !search.isEmpty -> {
-                if (lookup.grammar.isNotEmpty() && (entryItems.isEmpty() || lookup.singleWord || f.includeGrammar)) {
-                    lookup.grammar
-                } else if (f.includeGrammar) {
-                    marker.allGrammarWords().filter { g ->
-                        search.matches("${g.term} ${g.gloss} ${g.note.orEmpty()}")
-                    }
-                } else {
-                    emptyList()
-                }
+            f.hidesGrammarWords -> emptyList()
+            !search.isEmpty -> lookup.grammar.ifEmpty {
+                marker.allGrammarWords().filter { g -> search.matches("${g.term} ${g.gloss} ${g.note.orEmpty()}") }
             }
-            f.includeGrammar -> marker.allGrammarWords()
-            else -> emptyList()
+            else -> marker.allGrammarWords()
         }.filter { g ->
             (f.level == null || g.level == f.level) &&
                 g.term.lowercase().replace('’', '\'') !in deckTerms
@@ -334,7 +333,7 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
 
         val verbFormItems = if (f.includeVerbForms) {
             verbForms.filter { vf ->
-                matchesFilters(vf.row) && (search.isEmpty || search.matches("${vf.form} ${vf.infinitive} ${vf.gloss}"))
+                matchesFilters(vf.row) && listed(vf.row) && (search.isEmpty || search.matches("${vf.form} ${vf.infinitive} ${vf.gloss}"))
             }
         } else {
             emptyList()
@@ -363,10 +362,25 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    /**
+     * Terms of the hand-written and own cards. A grammar word with one of these spellings is the same
+     * word as the card (« puisque », « afin de »), so it isn't listed twice. A frequency or topic card
+     * that shares a spelling is another word (« car », a coach, is not « car », because), and the
+     * grammar word stays.
+     */
     private fun rememberDeckTerms(rows: List<EntryRow>): Set<String> =
-        rows.mapTo(HashSet(rows.size)) {
-            it.term.lowercase().replace('’', '\'').substringBefore(" +").substringBefore(" (").trim()
-        }
+        rows.filter { !it.id.startsWith(FREQUENCY_PREFIX) && !it.id.startsWith(TOPIC_PREFIX) }
+            .mapTo(HashSet()) {
+                it.term.lowercase().replace('’', '\'').substringBefore(" +").substringBefore(" (").trim()
+            }
+
+    /** The sheet a grammar word opens when tapped, the same as in a lesson or a story. */
+    val words = WordTools(container, viewModelScope)
+
+    private companion object {
+        const val FREQUENCY_PREFIX = "lx-"
+        const val TOPIC_PREFIX = "tp-"
+    }
 
     fun query(q: String) = filter.update { it.copy(query = q) }
     fun status(s: Status?) = filter.update { it.copy(status = if (it.status == s) null else s) }
@@ -374,7 +388,6 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
     fun type(t: EntryType?) = filter.update { it.copy(type = if (it.type == t) null else t) }
     fun region(r: Region?) = filter.update { it.copy(region = if (it.region == r) null else r) }
     fun toggleCustom() = filter.update { it.copy(customOnly = !it.customOnly) }
-    fun toggleGrammar() = filter.update { it.copy(includeGrammar = !it.includeGrammar) }
     fun toggleVerbForms() = filter.update { it.copy(includeVerbForms = !it.includeVerbForms) }
     fun sort(s: BrowseSort) = filter.update { it.copy(sort = s) }
     fun clearFilters() = filter.update {
@@ -384,7 +397,6 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
             type = null,
             region = null,
             customOnly = false,
-            includeGrammar = true,
             includeVerbForms = false,
             sort = BrowseSort.Alphabetical,
         )
@@ -408,6 +420,7 @@ fun BrowseScreen(
     val results by vm.results.collectAsStateWithLifecycle()
     val filter by vm.filter.collectAsStateWithLifecycle()
     val hasCustom by vm.hasCustom.collectAsStateWithLifecycle()
+    val wordSheet by vm.words.sheet.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
     val animate = LocalAnimations.current
     var showFilters by rememberSaveable { mutableStateOf(false) }
@@ -623,34 +636,14 @@ fun BrowseScreen(
                             is BrowseItem.Grammar -> {
                                 val g = item.word
                                 Column(if (animate) Modifier.animateItem(fadeInSpec = fade, placementSpec = move, fadeOutSpec = fade) else Modifier) {
+                                    // Laid out like a card's row: the sheet it opens explains the word in full.
                                     ListItem(
-                                        headlineContent = {
-                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                                Text(fr(g.term), modifier = Modifier.weight(1f, fill = false))
-                                                Tag(
-                                                    stringResource(R.string.browse_grammar_word),
-                                                    MaterialTheme.colorScheme.surfaceContainerHighest,
-                                                    MaterialTheme.colorScheme.onSurfaceVariant,
-                                                )
-                                            }
-                                        },
-                                        supportingContent = {
-                                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                                Text(g.gloss, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                                g.note?.let {
-                                                    Text(
-                                                        it,
-                                                        style = MaterialTheme.typography.bodySmall,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                        maxLines = 2,
-                                                        overflow = TextOverflow.Ellipsis,
-                                                    )
-                                                }
-                                            }
-                                        },
+                                        headlineContent = { Text(fr(g.term)) },
+                                        supportingContent = { Text(g.gloss, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                                         trailingContent = {
                                             Text(g.level.name, style = MaterialTheme.typography.labelMedium)
                                         },
+                                        modifier = Modifier.clickable { vm.words.open(g) },
                                     )
                                     HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                                 }
@@ -734,6 +727,8 @@ fun BrowseScreen(
         }
     }
 
+    WordSheetHost(vm.words, wordSheet, onOpenEntry = onOpen, onMakeOwn = { term -> onAdd(term) })
+
     if (showFilters) {
         BrowseFilterSheet(
             filter = filter,
@@ -743,7 +738,6 @@ fun BrowseScreen(
             onType = vm::type,
             onRegion = vm::region,
             onToggleCustom = vm::toggleCustom,
-            onToggleGrammar = vm::toggleGrammar,
             onToggleVerbForms = vm::toggleVerbForms,
             onClear = vm::clearFilters,
             onDismiss = { showFilters = false },
@@ -761,7 +755,6 @@ private fun BrowseFilterSheet(
     onType: (EntryType?) -> Unit,
     onRegion: (Region?) -> Unit,
     onToggleCustom: () -> Unit,
-    onToggleGrammar: () -> Unit,
     onToggleVerbForms: () -> Unit,
     onClear: () -> Unit,
     onDismiss: () -> Unit,
@@ -847,12 +840,6 @@ private fun BrowseFilterSheet(
                     stringResource(R.string.browse_also_include_help),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                IncludeToggleRow(
-                    title = stringResource(R.string.browse_include_grammar),
-                    summary = stringResource(R.string.browse_include_grammar_help),
-                    checked = filter.includeGrammar,
-                    onToggle = onToggleGrammar,
                 )
                 IncludeToggleRow(
                     title = stringResource(R.string.browse_include_verb_forms),

@@ -269,19 +269,22 @@ class WordTools(
                     if (learningId == id) learningId = null
                 }
             }
-        } else if (current.status == WordStatus.NotInDeck && current.gloss.isNotBlank()) {
+        } else if ((current.status == WordStatus.NotInDeck || current.status == WordStatus.Grammar) && current.gloss.isNotBlank()) {
+            val grammar = current.status == WordStatus.Grammar
             val key = "glossary:${current.term}"
             if (learningId == key) return
             learningId = key
             scope.launch {
                 try {
-                    val level = container.settings.current().startLevel
+                    // A grammar word is one of the first words anyone learns, whatever their level.
+                    val level = if (grammar) Level.A1 else container.settings.current().startLevel
                     val entry = app.ouilearn.core.deck.Entry(
                         id = "",
                         type = if (' ' in current.term.trim()) app.ouilearn.core.deck.EntryType.Expression else app.ouilearn.core.deck.EntryType.Word,
                         term = current.term,
                         en = listOf(current.gloss),
                         level = level,
+                        notes = current.note,
                     )
                     val savedId = container.deck.saveCustom(entry)
                     container.study.prioritise(savedId)
@@ -478,7 +481,7 @@ fun WordSheet(
                 color = if (ui.added) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
-            val canQuickAdd = (ui.status == WordStatus.New || (ui.status == WordStatus.NotInDeck && ui.gloss.isNotBlank())) && !ui.added
+            val canQuickAdd = (ui.status == WordStatus.New || ((ui.status == WordStatus.NotInDeck || ui.status == WordStatus.Grammar) && ui.gloss.isNotBlank())) && !ui.added
             if (canQuickAdd) {
                 Button(onClick = onLearn, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.word_add)) }
             }

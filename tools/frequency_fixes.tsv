@@ -231,7 +231,7 @@ cheval	nom	horse; horse riding (faire du cheval)
 lumière	nom	light
 peu	nom	a little, a bit (un peu); few
 suite	nom	rest, continuation; sequel; result, consequence
-gosse	nom	kid (France); testicle (Québec, vulgar)
+gosse	nom	kid (France)
 dollar	nom	dollar (in Québec, the Canadian dollar)
 dîner	nom	dinner (France), lunch (Québec); evening meal
 déjeuner	nom	lunch (France), breakfast (Québec); breakfast (petit-déjeuner)
@@ -249,4 +249,131 @@ bœuf	nom	beef; ox, bullock
 mœurs	nom	customs, ways; morals
 manœuvre	nom	manoeuvre; manual labourer (un manœuvre)
 bougre	nom	guy, fellow; wretch, poor devil
-couillon	nom	idiot, jerk; coward; testicle (dated)
+couillon	nom	idiot, fool; coward
+# Kept clean for children: senses and words that are sexual or swearing are left off listed cards.
+chien	nom	dog
+membre	nom	member; limb
+mignon	adjectif	cute; sweet, kind
+chaud	adjectif	warm, hot; heated, fierce; up for it, keen (informal)
+sexe	nom	sex (the biological category); sex (men or women)
+couple	nom	couple (two partners); couple, pair
+viande	nom	meat
+conclure	verbe	to conclude; to reach (an agreement), to close (a deal)
+déconner	verbe	to talk nonsense, to joke around; to mess up, to act up (of a machine)
+déchirer	verbe	to tear, to rip up; to tear apart emotionally; to be amazing, to rock (informal)
+maudit	adjectif	cursed; (Québec) darn, flipping (a mild swear)
+gaffe	nom	gaffe, blunder, slip-up; boathook
+foirer	verbe	to mess up, to go wrong
+draguer	verbe	to dredge; to chat up, to flirt (with)
+abuser	verbe	to mislead; to take advantage [with de ‘of’]; to abuse (use improperly)
+chauffer	verbe	to heat, to warm up; to drive (a vehicle)
+canon	adjectif	gorgeous, stunning (informal)
+excité	adjectif	excited; worked up
+dégueulasse	adjectif	disgusting, gross; rotten, nasty (of behaviour)
+graine	nom	seed (fertilized grain)
+satané	adjectif	darned, wretched (a mild swear)
+foire	nom	a fair, an exposition; artisans' market; shambles, mess
+sacrément	adverbe	really, incredibly, darned
+vachement	adverbe	really, very (informal)
+dégueu	adjectif	gross, disgusting
+bidon	adjectif	rigged; phoney, sham; rubbish, useless
+crotte	nom	dropping, poo, dung; a mess, a tight spot
+pervers	adjectif	perverse; perverted
+minou	nom	kitty, pussycat; darling
+téton	nom	nipple
+raté	adjectif	failed, botched; missed
+rater	verbe	to miss (an event or a thing); to fail, to mess up; to fail to fire, to misfire
+défoncé	adjectif	smashed in, wrecked; stoned, high (on drugs)
+étalon	nom	stallion; standard, reference sample
+grue	nom	crane (bird); crane (machine)
+hot	adjectif	hot, steamy; interesting, exciting
+peloter	verbe	to grope; to make out
+blindé	adjectif	armoured, armour-plated, reinforced; hardened, immune; plastered (drunk)
+tuerie	nom	killing (massacre); something amazing (informal)
+cochonnerie	nom	rubbish, junk; dirt, muck
+pourri	nom	rotter, swine; bent copper, dirty cop
+foireux	adjectif	rubbish, botched; ineffective, half-baked
+pastèque	nom	watermelon (plant); watermelon (fruit)
+minet	nom	kitty, pussycat; trendy young man
+cartonner	verbe	to be a big hit; to slam, to criticise harshly; to bind in hardcover
+coq	nom	rooster, cockerel
+crête	nom	crest (on a bird), comb (on a rooster); ridge, crest, top, peak
+bousiller	verbe	to wreck, to smash up; to botch, to mess up; to kill
+débile	adjectif	dumb, stupid, idiotic
+débile	nom	idiot, moron
+glander	verbe	to loaf around, to laze about
+son	nom	sound; bran
+# Glosses that were Wiktionary sense definitions or spelling notes rather than meanings.
+con	nom	idiot, jerk (vulgar); female genitals (vulgar)
+mademoiselle	nom	Miss; young lady
+week-end	nom	weekend
+foi	nom	faith
+saut	nom	jump; vault (in gymnastics); rapids
+baseball	nom	baseball
+espagnol	adjectif	Spanish
+stand	nom	stand (at a fair or show); pit (in motor racing)
+noël	nom	Christmas; Christmas carol
+weekend	nom	weekend
+saouler	verbe	to get someone drunk; to wear someone out (informal)
+chaleureux	adjectif	warm, friendly
+soûler	verbe	to get someone drunk; to wear someone out (informal)
+clin	nom	wink (only in clin d’œil)
+attache	nom	fastener, tie; ties, connections (in the plural)
+mention	nom	mention; distinction, honours (on an exam or degree)
+tendresse	nom	tenderness, affection
+artefact	nom	artefact, artifact
+plateforme	nom	platform
+entre-temps	adverbe	meanwhile, in the meantime
+console	nom	console (for games or controls); console table
+amande	nom	almond
+quincaillerie	nom	hardware store; hardware
+minimiser	verbe	to play down; to minimise
+# Nouns used mostly in the plural, where the plural meaning is the one a learner needs first.
+affaire	nom	matter, affair; deal, bargain; (legal) case; (les affaires) business, belongings
+toilette	nom	(les toilettes) toilet, restroom; washing and getting ready
+donnée	nom	(les données) data; a piece of data, a given fact
+lunette	nom	(les lunettes) glasses, spectacles; telescope; toilet seat
+frais	nom	(les frais) costs, expenses, fees
+économie	nom	economy; economics; (les économies) savings
+pâte	nom	(les pâtes) pasta, noodles; dough, pastry, batter; paste
+
+# Cards whose frequency came from a much more common word spelled the same (tu as, il bouge), or whose first sense was a rare one.
+as	nom	ace (card); ace (expert)
+bouge	nom	hovel, dive; bulge
+tire	nom	maple taffy (tire d'érable)
+effrayé	adjectif	frightened, scared
+reçu	adjectif	received; accepted (être reçu à un examen: to pass an exam)
+masse	nom	mass; (une masse de) a lot of; sledgehammer
+taille	nom	size; height; waist; cutting, pruning
+point	adverbe	not (literary, in ne… point)
+cesse	nom	(sans cesse) constantly, without stopping; end, respite
+couche	nom	layer, coat (of paint); nappy, diaper
+écoute	nom	listening (être à l'écoute: to listen carefully); (les écoutes) phone tapping
+tenue	nom	outfit, clothes; manners, behaviour; upkeep
+reprise	nom	resumption, restart; (à plusieurs reprises) several times; cover version
+coordonnée	nom	(les coordonnées) contact details; coordinate
+touche	nom	key (on a keyboard or piano), button; touch
+donné	adjectif	given; (c'est donné) it's dirt cheap
+file	nom	line, queue; lane
+vendu	nom	sellout, traitor
+pose	nom	pose (for a photo); installation, fitting
+ressort	nom	spring (coil); energy, drive; (être du ressort de) to be the responsibility of
+trouvé	adjectif	found; (bien trouvé) clever, well thought-up
+ci	adverbe	here, this (after a noun or pronoun: ce livre-ci, this book, or celui-ci, this one)
+go	nom	go (board game); (tout de go) straight out, bluntly
+présente	nom	(la présente) this letter (formal)
+toucher	nom	touch, sense of touch; feel
+plus	nom	plus (the symbol +); advantage, bonus (un plus)
+
+# Heraldry senses that came first for participles.
+parti	adjectif	gone, left; (informal) tipsy
+coupé	adjectif	cut, cut off
+
+# A rare noun whose count came from oublier.
+oublie	nom	wafer (old-fashioned)
+
+# Glosses cut off in the middle of a bracket.
+profiter	verbe	to take advantage of, make the most of, enjoy; to be profitable or beneficial; to thrive, do well
+sous-titre	nom	subtitle; caption
+évoquer	verbe	to evoke, to bring to mind; to mention
+régulier	adjectif	regular (conforming to rules); regular, steady

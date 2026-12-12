@@ -27,6 +27,10 @@ Grammar words listed and tappable like any word in Browse, word taps that split 
 - The existing topics gained about 600 words and expressions. **Work and careers** has *postuler*, *poser sa candidature* (with a note on *appliquer*), *entretien d'embauche* and *alternance*; **Health and medicine** has organs, conditions and the people you see (*angine*, *entorse*, *mutuelle*, *kinésithérapeute*, *sage-femme*); travel, food, housing, money, law, technology, the environment and school grew too.
 - Topic words that led with a rare meaning now lead with the one a learner needs (*panne* is a breakdown, *assiette* a plate, *plante* a plant), and topic words that subtitles had placed at C1 (*autobus*, *gomme*, *chargeur*) moved down.
 
+### Common mistakes
+
+- Seven new false friends, each with examples and drills: **un poste** and **postuler**, not *une position* and *appliquer*; **agenda** (a diary; a meeting has an *ordre du jour*); **large** (wide); **location** (a rental); **supporter** (to put up with); **sympathique** (nice); and **la monnaie** (change, not money).
+
 ### Stars and points
 
 - Turning stars and points off from the trophy sheet now always sticks.

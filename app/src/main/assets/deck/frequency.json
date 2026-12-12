@@ -18135,7 +18135,8 @@
    "level": "B2",
    "term": "con",
    "en": [
-    "(dated) cunt, pussy (the female genitalia)"
+    "idiot, jerk (vulgar)",
+    "female genitals (vulgar)"
    ],
    "pos": "nom",
    "rank": 775,
@@ -23368,9 +23369,8 @@
    "level": "A2",
    "term": "mademoiselle",
    "en": [
-    "A form of address or title for an unmarried woman: Miss",
-    "A form of address or title for a young woman",
-    "A form of address or title for a young girl: Miss"
+    "Miss",
+    "young lady"
    ],
    "pos": "nom",
    "rank": 1022,
@@ -23520,7 +23520,7 @@
    "level": "A2",
    "term": "week-end",
    "en": [
-    "weekend; synonym of fin de semaine"
+    "weekend"
    ],
    "pos": "nom",
    "rank": 1030,
@@ -27424,8 +27424,7 @@
    "level": "A2",
    "term": "foi",
    "en": [
-    "Faith.",
-    "A depiction of a handshake."
+    "faith"
    ],
    "pos": "nom",
    "rank": 1215,
@@ -54152,7 +54151,7 @@
    "term": "saut",
    "en": [
     "jump",
-    "vault: ellipsis of saut de cheval",
+    "vault (in gymnastics)",
     "rapids"
    ],
    "pos": "nom",
@@ -58148,7 +58147,7 @@
    "level": "B1",
    "term": "baseball",
    "en": [
-    "post-1990 spelling of base-ball"
+    "baseball"
    ],
    "pos": "nom",
    "rank": 2794,
@@ -68612,7 +68611,7 @@
    "level": "A2",
    "term": "espagnol",
    "en": [
-    "Spanish, from or otherwise related to Spain, its people etc."
+    "Spanish"
    ],
    "pos": "adjectif",
    "rank": 3354,
@@ -74820,8 +74819,8 @@
    "level": "B2",
    "term": "stand",
    "en": [
-    "stand",
-    "Pit."
+    "stand (at a fair or show)",
+    "pit (in motor racing)"
    ],
    "pos": "nom",
    "rank": 3690,
@@ -80331,9 +80330,8 @@
    "level": "A2",
    "term": "noël",
    "en": [
-    "A Christmas gift.",
-    "A Christmas song.",
-    "The melody of a Christmas song."
+    "Christmas",
+    "Christmas carol"
    ],
    "pos": "nom",
    "rank": 3988,
@@ -93303,7 +93301,7 @@
    "level": "A2",
    "term": "weekend",
    "en": [
-    "post-1990 spelling of week-end"
+    "weekend"
    ],
    "pos": "nom",
    "rank": 4704,
@@ -93683,7 +93681,8 @@
    "level": "B2",
    "term": "saouler",
    "en": [
-    "Pre-1990 spelling of souler."
+    "to get someone drunk",
+    "to wear someone out (informal)"
    ],
    "pos": "verbe",
    "rank": 4725,
@@ -95497,9 +95496,7 @@
    "level": "B1",
    "term": "chaleureux",
    "en": [
-    "agreeable for its own qualities.",
-    "Rich in alcohol, feeling physically warm.",
-    "warm."
+    "warm, friendly"
    ],
    "pos": "adjectif",
    "rank": 4826,
@@ -99267,7 +99264,8 @@
    "level": "B2",
    "term": "soûler",
    "en": [
-    "Pre-1990 spelling of souler."
+    "to get someone drunk",
+    "to wear someone out (informal)"
    ],
    "pos": "verbe",
    "rank": 5031,
@@ -99993,8 +99991,7 @@
    "level": "B2",
    "term": "clin",
    "en": [
-    "Found only in the expression clin d’œil (“wink, instant”).",
-    "lapstrake, clinker"
+    "wink (only in clin d’œil)"
    ],
    "pos": "nom",
    "rank": 5070,
@@ -111882,7 +111879,8 @@
    "level": "C1",
    "term": "attache",
    "en": [
-    "Fastener."
+    "fastener, tie",
+    "ties, connections (in the plural)"
    ],
    "pos": "nom",
    "rank": 5733,
@@ -115902,9 +115900,8 @@
    "level": "C1",
    "term": "mention",
    "en": [
-    "mention (act of mentioning)",
-    "Distinction awarded in a competition or an examination.",
-    "slogan"
+    "mention",
+    "distinction, honours (on an exam or degree)"
    ],
    "pos": "nom",
    "rank": 5957,
@@ -116283,7 +116280,7 @@
    "level": "C1",
    "term": "tendresse",
    "en": [
-    "Tenderness, state of being tender."
+    "tenderness, affection"
    ],
    "pos": "nom",
    "rank": 5979,
@@ -121747,7 +121744,7 @@
    "level": "C1",
    "term": "artefact",
    "en": [
-    "Pre-1990 spelling of artéfact."
+    "artefact, artifact"
    ],
    "pos": "nom",
    "rank": 6301,
@@ -123702,7 +123699,7 @@
    "level": "C1",
    "term": "plateforme",
    "en": [
-    "post-1990 spelling of plate-forme"
+    "platform"
    ],
    "pos": "nom",
    "rank": 6407,
@@ -128700,7 +128697,7 @@
    "level": "C1",
    "term": "entre-temps",
    "en": [
-    "Pre-1990 spelling of entretemps."
+    "meanwhile, in the meantime"
    ],
    "pos": "adverbe",
    "rank": 6694,
@@ -129265,9 +129262,8 @@
    "level": "C1",
    "term": "console",
    "en": [
-    "a projection or spur on a wall",
-    "projecting piece of timber in the form of a cantilever arm",
-    "piece of furniture abutted against a wall"
+    "console (for games or controls)",
+    "console table"
    ],
    "pos": "nom",
    "rank": 6723,
@@ -139797,8 +139793,7 @@
    "level": "B1",
    "term": "amande",
    "en": [
-    "almond (the nut)",
-    "Glycymeris spp."
+    "almond"
    ],
    "pos": "nom",
    "rank": 7338,
@@ -146601,8 +146596,8 @@
    "level": "B1",
    "term": "quincaillerie",
    "en": [
-    "Hardware: metal implements, taken collectively.",
-    "A hardware store: a store where hardware is sold."
+    "hardware store",
+    "hardware"
    ],
    "pos": "nom",
    "rank": 7735,
@@ -148881,9 +148876,8 @@
    "level": "C1",
    "term": "minimiser",
    "en": [
-    "To lessen the importance of in the mind of people",
-    "To reduce the effect of; to minimize.",
-    "To minimize the file size or dimension of."
+    "to play down",
+    "to minimise"
    ],
    "pos": "verbe",
    "rank": 7871,

@@ -2,7 +2,9 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
-## Unreleased
+## 1.0.0-rc.11 (versionCode 14)
+
+Grammar words tappable in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, and a Topics line on the trophy sheet.
 
 ### Words and taps
 

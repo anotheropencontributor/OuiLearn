@@ -56,6 +56,7 @@ Grammar words listed and tappable like any word in Browse, word taps that split 
 
 ### Stars and points
 
+- A perfect run of a lesson's longer **Practise again with new sentences** round no longer replaces a perfect short run as the lesson's best, so it doesn't add 100 points once. Only a higher share of right answers counts as a better run. Points and stars already earned are kept.
 - Turning stars and points off from the trophy sheet now always sticks.
 - The trophy sheet shows reviews of words in your topics on their own line.
 - Topics' description now reads "Pick topics like health, texting, travel, or in the news to focus on".

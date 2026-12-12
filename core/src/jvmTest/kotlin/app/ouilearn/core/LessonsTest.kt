@@ -158,4 +158,12 @@ class LessonsTest {
         val records = mapOf(lessons[1].id to LessonRecord(LessonScore(1, 1), 1, 0))
         assertEquals(lessons[2], Lessons.next(lessons, lessons[0].id, records))
     }
+
+    @Test
+    fun aLongerPerfectRunIsNotABetterBest() {
+        assertFalse(LessonScore(18, 18).beats(LessonScore(8, 8)))
+        assertFalse(LessonScore(16, 18).beats(LessonScore(8, 9)))
+        assertTrue(LessonScore(17, 18).beats(LessonScore(7, 8)))
+        assertTrue(LessonScore(1, 8).beats(LessonScore(0, 0)))
+    }
 }

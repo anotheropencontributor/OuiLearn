@@ -123,13 +123,14 @@ data class LessonScore(val correct: Int, val total: Int) {
     /** Ten points a right answer, and twenty more for a perfect run. */
     val points: Int get() = correct * 10 + if (total > 0 && correct >= total) 20 else 0
 
-    /** A better run than [other]: a higher share of right answers, or the same share with more of them. */
+    /**
+     * A better run than [other]: a higher share of right answers. The same share is not better, so a
+     * perfect run of the longer "more practice" round doesn't earn more than a perfect short one.
+     */
     fun beats(other: LessonScore): Boolean {
         if (total <= 0) return false
         if (other.total <= 0) return true
-        val mine = correct.toLong() * other.total
-        val theirs = other.correct.toLong() * total
-        return mine > theirs || (mine == theirs && correct > other.correct)
+        return correct.toLong() * other.total > other.correct.toLong() * total
     }
 }
 

@@ -369,6 +369,20 @@ class WordMarker(
 
     private fun conjugatedExpression(slice: List<Token>): MarkWord? {
         val first = slice[0].text
+        // Impersonal negations stored in the present, « il n'y a que » and « ce n'est que », in another
+        // tense: « il n'y avait que », « ce n'était qu' ». The verb is put back in the present to look them up.
+        if ((first == "il" || first == "ce" || first == "c") && slice.size >= 4 && (slice[1].text == "n" || slice[1].text == "ne")) {
+            val verbAt = 2 + slice.drop(2).takeWhile { it.text in NEG_CLITICS }.size
+            if (verbAt < slice.size - 1) {
+                for (lemma in verbLemmas(slice[verbAt].text)) {
+                    val present = IMPERSONAL_PRESENT[lemma] ?: continue
+                    if (present == slice[verbAt].text) continue
+                    val key = slice.mapIndexed { i, t -> if (i == verbAt) present else t.text }.joinToString(" ")
+                    lookupExpression(key)?.let { return it }
+                    if (slice.last().text in ELIDED_FINAL) lookupExpression("${key}e")?.let { return it }
+                }
+            }
+        }
         // Discontinuous idiomatic negations where the second word's standalone meaning misleads:
         // « ne ... que » (only), « ne ... plus » (no longer), « ne ... guère » (hardly), « ne ... point » (not at all).
         if (first == "ne" || first == "n") {
@@ -651,6 +665,7 @@ class WordMarker(
             GrammarWords.PREFIX + "ne... plus que",
         )
         private val COMPARABLE = setOf("adjectif", "adverbe")
+        private val IMPERSONAL_PRESENT = mapOf("avoir" to "a", "être" to "est")
         private val NEG_CLITICS = setOf("y", "en", "le", "la", "les", "l", "me", "m", "te", "t", "se", "s", "lui", "leur", "nous", "vous")
         private val REFLEXIVE_IMPERATIVE_PRONOUNS = setOf("toi", "nous", "vous")
         private val ETRE_MOTION_VERBS = setOf(

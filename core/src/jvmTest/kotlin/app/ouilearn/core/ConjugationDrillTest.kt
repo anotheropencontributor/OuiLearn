@@ -216,11 +216,19 @@ class ConjugationDrillTest {
 
     /** Every verb in the bundled decks that the drill can ask about gives a question it accepts. */
     @Test
+    fun aMeaningThatBelongsToAnotherVerbIsSkipped() {
+        assertEquals("to dispatch", ConjugationVerb.glossFor(listOf("to hurry (se dépêcher)", "to dispatch")))
+        assertEquals("to untangle", ConjugationVerb.glossFor(listOf("to manage, to get by (s’en sortir)", "to untangle")))
+        assertEquals(null, ConjugationVerb.glossFor(listOf("to be sorry (être navré)")))
+        assertEquals("to give up (renoncer à)", ConjugationVerb.glossFor(listOf("to give up (renoncer à)")))
+    }
+
+    @Test
     fun everyBundledVerbAcceptsItsOwnAnswer() {
         val dir = File("../app/src/main/assets/deck")
         val verbs = listOf("core.json", "frequency.json").flatMap { name ->
             DeckParser.parse(File(dir, name).readText()).entries.filter { it.pos == "verbe" }
-        }.map { ConjugationVerb(it.id, it.term, it.en.firstOrNull().orEmpty()) }
+        }.mapNotNull { e -> ConjugationVerb.glossFor(e.en)?.let { ConjugationVerb(e.id, e.term, it) } }
         val drill = ConjugationDrill(verbs, VerbTense.entries.toSet(), ConjugationMode.Translate, TranslationDirection.Both)
         val random = Random(4)
         repeat(3000) {

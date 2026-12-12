@@ -240,7 +240,7 @@ class DeckRepository(
             val entry = DeckParser.decodeEntry(row.json)
             if (entry.region != Region.All && entry.region != settings.region && entry.variantFor(settings.region) == null) return@mapNotNull null
             if (entry.registerFor(settings.region) in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
-            val gloss = entry.en.firstOrNull()?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+            val gloss = ConjugationVerb.glossFor(entry.en) ?: return@mapNotNull null
             ConjugationVerb(entry.id, entry.termFor(settings.region), gloss, entry.level)
         }.distinctBy { it.infinitive }
     }

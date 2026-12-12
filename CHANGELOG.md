@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 1.0.0-rc.11 (versionCode 14)
 
-Grammar words listed and tappable like any word in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, and a Topics line on the trophy sheet.
+Grammar words listed and tappable like any word in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, six new topics and about 600 topic words, seven false friends, endless conjugation practice, and practice counts kept in backups.
 
 ### Words and taps
 
@@ -30,6 +30,17 @@ Grammar words listed and tappable like any word in Browse, word taps that split 
 ### Common mistakes
 
 - Seven new false friends, each with examples and drills: **un poste** and **postuler**, not *une position* and *appliquer*; **agenda** (a diary; a meeting has an *ordre du jour*); **large** (wide); **location** (a rental); **supporter** (to put up with); **sympathique** (nice); and **la monnaie** (change, not money).
+
+### Conjugation
+
+- **Conjugation** on Today is endless practice of verb forms. Pick the tenses (present, passé composé, imparfait and futur by default, any of 14), then either give the form of a verb for a subject or translate a conjugated verb from French to English, English to French, or both. Answer by typing, with an accent bar, or on flip cards.
+- Answers accept *il*, *elle*, *on* and *iel*, with or without the subject, and every agreement *être* allows (*elle est allée*, *ils sont allés*). Endings must be exact. A missing accent counts as right unless strict accents are on. A missed form comes back three questions later.
+- **Count it as right** overrules a mark you disagree with, and **Make a card** adds the form you just saw, with its translation, to your new cards. **Study** puts the verb itself first in your new cards.
+- Each right first answer is worth 2 points, and every 20 earn a star on the trophy sheet.
+
+### Backups
+
+- Practice counts that give stars and points (readings done, Le or la, Common mistakes, situation drills, conjugation) are now saved in backup files and in Android's own backup. Restoring a backup no longer resets them. Backups made before 1.0.0-rc.11 leave the counts on the phone as they are.
 
 ### Stars and points
 

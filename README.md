@@ -16,6 +16,7 @@ These three are tabs under **Learn**.
 - **Reading**: 29 stories, poems, philosophical excerpts and civic texts (public domain, plus official bilingual excerpts from the Canadian Charter of Rights and Freedoms). Up to B1 they are retold in simple French (La Fontaine's fables, Perrault's fairy tales, Daudet's *Monsieur Seguin's Goat*). From B2 you read the originals by La Fontaine, Pascal, Voltaire, Hugo, Verne, Verlaine, Rimbaud, Baudelaire, Maupassant, Zola, Proust, Louis Hémon (*Maria Chapdelaine*, set in Québec) and the Canadian Charter. Old words have their own glossary, and a button shows the English under each paragraph.
 - **Situations**: different ways to thank someone, disagree, reassure or change the subject, sorted from formal to casual, with a drill for picking the right register.
 - **Common mistakes** that English speakers make in French, explained and practised, and **Le or la?**, which teaches the noun endings that give away a word's gender.
+- **Conjugation**: endless practice of verb forms in the tenses you pick, typed or on flip cards, or translating conjugated verbs between French and English. A verb, or one of its forms, can go to your new cards in one tap.
 
 Lessons, stories, situations, mistakes and word pages link to each other. From a lesson you can go to the story or the situations that use it, and a word's page lists the lessons where it comes up.
 

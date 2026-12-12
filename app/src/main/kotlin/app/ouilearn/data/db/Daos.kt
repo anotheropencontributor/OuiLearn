@@ -63,6 +63,16 @@ interface EntryDao {
     )
     suspend fun gendered(levels: List<String>): List<EntryEntity>
 
+    /** Verbs at the given levels, most frequent first, for Conjugation practice. */
+    @Query(
+        """
+        SELECT * FROM entries e
+        WHERE type = 'Word' AND json LIKE '%"pos":"verbe%' AND level IN (:levels) AND NOT ($UNLISTED)
+        ORDER BY COALESCE(rank, 999999), term
+        """,
+    )
+    suspend fun verbs(levels: List<String>): List<EntryEntity>
+
     /** Words with no gender: adjectives, verbs and adverbs. */
     @Query("SELECT DISTINCT term FROM entries WHERE type = 'Word' AND gender IS NULL")
     suspend fun ungenderedTerms(): List<String>

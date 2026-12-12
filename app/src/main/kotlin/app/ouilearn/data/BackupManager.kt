@@ -42,6 +42,7 @@ class BackupManager(
     private val deckReady: StateFlow<Boolean>,
     private val lessons: LessonProgress,
     private val gender: GenderHistory,
+    private val activity: ActivityProgress,
 ) {
     private val codec = BackupCodec()
 
@@ -51,6 +52,7 @@ class BackupManager(
             val exportedSettings = settings.export()
             val exportedLessons = lessons.export()
             val exportedGender = gender.missed().sorted()
+            val exportedActivity = activity.export()
             // One transaction, so a review saved while the backup is read can't leave its card behind.
             val backup = db.withTransaction {
                 Backup(
@@ -63,6 +65,7 @@ class BackupManager(
                     notes = db.notes().all().associate { it.entryId to it.text },
                     lessons = exportedLessons,
                     genderMissed = exportedGender,
+                    activity = exportedActivity,
                 )
             }
             codec.encode(backup, password)
@@ -105,6 +108,7 @@ class BackupManager(
         deck.invalidateCaches()
         lessons.import(backup.lessons)
         gender.replace(backup.genderMissed)
+        activity.replace(backup.activity)
         settings.import(backup.settings)
     }
 
@@ -124,6 +128,7 @@ class BackupManager(
         deck.invalidateCaches()
         lessons.clear()
         gender.clear()
+        activity.clear()
         settings.reset()
     }
 

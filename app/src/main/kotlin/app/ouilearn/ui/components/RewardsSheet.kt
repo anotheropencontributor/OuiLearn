@@ -173,6 +173,12 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                 stars = activity.genderRight / 20,
             )
             RewardRow(
+                label = stringResource(R.string.conj_title),
+                detail = pluralStringResource(R.plurals.rewards_count_gender, activity.conjugationRight, activity.conjugationRight),
+                points = activity.conjugationRight * 2,
+                stars = activity.conjugationRight / 20,
+            )
+            RewardRow(
                 label = stringResource(R.string.mistakes_title),
                 detail = pluralStringResource(R.plurals.rewards_count_rounds, activity.mistakeDrills, activity.mistakeDrills),
                 points = activity.mistakeDrills * 20,

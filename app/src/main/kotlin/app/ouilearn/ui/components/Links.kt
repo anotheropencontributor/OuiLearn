@@ -172,6 +172,7 @@ enum class FeatureInfo(
     Mistakes(R.string.info_mistakes_title, R.string.info_mistakes_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
     Gender(R.string.info_gender_title, R.string.info_gender_body, listOf(InfoSetting.SoundEffects, InfoSetting.OtherRegion)),
     Topics(R.string.info_topics_title, R.string.info_topics_body, listOf(InfoSetting.OtherRegion)),
+    Conjugation(R.string.info_conj_title, R.string.info_conj_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
 }
 
 class InfoViewModel(private val container: AppContainer) : ViewModel() {

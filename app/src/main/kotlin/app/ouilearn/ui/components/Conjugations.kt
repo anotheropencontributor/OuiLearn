@@ -173,7 +173,7 @@ fun ConjugationSection(
 }
 
 @Composable
-private fun tenseLabel(tense: VerbTense): String = stringResource(
+internal fun tenseLabel(tense: VerbTense): String = stringResource(
     when (tense) {
         VerbTense.Present -> R.string.tense_present
         VerbTense.PasseCompose -> R.string.tense_passe_compose

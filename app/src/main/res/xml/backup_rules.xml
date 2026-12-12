@@ -7,4 +7,6 @@
     <include domain="file" path="datastore/" />
     <include domain="sharedpref" path="lessons.xml" />
     <include domain="sharedpref" path="gender.xml" />
+    <include domain="sharedpref" path="activity_progress.xml" />
+    <include domain="sharedpref" path="conjugation_practice.xml" />
 </full-backup-content>

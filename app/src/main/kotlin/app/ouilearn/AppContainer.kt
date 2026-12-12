@@ -53,6 +53,7 @@ class AppContainer(val context: Context) {
     val genderHistory = GenderHistory(context)
     val lessonProgress = LessonProgress(context)
     val activityProgress = app.ouilearn.data.ActivityProgress(context)
+    val conjugationSetup = app.ouilearn.data.ConjugationSetup(context)
     val lastActivity = app.ouilearn.data.LastActivityStore(context)
     val deckReady = MutableStateFlow(false)
 
@@ -60,7 +61,7 @@ class AppContainer(val context: Context) {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     /** Keeps the latest settings warm across Activity recreations (rotation, language switch) so frame 1 isn't blank. */
     val settingsState: StateFlow<app.ouilearn.data.Settings?> = settings.settings.stateIn(scope, SharingStarted.Eagerly, null)
-    val backups = BackupManager(context.contentResolver, database, deck, settings, versionName(context), deckReady, lessonProgress, genderHistory)
+    val backups = BackupManager(context.contentResolver, database, deck, settings, versionName(context), deckReady, lessonProgress, genderHistory, activityProgress)
 
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */
     val ids = IdUpdater(database, settings, lessonProgress, genderHistory, triageHistory, deck::idChanges)
@@ -82,7 +83,6 @@ class AppContainer(val context: Context) {
         ids.update()
         triageHistory.clear()
         lastActivity.clear()
-        activityProgress.clear()
     }
 
     /** Back to a fresh install. The caller restarts the activity so setup runs again. */
@@ -90,7 +90,7 @@ class AppContainer(val context: Context) {
         backups.reset()
         triageHistory.clear()
         lastActivity.clear()
-        activityProgress.clear()
+        conjugationSetup.clear()
     }
 
     private val replacing = Mutex()

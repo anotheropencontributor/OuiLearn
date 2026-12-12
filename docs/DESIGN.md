@@ -57,6 +57,10 @@ Focused topics feed the daily new cards, in one of two ways the learner picks wh
 
 Mistakes English speakers make (*je suis 20 ans*, *actuellement*, *depuis* with the wrong tense) don't fit flashcards well: the fix is a rule, not a word. So each one gets a short explanation with wrong and right examples, and a few drills. They are kept out of the spaced-repetition queue for now; scheduling them is a possible later step, and the ids are stable so it can be added without breaking anything.
 
+### Conjugation practice stays outside the queue
+
+Conjugation is drilled on its own screen, with no schedule, for the same reason as Common mistakes: an ending is a pattern to repeat until it is automatic, and a card per form would flood the review queue. The drill keeps no memory of which forms a learner knows, so it adds no second notion of knowing a word. What it does remember is a missed form, which comes back once a few questions later. A form the learner wants to keep goes to FSRS through **Make a card**, and the verb itself through **Study**, so anything worth remembering ends up in the one queue. Endings must be typed exactly, since they are what is being trained, but every subject and agreement French allows is accepted, so a learner who writes *elle est allée* for *il est allé* is not marked wrong.
+
 ### Lessons: something to say, not a grammar chapter
 
 The Learn tab (called Say it until 0.4.0, a name that stopped fitting once it had stories to read) used to be a phrasebook: expressions grouped by situation. That stays, as **Situations**, but the main part is now a set of lessons sorted by level, each built around something the learner wants to be able to say (order at a café, tell a story in the past, push back politely in a meeting) rather than a grammar heading. Grammar appears inside the lesson that needs it, with examples first. Each lesson is long enough to practise properly: key phrases, two or three sections of examples, a short conversation, and exercises of four kinds, so the learner reads, recognises, builds and finally produces the sentence. Every answer comes with an explanation, as in Common mistakes.

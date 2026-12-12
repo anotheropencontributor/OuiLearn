@@ -30,6 +30,15 @@ class BrowseSearch(query: String) {
 
     fun matches(searchText: String) = isEmpty || full in searchText || bare in searchText
 
+    /** [matches] for text as it is written, such as a verb form or a grammar word and its gloss. */
+    fun matchesText(text: String) = matches(AnswerChecker.normalize(text, accents = false))
+
+    /**
+     * Whether the query is the whole word or one whole field of it (an English meaning, a variant, a
+     * tag): someone looking for this word, not a few letters that happen to be in it.
+     */
+    fun isWhole(searchText: String) = !isEmpty && rank(searchText) <= 1
+
     /** 0 for the entry itself, rising to 5 for a match somewhere inside a word. */
     fun rank(searchText: String): Int {
         val fields = searchText.split(" | ")

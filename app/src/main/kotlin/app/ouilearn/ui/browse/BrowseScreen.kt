@@ -281,8 +281,11 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
                 (f.type == null || row.type == f.type.name) &&
                 (f.region == null || row.region == f.region.name)
 
-        // Profanity and the like are listed only for someone searching for them, or once started.
-        fun listed(row: EntryRow) = !row.unlisted || !search.isEmpty || row.newCards < row.totalCards || row.flagRank > 0
+        // Profanity and the like are listed only for someone searching for that word, or once started:
+        // a child typing « p » shouldn't see them among the results.
+        fun started(row: EntryRow) = row.newCards < row.totalCards || row.flagRank > 0
+        fun listed(row: EntryRow) =
+            !row.unlisted || started(row) || row.id in formRank || search.isWhole(row.searchText)
 
         val found = rows.filter { row ->
             (search.matches(row.searchText) || row.id in formRank) && matchesFilters(row) && listed(row)
@@ -323,7 +326,7 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
         val grammarItems = when {
             f.hidesGrammarWords -> emptyList()
             !search.isEmpty -> lookup.grammar.ifEmpty {
-                marker.allGrammarWords().filter { g -> search.matches("${g.term} ${g.gloss} ${g.note.orEmpty()}") }
+                marker.allGrammarWords().filter { g -> search.matchesText("${g.term} ${g.gloss} ${g.note.orEmpty()}") }
             }
             else -> marker.allGrammarWords()
         }.filter { g ->
@@ -333,7 +336,9 @@ class BrowseViewModel(container: AppContainer, initialQuery: String = "") : View
 
         val verbFormItems = if (f.includeVerbForms) {
             verbForms.filter { vf ->
-                matchesFilters(vf.row) && listed(vf.row) && (search.isEmpty || search.matches("${vf.form} ${vf.infinitive} ${vf.gloss}"))
+                matchesFilters(vf.row) &&
+                    (!vf.row.unlisted || started(vf.row) || search.isWhole(AnswerChecker.normalize(vf.form, accents = false))) &&
+                    search.matchesText("${vf.form} | ${vf.infinitive} | ${vf.gloss}")
             }
         } else {
             emptyList()

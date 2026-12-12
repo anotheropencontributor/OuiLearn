@@ -178,9 +178,6 @@
 
     <string name="browse_search">Chercher en français ou en anglais</string>
     <string name="browse_matched_form">Correspond à « %1$s »</string>
-    <string name="browse_grammar_word">Mot grammatical</string>
-    <string name="browse_include_grammar">Mots grammaticaux</string>
-    <string name="browse_include_grammar_help">Petits mots comme de, que ou neuf, expliqués quand vous les touchez. Ils n’entrent dans vos révisions que si vous les ajoutez.</string>
     <string name="browse_include_verb_forms">Formes verbales conjuguées</string>
     <string name="browse_include_verb_forms_help">Formes conjuguées comme aboie, irai ou suis avec les verbes de base</string>
     <string name="browse_include_verb_forms_chip">+ Formes verbales</string>

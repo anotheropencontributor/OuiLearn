@@ -188,9 +188,6 @@
 
     <string name="browse_search">Search French or English</string>
     <string name="browse_matched_form">Matches “%1$s”</string>
-    <string name="browse_grammar_word">Grammar word</string>
-    <string name="browse_include_grammar">Grammar words</string>
-    <string name="browse_include_grammar_help">Small words such as de, que or neuf, explained when you tap them. They aren’t picked for your reviews unless you add them.</string>
     <string name="browse_include_verb_forms">Conjugated verb forms</string>
     <string name="browse_include_verb_forms_help">Conjugated forms like aboie, irai, or suis alongside base verbs</string>
     <string name="browse_include_verb_forms_chip">+ Verb forms</string>

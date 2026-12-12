@@ -216,6 +216,9 @@ def clean_gloss(gloss):
         cut = max(gloss.rfind(",", 0, MAX_GLOSS), gloss.rfind(";", 0, MAX_GLOSS))
         if cut > 0:
             gloss = gloss[:cut]
+    # A cut inside a bracket leaves it open: « subtitle (textual versions of the dialogue in films ».
+    while gloss.count("(") > gloss.count(")"):
+        gloss = gloss[: gloss.rfind("(")].strip(" ;,")
     return gloss
 
 

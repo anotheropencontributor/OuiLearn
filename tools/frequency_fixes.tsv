@@ -336,3 +336,44 @@ lunette	nom	(les lunettes) glasses, spectacles; telescope; toilet seat
 frais	nom	(les frais) costs, expenses, fees
 économie	nom	economy; economics; (les économies) savings
 pâte	nom	(les pâtes) pasta, noodles; dough, pastry, batter; paste
+
+# Cards whose frequency came from a much more common word spelled the same (tu as, il bouge), or whose first sense was a rare one.
+as	nom	ace (card); ace (expert)
+bouge	nom	hovel, dive; bulge
+tire	nom	maple taffy (tire d'érable)
+effrayé	adjectif	frightened, scared
+reçu	adjectif	received; accepted (être reçu à un examen: to pass an exam)
+masse	nom	mass; (une masse de) a lot of; sledgehammer
+taille	nom	size; height; waist; cutting, pruning
+point	adverbe	not (literary, in ne… point)
+cesse	nom	(sans cesse) constantly, without stopping; end, respite
+couche	nom	layer, coat (of paint); nappy, diaper
+écoute	nom	listening (être à l'écoute: to listen carefully); (les écoutes) phone tapping
+tenue	nom	outfit, clothes; manners, behaviour; upkeep
+reprise	nom	resumption, restart; (à plusieurs reprises) several times; cover version
+coordonnée	nom	(les coordonnées) contact details; coordinate
+touche	nom	key (on a keyboard or piano), button; touch
+donné	adjectif	given; (c'est donné) it's dirt cheap
+file	nom	line, queue; lane
+vendu	nom	sellout, traitor
+pose	nom	pose (for a photo); installation, fitting
+ressort	nom	spring (coil); energy, drive; (être du ressort de) to be the responsibility of
+trouvé	adjectif	found; (bien trouvé) clever, well thought-up
+ci	adverbe	here, this (after a noun or pronoun: ce livre-ci, this book, or celui-ci, this one)
+go	nom	go (board game); (tout de go) straight out, bluntly
+présente	nom	(la présente) this letter (formal)
+toucher	nom	touch, sense of touch; feel
+plus	nom	plus (the symbol +); advantage, bonus (un plus)
+
+# Heraldry senses that came first for participles.
+parti	adjectif	gone, left; (informal) tipsy
+coupé	adjectif	cut, cut off
+
+# A rare noun whose count came from oublier.
+oublie	nom	wafer (old-fashioned)
+
+# Glosses cut off in the middle of a bracket.
+profiter	verbe	to take advantage of, make the most of, enjoy; to be profitable or beneficial; to thrive, do well
+sous-titre	nom	subtitle; caption
+évoquer	verbe	to evoke, to bring to mind; to mention
+régulier	adjectif	regular (conforming to rules); regular, steady

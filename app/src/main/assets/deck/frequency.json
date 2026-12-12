@@ -18419,7 +18419,7 @@
    "en": [
     "to take advantage of, make the most of, enjoy",
     "to be profitable or beneficial",
-    "to thrive, do well; wear well (of clothes); to soak up (sun"
+    "to thrive, do well"
    ],
    "pos": "verbe",
    "rank": 787,
@@ -24133,9 +24133,10 @@
    "level": "A2",
    "term": "taille",
    "en": [
-    "the act of cutting, pruning, trimming",
     "size",
-    "waist"
+    "height",
+    "waist",
+    "cutting, pruning"
    ],
    "pos": "nom",
    "rank": 1059,
@@ -29945,7 +29946,7 @@
   {
    "id": "lx-mets-noun",
    "type": "word",
-   "level": "A2",
+   "level": "B2",
    "term": "mets",
    "en": [
     "dish"
@@ -32770,9 +32771,8 @@
    "level": "A2",
    "term": "écoute",
    "en": [
-    "the act of listening",
-    "(always in plural) listening in",
-    "sheet (line to control a sail)"
+    "listening (être à l'écoute: to listen carefully)",
+    "(les écoutes) phone tapping"
    ],
    "pos": "nom",
    "rank": 1474,
@@ -34322,11 +34322,11 @@
   {
    "id": "lx-bouge-noun",
    "type": "word",
-   "level": "A2",
+   "level": "C2",
    "term": "bouge",
    "en": [
-    "hovel; dive",
-    "bulge, protuberance"
+    "hovel, dive",
+    "bulge"
    ],
    "pos": "nom",
    "rank": 1551,
@@ -41365,7 +41365,8 @@
    "level": "C1",
    "term": "go",
    "en": [
-    "go (board game)"
+    "go (board game)",
+    "(tout de go) straight out, bluntly"
    ],
    "pos": "nom",
    "rank": 1913,
@@ -41941,9 +41942,9 @@
    "level": "A2",
    "term": "tenue",
    "en": [
-    "maintenance, upkeep",
-    "running (of a shop)",
-    "holding, sustaining (of a note)"
+    "outfit, clothes",
+    "manners, behaviour",
+    "upkeep"
    ],
    "pos": "nom",
    "rank": 1942,
@@ -43894,9 +43895,8 @@
    "level": "B1",
    "term": "couche",
    "en": [
-    "bed (place for sleeping)",
-    "nappy/diaper",
-    "coat (of paint)"
+    "layer, coat (of paint)",
+    "nappy, diaper"
    ],
    "pos": "nom",
    "rank": 2046,
@@ -44733,7 +44733,8 @@
    "level": "B1",
    "term": "reçu",
    "en": [
-    "accomplished"
+    "received",
+    "accepted (être reçu à un examen: to pass an exam)"
    ],
    "pos": "adjectif",
    "rank": 2083,
@@ -47964,10 +47965,11 @@
   {
    "id": "lx-plus-noun",
    "type": "word",
-   "level": "B1",
+   "level": "B2",
    "term": "plus",
    "en": [
-    "plus, the symbol +"
+    "plus (the symbol +)",
+    "advantage, bonus (un plus)"
    ],
    "pos": "nom",
    "rank": 2253,
@@ -49709,7 +49711,8 @@
    "level": "B1",
    "term": "cesse",
    "en": [
-    "end"
+    "(sans cesse) constantly, without stopping",
+    "end, respite"
    ],
    "pos": "nom",
    "rank": 2346,
@@ -51003,7 +51006,6 @@
    "term": "sous-titre",
    "en": [
     "subtitle",
-    "subtitle (textual versions of the dialogue in films",
     "caption"
    ],
    "pos": "nom",
@@ -51141,10 +51143,10 @@
   {
    "id": "lx-point-adv",
    "type": "word",
-   "level": "B1",
+   "level": "B2",
    "term": "point",
    "en": [
-    "not"
+    "not (literary, in ne… point)"
    ],
    "pos": "adverbe",
    "rank": 2422,
@@ -51641,7 +51643,8 @@
    "level": "B1",
    "term": "file",
    "en": [
-    "a line of objects placed one after the other"
+    "line, queue",
+    "lane"
    ],
    "pos": "nom",
    "rank": 2448,
@@ -52826,9 +52829,9 @@
    "level": "B1",
    "term": "masse",
    "en": [
-    "a paste, a dough",
-    "large amount or quantity of something; mass",
-    "something perceived as a whole"
+    "mass",
+    "(une masse de) a lot of",
+    "sledgehammer"
    ],
    "pos": "nom",
    "rank": 2510,
@@ -53275,8 +53278,8 @@
    "level": "B1",
    "term": "pose",
    "en": [
-    "installation, the act of laying",
-    "pose"
+    "pose (for a photo)",
+    "installation, fitting"
    ],
    "pos": "nom",
    "rank": 2535,
@@ -55280,8 +55283,8 @@
    "level": "B1",
    "term": "parti",
    "en": [
-    "divided into two equal parts vertically, per pale",
-    "drunk"
+    "gone, left",
+    "(informal) tipsy"
    ],
    "pos": "adjectif",
    "rank": 2641,
@@ -56299,9 +56302,8 @@
    "level": "B1",
    "term": "touche",
    "en": [
-    "touch",
-    "key (on keyboard), button",
-    "fingerboard"
+    "key (on a keyboard or piano), button",
+    "touch"
    ],
    "pos": "nom",
    "rank": 2696,
@@ -57767,12 +57769,11 @@
   {
    "id": "lx-as-noun",
    "type": "word",
-   "level": "B1",
+   "level": "B2",
    "term": "as",
    "en": [
-    "ace (card of value 1)",
-    "ace (expert or pilot)",
-    "as (Roman coin)"
+    "ace (card)",
+    "ace (expert)"
    ],
    "pos": "nom",
    "rank": 2773,
@@ -59463,11 +59464,10 @@
   {
    "id": "lx-oublie-noun",
    "type": "word",
-   "level": "B1",
+   "level": "C2",
    "term": "oublie",
    "en": [
-    "wafer",
-    "host"
+    "wafer (old-fashioned)"
    ],
    "pos": "nom",
    "rank": 2865,
@@ -60325,7 +60325,7 @@
   {
    "id": "lx-aura-noun",
    "type": "word",
-   "level": "B1",
+   "level": "C1",
    "term": "aura",
    "en": [
     "aura"
@@ -61476,6 +61476,7 @@
    "level": "B1",
    "term": "coordonnée",
    "en": [
+    "(les coordonnées) contact details",
     "coordinate"
    ],
    "pos": "nom",
@@ -63890,12 +63891,10 @@
   {
    "id": "lx-tire-noun",
    "type": "word",
-   "level": "B1",
+   "level": "B2",
    "term": "tire",
    "en": [
-    "taffy, especially maple taffy",
-    "car",
-    "route"
+    "maple taffy (tire d'érable)"
    ],
    "pos": "nom",
    "rank": 3099,
@@ -69765,7 +69764,7 @@
    "level": "B1",
    "term": "évoquer",
    "en": [
-    "to evoke (to cause the manifestation of something (emotion",
+    "to evoke, to bring to mind",
     "to mention"
    ],
    "pos": "verbe",
@@ -71161,7 +71160,7 @@
    "level": "B1",
    "term": "ci",
    "en": [
-    "see -ci"
+    "here, this (after a noun or pronoun: ce livre-ci, this book, or celui-ci, this one)"
    ],
    "pos": "adverbe",
    "rank": 3490,
@@ -72027,9 +72026,8 @@
    "level": "B2",
    "term": "trouvé",
    "en": [
-    "found, being to object of a find(ing)",
-    "invented, thought-up, imagined",
-    "found and somehow taken in, as said of a foundling"
+    "found",
+    "(bien trouvé) clever, well thought-up"
    ],
    "pos": "adjectif",
    "rank": 3535,
@@ -75015,10 +75013,10 @@
   {
    "id": "lx-effraye-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "effrayé",
    "en": [
-    "of a quadruped"
+    "frightened, scared"
    ],
    "pos": "adjectif",
    "rank": 3701,
@@ -76506,8 +76504,8 @@
    "level": "B2",
    "term": "donné",
    "en": [
-    "affordable, cheap",
-    "viable, achievable, not difficult"
+    "given",
+    "(c'est donné) it's dirt cheap"
    ],
    "pos": "adjectif",
    "rank": 3780,
@@ -77692,8 +77690,7 @@
    "term": "régulier",
    "en": [
     "regular (conforming to rules)",
-    "regular (both equilateral and equiangular",
-    "regular"
+    "regular, steady"
    ],
    "pos": "adjectif",
    "rank": 3848,
@@ -80235,9 +80232,9 @@
    "level": "B2",
    "term": "reprise",
    "en": [
-    "time, instance",
-    "start after a pause, e.g. a second-half kick-off",
-    "a round"
+    "resumption, restart",
+    "(à plusieurs reprises) several times",
+    "cover version"
    ],
    "pos": "nom",
    "rank": 3983,
@@ -87379,10 +87376,10 @@
   {
    "id": "lx-coupe-adj",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "coupé",
    "en": [
-    "divided into two equal parts horizontally, per fess"
+    "cut, cut off"
    ],
    "pos": "adjectif",
    "rank": 4370,
@@ -91225,9 +91222,9 @@
    "level": "B2",
    "term": "ressort",
    "en": [
-    "resilience, elasticity",
-    "spring (coiled device)",
-    "spirit, energy"
+    "spring (coil)",
+    "energy, drive",
+    "(être du ressort de) to be the responsibility of"
    ],
    "pos": "nom",
    "rank": 4585,
@@ -93598,9 +93595,8 @@
    "level": "B2",
    "term": "toucher",
    "en": [
-    "the act of touching (see below)",
-    "a way of touching",
-    "the sense of touch, tactility"
+    "touch, sense of touch",
+    "feel"
    ],
    "pos": "nom",
    "rank": 4720,
@@ -105261,7 +105257,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-transformation-noun",
@@ -107399,7 +107396,7 @@
    "level": "B2",
    "term": "vendu",
    "en": [
-    "a sellout (sense 2)"
+    "sellout, traitor"
    ],
    "pos": "nom",
    "rank": 5485,
@@ -136027,7 +136024,7 @@
    "level": "C1",
    "term": "présente",
    "en": [
-    "the letter, document etc. that the reader is reading"
+    "(la présente) this letter (formal)"
    ],
    "pos": "nom",
    "rank": 7120,

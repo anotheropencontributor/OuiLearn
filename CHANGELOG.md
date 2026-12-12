@@ -4,11 +4,11 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 1.0.0-rc.11 (versionCode 14)
 
-Grammar words tappable in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, and a Topics line on the trophy sheet.
+Grammar words listed and tappable like any word in Browse, word taps that split *ne… que* from its verb, levels reviewed across the whole frequency deck, swear words kept out of new cards, clearer glosses, the Canadian Charter credited and quoted in full, and a Topics line on the trophy sheet.
 
 ### Words and taps
 
-- Grammar words in Browse can be tapped, and a card spelled like a grammar word keeps the grammar meaning beside it: **neuf** shows nine as well as brand new, and the same goes for mille, cent, car, moi, par, contre and others.
+- Browse lists grammar words like every other word, with no separate tag or filter, and each one can be tapped. A card spelled like a grammar word keeps the grammar meaning beside it: **neuf** shows nine as well as brand new, and the same goes for mille, cent, car, moi, par, contre and others.
 - In **n'allait que**, tapping **n'** or **que** explains *ne… que*, and tapping **allait** shows *aller*. The same holds for *ne… plus*, *ne… guère* and *ne… point*, also around compound tenses.
 - A negation that is an expression of its own stays one word to tap: **tu n'as qu'à**, **il ne fait que**, and the new cards **ce n'est que** (it's only, not until), **il n'y a que** and **il n'y a qu'à**. *Ne… plus que* (now only) is recognised too.
 - **J'ai plus de temps** no longer reads as *plaire*, and **au plus jeune** no longer reads as *au plus* (at most).
@@ -16,6 +16,7 @@ Grammar words tappable in Browse, word taps that split *ne… que* from its verb
 ### Levels and content
 
 - The frequency deck's levels were reviewed across the whole deck: everyday words (weekdays, food, clothes, nationalities) moved down, and words that film subtitles made look common (parier, capitaine, vaisseau) moved up. Levels remain OuiLearn's own estimate, not an official CEFR list.
+- Cards that owed their place to a more common word spelled the same were fixed: **as** (ace) no longer counts the *as* of *tu as*, and **bouge**, **aura** and **mets** moved up. Heraldry senses no longer come first for **parti** and **coupé**, and entries that came from names in film subtitles (**wu**) are left out of new cards. About 25 other glosses that led with a rare sense now lead with the everyday one (**taille** is size, **touche** is a key, **coordonnées** are contact details).
 - Swear words and the letter **a** are left out of new cards, levels, topics and Le or la. They can still be found by searching Browse and added by hand. Cards already started are paused, with a button to keep reviewing them.
 - Glosses that were dictionary definitions or spelling notes now give the meaning (noël, foi, soûler, quincaillerie and others), and sexual or swearing senses were removed from cards for everyday words.
 - Reading: the Canadian Charter's English is credited as the official text, and articles 2 and 15 (1) are quoted in full. *Prolétariat* in the *Misérables* preface is now translated as proletariat.

@@ -178,9 +178,13 @@ data class ReadingQuestion(
     val page: Int? = null,
 )
 
-/** A word or phrase the decks don't have, or have with another meaning, explained for this text. */
+/**
+ * A word or phrase the decks don't have, or have with another meaning, explained for this text.
+ * [card] is the card it opens, where [GlossaryCards] can't tell from the meanings alone (« fade »
+ * glossed "dull, flat" is the card for tasteless).
+ */
 @Serializable
-data class GlossaryItem(val term: String, val en: String)
+data class GlossaryItem(val term: String, val en: String, val card: String? = null)
 
 object Reading {
     internal val WORD_SEP = Regex("""[\s'’]+""")

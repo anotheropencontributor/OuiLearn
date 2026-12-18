@@ -19,7 +19,8 @@ originals_women.py. Retellings (retold.py, retold_more.py, retold_women.py) are 
 written for OuiLearn after public-domain stories; written texts (written.py) are everyday
 texts written for OuiLearn. Every text carries its author, work, year and licence, and the app
 shows them with the text. A text's questions sit with it under "questions", or, for the first
-texts, in tools/reading/questions.py.
+texts, in tools/reading/questions.py. tools/reading/glossary_cards.py names the card a glossary
+word opens where the reader can't tell it from the meanings.
 
 A paragraph is (French, English) or (French, English, page): a page name starts a new page there,
 for a long text read a page at a time ("" for a page with no name). A paragraph may end with
@@ -48,6 +49,7 @@ from retold_more import MORE_RETOLD  # noqa: E402
 from retold_women import WOMEN_RETOLD  # noqa: E402
 from questions import QUESTIONS  # noqa: E402
 from authors import CONTROVERSY  # noqa: E402
+from glossary_cards import GLOSSARY_CARDS  # noqa: E402
 from written import WRITTEN  # noqa: E402
 
 DECK_DIR = ROOT / "app/src/main/assets/deck"
@@ -68,6 +70,11 @@ def minutes(n):
 
 def main(version):
     lesson_ids = {l["id"] for l in json.loads((DECK_DIR / "lessons.json").read_text(encoding="utf-8"))["lessons"]}
+    card_ids = {
+        e["id"]
+        for name in ("core.json", "frequency.json", "topics.json")
+        for e in json.loads((DECK_DIR / name).read_text(encoding="utf-8"))["entries"]
+    }
     texts, problems, seen = [], [], set()
     sources = (
         ("retold", RETOLD + MORE_RETOLD + WOMEN_RETOLD),
@@ -126,6 +133,15 @@ def main(version):
             licence, region = t.get("licence", "public-domain"), t.get("region")
             if form not in FORMS or theme not in THEMES or licence not in LICENCES or region not in REGIONS + [None]:
                 problems.append(f"{tid}: unknown form, theme, licence or region")
+            cards = GLOSSARY_CARDS.get(tid, {})
+            glossary = []
+            for term, en in t.get("glossary", []):
+                card = cards.get(term)
+                if card and card not in card_ids:
+                    problems.append(f"tools/reading/glossary_cards.py: {tid} « {term} » names {card}, which no deck has")
+                glossary.append({"term": term, "en": en, **({"card": card} if card is not None else {})})
+            terms = {g["term"] for g in glossary}
+            problems += [f"tools/reading/glossary_cards.py: {tid} has no glossary word « {term} »" for term in cards if term not in terms]
             note = t.get("note", "")
             controversy = CONTROVERSY.get(t["author"])
             if controversy:
@@ -151,7 +167,7 @@ def main(version):
                 **({"note": note} if note else {}),
                 **({"edition": t["edition"]} if t.get("edition") else {}),
                 "paragraphs": paragraphs,
-                "glossary": [{"term": a, "en": b} for a, b in t.get("glossary", [])],
+                "glossary": glossary,
                 "lessons": t.get("lessons", []),
                 # Every text is literature, so it links to the arts and culture words; a text can add more.
                 "topics": t.get("topics", ["culture"]),
@@ -162,6 +178,7 @@ def main(version):
                 ],
             })
     problems += [f"tools/reading/questions.py: unknown text {tid}" for tid in QUESTIONS if tid not in seen]
+    problems += [f"tools/reading/glossary_cards.py: unknown text {tid}" for tid in GLOSSARY_CARDS if tid not in seen]
     authors = {t["author"] for t in texts}
     problems += [f"tools/reading/authors.py: no text by {a}" for a in CONTROVERSY if a not in authors]
     if problems:

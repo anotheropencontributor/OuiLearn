@@ -16,6 +16,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.reading.Reading
+import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordForms
@@ -23,7 +24,7 @@ import app.ouilearn.core.text.WordMarker
 import app.ouilearn.ui.components.FoundWord
 import app.ouilearn.ui.components.WordMarks
 import java.io.File
-import org.junit.Assert.assertFalse
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -33,8 +34,15 @@ class WordMarksTest {
         .map { File(it, "app/src/main/assets/deck") }
         .first { File(it, "reading.json").isFile }
 
+    /** Every meaning of every card, as the app reads them for a text's glossary words. */
+    private val meanings: Map<String, List<String>> by lazy {
+        DECKS.flatMap { name ->
+            DeckParser.parse(File(deckDir, name).readText()).entries.map { it.id to it.en }
+        }.toMap()
+    }
+
     private fun bundledMarker(): WordMarker {
-        val words = listOf("core.json", "frequency.json").flatMap { name ->
+        val words = DECKS.flatMap { name ->
             DeckParser.parse(File(deckDir, name).readText()).entries.map {
                 MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All)
             }
@@ -75,11 +83,7 @@ class WordMarksTest {
         val reading = Reading.parse(File(deckDir, "reading.json").readText()).texts
         fun found(id: String): List<FoundWord> {
             val text = reading.first { it.id == id }
-            val marks = WordMarks(
-                marker, WordMarks.glossaryMarker(text.glossary, marker), Level.A1, emptySet(), underline = true,
-                lemmas = WordMarks.glossaryLemmas(text.glossary, marker),
-            )
-            return text.paragraphs.flatMap { marks.find(it.fr) }
+            return text.paragraphs.flatMap { marksFor(text, marker).find(it.fr) }
         }
         assertTrue(found("lievre-tortue").any { it.surface == "Repartit" && it.word?.id == "glossary:repartir" && it.underline })
         assertTrue(found("roses-de-saadi").any { it.surface == "embaumée" && it.word?.id == "glossary:embaumé" })
@@ -94,16 +98,14 @@ class WordMarksTest {
         val reading = Reading.parse(File(deckDir, "reading.json").readText()).texts
         val problems = mutableListOf<String>()
         for (text in reading) {
-            val marks = WordMarks(
-                marker, WordMarks.glossaryMarker(text.glossary, marker), Level.A1, emptySet(), underline = true,
-                lemmas = WordMarks.glossaryLemmas(text.glossary, marker),
-            )
+            val marks = marksFor(text, marker)
+            val textOnly = WordMarks.textOnly(text.glossary)
             for (p in text.paragraphs) {
                 for (found in marks.find(p.fr)) {
                     val id = found.word?.id
-                    if (id != null && !id.startsWith(WordMarks.GLOSSARY_PREFIX)) continue
+                    if (id != null && (!id.startsWith(WordMarks.GLOSSARY_PREFIX) || id in textOnly)) continue
                     // A glossary word means what the text says; it opens a card that means the same.
-                    WordMarks.deckWord(found.surface, marker, found.word?.gloss)?.let { deck ->
+                    WordMarks.deckWord(found.surface, marker, found.word?.gloss, meanings)?.let { deck ->
                         problems += "${text.id}: « ${found.surface} » opens as ${id ?: "unknown"}, not its card ${deck.id}"
                     }
                 }
@@ -111,19 +113,47 @@ class WordMarksTest {
         }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
 
-        val fable = reading.first { it.id == "corbeau-renard-simple" }
-        val marks = WordMarks(marker, WordMarks.glossaryMarker(fable.glossary, marker), Level.A1, emptySet(), underline = true)
-        val found = fable.paragraphs.flatMap { marks.find(it.fr) }
-        assertTrue(found.any { it.surface == "corbeau" && it.word?.id == "lx-corbeau-noun" })
-        assertTrue(found.any { it.surface.lowercase() == "renard" && it.word?.id == "lx-renard-noun" })
+        /** What each place [surface] stands in the text opens. */
+        fun opens(textId: String, surface: String): Set<String?> {
+            val text = reading.first { it.id == textId }
+            val marks = marksFor(text, marker)
+            return text.paragraphs.flatMap { marks.find(it.fr) }.filter { it.surface.equals(surface, ignoreCase = true) }.map { it.word?.id }.toSet()
+        }
+        assertTrue("lx-corbeau-noun" in opens("corbeau-renard-simple", "corbeau"))
+        assertTrue("lx-renard-noun" in opens("corbeau-renard-simple", "renard"))
+        // A meaning further down the card counts: « Rien ne pousse » is pousser, to grow.
+        assertEquals(setOf("lx-pousser-verb"), opens("soleil-mariage-simple", "pousse"))
+        // The word the sentence reads, not the spelling alone: « Il sèche la terre » is sécher, not sec.
+        assertEquals(setOf("lx-secher-verb"), opens("soleil-mariage-simple", "sèche"))
+        // A card the text names (« tonne » is tonner here), and a word the text keeps as its own.
+        assertEquals(setOf("lx-tonner-verb"), opens("barbier-calomnie", "tonne"))
+        assertEquals(setOf(WordMarks.GLOSSARY_PREFIX + "brève"), opens("vaisseau-d-or", "brève"))
+        // A card named by its dictionary form covers its forms the decks read as another word: « qui mousse de rayons ».
+        assertEquals(setOf("lx-mousser-verb"), opens("dormeur-du-val", "mousse"))
+        assertEquals(setOf("lx-recouvrer-verb"), opens("contrat-social", "recouvrant"))
+        // A card named with its article is that word only: « le bien » is wealth, « il voyait bien » still the adverb.
+        assertEquals(setOf("lx-bien-noun"), opens("princesse-de-cleves", "le bien"))
+        assertEquals(setOf("lx-bien-adv"), opens("princesse-de-cleves", "bien"))
+        // « Un sage » glossed "wise man" is the noun, not the adjective the spelling alone reads.
+        assertEquals(setOf("lx-sage-noun"), opens("bisclavret-simple", "sage"))
     }
 
     @Test
     fun aGlossaryWordInAnotherSenseKeepsTheTextsMeaning() {
-        assertTrue(WordMarks.sameMeaning("crow", "crow; raven"))
-        assertTrue(WordMarks.sameMeaning("a fox", "fox"))
-        assertFalse(WordMarks.sameMeaning("not at all", "point; dot"))
+        val marker = bundledMarker()
+        val text = Reading.parse(File(deckDir, "reading.json").readText()).texts.first { it.id == "la-parure" }
+        val marks = marksFor(text, marker)
+        // « point » glossed "not" is not the card for a dot.
+        val points = text.paragraphs.flatMap { marks.find(it.fr) }.filter { it.surface == "point" }
+        assertTrue(points.isNotEmpty() && points.all { it.word?.id == WordMarks.GLOSSARY_PREFIX + "point" })
     }
+
+    private fun marksFor(text: ReadingText, marker: WordMarker) = WordMarks(
+        marker, WordMarks.glossaryMarker(text.glossary, marker), Level.A1, emptySet(), underline = true,
+        lemmas = WordMarks.glossaryLemmas(text.glossary, marker),
+        meanings = meanings,
+        textOnly = WordMarks.textOnly(text.glossary),
+    )
 
     @Test
     fun everyLetterInAllReadingPassagesAndLessonsIsTappable() {
@@ -185,5 +215,10 @@ class WordMarksTest {
                 assertAllLettersTappable("mistake '${m.id}' right", ex.right)
             }
         }
+    }
+
+    private companion object {
+        /** The decks the app reads words from, as `DeckRepository.wordMarker` does. */
+        val DECKS = listOf("core.json", "frequency.json", "topics.json")
     }
 }

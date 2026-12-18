@@ -46,6 +46,7 @@ NOT_CODE = {
     "tools/lessons/c2.py",
     "tools/topics/data.py",
     "tools/reading/authors.py",
+    "tools/reading/glossary_cards.py",
     "tools/reading/ideas.py",
     "tools/reading/long_reads.py",
     "tools/reading/originals.py",

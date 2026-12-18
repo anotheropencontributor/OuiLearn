@@ -4,6 +4,12 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## Unreleased
 
+### Reading
+
+- A word a text's glossary explains opens its card whenever the card means the same, with the text's meaning under it as In this text. Before, the card's first meaning had to match: *pousse* in *Le soleil veut se marier*, glossed "grows (pousser)", showed only the glossary because pousser's first meaning is "to push", and adding it made a second card of your own. Any meaning on the card now counts, so does the word the glossary names in brackets, and "cherries" matches "cherry". About 560 glossary words in 117 texts now open their card.
+- The card is the word the sentence uses: *sèche* in *Il sèche la terre* is *sécher*, not the adjective *sec*, *rimes* in *Ma Bohème* is the noun, and *gauche* in *L'Albatros* the adjective (clumsy). For about 170 words whose glossary meaning doesn't show which card it is, the text names it (*fade*, *bijoux*, *tonne* as *tonner*). *Brève* in *Le Vaisseau d'or* keeps its glossary meaning, short-lived, instead of opening the noun *une brève*, and *compromis* in *J'accuse* opens *compromettre* rather than the noun. In *La Princesse de Clèves*, *bien* where it means well no longer shows the glossary's "wealth, fortune", which belongs to *le bien* (reading version 17).
+- A tapped word no longer shows a sexual or crude slang meaning its card has beside the everyday ones: *broutait* in *La chèvre de M. Seguin* shows "to graze; to browse". The card itself, in reviews and Browse, still lists every meaning. Thirteen cards have one, such as *brouter*, *maquereau* and *gâterie*. *Tapin*, which mostly means soliciting for sex work, is now kept out of new cards and levels like other sexual slang; Browse still finds it, and a card already started keeps its progress (frequency deck version 28).
+
 ### Install guide
 
 - OuiLearn is on the Microsoft Store. The README links to it with Microsoft's badge, and the install guide, in English and French, gives it as the easiest way on Windows 10 and 11: nothing to download, no SmartScreen warning, and the Store installs updates. It shows the winget command, `winget install 9NLR0GPDM2P5 --source msstore`, and says that the Store copy keeps its own progress, apart from a `.msi` copy, and deletes it when uninstalled. The release notes point to the Store under Downloads.

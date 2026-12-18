@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 27,
+ "version": 28,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -115024,6 +115024,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "pimp"
    ]
   },
   {
@@ -137595,6 +137598,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "pimp"
    ]
   },
   {
@@ -154642,6 +154648,9 @@
    "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "missionary (sex position)"
    ]
   },
   {
@@ -161661,6 +161670,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "pimp"
    ]
   },
   {
@@ -164841,6 +164853,9 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "fellator or cunnilinguist"
    ]
   },
   {
@@ -175837,6 +175852,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "fellatio, cunnilingus"
    ]
   },
   {
@@ -188783,6 +188801,9 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "libertine, fornicator"
    ]
   },
   {
@@ -190183,6 +190204,9 @@
    "rank": 10700,
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "to perform cunnilingus"
    ]
   },
   {
@@ -207331,6 +207355,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "crap; crappiness (something of low quality)"
    ]
   },
   {
@@ -219957,6 +219984,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "muff, pubes (especially of a woman)"
    ]
   },
   {
@@ -221365,6 +221395,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "boner"
    ]
   },
   {
@@ -228050,7 +228083,11 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "crude": [
+    "touting; soliciting (for sex work)"
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-trappeur-noun",
@@ -264949,6 +264986,9 @@
    "register": "familier",
    "tags": [
     "fréquence"
+   ],
+   "crude": [
+    "anus"
    ]
   },
   {

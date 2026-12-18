@@ -141,7 +141,18 @@ data class Entry(
     @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val feminine: List<String> = emptyList(),
+    /**
+     * Sexual or crude slang among [en], beside the everyday meanings (brouter: "to perform
+     * cunnilingus"). The card shows them; the sheet a tap opens in a lesson or text leaves them out
+     * ([tapMeanings]). Written only when there is one, like [unlisted].
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val crude: List<String> = emptyList(),
 ) {
+    /** The meanings the sheet a tapped word opens shows: all of [en] but the [crude] ones. */
+    val tapMeanings: List<String> get() = if (crude.isEmpty()) en else en.filterNot { it in crude }
+
     /**
      * The variant a learner in [region] should produce instead of the headword, or null when the
      * headword is right for them. A word from the other region falls back to a variant used everywhere

@@ -66,11 +66,13 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
+import app.ouilearn.core.reading.GlossaryCards
 import app.ouilearn.core.reading.GlossaryItem
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.TextWord
+import app.ouilearn.core.text.WordMark
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.SettingsRepository
@@ -124,7 +126,8 @@ data class FoundWord(val start: Int, val end: Int, val surface: String, val word
 /**
  * Finds the words of a text. Every word can be tapped: deck words and expressions, grammar words
  * (de, que, parce que), and names or rare words, which say they aren't in the word lists. A text's
- * own glossary (old or rare words) wins over the decks.
+ * own glossary (old or rare words) wins over the decks, but a glossary word that is a card of the
+ * decks opens that card, with the text's meaning under it (see [GlossaryCards]).
  *
  * When [underline] is on, a dashed line marks the words worth noticing: deck words at or above the
  * learner's level that they haven't studied yet, and glossary words. Grammar words never get one.
@@ -137,11 +140,16 @@ data class WordMarks(
     val underline: Boolean,
     /** The glossary's words by the id of the card their other forms open: see [glossaryLemmas]. */
     private val lemmas: Map<String, MarkWord> = emptyMap(),
+    /** Every meaning of the cards a glossary word may be, by id: see [cardsToCheck]. */
+    private val meanings: Map<String, List<String>> = emptyMap(),
+    /** Glossary words that keep the text's meaning whatever a card says: see [textOnly]. */
+    private val textOnly: Set<String> = emptySet(),
 ) {
     fun find(text: String): List<FoundWord> {
-        val own = glossary?.marks(text).orEmpty().sortedBy { it.start }
+        val taps = marker.tappable(text)
+        val own = glossary?.marks(text).orEmpty().filterNot { anotherWordHere(it, taps) }.sortedBy { it.start }
         val rest = ArrayList<TextWord>()
-        for (w in marker.tappable(text)) {
+        for (w in taps) {
             val overlaps = own.filter { it.start < w.end && w.start < it.end }
             if (overlaps.isEmpty()) {
                 rest += w
@@ -169,13 +177,14 @@ data class WordMarks(
         return (
             own.map { g ->
                 val surface = text.substring(g.start, g.end)
-                FoundWord(g.start, g.end, surface, inDeck(surface, g.word), underline)
+                // What the decks read there, in its sentence: « sèche » in « il sèche la terre » is sécher, not sec.
+                FoundWord(g.start, g.end, surface, inDeck(surface, g.word, readAt(g, taps)), underline)
             } +
                 rest.map { w ->
                     val surface = text.substring(w.start, w.end)
                     val listed = w.word?.let { lemmas[it.id] }
                     if (listed != null) {
-                        FoundWord(w.start, w.end, surface, inDeck(surface, listed), underline)
+                        FoundWord(w.start, w.end, surface, cardFor(listed, w.word) ?: listed, underline)
                     } else {
                         FoundWord(w.start, w.end, surface, w.word, underline && w.word?.let(::worthNoticing) == true)
                     }
@@ -183,13 +192,42 @@ data class WordMarks(
             ).sortedBy { it.start }
     }
 
+    /** The word the decks read where the glossary found [g], also when the decks take the apostrophe after it (« qu' »). */
+    private fun readAt(g: WordMark, taps: List<TextWord>): MarkWord? =
+        taps.firstOrNull { it.start == g.start && (it.end == g.end || it.end == g.end + 1) }?.word
+
     /**
-     * A glossary word written in a form the decks have (« renards » for renard) opens that card, with
-     * the glossary's meaning as its note, like one whose glossary term is the deck word itself.
+     * Whether [g] is a card the glossary names with its article, « le bien » (wealth), found where the sentence reads
+     * the same spelling as another word: « il voyait bien » is the adverb, which opens as anywhere else. A form the
+     * glossary names (« coquine » for the noun coquin) stays that card wherever it is.
      */
-    private fun inDeck(surface: String, word: MarkWord?): MarkWord? {
-        if (word == null || !word.id.startsWith(GLOSSARY_PREFIX)) return word
-        return deckWord(surface, marker, word.gloss)?.copy(note = word.gloss) ?: word
+    private fun anotherWordHere(g: WordMark, taps: List<TextWord>): Boolean {
+        val named = g.word.takeUnless { it.id.startsWith(GLOSSARY_PREFIX) } ?: return false
+        val card = marker.word(named.id) ?: return false
+        val bare = ARTICLE.replace(named.term.trim(), "")
+        if (bare.length == named.term.trim().length || !bare.equals(card.term, ignoreCase = true)) return false
+        val there = readAt(g, taps) ?: return false
+        return there.id != card.id && there.term.equals(card.term, ignoreCase = true)
+    }
+
+    /**
+     * The card a glossary word opens, with the glossary's meaning as its note: the word the decks
+     * read in the sentence when it is the same word, or else the card the glossary's term or the
+     * text's spelling is on its own (« pieux » glossed under « pieu », a stake). Otherwise the
+     * glossary word itself, which shows the text's meaning only.
+     */
+    private fun inDeck(surface: String, word: MarkWord, inText: MarkWord?): MarkWord =
+        cardFor(word, inText)
+            ?: word.takeIf { it.id in textOnly }
+            ?: (deckWord(word.term, marker, word.gloss, meanings) ?: deckWord(surface, marker, word.gloss, meanings))?.copy(note = word.gloss)
+            ?: word
+
+    /** [card] with [glossaryWord]'s meaning as its note, when the glossary means that card; a card the text names opens as it is. */
+    private fun cardFor(glossaryWord: MarkWord, card: MarkWord?): MarkWord? {
+        if (!glossaryWord.id.startsWith(GLOSSARY_PREFIX)) return glossaryWord
+        if (glossaryWord.id in textOnly || card == null || card.grammar || card.id.startsWith(GLOSSARY_PREFIX)) return null
+        return card.takeIf { GlossaryCards.sameWord(glossaryWord.gloss, it.term, meanings[it.id] ?: listOf(it.gloss)) }
+            ?.copy(note = glossaryWord.gloss)
     }
 
     private fun worthNoticing(word: MarkWord): Boolean = !word.grammar && word.level >= from && word.id !in known
@@ -197,18 +235,22 @@ data class WordMarks(
     companion object {
         const val GLOSSARY_PREFIX = "glossary:"
         const val UNKNOWN_PREFIX = "unknown:"
+        private val ARTICLE = Regex("^(le|la|les|un|une|des) |^l['’]", RegexOption.IGNORE_CASE)
 
         /**
-         * A text's glossary as a marker. A glossary term that is one word of the decks (corbeau, renard)
-         * points at that word, so tapping it opens its card, with the text's own meaning as its note.
-         * Phrases and words the decks don't have stay the text's own.
+         * A text's glossary as a marker. A term whose [GlossaryItem.card] names a card opens that card,
+         * with the text's own meaning as its note. Every other term is the text's own here, and
+         * [find] decides in each sentence whether it is a card of the decks.
          */
         fun glossaryMarker(items: List<GlossaryItem>, deck: WordMarker): WordMarker? {
             if (items.isEmpty()) return null
+            // A card named by its dictionary form covers every form of it in the text, also one the decks read as another
+            // word there (« qui mousse » when the glossary names mousser). A card named by another spelling loses its part
+            // of speech, so it covers that spelling and its plural only, as any glossary word does (« bel » is not « belles »).
             return WordMarker(
                 items.map { item ->
-                    deckWord(item.term, deck, item.en)?.copy(term = item.term, note = item.en)
-                        ?: MarkWord(GLOSSARY_PREFIX + item.term, item.term, item.en, Level.C2)
+                    named(item, deck)?.let { if (it.term.equals(item.term.trim(), ignoreCase = true)) it else it.copy(term = item.term, pos = null) }
+                        ?: own(item)
                 },
             )
         }
@@ -222,32 +264,49 @@ data class WordMarks(
             val lemmas = HashMap<String, MarkWord>()
             for (item in items) {
                 val word = deck.dictionaryWord(item.term) ?: continue
-                if (word.id !in lemmas) lemmas[word.id] = MarkWord(GLOSSARY_PREFIX + item.term, item.term, item.en, Level.C2)
+                if (word.id !in lemmas) lemmas[word.id] = named(item, deck) ?: own(item)
             }
             return lemmas
         }
 
+        /** The ids of the cards a text's glossary words may be, whose meanings [find] compares with the glossary's. */
+        fun cardsToCheck(items: List<GlossaryItem>, deck: WordMarker): Set<String> =
+            items.flatMapTo(HashSet()) { item ->
+                deck.lookup(item.term).entries.map { it.id } + listOfNotNull(deck.dictionaryWord(item.term)?.id, item.card)
+            }
+
+        /** The glossary words whose [GlossaryItem.card] is empty: no card means what the text does. */
+        fun textOnly(items: List<GlossaryItem>): Set<String> =
+            items.filter { it.card == "" }.mapTo(HashSet()) { GLOSSARY_PREFIX + it.term }
+
+        private fun named(item: GlossaryItem, deck: WordMarker): MarkWord? =
+            item.card?.takeIf { it.isNotEmpty() }?.let(deck::word)?.copy(note = item.en)
+
+        private fun own(item: GlossaryItem) = MarkWord(GLOSSARY_PREFIX + item.term, item.term, item.en, Level.C2)
+
         /**
          * The deck word that [term] is as a whole, if it is exactly one; never a grammar word. With
-         * [meaning], only when the card means that too: « point » glossed "not at all" in an old text
-         * is not the card for a dot.
+         * [meaning], only when the card means that too (see [GlossaryCards]): « point » glossed "not at
+         * all" in an old text is not the card for a dot.
          */
-        fun deckWord(term: String, deck: WordMarker, meaning: String? = null): MarkWord? {
+        fun deckWord(term: String, deck: WordMarker, meaning: String? = null, meanings: Map<String, List<String>> = emptyMap()): MarkWord? {
             val trimmed = term.trim()
             val found = deck.tappable(trimmed).singleOrNull() ?: return null
             if (found.start != 0 || found.end < trimmed.length) return null
-            return found.word?.takeIf { !it.grammar && (meaning == null || sameMeaning(meaning, it.gloss)) }
+            return found.word?.takeIf {
+                !it.grammar && (meaning == null || GlossaryCards.sameWord(meaning, it.term, meanings[it.id] ?: listOf(it.gloss)))
+            }
         }
-
-        /** Whether two English glosses share a content word: "a crow" and "crow; raven" do, "not at all" and "point" don't. */
-        fun sameMeaning(a: String, b: String): Boolean {
-            fun words(s: String) = s.lowercase().split(Regex("[^a-z]+")).filter { it.length > 2 && it !in GLUE }.toSet()
-            return words(a).intersect(words(b)).isNotEmpty()
-        }
-
-        private val GLUE = setOf("the", "and", "for", "with", "all", "one", "someone", "something", "sth", "sb")
     }
 }
+
+/** A text's glossary, ready for [WordMarks]. */
+private data class Glossed(
+    val own: WordMarker?,
+    val lemmas: Map<String, MarkWord>,
+    val meanings: Map<String, List<String>>,
+    val textOnly: Set<String>,
+)
 
 /** Where a tapped word stands for the learner. [Grammar] words are taught in lessons, never as cards; [Unknown] ones aren't in the word lists. */
 enum class WordStatus { New, Queued, Learning, Mastered, Ignored, NotInDeck, Grammar, Unknown }
@@ -297,10 +356,13 @@ class WordTools(
                 .map { it.startLevel to it.markHardWords }
                 .distinctUntilChanged()
             val glossaryMarker = glossary
-                .map { items -> WordMarks.glossaryMarker(items, marker) to WordMarks.glossaryLemmas(items, marker) }
+                .map { items ->
+                    val meanings = deck.getAll(WordMarks.cardsToCheck(items, marker)).mapValues { it.value.en }
+                    Glossed(WordMarks.glossaryMarker(items, marker), WordMarks.glossaryLemmas(items, marker), meanings, WordMarks.textOnly(items))
+                }
                 .flowOn(Dispatchers.Default)
-            combine(relevantSettings, glossaryMarker, deck.observeKnownIds()) { (from, underline), (own, lemmas), known ->
-                WordMarks(marker, own, from, known, underline, lemmas)
+            combine(relevantSettings, glossaryMarker, deck.observeKnownIds()) { (from, underline), g, known ->
+                WordMarks(marker, g.own, from, known, underline, g.lemmas, g.meanings, g.textOnly)
             }.collect { _marks.value = it }
         }
     }
@@ -334,7 +396,8 @@ class WordTools(
                 id,
                 // With its feminine, as the card shows it: « ami/amie » rather than « ami » marked m./f.
                 entry.shownTerm(region),
-                entry.en.joinToString("; "),
+                // A crude slang meaning stays on the card but not here, where a child may tap « broutait » in a story.
+                entry.tapMeanings.joinToString("; "),
                 entry,
                 statusOf(cards),
                 surface = surface,

@@ -1,12 +1,15 @@
 # Builds the desktop app's installers on each system and the Linux Flatpak bundle, unsigned, as
-# downloads on the run. Runs when the desktop app changes, on demand, and from the Release
-# workflow, which attaches the files to the release.
+# downloads on the run. Runs when the desktop app or the Gradle build changes, on demand, and from
+# the Release workflow, which attaches the files to the release.
 name: Desktop packages
 
 on:
   pull_request:
     paths:
       - "desktop/**"
+      - "gradle/**"
+      - "**/*.gradle.kts"
+      - "gradle.properties"
       - ".github/workflows/desktop.yml"
       - ".github/actions/android/**"
   workflow_dispatch:

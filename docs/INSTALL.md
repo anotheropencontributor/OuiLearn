@@ -6,6 +6,8 @@ This guide is also [in French](INSTALL.fr.md).
 
 ## Which file to pick
 
+On Windows 10 or 11, the easiest way is the [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5): there is no file to download and no warning to get past ([Windows](#windows) explains how). Otherwise, pick the file for your device:
+
 | Your device | File |
 | --- | --- |
 | Android phone or tablet (Android 8.0 or later) | `OuiLearn-Android-<version>.apk` |
@@ -19,7 +21,7 @@ This guide is also [in French](INSTALL.fr.md).
 
 ## Why your system warns you
 
-Windows and macOS warn before opening an app that isn’t signed with a certificate from Microsoft or Apple. Those certificates are paid for every year, and OuiLearn doesn’t have one yet. Without one the system can’t tell who made the app, so it asks you to confirm. The warning doesn’t mean anything is wrong with the file. Android asks once for permission to install apps from outside an app store, and Flatpak and the Linux packages install without a warning.
+Windows and macOS warn before opening an app that isn’t signed with a certificate from Microsoft or Apple. Those certificates are paid for every year, and OuiLearn doesn’t have one yet. Without one the system can’t tell who made the app, so it asks you to confirm. The warning doesn’t mean anything is wrong with the file. The Microsoft Store’s copy is signed by Microsoft, so Windows installs it without a warning. Android asks once for permission to install apps from outside an app store, and Flatpak and the Linux packages install without a warning.
 
 Every file is built from the public source code by GitHub Actions, in the [Release workflow](../.github/workflows/release.yml), with no hand-made changes. OuiLearn has no internet permission, no ads and no tracking ([privacy policy](../PRIVACY.md)).
 
@@ -47,6 +49,26 @@ Uninstalling: press and hold the OuiLearn icon and choose **Uninstall**, or go t
 Google plans to require apps installed from outside an app store to come from a registered developer, in some countries first and everywhere from 2027 ([Google’s FAQ](https://developer.android.com/developer-verification/guides/faq)). If your phone says OuiLearn is from an unverified developer, [Google’s help page](https://support.google.com/android/answer/17588095) describes the one-time setting that allows it.
 
 ## Windows
+
+### From the Microsoft Store
+
+OuiLearn is on the [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5) for Windows 10 (version 1809 or later) and Windows 11. Open that page, or search for OuiLearn in the Microsoft Store app, and choose **Get**. Microsoft signs the Store’s copy, so it installs without a warning, and the Store keeps it up to date.
+
+To install it from a terminal with winget instead:
+
+```
+winget install 9NLR0GPDM2P5 --source msstore
+```
+
+The first time, winget asks you to accept the Microsoft Store’s terms.
+
+The Store copy keeps its progress apart from a copy installed from the `.msi` or the portable `.zip`: the two don’t share cards or history. To carry your progress over, export a backup in the copy you used and restore it in the other ([Moving your progress](#moving-your-progress)).
+
+**Its progress** is in `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and uninstalling the Store copy deletes it. After setup and the tutorial, the Store copy offers once to turn on automatic backups, which save a copy every day to a folder you choose; they are also in **Settings**, **Backups and data**. Export a backup before you uninstall.
+
+Uninstalling: right-click OuiLearn in the Start menu and choose **Uninstall**, or go to **Settings**, **Apps**, **Installed apps**.
+
+### From the downloaded file
 
 1. Download `OuiLearn-Windows-<version>.msi`. Microsoft Edge may hold the download and say the file isn’t commonly downloaded: open the downloads list (Ctrl J), choose **⋯** beside the file, then **Keep**, **Show more** and **Keep anyway**.
 2. Open the file. Windows shows a blue window titled “Windows protected your PC”. Choose **More info**, then **Run anyway**.

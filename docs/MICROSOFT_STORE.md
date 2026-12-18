@@ -2,6 +2,8 @@
 
 How the Windows app is packaged for the Microsoft Store, what Partner Center asks for and where each item is in the repository. The Store takes an MSIX package, signs it with Microsoft's certificate and keeps it up to date on each computer, so Store installs show no SmartScreen warning.
 
+OuiLearn is on the Store at [apps.microsoft.com/detail/9NLR0GPDM2P5](https://apps.microsoft.com/detail/9NLR0GPDM2P5), for Windows 10 version 1809 and later. winget installs the same copy from the Store's source with `winget install 9NLR0GPDM2P5 --source msstore`. The README's badge is Microsoft's own image, linked from `get.microsoft.com` rather than copied into the repository: the dark version shows on light pages and the light version on dark ones, and Microsoft's [badge guidance](https://learn.microsoft.com/windows/apps/publish/microsoft-store-app-badge) asks that it not be recoloured or altered.
+
 ## The package
 
 Each GitHub release carries `StoreUpload-OuiLearn-MicrosoftStore-<tag>.msix` with its `.sha256`. The Windows job of `.github/workflows/desktop.yml` builds it:
@@ -40,4 +42,10 @@ The app is free, in the Education category. For the age rating questionnaire: no
 
 ## Each release
 
-The published GitHub release carries the `.msix`. A new submission in Partner Center replaces the package and takes `changelogs/<versionCode>.txt` as What's new in each language. Store text that changed is pasted into the listings by hand.
+Store updates are uploaded by hand, after the GitHub release is published:
+
+1. Download `StoreUpload-OuiLearn-MicrosoftStore-<tag>.msix` from the release.
+2. In Partner Center, open OuiLearn and choose **Start update** in the **Product release** section. This makes a new submission from the last one.
+3. Under **Packages**, upload the `.msix` in place of the older one. Its version must be higher than the last one uploaded, which the `versionCode` makes sure of.
+4. In each listing (English (United Kingdom), French (France) and French (Canada)), paste `changelogs/<versionCode>.txt` from `fastlane/metadata/android/en-US/` or `fr-FR/` as What's new, and any Store text that changed.
+5. Choose **Submit for certification**. Once Microsoft approves the submission, the Store updates every installed copy by itself.

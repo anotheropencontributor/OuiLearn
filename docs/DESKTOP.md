@@ -16,7 +16,7 @@ Everything stays on your computer, in the system's usual place for app data:
 | Linux, Flatpak | `~/.var/app/io.github.anotheropencontributor.ouilearn/data/ouilearn` |
 | Windows | `%APPDATA%\OuiLearn` |
 | Windows, portable | `data` in the `OuiLearn` folder |
-| Windows, Microsoft Store | `%LOCALAPPDATA%\Packages\<package>\LocalCache\Roaming\OuiLearn-Store`, which Windows deletes when the app is uninstalled |
+| Windows, Microsoft Store | `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, which Windows deletes when the app is uninstalled |
 | macOS | `~/Library/Application Support/OuiLearn` |
 
 The files inside have the same names and formats as on Android (see [DATA.md](DATA.md#desktop)). To bring your progress from a phone, use **Settings → Backups and data → Export backup** there, copy the file to the computer, and choose **Restore backup** in the desktop app; it works the other way too. There is no syncing between devices.

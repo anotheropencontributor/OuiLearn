@@ -1,0 +1,19 @@
+# id	meaning
+# A sexual or crude slang meaning of a listed card, beside its everyday ones. The card keeps it, in
+# reviews and Browse, but the sheet a tap opens in a lesson or text leaves it out: a child reading
+# La chèvre de M. Seguin taps « broutait » and sees "to graze". The meaning is copied exactly from the
+# card. Apply with tools/apply_crude_meanings.py; check_repo.py fails on a listed card whose second or
+# later meaning is such slang and isn't here.
+lx-brouter-verb	to perform cunnilingus
+lx-gaterie-noun	fellatio, cunnilingus
+lx-suceur-noun	fellator or cunnilinguist
+lx-missionnaire-noun	missionary (sex position)
+lx-toison-noun	muff, pubes (especially of a woman)
+lx-gaule-noun	boner
+lx-troufion-noun	anus
+lx-maquereau-noun	pimp
+lx-hareng-noun	pimp
+lx-jules-noun	pimp
+lx-sauteur-noun	libertine, fornicator
+lx-tapin-noun	touting; soliciting (for sex work)
+lx-daube-noun	crap; crappiness (something of low quality)

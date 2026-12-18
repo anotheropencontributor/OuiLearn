@@ -94,8 +94,10 @@ def text_words() -> set[str]:
         if isinstance(value, str):
             yield value
         elif isinstance(value, dict):
-            for v in value.values():
-                yield from strings(v)
+            # A glossary item's card is an id, not words of the text.
+            for k, v in value.items():
+                if k != "card":
+                    yield from strings(v)
         elif isinstance(value, list):
             for v in value:
                 yield from strings(v)

@@ -23,6 +23,12 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 # Every interface string; tools/build_android_strings.py copies the few Android shows into app/src/main/res.
 STRINGS_DIR = ROOT / "ui/src/commonMain/composeResources"
 
+# Sexual or crude slang in English, which the sheet a tap opens doesn't show as a card's second meaning.
+SLANG_MEANING = re.compile(
+    r"\b(cunnilingu\w*|fellat\w*|pimp(?:s|ing)?|boner|pubes|fornicat\w*|sex (?:position|work\w*)|crap(?:py|piness)?|blow ?jobs?|"
+    r"hand ?jobs?|shag(?:s|ged|ging)?|wank\w*|fuck\w*|shit\w*|cunt\w*|pussy|boobs?|whore\w*|slut\w*)\b",
+    re.IGNORECASE,
+)
 FORMAT_SPEC = re.compile(r"%(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z]")
 # French singular/plural drift: %d or %1$d followed by a hardcoded plural noun in a <string>.
 FR_HARDCODED_PLURAL = re.compile(
@@ -270,6 +276,21 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
                 for alt in entry.get(field, []):
                     if alt.get("register") == "vulgaire":
                         errors.append(("Unlisted", f"{eid} lists the vulgar {field[:-1]} « {alt['term']} »; vulgar words only go on unlisted cards"))
+        # A sexual or crude slang meaning beside a listed card's everyday ones (brouter is to graze) is kept off the
+        # sheet a tap opens, through tools/crude_meanings.tsv. A word whose plain meaning that is (cunnilingus,
+        # proxénète) has it first.
+        import apply_crude_meanings
+        crude_listed = apply_crude_meanings.read_list()
+        for message in apply_crude_meanings.problems(all_entries, crude_listed):
+            errors.append(("Crude meanings", message))
+        for eid, entry in all_entries.items():
+            if apply_crude_meanings.apply(copy.deepcopy(entry), crude_listed.get(eid, [])):
+                errors.append(("Crude meanings", f"{eid} doesn't mark the meanings tools/crude_meanings.tsv gives it (run apply_crude_meanings.py)"))
+            if entry.get("unlisted"):
+                continue
+            for gloss in entry.get("en", [])[1:]:
+                if SLANG_MEANING.search(gloss) and gloss not in entry.get("crude", []):
+                    errors.append(("Crude meanings", f"{eid} has the slang meaning « {gloss} »; add it to tools/crude_meanings.tsv"))
         # Every swear word on tools/profanity_terms.txt has to be unlisted, so a rebuilt or bigger deck
         # can't bring one into new cards, levels or partial searches.
         terms_path = ROOT / "tools/profanity_terms.txt"

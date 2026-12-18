@@ -121,6 +121,7 @@ python3 tools/apply_unlisted.py
 python3 tools/build_forms.py Lexique4.15.txt --keep
 python3 tools/apply_feminines.py
 python3 tools/apply_frequency_fixes.py
+python3 tools/apply_crude_meanings.py
 python3 tools/fit_examples.py
 python3 tools/build_topics.py <next topics version>
 python3 tools/build_homophones.py Lexique4.15.txt
@@ -136,7 +137,7 @@ Progress is safe through a rebuild: ids are built from the lemma and part of spe
 Every card in `frequency.json` has been read and corrected by hand: levels, genders and feminines, register and region labels, meanings, synonyms, unlisted words, merged cards. A rebuild must not undo any of it without someone seeing it. Two checks in `tools/check_repo.py`, which CI runs, make sure of that:
 
 - The lock: `tools/deck_lock/` holds the reviewed values: every frequency card's term, part of speech, level, gender, feminine, labels, meanings, synonyms, antonyms, notes and whether it is unlisted (`frequency.tsv`), the feminine of the core and topic cards (`feminines.tsv`), and the cards a tap opens for every word in the lessons, reading texts, lesson sentences, situations and common mistakes (`forms.tsv`). Any difference fails, and so does a frequency card that isn't in the lock yet. `python3 tools/lock_deck.py` lists them all, as « locked » and « now ».
-- Fixes that reach no card: a row in `tools/frequency_fixes.tsv`, or an entry in the tables of `build_frequency_deck.py` and `build_forms.py`, that no card takes any more fails too: a new download can file a word under another lemma or part of speech, and the fix would stop applying without an error. `cefr_overrides.tsv`, `unlisted.tsv` and `feminine.tsv` already fail on an unknown id.
+- Fixes that reach no card: a row in `tools/frequency_fixes.tsv`, or an entry in the tables of `build_frequency_deck.py` and `build_forms.py`, that no card takes any more fails too: a new download can file a word under another lemma or part of speech, and the fix would stop applying without an error. `cefr_overrides.tsv`, `unlisted.tsv`, `feminine.tsv` and `crude_meanings.tsv` already fail on an unknown id, and `crude_meanings.tsv` on a meaning the card no longer has.
 
 For each difference after a rebuild, decide which is right. If the old value is, fix the card where its fixes live, never in the JSON: a row in `tools/frequency_fixes.tsv`, `cefr_overrides.tsv`, `unlisted.tsv` or `feminine.tsv`, or an entry in a table of `build_frequency_deck.py` (`MAIN_GENDER`, `EITHER_GENDER` and `USUAL_GENDER` for genders, `NO_REGISTER`, `REGISTER_FIXES` and `NO_REGION` for labels, `SYNONYM_FIXES` for synonyms). Then run the steps again. If the new one is, leave it. Once every remaining difference is wanted, run `python3 tools/lock_deck.py --update` and commit the lock with the decks; its diff in the pull request is the list of reviewed values that changed.
 

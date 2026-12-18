@@ -830,7 +830,7 @@ WOMEN_ORIGINALS = [
         ],
         glossary=[("plupart", "la plupart: most"),
                   ("vidame", "vidame, a lord who held lands for a bishop (a title)"), ("maison", "here: noble family, house"),
-                  ("héritières", "heiresses"), ("sous la conduite de", "in the care of"), ("bien", "here: wealth, fortune"),
+                  ("héritières", "heiresses"), ("sous la conduite de", "in the care of"), ("le bien", "here: wealth, fortune"),
                   ("songea", "took care, thought (songer)"), ("galanterie", "love affairs, gallantry"),
                   ("peintures", "pictures, descriptions"), ("tromperies", "deceptions"), ("engagements", "love attachments, commitments"),
                   ("honnête femme", "virtuous woman"), ("naissance", "here: high birth"), ("défiance", "distrust"),

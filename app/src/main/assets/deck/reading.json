@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 17,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -140,7 +140,8 @@
     },
     {
      "term": "croquettes",
-     "en": "dry pet food, biscuits"
+     "en": "dry pet food, biscuits",
+     "card": "lx-croquette-noun"
     },
     {
      "term": "placard",
@@ -412,7 +413,8 @@
     },
     {
      "term": "bœuf",
-     "en": "ox"
+     "en": "ox",
+     "card": "lx-boeuf-noun"
     },
     {
      "term": "gonfler",
@@ -1401,7 +1403,8 @@
     },
     {
      "term": "coquillages",
-     "en": "shells"
+     "en": "shells",
+     "card": "lx-coquillage-noun"
     },
     {
      "term": "île",
@@ -1581,7 +1584,8 @@
     },
     {
      "term": "déranger",
-     "en": "to disturb"
+     "en": "to disturb",
+     "card": "lx-deranger-verb"
     }
    ],
    "lessons": [
@@ -2932,7 +2936,8 @@
     },
     {
      "term": "affamé",
-     "en": "starving"
+     "en": "starving",
+     "card": "lx-affame-adj"
     },
     {
      "term": "salir",
@@ -3112,7 +3117,8 @@
     },
     {
      "term": "défauts",
-     "en": "faults, flaws"
+     "en": "faults, flaws",
+     "card": "lx-defaut-noun"
     },
     {
      "term": "savants",
@@ -3249,7 +3255,8 @@
     },
     {
      "term": "artisans",
-     "en": "tradespeople, craftsmen"
+     "en": "tradespeople, craftsmen",
+     "card": "lx-artisan-noun"
     },
     {
      "term": "centres commerciaux",
@@ -3358,7 +3365,8 @@
     },
     {
      "term": "divans",
-     "en": "sofas"
+     "en": "sofas",
+     "card": "lx-divan-noun"
     },
     {
      "term": "trottoir",
@@ -3462,7 +3470,8 @@
     },
     {
      "term": "pelé",
-     "en": "with the fur rubbed off"
+     "en": "with the fur rubbed off",
+     "card": "lx-pele-adj"
     },
     {
      "term": "collier",
@@ -3665,7 +3674,8 @@
     },
     {
      "term": "sage",
-     "en": "wise man"
+     "en": "wise man",
+     "card": "lx-sage-noun"
     },
     {
      "term": "avoué",
@@ -3769,7 +3779,8 @@
     },
     {
      "term": "bijoux",
-     "en": "jewels"
+     "en": "jewels",
+     "card": "lx-bijou-noun"
     },
     {
      "term": "se posait",
@@ -4024,7 +4035,8 @@
     },
     {
      "term": "élevée",
-     "en": "brought up (élever)"
+     "en": "brought up (élever)",
+     "card": "lx-elever-verb"
     },
     {
      "term": "échange",
@@ -4129,7 +4141,8 @@
     },
     {
      "term": "fondait",
-     "en": "was melting (fondre)"
+     "en": "was melting (fondre)",
+     "card": "lx-fondre-verb"
     },
     {
      "term": "collier",
@@ -4436,7 +4449,8 @@
     },
     {
      "term": "policier",
-     "en": "policeman"
+     "en": "policeman",
+     "card": "lx-policier-noun"
     },
     {
      "term": "voleur",
@@ -4660,7 +4674,8 @@
     },
     {
      "term": "blonde",
-     "en": "girlfriend (Québec)"
+     "en": "girlfriend (Québec)",
+     "card": "blonde"
     },
     {
      "term": "canot",
@@ -4680,7 +4695,8 @@
     },
     {
      "term": "gelées",
-     "en": "frozen"
+     "en": "frozen",
+     "card": "lx-geler-verb"
     },
     {
      "term": "jurer",
@@ -4864,7 +4880,8 @@
     },
     {
      "term": "antichambre",
-     "en": "hall, entrance room"
+     "en": "hall, entrance room",
+     "card": "lx-antichambre-noun"
     },
     {
      "term": "supplier",
@@ -5002,11 +5019,13 @@
     },
     {
      "term": "maîtresse",
-     "en": "here: sweetheart, the woman one courts"
+     "en": "here: sweetheart, the woman one courts",
+     "card": "lx-maitresse-noun"
     },
     {
      "term": "rosier",
-     "en": "rose bush"
+     "en": "rose bush",
+     "card": "lx-rosier-noun"
     },
     {
      "term": "fût",
@@ -5018,7 +5037,8 @@
     },
     {
      "term": "amitiés",
-     "en": "here: affection between two people"
+     "en": "here: affection between two people",
+     "card": "lx-amitie-noun"
     },
     {
      "term": "etc",
@@ -5026,7 +5046,8 @@
     },
     {
      "term": "trouvai",
-     "en": "found, as sung (for trouvé)"
+     "en": "found, as sung (for trouvé)",
+     "card": "lx-trouver-verb"
     }
    ],
    "lessons": [
@@ -5569,7 +5590,8 @@
     },
     {
      "term": "représentation",
-     "en": "performance"
+     "en": "performance",
+     "card": "lx-representation-noun"
     },
     {
      "term": "lustre",
@@ -5597,7 +5619,8 @@
     },
     {
      "term": "détourner",
-     "en": "to turn away"
+     "en": "to turn away",
+     "card": "lx-detourner-verb"
     }
    ],
    "lessons": [
@@ -5681,7 +5704,8 @@
     },
     {
      "term": "bouleversé",
-     "en": "deeply shaken"
+     "en": "deeply shaken",
+     "card": "lx-bouleverser-verb"
     },
     {
      "term": "s'embrouiller",
@@ -5777,7 +5801,8 @@
     },
     {
      "term": "suffocant",
-     "en": "breathless, choking"
+     "en": "breathless, choking",
+     "card": "lx-suffocant-adj"
     },
     {
      "term": "blême",
@@ -5893,7 +5918,8 @@
     },
     {
      "term": "odorant",
-     "en": "fragrant"
+     "en": "fragrant",
+     "card": "lx-odorant-adj"
     }
    ],
    "lessons": [
@@ -6220,7 +6246,8 @@
     },
     {
      "term": "subsister",
-     "en": "to survive, get by"
+     "en": "to survive, get by",
+     "card": "lx-subsister-verb"
     },
     {
      "term": "l'oût",
@@ -6515,7 +6542,8 @@
    "glossary": [
     {
      "term": "élastiques",
-     "en": "elastic laces (of his shoes)"
+     "en": "elastic laces (of his shoes)",
+     "card": "lx-elastique-noun"
     },
     {
      "term": "bohème",
@@ -6757,7 +6785,8 @@
    "glossary": [
     {
      "term": "vitre",
-     "en": "windowpane"
+     "en": "windowpane",
+     "card": "lx-vitre-noun"
     },
     {
      "term": "givre",
@@ -6871,7 +6900,8 @@
     },
     {
      "term": "édicter",
-     "en": "to lay down, decree"
+     "en": "to lay down, decree",
+     "card": "lx-edicter-verb"
     },
     {
      "term": "ci-après",
@@ -6883,7 +6913,8 @@
     },
     {
      "term": "subventionner",
-     "en": "to subsidise"
+     "en": "to subsidise",
+     "card": "lx-subventionner-verb"
     },
     {
      "term": "promulgation",
@@ -6899,7 +6930,8 @@
     },
     {
      "term": "hospice",
-     "en": "home for the old or sick"
+     "en": "home for the old or sick",
+     "card": "lx-hospice-noun"
     },
     {
      "term": "asile",
@@ -6911,7 +6943,8 @@
     },
     {
      "term": "disposition",
-     "en": "here: provision (of a law)"
+     "en": "here: provision (of a law)",
+     "card": "lx-disposition-noun"
     },
     {
      "term": "énoncé",
@@ -7001,7 +7034,8 @@
     },
     {
      "term": "plumage",
-     "en": "feathers"
+     "en": "feathers",
+     "card": "lx-plumage-noun"
     },
     {
      "term": "phénix",
@@ -7106,7 +7140,8 @@
     },
     {
      "term": "abonder",
-     "en": "to be plentiful"
+     "en": "to be plentiful",
+     "card": "lx-abonder-verb"
     },
     {
      "term": "à l'étourdie",
@@ -7142,7 +7177,8 @@
     },
     {
      "term": "accourir",
-     "en": "to come running"
+     "en": "to come running",
+     "card": "lx-accourir-verb"
     },
     {
      "term": "maille",
@@ -7247,7 +7283,8 @@
     },
     {
      "term": "pleurs",
-     "en": "tears"
+     "en": "tears",
+     "card": "lx-pleur-noun"
     },
     {
      "term": "buée",
@@ -7374,7 +7411,8 @@
     },
     {
      "term": "immaculés",
-     "en": "spotless, untouched"
+     "en": "spotless, untouched",
+     "card": "lx-immacule-adj"
     },
     {
      "term": "moineaux",
@@ -7410,7 +7448,8 @@
     },
     {
      "term": "pan",
-     "en": "stretch, patch"
+     "en": "stretch, patch",
+     "card": "lx-pan-noun"
     },
     {
      "term": "duvets",
@@ -7505,7 +7544,8 @@
     },
     {
      "term": "constituer en",
-     "en": "to form into, set up as"
+     "en": "to form into, set up as",
+     "card": "lx-constituer-verb"
     },
     {
      "term": "demeurer",
@@ -7513,7 +7553,8 @@
     },
     {
      "term": "demeure",
-     "en": "remains (demeurer)"
+     "en": "remains (demeurer)",
+     "card": "lx-demeurer-verb"
     },
     {
      "term": "Citoyenne",
@@ -7521,7 +7562,8 @@
     },
     {
      "term": "concourir à",
-     "en": "to take part in"
+     "en": "to take part in",
+     "card": "lx-concourir-verb"
     },
     {
      "term": "personellement",
@@ -7533,7 +7575,8 @@
     },
     {
      "term": "admissible",
-     "en": "eligible"
+     "en": "eligible",
+     "card": "lx-admissible-adj"
     },
     {
      "term": "inquiéter",
@@ -7884,7 +7927,8 @@
     },
     {
      "term": "tricolore",
-     "en": "three-coloured"
+     "en": "three-coloured",
+     "card": "lx-tricolore-adj"
     },
     {
      "term": "devise",
@@ -8018,7 +8062,8 @@
     },
     {
      "term": "bête",
-     "en": "stupid"
+     "en": "stupid",
+     "card": "bete-stupid"
     },
     {
      "term": "têtu",
@@ -8030,7 +8075,8 @@
     },
     {
      "term": "docile",
-     "en": "obedient, easy to lead"
+     "en": "obedient, easy to lead",
+     "card": "lx-docile-adj"
     },
     {
      "term": "éloges",
@@ -8452,7 +8498,8 @@
     },
     {
      "term": "redoutable",
-     "en": "fearsome"
+     "en": "fearsome",
+     "card": "lx-redoutable-adj"
     },
     {
      "term": "rompre",
@@ -8460,7 +8507,8 @@
     },
     {
      "term": "épouvantable",
-     "en": "dreadful"
+     "en": "dreadful",
+     "card": "lx-epouvantable-adj"
     },
     {
      "term": "accourir",
@@ -8995,7 +9043,8 @@
    "glossary": [
     {
      "term": "frémir",
-     "en": "to tremble, shudder"
+     "en": "to tremble, shudder",
+     "card": "lx-fremir-verb"
     },
     {
      "term": "souper",
@@ -9047,7 +9096,8 @@
     },
     {
      "term": "obligé",
-     "en": "obliged, grateful"
+     "en": "obliged, grateful",
+     "card": "lx-oblige-adj"
     }
    ],
    "lessons": [
@@ -9154,7 +9204,8 @@
     },
     {
      "term": "instruction",
-     "en": "education, schooling"
+     "en": "education, schooling",
+     "card": "lx-instruction-noun"
     },
     {
      "term": "revient",
@@ -9162,15 +9213,18 @@
     },
     {
      "term": "insensée",
-     "en": "mad, senseless"
+     "en": "mad, senseless",
+     "card": "lx-insense-adj"
     },
     {
      "term": "bornes",
-     "en": "bounds, limits"
+     "en": "bounds, limits",
+     "card": "lx-borne-noun"
     },
     {
      "term": "se plaire à",
-     "en": "to take pleasure in"
+     "en": "to take pleasure in",
+     "card": "lx-plaire-verb"
     },
     {
      "term": "restreintes",
@@ -9194,15 +9248,18 @@
     },
     {
      "term": "précédent",
-     "en": "precedent"
+     "en": "precedent",
+     "card": "lx-precedent-noun"
     },
     {
      "term": "entrevue",
-     "en": "conversation, meeting"
+     "en": "conversation, meeting",
+     "card": "lx-entrevue-noun"
     },
     {
      "term": "solliciter",
-     "en": "to ask for, apply for"
+     "en": "to ask for, apply for",
+     "card": "lx-solliciter-verb"
     }
    ],
    "lessons": [
@@ -9549,7 +9606,8 @@
     },
     {
      "term": "aplomb",
-     "en": "nerve, cheek"
+     "en": "nerve, cheek",
+     "card": "lx-aplomb-noun"
     },
     {
      "term": "pourpoint",
@@ -9605,7 +9663,8 @@
     },
     {
      "term": "sabots",
-     "en": "hooves"
+     "en": "hooves",
+     "card": "lx-sabot-noun"
     },
     {
      "term": "zébrées",
@@ -9637,7 +9696,8 @@
     },
     {
      "term": "bel",
-     "en": "beautiful (beau before a vowel)"
+     "en": "beautiful (beau before a vowel)",
+     "card": "lx-beau-adj"
     },
     {
      "term": "mê",
@@ -9665,7 +9725,8 @@
     },
     {
      "term": "clos",
-     "en": "enclosed field"
+     "en": "enclosed field",
+     "card": ""
     },
     {
      "term": "aubépines",
@@ -9685,7 +9746,8 @@
     },
     {
      "term": "gambader",
-     "en": "to frisk, to skip about"
+     "en": "to frisk, to skip about",
+     "card": "lx-gambader-verb"
     },
     {
      "term": "bruyère",
@@ -9733,11 +9795,13 @@
     },
     {
      "term": "coquine",
-     "en": "little rascal"
+     "en": "little rascal",
+     "card": "lx-coquin-noun"
     },
     {
      "term": "étable",
-     "en": "cowshed, shed"
+     "en": "cowshed, shed",
+     "card": "lx-etable-noun"
     },
     {
      "term": "à double tour",
@@ -9749,7 +9813,8 @@
     },
     {
      "term": "ravissement",
-     "en": "delight, rapture"
+     "en": "delight, rapture",
+     "card": "lx-ravissement-noun"
     },
     {
      "term": "sapins",
@@ -9809,7 +9874,8 @@
     },
     {
      "term": "maquis",
-     "en": "scrubland"
+     "en": "scrubland",
+     "card": "lx-maquis-noun"
     },
     {
      "term": "buissières",
@@ -9885,7 +9951,8 @@
     },
     {
      "term": "trompe",
-     "en": "horn"
+     "en": "horn",
+     "card": "lx-trompe-noun"
     },
     {
      "term": "reluisaient",
@@ -9933,7 +10000,8 @@
     },
     {
      "term": "pourvu que",
-     "en": "if only"
+     "en": "if only",
+     "card": "pourvu-que"
     },
     {
      "term": "aube",
@@ -10112,7 +10180,8 @@
     },
     {
      "term": "pêcheur",
-     "en": "fisherman"
+     "en": "fisherman",
+     "card": "lx-pecheur-noun"
     },
     {
      "term": "destinée",
@@ -10222,7 +10291,8 @@
     },
     {
      "term": "brève",
-     "en": "short-lived (feminine of bref)"
+     "en": "short-lived (feminine of bref)",
+     "card": ""
     },
     {
      "term": "hélas",
@@ -10238,7 +10308,8 @@
     },
     {
      "term": "massif",
-     "en": "solid"
+     "en": "solid",
+     "card": "lx-massif-adj"
     },
     {
      "term": "mât",
@@ -10266,7 +10337,8 @@
     },
     {
      "term": "proue",
-     "en": "bow, front of a ship"
+     "en": "bow, front of a ship",
+     "card": "lx-proue-noun"
     },
     {
      "term": "écueil",
@@ -10274,7 +10346,8 @@
     },
     {
      "term": "trompeur",
-     "en": "deceptive, treacherous"
+     "en": "deceptive, treacherous",
+     "card": "lx-trompeur-adj"
     },
     {
      "term": "sirène",
@@ -10310,7 +10383,8 @@
     },
     {
      "term": "profane",
-     "en": "irreverent, unholy"
+     "en": "irreverent, unholy",
+     "card": "lx-profane-adj"
     },
     {
      "term": "névrose",
@@ -10395,7 +10469,8 @@
    "glossary": [
     {
      "term": "verdure",
-     "en": "greenery"
+     "en": "greenery",
+     "card": "lx-verdure-noun"
     },
     {
      "term": "haillon",
@@ -10411,7 +10486,8 @@
     },
     {
      "term": "mousser",
-     "en": "to froth, foam"
+     "en": "to froth, foam",
+     "card": "lx-mousser-verb"
     },
     {
      "term": "nuque",
@@ -10447,7 +10523,8 @@
     },
     {
      "term": "chaudement",
-     "en": "warmly"
+     "en": "warmly",
+     "card": "lx-chaudement-adv"
     }
    ],
    "lessons": [
@@ -10572,7 +10649,8 @@
     },
     {
      "term": "mime",
-     "en": "mimics, imitates (mimer)"
+     "en": "mimics, imitates (mimer)",
+     "card": "lx-mimer-verb"
     },
     {
      "term": "infirme",
@@ -10661,7 +10739,8 @@
     },
     {
      "term": "éclairé",
-     "en": "enlightened"
+     "en": "enlightened",
+     "card": "lx-eclaire-adj"
     },
     {
      "term": "captif",
@@ -10786,7 +10865,8 @@
     },
     {
      "term": "brise",
-     "en": "breaks (briser)"
+     "en": "breaks (briser)",
+     "card": "lx-briser-verb"
     },
     {
      "term": "penche",
@@ -10838,7 +10918,8 @@
     },
     {
      "term": "martyrisé",
-     "en": "tormented, martyred"
+     "en": "tormented, martyred",
+     "card": "lx-martyriser-verb"
     }
    ],
    "lessons": [
@@ -10927,7 +11008,8 @@
     },
     {
      "term": "recouvrer",
-     "en": "to recover, regain"
+     "en": "to recover, regain",
+     "card": "lx-recouvrer-verb"
     },
     {
      "term": "ravir",
@@ -11136,7 +11218,8 @@
     },
     {
      "term": "berge",
-     "en": "riverbank"
+     "en": "riverbank",
+     "card": "lx-berge-noun"
     },
     {
      "term": "nappe",
@@ -11389,11 +11472,13 @@
    "glossary": [
     {
      "term": "messieurs",
-     "en": "gentlemen (how speakers addressed the Assembly)"
+     "en": "gentlemen (how speakers addressed the Assembly)",
+     "card": "lx-monsieur-noun"
     },
     {
      "term": "réclamation",
-     "en": "protest"
+     "en": "protest",
+     "card": "lx-reclamation-noun"
     },
     {
      "term": "dénégation",
@@ -11417,7 +11502,8 @@
     },
     {
      "term": "gouvernant",
-     "en": "those who govern"
+     "en": "those who govern",
+     "card": ""
     },
     {
      "term": "songer à",
@@ -11429,7 +11515,8 @@
     },
     {
      "term": "faubourg",
-     "en": "working-class district on the edge of a city"
+     "en": "working-class district on the edge of a city",
+     "card": "lx-faubourg-noun"
     },
     {
      "term": "émeute",
@@ -11453,7 +11540,8 @@
     },
     {
      "term": "infect",
-     "en": "foul, stinking"
+     "en": "foul, stinking",
+     "card": "lx-infect-adj"
     },
     {
      "term": "chiffon",
@@ -11627,7 +11715,8 @@
     },
     {
      "term": "tantôt",
-     "en": "now… now, first… then (tantôt… tantôt)"
+     "en": "now… now, first… then (tantôt… tantôt)",
+     "card": "lx-tantot-adv"
     },
     {
      "term": "gourde",
@@ -11868,7 +11957,8 @@
     },
     {
      "term": "écarter",
-     "en": "to get rid of, push aside"
+     "en": "to get rid of, push aside",
+     "card": "lx-ecarter-verb"
     },
     {
      "term": "s'embusquant",
@@ -11956,7 +12046,8 @@
     },
     {
      "term": "raser",
-     "en": "to skim, graze"
+     "en": "to skim, graze",
+     "card": "lx-raser-verb"
     },
     {
      "term": "hirondelle",
@@ -11968,7 +12059,8 @@
     },
     {
      "term": "filer",
-     "en": "here: to slip along"
+     "en": "here: to slip along",
+     "card": "lx-filer-verb"
     },
     {
      "term": "sème",
@@ -12032,11 +12124,13 @@
     },
     {
      "term": "tonne",
-     "en": "thunders (tonner)"
+     "en": "thunders (tonner)",
+     "card": "lx-tonner-verb"
     },
     {
      "term": "crescendo",
-     "en": "growing louder (music)"
+     "en": "growing louder (music)",
+     "card": "lx-crescendo-adv"
     },
     {
      "term": "chorus",
@@ -12161,7 +12255,8 @@
     },
     {
      "term": "magistrature",
-     "en": "body of magistrates, judges"
+     "en": "body of magistrates, judges",
+     "card": "lx-magistrature-noun"
     },
     {
      "term": "législatif",
@@ -12213,7 +12308,8 @@
     },
     {
      "term": "législateur",
-     "en": "lawmaker"
+     "en": "lawmaker",
+     "card": "lx-legislateur-noun"
     },
     {
      "term": "oppresseur",
@@ -12304,7 +12400,8 @@
     },
     {
      "term": "déplorable",
-     "en": "wretched, deplorable"
+     "en": "wretched, deplorable",
+     "card": "lx-deplorable-adj"
     },
     {
      "term": "recommandable",
@@ -12320,7 +12417,8 @@
     },
     {
      "term": "rigueur",
-     "en": "severity, harshness"
+     "en": "severity, harshness",
+     "card": "lx-rigueur-noun"
     },
     {
      "term": "asyle",
@@ -12522,7 +12620,8 @@
     },
     {
      "term": "patrimoine",
-     "en": "inheritance"
+     "en": "inheritance",
+     "card": "tp-patrimoine"
     },
     {
      "term": "redouter",
@@ -12546,7 +12645,8 @@
     },
     {
      "term": "étendards",
-     "en": "banners"
+     "en": "banners",
+     "card": "lx-etendard-noun"
     },
     {
      "term": "rampans",
@@ -12676,7 +12776,8 @@
     },
     {
      "term": "disgrâce",
-     "en": "fall from favour"
+     "en": "fall from favour",
+     "card": "lx-disgrace-noun"
     },
     {
      "term": "cuver",
@@ -12716,7 +12817,8 @@
     },
     {
      "term": "retraite",
-     "en": "here: time away, seclusion"
+     "en": "here: time away, seclusion",
+     "card": "lx-retraite-noun"
     },
     {
      "term": "gens en place",
@@ -12875,7 +12977,8 @@
     },
     {
      "term": "domaine",
-     "en": "estate"
+     "en": "estate",
+     "card": "lx-domaine-noun"
     },
     {
      "term": "à souhait",
@@ -12969,7 +13072,8 @@
     },
     {
      "term": "servante",
-     "en": "maidservant"
+     "en": "maidservant",
+     "card": "lx-servant-noun"
     },
     {
      "term": "cousait",
@@ -12985,7 +13089,8 @@
     },
     {
      "term": "engraisser",
-     "en": "to fatten"
+     "en": "to fatten",
+     "card": "lx-engraisser-verb"
     },
     {
      "term": "volaille",
@@ -13061,7 +13166,8 @@
     },
     {
      "term": "pyramidal",
-     "en": "pyramid-shaped"
+     "en": "pyramid-shaped",
+     "card": "lx-pyramidal-adj"
     },
     {
      "term": "bergère",
@@ -13129,7 +13235,8 @@
     },
     {
      "term": "poli",
-     "en": "shine, polish"
+     "en": "shine, polish",
+     "card": ""
     },
     {
      "term": "casserole",
@@ -13246,7 +13353,8 @@
     },
     {
      "term": "discours",
-     "en": "here: what someone says"
+     "en": "here: what someone says",
+     "card": "lx-discours-noun"
     },
     {
      "term": "instruire",
@@ -13266,7 +13374,8 @@
     },
     {
      "term": "somnoler",
-     "en": "to doze (en somnolant: while dozing)"
+     "en": "to doze (en somnolant: while dozing)",
+     "card": "lx-somnoler-verb"
     },
     {
      "term": "prendre pour tel",
@@ -13282,7 +13391,8 @@
     },
     {
      "term": "s'échauffer",
-     "en": "to warm up"
+     "en": "to warm up",
+     "card": "lx-echauffer-verb"
     },
     {
      "term": "prendre un rhume",
@@ -13379,7 +13489,8 @@
     },
     {
      "term": "décret",
-     "en": "decree"
+     "en": "decree",
+     "card": "lx-decret-noun"
     },
     {
      "term": "immuable",
@@ -13419,7 +13530,8 @@
     },
     {
      "term": "insensé",
-     "en": "foolish, mad"
+     "en": "foolish, mad",
+     "card": "lx-insense-adj"
     },
     {
      "term": "disproportionné",
@@ -13431,7 +13543,8 @@
     },
     {
      "term": "cierge",
-     "en": "church candle"
+     "en": "church candle",
+     "card": "lx-cierge-noun"
     },
     {
      "term": "jargon",
@@ -13570,7 +13683,8 @@
     },
     {
      "term": "inconscient",
-     "en": "here: someone acting unknowingly"
+     "en": "here: someone acting unknowingly",
+     "card": "lx-inconscient-adj"
     },
     {
      "term": "néfaste",
@@ -13578,7 +13692,8 @@
     },
     {
      "term": "machination",
-     "en": "plot, scheme"
+     "en": "plot, scheme",
+     "card": "lx-machination-noun"
     },
     {
      "term": "saugrenu",
@@ -13594,7 +13709,8 @@
     },
     {
      "term": "iniquité",
-     "en": "gross injustice"
+     "en": "gross injustice",
+     "card": "lx-iniquite-noun"
     },
     {
      "term": "étouffées",
@@ -13614,7 +13730,8 @@
     },
     {
      "term": "compromis",
-     "en": "compromised"
+     "en": "compromised",
+     "card": "lx-compromettre-verb"
     },
     {
      "term": "conseil de guerre",
@@ -13666,7 +13783,8 @@
     },
     {
      "term": "enflammé",
-     "en": "fiery, passionate"
+     "en": "fiery, passionate",
+     "card": "lx-enflammer-verb"
     },
     {
      "term": "traduire en cour d'assises",
@@ -13775,7 +13893,8 @@
     },
     {
      "term": "troublé",
-     "en": "confused, upset"
+     "en": "confused, upset",
+     "card": "lx-troubler-verb"
     },
     {
      "term": "privé",
@@ -13783,7 +13902,8 @@
     },
     {
      "term": "enlevé",
-     "en": "taken away"
+     "en": "taken away",
+     "card": "lx-enlever-verb"
     },
     {
      "term": "n'avoir plus que faire",
@@ -13963,7 +14083,8 @@
    "glossary": [
     {
      "term": "en somme",
-     "en": "all in all, really"
+     "en": "all in all, really",
+     "card": "en-somme"
     },
     {
      "term": "sur-le-champ",
@@ -14067,7 +14188,8 @@
     },
     {
      "term": "magistral",
-     "en": "masterly, imposing"
+     "en": "masterly, imposing",
+     "card": "lx-magistral-adj"
     },
     {
      "term": "enrhumer",
@@ -14095,7 +14217,8 @@
     },
     {
      "term": "triton",
-     "en": "sea god blowing a conch"
+     "en": "sea god blowing a conch",
+     "card": "lx-triton-noun"
     },
     {
      "term": "souffrez",
@@ -14167,7 +14290,8 @@
     },
     {
      "term": "articulé",
-     "en": "uttered, got out"
+     "en": "uttered, got out",
+     "card": "lx-articuler-verb"
     },
     {
      "term": "verve",
@@ -14256,7 +14380,8 @@
    "glossary": [
     {
      "term": "paria",
-     "en": "pariah, outcast"
+     "en": "pariah, outcast",
+     "card": "lx-paria-noun"
     },
     {
      "term": "fonctions",
@@ -14300,7 +14425,8 @@
     },
     {
      "term": "rémission",
-     "en": "forgiveness"
+     "en": "forgiveness",
+     "card": "lx-remission-noun"
     },
     {
      "term": "annexe",
@@ -14324,7 +14450,8 @@
     },
     {
      "term": "volontaire",
-     "en": "wilful, headstrong"
+     "en": "wilful, headstrong",
+     "card": "lx-volontaire-adj"
     },
     {
      "term": "affranchissez",
@@ -14418,7 +14545,8 @@
     },
     {
      "term": "étourdissante",
-     "en": "staggering"
+     "en": "staggering",
+     "card": "lx-etourdissant-adj"
     },
     {
      "term": "inouïe",
@@ -14450,7 +14578,8 @@
     },
     {
      "term": "se résoudre à",
-     "en": "to bring oneself to"
+     "en": "to bring oneself to",
+     "card": "lx-resoudre-verb"
     },
     {
      "term": "je vous le donne en trois",
@@ -14486,7 +14615,8 @@
     },
     {
      "term": "fade",
-     "en": "dull, flat"
+     "en": "dull, flat",
+     "card": "lx-fade-adj"
     },
     {
      "term": "ordinaire",
@@ -14589,7 +14719,8 @@
    "glossary": [
     {
      "term": "déprécier",
-     "en": "to run down, belittle"
+     "en": "to run down, belittle",
+     "card": "lx-deprecier-verb"
     },
     {
      "term": "à plaindre",
@@ -14621,7 +14752,8 @@
     },
     {
      "term": "extravagance",
-     "en": "folly, silly behaviour"
+     "en": "folly, silly behaviour",
+     "card": "lx-extravagance-noun"
     },
     {
      "term": "orpheline",
@@ -14633,7 +14765,8 @@
     },
     {
      "term": "prophétesses",
-     "en": "prophetesses"
+     "en": "prophetesses",
+     "card": "lx-prophete-noun"
     },
     {
      "term": "barreau",
@@ -14701,7 +14834,8 @@
     },
     {
      "term": "confidente",
-     "en": "confidante"
+     "en": "confidante",
+     "card": "lx-confident-noun"
     },
     {
      "term": "ingrat",
@@ -14963,7 +15097,8 @@
     },
     {
      "term": "se soucier de",
-     "en": "to care about"
+     "en": "to care about",
+     "card": "lx-soucier-verb"
     },
     {
      "term": "ne faire aucun cas de",
@@ -14983,7 +15118,8 @@
     },
     {
      "term": "se glorifier",
-     "en": "to take pride, boast"
+     "en": "to take pride, boast",
+     "card": "lx-glorifier-verb"
     }
    ],
    "lessons": [
@@ -15133,7 +15269,8 @@
     },
     {
      "term": "savoir-vivre",
-     "en": "good manners, tact"
+     "en": "good manners, tact",
+     "card": "lx-savoir-vivre-noun"
     },
     {
      "term": "raffermiront",
@@ -15149,7 +15286,8 @@
     },
     {
      "term": "écervelés",
-     "en": "hare-brained"
+     "en": "hare-brained",
+     "card": "lx-ecervele-noun"
     },
     {
      "term": "inconsidérément",
@@ -15790,7 +15928,8 @@
     },
     {
      "term": "finesse",
-     "en": "delicacy, refinement"
+     "en": "delicacy, refinement",
+     "card": "lx-finesse-noun"
     },
     {
      "term": "native",
@@ -15874,7 +16013,8 @@
     },
     {
      "term": "préfecture",
-     "en": "Préfecture de police: police headquarters in Paris"
+     "en": "Préfecture de police: police headquarters in Paris",
+     "card": "tp-prefecture"
     },
     {
      "term": "effarement",
@@ -15910,7 +16050,8 @@
     },
     {
      "term": "sou",
-     "en": "old coin worth 5 centimes; sou à sou: penny by penny"
+     "en": "old coin worth 5 centimes; sou à sou: penny by penny",
+     "card": "lx-sou-noun"
     },
     {
      "term": "peignée",
@@ -16309,7 +16450,8 @@
     },
     {
      "term": "laquais",
-     "en": "footmen"
+     "en": "footmen",
+     "card": "lx-laquais-noun"
     },
     {
      "term": "consentît",
@@ -16349,7 +16491,8 @@
     },
     {
      "term": "malice",
-     "en": "spite, wickedness"
+     "en": "spite, wickedness",
+     "card": "lx-malice-noun"
     },
     {
      "term": "mignon",
@@ -16373,7 +16516,8 @@
     },
     {
      "term": "favori",
-     "en": "favourite"
+     "en": "favourite",
+     "card": "lx-favori-adj"
     },
     {
      "term": "se repentant",
@@ -16381,7 +16525,8 @@
     },
     {
      "term": "cabinet",
-     "en": "study, private room"
+     "en": "study, private room",
+     "card": "lx-cabinet-noun"
     },
     {
      "term": "rebuté",
@@ -16445,11 +16590,13 @@
     },
     {
      "term": "revaloir",
-     "en": "to repay, pay back"
+     "en": "to repay, pay back",
+     "card": "lx-revaloir-verb"
     },
     {
      "term": "civilité",
-     "en": "politeness, good manners"
+     "en": "politeness, good manners",
+     "card": "lx-civilite-noun"
     },
     {
      "term": "corbeau",
@@ -16513,7 +16660,8 @@
     },
     {
      "term": "entassés",
-     "en": "heaped up"
+     "en": "heaped up",
+     "card": "lx-entasser-verb"
     },
     {
      "term": "bonbon",
@@ -16605,7 +16753,8 @@
     },
     {
      "term": "collation",
-     "en": "light meal, refreshments"
+     "en": "light meal, refreshments",
+     "card": "lx-collation-noun"
     },
     {
      "term": "chérissais",
@@ -16677,7 +16826,8 @@
     },
     {
      "term": "ténébreuse",
-     "en": "dark, gloomy"
+     "en": "dark, gloomy",
+     "card": "lx-tenebreux-adj"
     },
     {
      "term": "lieues",
@@ -16709,7 +16859,8 @@
     },
     {
      "term": "fiole",
-     "en": "flask, small bottle"
+     "en": "flask, small bottle",
+     "card": "lx-fiole-noun"
     },
     {
      "term": "c'en est fait de moi",
@@ -16721,11 +16872,13 @@
     },
     {
      "term": "bouchée",
-     "en": "corked"
+     "en": "corked",
+     "card": "lx-boucher-verb"
     },
     {
      "term": "réjouissances",
-     "en": "celebrations"
+     "en": "celebrations",
+     "card": "lx-rejouissance-noun"
     },
     {
      "term": "je m'en avise",
@@ -17038,7 +17191,8 @@
     },
     {
      "term": "seiche",
-     "en": "wither, dry up (old spelling of sèche, sécher)"
+     "en": "wither, dry up (old spelling of sèche, sécher)",
+     "card": "lx-secher-verb"
     },
     {
      "term": "verdoye",
@@ -17487,7 +17641,8 @@
     },
     {
      "term": "antérieur",
-     "en": "earlier, prior"
+     "en": "earlier, prior",
+     "card": "lx-anterieur-adj"
     },
     {
      "term": "successivement",
@@ -17821,7 +17976,8 @@
     },
     {
      "term": "borne",
-     "en": "limit"
+     "en": "limit",
+     "card": "lx-borne-noun"
     },
     {
      "term": "finiroit",
@@ -17849,7 +18005,8 @@
     },
     {
      "term": "soûmis",
-     "en": "submitted (old spelling of soumis)"
+     "en": "submitted (old spelling of soumis)",
+     "card": "lx-soumettre-verb"
     },
     {
      "term": "entr'eux",
@@ -17857,7 +18014,8 @@
     },
     {
      "term": "déférer",
-     "en": "to hand over, confer"
+     "en": "to hand over, confer",
+     "card": "lx-deferer-verb"
     },
     {
      "term": "usurpation",
@@ -18090,7 +18248,8 @@
     },
     {
      "term": "coquetteries",
-     "en": "flirting, coquettishness"
+     "en": "flirting, coquettishness",
+     "card": "lx-coquetterie-noun"
     },
     {
      "term": "bouderies",
@@ -18126,7 +18285,8 @@
     },
     {
      "term": "exhumée",
-     "en": "dug up, unearthed"
+     "en": "dug up, unearthed",
+     "card": "lx-exhumer-verb"
     },
     {
      "term": "birmane",
@@ -18194,7 +18354,8 @@
     },
     {
      "term": "rompu",
-     "en": "broken"
+     "en": "broken",
+     "card": "lx-rompre-verb"
     },
     {
      "term": "rebouté",
@@ -18340,11 +18501,13 @@
     },
     {
      "term": "fort",
-     "en": "here: very"
+     "en": "here: very",
+     "card": "lx-fort-adv"
     },
     {
      "term": "présumé",
-     "en": "assumed (présumer)"
+     "en": "assumed (présumer)",
+     "card": "lx-presume-adj"
     },
     {
      "term": "fût",
@@ -18474,7 +18637,8 @@
     },
     {
      "term": "revers",
-     "en": "setbacks, misfortunes"
+     "en": "setbacks, misfortunes",
+     "card": "lx-revers-noun"
     },
     {
      "term": "ici-bas",
@@ -18486,7 +18650,8 @@
     },
     {
      "term": "égoïsme",
-     "en": "selfishness"
+     "en": "selfishness",
+     "card": "lx-egoisme-noun"
     },
     {
      "term": "combler",
@@ -18611,7 +18776,8 @@
    "glossary": [
     {
      "term": "percée",
-     "en": "gap, opening"
+     "en": "gap, opening",
+     "card": "lx-percee-noun"
     },
     {
      "term": "fourré",
@@ -18852,7 +19018,8 @@
     },
     {
      "term": "appréhender",
-     "en": "here: to grasp, take hold of"
+     "en": "here: to grasp, take hold of",
+     "card": "lx-apprehender-verb"
     },
     {
      "term": "breuvage",
@@ -19009,7 +19176,8 @@
     },
     {
      "term": "émigrés",
-     "en": "émigrés, French nobles who fled the Revolution"
+     "en": "émigrés, French nobles who fled the Revolution",
+     "card": "lx-emigre-noun"
     },
     {
      "term": "vouloient",
@@ -19049,7 +19217,8 @@
     },
     {
      "term": "bien-être",
-     "en": "well-being"
+     "en": "well-being",
+     "card": "lx-bien-etre-noun"
     },
     {
      "term": "connoissances",
@@ -19057,7 +19226,8 @@
     },
     {
      "term": "réciproquement",
-     "en": "mutually, in turn"
+     "en": "mutually, in turn",
+     "card": "lx-reciproquement-adv"
     },
     {
      "term": "nuances",
@@ -19077,7 +19247,8 @@
     },
     {
      "term": "vivacité",
-     "en": "liveliness"
+     "en": "liveliness",
+     "card": "lx-vivacite-noun"
     },
     {
      "term": "apathie",
@@ -19167,7 +19338,8 @@
     },
     {
      "term": "iniquité",
-     "en": "injustice, wickedness"
+     "en": "injustice, wickedness",
+     "card": "lx-iniquite-noun"
     },
     {
      "term": "invectives",
@@ -19175,7 +19347,8 @@
     },
     {
      "term": "bienveillante",
-     "en": "kindly"
+     "en": "kindly",
+     "card": "lx-bienveillant-adj"
     },
     {
      "term": "scrupule",
@@ -19203,7 +19376,8 @@
     },
     {
      "term": "blâme",
-     "en": "blame"
+     "en": "blame",
+     "card": "lx-blame-noun"
     },
     {
      "term": "flot",
@@ -19332,15 +19506,17 @@
     },
     {
      "term": "héritières",
-     "en": "heiresses"
+     "en": "heiresses",
+     "card": "lx-heritier-noun"
     },
     {
      "term": "sous la conduite de",
      "en": "in the care of"
     },
     {
-     "term": "bien",
-     "en": "here: wealth, fortune"
+     "term": "le bien",
+     "en": "here: wealth, fortune",
+     "card": "lx-bien-noun"
     },
     {
      "term": "songea",
@@ -19372,7 +19548,8 @@
     },
     {
      "term": "défiance",
-     "en": "distrust"
+     "en": "distrust",
+     "card": "lx-defiance-noun"
     },
     {
      "term": "partis",

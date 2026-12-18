@@ -57,6 +57,17 @@ class BundledDeckTest {
     }
 
     @Test
+    fun aTapLeavesOutCrudeMeaningsTheCardKeeps() {
+        for (e in all.filter { it.crude.isNotEmpty() }) {
+            assertTrue(e.en.containsAll(e.crude), "${e.id} marks a meaning it doesn't have")
+            assertTrue(e.tapMeanings.isNotEmpty(), "${e.id} would show no meaning when tapped")
+        }
+        val brouter = all.first { it.id == "lx-brouter-verb" }
+        assertEquals(listOf("to graze; to browse", "to perform cunnilingus"), brouter.en)
+        assertEquals(listOf("to graze; to browse"), brouter.tapMeanings)
+    }
+
+    @Test
     fun unlistedWordsStayOutOfWhatTheAppPicks() {
         // Profanity is unlisted so children never get it unasked: it can't be in a topic, a lesson,
         // or the examples and alternatives of a card that is listed.

@@ -165,6 +165,9 @@ class WordMarker(
         pairs
     }
 
+    /** The deck word with this [id], or null if the decks have none. */
+    fun word(id: String): MarkWord? = byId[id]
+
     /** Every distinct grammar word known to the marker (e.g. « à », « de », « le », « ne... que »). */
     fun allGrammarWords(): List<MarkWord> =
         grammar.values.distinctBy { it.id }

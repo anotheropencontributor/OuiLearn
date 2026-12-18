@@ -6,6 +6,8 @@ Ce guide existe aussi [en anglais](INSTALL.md).
 
 ## Quel fichier choisir
 
+Sous Windows 10 ou 11, le plus simple est le [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5) : aucun fichier à télécharger, aucun avertissement à passer (la rubrique [Windows](#windows) explique comment). Sinon, choisissez le fichier qui correspond à votre appareil :
+
 | Votre appareil | Fichier |
 | --- | --- |
 | Téléphone ou tablette Android (Android 8.0 ou plus récent) | `OuiLearn-Android-<version>.apk` |
@@ -19,7 +21,7 @@ Ce guide existe aussi [en anglais](INSTALL.md).
 
 ## Pourquoi votre système vous avertit
 
-Windows et macOS préviennent avant d’ouvrir une application qui n’est pas signée avec un certificat de Microsoft ou d’Apple. Ces certificats sont payants chaque année, et OuiLearn n’en a pas encore. Sans certificat, le système ne peut pas savoir qui a fait l’application et vous demande de confirmer. L’avertissement ne signifie pas que le fichier pose problème. Android demande une seule fois l’autorisation d’installer des applications venues d’ailleurs que d’une boutique, et Flatpak comme les paquets Linux s’installent sans avertissement.
+Windows et macOS préviennent avant d’ouvrir une application qui n’est pas signée avec un certificat de Microsoft ou d’Apple. Ces certificats sont payants chaque année, et OuiLearn n’en a pas encore. Sans certificat, le système ne peut pas savoir qui a fait l’application et vous demande de confirmer. L’avertissement ne signifie pas que le fichier pose problème. La copie du Microsoft Store est signée par Microsoft, et Windows l’installe donc sans avertissement. Android demande une seule fois l’autorisation d’installer des applications venues d’ailleurs que d’une boutique, et Flatpak comme les paquets Linux s’installent sans avertissement.
 
 Chaque fichier est construit à partir du code source public par GitHub Actions, dans le [workflow de publication](../.github/workflows/release.yml), sans aucune retouche à la main. OuiLearn n’a pas d’accès à Internet, pas de publicité et aucun pistage ([politique de confidentialité](../PRIVACY.md), en anglais).
 
@@ -47,6 +49,26 @@ Désinstaller : appuyez longuement sur l’icône d’OuiLearn et choisissez **
 Google prévoit d’exiger que les applications installées hors d’une boutique viennent d’un développeur enregistré, d’abord dans quelques pays, puis partout à partir de 2027 ([FAQ de Google](https://developer.android.com/developer-verification/guides/faq), en anglais). Si votre téléphone indique qu’OuiLearn vient d’un développeur non validé, l’[aide de Google](https://support.google.com/android/answer/17588095?hl=fr) décrit le réglage, à faire une seule fois, qui l’autorise.
 
 ## Windows
+
+### Depuis le Microsoft Store
+
+OuiLearn est sur le [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5) pour Windows 10 (version 1809 ou plus récente) et Windows 11. Ouvrez cette page, ou cherchez OuiLearn dans l’application Microsoft Store, et choisissez **Obtenir**. Microsoft signe la copie du Store : elle s’installe sans avertissement, et le Store la met à jour.
+
+Pour l’installer plutôt depuis un terminal avec winget :
+
+```
+winget install 9NLR0GPDM2P5 --source msstore
+```
+
+La première fois, winget vous demande d’accepter les conditions du Microsoft Store.
+
+La copie du Store a sa propre progression, distincte de celle d’une copie installée avec le `.msi` ou de la version portable en `.zip` : les deux ne partagent ni cartes ni historique. Pour passer de l’une à l’autre, exportez une sauvegarde dans la copie que vous utilisiez et restaurez-la dans l’autre ([Transférer votre progression](#transférer-votre-progression)).
+
+**Sa progression** se trouve dans `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, et désinstaller la copie du Store la supprime. Après la configuration et le tutoriel, la copie du Store propose une fois d’activer les sauvegardes automatiques, qui enregistrent une copie chaque jour dans le dossier de votre choix ; elles se trouvent aussi dans **Réglages**, **Sauvegardes et données**. Exportez une sauvegarde avant de désinstaller.
+
+Désinstaller : faites un clic droit sur OuiLearn dans le menu Démarrer et choisissez **Désinstaller**, ou passez par **Paramètres**, **Applications**, **Applications installées**.
+
+### Depuis le fichier téléchargé
 
 1. Téléchargez `OuiLearn-Windows-<version>.msi`. Microsoft Edge peut retenir le téléchargement en indiquant que ce fichier est rarement téléchargé : ouvrez la liste des téléchargements (Ctrl J), choisissez **⋯** à côté du fichier et demandez à le conserver.
 2. Ouvrez le fichier. Windows affiche une fenêtre bleue de Microsoft Defender SmartScreen indiquant que Windows a protégé votre ordinateur. Choisissez **Informations complémentaires** (ou **Plus d’infos**, selon la version de Windows), puis **Exécuter quand même**.

@@ -22,7 +22,11 @@ It runs on Android and on Linux, Windows and macOS, with the same screens on eac
 
 ## Installing
 
-Download the file for your device from the [latest release](https://github.com/anotheropencontributor/OuiLearn/releases/latest): the `.apk` for Android, the `.msi` for Windows, the `.dmg` for Macs with Apple silicon, or the `.flatpak`, `.deb` or `.rpm` for Linux. [docs/INSTALL.md](docs/INSTALL.md) ([en français](docs/INSTALL.fr.md)) explains which file to pick, how to install, update and remove it, where your progress is kept, and what to do when Windows or macOS warns that the app isn't signed.
+On Windows, install OuiLearn from the Microsoft Store, which keeps it up to date:
+
+<a href="https://apps.microsoft.com/detail/9NLR0GPDM2P5"><picture><source media="(prefers-color-scheme: dark)" srcset="https://get.microsoft.com/images/en-us%20light.svg"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"></picture></a>
+
+Or download the file for your device from the [latest release](https://github.com/anotheropencontributor/OuiLearn/releases/latest): the `.apk` for Android, the `.msi` for Windows, the `.dmg` for Macs with Apple silicon, or the `.flatpak`, `.deb` or `.rpm` for Linux. [docs/INSTALL.md](docs/INSTALL.md) ([en français](docs/INSTALL.fr.md)) explains which file to pick, how to install, update and remove it, where your progress is kept, and what to do when Windows or macOS warns that the app isn't signed.
 
 An iPhone and iPad app is built from the same code ([docs/IOS.md](docs/IOS.md)). It is not on the App Store, and the unsigned file on each release can't be installed on a device.
 
@@ -66,7 +70,7 @@ Card content and your progress are stored separately, linked by permanent card i
 - [docs/DATA.md](docs/DATA.md): what the app stores about you, the backup format, and the rules that keep updates from losing progress
 - [docs/INSTALL.md](docs/INSTALL.md) ([en français](docs/INSTALL.fr.md)): installing, updating and removing OuiLearn on Android, Windows, macOS and Linux, and the warnings for unsigned apps
 - [docs/DESKTOP.md](docs/DESKTOP.md): the desktop app on Linux, Windows and macOS, where it keeps your progress, and how it differs from the phone
-- [docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md): the Windows package for the Microsoft Store and what Partner Center asks for
+- [docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md): the Windows package for the Microsoft Store, what Partner Center asks for and how each release reaches the Store
 - [docs/IOS.md](docs/IOS.md): the iPhone and iPad app, how it is built, and how it differs from Android
 - [docs/PORTING.md](docs/PORTING.md): how the code is shared between platforms, and what each platform adds
 - [MAINTAINING.md](MAINTAINING.md): releases, signing keys, interface strings, dependency and data updates

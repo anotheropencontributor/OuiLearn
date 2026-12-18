@@ -235,6 +235,8 @@ jobs:
           | Fedora | [OuiLearn-Linux-$TAG-x86_64.rpm]($get/OuiLearn-Linux-$TAG-x86_64.rpm) |
           | Windows, without installing | [OuiLearn-Windows-portable-$TAG.zip]($get/OuiLearn-Windows-portable-$TAG.zip) |
 
+          On Windows, OuiLearn is also on the [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), which installs it without a warning and keeps it up to date. The Store copy keeps its own progress, apart from a copy installed from the \`.msi\`.
+
           The [install guide]($docs/INSTALL.md) ([en français]($docs/INSTALL.fr.md)) says which file to pick, how to install, update and remove it, and what to do when Windows or macOS warns that the app isn’t signed. It is also attached below as a web page, \`OuiLearn-Install-Guide-en-$TAG.html\` and \`OuiLearn-Install-Guide-fr-$TAG.html\`. Each package has a \`.sha256\` beside it for checking the download, which is optional; the end of the guide shows how.
 
           ## What's new in $TAG

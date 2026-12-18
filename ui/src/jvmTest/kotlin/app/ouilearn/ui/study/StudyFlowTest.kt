@@ -34,6 +34,7 @@ import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
 import java.io.File
 import java.nio.file.Files
+import java.time.LocalTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -90,7 +91,9 @@ class StudyFlowTest {
             .build()
         val folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
         settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
-        settings.update { it.copy(newPerDay = NEW_PER_DAY) }
+        // The study day starts twelve hours from now, so a ten-minute learning step never crosses
+        // into the next day, whatever the time the tests run.
+        settings.update { it.copy(newPerDay = NEW_PER_DAY, dayStartHour = (LocalTime.now().hour + 12) % 24) }
         val entries = (1..12).map { Entry(id = "w$it", type = EntryType.Word, level = Level.A1, term = "mot$it", en = listOf("word $it")) }
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
         deck = DeckRepository(db, settings, ContentRepository(NoAssets))

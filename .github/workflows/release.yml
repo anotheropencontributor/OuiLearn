@@ -105,16 +105,15 @@ jobs:
       ref: ${{ needs.check.outputs.sha }}
       fresh: true
 
-  # The unsigned iPhone and iPad app, built on a Mac by the iOS workflow from the same commit.
+  # The unsigned iPhone and iPad app, built on a Mac by the iOS package workflow from the same commit.
   ios:
     needs: check
     permissions:
       contents: read
-    uses: ./.github/workflows/ios.yml
+    uses: ./.github/workflows/ios-ipa.yml
     with:
       ref: ${{ needs.check.outputs.sha }}
       fresh: true
-      ipa_only: true
 
   # The signed APK and app bundle, built while the desktop packages build.
   android:

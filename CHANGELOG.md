@@ -15,6 +15,13 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - OuiLearn is on the Microsoft Store. The README links to it with Microsoft's badge, and the install guide, in English and French, gives it as the easiest way on Windows 10 and 11: nothing to download, no SmartScreen warning, and the Store installs updates. It shows the winget command, `winget install 9NLR0GPDM2P5 --source msstore`, and says that the Store copy keeps its own progress, apart from a `.msi` copy, and deletes it when uninstalled. The release notes point to the Store under Downloads.
 - docs/MICROSOFT_STORE.md lists the steps that send each release to the Store, and docs/DESKTOP.md gives the Store copy's full data folder.
 
+### Builds and checks
+
+- The iOS tests run in one job on a Mac in place of two, and only for a change to what the iOS app is built from, on pull requests and on `main` alike. The layout check has a workflow of its own, which runs when the shared screens, the iOS app or the libraries' versions change. The unsigned `.ipa` has another, which runs when the iOS app or the build files change and at each release. Before, a pull request started four Mac jobs and every push to `main` three, also for a change to the documents alone.
+- At the runners' busy hours a simulator can take ten minutes to start, and tests failed because XCTest ran out of time launching the app, reading the screen or sending a key. The iOS jobs now stop Gradle before the tests, which frees up to 4 GB of the runner's 7, keep one simulator running at a time, start it before the tests, and run a test that failed once more. A test that needed its second run leaves a warning on the run.
+- Gradle's downloads for the iOS jobs are saved by the job that builds the app. Three jobs used to save them under one name, and the first to end won, which was the one that downloads the least.
+- The error summary of a failed iOS run names the test runner's error. When the runner died it used to show the last screenshot's base64 instead.
+
 ## 1.0.0 (versionCode 22)
 
 The first stable release. Lessons now go up to C2, 117 in all, and end with links to more practice on the same point, and there are 106 common mistakes, at every level. Reading has 34 texts by women writers, 134 in all. Nouns for people and animals, and adjectives, show their feminine (*ami/amie*, *vieux/vieille*), about 590 meanings are rewritten, and more words in lessons and texts open the card they mean.

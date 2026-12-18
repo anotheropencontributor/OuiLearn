@@ -2,7 +2,9 @@ name: Android toolchain
 description: JDK 21, Gradle and the Android SDK packages the app builds against.
 inputs:
   gradle-cache:
-    description: Use the Gradle cache. Releases turn it off so the APK is built from scratch.
+    description: >-
+      Use the Gradle cache: "true" to use it and, on main, save it; "restore" to use it without ever
+      saving it; "false" to build from scratch, as releases do.
     default: "true"
 runs:
   using: composite
@@ -40,6 +42,8 @@ runs:
     # an almost empty entry that every later job then restores. Other branches restore only. Each
     # workflow has its own entry for a system, since the Android build, the desktop packages and
     # the iOS app need different libraries; without one yet, a job starts from another workflow's.
+    # The first job to end takes the entry, so where a workflow's jobs build different things, only
+    # the one that downloads the most saves ("true") and the others pass "restore".
     - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       if: inputs.gradle-cache == 'true' && github.ref == 'refs/heads/main'
       with:
@@ -52,7 +56,7 @@ runs:
           gradle-${{ runner.os }}-${{ runner.arch }}-
 
     - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      if: inputs.gradle-cache == 'true' && github.ref != 'refs/heads/main'
+      if: inputs.gradle-cache == 'restore' || (inputs.gradle-cache == 'true' && github.ref != 'refs/heads/main')
       with:
         path: |
           ${{ steps.gradle.outputs.home }}/caches

@@ -1,0 +1,57 @@
+name: iOS toolchain
+description: The newest Xcode, Kotlin/Native's cache, the JDK, Gradle and the Android SDK, and the Xcode project.
+inputs:
+  konan:
+    description: The name of the Kotlin/Native cache entry to use, that of the job whose build it holds.
+    required: true
+  save-konan:
+    description: Save the Kotlin/Native cache under that name when there is none yet.
+    default: "true"
+  gradle-cache:
+    description: As in .github/actions/android.
+    default: "restore"
+  fresh:
+    description: Build without either cache, as releases do.
+    default: "false"
+  project:
+    description: Generate the Xcode project.
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - name: Pick the newest Xcode
+      shell: bash
+      run: |
+        newest=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+        sudo xcode-select -s "$newest"
+        xcodebuild -version
+
+    # The Kotlin/Native compiler, its LLVM and the caches it compiles the libraries into, which
+    # every run would otherwise download and rebuild. The tests on the simulator and the app for
+    # devices fill it differently, so each has an entry; a job without one yet starts from the
+    # other's, which has the same compiler, but never from another Kotlin version's.
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      if: inputs.fresh != 'true' && inputs.save-konan == 'true'
+      with:
+        path: ~/.konan
+        key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}-${{ inputs.konan }}
+        restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}-
+
+    - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      if: inputs.fresh != 'true' && inputs.save-konan != 'true'
+      with:
+        path: ~/.konan
+        key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}-${{ inputs.konan }}
+        restore-keys: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/libs.versions.toml') }}-
+
+    - uses: ./.github/actions/android
+      with:
+        gradle-cache: ${{ inputs.fresh == 'true' && 'false' || inputs.gradle-cache }}
+
+    - name: Generate the Xcode project
+      if: inputs.project == 'true'
+      shell: bash
+      run: |
+        brew install xcodegen
+        ./gradlew -Pouilearn.ios=true :ios:writeVersionConfig
+        cd ios && xcodegen generate

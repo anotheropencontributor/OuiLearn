@@ -21,3 +21,9 @@ updates:
     directory: /.github/actions/android
     schedule:
       interval: monthly
+
+  # Steps shared by the iOS workflows.
+  - package-ecosystem: github-actions
+    directory: /.github/actions/ios
+    schedule:
+      interval: monthly

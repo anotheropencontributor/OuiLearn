@@ -1,0 +1,75 @@
+# The layout check of the iPhone and iPad app (ios/Screens/LayoutTests.swift): the main pages in
+# French, in Québec French in the dark at a large text size, and on an iPad held sideways, printed
+# into the log as pictures to read. It runs on main when a screen can have changed: the shared
+# screens, the iOS app or the libraries' versions, and on demand. See docs/IOS.md.
+name: iOS layout check
+
+# To check pull requests before they are merged as well, add a pull_request trigger with the same
+# paths.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ui/**"
+      - "ios/**"
+      - "gradle/libs.versions.toml"
+      - ".github/workflows/ios-layout.yml"
+      - ".github/actions/ios/**"
+      - ".github/scripts/run_ios_tests.py"
+      - ".github/scripts/pick_simulator.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-layout-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  # Each of its runs is a step, since a test can't turn the simulator dark, change its text size
+  # or become an iPad: the step sets the simulator up and runs the one test made for it. A run that
+  # fails doesn't keep the next ones from being seen.
+  layout:
+    name: Layout check
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # What the iOS workflow's job saved: both build the simulator's debug framework.
+      - uses: ./.github/actions/ios
+        with:
+          konan: tests
+          save-konan: false
+
+      # Gradle's daemon stays after the build with up to 4 GB of the runner's 7, which the
+      # simulator needs, so it is stopped before the tests start.
+      - name: Build the app and its tests
+        id: build
+        run: |
+          set -o pipefail
+          udid=$(python3 .github/scripts/pick_simulator.py iPhone)
+          xcodebuild build-for-testing -project ios/OuiLearn.xcodeproj -scheme OuiLearn -destination "id=$udid" \
+            -derivedDataPath build/ios-simulator CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log
+          ./gradlew --stop
+
+      - name: French on an iPhone
+        run: python3 .github/scripts/run_ios_tests.py iPhone -only-testing:OuiLearnScreens/LayoutTests/testFrench
+
+      # The iPhone simulator is still running from the step before, and changes its look in place.
+      - name: Québec French in the dark at a large text size
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          python3 .github/scripts/run_ios_tests.py iPhone --look dark --text-size accessibility-medium \
+            -only-testing:OuiLearnScreens/LayoutTests/testQuebecFrenchDarkLargeText
+
+      - name: An iPad held sideways
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 .github/scripts/run_ios_tests.py iPad -only-testing:OuiLearnScreens/LayoutTests/testPadSideways
+
+      - name: Summarise errors
+        if: failure()
+        run: python3 .github/scripts/annotate_errors.py build.log

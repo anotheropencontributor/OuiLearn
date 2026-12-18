@@ -100,7 +100,8 @@ jobs:
           name: layout-check
           path: app/build/layout-check/
           if-no-files-found: ignore
-          retention-days: 14
+          # The pull request's run has the same pictures, so main keeps its copy for a day.
+          retention-days: ${{ github.event_name == 'push' && 1 || 5 }}
 
       - name: Name debug APK for direct download
         if: success()
@@ -111,14 +112,14 @@ jobs:
         with:
           path: build/ouilearn-debug.apk
           archive: false
-          retention-days: 14
+          retention-days: 7
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: success()
         with:
           name: ouilearn-release-unsigned
           path: app/build/outputs/apk/release/*.apk
-          retention-days: 14
+          retention-days: 7
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

@@ -70,6 +70,8 @@ class TodayWidgetLayoutTest(private val qualifiers: String, private val fontScal
     fun everyLayoutFitsTheSmallestSizeItIsPickedFor() {
         val system = Resources.getSystem()
         system.configuration.fontScale = fontScale
+        // Deprecated since Android 14, which scales sp by fontScale; set too for code that still reads it.
+        @Suppress("DEPRECATION")
         system.displayMetrics.scaledDensity = system.displayMetrics.density * fontScale
         RuntimeEnvironment.setQualifiers("+$qualifiers")
         val context: Context = RuntimeEnvironment.getApplication()

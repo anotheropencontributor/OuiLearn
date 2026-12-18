@@ -674,7 +674,7 @@ fun BrowseScreen(
                         key(id) {
                             // The word beside the list keeps its buttons in its own pane; the platform bar stays Browse's.
                             CompositionLocalProvider(LocalNativeBar provides null) {
-                                OwnViewModels { wordPane?.invoke(id) { selected = null; selectedRow = null } }
+                                OwnViewModels { wordPane(id) { selected = null; selectedRow = null } }
                             }
                         }
                     }

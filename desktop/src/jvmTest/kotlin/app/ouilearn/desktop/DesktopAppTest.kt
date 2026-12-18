@@ -31,6 +31,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -41,7 +42,7 @@ import kotlinx.coroutines.withTimeout
  * database, setup shows, and a new interface language changes the words where they are, keeping
  * the screen's place, also in lists drawn lazily.
  */
-@OptIn(ExperimentalTestApi::class)
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
 class DesktopAppTest {
     @Test
     fun startsFreshAndChangesLanguage() {

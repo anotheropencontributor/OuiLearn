@@ -142,7 +142,7 @@ class JUnitArguments(
 }
 
 // The GNU GPL and the third-party notices go into every package, in the app folder's resources.
-val licenceFiles by tasks.registering(Sync::class) {
+val licenceFiles = tasks.register<Sync>("licenceFiles") {
     from(rootProject.file("LICENSE"), rootProject.file("NOTICE.md"))
     into(layout.buildDirectory.dir("app-resources/common"))
 }
@@ -200,7 +200,7 @@ compose.desktop {
 // The Microsoft Store package's folder: the app from createDistributable, with its launcher marking it
 // as the Store copy (which keeps its own data folder, see DataFolder), AppxManifest.xml and the tiles.
 // desktop.yml indexes the tiles and packs the folder into an .msix with the Windows SDK.
-val msixLayout by tasks.registering(Sync::class) {
+val msixLayout = tasks.register<Sync>("msixLayout") {
     group = "compose desktop"
     description = "Lays out the Microsoft Store package's folder in build/msix/OuiLearn."
     dependsOn("createDistributable")

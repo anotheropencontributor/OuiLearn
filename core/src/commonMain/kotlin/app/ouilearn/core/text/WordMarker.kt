@@ -96,7 +96,7 @@ class WordMarker(
         add(regional)
         for ((spelling, word) in grammar) {
             val k = key(spelling, keepElided = true) ?: continue
-            this.grammar.getOrPut(k) { word }
+            if (k !in this.grammar) this.grammar[k] = word
         }
         longest = (index.keys + this.grammar.keys).maxOfOrNull { it.count { c -> c == ' ' } + 1 } ?: 1
     }
@@ -192,8 +192,8 @@ class WordMarker(
 
         fun addCandidate(word: MarkWord, surface: String) {
             val withSurface = if (word.surface != null) word else word.copy(surface = surface)
-            if (word.grammar) grammarHits.getOrPut(word.id) { withSurface }
-            else entries.getOrPut(word.id) { withSurface }
+            val hits = if (word.grammar) grammarHits else entries
+            if (word.id !in hits) hits[word.id] = withSurface
         }
 
         if (tokens.size == 1) {

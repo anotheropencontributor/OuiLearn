@@ -17,7 +17,7 @@ What Google Play asks for, where each item is in the repository, and what the ap
 
 `tools/check_store_text.py` checks the text against the stricter limit of the two stores: Play's 30 characters for the name, where F-Droid takes 50, and the same limits for the rest. English (`en-US`) and French (`fr-FR`) listings are both written. The French listing uses France spelling and Play may show it to users in Canada, where the app itself uses Québec French.
 
-Phone screenshots are not in the repository. Play needs at least two (PNG or JPEG, each side between 320 and 3,840 pixels, the long side no more than twice the short one). The layout check that CI prints in its log and keeps as the `layout-check` artifact draws the English screens. F-Droid also shows screenshots placed in `fastlane/metadata/android/<language>/images/phoneScreenshots/` as `1.png`, `2.png` and so on.
+Phone screenshots are not in the repository. Play needs at least two (PNG or JPEG, each side between 320 and 3,840 pixels, the long side no more than twice the short one). The layout check that CI prints in its log and keeps as the `layout-check` artifact draws the English screens; a run on `main` keeps it for a day, and one started by hand from the Actions tab for five. F-Droid also shows screenshots placed in `fastlane/metadata/android/<language>/images/phoneScreenshots/` as `1.png`, `2.png` and so on.
 
 ## What the app answers
 

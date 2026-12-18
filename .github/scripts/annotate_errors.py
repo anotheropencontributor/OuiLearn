@@ -15,6 +15,8 @@ try:
     log = open(sys.argv[1], encoding="utf-8", errors="replace").read().splitlines()
 except FileNotFoundError:
     sys.exit(0)
+# The iOS UI tests print each screen into the log as base64, which says nothing about an error.
+log = [line for line in log if not line.startswith("LAYOUTIMG ")]
 
 picked = []
 inside = False
@@ -23,7 +25,8 @@ for line in log:
         inside = True
     elif line.startswith("* Try") or line.startswith("* Exception is"):
         inside = False
-    if inside or re.match(r"^(e: |w: .*deprecated|.*error:|.*FAILED$)", line):
+    # xcodebuild puts a test runner that died under "Testing failed:", with no "error:" line.
+    if inside or re.match(r"^(e: |w: .*deprecated|.*error:|.*FAILED$|.*encountered an error)", line):
         if not line.startswith("w: "):
             picked.append(line)
 

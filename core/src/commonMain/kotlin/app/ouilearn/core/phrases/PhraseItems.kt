@@ -89,7 +89,7 @@ object PhraseItems {
         // The examples show the headword, so a learner given another form gets no gap to fill.
         val gaps = marker != null && term == entry.term
         val examples = entry.examplesFor(region, includeOther = false).map { ex ->
-            val mark = if (gaps) marker!!.marks(ex.fr).firstOrNull { it.word.id == entry.id } else null
+            val mark = if (gaps) marker.marks(ex.fr).firstOrNull { it.word.id == entry.id } else null
             val found = if (mark == null && gaps && kind == PhraseKind.Constructions) ConstructionGaps.find(entry.term, ex.fr) else null
             when {
                 mark != null -> PhraseExample.at(ex.fr, ex.en, mark.start, mark.end)

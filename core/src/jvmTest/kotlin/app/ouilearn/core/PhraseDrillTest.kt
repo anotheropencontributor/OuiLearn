@@ -134,7 +134,7 @@ class PhraseDrillTest {
         assertEquals(PhraseDrill.CHOICES, q.choices.size, q.toString())
         assertEquals(q.choices.size, q.choices.distinct().size, q.toString())
         assertEquals(1, q.choices.count { it in q.right }, q.toString())
-        if (q.exercise == PhraseExercise.Gap) assertTrue(q.example!!.hasGap && q.example!!.missing.isNotBlank())
+        if (q.exercise == PhraseExercise.Gap) assertTrue(q.example!!.hasGap && q.example.missing.isNotBlank())
         if (q.exercise == PhraseExercise.Function) {
             assertEquals(q.choices.filter { it !in q.right }.toSet(), q.glosses.keys, "every other job comes with words that do it")
             return

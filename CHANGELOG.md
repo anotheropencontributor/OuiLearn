@@ -15,6 +15,18 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - OuiLearn is on the Microsoft Store. The README links to it with Microsoft's badge, and the install guide, in English and French, gives it as the easiest way on Windows 10 and 11: nothing to download, no SmartScreen warning, and the Store installs updates. It shows the winget command, `winget install 9NLR0GPDM2P5 --source msstore`, and says that the Store copy keeps its own progress, apart from a `.msi` copy, and deletes it when uninstalled. The release notes point to the Store under Downloads.
 - docs/MICROSOFT_STORE.md lists the steps that send each release to the Store, and docs/DESKTOP.md gives the Store copy's full data folder.
 
+### Builds and checks
+
+- The iOS tests run in one job on a Mac in place of two, and only for a change to what the iOS app is built from, on pull requests and on `main` alike. The layout check has a workflow of its own, which runs on `main` when the shared screens, the iOS app or the libraries' versions change, and by hand from the Actions tab. The unsigned `.ipa` has another, which runs when the iOS app or the build files change and at each release. Before, a pull request started four Mac jobs and every push to `main` three, also for a change to the documents alone.
+- At the runners' busy hours a simulator can take ten minutes to start, and tests failed because XCTest ran out of time launching the app, reading the screen or sending a key. The iOS jobs now stop Gradle before the tests, which frees up to 4 GB of the runner's 7, keep one simulator running at a time, start it before the tests, and run a test that failed once more. A test that needed its second run leaves a warning on the run.
+- Gradle's downloads for the iOS jobs are saved by the job that builds the app. Three jobs used to save them under one name, and the first to end won, which was the one that downloads the least.
+- The error summary of a failed iOS run names the test runner's error. When the runner died it used to show the last screenshot's base64 instead.
+- A run's downloads are kept for fewer days: the layout check's pictures for five days and one on `main`, the APKs for seven, and the desktop packages for five. A release's desktop packages are attached to its draft, so its run keeps them for a day, as it does the APK and the `.ipa`.
+- Desktop packages also runs for a change to the Gradle build files, so a new Gradle or plugin version is built into the installers before it is merged. A Gradle update used to reach the desktop packages only at the next release.
+- The desktop tests of notifications and the tray icon sometimes failed on a busy runner. The test bus they start reported itself ready before its message thread ran, and a test that connected in between was dropped and found the bus gone. They now wait for that thread too.
+- A study test failed when it ran in the ten minutes before 4 AM, where the learning steps it waits for crossed into the next study day. Its study day now starts twelve hours from the time it runs.
+- Fewer compiler warnings: unused return values, needless null checks and missing coroutine test opt-ins are fixed, and the two desktop tasks that used a form Gradle 10 removes are declared with `tasks.register`.
+
 ## 1.0.0 (versionCode 22)
 
 The first stable release. Lessons now go up to C2, 117 in all, and end with links to more practice on the same point, and there are 106 common mistakes, at every level. Reading has 34 texts by women writers, 134 in all. Nouns for people and animals, and adjectives, show their feminine (*ami/amie*, *vieux/vieille*), about 590 meanings are rewritten, and more words in lessons and texts open the card they mean.

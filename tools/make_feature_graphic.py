@@ -134,16 +134,14 @@ def turn(point, angle: float) -> tuple:
     return (point[0] * math.cos(a) - point[1] * math.sin(a), point[0] * math.sin(a) + point[1] * math.cos(a))
 
 
-def clear_middle(cards: list, index: int, size: tuple, inset: float, gap: float) -> tuple:
-    """Where to centre a word or picture [size] wide and high on card [index] so it sits in the middle of the part
-    of the card left in view: [cards] are (width, height, corner radius, turn, centre x, centre y), back to front,
-    with the white card last. Keeps [inset] from the card's own edge and [gap] from the cards in front of it.
-    Returns the spot as shares of the card's width and height."""
+def check_clear(cards: list, index: int, size: tuple, gap: float) -> None:
+    """Warns if the cards in front of card [index] come within [gap] of a word or picture [size] wide and high in
+    its middle: [cards] are (width, height, corner radius, turn, centre x, centre y), back to front, with the
+    white card last. Each card's content sits in its middle, and the layout leaves the white card over corners."""
     w, h, r, angle, x, y = cards[index]
     scale = 4
-    mask = Image.new("L", (round(w * scale), round(h * scale)), 0)
+    mask = Image.new("L", (round(w * scale), round(h * scale)), 255)
     draw = ImageDraw.Draw(mask)
-    draw.polygon([((px + w / 2) * scale, (py + h / 2) * scale) for px, py in outline(w, h, r, -inset)], fill=255)
     for fw, fh, fr, fangle, fx, fy in cards[index + 1:]:
         corners = []
         for point in outline(fw, fh, fr, gap):
@@ -151,31 +149,10 @@ def clear_middle(cards: list, index: int, size: tuple, inset: float, gap: float)
             lx, ly = turn((fx + sx - x, fy + sy - y), -angle)
             corners.append(((lx + w / 2) * scale, (ly + h / 2) * scale))
         draw.polygon(corners, fill=0)
-    # The largest copy of [size] that fits in view, then the middle of every place it fits at nearly that size.
-    step = 2 * scale
-
-    def fits(k: float) -> list:
-        bw, bh = size[0] * k * scale, size[1] * k * scale
-        found = []
-        for cy in range(0, mask.height, step):
-            for cx in range(0, mask.width, step):
-                box = (round(cx - bw / 2), round(cy - bh / 2), round(cx + bw / 2), round(cy + bh / 2))
-                if box[0] >= 0 and box[1] >= 0 and box[2] <= mask.width and box[3] <= mask.height \
-                        and mask.crop(box).getextrema()[0] == 255:
-                    found.append((cx, cy))
-        return found
-
-    low, high = 0.0, 3.0
-    for _ in range(12):
-        middle = (low + high) / 2
-        if fits(middle):
-            low = middle
-        else:
-            high = middle
-    found = fits(low * 0.97)
-    mx = sum(p[0] for p in found) / len(found) / scale
-    my = sum(p[1] for p in found) / len(found) / scale
-    return mx / w, my / h
+    box = (round((w - size[0]) / 2 * scale), round((h - size[1]) / 2 * scale),
+           round((w + size[0]) / 2 * scale), round((h + size[1]) / 2 * scale))
+    if mask.crop(box).getextrema()[0] < 255:
+        print(f"warning: the cards in front come within {gap} of what card {index} shows")
 
 
 def ink_box(draw_at, width: int, height: int) -> tuple:
@@ -193,7 +170,7 @@ def card(word: str | None, fill: str, ink: str, main: str, width: int, height: i
     reviews under the word, in the icon's greens on a white card and in [main] on a palette's colour. A card
     without a word has the line alone, larger, in its middle. [spot] places the word's middle, as shares of
     the card's width and height, so a card half hidden behind another still shows its word (see
-    clear_middle). [picture] draws a small picture there instead, in [main]."""
+    check_clear). [picture] draws a small picture there instead, in [main]."""
     pad = round(40 * ss)
     w, h = round(width * ss), round(height * ss)
     box = (pad, pad, pad + w, pad + h)
@@ -441,10 +418,10 @@ def feature_graphic(language: str) -> Image.Image:
 
     # Word cards round the white one, back to front: word, colours, size, turn, centre.
     cards = [
-        ("oui", PISTACHIO, (170, 100, 29), 5, (900, 258)),
-        ("merci", LAVENDER, (180, 106, 29), -6, (642, 166)),
+        ("oui", PISTACHIO, (170, 100, 29), 5, (908, 258)),
+        ("merci", LAVENDER, (180, 106, 29), -6, (642, 154)),
         ("l’école", SUNFLOWER, (180, 106, 29), 6, (858, 152)),
-        ("le café", MAPLE, (180, 106, 29), 5, (640, 352)),
+        ("le café", MAPLE, (180, 106, 29), 5, (640, 364)),
         ("la plage", RIVIERA, (180, 106, 29), -6, (866, 362)),
     ]
     shapes = [(w, h, 20, angle, x, y) for _, _, (w, h, _), angle, (x, y) in cards] + [(236, 156, 20, 0, 752, 258)]
@@ -452,9 +429,9 @@ def feature_graphic(language: str) -> Image.Image:
         font = ImageFont.truetype(str(FONT), round(size * ss))
         (iw, ih), (ox, oy) = ink_box(lambda d, px, py: d.text((px, py), word, font=font, fill=(0, 0, 0, 255), anchor="mm"),
                                      w * ss, h * ss)
-        # The word's ink, not its line box, goes in the middle of what the cards in front leave in view.
-        fx, fy = clear_middle(shapes, i, (iw / ss, ih / ss), inset=12, gap=8)
-        spot = (fx - ox / ss / w, fy - oy / ss / h)
+        # The word's ink, not its line box, goes in the middle of the card.
+        check_clear(shapes, i, (iw / ss, ih / ss), gap=8)
+        spot = (0.5 - ox / ss / w, 0.5 - oy / ss / h)
         place(image, card(word, fill, ink, main, w, h, size, ss, line=False, spot=spot), angle, x * ss, y * ss)
     place(image, card("bonjour", WHITE, "#1B1C1A", ACCENT, 236, 156, 40, ss, line=True), 0, 752 * ss, 258 * ss)
     return image.resize((width, height), Image.LANCZOS).convert("RGB")
@@ -485,23 +462,23 @@ def hero() -> Image.Image:
 
     place(image, bubble(WHITE, ACCENT, ACCENT_LAST, 11.5 * k, False, faint=False, ss=1), 0, 520 * k, 500 * k)
 
-    trail(image, at((1150, 930), (1320, 960), (1480, 900), (1560, 830)), 5, 2 * k, ACCENT)
+    trail(image, at((1140, 1010), (1320, 1035), (1480, 985), (1560, 920)), 5, 2 * k, ACCENT)
     trail(image, at((1330, 230), (1420, 190), (1480, 120), (1640, 100)), 4, 2 * k, GOLD)
     for x, y, r in ((1690, 95, 22), (1120, 580, 15), (1730, 980, 13), (1250, 170, 10)):
         sparkle(image, x * k, y * k, r * k, GOLD)
 
     cards = [
-        (book, LAVENDER, (380, 228), -8, (1180, 380)),
+        (book, LAVENDER, (380, 228), -8, (1180, 350)),
         (croissant, SUNFLOWER, (380, 228), 8, (1600, 360)),
-        (coffee, MAPLE, (380, 228), 6, (1175, 760)),
-        (sunset, RIVIERA, (380, 228), -6, (1610, 780)),
+        (coffee, MAPLE, (380, 228), 6, (1160, 815)),
+        (sunset, RIVIERA, (380, 228), -6, (1625, 805)),
     ]
     # Card sizes are the feature graphic's, doubled, so the corners and shadows keep its proportions.
     shapes = [(w, h, 40, angle, x, y) for _, _, (w, h), angle, (x, y) in cards] + [(450, 290, 40, 0, 1395, 570)]
     for i, (picture, (fill, ink, main), (w, h), angle, (x, y)) in enumerate(cards):
         (iw, ih), (ox, oy) = ink_box(lambda d, px, py: picture(d, px, py, h * 0.36, (0, 0, 0, 255)), w, h)
-        fx, fy = clear_middle(shapes, i, (iw, ih), inset=24, gap=16)
-        spot = (fx - ox / w, fy - oy / h)
+        check_clear(shapes, i, (iw, ih), gap=16)
+        spot = (0.5 - ox / w, 0.5 - oy / h)
         place(image, card(None, fill, ink, main, w / 2, h / 2, 0, 2 * k, line=False, spot=spot, picture=picture), angle, x * k, y * k)
     place(image, card(None, WHITE, "#1B1C1A", ACCENT, 225, 145, 0, 2 * k, line=True), 0, 1395 * k, 570 * k)
     return image.resize((width, height), Image.LANCZOS).convert("RGB")

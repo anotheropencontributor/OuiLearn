@@ -16,17 +16,15 @@ The app and its tests are already built (`xcodebuild build-for-testing`).
 
 A runner's Mac has three processors and 7 GB, and at busy hours its simulator can take minutes to
 start and XCTest runs out of time talking to it: launching the app, reading the screen, sending a
-key. So the simulator is started here, alone, before xcodebuild is, the tests wait until the Mac
-has a processor to spare, and a test that fails is run a second time on a simulator started anew.
+key. So the simulator is started here, alone, before xcodebuild is, and a test that fails is run a
+second time on a simulator started anew.
 A test that fails twice fails the step. One that passes the second time leaves a warning on the
 run that names it, so a test that often needs its second run is seen.
 """
 import json
-import os
 import re
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -52,18 +50,6 @@ def start(udid, look, text_size):
         simctl("ui", udid, "appearance", look)
     if text_size:
         simctl("ui", udid, "content_size", text_size)
-
-
-def wait_until_quiet(limit=60):
-    """Waits, [limit] seconds at most, until the Mac's load over the last minute is below its
-    number of processors, so the tests don't start while the build is still winding down."""
-    processors = os.cpu_count() or 1
-    end = time.time() + limit
-    load = os.getloadavg()[0]
-    while load >= processors and time.time() < end:
-        time.sleep(5)
-        load = os.getloadavg()[0]
-    print(f"Load {load:.1f} on {processors} processors; starting the tests", flush=True)
 
 
 def run(udid, selection):
@@ -117,7 +103,6 @@ def main():
     for attempt in (1, 2):
         try:
             start(udid, look, text_size)
-            wait_until_quiet()
             code, failed, errors = run(udid, selection)
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
             code, failed, errors = 1, [], [f"The simulator didn't start: {error}"]

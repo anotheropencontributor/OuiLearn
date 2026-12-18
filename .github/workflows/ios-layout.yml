@@ -1,11 +1,14 @@
 # The layout check of the iPhone and iPad app (ios/Screens/LayoutTests.swift): the main pages in
 # French, in Québec French in the dark at a large text size, and on an iPad held sideways, printed
-# into the log as pictures to read. It runs when a screen can have changed: the shared screens, the
-# iOS app or the libraries' versions. See docs/IOS.md.
+# into the log as pictures to read. It runs on main when a screen can have changed: the shared
+# screens, the iOS app or the libraries' versions, and on demand. See docs/IOS.md.
 name: iOS layout check
 
+# To check pull requests before they are merged as well, add a pull_request trigger with the same
+# paths.
 on:
-  pull_request:
+  push:
+    branches: [main]
     paths:
       - "ui/**"
       - "ios/**"
@@ -20,8 +23,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ios-layout-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ios-layout-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   # Each of its runs is a step, since a test can't turn the simulator dark, change its text size

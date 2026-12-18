@@ -1,0 +1,715 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.reading
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Stop
+import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.answer.Choices
+import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.reading.ReadingKind
+import app.ouilearn.core.reading.ReadingLicence
+import app.ouilearn.core.reading.ReadingPage
+import app.ouilearn.core.reading.ReadingQuestion
+import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.text.MarkWord
+import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.ReadingPosition
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.StudyRepository
+import app.ouilearn.ui.components.AnswerKeys
+import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.ChoiceKeyHint
+import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.InfoButton
+import app.ouilearn.ui.components.KeyHandler
+import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.MarkedText
+import app.ouilearn.ui.components.RelatedLinks
+import app.ouilearn.ui.components.SelectableText
+import app.ouilearn.ui.components.ShortcutAction
+import app.ouilearn.ui.components.Swipe
+import app.ouilearn.ui.components.TabBarScroll
+import app.ouilearn.ui.components.WordMarks
+import app.ouilearn.ui.components.WordSheetHost
+import app.ouilearn.ui.components.WordTools
+import app.ouilearn.ui.components.answerColors
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.entrance
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.pointerWording
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberArrival
+import app.ouilearn.ui.components.sideStep
+import app.ouilearn.ui.components.sideSwipe
+import app.ouilearn.ui.entry.ReportButton
+import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.hasHardwareKeyboard
+import app.ouilearn.ui.platform.screenReaderOn
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.action_stop_audio
+import app.ouilearn.ui.res.lesson_next
+import app.ouilearn.ui.res.links_go_further
+import app.ouilearn.ui.res.mistakes_correct
+import app.ouilearn.ui.res.mistakes_incorrect
+import app.ouilearn.ui.res.reading_byline_original
+import app.ouilearn.ui.res.reading_byline_retold
+import app.ouilearn.ui.res.reading_byline_written
+import app.ouilearn.ui.res.reading_edition
+import app.ouilearn.ui.res.reading_glossary
+import app.ouilearn.ui.res.reading_long_meta
+import app.ouilearn.ui.res.reading_mark_read
+import app.ouilearn.ui.res.reading_mark_unread
+import app.ouilearn.ui.res.reading_page_of
+import app.ouilearn.ui.res.reading_questions
+import app.ouilearn.ui.res.reading_questions_help
+import app.ouilearn.ui.res.reading_read
+import app.ouilearn.ui.res.reading_show_english
+import app.ouilearn.ui.res.reading_source_law
+import app.ouilearn.ui.res.reading_source_open
+import app.ouilearn.ui.res.reading_source_original
+import app.ouilearn.ui.res.reading_source_retold
+import app.ouilearn.ui.res.reading_source_written
+import app.ouilearn.ui.res.reading_tap_hint
+import app.ouilearn.ui.res.report_title_text
+import app.ouilearn.ui.theme.LocalAnimationSpeed
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.screenSpring
+import kotlin.random.Random
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+
+/** A comprehension question: pick an answer, then see which was right and the line that says so. */
+@Composable
+private fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys: Boolean, onAnswered: () -> Unit) {
+    var picked by rememberSaveable(key) { mutableStateOf<String?>(null) }
+    val choices = remember(key) { Choices.order(q.choices, key) }
+    val colors = MaterialTheme.colorScheme
+    fun pick(choice: String) {
+        if (picked != null) return
+        picked = choice
+        onAnswered()
+    }
+    val active = keys && picked == null
+    AnswerKeys(count = choices.size, choosing = true, onChoose = { pick(choices[it]) }, onNext = null, enabled = active)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(fr(q.question), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
+        if (english) Text(en(q.questionEn), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        choices.forEachIndexed { index, choice ->
+            val shown = picked != null
+            OutlinedButton(
+                onClick = { pick(choice) },
+                shapes = pressShapes(),
+                colors = answerColors(right = shown && choice == q.answer, wrong = shown && choice != q.answer && choice == picked),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                if (active) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
+                Text(fr(choice))
+            }
+        }
+        picked?.let { answer ->
+            val good = answer == q.answer
+            Surface(
+                color = if (good) colors.secondaryContainer else colors.errorContainer,
+                contentColor = if (good) colors.onSecondaryContainer else colors.onErrorContainer,
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier.fillMaxWidth().entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+            ) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(stringResource(if (good) Res.string.mistakes_correct else Res.string.mistakes_incorrect), style = MaterialTheme.typography.titleSmall)
+                    Text(fr(q.why), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+    }
+}
+
+data class ReadingUi(
+    val text: ReadingText? = null,
+    val lessons: List<Lesson> = emptyList(),
+    val topics: List<Topic> = emptyList(),
+    /** The texts at this one's level, in the library's order, to offer the next one at the end. */
+    val levelTexts: List<ReadingText> = emptyList(),
+)
+
+class ReadingViewModel(
+    private val content: ContentRepository,
+    private val deck: DeckRepository,
+    private val deckReady: StateFlow<Boolean>,
+    private val settingsRepo: SettingsRepository,
+    private val speaker: Speaker,
+    private val study: StudyRepository,
+    id: String,
+) : ViewModel() {
+    private val _state = MutableStateFlow(ReadingUi())
+    val state: StateFlow<ReadingUi> = _state.asStateFlow()
+    val words = WordTools(deck, deckReady, settingsRepo, speaker, study, viewModelScope)
+
+    init {
+        viewModelScope.launch {
+            val text = content.reading().texts.firstOrNull { it.id == id } ?: return@launch
+            words.setGlossary(text.glossary)
+            val lessons = content.lessons().lessons.filter { it.id in text.lessons }
+            val levelTexts = content.reading().texts.filter { it.level == text.level }
+            _state.update { it.copy(text = text, lessons = lessons, levelTexts = levelTexts) }
+            deckReady.first { it }
+            val topics = content.topics().filter { it.id in text.topics }
+            _state.update { it.copy(topics = topics) }
+        }
+    }
+
+    fun speak(text: String) = words.speak(text)
+
+    override fun onCleared() {
+        speaker.stop()
+    }
+}
+
+@Composable
+fun ReadingScreen(
+    id: String,
+    onBack: () -> Unit,
+    onOpenEntry: (String) -> Unit,
+    onMakeOwn: (String) -> Unit,
+    onOpenLink: (AppLink) -> Unit,
+    onOpenReading: (String) -> Unit = {},
+) {
+    val container = app.ouilearn.ui.components.appContainer()
+    val totals by container.activityProgress.totals.collectAsStateWithLifecycle()
+    val read = id in totals.readingsDone
+    val positions = container.readingPositions
+    // Once marked not read here, reaching the end again doesn't mark it back.
+    var unmarkedHere by rememberSaveable(id) { mutableStateOf(false) }
+    fun markRead(done: Boolean) {
+        if (!done) unmarkedHere = true
+        if (done) positions.forget(id)
+        container.activityProgress.markReading(id, done)
+    }
+    val vm = appViewModel(key = "reading-$id") { ReadingViewModel(it.content, it.deck, it.deckReady, it.settings, it.speaker, it.study, id) }
+    val ui by vm.state.collectAsStateWithLifecycle()
+    val marks by vm.words.marks.collectAsStateWithLifecycle()
+    val sheet by vm.words.sheet.collectAsStateWithLifecycle()
+    val speaking by container.speaker.speaking.collectAsStateWithLifecycle()
+    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    app.ouilearn.ui.platform.KeepScreenOn(settings?.keepScreenOn == true)
+    var english by rememberSaveable { mutableStateOf(false) }
+    // New on each visit, so the answers to Did you understand? aren't in the same places every time.
+    val visit by rememberSaveable(id) { mutableStateOf(Random.nextInt()) }
+    var answeredQuestions by rememberSaveable(id, visit) { mutableStateOf("") }
+    val french = frenchUi()
+    // Where the learner stopped last time, read once as the text opens.
+    val saved = remember(id) { positions.of(id) }
+    var page by rememberSaveable(id) { mutableStateOf(saved?.page ?: 0) }
+    var restore by remember(id) { mutableStateOf(saved) }
+
+    WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn)
+    Scaffold(
+        topBar = {
+            BackBar("", onBack) {
+                val englishLabel = stringResource(Res.string.reading_show_english)
+                BarButton(englishLabel, "translate", onClick = { english = !english }, on = english) {
+                    IconToggleButton(checked = english, onCheckedChange = { english = it }) {
+                        Icon(Icons.Outlined.Translate, contentDescription = englishLabel)
+                    }
+                }
+                val readLabel = stringResource(Res.string.reading_read)
+                BarButton(readLabel, if (read) "checkmark.circle.fill" else "checkmark.circle", onClick = { markRead(!read) }, on = read) {
+                    IconToggleButton(checked = read, onCheckedChange = { markRead(it) }) {
+                        Icon(
+                            if (read) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                            contentDescription = readLabel,
+                            tint = if (read) MaterialTheme.colorScheme.primary else LocalContentColor.current,
+                        )
+                    }
+                }
+                ui.text?.let { ReportButton("Reading", it.title, it.id, Res.string.report_title_text) }
+                InfoButton(FeatureInfo.Reading)
+            }
+        },
+    ) { padding ->
+        val text = ui.text ?: return@Scaffold
+        val pages = text.pages
+        val shownPage = page.coerceIn(0, pages.lastIndex)
+        val paged = pages.size > 1
+        fun turnTo(to: Int) {
+            if (to !in pages.indices || to == shownPage) return
+            restore = null
+            page = to
+            if (paged) positions.save(id, ReadingPosition(to))
+        }
+        KeyHandler(enabled = paged) { event ->
+            when (AppShortcuts.match(event, PAGE_KEYS)) {
+                ShortcutAction.NextPage -> (shownPage < pages.lastIndex).also { if (it) turnTo(shownPage + 1) }
+                ShortcutAction.PreviousPage -> (shownPage > 0).also { if (it) turnTo(shownPage - 1) }
+                else -> false
+            }
+        }
+        val hideControls = paged && (settings?.hideTabsOnScroll ?: true) && !screenReaderOn() && !hasHardwareKeyboard()
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val controlsScroll = remember(density) { with(density) { TabBarScroll(hideAfter = 48.dp.toPx(), showAfter = 16.dp.toPx()) } }
+        androidx.compose.runtime.LaunchedEffect(shownPage, hideControls) { controlsScroll.show() }
+        val animate = LocalAnimations.current
+        val speed = LocalAnimationSpeed.current
+        Box(Modifier.padding(padding).fillMaxSize()) {
+            AnimatedContent(
+                targetState = shownPage,
+                transitionSpec = {
+                    if (animate) sideStep(targetState > initialState, speed) else EnterTransition.None togetherWith ExitTransition.None
+                },
+                label = "reading page",
+                modifier = Modifier
+                    .fillMaxSize()
+                    // Pages turn with a swipe; on the first page a swipe back still leaves the text.
+                    .sideSwipe(accepts = { if (it == Swipe.Next) shownPage < pages.lastIndex else shownPage > 0 }) {
+                        turnTo(if (it == Swipe.Next) shownPage + 1 else shownPage - 1)
+                    }
+                    .then(if (hideControls) Modifier.nestedScroll(controlsScroll) else Modifier),
+            ) { at ->
+                val onPage = pages[at]
+                val last = at == pages.lastIndex
+                val startAt = restore?.takeIf { it.page == at }?.paragraph ?: 0
+                val head = if (at == 0) 2 + (if (text.note != null) 1 else 0) else 1
+                val cueList = androidx.compose.foundation.lazy.rememberLazyListState(
+                    initialFirstVisibleItemIndex = if (startAt > 0) head + startAt.coerceAtMost(onPage.paragraphs.lastIndex) else 0,
+                )
+                // The first paragraph in view, kept so a long text opens there next time.
+                if (paged) {
+                    androidx.compose.runtime.LaunchedEffect(cueList, at) {
+                        snapshotFlow {
+                            cueList.layoutInfo.visibleItemsInfo
+                                .firstOrNull { (it.key as? String)?.startsWith("p-") == true }
+                                ?.let { (it.key as String).removePrefix("p-").toInt() - onPage.firstParagraph }
+                        }
+                            .filterNotNull()
+                            .distinctUntilChanged()
+                            .collect { if (id !in container.activityProgress.totals.value.readingsDone) positions.save(id, ReadingPosition(at, it)) }
+                    }
+                }
+                val atEnd by remember(cueList) {
+                    // Scrolled to the bottom: a text that fits without scrolling isn't marked just for opening it.
+                    derivedStateOf { cueList.layoutInfo.totalItemsCount > 0 && !cueList.canScrollForward && (cueList.canScrollBackward || at > 0) }
+                }
+                androidx.compose.runtime.LaunchedEffect(atEnd, last, settings?.autoMarkReadings) {
+                    if (!last || !atEnd) return@LaunchedEffect
+                    positions.forget(id)
+                    if (settings?.autoMarkReadings == true && !unmarkedHere) container.activityProgress.markReading(id, true)
+                }
+                // The routine counts a text once its end is in view, scrolled to or short enough to fit.
+                val endShown by remember(cueList) {
+                    derivedStateOf { cueList.layoutInfo.totalItemsCount > 0 && !cueList.canScrollForward }
+                }
+                androidx.compose.runtime.LaunchedEffect(endShown, last) {
+                    if (last && endShown) container.activityProgress.countReading(id)
+                }
+                ReaderColumn {
+                    LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+                        LazyColumn(
+                            Modifier.fillMaxSize(), state = cueList,
+                            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = if (paged) 32.dp + PAGE_BAR_ROOM else 32.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp),
+                        ) {
+                            if (at == 0) {
+                                item(key = "head") { TextHead(text) }
+                                text.note?.let { note ->
+                                    item(key = "note") {
+                                        Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large) {
+                                            SelectableText {
+                                                Text(fr(note), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth().padding(16.dp))
+                                            }
+                                        }
+                                    }
+                                }
+                                item(key = "hint") {
+                                    Text(
+                                        stringResource(pointerWording(Res.string.reading_tap_hint)),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            } else {
+                                item(key = "page-head") { PageHead(text, onPage, pages.size) }
+                            }
+                            itemsIndexed(onPage.paragraphs, key = { i, _ -> "p-${onPage.firstParagraph + i}" }) { i, p ->
+                                Column {
+                                    // A part's title opens its page, so the first page's title shows here.
+                                    if (at == 0 && paged && i == 0) onPage.title?.let { PartTitle(it) }
+                                    ParagraphRow(
+                                        p.fr, p.en, p.footnote, english, marks,
+                                        playing = speaking == app.ouilearn.ui.platform.Speaker.speakable(p.fr),
+                                        onWord = vm.words::open,
+                                        onSpeak = { vm.speak(p.fr) },
+                                    )
+                                }
+                            }
+                            if (last && text.glossary.isNotEmpty()) {
+                                item(key = "glossary") { Glossary(text) }
+                            }
+                            if (onPage.questions.isNotEmpty()) {
+                                item(key = "questions-title") {
+                                    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(stringResource(Res.string.reading_questions), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                                        Text(
+                                            stringResource(Res.string.reading_questions_help),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                }
+                                val offset = pages.take(at).sumOf { it.questions.size }
+                                itemsIndexed(onPage.questions, key = { i, _ -> "question-${offset + i}" }) { i, q ->
+                                    val n = offset + i
+                                    val done = answeredQuestions.split(',').mapNotNull { it.toIntOrNull() }
+                                    // The number keys answer the first question still open on this page.
+                                    val first = onPage.questions.indices.map { offset + it }.firstOrNull { it !in done }
+                                    QuestionCard(q, key = "${text.id}-$visit-$n", english = english, keys = n == first) {
+                                        answeredQuestions = (done + n).joinToString(",")
+                                    }
+                                }
+                            }
+                            if (!last) {
+                                item(key = "next-page") {
+                                    NextPageButton(pages[at + 1], onClick = { turnTo(at + 1) })
+                                }
+                            } else {
+                                endOfText(
+                                    text = text,
+                                    read = read,
+                                    next = nextUnread(ui.levelTexts, id, totals.readingsDone),
+                                    links = ui.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) } +
+                                        ui.topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
+                                    onMarkRead = ::markRead,
+                                    onOpenReading = onOpenReading,
+                                    onOpenLink = onOpenLink,
+                                )
+                            }
+                        }
+                    }
+                }
+                // Brought here once, so the saved spot is used for this one page only.
+                androidx.compose.runtime.LaunchedEffect(Unit) { if (restore?.page == at) restore = null }
+            }
+            if (paged) {
+                val away by androidx.compose.animation.core.animateFloatAsState(
+                    if (hideControls && controlsScroll.hidden) 1f else 0f,
+                    if (animate) screenSpring(speed) else androidx.compose.animation.core.snap(),
+                    label = "page bar away",
+                )
+                PageBar(
+                    pages = pages,
+                    page = shownPage,
+                    onPage = ::turnTo,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = PILL_GAP_BELOW)
+                        .graphicsLayer {
+                            translationY = away * (size.height + PILL_GAP_BELOW.toPx())
+                            alpha = 1f - away
+                        },
+                )
+            }
+        }
+    }
+}
+
+private val PAGE_KEYS = listOf(ShortcutAction.NextPage, ShortcutAction.PreviousPage)
+
+/** The next text at this level that isn't read yet, going round from this one. */
+private fun nextUnread(levelTexts: List<ReadingText>, id: String, done: Set<String>): ReadingText? {
+    val at = levelTexts.indexOfFirst { it.id == id }
+    if (at < 0) return null
+    return (1 until levelTexts.size).map { levelTexts[(at + it) % levelTexts.size] }.firstOrNull { it.id !in done }
+}
+
+/** Keeps the text to a comfortable line length on a wide screen, centred in the space. */
+@Composable
+private fun ReaderColumn(content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.widthIn(max = READER_WIDTH).fillMaxSize()) { content() }
+    }
+}
+
+/** Lines of text read best at around 70 characters; the cards and buttons keep to the same width. */
+private val READER_WIDTH = 680.dp
+
+@Composable
+private fun TextHead(text: ReadingText) {
+    SelectableText {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                "${text.level.name} · ${levelTitle(text.level)}",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                fr(text.title),
+                style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(en(text.titleEn), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                when (text.kind) {
+                    ReadingKind.Retold -> stringResource(Res.string.reading_byline_retold, text.author, text.year)
+                    ReadingKind.Written -> stringResource(Res.string.reading_byline_written)
+                    ReadingKind.Original -> stringResource(Res.string.reading_byline_original, text.author, fr(text.work), text.year)
+                },
+                style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (text.pages.size > 1) {
+                Text(
+                    stringResource(Res.string.reading_long_meta, text.pages.size, text.minutes),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/** The top of a later page: which text and page it is, and the part's title when it has one. */
+@Composable
+private fun PageHead(text: ReadingText, page: ReadingPage, count: Int) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
+        Text(
+            fr(text.title) + " · " + stringResource(Res.string.reading_page_of, page.index + 1, count),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        page.title?.let { PartTitle(it) }
+    }
+}
+
+@Composable
+private fun PartTitle(title: String) {
+    Text(
+        fr(title),
+        style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current),
+        modifier = Modifier.padding(bottom = 8.dp).semantics { heading() },
+    )
+}
+
+@Composable
+private fun ParagraphRow(
+    french: String,
+    english: String,
+    footnote: String?,
+    showEnglish: Boolean,
+    marks: WordMarks?,
+    playing: Boolean,
+    onWord: (MarkWord) -> Unit,
+    onSpeak: () -> Unit,
+) {
+    val style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current, lineHeight = 28.sp)
+    FirstLineRow(
+        line = style.lineHeight,
+        text = {
+            // A click on a word still opens its meaning; a drag selects the paragraph to copy it.
+            SelectableText {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    MarkedText(fr(french), marks, style, onWord = onWord)
+                    // French under a line that isn't French, so it shows with the English hidden too.
+                    footnote?.let {
+                        MarkedText(
+                            fr(it), marks,
+                            MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current, fontStyle = FontStyle.Italic),
+                            onWord = onWord,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    if (showEnglish) {
+                        Text(en(english), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        },
+        button = {
+            IconButton(onClick = onSpeak) {
+                if (playing) {
+                    Icon(Icons.Outlined.Stop, contentDescription = stringResource(Res.string.action_stop_audio), tint = MaterialTheme.colorScheme.primary)
+                } else {
+                    Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
+                }
+            }
+        },
+    )
+}
+
+/**
+ * Text with a button at its end, the button level with the text's first line however many lines
+ * follow. A single line is centred in the button's height.
+ */
+@Composable
+private fun FirstLineRow(line: TextUnit, text: @Composable () -> Unit, button: @Composable () -> Unit) {
+    Layout(content = {
+        Box { text() }
+        Box { button() }
+    }) { measurables, constraints ->
+        val side = measurables[1].measure(Constraints())
+        val body = measurables[0].measure(Constraints(maxWidth = (constraints.maxWidth - side.width).coerceAtLeast(0)))
+        val height = maxOf(body.height, side.height)
+        val top = (height - body.height) / 2
+        val buttonTop = top + (line.roundToPx() - side.height) / 2
+        layout(constraints.maxWidth, height) {
+            body.placeRelative(0, top)
+            side.placeRelative(constraints.maxWidth - side.width, buttonTop)
+        }
+    }
+}
+
+@Composable
+private fun Glossary(text: ReadingText) {
+    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(Res.string.reading_glossary), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+        text.glossary.forEach { g ->
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(fr(g.term), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current), modifier = Modifier.weight(0.4f))
+                Text(en(g.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.6f))
+            }
+        }
+    }
+}
+
+/** The end of the last page: mark it read, the next text, where to go further and where the text comes from. */
+private fun androidx.compose.foundation.lazy.LazyListScope.endOfText(
+    text: ReadingText,
+    read: Boolean,
+    next: ReadingText?,
+    links: List<AppLink>,
+    onMarkRead: (Boolean) -> Unit,
+    onOpenReading: (String) -> Unit,
+    onOpenLink: (AppLink) -> Unit,
+) {
+    item(key = "mark-read") {
+        if (read) {
+            OutlinedButton(onClick = { onMarkRead(false) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Icon(Icons.Filled.CheckCircle, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(Res.string.reading_mark_unread))
+            }
+        } else {
+            FilledTonalButton(onClick = { onMarkRead(true) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Icon(Icons.Outlined.CheckCircle, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(Res.string.reading_mark_read))
+            }
+        }
+    }
+    if (next != null) {
+        item(key = "next-text") {
+            OutlinedButton(onClick = { onOpenReading(next.id) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(stringResource(Res.string.lesson_next, fr(next.title)), maxLines = 2)
+            }
+        }
+    }
+    if (links.isNotEmpty()) {
+        item(key = "links") { RelatedLinks(stringResource(Res.string.links_go_further), links, onOpenLink, Modifier.padding(top = 8.dp)) }
+    }
+    item(key = "source") { SourceNote(text) }
+}
+
+/** Where the text comes from and under which terms the app may carry it. */
+@Composable
+private fun SourceNote(text: ReadingText) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        HorizontalDivider()
+        val work = fr(text.work)
+        val line = when {
+            text.kind == ReadingKind.Written -> stringResource(Res.string.reading_source_written)
+            text.kind == ReadingKind.Retold -> stringResource(Res.string.reading_source_retold, text.author, work, text.year)
+            text.law -> stringResource(Res.string.reading_source_law, text.author, work, text.year)
+            text.licence == ReadingLicence.LicenceOuverte ->
+                stringResource(Res.string.reading_source_open, text.author, work, text.year, text.source.orEmpty())
+            else -> stringResource(Res.string.reading_source_original, text.author, work, text.year)
+        }
+        Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        text.edition?.let { edition ->
+            Text(stringResource(Res.string.reading_edition, fr(edition)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}

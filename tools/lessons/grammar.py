@@ -1,0 +1,1793 @@
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# This file is part of OuiLearn, free software under the GNU General Public License version 3,
+# with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+#
+# Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+# the GPL allows.
+
+"""Grammar lessons, one point each, added to the end of each level by build_lessons.py.
+
+The situation lessons in a1.py to c1.py teach grammar where a situation needs it; these cover the
+points a learner otherwise meets only in passing: articles, questions, the imperative, object and
+relative pronouns, possessives, negation, pronoun order, the gérondif, c'est and il est, dont and
+lequel, the passive, the futur antérieur, faire + infinitive and possessive pronouns.
+"""
+from model import lesson, section, gap, reply, build, translate
+
+A1 = [
+    lesson(
+        "a1-articles", "A, the and some", "Un, le, du : les articles",
+        "Choose between un, le and du in front of a noun.",
+        "Choisir entre un, le et du devant un nom.",
+        "Every French noun has a gender, and the article shows it: « un, le » for masculine, « une, la » for feminine, « des, les » "
+        "for plural. « Le, la, les » mean the, and also go with things you like or dislike in general: « j'aime le café ». For an "
+        "amount of something you don't count, use « du, de la, de l' »: « je bois du café ». Learn each noun with its article.",
+        "pain eau fromage viande lait sucre café thé #lx-oeuf-noun confiture",
+        [
+            ("Je voudrais un café et une pomme.", "I'd like a coffee and an apple."),
+            ("J'aime le fromage, mais je n'aime pas la viande.", "I like cheese, but I don't like meat.",
+             "With aimer, adorer, détester and préférer, use le, la or les: you mean the thing in general."),
+            ("Tu veux du pain ?", "Do you want some bread?"),
+            ("Je bois de l'eau.", "I drink water.", "Before a vowel or a silent h, du and de la become de l'."),
+            ("Il y a des pommes sur la table.", "There are apples on the table."),
+            ("Je ne mange pas de viande.", "I don't eat meat.", "After a negative, un, une, du, de la and des become de (d' before a vowel)."),
+        ],
+        [
+            ("Paul", "Tu veux du café ou du thé ?", "Do you want coffee or tea?"),
+            ("Inès", "Du thé, s'il te plaît. Je n'aime pas le café.", "Tea, please. I don't like coffee."),
+            ("Paul", "Il y a du pain et de la confiture.", "There's bread and jam."),
+            ("Inès", "Super. Et tu as des œufs ?", "Great. And have you got any eggs?"),
+            ("Paul", "Non, désolé, je n'ai pas d'œufs.", "No, sorry, I haven't got any eggs."),
+        ],
+        [
+            gap("Tu veux ___ pain ?", "Do you want some bread?", ["du", "le", "des"], "du",
+                "You mean an amount of bread, so « du ». « Le pain » would be bread in general."),
+            gap("J'adore ___ chocolat.", "I love chocolate.", ["le", "du", "un"], "le",
+                "After adorer, aimer and détester you talk about the thing in general, so « le »."),
+            gap("Je ne mange pas ___ viande.", "I don't eat meat.", ["de", "de la", "la"], "de",
+                "After a negative, « de la » becomes « de »."),
+            gap("Il y a ___ pommes dans le panier.", "There are apples in the basket.", ["des", "les", "de la"], "des",
+                "Several apples not mentioned before: « des »."),
+            reply("Tu veux du café ?", "Do you want some coffee?",
+                  ["Non merci, je n'aime pas le café.", "Non merci, je n'aime pas du café.", "Non merci, je n'aime pas de café."],
+                  "Non merci, je n'aime pas le café.", "No thanks, I don't like coffee.",
+                  "Aimer is about coffee in general, so it keeps « le », even after a negative."),
+            build("Je voudrais une baguette et du fromage.", "I'd like a baguette and some cheese.", extra=["le"]),
+            build("Il n'y a pas de lait.", "There isn't any milk.", extra=["du"]),
+            translate("I don't eat meat.", "Je ne mange pas de viande."),
+            translate("I like cheese.", "J'aime le fromage.", accept=["J'aime bien le fromage."]),
+        ],
+        more=[
+            section("A or the?", "Un ou le ?",
+                    "« Un, une » bring in something new, or one of many; « le, la » point to something you both know. "
+                    "After « être », a job has no article: « elle est médecin ».",
+                    [
+                        ("J'ai un chat. Le chat s'appelle Max.", "I have a cat. The cat is called Max."),
+                        ("Tu as la clé ?", "Have you got the key?"),
+                        ("Elle est médecin.", "She's a doctor.", "With an adjective, the article comes back: « c'est un bon médecin »."),
+                    ]),
+            section("Some, any or nothing", "Du, de la, des",
+                    "Where English says some or any, or nothing at all, French needs « du, de la, de l' » or « des ». "
+                    "After a word of quantity, just « de »: « beaucoup de sucre », « un kilo de pommes ».",
+                    [
+                        ("Je prends du sucre dans mon café.", "I take sugar in my coffee."),
+                        ("Elle achète de la farine et des œufs.", "She's buying flour and eggs."),
+                        ("Il boit beaucoup de lait.", "He drinks a lot of milk."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a1-questions", "Ask questions", "Poser des questions",
+        "Ask yes or no questions, and questions with où, quand, comment, combien and pourquoi.",
+        "Poser des questions fermées et des questions avec où, quand, comment, combien et pourquoi.",
+        "In speech, the simplest question is a statement said with a rising voice: « Tu es prêt ? ». Putting « est-ce que » in front "
+        "works everywhere: « Est-ce que tu es prêt ? ». Turning the verb and subject round (« Es-tu prêt ? ») is more formal and "
+        "common in writing. A question word goes first with est-ce que, or at the end in casual speech: « Tu habites où ? ».",
+        "#est-ce-que quand comment combien pourquoi question demander répondre",
+        [
+            ("Est-ce que tu parles anglais ?", "Do you speak English?"),
+            ("Vous habitez où ?", "Where do you live?", "Casual: the question word at the end, with no est-ce que."),
+            ("Comment tu t'appelles ?", "What's your name?", "Casual. More formally: « Comment vous appelez-vous ? »"),
+            ("Quand est-ce que le magasin ouvre ?", "When does the shop open?"),
+            ("Combien coûte ce livre ?", "How much is this book?"),
+            ("Pourquoi est-ce que tu ris ?", "Why are you laughing?"),
+        ],
+        [
+            ("Hugo", "Tu es d'où ?", "Where are you from?"),
+            ("Mia", "Je suis de Lyon. Et toi ?", "I'm from Lyon. And you?"),
+            ("Hugo", "De Nantes. Qu'est-ce que tu fais dans la vie ?", "From Nantes. What do you do for a living?"),
+            ("Mia", "Je suis infirmière. Pourquoi ?", "I'm a nurse. Why?"),
+            ("Hugo", "Parce que ma sœur est infirmière aussi !", "Because my sister's a nurse too!"),
+        ],
+        [
+            gap("___ tu as faim ?", "Are you hungry?", ["Est-ce que", "Qu'est-ce que", "Quel"], "Est-ce que",
+                "A yes or no question starts with « est-ce que ». « Qu'est-ce que » asks what."),
+            gap("___ coûte ce pull ?", "How much is this jumper?", ["Combien", "Comment", "Quand"], "Combien",
+                "« Combien » asks how much or how many."),
+            gap("Tu prends ___ bus ?", "Which bus are you taking?", ["quel", "quelle", "qu'est-ce que"], "quel",
+                "Before a noun, which is « quel », and it agrees with the noun: bus is masculine."),
+            reply("Pourquoi tu apprends le français ?", "Why are you learning French?",
+                  ["Parce que j'habite à Paris.", "Depuis deux ans.", "Avec une application."], "Parce que j'habite à Paris.",
+                  "Because I live in Paris.", "« Pourquoi » asks why, and the answer starts with « parce que »."),
+            build("Où est-ce que tu travailles ?", "Where do you work?", extra=["quel"]),
+            build("Qu'est-ce que vous voulez ?", "What do you want?", extra=["quoi"]),
+            translate("When does the shop open?", "Quand est-ce que le magasin ouvre ?",
+                      accept=["Le magasin ouvre quand ?", "Quand ouvre le magasin ?", "Quand le magasin ouvre-t-il ?"]),
+            translate("Do you speak English?", "Est-ce que vous parlez anglais ?",
+                      accept=["Est-ce que tu parles anglais ?", "Vous parlez anglais ?", "Tu parles anglais ?",
+                              "Parlez-vous anglais ?", "Parles-tu anglais ?"]),
+        ],
+        more=[
+            section("What and which", "Qu'est-ce que et quel",
+                    "« Qu'est-ce que » asks what, in front of a subject and a verb. « Quel » means which or what in front of a noun "
+                    "and agrees with it: quel, quelle, quels, quelles.",
+                    [
+                        ("Qu'est-ce que tu veux ?", "What do you want?"),
+                        ("Quelle heure est-il ?", "What time is it?"),
+                        ("Tu prends quel train ?", "Which train are you taking?"),
+                    ]),
+            section("Formal questions", "Les questions soutenues",
+                    "In formal speech and in writing, the subject pronoun goes after the verb, joined by a hyphen. When the verb "
+                    "ends in a vowel before « il » or « elle », add « -t- » to make it easier to say.",
+                    [
+                        ("Parlez-vous français ?", "Do you speak French?"),
+                        ("Où habite-t-elle ?", "Where does she live?"),
+                        ("Pouvez-vous m'aider ?", "Can you help me?"),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a1-imperative", "Tell someone what to do", "Donner des consignes",
+        "Tell someone what to do, and what not to do.",
+        "Dire à quelqu'un de faire ou de ne pas faire quelque chose.",
+        "The imperative is the present without the subject: « tu prends » becomes « prends », « vous prenez » becomes « prenez ». "
+        "Verbs in -er, aller, and verbs like ouvrir and offrir drop the s with tu: « tu regardes » becomes « regarde », « tu vas » "
+        "becomes « va », « tu ouvres » becomes « ouvre ». The nous form means let's: « allons-y ». Être and avoir are irregular: "
+        "« sois, soyez », « aie, ayez ». On signs and in letters you'll often see « veuillez », the polite imperative of vouloir: "
+        "« veuillez patienter ». Add « s'il te plaît » or « s'il vous plaît » to sound polite.",
+        "attendre prendre tourner regarder venir écouter oublier",
+        [
+            ("Attendez ici, s'il vous plaît.", "Wait here, please."),
+            ("Prends ton manteau, il fait froid.", "Take your coat, it's cold."),
+            ("Tournez à gauche après la poste.", "Turn left after the post office."),
+            ("Regarde, il neige !", "Look, it's snowing!"),
+            ("Ne touche pas, c'est chaud !", "Don't touch, it's hot!", "For a negative order, ne and pas go around the verb."),
+            ("Allons au cinéma ce soir.", "Let's go to the cinema tonight."),
+        ],
+        [
+            ("Maman", "Viens m'aider, s'il te plaît.", "Come and help me, please."),
+            ("Théo", "D'accord. Qu'est-ce que je fais ?", "OK. What shall I do?"),
+            ("Maman", "Coupe les tomates et mets-les dans le saladier.", "Cut the tomatoes and put them in the bowl."),
+            ("Théo", "Et après ?", "And then?"),
+            ("Maman", "Après, ne mange pas tout le fromage !", "Then, don't eat all the cheese!"),
+        ],
+        [
+            gap("___ à droite au feu.", "Turn right at the lights.", ["Tournez", "Tournes", "Tourner"], "Tournez",
+                "With vous, take the present « vous tournez » and drop vous: « tournez »."),
+            gap("___ ton manteau !", "Take your coat!", ["Prends", "Prend", "Prendre"], "Prends",
+                "With tu, prendre keeps its s: « prends ». Only -er verbs, aller and verbs like ouvrir drop it."),
+            gap("___ ici, j'arrive.", "Stay here, I'm coming.", ["Reste", "Restes", "Rester"], "Reste",
+                "Rester is an -er verb, so the tu form has no s: « reste »."),
+            gap("Ne ___ pas, c'est fragile !", "Don't touch, it's fragile!", ["touche", "touches", "toucher"], "touche",
+                "A negative order uses the same form as a positive one, with ne and pas around it."),
+            reply("Je peux entrer ?", "Can I come in?", ["Oui, entrez !", "Oui, entrer !", "Oui, vous entrer !"], "Oui, entrez !",
+                  "Yes, come in!", "The imperative is the present without the subject: « entrez »."),
+            build("Ne parlez pas trop vite.", "Don't speak too fast.", extra=["non"]),
+            build("Donne-moi ton numéro.", "Give me your number.", extra=["me"]),
+            translate("Let's go!", "Allons-y !", accept=["On y va !"]),
+            translate("Don't forget your keys.", "N'oublie pas tes clés.", accept=["N'oubliez pas vos clés."]),
+        ],
+        more=[
+            section("Don't!", "La défense",
+                    "To say don't, put « ne » before the verb and « pas » after it. A pronoun stays before the verb: « ne le touche pas ».",
+                    [
+                        ("Ne parlez pas trop fort.", "Don't talk too loudly."),
+                        ("N'oublie pas tes clés.", "Don't forget your keys."),
+                        ("Ne t'inquiète pas.", "Don't worry."),
+                    ]),
+            section("With pronouns", "Avec un pronom",
+                    "In a positive order, the pronoun goes after the verb with a hyphen, and « me » and « te » become « moi » and "
+                    "« toi ». Before « y » and « en », the tu form gets its s back: « vas-y », « manges-en ».",
+                    [
+                        ("Donne-moi la main.", "Give me your hand."),
+                        ("Assieds-toi.", "Sit down."),
+                        ("Vas-y, je te suis.", "Go on, I'm right behind you."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a1-adjectives", "Adjectives: agreement and place", "Les adjectifs : accord et place",
+        "Make an adjective agree with its noun and put it in the right place.",
+        "Accorder l'adjectif avec le nom et le placer au bon endroit.",
+        "An adjective takes the gender and number of its noun: add -e for the feminine and -s for the plural (un sac noir, une robe "
+        "noire, des chaussures noires). One that already ends in -e doesn't change in the feminine (un livre rouge, une voiture rouge). "
+        "Most adjectives go after the noun, and colours and nationalities always do. A few short, common ones go before it: beau, joli, "
+        "bon, mauvais, petit, grand, jeune, vieux, nouveau.",
+        "grand petit noir blanc beau vieux nouveau jeune joli rouge vert gentil",
+        [
+            ("Il a une petite maison.", "He has a small house."),
+            ("C'est une voiture rouge.", "It's a red car."),
+            ("Mes sœurs sont grandes.", "My sisters are tall."),
+            ("J'ai un nouveau téléphone.", "I have a new phone."),
+            ("Elle porte une robe blanche.", "She's wearing a white dress."),
+            ("Paris est une belle ville.", "Paris is a beautiful city."),
+        ],
+        [
+            ("Chloé", "Tu as vu la nouvelle voisine ?", "Have you seen the new neighbour?"),
+            ("Malik", "La jeune femme avec le grand chien noir ?", "The young woman with the big black dog?"),
+            ("Chloé", "C'est ça. Elle est très sympa.", "That's her. She's really nice."),
+            ("Malik", "Et le chien, il est gentil ?", "And the dog, is he friendly?"),
+            ("Chloé", "Oui, c'est un vieux chien très calme.", "Yes, he's a very calm old dog."),
+        ],
+        [
+            gap("Elle a une robe ___.", "She has a green dress.", ["verte", "vert", "verts"], "verte",
+                "« Robe » is feminine and singular, so the adjective takes -e: verte."),
+            gap("C'est une ___ maison.", "It's a beautiful house.", ["belle", "beau", "bel"], "belle",
+                "« Maison » is feminine, so beau becomes belle. « Bel » is only for a masculine noun that starts with a vowel."),
+            gap("J'ai un ___ appartement.", "I have a new flat.", ["nouvel", "nouveau", "nouvelle"], "nouvel",
+                "« Appartement » is masculine and starts with a vowel, so nouveau becomes nouvel."),
+            gap("Mes frères sont ___.", "My brothers are tall.", ["grands", "grand", "grandes"], "grands",
+                "« Frères » is masculine and plural, so the adjective takes -s and no -e."),
+            reply("Tu as une voiture ?", "Do you have a car?",
+                  ["Oui, une petite voiture rouge.", "Oui, une rouge petite voiture.", "Oui, un petit voiture rouge."],
+                  "Oui, une petite voiture rouge.", "Yes, a little red car.",
+                  "« Petite » goes before the noun and colours go after it. « Voiture » is feminine, so it's « une petite »."),
+            build("Paris est une belle ville.", "Paris is a beautiful city.", extra=["beau"]),
+            build("Il a un chien noir.", "He has a black dog.", extra=["noire"]),
+            translate("An old man.", "Un vieil homme.",
+                      why="Before a masculine noun starting with a vowel or a silent h, vieux becomes vieil."),
+        ],
+        more=[
+            section("Feminine forms that change more", "Des féminins qui changent davantage",
+                    "Some adjectives change more than an -e: blanc, blanche; long, longue; gentil, gentille; heureux, heureuse; "
+                    "sportif, sportive. Three common ones have a form of their own: beau, belle; nouveau, nouvelle; vieux, vieille.",
+                    [
+                        ("Ma grand-mère est très gentille.", "My grandmother is very kind."),
+                        ("C'est une longue histoire.", "It's a long story."),
+                        ("Il est heureux, et elle est heureuse aussi.", "He's happy, and she's happy too."),
+                        ("Une vieille dame habite en face.", "An old lady lives opposite."),
+                    ]),
+            section("Before a vowel", "Devant une voyelle",
+                    "Before a masculine noun that starts with a vowel or a silent h, beau, nouveau and vieux become bel, nouvel and "
+                    "vieil, so the words run together. They sound like the feminine forms.",
+                    [
+                        ("Ils ont un bel appartement.", "They have a lovely flat."),
+                        ("C'est mon nouvel ami, Hugo.", "This is my new friend, Hugo."),
+                        ("Un vieil homme attend le bus.", "An old man is waiting for the bus."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a1-au-du", "Au, du, aux", "Au, du, aux : à et de avec l'article",
+        "Join à and de with le and les: au cinéma, du bureau, aux États-Unis.",
+        "Contracter à et de avec le et les : au cinéma, du bureau, aux États-Unis.",
+        "À and de never stand in front of le or les: they merge with them. À + le is au, à + les is aux, de + le is du and de + les "
+        "is des. With la and l', nothing changes: à la gare, à l'hôpital, de la plage, de l'école. You need them every time you say "
+        "where you're going or where you've come from.",
+        "cinéma gare plage école bureau hôpital marché coin voisin",
+        [
+            ("Je vais au cinéma ce soir.", "I'm going to the cinema tonight."),
+            ("On se retrouve à la gare ?", "Shall we meet at the station?"),
+            ("Elle travaille à l'hôpital.", "She works at the hospital."),
+            ("Je rentre du bureau à six heures.", "I get back from the office at six."),
+            ("Ils habitent aux États-Unis.", "They live in the United States."),
+            ("Le café du coin est sympa.", "The café on the corner is nice."),
+        ],
+        [
+            ("Inès", "Tu vas où ?", "Where are you going?"),
+            ("Paul", "Au marché, puis à la boulangerie.", "To the market, then to the bakery."),
+            ("Inès", "Tu passes à la pharmacie aussi ?", "Are you stopping at the chemist's too?"),
+            ("Paul", "Non, après, je vais au bureau.", "No, after that I'm going to the office."),
+        ],
+        [
+            gap("Je vais ___ cinéma.", "I'm going to the cinema.", ["au", "à le", "à la"], "au",
+                "« Cinéma » is masculine, and à + le always becomes au."),
+            gap("Nous allons ___ plage.", "We're going to the beach.", ["à la", "au", "à le"], "à la",
+                "« Plage » is feminine, and à la never changes. Only à + le and à + les merge."),
+            gap("C'est la voiture ___ voisin.", "It's the neighbour's car.", ["du", "de le", "des"], "du",
+                "De + le becomes du. « Des » would mean several neighbours."),
+            gap("Nous habitons ___ États-Unis.", "We live in the United States.", ["aux", "au", "à les"], "aux",
+                "« États-Unis » is plural, and à + les becomes aux."),
+            reply("Tu viens d'où, comme ça ?", "Where have you just come from?",
+                  ["Du supermarché.", "De le supermarché.", "Au supermarché."], "Du supermarché.",
+                  "From the supermarket.",
+                  "De + le becomes du. « Au supermarché » would say where you're going, not where you've been."),
+            build("Je rentre du bureau à six heures.", "I get back from the office at six.", extra=["au"]),
+            build("Ils jouent aux cartes.", "They're playing cards.", extra=["les"]),
+            translate("I'm going to the market.", "Je vais au marché.", why="« Marché » is masculine: à + le becomes au."),
+        ],
+        more=[
+            section("De: from and of", "De : d'où l'on vient, à qui c'est",
+                    "De says where you've come from and who something belongs to. De + le becomes du and de + les becomes des: la voiture "
+                    "du voisin (the neighbour's car), la chambre des enfants (the children's room).",
+                    [
+                        ("C'est le vélo du voisin.", "It's the neighbour's bike."),
+                        ("Je reviens du marché.", "I'm on my way back from the market."),
+                        ("La chambre des enfants est en haut.", "The children's room is upstairs."),
+                        ("Elle sort de la piscine.", "She's getting out of the pool."),
+                    ]),
+            section("Games and music", "Les jeux et la musique",
+                    "Jouer à is for games and sports, jouer de for instruments, so the same merging happens: jouer au foot, jouer aux "
+                    "cartes, jouer du piano, jouer de la guitare.",
+                    [
+                        ("Le samedi, je joue au foot.", "On Saturdays I play football."),
+                        ("Ils jouent aux cartes.", "They're playing cards."),
+                        ("Mon fils joue du piano.", "My son plays the piano."),
+                    ]),
+        ],
+    ),
+]
+
+A2 = [
+    lesson(
+        "a2-object-pronouns", "Use le, la and les", "Les pronoms le, la, les",
+        "Avoid repeating a noun with le, la, les, me, te, nous and vous.",
+        "Éviter de répéter un nom avec le, la, les, me, te, nous et vous.",
+        "Object pronouns go before the verb, not after it as in English: « je la vois » (I see her). « Le » and « la » become « l' » "
+        "before a vowel. With a verb and an infinitive, the pronoun goes before the infinitive: « je vais le faire ». In the passé "
+        "composé it goes before avoir, and the participle agrees with a feminine or plural pronoun: « je l'ai vue ».",
+        "voir connaître chercher trouver appeler aider entendre",
+        [
+            ("Tu connais Léa ? Oui, je la connais bien.", "Do you know Léa? Yes, I know her well."),
+            ("Où sont mes clés ? Je les cherche partout.", "Where are my keys? I'm looking for them everywhere."),
+            ("Je t'appelle demain.", "I'll call you tomorrow."),
+            ("Tu peux m'aider ?", "Can you help me?"),
+            ("Je vais l'acheter.", "I'm going to buy it.", "With aller and an infinitive, the pronoun goes before the infinitive."),
+            ("Je ne le trouve pas.", "I can't find it.", "In the negative, ne and pas go around the pronoun and the verb together."),
+        ],
+        [
+            ("Nora", "Tu as vu mon téléphone ?", "Have you seen my phone?"),
+            ("Sam", "Non, je ne l'ai pas vu. Tu l'as cherché dans ton sac ?", "No, I haven't seen it. Did you look for it in your bag?"),
+            ("Nora", "Oui, il n'est pas là. Tu peux m'appeler ?", "Yes, it's not there. Can you call me?"),
+            ("Sam", "D'accord, je t'appelle… Écoute, ça sonne !", "OK, I'm calling you… Listen, it's ringing!"),
+            ("Nora", "Ah, je l'entends ! Il est sous le canapé.", "Ah, I can hear it! It's under the sofa."),
+        ],
+        [
+            gap("Tu vois Paul ce soir ? Oui, je ___ vois à 20 heures.", "Are you seeing Paul tonight? Yes, I'm seeing him at 8 p.m.",
+                ["le", "lui", "la"], "le", "Voir takes a direct object, and Paul is masculine: « le »."),
+            gap("Mes lunettes ? Je ___ ai perdues.", "My glasses? I've lost them.", ["les", "leur", "la"], "les",
+                "Lunettes is plural, so « les ». Perdues agrees with it."),
+            gap("Cette chanson ? Je ne ___ connais pas.", "That song? I don't know it.", ["la", "le", "lui"], "la",
+                "Chanson is feminine, so « la », before the verb."),
+            gap("Tu écris à ta sœur ? Oui, je ___ écris souvent.", "Do you write to your sister? Yes, I write to her often.",
+                ["lui", "la", "l'"], "lui", "Écrire à quelqu'un takes « à », so the pronoun is « lui »."),
+            reply("Tu as acheté le pain ?", "Did you buy the bread?",
+                  ["Oui, je l'ai acheté.", "Oui, j'ai acheté le.", "Oui, je lui ai acheté."], "Oui, je l'ai acheté.",
+                  "Yes, I bought it.", "The pronoun goes before avoir, and « le » becomes « l' »."),
+            build("Je ne la connais pas.", "I don't know her.", extra=["lui"]),
+            build("Je vais les inviter.", "I'm going to invite them.", extra=["leur"]),
+            translate("I'll call you tomorrow.", "Je t'appelle demain.",
+                      accept=["Je vous appelle demain.", "Je vais t'appeler demain.", "Je vais vous appeler demain.",
+                              "Je t'appellerai demain.", "Je vous appellerai demain."]),
+        ],
+        more=[
+            section("In the past", "Au passé composé",
+                    "The pronoun goes before avoir. If it stands for something feminine or plural, the past participle agrees with "
+                    "it, though you often can't hear the difference.",
+                    [
+                        ("Ta lettre ? Je l'ai lue hier.", "Your letter? I read it yesterday."),
+                        ("Les photos, tu les as prises où ?", "The photos, where did you take them?",
+                         "Here you can hear the agreement: pris becomes prises."),
+                        ("Je ne les ai pas vus.", "I didn't see them."),
+                    ]),
+            section("Le or lui?", "Le ou lui ?",
+                    "Verbs with « à » before a person, such as parler à, téléphoner à and répondre à, take « lui » or « leur ». "
+                    "Verbs with a direct object, such as voir, aider, appeler and écouter, take « le, la, les ». Go by the French "
+                    "verb, not the English one.",
+                    [
+                        ("J'aide ma mère. Je l'aide.", "I help my mother. I help her."),
+                        ("Je parle à ma mère. Je lui parle.", "I talk to my mother. I talk to her."),
+                        ("Je les écoute, mais je ne leur réponds pas.", "I listen to them, but I don't answer them."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a2-relatives", "Link ideas with qui, que and où", "Relier avec qui, que et où",
+        "Describe people, things and places with qui, que and où.",
+        "Décrire des personnes, des choses et des lieux avec qui, que et où.",
+        "« Qui » is followed by a verb: it is the subject (« l'ami qui habite à Lyon »). « Que » is followed by a subject and a verb: "
+        "it is the object (« l'ami que j'appelle »), and becomes « qu' » before a vowel. « Où » is for places and also for times: "
+        "« le jour où je suis arrivé ». Unlike English, French never leaves the word out: the film I saw is « le film que j'ai vu ».",
+        "ami ville jour film restaurant voisin photo",
+        [
+            ("C'est la femme qui habite à côté.", "That's the woman who lives next door."),
+            ("Le film que j'ai vu hier était génial.", "The film I saw yesterday was great."),
+            ("Voici la ville où je suis né.", "This is the town where I was born."),
+            ("J'ai un ami qui parle cinq langues.", "I have a friend who speaks five languages."),
+            ("C'est le livre que tu m'as conseillé ?", "Is that the book you recommended to me?"),
+            ("Je me souviens du jour où on s'est rencontrés.", "I remember the day we met.", "Où also works for times: le jour où, l'année où."),
+        ],
+        [
+            ("Clara", "C'est qui, sur la photo ?", "Who's that in the photo?"),
+            ("Max", "C'est mon cousin qui vit au Canada.", "That's my cousin who lives in Canada."),
+            ("Clara", "Et la maison derrière ?", "And the house behind?"),
+            ("Max", "C'est la maison où on va chaque été.", "That's the house where we go every summer."),
+            ("Clara", "Elle est belle ! Et le chien que tu tiens ?", "It's lovely! And the dog you're holding?"),
+            ("Max", "C'est Filou, le chien de ma tante.", "That's Filou, my aunt's dog."),
+        ],
+        [
+            gap("J'ai une voisine ___ fait du yoga.", "I have a neighbour who does yoga.", ["qui", "que", "où"], "qui",
+                "A verb (fait) comes straight after, so « qui »."),
+            gap("C'est le restaurant ___ on a mangé samedi.", "That's the restaurant where we ate on Saturday.", ["où", "que", "qui"], "où",
+                "A place where something happened takes « où »."),
+            gap("Le pull ___ tu portes est joli.", "The jumper you're wearing is nice.", ["que", "qui", "où"], "que",
+                "A subject (tu) comes next, so « que »."),
+            gap("Dis-moi ___ tu penses.", "Tell me what you think.", ["ce que", "ce qui", "que"], "ce que",
+                "What in the middle of a sentence, before a subject (tu), is « ce que »."),
+            reply("Quel gâteau tu veux ?", "Which cake do you want?",
+                  ["Celui qui est au chocolat.", "Celui que est au chocolat.", "Celui où est au chocolat."], "Celui qui est au chocolat.",
+                  "The chocolate one.", "A verb (est) comes next, so « qui »."),
+            build("C'est la ville où je suis né.", "It's the town where I was born.", extra=["que"]),
+            build("Le livre que je lis est long.", "The book I'm reading is long.", extra=["qui"]),
+            translate("The film I saw was great.", "Le film que j'ai vu était génial.",
+                      accept=["Le film que j'ai vu était super.", "Le film que j'ai regardé était génial.", "Le film que j'ai regardé était super."]),
+        ],
+        more=[
+            section("Qui or que?", "Qui ou que ?",
+                    "Look at what comes next. A verb straight after means « qui »; a subject such as je, tu, Marie or les enfants "
+                    "means « que ».",
+                    [
+                        ("Le train qui part à midi est complet.", "The train that leaves at noon is full."),
+                        ("Le train que je prends part à midi.", "The train I'm taking leaves at noon."),
+                        ("La dame qu'on a vue au marché est ma prof.", "The lady we saw at the market is my teacher.",
+                         "The participle agrees with que when que stands for something feminine or plural: vue."),
+                    ]),
+            section("Ce qui, ce que", "Ce qui, ce que",
+                    "To say what in the middle of a sentence (the thing that), use « ce qui » before a verb and « ce que » before a subject.",
+                    [
+                        ("Dis-moi ce que tu veux.", "Tell me what you want."),
+                        ("Ce qui m'intéresse, c'est l'histoire.", "What interests me is history."),
+                        ("Je ne comprends pas ce qu'il dit.", "I don't understand what he's saying."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a2-possessives", "Say whose it is", "Dire à qui c'est",
+        "Use mon, ma, mes and ce, cette, ces correctly.",
+        "Employer correctement mon, ma, mes et ce, cette, ces.",
+        "Possessives agree with the thing owned, not with the owner: « sa mère » is his mother or her mother. Before a feminine word "
+        "starting with a vowel, use « mon, ton, son » to make it easier to say: « mon amie ». « Ce » becomes « cet » before a masculine "
+        "word starting with a vowel sound: « cet hôtel ». Add « -ci » or « -là » to the noun to say this one or that one: « ce livre-là ».",
+        "frère sœur ami hôtel appartement voiture vélo",
+        [
+            ("C'est mon frère et ma sœur.", "This is my brother and my sister."),
+            ("Paul est avec sa mère.", "Paul is with his mother.", "Sa agrees with mère, not with Paul."),
+            ("Je te présente mon amie Julie.", "This is my friend Julie.", "Mon before a vowel, even for a woman."),
+            ("Ces chaussures sont trop petites.", "These shoes are too small."),
+            ("Cet hôtel est près de la gare.", "This hotel is near the station."),
+            ("Vous avez votre billet ?", "Have you got your ticket?"),
+        ],
+        [
+            ("Hôte", "C'est à qui, cette écharpe ?", "Whose scarf is this?"),
+            ("Lucie", "C'est l'écharpe de ma sœur.", "It's my sister's scarf."),
+            ("Hôte", "Et ces lunettes, ce sont tes lunettes ?", "And these glasses, are they yours?"),
+            ("Lucie", "Non, ce sont les lunettes de Marc. Il les cherche depuis une heure !", "No, they're Marc's. He's been looking for them for an hour!"),
+            ("Hôte", "Et ce parapluie ?", "And this umbrella?"),
+            ("Lucie", "Ah, ça, c'est à moi. Merci !", "Oh, that's mine. Thanks!"),
+        ],
+        [
+            gap("Je te présente ___ amie Sarah.", "This is my friend Sarah.", ["mon", "ma", "mes"], "mon",
+                "Amie starts with a vowel, so « mon » even though it is feminine."),
+            gap("Marc cherche ___ clés.", "Marc is looking for his keys.", ["ses", "sa", "leurs"], "ses",
+                "Several keys, one owner: « ses »."),
+            gap("___ hôtel est très calme.", "This hotel is very quiet.", ["Cet", "Ce", "Cette"], "Cet",
+                "Hôtel is masculine and starts with a silent h, so « cet »."),
+            gap("Les voisins promènent ___ chien.", "The neighbours are walking their dog.", ["leur", "leurs", "son"], "leur",
+                "Several owners, one dog: « leur », with no s."),
+            reply("C'est à qui, ce sac ?", "Whose bag is this?", ["C'est à moi.", "C'est mon.", "C'est le mien sac."], "C'est à moi.",
+                  "It's mine.", "« À moi » says who it belongs to. « Mon » always needs a noun after it."),
+            build("Ces chaussures sont à ma sœur.", "These shoes are my sister's.", extra=["ses"]),
+            build("Notre fils habite à Lyon.", "Our son lives in Lyon.", extra=["nos"]),
+            translate("It's Paul's car.", "C'est la voiture de Paul."),
+        ],
+        more=[
+            section("Whose is it?", "C'est à qui ?",
+                    "To ask who something belongs to, say « c'est à qui ? ». Answer with « à » and a name or a pronoun: à moi, à toi, "
+                    "à lui, à elle, à nous, à vous, à eux. French has no 's: « le vélo de Marc ».",
+                    [
+                        ("Ce stylo est à toi ?", "Is this pen yours?"),
+                        ("Non, il est à elle.", "No, it's hers."),
+                        ("C'est le vélo de mon père.", "It's my father's bike."),
+                    ]),
+            section("Our, your, their", "Notre, votre, leur",
+                    "For one thing: notre, votre, leur. For several: nos, vos, leurs. « Leur » takes an s only when the things are plural.",
+                    [
+                        ("Notre appartement est petit.", "Our flat is small."),
+                        ("Vos enfants sont adorables.", "Your children are lovely."),
+                        ("Ils ont vendu leur voiture et leurs vélos.", "They sold their car and their bikes."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a2-negation", "Say never, nothing, nobody", "Dire jamais, rien, personne",
+        "Say never, nothing, nobody, no longer and only.",
+        "Dire jamais, rien, personne, plus et ne… que.",
+        "Like « ne… pas », the other negatives go around the verb: « ne… jamais » (never), « ne… rien » (nothing), « ne… plus » "
+        "(no longer), « ne… personne » (nobody). In the passé composé, « personne » goes after the participle: « je n'ai vu personne ». "
+        "In speech « ne » is often dropped (« je sais pas »), but write it, and say it when you want to sound careful.",
+        "jamais plus encore toujours seulement vide oublier",
+        [
+            ("Je ne bois jamais de café le soir.", "I never drink coffee in the evening."),
+            ("Il n'y a rien dans le frigo.", "There's nothing in the fridge."),
+            ("Je ne connais personne ici.", "I don't know anyone here."),
+            ("Elle n'habite plus à Paris.", "She doesn't live in Paris any more."),
+            ("Je n'ai qu'une heure.", "I've only got an hour.", "« Ne… que » isn't really a negative: it means only."),
+            ("Personne n'est venu.", "Nobody came.", "As a subject, personne and rien come first, still with ne."),
+        ],
+        [
+            ("Zoé", "Tu as fait les courses ?", "Did you do the shopping?"),
+            ("Malik", "Non, je n'ai rien acheté. Je n'ai plus d'argent.", "No, I didn't buy anything. I've got no money left."),
+            ("Zoé", "Tu ne fais jamais rien !", "You never do anything!"),
+            ("Malik", "Ce n'est pas vrai, j'ai fait la vaisselle hier.", "That's not true, I did the washing-up yesterday."),
+            ("Zoé", "Une fois ! Tu ne la fais qu'une fois par mois.", "Once! You only do it once a month."),
+        ],
+        [
+            gap("Je ne vais ___ au cinéma, je préfère la télé.", "I never go to the cinema, I prefer TV.",
+                ["jamais", "rien", "personne"], "jamais", "Never is « ne… jamais »."),
+            gap("Il n'y a ___ dans la rue.", "There's nobody in the street.", ["personne", "rien", "jamais"], "personne",
+                "Nobody is « ne… personne »."),
+            gap("Désolé, il n'y a ___ de pain.", "Sorry, there's no bread left.", ["plus", "jamais", "personne"], "plus",
+                "None left is « ne… plus ». After a negative, du becomes de."),
+            reply("Tu veux quelque chose ?", "Do you want anything?", ["Non, rien, merci.", "Non, personne, merci.", "Non, jamais, merci."],
+                  "Non, rien, merci.", "No, nothing, thanks.", "Something is answered with nothing: « rien »."),
+            build("Je n'ai jamais pris l'avion.", "I've never flown.", extra=["pas"]),
+            build("Elle ne mange que des légumes.", "She only eats vegetables.", extra=["seulement"]),
+            translate("I don't know anyone here.", "Je ne connais personne ici.", accept=["Je connais personne ici."]),
+            translate("She doesn't live here any more.", "Elle n'habite plus ici.", accept=["Elle habite plus ici."]),
+        ],
+        more=[
+            section("In the past", "Au passé",
+                    "« Ne » goes before avoir or être, and « pas, jamais, rien, plus » before the participle. « Personne » is the "
+                    "exception: it goes after the participle.",
+                    [
+                        ("Je n'ai jamais vu la mer.", "I've never seen the sea."),
+                        ("On n'a rien mangé.", "We didn't eat anything."),
+                        ("Je n'ai rencontré personne.", "I didn't meet anyone."),
+                    ]),
+            section("One-word answers", "Répondre en un mot",
+                    "On their own, the negative words drop « ne ». « Pas du tout » means not at all, and « moi non plus » means me neither.",
+                    [
+                        ("Tu as faim ? Pas du tout.", "Are you hungry? Not at all."),
+                        ("Qui a appelé ? Personne.", "Who called? Nobody."),
+                        ("Je n'aime pas le froid. Moi non plus.", "I don't like the cold. Me neither."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a2-obligation", "Must, have to, don't have to", "Il faut, devoir, ne pas être obligé de",
+        "Say what you must do, what you mustn't do and what you don't have to do.",
+        "Dire ce qu'on doit faire, ce qu'il ne faut pas faire et ce qu'on n'est pas obligé de faire.",
+        "« Il faut » + infinitive says something is necessary, for everyone: « il faut réserver ». « Devoir » says it about someone: « je dois "
+        "partir ». In the negative they don't mean what English speakers expect: « il ne faut pas » and « tu ne dois pas » mean must not. "
+        "For don't have to, say « tu n'es pas obligé de » or « pas besoin de ».",
+        "falloir devoir besoin obliger interdire #avoir-besoin-de nécessaire",
+        [
+            ("Il faut réserver une table.", "You need to book a table."),
+            ("Je dois partir à six heures.", "I have to leave at six."),
+            ("Il ne faut pas fumer ici.", "You mustn't smoke here."),
+            ("Tu n'es pas obligé de venir.", "You don't have to come."),
+            ("Pas besoin de réserver, c'est un petit bar.", "No need to book, it's a small bar."),
+            ("J'ai besoin d'un stylo.", "I need a pen."),
+        ],
+        [
+            ("Anne", "Il faut apporter quelque chose ce soir ?", "Do we need to bring anything tonight?"),
+            ("Yanis", "Non, tu n'es pas obligée. Mais si tu veux, apporte du pain.", "No, you don't have to. But if you like, bring some bread."),
+            ("Anne", "D'accord. Je dois partir tôt, par contre.", "OK. I have to leave early, though."),
+            ("Yanis", "Pas de problème. Il ne faut pas rater ton dernier train !", "No problem. You mustn't miss your last train!"),
+        ],
+        [
+            gap("___ réserver pour le restaurant ?", "Do we need to book for the restaurant?", ["Il faut", "Il doit", "On faut"], "Il faut",
+                "« Il faut » is a set form: it never takes another subject. « Il doit » would mean he must."),
+            gap("Tu ___ pas obligé de m'aider.", "You don't have to help me.", ["n'es", "ne dois", "ne faut"], "n'es",
+                "« Ne pas être obligé de » means not to have to. « Tu ne dois pas m'aider » would mean you mustn't help me."),
+            gap("J'ai besoin ___ repos.", "I need some rest.", ["de", "du", "pour"], "de",
+                "« Avoir besoin de » takes « de » with no article before a noun used in a general way: besoin de repos, besoin d'aide."),
+            reply("Je dois apporter mon passeport ?", "Do I have to bring my passport?",
+                  ["Non, pas besoin, ta carte d'identité suffit.", "Non, il ne faut pas l'apporter.", "Oui, tu n'es pas obligé."],
+                  "Non, pas besoin, ta carte d'identité suffit.", "No, no need, your ID card is enough.",
+                  "« Pas besoin » says it isn't necessary. « Il ne faut pas l'apporter » would forbid it, and « oui » doesn't go with « tu n'es pas obligé »."),
+            build("Tu n'es pas obligé de venir.", "You don't have to come.", extra=["dois"]),
+            build("Il ne faut pas fumer ici.", "You mustn't smoke here.", extra=["dois"]),
+            translate("I have to work tomorrow.", "Je dois travailler demain.", accept=["Il faut que je travaille demain.", "Demain, je dois travailler."],
+                      why="« Devoir » + infinitive: je dois travailler."),
+            translate("You don't have to pay.", "Vous n'êtes pas obligé de payer.",
+                      accept=["Tu n'es pas obligé de payer.", "Tu n'as pas besoin de payer.", "Vous n'avez pas besoin de payer.",
+                              "Pas besoin de payer.", "Vous n'êtes pas obligés de payer.", "Tu n'es pas obligée de payer.",
+                              "Vous n'êtes pas obligée de payer."],
+                      why="« Ne pas être obligé de » or « ne pas avoir besoin de ». « Vous ne devez pas payer » would mean you mustn't pay."),
+        ],
+        more=[
+            section("It takes time", "Il faut du temps",
+                    "« Il faut » + a noun also says what something takes: « il faut deux heures pour aller à Lyon ». « Il me faut » means I need.",
+                    [
+                        ("Il faut deux heures en train.", "It takes two hours by train."),
+                        ("Il faut des œufs pour cette recette.", "You need eggs for this recipe."),
+                        ("Il me faut une nouvelle paire de chaussures.", "I need a new pair of shoes."),
+                    ]),
+            section("Rules and signs", "Les règles et les panneaux",
+                    "Signs say « interdit de » or « défense de » (no …ing), and polite notices « merci de » + infinitive (please). "
+                    "« Être obligé de » is also used in the positive: « je suis obligé de partir » (I have to go).",
+                    [
+                        ("Interdit de stationner.", "No parking."),
+                        ("Merci de fermer la porte.", "Please close the door."),
+                        ("Désolé, je suis obligé de partir.", "Sorry, I have to go."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a2-how-long", "How long: depuis, il y a, pendant, en, dans", "Depuis, il y a, pendant, en, dans",
+        "Say how long something has lasted, how long ago it happened and when it will happen.",
+        "Dire depuis combien de temps, il y a combien de temps et dans combien de temps.",
+        "English uses for, ago and in where French has five words. « Depuis » + present is for something still going on (« j'habite ici "
+        "depuis deux ans »). « Il y a » + past is ago (« je suis arrivé il y a deux ans »). « Pendant » measures a period with a start and an end, "
+        "often one that is over (« j'ai habité là pendant deux ans »). « En » says how long something takes, and « dans » when it will happen from now.",
+        "depuis #il-y-a durer an semaine mois heure",
+        [
+            ("J'apprends le français depuis six mois.", "I've been learning French for six months."),
+            ("Je suis arrivé il y a trois jours.", "I arrived three days ago."),
+            ("J'ai vécu à Québec pendant deux ans.", "I lived in Québec City for two years."),
+            ("J'ai fait le trajet en une heure.", "I did the journey in an hour."),
+            ("Le train part dans dix minutes.", "The train leaves in ten minutes."),
+            ("Tu habites ici depuis quand ?", "How long have you lived here?"),
+        ],
+        [
+            ("Clara", "Tu travailles ici depuis longtemps ?", "Have you worked here long?"),
+            ("Raphaël", "Depuis mars. Je suis arrivé à Bordeaux il y a un an.", "Since March. I came to Bordeaux a year ago."),
+            ("Clara", "Et avant ?", "And before that?"),
+            ("Raphaël", "J'ai travaillé à Lille pendant cinq ans.", "I worked in Lille for five years."),
+            ("Clara", "Bon, la réunion commence dans cinq minutes. On y va ?", "Right, the meeting starts in five minutes. Shall we go?"),
+        ],
+        [
+            gap("J'habite à Montréal ___ trois ans.", "I've lived in Montréal for three years.", ["depuis", "pendant", "il y a"], "depuis",
+                "You still live there, so it's « depuis » with the present. « Pendant » would need a finished period, and « il y a » means ago."),
+            gap("Je l'ai rencontré ___ deux semaines.", "I met him two weeks ago.", ["il y a", "depuis", "dans"], "il y a",
+                "Ago is « il y a », after a past tense. « Dans deux semaines » would be two weeks from now."),
+            gap("Il a dormi ___ tout le voyage.", "He slept for the whole journey.", ["pendant", "depuis", "dans"], "pendant",
+                "The journey is over, so it's « pendant ». « Depuis » is for something still going on."),
+            gap("On revient ___ une heure.", "We'll be back in an hour.", ["dans", "en", "il y a"], "dans",
+                "« Dans » counts from now to when something happens. « En une heure » would say how long a task takes."),
+            reply("Vous êtes en France depuis quand ?", "How long have you been in France?",
+                  ["Depuis septembre.", "Il y a septembre.", "Pendant septembre."], "Depuis septembre.",
+                  "Since September.",
+                  "« Depuis quand ? » is answered with « depuis » and a date or a length of time. The other two don't work with a month."),
+            build("J'apprends le français depuis six mois.", "I've been learning French for six months.", extra=["pendant"]),
+            build("Le train part dans dix minutes.", "The train leaves in ten minutes.", extra=["en"]),
+            translate("I arrived two days ago.", "Je suis arrivé il y a deux jours.",
+                      accept=["Je suis arrivée il y a deux jours.", "Il y a deux jours que je suis arrivé.", "Il y a deux jours que je suis arrivée."],
+                      why="Ago is « il y a », after the passé composé."),
+        ],
+        more=[
+            section("Ça fait… que", "Ça fait… que",
+                    "« Ça fait » + a length of time + « que » means the same as « depuis », and it's very common in speech: « ça fait deux ans "
+                    "que j'habite ici ». For something still going on, the verb is in the present.",
+                    [
+                        ("Ça fait une heure que je t'attends !", "I've been waiting for you for an hour!"),
+                        ("Ça fait combien de temps que tu habites ici ?", "How long have you lived here?"),
+                        ("Ça fait trois ans qu'elle travaille ici.", "She's been working here for three years."),
+                    ]),
+            section("En or dans?", "En ou dans ?",
+                    "« En » is the time a task takes: « j'ai lu le livre en deux jours ». « Dans » is when something will happen: « je pars "
+                    "dans deux jours ». « Pour » is a planned length of time: « je pars pour une semaine ».",
+                    [
+                        ("J'ai lu ce livre en deux jours.", "I read this book in two days."),
+                        ("Je pars en vacances dans deux jours.", "I'm going on holiday in two days."),
+                        ("Je pars pour une semaine.", "I'm going away for a week."),
+                    ]),
+        ],
+    ),
+]
+
+B1 = [
+    lesson(
+        "b1-pronoun-order", "Put two pronouns together", "Combiner deux pronoms",
+        "Use two pronouns together, as in je le lui donne and je t'en parle.",
+        "Employer deux pronoms ensemble, comme dans je le lui donne et je t'en parle.",
+        "When two pronouns go before the verb, the order is fixed: first me, te, se, nous, vous; then le, la, les; then lui, leur; "
+        "then y; then en. So « il me le donne », « je le lui donne », « il y en a ». In a positive order the pronouns go after the "
+        "verb, the thing before the person: « donne-le-moi ».",
+        "donner prêter rendre expliquer envoyer montrer promettre",
+        [
+            ("Tu me prêtes ton vélo ? Oui, je te le prête.", "Will you lend me your bike? Yes, I'll lend it to you."),
+            ("J'ai rendu le livre à Paul. Je le lui ai rendu hier.", "I gave the book back to Paul. I gave it back to him yesterday."),
+            ("Il y a du pain ? Oui, il y en a.", "Is there any bread? Yes, there is."),
+            ("Je vous en prie.", "You're welcome.", "A fixed polite phrase, also used for please, go ahead."),
+            ("Ne m'en parle pas !", "Don't talk to me about it!"),
+            ("Montre-la-moi.", "Show it to me.", "In a positive order: the verb, then le, la or les, then moi, toi, lui, nous, vous or leur."),
+        ],
+        [
+            ("La cheffe", "Vous avez envoyé le rapport aux clients ?", "Have you sent the report to the clients?"),
+            ("Inès", "Oui, je le leur ai envoyé ce matin.", "Yes, I sent it to them this morning."),
+            ("La cheffe", "Et les chiffres de mars, vous me les avez donnés ?", "And the March figures, did you give them to me?"),
+            ("Inès", "Pas encore. Je vous les envoie tout de suite.", "Not yet. I'll send them to you right away."),
+            ("La cheffe", "Parfait. Et le budget, on en parle demain ?", "Perfect. And the budget, shall we talk about it tomorrow?"),
+        ],
+        [
+            gap("Le dossier pour les clients ? Je ___ ai envoyé hier.", "The file for the clients? I sent it to them yesterday.",
+                ["le leur", "leur le", "les leur"], "le leur", "Le comes before leur: « je le leur ai envoyé »."),
+            gap("Tu me prêtes ta voiture ? D'accord, je ___ prête.", "Will you lend me your car? OK, I'll lend it to you.",
+                ["te la", "la te", "la toi"], "te la", "Me, te, nous and vous come before le, la and les."),
+            gap("Du café ? Oui, il ___ a encore.", "Coffee? Yes, there's still some.", ["y en", "en y", "en"], "y en",
+                "Y comes before en: « il y en a »."),
+            reply("Tu as rendu les clés à Marie ?", "Did you give the keys back to Marie?",
+                  ["Oui, je les lui ai rendues.", "Oui, je lui les ai rendues.", "Oui, je leur les ai rendues."],
+                  "Oui, je les lui ai rendues.", "Yes, I gave them back to her.",
+                  "Les comes before lui, and rendues agrees with les (the keys)."),
+            build("Je te le promets.", "I promise you.", extra=["lui"]),
+            build("Il ne m'en a pas parlé.", "He didn't talk to me about it.", extra=["y"]),
+            translate("Give it to me.", "Donne-le-moi.", accept=["Donnez-le-moi.", "Donne-la-moi.", "Donnez-la-moi."]),
+            translate("You're welcome.", "Je vous en prie.", accept=["Je t'en prie.", "De rien."]),
+        ],
+        more=[
+            section("In the past", "Au passé composé",
+                    "Both pronouns go before avoir or être. The participle agrees with la or les placed before it, but never with en.",
+                    [
+                        ("Ta clé ? Je te l'ai rendue.", "Your key? I gave it back to you."),
+                        ("Des fraises ? J'en ai acheté.", "Strawberries? I bought some.", "No agreement with en."),
+                        ("Les photos, il nous les a montrées.", "The photos, he showed them to us."),
+                    ]),
+            section("In orders", "À l'impératif",
+                    "In a positive order, the pronouns follow the verb: le, la or les first, then the person. « Moi » and « toi » "
+                    "become « m' » and « t' » before en. In a negative order, the usual order comes back.",
+                    [
+                        ("Donne-le-lui.", "Give it to him."),
+                        ("Donnez-m'en deux, s'il vous plaît.", "Give me two of them, please."),
+                        ("Ne le lui dis pas.", "Don't tell him."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b1-gerund", "Say how and while", "Le gérondif : en faisant",
+        "Use en with an -ant form to say while, by and how.",
+        "Employer en et un participe présent pour dire pendant que, comment et par quel moyen.",
+        "Take the nous form of the present, drop -ons and add -ant: « nous prenons » gives « prenant ». Put « en » in front and you "
+        "have the gérondif: « en prenant ». It says two things happen at the same time (« il chante en cuisinant »), or how "
+        "something is done (« j'ai appris en lisant »). Both actions must have the same subject. Three verbs are irregular: étant, "
+        "ayant, sachant.",
+        "apprendre lire marcher chanter sortir traverser conduire",
+        [
+            ("Il chante en prenant sa douche.", "He sings in the shower."),
+            ("J'ai appris le français en regardant des séries.", "I learned French by watching series."),
+            ("Ne téléphone pas en conduisant !", "Don't phone while you're driving!"),
+            ("En sortant du métro, tournez à droite.", "When you come out of the metro, turn right."),
+            ("Je me suis fait mal en tombant.", "I hurt myself when I fell."),
+            ("Tout en étant fatiguée, elle a fini son travail.", "Tired as she was, she finished her work.",
+             "Tout en adds a contrast: even while, although."),
+        ],
+        [
+            ("Yanis", "Ton français est super ! Tu l'as appris comment ?", "Your French is great! How did you learn it?"),
+            ("Emma", "En vivant à Lyon pendant deux ans.", "By living in Lyon for two years."),
+            ("Yanis", "Et tu prenais des cours ?", "And did you take lessons?"),
+            ("Emma", "Un peu, mais j'ai surtout progressé en parlant avec mes voisins.", "A bit, but I mostly improved by talking to my neighbours."),
+            ("Yanis", "C'est en forgeant qu'on devient forgeron !", "Practice makes perfect!"),
+        ],
+        [
+            gap("Elle lit le journal en ___ son café.", "She reads the paper while drinking her coffee.",
+                ["buvant", "boivant", "boire"], "buvant", "From « nous buvons »: buv- and -ant."),
+            gap("On apprend en ___ des erreurs.", "You learn by making mistakes.", ["faisant", "faire", "fait"], "faisant",
+                "After en comes the -ant form: faisant, from « nous faisons »."),
+            gap("J'ai trouvé ce café en ___ dans le quartier.", "I found this café while walking around the area.",
+                ["me promenant", "promenant", "se promenant"], "me promenant",
+                "A reflexive verb keeps its pronoun, matching the subject: en me promenant."),
+            gap("Il est tombé en ___ la rue.", "He fell while crossing the street.", ["traversant", "traversé", "traverser"], "traversant",
+                "Two things at the same time, same subject: en traversant."),
+            reply("Comment tu as trouvé cet appartement ?", "How did you find this flat?",
+                  ["En cherchant sur Internet.", "Pendant chercher sur Internet.", "En chercher sur Internet."], "En cherchant sur Internet.",
+                  "By searching online.", "En and an -ant form says how."),
+            build("Il travaille en écoutant de la musique.", "He works while listening to music.", extra=["pendant"]),
+            build("En arrivant, appelle-moi.", "Call me when you arrive.", extra=["quand"]),
+            translate("I learned French by reading.", "J'ai appris le français en lisant.",
+                      accept=["J'ai appris le français en lisant des livres."]),
+        ],
+        more=[
+            section("Same subject", "Le même sujet",
+                    "The gérondif always refers to the subject of the sentence. If someone else does the second action, use "
+                    "« pendant que » or « quand » with a verb instead.",
+                    [
+                        ("J'ai vu Paul en sortant.", "I saw Paul as I was leaving.", "You are the one leaving."),
+                        ("J'ai vu Paul pendant qu'il sortait.", "I saw Paul as he was leaving."),
+                        ("En arrivant, j'ai appelé ma mère.", "When I arrived, I called my mother."),
+                    ]),
+            section("Not every -ing", "Pas toujours -ing",
+                    "English -ing is often not a gérondif in French. After a preposition or as a subject, French uses the infinitive; "
+                    "for something going on right now, the present or « être en train de ».",
+                    [
+                        ("Merci de m'avoir aidé.", "Thanks for helping me."),
+                        ("Nager, c'est bon pour le dos.", "Swimming is good for your back."),
+                        ("Je suis en train de manger.", "I'm eating right now."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b1-cest-il-est", "C'est or il est?", "C'est ou il est ?",
+        "Choose between c'est and il est, elle est, ils sont.",
+        "Choisir entre c'est et il est, elle est, ils sont.",
+        "Before a determiner (un, le, mon…) or a name, use « c'est »: « c'est un ami », « c'est Marie ». Before an adjective alone, "
+        "describing a person or thing already named, use « il est » or « elle est »: « il est sympa ». Jobs and nationalities "
+        "work like adjectives after « il est » (« il est médecin ») and like nouns after « c'est » (« c'est un médecin »). For a "
+        "general comment on something, use « c'est » and a masculine adjective: « Paris, c'est beau ».",
+        "professeur facile difficile vrai important intéressant médecin",
+        [
+            ("C'est mon voisin. Il est très gentil.", "That's my neighbour. He's very kind."),
+            ("Elle est infirmière.", "She's a nurse."),
+            ("C'est une infirmière formidable.", "She's a wonderful nurse.", "With an adjective, the job becomes a noun: c'est une…"),
+            ("Tu as vu Venise ? C'est magnifique !", "Have you seen Venice? It's magnificent!"),
+            ("Ce livre ? Il est passionnant.", "This book? It's gripping."),
+            ("Il est important de dormir assez.", "It's important to get enough sleep.",
+             "Il est + adjective + de is the careful pattern; in speech, « c'est important de… » is common."),
+        ],
+        [
+            ("Léo", "C'est qui, la fille avec Marc ?", "Who's the girl with Marc?"),
+            ("Jade", "C'est Camille. Elle est italienne.", "That's Camille. She's Italian."),
+            ("Léo", "Ah bon ? Elle parle très bien français.", "Really? She speaks French very well."),
+            ("Jade", "Oui, c'est une prof de français, en fait !", "Yes, she's a French teacher, actually!"),
+            ("Léo", "Ah, c'est logique.", "Ah, that makes sense."),
+        ],
+        [
+            gap("___ un excellent cuisinier.", "He's an excellent cook.", ["C'est", "Il est", "Elle est"], "C'est",
+                "Before un, use « c'est »."),
+            gap("Mon frère ? ___ avocat.", "My brother? He's a lawyer.", ["Il est", "C'est", "Il est un"], "Il est",
+                "A job with no article works like an adjective, so « il est »."),
+            gap("Le ski, ___ fatigant mais génial.", "Skiing is tiring but great.", ["c'est", "il est", "elle est"], "c'est",
+                "A general comment on an activity: « c'est »."),
+            gap("Cette robe ? ___ trop chère.", "This dress? It's too expensive.", ["Elle est", "C'est", "Il est"], "Elle est",
+                "One particular dress, and chère is feminine: « elle est ». « C'est » would need the masculine, cher."),
+            reply("C'est qui ?", "Who's that?", ["C'est ma cousine.", "Elle est ma cousine.", "Il est ma cousine."], "C'est ma cousine.",
+                  "It's my cousin.", "Before ma, use « c'est »."),
+            build("C'est facile à comprendre.", "It's easy to understand.", extra=["de"]),
+            build("Il est important de voter.", "It's important to vote.", extra=["à"]),
+            translate("She's a doctor.", "Elle est médecin.", accept=["C'est un médecin.", "C'est une médecin."]),
+        ],
+        more=[
+            section("Commenting on things", "Commenter",
+                    "When you comment on an idea, an activity or a place in general, French uses « c'est » and a masculine adjective, "
+                    "even after a feminine or plural noun.",
+                    [
+                        ("Les vacances, c'est génial.", "Holidays are great."),
+                        ("La cuisine thaïe, c'est épicé.", "Thai food is spicy."),
+                        ("Apprendre une langue, c'est long.", "Learning a language takes a long time."),
+                    ]),
+            section("It's easy to…", "Il est facile de…",
+                    "« Il est + adjective + de » introduces what comes next. « C'est + adjective + à » points back to something already mentioned.",
+                    [
+                        ("Il est difficile de trouver un logement.", "It's hard to find somewhere to live."),
+                        ("Ce texte ? C'est difficile à traduire.", "This text? It's hard to translate."),
+                        ("C'est facile à dire.", "That's easy to say."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b1-subjunctive", "First steps with the subjunctive", "Premiers pas avec le subjonctif",
+        "Use the subjunctive after il faut que, je veux que, pour que and avant que.",
+        "Employer le subjonctif après il faut que, je veux que, pour que et avant que.",
+        "The subjunctive follows « que » when the first part of the sentence expresses a need, a wish or a purpose: « il faut que tu "
+        "viennes ». To make it, take the « ils » form of the present, drop -ent and add -e, -es, -e, -ions, -iez, -ent: ils partent, que je "
+        "parte. A few common verbs are irregular: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir "
+        "(que je puisse), savoir (que je sache), vouloir (que je veuille). When both parts have the same subject, use the infinitive: « je "
+        "veux partir », never « je veux que je parte ».",
+        "#il-faut-que vouloir #afin-de avant falloir",
+        [
+            ("Il faut que tu viennes demain.", "You have to come tomorrow."),
+            ("Je veux que tu sois là.", "I want you to be there."),
+            ("Il faut qu'on fasse les courses.", "We need to do the shopping."),
+            ("Je te le dis pour que tu le saches.", "I'm telling you so that you know."),
+            ("Rentre avant qu'il pleuve.", "Come home before it rains."),
+            ("Elle veut que j'aille avec elle.", "She wants me to go with her."),
+        ],
+        [
+            ("Maman", "Il faut que tu ranges ta chambre avant que tes cousins arrivent.", "You need to tidy your room before your cousins arrive."),
+            ("Théo", "Je peux le faire ce soir ?", "Can I do it tonight?"),
+            ("Maman", "Non, je veux que ce soit fait maintenant.", "No, I want it done now."),
+            ("Théo", "D'accord, mais il faut que tu m'aides à porter les cartons.", "OK, but you need to help me carry the boxes."),
+        ],
+        [
+            gap("Il faut que tu ___ patient.", "You have to be patient.", ["sois", "es", "être"], "sois",
+                "« Il faut que » takes the subjunctive, and the subjunctive of être is « que tu sois »."),
+            gap("Je veux que vous ___ la vérité.", "I want you to know the truth.", ["sachiez", "savez", "saviez"], "sachiez",
+                "After « je veux que », the subjunctive: « que vous sachiez ». « Savez » is the present indicative."),
+            gap("Je veux ___ à la plage.", "I want to go to the beach.", ["aller", "que j'aille", "que je vais"], "aller",
+                "The person who wants and the person who goes are the same, so French uses the infinitive."),
+            gap("Parle plus fort pour qu'on t'___.", "Speak louder so that people can hear you.", ["entende", "entend", "entendra"], "entende",
+                "« Pour que » takes the subjunctive: « qu'on entende ». For a regular -re verb it ends in -e."),
+            reply("Il faut que je parte, il est tard.", "I have to go, it's late.",
+                  ["D'accord, rentre bien !", "Il faut que tu restes partir.", "Oui, je suis parti."], "D'accord, rentre bien !",
+                  "OK, get home safely!",
+                  "Someone is leaving, so you say goodbye. The second makes no sense, and the third talks about you."),
+            build("Il faut que tu viennes demain.", "You have to come tomorrow.", extra=["viens"]),
+            build("Je veux que tu sois là.", "I want you to be there.", extra=["es"]),
+            translate("We need to talk.", "Il faut qu'on parle.", accept=["Il faut que nous parlions.", "On doit parler.", "Nous devons parler."],
+                      why="« Il faut que » + subjunctive. With « on », the subjunctive of parler is « qu'on parle »."),
+        ],
+        more=[
+            section("Making the forms", "Former le subjonctif",
+                    "Start from « ils » in the present: ils finissent, que je finisse; ils prennent, que je prenne; ils écrivent, que "
+                    "j'écrive. « Nous » and « vous » look like the imparfait: que nous prenions, que vous finissiez. Many verbs sound the "
+                    "same as in the present with je, tu, il and ils.",
+                    [
+                        ("Il faut que je finisse ce dossier.", "I have to finish this file."),
+                        ("Il faut que vous preniez le bus.", "You'll have to take the bus."),
+                        ("Je veux qu'il écrive à sa grand-mère.", "I want him to write to his grandmother."),
+                    ]),
+            section("Other everyday triggers", "D'autres déclencheurs courants",
+                    "« Il est important que », « je préfère que », « j'aimerais que » and « jusqu'à ce que » (until) also take the "
+                    "subjunctive. « Après que » doesn't: it takes the indicative.",
+                    [
+                        ("Il est important que tout le monde soit d'accord.", "It's important that everyone agrees."),
+                        ("Je préfère que tu me le dises maintenant.", "I'd rather you told me now."),
+                        ("On attend jusqu'à ce qu'il arrive.", "We'll wait until he arrives."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b1-indirect-questions", "Asking indirectly", "Les questions indirectes",
+        "Ask questions politely with je voudrais savoir, tu sais and je me demande, and report what you don't know.",
+        "Poser une question de manière polie avec je voudrais savoir, tu sais et je me demande, et dire ce qu'on ne sait pas.",
+        "An indirect question is a question inside a sentence: « je me demande si elle viendra ». It has no « est-ce que », and the "
+        "subject pronoun stays before the verb (« je me demande où il habite »), though a noun subject may follow it (« où se trouve la "
+        "gare »). Some words change: a yes or no question takes « si » (« s'il » before il), « qu'est-ce que » becomes « ce que » and "
+        "« qu'est-ce qui » becomes « ce qui ». Où, quand, comment, pourquoi and combien stay as they are.",
+        "demander savoir dire #lx-demander-verb",
+        [
+            ("Je me demande si elle viendra.", "I wonder if she'll come."),
+            ("Tu sais où il habite ?", "Do you know where he lives?"),
+            ("Dis-moi ce que tu veux.", "Tell me what you want."),
+            ("Je ne sais pas ce qui se passe.", "I don't know what's going on."),
+            ("Pouvez-vous me dire à quelle heure part le train ?", "Can you tell me what time the train leaves?"),
+            ("Je voudrais savoir combien ça coûte.", "I'd like to know how much it costs."),
+        ],
+        [
+            ("Touriste", "Excusez-moi, vous savez où se trouve la gare ?", "Excuse me, do you know where the station is?"),
+            ("Passante", "C'est tout droit. Mais je ne sais pas s'il y a encore des trains.", "It's straight ahead. But I don't know if there are still any trains."),
+            ("Touriste", "Vous savez à quelle heure part le dernier ?", "Do you know what time the last one leaves?"),
+            ("Passante", "Non, désolée. Demandez au guichet ce qu'ils vous conseillent.", "No, sorry. Ask at the ticket office what they suggest."),
+        ],
+        [
+            gap("Je ne sais pas ___ tu veux.", "I don't know what you want.", ["ce que", "qu'est-ce que", "quoi que"], "ce que",
+                "Inside a sentence, « qu'est-ce que » becomes « ce que ». « Quoi que » means whatever."),
+            gap("Je me demande ___ elle a raison.", "I wonder if she's right.", ["si", "que", "ce que"], "si",
+                "A yes or no question takes « si ». It becomes « s' » only before « il » and « ils », never before « elle »."),
+            gap("Tu sais ___ s'est passé ?", "Do you know what happened?", ["ce qui", "ce que", "qu'est-ce qui"], "ce qui",
+                "« Ce qui » is the subject of the verb that follows. « Qu'est-ce qui » is for a direct question only."),
+            reply("Tu sais si Paul vient ce soir ?", "Do you know if Paul is coming tonight?",
+                  ["Je ne sais pas, je vais lui demander.", "Si, il vient.", "Ce que je sais."],
+                  "Je ne sais pas, je vais lui demander.", "I don't know, I'll ask him.",
+                  "You say what you know, or that you'll find out. « Si » as an answer only contradicts a negative question, and the third is unfinished."),
+            build("Je me demande si elle viendra.", "I wonder if she'll come.", extra=["est-ce"]),
+            build("Dis-moi ce que tu veux.", "Tell me what you want.", extra=["qu'est-ce"]),
+            translate("I don't know where she lives.", "Je ne sais pas où elle habite.", accept=["Je sais pas où elle habite.", "Je ne sais pas où elle vit."],
+                      why="No inversion and no « est-ce que » after « je ne sais pas où »."),
+        ],
+        more=[
+            section("Polite requests for information", "Demander poliment un renseignement",
+                    "An indirect question is more polite than a direct one: « Pourriez-vous me dire… ? », « Savez-vous… ? », « Je voudrais "
+                    "savoir… ». It's how people ask strangers and staff for information.",
+                    [
+                        ("Pourriez-vous me dire où sont les toilettes ?", "Could you tell me where the toilets are?"),
+                        ("Savez-vous si la pharmacie est ouverte le dimanche ?", "Do you know if the chemist's is open on Sundays?"),
+                        ("Je voudrais savoir pourquoi ma commande n'est pas arrivée.", "I'd like to know why my order hasn't arrived."),
+                    ]),
+            section("Reporting a question", "Rapporter une question",
+                    "To report what someone asked, use « demander si » or « demander ce que »: « Elle m'a demandé si j'étais libre ». "
+                    "When the reporting verb is in the past, the tenses shift, as in reported speech.",
+                    [
+                        ("Il m'a demandé si j'étais libre samedi.", "He asked me if I was free on Saturday."),
+                        ("Elle voulait savoir ce que je faisais.", "She wanted to know what I was doing."),
+                        ("On m'a demandé pourquoi j'étais en retard.", "I was asked why I was late."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b1-plus-que-parfait", "What had already happened", "Ce qui s'était déjà passé : le plus-que-parfait",
+        "Use the plus-que-parfait to go one step further back in the past.",
+        "Employer le plus-que-parfait pour remonter encore plus loin dans le passé.",
+        "The plus-que-parfait is had done: « j'avais fini », « elle était partie ». It's made like the passé composé, with avoir or être "
+        "in the imparfait: « j'avais mangé », « nous étions arrivés ». Use it for something that happened before another past event: "
+        "« quand je suis arrivé, le film avait commencé ». « Déjà » (already) often goes with it.",
+        "déjà oublier partir commencer finir",
+        [
+            ("Quand je suis arrivé, le film avait déjà commencé.", "When I arrived, the film had already started."),
+            ("Elle était déjà partie.", "She had already left."),
+            ("J'avais oublié mes clés.", "I'd forgotten my keys."),
+            ("On n'avait jamais vu la mer.", "We had never seen the sea."),
+            ("Il était fatigué parce qu'il avait mal dormi.", "He was tired because he had slept badly."),
+            ("Tu avais fini tes devoirs ?", "Had you finished your homework?"),
+        ],
+        [
+            ("Romain", "Tu as vu Julie à la fête ?", "Did you see Julie at the party?"),
+            ("Élise", "Non, quand je suis arrivée, elle était déjà rentrée.", "No, when I got there she'd already gone home."),
+            ("Romain", "Dommage. Elle avait préparé un gâteau pour toi.", "Shame. She'd made a cake for you."),
+            ("Élise", "Oh non ! Je ne savais pas qu'elle avait pensé à mon anniversaire.", "Oh no! I didn't know she had remembered my birthday."),
+        ],
+        [
+            gap("Quand je suis arrivé, ils ___ déjà mangé.", "When I arrived, they had already eaten.", ["avaient", "ont", "étaient"], "avaient",
+                "The eating came before the arriving, so it's the plus-que-parfait: avoir in the imparfait. « Manger » takes avoir, not être."),
+            gap("Elle ___ partie avant la fin.", "She had left before the end.", ["était", "avait", "est"], "était",
+                "« Partir » takes être, so the plus-que-parfait is « elle était partie »."),
+            gap("Je n'avais ___ vu un si beau paysage.", "I had never seen such a beautiful landscape.", ["jamais", "déjà", "pas encore de"], "jamais",
+                "« Ne… jamais » goes around the auxiliary: « je n'avais jamais vu »."),
+            reply("Pourquoi tu n'es pas entré ?", "Why didn't you go in?",
+                  ["J'avais oublié mes clés.", "J'oublierai mes clés.", "J'oublie mes clés."], "J'avais oublié mes clés.",
+                  "I'd forgotten my keys.",
+                  "Forgetting the keys happened before not going in, so the plus-que-parfait fits. The other two are the future and the present."),
+            build("Elle était déjà partie.", "She had already left.", extra=["avait"]),
+            build("J'avais oublié mes clés.", "I'd forgotten my keys.", extra=["ai"]),
+            translate("We had never seen the sea.", "Nous n'avions jamais vu la mer.", accept=["On n'avait jamais vu la mer."],
+                      why="« Avoir » in the imparfait plus the participle, with « ne… jamais » around the auxiliary."),
+        ],
+        more=[
+            section("Background to a story", "L'arrière-plan d'un récit",
+                    "In a story told in the passé composé and the imparfait, the plus-que-parfait explains what had happened before: "
+                    "« Il pleuvait. Je n'avais pas pris de parapluie. »",
+                    [
+                        ("Il pleuvait, et je n'avais pas pris de parapluie.", "It was raining, and I hadn't taken an umbrella."),
+                        ("La veille, on avait beaucoup marché.", "The day before, we had walked a lot."),
+                        ("Ils s'étaient rencontrés à Lyon dix ans plus tôt.", "They had met in Lyon ten years earlier."),
+                    ]),
+            section("After si and in reported speech", "Après si et dans le discours rapporté",
+                    "« Si » + plus-que-parfait is a regret about the past: « si j'avais su ! » (if only I'd known!). In reported speech, "
+                    "a passé composé becomes a plus-que-parfait: « J'ai fini » becomes « il a dit qu'il avait fini ».",
+                    [
+                        ("Si j'avais su, je serais venu plus tôt.", "If I'd known, I'd have come earlier."),
+                        ("Il m'a dit qu'il avait trouvé un appartement.", "He told me he had found a flat."),
+                        ("Elle pensait qu'on était déjà partis.", "She thought we had already left."),
+                    ]),
+        ],
+    ),
+]
+
+B2 = [
+    lesson(
+        "b2-dont-lequel", "Use dont and lequel", "Les relatifs dont et lequel",
+        "Link ideas with dont, lequel and its forms.",
+        "Relier des idées avec dont, lequel et ses formes.",
+        "« Dont » stands for « de » and what follows it: « le livre dont je parle » (parler de), « l'homme dont la fille est actrice » "
+        "(whose). After other prepositions, use « lequel, laquelle, lesquels, lesquelles », which agree with the noun: « la table sur "
+        "laquelle ». With « à » and « de » they merge: « auquel », « duquel ». For people, « qui » after a preposition is more usual: "
+        "« l'ami avec qui je voyage ».",
+        "besoin #lx-souvenir-verb raison projet entreprise problème tenir",
+        [
+            ("C'est le livre dont tout le monde parle.", "It's the book everyone is talking about."),
+            ("Voilà l'outil dont tu as besoin.", "Here's the tool you need.", "Avoir besoin de, so dont."),
+            ("J'ai un ami dont la sœur est pilote.", "I have a friend whose sister is a pilot."),
+            ("La raison pour laquelle je suis venu est simple.", "The reason I came is simple."),
+            ("C'est un projet auquel je tiens beaucoup.", "It's a project I really care about.", "Tenir à, so auquel."),
+            ("Les collègues avec qui je travaille sont sympas.", "The colleagues I work with are nice."),
+        ],
+        [
+            ("La directrice", "Quel est le problème dont vous vouliez me parler ?", "What's the problem you wanted to talk to me about?"),
+            ("Karim", "C'est le logiciel avec lequel on gère les commandes. Il plante tout le temps.",
+             "It's the software we manage orders with. It keeps crashing."),
+            ("La directrice", "Appelez l'entreprise chez laquelle on l'a acheté.", "Call the company we bought it from."),
+            ("Karim", "Justement, le technicien dont on m'a donné le numéro ne répond pas.",
+             "That's the thing: the technician whose number I was given isn't answering."),
+            ("La directrice", "Bon, j'appelle leur service client.", "Right, I'll call their customer service."),
+        ],
+        [
+            gap("C'est le film ___ je t'ai parlé.", "It's the film I told you about.", ["dont", "que", "duquel"], "dont",
+                "Parler de, so « dont »."),
+            gap("La chaise sur ___ tu es assis est cassée.", "The chair you're sitting on is broken.", ["laquelle", "lequel", "dont"], "laquelle",
+                "Sur, and chaise is feminine: « laquelle »."),
+            gap("C'est un problème ___ je pense souvent.", "It's a problem I often think about.", ["auquel", "dont", "lequel"], "auquel",
+                "Penser à, so à and lequel make « auquel »."),
+            gap("Mon voisin, ___ la fille est médecin, m'a aidé.", "My neighbour, whose daughter is a doctor, helped me.",
+                ["dont", "duquel", "que"], "dont", "Whose is « dont », and the noun after it keeps its article."),
+            reply("Tu as tout ce qu'il te faut ?", "Have you got everything you need?",
+                  ["Oui, j'ai tout ce dont j'ai besoin.", "Oui, j'ai tout ce que j'ai besoin.", "Oui, j'ai tout ce qui j'ai besoin."],
+                  "Oui, j'ai tout ce dont j'ai besoin.", "Yes, I've got everything I need.",
+                  "Avoir besoin de, so « ce dont ». « Ce que j'ai besoin » is a common mistake."),
+            build("Voici l'entreprise pour laquelle je travaille.", "This is the company I work for.", extra=["dont"]),
+            build("C'est la personne dont je me souviens.", "That's the person I remember.", extra=["que"]),
+            translate("The reason I'm calling is simple.", "La raison pour laquelle j'appelle est simple.",
+                      accept=["La raison pour laquelle je vous appelle est simple.", "La raison pour laquelle je t'appelle est simple."]),
+        ],
+        more=[
+            section("Dont in detail", "Dont en détail",
+                    "Use dont with verbs and phrases built with de: parler de, avoir besoin de, se souvenir de, être fier de, avoir "
+                    "peur de. In whose sentences, the noun after dont keeps its article: « dont le frère », never « dont son frère ».",
+                    [
+                        ("C'est un moment dont je me souviendrai.", "It's a moment I'll remember."),
+                        ("Le chien dont j'ai peur habite en face.", "The dog I'm scared of lives opposite."),
+                        ("Une ville dont les rues sont étroites.", "A town whose streets are narrow."),
+                    ]),
+            section("Duquel or dont?", "Duquel ou dont ?",
+                    "When « de » is part of a longer preposition, such as près de, à côté de or au milieu de, dont doesn't work: "
+                    "use « duquel, de laquelle, desquels, desquelles ».",
+                    [
+                        ("Le parc près duquel j'habite est immense.", "The park I live near is huge."),
+                        ("La maison à côté de laquelle on s'est garés.", "The house we parked next to."),
+                        ("Les arbres au pied desquels on a pique-niqué.", "The trees we had our picnic under."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b2-passive", "Use the passive", "La voix passive",
+        "Use the passive, and the everyday ways French avoids it.",
+        "Employer le passif, et les tournures qui le remplacent à l'oral.",
+        "The passive is « être » in the right tense and a past participle that agrees with the subject: « la maison a été construite "
+        "en 1900 ». The doer comes after « par », or « de » with verbs of feeling: « il est aimé de tous ». French uses the passive "
+        "less than English. In speech, « on » is usually better (« on m'a volé mon vélo »), and some verbs use « se » (« ça se mange froid »).",
+        "construire voler annuler publier respecter peindre signer",
+        [
+            ("Le musée a été construit au dix-neuvième siècle.", "The museum was built in the nineteenth century."),
+            ("Ces tableaux ont été peints par Monet.", "These pictures were painted by Monet."),
+            ("La réunion est annulée.", "The meeting is cancelled."),
+            ("On m'a volé mon portefeuille.", "My wallet was stolen.",
+             "With voler, donner, dire and other verbs with à, English passives like I was told become on: « on m'a dit »."),
+            ("Ce vin se boit frais.", "This wine is drunk chilled."),
+            ("Elle est respectée de tous ses collègues.", "She is respected by all her colleagues."),
+        ],
+        [
+            ("Lina", "Tu as vu ? Le pont va être fermé pendant six mois.", "Have you seen? The bridge is going to be closed for six months."),
+            ("Hugo", "Oui, la décision a été prise par la mairie hier.", "Yes, the decision was taken by the council yesterday."),
+            ("Lina", "Et on fait comment pour aller travailler ?", "And how are we supposed to get to work?"),
+            ("Hugo", "Des bus seront mis en place, apparemment.", "Buses will be laid on, apparently."),
+            ("Lina", "On nous a déjà promis ça l'année dernière…", "We were promised that last year…"),
+        ],
+        [
+            gap("La lettre a été ___ par la directrice.", "The letter was signed by the director.", ["signée", "signé", "signer"], "signée",
+                "In the passive, the participle agrees with the subject: la lettre, so signée."),
+            gap("Il est aimé ___ tout le monde.", "He is loved by everyone.", ["de", "par", "pour"], "de",
+                "With verbs of feeling such as aimer, respecter and détester, the doer usually takes « de »."),
+            gap("___ m'a dit que le magasin était fermé.", "I was told the shop was closed.", ["On", "Il", "Elle"], "On",
+                "Dire takes à, so the person told can't be the subject of a passive: use « on »."),
+            gap("Les travaux ___ terminés l'année prochaine.", "The work will be finished next year.", ["seront", "auront", "sont été"], "seront",
+                "Future passive: être in the future, « seront »."),
+            reply("Qu'est-ce qui est arrivé à ta voiture ?", "What happened to your car?",
+                  ["On me l'a volée.", "Elle m'a été volée par on.", "Je suis volé ma voiture."], "On me l'a volée.",
+                  "It was stolen.", "In speech, « on » with an active verb is the natural way."),
+            build("Le pont a été construit en 1890.", "The bridge was built in 1890.", extra=["par"]),
+            build("Ce plat se mange chaud.", "This dish is eaten hot.", extra=["est"]),
+            translate("French is spoken here.", "On parle français ici.",
+                      accept=["Ici, on parle français.", "Le français est parlé ici.", "Le français se parle ici."]),
+        ],
+        more=[
+            section("Every tense", "Le passif à tous les temps",
+                    "Only être changes tense; the participle stays the same and agrees with the subject.",
+                    [
+                        ("Les résultats seront publiés lundi.", "The results will be published on Monday."),
+                        ("Le suspect était recherché depuis des mois.", "The suspect had been wanted for months."),
+                        ("Il faut que le dossier soit envoyé avant midi.", "The file has to be sent before noon."),
+                    ]),
+            section("Avoiding the passive", "Éviter le passif",
+                    "Three common ways round it: « on » with an active verb, a « se » verb for how things are done, or « se faire » "
+                    "and an infinitive for something that happens to someone.",
+                    [
+                        ("On parle français au Québec.", "French is spoken in Quebec."),
+                        ("Ça ne se fait pas.", "That isn't done."),
+                        ("Il s'est fait arrêter par la police.", "He got arrested by the police."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b2-futur-anterieur", "Say what will have happened", "Le futur antérieur",
+        "Say what will be done by a point in the future, and guess about the past.",
+        "Dire ce qui sera fait à un moment donné et faire des suppositions sur le passé.",
+        "The futur antérieur is avoir or être in the future and a past participle: « j'aurai fini », « elle sera partie ». It says "
+        "one future action will be complete before another, or before a time: « j'aurai fini avant midi ». After « quand, dès que, "
+        "lorsque, une fois que », French needs it where English uses the present perfect: « appelle-moi quand tu seras arrivé ». It "
+        "can also guess why something has happened: « il aura raté son train ».",
+        "finir partir arriver terminer oublier déménager emballer",
+        [
+            ("J'aurai fini ce rapport avant vendredi.", "I'll have finished this report before Friday."),
+            ("Appelle-moi quand tu seras arrivée.", "Call me when you've arrived."),
+            ("Dès qu'il aura mangé, il ira se coucher.", "As soon as he's eaten, he'll go to bed."),
+            ("Dans dix ans, on aura remboursé la maison.", "In ten years we'll have paid off the house."),
+            ("Elle n'est pas là ? Elle aura oublié.", "She's not here? She must have forgotten.",
+             "A guess about the past, slightly formal; in everyday speech, « elle a dû oublier »."),
+            ("Une fois que vous aurez rempli le formulaire, envoyez-le-nous.", "Once you've filled in the form, send it to us."),
+        ],
+        [
+            ("Anne", "Tu crois qu'on aura tout emballé avant samedi ?", "Do you think we'll have packed everything before Saturday?"),
+            ("Bruno", "Si on s'y met ce soir, oui. Quand on aura fermé les cartons, j'appellerai les déménageurs.",
+             "If we get going tonight, yes. When we've sealed the boxes, I'll call the removal firm."),
+            ("Anne", "Et les clés ? Le propriétaire les veut pour lundi.", "And the keys? The landlord wants them by Monday."),
+            ("Bruno", "Ne t'inquiète pas, on sera partis bien avant.", "Don't worry, we'll have left well before then."),
+            ("Anne", "Dans une semaine, on aura oublié tout ce stress !", "In a week, we'll have forgotten all this stress!"),
+        ],
+        [
+            gap("Nous partirons quand vous ___ fini.", "We'll leave when you've finished.", ["aurez", "avez", "aviez"], "aurez",
+                "Both actions are in the future and yours comes first, so the futur antérieur: vous aurez fini."),
+            gap("À 20 heures, elle ___ partie.", "By 8 p.m., she'll have left.", ["sera", "aura", "est"], "sera",
+                "Partir takes être, so the futur antérieur is « elle sera partie »."),
+            gap("Une fois que tu ___ la vaisselle, tu pourras sortir.", "Once you've done the washing-up, you can go out.",
+                ["auras fait", "as fait", "feras"], "auras fait", "After une fois que, with a result in the future: tu auras fait."),
+            gap("Il ne répond pas ? Il ___ son téléphone chez lui.", "He's not answering? He must have left his phone at home.",
+                ["aura laissé", "laissera", "avait laissé"], "aura laissé", "A guess about what has happened: « il aura laissé »."),
+            reply("Tu viens dîner ce soir ?", "Are you coming to dinner tonight?",
+                  ["Oui, dès que j'aurai fini mon travail.", "Oui, dès que j'aurais fini mon travail.", "Oui, dès que j'avais fini mon travail."],
+                  "Oui, dès que j'aurai fini mon travail.", "Yes, as soon as I've finished work.",
+                  "Dès que, with a future action that comes first: j'aurai fini. J'aurais, with an s, is the conditional."),
+            build("Elle sera rentrée avant minuit.", "She'll be back before midnight.", extra=["aura"]),
+            build("Nous aurons fini dans une heure.", "We'll have finished in an hour.", extra=["serons"]),
+            translate("Call me when you've arrived.", "Appelle-moi quand tu seras arrivé.",
+                      accept=["Appelle-moi quand tu seras arrivée.", "Appelez-moi quand vous serez arrivé.", "Appelez-moi quand vous serez arrivée.",
+                              "Appelez-moi quand vous serez arrivés.", "Appelez-moi quand vous serez arrivées.",
+                              "Appelle-moi dès que tu seras arrivé.", "Appelle-moi dès que tu seras arrivée."]),
+        ],
+        more=[
+            section("After quand and dès que", "Après quand et dès que",
+                    "When both actions are in the future and one comes first, the first is in the futur antérieur and the second in "
+                    "the future. English uses the present or present perfect here; French doesn't.",
+                    [
+                        ("Quand j'aurai trouvé un travail, je déménagerai.", "When I've found a job, I'll move."),
+                        ("Lorsque vous aurez terminé, posez vos stylos.", "When you've finished, put your pens down."),
+                        ("Je te le rendrai dès que je l'aurai lu.", "I'll give it back to you as soon as I've read it."),
+                    ]),
+            section("Guessing and looking back", "Supposer et faire le bilan",
+                    "The futur antérieur can explain something with a likely cause, or look back on a period as if from its end.",
+                    [
+                        ("Il est en retard. Il aura manqué son bus.", "He's late. He must have missed his bus."),
+                        ("On se sera mal compris.", "We must have misunderstood each other."),
+                        ("Il aura passé sa vie à attendre.", "He will have spent his life waiting.", "Often used in writing to sum up a life or a career."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b2-faire-faire", "Have something done", "Faire faire quelque chose",
+        "Say you have something done, or make someone do something.",
+        "Dire qu'on fait faire quelque chose, ou qu'on fait agir quelqu'un.",
+        "« Faire » and an infinitive means to have something done or to make someone do it: « je fais réparer ma voiture » (I'm having "
+        "my car repaired), « il me fait rire » (he makes me laugh). Pronouns go before « faire », not before the infinitive: « je la "
+        "fais réparer ». « Se faire » and an infinitive is for things done to you or for you: « je me suis fait couper les cheveux ». "
+        "« Laisser » works the same way: « laisse-moi parler ».",
+        "réparer couper rire laisser laver signer attendre",
+        [
+            ("Je fais réparer mon vélo.", "I'm having my bike repaired."),
+            ("Tu me fais rire !", "You make me laugh!"),
+            ("Elle s'est fait couper les cheveux.", "She had her hair cut.", "Fait doesn't agree when an infinitive follows."),
+            ("Ne me fais pas attendre.", "Don't keep me waiting."),
+            ("Ils font construire une maison.", "They're having a house built."),
+            ("Laisse-moi finir, s'il te plaît.", "Let me finish, please."),
+        ],
+        [
+            ("Le garagiste", "Bonjour, qu'est-ce qui ne va pas ?", "Hello, what's the problem?"),
+            ("La cliente", "Les freins font un bruit bizarre. Je voudrais les faire vérifier.", "The brakes are making a strange noise. I'd like to have them checked."),
+            ("Le garagiste", "D'accord. Vous voulez qu'on fasse aussi la vidange ?", "OK. Do you want us to do an oil change as well?"),
+            ("La cliente", "Oui, je ne l'ai pas fait faire depuis un an.", "Yes, I haven't had one done for a year."),
+            ("Le garagiste", "Très bien. Je vous fais signer le devis et on s'en occupe.", "Fine. I'll get you to sign the quote and we'll see to it."),
+        ],
+        [
+            gap("Je ___ installer une nouvelle cuisine.", "I'm having a new kitchen put in.", ["fais", "suis", "laisse"], "fais",
+                "To have something done: faire and an infinitive."),
+            gap("Ma voiture ? Je ___ fais laver demain.", "My car? I'm having it washed tomorrow.", ["la", "lui", "me"], "la",
+                "The pronoun goes before faire: « je la fais laver »."),
+            gap("Elle s'est ___ teindre les cheveux.", "She had her hair dyed.", ["fait", "faite", "faits"], "fait",
+                "Fait never agrees when an infinitive follows."),
+            gap("Ce film nous a fait ___ toute la soirée.", "That film made us laugh all evening.", ["rire", "ri", "rions"], "rire",
+                "Faire is followed by an infinitive: rire."),
+            reply("Tu as coupé tes cheveux toi-même ?", "Did you cut your hair yourself?",
+                  ["Non, je me les suis fait couper.", "Non, je les ai faits coupés.", "Non, je me suis coupé par le coiffeur."],
+                  "Non, je me les suis fait couper.", "No, I had it cut.",
+                  "Se faire and an infinitive, with les before the verb and no agreement on fait."),
+            build("Je vais faire réparer la machine à laver.", "I'm going to get the washing machine repaired.", extra=["être"]),
+            build("Ne me fais pas rire.", "Don't make me laugh.", extra=["à"]),
+            translate("I had my hair cut.", "Je me suis fait couper les cheveux."),
+        ],
+        more=[
+            section("Who does it?", "Qui fait l'action ?",
+                    "When the infinitive has no object, the person doing it is a direct object: « je la fais travailler ». When the "
+                    "infinitive has its own object, the person takes « à » or « par »: « je fais lire le texte aux élèves », and as a "
+                    "pronoun, « je leur fais lire le texte ».",
+                    [
+                        ("Le prof fait travailler ses élèves.", "The teacher makes his pupils work."),
+                        ("La prof fait lire un poème aux élèves.", "The teacher has the pupils read a poem."),
+                        ("Je lui ai fait goûter le fromage.", "I had him taste the cheese."),
+                    ]),
+            section("Se faire", "Se faire + infinitif",
+                    "« Se faire » and an infinitive is for things done to you, wanted or not. It is a common way to avoid the passive in speech.",
+                    [
+                        ("Je me suis fait voler mon téléphone.", "I had my phone stolen."),
+                        ("Il s'est fait renvoyer.", "He got fired."),
+                        ("Tu vas te faire gronder !", "You're going to get told off!"),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b2-subjunctive-past", "The past subjunctive", "Le subjonctif passé",
+        "Use the past subjunctive for something already done, after feelings, doubts and bien que.",
+        "Employer le subjonctif passé pour une action déjà accomplie, après un sentiment, un doute ou bien que.",
+        "The past subjunctive is avoir or être in the subjunctive plus the participle: « que j'aie fini », « qu'elle soit partie ». Use it "
+        "after the usual subjunctive triggers when the action came first: « je suis content que tu sois venu » (you came, I'm glad). "
+        "Compare « je suis content que tu viennes » (you're coming, or about to). It also says something must be done by a set time: "
+        "« il faut que tu aies fini avant midi ».",
+        "content dommage regretter surprendre étonner #bien-que",
+        [
+            ("Je suis content que tu sois venu.", "I'm glad you came."),
+            ("C'est dommage qu'elle soit partie si tôt.", "It's a shame she left so early."),
+            ("Je regrette que vous n'ayez pas pu venir.", "I'm sorry you couldn't come."),
+            ("Je ne crois pas qu'il ait compris.", "I don't think he understood."),
+            ("Bien qu'il ait beaucoup travaillé, il a raté l'examen.", "Although he worked hard, he failed the exam."),
+            ("Il faut que tu aies fini avant midi.", "You have to be finished by noon."),
+        ],
+        [
+            ("Nora", "Je suis désolée que tu aies attendu si longtemps.", "I'm sorry you waited so long."),
+            ("Fabien", "Ce n'est rien. Je suis surtout content que tu sois arrivée sans problème.", "It's nothing. I'm mostly glad you got here safely."),
+            ("Nora", "Le train s'est arrêté une heure. Je ne pense pas qu'ils aient donné d'explication.", "The train stopped for an hour. I don't think they gave any explanation."),
+            ("Fabien", "Classique. Allez, viens, il faut qu'on soit rentrés avant la pluie.", "Typical. Come on, we need to be home before the rain."),
+        ],
+        [
+            gap("Je suis ravie que vous ___ venus.", "I'm delighted you came.", ["soyez", "êtes", "ayez"], "soyez",
+                "After « je suis ravie que », the subjunctive. « Venir » takes être, so it's « que vous soyez venus »."),
+            gap("C'est dommage qu'il n'___ pas pu venir.", "It's a shame he couldn't come.", ["ait", "a", "est"], "ait",
+                "« C'est dommage que » takes the subjunctive: « qu'il ait pu ». « Pouvoir » takes avoir."),
+            gap("Bien qu'elle ___ tout préparé, la fête a été annulée.", "Although she had prepared everything, the party was cancelled.", ["ait", "a", "avait"], "ait",
+                "« Bien que » always takes the subjunctive, here the past subjunctive for something done first."),
+            reply("Je suis arrivé en retard, désolé.", "I got here late, sorry.",
+                  ["Ce n'est pas grave, je suis content que tu sois venu.", "Je suis content que tu es venu.", "Je suis content que tu viendras."],
+                  "Ce n'est pas grave, je suis content que tu sois venu.", "Never mind, I'm glad you came.",
+                  "« Je suis content que » takes the subjunctive, and the coming is done, so it's the past subjunctive: « que tu sois venu »."),
+            build("Je suis content que tu sois venu.", "I'm glad you came.", extra=["es"]),
+            build("Je ne crois pas qu'il ait compris.", "I don't think he understood.", extra=["a"]),
+            translate("I'm sorry you waited.", "Je suis désolé que tu aies attendu.",
+                      accept=["Je suis désolée que tu aies attendu.", "Je suis désolé que vous ayez attendu.", "Je suis désolée que vous ayez attendu.",
+                              "Désolé que tu aies attendu.", "Désolée que tu aies attendu."],
+                      why="« Être désolé que » takes the subjunctive; the waiting is over, so « que tu aies attendu »."),
+        ],
+        more=[
+            section("Present or past?", "Présent ou passé ?",
+                    "The present subjunctive is for something at the same time or later than the main verb; the past subjunctive for "
+                    "something earlier. The tense of the main verb doesn't decide it.",
+                    [
+                        ("Je suis heureuse qu'il vienne demain.", "I'm happy he's coming tomorrow."),
+                        ("Je suis heureuse qu'il soit venu hier.", "I'm happy he came yesterday."),
+                        ("J'étais déçu qu'ils ne m'aient pas appelé.", "I was disappointed they hadn't called me."),
+                    ]),
+            section("Doubt about the past", "Douter du passé",
+                    "« Je ne pense pas que », « je doute que » and « il est possible que » take the subjunctive, so a doubt about something "
+                    "that already happened takes the past subjunctive.",
+                    [
+                        ("Je doute qu'elle ait reçu mon message.", "I doubt she got my message."),
+                        ("Il est possible qu'on se soit trompés de rue.", "We may have got the wrong street."),
+                        ("Je ne pense pas qu'ils aient fini.", "I don't think they've finished."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b2-agreement", "Past participle agreement with avoir", "L'accord du participe passé avec avoir",
+        "Make a participle agree when its direct object comes before avoir.",
+        "Accorder le participe passé quand le complément d'objet direct est placé avant avoir.",
+        "With avoir, the participle normally doesn't change: « j'ai pris la photo ». It agrees only when the direct object comes before "
+        "it, as a pronoun or after « que »: « je l'ai prise », « les photos que j'ai prises ». You hear the difference with participles "
+        "ending in a consonant, such as prise, faite, écrite, mise and ouverte. It doesn't agree with « en » or with an indirect object "
+        "(« je leur ai parlé »).",
+        "écrire prendre ouvrir mettre faire",
+        [
+            ("Les photos que j'ai prises sont floues.", "The photos I took are blurred."),
+            ("Ta lettre ? Je l'ai lue hier.", "Your letter? I read it yesterday."),
+            ("Quelle robe as-tu choisie ?", "Which dress did you choose?"),
+            ("La porte, qui l'a ouverte ?", "The door, who opened it?"),
+            ("Je les ai vues au marché.", "I saw them at the market (two women)."),
+            ("Des pommes ? J'en ai acheté deux kilos.", "Apples? I bought two kilos."),
+        ],
+        [
+            ("Agathe", "Tu as fini les lettres que je t'ai données ?", "Have you finished the letters I gave you?"),
+            ("Victor", "Oui, je les ai toutes écrites ce matin.", "Yes, I wrote them all this morning."),
+            ("Agathe", "Et les clés de la salle, tu les as mises où ?", "And the keys to the room, where did you put them?"),
+            ("Victor", "Je les ai laissées sur ton bureau.", "I left them on your desk."),
+        ],
+        [
+            gap("Les fleurs que tu m'as ___ sont magnifiques.", "The flowers you gave me are beautiful.", ["offertes", "offert", "offerts"], "offertes",
+                "The direct object, « les fleurs », comes before the verb through « que », and it's feminine plural: offertes."),
+            gap("Ma valise ? Je l'ai ___ dans la voiture.", "My suitcase? I put it in the car.", ["mise", "mis", "mises"], "mise",
+                "« L' » stands for « ma valise », feminine singular, and comes before the verb, so « mise »."),
+            gap("J'ai ___ une lettre à ma grand-mère.", "I wrote a letter to my grandmother.", ["écrit", "écrite", "écrites"], "écrit",
+                "The object comes after the verb here, so the participle stays as it is."),
+            gap("Mes sœurs ? Je leur ai ___ hier.", "My sisters? I phoned them yesterday.", ["téléphoné", "téléphonées", "téléphonés"], "téléphoné",
+                "« Leur » is an indirect object (téléphoner à quelqu'un), so there's no agreement."),
+            reply("Tu as vu mes lunettes ?", "Have you seen my glasses?",
+                  ["Oui, je les ai mises sur la table.", "Oui, je les ai mis sur la table.", "Oui, je les ai mise sur la table."],
+                  "Oui, je les ai mises sur la table.", "Yes, I put them on the table.",
+                  "« Les » stands for « les lunettes », feminine plural, and comes before the verb: mises."),
+            build("Les photos que j'ai prises sont floues.", "The photos I took are blurred.", extra=["pris"]),
+            build("Je l'ai lue hier.", "I read it yesterday.", extra=["lu"]),
+            translate("The decision we made.", "La décision que nous avons prise.", accept=["La décision qu'on a prise."],
+                      why="« La décision » comes before the verb through « que », so the participle agrees: prise."),
+        ],
+        more=[
+            section("Hearing it", "L'entendre",
+                    "Most participles sound the same with or without the agreement (mangé, mangée). Those ending in a consonant change "
+                    "the sound: pris, prise; fait, faite; mis, mise; dit, dite; écrit, écrite; ouvert, ouverte.",
+                    [
+                        ("La tarte, c'est moi qui l'ai faite.", "The tart, I made it."),
+                        ("Les choses qu'il a dites m'ont blessée.", "The things he said hurt me."),
+                        ("Cette lettre, c'est lui qui l'a écrite.", "That letter, he's the one who wrote it."),
+                    ]),
+            section("No agreement", "Pas d'accord",
+                    "No agreement with « en », with an indirect object, or when the object comes after the verb. Faire followed by an "
+                    "infinitive never agrees.",
+                    [
+                        ("Des fraises ? J'en ai trop mangé.", "Strawberries? I ate too many."),
+                        ("Je leur ai écrit la semaine dernière.", "I wrote to them last week."),
+                        ("La maison qu'ils ont fait construire est immense.", "The house they had built is huge."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b2-purpose", "Saying why: purpose", "Exprimer le but",
+        "Say what you do something for, with pour, afin de, de peur de, de façon à and en vue de.",
+        "Dire dans quel but on fait quelque chose, avec pour, afin de, de peur de, de façon à et en vue de.",
+        "With one subject, use a preposition and the infinitive: « je travaille pour payer mes études ». With two subjects, use « que » and "
+        "the subjunctive: « je t'explique pour que tu comprennes ». « Afin de » and « afin que » are the more formal « pour ». « De peur de » "
+        "and « de peur que » give a purpose to avoid: so as not to, for fear that.",
+        "#afin-de #de-peur-que #dans-le-but-de #en-vue-de but objectif viser façon",
+        [
+            ("Je fais des économies pour partir en voyage.", "I'm saving up to go travelling."),
+            ("Je vous écris afin de confirmer notre rendez-vous.", "I am writing to confirm our appointment."),
+            ("Parle doucement pour que le bébé ne se réveille pas.", "Speak quietly so the baby doesn't wake up."),
+            ("Il est parti tôt de peur de rater son train.", "He left early for fear of missing his train."),
+            ("Range tes affaires de façon à laisser le passage.", "Put your things away so as to leave room to get past."),
+            ("Elle suit des cours en vue d'un examen.", "She's taking classes with an exam in mind."),
+        ],
+        [
+            ("Inès", "Pourquoi tu apprends l'allemand ?", "Why are you learning German?"),
+            ("Paul", "Pour travailler à Berlin l'année prochaine.", "To work in Berlin next year."),
+            ("Inès", "Ah, et tu prends des cours ?", "Oh, and are you taking classes?"),
+            ("Paul", "Oui, le soir, afin que mon niveau soit correct avant de partir.", "Yes, in the evenings, so that my level is decent before I go."),
+        ],
+        [
+            gap("Je t'explique ___ tu comprennes.", "I'm explaining so that you understand.", ["pour que", "pour", "parce que"], "pour que",
+                "Two different subjects (je, tu), so « pour que » with the subjunctive. « Parce que » gives a cause, not a purpose."),
+            gap("Il travaille le samedi ___ gagner un peu plus.", "He works on Saturdays to earn a bit more.", ["pour", "pour que", "afin que"], "pour",
+                "One subject (il works, il earns), so « pour » with the infinitive."),
+            gap("Prends un parapluie, de peur qu'il ___.", "Take an umbrella, in case it rains.", ["pleuve", "pleut", "pleuvra"], "pleuve",
+                "« De peur que » takes the subjunctive. In careful writing it often adds « ne »: de peur qu'il ne pleuve."),
+            reply("Pourquoi vous partez si tôt ?", "Why are you leaving so early?",
+                  ["Pour éviter les bouchons.", "Parce que pour les bouchons.", "Afin que les bouchons."], "Pour éviter les bouchons.",
+                  "To avoid the traffic jams.",
+                  "« Pour » + infinitive gives the purpose. The other two aren't complete sentences."),
+            build("Je vous écris afin de confirmer notre rendez-vous.", "I am writing to confirm our appointment.", extra=["que"]),
+            build("Parle doucement pour que le bébé dorme.", "Speak quietly so the baby can sleep.", extra=["dort"]),
+            translate("I'm saving money to buy a car.", "J'économise pour acheter une voiture.",
+                      accept=["Je fais des économies pour acheter une voiture.", "J'économise pour m'acheter une voiture.",
+                              "Je fais des économies pour m'acheter une voiture.", "Je mets de l'argent de côté pour acheter une voiture.",
+                              "J'économise pour acheter un char.", "Je fais des économies pour acheter un char."],
+                      why="One subject, so « pour » + infinitive."),
+        ],
+        more=[
+            section("Formal purpose", "Le but dans un registre soutenu",
+                    "In writing, « afin de », « dans le but de » and « en vue de » are common. « En vue de » is followed by a noun or an "
+                    "infinitive, « dans le but de » by an infinitive.",
+                    [
+                        ("Nous avons réorganisé le service afin d'améliorer l'accueil.", "We reorganised the department to improve how visitors are received."),
+                        ("Ce projet a été lancé dans le but de réduire les déchets.", "This project was launched with the aim of reducing waste."),
+                        ("Des travaux sont prévus en vue de l'ouverture du musée.", "Work is planned ahead of the museum's opening."),
+                    ]),
+            section("Casual purpose", "Le but dans la langue courante",
+                    "In conversation, « pour » covers almost everything. « Histoire de » + infinitive is a casual just to, mostly heard in France.",
+                    [
+                        ("On est passés, histoire de dire bonjour.", "We dropped by, just to say hello."),
+                        ("Je l'ai appelé pour savoir comment il allait.", "I called him to find out how he was."),
+                        ("Je te le dis pour que tu sois prévenu.", "I'm telling you so you're warned."),
+                    ]),
+        ],
+    ),
+]
+
+C1 = [
+    lesson(
+        "c1-possessive-pronouns", "Say mine and yours in a debate", "Les pronoms possessifs",
+        "Compare views and things with le mien, le vôtre and celui de.",
+        "Comparer des points de vue et des choses avec le mien, le vôtre et celui de.",
+        "Possessive pronouns agree with the thing, like possessive adjectives: « le mien, la mienne, les miens, les miennes ». « Le "
+        "nôtre » and « le vôtre » have a circumflex, unlike « notre » and « votre », and their o is closed, as in « eau ». With « à » "
+        "and « de » they merge: « au mien », « du vôtre ». When the owner is a noun, use « celui de, celle de »: « mon avis et celui "
+        "de Marie ». In a discussion they let you set two positions side by side without repeating the noun.",
+        "avis point:nom argument position idée opinion faute",
+        [
+            ("Votre point de vue est intéressant, mais le mien est différent.", "Your point of view is interesting, but mine is different."),
+            ("Nos arguments sont plus solides que les leurs.", "Our arguments are stronger than theirs."),
+            ("Mon idée rejoint la vôtre sur un point.", "My idea agrees with yours on one point."),
+            ("Je préfère ma méthode à celle de mon collègue.", "I prefer my method to my colleague's."),
+            ("À chacun le sien.", "To each their own."),
+            ("Je ne parle pas de votre projet, je parle du nôtre.", "I'm not talking about your project, I'm talking about ours."),
+        ],
+        [
+            ("Mme Roux", "Votre proposition coûte deux fois plus cher que la nôtre.", "Your proposal costs twice as much as ours."),
+            ("M. Blanc", "Certes, mais la nôtre règle le problème pour vingt ans ; la vôtre, pour cinq.",
+             "True, but ours solves the problem for twenty years; yours, for five."),
+            ("Mme Roux", "Vos chiffres ne correspondent pas aux miens.", "Your figures don't match mine."),
+            ("M. Blanc", "Les miens viennent du rapport de l'agence. D'où viennent les vôtres ?", "Mine come from the agency's report. Where do yours come from?"),
+            ("Mme Roux", "De celui du ministère, qui est plus récent.", "From the ministry's, which is more recent."),
+        ],
+        [
+            gap("Ton vélo est plus rapide que ___, mais il est plus lourd.", "Your bike is faster than mine, but it's heavier.",
+                ["le mien", "la mienne", "mon"], "le mien", "Vélo is masculine: « le mien ». « Mon » always needs a noun."),
+            gap("Nos résultats et ___ ne sont pas comparables.", "Our results and theirs aren't comparable.",
+                ["les leurs", "leurs", "les leur"], "les leurs", "Several results belonging to them: « les leurs », with an s."),
+            gap("Ma solution ressemble beaucoup à ___ de Paul.", "My solution is very like Paul's.", ["celle", "la sienne", "celui"], "celle",
+                "When the owner is a noun, use celle de; solution is feminine."),
+            gap("Je m'occupe de mes affaires, occupe-toi ___ tiennes.", "I'll mind my business, you mind yours.", ["des", "de", "les"], "des",
+                "S'occuper de and les tiennes merge into « des tiennes »."),
+            reply("Mes parents viennent dîner dimanche. Et les tiens ?", "My parents are coming to dinner on Sunday. What about yours?",
+                  ["Les miens sont en vacances.", "Mes sont en vacances.", "Les mien sont en vacances."], "Les miens sont en vacances.",
+                  "Mine are on holiday.", "Parents is masculine plural: « les miens »."),
+            build("Votre avis compte autant que le mien.", "Your opinion counts as much as mine.", extra=["mon"]),
+            build("Ce n'est pas ma faute, c'est la tienne.", "It's not my fault, it's yours.", extra=["ta"]),
+            translate("Our project is cheaper than theirs.", "Notre projet coûte moins cher que le leur.",
+                      accept=["Notre projet est moins cher que le leur."]),
+        ],
+        more=[
+            section("Forms and contractions", "Formes et contractions",
+                    "Each pronoun has four forms. With « à » and « de », « le » and « les » merge as usual: au mien, aux tiens, du "
+                    "sien, des leurs. A few set phrases use them too.",
+                    [
+                        ("Je pense à mes enfants et vous aux vôtres.", "I'm thinking of my children and you of yours."),
+                        ("Ce n'est pas ma faute, c'est la tienne.", "It's not my fault, it's yours."),
+                        ("Il a parlé de ses projets, pas des leurs.", "He talked about his plans, not theirs."),
+                        ("Chacun doit y mettre du sien.", "Everyone has to do their bit.", "A set phrase: y mettre du sien, to make an effort."),
+                    ]),
+            section("Celui de, celle de", "Celui de, celle de",
+                    "When the owner is a noun, use celui, celle, ceux or celles and de. Before qui or que, the same words mean the one "
+                    "who, the one that, those who.",
+                    [
+                        ("Mon analyse diffère de celle des experts.", "My analysis differs from the experts'."),
+                        ("Ce rapport est meilleur que celui de l'an dernier.", "This report is better than last year's."),
+                        ("Ceux qui critiquent proposent rarement mieux.", "Those who criticise rarely come up with anything better."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "c1-participles", "Participle clauses", "Les propositions participiales",
+        "Write compact sentences with participles: ayant fini, une fois arrivée, le repas terminé.",
+        "Écrire des phrases compactes avec des participes : ayant fini, une fois arrivée, le repas terminé.",
+        "Formal French often replaces a clause with a participle. The present participle (-ant) never changes: « les candidats "
+        "souhaitant s'inscrire » (who wish to register). « Ayant » or « étant » + participle says something was done first: « ayant fini, "
+        "il est sorti ». A past participle alone can open a sentence: « arrivée à la gare, elle a appelé un taxi ». The participle must "
+        "refer to the subject of the main verb, or the sentence says something you didn't mean.",
+        "terminer fatigant convaincant précédent #une-fois-que #etant-donne-que #compte-tenu-de",
+        [
+            ("Ayant terminé son rapport, il est parti en vacances.", "Having finished his report, he went on holiday."),
+            ("Les personnes souhaitant participer doivent s'inscrire.", "Those wishing to take part must register."),
+            ("Arrivée à la gare, elle a appelé un taxi.", "When she got to the station, she called a taxi."),
+            ("Une fois le contrat signé, les travaux pourront commencer.", "Once the contract is signed, work can begin."),
+            ("Le repas terminé, tout le monde est sorti.", "When the meal was over, everyone went outside."),
+            ("Étant donné les circonstances, la réunion est reportée.", "Given the circumstances, the meeting is postponed."),
+        ],
+        [
+            ("Clément", "Tu as relu mon courriel ? J'ai écrit : « Étant malade, le médecin m'a prescrit du repos. »", "Did you read over my email? I wrote: 'Being ill, the doctor prescribed me rest.'"),
+            ("Margaux", "Attention, là, c'est le médecin qui est malade !", "Careful, that says the doctor is ill!"),
+            ("Clément", "Ah oui. Alors : « Étant malade, j'ai dû rester chez moi. »", "Ah, right. So: 'Being ill, I had to stay at home.'"),
+            ("Margaux", "Voilà. Le sujet de la phrase doit être celui du participe.", "That's it. The subject of the sentence has to be the participle's."),
+        ],
+        [
+            gap("___ fini ses études, elle a voyagé un an.", "Having finished her studies, she travelled for a year.", ["Ayant", "Étant", "Avant"], "Ayant",
+                "« Finir » takes avoir, so the compound participle is « ayant fini ». « Étant » goes with verbs that take être."),
+            gap("___ partis tôt, nous avons évité les bouchons.", "Having left early, we avoided the traffic.", ["Étant", "Ayant", "En"], "Étant",
+                "« Partir » takes être, so it's « étant partis », agreeing with « nous »."),
+            gap("Les clients ___ un remboursement doivent remplir ce formulaire.", "Customers wanting a refund must fill in this form.", ["souhaitant", "souhaitants", "souhaités"], "souhaitant",
+                "The present participle never agrees: « souhaitant », even after a plural noun."),
+            gap("C'est un argument très ___.", "It's a very convincing argument.", ["convaincant", "convainquant", "convaincu"], "convaincant",
+                "The adjective is spelt « convaincant »; « convainquant » is the participle (en convainquant). « Convaincu » means convinced."),
+            reply("Cette phrase est-elle correcte : « En sortant du bus, la pluie a commencé » ?", "Is this sentence correct: 'Getting off the bus, the rain started'?",
+                  ["Non, c'est la pluie qui sortirait du bus. Il faut : « Quand je suis sorti du bus, il a commencé à pleuvoir. »", "Oui, c'est parfait.", "Oui, si on ajoute une virgule."],
+                  "Non, c'est la pluie qui sortirait du bus. Il faut : « Quand je suis sorti du bus, il a commencé à pleuvoir. »",
+                  "No, it says the rain got off the bus. It should be: 'When I got off the bus, it started to rain.'",
+                  "A participle or gérondif refers to the subject of the main verb. Here that subject is « la pluie », so the sentence doesn't say what was meant."),
+            build("Ayant terminé son rapport, il est parti.", "Having finished his report, he left.", extra=["étant"]),
+            build("Une fois le contrat signé, les travaux commencent.", "Once the contract is signed, the work starts.", extra=["que"]),
+            translate("Given the circumstances, the meeting is postponed.", "Étant donné les circonstances, la réunion est reportée.",
+                      accept=["Compte tenu des circonstances, la réunion est reportée.", "Vu les circonstances, la réunion est reportée.",
+                              "Étant donné les circonstances, la réunion est remise."],
+                      why="« Étant donné » + noun (given) doesn't agree in everyday use. « Compte tenu de » and « vu » work too."),
+        ],
+        more=[
+            section("Participle or adjective?", "Participe ou adjectif ?",
+                    "Some -ant words are spelt differently as adjectives: fatiguant and fatigant (tiring), convainquant and convaincant, "
+                    "provoquant and provocant, précédant and précédent, différant and différent, négligeant and négligent. The adjective "
+                    "agrees; the participle doesn't.",
+                    [
+                        ("Cette journée a été très fatigante.", "Today was very tiring."),
+                        ("En fatiguant les joueurs, l'entraîneur prend un risque.", "By tiring the players, the coach is taking a risk."),
+                        ("La semaine précédant l'examen, il n'a pas dormi.", "The week before the exam, he didn't sleep."),
+                    ]),
+            section("The absolute participle", "Le participe absolu",
+                    "A noun with its own participle sets the scene: « le repas terminé » (the meal over), « la nuit tombée » (once night had "
+                    "fallen). It belongs to written and formal French.",
+                    [
+                        ("La nuit tombée, les rues se sont vidées.", "Once night had fallen, the streets emptied."),
+                        ("Les vacances finies, chacun est rentré chez soi.", "With the holidays over, everyone went home."),
+                        ("Réflexion faite, j'accepte votre offre.", "On reflection, I accept your offer."),
+                    ]),
+        ],
+    ),
+]
+
+C2 = [
+    lesson(
+        "c2-literary-subjunctive", "The literary subjunctive", "Le subjonctif littéraire",
+        "Understand the imperfect and pluperfect subjunctive on their own: eût-il su, fût-ce, dût-il, qui l'eût cru.",
+        "Comprendre l'imparfait et le plus-que-parfait du subjonctif employés seuls : eût-il su, fût-ce, dût-il, qui l'eût cru.",
+        "At C1 you met « qu'il fût » after a main verb in the past. At C2 the same forms turn up on their own. With inversion, the "
+        "pluperfect subjunctive means 'had…' or 'even if…': « eût-il su la vérité » (had he known the truth). « Fût-ce » means 'even if it "
+        "were': « ne fût-ce qu'un instant » (if only for a moment). « Dût-il » means 'even if he had to'. The pluperfect subjunctive can also "
+        "stand for the past conditional: « il eût fallu » (it would have been necessary). Speech uses the conditional, so you need these "
+        "mainly to read, and to recognise a few set phrases.",
+        "falloir devoir:verbe savoir:verbe #ne-serait-ce-que #coute-que-coute #vaille-que-vaille",
+        [
+            ("Eût-il su la vérité, il aurait agi autrement.", "Had he known the truth, he would have acted differently."),
+            ("Il eût fallu partir plus tôt.", "We should have left earlier.", "« Il eût fallu » is the literary form of « il aurait fallu »."),
+            ("Restez, ne fût-ce qu'une heure.", "Stay, if only for an hour."),
+            ("Je le lui dirai, dût-il se fâcher.", "I'll tell him, even if it makes him angry."),
+            ("Coûte que coûte, nous finirons à temps.", "Whatever it takes, we'll finish on time."),
+            ("Qui l'eût cru ?", "Who would have thought it?"),
+        ],
+        [
+            ("Claire", "Tu as lu la fin du roman ? « Eût-il parlé, tout eût été sauvé. »", "Have you read the end of the novel? 'Had he spoken, all would have been saved.'"),
+            ("Victor", "C'est beau, mais je ne suis pas sûr de comprendre.", "It's beautiful, but I'm not sure I understand."),
+            ("Claire", "C'est : « s'il avait parlé, tout aurait été sauvé ». Même sens, mais plus littéraire.",
+             "It means 'if he had spoken, all would have been saved'. Same meaning, but more literary."),
+            ("Victor", "Il eût fallu me le dire plus tôt !", "You should have told me that sooner!"),
+        ],
+        [
+            gap("___-il su la vérité, il serait resté.", "Had he known the truth, he would have stayed.", ["Eût", "Eut", "Ait"], "Eût",
+                "The pluperfect subjunctive has a circumflex: « eût ». « Eut » without it is the passé simple, and « ait » is the present subjunctive, which never opens a condition."),
+            gap("Accordez-moi un moment, ne ___-ce qu'une minute.", "Give me a moment, if only a minute.", ["fût", "fut", "soit"], "fût",
+                "« Ne fût-ce que » (if only) uses the imperfect subjunctive, with a circumflex. « Ne serait-ce que » means the same in everyday French."),
+            gap("Il ___ fallu prévenir les voisins.", "The neighbours should have been warned.", ["eût", "eut", "eusse"], "eût",
+                "« Il eût fallu » is the literary « il aurait fallu », with the circumflex of the subjunctive. « Eusse » goes with « je »."),
+            gap("Je finirai ce livre, ___-il me prendre des années.", "I'll finish this book, even if it takes me years.", ["dût", "dut", "doit"], "dût",
+                "« Dût-il » (even if it should) is the imperfect subjunctive of « devoir », with a circumflex."),
+            reply("Qui l'eût cru ?", "Who would have thought it?",
+                  ["Personne, c'est une vraie surprise.", "Je l'ai cru hier.", "Il l'eut cru."], "Personne, c'est une vraie surprise.",
+                  "No one, it's a real surprise.", "« Qui l'eût cru ? » means who would have believed it: it expects surprise, not an answer."),
+            build("Il eût fallu partir plus tôt.", "We should have left earlier.", extra=["eut"]),
+            build("Restez, ne fût-ce qu'une heure.", "Stay, if only for an hour.", extra=["fut"]),
+            translate("Who would have thought it?", "Qui l'aurait cru ?", accept=["Qui l'eût cru ?", "Qui aurait cru ça ?", "Qui l'aurait pensé ?"],
+                      why="Everyday French says « qui l'aurait cru ? »; « qui l'eût cru ? » is the literary form, still used for effect."),
+        ],
+        more=[
+            section("Inversion instead of si", "L'inversion à la place de si",
+                    "In careful writing, a subjunctive with inversion replaces « si »: « eût-il su » = « s'il avait su », « fût-il le meilleur » "
+                    "= « même s'il était le meilleur ». The other half of the sentence is in the conditional or, more literary still, the "
+                    "pluperfect subjunctive again.",
+                    [
+                        ("Eussé-je été prévenu, je serais venu.", "Had I been told, I would have come.", "With « je », the e becomes é: « eussé-je »."),
+                        ("Fût-il le meilleur, il ne serait pas choisi.", "Even if he were the best, he wouldn't be chosen."),
+                        ("S'il avait su, il serait resté.", "If he had known, he would have stayed.", "The everyday version."),
+                    ]),
+            section("Set phrases you'll hear", "Les tournures figées",
+                    "A few subjunctive forms live on in set phrases, where no one thinks of them as literary: « coûte que coûte » (whatever it "
+                    "takes), « vaille que vaille » (somehow or other), « soit dit en passant » (incidentally), « qui l'eût cru ? » (who'd have "
+                    "thought it?), « ne fût-ce que » (if only).",
+                    [
+                        ("Il faut réussir coûte que coûte.", "We have to succeed whatever it takes."),
+                        ("Soit dit en passant, il ne m'a jamais remboursé.", "Incidentally, he never paid me back."),
+                        ("On a continué vaille que vaille.", "We carried on somehow or other."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "c2-inversion", "Stylistic inversion", "L'inversion stylistique",
+        "Put the subject after the verb where careful French expects it: after peut-être, sans doute, à peine and aussi, after a quotation and in relative clauses.",
+        "Placer le sujet après le verbe là où le français soigné l'attend : après peut-être, sans doute, à peine et aussi, dans les incises et les relatives.",
+        "At the start of a sentence, a few adverbs bring inversion in careful French: « peut-être », « sans doute », « à peine », « aussi » "
+        "(meaning so, therefore), « ainsi », « encore » (meaning even then). A pronoun subject goes after the verb with a hyphen: « peut-être "
+        "viendra-t-il ». A noun subject stays and is repeated as a pronoun: « peut-être Marie viendra-t-elle ». Speech avoids this with "
+        "« peut-être que » and the usual order: « peut-être qu'il viendra ».",
+        "peut-être aussi ainsi #a-peine-que #sans-doute",
+        [
+            ("Peut-être viendra-t-il demain.", "Perhaps he'll come tomorrow."),
+            ("Peut-être qu'il viendra demain.", "Maybe he'll come tomorrow.", "The everyday way: « peut-être que » and no inversion."),
+            ("Sans doute a-t-elle raison.", "She's probably right."),
+            ("À peine étions-nous sortis qu'il s'est mis à pleuvoir.", "We had barely gone out when it started to rain."),
+            ("Le train était en retard ; aussi avons-nous pris un taxi.", "The train was late, so we took a taxi."),
+            ("« Je reviens tout de suite », dit-elle.", "'I'll be right back,' she said."),
+        ],
+        [
+            ("Bastien", "Tu as corrigé mon texte ? Tu as mis « aussi a-t-il démissionné ». Pourquoi ?", "Did you correct my text? You put 'aussi a-t-il démissionné'. Why?"),
+            ("Agathe", "Au début d'une phrase, « aussi » veut dire « c'est pourquoi », et on inverse le sujet.",
+             "At the start of a sentence, 'aussi' means 'that's why', and the subject is inverted."),
+            ("Bastien", "Et si j'écris « il a aussi démissionné » ?", "And if I write 'il a aussi démissionné'?"),
+            ("Agathe", "Alors ça veut dire « lui aussi », ou « en plus ». Ce n'est plus la même idée.", "Then it means 'he did too', or 'as well'. It's not the same idea any more."),
+        ],
+        [
+            gap("Peut-être ___ en retard.", "Perhaps he'll be late.", ["sera-t-il", "il sera", "qu'il sera"], "sera-t-il",
+                "Straight after « peut-être », careful French inverts the subject. Without inversion you need « que »: « peut-être qu'il sera en retard »."),
+            gap("À peine ___ arrivé que le téléphone a sonné.", "He had hardly arrived when the phone rang.", ["était-il", "il était", "a-t-il"], "était-il",
+                "At the start of the sentence, « à peine » brings inversion, and the pluperfect shows it happened just before. « Arriver » takes être, never avoir."),
+            gap("Il pleuvait ; ___ sommes-nous restés à la maison.", "It was raining, so we stayed at home.", ["aussi", "alors", "donc"], "aussi",
+                "« Aussi » at the start of a clause means so, and brings inversion. « Alors » and « donc » keep the usual order: « alors nous sommes restés »."),
+            gap("« Je suis épuisé », ___ en s'asseyant.", "'I'm exhausted,' he said as he sat down.", ["dit-il", "il dit", "dit il"], "dit-il",
+                "After a quotation, the verb comes first, joined to the pronoun by a hyphen: « dit-il »."),
+            reply("Tu crois qu'il acceptera ?", "Do you think he'll accept?",
+                  ["Sans doute acceptera-t-il, mais pas tout de suite.", "Sans doute il acceptera-t-il, mais pas tout de suite.",
+                   "Sans doute que acceptera-t-il, mais pas tout de suite."],
+                  "Sans doute acceptera-t-il, mais pas tout de suite.", "He'll probably accept, but not right away.",
+                  "After « sans doute », either invert (« sans doute acceptera-t-il ») or use « sans doute qu'il acceptera ». Mixing the two is wrong."),
+            build("Peut-être viendra-t-il demain.", "Perhaps he'll come tomorrow.", extra=["que"]),
+            build("Sans doute a-t-elle raison.", "She's probably right.", extra=["est"]),
+            translate("Perhaps they're right.", "Peut-être ont-ils raison.",
+                      accept=["Peut-être qu'ils ont raison.", "Ils ont peut-être raison.", "Peut-être ont-elles raison.", "Peut-être qu'elles ont raison.",
+                              "Elles ont peut-être raison."]),
+        ],
+        more=[
+            section("With a noun subject", "Avec un sujet nom",
+                    "When the subject is a noun, it stays before the verb and a pronoun is added after it: « peut-être le directeur "
+                    "acceptera-t-il ». This is called complex inversion. In relative clauses, a noun subject can simply move after the verb: "
+                    "« la maison où habitait mon grand-père ».",
+                    [
+                        ("Peut-être le directeur acceptera-t-il.", "Perhaps the director will accept."),
+                        ("Sans doute les enfants sont-ils fatigués.", "No doubt the children are tired."),
+                        ("La maison où habitait mon grand-père a été vendue.", "The house where my grandfather lived has been sold."),
+                        ("Je te rends le livre que m'a prêté Julie.", "I'm giving you back the book Julie lent me."),
+                    ]),
+            section("Speech or writing?", "À l'oral ou à l'écrit ?",
+                    "Each of these has an everyday version. In speech, put the adverb after the verb, or use « que »: « il viendra peut-être », "
+                    "« peut-être qu'il viendra », « sans doute qu'elle a oublié ». Inversion is expected in careful writing and formal speeches.",
+                    [
+                        ("Il viendra peut-être.", "He might come."),
+                        ("Sans doute qu'elle a oublié.", "She's probably forgotten."),
+                        ("Ainsi s'achève notre visite.", "So ends our tour.", "A set phrase on guided tours and in speeches."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "c2-literary-ne", "Ne on its own", "Le ne seul",
+        "Use ne without pas where careful French allows it, and recognise the ne that negates nothing.",
+        "Employer ne sans pas là où le français soigné le permet, et reconnaître le ne qui ne nie rien.",
+        "Two different « ne » appear without « pas ». The first is a real negation, used alone with « savoir », « pouvoir », « oser » and "
+        "« cesser », and in set phrases: « je ne saurais vous dire » (I couldn't tell you), « il ne cesse de pleuvoir », « si je ne m'abuse » "
+        "(if I'm not mistaken). The second, the « ne explétif », negates nothing: careful French puts it after « avant que », « à moins que », "
+        "« de peur que » and « craindre que », and in comparisons: « il est plus malin qu'on ne le croit ». Leave it out and the meaning stays "
+        "the same; add « pas » and the meaning flips.",
+        "savoir:verbe oser cesser craindre abuser #si-je-ne-m-abuse #ne-guere #de-peur-que",
+        [
+            ("Je ne saurais vous dire.", "I couldn't tell you."),
+            ("Il ne cesse de pleuvoir depuis lundi.", "It hasn't stopped raining since Monday."),
+            ("Je n'ose y croire.", "I hardly dare believe it."),
+            ("Si je ne m'abuse, nous nous sommes déjà rencontrés.", "If I'm not mistaken, we've met before."),
+            ("Partez avant qu'il ne soit trop tard.", "Leave before it's too late."),
+            ("Il est plus malin qu'on ne le croit.", "He's cleverer than people think."),
+        ],
+        [
+            ("Mme Perrin", "Si je ne m'abuse, vous étiez au colloque de Genève ?", "If I'm not mistaken, you were at the Geneva conference?"),
+            ("M. Dubois", "En effet. Je ne saurais dire combien de temps a duré mon exposé, mais c'était long.",
+             "Indeed. I couldn't say how long my talk lasted, but it was long."),
+            ("Mme Perrin", "Il était bien plus intéressant que je ne l'aurais cru.", "It was far more interesting than I'd have thought."),
+            ("M. Dubois", "Vous êtes trop aimable. Je n'ose imaginer ce qu'en ont pensé les autres.", "You're too kind. I dread to think what the others made of it."),
+        ],
+        [
+            gap("Je ne ___ vous répondre pour le moment.", "I'm not able to answer you for the moment.", ["saurais", "dois", "veux"], "saurais",
+                "With « savoir » in the conditional, ne alone is the polite set phrase: « je ne saurais ». « Devoir » and « vouloir » need « pas »."),
+            gap("Il ne ___ de se plaindre depuis ce matin.", "He hasn't stopped complaining since this morning.", ["cesse", "arrête", "finit"], "cesse",
+                "« Cesser » can drop « pas » in careful French: il ne cesse de. « Arrêter » and « finir » always need « pas »."),
+            gap("Si je ne m'___, la réunion est à dix heures.", "If I'm not mistaken, the meeting is at ten.", ["abuse", "amuse", "accuse"], "abuse",
+                "The set phrase is « si je ne m'abuse »: if I'm not mistaken. « Si je ne me trompe » means the same."),
+            gap("Il est plus intelligent qu'on ne le ___.", "He's more intelligent than people think.", ["croit", "croie", "crût"], "croit",
+                "After a comparison, the « ne » negates nothing and the verb stays in the indicative."),
+            reply("On devrait partir maintenant ?", "Should we leave now?",
+                  ["Oui, avant qu'il ne fasse nuit.", "Oui, avant qu'il ne fasse pas nuit.", "Oui, avant qu'il fait nuit."],
+                  "Oui, avant qu'il ne fasse nuit.", "Yes, before it gets dark.",
+                  "After « avant que », careful French adds a « ne » that negates nothing, with the subjunctive. Adding « pas » would mean before it isn't dark."),
+            build("Je n'ose y croire.", "I hardly dare believe it.", extra=["en"]),
+            build("Partez avant qu'il ne soit trop tard.", "Leave before it's too late.", extra=["pas"]),
+            translate("If I'm not mistaken, he left yesterday.", "Si je ne m'abuse, il est parti hier.",
+                      accept=["Si je ne me trompe pas, il est parti hier.", "Si je ne me trompe, il est parti hier.", "Sauf erreur de ma part, il est parti hier.",
+                              "Si je ne m'abuse, il est parti hier."]),
+        ],
+        more=[
+            section("A real negation without pas", "Une vraie négation sans pas",
+                    "With « savoir », « pouvoir », « oser » and « cesser » followed by an infinitive, careful French can drop « pas ». Some time "
+                    "phrases do the same: « il y a des années que je ne l'ai vu ». The meaning is fully negative.",
+                    [
+                        ("Je ne puis accepter cette offre.", "I cannot accept this offer.", "« Je ne puis » is a very formal form of « je ne peux »."),
+                        ("Il y a des années que je ne l'ai vu.", "I haven't seen him for years."),
+                        ("Elle n'osait lever les yeux.", "She didn't dare look up."),
+                        ("Il ne pouvait retenir ses larmes.", "He couldn't hold back his tears."),
+                    ]),
+            section("The ne that negates nothing", "Le ne explétif",
+                    "This « ne » is optional and adds no meaning; it marks careful French. It appears after « avant que », « à moins que », « de "
+                    "peur que » or « de crainte que », after verbs of fearing (« je crains qu'il ne pleuve ») and in comparisons of inequality "
+                    "(« plus… que je ne pensais »). Careful usage leaves it out after « sans que », though many speakers put it there.",
+                    [
+                        ("Je crains qu'il ne soit déjà trop tard.", "I'm afraid it may already be too late."),
+                        ("Nous partirons à moins qu'il ne pleuve.", "We'll leave unless it rains."),
+                        ("Elle a parlé bas de peur qu'on ne l'entende.", "She spoke quietly for fear of being overheard."),
+                        ("C'est moins cher que je ne le craignais.", "It's cheaper than I feared."),
+                    ]),
+        ],
+    ),
+]
+
+LESSONS = {"A1": A1, "A2": A2, "B1": B1, "B2": B2, "C1": C1, "C2": C2}

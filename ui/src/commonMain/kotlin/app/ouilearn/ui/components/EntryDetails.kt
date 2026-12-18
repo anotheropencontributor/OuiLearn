@@ -1,0 +1,325 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import app.ouilearn.core.answer.otherSpelling
+import app.ouilearn.core.deck.Alternative
+import app.ouilearn.core.deck.Articles
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Register
+import app.ouilearn.core.text.Inflection
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.forms_also_written
+import app.ouilearn.ui.res.forms_before_vowel
+import app.ouilearn.ui.res.forms_feminine
+import app.ouilearn.ui.res.forms_past
+import app.ouilearn.ui.res.forms_plural
+import app.ouilearn.ui.res.section_examples
+import app.ouilearn.ui.res.section_my_note
+import app.ouilearn.ui.res.section_notes
+import app.ouilearn.ui.res.section_opposites
+import app.ouilearn.ui.res.section_other_ways
+import app.ouilearn.ui.res.section_regional
+import app.ouilearn.ui.theme.ExampleStyle
+import app.ouilearn.ui.theme.HeadwordStyle
+import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.SentenceStyle
+import app.ouilearn.ui.theme.TypeScale
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier) {
+    val term = entry.headwordFor(settings)
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        val base = if (entry.type == EntryType.Sentence) SentenceStyle else HeadwordStyle
+        val full = base.copy(
+            fontFamily = LocalCardFont.current,
+            fontSize = base.fontSize * settings.cardTextScale,
+            lineHeight = base.lineHeight * settings.cardTextScale,
+        )
+        val shown = fr(term)
+        val measurer = rememberTextMeasurer()
+        val density = LocalDensity.current
+        BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            // A short expression like "à l'improviste" reads better a little smaller on one line than
+            // broken in two. Long ones still wrap at full size rather than shrinking out of reach.
+            val room = with(density) { (maxWidth - SPEAK_BUTTON).toPx() }
+            val oneLine = remember(shown, full, room) {
+                measurer.measure(shown, full, maxLines = 1, softWrap = false).size.width.toFloat()
+            }
+            val shrink = if (oneLine > room && room > 0f) room / oneLine else 1f
+            val style = if (shrink >= MIN_HEADWORD_SHRINK) {
+                full.copy(fontSize = full.fontSize * shrink, lineHeight = full.lineHeight * shrink)
+            } else {
+                full
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = shown,
+                    style = style,
+                    maxLines = if (shrink >= MIN_HEADWORD_SHRINK) 1 else Int.MAX_VALUE,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                Tip(stringResource(Res.string.action_listen)) {
+                    IconButton(onClick = { onSpeak(term) }) {
+                        Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
+                    }
+                }
+            }
+        }
+        EntryTags(entry, settings, centered = true)
+    }
+}
+
+/** The headword as shown and spoken, with its feminine: a noun with un or une when [Settings.showArticles] is on. */
+fun Entry.headwordFor(settings: Settings): String {
+    val term = shownTerm(settings.region)
+    return if (settings.showArticles) Articles.withArticle(this, settings.region) ?: term else term
+}
+
+private val SPEAK_BUTTON = 48.dp
+
+/** The smallest a headword shrinks to stay on one line, as a share of its size. */
+private const val MIN_HEADWORD_SHRINK = 0.72f
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun EntryTags(entry: Entry, settings: Settings, centered: Boolean = false, modifier: Modifier = Modifier) {
+    FlowRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp, if (centered) Alignment.CenterHorizontally else Alignment.Start),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        val register = entry.registerFor(settings.region)
+        entry.genderFor(settings.region)?.let { GenderTag(it) }
+        entry.pos?.let { PosTag(it) }
+        if (settings.showRegister && register != Register.Neutral) RegisterTag(register)
+        RegionTag(entry.regionFor(settings.region))
+        Tag(entry.level.name, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+fun EntryDetails(
+    entry: Entry,
+    settings: Settings,
+    onSpeak: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    note: String? = null,
+) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.titleLarge)
+            FormsLine(entry, settings)
+        }
+
+        if (!note.isNullOrBlank()) {
+            Section(stringResource(Res.string.section_my_note)) {
+                Text(note, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+
+        entry.definition?.let {
+            Text(it, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic)
+        }
+
+        val headTerm = entry.termFor(settings.region)
+        val regional = entry.variants.filter { it.region != Region.All }
+            .filter { settings.showOtherRegion || it.region == settings.region }
+            .filter { it.term != headTerm }
+        // When a word from the other region is shown as its everyday form (char -> voiture), that form
+        // is the headword and isn't repeated below.
+        val others = (
+            entry.variants.filter { it.region == Region.All } +
+                entry.synonyms.filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
+            ).filter { it.term != headTerm }
+        val headIsVariant = headTerm != entry.term
+
+        if (regional.isNotEmpty() || headIsVariant) {
+            Section(stringResource(Res.string.section_regional)) {
+                if (headIsVariant) {
+                    AlternativeLine(Alternative(entry.term, entry.register, entry.region, gender = entry.gender), settings, onSpeak)
+                }
+                regional.forEach { AlternativeLine(it, settings, onSpeak) }
+            }
+        }
+        if (others.isNotEmpty()) {
+            Section(stringResource(Res.string.section_other_ways)) {
+                others.forEach { AlternativeLine(it, settings, onSpeak) }
+            }
+        }
+        if (entry.antonyms.isNotEmpty()) {
+            Section(stringResource(Res.string.section_opposites)) {
+                entry.antonyms.forEach { AlternativeLine(it, settings, onSpeak) }
+            }
+        }
+
+        val examples = entry.examplesFor(settings.region, settings.showOtherRegion)
+        if (settings.showExamples && examples.isNotEmpty()) {
+            Section(stringResource(Res.string.section_examples)) {
+                examples.forEach { example ->
+                    // A quote: a bar in the accent colour beside the French and its translation.
+                    val bar = MaterialTheme.colorScheme.primary
+                    Row(verticalAlignment = Alignment.Top, modifier = Modifier.padding(top = 8.dp)) {
+                        Column(
+                            Modifier
+                                .weight(1f)
+                                .drawBehind { drawRect(bar, size = Size(3.dp.toPx(), size.height)) }
+                                .padding(start = 16.dp, top = 4.dp, bottom = 4.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                fr(example.fr),
+                                style = ExampleStyle.copy(
+                                    fontFamily = LocalCardFont.current,
+                                    fontSize = ExampleStyle.fontSize * settings.cardTextScale,
+                                    lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
+                                ),
+                            )
+                            Text(
+                                en(example.en),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            if (example.region != Region.All) RegionTag(example.region, Modifier.padding(top = 4.dp))
+                        }
+                        IconButton(onClick = { onSpeak(example.fr) }) {
+                            Icon(
+                                Icons.AutoMirrored.Outlined.VolumeUp,
+                                contentDescription = stringResource(Res.string.action_listen),
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        entry.notes?.let {
+            Section(stringResource(Res.string.section_notes)) {
+                Text(fr(it), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+}
+
+/** The forms that can't be guessed from the headword: « belle », « yeux », « il est né ». */
+@Composable
+private fun FormsLine(entry: Entry, settings: Settings) {
+    val deck = appContainer().deck
+    val inflection by produceState<Inflection?>(null, entry.id) { value = deck.inflection(entry) }
+    // The word as the 1990 spelling reform writes it, or as it was written before: « weekend », « boite ».
+    val otherSpelling = remember(entry.id, settings.region) { entry.otherSpelling(settings.region) }
+    val forms = inflection
+    val parts = buildList {
+        if (forms != null) {
+            // A card with its feminine in the headword (« vieux/vieille ») doesn't repeat it here.
+            if (forms.feminine.isNotEmpty() && entry.feminine.isEmpty()) add(stringResource(Res.string.forms_feminine, forms.feminine.joinToString(", ")))
+            if (forms.plural.isNotEmpty()) add(stringResource(Res.string.forms_plural, forms.plural.joinToString(", ")))
+            forms.beforeVowel?.let { add(stringResource(Res.string.forms_before_vowel, it)) }
+            forms.pastTense?.let { add(stringResource(Res.string.forms_past, it)) }
+        }
+        otherSpelling?.let { add(stringResource(Res.string.forms_also_written, fr(it))) }
+    }
+    if (parts.isEmpty()) return
+    Text(
+        parts.joinToString(" · "),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+@Composable
+private fun Section(title: String, content: @Composable () -> Unit) {
+    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            title,
+            style = TypeScale.Strong,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.semantics { heading() },
+        )
+        content()
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AlternativeLine(alt: Alternative, settings: Settings, onSpeak: (String) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    fr(alt.term),
+                    style = ExampleStyle.copy(
+                        fontFamily = LocalCardFont.current,
+                        fontSize = ExampleStyle.fontSize * settings.cardTextScale,
+                        lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
+                    ),
+                )
+                alt.gender?.let { GenderTag(it) }
+                if (settings.showRegister) alt.register?.let { RegisterTag(it) }
+                RegionTag(alt.region)
+            }
+            alt.note?.let {
+                Text(fr(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        Spacer(Modifier.width(4.dp))
+        IconButton(onClick = { onSpeak(alt.term) }) {
+            Icon(
+                Icons.AutoMirrored.Outlined.VolumeUp,
+                contentDescription = stringResource(Res.string.action_listen),
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
+}

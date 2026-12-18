@@ -1,0 +1,223 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+import org.apache.tools.ant.filters.ReplaceTokens
+import org.gradle.process.CommandLineArgumentProvider
+import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.compose.multiplatform)
+}
+
+// The desktop app for Linux, Windows and macOS: the shared screens (:ui) on the shared data (:data),
+// with the window, menu bar, tray, speech, sounds and files of each system. Its version is the
+// Android app's, read from that build file, so the two never differ.
+val androidBuild = rootProject.file("app/build.gradle.kts").readText()
+val appVersion = Regex("versionName = \"([^\"]+)\"").find(androidBuild)!!.groupValues[1]
+val appVersionCode = Regex("versionCode = (\\d+)").find(androidBuild)!!.groupValues[1]
+
+// The Windows installer takes only numbers, and an update must count as newer: the release
+// candidates of 1.0.0 installed as 0.9.N (1.0.0-rc.18 was 0.9.18), so 1.0.0 and every version after
+// it, which install as their own number, replace them.
+val installerVersion = Regex("""1\.0\.0-rc\.(\d+)""").matchEntire(appVersion)?.let { "0.9.${it.groupValues[1]}" }
+    ?: appVersion.substringBefore('-').also {
+        if (it != appVersion) logger.warn("Prerelease $appVersion installs as $it on Windows, the same as the release.")
+    }
+
+// macOS refuses a version starting with 0, and a Mac app is replaced by dragging, which compares no
+// versions. So a Mac shows the version without any suffix and the Android versionCode as the build:
+// 1.0.0 is 1.0.0 (22), as 1.0.0-rc.18 was 1.0.0 (21).
+val macVersion = appVersion.substringBefore('-')
+
+// The Microsoft Store takes a version of four numbers, the first not 0 and the last left at 0 for the
+// Store, and each upload must be higher than the one before. So the Store package carries the
+// versionCode in the third number: 1.0.0 (versionCode 22) is 1.0.22.0.
+val msixVersion = appVersion.substringBefore('-').split('.').let { (major, minor) -> "$major.$minor.$appVersionCode.0" }
+
+// The package identity the Store gives OuiLearn, from Partner Center (Product management, Product
+// identity). The Store only takes a package whose identity matches its own.
+val msixIdentity = mapOf(
+    "NAME" to "OuiLearn.OuiLearn",
+    "PUBLISHER" to "CN=ECC159B5-C719-45A2-9DA5-DD13001EB09A",
+    "PUBLISHER_DISPLAY_NAME" to "OuiLearn",
+)
+
+// The parts of Java the packages bundle, instead of the whole runtime. jdeps finds most of them
+// (./gradlew :desktop:suggestRuntimeModules lists those beyond java.base and java.desktop). The
+// rest are only reached at run time: French dates and weeks (jdk.localedata), the text encodings
+// other systems' commands use (jdk.charsets) and the bridge screen readers use on Windows
+// (jdk.accessibility). `runtimeTest` runs the desktop tests on a runtime made from this list.
+val runtimeModules = listOf(
+    "java.base", "java.desktop", "java.instrument", "java.logging", "jdk.net", "jdk.security.auth", "jdk.unsupported",
+    "jdk.localedata", "jdk.charsets", "jdk.accessibility",
+)
+
+kotlin {
+    jvm {
+        compilerOptions.jvmTarget = JvmTarget.JVM_17
+    }
+
+    sourceSets {
+        all {
+            languageSettings.optIn("kotlin.time.ExperimentalTime")
+        }
+        jvmMain {
+            // The same decks and sounds the Android app ships, from where it keeps them.
+            resources.srcDir("../app/src/main/assets")
+            resources.srcDir("../app/src/main/res/raw")
+            dependencies {
+                implementation(project(":ui"))
+                implementation(libs.androidx.sqlite.bundled)
+                implementation(libs.kotlinx.coroutines.swing)
+                implementation(libs.kotlinx.serialization.json)
+                implementation(libs.dbus.java.core)
+                implementation(libs.dbus.java.transport.unixsocket)
+            }
+        }
+        jvmTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.junit)
+            implementation(libs.jb.compose.ui.test.junit4)
+            implementation(libs.kotlinx.coroutines.test)
+        }
+    }
+}
+
+tasks.withType<Test>().configureEach {
+    // The app's screens, decks and database in one test JVM, as in the ui module's tests.
+    maxHeapSize = "2g"
+    // CI's log is the only place a failure can be read, so it gets the whole cause chain.
+    testLogging {
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showCauses = true
+        showStackTraces = true
+    }
+}
+
+val windows = System.getProperty("os.name").startsWith("Windows")
+val runtimeImage = layout.buildDirectory.dir("runtime-test/image")
+val runtimeTestImage = tasks.register<Exec>("runtimeTestImage") {
+    description = "Links a Java runtime with only the modules the desktop packages bundle."
+    val jlink = File(System.getProperty("java.home"), if (windows) "bin/jlink.exe" else "bin/jlink").path
+    val output = runtimeImage.get().asFile
+    inputs.property("modules", runtimeModules)
+    outputs.dir(output)
+    doFirst { output.deleteRecursively() }
+    commandLine(jlink, "--add-modules", runtimeModules.joinToString(","), "--no-header-files", "--no-man-pages", "--output", output.path)
+}
+
+// JUnit run straight on that runtime: a Test task checks its java exists while the build is planned,
+// before runtimeTestImage has made it.
+tasks.register<Exec>("runtimeTest") {
+    description = "Runs the desktop tests on the Java runtime the packages bundle, so a module left out fails here."
+    group = "verification"
+    val jvmTest = tasks.named<Test>("jvmTest").get()
+    dependsOn(runtimeTestImage)
+    executable = runtimeImage.get().file(if (windows) "bin/java.exe" else "bin/java").asFile.path
+    argumentProviders.add(JUnitArguments(jvmTest.classpath, jvmTest.testClassesDirs))
+}
+
+class JUnitArguments(
+    @get:Classpath val classpath: FileCollection,
+    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) val classes: FileCollection,
+) : CommandLineArgumentProvider {
+    override fun asArguments(): List<String> {
+        val tests = classes.files.flatMap { dir ->
+            dir.walk().filter { it.name.endsWith("Test.class") && '$' !in it.name }
+                .map { it.relativeTo(dir).path.removeSuffix(".class").replace(File.separatorChar, '.') }
+        }
+        return listOf("-Xmx2g", "-cp", classpath.asPath, "org.junit.runner.JUnitCore") + tests.sorted()
+    }
+}
+
+// The GNU GPL and the third-party notices go into every package, in the app folder's resources.
+val licenceFiles by tasks.registering(Sync::class) {
+    from(rootProject.file("LICENSE"), rootProject.file("NOTICE.md"))
+    into(layout.buildDirectory.dir("app-resources/common"))
+}
+tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles) }
+
+compose.desktop {
+    application {
+        mainClass = "app.ouilearn.desktop.MainKt"
+        jvmArgs("-Douilearn.version=$appVersion")
+
+        nativeDistributions {
+            targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi, TargetFormat.Dmg)
+            packageName = "OuiLearn"
+            packageVersion = installerVersion
+            description = "French vocabulary with spaced repetition, from A1 to C2"
+            vendor = "OuiLearn"
+            copyright = "Copyright (C) 2026 Adil Amarsi. GPL-3.0-only."
+            licenseFile.set(rootProject.file("LICENSE"))
+            appResourcesRootDir.set(layout.buildDirectory.dir("app-resources"))
+            modules(*runtimeModules.toTypedArray())
+
+            linux {
+                packageName = "ouilearn"
+                iconFile.set(project.file("packaging/ouilearn.png"))
+                appCategory = "Education"
+                menuGroup = "Education"
+                // Debian and RPM sort a tilde before the release itself: 1.0.0~rc.18 comes before 1.0.0.
+                debPackageVersion = appVersion.replace('-', '~')
+                rpmPackageVersion = appVersion.replace('-', '~')
+                rpmLicenseType = "GPL-3.0-only"
+                shortcut = true
+            }
+            windows {
+                iconFile.set(project.file("packaging/ouilearn.ico"))
+                menuGroup = "OuiLearn"
+                perUserInstall = true
+                dirChooser = true
+                shortcut = true
+                // Fixed for good: Windows recognises a newer OuiLearn as an update by this.
+                upgradeUuid = "46c67205-c1df-4e86-a8b7-8164c2942f4e"
+            }
+            macOS {
+                iconFile.set(project.file("packaging/ouilearn.icns"))
+                bundleID = "io.github.anotheropencontributor.ouilearn"
+                packageVersion = macVersion
+                packageBuildVersion = appVersionCode
+                dmgPackageVersion = macVersion
+                dmgPackageBuildVersion = appVersionCode
+                appCategory = "public.app-category.education"
+            }
+        }
+    }
+}
+
+// The Microsoft Store package's folder: the app from createDistributable, with its launcher marking it
+// as the Store copy (which keeps its own data folder, see DataFolder), AppxManifest.xml and the tiles.
+// desktop.yml indexes the tiles and packs the folder into an .msix with the Windows SDK.
+val msixLayout by tasks.registering(Sync::class) {
+    group = "compose desktop"
+    description = "Lays out the Microsoft Store package's folder in build/msix/OuiLearn."
+    dependsOn("createDistributable")
+    val app = layout.buildDirectory.dir("compose/binaries/main/app/OuiLearn")
+    val option = "java-options=-Douilearn.package=msix"
+    from(app) { exclude("app/OuiLearn.cfg") }
+    from(app.map { it.file("app/OuiLearn.cfg") }) {
+        into("app")
+        filter { line -> if (line.trim() == "[JavaOptions]") "$line\r\n$option" else line }
+    }
+    from("packaging/msix/Assets") { into("Assets") }
+    from("packaging/msix/AppxManifest.xml") {
+        filter<ReplaceTokens>("tokens" to msixIdentity + ("VERSION" to msixVersion))
+    }
+    into(layout.buildDirectory.dir("msix/OuiLearn"))
+    val cfg = layout.buildDirectory.file("msix/OuiLearn/app/OuiLearn.cfg")
+    doLast {
+        check(cfg.get().asFile.readText().contains(option)) { "The launcher settings have no [JavaOptions] to mark the Store copy." }
+    }
+}

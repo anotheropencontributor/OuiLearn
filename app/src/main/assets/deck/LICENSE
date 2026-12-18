@@ -1,0 +1,38 @@
+OuiLearn card content
+
+All files in this folder are licensed under the Creative Commons Attribution-ShareAlike 4.0
+International licence (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+Only the original texts in reading.json are different: most are in the public domain, the French
+Constitution is reused under the Licence Ouverte 2.0, and the Canadian Charter is reproduced under
+Canada's Reproduction of Federal Law Order.
+
+core.json, topics.json, situations.json, mistakes.json, gender.json, lessons.json, grammar.json
+  Written for OuiLearn by Adil Amarsi and OuiLearn contributors.
+
+reading.json
+  The simple retellings, the everyday texts and the English translations were written for
+  OuiLearn in the same way (CC BY-SA 4.0). The other original texts are in the public domain. Each
+  one is copied from the printed edition named with it, as transcribed on French Wikisource
+  (fr.wikisource.org).
+  The Constitution of 4 October 1958 is the French official text published on Légifrance, reused
+  under Etalab's Licence Ouverte 2.0; its source and the date of its version are named with it.
+  The Canadian Charter of Rights and Freedoms, in French and English, is the law's own wording
+  from the Justice Laws Website, reproduced under the Reproduction of Federal Law Order (SI/97-5).
+  It is not an official version and is not covered by CC BY-SA 4.0.
+  Authors, works and editions are listed in NOTICE.md at the project root.
+
+frequency.json
+  Adapted from Lexique 4.15 (B. New, C. Pallier et al., http://www.lexique.org, CC BY-SA 4.0)
+  and English Wiktionary (Wiktionary contributors, CC BY-SA 4.0 / GFDL) as extracted by
+  Kaikki.org with wiktextract (T. Ylonen). Entries were selected, shortened and relabelled;
+  see tools/build_frequency_deck.py. Full credits are in NOTICE.md at the project root.
+
+forms.json
+  Adapted from Lexique 3.83 (B. New, C. Pallier et al., http://www.lexique.org, CC BY-SA 4.0):
+  the inflected forms of the words in the decks, each pointing to the entries it can belong to,
+  the most frequent reading first. See tools/build_forms.py.
+
+homophones.json
+  Adapted from Lexique 3.83 (B. New, C. Pallier et al., http://www.lexique.org, CC BY-SA 4.0):
+  for words of the decks, the other words Lexique gives the same pronunciation. See
+  tools/build_homophones.py.

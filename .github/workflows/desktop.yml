@@ -1,0 +1,237 @@
+# Builds the desktop app's installers on each system and the Linux Flatpak bundle, unsigned, as
+# downloads on the run. Runs when the desktop app changes, on demand, and from the Release
+# workflow, which attaches the files to the release.
+name: Desktop packages
+
+on:
+  pull_request:
+    paths:
+      - "desktop/**"
+      - ".github/workflows/desktop.yml"
+      - ".github/actions/android/**"
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit to build, the draft release's target.
+        type: string
+        required: true
+      fresh:
+        description: Build without the Gradle cache, as releases do.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-desktop-${{ github.ref }}
+  # A newer push replaces a pull request's build; a release's build always finishes.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  installers:
+    name: Installers (${{ matrix.packages }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The .deb asks for the libraries of the system it was built on, so this stays on the
+          # oldest Ubuntu that docs/INSTALL.md names until that page changes.
+          - os: ubuntu-24.04
+            packages: Linux deb + rpm
+          - os: windows-latest
+            packages: Windows msi + portable + Store msix
+          - os: macos-latest
+            packages: macOS dmg
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      # The shared modules also build for Android, so Gradle needs the SDK.
+      - uses: ./.github/actions/android
+        with:
+          gradle-cache: ${{ inputs.fresh && 'false' || 'true' }}
+
+      - name: Install the RPM tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm
+
+      # The desktop tests on a Java runtime with only the modules the installers bundle, on each system.
+      - name: Test on the bundled runtime
+        shell: bash
+        run: ./gradlew --stacktrace :desktop:runtimeTest
+
+      - name: Build the installers
+        shell: bash
+        run: ./gradlew --stacktrace :desktop:packageDistributionForCurrentOS
+
+      - name: Check the Linux packages carry the licence and notices
+        if: runner.os == 'Linux'
+        run: |
+          dpkg-deb -c desktop/build/compose/binaries/main/deb/*.deb > deb-files.txt
+          rpm -qlp desktop/build/compose/binaries/main/rpm/*.rpm > rpm-files.txt
+          for list in deb-files.txt rpm-files.txt; do
+            for file in LICENSE NOTICE.md; do
+              grep -q "/opt/ouilearn/lib/app/resources/$file$" "$list" || { echo "::error::$file is missing from the package ($list)"; exit 1; }
+            done
+          done
+
+      - name: Show the packaging tool's messages
+        if: failure()
+        shell: bash
+        run: find desktop/build/compose/logs -name '*.txt' -exec sh -c 'echo "== $1"; cat "$1"' _ {} \; || true
+
+      # The Microsoft Store package, before the portable zip changes the app folder's launcher. Gradle
+      # lays out the folder with AppxManifest.xml and the tiles; the Windows SDK's MakePri indexes the
+      # tiles' sizes and MakeAppx packs it. The package is unsigned, since the Store signs what it takes.
+      - name: Build the Microsoft Store package
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./gradlew.bat --stacktrace :desktop:msixLayout
+          if ($LASTEXITCODE) { throw "msixLayout failed" }
+          $kits = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+          $sdk = Get-ChildItem $kits -Directory |
+            Where-Object { $_.Name -match '^10\.' -and (Test-Path (Join-Path $_.FullName 'x64\makeappx.exe')) } |
+            Sort-Object { [version]$_.Name } | Select-Object -Last 1
+          if (-not $sdk) { throw "No Windows SDK with MakeAppx under $kits" }
+          $tools = Join-Path $sdk.FullName 'x64'
+          "MSIX_TOOLS=$tools" >> $env:GITHUB_ENV
+
+          $layout = 'desktop/build/msix/OuiLearn'
+          $tiles = 'desktop/build/msix/tiles'
+          Remove-Item -Recurse -Force $tiles -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory $tiles | Out-Null
+          Copy-Item -Recurse "$layout/Assets" $tiles
+          & "$tools\makepri.exe" createconfig /cf desktop/build/msix/priconfig.xml /dq en-GB /pv 10.0.0 /o
+          if ($LASTEXITCODE) { throw "makepri createconfig failed" }
+          & "$tools\makepri.exe" new /pr $tiles /cf desktop/build/msix/priconfig.xml /mn "$layout/AppxManifest.xml" /of "$layout/resources.pri" /o
+          if ($LASTEXITCODE) { throw "makepri new failed" }
+
+          $out = 'desktop/build/compose/binaries/main/msix'
+          New-Item -ItemType Directory -Force $out | Out-Null
+          & "$tools\makeappx.exe" pack /d $layout /p "$out/OuiLearn.msix" /o
+          if ($LASTEXITCODE) { throw "makeappx pack failed" }
+
+      # A copy signed with a certificate made for this run only is installed and opened, to check that
+      # Windows takes the package, that the app starts and that it keeps its progress in the package's
+      # own folder, which uninstalling deletes. The unsigned package is the one kept.
+      - name: Install and open the Microsoft Store package
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          [xml]$manifest = Get-Content desktop/build/msix/OuiLearn/AppxManifest.xml
+          $identity = $manifest.Package.Identity
+          $test = Join-Path $env:RUNNER_TEMP 'OuiLearn-test.msix'
+          Copy-Item desktop/build/compose/binaries/main/msix/OuiLearn.msix $test
+          $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject $identity.Publisher `
+            -CertStoreLocation Cert:\CurrentUser\My -NotAfter (Get-Date).AddDays(1) `
+            -TextExtension @('2.5.29.19={text}false')
+          $cer = Join-Path $env:RUNNER_TEMP 'test.cer'
+          Export-Certificate -Cert $cert -FilePath $cer | Out-Null
+          Import-Certificate -FilePath $cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          & "$env:MSIX_TOOLS\signtool.exe" sign /fd SHA256 /sha1 $cert.Thumbprint /s My $test
+          if ($LASTEXITCODE) { throw "signtool failed" }
+
+          Add-AppxPackage -Path $test
+          $package = Get-AppxPackage -Name $identity.Name
+          if (-not $package) { throw "The package didn't install" }
+          if ($package.Version -ne $identity.Version) { throw "Installed $($package.Version), expected $($identity.Version)" }
+          # The family name Partner Center lists for OuiLearn; Windows makes it from the name and publisher.
+          if ($package.PackageFamilyName -ne 'OuiLearn.OuiLearn_efbhvh75cr4ta') { throw "Package family $($package.PackageFamilyName) isn't the Store's" }
+          Start-Process "shell:AppsFolder\$($package.PackageFamilyName)!OuiLearn"
+
+          $private = Join-Path $env:LOCALAPPDATA "Packages\$($package.PackageFamilyName)\LocalCache\Roaming\OuiLearn-Store"
+          $database = Join-Path $private 'ouilearn.db'
+          for ($i = 0; $i -lt 90 -and -not (Test-Path $database); $i++) { Start-Sleep -Seconds 2 }
+          if (-not (Test-Path $database)) {
+            Get-ChildItem -Recurse (Join-Path $env:LOCALAPPDATA "Packages\$($package.PackageFamilyName)") -ErrorAction SilentlyContinue | Select-Object FullName
+            throw "The Store copy didn't start, or kept no progress in $private"
+          }
+          if (Test-Path (Join-Path $env:APPDATA 'OuiLearn')) { throw "The Store copy wrote to the .msi copy's folder" }
+          if (Test-Path (Join-Path $env:APPDATA 'OuiLearn-Store')) { throw "The Store copy's progress isn't in its package folder" }
+          Write-Output "The Store copy started and keeps its progress in $private"
+
+          Get-Process -Name OuiLearn -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep -Seconds 3
+          Remove-AppxPackage -Package $package.PackageFullName
+          if (Test-Path $private) { throw "Uninstalling left the Store copy's progress in $private" }
+
+      # The portable version is the installer's app folder in a zip, to run without installing. Its
+      # launcher points the data folder at "data" beside OuiLearn.exe, so it keeps its own progress.
+      - name: Zip the portable app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $app = "desktop/build/compose/binaries/main/app/OuiLearn"
+          foreach ($file in 'LICENSE', 'NOTICE.md') {
+            if (-not (Test-Path "$app/app/resources/$file")) { throw "$file is missing from the app folder" }
+          }
+          $cfg = "$app/app/OuiLearn.cfg"
+          $text = Get-Content $cfg -Raw
+          if ($text -notmatch '\[JavaOptions\]') { throw "No [JavaOptions] in $cfg" }
+          $option = 'java-options=-Douilearn.data=$APPDIR\..\data'
+          $escaped = $option.Replace('$', '$$')
+          Set-Content $cfg ($text -replace '\[JavaOptions\]\r?\n', "[JavaOptions]`r`n$escaped`r`n") -NoNewline
+          if (-not (Get-Content $cfg -Raw).Contains($option)) { throw "Could not add the data folder to $cfg" }
+          New-Item -ItemType Directory -Force desktop/build/compose/binaries/main/portable | Out-Null
+          Compress-Archive -Path $app -DestinationPath desktop/build/compose/binaries/main/portable/OuiLearn-portable.zip
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ouilearn-desktop-${{ runner.os }}
+          path: |
+            desktop/build/compose/binaries/main/deb/*.deb
+            desktop/build/compose/binaries/main/rpm/*.rpm
+            desktop/build/compose/binaries/main/msi/*.msi
+            desktop/build/compose/binaries/main/portable/*.zip
+            desktop/build/compose/binaries/main/msix/*.msix
+            desktop/build/compose/binaries/main/dmg/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+
+  flatpak:
+    name: Flatpak
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - uses: ./.github/actions/android
+        with:
+          gradle-cache: ${{ inputs.fresh && 'false' || 'true' }}
+
+      - name: Build the app image
+        run: |
+          ./gradlew --stacktrace :desktop:createDistributable
+          tar -C desktop/build/compose/binaries/main/app -czf desktop/packaging/flatpak/ouilearn-app.tar.gz OuiLearn
+
+      - name: Install Flatpak and the runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08
+
+      - name: Build the bundle
+        run: |
+          id=io.github.anotheropencontributor.ouilearn
+          flatpak-builder --user --force-clean --repo=flatpak-repo flatpak-build "desktop/packaging/flatpak/$id.yml"
+          # With the runtime's repository named in the bundle, installing it also works on a system
+          # that hasn't added Flathub yet.
+          flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo flatpak-repo OuiLearn.flatpak "$id"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ouilearn-desktop-flatpak
+          path: OuiLearn.flatpak
+          if-no-files-found: error
+          retention-days: 14

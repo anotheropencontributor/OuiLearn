@@ -1,0 +1,1187 @@
+# Changelog
+
+What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
+
+## 1.0.0 (versionCode 22)
+
+The first stable release. Lessons now go up to C2, 117 in all, and end with links to more practice on the same point, and there are 106 common mistakes, at every level. Reading has 34 texts by women writers, 134 in all. Nouns for people and animals, and adjectives, show their feminine (*ami/amie*, *vieux/vieille*), about 590 meanings are rewritten, and more words in lessons and texts open the card they mean.
+
+### Lessons and common mistakes
+
+- 27 new lessons, 107 in all. Situations: saying you don't understand, free time and short messages at A1; describing people, work and studies, renting a flat, and wishes and holidays at A2; sorting out travel problems, the bank and the post office, and recommending a film or a book at B1; following the news, formal letters and spoken Québec French at B2; essays, official letters and reporting verbs at C1. Grammar: adjectives and *au*, *du*, *aux* at A1; *il faut* and *devoir*, and *depuis*, *il y a*, *pendant*, *en* and *dans* at A2; the subjunctive, indirect questions and the plus-que-parfait at B1; the past subjunctive, participle agreement with *avoir* and purpose at B2; participle clauses at C1.
+- Lessons at C2, ten of them: arguing with nuance, reading the press, contracts and the law, figures of speech, famous lines and how headlines twist them, choosing the precise word, and reading older French; for grammar, the literary subjunctive (*eût-il su*), stylistic inversion and *ne* without *pas*. That makes 117 lessons, and learners at C2 are now offered C2 lessons rather than C1 ones.
+- 8 new cards used in the C2 lessons: *coûte que coûte*, *vaille que vaille*, *si je ne m'abuse*, *le cas échéant*, *nonobstant*, *force est de constater que*, *il n'en demeure pas moins que* and *si tant est que*.
+- 59 new common mistakes, 106 in all, now at every level from A1 to C2, among them *j'aime café*, *je suis une infirmière*, *à le cinéma*, *tu ne dois pas* for "you don't have to", *ça dépend sur*, *quoique* or *quoi que*, *adresser un problème*, *pallier à*, and *digital* for *numérique*. A new group, **Words that sound alike**, covers *a* and *à*, *et* and *est*, *ou* and *où*, *mangé* and *manger*, *ces* and *ses*, *c'est* and *s'est*, *davantage* and *d'avantage*, *convaincant* and *convainquant*, and at C2 *conjecture* and *conjoncture*, *éminent* and *imminent*, *perpétrer* and *perpétuer* and five more pairs. More lessons link to the mistakes on the same point.
+- **Practise it**: a lesson ends with links to more practice on the same point: Conjugation in the lesson's tenses, Le or la, the Expressions, Constructions or Linking words trainer asking the lesson's own phrases first, and the topics that go with it. Some mistakes have one too. These open the trainers as usual and leave your own choices in them as they were.
+- Grammar words such as *dont* or *depuis* list the lessons that teach them, before the lessons and texts that use them.
+- The key phrases of the new lessons and the right examples of the new mistakes are sentence cards, as before.
+
+### Reading
+
+- 34 texts by women writers, so Reading has 134 texts. Retellings from A1 to B1: two fables and *Bisclavret* by Marie de France, Sophie's wax doll and the little fish, Cadichon the donkey and *Ourson* by the Comtesse de Ségur, *La Belle aux cheveux d'or* and *L'Oiseau bleu* by Madame d'Aulnoy, *Le Prince Désir* by Leprince de Beaumont and Christine de Pizan's *Cité des dames*. Originals from B1 to C2: Ségur, Fadette's Montréal winter, Desbordes-Valmore, Anna de Noailles, Beauty's supper with the Beast, Robertine Barry on women at university, Louise Michel at her trial, Madame de Sévigné, Olympe de Gouges, Flora Tristan, George Sand, Laure Conan, Louise d'Épinay, Colette, *La Princesse de Clèves*, Madame de Staël on conversation and on self-interest, Louise Labé and Marie de Gournay. *La Belle aux cheveux d'or* is also a C1 long read, whole, in eleven pages.
+- Old spelling: Louise Labé's sonnet (1555) and Marie de Gournay (1622) keep the spelling of their editions, with the same words in today's spelling under each paragraph and the old forms in the glossary.
+- Sort by author keeps *Marie de France* and *Christine de Pizan* whole, and sorts a pen name such as *Fadette (Henriette Dessaulles)* under the pen name.
+- Author controversy: the line on an author's record, such as antisemitism, now ends the note as `Author controversy:` and one plain sentence, the same on every text by that author, with no comment around it. The sentences for Voltaire, Rousseau, Daudet, Verne, Verlaine, Renan, Tocqueville and Alain are rewritten that way, and Madame d'Aulnoy has one.
+- Lines that aren't French have their French under them in small italic type, shown with the English hidden too: the Provençal ending of *La Chèvre de M. Seguin*, with Daudet's own translation from the printed book, the Latin dismissal in *Maria Chapdelaine* and Basile's Latin in *Le Barbier de Séville*. The French line, the English and the note say which language they are in, and that Provençal is the regional language of Provence.
+
+### Words and cards
+
+- About 590 meanings rewritten on A1 to B2 cards and on the words moved down, where the dictionary put a rare, technical or broken sense first: *poêle* is a frying pan, not a metal detector; *liberté* lost "1688, Guy Miège"; *humeur* is a mood before it is a body fluid; *hasard* is chance, not hazard; *mine* gets "look" (*avoir bonne mine*), *poignée* a handle and *bande* a gang. Crude senses on everyday cards (*abricot*, *nature*, *trouille*) are gone, and "(all senses)" no longer ends about a hundred meanings.
+- Labels: *vélo*, *maman*, *bio*, *email* and *raté* are no longer marked informal, *appât*, *flot*, *lointain* and *non* no longer literary, and *ivre* no longer formal. *Meuf* is marked informal, and *clope* informal rather than slang. *Caribou*, *emplette* and *ravoir* are no longer Québec-only.
+- Levels: 207 everyday words that were C1 or C2 are now A2 or B1, among them *mangue*, *poussette*, *coccinelle*, *trottinette*, *passoire*, *pronom*, *prononciation*, *survêtement* and *baccalauréat*. Fifteen cards that only exist because a form was matched to the wrong word (*ados* as a mound of earth, *douer*, *harper*, *won*) move to C2, and *trousse* to A2.
+- Synonyms: on A1 to B2 cards a one-word synonym stays only if it is a card of its own, slang goes from cards without a label, and synonyms from a sense the card doesn't teach are dropped (*falloir* for *prendre*, *détecteur de métaux* for *poêle*, *fille des rues* for *fille*). Typed answers accept synonyms, so these no longer count a wrong answer as right.
+- Feminine forms on the card: a person or animal noun shows its feminine beside it, in the headword, on the sheet a tapped word opens, in Browse and in lists: *ami/amie*, *chien/chienne*, *petit ami / petite amie*, *Premier ministre / Première ministre*, and *auteur/autrice (auteure)* where there are two. About 650 nouns, jobs included, carry one, and are marked m/f. Adjectives show theirs the same way (*vieux/vieille*, *beau/belle*); *vieil*, *bel* and *nouvel* stay on the line under the meaning. Searching for the feminine finds the card, and a typed answer can give the masculine, the feminine or both (*ami/amie*), with *le* or *la* to match. Words whose feminine is a card of its own (*princesse*, *serveuse*, *chatte*) stay two cards. Meanings that only gave the man (*policeman*, *schoolboy*, *cousin (male)*) now cover both, and *chien* and *chatte* have a note on their other uses.
+- Nouns for a person that take *un* or *une* with the same spelling are marked m/f: *fidèle*, *retardataire*, *prolétaire*, *disciple*, *naze*, *senior*, *gendarme*, *coach*, *manager*, *leader*, *stratège*, *vigile* and 11 more, as *journaliste* and *pilote* already were. *Guide* and *mime* are m/f for the person, and their other meaning, the guidebook and the art, is marked *(le)*.
+- Slashes are written the French way on screen, the same in France and Québec: no space between single words (*tu/vous*, *stp/svp*), a space each side between longer parts (*la carte / le menu*). Typed answers accept either spacing.
+- Irregular plurals: *cieux*, *baux* and *mesdemoiselles* now open and show on the cards for *ciel*, *bail* and *mademoiselle*. Tapping the plural of a topic card opens it too: *clochers* is the bell tower, *supporters* the fans.
+- A topic's word list shows each word as its card does: with its feminine, and for a learner of Québec French, the Québec word (*médecin de famille* rather than *médecin généraliste*). A lesson's word list shows the feminine too.
+- Feminine jobs and other fixes: *ouvrière* and *bouchère* now mean the woman's job (they only said "worker bee" and "butcher's wife") and are B1 and B2. *Pasteur* is a pastor before a shepherd, *pallier* is "to compensate for" rather than "to conceal", *prussien* is a Prussian person, *servant* says that *servante* is a maid, and *mémoire* adds "memoirs". *Suisse* as an adjective has no feminine (*une montre suisse*), and *courtisan* no longer shows *courtisane*, which means a courtesan.
+- New topic cards: *chips* (crisps, not fries), *cafetière*, *micro-ondes*, *agrafeuse*, *demi-heure* and *marraine*, plus five nouns that were missing because a verb or phrase card has the same spelling: *le clocher* (bell tower), *le supporter* (fan), *le flipper* (pinball), *le noyer* (walnut tree) and *le pêcher* (peach tree).
+
+### Tapping words
+
+- Gold: *or* in *d'or* and *en or* opens a new card for the metal, rather than the linking word *or*.
+- Older negation: *point* in *je ne sais point* or *point de* opens the adverb, not the noun.
+- Grammar words that are also nouns open the noun where the sentence needs one: *en car* and *le car* are the coach and *car* joining two clauses is "because", *en été* is summer, *cinq sous* are coins, and *changer de ton* is the tone of voice. *Pas du tout*, *rien du tout* and *point du tout* open a new card for *pas du tout* (not at all) rather than *le tout* (the whole), and *un tout petit peu* opens *tout* (very). *Devant* after *d'elle* stays the preposition, *le premier pouvoir* is the noun, and *mi-* in *à mi-chemin* no longer opens the note E.
+- Look-alikes open the right card: *s'il* opens *si*, *M. Dupont* opens *monsieur*, *bel*, *nouvel* and *vieil* open *beau*, *nouveau* and *vieux*, *l'a vu* no longer reads *a* as a noun's article, *pas le dire* opens the verb, *j'avoue que* opens *avouer*, *je sais bien que* no longer opens *bien que*, and *le même* without a following *que* no longer opens *le même… que*.
+- Spoken Québec French: new cards for *faque*, *ouin* and *pas pire*, and the lesson's *c'est-tu le fun* and *je suis tannée* open their cards.
+- More words from the reading texts open the card they mean in context, such as *s'était plu à*, *épouse* as a verb and *en courant*, and names such as *Racine* no longer open a common word.
+- **Participles after *être*** open the adjective where it has a card of its own: *je suis fatigué* is "tired" rather than *fatiguer* (to tire), *la place est occupée* is "taken" and *il a été blessé* "injured". Compound tenses (*elle est partie*), reflexive verbs (*il s'est blessé*) and passives with *par* keep the verb.
+- Feminines that the dictionary files under no card, such as *autrice*, *élue*, *molle* and *piétonne*, and their plurals, open the card that shows them. Before, they opened nothing.
+- New grammar words: *la plupart*, *auprès de*, *quiconque*, *autrui* and *hélas*, which opened the verb *héler*. *Quelqu'un a* opens *avoir* rather than the letter A, a capital letter on its own (*taille M*, *deux L*) opens nothing, *M. de Lauzun* and *M. et Mme Loisel* open *monsieur*, *tirer les vers du nez* opens *ver* (worm), and the names *Cabriole*, *Baptiste*, *Japon* and *Cana* no longer open a common word.
+
+### Browse
+
+- Sorting while searching: a search lists the best matches first, as before, and the sort button now shows **Best match**. Picking A to Z, Level or Progress sorts the results that way, and the choice holds for the next search until you pick Best match again or tap Clear all. The menu ticks the order in use and says what Best match and Progress go by.
+- Progress order takes in conjugated forms too, by their verb's progress, and sorts A to Z within each status.
+- Conjugated forms show their verb's progress and, for a verb from the region you don't study, the Excluded tag, as the verb's own row does.
+- The count above the list says results rather than cards, since grammar words and conjugated forms aren't cards.
+- The search field no longer autocorrects, so a French word typed on an English keyboard stays as typed, and the keyboard's search key closes the keyboard.
+
+### Settings
+
+- **Show keyboard hints**: the small boxes with a key's name beside buttons, and the keys in tooltips and on setup's side panel, can be turned off in Settings › Appearance. The switch appears while a keyboard is attached, and the keys keep working with it off.
+
+### Desktop and store graphics
+
+- New Windows and Linux icon: the phone and Mac icon's white bubble with its green line, outlined in dark grey, in place of the green bubble. It is also the window, tray and Microsoft Store icon.
+- Google Play's feature graphic has the app's name, its one-line summary and French word cards on green, in English and in French.
+- Microsoft Store: hero art for the top of the listing and a tile icon.
+- Tray icon on Linux: in KDE Plasma it now has a clear background, and clicking it opens OuiLearn, on Wayland too. It is offered the way Plasma reads tray icons (a StatusNotifierItem over D-Bus), drawn at each size the panel asks for; where no such tray runs, Java's own tray icon is used as before.
+- Tray icon on Windows: one left click opens OuiLearn, as with other apps' tray icons; it took a double click.
+
+### Study
+
+- The switch at the top of a study session (All, To review, New) is now the same connected button group as Learn's Reading, Lessons and Situations: the chosen mode fills, widens and shows its icon, and every name keeps one size. Each count sits on a small line under its name, so the names stay as large as on other buttons. On a tablet or a computer it keeps to a phone's width instead of stretching across the window.
+
+### Install guide
+
+- Checking the download is optional: the steps for comparing a file with its `.sha256` move to the end of the guide, in English and French, and a short note where they were links to them. The release notes say the same.
+- Flatpak: the guide says that OuiLearn isn't on Flathub and is installed from the downloaded `.flatpak` file, and that Flathub is added only for the runtime the app runs on.
+- New screenshots of the first screen on a phone and the first window on a computer, with setup's theme and colour choices.
+
+### Releases
+
+- The release notes have three parts under their own headings: Downloads, What's new in the release's tag (the changelog entry, its sections a level down) and the pull requests since the last release.
+- 1.0.0 is not a pre-release, so GitHub marks it as the latest release. On Windows it installs as version 1.0.0 and replaces the release candidates, which installed as 0.9 and their number (0.9.18 for 1.0.0-rc.18). A Mac shows it as 1.0.0 (22), and the Microsoft Store package is 1.0.22.0.
+- Microsoft Store: the Store package carries OuiLearn's identity from Partner Center, so it can be uploaded to the Store as it is.
+
+## 1.0.0-rc.18 (versionCode 21)
+
+Reading grows from 35 texts to 100, with long reads a page at a time and a new library to find them in. The app is built for iPhone and iPad from the same code as the Android and desktop apps. Today's **Keep going** carries on after the day's cards, and with a keyboard the number keys pick answers. In the word list, levels from A1 to B1 follow what a learner needs, 319 pairs of cards that said the same thing are one card each, and about ninety poor meanings are rewritten. The desktop packages are about 40% smaller, and each release carries a Microsoft Store package and an install guide in English and French.
+
+### Reading
+
+- 100 texts instead of 35, with at least nine at every level, from A1 to C2.
+- Everyday texts written for OuiLearn for the first levels: a note on the fridge, small ads, a text message from Montréal, a postcard from Brittany, an email to a landlord, a day at the sugar shack, a debate on cars in town and Québec's moving day on 1 July.
+- 17 new retellings in simple French, from A1 to B2: four more fables by La Fontaine, *Les souhaits ridicules* and *La Belle au bois dormant* by Perrault, *Renart et les anguilles*, *La Belle et la Bête*, the bishop's candlesticks from *Les Misérables*, *Le Tour du monde en quatre-vingts jours*, two Québec legends (*Rose Latulipe* and *La chasse-galerie*), Arsène Lupin's arrest, *Micromégas*, d'Artagnan's three duels and *Le Fantôme de l'Opéra*.
+- More originals: two folk songs at B1, then poems by Verlaine, Rimbaud, Baudelaire, Marceline Desbordes-Valmore and Émile Nelligan, more fables, Harpagon's « Au voleur ! », Beaumarchais, Cyrano's nose speech, Flaubert's *Un cœur simple*, Proust's madeleine and Chateaubriand's thrush.
+- Philosophy, politics and law from France and Québec: La Boétie, Descartes, Montesquieu, Rousseau, Diderot, Voltaire's prayer to God, the Declaration of the Rights of Man and Olympe de Gouges's reply, Tocqueville, Hugo against poverty, Renan on the nation, Zola's « J'accuse…! », Bergson, Alain, the 1905 law separating church and state, the Constitution of the Fifth Republic, Papineau in 1837 and Étienne Parent on the press.
+- Long reads: *La Parure* by Maupassant and *La Chèvre de M. Seguin* by Daudet, in full, read a page at a time. Page controls float at the foot of the page: the page before, the page number, which lists the pages to jump to, and the next page. Each page ends with its own questions and a button to the next one, and the text opens where you stopped. The opening of *La Parure* that was there before is now the whole story, so it keeps its place in your progress.
+- A new library: **Continue reading** and **Next at your level** at the top, then a search on titles and authors across every level, the levels, and filters for kind, form, theme, France or Québec and length, with **Unread only** and a sort by suggested order, length, author or year. Each level shows how many of its texts you have read. Cards show the form, a Québec tag, a long read's pages, the author and the reading time. Within a level, the texts written or retold for learners come first, then the originals, each shortest first, and the long reads last.
+- Notes say why each text matters and what was argued about it, and, where it applies, give one plain line on the author's record, such as antisemitism.
+- Every text is credited on screen and in `NOTICE.md`. The French Constitution is reused under the Licence Ouverte 2.0, with its source and the date of its version.
+
+### New
+
+- Keep going after the day's cards. When the day's reviews and new cards are done, Today's button becomes **Keep going** and the end of a session offers **Learn 5 more new words**. Each tap adds five from the same queue, in the order they would have come anyway, for that day only: the daily limit in Settings stays as it is. If the daily maximum held reviews back, **Review 20 more cards** comes first, and new cards stay paused until those are done. A line under the button says that extra new words add reviews over the coming days.
+- Keys for answers: with a keyboard, 1, 2, 3 and 4 pick the choices in Le or la, the trainers, lessons, Reading's questions, Common mistakes, Easier words and setup's vocabulary check, and Enter or Space goes on to the next question. In Conjugation, Space shows the answer and 1 or 2 says whether you knew it. Each button shows its key in a small outlined box while a keyboard is attached. After a typed answer, Enter goes straight on.
+- Theme and colours on setup's first page, under the language: follow the system, light or dark, and the colour set, applied at once. Following the system is picked at first.
+- Icon buttons, such as Back, Listen, Undo and Report, show their name when a mouse rests on them or after a long press.
+- Install guide in English and French ([docs/INSTALL.md](docs/INSTALL.md), [docs/INSTALL.fr.md](docs/INSTALL.fr.md)): which file to pick for each device, how to install, update and remove it, where your progress is kept, how to check a download against its `.sha256`, and what to do when Windows or macOS stops an app that isn't signed. Each release carries it as a web page, and the release notes start with a table of the downloads, phone and installers first.
+
+### iPhone and iPad
+
+- The app for iPhone and iPad is built from the same code as the Android and desktop apps: the same screens, decks, scheduler and backups, for iOS 18 or later ([docs/IOS.md](docs/IOS.md)). The frame around the screens is the system's own: the tab bar (a sidebar on a wide iPad), navigation bars with the back swipe, search in the bar, sheets, alerts and long-press menus. Each release carries it as `StoreUpload-OuiLearn-iOS-<tag>.ipa`, unsigned, for uploading to App Store Connect once it is signed; no iPhone or iPad installs it from the file. Backups move between iOS, Android and the desktop unchanged.
+- Automatic backups on iPhone and iPad go to a folder picked in Files, on the device or in iCloud Drive, once a day while the app is in use: soon after it starts, and each time it comes back to the front on a new day.
+- Reminders on iPhone and iPad say what Android's say: what is left of the day's routine, or the cards waiting, and nothing once the day's study is done. iOS can't ask the app at the reminder time, so the app sets them for the next two weeks each time it is open; they stop after two weeks away, and Settings says so.
+- A Today widget for iPhone and iPad, like Android's: the cards left today, the daily goal, and on the larger sizes the streak and a **Study** button. It comes in three Home Screen sizes and three Lock Screen ones, follows light, dark and tinted Home Screens, and turns to the next day's cards by itself when the study day starts.
+- App icon on iPhone and iPad: Settings, Appearance offers the green icon or the original red one, each with the dark and tinted versions of iOS 18.
+- Ways into the iPhone and iPad app: a long press on its icon offers **Start studying**, **Look up a word** and **Practise le or la**; the Shortcuts app, Spotlight and Siri have **Start studying** and **Look up a word**; and a `.ouilearn` backup tapped in Files or Mail opens in OuiLearn, which asks before restoring it.
+- With a keyboard, the iPhone and iPad app takes the desktop's keys with ⌘: ⌘K or ⌘F to search, ⌘1 to ⌘5 for the five pages and ⌘/ for the list of shortcuts. On an iPad they are in the menu bar, under **Go**.
+- The bars, sheets, menus and alerts take the theme chosen in Settings, so the app set to dark on an iPhone that is light is dark throughout.
+- The count of cards left on an iPhone. A study session's bar had four buttons beside the count, which left it small or cut short. **Type the answers** and the report flag are now in the bar's ⋯ menu on an iPhone; an iPad keeps all four buttons. On both, the count and a trainer's name sometimes didn't show in the bar at all until the page changed; they now do from the start.
+- About credits Compose Multiplatform, Skia and SQLite on iPhone and iPad, where the app carries them as the desktop app does. They were listed on the desktop only.
+
+### Changes
+
+- The end of a study session shows the day's goal as Today does, reached with the streak or with the number of cards still to go, over the same bar. When only cards in their learning steps are left, **Study them now** goes through all of them instead of asking again after each one, and the cards come back by themselves between any extra cards as their steps end. The banner for a reached goal adds how many cards are left and that stopping or going on are both fine. When the goal is reached on a session's last card, the end screen says so in its goal line, without the banner over its title.
+- Today counts the cards that are ready. Cards in a learning step that ends in a few minutes no longer make the button say **Study 8 cards** and open onto a countdown. A line under the button says how many come back shortly. The widget, the reminder and the tablet's **To review** square still count them.
+- On tablets, the **To review** and **New cards** squares offer **20 more** or **5 more** once their own cards are done.
+- After a session of reviews only, **Learn new words** opens the rest of the day's queue, so cards still in their steps come back in it.
+- While studying, the ⋮ menu's **I know this well (mastered)** is now **Mark as mastered**, as it is in a word's menu.
+- **Learn** now starts with **Reading**, then **Lessons** and **Situations**, and its icon is a book. The three sections are a row of connected buttons: the chosen one is a little wider and shows its icon, and the names keep their size at every text size.
+- Le or la, after an answer: Listen is an icon beside **Add word to study queue**, and **Open full entry** is a link, so fewer buttons stand before Next.
+- In Conjugation's setup, **Common verbs first** is set in the same type and at the same edge as the options around it.
+- Expressions, Constructions and Linking words trainers:
+  - Phrases that mean the same thing in other words are never offered as each other's wrong answer: *coup sur coup* and *de suite*, *tant pis* and *ce n'est pas grave*, *bonjour* and *salut*, *au fait* and *d'ailleurs*, *avoir intérêt à* and *tu devrais*, and about 45 more pairs and groups. Before, a question could have two right choices.
+  - **Fill the gap** now works for 32 more constructions, among them *faillir*, *finir par*, *essayer de*, *arrêter de*, *ne… jamais*, *trop… pour* and *se faire + infinitive*, so 92 of the 98 have a gap to fill instead of 60.
+  - Wrong choices in a gap are the same kind of phrase as the answer where possible, a verb phrase against verb phrases and a conjunction against conjunctions, so grammar alone doesn't give the answer away.
+  - A typed gap also accepts a synonym from the phrase's card, as **Also right**, and shows the words the sentence used.
+  - **What it does** shows the linking word in its example sentence when it has one job.
+  - After every answer, right or wrong, the feedback shows the card's note, if it has one, and what each of the other choices means, or for **What it does**, two common words that do each other job (*Gives a result: donc, …*), so a guess that worked still teaches something. 17 phrases that are easy to mix up got a note on the difference, such as *au fait* and *d'ailleurs*, *coup sur coup* and *de suite*, or *tant pis* and *ce n'est pas grave*.
+  - The other region's expressions are asked through an expression of your own region (*se faire passer un sapin* as *se faire rouler* in France), or not at all. Before, some were asked as plain words, such as *beaucoup* for *en masse*.
+  - New defaults that follow your level until you change them: **What it does** starts unticked from B2, where gaps are now typed.
+  - After an answer, the page moves down just far enough to show the verdict, the explanation and **Next**.
+- Linking words' jobs: *ou bien* and *soit… soit* now offer a choice, a new job with its own situation in Learn, **Offering a choice**. *Alors que* also says when, *par exemple* no longer adds an idea and *c'est pour ça que* no longer gives a cause. Four job names say more of what they cover: **Says when or in what order**, **Sums up or concludes**, **Explains, specifies or gives an example** and **Brings in or changes the topic**.
+- Changing the language in setup or Settings now redraws the app in place, on Android and on the desktop, instead of restarting the screen with a black flash. On the desktop the menu bar and tray menu change language too.
+- Settings, Appearance and setup's **Change appearance** start with the colours, then the theme, the preview and text sizes. Their rows sit on the page's own background instead of a darker band in dark mode.
+- On phones, Today has less space between the study panel and Practice and explore.
+- Apostrophes and quotation marks: cards, lessons, texts, notes and titles are shown with typographic ones, in French (*l’école*) and in English meanings and translations (*I don’t know*, ‘at the moment’), like the interface and the conjugation tables. Answers are still typed with either apostrophe.
+- The smallest home-screen widget shows the app's name until setup is done, instead of a sentence cut short.
+- Progress writes large counts with their thousands set apart: 1,714, and 1 714 in French.
+- Faster in a few places. Starting a topic's practice reads only that topic's cards instead of going through every card in the app. The Reading library counts a text's words once, not again for each row it draws and each sort by length. Reading, Browse's A to Z order, the Reading search and typed conjugation answers no longer rebuild the same text patterns for every paragraph, row or answer.
+
+### Words and cards
+
+- Word levels from A1 to B1 are sorted by what a learner needs at each level, where they mostly followed how often a word turns up in film subtitles. About 1,080 words of the frequency list change level. Words the A1 lessons teach are A1 (*midi*, *euro*, *jardin*, *pleuvoir*, *confiture*, *à gauche*), and frequent words a beginner can wait for are A2 (*devenir*, *façon*, *cas*, *garder*). Everyday words come down: *trottoir*, *tousser* and *phrase* from B1 to A2, *princesse*, *boulanger* and *sixième* from C1 to A2, *laine* and *grammaire* from C1 to B1. Formal and familiar words go up to B1 (*subir*, *procédure*, *mec*, *boulot*) and the jargon of crime series to B2 (*homicide*, *inculper*). A few cards that owed their rank to another word leave the first levels (*are*, the unit of area, counted with the English word). The list now has 591 words at A1 instead of 623, 1,463 at A2 instead of 1,601 and 1,897 at B1 instead of 1,641. Progress stays with each card; what changes is the order of new cards, the counts by level and the words of **Check your vocabulary** in setup, which are picked again. Among the hand-written cards, *le livre* and *petit-déjeuner* are A1, *je vous en prie*, *tant mieux* and *tant pis* A2 and *il faut que* with the subjunctive B1, and the Common mistake on *poste* and *position* is B1.
+- *Premièrement* and *deuxièmement* are now A2, and *notamment* B2.
+- *Fin de semaine*, which France learners see as *week-end*, is an A1 word instead of A2.
+- 319 words had two cards that said the same thing, one for the noun and one for the adjective: *ennemi* (enemy, twice), *adulte*, *catholique*, *riche* and "rich person", *hypocrite* and "hypocritical", *français* and the French language, *mongol*, *métis*. Each is one card now. The more frequent of the two stays, with its level and, for a noun, its gender; it takes the other's meaning where that adds something, and its examples. Progress on the card that went moves to the one that stays, and if you had studied both, the one you reviewed last keeps its schedule. Tapping any form of the word in a sentence opens the card that stays. Words whose noun and adjective mean different things keep two cards (*orange*, *patient*, *logique*), and so do those whose adjective has a feminine to learn that a noun card would not show (*amateur*, *amatrice*; *menteur*, *menteuse*).
+- Words that had no card because a word spelled the same apart from its accents had taken their place in the list: *marche*, *côte*, *tache*, *passe*, *fossé*, *gêne*, *pâté*, *tacher*, *cure*, *cote*, *comté*, *pécher*, *pécheur*, *répartir*, *relève*, *mât*, *traite*, *jeûne* and *tracé* now stand beside *marché*, *côté*, *tâche* and the others. Each card's note says which is which. Also new: the adjectives *bête*, *enceinte*, *critique* and *moindre*, and *million*, *milliard* and *flic*. *Bête*, *pâté* and *traite* also say what they mean in Québec (rude, a savoury pie, a treat). The cards that were there keep their progress.
+- Twelve words had two cards, one for each spelling: *baseball*, *basket-ball*, *volley-ball*, *strip-tease*, *bla-bla*, *yo-yo*, *plateforme*, *extraterrestre* (noun and adjective), *chariot*, *relais*, *serpillière* and *s'entretuer*. Each is one card now, and progress on the card that went moves to the one that stays.
+- More 1990 spellings. Typed answers already took *boite*, *connaitre* and *évènement*. They now take the words the reform writes without a hyphen (*weekend*, *piquenique*, *portemonnaie*, *hotdog*, *tictac* and about fifty more) and the words it spells another way (*ognon*, *nénufar*, *assoir*, *exéma*, *combattif*, *interpeler*, *balloter*, *révolver*, *pizzéria*, *véto* and about thirty more). A one-word answer such as *weekend* was only "close" before. In the conjugation trainer, *il étiquète* and *elle ruissèlera* are right for the 25 verbs in -eler and -eter that the reform changes; *j'appelle* and *je jette* stay as they are.
+- A card shows its word's other spelling under the meaning, beside the feminine and the plural: *also written weekend* on *week-end*, *boite* on *boîte*, *ognon* on *oignon*, *base-ball* on *baseball*. That is 235 cards.
+- Search finds a word in either spelling: *ognon* finds *oignon*, *weekend* finds the *week-end* card.
+- A tap on a word written the reform's way opens its card: *connaitre*, *ile*, *ognon*, *évènement*, *weekend*.
+- *Ils crûrent*, from *croître*, keeps its circumflex in typed answers, as the reform does to tell it from *croire*.
+- Thirteen nouns for a person who can be a man or a woman are marked *m/f*, as *journaliste* and *dentiste* already were, instead of masculine only: *pilote*, *notaire*, *bureaucrate*, *toxicomane*, *réserviste*, *protagoniste*, *oncologue*, *gréviste*, *syndicaliste*, *bagagiste*, *métallurgiste*, *impérialiste* and *ophtalmologue*. With articles required in typed answers, « une pilote » was refused.
+- Meanings in the frequency list start in lower case unless the first word is a name: "a mental representation" on *image*, "to embark (upon)" on *embarquer*, "hell" on *enfer*, where 138 meanings had a capital left from the dictionary they come from. *Monday*, *French* and the like keep theirs.
+- On 38 verbs, a bracket that only reworded the meaning is a meaning of its own, so it is accepted as a typed answer: *haleter* is "to pant; to breathe heavily" instead of "to pant (To breathe heavily)", *mastiquer* "to masticate; to chew", *légiférer* "to legislate; to pass laws". Brackets that give context stay: "to give (as a present)". Six of these verbs had a meaning without "to" ("rebuild", "stiffen"), now written like the others.
+- About ninety cards of the frequency list had a meaning that was not one, taken as it stood from the dictionary they come from. *Nénuphar*, *dessoûler*, *haut-de-forme*, *acupuncteur* and ten more said only "pre-1990 spelling of…" or "post-1990 spelling of…" and now say *water lily*, *to sober up*, *top hat*, *acupuncturist*. Words that live in one phrase give it: *par-ci* is "(par-ci, par-là) here and there", *conteste* "(sans conteste) without doubt". *Harpe* had a sea snail and a dog's claw but no *harp*, *domino* no domino, *surlendemain* no "the day after next". Meanings cut off in the middle (*halo*, *cave*, *notice*, *nuance*) are whole or gone, and so are stray senses such as a version of Mac OS on *jaguar*.
+- Ten cards of the frequency list lose a label that belonged to a meaning they don't show: *chef*, *se moquer*, *méchant*, *cependant*, *couche*, *industrie* and *autrefois* were marked literary, *depuis* and *pire* familiar, and *gérant* as a Québec word. Five lead with the meaning a learner needs: *mail* is "email", where it said "maul; pall mall; mall, promenade", *verbe* is "verb", *industrie* "industry", *méchant* "mean, nasty; naughty", and *fraise* is "strawberry" alone. Twenty-one cards from A1 to B1 that had no example get a sentence from the lessons.
+- Insulting senses are gone or marked. *Métis* no longer lists "mongrel", "crossbreed" or "half-breed": it is "a person of mixed heritage" and, in Canada, a member of the Métis people. *Mongol* loses "idiot", and *mongolien*, *peau-rouge*, *mulâtre*, *fritz* and *esquimau* for a person are marked dated and offensive. *Indien* is first a person from India; for a First Nations person it is marked dated and now offensive in Canada.
+- A second pass over words about peoples, sexuality, disability and religion. Ten slurs and dated offensive words are unlisted, like the swear words: they are no longer offered as new cards and Browse shows them only to someone who searches for them (*lopette*, *travelo*, *romano*, *fritz*, *peau-rouge*, *mulâtre*, *mongolien*, *squaw*, *coolie*, *grognasse*). About forty meanings are reworded: *muet* is "mute", not "dumb"; *autochtone* is first an Indigenous person; *aborigène* no longer reads "a generally primitive native"; *gitan*, *manouche* and *bohémien* name the people before "Gypsy"; *homo* is "gay (informal)"; *hermaphrodite* and *transsexuel* say how they are taken today; *bigot* is an excessively devout person, which the English word "bigot" is not. *Gousse*, *pouf*, *barbare* and *magot* lose an insulting sense, four cards lose insulting alternatives, and the example on *causer* is gone. *Tapette* (a fly swatter) and *bamboula* (a drum) get a note that the word is a slur when said of a person.
+- With France French, the trainers asked about *c'est dommage* as "that sucks, that's lame", from the Québec card *c'est poche*, and never used the real *c'est dommage* card (it's a pity).
+- Fixed examples: *pour peu que* now has a verb whose subjunctive shows (*Pour peu qu'on le contredise*), *dès lors* no longer shows *dès lors que*, and *indépendamment de* has a sentence that makes sense.
+- Fixed meanings: *voire* means "even, indeed; if not", no longer "it remains to be seen"; *d'une part… d'autre part* is "for one thing… for another" first, since it lists points rather than contrasting them; *ben voyons !* is no longer "of course!" in its meanings, which France learners see beside *mais enfin !*; its note gives that Québec use. Notes such as "verlan for laisser tomber" are out of nine cards' meanings, where they gave the answer away: they are in the card's notes or, for the France word, already shown as its France variant.
+- *Niaiser avec la puck* is given as *se tâter* for France rather than *tourner autour du pot*, which means something else.
+- *Avoir à + infinitif* has an example of its own (« J'ai à vous parler »); the old one was *n'avoir qu'à*, which has its card.
+
+### Desktop
+
+- Microsoft Store package: each release also carries `StoreUpload-OuiLearn-MicrosoftStore-<tag>.msix`, the Windows app packaged for uploading to the Microsoft Store, which signs it ([docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md)). Windows doesn't install it from the file. The Google Play bundle is renamed to match, `StoreUpload-OuiLearn-GooglePlay-<tag>.aab`, and both now come after the downloads in a release's list of files. The Store copy keeps its progress apart from an installed `.msi` copy, and Windows deletes that progress when the Store copy is uninstalled, so once setup and the tour are done it offers daily automatic backups, once, and Settings says so beside Automatic backups.
+- Smaller downloads: the packages carry only the parts of Java the app uses, and only the icons it shows, instead of the whole Java runtime and every Material icon. They are about 40% smaller: about 73 MB instead of 117 MB on Linux, 84 MB instead of 138 MB on Windows and 86 MB instead of 141 MB on macOS.
+- Every desktop package carries the GNU GPL v3 and the third-party notices, `LICENSE` and `NOTICE.md`, in its app folder.
+- Flatpak: the file names Flathub as the place to get its runtime, so installing it from a software centre also works on a system where Flathub hasn't been added. eSpeak NG and pcaudiolib are built from pinned commits.
+- The `.deb` and `.rpm` are built on Ubuntu 24.04 by name, so the `.deb` keeps installing on Debian 13 and Ubuntu 24.04 when GitHub's default build system moves to a newer one.
+
+### Licence
+
+- App Store permission: the code's licence, the GNU GPL v3, has an additional permission under its section 7 for conveying OuiLearn through Apple's App Store and TestFlight, as long as the source of that version is published under the GPL. It is in `APP-STORE-PERMISSION.md`, and code contributions come under it too. Nothing changes for the Android and desktop apps.
+- Credits: `NOTICE.md` now names eSpeak NG and pcaudiolib, which the Flatpak brings under the GNU GPL v3 or later, and Okio. CI checks the licences of the desktop packages' libraries as well as the APK's.
+
+### Fixes: studying and answers
+
+- The daily goal could be out of reach. On a day with few cards due, the day's cards could add up to fewer than the goal and nothing more could be studied. The extra cards above fill the gap.
+- Today said All caught up while reviews were held back by the daily maximum, with no way to carry on. It now offers them.
+- The **All, To review, New** switch at the top of a session stays once shown, instead of going away after the last review and moving the card. Buttons on the end screens keep one width on tablets instead of stretching.
+- New words kept coming to a stop after a few lessons. Once about two days' worth of lesson sentences were waiting as new cards (five lessons passed at 15 new cards a day), the day's new cards were sentences and expressions only: no ordinary words, and not the words added with **Add to my new cards**, which are meant to come first. Sentences still take at most a third of the day's new cards, and the words now come with them.
+- Typed answers count the words a card shows in brackets, typed or left out: « en avoir marre de », « je suis d'accord avec toi », « tomber amoureux de » were marked wrong. A gap can be typed with three full stops, a space or nothing (« ne... jamais », « ne jamais »), and the second phrase of a card that lists two with their grammar is right (« afin que », « il est temps que », « avoir l'air de », « après être »). Over 70 cards are affected.
+- Trainers, fill the gap: where the sentence elides the phrase (« Pour peu qu'il fasse beau »), typing it in full (« pour peu que ») is right, and the blank no longer runs into the next word.
+- On the days the clocks change, the study day now starts at the hour chosen in Settings. Before, it started an hour late in spring (5:00 instead of 4:00) and an hour early in autumn (3:00).
+- With listening cards on, words sorted as **Not sure** in Easier words now get their listening card once you have reviewed them. Before, those words never got one.
+- Check your vocabulary in setup stops at a level as soon as too many of its words are unknown, even on its last word. Before, a level missed on its last word could be passed over and a higher level suggested.
+
+### Fixes: tapping a word and Reading
+
+- Tapping a word opens the right card more often: « dans » opened *dan* (a grade in judo), « princesse » opened *prince* and « veuve » *widower*, « une nouvelle voiture » and « une bonne idée » opened *newcomer* and *maid*, « la somme » opened *to sum up*, « vous saurez » opened *to smoke fish*, and « c’est parfait » and « l’été suivant » opened *to complete* and *follower*. Reading texts also explain words a card can't, such as « or » meaning gold and names that look like other words.
+- A tapped word is now read in its sentence, so a word that is both noun and verb opens the right one: « la poste » and « le pouvoir » opened *to post* and *can*, « elle aide » and « le magasin ferme » opened *help* and *farm*, « Quel est » opened *east*, « Paris » opened *bet*, « j’ai mal » opened *badly*, « l’esprit public » opened *the public*. Expressions only open where they mean what the card says: « rien de plus » no longer opens *moreover*, « la dernière fois que » *once*, « attendre à l’aéroport » *to expect*, « il m’a demandé si » *to wonder whether*.
+- Tapping a word in a sentence: after « de » or a number it is the noun, not a verb (« une église de bois », « trois livres », « une heure de marche »), and so is the word after a determiner and its adjective (« une belle passe »). « J'ai mal dormi » reads *mal* as badly, « de ne pas l'avoir aidé » keeps the verb *avoir*, « je vis à Paris » is *vivre*, and « de nombreuses critiques » and « la situation est critique » open the review and the adjective. A word that is both noun and verb is the verb when its object follows (« ce train dessert les grandes villes », « le journal critique le gouvernement »), and after « l'un » or « l'une » (« l'un passe, l'autre reste »).
+- « Week-end » and « cell » in a sentence open the card they belong to, *fin de semaine* and *cellulaire*. They opened nothing before.
+- Reading: a word the text's glossary explains now shows that meaning in whatever form the text uses it. « Repartit » in *Le Lièvre et la Tortue* said "to leave again" instead of "to reply", « embaumée » in *Les Roses de Saadi* "to embalm" instead of "fragrant", and about fifty more.
+- Reading, sort by author: Desbordes-Valmore is under D, Leprince de Beaumont under L and Aubert de Gaspé under A, and texts by a body such as the République française sort by its whole name instead of its last word.
+- Reading notes corrected: Baudelaire's 1857 conviction was for « outrage à la morale publique et aux bonnes mœurs »; Hugo lived on Guernsey for fifteen years; the *Magasin des enfants* is a book of 1756; Papineau spoke at Saint-Laurent on 15 May 1837; *Le Barbier de Séville* succeeded three days after its first night; Geneva burned *Du contrat social* and Paris burned *Émile*; « bail » is not a Québec word; and smaller points in four other notes.
+- Reading texts: the wolf's last line in *Le Loup et la Cigogne* is in the past (« Ta tête était dans ma gorge »), as its translation was. Four translations use English quotation marks instead of « », and three glossaries no longer list a word twice.
+- In French, the credit under the Canadian Charter gives the reproduction order its full title.
+- In Reading, the listen button is level with a paragraph's first line. Beside a one-line paragraph it sat lower than the line.
+
+### Fixes: backups and export
+
+- An automatic backup made while the app has nothing studied, as after a reset or a new install, no longer replaces that day's earlier backup or pushes the oldest one out of the folder. A folder that already has backups is left as it is, and **Back up now** says so. An empty folder still gets a first backup.
+- A backup you export is finished even if you leave Settings while it is being written. Before, the file could be left empty.
+- On the desktop, exporting over an older backup keeps the older one if the new one can't be written whole, on a full disk for instance. Before, the older file was already gone.
+- A backup that a text editor saved again with a byte-order mark in front now restores. Before, it was refused.
+- Choosing a file that isn't a backup always says "That isn't an OuiLearn backup". Before, some files gave "Couldn't read that file".
+- On the desktop, a small preferences file that can't be written, on a full disk for instance, no longer stops the screen that was saving it, such as a long read keeping your page. The change is saved with the next one.
+- The reset confirmation says that the interface language goes back to the device's language, which is what a reset does. It said the language stayed as it was.
+- The restore confirmation lists notes and settings among what the backup replaces.
+- On Android, Settings says beside **Automatic backups** that Android's own device backup leaves OuiLearn out once the app holds more than 25 MB, which takes about 100,000 reviews. The app's own backups have no such limit.
+- Anki export keeps a card whose field starts with a quotation mark, such as a sentence in quotes on one of your own cards. Before, Anki could merge that card with the cards after it.
+
+### Fixes: layout, text size and language
+
+- Again, Hard, Good and Easy at the largest text sizes. With the system's text size near its largest, the four answer buttons had no room for their labels, which were cut short (« À » for « À revoir »). There they now sit two and two.
+- **Again**, **Hard**, **Good** and **Easy** keep one text size. At large text sizes in French, the longer labels came out smaller than the others.
+- The colour choices under Settings, Appearance sit in the middle of the screen when they take more than one row, instead of leaving a gap on the right.
+- The search fields of Browse and Settings keep their height at large text sizes; their hint used to wrap and make them taller until a letter was typed.
+- In setup, **Not sure? Check your level** no longer touches **Show** at large text sizes.
+- The down arrow at the foot of a page that scrolls no longer sits on **Start** in Le or la, Conjugation, the three phrase trainers and a lesson. At large text sizes the button could stop right under it; the arrow now steps aside there and the fade alone says the page goes on.
+- In French at large text sizes, the hint in Browse's search field lost its last word (« Chercher en français ou en »). It now shrinks a little further, and ends in an ellipsis where even that is too wide.
+- At large text sizes: the key under Progress's study calendar goes below the hint when the two don't fit side by side (in French the hint was squeezed into four short lines); Conjugation's score stays on one line, with **Change setup** below it when there is no room beside it; a topic name on two lines in setup has room inside its chip and no longer touches the next one; and the switches on the Routine page keep a gap from a label that fills the row.
+- Progress groups the thousands in the counts under **Cards** as it does in its other figures: 43,266 new cards, « 43 266 » in French, instead of 43266.
+- The tour's pointer on wide screens and the steps of setup follow the **Animation speed** setting.
+- For Québec, lesson titles and goals, the notes on cards, Common mistakes' titles and summaries and the titles of works in Reading now space their punctuation the Québec way (*Tu ou vous?*), like the rest of the French. For everyone, « » in those places no longer break away from their words at the end of a line.
+- With the English spelling left on the phone's default, changing the phone's language or region while OuiLearn was open changed the interface's spelling and left the meanings in the old one until the app was closed. Both now change together.
+- In French, Settings writes its percentages and the speech rate the French way (90 %, 1,0×).
+- French counts agree with one: « 1 nouvelle », « 1 sur 3 terminée », « 0 sur 1 fait aujourd’hui » instead of « 1 nouvelles », « 1 sur 3 terminées » and « 0 sur 1 faits aujourd’hui », on Today, the Routine card, Topics, Lessons and Reading.
+
+### Fixes: desktop
+
+- On the desktop, a reminder set for a time that passed while the computer was asleep now comes when it wakes up, and reminders stay on time across a change to or from summer time. Before, they could come hours late.
+- On the desktop, the keys in the keyboard shortcut list no longer run under its scrollbar.
+- On the desktop, a computer set to a Canadian time zone, such as Toronto or Vancouver, now suggests Québec French and Canadian spelling, as Android does. Before, only a Canadian region or a time zone named `Canada/…` did.
+
+### Builds, checks and documents
+
+- CI keeps Gradle's downloaded plugins and libraries only from a build on `main` that passed, and looks for plugins on Google's mirror of Maven Central first, as it did for libraries. A build that failed in its first seconds had saved an almost empty set, which every later build then started from, downloading everything again and now and then failing with "Plugin … was not found".
+- A change to a deck alone runs the tests again in CI. The tests read the decks, the list of known ids, the interface strings and the database schemas where they are in the repository, so Gradle did not count them among the tests' inputs and could take the last result from its build cache without running anything. They are named as inputs of every test task now.
+- The release workflow saves its draft as soon as the files are built, without waiting for CI and the iOS tests on that commit. Both run on every pull request and again on the push to `main`, where their results show beside the commit. The push to `main` no longer builds the unsigned `.ipa`, which the pull request and the release each build.
+- The layout check carries a study session to its end, so its screenshots include the screen that waits for cards in their steps, the end of a session and Today once the day's cards are done.
+- The store text check uses Google Play's limit of 30 characters for the app's name.
+- The privacy policy lists every permission the Android app declares: besides notifications, the four that WorkManager brings for reminders and daily backups (starting again after a restart, staying awake during a job, foreground service and network state). A test fails if the built app asks for any other, `INTERNET` above all, or if a library adds a component that other apps could start.
+- The install guide attached to a release no longer carries the editing notes from its source file.
+- The workflows name each action by its full commit, with the version in a comment beside it, so a tag that is moved later cannot change what a build runs. Dependabot updates both.
+- The documents were read against this version. [docs/DESIGN.md](docs/DESIGN.md) says how each part of the app works and why, [docs/PORTING.md](docs/PORTING.md) how the code is shared between platforms, and the privacy policy, the notices and the README cover the iPhone and iPad app. [docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md) and [docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md) keep what the repository provides and what each release needs.
+
+## 1.0.0-rc.17 (versionCode 20)
+
+Three trainers on Today, for expressions, constructions and linking words, and 140 new cards of those kinds, including every expression in the reading texts. Fifteen grammar lessons, ten more Common mistakes, six new retold texts and comprehension questions in Reading. Passed lessons and missed mistakes become sentence cards, listening cards can be turned on, setup can check your vocabulary, nouns show their article, multiple-choice answers are shuffled, and a lesson counts as done from two stars. Idioms are filed with expressions. The French content was reviewed throughout. A new look from Material 3 Expressive, with floating tabs on phones and motion on springs, layouts made for tablets, a green app icon with a choice of icons, and setup's languages by name. OuiLearn also runs on Linux, Windows and macOS, as unsigned test packages.
+
+### New
+
+- Expression cards from the texts: every expression in the reading texts now has its own card at the text's level, and tapping it in the text opens that card as one phrase, such as « aux dépens de » and « honteux et confus » in « Le Corbeau et le Renard », « rien ne sert de » in « Le Lièvre et la Tortue » or « dans le cadre de » in the Canadian Charter. That's 60 new cards. « Il a faim » and « ils ont eu peur » now open the cards for avoir faim and avoir peur, which used to be found only as « j'ai faim » and « avoir peur de ».
+- More common expressions at each level, 28 in all: à demain, ça dépend and pas de problème at A1, avoir de la chance and ça fait longtemps at A2, avoir hâte de and valoir la peine at B1, prendre du recul and tenir à cœur at B2, à l'insu de and faire fi de at C1, and more.
+- App icon (Settings, Appearance): pick the green icon, the original one, or on Android 12 and later one in your wallpaper's colours. Some launchers take the app off the home screen or close it once when the icon changes, and the setting says so.
+- Au milieu de, au bord de, le long de and eh bien are explained when tapped in a text, like à côté de.
+- **Expressions and idioms**, **Constructions** and **Linking words** on Today, under Conjugation. Each opens a setup screen like Conjugation's: tick the kinds of question, the levels (at first yours and the one below) and 10 or 20 questions a round. A question asks what a phrase means, how to say something in French, or which phrase fills the gap in an example, picked from four or typed so that the form the sentence needs counts (« j'ai beau », « elle a beau »). Linking words also ask what job a word does in a sentence: adding an idea, giving a cause or a result, setting a condition and so on. Wrong choices are never ones that could also be right, such as a synonym. A missed question comes back once at the end of the round, and the results list what you missed, with **Study**, **Study them all** and **Practise these again**. Nothing in the trainers changes your reviews, but right answers on the first try earn points and stars as in Conjugation, and each trainer can be an item in your Routine. The (i) button explains each one, with the Strict accents and Sound effects switches to hand.
+- **Linking words** covers the linking phrases in the cards, the common linking adverbs from the word list (cependant, ensuite, toutefois…) and the small words taught in lessons (mais, donc, parce que…).
+- 52 new cards: 22 linking words aimed at B1 and B2 (qui plus est, contrairement à, en dépit de, sous prétexte que, dans le but de, dans le cas où, tout compte fait, à tel point que, en attendant, pour ce qui est de…), 10 constructions (réussir à, arrêter de, éviter de, avoir tendance à, quel que soit, où que…) and 20 expressions from A1 to C1 (à plus tard, quoi de neuf ?, c'est dommage, ça vaut le coup, du jour au lendemain, baisser les bras, mine de rien, prendre la mouche…).
+- Card types in Settings and the type filter in Browse explain what an expression, a construction and a linking word are.
+- 15 grammar lessons, one point each, at the end of their level: articles, questions and the imperative (A1); le, la and les, qui, que and où, possessives and demonstratives, and never, nothing and nobody (A2); two pronouns together, the gérondif, and c'est or il est (B1); dont and lequel, the passive, the futur antérieur and faire + infinitive (B2); le mien and le vôtre in a discussion (C1). There are now 80 lessons.
+- **Sentences as cards** (Settings, Cards and lessons; on): when you pass a lesson, its six key sentences join your new cards and are reviewed with your words in the one queue, and so does the right version of a Common mistake you get wrong in a drill. Sentences take at most a third of a day's new cards. Turning it on adds the sentences of lessons already passed; turning it off stops new ones and keeps those you started. A sentence shown in French is turned over rather than typed, and a typed one is checked word by word, without punctuation, accepting the other translations its lesson accepts. When it is wrong, the words that differ are underlined. Sentences stay out of Browse's list, and a search finds the ones you have started.
+- **Listening cards** (Settings, Study; off): the app plays a word or sentence you have already met and you recall what it means, or type what you hear if you answer by typing. A word's listening card comes on a later day than its first card, and never for a word marked as known or ignored. Without sound, **Can't listen? Show the word** shows the French instead. When another common word sounds the same, as vert, verre and vers do, the card says so and gives the part of speech, and typing the other word counts as heard right. The article only has to be typed when it is spoken.
+- Check your vocabulary in setup, beside the level self-check: up to 48 words from the word list, eight a level from the easiest up, one at a time. It stops once your level is clear, Back undoes the last answer, and the first level whose words you mostly don't know is suggested. TalkBack reads out each word as it comes.
+- **Did you understand?** at the end of every text in Reading: two or three questions in French, with the English under them when translations are shown, and the line that answers each.
+- Six new retold texts: Le renard et la cigogne and Le laboureur et ses enfants (A2), Le loup et le chien and Les fées (B1), La dernière classe and La parure (B2).
+- Ten common mistakes from B1 to C1: si j'avais, not « si j'aurais »; the future after quand; partir, quitter or laisser; an or année; de bons amis; penser à or de; se souvenir de and se rappeler; ce dont; après que with the indicative; bien que, not « malgré que ». Lessons on the same point link to them.
+- Forms line under a word's meaning: what can't be guessed, such as an irregular feminine or plural (belle, beaux, yeux), bel, nouvel and vieil before a vowel, and the passé composé of verbs that take être or have an irregular participle (il est né).
+- **Nouns with un or une** (Settings, Study; on): nouns are shown and spoken with their article, and so is the card preview in Appearance. **Gender counts when typing** (Settings, Study; on for new installs, off if you studied before): a noun typed without le, la, un or une shows the noun with its article and suggests Hard.
+- In lessons, **Play the conversation** reads the dialogue line by line and marks who is speaking. **English under lesson sentences** (Settings, Cards and lessons; on) can be turned off, with a **Show English** button on each line. **Type the gaps from B1** (same place; off) asks you to type the missing word in B1 to C1 lessons instead of choosing it.
+- **Hide tabs while scrolling** (Settings, Appearance; on): on a phone the tabs slide away as you scroll down a page and come back when you scroll up or reach the end. They always stay while TalkBack is on or a keyboard is attached.
+
+### Changes
+
+- Floating tabs on phones: the five tabs are icons in a rounded bar floating above the bottom of the screen, with the page running on under it. Each screen's name is at its top; a long press on a tab, or hovering with a mouse, shows its name, and TalkBack reads it as before. The open tab's highlight slides and stretches to the next one. Browse's add button follows the tabs down when they slide away. On Today the bottom of the page fades under the tabs with no down arrow, since the page visibly carries on. Tablets and wide windows keep the rail and sidebar, which now show the open tab's icon filled.
+- Tablets and wide windows: Today's study panel keeps to its own height, with Learn under it and Practice and explore beside them, so a tablet held sideways no longer shows a tall empty panel. Setup, Study, Le or la, Conjugation, the trainers, Common mistakes drills, Practice situations and Easier words keep to a narrower column, so answers stay about a phone's width instead of stretching across the screen, and the first page of setup keeps a phone's height, centred, on a tall tablet. The rail slides away when a screen opens from a tab and comes back with the tab.
+- Motion on springs: screens, the study card, answers, the next question, step progress bars and sections that open (the level checks in setup, conjugation tables) move on Material 3 Expressive springs instead of fixed curves, and so do the tabs, setup steps, the Learn tabs, tour pages, Settings folders, Study's session bar and lessons moving in Picked for you. Small things settle with a slight give; whole screens and panels stop without overshooting. The Animations switch and speed now also apply to Material's own switches, sheets and indicators.
+- Buttons respond to a press: filled, tonal and outlined buttons tighten their corners while pressed, and answer buttons in lessons, trainers, Common mistakes, Le or la and Reading blend to the right or wrong colour instead of switching.
+- Chevrons: rows that open another page end in the same small chevron everywhere, which moves towards the page while pressed. Today has none.
+- App icon: the line and its dots are now light green, with the last dot a deeper green, on a dark grey with a slight jade tint, on the home screen, the app's shortcuts and the store listing. The themed icon is unchanged.
+- Setup's languages: English, Français (France) and Français (Québec), side by side like the English spellings and wrapping to a second line only when they don't fit, with no Default label. The one that matches your device is selected from the start and keeps following the device, as English spelling already does. Settings offers the same three.
+- Plan page in setup: Check the easier words is a row like the two below it, with "Sort words below" your level under it and a Check button at its end. Customise more no longer says Optional.
+- Idioms are filed with expressions. The app said an idiom means something its words don't, but the cards didn't keep to that (avoir le trac was an expression, tant bien que mal an idiom), and you learn both the same way. Settings, Browse and the card editor now offer one choice, Expressions, which includes idioms. If you had either one on, both stay on. Cards and progress are unchanged, and the idiom families are still tags, so « animal idioms » still finds them in Browse.
+- Multi-word cards sorted by what they do: phrases that link two ideas are now linking words (il n'empêche que, à moins que, faute de, à force de, au fait, afin de, en effet, du coup…), fixed phrases that were constructions are expressions (s'en prendre à, en vouloir à), advice patterns are constructions (tu devrais, à ta place, mieux vaut), and tout droit and four adverbs from the word list (à l'improviste, d'ores et déjà…) are expressions rather than words. The family once called linking phrases (peu à peu, à la fois, bien sûr) is now adverb phrases.
+- A lesson is done from two stars. A round with most answers wrong no longer ticks a lesson off or drops it from the suggestions. A missed exercise comes back once at the end of the round, and only first tries count.
+- Lesson suggestions follow an order: a lesson waits until the ones it builds on are done, so the passé composé comes before the imparfait and the imparfait before telling a story. Lessons name more of the words their key phrases teach, for Learn these words.
+- Word examples match the card: an example is kept only if its English uses one of the card's first two meanings, so « la mise en bière » no longer appears under beer. A1 to B1 cards left without one get a sentence from the lessons.
+- Glosses and levels: rare twins of basic words (pouvoir as power, bon as voucher, prochain as fellow man) move up a level or more, and chauffeur, noir, partir, américain, mignon, sujet, fermier and incroyable lead with the meanings a learner needs. The two week-end cards merge into fin de semaine, which shows week-end in France.
+- English → French cards show at most two meanings and the part of speech. A near miss that is another French word altogether is Wrong rather than Close.
+- Reading: original texts say so on their card and at the top. Proust and Pascal move to C2, C2 learners see C2 texts first, and a text counts for the routine once its end is in view rather than when it opens.
+- The **tour** shows each tab's icon beside its name.
+- Each GitHub release also carries the app bundle for Google Play, `OuiLearn-Developer-GooglePlay-<tag>.aab`, signed like the APK. Phones install the APK; the bundle is only for uploading to Play.
+
+### Desktop
+
+- OuiLearn for Linux, Windows and macOS: the same screens, decks and scheduler as on Android, in a window, with your progress in the system's usual folder for app data. A backup exported on a phone restores on a computer and the other way round. [docs/DESKTOP.md](docs/DESKTOP.md) has the install steps; the packages are not signed yet, so each system asks once whether to trust them.
+- Packages: a Flatpak for any Linux distribution, `.deb` and `.rpm` files for Debian, Ubuntu and Fedora, an `.msi` for Windows that installs without administrator rights, a portable Windows version to run without installing, and a `.dmg` for Macs with Apple silicon. They carry the Android app's version and are attached to each release with the APK.
+- Menu bar with File, View, Go and Help: study now, back up now, text size, full screen, the five pages, search, the tour and About. The window opens where and at the size it was left. Esc goes back. On a Mac the shortcuts use Cmd and show ⌘, and About, Settings and Quit are in the OuiLearn menu.
+- Tray icon on Linux and Windows (View menu; on): minimising the window hides it in the tray and OuiLearn keeps running there, so reminders still come. Closing the window quits, unless you choose to keep it running in the tray.
+- Speech with the computer's own voices: Speech Dispatcher or eSpeak NG on Linux, the French voices of macOS, and the Windows voices once a French language pack is installed.
+- **Reminders** as desktop notifications while OuiLearn is open, and **automatic backups** once a day while it is open, into a folder you pick. Backups, restores and the Anki export use the system's file dialogs.
+- Only one copy opens your data at a time; opening OuiLearn again brings its window to the front.
+- **Keyboard shortcuts** (Help menu, Ctrl / or F1): every shortcut in one list, the same table the menus use. Alt Left and the back button on a mouse go back like Esc.
+- Right-click a word in Browse, a topic or Progress to open it, add it to your cards, mark it, stop showing it or copy the French, and a card while studying to mark it. Lists have scrollbars, and the French on a word's page, in lessons and in Reading can be selected and copied.
+- The window title names the page, such as "Browse – OuiLearn". Clicking a reminder opens OuiLearn on Linux and Windows.
+- Setup is a card with its steps down the side, and Enter moves on. The **tour** points at each page in the sidebar, turns with the arrow keys and ends with a page on the keyboard and mouse.
+- Wide windows: Settings lists its folders beside the open one, Progress has two columns, and Topics and Lessons show cards in a grid. Tablets held sideways get the same layouts.
+
+### Fixes
+
+- Multiple-choice answers in lessons, Common mistakes and Reading are shown in a new order each time, so the right one isn't in the same place on every visit either. The right answer was almost always first. A missed question that comes back at the end of a round has its choices in a different order too.
+- A **routine** restored from a backup made by a later version keeps its items when that version has kinds of item this one doesn't know, instead of going back to the default routine.
+- After **Reset OuiLearn**, setup selects your device's language again instead of the one picked before the reset.
+- An expression that ends in de or à is now found when the sentence has du, des, au or aux, as in « elle a peur des chiens » or « attention aux voitures ».
+- The **Linking words** filter in Browse no longer lists « car », the coach.
+- Cependant, **ensuite** and **également** now lead with the meanings learners need (however; then, next; also), not meanwhile, afterwards and equally.
+- Ignored words: the trainers, Le or la and Conjugation showed a word you had hidden as "In study queue", so it couldn't be added. Any **Study** or **Add to my new cards** button now brings an ignored word back into your new cards.
+- The **Expressions**, **Constructions** and **Linking words** trainers count questions from 1 in each round. The second round used to start at Question 11.
+- The right-answer sound and vibration in the trainers and Conjugation, the end-of-round sound, and the vibration after a typed answer in Study no longer play again when you come back from a word's page or turn the phone.
+- Changing the **App icon** in Settings keeps the shortcuts you get by long-pressing the icon. Android removed them with the old icon until the app was next opened.
+- Today's **Continue** row follows a lesson, text or topic that a later update moves to a new ID, so it still opens.
+- Every letter of a text can be tapped again where it says « a-t-il » or « va-t-on »: the « t » is now part of the verb before it.
+- Turning the device after a study session no longer plays the check mark, vibration and confetti again, and confetti caught mid-fall carries on rather than starting over. A study card turned mid-way stays where it was scrolled, and a card that comes straight back after Again slides in and starts at the top like any other.
+- **Conjugation**'s Start practising buttons say Loading… while the verbs load, instead of looking switched off for no reason.
+- Long links in **About** wrap between their parts at large text instead of breaking in the middle of a word.
+- In **Le or la**'s endless practice at large text, the count of right answers and the mode's name no longer squeeze each other onto two lines each; the name moves under the count. In French, a count no longer wraps away from its label (« réponses : » on one line, « 0 » on the next) there or in Conjugation.
+- In **Talk about your family**, « un frère grand » was given as an adjective after the noun and then listed among those that go before; it is now « un frère blond, une sœur blonde ».
+
+### French content: lessons
+
+- Eat at a restaurant and **Compare things** no longer teach anything wrong: the restaurant section called « je crois qu'il y a une erreur » a conditional (it now shows a real one, « Vous pourriez vérifier ? »), and the superlative example is « le pire film que j'aie vu », with the subjunctive that **Subtle uses of the subjunctive** teaches, and a note that speech often says « que j'ai vu ».
+- Gap questions with a second right answer have new wrong choices: « Ça ___ combien ? » (« fait » was right too), « L'___, s'il vous plaît » (« la note » is asked for in restaurants as well), « ___-vous me l'échanger ? » (« Pourrez » is polite too) and « ___-toi ! » (« Presse-toi » is everyday Québec French).
+- Québec usage added where a lesson spoke only for France: « la toilette », « je suis chaud » (tipsy), « la table d'hôte » for the set meal, « un message texte » and « la boîte vocale ».
+- Tips corrected: « en » goes with masculine countries that start with a vowel (en Iran); « lundi » alone can be last Monday as well as next; train tickets were stamped at machines on the platform, which have mostly gone; « si bien que » is "and so", not "so that"; formal writing prefers « à la suite de » to « suite à », which **Write in a formal style** now teaches; « crever » is rude rather than vulgar; « Grave ! » means "totally".
+- Sound like a native, **Everyday idioms** and **Understand slang and verlan** say plainly when each phrase fits, instead of claiming natives never use textbook French.
+
+### French content: Common mistakes
+
+- Avoir faim, soif, peur, raison no longer marks « Nous sommes chanceux » as wrong: it is correct French and common in Québec. The card says so and uses « Elle est peur du noir » as the mistake instead.
+- J'ai chaud, not « je suis chaud » gives the Québec meaning of « je suis chaud » (tipsy) and words the other meaning more gently. **La monnaie = change, coins** mentions Québec's « garde le change ». **Assister à = to attend** explains every wrong choice in its first question.
+
+### French content: cards
+
+- Two duplicate cards are merged into the cards they repeated: the France-only « poser un lapin » into **poser un lapin à qqn** (which is everyday in Québec too) and the second « du coup » into **du coup**. The Topics card « déjeuner, dîner, souper » is merged into the one in the main deck. Progress on a merged card moves to the card it joined.
+- Faire la bise and « être dans le jus » are used in both France and Québec and no longer carry one region's tag. **Balayeuse** is the everyday Québec word, not a casual one.
+- Regional equivalents that weren't the same thing are replaced: « ça caille » for **frette**, « mais enfin ! » for **ben voyons !**, and **poutine** and **cabane à sucre** say France uses the same word. « Être paresseux » is no longer offered as the Québec form of **avoir la flemme**.
+- Glosses and synonyms corrected: **c'est la fin des haricots** (all is lost, not the last straw), **comme un chien dans un jeu de quilles** (at the worst moment, not clumsily), « tant qu'on y est » removed from **au fait**, « bonne dégustation » from **bon appétit**, « mea culpa » is no longer marked casual, and **en plus** is everyday French rather than casual.
+- The English of the France and Québec slang cards now reads like the rest of the deck, **laisser béton** says it is dated, and **composter son billet** explains that the machines have mostly gone.
+- Thirteen word-list nouns had the wrong gender from Wiktionary and now follow the dictionaries: un arc-en-ciel, le nord-est, l'acétylène, un félon, un patch, du croco, un postiche, une mycose, l'insatisfaction, une mégatonne, une mob, une asse, la samba.
+- Word-list examples with a mistake are corrected (« elle est partie », « j'ai déménagé », « ce sont des crimes », « 1,81 mètre »…), garbled ones and two book quotations are left out, and examples put a space before ? and ! as French does. « De nouvelles espadrilles », not « des nouvelles ».
+- The forms line of confidentiel, constructif and a few other adjectives no longer lists a longer word built on them (ultraconfidentielle, reconstructive) as their feminine, and tapping such a word no longer opens them.
+
+### French content: conjugation and typed answers
+
+- Conjugation tables and drills: assaillir and tressaillir go like cueillir (ils assaillent), sevrer takes a grave accent (je sèvre), dépuceler doubles its l, provenir takes être, se complaire's participle doesn't agree (ils se sont complu), and héler, hennir, harponner, houspiller, harder and houer start with an aspirated h (je hèle, not « j'hèle »). Débouillir no longer gets a made-up table.
+- Typing « oe » for « œ » counts as right even with **Strict accents** on, since it isn't an accent. A space after an apostrophe (« d' accord ») is ignored.
+- Spellings from the 1990 reform count as right, with or without **Strict accents**: boite, connaitre, évènement, je cèderai, aigüe. The circumflex still counts where it tells two words apart (dû, sûr, jeûne) and in the passé simple (vous vîtes, nous vînmes).
+- Names are shown with le, la or l' instead of un or une: « le Sénat », « l'Assemblée nationale », « la Chambre des communes », « le Premier ministre », « le président de la République », « le 49.3 ». So are nouns French uses only that way: « la gauche » and « la droite » in politics, « les urgences », « les soldes », « le verlan », « la rentrée littéraire » and « la transition écologique ». Typing one needs no article.
+- Parts of speech stay in French on cards, with a short English name after them in the English interface (nom · noun), as tense names have.
+
+### French content: Reading and grammar words
+
+- Notes on the original texts give facts instead of superlatives. **Candide** mocks Leibniz's "best of all possible worlds" rather than coining it, and **L'Albatros** joined Les Fleurs du mal in its 1861 edition.
+- In the simple **La cigale et la fourmi**, the cicada promises to pay back before the end of summer, as in La Fontaine.
+- Grammar words: **quoique** takes the subjunctive, **après que** takes the indicative in careful French, and **cent** notes that France says centime for the euro.
+
+### French content: interface
+
+- French: « Comprendre l'essentiel d'un film » in the level check, a clearer description of automatic backups, « Justes : 3 · réponses : 5 » in Le or la, « an » for years in review intervals, « Vous pouvez annuler » after sorting words, and « bogue » throughout in Québec French. **Understand slang and verlan** explains « si » the way the B1 lesson does.
+- Reading is described as stories, poems and other texts, since the Canadian Charter is reproduced with permission rather than being in the public domain.
+
+## 1.0.0-rc.15 (versionCode 18)
+
+New cards come in a new order and pause while reviews pile up. Time between reviews is counted in study days, and scheduling is fixed. Conjugation starts with common verbs, and English verb forms, answer checking and the meanings of beginner words are fixed. The app icon has a plain dark grey background. After rc.14, the themed icon, setup's language choices and spacing are fixed, setup has a **Change appearance** button, tense names stay in French and practice tenses follow your level. Words in texts open their cards, and tablets get the review and new card counts back on Today and the sidebar beside every screen.
+
+### New
+
+- **Change appearance** in setup, on the Plan page, opens theme, colours, pure black, text size and card font in a sheet, so the app can look right before the first card. **Customise more** beside it now fits on one line.
+- Tense names stay in French in every language: Présent, Futur proche, Conditionnel passé, as you will meet them in French grammar books. With the app in English, a short hint follows them, such as "near future", under the tense chips on a word's page and on the question in Conjugation.
+- Conjugation tenses follow your level: until you tick or untick a tense, practice starts with the tenses your level works on, so B2 starts past the present (A1: présent, passé composé, futur proche; A2 adds the imparfait, futur simple, passé récent and impératif; B1: the past and future tenses, conditionnel and subjonctif; B2: the compound tenses, conditionals and subjunctives; C1 and C2 add the passé simple). Once you pick your own, they stay, and a button brings back your level's set.
+- Tablets: Today's study panel shows To review and New cards as two squares again, above the Study button. Tapping one studies only your reviews or only your new cards. Beside the sidebar, the line under your daily goal shows the routine, since the sidebar already shows your streak. The sidebar's search reads Search word.
+- Sidebar beside every screen: on screens that aren't one of the five tabs, such as a text or a lesson, the sidebar folds to its icons instead of disappearing, so the tabs and search stay one tap away. It opens again when you go back to a tab.
+- A word's page shrinks a short expression a little to keep it on one line, such as « à l'improviste », rather than breaking it in two. Longer ones still wrap at full size.
+- **Common verbs first** in Conjugation: one question in five uses one of the 50 most common verbs, such as être, avoir, aller and faire, and the others come from verbs up to B1, instead of from every verb at your levels. It's on by default while your level is B1 or below, and a switch under **Verbs** on the setup screen turns it on or off.
+- Le or la rounds now take about half their everyday nouns from every noun up to one level above yours, not only the 200 most frequent, so a round goes beyond the same few hundred words.
+- **Count it as right** in lessons and Common mistakes: when a typed translation is marked wrong and you're sure it's right, this counts it.
+
+### Changes
+
+- **New card order**: new cards now come as the most frequent words of your level, with an expression or idiom after every four words. Before, all of a level's expressions and idioms came first, in alphabetical order, so a long run of « à » phrases came before the everyday words. **Expressions and idioms among new cards** (Settings, Study) sets how often one comes, from 1 in 2 to 1 in 10. **Random** now shuffles the cards of each level instead of every level at once, so easier cards still come first. The settings explain both orders. Cards you have started keep their schedule.
+- **Pause new cards while reviews are waiting** (Settings, Study, on by default): on a day when more reviews are due than your daily maximum, no new cards come, so the pile shrinks instead of growing. Today says when new cards are paused. Topic practice still gets new cards.
+- **Count time in study days** (Settings, Study, on by default): a review late at night and the next one in the morning now count as a day apart, as in Anki. Before, the exact hours counted, so the morning review was treated like a second review the same day and the card came back sooner. Turn it off for the old behaviour.
+- Sorting words: words marked Not sure now come back over the next one to three days instead of all the next day, and words marked Mostly familiar are spread over a few days around their interval, so a long sorting session doesn't land on one day.
+- App icon: the speech bubble sits on a plain dark grey instead of a blue gradient, on the home screen, the app's shortcuts and the store listing.
+
+### Fixes
+
+- Times under the buttons: the interval shown under each rating is now the one the card gets. Before, the card's interval got a small random adjustment after you rated it, so it could come back a day or more before or after what the button said.
+- Hard on the same day: rating a card Hard during its first steps, or again on a day it was already reviewed, lowered the app's estimate of how well you know it, so it came back sooner than FSRS intends. Hard now keeps that estimate where it was, as the reference FSRS implementation does, and tests now check the scheduler against that implementation's results. Cards keep their current schedule; the fix applies from their next review.
+- The themed (monochrome) icon now shows the line under the speech bubble, as the full-colour icon does.
+- Setup's language choice has exactly three buttons, English, Français (France) and Français (Québec), with Default on the one that matches your device. Picking English on an English device no longer adds a fourth button or turns Default into English.
+- Setup: the first page spreads its paragraphs a little and puts the language choices lower, and the French page sits closer together, with a shorter "Not sure? Check your level" button.
+- Reading: a word that a text explains in its glossary but that is also in the cards, such as corbeau or renard in the fable, said "This one isn't in the cards". It now opens its card when the card means the same, with the text's own meaning under it as In this text. A test now checks every word of every bundled text.
+- The intro tour no longer says "Missed a day? Your cards wait for you", and its Today page says what is below Study more plainly. The Browse page no longer gives suis as an example.
+- Pick easier words: Select all shown is now Select all.
+- Lessons: the points box no longer says "From lessons" above the total.
+- English verb forms in Conjugation: short verbs that double their last letter are now spelled right (tanned, tripped, knitted instead of taned, triped, knited), « mentir » is "lied" rather than "lay", « ignorer » reads "I am unaware of", and burn, dream, smell, lean and leap use the -ed forms. Either spelling, such as burnt or burned and learnt or learned, is accepted in answers.
+- A missing accent that makes another word, such as « ou » for « où », « sur » for « sûr » or « foret » for « forêt », is now marked wrong instead of right with an accent warning.
+- Meanings of about fifty beginner words were fixed or made clearer (« pomme » is "apple", « couteau » "knife", « ordinateur » "computer", colours such as « rouge » and « jaune » lead with the colour), and meanings no longer end in a full stop.
+- "Practise again" in a lesson no longer asks you to type translations of its examples, which marked correct French wrong because those sentences have no list of other right answers; they are rebuilt from tiles instead. « J'aime beaucoup la musique » is accepted in the A1 lesson on likes.
+- The C2 sentence in the placement test now reads « Quoi qu'il en soit », in two words.
+
+## 1.0.0-rc.14 (versionCode 17)
+
+A new look, and a shorter setup and tour. The home screen widget is drawn for each size. Tablets get a sidebar, Browse beside the word and keyboard shortcuts, and the tabs can sit on either side on tablets and on phones turned on their side. What was reported on rc.13 is fixed: the tour's page count, lesson cards, setup's language label, the tour on tablets, Browse's progress filter, words whose meaning changes with their gender, and words taken for verb forms. Free topic practice is worded more clearly, and progress is saved more safely.
+
+### New
+
+- **Side for the tabs**: on a tablet or a phone turned on its side, the tabs can go down the left or the right of the screen. It's under Wide layout in Settings.
+- **Wide layout** is the new name for Tablet layout, since it also covers phones turned on their side. Its explanation now says what it does on each: tabs down the side and pages at a readable width, two columns on Today, Browse beside the word and a sidebar where there's room. Your choice is kept.
+- A new look: two typefaces now come with the app, Literata for French and headings and Inter for everything else, so it reads the same on every device. Text comes in five sizes, and screens group things in panels on a slightly darker background instead of outlined cards. Card font still switches between the two in Settings.
+- **Today** puts the day's study in one panel: your goal as a bar, a Study button that says how many cards are to review and how many are new, and Continue to pick up what you did last. Practice below is a list of plain rows, and **Learn** with your level holds the day's lesson and text in the same style. Fill in the gaps puts its number of words after its name. Your routine shows there only when it has more in it than your daily cards.
+- **Review only** and **New only** moved into study: a switch at the top picks All, To review or New, with the number of cards for each. It shows when you have both kinds of card waiting.
+- Word pages: section headings are plainer, with no lines between them, and each example is set off by a bar in the accent colour. In Browse, French words are in the card font.
+- The numbers on Progress no longer count up when the screen opens, and the end of a session shows a plain check mark.
+- The home screen widget has a layout for each size: the count alone for the smallest, one row, a narrow one, the usual three by two with the Study button beside your daily goal, and a tall one with your streak at the top and your reviews and new cards counted apart. It can now be made as small as one row and two cells.
+- Sidebar: on a wide screen, such as most tablets in landscape, the tabs become a sidebar with their names, a search field, and today's progress and streak at the bottom. On narrower tablets the tabs stay in a rail.
+- Browse beside the word: on a tablet in landscape, the word you pick in Browse opens beside the list, and the up and down arrow keys move through the list.
+- Shorter setup: the first page has a line on what the app does and its two points, and the choices under it are smaller: the four languages fit on two lines, and the English spellings, which now name only the country, on one. What the levels and the two Frenches mean is behind an (i) after each question, each level fits on one line, the pace step is called Plan, and the reminder is a single Daily evening reminder switch.
+- Shorter tour: six pages instead of seven, each with less to read. Why cards come back is on the first setup page, so it no longer has a page of its own.
+- Default language: the option that follows your device is now called Default and names the language it shows, such as Default (English) or Default (Français, Québec). When your device's language is neither English nor French, English is that default, so there is no separate English option. Setting the app up again after its data was cleared starts from Default, even where Android kept an earlier choice.
+- Colours: new installs start with the Classic colours. Your wallpaper's colours are still one tap away under **Appearance**, **Colours**, and a choice you already made stays.
+- **Keyboard shortcuts**: with a keyboard attached, Ctrl K searches, Ctrl 1 to Ctrl 5 open the five tabs, Space or Enter shows the answer in study, 1 to 4 grade it, and Ctrl Z takes the last grade back. While a keyboard is attached, the sidebar and the study buttons show their keys.
+
+### Fixes
+
+- On a phone turned on its side, the tabs and the start of each line keep clear of the front camera instead of sitting under it.
+- The widget at its usual size no longer cuts off the number of cards at the top. No size splits a word across two lines or shortens a label with "…", and with larger system text it picks a roomier layout.
+- A word page said "Also a verb form of" any verb whose forms start with that word: « est » listed estimer and estampiller, « amour » listed s'amouracher, « tour » listed tourner. About 1,200 word pages had a link like this. Browse listed those verbs first as forms too. A word now only counts as a verb form when a real form of the verb is spelled that way; a few letters that are no word by themselves, like « aboi », still find the verb they start (aboyer).
+- Settings: Replay the tour gives the real number of pages instead of saying six.
+- Lessons: each card puts the level and its stars on the first line, above the title, with the check mark centred on the right. Lessons picked for you no longer repeat that they suit your level.
+- Settings that said "phone" now say "device", which is right on a tablet too.
+- The intro tour keeps a readable width on tablets and wide windows.
+- Browse: the Status filter is now called Your progress, with a line explaining what it covers, and the sort option reads Progress.
+- Le or la: words whose meaning changes with their gender, such as le tour and la tour, get a Two genders tag next to the answer, in the same style as exceptions to the ending rules. The tags wrap onto a second line at large text sizes.
+- Topics: the (i) sheet now has the Topic practice counts as reviews switch.
+- Free practice described what it saves wrongly: ratings don't count as reviews, but marks from the ⋮ menu (such as Mastered or Ignore) and notes do save, as they always did. The wording now says so everywhere.
+- A word's region note no longer says "the other region's words": it says you only study the region-specific words of your own region.
+- At large text sizes on a small phone, the Situations tab, the Retention figure on Progress and long situation group names such as Conversation and opinions no longer split a word across two lines. The number of situations in a group now sits under its name.
+- Page titles stay on one line, getting a little smaller when they need to; one still too long, such as a lesson's name, takes two lines instead of being cut short. Once a page scrolls its content fades out just under the title instead of running into it.
+- The points and stars lines on Learn, Progress and the rewards sheet have space between them.
+
+### Under the hood
+
+- If a save of lesson progress, Le or la history or activity counts fails, it's kept and tried again after the next save, and before backups, restores and resets, instead of being dropped. The app can tell when a change is still unsaved.
+- Moving old progress into the database checks the database first: if it already holds any progress, nothing is copied over it, even if the note that the move was done got lost. That note is also written twice before giving up.
+- New tests for both, and for free practice saving marks and notes but no reviews. The `ui` module's tests now run in CI.
+- docs/CONTENT.md: the reading texts rule explains why authors declared « mort pour la France » stay protected for 30 more years in France, and moves the US cutoff to works published before 1931, since 1930 works are public domain there from 2026.
+- The layout check now also walks through the app on a tablet in landscape and in portrait.
+
+## 1.0.0-rc.13 (versionCode 16)
+
+Add your own note to a word from review, and practise a topic freely without touching your reviews. Everything reported on rc.12 is fixed: a dark flash between tabs, the English spelling choice, the intro tour, and icons and badges out of line. Sliders and labels are plainer, and the screens move into shared modules, the next step toward other platforms.
+
+### New
+
+- Add or edit your note on a word right from review, once the answer is shown. It's the same note the word's page keeps.
+- **Free practice** for topics: turn off **Topic practice counts as reviews** in Settings, or in a topic's word list, and practising a topic runs through up to 20 of its words without counting as reviews: nothing is saved, and when each word comes up for review stays the same. Again brings a card back a few cards later. Every card in a free practice session, and each topic while the setting is off, says it won't change your reviews; the topic's word list explains that your reviews, daily goal and streak stay as they were.
+
+### Fixes
+
+- No more dark flash when switching tabs or picking the English spelling during setup with the app in light mode and the phone in dark mode (or the other way round). The app's own background now fills the window behind every screen change.
+- Picking the English spelling during setup no longer plays a slide animation.
+- The English spelling choice shows three options (US, Canada, UK) instead of a separate Default that repeated one of them. The one that matches your phone is picked until you choose.
+- A French phone in Canada now gets Canadian English spelling, and Reset app goes back to following the phone, as a new install does.
+- The intro tour follows the tab bar (Today, Learn, Browse, Progress, Settings) with plainer wording, and the names at the start of a line, such as the rating buttons, are in bold.
+- Lessons: the level badge lines up with the check mark below it, and checking off a lesson picked for you fades it out before the next one fades in.
+- Report a problem: the scroll bar no longer overlaps the note about GitHub.
+- Icons drawn off centre, such as the book on Today, sit in the middle of their circles.
+- The routine card's text, circles and reminders button line up.
+- Sliders with many stops, such as new cards per day, show a plain track instead of a crowded row of dots.
+- Today says "Reach today's goal to start a streak" instead of "0-day streak".
+- Learn: the points card says its points come from lessons, since Progress also counts reviews and practice, and each level reads "2 of 39 stars" instead of "2 stars / 39".
+
+### Under the hood
+
+- The database, the repositories, settings, backups and the progress stores move from the app into a new `data` module that builds for Android and the desktop JVM, the next step toward other platforms. The database file, its schema and every stored name stay the same, so nothing changes for learners and nothing needs migrating.
+- Dates and times in that code use kotlinx-datetime and `kotlin.time` instead of `java.time`.
+- The data tests run on the plain JVM with Room's bundled SQLite driver, which only the tests use, so they no longer need Robolectric.
+- Every interface string, the theme and the parts the screens share move into a new `ui` module that builds for Android and the desktop JVM, using Compose Multiplatform resources. Every string reads the same in all five languages and spellings. The few strings Android shows itself (notifications, shortcuts and the widget) are copied into the app by a script that CI checks.
+- Every screen, its view model and the navigation move into the `ui` module too. What depends on the phone (dates and times, file and folder pickers, the notification permission, speech, sounds, keeping the screen on, the back gesture) sits behind small interfaces that the app fills in, so the screens build for the desktop JVM as well. Nothing changes on the phone.
+- The password fields for encrypted backups use Compose's secure text field, so whether the last letter typed shows for a moment follows the phone's Show passwords setting, as in Android's own password fields. The rest of the code moves off deprecated Compose calls (list rows, sliders, bottom sheets, the locale) with no change in how anything works.
+- The Android SDK levels (compile, minimum and target) are set once in the version catalog, which the app, `data` and `ui` modules all read.
+
+## 1.0.0-rc.12 (versionCode 15)
+
+A routine at the top of Progress, about 12,000 more words, and nearly 190 idioms in families with three lessons to practise them. Every grammar word has a page in Browse, filters take several choices, and English spelling can be US, Canadian or UK. Tablets get a layout of their own. Review has a typing switch and an easier-word label, and lessons and texts can be marked done. Swear words and Le or la rules stay out of Browse, and every screen that scrolls shows the scroll arrow. A pass over every screen fixed navigation, progress and accessibility, saving many words at once is faster, and all progress is kept with the cards in one database.
+
+### Routine
+
+- A **Routine** card at the top of Progress plans each day: reviews, new words, Le or la, conjugation, lessons, texts, Common mistakes and Situations, each with its own number, such as 25 Le or la and 20 conjugation. Tap an item to start it.
+- Choose the days of the week; the other days are rest days that don't break the routine streak.
+- Add up to four long-term goals, such as 1,000 words learned or a 30-day streak, and see how far along you are.
+- Confetti and a short message when the day's routine is done, on whatever screen you are. It can be turned off.
+- Reminders say what is left of the routine and can stay quiet on rest days. Edit it all from the card or **Settings > Study > Routine**. The tour shows it too.
+
+### More words
+
+- The word list grows from about 8,000 to 20,000 words, so rarer and literary words such as **scintillant**, **frileux** and **chœur** are in Browse and can be tapped in texts. The new words are C1, or C2 past the 12,000 most frequent. The words you already study are unchanged, and so is your progress.
+- New words with a crude meaning are left out, and crude extra meanings of new words are dropped.
+- New verbs such as **dépecer**, **atteler** and **disséquer** get the right accent or double letter in Conjugation, and **chit-chat** becomes **chit-chatted** in the English.
+
+### Idioms and set phrases
+
+- 188 new cards in families you can search for in Browse: 42 with *coup* (*coup de main*, *coup de fil*, *tenir le coup*, *valoir le coup*…), 46 animal idioms (*avoir un chat dans la gorge*, *quand les poules auront des dents*…), and food, body, weather and colour, everyday idioms and linking phrases.
+- In Cinderella, **d'un coup de baguette** is now explained as the wave of the magic wand, not the bread. Readings also recognise *peu à peu*, *de bonne heure*, *en effet*, *à la fois* and *au fond* as one expression.
+- 96 new cards for linking words and constructions (core deck version 14): 47 linking words such as *de plus*, *par ailleurs*, *c'est pourquoi*, *à condition que*, *au cas où* and *d'autant plus que*, and 49 constructions such as *aller + infinitif*, *il faut que*, *si + imparfait, conditionnel*, *en + participe présent*, *faire + infinitif*, *plus… plus…* and the negations *ne… jamais*, *ne… rien* and *ne… personne*.
+- Three new lessons: **Expressions with coup** (B1), **Animal idioms** (B2) and **Sound like a native** (B2).
+- épée now means just sword.
+
+### Browse
+
+- Tapping a grammar word such as **à** or **de** in A to Z opens its own page, with its meaning, how it is used, the lessons and texts that use it, and **Add to my cards**. Words on that page can be reported.
+- (ne…) pas pour autant sorts under N with the other expressions. Brackets and dots no longer move a term to the top of A to Z.
+- Filters take several choices at once: for example A2 and B1, or expressions and idioms together. **Kind** explains the difference between an expression and an idiom, and **Region** is now called **Region-specific**.
+- Browse keeps up with 20,000 words: typing waits a moment before searching, a newer search drops the one under way, sort keys and verb forms are worked out once instead of on every letter, and long lists change without the slide. A thin bar shows while the list is being made.
+- Un-ignoring a word or adding it to your new cards on its page shows in Browse as soon as you're back, with the bar while the list catches up.
+- If you don't study the other region's words, they now show in Browse and in a topic's word list with an **Excluded** tag, instead of being left out of topics. **Include** in a topic, or **Add to my new cards** or **Include this word** on the word's page, brings one into your studies, and **Exclude it again** takes it back out. Ignored words show in topics with their **Ignored** tag too, and neither kind is added by **Add 5 to study**.
+- **Linking words** now lists *et*, *mais*, *donc*, *parce que*, *cependant*, *ensuite* and the other small words that join ideas, and **Constructions** lists *ne… que*, *venir de* and *être en train de*. They keep their own kind for study settings.
+
+### Review and Le or la
+
+- A keyboard button at the top of review switches between flipping the card and typing the answer.
+- An easier word mixed into new cards is labelled **Easier word**. Tapping the label says why it's there and lets you stop easier words, and the review menu has the same switch.
+- In **Pick from a list**, tapping a word opens its page, as in Browse. The box beside it still ticks it.
+- In Le or la, a word that changes meaning with its gender shows the meaning asked about in bold, and the explanation puts the right gender's meaning in bold.
+
+### English spelling
+
+- Choose **English (US)**, **English (Canada)** or **English (UK)** spelling on the first page of setup or in **Settings > General > English spelling**. **Default** follows the phone's country (Canada, the US, or the UK spelling everywhere else) and says which one it gives, such as **Default: English (Canada)**.
+- Meanings, lessons, texts, Common mistakes, situations, topics and grammar words are spelled that way (color or colour, center or centre, organize or organise; English (Canada) takes -our and -re with -ize). Cards you made yourself stay as you wrote them, and French inside « » is never touched.
+- When the app is in English, its own words follow the choice too (Customize or Customise, Practice or Practise as a verb).
+- Typed English answers count in any spelling, and in another country's word for the same thing (truck for lorry, or flat for apartment). Browse finds a word whichever way you spell its meaning.
+
+### Tablets and phones on their side
+
+- On a wide screen the tabs move to a rail down the left side, so they no longer take height from the page.
+- Today shows two columns there: your cards to study and what to pick up again on the left, and Le or la, topics, conjugation, a lesson and a text on the right.
+- Other pages keep to a readable width in the middle of the screen instead of stretching across it.
+- Settings > Appearance > Tablet layout turns all of this off.
+
+### Progress and backups
+
+- Lesson scores and marks, Le or la misses and practice counts (texts read, drills, the day's routine counts and routine days) are kept in the app's database with the cards, instead of in separate settings files. They are copied over from where earlier versions kept them on the first start after the update, once.
+- A restore or a reset changes cards and all of this progress together, so one cut short leaves everything as it was.
+
+### Speed
+
+- Adding many words at once (in **Pick from a list**, all of a lesson's or a situation's words, or **Add 5 to study** in a topic) saves them in one go instead of one at a time.
+- Conjugation keeps its verb list until your decks or levels change, instead of building it again each time it opens.
+- Screens opened together that make words tappable share one word finder instead of each building their own, and the verb forms it needs are read once.
+
+### Around the app
+
+- Tapping the tab you're already on goes back to the top of its list. Lists such as Browse, Lessons, Reading and Situations keep their place when you switch tabs and come back, and Browse goes back to the top when a filter changes.
+- Today suggests a text you haven't read yet, shows how much of the day's routine is done when it has more than reviews, and **Continue where you left off** also picks up a situation or a Common mistake.
+- Finishing a review session offers the new words still waiting, and finishing new words offers the reviews that are due. The end of a text offers the next unread text at its level.
+- Progress shows texts read beside lessons done, and both open their list.
+- Situations have a listen button on each expression and **Add the N new expressions to my new cards**, and they update when you come back from a word's page. Lessons update their word counts the same way.
+- Le or la has a listen button after you answer, and both Le or la and Conjugation open the word's page after answering.
+- Settings > Data > Backup folder says when no automatic backup has been made for more than two days.
+- Each Reading level shows how many of its texts are read.
+
+### Fixes
+
+- Typing the first letters of a swear word no longer lists it in Browse: **put** no longer shows *putain*, and **mer** no longer shows *merdique*. Before, the word also stayed listed after backspacing from the whole word. A swear word still shows when the whole word is searched for.
+- Eight more crude words are left out of new cards and lists, and four everyday words lost a crude meaning from their glosses (**salade**, **pompier**, **jouir**, **baratin**).
+- A Le or la rule added with **Add rule to my cards** no longer shows in Browse as a word (*-ence*), and adding the same rule twice keeps one card. It still shows with **My cards only**.
+- Conjugation has a **Start practising** button at the top of its setup as well as at the bottom.
+- A report flag is now on lessons, texts, situations, Common mistakes and their questions, a topic's word list, and the question on screen in Le or la and Conjugation, as well as on cards and words. It opens a pre-filled report on GitHub, and every report dialog now says first that sending one needs a free GitHub account. **Settings > Appearance > Report buttons** hides every flag.
+- Lessons and texts can be marked done or not done with the check mark on their card or page. A text is marked read when you scroll to its end; turn that off in **Settings > Cards and lessons > Mark texts as read at the end**. A lesson marked done is no longer suggested and counts toward its level, without stars.
+- Every screen and dialog that scrolls shows the fade and down arrow when there is more below, including Conjugation, a word's page, Lessons, Reading, Common mistakes and Settings dialogs. The arrow stays hidden when the content fits or is only a little too tall.
+- Adding words from Topics, Conjugation, Le or la, a Situation or a tapped word in a text finishes saving even if you leave the screen straight away.
+- Editing a card you made keeps what the edit page doesn't show, such as its region, its other examples and its tags.
+- The end of a review session and the wait screen scroll on a phone held sideways instead of cutting off their buttons.
+- A text opened yesterday counts again for today's routine.
+- Screen readers announce Common mistakes categories as headings and the cross on Browse filter chips as **Remove filter**.
+- In **Pick from a list**, when the last word of the chosen level is sorted, the list goes back to every level.
+- The level check's buttons sit one above the other when their text doesn't fit side by side, instead of breaking words.
+- The number of cards left in a review's title no longer breaks mid-word in French at large text sizes.
+
+### Tests and CI
+
+- New tests for when a study day starts and ends (including the days the clocks change), the sorting history behind Undo, lesson progress and marks, and **Continue where you left off**.
+- Study queue tests use a fixed time, so they can't fail when run just after the study day starts.
+- CI no longer runs the release build's shorter lint pass on top of the full one, or lint on test code.
+- New tests for the progress tables: saving and reading back, restore, reset, renamed IDs, the one-time copy from earlier versions (which never runs twice over newer progress), and the database update from version 3 to 4.
+- The layout check follows the current first-start screens and reaches Reading after a lesson, so every step it lists runs.
+- CI prints how long a first install spends parsing and saving the bundled decks and building the word finder.
+- The database schema check also runs after a failed build and prints a new schema whole.
+
+### Code
+
+- Screens reach the database, files and settings only through repositories, and the data code uses Android only in three small adapters (assets, files and the settings store), so it can move to other platforms later. See docs/PORTING.md.
+- View models take only the repositories they use instead of the whole app container, and messages for the screen are enums the screen turns into text.
+- The Settings and Lesson screens are split into smaller files.
+
+## 1.0.0-rc.11 (versionCode 14)
+
+Grammar words are listed in Browse and can be tapped like any word, and a tap on *ne… que* is no longer mixed up with its verb. Levels were reviewed across the whole frequency deck, swear words stay out of new cards and lists, and glosses are clearer. The Canadian Charter is credited and quoted in full. Six new topics and about 600 topic words, seven new false friends, endless conjugation practice, practice counts kept in backups, and progress that is saved even when you leave a screen at once.
+
+### Words and taps
+
+- Browse lists grammar words like every other word, with no separate tag or filter, and each one can be tapped. A card spelled like a grammar word keeps the grammar meaning beside it: **neuf** shows nine as well as brand new, and the same goes for mille, cent, car, moi, par, contre and others.
+- In **n'allait que**, tapping **n'** or **que** explains *ne… que*, and tapping **allait** shows *aller*. The same holds for *ne… plus*, *ne… guère* and *ne… point*, also around compound tenses.
+- A negation that is an expression of its own stays one word to tap: **tu n'as qu'à**, **il ne fait que**, and the new cards **ce n'est que** (it's only, not until), **il n'y a que** and **il n'y a qu'à**. *Ne… plus que* (now only) is recognised too.
+- J'ai plus de temps no longer reads as *plaire*, and **au plus jeune** no longer reads as *au plus* (at most).
+- Il n'y avait que, **il n'y aura qu'à** and **ce n'était que** are recognised as the expressions *il n'y a que*, *il n'y a qu'à* and *ce n'est que* in any tense, not only the present.
+- Browse finds accented verb forms and grammar words however they are typed: **été** and **fûmes** now show *être* when verb forms are listed. Before, a search with an accent missed them unless the infinitive happened to contain the same letters.
+- Swear words show in Browse only when the whole word or one of its meanings is searched for, or once started. Before, typing a single letter listed them among the results.
+- The **Conjugations** header on a word's page tells screen readers it is a button that shows or hides the tables, and it and the scroll arrow on long screens follow the **Animations** setting.
+
+### Levels and content
+
+- The frequency deck's levels were reviewed across the whole deck: everyday words (weekdays, food, clothes, nationalities) moved down, and words that film subtitles made look common (parier, capitaine, vaisseau) moved up. Levels remain OuiLearn's own estimate, not an official CEFR list.
+- Cards that owed their place to a more common word spelled the same were fixed: **as** (ace) no longer counts the *as* of *tu as*, and **bouge**, **aura** and **mets** moved up. Heraldry senses no longer come first for **parti** and **coupé**, and entries that came from names in film subtitles (**wu**) are left out of new cards. About 25 other glosses that led with a rare sense now lead with the everyday one (**taille** is size, **touche** is a key, **coordonnées** are contact details). 57 common verbs got the same fix: **garer** is to park, not to cover, **assister** is to attend before it is to assist, and **ignorer** is not to know before it is to ignore. **Lover** (to coil a rope) is left out of new cards, and **damer** and **saurer** moved up to C1 and C2.
+- Swear words and the letter **a** are left out of new cards, levels, topics and Le or la. They can still be found by searching Browse and added by hand. Cards already started are paused, with a button to keep reviewing them.
+- Glosses that were dictionary definitions or spelling notes now give the meaning (noël, foi, soûler, quincaillerie and others), and sexual or swearing senses were removed from cards for everyday words.
+- Reading: the Canadian Charter's English is credited as the official text, and articles 2 and 15 (1) are quoted in full. *Prolétariat* in the *Misérables* preface is now translated as proletariat.
+
+### Topics
+
+- Six new topics follow the everyday themes of the Council of Europe's CEFR: **Introducing yourself and others**, **Daily life and routine**, **In town and finding the way**, **Shopping and services**, **Weather and seasons** and **Sport and free time**. There are now 22.
+- The existing topics gained about 600 words and expressions. **Work and careers** has *postuler*, *poser sa candidature* (with a note on *appliquer*), *entretien d'embauche* and *alternance*; **Health and medicine** has organs, conditions and the people you see (*angine*, *entorse*, *mutuelle*, *kinésithérapeute*, *sage-femme*); travel, food, housing, money, law, technology, the environment and school grew too.
+- Topic words that led with a rare meaning now lead with the one a learner needs (*panne* is a breakdown, *assiette* a plate, *plante* a plant), and topic words that subtitles had placed at C1 (*autobus*, *gomme*, *chargeur*) moved down.
+
+### Common mistakes
+
+- Seven new false friends, each with examples and drills: **un poste** and **postuler**, not *une position* and *appliquer*; **agenda** (a diary; a meeting has an *ordre du jour*); **large** (wide); **location** (a rental); **supporter** (to put up with); **sympathique** (nice); and **la monnaie** (change, not money).
+
+### Conjugation
+
+- **Conjugation** on Today is endless practice of verb forms. Pick the tenses (present, passé composé, imparfait and futur by default, any of 14), then either give the form of a verb for a subject or translate a conjugated verb from French to English, English to French, or both. Answer by typing, with an accent bar, or on flip cards.
+- Answers accept *il*, *elle*, *on* and *iel*, with or without the subject, and every agreement *être* allows (*elle est allée*, *ils sont allés*). Endings must be exact. A missing accent counts as right unless strict accents are on. A missed form comes back three questions later.
+- **Count it as right** overrules a mark you disagree with, and **Make a card** adds the form you just saw, with its translation, to your new cards. **Study** puts the verb itself first in your new cards.
+- Each right first answer is worth 2 points, and every 20 earn a star on the trophy sheet.
+
+### Backups and saving
+
+- Practice counts that give stars and points (readings done, Le or la, Common mistakes, situation drills, conjugation) are now saved in backup files and in Android's own backup. Restoring a backup no longer resets them. Backups made before 1.0.0-rc.11 leave the counts on the phone as they are.
+- A card graded, flagged or reset, a note, a card you made and a settings change are saved even when you leave the screen at once. Before, grading the last card of a session and leaving straight away could lose that review.
+- Settings are checked against their allowed ranges every time they are read or saved, not only when a backup is restored.
+- Reading passages keep their IDs for good, like cards and lessons, so the passages you read stay counted if one is renamed in a later version.
+
+### Google Play
+
+- The release workflow also builds a signed app bundle for Google Play, kept with the workflow run. The store listing has a feature graphic, and [docs/GOOGLE_PLAY.md](docs/GOOGLE_PLAY.md) lists what the Play Console asks for and the steps to publish there.
+- The privacy policy links to the repository and says that Android's own device backup can include OuiLearn's data.
+
+### Stars and points
+
+- A perfect run of a lesson's longer **Practise again with new sentences** round no longer replaces a perfect short run as the lesson's best, so it doesn't add 100 points once. Only a higher share of right answers counts as a better run. Points and stars already earned are kept.
+- Turning stars and points off from the trophy sheet now always sticks.
+- The trophy sheet shows reviews of words in your topics on their own line.
+- Topics' description now reads "Pick topics like health, texting, travel, or in the news to focus on".
+
+## 1.0.0-rc.10 (versionCode 13)
+
+Today's review and new-card counts each start a session of their own. A reading voice can be stopped with a tap, more words can be tapped in Reading, and Browse, Le or la and the info sheets are clearer.
+
+### Today and studying
+
+- Tap **To review** or **New cards** on Today to study only reviews or only new cards. Both come from the same review queue as before, and the end of the session shows confetti and a title for what you did, unless celebrations are off in Settings. The rest of Today sits under a **Practice and explore** heading.
+- **Continue where you left off** now remembers **Le or la?** and **Topics**, and goes straight back to the Le or la mode you last used: endless nouns, a 12-word round or ending rules.
+- Each feature's (i) sheet has the settings that matter to it, such as text size, voice speed, keeping the screen on, strict accents, register labels, region-specific words and sound effects. Reading now keeps the screen on when that setting is on.
+- Tapping a paragraph or line while it is being read stops the voice at once, and the paragraph being read shows a **Stop** icon.
+
+### Reading, Browse, Le or la and Situations
+
+- *n'y* and *a* in *Zadig* can be tapped again: a text's own glossary no longer hides part of a longer expression.
+- Imperatives such as *souviens-toi* and *lève-toi*, compound tenses such as *a envoyé*, *suis allé* and *ai été*, and reflexive verbs that have their own card (*se souvient*, *s'est levé*) are tapped as one unit.
+- New card: *indépendamment de* (core deck version 9). Every word in the 29 texts that isn't a name now has a meaning, a word from a text's glossary can be added to your new cards with one tap, and *Le Corbeau et le Renard* has a note on the small letter after an exclamation mark (reading deck version 6).
+- Browse lists verb forms at every level, A1 to C2, in all the simple tenses and the past participle (*aboie* among them). **Grammar words** and **Conjugated verb forms** move to their own **Also include in list** section in Filters, marked with + when on, and the other filters apply to verb forms too.
+- **Le or la?** has one three-way choice of mode instead of two switches. Situations practice names registers in plain English ("an everyday way", "a formal way"). Button spacing is fixed in the Topics preview and on the Situations shortcuts, and Back uses Android's classic transition.
+
+### Checks
+
+- `tools/check_repo.py` is new, and more tests now check strings and their plurals in both languages, French and Québec typography, em dashes, the decks and their levels, that backups include every setting, the counts quoted in the docs, that shared code doesn't use Android, the privacy rules, Compose and accessibility rules, the English verb forms of the whole deck, and that the words in texts can be tapped.
+- Four progress bars lost a stray dot at their end, and the count on Common mistakes' "Practise this" has proper plurals.
+- CI's debug APK is uploaded as `ouilearn-debug.apk` rather than inside a zip.
+
+## 1.0.0-rc.9 (versionCode 12)
+
+A new order on Today, a bigger Le or la, word previews in Topics and prefix search in Browse. The conjugation tables show translations, there are more France and Québec words and fixed levels, and Reading has Voltaire and the Canadian Charter.
+
+### Today, Le or la, Topics and Progress
+
+- Today shows the main reviews first, then **Le or la?**, **Fill in the gaps**, **Topics**, **A lesson for you** and **Something to read**, which now looks like the lesson card. **Continue where you left off** opens the practice you used last.
+- **Le or la?** is endless by default, with an exception mixed in now and then and marked as one when the card turns. Ending rules can be practised as flashcards (off by default). Each ending opens a short list of its words and exceptions, and **Add to study queue** puts a noun straight into your reviews.
+- Each topic has a **Preview** of its words, with **Study** beside each word and **Add 5 to study**. Topic descriptions mention slang, texting, the news and travel.
+- Progress has a monthly **Study calendar**, and empty progress bars no longer end in a dot. Reviews, lessons, reading, Le or la, Common mistakes and situations all count toward the optional stars and points, while reviews stay the main thing.
+- **Pick from a list** is the main way to sort easier words. The main tabs show a fade and an arrow at the bottom when there is more below, instead of a scrollbar. A swipe that starts on a button no longer taps it, and Phrasebook folders are spaced properly.
+
+### Settings, setup and tour
+
+- Sound effects, volume and **Test sound** are together under **Audio and sound**, and Effects is renamed **Motion and vibration**. **Match my region** shows which region is on.
+- The level checklist in setup becomes a **Check your level** card, which **Settings > Content** opens too.
+- **Report a bug** and **Suggest a feature** open a dialog with the details filled in. The tour switches tabs as it describes them, and setup has less text.
+
+### Browse, conjugation, tapping words, decks and Reading
+
+- Browse finds a verb from the start of any of its forms: *aboi* finds *aboyer*, *voudr* finds *vouloir*, *achèt* finds *acheter* and *envoi* finds *envoyer*. **Grammar words** and **Verb forms** switches add those to the list, in alphabetical order with the rest.
+- Conjugation includes *iel* and *iels* in the third person, and each form in the tables has its English translation under it.
+- More expressions are tapped as one unit: elided words (*parce qu'*, *afin d'*, *est-ce qu'*), two-part negations, also with pronouns in between (*ne… que*, *ne… plus*, *ne… guère*, *n'y a point*), *venir de*, *être en train de*, and verb expressions such as *a eu beau*, *s'est mis à*, *s'en est allé* and *se rendre compte d'*. The grammar deck has 24 new entries.
+- 236 word levels were corrected by hand (frequency deck version 10), and there are 46 new France and Québec entries (core deck version 8).
+- The 17 classic texts have fuller context notes, each of the 12 simple stories has a short summary, and there are three new texts (reading deck version 4): Voltaire's *L'Ingénu* and *Zadig*, and articles of the Canadian Charter of Rights and Freedoms.
+
+### Fixes
+
+- A sideways swipe that a screen doesn't use now passes on to the tabs.
+- The scroll arrow no longer misreads the screen while it is still being laid out, the Topics preview survives Android closing the app in the background, the buttons on topic cards wrap on narrow screens, and the French for adding one more topic word is in the singular.
+- Restarting the level check keeps its confirm button, replaying ending flashcards keeps the score and counts the points, and exceptions added from an ending's list survive turning the phone.
+- English verb forms are fixed for *can* and *must*, reflexive imperatives, brackets inside brackets, doubled final consonants (*stopped*) and irregular verbs with a prefix.
+
+## 1.0.0-rc.8 (versionCode 11)
+
+Fixes to navigation and swipes, times that follow the phone's 24-hour clock, verbs found from any of their forms, conjugation tables in fourteen tenses and moods, and a new A1 lesson on verbs.
+
+### Navigation, swipes and setup
+
+- Swiping back from **Easier words** during setup no longer flashes the main screen and cancels the swipe. **Check them** keeps setup underneath until you finish, and the tour waits until Today is fully open.
+- Sideways swipes leave a 24 dp band at each edge of the screen to Android's back gesture, and a scroll that curves no longer turns into a sideways swipe halfway.
+- Back only acts on the screen in front, a double tap no longer opens a screen twice, and Look up from another app no longer opens twice. Triage, Pick words and Look up can be swiped back. The tab bar no longer jumps when a screen opens or closes, and turning the phone or changing language no longer shows an empty frame.
+- Setup steps and the tour show a thin scrollbar, and a fade with an arrow when there is more below.
+
+### Clock, colours and Appearance
+
+- Reminder times, the start of the study day and the time of the last automatic backup follow the phone's 24-hour clock setting in every language. The reminder time picker shows the time as it will read and can switch between dial and keyboard.
+- Lesson rewards, stars, the streak badge and points use the theme's main colour. In the Classic theme they were the same red as errors.
+- Settings > Appearance has a card preview that follows the theme, colour set, pure black, high contrast, card text size and card font (serif or sans-serif).
+
+### Verbs and lessons
+
+- Browse, **Look up** and text shared or selected in another app find a word from any of its forms: conjugated verbs (*a* finds *avoir*, *suis* finds *être* and *suivre*, *faisait* finds *faire*, *vont* finds *aller*), irregular plurals and feminines (*yeux*, *belles*), words typed without accents (*etait*, *etes-vous*), elided words and phrases (*j'ai*, *elle est allée*, *j'ai beau*, *pouvez-vous*) and grammar words (*du*, *dont*, *aux*). The search lives in the shared code.
+- A conjugator, also in the shared code, covers fourteen tenses and moods (présent, passé composé, imparfait, futur proche, futur simple, plus-que-parfait, conditionnel, conditionnel passé, futur antérieur, subjonctif, subjonctif passé, impératif, passé récent and passé simple) for regular verbs, verbs with spelling changes, reflexive and impersonal verbs, and the common irregular ones. Its forms match Lexique 3.83 for more than 95% of the 1,763 verbs in the deck.
+- A verb's page has a **Conjugations** section that opens out, using your region's word, with a chip for each tense, the auxiliary and past participle, and audio for each person.
+- New A1 lesson: **Essential verbs in the present** (*Les verbes essentiels au présent*), on *être*, *avoir*, *aller*, *faire*, regular -er verbs and modal verbs with an infinitive, with 8 exercises.
+
+### Fixes in studying
+
+- Undo no longer brings a card back twice, and an answer typed for one card no longer shows on the next.
+- Learning-step timers wait while a card is being changed, and marking a card mastered, shaky or ignored on its page shows in the session at once.
+- With strict accents on, a missing accent is wrong rather than close.
+
+### Fixes in backups and reminders
+
+- An automatic backup can't run during a restore or a reset, and tidying a name clash in the backup folder can't delete the backup just written.
+- An encrypted export can't end up unencrypted if Android closes the app while the file picker is open.
+- A file that isn't a backup is turned down before it is read in full, and a backup from a newer version with review data this one doesn't know still restores.
+- Restoring your own cards only touches your own cards, and the widget and the Anki export wait until the decks are ready.
+- Lesson scores, Le or la history and sorted words are saved safely when two changes come at once. Undo in Pick words cleans up after itself, and lesson IDs are checked.
+- The reminder is scheduled right across a change to or from summer time.
+
+### Fixes in screens and content
+
+- Line spacing grows with the card text size, sheets and dialogs scroll, and the keyboard no longer covers Settings search.
+- Every button has a 48 dp target, headings and steppers are announced as such, and the voice stops when you leave Settings, Practise or a word's page.
+- Browse filters and sort survive turning the phone.
+- French and Québec text fixed: *quatre-vingts*, *tiens*, the notes on silent h, Le or la examples, the feminine *fâchée* in answers, Québec words, and the lesson count of 62 in the store text.
+
+## 1.0.0-rc.7 (versionCode 10)
+
+Changes after testing on real phones: a shorter setup, better defaults, up to five reminders, clearer charts and a new Browse.
+
+### Setup, defaults and Settings
+
+- Setup has three steps (**Welcome**, **Your French**, **Pace & Start**) and an optional **Customize more**, with one **Start** button and a **Check them** button for learners above A1.
+- A phone in Canada is more reliably set to Québec French: the app checks every app and system language and Canadian time zones, and follows the Québec French interface choice.
+- The pace presets set goals you can reach on the first day (Light 8/15, Steady 15/25, Intense 30/50). Sound effects, region-specific cards and mixing in easier words are on by default.
+- "Region-specific" is worded more clearly in English, France French and Québec French.
+- Settings search also finds options that aren't selected and filter chips (*dark*, *Québec*, *A1*, *idioms*). **Pure black in dark mode** is hidden in the light theme, turning on sound effects plays a sample, and a message shows when the phone's text-to-speech settings can't be opened.
+
+### Progress and reminders
+
+- Up to 5 daily reminders, set in Progress or Settings, where you tap a time to change it. Backups keep them (`reminder_times`, with `reminder_minutes` still written). If notifications aren't allowed, a message links to Android's notification settings.
+- The study calendar has month headings and weekday labels, and tapping a day shows what you did.
+- The **Last 30 days** and **Next 14 days** charts have a scale, gridlines, a dashed line for the daily goal and dates along the bottom, and tapping a bar shows its value.
+
+### Navigation, Browse, studying, your own cards and Learn
+
+- **Reset OuiLearn** no longer flickers in a loop, it goes straight to setup, and the tabs forget their old screens.
+- **Learn** is the second tab: **Today**, **Learn**, **Browse**, **Progress**, **Settings**.
+- Browse has a **Sort** menu (by level, A–Z, by status), a **Filters** sheet (status, level, kind, region, my cards), a chip to clear each active filter, and a result count.
+- Tapping a conjugated or inflected word in a lesson, text or situation shows the form from the text above the dictionary word.
+- The French accent bar is in review, lesson translations, Common mistakes drills and the fields of your own cards, and the keyboard closes once a typed answer is checked.
+- Cards you make start at your level, come first in your next session, open a French keyboard, and ask before throwing away unsaved changes.
+- Each lesson has a **Practise** button at the top, and Back during practice returns to the lesson. Reading lists your level first, the lesson level chips follow a change in Settings, and revealed Situations phrases can be played. Buttons and cards on Today, Situations, Pick words, Triage and word pages line up and work with screen readers.
+- New: `CODE_OF_CONDUCT.md`, `ACCESSIBILITY.md`, an accessibility issue template, and an accessibility item in the pull request checklist.
+
+## 1.0.0-rc.6 (versionCode 9)
+
+More texts in Reading, a fuller Progress screen, and fixes to answers, navigation and reliability before 1.0.0.
+
+### Reading and tapping words
+
+- Reading has 12 more public-domain texts, 26 in all: six retellings of La Fontaine fables and Perrault tales for A1 to B1, and six B2 to C1 originals by Jules Verne, Voltaire, Victor Hugo (the preface to *Les Misérables*), Blaise Pascal, Louis Hémon (*Maria Chapdelaine*, set in Québec) and Émile Zola.
+- Conjugated verb expressions are tapped and underlined as one unit (*j'ai beau* opens *avoir beau*, *j'en ai marre* opens *en avoir marre*, *je me rends compte de* opens *se rendre compte*, *il s'y prend* opens *s'y prendre*), without taking a preposition that belongs to the next phrase.
+- Missing meanings were added to the B2 and C1 originals and the fables (*phénix* in *Le Corbeau et le Renard*, *cigale*, *albatros*, *espacées*, *joviales*, *tantôt* and others), and feminine forms are matched properly.
+
+### Progress, Today, Browse and Settings
+
+- Progress has the daily goal, new cards per day and the reminder on the screen itself, the number of lessons done, **Words by level** bars, and labels along the 30-day and 14-day charts.
+- Today has an **Add a card** button at the top. In review, a revealed card has a **Report** button, and when typing there is one **Show answer** button beside **Check**.
+- Browse shows the word for your region (*gaz* in Québec), and a **My cards** chip once you have made cards.
+- Settings search no longer flickers and ignores extra spaces, **Follow system** says whether that is dark or light, and **Stars and points in lessons** and **Underline words to learn** are on by default for new installs.
+
+### Answers, reliability and fixes
+
+- Typed French answers match cards with an ellipsis (*je m'appelle…*), a slash (*s'il vous plaît / s'il te plaît*, *à plus / A+*), an optional *(e)* (*enchanté(e)*), alternatives at the end (*se rendre compte de / que*) and grammar hints in brackets (*avoir la flemme (de + infinitif)*, *avoir le coup de foudre (pour qqn / qqch)*).
+- Typed English answers accept a verb that starts with a capital *To*, and close matching no longer removes French articles from English meanings.
+- Switching tabs quickly or right after setup no longer opens a screen twice or breaks swipes, and the icon shortcuts, the widget and reminders bring back the app that is already open.
+- The app copes better with scheduling numbers that aren't finite, a damaged settings file, Android's own backup (which now leaves out WorkManager's database), release builds that would rename stored values, file pickers and links with no app to open them, and large files given to the encrypted restore that aren't backups.
+- Database queries are batched, texts with tappable words and Settings search redraw less, widget updates time out, and the voice is released when the app goes to the background.
+- A double tap no longer skips a question in lessons and drills, sorting words and resetting Settings survive turning the phone, the voice starts reliably, and deleting your own card deletes its note too.
+
+## 1.0.0-rc.5 (versionCode 8)
+
+Fixes from a review of the first release candidate, most of them about keeping your progress and backups safe. The release workflow can attach the APK again now that releases are immutable.
+
+### Backups and your data
+
+- An automatic backup could delete the one already made that day before the new one was finished. If the folder couldn't rename files and the copy then failed, that day's backup was lost. The earlier backup is now only deleted once the new one is complete.
+- Leaving Settings while a backup was being restored could stop the restore halfway, with your cards back but your lesson scores and settings not. A restore or a reset now always runs to the end.
+- Choosing a new folder for automatic backups could write the first backup into the old folder.
+- Two backup, restore or reset actions can no longer run at the same time when a button is tapped twice.
+- A backup now reads all of your cards, reviews and notes at the same moment, so a card studied while it is being written can't come out of step with its reviews.
+- Backups up to 256 MB can be restored, up from 64 MB, so years of reviews still fit.
+- The password for an encrypted backup is wiped from memory when a restore fails, and when you cancel.
+- Restoring and resetting use less memory on phones with all the decks installed.
+
+### Studying
+
+- Changing a card on its page during a session (a flag, a reset, a note, an edit, or deleting your own card) now shows at once when you come back. Grading the card used to write back what it was before.
+- The countdown while only cards in their learning steps are left no longer stops while the phone is locked. When you unlock it after the next card is due, that card shows within a couple of seconds.
+- Tapping Check twice no longer plays the right-answer sound twice, and Done on the keyboard with nothing typed no longer checks an empty answer.
+- Today and the widget count new words the way a session takes them: one direction of a word a day, and the other direction only after the first has had a day. They no longer offer new cards that a session can't show.
+- Your own cards can be tapped in lessons, stories and situations, as the card you make from a tapped word was meant to be.
+- Words you add with **Add to my new cards** now come before a topic you chose to put first, as the word's sheet says. The help for **This topic first** says so in English and French.
+
+### Today, lessons and stories
+
+- Today's story changes when your study day starts, not at midnight, and follows a change of your level straight away.
+- Today moves on to the new study day even if the phone was asleep when it started.
+- A word marked as known on its page loses its dashed underline as soon as you're back in the lesson or story.
+- Tapping a second word while the first one's sheet is still loading no longer shows the first word, and closing the sheet can't bring it back.
+
+### Reminders and sound
+
+- Opening the app no longer reschedules the daily reminder, which could drop that day's reminder if Android was running it a little late. After a change to or from summer time, the reminder moves back to the time you chose.
+- A word asked to be read out while the voice was still starting no longer plays after you leave the screen.
+
+### Content updates
+
+- A word removed from a deck is kept if you wrote a note on it, as it already was if you had studied, flagged or prioritised it.
+- A topic taken out of the app no longer stays on the Topics screen.
+
+### Settings
+
+- A topic can only come first while it is focused, even in a backup that says otherwise, and settings that were taken out of the app are never written into backups.
+- The speech rate and card text size are saved as the round numbers the sliders show.
+
+## 1.0.0-rc.1 (versionCode 7)
+
+The first release candidate for OuiLearn 1.0. The app is the same as 0.4.0-beta; this version is the one to test before 1.0 is final.
+
+- Installs over any earlier version and keeps all of your progress, as every update has since 0.4.0.
+- The source code starts a fresh repository with this version. Earlier versions are described below.
+
+## 0.4.0-beta (versionCode 6)
+
+Groundwork for what comes next, and a pass over the whole app. Your progress now survives every update, and the shared code is ready for future iOS and desktop versions. On top of that, every word you read can be tapped, the app has new colours, gestures and sounds, and Settings is easier to find your way around. From this version on, every update must keep all of your progress, and tests check it.
+
+### Tap any word
+
+- Every word in a lesson, a story or a situation can now be tapped, not only the ones in the word lists. Small grammar words such as *en*, *y* or *dont* say what they do, and names or rare words say they aren't in the cards and can become your own card.
+- Conjugated and plural forms are recognised from Lexique 3.83, so *suis* opens *être*, *va* opens *aller* and *yeux* opens *œil*. A rarer noun spelled like an everyday word only counts after a determiner: « je ne sais pas » is no longer a step, and « son livre » no longer a sound. 98% of the words in lessons and stories now have a meaning; the rest are mostly names.
+- Words look like the rest of the text again. Since an update of Compose, every tappable word was painted blue and underlined like a link, whatever its level, which also hid the dashed line. Now a press shows a soft highlight, and the dashed line of **Underline words to learn** marks only words at or above your level that you haven't studied, never grammar words.
+- TalkBack reads each sentence whole and in French instead of word by word, with each word's meaning in the actions menu.
+
+### Labels
+
+- The **Say it** tab is now **Learn**, since it holds lessons and stories as well as situations.
+- Today says **To review** and **New cards** instead of "Due today" and "New today".
+- Labels and explanations across the app are rewritten to say plainly what each thing does, in English and French: the Settings folders and rows, the tour, setup and the hints.
+
+### Settings
+
+- Fewer, fuller folders: **General** (language, your French, swipe gestures, keeping the screen on, reminders), **Study** (card direction, answers, memory target and daily limits), **What you study**, **Cards and lessons**, **Pronunciation**, **Appearance**, **Vibration and effects**, **Backups and data**, and **Help and about**. Folders slide in and out, and a swipe to the right goes back to the list.
+- The advanced settings switch is gone and every setting shows. A row that only matters with another one on, such as the sound volume or the animation speed, appears when that one is on.
+
+### Colours
+
+- Nine colour sets besides your wallpaper's colours, under **Appearance**, **Colours**: Classic blue, Lavender, Pistachio and Café au lait for something calm, and Maple, Riviera, Raspberry, Sunflower and Tricolore for something brighter. Each comes in light, dark and pure black with the same contrast as before. On Android 11 and older, which have no wallpaper colours, they are the way to change the app's colour.
+
+### Vibration, sounds and celebrations
+
+- The first sound after opening the app was often lost, because it played before its file had loaded. Sounds now load as soon as they're on, and one asked for early waits for its file.
+- New, softer sounds in a lower register: two notes for a right answer, three for a finished lesson or round, four for the daily goal. The beep when changing tabs is gone, leaving only a light tick of vibration.
+- Finishing a lesson, a round of Common mistakes or a round of **Le or la?** plays the closing sound. Before, only lessons with stars turned on did, and the drills never did.
+- A typed answer in your reviews now vibrates when it's checked, like answers in lessons, and one that is right in another way (another word with the same meaning) gets the right-answer sound too.
+- Vibration uses the same three effects on every screen: right, wrong and a light tick. Sorting easier words ticks too.
+- New under **Vibration and effects**: **Sound volume**, which plays a sample as you set it, and **Celebrations**, for the confetti when you reach your goal or a new best streak and at the end of a lesson with stars.
+
+### Moving around
+
+- Going back slides the screen away to the right, following your finger during Android's back gesture, instead of shrinking it. Opening a screen slides it in from the right, and tabs, setup steps and the tour's pages slide towards the side they sit on.
+- Swipe gestures, on by default (**Settings**, **General**). On a tab, swipe left or right to move to the next tab; in **Learn**, the swipe first moves between Lessons, Reading and Situations. On a page you opened, swipe right to go back. Once you've answered a question in a lesson, Common mistakes, **Le or la?** or situation practice, swipe left to go on. Setup and the tour can be swiped through too. A swipe never answers or grades anything, and never leaves a round of exercises half done.
+
+### Topics and setup
+
+- Focusing a topic now asks how its words should join your new cards: **This topic first**, so new cards come from it until you've started all its words at your levels, or **Mix it in** with everything else, as before. Tap **Focused** to switch or to stop focusing.
+- Setup asks the same about the topics you pick, and has **Select all** and **Clear all**.
+
+### Your progress
+
+- If you studied *bon appétit*, *cela dit*, *en avoir marre*, *poser un lapin* or *tomber amoureux* from a topic in 0.1.0, you have had two cards for each since 0.2.0, the topic's and the core deck's. They become one card with the history of both: the one you reviewed last keeps its schedule, both notes are kept, and so is a word you had added on purpose.
+- Backups now include the nouns you missed in **Le or la?**, and so do Android's own backup and device-to-device transfer.
+- Card, lesson and topic IDs are now permanent. When a card is merged into another or rebuilt under a new ID, your progress moves with it, whether you update the app or restore a backup from an older version.
+
+### Under the hood
+
+- The shared logic (scheduling, answer checking, decks, lessons, reading, backups) is now a Kotlin Multiplatform module that iOS and desktop versions can use as it is. Only removing accents and encrypting backups need platform code, and the Android build, F-Droid's included, works as before.
+- `tools/known_ids.txt` lists every ID that has been in the content, from every release, and `deck/ids.json` records where the ones that left went: renamed to their replacement or retired. CI fails if an ID disappears without either or comes back with another meaning; `tools/update_ids.py` keeps the list current.
+- The backup format is written down field by field, with the encrypted layout. Tests read a backup made by 0.1.0, 0.3.0 and 0.4.0, plain and encrypted, and every later version must keep reading them. Other tests pin the names stored in the database, settings and backups, so a renamed constant can't quietly lose data.
+- CI runs the core tests with `./gradlew :core:jvmTest`.
+- `tools/make_palettes.py` generates the colour sets with no third-party code and checks every text colour against its background. `tools/make_sounds.py` makes the new sounds, which are CC0 like the old ones.
+- A setting that is taken out keeps its key reserved, so no later setting can reuse it, and an old backup that still has it restores without it. So far that is the advanced settings switch.
+- Every source file of our own now starts with a copyright and licence notice (`SPDX-License-Identifier: GPL-3.0-only`) and a paragraph that requires the notice to be kept and reserves text and data mining in the EU. `tools/license_headers.py` writes the notices, and CI checks them. Card content stays CC BY-SA 4.0.
+
+### Docs
+
+- New: `docs/PORTING.md`, on why the app stays in Kotlin rather than moving to Rust or separate native apps, how the code is split and what each platform would still need, and `docs/DATA.md`, on everything the app stores about you, the backup format and the rules every update follows.
+- MAINTAINING.md has a release step for carrying progress forward. ARCHITECTURE, DESIGN, CONTENT, CONTRIBUTING and the README follow the changes.
+- DESIGN explains the two ways of focusing a topic, the colour sets, and which moments get a vibration, a sound or a swipe and why. ARCHITECTURE covers gestures, vibration, sounds and how first topics fill the new cards, and DATA lists the retired setting keys.
+
+## 0.3.0-beta (versionCode 5)
+
+A review of everything 0.3.0-alpha added, mostly about how the new parts work with your cards.
+
+### Fixes
+
+- Words added with **Add to my new cards** now always reach your reviews. Before, a word from a topic you hadn't focused on (most of the Arts and culture words in Reading), a word from the other region, or a word whose level or card type was turned off in Settings went to the front of the new cards but was never shown. Once learned, such a word keeps coming back for review. The same goes for **Learn** when sorting easier words.
+- Adding a word from its sheet in a lesson or a situation now updates the lesson's **Add n words to my new cards** button and the situation's list straight away.
+- **Pick from a list** shows the word your region uses, like the cards do (*gaz* rather than *essence* in Québec, *e-mail* rather than *courriel* in France).
+- Back on the sorting screen after **Pick from a list**, the words you just sorted in the list no longer come up again.
+- In **Pick from a list**, the message for a new batch replaces the last one instead of waiting for it to time out, and a quick double tap can't apply the same words twice.
+- French plurals: « 1 étoile sur 3 » and « Vous connaissez 1 mot sur 5 » instead of the plural forms.
+- Lesson scores are now part of Android's own backup and device-to-device transfer, like cards and settings.
+- Word list, deck version 8: some synonyms from Wiktionary were wrong for their card and are gone. *Bécosses* (an outhouse) was listed for *lieu*, *visionnement* for *vue* and *péteux* for *pétard*, each from a sense the card doesn't show, and *orateur*, *aéroplane* and three others are obsolete. *Tapette* was offered for flip-flops, though it is a slur in France and Québec. *Charrier*, *gougoune* and *gardien* now have their usual spelling. The builder keeps these fixes.
+- Word list, also in deck version 8: meanings, synonyms and examples used only outside France and Québec are gone, most of them from Louisiana. 71 cards had one, such as *espoir* as a boyfriend, *drapeau* as a nappy, *cerveau* as a nostril and *beaucoup* as very, with *très* as its synonym. The three cards that had nothing else (*beau* as a boyfriend, *cher* as honey, *gone* as a kid) are removed, though any you have already studied stay. *Couillon* and *bougre* get hand-checked meanings.
+- Word list examples now come only from Wiktionary's own usage examples. The 400 quotations from books and songs are gone, since they aren't Wiktionary's to license and the cards couldn't show their source, and so are a few broken examples that showed "please add an English translation" or a book title instead of a translation. 39 cards get a usage example in their place. The builder does all of this, and puts examples for the meanings on the card first.
+- In the Québec lesson, « C'est plate, il pleut encore. » now reads "What a drag, it's raining again." instead of "It's boring", and the tip says « c'est plate » can mean a drag as well as boring.
+- Learners in Québec see *la carte d'assurance maladie* translated as a health insurance card, not a French one (topics deck version 9).
+- Exchanges between two people are written with quotation marks in English, as the topic cards already were, instead of dashes (core deck version 6). The French keeps its dialogue dashes, since that is how French marks a change of speaker.
+
+### Accessibility
+
+- TalkBack now says which of a lesson's words you have already studied (the tick was silent), reads the number on each situation as a number of expressions, treats situation cards as buttons, and announces the headings in the lesson list and in About.
+
+### Reading and credits
+
+- *Le Dormeur du val* is credited to Rimbaud, *Poésies* (1870), and its note says it was first published in 1888. Before, part of that line was in English inside the French credit.
+- About and the store descriptions now credit French Wikisource for the transcriptions, and say that the simple retellings are CC BY-SA 4.0 while the original texts are in the public domain. The licence file next to the decks now covers lessons and reading too.
+- The tour mentions Reading and tapping words.
+
+### Interface languages
+
+- The credits in About are translated like the rest of the interface, so every visible string is now in the string resources.
+- The phone's language is matched to the closest interface language in a general way, so adding a language takes its strings, one line in `AppLanguage` and one in `locales_config.xml`. MAINTAINING.md lists the steps and what stays in English.
+
+### Build
+
+- CI and release builds use `actions/setup-java` 6 and `gradle/actions` 6. Dependabot had closed both updates when those steps moved to `.github/actions/android`, a folder it didn't read; it now does.
+- Gradle's cache in CI uses the basic provider, which is MIT-licensed. Since `gradle/actions` 6 the default cache is a proprietary component.
+
+### Docs
+
+- The README and store descriptions are rewritten in plainer language.
+- The French store description and first release notes no longer use « écrit à la main », which means handwritten.
+- Architecture and design notes cover the rule for words added on purpose and how to add an interface language.
+- `tools/export_translation_check.py --quebec` exports everything specific to Québec French, for a check with a French (Canada) translator.
+
+## 0.3.0-alpha (versionCode 4)
+
+The first alpha of 0.3.0, a content release. Say it now has three tabs: Lessons, Reading and Situations. Any word you meet there can be tapped and added to your cards, and lessons, stories, situations and word pages link to each other.
+
+### Lessons
+
+- Say it now has three tabs, **Lessons**, **Reading** and **Situations**. Situations is the phrasebook and register drill from before.
+- 61 hand-written lessons from A1 to C1, each about something you want to be able to say: greet people and order at a café, talk about last weekend, see a doctor, give your opinion, complain politely, report what someone said, run a meeting, use irony, recognise the passé simple. Each has the idea in a few lines, key phrases you can listen to, two or three sections of examples (over 1,000 sentences in all), a short conversation, and the words it uses.
+- Practice comes in four kinds: fill the gap, pick the best answer, put the words in order, and say it in French. Every answer is explained, right or wrong. **Practise again with new sentences** mixes some of the exercises with new ones made from the lesson's examples.
+- **Picked for you** suggests lessons at your level, then just below and just above, starting with those whose words you already know from your cards. Every lesson stays open.
+- Add n words to my new cards moves a lesson's words to the front of your new cards.
+- Stars and points in lessons (Settings → Study, or the switch on the Lessons tab) adds up to three stars per lesson, a points total, a streak badge for right answers in a row and a small celebration at the end. It is off by default. Your best run counts, so practising again never lowers a score.
+- Today shows **A lesson for you**, with a button to **All lessons**.
+- Lesson scores are included in backups and erased by Reset.
+
+### Reading
+
+- 14 famous stories and poems, sorted by level, all in the public domain and credited with author, work and year. Up to B1 they are retold in simple French for OuiLearn (La Fontaine's fables, Perrault's *Little Red Riding Hood*, Daudet's *Monsieur Seguin's Goat*); from B2 they are the originals (La Fontaine, Hugo, Verlaine, Rimbaud, Baudelaire, Maupassant, Proust).
+- Every paragraph can be read aloud, and the translation button shows the English under it. Old or literary words have a glossary of their own.
+- Each text links to the lessons that practise what it uses, and to the new **Arts and culture** topic.
+- Today suggests something to read at your level, a different text each day.
+
+### Tap a word
+
+- In lessons, reading and situations, tap any word that is in the cards for a sheet with its meaning, level, gender, type, register and an example, with **Add to my new cards** and **Open the word**. A word from a text's glossary that isn't in the cards can be made your own card.
+- **Underline words to learn** (Settings → Study, off by default) puts a dashed line under words at or above your level that you haven't learned yet. Conjugated verbs and plurals are recognised for regular words.
+- A word's page now has **Add to my new cards**, and lists the lessons, situations and stories where you'll meet it.
+- In Situations, each expression can be added to your new cards from the list.
+
+### Everything linked
+
+- A lesson ends with **Go further**: the situations, common mistakes and stories that go with it. Situations, mistakes and stories link back to their lessons.
+- An **(i)** beside Lessons, Reading, Situations, Easier words, Common mistakes, Le or la and Topics explains the feature and has its settings right there.
+
+### Topics
+
+- New **Arts and culture** topic: books, theatre, film, music, museums, and the words for talking about a story or a poem (*œuvre*, *chef-d'œuvre*, *strophe*, *mise en scène*, *il était une fois*…). Topics deck version 8.
+
+### Content fixes
+
+- After a check of every lesson's translations, typed answers accept more correct alternatives (*Avez-vous décidé ?*, *J'ai de la température*, *en raison de*, *ce à quoi je m'attendais*…), a few English lines read more naturally, and two potentially confusing examples (*Et alors ?*, *J'ai plus de fric*) explain their double meaning.
+- Words spelled with œ were missing from the frequency deck. *Sœur*, *cœur*, *œil*, *œuf*, *vœu*, *nœud*, *bœuf*, *mœurs* and *manœuvre* are back, and the deck builder now matches them.
+- About 40 frequency cards led with a rare or misleading meaning (*blague* as a tobacco pouch, *culture* as farming, *théâtre* as a cinema, *ferme* as a roof truss). They now lead with the meaning a learner needs. Meals and other words that differ between France and Québec say so on the card (*dîner*, *déjeuner*, *souper*, *bas*, *gosse*, *liqueur*).
+- The original texts in Reading were checked word for word against the editions transcribed on Wikisource, and each one names its edition under the credit.
+
+### Look
+
+- A new app icon: a speech bubble with a rising curve of reviews, each gap longer than the last. Adaptive, with a monochrome layer for themed icons, and a 512 px icon for the store listing.
+- The README and store descriptions now explain how lessons, reading and tapping words lead back to the spaced-repetition reviews.
+
+### Easier words
+
+- **Pick from a list**: every word below your level that you haven't sorted yet, in one scrollable list with a search field and level filters. Tick words, or **Select all shown**, then choose **Learn**, **I know them** or **Hide**. Undo is in the message that follows, and in the sorting screen.
+- Today has one card for easier words, with **Sort one by one** and **Pick from a list**. The sorting screen opens the list from its top bar.
+
+### Store text
+
+- The descriptions are rewritten around how the app fits together, and mention Lessons, Reading, Situations, tapping words and picking easier words from a list.
+
+## 0.2.0-beta (versionCode 3)
+
+The first beta of 0.2.0. There was no stable 0.1.0, so this has everything since 0.1.0-beta: new features first, then the fixes.
+
+### Look up words from other apps
+
+- Select French text in any app (a browser, an e-book, a chat) and pick **OuiLearn** in the selection menu, or share it to OuiLearn. The app opens on its search with the text filled in, and Back returns to the other app. Quotes, punctuation and extra lines are trimmed; a shared link opens an empty search.
+- If nothing matches, **Add "…" as your own card** opens a new card with the word already typed in. The same button appears in Browse whenever a search finds nothing.
+- Browse's search field has a clear button, and the end of the list stays above the keyboard while you type.
+- Search results put the word itself first, then words that start with what you typed, then the rest. Looking up "car" shows *car* (because) and *voiture* before *carte* and *placard*.
+- A noun selected with its article is found too: looking up « la maison » or « l'école » finds *maison* and *école*, which the decks store without their article.
+
+### Shortcuts and widget
+
+- Long-press the app icon for **Study**, **Look up a word** and **Le or la**. The labels follow the interface language.
+- New home-screen widget, **Today's cards**: how many cards are left today, progress towards the daily goal, the streak, and a Study button. It updates when you leave the app, at your reminder time and every half hour. Made shorter on the home screen, it leaves out the app name and then the Study button instead of cutting off what's at the bottom.
+
+### Progress
+
+- **Study calendar**: one square per day for the last 18 weeks, darker the closer that day came to your daily goal, with today outlined.
+- **Words that trip you up**: the words you forgot at least twice in the last 30 days, most often first. Only words you had already learned count: pressing Again during a new word's first steps is still learning it. Tap one to open its page. Ignored words are left out.
+- The card stages get a colour key and a bar showing how your cards are spread across them.
+
+### Look and motion
+
+- Today: the daily goal sits in a tinted card. Its ring fills from where it was after a session, so you see the progress you just made, and bounces when you reach the goal. The other cards carry small icons, and the Study button has a play icon.
+- Screens settle in from top to bottom the first time they open (not each time you come back to a tab), numbers count to their new value, and the Progress charts grow into place.
+- Studying shows a progress bar for the session, and the end of a session shows a check mark that springs in.
+- In Browse, rows slide into place as the search narrows.
+- Every animation follows the animation speed setting and switches off with animations, including the bouncing goal ring, the check mark and the Browse rows.
+
+### Store text
+
+- The French changelog for the first release is now under F-Droid's 500-character limit.
+- The French store description is back under the 4,000-character limit that F-Droid and app stores allow.
+
+### Spaced repetition
+
+- Words you just forgot (and new words halfway through their steps) always come back the same day. Before, reaching the daily review limit dropped them from the session until the next day.
+- The daily review limit counts only reviews of words you had already learned. The steps of new words no longer use it up.
+- A word comes up in only one direction a day, so « chat » → cat can't give away the answer to cat → ?. This now holds across sessions: once you have answered one direction, the other waits for a later day even if you start another session. Before, only a single session kept them apart. A new card isn't introduced on a day its other direction is in a session or was already reviewed.
+- Sorting easier words no longer eats into later days' new cards. Reviewing a word you had sorted as *Not sure* or *Mostly familiar* counted it as one of that day's new words, so a day after sorting could bring few or no new cards.
+- The number of cards due, on Today, on the widget and in the reminder, is now exactly what a session holds. It used to count both directions of a word and ignore the daily review limit, so it could promise cards that the session then held back.
+- A word marked Mastered that you forget (rated Again) loses the Mastered flag, so it can't be hidden when mastered words are switched off.
+- The 14-day forecast leaves out mastered words when you don't review them.
+
+### Studying
+
+- Typing mode: accent buttons type where the cursor is. Before, they added the letter at the end and left the cursor in front of it, so the next letter landed before the accent.
+- Typing mode: the answer field gets the cursor on each new card, so the keyboard is ready.
+- After checking a typed answer, the banner shows what you typed next to the verdict.
+- A typed answer that ends with a full stop or another mark followed by a space, as many keyboards add, is no longer marked as nearly right.
+
+### Accessibility
+
+- Settings switches tell TalkBack whether they are on or off.
+- Settings sliders say which setting they change and read the value as shown (for example 90%, 1.0×, 4:00 AM).
+- TalkBack reads the numbers on Today and Progress together with what they count ("12, Due"), not as a bare number.
+
+### Cards
+
+- Québec learners see « avoir du mal à » and « être aux anges » as the card itself, since both are everyday French in Québec too. The familiar Québec forms, « avoir de la misère à » and « être aux oiseaux », are still shown on the card and accepted as answers. Before, the familiar form replaced the everyday one.
+- A card's page no longer repeats its own word under *Other ways to say it* when a word from the other region is shown in its everyday form (*char* shown as *voiture*).
+- Five topic cards repeated a card from the main deck: *bon appétit*, *cela dit*, *en avoir marre*, *tomber amoureux* and *poser un lapin*. The topics now use the main card, which gained their examples and notes, so nobody learns the same expression twice. Progress on the old topic cards is kept.
+
+### Le or la, Say it, Common mistakes
+
+- Le or la: words starting with y keep le or la (le yaourt), and words starting with œ elide (un œuf, l'œil).
+- Le or la: with the interface in French, the clue under a word could give its gender away (« elle couvre le corps » for *peau*, « on la boit » for *eau*). Every clue is now written like a dictionary definition, without an article or a pronoun that points to the answer.
+- Say it: the French description of *Setting a condition* used one verb for « que si » and « à moins que », which needs the subjunctive. It now reads « Une chose n'arrivera que si une autre se produit, ou à moins qu'une autre ne se produise. »
+- Say it: register and region tags describe the regional word actually shown, example sentences use your region's punctuation, and Practise doesn't repeat the same situation twice in a row.
+- Common mistakes: typed drills ask for a French keyboard layout.
+
+### Backups and your data
+
+- Restoring a backup clears the easier-words undo history, which pointed at the old progress, and refreshes the word lists worked out from your cards.
+- An encrypted backup that was cut short (an interrupted copy or download) is reported as damaged.
+- Choosing a new folder for automatic backups gives back access to the old one. Android limits how many folders an app can keep.
+- A note typed on a card's page is saved even when you leave with Back straight away.
+- Anki export escapes the English column and cleans tags.
+- A damaged or hand-edited backup can't set numbers the app can't use, such as a day that starts at 30 o'clock or text scaled ten times. Restored settings are kept within the ranges Settings offers.
+- Adding your own card can't save it twice when Save is tapped twice.
+
+### Performance and reliability
+
+- Large sessions load in chunks: Android 8 to 11 allow at most 999 values in one database query, which a big backlog could exceed. A deck update that removes many cards is chunked the same way.
+- Browse filters thousands of words off the main thread.
+- Say it, its situations and Practise situations open without decoding all 8,500 cards on the main thread: only the 160 or so that situations use are decoded, in the background, and kept until the decks change. Anki export decodes cards in the background too.
+- Text to speech tries again if the speech engine wasn't ready the first time.
+
+### Under the hood
+
+- Kotlin 2.5.0, Gradle 9.9.3 (distribution checksum pinned), actions/upload-artifact v7 in CI.
+- New tests for the review limit, learning cards, one direction per session, the Mastered flag, damaged backups and elision.
+- More tests: one direction per day across sessions, a direction you don't study never holding a word back, sorted words and new cards, the due count matching the session, search ranking and articles, Québec headwords, typed answers with a trailing space, gender clues, topic cards that repeat a main card, damaged settings and deck updates that remove over a thousand cards.
+- `tools/build_topics.py` refuses a topic card that repeats a hand-written expression from the main deck, and points to the entry to list instead.
+- Reproducible builds: the two small native libraries that come with Compose and DataStore are packaged as they are. Gradle strips them only when an Android NDK is installed, so the APK would otherwise depend on the build machine, which F-Droid's reproducible-build check would catch.
+
+## 0.1.0-beta (versionCode 2)
+
+- Le or la trainer: a lesson on 33 endings that point to a gender (each checked against the 4,500 gendered nouns in the app), their common exceptions and the words that change meaning with gender, with rounds of 20 that explain each answer and bring missed words back.
+- Reviews no longer repeat a card straight away: a card in its learning steps returns when the time under the button says.
+- Easier words: autoplay, Undo that works after reopening the screen, clearer choices (Learn, Not sure, Mostly familiar, Ignore) and an option to mix a few into daily new cards.
+- Every Common mistakes drill explains why the answer is right or wrong, plus a lesson on punctuation.
+- Punctuation spacing follows France or Québec style.
+- Settings in folders with search and an advanced-settings switch; Say it situations in folders.
+- Interface in English, French (France) or French (Québec).
+- Reset, and daily automatic backups into a folder you choose, keeping the last seven.
+- Quiet sound effects and vibration, both optional.
+- Material motion between screens, with an animation speed setting.
+- Screens no longer sit under a see-through status bar.
+- Fixes: le or la rounds survive rotation, easier-words Undo no longer skips a word, automatic backups work on folders that can't rename files, decks reinstall into an empty database.
+
+## 0.1.0-alpha (versionCode 1)
+
+First test release.

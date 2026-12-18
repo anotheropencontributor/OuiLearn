@@ -1,0 +1,60 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class, kotlinx.cinterop.BetaInteropApi::class)
+
+package app.ouilearn.data
+
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.runBlocking
+import kotlinx.datetime.DayOfWeek
+import platform.Foundation.NSCalendar
+import platform.Foundation.NSFileManager
+import platform.Foundation.NSRecursiveLock
+import platform.Foundation.NSString
+import platform.Foundation.NSUTF8StringEncoding
+import platform.Foundation.create
+import platform.Foundation.stringByDeletingLastPathComponent
+import platform.Foundation.stringWithContentsOfFile
+import platform.Foundation.writeToFile
+
+// One lock for every store: they are small and rarely busy, and a recursive lock lets a store call
+// itself inside a change, as Java's synchronized does on the other platforms.
+private val storeLock = NSRecursiveLock()
+
+internal actual fun <T> locked(lock: Any, block: () -> T): T {
+    storeLock.lock()
+    try {
+        return block()
+    } finally {
+        storeLock.unlock()
+    }
+}
+
+// NSCalendar counts the days of the week from Sunday (1) to Saturday (7).
+internal actual fun firstDayOfWeek(): DayOfWeek =
+    DayOfWeek((NSCalendar.currentCalendar.firstWeekday.toInt() + 5) % 7 + 1)
+
+internal actual fun <T> runBlockingIo(block: suspend CoroutineScope.() -> T): T = runBlocking(Dispatchers.IO, block)
+
+internal actual fun readTextFile(path: String): String? =
+    NSString.stringWithContentsOfFile(path, NSUTF8StringEncoding, null)
+
+internal actual fun writeTextFile(path: String, text: String) {
+    val folder = NSString.create(string = path).stringByDeletingLastPathComponent
+    NSFileManager.defaultManager.createDirectoryAtPath(folder, withIntermediateDirectories = true, attributes = null, error = null)
+    // Atomically: written to a temporary file beside it, then moved over it.
+    check(NSString.create(string = text).writeToFile(path, atomically = true, encoding = NSUTF8StringEncoding, error = null)) {
+        "Could not write $path"
+    }
+}

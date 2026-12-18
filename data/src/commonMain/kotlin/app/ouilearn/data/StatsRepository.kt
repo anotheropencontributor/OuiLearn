@@ -1,0 +1,239 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.data.db.HardWord
+import app.ouilearn.data.db.LevelCount
+import app.ouilearn.data.db.OuiDatabase
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+
+data class Streak(val current: Int, val best: Int, val goalMetToday: Boolean)
+
+data class TodayProgress(
+    val reviewedToday: Int,
+    /** Every card to review today, those still in a learning step included ([waiting]). */
+    val dueNow: Int,
+    val newAvailable: Int,
+    val newToday: Int,
+    val streak: Streak,
+    /** New cards would be available, but are paused until the reviews due are back under the daily limit. */
+    val newPaused: Boolean = false,
+    /** Of [dueNow], the cards in a learning step that isn't over yet, and when the next of them is due. */
+    val waiting: Int = 0,
+    val nextStepAt: Long? = null,
+    /** Review words due today that the daily maximum holds back. */
+    val reviewsHeld: Int = 0,
+    /** New words that could be started past the day's allowance. None while new cards are paused. */
+    val newBeyond: Int = 0,
+) {
+    /** The cards to review that a session would show at once. */
+    val dueReady: Int get() = (dueNow - waiting).coerceAtLeast(0)
+
+    /**
+     * What a learner who has done the day's cards can still ask for in a [mode] session: the reviews
+     * held back first, [StudyRepository.MORE_REVIEWS] at a time, and otherwise
+     * [StudyRepository.MORE_NEW] new cards. Nothing while cards of the day are still ready.
+     */
+    fun more(mode: StudyMode = StudyMode.All): Extra = when {
+        dueReady > 0 -> Extra()
+        mode != StudyMode.NewOnly && reviewsHeld > 0 -> Extra(reviews = minOf(reviewsHeld, StudyRepository.MORE_REVIEWS))
+        mode != StudyMode.ReviewsOnly && newAvailable == 0 && newBeyond > 0 -> Extra(fresh = minOf(newBeyond, StudyRepository.MORE_NEW))
+        else -> Extra()
+    }
+}
+
+/** The review side of [TodayProgress], read together. */
+private data class DueToday(val count: Int, val steps: StepsWaiting, val held: Int)
+
+data class Overview(
+    val daily: List<Pair<LocalDate, Int>>,
+    val forecast: List<Int>,
+    val minutesStudied: Long,
+    val totalReviews: Int,
+    val retention: Double?,
+    val counts: Map<Maturity, Int>,
+    val streak: Streak,
+    /** Reviews per day for the study calendar, from the first day of the week [CALENDAR_WEEKS] weeks ago to today. */
+    val calendar: List<Pair<LocalDate, Int>> = emptyList(),
+    val dailyGoal: Int = 1,
+    val hardWords: List<HardWord> = emptyList(),
+    val levels: List<LevelCount> = emptyList(),
+)
+
+enum class Maturity { New, Learning, Young, Mature, Shaky, Mastered, Ignored }
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class StatsRepository(private val db: OuiDatabase, private val settings: SettingsRepository) {
+    private val study = StudyRepository(db)
+
+    /** Reviews of cards in [topics], for the points from topic study. */
+    fun observeTopicReviews(topics: List<String>): Flow<Int> = db.reviews().observeTopicReviews(topics)
+
+    fun today(): Flow<TodayProgress> = withDay { s, now ->
+        val day = StudyDay(s.dayStartHour)
+        val dayStart = day.start(now)
+        val directions = s.studyDirections.map { it.name }
+        val regions = s.regionsToStudy.map { it.name }
+        combine(
+            db.reviews().observeCountSince(dayStart),
+            combine(study.observeDueCount(s, now), study.observeStepsWaiting(s, now), study.observeReviewsHeld(s, now)) { count, steps, held ->
+                DueToday(count, steps, held)
+            },
+            db.cards().observeFreshCount(
+                directions = directions,
+                levels = s.levels.map { it.name },
+                types = s.types.map { it.name },
+                regions = regions,
+                decks = s.decksToStudy,
+                topics = s.topics.toList(),
+                staggered = s.staggerDirections && s.directions == StudyDirections.Both,
+                dayStart = dayStart,
+                sentences = s.lessonCards,
+            ).combine(study.observeBehind(s, now)) { fresh, behind -> fresh to behind },
+            db.cards().observeIntroducedSince(dayStart),
+            db.reviews().observeQuarterHours(),
+        ) { reviewed, due, (fresh, behind), introduced, days ->
+            val available = minOf(fresh, (s.newPerDay - introduced).coerceAtLeast(0))
+            TodayProgress(
+                reviewedToday = reviewed,
+                dueNow = due.count,
+                newAvailable = if (behind) 0 else available,
+                newToday = introduced,
+                streak = streak(day.byDay(days).mapValues { it.value.count }, s.dailyGoal, day.date(now)),
+                newPaused = behind && available > 0,
+                waiting = due.steps.count,
+                nextStepAt = due.steps.nextAt,
+                reviewsHeld = due.held,
+                newBeyond = if (behind) 0 else fresh - available,
+            )
+        }
+    }
+
+    fun overview(): Flow<Overview> = withDay { s, now ->
+        val day = StudyDay(s.dayStartHour)
+        val today = day.date(now)
+        val monthAgo = day.startOf(today.minus(29, DateTimeUnit.DAY))
+        val directions = s.studyDirections.map { it.name }
+        val regions = s.regionsToStudy.map { it.name }
+        combine(
+            db.reviews().observeQuarterHours(),
+            db.cards().observeUpcoming(day.startOf(today.plus(FORECAST_DAYS, DateTimeUnit.DAY)), directions, regions, s.reviewMastered),
+            db.cards().observeMaturity(),
+            db.reviews().observeMatureReviews(monthAgo),
+            db.reviews().observeMaturePasses(monthAgo),
+        ) { days, upcoming, cards, matureReviews, passes ->
+            val byDay = day.byDay(days).mapValues { it.value.count }
+            val forecast = IntArray(FORECAST_DAYS)
+            for (due in upcoming) {
+                val offset = (day.dayNumber(due) - day.dayNumber(today)).toInt().coerceAtLeast(0)
+                if (offset < FORECAST_DAYS) forecast[offset]++
+            }
+            Overview(
+                daily = (29 downTo 0).map { back ->
+                    val date = today.minus(back, DateTimeUnit.DAY)
+                    date to (byDay[date.toEpochDays()] ?: 0)
+                },
+                forecast = forecast.toList(),
+                minutesStudied = days.sumOf { it.millis } / 60_000,
+                totalReviews = days.sumOf { it.count },
+                retention = if (matureReviews >= 10) passes.toDouble() / matureReviews else null,
+                counts = cards.groupingBy { classify(it.state, it.flag, it.stability) }.eachCount(),
+                streak = streak(byDay, s.dailyGoal, today),
+                calendar = calendar(byDay, today),
+                dailyGoal = s.dailyGoal.coerceAtLeast(1),
+            )
+        }.combine(db.reviews().observeHardWords(monthAgo, HARD_WORDS)) { overview, hard ->
+            overview.copy(hardWords = hard)
+        }.combine(db.cards().observeLevelProgress(regions)) { overview, levels ->
+            overview.copy(levels = levels)
+        }
+    }
+
+    /** Whole weeks, starting on the locale's first day of the week, so the calendar's rows are weekdays. */
+    private fun calendar(byDay: Map<Long, Int>, today: LocalDate): List<Pair<LocalDate, Int>> {
+        val back = (today.dayOfWeek.isoDayNumber - firstDayOfWeek().isoDayNumber + 7) % 7
+        val start = today.minus(back + (CALENDAR_WEEKS - 1) * 7, DateTimeUnit.DAY)
+        return generateSequence(start) { it.plus(1, DateTimeUnit.DAY) }
+            .takeWhile { it <= today }
+            .map { it to (byDay[it.toEpochDays()] ?: 0) }
+            .toList()
+    }
+
+    /** Re-runs [block] when settings change and again when a new study day starts, so an open screen doesn't show yesterday. */
+    private fun <T> withDay(block: (Settings, Long) -> Flow<T>): Flow<T> = settings.settings.flatMapLatest { s ->
+        flow {
+            val day = StudyDay(s.dayStartHour)
+            var start = day.start(nowMillis())
+            emit(nowMillis())
+            while (true) {
+                // A coroutine's delay stops counting while the phone sleeps, so check the clock every
+                // minute rather than once at the end of the day.
+                val before = nowMillis()
+                delay((day.end(before) - before + 1_000).coerceIn(1_000, DAY_CHECK_MS))
+                val now = nowMillis()
+                if (day.start(now) != start) {
+                    start = day.start(now)
+                    emit(now)
+                }
+            }
+        }.flatMapLatest { now -> block(s, now) }
+    }
+
+    private fun classify(state: String, flag: String, stability: Double) = when {
+        flag == "Ignored" -> Maturity.Ignored
+        flag == "Mastered" -> Maturity.Mastered
+        flag == "Shaky" -> Maturity.Shaky
+        state == "New" -> Maturity.New
+        state == "Learning" || state == "Relearning" -> Maturity.Learning
+        stability >= StudyRepository.SETTLED_STABILITY -> Maturity.Mature
+        else -> Maturity.Young
+    }
+
+    private fun streak(byDay: Map<Long, Int>, goal: Int, today: LocalDate): Streak {
+        val target = goal.coerceAtLeast(1)
+        val met = byDay.filterValues { it >= target }.keys
+        val todayNumber = today.toEpochDays()
+        val goalMetToday = todayNumber in met
+        var current = 0
+        var cursor = if (goalMetToday) todayNumber else todayNumber - 1
+        while (cursor in met) {
+            current++
+            cursor--
+        }
+        var best = 0
+        var run = 0
+        var previous = Long.MIN_VALUE
+        for (d in met.sorted()) {
+            run = if (d == previous + 1) run + 1 else 1
+            best = maxOf(best, run)
+            previous = d
+        }
+        return Streak(current, best, goalMetToday)
+    }
+
+    companion object {
+        const val FORECAST_DAYS = 14
+        const val CALENDAR_WEEKS = 18
+        const val HARD_WORDS = 8
+        private const val DAY_CHECK_MS = 60_000L
+    }
+}

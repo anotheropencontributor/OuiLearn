@@ -1,0 +1,23 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+.kotlin/
+captures/
+*.apk
+*.aab
+release.jks
+keystore.properties
+__pycache__/
+
+# Desktop packaging, built locally or in CI
+desktop/packaging/flatpak/ouilearn-app.tar.gz
+flatpak-build/
+flatpak-repo/
+.flatpak-builder/
+*.flatpak
+
+# The iOS Xcode project, generated from ios/project.yml by XcodeGen
+ios/OuiLearn.xcodeproj/

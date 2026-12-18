@@ -1,0 +1,59 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.StateFlow
+
+/**
+ * The learner's data as the screens and their view models see it: the repositories and progress
+ * stores, and the steps that replace all of it. [AppData] is the one implementation; the interface
+ * lets a platform's container hand it on as part of the screens' services.
+ */
+interface DataServices {
+    val settings: SettingsRepository
+
+    /** The latest settings, kept warm so a recreated screen has them from its first frame. */
+    val settingsState: StateFlow<Settings?>
+    val content: ContentRepository
+    val deck: DeckRepository
+    val study: StudyRepository
+    val stats: StatsRepository
+    val activityProgress: ActivityProgress
+    val lessonProgress: LessonProgress
+    val genderHistory: GenderHistory
+
+    /** Today's routine, followed while the app runs. */
+    val routine: RoutineTracker
+
+    /** True once the deck is installed and up to date. */
+    val deckReady: StateFlow<Boolean>
+
+    /** For small writes that must finish even when the screen that started them closes. */
+    val scope: CoroutineScope
+    val lastActivity: LastActivityStore
+
+    /** Where the learner stopped in each long text. */
+    val readingPositions: ReadingPositions
+    val triageHistory: TriageHistory
+    val conjugationSetup: ConjugationSetup
+    val phraseSetup: PhraseSetup
+
+    /** Backups and exports, to files named the way the platform names them, as text: a content URI on Android. */
+    val backups: BackupManager<String>
+
+    /** Replaces progress with the backup in [source]. */
+    suspend fun restore(source: String, password: CharArray?)
+
+    /** Back to a fresh install. */
+    suspend fun resetEverything()
+}

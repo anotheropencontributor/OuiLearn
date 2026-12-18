@@ -1,0 +1,68 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import app.ouilearn.data.Settings
+import java.time.LocalDate
+import java.time.LocalDateTime
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runTest
+
+class SchedulesTest {
+    @Test
+    fun remindersComeAtTheNextTimeOrTomorrowsFirst() {
+        val times = DesktopReminders.times(Settings(reminderTimes = listOf(19 * 60, 8 * 60, 8 * 60)))
+        assertEquals(listOf(8 * 60, 19 * 60), times)
+        val morning = LocalDateTime.of(2026, 12, 16, 9, 0)
+        assertEquals(LocalDateTime.of(2026, 12, 16, 19, 0), DesktopReminders.next(morning, times))
+        val night = LocalDateTime.of(2026, 12, 16, 22, 0)
+        assertEquals(LocalDateTime.of(2026, 12, 17, 8, 0), DesktopReminders.next(night, times))
+    }
+
+    @Test
+    fun aReminderMissedWhileTheComputerSleptComesWhenItWakes() = runTest {
+        var clock = LocalDateTime.of(2026, 12, 16, 12, 0)
+        val waiting = launch { DesktopReminders.waitUntil(LocalDateTime.of(2026, 12, 16, 19, 0)) { clock } }
+        advanceTimeBy(DesktopReminders.CHECK_MS / 2)
+        assertFalse(waiting.isCompleted)
+        // Asleep from just after noon until nine: the clock moved on, the coroutine's time didn't.
+        clock = LocalDateTime.of(2026, 12, 16, 21, 0)
+        advanceTimeBy(DesktopReminders.CHECK_MS)
+        assertTrue(waiting.isCompleted)
+    }
+
+    @Test
+    fun aReminderWaitsForTheClockNotForAFixedTime() = runTest {
+        // From midnight to 8 AM on the night the clocks go forward is seven hours, not eight.
+        var clock = LocalDateTime.of(2026, 3, 8, 0, 0)
+        val waiting = launch { DesktopReminders.waitUntil(LocalDateTime.of(2026, 3, 8, 8, 0)) { clock } }
+        advanceTimeBy(2 * 3_600_000L)
+        clock = LocalDateTime.of(2026, 3, 8, 8, 0)
+        advanceTimeBy(DesktopReminders.CHECK_MS + 1)
+        assertTrue(waiting.isCompleted)
+    }
+
+    @Test
+    fun backupsKeepTheNewestSevenAndNothingElseIsTouched() {
+        val names = (1..9).map { DesktopBackups.fileName(LocalDate.of(2026, 12, it)) } + listOf("notes.txt", "ouilearn-2026-12-01.ouilearn")
+        assertEquals("ouilearn-auto-2026-12-01.ouilearn", names.first())
+        assertEquals(
+            listOf("ouilearn-auto-2026-12-01.ouilearn", "ouilearn-auto-2026-12-02.ouilearn"),
+            DesktopBackups.outdated(names.shuffled()),
+        )
+    }
+}

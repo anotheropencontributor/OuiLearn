@@ -1,0 +1,934 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.reading.Reading
+import app.ouilearn.core.reading.ReadingKind
+import app.ouilearn.core.text.GrammarWord
+import app.ouilearn.core.text.GrammarWords
+import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.Punctuation
+import app.ouilearn.core.text.TAP_EXCEPTIONS
+import app.ouilearn.core.text.TapException
+import app.ouilearn.core.text.WordForms
+import app.ouilearn.core.text.WordMarker
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+class WordMarkerTest {
+    private val small = WordMarker(
+        listOf(
+            MarkWord("tout", "tout", "all", Level.A1, "adverbe"),
+            MarkWord("tout-a-fait", "tout à fait", "absolutely", Level.A2),
+            MarkWord("ecole", "école", "school", Level.A1),
+            MarkWord("aimer", "aimer", "to like", Level.A1, "verbe"),
+            MarkWord("finir", "finir", "to finish", Level.A1, "verbe"),
+            MarkWord("journal", "journal", "newspaper", Level.A2, "nom"),
+            MarkWord("lever", "se lever", "to get up", Level.A1, "verbe"),
+            MarkWord("aujourdhui", "aujourd'hui", "today", Level.A1),
+            MarkWord("bien", "bien", "well", Level.A1),
+            MarkWord("sur", "sûr", "sure", Level.A1),
+            MarkWord("bien-sur", "bien sûr", "of course", Level.A1),
+        ),
+    )
+
+    private fun found(text: String) = small.marks(text).map { text.substring(it.start, it.end) to it.word.id }
+
+    @Test
+    fun longestExpressionWins() {
+        assertEquals(listOf("tout à fait" to "tout-a-fait"), found("C'est tout à fait ça."))
+        assertEquals(listOf("Tout" to "tout"), found("Tout va bien ?").take(1))
+    }
+
+    @Test
+    fun expressionsDoNotCrossPunctuation() {
+        assertEquals(listOf("bien" to "bien", "Sûr" to "sur"), found("Très bien. Sûr ?"))
+        assertEquals(listOf("bien sûr" to "bien-sur"), found("Oui, bien sûr."))
+    }
+
+    @Test
+    fun elisionsArticlesAndApostrophes() {
+        assertEquals(listOf("école" to "ecole"), found("Je vais à l'école."))
+        assertEquals(listOf("aujourd’hui" to "aujourdhui"), found("aujourd’hui"))
+        assertEquals(listOf("me lever" to "lever"), found("Je vais me lever."))
+    }
+
+    @Test
+    fun franceAndQuebecSpacingFindTheSameWords() {
+        val raw = "« Tu vas bien ? Bien sûr ! Tout à fait ; aujourd'hui : l'école. »"
+        val expected = listOf("bien", "bien-sur", "tout-a-fait", "aujourdhui", "ecole")
+        for (region in Region.entries) {
+            val text = Punctuation.display(raw, region)
+            assertEquals(expected, small.marks(text).map { it.word.id }, "$region: $text")
+        }
+    }
+
+    @Test
+    fun typographicApostrophesOpenTheSameCards() {
+        val marker = bundledMarker()
+        val deckDir = deckDir()
+        val lines = Lessons.parse(File(deckDir, "lessons.json").readText()).lessons.flatMap { l -> l.examples.map { it.fr } } +
+            Reading.parse(File(deckDir, "reading.json").readText()).texts.flatMap { t -> t.paragraphs.map { it.fr } }
+        assertTrue(lines.count { '\'' in it } > 500)
+        fun taps(text: String) = marker.tappable(text).map { Triple(it.start, it.end, it.word?.id) }
+        for (line in lines) {
+            if ('\'' in line) assertEquals(taps(line), taps(Punctuation.typographic(line)), line)
+        }
+    }
+
+    @Test
+    fun cardNotationIsReadLikeADictionary() {
+        val marker = WordMarker(
+            listOf(
+                MarkWord("flemme", "avoir la flemme (de + infinitif)", "can't be bothered", Level.B1),
+                MarkWord("prie", "je vous en prie / je t'en prie", "you're welcome", Level.A2),
+                MarkWord("fusil", "être en (beau) fusil", "to be furious", Level.B2),
+                MarkWord("tu-vous", "tu / vous", "you", Level.A1),
+                MarkWord("faillir", "faillir + infinitif", "to almost do", Level.B2),
+                MarkWord("enchante", "enchanté(e)", "pleased to meet you", Level.A1),
+                MarkWord("autant", "(ne…) pas pour autant", "not for all that", Level.B2),
+            ),
+        )
+        fun ids(text: String) = marker.marks(text).map { it.word.id }
+        assertEquals(listOf("flemme"), ids("Ce soir, je vais avoir la flemme."))
+        assertEquals(listOf("prie"), ids("Merci ! — Je t'en prie."))
+        assertEquals(listOf("fusil"), ids("Il va être en beau fusil."))
+        assertEquals(listOf("enchante"), ids("Enchantée !"))
+        assertEquals(listOf("autant"), ids("Il n'a pas pour autant changé d'avis."))
+        // Splitting or trimming a card never leaves a lone everyday word behind.
+        assertEquals(emptyList(), ids("Tu viens, ou vous partez ? J'ai failli tomber."))
+    }
+
+    @Test
+    fun regionalWordsNeverTakeAnEverydaySpelling() {
+        val marker = WordMarker(
+            listOf(
+                MarkWord("lx-blond-adj", "blond", "fair, blond", Level.A2, "adjectif"),
+                MarkWord("blonde-qc", "blonde", "girlfriend", Level.A2, "nom", regional = true),
+                MarkWord("chum-qc", "chum", "boyfriend", Level.A2, "nom", regional = true),
+            ),
+        )
+        assertEquals(listOf("lx-blond-adj", "chum-qc"), marker.marks("Elle est blonde. Mon chum arrive.").map { it.word.id })
+    }
+
+    @Test
+    fun regularForms() {
+        assertEquals(listOf("aime" to "aimer"), found("J'aime ça."))
+        assertEquals(listOf("finissent" to "finir"), found("Ils finissent."))
+        assertEquals(listOf("journaux" to "journal"), found("Les journaux"))
+        assertEquals(listOf("Écoles" to "ecole"), found("Écoles"))
+    }
+
+    @Test
+    fun commonWordsAreNotMistakenForRareNouns() {
+        val marker = WordMarker(
+            listOf(
+                MarkWord("est", "est", "east", Level.A1),
+                MarkWord("son", "son", "sound", Level.A2),
+                MarkWord("ete", "été", "summer", Level.A2),
+                MarkWord("livre", "livre", "book", Level.A2),
+            ),
+        )
+        fun ids(text: String) = marker.marks(text).map { it.word.id }
+        assertEquals(listOf("livre"), ids("Il est dans son livre."))
+        assertEquals(listOf("est"), ids("Le vent vient de l'est."))
+        assertEquals(listOf("son"), ids("Baisse le son, s'il te plaît."))
+        assertEquals(emptyList(), ids("J'ai été malade."))
+        assertEquals(listOf("ete"), ids("Cet été, on part."))
+    }
+
+    @Test
+    fun articlesOnlyComeOffWholeWords() {
+        val marker = WordMarker(
+            listOf(
+                MarkWord("seau", "seau", "bucket", Level.B2, "nom"),
+                MarkWord("lame", "lame", "blade", Level.B1, "nom"),
+                MarkWord("mai", "mai", "May", Level.B1, "nom"),
+                MarkWord("parc", "parc", "park", Level.A2, "nom"),
+            ),
+        )
+        assertEquals(emptyList(), marker.marks("Je vais au parc parce que mais tu me vois").map { it.word.id }.filter { it != "parc" })
+    }
+
+    @Test
+    fun keepFilters() {
+        val hard = small.marks("C'est tout à fait ça, aujourd'hui.") { it.level >= Level.A2 }
+        assertEquals(listOf("tout-a-fait"), hard.map { it.word.id })
+    }
+
+    @Test
+    fun grammarWordsAndUnknownWordsCanBeTapped() {
+        val marker = WordMarker(
+            listOf(MarkWord("habiter", "habiter", "to live", Level.A1, "verbe")),
+            grammar = GrammarWords.markWords(
+                listOf(
+                    GrammarWord("à", "to, at"),
+                    GrammarWord("je", "I", listOf("j'")),
+                    GrammarWord("parce que", "because", listOf("parce qu'")),
+                    GrammarWord("vous", "you"),
+                ),
+            ),
+        )
+        fun words(text: String) = marker.tappable(text).map { text.substring(it.start, it.end) to it.word?.term }
+        assertEquals(
+            listOf("Marie" to null, "habite" to "habiter", "à" to "à", "Montréal" to null),
+            words("Marie habite à Montréal."),
+        )
+        // An elided word takes its apostrophe, and a grammar expression is one word to tap.
+        assertEquals(listOf("J'" to "je", "habite" to "habiter", "parce qu'" to "parce que", "il" to null), words("J'habite parce qu'il…"))
+        // A hyphenated word nobody knows as a whole is split; the « t » added for sound goes with the verb.
+        assertEquals(listOf("habite-t" to "habiter", "vous" to "vous"), words("habite-t-vous"))
+        // Grammar words are never deck words.
+        assertEquals(listOf("habiter"), marker.marks("J'habite à Paris.").map { it.word.id })
+    }
+
+    @Test
+    fun bundledFormsAndGrammarGiveTheRightMeaning() {
+        val marker = bundledMarker()
+        fun id(text: String, word: String): String? {
+            val found = marker.tappable(text).firstOrNull { text.substring(it.start, it.end).trimEnd('\'', '’').equals(word, ignoreCase = true) }
+            return found?.word?.id
+        }
+        assertEquals("lx-pas-adv", id("Je ne sais pas.", "pas"))
+        assertEquals("lx-pas-noun", id("Il a fait un pas en avant.", "pas"))
+        assertEquals("lx-etre-verb", id("Je suis ici.", "suis"))
+        assertEquals("lx-aller-verb", id("Je suis allé au marché.", "suis allé"))
+        assertEquals("lx-envoyer-verb", id("Oromase t'a envoyé.", "a envoyé"))
+        assertEquals("lx-souvenir-verb", id("Souviens-toi de ce pêcheur.", "Souviens-toi"))
+        assertEquals("lx-souvenir-verb", id("Il se souvient de tout.", "se souvient"))
+        assertEquals("grammar:se", id("Il se croyait sage.", "se"))
+        assertEquals("lx-croire-verb", id("Il se croyait sage.", "croyait"))
+        assertEquals("independamment-de", id("Indépendamment de toute discrimination.", "Indépendamment de"))
+        assertEquals("lx-aller-verb", id("Il va pleuvoir.", "va"))
+        assertEquals("lx-etre-verb", id("J'ai été malade.", "ai été"))
+        assertEquals("lx-ete-noun", id("Cet été, on part.", "été"))
+        assertEquals("lx-porter-verb", id("Il porte un manteau.", "porte"))
+        assertEquals("lx-porte-noun", id("Ferme la porte.", "porte"))
+        assertEquals("lx-porter-verb", id("Je la porte.", "porte"))
+        assertEquals("lx-etre-verb", id("Il est dans son livre.", "est"))
+        assertEquals("grammar:son", id("Il est dans son livre.", "son"))
+        assertEquals("grammar:dans", id("Il est dans son livre.", "dans"))
+        assertEquals("lx-bon-adj", id("C'est une bonne idée.", "bonne"))
+        assertEquals("lx-bon-adj", id("Choisis la bonne date.", "bonne"))
+        assertEquals("lx-bonne-noun", id("Elle renvoya la bonne.", "bonne"))
+        assertEquals("le-la-somme", id("Il pensait à la somme qu'elle demandait.", "somme"))
+        assertEquals("lx-parfait-adj", id("C'est parfait.", "parfait"))
+        assertEquals("lx-suivant-adj", id("Il partit l'été suivant.", "suivant"))
+        assertEquals("lx-savoir-verb", id("Vous le saurez demain.", "saurez"))
+        assertEquals("lx-princesse-noun", id("La princesse dort.", "princesse"))
+        assertEquals("lx-veuve-noun", id("Une veuve vivait seule.", "veuve"))
+        assertEquals("lx-nouveau-adj", id("Il a une nouvelle voiture.", "nouvelle"))
+        assertEquals("lx-nouvelle-noun", id("Les nouvelles sont bonnes.", "nouvelles"))
+        assertEquals("lx-nouvelle-noun", id("J'ai appris la nouvelle hier.", "nouvelle"))
+        assertEquals("le-la-poste", id("La banque est en face de la poste.", "poste"))
+        assertEquals("lx-pouvoir-noun", id("L'armée a pris le pouvoir.", "pouvoir"))
+        assertEquals("lx-mal-noun", id("Le mal est fait.", "mal"))
+        assertEquals("lx-mal-noun", id("J'ai mal à la tête.", "mal"))
+        assertEquals("lx-mal-adv", id("Ce n'est pas mal du tout.", "mal"))
+        assertEquals("lx-meme-adj", id("Au même moment, elle est entrée.", "même"))
+        assertEquals("lx-passe-noun", id("Il pense au passé.", "passé"))
+        assertEquals("lx-aider-verb", id("Elle aide tout le monde.", "aide"))
+        assertEquals("lx-pouvoir-verb", id("Je ne puis troubler sa boisson.", "puis"))
+        assertEquals("lx-fermer-verb", id("Le magasin ferme à 17 h.", "ferme"))
+        assertEquals("lx-ferme-noun", id("Elle vendit la ferme.", "ferme"))
+        assertEquals("lx-etre-verb", id("Quel est ton numéro ?", "est"))
+        assertEquals("lx-est-noun", id("Ils voyagent vers l'est.", "est"))
+        assertEquals("lx-partir-verb", id("Elle est partie à huit heures.", "partie"))
+        assertEquals("lx-arriver-verb", id("La tortue était déjà arrivée.", "arrivée"))
+        assertEquals("lx-juste-adv", id("C'est juste une tache.", "juste"))
+        assertEquals("lx-droit-adj", id("Il lui a pris le bras droit.", "droit"))
+        assertEquals(null, id("J'habite à Paris.", "Paris"))
+        assertEquals("lx-pari-noun", id("Ils ont fait des paris.", "paris"))
+        assertEquals(null, id("Elle est allée voir Mme Forestier.", "Forestier"))
+        assertEquals("grammar:son", id("Il parle de son livre.", "son"))
+        assertEquals("lx-son-noun", id("Baisse le son, s'il te plaît.", "son"))
+        assertEquals("grammar:pendant", id("Il a dormi pendant deux heures.", "pendant"))
+        assertEquals("grammar:personne", id("Il n'y a personne.", "personne"))
+        assertEquals("lx-personne-noun", id("C'est une personne gentille.", "personne"))
+        assertEquals("lx-oeil-noun", id("Elle a les yeux bleus.", "yeux"))
+        assertEquals("lx-beau-adj", id("Elle est belle.", "belle"))
+        assertEquals("lx-pouvoir-verb", id("Pouvez-vous m'aider ?", "pouvez"))
+        assertEquals("grammar:me", id("Pouvez-vous m'aider ?", "m"))
+        assertEquals("grammar:parce que", id("Je reste parce qu'il pleut.", "parce qu"))
+        assertEquals("lx-pleuvoir-verb", id("Je reste parce qu'il pleut.", "pleut"))
+        assertEquals("grammar:de", id("Merci d'être venu.", "d"))
+        // The two halves of a negation are one meaning, and the verb between them keeps its own.
+        assertEquals("grammar:ne... que", id("L'homme n'est qu'un roseau.", "n"))
+        assertEquals("lx-etre-verb", id("L'homme n'est qu'un roseau.", "est"))
+        assertEquals("grammar:ne... que", id("L'homme n'est qu'un roseau.", "qu"))
+        assertEquals("grammar:ne... que", id("Il n'allait que rarement en ville.", "n"))
+        assertEquals("lx-aller-verb", id("Il n'allait que rarement en ville.", "allait"))
+        assertEquals("grammar:ne... que", id("Il n'allait que rarement en ville.", "que"))
+        assertEquals("grammar:ne... guère", id("La vérité ne perce guère jusqu'aux hommes.", "guère"))
+        assertEquals("grammar:ne... point", id("Il n'y a point de hasard.", "point"))
+        assertEquals("lx-avoir-verb", id("Il n'y a point de hasard.", "a"))
+        assertEquals("grammar:ne... plus", id("Je ne veux plus partir.", "ne"))
+        assertEquals("lx-vouloir-verb", id("Je ne veux plus partir.", "veux"))
+        // A negation that is an expression of its own stays one unit; any other verb keeps its own meaning.
+        assertEquals("n-avoir-qu-a", id("Tu n'as qu'à venir demain.", "n'as qu'à"))
+        assertEquals("n-avoir-qu-a", id("Il n'avait qu'à faire attention.", "n'avait qu'à"))
+        assertEquals("ne-faire-que", id("Il ne fait que dormir.", "ne fait que"))
+        assertEquals("ce-n-est-que", id("Ce n'est qu'à minuit qu'il est rentré.", "Ce n'est qu"))
+        assertEquals("il-n-y-a-que", id("Il n'y a que toi qui comprends.", "Il n'y a que"))
+        assertEquals("il-n-y-a-qu-a", id("Il n'y a qu'à demander.", "Il n'y a qu'à"))
+        // The same expressions in another tense, while a plain « il n'avait que » stays ne… que around avoir.
+        assertEquals("il-n-y-a-que", id("Il n'y avait que toi.", "Il n'y avait que"))
+        assertEquals("il-n-y-a-qu-a", id("Il n'y aura qu'à attendre.", "Il n'y aura qu'à"))
+        assertEquals("ce-n-est-que", id("Ce n'était qu'un rêve.", "Ce n'était qu"))
+        assertEquals("lx-avoir-verb", id("Il n'avait que dix ans.", "avait"))
+        assertEquals("grammar:ne... plus que", id("Elle ne mange plus que des légumes.", "plus"))
+        assertEquals("grammar:ne... plus que", id("Elle ne mange plus que des légumes.", "que"))
+        assertEquals("lx-manger-verb", id("Elle ne mange plus que des légumes.", "mange"))
+        assertEquals("grammar:parce que", id("Il reste parce qu'il pleut.", "parce qu"))
+        assertEquals("grammar:afin de", id("Elle étudie afin d'apprendre.", "afin d"))
+        assertEquals("grammar:venir de", id("Il vient de partir.", "vient de"))
+        assertEquals("grammar:être en train de", id("Je suis en train de lire.", "suis en train de"))
+        assertEquals("il-y-a", id("Il y a du soleil.", "il y a"))
+        assertEquals("grammar:il y avait", id("Il y avait du soleil.", "il y avait"))
+        assertEquals("avoir-beau", id("Il a eu beau essayer.", "a eu beau"))
+        assertEquals("se-rendre-compte", id("Je me rends compte d'une erreur.", "me rends compte d"))
+        // A grammar word after avoir is not a participle agreeing in the plural: « plus » is not « plu ».
+        assertEquals("lx-avoir-verb", id("J'ai plus de temps que toi.", "ai"))
+        assertEquals("lx-manger-verb", id("La pomme, il l'a mangée.", "a mangée"))
+        // « au plus » (at most) is not the superlative « au plus jeune ».
+        assertEquals("lx-jeune-adj", id("Il donna un chat au plus jeune.", "jeune"))
+        // The context rules leave these alone: a comparative, an object pronoun before an infinitive,
+        // an adjective before a name or a noun, an adjective after « être ».
+        assertEquals("lx-plus-adv", id("C'est la plus belle.", "plus"))
+        assertEquals("lx-avoir-verb", id("Il pensait l'avoir mérité.", "avoir"))
+        assertEquals("lx-manger-verb", id("Il cueille une pomme pour la manger.", "manger"))
+        assertEquals("lx-dire-verb", id("Il veut le dire.", "dire"))
+        assertEquals("lx-avoir-verb", id("Elle me l'offrait après l'avoir trempé.", "avoir"))
+        assertEquals("lx-lever-noun", id("Il attendait le froid moins vif après le lever du jour.", "lever"))
+        assertEquals("lx-rose-noun", id("Je voudrais que la rose Fût encore au rosier.", "rose"))
+        assertEquals("lx-voisin-noun", id("Ma voisine est bavarde.", "voisine"))
+        assertEquals("lx-mieux-adv", id("Le bon sens est la chose du monde la mieux partagée.", "mieux"))
+        assertEquals("lx-juste-adj", id("La juste et glorieuse révolution.", "juste"))
+        assertEquals("lx-pouvoir-noun", id("Comment a-t-il aucun pouvoir sur vous ?", "pouvoir"))
+        assertEquals("lx-vieux-adj", id("Un de ces vieux coupés noctambules.", "vieux"))
+        assertEquals("lx-present-adj", id("La présente loi entre en vigueur.", "présente"))
+        assertEquals("le-la-poste", id("Pourquoi voulez-vous ce poste ?", "poste"))
+        assertEquals("le-la-livre", id("C'est le meilleur livre que j'aie lu.", "livre"))
+        assertEquals("lx-lit-noun", id("Il lui a donné un bon lit.", "lit"))
+        assertEquals("lx-etre-verb", id("Le premier est content.", "est"))
+        assertEquals("lx-remarquer-verb", id("Il est parti sans que personne ne le remarque.", "remarque"))
+        assertEquals("lx-reporter-verb", id("On pourrait éventuellement reporter la réunion.", "reporter"))
+        assertEquals("lx-souper-verb", id("Mon chum vient souper ce soir.", "souper"))
+        assertEquals("lx-public-adj", id("Il surexcitait l'esprit public.", "public"))
+        assertEquals("lx-politique-adj", id("Le but de toute association politique.", "politique"))
+        assertEquals("lx-francais-adj", id("Elle parle français et anglais.", "français"))
+        assertEquals("orbite", id("Le satellite est en orbite basse.", "orbite"))
+        assertEquals("grammar:lui", id("Ne le lui dis pas.", "lui"))
+        assertEquals("lx-fatigue-adj", id("Il était tellement fatigué qu'il s'est endormi.", "fatigué"))
+        assertEquals("lx-saint-noun", id("Une cause plus sainte à défendre.", "sainte"))
+        assertEquals("lx-bien-adv", id("Ça vous va très bien.", "bien"))
+        assertEquals("lx-fort-adv", id("Ne parlez pas trop fort.", "fort"))
+        assertEquals("grammar:se", id("Il s'est fâché sans raison.", "s"))
+        assertEquals("lx-tenir-verb", id("Pourvu que je tienne jusqu'à l'aube.", "tienne"))
+        assertEquals("lx-bon-adj", id("Il lui a donné un bon lit.", "bon"))
+        assertEquals("lx-incroyable-adj", id("Il a appris une nouvelle incroyable.", "incroyable"))
+        assertEquals("lx-etre-verb", id("Ma robe encore en est toute embaumée.", "est"))
+        assertEquals("lx-parler-verb", id("Il faut en parler.", "parler"))
+        assertEquals("lx-rester-verb", id("Il en reste deux.", "reste"))
+        assertEquals("lx-calme-adj", id("Il faut qu'il soit calme.", "calme"))
+        assertEquals("lx-anglais-noun", id("Je suis anglais.", "anglais"))
+        assertEquals("lx-petit-adj", id("Le petit Frantz arrive.", "petit"))
+        assertEquals("lx-petit-adj", id("Il fait un petit somme.", "petit"))
+        assertEquals("le-la-somme", id("Il fait un petit somme.", "somme"))
+        assertEquals("lx-droit-noun", id("Par le même droit, il parle.", "droit"))
+        assertEquals("lx-bas-noun", id("Il habite en bas.", "bas"))
+        assertEquals("lx-partir-verb", id("Elle est partie hier.", "partie"))
+        assertEquals("lx-faire-verb", id("Ils ont été faits ici.", "faits"))
+        assertEquals("d-une-part-d-autre-part", id("D'une part, c'est cher ; d'autre part, c'est loin.", "d'autre part"))
+    }
+
+    @Test
+    fun aNounNotAConjugatedVerbAfterDeANumberOrAnAdjective() {
+        val marker = bundledMarker()
+        fun id(text: String, word: String): String? =
+            marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(word, ignoreCase = true) }?.word?.id
+        assertEquals("lx-bois-noun", id("Une petite église de bois.", "bois"))
+        assertEquals("lx-boire-verb", id("Je bois de l'eau.", "bois"))
+        assertEquals("grammar:son", id("Il fait venir ses enfants près de son lit.", "son"))
+        assertEquals("le-la-livre", id("J'ai acheté trois livres.", "livres"))
+        assertEquals("le-la-livre", id("J'ai autant de livres que toi.", "livres"))
+        assertEquals("lx-livrer-verb", id("On vous livre demain.", "livre"))
+        assertEquals("marche-walk", id("Une heure de marche tous les matins.", "marche"))
+        assertEquals("lx-marcher-verb", id("Elle marche vite.", "marche"))
+        assertEquals("passe-pass", id("Il a fait une belle passe.", "passe"))
+        assertEquals("lx-ecrit-noun", id("Il n'y a que les petits hommes qui redoutent les petits écrits.", "écrits"))
+        assertEquals("lx-casser-verb", id("Il n'a rien de cassé.", "cassé"))
+        assertEquals("lx-partir-verb", id("Elle a envie de partir.", "partir"))
+        // The new cards beside the word that had their id's spelling: « marché », « bête » the animal.
+        assertEquals("le-la-critique", id("La décision a entraîné de nombreuses critiques.", "critiques"))
+        assertEquals("critique-critical", id("La situation est critique.", "critique"))
+        assertEquals("lx-critiquer-verb", id("Il critique tout.", "critique"))
+        assertEquals("bete-stupid", id("Que tu es bête !", "bête"))
+        assertEquals("lx-bete-noun", id("La pauvre bête avait faim.", "bête"))
+        assertEquals("cote-coast", id("Nous avons passé l'été sur la côte.", "côte"))
+        assertEquals("tache-stain", id("Il y a une tache sur ta chemise.", "tache"))
+        // « mal » after avoir is pain unless a participle follows; « ne pas » comes before an infinitive.
+        assertEquals("lx-mal-adv", id("J'ai mal dormi cette nuit.", "mal"))
+        assertEquals("lx-mal-noun", id("J'ai mal.", "mal"))
+        assertEquals("lx-avoir-verb", id("Je m'en veux de ne pas l'avoir aidé.", "avoir"))
+        assertEquals("lx-vivre-verb", id("Je vis à Montréal depuis deux ans.", "vis"))
+    }
+
+    @Test
+    fun aVerbAfterItsSubjectWhenAnObjectFollows() {
+        val marker = bundledMarker()
+        fun id(text: String, word: String): String? =
+            marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(word, ignoreCase = true) }?.word?.id
+        assertEquals("lx-critiquer-verb", id("Le journal critique le gouvernement.", "critique"))
+        assertEquals("critique-critical", id("Il faut garder l'esprit critique.", "critique"))
+        assertEquals("critique-critical", id("Une situation critique pour le pays.", "critique"))
+        assertEquals("lx-desservir-verb", id("Ce train dessert les grandes villes de la région.", "dessert"))
+        assertEquals("lx-calme-adj", id("C'est une rue calme la nuit.", "calme"))
+        // « l'un » is a pronoun, so the word after it is not its noun.
+        assertEquals("lx-passer-verb", id("L'un passe, l'autre reste.", "passe"))
+        assertEquals("lx-mal-noun", id("C'est un moindre mal.", "mal"))
+    }
+
+    @Test
+    fun theOtherRegionsWordOpensItsRegionalCard() {
+        val marker = bundledMarker()
+        fun id(text: String, word: String): String? =
+            marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(word, ignoreCase = true) }?.word?.id
+        assertEquals("fin-de-semaine", id("Bon week-end !", "week-end"))
+        assertEquals("cellulaire", id("J'ai oublié mon cell à la maison.", "cell"))
+        // The 1990 reform's spelling, with no hyphen.
+        assertEquals("fin-de-semaine", id("Bon weekend !", "weekend"))
+        assertEquals("fin-de-semaine", id("Les weekends sont courts.", "weekends"))
+        assertEquals("lx-pique-nique-noun", id("On fait un piquenique dimanche.", "piquenique"))
+        assertEquals("lx-connaitre-verb", id("Je voudrais connaitre la réponse.", "connaitre"))
+        assertEquals("lx-oignon-noun", id("Une soupe aux ognons.", "ognons"))
+        assertEquals("lx-evenement-noun", id("C'est un grand évènement.", "évènement"))
+        assertEquals("lx-ile-noun", id("Une ile au milieu du lac.", "ile"))
+        // Fogg's servant is not a master key.
+        assertEquals(null, id("Le lendemain, Passepartout est allé voir le pasteur.", "Passepartout"))
+        assertEquals("lx-passe-partout-noun", id("Il ouvre avec un passepartout.", "passepartout"))
+        // One card for both spellings, whichever it has as its word.
+        assertEquals("lx-baseball-noun", id("Il joue au base-ball.", "base-ball"))
+        assertEquals("lx-basket-ball-noun", id("Elle regarde un match de basketball.", "basketball"))
+        assertEquals("lx-plateforme-noun", id("Le train part de cette plate-forme.", "plate-forme"))
+        assertEquals("lx-extraterrestre-noun", id("Il croit aux extra-terrestres.", "extra-terrestres"))
+        assertEquals("lx-chariot-noun", id("Elle pousse un charriot.", "charriot"))
+        assertEquals("lx-entretuer-verb", id("Ils s'entre-tuent.", "s'entre-tuent"))
+        assertEquals("lx-entretuer-verb", id("Ils vont s'entre-tuer.", "s'entre-tuer"))
+    }
+
+    @Test
+    fun aGlossaryTermIsMatchedToItsWordOnlyAsADictionaryForm() {
+        val marker = bundledMarker()
+        assertEquals("lx-repartir-verb", marker.dictionaryWord("repartir")?.id)
+        assertEquals("lx-faner-verb", marker.dictionaryWord("se faner")?.id)
+        assertEquals("lx-aviser-verb", marker.dictionaryWord("s'aviser de")?.id)
+        assertEquals("lx-convenir-verb", marker.dictionaryWord("convenir de")?.id)
+        assertEquals("lx-embaumer-verb", marker.dictionaryWord("embaumé")?.id)
+        assertEquals("lx-fleau-noun", marker.dictionaryWord("fléau")?.id)
+        // A form copied from the text is not a dictionary form, and a phrase or a grammar word is no single word.
+        assertEquals(null, marker.dictionaryWord("fût"))
+        assertEquals(null, marker.dictionaryWord("eûtes"))
+        assertEquals(null, marker.dictionaryWord("trouvai"))
+        assertEquals(null, marker.dictionaryWord("avoir part à"))
+        assertEquals(null, marker.dictionaryWord("que"))
+    }
+
+    @Test
+    fun everyTapExceptionIsNeededAndWorks() {
+        val plain = bundledMarker()
+        val plainRules = bundledMarker(exceptions = emptyList())
+        // The app's marker has the topic cards too, and some exceptions open one.
+        val withTopics = bundledMarker(topics = true)
+        val withTopicsRules = bundledMarker(exceptions = emptyList(), topics = true)
+        for (e in TAP_EXCEPTIONS) {
+            val topic = e.card.startsWith("tp-")
+            val marker = if (topic) withTopics else plain
+            val rulesOnly = if (topic) withTopicsRules else plainRules
+            assertTrue(e.example.lowercase().contains(e.phrase.replace("[", "").replace("]", "").lowercase()), "${e.phrase}: not in its example")
+            assertTrue(e.why.isNotBlank(), "${e.phrase}: says no why")
+            fun idIn(m: WordMarker) = m.marks(e.example).firstOrNull { e.example.substring(it.start, it.end).equals(e.word, ignoreCase = true) && phraseAt(e, it.start) }?.word?.id
+            assertEquals(e.card, idIn(marker), "${e.phrase}: the example doesn't open ${e.card}")
+            assertTrue(idIn(rulesOnly) != e.card, "${e.phrase}: the rules already open ${e.card}; remove the exception")
+        }
+    }
+
+    private fun phraseAt(e: TapException, start: Int): Boolean =
+        e.example.lowercase().indexOf(e.phrase.replace("[", "").replace("]", "").lowercase()).let { it >= 0 && start >= it }
+
+    @Test
+    fun expressionsOnlyMatchWhereTheyMeanIt() {
+        val marker = bundledMarker()
+        fun ids(text: String) = marker.marks(text).map { text.substring(it.start, it.end).lowercase() to it.word.id }
+        assertTrue(("de plus" to "de-plus") in ids("De plus, il n'est pas cher."))
+        assertTrue(ids("Il n'y a rien de plus humiliant.").none { it.second == "de-plus" })
+        assertTrue(ids("C'est la dernière fois que je vous fais la classe.").none { it.second == "une-fois-que" })
+        assertTrue(ids("Une fois que tu as fini, appelle-moi.").any { it.second == "une-fois-que" })
+        assertTrue(ids("Je préfère partir tôt, quitte à attendre à l'aéroport.").none { it.second == "s-attendre-a" })
+        assertTrue(ids("Il m'a demandé si j'étais libre.").none { it.second == "se-demander-si" })
+        assertTrue(ids("Je me demandais si tu viendrais.").any { it.second == "se-demander-si" })
+        assertTrue(ids("Il travaillait à mettre au net les comptes.").none { it.second == "se-mettre-a" })
+        assertTrue(ids("Elle se mit à rire.").any { it.second == "se-mettre-a" })
+        assertTrue(ids("Je ne pense pas que ce soit possible.").none { it.second == "que-ce-soit" })
+        assertTrue(ids("Que ce soit en train ou en avion, c'est long.").any { it.second == "que-ce-soit" })
+        assertTrue(ids("Je te tiens au courant.").none { it.second == "tenir-a" })
+        assertTrue(ids("Quel rapport peut-il avoir à ma situation ?").none { it.second == "avoir-a-infinitif" })
+        assertTrue(ids("En allant à la poste, j'ai vu Paul.").none { it.second == "s-en-aller" })
+    }
+
+    @Test
+    fun goldOldNegationSiMonsieurAndOtherLookalikes() {
+        val marker = bundledMarker(topics = true)
+        fun id(text: String, word: String, nth: Int = 0): String? =
+            marker.marks(text).filter { text.substring(it.start, it.end).equals(word, ignoreCase = true) }.getOrNull(nth)?.word?.id
+        // « or »: gold after de, en and an article; the linking word at the start of a clause.
+        assertEquals("or-metal", id("Des cheveux d'or.", "or"))
+        assertEquals("or-metal", id("Une bague en or.", "or"))
+        assertEquals("or-metal", id("L'or est un métal.", "or"))
+        assertEquals("or", id("Or, tu n'as pas d'intelligence.", "or"))
+        // « point »: the old negation, not a dot.
+        assertEquals("lx-point-adv", id("N'est-il point là ?", "point"))
+        assertEquals("lx-point-adv", id("Pour elle, point de fonctions dans l'Église.", "point"))
+        assertEquals("lx-point-adv", id("Point du tout, Madame.", "point"))
+        assertEquals("lx-point-adv", id("Je viens pour ne vous point ennuyer.", "point"))
+        assertEquals("lx-point-noun", id("Passons au point suivant.", "point"))
+        assertEquals("lx-point-noun", id("Je comprends ton point de vue, à ce point.", "point", 1))
+        // « bien que » is « although » only where it starts a clause.
+        assertTrue(marker.marks("Je sais bien que tu as raison.").none { it.word.id == "bien-que" })
+        assertTrue(marker.marks("Il parle aussi bien que toi.").none { it.word.id == "bien-que" })
+        assertTrue(marker.marks("Bien que tu aies raison, je pars.").any { it.word.id == "bien-que" })
+        // « l'a », « s'il », « M. », « pas le dire », « le même » with no « que ».
+        assertEquals("lx-avoir-verb", id("La porte, qui l'a ouverte ?", "a"))
+        assertEquals("lx-si-adv", id("S'il pleut, on reste.", "s"))
+        assertEquals("lx-monsieur-noun", id("M. Martin est là.", "m"))
+        assertEquals("lx-dire-verb", id("Il ne peut pas le dire.", "dire"))
+        assertTrue(marker.marks("C'est le même mot.").none { it.word.id == "le-meme-que" })
+        assertTrue(marker.marks("C'est le même que le mien.").any { it.word.id == "le-meme-que" })
+        assertEquals("lx-beau-adj", id("C'est un bel homme.", "bel"))
+        assertEquals("lx-nouveau-adj", id("Joyeux Nouvel An !", "nouvel"))
+        assertEquals("lx-avouer-verb", id("J'avoue qu'il ne me semble pas fait pour ça.", "avoue"))
+        assertTrue(marker.marks("— Il fait trop chaud ici. — J'avoue.").any { it.word.id == "tp-j-avoue" })
+    }
+
+    @Test
+    fun participlesAfterEtreLettersAndFeminines() {
+        val marker = bundledMarker(topics = true)
+        fun id(text: String, word: String): String? =
+            marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(word, ignoreCase = true) }?.word?.id
+        // A participle after « être » with an adjective card of its own is that adjective.
+        assertEquals("lx-fatigue-adj", id("Je suis fatigué.", "fatigué"))
+        assertEquals("lx-occupe-adj", id("La place est occupée.", "occupée"))
+        assertEquals("lx-blesse-adj", id("Il a été blessé hier.", "blessé"))
+        // Compound tenses, reflexive verbs, passives with « par » and adjectives of another sense keep the verb.
+        assertEquals("lx-partir-verb", id("Elle est partie.", "partie"))
+        assertEquals("lx-mourir-verb", id("Je ne sais pas quand il est mort.", "mort"))
+        assertEquals("lx-blesser-verb", id("Il s'est blessé.", "blessé"))
+        assertEquals("lx-blesser-verb", id("Il a été blessé par un chien.", "blessé"))
+        assertEquals("lx-vendre-verb", id("La maison a été vendue.", "vendue"))
+        // « quelqu'un a » is the verb; a capital letter on its own is a letter; « M. de » is monsieur.
+        assertEquals("lx-avoir-verb", id("Quelqu'un a une question ?", "a"))
+        assertEquals(null, id("Vous l'avez en taille M ?", "m"))
+        assertEquals(null, id("Ça s'écrit avec deux L.", "l"))
+        assertEquals("lx-monsieur-noun", id("M. de Lauzun épouse dimanche.", "m"))
+        assertEquals("lx-monsieur-noun", id("M. et Mme Loisel.", "m"))
+        // « résolu » after « être » is solved, the verb; resolute is the adjective's sense.
+        assertEquals("lx-resoudre-verb", id("Le problème est résolu.", "résolu"))
+        assertEquals("grammar:hélas", id("Hélas, il est parti.", "hélas"))
+        assertEquals("grammar:la plupart", marker.tappable("La plupart des gens.").firstOrNull()?.word?.id)
+        // A feminine that Lexique files under no card opens the card that shows it.
+        assertEquals("lx-auteur-noun", id("Une autrice québécoise.", "autrice"))
+        assertEquals("lx-mou-adj", id("Une pâte molle.", "molle"))
+    }
+
+    @Test
+    fun grammarWordsSpelledLikeNounsOpenTheRightCard() {
+        val marker = bundledMarker()
+        fun id(text: String, word: String, nth: Int = 0): String? =
+            marker.tappable(text).filter { text.substring(it.start, it.end).equals(word, ignoreCase = true) }.getOrNull(nth)?.word?.id
+        // « car »: the coach after « en » or an article, « because » joining two clauses.
+        assertEquals("lx-car-noun", id("Les élèves vont à l'école en car.", "car"))
+        assertEquals("lx-car-noun", id("Il va rater le car.", "car"))
+        assertEquals("grammar:car", id("Je reste, car il pleut.", "car"))
+        // « été »: summer after « en » or a determiner, the participle after an auxiliary.
+        assertEquals("lx-ete-noun", id("Il fait chaud en été.", "été"))
+        assertEquals("lx-ete-noun", id("Cet été, je pars.", "été"))
+        assertTrue(marker.marks("Il a été malade.").any { it.word.id == "lx-etre-verb" })
+        // « sous »: coins after a number, « under » otherwise.
+        assertEquals("lx-sou-noun", id("Il faisait de la copie à cinq sous la page.", "sous"))
+        assertEquals("grammar:sous", id("Le chat dort sous la table.", "sous"))
+        // « son », « ton »: a noun when no noun follows the possessive.
+        assertEquals("lx-ton-noun", id("Il change de ton.", "ton"))
+        assertEquals("grammar:ton", id("Ton frère est là.", "ton"))
+        assertEquals("lx-son-noun", id("Le son du piano est agréable.", "son"))
+        // « du tout » after a negative is « at all »; « un tout petit peu » is very.
+        assertEquals("pas-du-tout", id("Ce n'est pas mal du tout.", "tout"))
+        assertEquals("pas-du-tout", id("Je n'avais plus faim du tout.", "tout"))
+        assertTrue(marker.marks("Tu as faim ? Pas du tout.").any { it.word.id == "pas-du-tout" })
+        assertEquals("lx-tout-noun", id("La valeur du tout dépasse celle des parties.", "tout"))
+        assertEquals("grammar:tout", id("Un tout petit peu trop sucré.", "tout"))
+        // A preposition after « d'elle » stays a preposition; an infinitive after a pronoun stays a verb.
+        assertEquals("grammar:devant", id("Il s'est moqué d'elle devant tout le monde.", "devant"))
+        assertEquals("lx-aider-verb", id("Il est venu pour nous aider.", "aider"))
+        // An infinitive after a determiner and its adjective is the noun.
+        assertEquals("lx-pouvoir-noun", id("C'est le premier pouvoir.", "pouvoir"))
+        assertEquals("lx-pouvoir-verb", id("Il veut pouvoir partir.", "pouvoir"))
+        assertEquals("lx-pouvoir-verb", id("Afin de pouvoir partir.", "pouvoir"))
+        // « mi- » is a prefix, not the note E.
+        assertTrue(marker.marks("Le courage est à mi-chemin.").none { it.word.id == "lx-mi-noun" })
+    }
+
+    @Test
+    fun conjugatedVerbalExpressionsMatchAsOneUnit() {
+        val marker = bundledMarker()
+        fun marks(text: String) = marker.marks(text).map { text.substring(it.start, it.end) to it.word.id }
+        assertTrue(("ai beau" to "avoir-beau") in marks("J'ai beau essayer."))
+        assertTrue(("en ai marre de" to "en-avoir-marre") in marks("J'en ai marre de ce bruit."))
+        assertTrue(("en ai marre" to "en-avoir-marre") in marks("J'en ai marre !"))
+        assertTrue(("me rends compte de" to "se-rendre-compte") in marks("Je me rends compte de mon erreur."))
+        assertTrue(("s'y prend" to "s-y-prendre") in marks("Il s'y prend très bien."))
+        assertTrue(("m'y prends" to "s-y-prendre") in marks("Je m'y prends autrement."))
+        assertTrue(("a la flemme" to "avoir-la-flemme") in marks("Elle a la flemme ce soir."))
+        assertTrue(("es dans la lune" to "etre-dans-la-lune") in marks("Tu es dans la lune."))
+        assertTrue(("fait la grasse matinée" to "grasse-matinee") in marks("On fait la grasse matinée dimanche."))
+        assertTrue(("se mit à" to "se-mettre-a") in marks("Chacun se mit à exercer ses talents."))
+        assertTrue(("s'est mis à" to "se-mettre-a") in marks("Il s'est mis à pleuvoir."))
+    }
+
+    @Test
+    fun idiomsInReadingsMatchAsOneUnit() {
+        val marker = bundledMarker()
+        fun marks(text: String) = marker.marks(text).map { text.substring(it.start, it.end) to it.word.id }
+        // Cendrillon: tapping « baguette » should explain the wave of the wand, not the bread.
+        marks("D'un coup de baguette, elle a transformé la citrouille.").let { assertTrue(("D'un coup de baguette" to "coup-de-baguette") in it, "$it") }
+        marks("Peu à peu, le filet s'ouvre.").let { assertTrue(("Peu à peu" to "peu-a-peu") in it, "$it") }
+        marks("Longtemps, je me suis couché de bonne heure.").let { assertTrue(("de bonne heure" to "de-bonne-heure") in it, "$it") }
+        marks("Elle tient le coup.").let { assertTrue(("tient le coup" to "tenir-le-coup") in it, "$it") }
+        marks("Il a une faim de loup.").let { assertTrue(("a une faim de loup" to "faim-de-loup") in it, "$it") }
+        marks("Tu peux me donner un coup de main ?").let { assertTrue(("donner un coup de main" to "coup-de-main") in it, "$it") }
+    }
+
+    @Test
+    fun theTAddedForSoundIsTappedWithItsVerb() {
+        val marker = bundledMarker()
+        fun parts(text: String) = marker.tappable(text).map { text.substring(it.start, it.end) to it.word?.id }
+        val asked = parts("Où habite-t-elle ?")
+        assertTrue(asked.any { it.first == "habite-t" && it.second == "lx-habiter-verb" }, "$asked")
+        assertTrue(asked.any { it.first == "elle" }, "$asked")
+        val said = parts("leur a-t-il dit.")
+        assertTrue(said.any { it.first == "a-t" && it.second == "lx-avoir-verb" }, "$said")
+    }
+
+    @Test
+    fun expressionsEndingInDeOrAMatchTheirContractions() {
+        val marker = bundledMarker()
+        fun marks(text: String) = marker.marks(text).map { text.substring(it.start, it.end) to it.word.id }
+        marks("Elle a peur des chiens.").let { assertTrue(("a peur des" to "avoir-peur-de") in it, "$it") }
+        marks("Attention aux voitures !").let { assertTrue(("Attention aux" to "attention-a") in it, "$it") }
+        marks("Le loyer est cher, sans parler des charges.").let { assertTrue(("sans parler des" to "sans-parler-de") in it, "$it") }
+    }
+
+    /** Each expression in a reading text opens its own card when tapped, as one phrase. */
+    @Test
+    fun readingExpressionsOpenTheirCards() {
+        val marker = bundledMarker()
+        val texts = Reading.parse(File(deckDir(), "reading.json").readText()).texts.associateBy { it.id }
+        val expected = mapOf(
+            "corbeau-renard-simple" to listOf("a faim" to "j-ai-faim", "suis sûr" to "etre-sur-de", "Attention aux" to "attention-a", "La prochaine fois" to "la-prochaine-fois"),
+            "cigale-fourmi-simple" to listOf("Il fait chaud" to "il-fait-chaud", "tous les jours" to "tous-les-jours", "Il fait froid" to "il-fait-chaud", "ai faim" to "j-ai-faim"),
+            "lion-rat-simple" to listOf("s'en va" to "s-en-aller", "plus tard" to "plus-tard"),
+            "chaperon-rouge-simple" to listOf("n'importe qui" to "n-importe-qui"),
+            "lievre-tortue-simple" to listOf("était sûr de" to "etre-sur-de", "avait le temps" to "avoir-le-temps", "Trop tard" to "trop-tard", "Rien ne sert de" to "rien-ne-sert-de", "partir à point" to "partir-a-point"),
+            "rat-ville-champs-simple" to listOf("ont eu peur" to "avoir-peur-de", "Mieux vaut" to "mieux-vaut"),
+            "chat-botte-simple" to listOf("Pendant ce temps" to "pendant-ce-temps"),
+            "chevre-seguin-simple" to listOf("s'habituerait à" to "s-habituer-a", "au début" to "au-debut", "Rien à faire" to "rien-a-faire", "folle de joie" to "fou-de-joie", "Au lever du jour" to "au-lever-du-jour"),
+            "loup-agneau-simple" to listOf("à la recherche d'" to "a-la-recherche-de", "as dit du mal" to "dire-du-mal-de", "sans autre forme de procès" to "sans-autre-forme-de-proces", "La raison du plus fort est toujours la meilleure" to "raison-du-plus-fort"),
+            "chene-roseau-simple" to listOf("a tenu bon" to "tenir-bon"),
+            "cendrillon-simple" to listOf("en pleurs" to "en-pleurs"),
+            "cigale-fourmi" to listOf("crier famine" to "crier-famine", "Nuit et jour" to "nuit-et-jour"),
+            "corbeau-renard" to listOf("à peu près" to "a-peu-pres", "Sans mentir" to "sans-mentir", "aux dépens de" to "aux-depens-de", "sans doute" to "sans-doute", "honteux et confus" to "honteux-et-confus"),
+            "demain-des-laube" to listOf("dès l'aube" to "des-l-aube", "au loin" to "au-loin", "en fleur" to "en-fleur"),
+            "il-pleure" to listOf("Par terre" to "par-terre", "sans raison" to "sans-raison"),
+            "vingt-mille-lieues" to listOf("sans doute" to "sans-doute", "Sans parler des" to "sans-parler-de", "au plus haut point" to "au-plus-haut-point", "depuis quelque temps" to "depuis-quelque-temps"),
+            "candide-jardin" to listOf("à la vérité" to "a-la-verite", "eut soin du" to "avoir-soin-de", "le meilleur des mondes possibles" to "le-meilleur-des-mondes", "à grands coups de" to "a-grands-coups-de", "pour l'amour de" to "pour-l-amour-de", "à pied" to "a-pied", "il faut cultiver notre jardin" to "cultiver-notre-jardin"),
+            "les-miserables-preface" to listOf("en pleine" to "en-plein"),
+            "charte-canadienne" to listOf("dans le cadre d'" to "dans-le-cadre-de", "y compris" to "y-compris", "a droit à" to "avoir-droit-a", "porté atteinte à" to "porter-atteinte-a", "en conformité avec" to "en-conformite-avec", "ont droit à" to "avoir-droit-a"),
+            "dormeur-du-val" to listOf("tête nue" to "tete-nue", "fait un somme" to "faire-un-somme"),
+            "albatros" to listOf("se rit de" to "se-rire-de"),
+            "maria-chapdelaine" to listOf("de suite" to "de-suite"),
+            "germinal-ouverture" to listOf("à carreaux" to "a-carreaux"),
+            "lingenu-lecture" to listOf("rendu service" to "rendre-service", "avez raison" to "avoir-raison"),
+        )
+        val missing = expected.flatMap { (id, phrases) ->
+            val marks = texts.getValue(id).paragraphs.flatMap { p -> marker.marks(p.fr).map { p.fr.substring(it.start, it.end).trimEnd('\'', '’') to it.word.id } }
+            phrases.filter { (phrase, card) -> phrase.trimEnd('\'') to card !in marks }.map { "$id: $it" }
+        }
+        assertTrue(missing.isEmpty(), "Not found as one phrase:\n${missing.joinToString("\n")}")
+    }
+
+    @Test
+    fun originalReadingGlossariesCoverRareWords() {
+        val deckDir = deckDir()
+        val baseWords = listOf("core.json", "frequency.json").flatMap { name ->
+            DeckParser.parse(File(deckDir, name).readText()).entries.map {
+                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All)
+            }
+        }
+        val forms = WordForms.parse(File(deckDir, "forms.json").readText())
+        val grammar = GrammarWords.markWords(GrammarWords.parse(File(deckDir, "grammar.json").readText()))
+        val reading = Reading.parse(File(deckDir, "reading.json").readText()).texts.associateBy { it.id }
+
+        fun resolvedIn(textId: String): Set<String> {
+            val text = reading.getValue(textId)
+            val glossary = text.glossary.map { MarkWord("glossary:${it.term}", it.term, it.en, Level.C2) }
+            val marker = WordMarker(baseWords + glossary, forms, grammar)
+            return text.paragraphs.flatMap { marker.tappable(it.fr) }
+                .filter { it.word != null }
+                .map { it.text }
+                .toSet()
+        }
+
+        val corbeau = resolvedIn("corbeau-renard")
+        assertTrue("phénix" in corbeau, "phénix should be resolved in corbeau-renard")
+        assertTrue("perché" in corbeau, "perché should be resolved in corbeau-renard")
+
+        val cigale = resolvedIn("cigale-fourmi")
+        for (w in listOf("cigale", "dépourvue", "prêteuse", "emprunteuse")) {
+            assertTrue(w in cigale, "$w should be resolved in cigale-fourmi")
+        }
+
+        val albatros = resolvedIn("albatros")
+        for (w in listOf("albatros", "piteusement", "ailé", "mime", "infirme", "exilé", "nuées")) {
+            assertTrue(w in albatros, "$w should be resolved in albatros")
+        }
+
+        val parure = resolvedIn("la-parure")
+        for (w in listOf("parée", "déclassée", "caste", "finesse", "native", "souplesse")) {
+            assertTrue(w in parure, "$w should be resolved in la-parure")
+        }
+
+        assertTrue("rivalité" in resolvedIn("combray"))
+        assertTrue("ô" in resolvedIn("il-pleure"))
+
+        // Every non-proper-noun word across all the reading texts must be covered by the decks + passage glossary.
+        val properNouns = setOf(
+            "agnella", "alluye", "alsace", "amérique", "angleterre", "angéline", "aouda", "apollo", "aramis",
+            "aristophane", "aristote", "arsène", "artagnan", "athos", "aubain", "avenant", "babylone", "baptiste", "bartholo", "basile",
+            "beaumanoir", "benali", "berlin", "billot", "blanquette", "bologne", "bombay", "bordeaux", "boston",
+            "bretagne", "cabriole", "cadichon", "calcutta", "californie", "camille", "canada", "candide", "carabas", "cendrillon",
+            "chagny", "chapdelaine", "charles", "charmant", "chartres", "christine", "claire", "clam", "clèves", "colbert",
+            "combourg", "combray", "coulanges", "créquy", "cunégonde", "césar", "daaé", "descartes", "digne", "dombes",
+            "dreyfus", "drôlette", "duguesclin", "eldorado", "emilie", "erik", "etienne", "europe", "f", "fanchon",
+            "fix", "florence", "florine", "fogg", "forestier", "france", "francisco", "franklin", "frantz", "français",
+            "françois", "félicité", "félix", "gabriel", "gabrielle", "galifron", "ganimard", "gatineau", "geffosses",
+            "georges", "gordon", "gringoire", "hamel", "harfleur", "hauterive", "henri", "hong", "horace", "hugo",
+            "ier", "ii", "iii", "inde", "inès", "ite", "iv", "ix", "jean", "jeanne", "jefferson", "jesrad", "joe",
+            "julien", "jupiter", "kong", "lac-saint-jean", "laigle", "latulipe", "lauzun", "laval", "lavaltrie",
+            "lefèvre", "locke", "loisel", "londres", "lorraine", "louis", "louise", "louvre", "lucas", "lupin", "lyon",
+            "léa", "léon", "léonie", "madrid", "maintenon", "malvina", "marc", "marchiennes", "maria", "marie",
+            "marseillaise", "martin", "mathilde", "maupassant", "mcgill", "melaine", "mercier", "micromégas", "mignone",
+            "missa", "mme", "moabdar", "montboissier", "montbrun", "montpensier", "montréal", "montsou", "myriel",
+            "méditerranée", "nadia", "nanterre", "nelly", "new", "o", "orléans", "oromase", "palais-royal", "pangloss",
+            "paquette", "paris", "passepartout", "paty", "perrault", "perrette", "phileas", "pierre", "pierrot",
+            "pilou", "porthos", "proust", "provence", "péribonka", "quimper", "quint", "québec", "r", "rageuse", "ramponneau",
+            "raoul", "renart", "renaude", "retz", "rohan", "rome", "rose", "rosette", "roux", "rozaine",
+            "saint-laurent", "samuel", "san", "sarre", "saturne", "seguin", "seine", "sido", "simon", "sirius",
+            "socrate", "sophie", "soussio", "suède", "toucques", "tours", "truitonne", "tréville", "underdown", "v",
+            "valjean", "vallière", "vi", "victor", "vii", "viii", "violette", "voltaire", "washington", "x", "xi", "xiv", "xv",
+            "yokohama", "york", "zadig", "ève", "élysées", "états-unis", "étienne",
+        )
+        val uncovered = mutableListOf<String>()
+        val deadGloss = mutableListOf<String>()
+        for (text in reading.values) {
+            val glossary = text.glossary.map { MarkWord("glossary:${it.term}", it.term, it.en, Level.C2) }
+            val glossOnly = WordMarker(glossary, forms, emptyList())
+            // Footnotes (a modern spelling, a translation of a regional line) are tappable too.
+            val passages = text.paragraphs.flatMap { listOfNotNull(it.fr, it.footnote) }
+            val matchedGlossIds = passages.flatMap { glossOnly.marks(it) }.map { it.word.id }.toSet()
+            val joinedLower = (listOf(text.title) + passages)
+                .joinToString("\n").lowercase().replace('’', '\'')
+            for (g in text.glossary) {
+                val gid = "glossary:${g.term}"
+                if (gid !in matchedGlossIds) {
+                    val words = g.term.lowercase().replace('’', '\'')
+                        .replace(Regex("\\([^)]*\\)"), "")
+                        .replace("…", " ")
+                        .replace("...", " ")
+                        .split(Regex("\\s+"))
+                        .filter { it.length >= 3 && it !in setOf("dans", "avec", "pour", "faire", "avoir", "être", "sans", "plus", "tout", "pas", "son", "une", "des", "les") }
+                    val stemFound = words.isNotEmpty() && words.any { w -> w.take(minOf(w.length, 3)) in joinedLower }
+                    if (!stemFound) {
+                        deadGloss += "${text.id}: '${g.term}'"
+                    }
+                }
+            }
+            val marker = WordMarker(baseWords + glossary, forms, grammar)
+            val allTokens = passages.flatMap { marker.tappable(it) }
+            for (tok in allTokens) {
+                if (tok.word == null) {
+                    val lower = tok.text.lowercase()
+                    if (lower !in properNouns && lower.length > 1) {
+                        uncovered += "${text.id}: '${tok.text}'"
+                    }
+                }
+            }
+        }
+        assertTrue(deadGloss.isEmpty(), "Unused reading glossary terms (${deadGloss.size}):\n${deadGloss.joinToString("\n")}")
+        assertTrue(uncovered.isEmpty(), "Uncovered reading words (${uncovered.size}):\n${uncovered.distinct().joinToString("\n")}")
+    }
+
+    @Test
+    fun almostEveryWordInTheLessonsAndStoriesMeansSomething() {
+        val marker = bundledMarker()
+        val deckDir = deckDir()
+        val lessons = Lessons.parse(File(deckDir, "lessons.json").readText()).lessons
+        val reading = Reading.parse(File(deckDir, "reading.json").readText()).texts
+        val texts = lessons.flatMap { l -> l.examples.map { it.fr } } +
+            reading.filter { it.kind == ReadingKind.Retold }.flatMap { t -> t.paragraphs.map { it.fr } }
+        val words = texts.flatMap { marker.tappable(it) }
+        val unknown = words.filter { it.word == null }
+        val share = 1.0 - unknown.size.toDouble() / words.size
+        assertTrue(
+            share > 0.975,
+            "only ${(share * 1000).toInt() / 10.0}% of ${words.size} words have a meaning; unknown: " +
+                unknown.groupingBy { it.text }.eachCount().entries.sortedByDescending { it.value }.take(40),
+        )
+    }
+
+    private fun deckDir(): File = generateSequence(File("").canonicalFile) { it.parentFile }
+        .map { File(it, "app/src/main/assets/deck") }
+        .first { File(it, "lessons.json").isFile }
+
+    private fun bundledMarker(exceptions: List<TapException> = TAP_EXCEPTIONS, topics: Boolean = false): WordMarker {
+        val deckDir = deckDir()
+        val words = (listOf("core.json", "frequency.json") + if (topics) listOf("topics.json") else emptyList()).flatMap { name ->
+            DeckParser.parse(File(deckDir, name).readText()).entries.map {
+                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All)
+            }
+        }
+        val forms = WordForms.parse(File(deckDir, "forms.json").readText())
+        val grammar = GrammarWords.markWords(GrammarWords.parse(File(deckDir, "grammar.json").readText()))
+        return WordMarker(words, forms, grammar, exceptions)
+    }
+
+    @Test
+    fun bundledLessonsFindDeckWords() {
+        val deckDir = generateSequence(File("").canonicalFile) { it.parentFile }
+            .map { File(it, "app/src/main/assets/deck") }
+            .first { File(it, "lessons.json").isFile }
+        val words = listOf("core.json", "frequency.json").flatMap { name ->
+            DeckParser.parse(File(deckDir, name).readText()).entries.map { MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos) }
+        }
+        val marker = WordMarker(words)
+        val lessons = Lessons.parse(File(deckDir, "lessons.json").readText()).lessons
+        val lines = lessons.flatMap { l -> l.examples.map { it.fr } }
+        val withWords = lines.count { marker.marks(it).isNotEmpty() }
+        assertTrue(withWords > lines.size * 0.95, "only $withWords of ${lines.size} lines matched any word")
+        // A lesson's own word list should mostly be found in its sentences.
+        val ids = lessons.flatMap { l -> l.examples.flatMap { marker.marks(it.fr).map { m -> m.word.id } } }.toSet()
+        val listed = lessons.flatMap { it.words }.toSet()
+        val share = listed.count { it in ids }.toDouble() / listed.size
+        assertTrue(share > 0.6, "only ${(share * 100).toInt()}% of lesson words are found in their sentences")
+    }
+
+    @Test
+    fun aFewLettersOfAWordAreOnlyAPartialMatch() {
+        // Browse shows a swear word only to someone searching for it. « put » and « mer » are the start
+        // of « putain » and « merdique », not a search for them, so the lookup marks those as partial.
+        val marker = bundledMarker()
+        for ((query, id) in listOf("put" to "lx-putain-noun", "putai" to "lx-putain-noun", "mer" to "lx-merdique-adj", "merdi" to "lx-merdique-adj")) {
+            val found = marker.lookup(query)
+            if (found.entries.any { it.id == id }) assertTrue(id in found.partial, "« $query » lists $id as a whole match")
+        }
+        assertTrue("lx-putain-noun" !in marker.lookup("putain").partial)
+        assertTrue("lx-chier-verb" !in marker.lookup("chiait").partial)
+        assertTrue(marker.lookup("chiait").entries.any { it.id == "lx-chier-verb" })
+    }
+
+    @Test
+    fun aWholeWordIsNeverTakenForTheStartOfAnother() {
+        // « est » is être (and the east), never estimer or estampiller because their forms start with
+        // « est »; « amour » is not s'amouracher. Every word in the deck is checked, since a word page
+        // lists the verbs its spelling is a form of.
+        val marker = bundledMarker()
+        val wrong = ArrayList<String>()
+        for (name in listOf("core.json", "frequency.json")) {
+            for (e in DeckParser.parse(File(deckDir(), name).readText()).entries) {
+                // « enchanté(e) » is two spellings in one card, not a search.
+                if (' ' in e.term.trim() || '(' in e.term) continue
+                val found = marker.lookup(e.term)
+                if (found.partial.isNotEmpty()) wrong += "« ${e.term} » -> ${found.partial.take(3)}"
+                if (found.entries.none { it.id == e.id }) wrong += "« ${e.term} » doesn't find ${e.id}"
+            }
+        }
+        assertTrue(wrong.isEmpty(), "${wrong.size} words match by their start only:\n" + wrong.take(20).joinToString("\n"))
+        val est = marker.lookup("est").whole.map { it.term }
+        assertTrue("être" in est && "estimer" !in est && "estampiller" !in est, "est: $est")
+        assertTrue(marker.lookup("amour").whole.none { it.term == "s'amouracher" })
+        // A few letters that are no word by themselves still find the verb whose form they start.
+        assertTrue(marker.lookup("aboi").entries.any { it.term == "aboyer" })
+    }
+
+    @Test
+    fun lookupResolvesConjugatedVerbsPhrasesAndGrammarWords() {
+        val marker = bundledMarker()
+
+        // Basic conjugated forms, including single-letter « a » -> « avoir » first.
+        assertEquals("avoir", marker.lookup("a").entries.firstOrNull()?.term)
+        assertEquals("avoir", marker.lookup("ont").entries.firstOrNull()?.term)
+        assertEquals("avoir", marker.lookup("eu").entries.firstOrNull()?.term)
+        assertEquals(listOf("être", "suivre"), marker.lookup("suis").entries.map { it.term }.take(2))
+        assertEquals("faire", marker.lookup("faisait").entries.firstOrNull()?.term)
+        assertEquals("aller", marker.lookup("vont").entries.firstOrNull()?.term)
+        assertEquals("prendre", marker.lookup("pris").entries.firstOrNull()?.term)
+
+        // Accent-insensitive fallback for conjugated forms.
+        assertEquals("être", marker.lookup("etait").entries.firstOrNull()?.term)
+        assertEquals("aller", marker.lookup("alle").entries.firstOrNull()?.term)
+        assertEquals("écrire", marker.lookup("ecrit").entries.firstOrNull()?.term)
+
+        // Irregular nouns and adjectives.
+        assertEquals("œil", marker.lookup("yeux").entries.firstOrNull()?.term)
+        assertEquals("beau", marker.lookup("belles").entries.firstOrNull()?.term)
+
+        // Elisions, hyphenated inversions, and multi-word phrases shared from another app.
+        assertEquals("avoir", marker.lookup("j'ai").entries.firstOrNull()?.term)
+        assertEquals("avoir", marker.lookup("il a").entries.firstOrNull()?.term)
+        assertTrue("aller" in marker.lookup("elle est allée").entries.map { it.term })
+        assertEquals("pouvoir", marker.lookup("pouvez-vous").entries.firstOrNull()?.term)
+        assertTrue("avoir beau + infinitif" in marker.lookup("j'ai beau").entries.map { it.term })
+
+        // Grammar words resolve cleanly too, and accented « à » does not falsely fold to « avoir ».
+        assertEquals("du", marker.lookup("du").grammar.firstOrNull()?.term)
+        assertEquals("dont", marker.lookup("dont").grammar.firstOrNull()?.term)
+        assertEquals("à", marker.lookup("à").grammar.firstOrNull()?.term)
+        assertTrue(marker.lookup("à").entries.isEmpty())
+        assertEquals("être", marker.lookup("etes-vous").entries.firstOrNull()?.term)
+
+        // Prefix search on stem-changing and irregular conjugated forms.
+        assertTrue("aboyer" in marker.lookup("aboi").entries.map { it.term })
+        assertTrue("vouloir" in marker.lookup("voudr").entries.map { it.term })
+        assertTrue("acheter" in marker.lookup("achèt").entries.map { it.term })
+        // « envoi » is a word of its own (a sending), so it isn't taken for the start of « envoie ».
+        assertTrue("envoyer" !in marker.lookup("envoi").entries.map { it.term })
+        assertTrue("envoyer" in marker.lookup("envoie").entries.map { it.term })
+        assertTrue(marker.allGrammarWords().any { it.term == "à" })
+
+        // A card spelled like a grammar word keeps the grammar meaning beside it: « neuf » is nine too.
+        assertTrue(marker.lookup("neuf").grammar.any { "nine" in it.gloss })
+    }
+}

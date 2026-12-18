@@ -1,0 +1,383 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core.english
+
+import app.ouilearn.core.deck.Entry
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+
+/** The English a learner reads and writes: American, Canadian or British spelling. */
+enum class EnglishVariant {
+    US,
+    Canada,
+    UK,
+    ;
+
+    companion object {
+        private val AMERICAN = setOf("US", "PR", "PH", "LR", "AS", "GU", "MP", "VI", "UM", "MH", "FM", "PW")
+
+        /** The spelling a country uses: Canada its own, the United States and its territories American, others British. No country gives American. */
+        fun forCountry(country: String): EnglishVariant = when (country.uppercase()) {
+            "CA" -> Canada
+            "" -> US
+            in AMERICAN -> US
+            else -> UK
+        }
+    }
+}
+
+/**
+ * Turns English text into one variant's spelling (*colour* or *color*, *organise* or *organize*,
+ * *travelled* or *traveled*) and compares typed English answers whatever spelling or regional word
+ * they use (*lift* for *elevator*, *courgette* for *zucchini*).
+ *
+ * Only spelling changes in text that is shown. Words that differ between countries (*flat* and
+ * *apartment*) stay as written, since many have other meanings, and are only accepted in answers.
+ * French inside « » is left alone, and so is a word right after a French article (*le centre*).
+ */
+object EnglishSpelling {
+    /** [targets] is what each variant writes; a variant missing from it keeps the word as it is. */
+    private class Spelling(val targets: Map<EnglishVariant, String>)
+
+    private val table: Map<String, Spelling> = buildTable()
+
+    fun convert(text: String, variant: EnglishVariant): String {
+        if (text.isEmpty()) return text
+        val out = StringBuilder(text.length)
+        var last = 0
+        var inFrench = false
+        for (match in TOKEN.findAll(text)) {
+            val token = match.value
+            out.append(text, last, match.range.first)
+            last = match.range.last + 1
+            when {
+                token == "«" -> inFrench = true
+                token == "»" -> inFrench = false
+            }
+            if (inFrench || token.length < 2 || !token[0].isLetter() || afterFrenchWord(text, match.range.first)) {
+                out.append(token)
+                continue
+            }
+            val target = table[token.lowercase()]?.targets?.get(variant)
+            out.append(if (target == null) token else matchCase(token, target))
+        }
+        out.append(text, last, text.length)
+        return out.toString()
+    }
+
+    fun convert(entry: Entry, variant: EnglishVariant): Entry = entry.copy(
+        en = entry.en.map { convert(it, variant) },
+        notes = entry.notes?.let { convert(it, variant) },
+        examples = entry.examples.map { it.copy(en = convert(it.en, variant)) },
+        variants = entry.variants.map { it.copy(note = it.note?.let { n -> convert(n, variant) }) },
+        synonyms = entry.synonyms.map { it.copy(note = it.note?.let { n -> convert(n, variant) }) },
+        antonyms = entry.antonyms.map { it.copy(note = it.note?.let { n -> convert(n, variant) }) },
+    )
+
+    /**
+     * Rewrites the English fields of a content file before it is read: the values of [keys], at any
+     * depth, and the strings in arrays under them. Everything else, French included, is kept.
+     */
+    fun convertJson(text: String, keys: Set<String>, variant: EnglishVariant): String {
+        fun walk(element: JsonElement, english: Boolean): JsonElement = when (element) {
+            is JsonObject -> JsonObject(element.mapValues { (k, v) -> walk(v, k in keys) })
+            is JsonArray -> JsonArray(element.map { walk(it, english) })
+            is JsonPrimitive -> if (english && element.isString) JsonPrimitive(convert(element.content, variant)) else element
+        }
+        return Json.encodeToString(JsonElement.serializer(), walk(Json.parseToJsonElement(text), english = false))
+    }
+
+    /** One spelling for every variant, used to compare answers: American, word by word, in lower case. */
+    fun canonical(text: String): String = TOKEN.replace(text.lowercase()) { m ->
+        table[m.value]?.targets?.get(EnglishVariant.US) ?: m.value
+    }
+
+    /**
+     * Whether a typed answer and an accepted one are the same English, already normalised (lower
+     * case, trimmed): the same once spelled alike, or two regional words for the same thing. A
+     * regional word with other meanings (*lift*, *flat*, *fall*) is only matched when it is typed,
+     * not when it is the answer, so *apartment* isn't taken for *flat* (level).
+     */
+    fun sameAnswer(typed: String, accepted: String): Boolean {
+        val a = canonical(typed)
+        val b = canonical(accepted)
+        if (a == b) return true
+        val ka = stripLead(a)
+        val kb = stripLead(b)
+        if (ka == kb) return true
+        val ga = WORD_GROUPS[ka] ?: return false
+        val gb = WORD_GROUPS[kb] ?: return false
+        return ga == gb && kb !in AMBIGUOUS
+    }
+
+    private fun stripLead(text: String): String = LEADING.replace(text, "").trim()
+
+    private fun afterFrenchWord(text: String, start: Int): Boolean {
+        val before = text.substring(maxOf(0, start - 8), start)
+        return FRENCH_BEFORE.containsMatchIn(before)
+    }
+
+    private fun matchCase(original: String, replacement: String): String = when {
+        original.length > 1 && original.all { !it.isLetter() || it.isUpperCase() } -> replacement.uppercase()
+        original[0].isUpperCase() -> replacement.replaceFirstChar { it.uppercaseChar() }
+        else -> replacement
+    }
+
+    private val TOKEN = Regex("[A-Za-z]+|«|»")
+    private val LEADING = Regex("^(the|a|an|to|some) ")
+    private val FRENCH_BEFORE = Regex("(?:\\b(?:le|la|les|du|des|de|un|une|au|aux|cette|mon|ton|ta|sa)\\s+|\\b[ldLD]['’])$")
+
+    // Words for the same thing that differ between countries. Starred words have other meanings.
+    private val GROUPS = listOf(
+        "elevator|lift*",
+        "apartment|flat*",
+        "truck|lorry",
+        "fall*|autumn",
+        "candy|sweets",
+        "cookie|biscuit*",
+        "sidewalk|pavement*",
+        "gas*|gasoline|petrol",
+        "zucchini|courgette",
+        "eggplant|aubergine",
+        "diaper|nappy",
+        "soccer|football*",
+        "vacation|holiday*|holidays",
+        "math|maths|mathematics",
+        "fries|french fries|chips*",
+        "potato chips|crisps",
+        "trash|garbage|rubbish",
+        "trash can|garbage can|rubbish bin|dustbin|garbage bin|bin*",
+        "cell phone|cellphone|mobile phone|mobile*|cell*",
+        "movie|film*",
+        "subway|underground*|tube*",
+        "parking lot|car park",
+        "faucet|tap*",
+        "closet|wardrobe",
+        "flashlight|torch*",
+        "pants*|trousers",
+        "sweater|jumper*|pullover",
+        "restroom|washroom|toilet*|toilets|bathroom*|loo",
+        "mailman|postman|mail carrier|letter carrier",
+        "zip code|postcode|postal code",
+        "highway*|motorway|freeway",
+        "windshield|windscreen",
+        "stove*|cooker",
+        "drugstore|pharmacy|chemist*",
+        "schedule*|timetable",
+        "résumé|resume*|cv",
+        "toque|tuque|beanie|woolly hat|winter hat",
+        "soda|pop*|soft drink|fizzy drink",
+        "eraser|rubber*",
+        "band-aid|plaster*",
+        "stroller|pram|pushchair|buggy*",
+        "ground beef|minced beef|mince*",
+        "cilantro|coriander",
+        "arugula|rocket*",
+        "scallion|green onion|spring onion",
+        "shrimp|prawn",
+        "candy bar|chocolate bar",
+        "realtor|real estate agent|estate agent",
+        "attorney|lawyer|solicitor",
+        "downtown|city centre|town centre|city center|town center",
+        "washcloth|facecloth|flannel*",
+        "tuxedo|dinner jacket",
+        "vest*|waistcoat",
+        "bangs|fringe*",
+        "pacifier|dummy*",
+        "cotton candy|candyfloss|candy floss",
+        "popsicle|ice lolly",
+        "takeout|take-out|takeaway",
+        "gas station|petrol station|service station",
+        "driver's license|driving licence|driving license|driver's licence",
+        "round trip|return ticket",
+        "one-way ticket|single ticket",
+        "last name|surname|family name",
+        "first name|given name",
+        "principal*|headteacher|head teacher|headmaster",
+        "mom|mum*|mommy|mummy*",
+        "dad|daddy",
+    )
+    private val WORD_GROUPS: Map<String, Int>
+    private val AMBIGUOUS: Set<String>
+
+    init {
+        val groups = mutableMapOf<String, Int>()
+        val ambiguous = mutableSetOf<String>()
+        GROUPS.forEachIndexed { i, line ->
+            line.split('|').forEach { raw ->
+                val word = canonical(raw.removeSuffix("*"))
+                groups[word] = i
+                if (raw.endsWith("*")) ambiguous += word
+            }
+        }
+        WORD_GROUPS = groups
+        AMBIGUOUS = ambiguous
+    }
+
+    private fun buildTable(): Map<String, Spelling> {
+        val t = mutableMapOf<String, Spelling>()
+        val us = EnglishVariant.US
+        val ca = EnglishVariant.Canada
+        val uk = EnglishVariant.UK
+
+        // The same word, spelled one way in each variant: any of the spellings becomes the variant's.
+        fun same(usForm: String, caForm: String, ukForm: String) {
+            val s = Spelling(mapOf(us to usForm, ca to caForm, uk to ukForm))
+            listOf(usForm, caForm, ukForm).forEach { t[it] = s }
+        }
+
+        // A spelling only some variants change, because the other spelling is also another word
+        // (*cheque* is *check* in the US, but *check* is not always *cheque*).
+        fun oneWay(from: String, usForm: String?, caForm: String? = null, ukForm: String? = null) {
+            t[from] = Spelling(buildMap { usForm?.let { put(us, it) }; caForm?.let { put(ca, it) }; ukForm?.let { put(uk, it) } })
+        }
+
+        // color / colour: Canada writes -our like Britain.
+        listOf(
+            "colo", "favo", "flavo", "hono", "humo", "labo", "neighbo", "behavio", "harbo", "odo", "rumo", "vapo",
+            "vigo", "armo", "parlo", "endeavo", "savo", "clamo", "rigo", "tumo", "valo", "cando", "fervo", "ardo",
+            "splendo", "savio", "demeano", "glamo",
+        ).forEach { stem ->
+            listOf("", "s", "ed", "ing", "ful", "fully", "less", "able", "ably", "ite", "ites", "er", "ers", "ist", "ists", "hood", "hoods", "y")
+                .forEach { suffix -> same("${stem}r$suffix", "${stem}ur$suffix", "${stem}ur$suffix") }
+        }
+        // glamour is also American, and some -our words keep the u in every variant.
+        t.remove("glamor"); t.remove("glamour")
+        listOf("honorary", "honorarium", "laborious", "humorous", "humorist", "vigorous", "odorous", "vaporous", "rigorous", "valorous", "armory").forEach { t.remove(it) }
+        same("armory", "armoury", "armoury")
+
+        // center / centre.
+        listOf("cent", "theat", "fib", "lit", "somb", "spect", "lust", "calib", "sab", "meag", "sepulch")
+            .forEach { stem ->
+                same("${stem}er", "${stem}re", "${stem}re")
+                same("${stem}ers", "${stem}res", "${stem}res")
+            }
+        same("ocher", "ochre", "ochre")
+        same("centered", "centred", "centred")
+        same("centering", "centring", "centring")
+        listOf("kilo", "centi", "milli").forEach { p ->
+            listOf("meter" to "metre", "liter" to "litre").forEach { (a, b) -> same("$p$a", "$p$b", "$p$b"); same("$p${a}s", "$p${b}s", "$p${b}s") }
+        }
+        // "meter" is also a device, so only the unit spelling is changed, for the US.
+        oneWay("metre", "meter")
+        oneWay("metres", "meters")
+
+        // organize / organise: Canada writes -ize like the US.
+        listOf(
+            "organ", "real", "recogn", "apolog", "critic", "emphas", "special", "memor", "summar", "priorit",
+            "minim", "maxim", "character", "civil", "modern", "sympath", "standard", "util", "author", "final",
+            "optim", "categor", "visual", "mobil", "normal", "social", "legal", "symbol", "hospital", "harmon",
+            "privat", "fertil", "colon", "ideal", "general", "neutral", "stabil", "custom", "synthes", "agon",
+            "baptis", "capital", "central", "commercial", "computer", "critic", "dramat", "economi", "energ",
+            "familiar", "fantas", "galvan", "global", "human", "immun", "industrial", "initial", "internal",
+            "item", "jeopard", "legitim", "liberal", "local", "magnet", "marginal", "material", "mechan", "moral",
+            "natural", "nominal", "patron", "penal", "personal", "polar", "popular", "pressur", "public", "radical",
+            "rational", "revolution", "romantic", "scandal", "scrutin", "sensit", "serial", "stigmat",
+            "subsid", "terror", "trivial", "tyrann", "urban", "vandal", "vapor", "verbal", "victim", "vocal",
+            "westernis", "accessor", "anglic", "catechis", "colonial", "decentral", "demoral", "deodor", "digit",
+            "equal", "evangel", "fossil", "glamor", "hypnot", "lionis", "monopol", "oxid", "paralys", "pasteur",
+            "plagiar", "polaris", "proselyt", "quant", "rhapsod", "satir", "sermon", "solemn", "tantal",
+            "theor", "vulcan",
+        ).filter { !it.endsWith("is") }.forEach { stem ->
+            listOf("ize" to "ise", "izes" to "ises", "ized" to "ised", "izing" to "ising", "ization" to "isation",
+                "izations" to "isations", "izer" to "iser", "izers" to "isers").forEach { (z, s) ->
+                same("$stem$z", "$stem$z", "$stem$s")
+            }
+        }
+        // analyze / analyse ("analyses" is also the plural of analysis, so it is left alone).
+        listOf("analy", "paraly", "cataly", "dialy").forEach { stem ->
+            same("${stem}ze", "${stem}ze", "${stem}se")
+            same("${stem}zed", "${stem}zed", "${stem}sed")
+            same("${stem}zing", "${stem}zing", "${stem}sing")
+            oneWay("${stem}zes", null, null, "${stem}ses")
+        }
+
+        // traveled / travelled: Canada doubles the l like Britain.
+        listOf(
+            "travel", "cancel", "label", "model", "fuel", "level", "signal", "total", "quarrel", "marvel", "counsel",
+            "jewel", "dial", "duel", "funnel", "tunnel", "channel", "shovel", "snorkel", "pedal", "panel", "rival",
+            "refuel", "unravel", "ravel", "grovel", "revel", "yodel", "chisel", "bevel", "spiral", "initial",
+            "barrel", "gravel", "tinsel", "towel", "worship",
+        ).forEach { stem ->
+            val double = stem + stem.last()
+            listOf("ed", "ing", "er", "ers").forEach { suffix -> same("$stem$suffix", "$double$suffix", "$double$suffix") }
+        }
+        t.remove("leveler"); t.remove("levelers")
+        same("counselor", "counsellor", "counsellor"); same("counselors", "counsellors", "counsellors")
+        same("marvelous", "marvellous", "marvellous")
+        same("marvelously", "marvellously", "marvellously")
+        same("woolen", "woollen", "woollen")
+        same("woolens", "woollens", "woollens")
+
+        // Single words.
+        same("gray", "grey", "grey"); same("grays", "greys", "greys"); same("grayish", "greyish", "greyish")
+        same("defense", "defence", "defence"); same("defenses", "defences", "defences")
+        same("offense", "offence", "offence"); same("offenses", "offences", "offences")
+        same("pretense", "pretence", "pretence")
+        same("mold", "mould", "mould"); same("molds", "moulds", "moulds"); same("moldy", "mouldy", "mouldy")
+        same("molded", "moulded", "moulded"); same("molding", "moulding", "moulding")
+        same("smolder", "smoulder", "smoulder"); same("smoldering", "smouldering", "smouldering")
+        same("plow", "plow", "plough"); same("plows", "plows", "ploughs"); same("plowed", "plowed", "ploughed")
+        same("skeptic", "skeptic", "sceptic"); same("skeptical", "skeptical", "sceptical"); same("skepticism", "skepticism", "scepticism")
+        same("mustache", "moustache", "moustache"); same("mustaches", "moustaches", "moustaches")
+        same("maneuver", "manoeuvre", "manoeuvre"); same("maneuvers", "manoeuvres", "manoeuvres")
+        same("maneuvered", "manoeuvred", "manoeuvred"); same("maneuvering", "manoeuvring", "manoeuvring")
+        same("catalog", "catalogue", "catalogue"); same("catalogs", "catalogues", "catalogues")
+        same("pajamas", "pyjamas", "pyjamas")
+        same("jewelry", "jewellery", "jewellery")
+        same("aluminum", "aluminum", "aluminium")
+        same("cozy", "cozy", "cosy"); same("cozier", "cozier", "cosier"); same("coziest", "coziest", "cosiest")
+        same("judgment", "judgment", "judgement"); same("judgments", "judgments", "judgements")
+        same("acknowledgment", "acknowledgment", "acknowledgement"); same("acknowledgments", "acknowledgments", "acknowledgements")
+        same("aging", "aging", "ageing")
+        same("fulfill", "fulfill", "fulfil"); same("fulfills", "fulfills", "fulfils"); same("fulfillment", "fulfillment", "fulfilment")
+        same("enroll", "enrol", "enrol"); same("enrolls", "enrols", "enrols"); same("enrollment", "enrolment", "enrolment")
+        same("skillful", "skilful", "skilful"); same("skillfully", "skilfully", "skilfully")
+        same("willful", "wilful", "wilful"); same("willfully", "wilfully", "wilfully")
+        same("installment", "instalment", "instalment"); same("installments", "instalments", "instalments")
+        same("donut", "doughnut", "doughnut"); same("donuts", "doughnuts", "doughnuts")
+        same("anemia", "anemia", "anaemia"); same("anemic", "anemic", "anaemic")
+        same("anesthetic", "anesthetic", "anaesthetic"); same("anesthesia", "anesthesia", "anaesthesia")
+        same("pediatric", "pediatric", "paediatric"); same("pediatrician", "pediatrician", "paediatrician")
+        same("orthopedic", "orthopedic", "orthopaedic")
+        same("hemorrhage", "hemorrhage", "haemorrhage")
+        same("leukemia", "leukemia", "leukaemia")
+        same("fetus", "fetus", "foetus"); same("fetal", "fetal", "foetal")
+        same("esophagus", "esophagus", "oesophagus")
+        same("estrogen", "estrogen", "oestrogen")
+        same("diarrhea", "diarrhea", "diarrhoea")
+        same("gynecology", "gynecology", "gynaecology"); same("gynecologist", "gynecologist", "gynaecologist")
+        same("hematoma", "hematoma", "haematoma")
+        same("encyclopedia", "encyclopedia", "encyclopaedia")
+        same("mom", "mom", "mum"); same("moms", "moms", "mums")
+        same("pajama", "pyjama", "pyjama")
+        same("airplane", "airplane", "aeroplane"); same("airplanes", "airplanes", "aeroplanes")
+        same("artifact", "artifact", "artefact"); same("artifacts", "artifacts", "artefacts")
+        same("sulfur", "sulphur", "sulphur")
+        same("yogurt", "yogurt", "yoghurt")
+
+        // Spellings only some variants change.
+        oneWay("cheque", "check"); oneWay("cheques", "checks")
+        oneWay("chequebook", "checkbook")
+        oneWay("programme", "program", "program"); oneWay("programmes", "programs", "programs")
+        oneWay("tyre", "tire", "tire"); oneWay("tyres", "tires", "tires")
+        oneWay("storey", "story"); oneWay("storeys", "stories")
+        oneWay("kerb", "curb", "curb"); oneWay("kerbs", "curbs", "curbs")
+        oneWay("draught", "draft", "draft"); oneWay("draughts", "drafts", "drafts")
+        oneWay("licence", "license"); oneWay("licences", "licenses")
+        oneWay("practise", "practice"); oneWay("practised", "practiced"); oneWay("practising", "practicing"); oneWay("practises", "practices")
+        return t
+    }
+}

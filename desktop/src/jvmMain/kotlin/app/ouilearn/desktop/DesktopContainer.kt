@@ -1,0 +1,93 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.data.AppData
+import app.ouilearn.data.DataServices
+import app.ouilearn.data.FileKeyValueStore
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.platform.AppServices
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
+
+/**
+ * The desktop's [AppServices]: the same data as on Android ([AppData]), over files in [folder]. The
+ * database, the settings and the small preference files keep the names they have on Android, so
+ * backups, the stored names in docs/DATA.md and the ID updates work the same way.
+ */
+class DesktopContainer private constructor(
+    val folder: File,
+    val data: AppData,
+    storeCopy: Boolean,
+) : AppServices, DataServices by data {
+    constructor(folder: File, versionName: String, storeCopy: Boolean = false) :
+        this(folder, openData(folder, versionName), storeCopy)
+
+    override val speaker = DesktopSpeaker()
+    override val sounds = DesktopSounds()
+
+    val autoBackups = DesktopBackups(this)
+
+    /** Moves progress to renamed IDs, then installs or updates the decks, as on every platform. */
+    fun start() {
+        data.start()
+        autoBackups.start()
+    }
+
+    override suspend fun resetEverything() {
+        data.resetEverything()
+        // A reset clears the backup folder too, so the offer comes again after setup.
+        backupOffer?.reset()
+    }
+
+    override suspend fun autoBackupNow(): Boolean = autoBackups.run()
+
+    override val remindersNeedApp = true
+
+    // Windows deletes the Microsoft Store copy's progress when it is uninstalled.
+    override val backupOffer = if (storeCopy) StoredBackupOffer(store(folder, "backup_offer")) else null
+
+    /** Keeps a backup from reading the database while a restore or reset replaces it. */
+    suspend fun <T> withDataLock(block: suspend () -> T): T = data.withDataLock(block)
+
+    /** Lets the last progress saves finish and closes the database, before the app quits. */
+    fun close() {
+        speaker.stop()
+        runBlocking { data.close() }
+    }
+
+    private companion object {
+        fun store(folder: File, name: String) = FileKeyValueStore(File(folder, "$name.json").path)
+
+        fun openData(folder: File, versionName: String) = AppData(
+            database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(File(folder, OuiDatabase.NAME).absolutePath))
+                .setDriver(BundledSQLiteDriver())
+                .setQueryCoroutineContext(Dispatchers.IO)
+                .build(),
+            settingsStore = PreferenceDataStoreFactory.create(
+                corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+                produceFile = { File(folder, "settings.preferences_pb") },
+            ),
+            assets = ClasspathAssets,
+            files = PathFiles,
+            versionName = versionName,
+            store = { name -> store(folder, name) },
+            log = { message, error -> System.err.println("OuiLearn: ${message.replaceFirstChar { it.lowercase() }}: $error") },
+        )
+    }
+}

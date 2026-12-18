@@ -1,0 +1,117 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core.text
+
+import app.ouilearn.core.deck.Region
+
+/**
+ * Spacing around French punctuation differs between France and Québec.
+ *
+ * - France: a narrow no-break space before ? ! ; and a no-break space before : and inside « ».
+ * - Québec (Office québécois de la langue française): no space before ? ! ;, a no-break space
+ *   before : and inside « ».
+ *
+ * Deck text is written in the France style; [format] adapts it for display. It only changes spaces
+ * that are already there or that it removes, so English text and times such as 10:30 are left alone.
+ *
+ * Deck text also types the apostrophe and quotation marks as ' and ", which is what a learner's
+ * keyboard gives and what answers are compared with. [typographic] turns them into the marks screens
+ * show, in English as in French, and [display] is [format] plus [typographic].
+ */
+object Punctuation {
+    const val APOSTROPHE = '’'
+    private const val OPENING_SINGLE = '‘'
+    private const val OPENING_DOUBLE = '“'
+    private const val CLOSING_DOUBLE = '”'
+
+    const val NBSP = ' '
+    const val NARROW_NBSP = ' '
+
+    private val beforeTight = Regex("[   ]+([?!;])")
+    private val beforeColon = Regex("[   ]+:")
+    private val afterOpen = Regex("«[   ]*")
+    private val beforeClose = Regex("[   ]*»")
+
+    fun format(text: String, region: Region): String {
+        if (text.isEmpty() || text.none { it == '?' || it == '!' || it == ';' || it == ':' || it == '«' || it == '»' }) return text
+        var s = text
+        s = when (region) {
+            Region.Quebec -> beforeTight.replace(s) { it.groupValues[1] }
+            else -> beforeTight.replace(s) { "$NARROW_NBSP${it.groupValues[1]}" }
+        }
+        s = beforeColon.replace(s, "$NBSP:")
+        s = afterOpen.replace(s, "«$NBSP")
+        s = beforeClose.replace(s, "$NBSP»")
+        return s
+    }
+
+    /** French or mixed [text] as a screen shows it: spaced for [region], with typographic apostrophes and quotation marks. */
+    fun display(text: String, region: Region): String = typographic(format(slashes(text), region))
+
+    private val slashSegment = Regex("[^(),;]+")
+    private val singleWordChoices = Regex("\\s*[^\\s/]+(?:\\s+/\\s+[^\\s/]+)+\\s*")
+    private val spacedSlash = Regex("\\s+/\\s+")
+
+    /**
+     * A slash as French typography writes it, the same in France and Québec: none of its own space
+     * between single words (« tu/vous », « ami/amie »), a space each side between longer parts
+     * (« la carte / le menu », « petit ami / petite amie »), as the OQLF advises. The cards write
+     * every slash spaced, which is the notation typed answers are checked against.
+     */
+    fun slashes(text: String): String {
+        if (" / " !in text) return text
+        return slashSegment.replace(text) { m ->
+            if (singleWordChoices.matches(m.value)) m.value.replace(spacedSlash, "/") else m.value
+        }
+    }
+
+    /**
+     * Typed apostrophes and quotation marks as the typographic ones: « l'école » becomes « l’école »,
+     * 'at the moment' becomes ‘at the moment’ and "so what?" becomes “so what?”. The text keeps its length.
+     *
+     * A ' between two letters is always an apostrophe. One that doesn't follow a letter or a digit
+     * may open a quotation, and does if a later one closes it; a closing mark is not inside a word
+     * and not after a space. Every other one is an apostrophe: an elision shown on its own (« j' »),
+     * an English plural's (the students' books) or a dropped beginning ('em, '74). Double marks go
+     * in pairs, and one left over stays as typed.
+     */
+    fun typographic(text: String): String {
+        if ('\'' !in text && '"' !in text) return text
+        fun letter(i: Int) = i in text.indices && text[i].isLetter()
+        val out = text.toCharArray()
+        var single = -1
+        var double = -1
+        for (i in text.indices) {
+            when (text[i]) {
+                '\'' -> {
+                    out[i] = APOSTROPHE
+                    when {
+                        letter(i - 1) && letter(i + 1) -> Unit
+                        single >= 0 && !text[i - 1].isWhitespace() -> {
+                            out[single] = OPENING_SINGLE
+                            single = -1
+                        }
+                        i == 0 || !text[i - 1].isLetterOrDigit() -> single = i
+                    }
+                }
+                '"' -> if (double < 0) {
+                    double = i
+                } else {
+                    out[double] = OPENING_DOUBLE
+                    out[i] = CLOSING_DOUBLE
+                    double = -1
+                }
+            }
+        }
+        return out.concatToString()
+    }
+}

@@ -1,0 +1,39 @@
+<p>OuiLearn est un cours de français fondé sur la répétition espacée (FSRS), des premiers mots jusqu’au C2. Il propose des textes à lire à tous les niveaux, des leçons et des expressions de tous les jours. Touchez un mot inconnu pour voir son sens et l’ajouter à vos cartes. FSRS le fait ensuite revenir au moment où vous risqueriez de l’oublier.</p>
+
+<p>La configuration demande votre niveau, votre région et votre rythme. Les cartes sont traduites en anglais. Les débutants commencent par de courtes leçons et des contes connus racontés simplement. Avec des bases, un test de vocabulaire situe votre niveau, puis triez les mots plus faciles un par un ou dans une liste.</p>
+
+<p><b>Lecture, leçons et situations</b></p>
+<ul>
+<li>Plus de 130 textes et leurs questions : textes du quotidien, histoires simples, originaux dès le B2 (Molière, Hugo, Sand, Colette…), philosophie et droit de France et du Québec. Longs récits lus page par page</li>
+<li>Plus de 100 leçons de A1 à C2 sur ce qu’on veut dire et la grammaire, avec phrases clés, exemples, conversation et exercices, choisies selon votre niveau. Étoiles et points en option</li>
+<li>Remercier, exprimer un désaccord ou changer de sujet, du soutenu au familier, avec un exercice sur le registre</li>
+<li>Plus de 100 erreurs fréquentes des anglophones (<i>je suis 20 ans</i>, <i>actuellement</i>…), et « Le ou la ? », pour deviner le genre d’un nom à sa terminaison</li>
+<li>Conjugaison sans fin dans les temps choisis, et entraînement aux expressions, constructions et mots de liaison</li>
+<li>Cherchez un mot depuis toute appli en le sélectionnant ou le partageant</li>
+</ul>
+
+<p><b>Cartes</b></p>
+<ul>
+<li>Touchez un mot d’une leçon, d’un texte ou d’une situation pour voir son sens, son genre, sa nature et son registre, et ajoutez-le à vos cartes. Un soulignement pointillé, en option, signale les mots pas encore appris</li>
+<li>Environ 20 000 mots, et des expressions (idiomatiques comprises), constructions (<i>avoir beau</i>, <i>quitte à</i>…) et mots de liaison écrits pour OuiLearn</li>
+<li>22 thèmes, des courses et de la météo aux arts, à l’argot actuel (<i>avoir le seum</i>) et aux textos. Un thème peut passer en premier</li>
+<li>Le français de France et du Québec : votre région et son accent d’abord, les mots régionaux toujours visibles</li>
+</ul>
+
+<p><b>Révisions</b></p>
+<ul>
+<li>Français → anglais, anglais → français, ou les deux, et des cartes d’écoute. Retournez la carte ou tapez la réponse, avec vérification du genre et des accents</li>
+<li>Marquez une carte maîtrisée, fragile ou ignorée</li>
+<li>Interface en anglais ou en français (France ou Québec)</li>
+</ul>
+
+<p><b>Vos données</b></p>
+<ul>
+<li>Aucun accès à Internet, aucune publicité, aucun pistage</li>
+<li>Progression conservée lors des mises à jour. Sauvegarde (chiffrée en AES-256 au besoin) pour changer de téléphone, ou chaque jour dans un dossier choisi</li>
+<li>Export vers Anki</li>
+</ul>
+
+<p>Aussi : une routine du jour avec objectifs, séries et rappels, widget, calendrier d’étude et mots difficiles. Orthographe anglaise (É.-U., Canada, R.-U.), affichage large, trois icônes, couleurs du fond d’écran ou neuf palettes en clair, sombre ou noir pur. Contraste, taille du texte, police, animations, vibrations, sons et balayages réglables.</p>
+
+<p><b>Contenu</b> : les cartes, leçons, traductions et adaptations en français simple sont sous CC BY-SA 4.0. Les textes originaux de Lecture sont dans le domaine public, sauf la Constitution (Licence Ouverte 2.0) et la Charte canadienne, reproduite comme le permet la loi. La liste de mots est adaptée de Lexique 4.15 et du Wiktionary anglais (via Kaikki.org), les formes des mots de Lexique. Signalez une erreur dans l’appli (« Signaler un problème sur cette carte »). Relectures et suggestions bienvenues sur GitHub.</p>

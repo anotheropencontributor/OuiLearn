@@ -1,0 +1,125 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core.reading
+
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.text.stripAccents
+
+/** How the library orders a level's texts. */
+enum class ReadingSort {
+    /**
+     * The order the texts ship in, a path through the level: texts written or retold for learners
+     * first, then the originals, each shortest first, and long reads last.
+     */
+    Suggested,
+    Shortest,
+    Author,
+    Year,
+}
+
+/** How long a text is: one page, or a long read of several pages. */
+enum class ReadingLength { Short, Long }
+
+/**
+ * What the library shows: one [level], narrowed by the chosen kinds, forms, themes, regions and
+ * lengths (any of the chosen in each group, every group that has a choice), unread texts only, and
+ * a search on the title, the English title and the author.
+ */
+data class ReadingFilter(
+    val level: Level? = null,
+    val query: String = "",
+    val kinds: Set<ReadingKind> = emptySet(),
+    val forms: Set<ReadingForm> = emptySet(),
+    val themes: Set<ReadingTheme> = emptySet(),
+    val regions: Set<Region> = emptySet(),
+    val lengths: Set<ReadingLength> = emptySet(),
+    val unreadOnly: Boolean = false,
+    val sort: ReadingSort = ReadingSort.Suggested,
+) {
+    /** How many groups have a choice, for the filter button's count; the level, search and sort don't count. */
+    val count: Int
+        get() = listOf(kinds, forms, themes, regions, lengths).count { it.isNotEmpty() } + (if (unreadOnly) 1 else 0)
+
+    fun cleared(): ReadingFilter = ReadingFilter(level = level, query = query, sort = sort)
+}
+
+val ReadingText.length: ReadingLength get() = if (paged) ReadingLength.Long else ReadingLength.Short
+
+/** France when the text has no region of its own: everything not from Québec is filed under France. */
+val ReadingText.from: Region get() = region ?: Region.France
+
+object ReadingLibrary {
+    /** The texts [filter] lets through, in its order. [read] holds the IDs of texts already read. */
+    fun apply(texts: List<ReadingText>, filter: ReadingFilter, read: Set<String>): List<ReadingText> {
+        val words = normalise(filter.query).split(' ').filter { it.isNotEmpty() }
+        val shown = texts.filter { t ->
+            (filter.level == null || t.level == filter.level) &&
+                (filter.kinds.isEmpty() || t.kind in filter.kinds) &&
+                (filter.forms.isEmpty() || t.form in filter.forms) &&
+                (filter.themes.isEmpty() || t.theme in filter.themes) &&
+                (filter.regions.isEmpty() || t.from in filter.regions) &&
+                (filter.lengths.isEmpty() || t.length in filter.lengths) &&
+                (!filter.unreadOnly || t.id !in read) &&
+                (words.isEmpty() || searchable(t).let { s -> words.all { it in s } })
+        }
+        return when (filter.sort) {
+            ReadingSort.Suggested -> shown
+            ReadingSort.Shortest -> shown.sortedBy { it.wordCount }
+            ReadingSort.Author -> shown.sortedWith(compareBy({ authorKey(it.author) }, { it.year }))
+            ReadingSort.Year -> shown.sortedBy { it.year }
+        }
+    }
+
+    /** The first text at [level] not yet read, in the suggested order. */
+    fun next(texts: List<ReadingText>, level: Level, read: Set<String>): ReadingText? =
+        texts.firstOrNull { it.level == level && it.id !in read }
+
+    /** Lower case, no accents, apostrophes and dashes as spaces, so « l’Étranger » finds « letranger » too. */
+    fun normalise(text: String): String =
+        stripAccents(text.lowercase()).replace(JOINS, " ").replace(SPACES, " ").trim()
+
+    private fun searchable(t: ReadingText): String {
+        val plain = normalise("${t.title} ${t.titleEn} ${t.author}")
+        // Elided words also match joined: « l etranger » and « letranger ».
+        return "$plain ${plain.replace(" ", "")}"
+    }
+
+    /**
+     * Sorts « Jean de La Fontaine » under L and « Victor Hugo » under H, by the last name. A hyphen
+     * keeps a name whole (Desbordes-Valmore under D), a name of several words that is not split is
+     * listed in [SURNAMES], and a body or anything else in [NOT_A_PERSON] sorts as it is written.
+     * A real name in brackets after a pen name is left out: « Fadette (Henriette Dessaulles) »
+     * sorts under F.
+     */
+    internal fun authorKey(author: String): String {
+        val credited = author.replace(BRACKETS, " ").trim()
+        val whole = normalise(credited)
+        if (whole in NOT_A_PERSON) return whole
+        SURNAMES.firstOrNull { " $whole ".contains(" $it ") }?.let { return it }
+        val name = stripAccents(credited.lowercase()).replace(APOSTROPHES, " ").split(' ').filter { it.isNotEmpty() }
+        val particle = setOf("de", "du", "des", "d", "la", "le")
+        val start = name.indexOfFirst { it in particle }.takeIf { it > 0 && it < name.lastIndex }
+        val last = if (start != null) name.drop(start).dropWhile { it == "de" || it == "d" || it == "du" }.joinToString(" ") else name.last()
+        return last
+    }
+
+    private val JOINS = Regex("[’'‐-]")
+    private val APOSTROPHES = Regex("[’']")
+    private val SPACES = Regex("\\s+")
+    private val BRACKETS = Regex("\\([^)]*\\)")
+    private val SURNAMES = listOf("leprince de beaumont", "aubert de gaspe", "marie de france", "christine de pizan")
+    private val NOT_A_PERSON = setOf(
+        "assemblee nationale constituante", "chanson populaire", "loi constitutionnelle du canada", "parlement francais",
+        "republique francaise",
+    )
+}

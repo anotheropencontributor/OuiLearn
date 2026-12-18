@@ -1,0 +1,281 @@
+# Builds and tests the iPhone and iPad app on a Mac: the shared modules' iOS targets and their tests
+# on the simulator, the app's tests on the simulator, and alongside them an unsigned .ipa as a
+# download on the run. The Release workflow calls it too and attaches the .ipa. The iOS targets are
+# only set up when Gradle gets -Pouilearn.ios=true, so the other workflows, and F-Droid, never
+# download the Kotlin/Native toolchain. See docs/IOS.md.
+name: iOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "core/**"
+      - "data/**"
+      - "ui/**"
+      - "ios/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - "app/src/main/assets/**"
+      - "app/src/main/res/raw/**"
+      - ".github/workflows/ios.yml"
+      - ".github/actions/android/**"
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: The commit to build, the draft release's target.
+        type: string
+        required: true
+      fresh:
+        description: Build without the Gradle cache, as releases do.
+        type: boolean
+        default: false
+      ipa_only:
+        description: Build only the .ipa. Releases pass it, since the tests run on the pull request and on the push of the commit.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-ios-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  shared:
+    name: Shared code on iOS
+    if: ${{ !inputs.ipa_only }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Pick the newest Xcode
+        run: |
+          newest=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          sudo xcode-select -s "$newest"
+          xcodebuild -version
+
+      # The Kotlin/Native compiler, its LLVM and the caches it compiles the libraries into, which
+      # every run would otherwise download and rebuild. Releases build without it, as without Gradle's.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ !inputs.fresh }}
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      - uses: ./.github/actions/android
+        with:
+          gradle-cache: ${{ inputs.fresh && 'false' || 'true' }}
+
+      - name: Test core and data on the iOS simulator
+        run: |
+          set -o pipefail
+          ./gradlew --stacktrace -Pouilearn.ios=true :core:iosSimulatorArm64Test :data:iosSimulatorArm64Test 2>&1 | tee build.log
+
+      - name: Summarise errors
+        if: failure()
+        run: python3 .github/scripts/annotate_errors.py build.log
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ios-test-reports
+          path: |
+            core/build/reports/
+            data/build/reports/
+          retention-days: 7
+
+  app:
+    name: App on the simulator
+    if: ${{ !inputs.ipa_only }}
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Pick the newest Xcode
+        run: |
+          newest=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          sudo xcode-select -s "$newest"
+          xcodebuild -version
+
+      # The Kotlin/Native compiler, its LLVM and the caches it compiles the libraries into, which
+      # every run would otherwise download and rebuild. Releases build without it, as without Gradle's.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ !inputs.fresh }}
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      - uses: ./.github/actions/android
+        with:
+          gradle-cache: ${{ inputs.fresh && 'false' || 'true' }}
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          ./gradlew -Pouilearn.ios=true :ios:writeVersionConfig
+          cd ios && xcodegen generate
+
+      - name: Test the app on the iPhone simulator
+        run: |
+          set -o pipefail
+          udid=$(python3 .github/scripts/pick_simulator.py iPhone)
+          xcodebuild test -project ios/OuiLearn.xcodeproj -scheme OuiLearn -destination "id=$udid" \
+            -derivedDataPath build/ios-simulator -skip-testing:OuiLearnScreens/LayoutTests \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log
+
+      - name: Summarise errors
+        if: failure()
+        run: python3 .github/scripts/annotate_errors.py build.log
+
+  # The layout check (ios/Screens/LayoutTests.swift), beside the tests rather than after them. Each
+  # of its runs is a step, since a test can't turn the simulator dark, change its text size or
+  # become an iPad: the step sets the simulator up and runs the one test made for it. A run that
+  # fails doesn't keep the next ones from being seen.
+  layout:
+    name: Layout check
+    if: ${{ !inputs.ipa_only }}
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Pick the newest Xcode
+        run: |
+          newest=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          sudo xcode-select -s "$newest"
+          xcodebuild -version
+
+      # What the app job saved: both build the simulator's debug framework.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ !inputs.fresh }}
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-app-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      - uses: ./.github/actions/android
+        with:
+          gradle-cache: ${{ inputs.fresh && 'false' || 'true' }}
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          ./gradlew -Pouilearn.ios=true :ios:writeVersionConfig
+          cd ios && xcodegen generate
+
+      - name: Build the app and its tests
+        id: build
+        run: |
+          set -o pipefail
+          udid=$(python3 .github/scripts/pick_simulator.py iPhone)
+          xcodebuild build-for-testing -project ios/OuiLearn.xcodeproj -scheme OuiLearn -destination "id=$udid" \
+            -derivedDataPath build/ios-simulator CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log
+
+      - name: French on an iPhone
+        run: |
+          set -o pipefail
+          udid=$(python3 .github/scripts/pick_simulator.py iPhone)
+          xcodebuild test-without-building -project ios/OuiLearn.xcodeproj -scheme OuiLearn -destination "id=$udid" \
+            -derivedDataPath build/ios-simulator -only-testing:OuiLearnScreens/LayoutTests/testFrench \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee -a build.log
+
+      - name: Québec French in the dark at a large text size
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          udid=$(python3 .github/scripts/pick_simulator.py iPhone)
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl ui "$udid" appearance dark
+          xcrun simctl ui "$udid" content_size accessibility-medium
+          xcodebuild test-without-building -project ios/OuiLearn.xcodeproj -scheme OuiLearn -destination "id=$udid" \
+            -derivedDataPath build/ios-simulator -only-testing:OuiLearnScreens/LayoutTests/testQuebecFrenchDarkLargeText \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee -a build.log
+
+      - name: An iPad held sideways
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          udid=$(python3 .github/scripts/pick_simulator.py iPad)
+          xcodebuild test-without-building -project ios/OuiLearn.xcodeproj -scheme OuiLearn -destination "id=$udid" \
+            -derivedDataPath build/ios-simulator -only-testing:OuiLearnScreens/LayoutTests/testPadSideways \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee -a build.log
+
+      - name: Summarise errors
+        if: failure()
+        run: python3 .github/scripts/annotate_errors.py build.log
+
+  # Beside the tests rather than after them: each builds its own Kotlin framework (the simulator's
+  # debug one and the device's release one), so neither waits for the other.
+  # Every change reaches main through a pull request whose run built the .ipa, and a release builds its
+  # own, so the push to main skips it. A release started by pushing a tag is a push too, and builds it.
+  ipa:
+    name: Unsigned .ipa
+    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main') }}
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Pick the newest Xcode
+        run: |
+          newest=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          sudo xcode-select -s "$newest"
+          xcodebuild -version
+
+      # The Kotlin/Native compiler, its LLVM and the caches it compiles the libraries into, which
+      # every run would otherwise download and rebuild. Releases build without it, as without Gradle's.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ !inputs.fresh }}
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ runner.arch }}-${{ github.job }}-${{ hashFiles('gradle/libs.versions.toml') }}
+
+      - uses: ./.github/actions/android
+        with:
+          gradle-cache: ${{ inputs.fresh && 'false' || 'true' }}
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          ./gradlew -Pouilearn.ios=true :ios:writeVersionConfig
+          cd ios && xcodegen generate
+
+      # Unsigned, so it installs on no device: it is the file App Store Connect gets once it is signed.
+      - name: Build the unsigned .ipa
+        run: |
+          set -o pipefail
+          xcodebuild build -project ios/OuiLearn.xcodeproj -scheme OuiLearn -configuration Release \
+            -destination generic/platform=iOS -derivedDataPath build/ios-device \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" 2>&1 | tee build.log
+          mkdir -p build/ipa/Payload
+          cp -R build/ios-device/Build/Products/Release-iphoneos/OuiLearn.app build/ipa/Payload/
+          (cd build/ipa && zip -qry ../OuiLearn.ipa Payload)
+          ls -l build/OuiLearn.ipa
+
+      - name: Summarise errors
+        if: failure()
+        run: python3 .github/scripts/annotate_errors.py build.log
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ouilearn-ios-ipa
+          path: build/OuiLearn.ipa
+          if-no-files-found: error
+          retention-days: ${{ inputs.ref && 1 || 7 }}

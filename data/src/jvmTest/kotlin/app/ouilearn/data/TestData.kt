@@ -1,0 +1,66 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.data.db.OuiDatabase
+import java.io.File
+import java.nio.file.Files
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.SupervisorJob
+
+/** A database that lives only for one test, on the same SQLite the desktop build would use. */
+fun memoryDatabase(): OuiDatabase =
+    OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
+        .setDriver(BundledSQLiteDriver())
+        .setQueryCoroutineContext(Dispatchers.IO)
+        .build()
+
+/** The progress stores on [db], saving in the background as the app does. */
+fun testProgress(db: OuiDatabase, today: () -> Long = { todayEpochDay() }) =
+    Progress(db, CoroutineScope(SupervisorJob() + Dispatchers.IO), today)
+
+/** A folder that is deleted when the JVM exits. */
+fun tempDir(): File = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
+
+/** A settings store in its own file, so each test starts from the defaults. */
+fun testSettingsStore(): DataStore<Preferences> {
+    val file = File(tempDir(), "settings.preferences_pb")
+    return PreferenceDataStoreFactory.create(produceFile = { file })
+}
+
+/** Reads the app's bundled assets straight from the source tree, as the APK would hold them. */
+class SourceAssets(private val root: File = assetsFolder()) : AssetLoader {
+    override fun read(path: String): String = File(root, path).readText()
+
+    companion object {
+        /** Gradle runs tests from the module folder; the assets live in the app module. */
+        fun assetsFolder(): File {
+            val here = File("").absoluteFile
+            return listOf(File(here, "../app/src/main/assets"), File(here, "app/src/main/assets"))
+                .first { it.isDirectory }.canonicalFile
+        }
+    }
+}
+
+/** Backups and exports as plain files, the way a desktop build would pick them. */
+object PlainFiles : DocumentFiles<File> {
+    override fun readStart(file: File, limit: Int): ByteArray = file.inputStream().use { it.readNBytes(limit) }
+
+    override fun write(file: File, bytes: ByteArray) = file.writeBytes(bytes)
+}

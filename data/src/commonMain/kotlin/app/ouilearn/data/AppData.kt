@@ -1,0 +1,180 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import app.ouilearn.data.db.OuiDatabase
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withTimeoutOrNull
+
+/**
+ * What every version of the app keeps about the learner: the database, the settings and the small
+ * preference stores, with the repositories over them, and the steps that change all of them at once
+ * (start-up, restore, reset). Each platform opens the files where it keeps them and passes them in.
+ *
+ * @param store opens the named preference store ("triage", "last_activity" and so on).
+ * @param beforeLoad runs before progress is first read, for a platform that moves older files in.
+ * @param log reports a start-up step that failed; the step is tried again on the next start.
+ */
+class AppData(
+    val database: OuiDatabase,
+    settingsStore: DataStore<Preferences>,
+    assets: AssetLoader,
+    files: DocumentFiles<String>,
+    versionName: String,
+    store: (name: String) -> KeyValueStore,
+    private val log: (message: String, error: Throwable) -> Unit,
+    beforeLoad: suspend () -> Unit = {},
+) : DataServices {
+    override val settings = SettingsRepository(settingsStore)
+
+    override val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    override val content = ContentRepository(assets)
+    override val deck = DeckRepository(database, settings, content)
+    override val study = StudyRepository(database)
+    override val stats = StatsRepository(database, settings)
+    override val triageHistory = TriageHistory(store(TRIAGE))
+
+    /** Keeps the latest settings warm, so a recreated screen has them from its first frame. */
+    override val settingsState: StateFlow<Settings?> = settings.settings.stateIn(scope, SharingStarted.Eagerly, null)
+
+    // Counts for the routine go by study day, which starts at the hour chosen in Settings.
+    val progress = Progress(database, scope) {
+        StudyDay(settingsState.value?.dayStartHour ?: Settings().dayStartHour).dayNumber(nowMillis())
+    }
+    override val genderHistory = progress.gender
+    override val lessonProgress = progress.lessons
+    override val activityProgress = progress.activity
+
+    init {
+        // Read once here, before the routine follows it, so every screen has progress from its
+        // first frame and the routine never sees an empty day that then fills up.
+        runBlockingIo {
+            beforeLoad()
+            progress.load()
+        }
+    }
+
+    override val conjugationSetup = ConjugationSetup(store(CONJUGATION))
+    override val phraseSetup = PhraseSetup(store(PHRASES))
+    override val lastActivity = LastActivityStore(store(LAST_ACTIVITY))
+    override val readingPositions = ReadingPositions(store(READING_POSITIONS))
+    override val deckReady = MutableStateFlow(false)
+    override val routine = RoutineTracker(database, settings, activityProgress, scope)
+    override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
+
+    /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */
+    val ids = IdUpdater(database, settings, progress, triageHistory, lastActivity, readingPositions, content::idChanges)
+
+    /**
+     * Moves progress to renamed IDs, then installs or updates the bundled decks. Either can fail
+     * without keeping the app from opening; both run again on the next start. Progress moves first,
+     * so a deck update finds it where the new content is.
+     */
+    fun start(): Job = scope.launch {
+        try {
+            ids.update()
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            log("Could not move progress to renamed IDs", e)
+        }
+        val installed = deck.installBundledDecks()
+        deckReady.value = true
+        // Only when the sentences arrive or change: on every start it would put back a sentence the
+        // learner took out of their new cards.
+        if (DeckRepository.SENTENCES_DECK in installed) {
+            try {
+                addPassedLessonSentences()
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                log("Could not add the sentences of passed lessons", e)
+            }
+        }
+    }
+
+    /**
+     * Replaces progress with a backup. The sorting history goes too: its undo would put back cards
+     * from before the restore.
+     */
+    override suspend fun restore(source: String, password: CharArray?) = replacingData {
+        backups.import(source, password)
+        // A backup from an older version can use IDs that have been renamed since.
+        ids.update()
+        addPassedLessonSentences()
+        triageHistory.clear()
+        lastActivity.clear()
+        readingPositions.clear()
+    }
+
+    /**
+     * Puts the sentences of passed lessons in the new cards when Sentences as cards is on. Lessons
+     * passed before an update that brought the setting, or in a restored backup, would otherwise
+     * never give theirs; sentences already there are left as they are.
+     */
+    suspend fun addPassedLessonSentences() {
+        if (settings.current().lessonCards) study.addLessonSentences(lessonProgress.passed)
+    }
+
+    /** Back to a fresh install; the platform then shows setup again. */
+    override suspend fun resetEverything() = replacingData {
+        backups.reset()
+        triageHistory.clear()
+        lastActivity.clear()
+        readingPositions.clear()
+        conjugationSetup.clear()
+        phraseSetup.clear()
+    }
+
+    private val replacing = Mutex()
+
+    /** Keeps a backup from reading the database while a restore or reset replaces it. */
+    suspend fun <T> withDataLock(block: suspend () -> T): T = replacing.withLock { block() }
+
+    /**
+     * Runs a restore or reset in the app's scope, one at a time. Leaving Settings halfway would
+     * otherwise stop it after the cards were replaced but before the lesson scores and settings.
+     */
+    private suspend fun replacingData(block: suspend () -> Unit) {
+        scope.async { replacing.withLock { block() } }.await()
+    }
+
+    /** Lets the last progress saves finish, then closes the database, for an app that is quitting. */
+    suspend fun close() {
+        withTimeoutOrNull(CLOSE_WAIT_MILLIS) { progress.flush() }
+        database.close()
+    }
+
+    companion object {
+        /** The preference stores' names, as they are on Android (docs/DATA.md). */
+        const val TRIAGE = "triage"
+        const val CONJUGATION = "conjugation_practice"
+        const val PHRASES = "phrase_practice"
+        const val LAST_ACTIVITY = "last_activity"
+        const val READING_POSITIONS = "reading_positions"
+
+        private const val CLOSE_WAIT_MILLIS = 3_000L
+    }
+}

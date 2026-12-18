@@ -1,0 +1,189 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui
+
+import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.reading.Reading
+import app.ouilearn.core.text.GrammarWords
+import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.WordForms
+import app.ouilearn.core.text.WordMarker
+import app.ouilearn.ui.components.FoundWord
+import app.ouilearn.ui.components.WordMarks
+import java.io.File
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class WordMarksTest {
+
+    private val deckDir: File = generateSequence(File("").canonicalFile) { it.parentFile }
+        .map { File(it, "app/src/main/assets/deck") }
+        .first { File(it, "reading.json").isFile }
+
+    private fun bundledMarker(): WordMarker {
+        val words = listOf("core.json", "frequency.json").flatMap { name ->
+            DeckParser.parse(File(deckDir, name).readText()).entries.map {
+                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All)
+            }
+        }
+        val forms = WordForms.parse(File(deckDir, "forms.json").readText())
+        val grammar = GrammarWords.markWords(GrammarWords.parse(File(deckDir, "grammar.json").readText()))
+        return WordMarker(words, forms, grammar)
+    }
+
+    @Test
+    fun glossaryOverlapNeverDropsSurroundingWords() {
+        val marker = bundledMarker()
+        // Simulate a glossary word « point » overlapping the multi-word span « n'y a point ».
+        val glossary = WordMarker(listOf(MarkWord("glossary:point", "point", "not at all", Level.C2)))
+        val marks = WordMarks(marker, glossary, Level.A1, emptySet(), underline = true)
+        val sentence = "Il n’y a point de hasard."
+        val found = marks.find(sentence)
+        val covered = BooleanArray(sentence.length)
+        for (fw in found) {
+            for (i in fw.start until fw.end) covered[i] = true
+        }
+        for (i in sentence.indices) {
+            if (sentence[i].isLetter()) {
+                assertTrue(
+                    "Letter '${sentence[i]}' at index $i in '$sentence' became unclickable; spans=${found.map { it.surface }}",
+                    covered[i],
+                )
+            }
+        }
+        assertTrue(found.any { it.surface == "point" && it.word?.id == "glossary:point" })
+        assertTrue(found.any { it.surface == "a" && it.word?.id == "lx-avoir-verb" })
+    }
+
+    /** « Repartit » shows the glossary's « repartir » (to reply), not the card for leaving again. */
+    @Test
+    fun aGlossaryTermInItsDictionaryFormCoversItsOtherForms() {
+        val marker = bundledMarker()
+        val reading = Reading.parse(File(deckDir, "reading.json").readText()).texts
+        fun found(id: String): List<FoundWord> {
+            val text = reading.first { it.id == id }
+            val marks = WordMarks(
+                marker, WordMarks.glossaryMarker(text.glossary, marker), Level.A1, emptySet(), underline = true,
+                lemmas = WordMarks.glossaryLemmas(text.glossary, marker),
+            )
+            return text.paragraphs.flatMap { marks.find(it.fr) }
+        }
+        assertTrue(found("lievre-tortue").any { it.surface == "Repartit" && it.word?.id == "glossary:repartir" && it.underline })
+        assertTrue(found("roses-de-saadi").any { it.surface == "embaumée" && it.word?.id == "glossary:embaumé" })
+        // A form the glossary copied from the text (« fût ») does not speak for every form of être.
+        assertTrue(found("discours-methode").any { it.surface == "est" && it.word?.id == "lx-etre-verb" })
+    }
+
+    /** A word of the decks opens its card in every bundled text, even where the text's glossary explains it. */
+    @Test
+    fun readingWordsInTheDeckOpenTheirCards() {
+        val marker = bundledMarker()
+        val reading = Reading.parse(File(deckDir, "reading.json").readText()).texts
+        val problems = mutableListOf<String>()
+        for (text in reading) {
+            val marks = WordMarks(
+                marker, WordMarks.glossaryMarker(text.glossary, marker), Level.A1, emptySet(), underline = true,
+                lemmas = WordMarks.glossaryLemmas(text.glossary, marker),
+            )
+            for (p in text.paragraphs) {
+                for (found in marks.find(p.fr)) {
+                    val id = found.word?.id
+                    if (id != null && !id.startsWith(WordMarks.GLOSSARY_PREFIX)) continue
+                    // A glossary word means what the text says; it opens a card that means the same.
+                    WordMarks.deckWord(found.surface, marker, found.word?.gloss)?.let { deck ->
+                        problems += "${text.id}: « ${found.surface} » opens as ${id ?: "unknown"}, not its card ${deck.id}"
+                    }
+                }
+            }
+        }
+        assertTrue(problems.joinToString("\n"), problems.isEmpty())
+
+        val fable = reading.first { it.id == "corbeau-renard-simple" }
+        val marks = WordMarks(marker, WordMarks.glossaryMarker(fable.glossary, marker), Level.A1, emptySet(), underline = true)
+        val found = fable.paragraphs.flatMap { marks.find(it.fr) }
+        assertTrue(found.any { it.surface == "corbeau" && it.word?.id == "lx-corbeau-noun" })
+        assertTrue(found.any { it.surface.lowercase() == "renard" && it.word?.id == "lx-renard-noun" })
+    }
+
+    @Test
+    fun aGlossaryWordInAnotherSenseKeepsTheTextsMeaning() {
+        assertTrue(WordMarks.sameMeaning("crow", "crow; raven"))
+        assertTrue(WordMarks.sameMeaning("a fox", "fox"))
+        assertFalse(WordMarks.sameMeaning("not at all", "point; dot"))
+    }
+
+    @Test
+    fun everyLetterInAllReadingPassagesAndLessonsIsTappable() {
+        val marker = bundledMarker()
+        val reading = Reading.parse(File(deckDir, "reading.json").readText()).texts
+        for (text in reading) {
+            val glossary = WordMarks.glossaryMarker(text.glossary, marker)
+            val marks = WordMarks(marker, glossary, Level.A1, emptySet(), underline = true)
+            for (p in text.paragraphs) {
+                val found = marks.find(p.fr)
+                val covered = BooleanArray(p.fr.length)
+                for (fw in found) {
+                    for (i in fw.start until fw.end) covered[i] = true
+                }
+                for (i in p.fr.indices) {
+                    if (p.fr[i].isLetter()) {
+                        assertTrue(
+                            "Uncovered letter '${p.fr[i]}' in reading '${text.id}' near '${p.fr.substring(maxOf(0, i - 10), minOf(p.fr.length, i + 10))}'",
+                            covered[i],
+                        )
+                    }
+                }
+            }
+        }
+
+        val lessons = Lessons.parse(File(deckDir, "lessons.json").readText()).lessons
+        val lessonMarks = WordMarks(marker, null, Level.A1, emptySet(), underline = true)
+        fun assertAllLettersTappable(source: String, fr: String) {
+            val found = lessonMarks.find(fr)
+            val covered = BooleanArray(fr.length)
+            for (fw in found) {
+                for (i in fw.start until fw.end) covered[i] = true
+            }
+            for (i in fr.indices) {
+                if (fr[i].isLetter()) {
+                    assertTrue(
+                        "Uncovered letter '${fr[i]}' in $source: '$fr'",
+                        covered[i],
+                    )
+                }
+            }
+        }
+        for (lesson in lessons) {
+            for (ex in lesson.examples) {
+                assertAllLettersTappable("lesson '${lesson.id}'", ex.fr)
+            }
+        }
+        for (deckName in listOf("core.json", "topics.json")) {
+            val entries = DeckParser.parse(File(deckDir, deckName).readText()).entries
+            for (entry in entries) {
+                for (ex in entry.examples) {
+                    assertAllLettersTappable("$deckName '${entry.id}'", ex.fr)
+                }
+            }
+        }
+        val mistakes = app.ouilearn.core.mistakes.Mistakes.parse(File(deckDir, "mistakes.json").readText()).mistakes
+        for (m in mistakes) {
+            for (ex in m.examples) {
+                assertAllLettersTappable("mistake '${m.id}' right", ex.right)
+            }
+        }
+    }
+}

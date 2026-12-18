@@ -1,0 +1,27 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen
+      placeholder: "1. Tap Study on Today\n2. Tap Good on the first card\n3. …"
+  - type: input
+    id: version
+    attributes:
+      label: App version, and Android version or desktop system
+      description: The app version is under Settings → Help and about → About OuiLearn
+  - type: checkboxes
+    id: contact
+    attributes:
+      label: Contact
+      options:
+        - label: I can be reached here about this and will answer follow-up questions
+          required: true

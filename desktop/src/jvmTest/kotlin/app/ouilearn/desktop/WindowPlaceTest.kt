@@ -1,0 +1,57 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import app.ouilearn.data.FileKeyValueStore
+import java.awt.Rectangle
+import java.io.File
+import java.nio.file.Files
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+
+class WindowPlaceTest {
+    private val laptop = Rectangle(0, 0, 1440, 900)
+
+    @Test
+    fun keepsAPlaceOnAScreen() {
+        val place = WindowPlace(100, 80, 1200, 800, false)
+        assertEquals(place, place.fitted(listOf(laptop)))
+    }
+
+    @Test
+    fun neverSmallerThanTheMinimumNorBiggerThanTheScreen() {
+        val tiny = WindowPlace(10, 10, 300, 200, false).fitted(listOf(laptop))
+        assertEquals(WindowPlace.MIN_WIDTH, tiny.width)
+        assertEquals(WindowPlace.MIN_HEIGHT, tiny.height)
+        val huge = WindowPlace(0, 0, 4000, 3000, false).fitted(listOf(laptop))
+        assertEquals(1440, huge.width)
+        assertEquals(900, huge.height)
+    }
+
+    @Test
+    fun aWindowLeftOnAMissingMonitorComesBackCentred() {
+        val place = WindowPlace(2000, 100, 1200, 800, true).fitted(listOf(laptop))
+        assertNull(place.x)
+        assertNull(place.y)
+        assertEquals(true, place.maximized)
+    }
+
+    @Test
+    fun readsBackWhatItSaved() {
+        val store = FileKeyValueStore(File(Files.createTempDirectory("ouilearn").toFile(), "desktop.json").path)
+        assertEquals(WindowPlace.DEFAULT, WindowPlace.read(store))
+        val place = WindowPlace(-40, 30, 900, 700, true)
+        place.save(store)
+        assertEquals(place, WindowPlace.read(store))
+    }
+}

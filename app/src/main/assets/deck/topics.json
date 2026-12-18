@@ -1,0 +1,8364 @@
+{
+ "id": "topics",
+ "version": 18,
+ "name": "Topics",
+ "license": "CC BY-SA 4.0",
+ "entries": [
+  {
+   "id": "tp-marraine",
+   "type": "word",
+   "level": "A2",
+   "term": "marraine",
+   "en": [
+    "godmother"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma marraine m'offre toujours un livre pour mon anniversaire.",
+     "en": "My godmother always gives me a book for my birthday."
+    }
+   ],
+   "notes": "The godfather is le parrain."
+  },
+  {
+   "id": "tp-ne",
+   "type": "word",
+   "level": "A1",
+   "term": "né",
+   "en": [
+    "born"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Je suis né à Lyon en 1998.",
+     "en": "I was born in Lyon in 1998."
+    }
+   ],
+   "notes": "From naître. Feminine: née. Être né is used for the date and place of birth.",
+   "feminine": [
+    "née"
+   ]
+  },
+  {
+   "id": "tp-divorce-adj",
+   "type": "word",
+   "level": "A2",
+   "term": "divorcé",
+   "en": [
+    "divorced"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Ses parents sont divorcés depuis longtemps.",
+     "en": "Their parents have been divorced for a long time."
+    }
+   ],
+   "feminine": [
+    "divorcée"
+   ]
+  },
+  {
+   "id": "tp-avoir-ans",
+   "type": "construction",
+   "level": "A1",
+   "term": "avoir … ans",
+   "en": [
+    "to be … years old"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai vingt-cinq ans.",
+     "en": "I'm twenty-five."
+    }
+   ],
+   "notes": "French uses avoir, not être, for age: not « je suis vingt-cinq »."
+  },
+  {
+   "id": "tp-demi-heure",
+   "type": "word",
+   "level": "A1",
+   "term": "demi-heure",
+   "en": [
+    "half an hour"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le bus passe toutes les demi-heures.",
+     "en": "The bus comes every half hour."
+    }
+   ],
+   "notes": "Une demi-heure, but une heure et demie: demi only agrees when it comes after the noun."
+  },
+  {
+   "id": "tp-clocher",
+   "type": "word",
+   "level": "B1",
+   "term": "clocher",
+   "en": [
+    "bell tower, steeple"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On voit le clocher de l'église depuis la route.",
+     "en": "You can see the church steeple from the road."
+    }
+   ]
+  },
+  {
+   "id": "tp-soldes",
+   "type": "word",
+   "level": "A2",
+   "term": "soldes",
+   "en": [
+    "the sales"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les soldes commencent mercredi.",
+     "en": "The sales start on Wednesday."
+    }
+   ],
+   "notes": "In France the dates of the winter and summer sales are set by law."
+  },
+  {
+   "id": "tp-baskets",
+   "type": "word",
+   "level": "A2",
+   "term": "baskets",
+   "en": [
+    "trainers, sneakers"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai acheté une nouvelle paire de baskets.",
+     "en": "I bought a new pair of trainers."
+    }
+   ],
+   "region": "fr",
+   "notes": "In Québec: des espadrilles. One shoe is une basket."
+  },
+  {
+   "id": "tp-sandale",
+   "type": "word",
+   "level": "A2",
+   "term": "sandale",
+   "en": [
+    "sandal"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il fait chaud, je mets des sandales.",
+     "en": "It's hot, I'm wearing sandals."
+    }
+   ]
+  },
+  {
+   "id": "tp-cordonnier",
+   "type": "word",
+   "level": "B1",
+   "term": "cordonnier",
+   "en": [
+    "shoe repairer, cobbler"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai porté mes bottes chez le cordonnier.",
+     "en": "I took my boots to the shoe repairer."
+    }
+   ],
+   "feminine": [
+    "cordonnière"
+   ]
+  },
+  {
+   "id": "tp-ca-fait-combien",
+   "type": "expression",
+   "level": "A1",
+   "term": "ça fait combien ?",
+   "en": [
+    "how much is that?",
+    "how much does that come to?"
+   ],
+   "examples": [
+    {
+     "fr": "Bonjour, ça fait combien pour les deux ?",
+     "en": "Hello, how much is it for both?"
+    }
+   ]
+  },
+  {
+   "id": "tp-quelle-taille",
+   "type": "expression",
+   "level": "A2",
+   "term": "vous faites quelle taille ?",
+   "en": [
+    "what size are you?"
+   ],
+   "examples": [
+    {
+     "fr": "Vous faites quelle taille ? — Du 38.",
+     "en": "What size are you? A 38."
+    }
+   ],
+   "notes": "For shoes, ask about la pointure: vous faites quelle pointure ?"
+  },
+  {
+   "id": "tp-grele",
+   "type": "word",
+   "level": "B1",
+   "term": "grêle",
+   "en": [
+    "hail"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La grêle a abîmé les vignes.",
+     "en": "The hail damaged the vines."
+    }
+   ],
+   "notes": "Il grêle: it's hailing."
+  },
+  {
+   "id": "tp-verglas",
+   "type": "word",
+   "level": "B1",
+   "term": "verglas",
+   "en": [
+    "black ice, glaze"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Attention, il y a du verglas sur la route.",
+     "en": "Careful, there's black ice on the road."
+    }
+   ]
+  },
+  {
+   "id": "tp-impermeable",
+   "type": "word",
+   "level": "A2",
+   "term": "imperméable",
+   "en": [
+    "raincoat"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Prends ton imperméable, il va pleuvoir.",
+     "en": "Take your raincoat, it's going to rain."
+    }
+   ],
+   "notes": "As an adjective: waterproof."
+  },
+  {
+   "id": "tp-ensoleille",
+   "type": "word",
+   "level": "A2",
+   "term": "ensoleillé",
+   "en": [
+    "sunny"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Demain, le temps sera ensoleillé.",
+     "en": "Tomorrow will be sunny."
+    }
+   ],
+   "feminine": [
+    "ensoleillée"
+   ]
+  },
+  {
+   "id": "tp-nuageux",
+   "type": "word",
+   "level": "A2",
+   "term": "nuageux",
+   "en": [
+    "cloudy"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Le ciel est nuageux ce matin.",
+     "en": "The sky is cloudy this morning."
+    }
+   ],
+   "feminine": [
+    "nuageuse"
+   ]
+  },
+  {
+   "id": "tp-pluvieux",
+   "type": "word",
+   "level": "A2",
+   "term": "pluvieux",
+   "en": [
+    "rainy, wet"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "L'automne a été très pluvieux.",
+     "en": "The autumn was very wet."
+    }
+   ],
+   "feminine": [
+    "pluvieuse"
+   ]
+  },
+  {
+   "id": "tp-averse",
+   "type": "word",
+   "level": "B1",
+   "term": "averse",
+   "en": [
+    "shower (of rain)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Des averses sont prévues dans l'après-midi.",
+     "en": "Showers are expected in the afternoon."
+    }
+   ]
+  },
+  {
+   "id": "tp-orageux",
+   "type": "word",
+   "level": "B1",
+   "term": "orageux",
+   "en": [
+    "stormy, thundery"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Le temps est lourd et orageux.",
+     "en": "The weather is close and thundery."
+    }
+   ],
+   "feminine": [
+    "orageuse"
+   ]
+  },
+  {
+   "id": "tp-il-fait-beau",
+   "type": "construction",
+   "level": "A1",
+   "term": "il fait beau",
+   "en": [
+    "the weather is nice"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait beau aujourd'hui, on mange dehors ?",
+     "en": "The weather's nice today, shall we eat outside?"
+    }
+   ],
+   "notes": "Weather uses il fait: il fait chaud, froid, mauvais, il fait 20 degrés. But il pleut, il neige, il y a du vent."
+  },
+  {
+   "id": "tp-echecs",
+   "type": "word",
+   "level": "A2",
+   "term": "échecs",
+   "en": [
+    "chess"
+   ],
+   "gender": "mpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On joue aux échecs le dimanche.",
+     "en": "We play chess on Sundays."
+    }
+   ],
+   "notes": "Always plural for the game: jouer aux échecs."
+  },
+  {
+   "id": "tp-jardinage",
+   "type": "word",
+   "level": "A2",
+   "term": "jardinage",
+   "en": [
+    "gardening"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon grand-père adore le jardinage.",
+     "en": "My grandfather loves gardening."
+    }
+   ]
+  },
+  {
+   "id": "tp-bricolage",
+   "type": "word",
+   "level": "B1",
+   "term": "bricolage",
+   "en": [
+    "DIY, odd jobs around the house"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il fait du bricolage tout le week-end.",
+     "en": "He does DIY all weekend."
+    }
+   ],
+   "notes": "Bricoler: to do odd jobs, to tinker."
+  },
+  {
+   "id": "tp-musculation",
+   "type": "word",
+   "level": "B1",
+   "term": "musculation",
+   "en": [
+    "weight training, bodybuilding"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Elle fait de la musculation deux fois par semaine.",
+     "en": "She does weight training twice a week."
+    }
+   ],
+   "notes": "Often shortened to la muscu."
+  },
+  {
+   "id": "tp-tricot",
+   "type": "word",
+   "level": "B1",
+   "term": "tricot",
+   "en": [
+    "knitting",
+    "knitted top"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma sœur s'est mise au tricot.",
+     "en": "My sister has taken up knitting."
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-du-sport",
+   "type": "construction",
+   "level": "A1",
+   "term": "faire du sport",
+   "en": [
+    "to do sport, to exercise"
+   ],
+   "examples": [
+    {
+     "fr": "Je fais du sport tous les matins.",
+     "en": "I exercise every morning."
+    }
+   ],
+   "notes": "Faire de + a sport (faire du vélo, de la natation); jouer à + a game (jouer au foot, aux cartes); jouer de + an instrument (jouer du piano)."
+  },
+  {
+   "id": "tp-supporter",
+   "type": "word",
+   "level": "B1",
+   "term": "supporter",
+   "en": [
+    "supporter, fan (of a team)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les supporters ont chanté pendant tout le match.",
+     "en": "The fans sang all through the match."
+    }
+   ]
+  },
+  {
+   "id": "tp-flipper",
+   "type": "word",
+   "level": "B2",
+   "term": "flipper",
+   "en": [
+    "pinball machine",
+    "pinball"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il passait ses après-midi à jouer au flipper dans un café.",
+     "en": "He spent his afternoons playing pinball in a café."
+    }
+   ]
+  },
+  {
+   "id": "tp-salarie",
+   "type": "word",
+   "level": "B1",
+   "term": "salarié",
+   "en": [
+    "employee",
+    "salaried worker"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'entreprise compte deux cents salariés.",
+     "en": "The company has two hundred employees."
+    }
+   ],
+   "notes": "Feminine: salariée.",
+   "feminine": [
+    "salariée"
+   ]
+  },
+  {
+   "id": "tp-cv",
+   "type": "word",
+   "level": "A2",
+   "term": "CV",
+   "en": [
+    "CV",
+    "résumé"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Envoyez votre CV et une lettre de motivation.",
+     "en": "Send your CV and a cover letter."
+    }
+   ],
+   "variants": [
+    {
+     "term": "curriculum vitæ",
+     "gender": "m",
+     "register": "soutenu"
+    }
+   ]
+  },
+  {
+   "id": "tp-horaires",
+   "type": "word",
+   "level": "A2",
+   "term": "horaires",
+   "en": [
+    "working hours",
+    "schedule, timetable"
+   ],
+   "gender": "mpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai des horaires décalés cette semaine.",
+     "en": "I'm working unusual hours this week."
+    }
+   ]
+  },
+  {
+   "id": "tp-echeance",
+   "type": "word",
+   "level": "B2",
+   "term": "échéance",
+   "en": [
+    "deadline",
+    "due date"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'échéance approche et rien n'est prêt.",
+     "en": "The deadline is getting close and nothing is ready."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "date limite"
+    },
+    {
+     "term": "délai"
+    }
+   ]
+  },
+  {
+   "id": "tp-lettre-de-motivation",
+   "type": "word",
+   "level": "B1",
+   "term": "lettre de motivation",
+   "en": [
+    "a cover letter"
+   ],
+   "examples": [
+    {
+     "fr": "Chaque candidature doit comprendre une lettre de motivation.",
+     "en": "Every application must include a cover letter."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-teletravail",
+   "type": "word",
+   "level": "B1",
+   "term": "télétravail",
+   "en": [
+    "working from home",
+    "remote work"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis en télétravail le lundi et le vendredi.",
+     "en": "I work from home on Mondays and Fridays."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-faire-des-heures-sup",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire des heures sup",
+   "en": [
+    "to work overtime"
+   ],
+   "examples": [
+    {
+     "fr": "Ce mois-ci, j'ai fait pas mal d'heures sup.",
+     "en": "I did quite a bit of overtime this month."
+    }
+   ],
+   "register": "familier",
+   "variants": [
+    {
+     "term": "faire des heures supplémentaires",
+     "register": "courant"
+    }
+   ]
+  },
+  {
+   "id": "tp-poser-un-conge",
+   "type": "expression",
+   "level": "B1",
+   "term": "poser un jour de congé",
+   "en": [
+    "to take a day off",
+    "to book a day off"
+   ],
+   "examples": [
+    {
+     "fr": "Je vais poser un jour de congé vendredi.",
+     "en": "I'm going to take Friday off."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "prendre un congé"
+    }
+   ]
+  },
+  {
+   "id": "tp-etre-debordee",
+   "type": "expression",
+   "level": "B1",
+   "term": "être débordé(e)",
+   "en": [
+    "to be swamped",
+    "to be snowed under"
+   ],
+   "examples": [
+    {
+     "fr": "Désolé, je suis débordé cette semaine.",
+     "en": "Sorry, I'm swamped this week."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "avoir du pain sur la planche",
+     "register": "familier"
+    },
+    {
+     "term": "être dans le jus",
+     "register": "familier"
+    },
+    {
+     "term": "être dans le rush",
+     "register": "familier",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-le-point",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire le point",
+   "en": [
+    "to take stock",
+    "to go over where things stand"
+   ],
+   "examples": [
+    {
+     "fr": "On se voit demain pour faire le point sur le projet.",
+     "en": "Let's meet tomorrow to go over where the project stands."
+    }
+   ]
+  },
+  {
+   "id": "tp-ordre-du-jour",
+   "type": "word",
+   "level": "B2",
+   "term": "ordre du jour",
+   "en": [
+    "the agenda (of a meeting)"
+   ],
+   "examples": [
+    {
+     "fr": "Le budget est le premier point à l'ordre du jour.",
+     "en": "The budget is the first item on the agenda."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-je-me-permets-de-vous-relancer",
+   "type": "expression",
+   "level": "B2",
+   "term": "je me permets de vous relancer",
+   "en": [
+    "I'm following up on my previous message",
+    "just a gentle reminder"
+   ],
+   "examples": [
+    {
+     "fr": "Bonjour, je me permets de vous relancer au sujet de ma candidature.",
+     "en": "Hello, I'm following up regarding my application."
+    }
+   ],
+   "register": "soutenu",
+   "notes": "Standard opening for a polite follow-up email.",
+   "uses": [
+    "promise"
+   ]
+  },
+  {
+   "id": "tp-cordialement",
+   "type": "expression",
+   "level": "A2",
+   "term": "cordialement",
+   "en": [
+    "kind regards",
+    "best regards"
+   ],
+   "examples": [
+    {
+     "fr": "Dans l'attente de votre réponse, cordialement, Julie Martin.",
+     "en": "Looking forward to your reply. Kind regards, Julie Martin."
+    }
+   ],
+   "notes": "The everyday sign-off for work emails. « Bien à vous » is a little warmer; « Veuillez agréer… » is for formal letters."
+  },
+  {
+   "id": "tp-poser-sa-candidature",
+   "type": "expression",
+   "level": "B1",
+   "term": "poser sa candidature",
+   "en": [
+    "to apply (for a job)",
+    "to put oneself forward"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai posé ma candidature pour le poste de comptable.",
+     "en": "I applied for the accountant job."
+    }
+   ],
+   "notes": "Postuler à un poste means the same. Not « appliquer », which is to apply a rule, a method or a cream."
+  },
+  {
+   "id": "tp-entretien-d-embauche",
+   "type": "word",
+   "level": "A2",
+   "term": "entretien d'embauche",
+   "en": [
+    "a job interview"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai un entretien d'embauche jeudi matin.",
+     "en": "I have a job interview on Thursday morning."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-compte-rendu",
+   "type": "word",
+   "level": "B1",
+   "term": "compte rendu",
+   "en": [
+    "report",
+    "minutes (of a meeting)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Qui rédige le compte rendu de la réunion ?",
+     "en": "Who is writing up the minutes of the meeting?"
+    }
+   ]
+  },
+  {
+   "id": "tp-remuneration",
+   "type": "word",
+   "level": "B2",
+   "term": "rémunération",
+   "en": [
+    "pay",
+    "remuneration"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La rémunération dépend de l'expérience.",
+     "en": "Pay depends on experience."
+    }
+   ]
+  },
+  {
+   "id": "tp-filiale",
+   "type": "word",
+   "level": "B2",
+   "term": "filiale",
+   "en": [
+    "subsidiary (company)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le groupe a une filiale au Canada.",
+     "en": "The group has a subsidiary in Canada."
+    }
+   ]
+  },
+  {
+   "id": "tp-interim",
+   "type": "word",
+   "level": "B2",
+   "term": "intérim",
+   "en": [
+    "temping, temporary agency work",
+    "interim (period)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il travaille en intérim depuis six mois.",
+     "en": "He has been temping for six months."
+    }
+   ]
+  },
+  {
+   "id": "tp-alternance",
+   "type": "word",
+   "level": "B2",
+   "term": "alternance",
+   "en": [
+    "work-study (alternating between school and a company)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Elle fait son master en alternance.",
+     "en": "She is doing her master's as a work-study programme."
+    }
+   ],
+   "region": "fr"
+  },
+  {
+   "id": "tp-motive",
+   "type": "word",
+   "level": "A2",
+   "term": "motivé",
+   "en": [
+    "motivated"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Nous cherchons une personne motivée.",
+     "en": "We are looking for a motivated person."
+    }
+   ],
+   "feminine": [
+    "motivée"
+   ]
+  },
+  {
+   "id": "tp-polyvalent",
+   "type": "word",
+   "level": "B2",
+   "term": "polyvalent",
+   "en": [
+    "versatile",
+    "multi-skilled"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Le poste demande quelqu'un de polyvalent.",
+     "en": "The job needs someone versatile."
+    }
+   ],
+   "feminine": [
+    "polyvalente"
+   ]
+  },
+  {
+   "id": "tp-deleguer",
+   "type": "word",
+   "level": "B2",
+   "term": "déléguer",
+   "en": [
+    "to delegate"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Un bon chef sait déléguer.",
+     "en": "A good manager knows how to delegate."
+    }
+   ]
+  },
+  {
+   "id": "tp-anciennete",
+   "type": "word",
+   "level": "B2",
+   "term": "ancienneté",
+   "en": [
+    "seniority, length of service"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les congés augmentent avec l'ancienneté.",
+     "en": "Leave goes up with length of service."
+    }
+   ]
+  },
+  {
+   "id": "tp-retraite-personne",
+   "type": "word",
+   "level": "B1",
+   "term": "retraité",
+   "en": [
+    "retired person, retiree"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon père est retraité depuis l'an dernier.",
+     "en": "My father has been retired since last year."
+    }
+   ],
+   "notes": "Feminine: retraitée.",
+   "feminine": [
+    "retraitée"
+   ]
+  },
+  {
+   "id": "tp-cotisation",
+   "type": "word",
+   "level": "B2",
+   "term": "cotisation",
+   "en": [
+    "contribution (to social security or a pension)",
+    "membership fee"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les cotisations sont prélevées sur le salaire.",
+     "en": "Contributions are taken out of your salary."
+    }
+   ]
+  },
+  {
+   "id": "tp-classeur",
+   "type": "word",
+   "level": "A2",
+   "term": "classeur",
+   "en": [
+    "ring binder",
+    "filing cabinet"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Range ces feuilles dans le classeur.",
+     "en": "Put these sheets in the binder."
+    }
+   ],
+   "notes": "In Québec, a ring binder is un cartable, and un classeur is a filing cabinet."
+  },
+  {
+   "id": "tp-photocopieuse",
+   "type": "word",
+   "level": "B1",
+   "term": "photocopieuse",
+   "en": [
+    "photocopier"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La photocopieuse est encore en panne.",
+     "en": "The photocopier is broken again."
+    }
+   ]
+  },
+  {
+   "id": "tp-urgences",
+   "type": "word",
+   "level": "A2",
+   "term": "urgences",
+   "en": [
+    "A&E",
+    "the emergency room"
+   ],
+   "examples": [
+    {
+     "fr": "On l'a emmené aux urgences cette nuit.",
+     "en": "They took him to A&E last night."
+    }
+   ],
+   "gender": "fpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-prendre-rendez-vous",
+   "type": "expression",
+   "level": "A2",
+   "term": "prendre rendez-vous",
+   "en": [
+    "to make an appointment"
+   ],
+   "examples": [
+    {
+     "fr": "Je voudrais prendre rendez-vous avec le docteur Leroy.",
+     "en": "I'd like to make an appointment with Dr Leroy."
+    }
+   ]
+  },
+  {
+   "id": "tp-avoir-mal-a",
+   "type": "construction",
+   "level": "A1",
+   "term": "avoir mal à…",
+   "en": [
+    "to have a pain in…",
+    "…hurts"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai mal à la tête depuis ce matin.",
+     "en": "I've had a headache since this morning."
+    },
+    {
+     "fr": "Elle a mal au dos.",
+     "en": "Her back hurts."
+    }
+   ],
+   "notes": "à + le = au, à + les = aux: j'ai mal au ventre, aux dents."
+  },
+  {
+   "id": "tp-se-sentir-mal",
+   "type": "expression",
+   "level": "A2",
+   "term": "ne pas se sentir bien",
+   "en": [
+    "to feel unwell",
+    "not to feel well"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne me sens pas très bien, je rentre chez moi.",
+     "en": "I don't feel very well, I'm going home."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être patraque",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "filer un mauvais coton",
+     "register": "familier"
+    },
+    {
+     "term": "ne pas filer",
+     "register": "familier",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "tp-arret-maladie",
+   "type": "word",
+   "level": "B1",
+   "term": "arrêt maladie",
+   "en": [
+    "sick leave",
+    "a sick note"
+   ],
+   "examples": [
+    {
+     "fr": "Le médecin m'a mis en arrêt maladie pour une semaine.",
+     "en": "The doctor signed me off sick for a week."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "variants": [
+    {
+     "term": "congé de maladie",
+     "gender": "m",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "tp-generaliste",
+   "type": "word",
+   "level": "B1",
+   "term": "médecin généraliste",
+   "en": [
+    "a GP",
+    "a family doctor"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut d'abord voir votre généraliste.",
+     "en": "You need to see your GP first."
+    }
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "variants": [
+    {
+     "term": "médecin de famille",
+     "gender": "m",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "tp-carte-vitale",
+   "type": "word",
+   "level": "B1",
+   "term": "carte Vitale",
+   "en": [
+    "health insurance card"
+   ],
+   "examples": [
+    {
+     "fr": "Vous avez votre carte Vitale ?",
+     "en": "Do you have your health card?"
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "region": "fr",
+   "variants": [
+    {
+     "term": "carte d'assurance maladie",
+     "gender": "f",
+     "region": "qc",
+     "note": "Often called « la carte soleil »."
+    }
+   ]
+  },
+  {
+   "id": "tp-attraper-froid",
+   "type": "expression",
+   "level": "A2",
+   "term": "attraper froid",
+   "en": [
+    "to catch a cold",
+    "to catch a chill"
+   ],
+   "examples": [
+    {
+     "fr": "Mets un manteau, tu vas attraper froid.",
+     "en": "Put a coat on, you'll catch a cold."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "prendre froid"
+    }
+   ]
+  },
+  {
+   "id": "tp-se-faire-vacciner",
+   "type": "expression",
+   "level": "B1",
+   "term": "se faire vacciner",
+   "en": [
+    "to get vaccinated"
+   ],
+   "examples": [
+    {
+     "fr": "Je me suis fait vacciner contre la grippe.",
+     "en": "I got my flu jab."
+    }
+   ]
+  },
+  {
+   "id": "tp-etre-enceinte",
+   "type": "expression",
+   "level": "A2",
+   "term": "être enceinte",
+   "en": [
+    "to be pregnant"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est enceinte de cinq mois.",
+     "en": "She's five months pregnant."
+    }
+   ]
+  },
+  {
+   "id": "tp-prise-de-sang",
+   "type": "word",
+   "level": "B1",
+   "term": "prise de sang",
+   "en": [
+    "a blood test"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut faire une prise de sang à jeun.",
+     "en": "The blood test has to be done on an empty stomach."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-se-casser",
+   "type": "expression",
+   "level": "A2",
+   "term": "se casser (le bras, la jambe…)",
+   "en": [
+    "to break (one's arm, leg…)"
+   ],
+   "examples": [
+    {
+     "fr": "Il s'est cassé la jambe au ski.",
+     "en": "He broke his leg skiing."
+    }
+   ],
+   "notes": "French uses the definite article for body parts: se casser la jambe, not « sa jambe ».",
+   "synonyms": [
+    {
+     "term": "se fracturer",
+     "register": "soutenu"
+    }
+   ]
+  },
+  {
+   "id": "tp-angine",
+   "type": "word",
+   "level": "B1",
+   "term": "angine",
+   "en": [
+    "throat infection, tonsillitis, strep throat"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il a une angine, il doit rester au lit.",
+     "en": "He has a throat infection and has to stay in bed."
+    }
+   ],
+   "notes": "Not angina: the heart condition is une angine de poitrine."
+  },
+  {
+   "id": "tp-entorse",
+   "type": "word",
+   "level": "B1",
+   "term": "entorse",
+   "en": [
+    "sprain"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Je me suis fait une entorse à la cheville.",
+     "en": "I sprained my ankle."
+    }
+   ]
+  },
+  {
+   "id": "tp-mutuelle",
+   "type": "word",
+   "level": "B1",
+   "term": "mutuelle",
+   "en": [
+    "top-up health insurance"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ma mutuelle rembourse une partie des lunettes.",
+     "en": "My top-up insurance pays back part of the cost of glasses."
+    }
+   ],
+   "region": "fr",
+   "notes": "It pays what the state health insurance (la Sécurité sociale) does not."
+  },
+  {
+   "id": "tp-sage-femme",
+   "type": "word",
+   "level": "B1",
+   "term": "sage-femme",
+   "en": [
+    "midwife"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La sage-femme a suivi toute la grossesse.",
+     "en": "The midwife followed the whole pregnancy."
+    }
+   ],
+   "notes": "Plural: sages-femmes. The word is also used for men who do the job."
+  },
+  {
+   "id": "tp-radiographie",
+   "type": "word",
+   "level": "B1",
+   "term": "radiographie",
+   "en": [
+    "X-ray (the exam or the image)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le médecin a demandé une radiographie du poignet.",
+     "en": "The doctor asked for an X-ray of the wrist."
+    }
+   ],
+   "notes": "Often shortened to une radio."
+  },
+  {
+   "id": "tp-kinesitherapeute",
+   "type": "word",
+   "level": "B2",
+   "term": "kinésithérapeute",
+   "en": [
+    "physiotherapist, physical therapist"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Après l'opération, il voit un kinésithérapeute deux fois par semaine.",
+     "en": "After the operation he sees a physiotherapist twice a week."
+    }
+   ],
+   "region": "fr",
+   "notes": "Usually shortened to kiné. In Québec: physiothérapeute, or physio."
+  },
+  {
+   "id": "tp-ophtalmologue",
+   "type": "word",
+   "level": "B2",
+   "term": "ophtalmologue",
+   "en": [
+    "eye doctor, ophthalmologist"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai rendez-vous chez l'ophtalmologue mardi.",
+     "en": "I have an eye doctor's appointment on Tuesday."
+    }
+   ],
+   "notes": "Often shortened to ophtalmo. In Québec, routine eye tests are usually done by an optométriste."
+  },
+  {
+   "id": "tp-tension-arterielle",
+   "type": "word",
+   "level": "B2",
+   "term": "tension artérielle",
+   "en": [
+    "blood pressure"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'infirmière prend votre tension artérielle.",
+     "en": "The nurse takes your blood pressure."
+    }
+   ],
+   "notes": "Day to day, people just say la tension: avoir de la tension, to have high blood pressure."
+  },
+  {
+   "id": "tp-hebergement",
+   "type": "word",
+   "level": "B1",
+   "term": "hébergement",
+   "en": [
+    "accommodation",
+    "lodging"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'hébergement est compris dans le prix.",
+     "en": "Accommodation is included in the price."
+    }
+   ]
+  },
+  {
+   "id": "tp-composter",
+   "type": "expression",
+   "level": "B1",
+   "term": "composter son billet",
+   "en": [
+    "to validate one's ticket"
+   ],
+   "examples": [
+    {
+     "fr": "N'oubliez pas de composter votre billet avant de monter.",
+     "en": "Don't forget to validate your ticket before boarding."
+    }
+   ],
+   "region": "fr",
+   "variants": [
+    {
+     "term": "valider son billet"
+    }
+   ],
+   "notes": "Paper train tickets used to be stamped in yellow machines on the platform. SNCF has removed most of them and e-tickets never needed it, so you'll mostly see the word on older signs."
+  },
+  {
+   "id": "tp-rater-le-train",
+   "type": "expression",
+   "level": "A2",
+   "term": "rater son train",
+   "en": [
+    "to miss one's train"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai raté mon train de deux minutes.",
+     "en": "I missed my train by two minutes."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "manquer son train",
+     "register": "courant"
+    },
+    {
+     "term": "louper son train",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-escale",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire escale",
+   "en": [
+    "to stop over",
+    "to have a layover"
+   ],
+   "examples": [
+    {
+     "fr": "On fait escale à Montréal avant Paris.",
+     "en": "We have a layover in Montreal before Paris."
+    }
+   ]
+  },
+  {
+   "id": "tp-enregistrer-bagages",
+   "type": "expression",
+   "level": "B1",
+   "term": "enregistrer ses bagages",
+   "en": [
+    "to check in one's luggage"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut enregistrer les bagages une heure avant le vol.",
+     "en": "Luggage must be checked in an hour before the flight."
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-du-stop",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire du stop",
+   "en": [
+    "to hitchhike"
+   ],
+   "examples": [
+    {
+     "fr": "Ils ont traversé la France en faisant du stop.",
+     "en": "They hitchhiked across France."
+    }
+   ],
+   "register": "familier",
+   "variants": [
+    {
+     "term": "faire de l'auto-stop",
+     "register": "courant"
+    },
+    {
+     "term": "faire du pouce",
+     "register": "familier",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "tp-c-est-par-ou",
+   "type": "expression",
+   "level": "A1",
+   "term": "c'est par où ?",
+   "en": [
+    "which way is it?"
+   ],
+   "examples": [
+    {
+     "fr": "Excusez-moi, la gare, c'est par où ?",
+     "en": "Excuse me, which way is the station?"
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "pourriez-vous m'indiquer… ?",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "help"
+   ]
+  },
+  {
+   "id": "tp-tout-droit",
+   "type": "expression",
+   "level": "A1",
+   "term": "tout droit",
+   "en": [
+    "straight ahead",
+    "straight on"
+   ],
+   "examples": [
+    {
+     "fr": "Continuez tout droit, puis tournez à gauche.",
+     "en": "Keep going straight, then turn left."
+    }
+   ],
+   "pos": "adverbe"
+  },
+  {
+   "id": "tp-heure-de-pointe",
+   "type": "word",
+   "level": "B1",
+   "term": "heure de pointe",
+   "en": [
+    "rush hour"
+   ],
+   "examples": [
+    {
+     "fr": "Évite le métro à l'heure de pointe.",
+     "en": "Avoid the metro at rush hour."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-escale",
+   "type": "word",
+   "level": "B1",
+   "term": "escale",
+   "en": [
+    "stopover, layover"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le vol fait une escale à Montréal.",
+     "en": "The flight has a stopover in Montréal."
+    }
+   ]
+  },
+  {
+   "id": "tp-tramway",
+   "type": "word",
+   "level": "A2",
+   "term": "tramway",
+   "en": [
+    "tram, streetcar"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Prenez le tramway jusqu'au centre.",
+     "en": "Take the tram to the centre."
+    }
+   ],
+   "notes": "Often shortened to tram."
+  },
+  {
+   "id": "tp-peage",
+   "type": "word",
+   "level": "B1",
+   "term": "péage",
+   "en": [
+    "toll",
+    "toll booth"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il y a un péage sur cette autoroute.",
+     "en": "There is a toll on this motorway."
+    }
+   ]
+  },
+  {
+   "id": "tp-pieton",
+   "type": "word",
+   "level": "A2",
+   "term": "piéton",
+   "en": [
+    "pedestrian"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Cette rue est réservée aux piétons.",
+     "en": "This street is for pedestrians only."
+    }
+   ],
+   "feminine": [
+    "piétonne"
+   ]
+  },
+  {
+   "id": "tp-rond-point",
+   "type": "word",
+   "level": "A2",
+   "term": "rond-point",
+   "en": [
+    "roundabout, traffic circle"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Au rond-point, prenez la deuxième sortie.",
+     "en": "At the roundabout, take the second exit."
+    }
+   ]
+  },
+  {
+   "id": "tp-chips",
+   "type": "word",
+   "level": "A2",
+   "term": "chips",
+   "en": [
+    "crisps (UK), potato chips (US)"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On a acheté des chips et des boissons pour la soirée.",
+     "en": "We bought crisps and drinks for the party."
+    }
+   ],
+   "notes": "Not chips as in fish and chips: those are des frites. In Québec, also des croustilles."
+  },
+  {
+   "id": "tp-cafetiere",
+   "type": "word",
+   "level": "A2",
+   "term": "cafetière",
+   "en": [
+    "coffee maker",
+    "coffee pot"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il reste du café dans la cafetière.",
+     "en": "There's some coffee left in the pot."
+    }
+   ]
+  },
+  {
+   "id": "tp-a-point",
+   "type": "expression",
+   "level": "A2",
+   "term": "à point",
+   "en": [
+    "medium (steak)"
+   ],
+   "examples": [
+    {
+     "fr": "Un steak à point, s'il vous plaît.",
+     "en": "A medium steak, please."
+    }
+   ],
+   "notes": "From least to most cooked: bleu, saignant, à point, bien cuit.",
+   "uses": [
+    "order"
+   ]
+  },
+  {
+   "id": "tp-faire-les-courses",
+   "type": "expression",
+   "level": "A1",
+   "term": "faire les courses",
+   "en": [
+    "to do the shopping",
+    "to go grocery shopping"
+   ],
+   "examples": [
+    {
+     "fr": "Je fais les courses le samedi matin.",
+     "en": "I do the shopping on Saturday mornings."
+    }
+   ],
+   "variants": [
+    {
+     "term": "faire l'épicerie",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "tp-avoir-un-petit-creux",
+   "type": "expression",
+   "level": "B1",
+   "term": "avoir un petit creux",
+   "en": [
+    "to feel a bit peckish"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai un petit creux, il reste du pain ?",
+     "en": "I'm a bit peckish, is there any bread left?"
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "avoir faim"
+    },
+    {
+     "term": "avoir la dalle",
+     "register": "familier",
+     "region": "fr",
+     "note": "Very hungry."
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-revenir",
+   "type": "expression",
+   "level": "B2",
+   "term": "faire revenir",
+   "en": [
+    "to brown",
+    "to sauté"
+   ],
+   "examples": [
+    {
+     "fr": "Faites revenir les oignons dans un peu de beurre.",
+     "en": "Brown the onions in a little butter."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire dorer"
+    }
+   ]
+  },
+  {
+   "id": "tp-a-emporter",
+   "type": "expression",
+   "level": "A2",
+   "term": "à emporter",
+   "en": [
+    "to take away",
+    "to go"
+   ],
+   "examples": [
+    {
+     "fr": "C'est pour emporter ou sur place ?",
+     "en": "Is it to take away or to eat in?"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "sur place"
+    }
+   ],
+   "variants": [
+    {
+     "term": "pour emporter",
+     "region": "qc"
+    }
+   ],
+   "uses": [
+    "order"
+   ]
+  },
+  {
+   "id": "tp-se-regaler",
+   "type": "expression",
+   "level": "B1",
+   "term": "se régaler",
+   "en": [
+    "to really enjoy one's food",
+    "to have a feast"
+   ],
+   "examples": [
+    {
+     "fr": "Merci pour le dîner, on s'est régalés !",
+     "en": "Thanks for dinner, it was delicious!"
+    }
+   ],
+   "uses": [
+    "thank"
+   ]
+  },
+  {
+   "id": "tp-carte-menu",
+   "type": "expression",
+   "level": "A2",
+   "term": "la carte / le menu",
+   "en": [
+    "the menu / the set menu"
+   ],
+   "examples": [
+    {
+     "fr": "Je prends le menu du jour.",
+     "en": "I'll have today's set menu."
+    },
+    {
+     "fr": "On peut voir la carte ?",
+     "en": "Can we see the menu?"
+    }
+   ],
+   "notes": "In France, la carte is the full list of dishes and le menu a fixed-price set of courses. In Québec, le menu usually means the list, and the set meal is la table d'hôte.",
+   "uses": [
+    "order"
+   ]
+  },
+  {
+   "id": "tp-saucisson",
+   "type": "word",
+   "level": "A2",
+   "term": "saucisson",
+   "en": [
+    "dry-cured sausage"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On a pris du pain, du fromage et du saucisson.",
+     "en": "We got bread, cheese and dry sausage."
+    }
+   ]
+  },
+  {
+   "id": "tp-sale",
+   "type": "word",
+   "level": "A2",
+   "term": "salé",
+   "en": [
+    "salty",
+    "savoury"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Tu préfères le sucré ou le salé ?",
+     "en": "Do you prefer sweet or savoury?"
+    }
+   ],
+   "feminine": [
+    "salée"
+   ]
+  },
+  {
+   "id": "tp-cuillere",
+   "type": "word",
+   "level": "A1",
+   "term": "cuillère",
+   "en": [
+    "spoon"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il me faut une cuillère pour la soupe.",
+     "en": "I need a spoon for the soup."
+    }
+   ],
+   "notes": "Also spelled cuiller. Une cuillère à soupe: a tablespoon."
+  },
+  {
+   "id": "tp-petits-pois",
+   "type": "word",
+   "level": "A2",
+   "term": "petits pois",
+   "en": [
+    "peas"
+   ],
+   "gender": "mpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Je fais des petits pois avec des carottes.",
+     "en": "I'm making peas and carrots."
+    }
+   ]
+  },
+  {
+   "id": "tp-peche-fruit",
+   "type": "word",
+   "level": "A2",
+   "term": "pêche",
+   "en": [
+    "peach",
+    "fishing"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les pêches sont bien mûres cette semaine.",
+     "en": "The peaches are nice and ripe this week."
+    }
+   ],
+   "notes": "The same word means fishing: aller à la pêche, to go fishing."
+  },
+  {
+   "id": "tp-vegan",
+   "type": "word",
+   "level": "B1",
+   "term": "végan",
+   "en": [
+    "vegan"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Ce restaurant a un menu végan.",
+     "en": "This restaurant has a vegan menu."
+    }
+   ],
+   "notes": "Also végétalien.",
+   "feminine": [
+    "végane"
+   ]
+  },
+  {
+   "id": "tp-micro-ondes",
+   "type": "word",
+   "level": "A2",
+   "term": "micro-ondes",
+   "en": [
+    "microwave (oven)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Fais réchauffer ton assiette au micro-ondes.",
+     "en": "Heat your plate up in the microwave."
+    }
+   ],
+   "notes": "Short for un four à micro-ondes. The spelling stays the same in the plural."
+  },
+  {
+   "id": "tp-salle-de-bains",
+   "type": "word",
+   "level": "A1",
+   "term": "salle de bains",
+   "en": [
+    "bathroom"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La salle de bains est au fond du couloir.",
+     "en": "The bathroom is at the end of the hall."
+    }
+   ],
+   "notes": "In France the toilet is often in a separate room: les toilettes, les WC."
+  },
+  {
+   "id": "tp-meuble",
+   "type": "word",
+   "level": "B1",
+   "term": "meublé",
+   "en": [
+    "furnished"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Je cherche un studio meublé près de la fac.",
+     "en": "I'm looking for a furnished studio near the university."
+    }
+   ],
+   "feminine": [
+    "meublée"
+   ]
+  },
+  {
+   "id": "tp-travaux",
+   "type": "word",
+   "level": "B1",
+   "term": "travaux",
+   "en": [
+    "building work, renovations",
+    "roadworks"
+   ],
+   "gender": "mpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les voisins font des travaux depuis un mois.",
+     "en": "The neighbours have had builders in for a month."
+    }
+   ]
+  },
+  {
+   "id": "tp-charges",
+   "type": "word",
+   "level": "B1",
+   "term": "charges",
+   "en": [
+    "service charges",
+    "utilities"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le loyer est de 800 euros charges comprises.",
+     "en": "The rent is 800 euros including utilities."
+    }
+   ]
+  },
+  {
+   "id": "tp-colocation",
+   "type": "word",
+   "level": "B1",
+   "term": "colocation",
+   "en": [
+    "a flatshare",
+    "a house share"
+   ],
+   "examples": [
+    {
+     "fr": "Je vis en colocation avec deux amis.",
+     "en": "I share a flat with two friends."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "synonyms": [
+    {
+     "term": "coloc",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tp-etat-des-lieux",
+   "type": "word",
+   "level": "B2",
+   "term": "état des lieux",
+   "en": [
+    "the inventory (check-in or check-out inspection)"
+   ],
+   "examples": [
+    {
+     "fr": "L'état des lieux de sortie a lieu samedi.",
+     "en": "The move-out inspection is on Saturday."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "region": "fr"
+  },
+  {
+   "id": "tp-trois-pieces",
+   "type": "word",
+   "level": "B1",
+   "term": "trois-pièces",
+   "en": [
+    "a two-bedroom flat (three main rooms)"
+   ],
+   "examples": [
+    {
+     "fr": "Ils louent un trois-pièces en centre-ville.",
+     "en": "They rent a two-bedroom flat in the town centre."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "region": "fr",
+   "variants": [
+    {
+     "term": "4 et demi",
+     "gender": "m",
+     "region": "qc",
+     "note": "In Québec, flats are counted in rooms plus « et demi » for the bathroom."
+    }
+   ],
+   "notes": "France counts the main rooms, not bedrooms: a T3 or trois-pièces has a living room and two bedrooms."
+  },
+  {
+   "id": "tp-faire-le-menage",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire le ménage",
+   "en": [
+    "to do the cleaning",
+    "to clean the house"
+   ],
+   "examples": [
+    {
+     "fr": "On fait le ménage tous les samedis.",
+     "en": "We clean the house every Saturday."
+    }
+   ]
+  },
+  {
+   "id": "tp-se-sentir-chez-soi",
+   "type": "expression",
+   "level": "B1",
+   "term": "se sentir chez soi",
+   "en": [
+    "to feel at home"
+   ],
+   "examples": [
+    {
+     "fr": "Après six mois, je me sens enfin chez moi à Montréal.",
+     "en": "After six months, I finally feel at home in Montréal."
+    }
+   ],
+   "notes": "« Fais comme chez toi » is what you say to a guest.",
+   "uses": [
+    "welcome"
+   ]
+  },
+  {
+   "id": "tp-etagere",
+   "type": "word",
+   "level": "A2",
+   "term": "étagère",
+   "en": [
+    "shelf",
+    "shelving unit"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Pose les livres sur l'étagère.",
+     "en": "Put the books on the shelf."
+    }
+   ]
+  },
+  {
+   "id": "tp-electricien",
+   "type": "word",
+   "level": "A2",
+   "term": "électricien",
+   "en": [
+    "electrician"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On a appelé un électricien pour la panne.",
+     "en": "We called an electrician about the power cut."
+    }
+   ],
+   "feminine": [
+    "électricienne"
+   ]
+  },
+  {
+   "id": "tp-carte-bancaire",
+   "type": "word",
+   "level": "A2",
+   "term": "carte bancaire",
+   "en": [
+    "bank card",
+    "debit card"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Je peux payer par carte bancaire ?",
+     "en": "Can I pay by card?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "carte bleue",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "carte de débit",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "tp-especes",
+   "type": "word",
+   "level": "B1",
+   "term": "espèces",
+   "en": [
+    "cash"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Vous payez en espèces ou par carte ?",
+     "en": "Are you paying cash or by card?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "liquide",
+     "note": "Payer en liquide."
+    },
+    {
+     "term": "cash",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tp-virement",
+   "type": "word",
+   "level": "B1",
+   "term": "virement",
+   "en": [
+    "bank transfer"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Je t'ai fait un virement hier soir.",
+     "en": "I sent you a transfer last night."
+    }
+   ]
+  },
+  {
+   "id": "tp-fin-du-mois",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir du mal à boucler les fins de mois",
+   "en": [
+    "to struggle to make ends meet"
+   ],
+   "examples": [
+    {
+     "fr": "Avec l'inflation, beaucoup de familles ont du mal à boucler les fins de mois.",
+     "en": "With inflation, many families struggle to make ends meet."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tirer le diable par la queue",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-des-economies",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire des économies",
+   "en": [
+    "to save money"
+   ],
+   "examples": [
+    {
+     "fr": "On fait des économies pour partir en vacances.",
+     "en": "We're saving up to go on holiday."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mettre de l'argent de côté"
+    }
+   ]
+  },
+  {
+   "id": "tp-etre-fauche",
+   "type": "expression",
+   "level": "B1",
+   "term": "être fauché(e)",
+   "en": [
+    "to be broke"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne peux pas sortir ce soir, je suis fauché.",
+     "en": "I can't go out tonight, I'm broke."
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "être à sec",
+     "register": "familier"
+    },
+    {
+     "term": "être cassé",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "être sans le sou",
+     "register": "soutenu"
+    }
+   ]
+  },
+  {
+   "id": "tp-pret-immobilier",
+   "type": "word",
+   "level": "B2",
+   "term": "prêt immobilier",
+   "en": [
+    "a mortgage"
+   ],
+   "examples": [
+    {
+     "fr": "Ils ont fait un prêt immobilier sur vingt-cinq ans.",
+     "en": "They took out a 25-year mortgage."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "variants": [
+    {
+     "term": "hypothèque",
+     "gender": "f",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "tp-decouvert",
+   "type": "expression",
+   "level": "B2",
+   "term": "être à découvert",
+   "en": [
+    "to be overdrawn"
+   ],
+   "examples": [
+    {
+     "fr": "Attention, ton compte est à découvert.",
+     "en": "Careful, your account is overdrawn."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être dans le rouge",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tp-rib",
+   "type": "word",
+   "level": "B1",
+   "term": "RIB",
+   "en": [
+    "bank details (account and IBAN)"
+   ],
+   "examples": [
+    {
+     "fr": "Envoyez-moi votre RIB pour le remboursement.",
+     "en": "Send me your bank details for the refund."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "region": "fr",
+   "notes": "Relevé d'identité bancaire. In Québec you'd give « un spécimen de chèque » or your « numéro de compte »."
+  },
+  {
+   "id": "tp-justificatif",
+   "type": "word",
+   "level": "B2",
+   "term": "justificatif",
+   "en": [
+    "supporting document",
+    "proof"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il faut un justificatif de domicile de moins de trois mois.",
+     "en": "You need proof of address less than three months old."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pièce justificative",
+     "register": "soutenu"
+    }
+   ]
+  },
+  {
+   "id": "tp-prefecture",
+   "type": "word",
+   "level": "B2",
+   "term": "préfecture",
+   "en": [
+    "prefecture (regional state office)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai rendez-vous à la préfecture pour mon titre de séjour.",
+     "en": "I have an appointment at the prefecture about my residence permit."
+    }
+   ],
+   "region": "fr"
+  },
+  {
+   "id": "tp-porter-plainte",
+   "type": "expression",
+   "level": "B2",
+   "term": "porter plainte",
+   "en": [
+    "to press charges",
+    "to file a complaint (with the police)"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a porté plainte pour vol.",
+     "en": "She reported the theft to the police."
+    }
+   ]
+  },
+  {
+   "id": "tp-piece-d-identite",
+   "type": "word",
+   "level": "A2",
+   "term": "pièce d'identité",
+   "en": [
+    "ID",
+    "proof of identity"
+   ],
+   "examples": [
+    {
+     "fr": "Une pièce d'identité vous sera demandée à l'entrée.",
+     "en": "You'll be asked for ID at the entrance."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-titre-de-sejour",
+   "type": "word",
+   "level": "B2",
+   "term": "titre de séjour",
+   "en": [
+    "a residence permit"
+   ],
+   "examples": [
+    {
+     "fr": "Mon titre de séjour expire en juin.",
+     "en": "My residence permit expires in June."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "region": "fr",
+   "notes": "Canada has no single equivalent: people talk about « un permis de travail », « un permis d'études » or « la résidence permanente »."
+  },
+  {
+   "id": "tp-remplir-un-formulaire",
+   "type": "expression",
+   "level": "A2",
+   "term": "remplir un formulaire",
+   "en": [
+    "to fill in a form"
+   ],
+   "examples": [
+    {
+     "fr": "Remplissez ce formulaire en lettres majuscules.",
+     "en": "Fill in this form in capital letters."
+    }
+   ]
+  },
+  {
+   "id": "tp-paperasse",
+   "type": "word",
+   "level": "B2",
+   "term": "paperasse",
+   "en": [
+    "paperwork",
+    "red tape"
+   ],
+   "examples": [
+    {
+     "fr": "Je passe mes week-ends à faire de la paperasse.",
+     "en": "I spend my weekends doing paperwork."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "démarches administratives",
+     "register": "courant"
+    }
+   ]
+  },
+  {
+   "id": "tp-avoir-le-droit-de",
+   "type": "construction",
+   "level": "A2",
+   "term": "avoir le droit de + infinitif",
+   "en": [
+    "to be allowed to"
+   ],
+   "examples": [
+    {
+     "fr": "On n'a pas le droit de fumer ici.",
+     "en": "You're not allowed to smoke here."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être autorisé à",
+     "register": "soutenu"
+    }
+   ]
+  },
+  {
+   "id": "tp-en-vigueur",
+   "type": "expression",
+   "level": "B2",
+   "term": "en vigueur",
+   "en": [
+    "in force",
+    "in effect"
+   ],
+   "examples": [
+    {
+     "fr": "La nouvelle loi entre en vigueur le 1er janvier.",
+     "en": "The new law comes into force on 1 January."
+    }
+   ],
+   "register": "soutenu"
+  },
+  {
+   "id": "tp-delai-de-retractation",
+   "type": "word",
+   "level": "C1",
+   "term": "délai de rétractation",
+   "en": [
+    "a cooling-off period"
+   ],
+   "examples": [
+    {
+     "fr": "Vous disposez d'un délai de rétractation de quatorze jours.",
+     "en": "You have a fourteen-day cooling-off period."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "register": "soutenu"
+  },
+  {
+   "id": "tp-nationalite",
+   "type": "word",
+   "level": "A2",
+   "term": "nationalité",
+   "en": [
+    "nationality, citizenship"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Elle a la double nationalité.",
+     "en": "She has dual citizenship."
+    }
+   ]
+  },
+  {
+   "id": "tp-attestation",
+   "type": "word",
+   "level": "B1",
+   "term": "attestation",
+   "en": [
+    "certificate, written proof",
+    "statement"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Demandez une attestation à votre employeur.",
+     "en": "Ask your employer for a written certificate."
+    }
+   ]
+  },
+  {
+   "id": "tp-carte-d-identite",
+   "type": "word",
+   "level": "A2",
+   "term": "carte d'identité",
+   "en": [
+    "identity card"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Vous avez une carte d'identité ou un passeport ?",
+     "en": "Do you have an identity card or a passport?"
+    }
+   ]
+  },
+  {
+   "id": "tp-mot-de-passe",
+   "type": "word",
+   "level": "A2",
+   "term": "mot de passe",
+   "en": [
+    "password"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai encore oublié mon mot de passe.",
+     "en": "I've forgotten my password again."
+    }
+   ]
+  },
+  {
+   "id": "tp-mise-a-jour",
+   "type": "word",
+   "level": "B1",
+   "term": "mise à jour",
+   "en": [
+    "update"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Une mise à jour est disponible.",
+     "en": "An update is available."
+    }
+   ]
+  },
+  {
+   "id": "tp-piece-jointe",
+   "type": "word",
+   "level": "B1",
+   "term": "pièce jointe",
+   "en": [
+    "attachment"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Vous trouverez le contrat en pièce jointe.",
+     "en": "Please find the contract attached."
+    }
+   ],
+   "notes": "« Ci-joint » is the usual way to say 'attached' in an email."
+  },
+  {
+   "id": "tp-navigateur",
+   "type": "word",
+   "level": "B2",
+   "term": "navigateur",
+   "en": [
+    "browser"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Videz le cache de votre navigateur.",
+     "en": "Clear your browser's cache."
+    }
+   ]
+  },
+  {
+   "id": "tp-reseaux-sociaux",
+   "type": "word",
+   "level": "A2",
+   "term": "réseaux sociaux",
+   "en": [
+    "social media"
+   ],
+   "examples": [
+    {
+     "fr": "Elle passe des heures sur les réseaux sociaux.",
+     "en": "She spends hours on social media."
+    }
+   ],
+   "gender": "mpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-en-ligne",
+   "type": "expression",
+   "level": "A2",
+   "term": "en ligne",
+   "en": [
+    "online"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai acheté mes billets en ligne.",
+     "en": "I bought my tickets online."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "hors ligne"
+    }
+   ]
+  },
+  {
+   "id": "tp-planter",
+   "type": "word",
+   "level": "B1",
+   "term": "planter (ordinateur, appli)",
+   "en": [
+    "to crash (computer, app)"
+   ],
+   "examples": [
+    {
+     "fr": "Mon ordi a planté et j'ai tout perdu.",
+     "en": "My computer crashed and I lost everything."
+    }
+   ],
+   "pos": "verbe",
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "bugger",
+     "register": "familier"
+    },
+    {
+     "term": "geler",
+     "register": "familier",
+     "region": "qc",
+     "note": "To freeze."
+    }
+   ]
+  },
+  {
+   "id": "tp-brancher",
+   "type": "word",
+   "level": "A2",
+   "term": "brancher / débrancher",
+   "en": [
+    "to plug in / to unplug"
+   ],
+   "examples": [
+    {
+     "fr": "Tu peux brancher mon téléphone ?",
+     "en": "Can you plug my phone in?"
+    }
+   ],
+   "pos": "verbe"
+  },
+  {
+   "id": "tp-cliquer-sur",
+   "type": "expression",
+   "level": "A2",
+   "term": "cliquer sur",
+   "en": [
+    "to click on"
+   ],
+   "examples": [
+    {
+     "fr": "Cliquez sur le lien pour confirmer.",
+     "en": "Click the link to confirm."
+    }
+   ]
+  },
+  {
+   "id": "tp-wifi",
+   "type": "word",
+   "level": "A1",
+   "term": "wifi",
+   "en": [
+    "Wi-Fi"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Quel est le mot de passe du wifi ?",
+     "en": "What's the Wi-Fi password?"
+    }
+   ],
+   "notes": "Also written wi-fi."
+  },
+  {
+   "id": "tp-identifiant",
+   "type": "word",
+   "level": "B1",
+   "term": "identifiant",
+   "en": [
+    "username, login"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Entrez votre identifiant et votre mot de passe.",
+     "en": "Enter your username and password."
+    }
+   ]
+  },
+  {
+   "id": "tp-informaticien",
+   "type": "word",
+   "level": "B1",
+   "term": "informaticien",
+   "en": [
+    "IT specialist, computer scientist"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mon frère est informaticien dans une banque.",
+     "en": "My brother works in IT at a bank."
+    }
+   ],
+   "notes": "Feminine: informaticienne.",
+   "feminine": [
+    "informaticienne"
+   ]
+  },
+  {
+   "id": "tp-cle-usb",
+   "type": "word",
+   "level": "A2",
+   "term": "clé USB",
+   "en": [
+    "USB stick, flash drive"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai mis le fichier sur une clé USB.",
+     "en": "I put the file on a USB stick."
+    }
+   ]
+  },
+  {
+   "id": "tp-mettre-a-jour",
+   "type": "word",
+   "level": "B1",
+   "term": "mettre à jour",
+   "en": [
+    "to update"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut mettre à jour l'application.",
+     "en": "You need to update the app."
+    }
+   ],
+   "pos": "verbe",
+   "notes": "The noun is une mise à jour, an update."
+  },
+  {
+   "id": "tp-secheresse",
+   "type": "word",
+   "level": "B2",
+   "term": "sécheresse",
+   "en": [
+    "drought"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La sécheresse menace les récoltes.",
+     "en": "The drought is threatening the harvest."
+    }
+   ]
+  },
+  {
+   "id": "tp-rechauffement-climatique",
+   "type": "word",
+   "level": "B1",
+   "term": "réchauffement climatique",
+   "en": [
+    "global warming"
+   ],
+   "examples": [
+    {
+     "fr": "Le réchauffement climatique accélère la fonte des glaciers.",
+     "en": "Global warming is speeding up the melting of glaciers."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "synonyms": [
+    {
+     "term": "dérèglement climatique"
+    }
+   ]
+  },
+  {
+   "id": "tp-gaz-a-effet-de-serre",
+   "type": "word",
+   "level": "B2",
+   "term": "gaz à effet de serre",
+   "en": [
+    "greenhouse gases"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut réduire les émissions de gaz à effet de serre.",
+     "en": "Greenhouse gas emissions must be cut."
+    }
+   ],
+   "gender": "mpl",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-trier-ses-dechets",
+   "type": "expression",
+   "level": "B1",
+   "term": "trier ses déchets",
+   "en": [
+    "to sort one's rubbish (for recycling)"
+   ],
+   "examples": [
+    {
+     "fr": "Ici, on trie les déchets : le verre, le plastique et le reste.",
+     "en": "Here we sort the rubbish: glass, plastic and everything else."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire le tri"
+    }
+   ]
+  },
+  {
+   "id": "tp-energies-renouvelables",
+   "type": "word",
+   "level": "B2",
+   "term": "énergies renouvelables",
+   "en": [
+    "renewable energy"
+   ],
+   "examples": [
+    {
+     "fr": "La région mise sur les énergies renouvelables.",
+     "en": "The region is betting on renewable energy."
+    }
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "antonyms": [
+    {
+     "term": "énergies fossiles"
+    }
+   ]
+  },
+  {
+   "id": "tp-empreinte-carbone",
+   "type": "word",
+   "level": "B2",
+   "term": "empreinte carbone",
+   "en": [
+    "carbon footprint"
+   ],
+   "examples": [
+    {
+     "fr": "Prendre le train réduit ton empreinte carbone.",
+     "en": "Taking the train cuts your carbon footprint."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-transition-ecologique",
+   "type": "word",
+   "level": "C1",
+   "term": "transition écologique",
+   "en": [
+    "the ecological transition",
+    "the green transition"
+   ],
+   "examples": [
+    {
+     "fr": "Le gouvernement a présenté son plan pour la transition écologique.",
+     "en": "The government presented its plan for the green transition."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-canicule",
+   "type": "word",
+   "level": "B1",
+   "term": "canicule",
+   "en": [
+    "a heatwave"
+   ],
+   "examples": [
+    {
+     "fr": "Pendant la canicule, buvez beaucoup d'eau.",
+     "en": "During the heatwave, drink plenty of water."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "synonyms": [
+    {
+     "term": "vague de chaleur"
+    }
+   ]
+  },
+  {
+   "id": "tp-noyer",
+   "type": "word",
+   "level": "B2",
+   "term": "noyer",
+   "en": [
+    "walnut tree",
+    "walnut (wood)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il y a un vieux noyer au fond du jardin.",
+     "en": "There's an old walnut tree at the bottom of the garden."
+    }
+   ]
+  },
+  {
+   "id": "tp-pecher",
+   "type": "word",
+   "level": "B2",
+   "term": "pêcher",
+   "en": [
+    "peach tree"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Au printemps, le pêcher se couvre de fleurs roses.",
+     "en": "In spring, the peach tree is covered in pink blossom."
+    }
+   ],
+   "notes": "Not to be confused with pécher, to sin, or pêcher, to fish."
+  },
+  {
+   "id": "tp-recyclage",
+   "type": "word",
+   "level": "B1",
+   "term": "recyclage",
+   "en": [
+    "recycling"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le verre va au recyclage.",
+     "en": "Glass goes in the recycling."
+    }
+   ]
+  },
+  {
+   "id": "tp-ecologie",
+   "type": "word",
+   "level": "B1",
+   "term": "écologie",
+   "en": [
+    "ecology",
+    "environmentalism"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'écologie est au cœur du débat.",
+     "en": "The environment is at the heart of the debate."
+    }
+   ]
+  },
+  {
+   "id": "tp-ecologique",
+   "type": "word",
+   "level": "B1",
+   "term": "écologique",
+   "en": [
+    "ecological",
+    "environmentally friendly"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Le vélo est un moyen de transport écologique.",
+     "en": "Cycling is an environmentally friendly way to get around."
+    }
+   ]
+  },
+  {
+   "id": "tp-inegalite",
+   "type": "word",
+   "level": "B2",
+   "term": "inégalité",
+   "en": [
+    "inequality"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les inégalités se creusent.",
+     "en": "Inequality is growing."
+    }
+   ]
+  },
+  {
+   "id": "tp-la-gauche",
+   "type": "word",
+   "level": "B1",
+   "term": "gauche (politique)",
+   "en": [
+    "the left (politics)"
+   ],
+   "examples": [
+    {
+     "fr": "Il a toujours voté à gauche.",
+     "en": "He has always voted for the left."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "antonyms": [
+    {
+     "term": "droite"
+    }
+   ]
+  },
+  {
+   "id": "tp-la-droite",
+   "type": "word",
+   "level": "B1",
+   "term": "droite (politique)",
+   "en": [
+    "the right (politics)"
+   ],
+   "examples": [
+    {
+     "fr": "La droite a remporté les élections.",
+     "en": "The right won the election."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "antonyms": [
+    {
+     "term": "gauche"
+    }
+   ]
+  },
+  {
+   "id": "tp-mener-campagne",
+   "type": "expression",
+   "level": "B2",
+   "term": "faire campagne",
+   "en": [
+    "to campaign"
+   ],
+   "examples": [
+    {
+     "fr": "Elle fait campagne pour un meilleur accès aux soins.",
+     "en": "She is campaigning for better access to healthcare."
+    }
+   ]
+  },
+  {
+   "id": "tp-se-presenter",
+   "type": "expression",
+   "level": "B2",
+   "term": "se présenter (à une élection)",
+   "en": [
+    "to run (for office)",
+    "to stand (in an election)"
+   ],
+   "examples": [
+    {
+     "fr": "Il se présente aux municipales.",
+     "en": "He is running in the local elections."
+    }
+   ]
+  },
+  {
+   "id": "tp-prendre-position",
+   "type": "expression",
+   "level": "B2",
+   "term": "prendre position",
+   "en": [
+    "to take a stand"
+   ],
+   "examples": [
+    {
+     "fr": "Le syndicat refuse de prendre position.",
+     "en": "The union refuses to take a stand."
+    }
+   ],
+   "uses": [
+    "opinion"
+   ]
+  },
+  {
+   "id": "tp-descendre-dans-la-rue",
+   "type": "expression",
+   "level": "B2",
+   "term": "descendre dans la rue",
+   "en": [
+    "to take to the streets"
+   ],
+   "examples": [
+    {
+     "fr": "Des milliers de personnes sont descendues dans la rue.",
+     "en": "Thousands of people took to the streets."
+    }
+   ]
+  },
+  {
+   "id": "tp-langue-de-bois",
+   "type": "expression",
+   "level": "C1",
+   "term": "langue de bois",
+   "en": [
+    "political doublespeak",
+    "waffle"
+   ],
+   "examples": [
+    {
+     "fr": "Assez de langue de bois, répondez à la question !",
+     "en": "Enough waffle, answer the question!"
+    }
+   ],
+   "gender": "f"
+  },
+  {
+   "id": "tp-faire-la-une",
+   "type": "expression",
+   "level": "B2",
+   "term": "faire la une",
+   "en": [
+    "to make the headlines"
+   ],
+   "examples": [
+    {
+     "fr": "Le scandale a fait la une de tous les journaux.",
+     "en": "The scandal was on the front page of every paper."
+    }
+   ]
+  },
+  {
+   "id": "tp-abstention",
+   "type": "word",
+   "level": "B2",
+   "term": "abstention",
+   "en": [
+    "abstention",
+    "not voting"
+   ],
+   "examples": [
+    {
+     "fr": "L'abstention a atteint un record.",
+     "en": "Turnout hit a record low."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "antonyms": [
+    {
+     "term": "participation"
+    }
+   ]
+  },
+  {
+   "id": "tp-assemblee-nationale",
+   "type": "word",
+   "level": "B2",
+   "term": "Assemblée nationale",
+   "en": [
+    "National Assembly"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le texte sera débattu à l'Assemblée nationale la semaine prochaine.",
+     "en": "The bill will be debated in the National Assembly next week."
+    }
+   ],
+   "notes": "Same name, two institutions. In France it is the lower house of Parliament, with 577 députés. In Québec it is the provincial legislature in Québec City, with 125 députés."
+  },
+  {
+   "id": "tp-senat",
+   "type": "word",
+   "level": "B2",
+   "term": "Sénat",
+   "en": [
+    "Senate"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le Sénat a modifié le projet de loi.",
+     "en": "The Senate amended the bill."
+    }
+   ],
+   "notes": "France and Canada both have one. French senators are elected indirectly; Canadian senators are appointed."
+  },
+  {
+   "id": "tp-chambre-des-communes",
+   "type": "word",
+   "level": "B2",
+   "term": "Chambre des communes",
+   "en": [
+    "House of Commons (Canada)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le budget fédéral a été présenté à la Chambre des communes.",
+     "en": "The federal budget was presented in the House of Commons.",
+     "region": "qc"
+    }
+   ],
+   "region": "qc",
+   "variants": [
+    {
+     "term": "Assemblée nationale",
+     "gender": "f",
+     "region": "fr",
+     "note": "The nearest French equivalent: the elected lower house."
+    }
+   ],
+   "notes": "The elected house of Canada's federal Parliament in Ottawa. Its members are also called députés."
+  },
+  {
+   "id": "tp-circonscription",
+   "type": "word",
+   "level": "B2",
+   "term": "circonscription",
+   "en": [
+    "constituency",
+    "riding (Canada)",
+    "electoral district"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Chaque circonscription élit un député.",
+     "en": "Each constituency elects one member."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "comté",
+     "gender": "m",
+     "region": "qc",
+     "note": "The everyday word in Québec; the official term is « circonscription »."
+    }
+   ]
+  },
+  {
+   "id": "tp-premier-ministre",
+   "type": "word",
+   "level": "B1",
+   "term": "Premier ministre",
+   "en": [
+    "Prime Minister",
+    "(Québec) Premier"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le Premier ministre a présenté son gouvernement.",
+     "en": "The Prime Minister presented his government."
+    }
+   ],
+   "notes": "In France the Prime Minister is appointed by the President and leads the government. In Québec, « le premier ministre » heads the provincial government and Canada's leads the federal one; Québec usage writes it in lower case. Feminine: Première ministre.",
+   "feminine": [
+    "Première ministre"
+   ]
+  },
+  {
+   "id": "tp-president-republique",
+   "type": "word",
+   "level": "B1",
+   "term": "président de la République",
+   "en": [
+    "President (of France)"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le président de la République est élu pour cinq ans.",
+     "en": "The President is elected for five years.",
+     "region": "fr"
+    }
+   ],
+   "region": "fr",
+   "notes": "Elected directly, in two rounds. Feminine: présidente.",
+   "feminine": [
+    "présidente de la République"
+   ]
+  },
+  {
+   "id": "tp-projet-de-loi",
+   "type": "word",
+   "level": "B2",
+   "term": "projet de loi",
+   "en": [
+    "bill (draft law)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le gouvernement a déposé un projet de loi sur le logement.",
+     "en": "The government has tabled a housing bill."
+    }
+   ],
+   "notes": "In France a bill from the government is a « projet de loi » and one from members a « proposition de loi ». In Québec bills are numbered: « le projet de loi 96 »."
+  },
+  {
+   "id": "tp-adopter-une-loi",
+   "type": "expression",
+   "level": "B2",
+   "term": "adopter une loi",
+   "en": [
+    "to pass a law"
+   ],
+   "examples": [
+    {
+     "fr": "La loi a été adoptée à une large majorité.",
+     "en": "The law was passed by a large majority."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "voter une loi"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "rejeter un texte"
+    }
+   ]
+  },
+  {
+   "id": "tp-49-3",
+   "type": "word",
+   "level": "C1",
+   "term": "49.3",
+   "en": [
+    "Article 49.3 (passing a bill without a vote)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le gouvernement a eu recours au 49.3 pour faire passer le budget.",
+     "en": "The government used Article 49.3 to get the budget through.",
+     "region": "fr"
+    }
+   ],
+   "region": "fr",
+   "notes": "Said « le quarante-neuf trois ». Article 49, paragraph 3 of the French Constitution lets the government pass a bill without a vote unless a motion of censure brings it down. Its use is regularly in the news and contested."
+  },
+  {
+   "id": "tp-motion-de-censure",
+   "type": "word",
+   "level": "C1",
+   "term": "motion de censure",
+   "en": [
+    "motion of no confidence",
+    "censure motion"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'opposition a déposé une motion de censure.",
+     "en": "The opposition tabled a motion of no confidence."
+    }
+   ]
+  },
+  {
+   "id": "tp-scrutin",
+   "type": "word",
+   "level": "B2",
+   "term": "scrutin",
+   "en": [
+    "ballot, vote",
+    "election"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le scrutin a lieu dimanche.",
+     "en": "The vote takes place on Sunday."
+    }
+   ],
+   "notes": "France mostly votes in two rounds (« premier tour », « second tour »). Québec and Canada use a single round: the candidate with the most votes wins."
+  },
+  {
+   "id": "tp-legislatives",
+   "type": "word",
+   "level": "B2",
+   "term": "législatives",
+   "en": [
+    "parliamentary elections (France)"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les législatives auront lieu en juin.",
+     "en": "The parliamentary elections will be held in June.",
+     "region": "fr"
+    }
+   ],
+   "region": "fr",
+   "notes": "Other French elections are named the same way: la présidentielle, les municipales (local), les européennes. In Québec and Canada people speak of « élections provinciales » and « élections fédérales »."
+  },
+  {
+   "id": "tp-cohabitation",
+   "type": "word",
+   "level": "C1",
+   "term": "cohabitation",
+   "en": [
+    "cohabitation (a president and government from opposing sides)",
+    "living together"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La France a connu trois périodes de cohabitation.",
+     "en": "France has had three periods of cohabitation.",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "tp-gouvernement-minoritaire",
+   "type": "word",
+   "level": "C1",
+   "term": "gouvernement minoritaire",
+   "en": [
+    "minority government"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Un gouvernement minoritaire doit négocier chaque vote.",
+     "en": "A minority government has to negotiate every vote."
+    }
+   ],
+   "notes": "A familiar term in Canada. In France, a government without a majority is said to have « une majorité relative »."
+  },
+  {
+   "id": "tp-remaniement",
+   "type": "word",
+   "level": "C1",
+   "term": "remaniement ministériel",
+   "en": [
+    "cabinet reshuffle"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Un remaniement ministériel est attendu cet été.",
+     "en": "A cabinet reshuffle is expected this summer."
+    }
+   ]
+  },
+  {
+   "id": "tp-fonction-publique",
+   "type": "word",
+   "level": "B2",
+   "term": "fonction publique",
+   "en": [
+    "civil service",
+    "public sector"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Elle travaille dans la fonction publique depuis vingt ans.",
+     "en": "She has worked in the civil service for twenty years."
+    }
+   ]
+  },
+  {
+   "id": "tp-referendum",
+   "type": "word",
+   "level": "B2",
+   "term": "référendum",
+   "en": [
+    "referendum"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le non l'a emporté de justesse au référendum.",
+     "en": "The no side narrowly won the referendum."
+    }
+   ]
+  },
+  {
+   "id": "tp-souverainiste",
+   "type": "word",
+   "level": "B2",
+   "term": "souverainiste",
+   "en": [
+    "sovereigntist (in favour of Québec independence)"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Elle a toujours été souverainiste.",
+     "en": "She has always supported sovereignty.",
+     "region": "qc"
+    }
+   ],
+   "region": "qc",
+   "variants": [
+    {
+     "term": "indépendantiste"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "fédéraliste"
+    }
+   ],
+   "notes": "The main divide in Québec politics since the 1960s, with referendums in 1980 and 1995. Also a noun: un ou une souverainiste."
+  },
+  {
+   "id": "tp-mairesse",
+   "type": "word",
+   "level": "B1",
+   "term": "mairesse",
+   "en": [
+    "mayor (woman)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La mairesse de Montréal a fait une annonce ce matin.",
+     "en": "The mayor of Montréal made an announcement this morning.",
+     "region": "qc"
+    }
+   ],
+   "region": "qc",
+   "variants": [
+    {
+     "term": "maire",
+     "gender": "f",
+     "region": "fr",
+     "note": "« La maire » in France."
+    }
+   ],
+   "notes": "Standard in Québec. In France « la mairesse » was once the mayor's wife, so « la maire » is used instead."
+  },
+  {
+   "id": "tp-soulage",
+   "type": "word",
+   "level": "B2",
+   "term": "soulagé",
+   "en": [
+    "relieved"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Je suis soulagé que tout se soit bien passé.",
+     "en": "I'm relieved it all went well."
+    }
+   ],
+   "feminine": [
+    "soulagée"
+   ]
+  },
+  {
+   "id": "tp-emu",
+   "type": "word",
+   "level": "B2",
+   "term": "ému",
+   "en": [
+    "moved",
+    "touched"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Elle était très émue pendant le discours.",
+     "en": "She was very moved during the speech."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "touché"
+    }
+   ],
+   "feminine": [
+    "émue"
+   ]
+  },
+  {
+   "id": "tp-s-entendre-bien",
+   "type": "expression",
+   "level": "B1",
+   "term": "bien s'entendre avec",
+   "en": [
+    "to get on well with"
+   ],
+   "examples": [
+    {
+     "fr": "Je m'entends très bien avec ma belle-sœur.",
+     "en": "I get on really well with my sister-in-law."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "s'accorder",
+     "register": "soutenu"
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "ne pas pouvoir se voir",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tp-se-faire-du-souci",
+   "type": "expression",
+   "level": "B1",
+   "term": "se faire du souci",
+   "en": [
+    "to worry"
+   ],
+   "examples": [
+    {
+     "fr": "Ne te fais pas de souci pour moi.",
+     "en": "Don't worry about me."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "s'inquiéter"
+    },
+    {
+     "term": "s'en faire",
+     "register": "familier"
+    }
+   ],
+   "uses": [
+    "reassure"
+   ]
+  },
+  {
+   "id": "tp-se-reconcilier",
+   "type": "expression",
+   "level": "B2",
+   "term": "se réconcilier",
+   "en": [
+    "to make up",
+    "to be reconciled"
+   ],
+   "examples": [
+    {
+     "fr": "Ils se sont disputés, puis réconciliés le lendemain.",
+     "en": "They argued, then made up the next day."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire la paix"
+    }
+   ]
+  },
+  {
+   "id": "tp-chum-blonde",
+   "type": "expression",
+   "level": "B1",
+   "term": "mon chum / ma blonde",
+   "en": [
+    "my boyfriend / my girlfriend"
+   ],
+   "examples": [
+    {
+     "fr": "Je te présente ma blonde, Julie.",
+     "en": "This is my girlfriend, Julie."
+    }
+   ],
+   "region": "qc",
+   "register": "familier",
+   "variants": [
+    {
+     "term": "mon copain / ma copine",
+     "register": "courant",
+     "region": "fr"
+    },
+    {
+     "term": "mon mec / ma meuf",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "notes": "In Québec « un chum » can also mean a male friend; context makes it clear."
+  },
+  {
+   "id": "tp-petit-ami",
+   "type": "word",
+   "level": "A2",
+   "term": "petit ami",
+   "en": [
+    "boyfriend"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Elle nous a présenté son petit ami.",
+     "en": "She introduced us to her boyfriend."
+    }
+   ],
+   "notes": "Feminine: petite amie. In Québec, people say mon chum and ma blonde.",
+   "feminine": [
+    "petite amie"
+   ]
+  },
+  {
+   "id": "tp-agrafeuse",
+   "type": "word",
+   "level": "B1",
+   "term": "agrafeuse",
+   "en": [
+    "stapler"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Tu peux me passer l'agrafeuse ?",
+     "en": "Can you pass me the stapler?"
+    }
+   ]
+  },
+  {
+   "id": "tp-devoirs",
+   "type": "word",
+   "level": "A2",
+   "term": "devoirs",
+   "en": [
+    "homework"
+   ],
+   "gender": "mpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Tu as fini tes devoirs ?",
+     "en": "Have you finished your homework?"
+    }
+   ]
+  },
+  {
+   "id": "tp-passer-un-examen",
+   "type": "expression",
+   "level": "A2",
+   "term": "passer un examen",
+   "en": [
+    "to take an exam (not 'to pass')"
+   ],
+   "examples": [
+    {
+     "fr": "Je passe mon examen de conduite demain.",
+     "en": "I'm taking my driving test tomorrow."
+    }
+   ],
+   "notes": "False friend: passer un examen means taking it. To pass is « réussir un examen » or « être reçu ».",
+   "antonyms": [
+    {
+     "term": "rater un examen",
+     "register": "familier"
+    },
+    {
+     "term": "échouer à un examen"
+    }
+   ]
+  },
+  {
+   "id": "tp-secher-un-cours",
+   "type": "expression",
+   "level": "B1",
+   "term": "sécher un cours",
+   "en": [
+    "to skip a class",
+    "to bunk off"
+   ],
+   "examples": [
+    {
+     "fr": "Il a séché le cours de maths.",
+     "en": "He skipped maths."
+    }
+   ],
+   "register": "familier",
+   "variants": [
+    {
+     "term": "foxer un cours",
+     "register": "familier",
+     "region": "qc"
+    }
+   ]
+  },
+  {
+   "id": "tp-prendre-des-notes",
+   "type": "expression",
+   "level": "A2",
+   "term": "prendre des notes",
+   "en": [
+    "to take notes"
+   ],
+   "examples": [
+    {
+     "fr": "Je prends toujours des notes à la main.",
+     "en": "I always take notes by hand."
+    }
+   ]
+  },
+  {
+   "id": "tp-bachoter",
+   "type": "word",
+   "level": "C1",
+   "term": "bachoter",
+   "en": [
+    "to cram (for an exam)"
+   ],
+   "examples": [
+    {
+     "fr": "Elle bachote depuis trois semaines.",
+     "en": "She's been cramming for three weeks."
+    }
+   ],
+   "pos": "verbe",
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "réviser à fond"
+    }
+   ]
+  },
+  {
+   "id": "tp-avoir-la-moyenne",
+   "type": "expression",
+   "level": "B1",
+   "term": "avoir la moyenne",
+   "en": [
+    "to get a pass mark"
+   ],
+   "examples": [
+    {
+     "fr": "Il a eu tout juste la moyenne en anglais.",
+     "en": "He only just passed in English."
+    }
+   ],
+   "region": "fr",
+   "notes": "French marks are out of 20; the pass mark is 10."
+  },
+  {
+   "id": "tp-maths",
+   "type": "word",
+   "level": "A1",
+   "term": "maths",
+   "en": [
+    "maths, math"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai un contrôle de maths demain.",
+     "en": "I have a maths test tomorrow."
+    }
+   ],
+   "notes": "Short for les mathématiques."
+  },
+  {
+   "id": "tp-geographie",
+   "type": "word",
+   "level": "A2",
+   "term": "géographie",
+   "en": [
+    "geography"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "En géographie, on étudie les fleuves.",
+     "en": "In geography we are studying rivers."
+    }
+   ]
+  },
+  {
+   "id": "tp-recreation",
+   "type": "word",
+   "level": "A2",
+   "term": "récréation",
+   "en": [
+    "break, recess (at school)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les enfants jouent dans la cour pendant la récréation.",
+     "en": "The children play in the yard at break."
+    }
+   ],
+   "notes": "Usually shortened to la récré."
+  },
+  {
+   "id": "tp-cartable",
+   "type": "word",
+   "level": "A2",
+   "term": "cartable",
+   "en": [
+    "school bag, satchel"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il a oublié son cartable dans le bus.",
+     "en": "He left his school bag on the bus."
+    }
+   ],
+   "notes": "In Québec, un cartable is a ring binder, and a school bag is un sac d'école."
+  },
+  {
+   "id": "tp-verlan",
+   "type": "word",
+   "level": "B2",
+   "term": "verlan",
+   "en": [
+    "back slang (French slang that swaps syllables)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "« Relou », c'est du verlan pour « lourd ».",
+     "en": "'Relou' is back slang for 'lourd'."
+    }
+   ],
+   "region": "fr",
+   "notes": "From « l'envers » (backwards). Some verlan is now everyday casual French (meuf, relou, chelou, ouf); older coinages such as « laisse béton » sound dated. Rare in Québec."
+  },
+  {
+   "id": "tp-ouf",
+   "type": "word",
+   "level": "B1",
+   "term": "ouf",
+   "en": [
+    "crazy, insane",
+    "(de ouf) amazing, massive"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "On a vu un concert de ouf hier soir.",
+     "en": "We saw an amazing gig last night.",
+     "region": "fr"
+    },
+    {
+     "fr": "Il y avait un monde de ouf.",
+     "en": "There were loads of people.",
+     "region": "fr"
+    }
+   ],
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "dingue",
+     "register": "familier"
+    },
+    {
+     "term": "incroyable"
+    }
+   ],
+   "notes": "Verlan of « fou ». Very common with people under forty; « ouf ! » on its own is also the ordinary word for 'phew'."
+  },
+  {
+   "id": "tp-relou",
+   "type": "word",
+   "level": "B1",
+   "term": "relou",
+   "en": [
+    "annoying, a pain"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Il est relou, ton voisin, avec sa musique.",
+     "en": "Your neighbour is a pain with his music.",
+     "region": "fr"
+    }
+   ],
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "pénible"
+    },
+    {
+     "term": "lourd",
+     "register": "familier"
+    },
+    {
+     "term": "gossant",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "notes": "Verlan of « lourd ». Casual but not rude."
+  },
+  {
+   "id": "tp-chelou",
+   "type": "word",
+   "level": "B1",
+   "term": "chelou",
+   "en": [
+    "weird, dodgy, sketchy"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Il y a un type chelou devant l'immeuble.",
+     "en": "There's a dodgy-looking guy outside the building.",
+     "region": "fr"
+    }
+   ],
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "bizarre"
+    },
+    {
+     "term": "louche"
+    }
+   ],
+   "notes": "Verlan of « louche » (shady). Casual, widely used in France."
+  },
+  {
+   "id": "tp-venere",
+   "type": "word",
+   "level": "B2",
+   "term": "vénère",
+   "en": [
+    "really annoyed, fed up"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Elle était vénère qu'on arrive en retard.",
+     "en": "She was really annoyed that we turned up late.",
+     "region": "fr"
+    }
+   ],
+   "register": "populaire",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "énervé"
+    },
+    {
+     "term": "furax",
+     "register": "familier"
+    }
+   ],
+   "notes": "Verlan of « énervé ». Slangier than « énervé »; keep it for friends."
+  },
+  {
+   "id": "tp-style",
+   "type": "word",
+   "level": "B1",
+   "term": "stylé",
+   "en": [
+    "cool, stylish"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Il est stylé, ton blouson !",
+     "en": "Your jacket's cool!",
+     "region": "fr"
+    }
+   ],
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "classe",
+     "register": "familier"
+    }
+   ],
+   "feminine": [
+    "stylée"
+   ]
+  },
+  {
+   "id": "tp-chiller",
+   "type": "word",
+   "level": "B1",
+   "term": "chiller",
+   "en": [
+    "to chill (out)"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Ce week-end, on chille à la maison.",
+     "en": "This weekend we're just chilling at home."
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "se détendre"
+    },
+    {
+     "term": "glander",
+     "register": "familier",
+     "region": "fr",
+     "note": "Closer to 'to laze about'."
+    }
+   ],
+   "notes": "An English loan used in both France and Québec."
+  },
+  {
+   "id": "tp-ghoster",
+   "type": "word",
+   "level": "B2",
+   "term": "ghoster",
+   "en": [
+    "to ghost (stop replying without explanation)"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Il m'a ghostée après deux rendez-vous.",
+     "en": "He ghosted me after two dates."
+    }
+   ],
+   "register": "familier",
+   "notes": "A recent loan from English, common in both regions."
+  },
+  {
+   "id": "tp-cringe",
+   "type": "word",
+   "level": "B2",
+   "term": "cringe",
+   "en": [
+    "cringey, cringeworthy"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "Sa vidéo est trop cringe.",
+     "en": "His video is so cringey."
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "gênant"
+    },
+    {
+     "term": "malaisant",
+     "register": "familier",
+     "note": "From Québec, now heard in France too."
+    }
+   ],
+   "notes": "Young people's slang, mostly online. « Gênant » works everywhere and won't date."
+  },
+  {
+   "id": "tp-avoir-le-seum",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir le seum",
+   "en": [
+    "to be gutted, to be sore (about a setback)"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai le seum, on a perdu en finale.",
+     "en": "I'm gutted, we lost in the final.",
+     "region": "fr"
+    }
+   ],
+   "register": "populaire",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "être dégoûté",
+     "register": "familier"
+    },
+    {
+     "term": "avoir les boules",
+     "register": "familier"
+    }
+   ],
+   "notes": "From Arabic for 'poison'. It started in suburban youth speech and is now heard from most people under forty in France, but it still sounds like slang."
+  },
+  {
+   "id": "tp-c-est-chaud",
+   "type": "expression",
+   "level": "B1",
+   "term": "c'est chaud",
+   "en": [
+    "it's tough, it's tricky",
+    "it's risky"
+   ],
+   "examples": [
+    {
+     "fr": "Finir avant vendredi, ça va être chaud.",
+     "en": "Finishing before Friday is going to be tough.",
+     "region": "fr"
+    }
+   ],
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "c'est compliqué"
+    },
+    {
+     "term": "c'est pas gagné",
+     "register": "familier"
+    }
+   ],
+   "notes": "« Je suis chaud » means 'I'm up for it'. In Québec, « être chaud » usually means being tipsy."
+  },
+  {
+   "id": "tp-c-est-mort",
+   "type": "expression",
+   "level": "B2",
+   "term": "c'est mort",
+   "en": [
+    "no way, it's not happening",
+    "it's a lost cause"
+   ],
+   "examples": [
+    {
+     "fr": "Pour ce soir, c'est mort, je bosse.",
+     "en": "Tonight's a no-go, I'm working.",
+     "region": "fr"
+    }
+   ],
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "c'est fichu",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tp-trop-bien",
+   "type": "expression",
+   "level": "A2",
+   "term": "c'est trop bien",
+   "en": [
+    "it's so good",
+    "it's great"
+   ],
+   "examples": [
+    {
+     "fr": "Ce resto est trop bien !",
+     "en": "This restaurant is so good!"
+    }
+   ],
+   "register": "familier",
+   "notes": "In careful French « trop » means 'too (much)'. In casual speech, in both regions, it often just means 'really'."
+  },
+  {
+   "id": "tp-grave",
+   "type": "word",
+   "level": "B1",
+   "term": "grave (« carrément »)",
+   "en": [
+    "totally",
+    "big time"
+   ],
+   "examples": [
+    {
+     "fr": "— T'as aimé le film ? — Grave !",
+     "en": "'Did you like the film?' 'Totally!'",
+     "region": "fr"
+    },
+    {
+     "fr": "Il est grave en retard.",
+     "en": "He's seriously late.",
+     "region": "fr"
+    }
+   ],
+   "pos": "adverbe",
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "carrément",
+     "register": "familier"
+    },
+    {
+     "term": "vraiment"
+    }
+   ],
+   "notes": "Used as an adverb this way, « grave » is casual. As an adjective it is the ordinary word for 'serious'."
+  },
+  {
+   "id": "tp-genre",
+   "type": "expression",
+   "level": "B1",
+   "term": "genre (« like »)",
+   "en": [
+    "like (as a filler or before a quote)"
+   ],
+   "examples": [
+    {
+     "fr": "Il m'a regardé, genre, t'es sérieux ?",
+     "en": "He looked at me like, are you serious?"
+    }
+   ],
+   "register": "familier",
+   "notes": "Used much like English 'like', in both France and Québec. Overusing it sounds very young."
+  },
+  {
+   "id": "tp-en-mode",
+   "type": "construction",
+   "level": "B2",
+   "term": "en mode…",
+   "en": [
+    "in … mode",
+    "like, kind of"
+   ],
+   "examples": [
+    {
+     "fr": "Ce week-end, je suis en mode sieste.",
+     "en": "This weekend I'm in nap mode."
+    }
+   ],
+   "register": "familier",
+   "notes": "« En mode vacances », « en mode pro ». Common since the 2010s."
+  },
+  {
+   "id": "tp-j-avoue",
+   "type": "expression",
+   "level": "B1",
+   "term": "j'avoue",
+   "en": [
+    "true, fair point",
+    "I have to admit"
+   ],
+   "examples": [
+    {
+     "fr": "— Il fait trop chaud ici. — J'avoue.",
+     "en": "'It's way too hot in here.' 'True.'",
+     "region": "fr"
+    }
+   ],
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "c'est vrai"
+    },
+    {
+     "term": "t'as raison",
+     "register": "familier"
+    }
+   ],
+   "notes": "On its own, a casual way to agree. In full sentences it keeps its ordinary meaning, 'I admit'."
+  },
+  {
+   "id": "tp-ca-passe-creme",
+   "type": "expression",
+   "level": "B2",
+   "term": "ça passe crème",
+   "en": [
+    "it went smoothly",
+    "no problem, it'll work"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai rendu le dossier en retard, mais ça passe crème.",
+     "en": "I handed the file in late, but it went through fine.",
+     "region": "fr"
+    }
+   ],
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "ça passe",
+     "register": "familier"
+    },
+    {
+     "term": "pas de souci",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tp-etre-en-pls",
+   "type": "expression",
+   "level": "B2",
+   "term": "être en PLS",
+   "en": [
+    "to be wrecked, to be in a state"
+   ],
+   "examples": [
+    {
+     "fr": "Après ce match, je suis en PLS.",
+     "en": "I'm wrecked after that match.",
+     "region": "fr"
+    }
+   ],
+   "register": "familier",
+   "region": "fr",
+   "notes": "PLS is « position latérale de sécurité », the first-aid recovery position. A joke that became common slang."
+  },
+  {
+   "id": "tp-wesh",
+   "type": "expression",
+   "level": "C1",
+   "term": "wesh",
+   "en": [
+    "hey, yo",
+    "(as a question) what's up?"
+   ],
+   "examples": [
+    {
+     "fr": "Wesh, ça va ?",
+     "en": "Yo, how's it going?",
+     "region": "fr"
+    }
+   ],
+   "register": "populaire",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "salut",
+     "register": "familier"
+    }
+   ],
+   "notes": "From Algerian Arabic. Associated with young urban speech; from a learner it can sound forced, but you will hear it."
+  },
+  {
+   "id": "tp-c-est-malade",
+   "type": "expression",
+   "level": "B1",
+   "term": "c'est malade",
+   "en": [
+    "it's sick, it's amazing"
+   ],
+   "examples": [
+    {
+     "fr": "Le show était malade !",
+     "en": "The show was amazing!",
+     "region": "qc"
+    }
+   ],
+   "register": "familier",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "c'est génial"
+    },
+    {
+     "term": "c'est ouf",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "notes": "Typical of Québec. In France, « t'es malade ! » usually means 'are you crazy?'."
+  },
+  {
+   "id": "tp-full",
+   "type": "word",
+   "level": "B1",
+   "term": "full (« très, beaucoup »)",
+   "en": [
+    "really, very",
+    "loads of"
+   ],
+   "examples": [
+    {
+     "fr": "C'est full bon, ton gâteau.",
+     "en": "Your cake is really good.",
+     "region": "qc"
+    },
+    {
+     "fr": "Il y avait full de monde.",
+     "en": "There were loads of people.",
+     "region": "qc"
+    }
+   ],
+   "pos": "adverbe",
+   "register": "familier",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "très"
+    },
+    {
+     "term": "trop",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "notes": "An English loan used all the time in casual Québec speech; rarely heard in France."
+  },
+  {
+   "id": "tp-c-est-le-fun",
+   "type": "expression",
+   "level": "B1",
+   "term": "c'est le fun",
+   "en": [
+    "it's fun"
+   ],
+   "examples": [
+    {
+     "fr": "C'était le fun, on se refait ça la semaine prochaine.",
+     "en": "That was fun, let's do it again next week.",
+     "region": "qc"
+    }
+   ],
+   "register": "familier",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "c'est sympa",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "c'est amusant"
+    }
+   ],
+   "notes": "In Québec « le fun » is masculine and very everyday. « Pas le fun » means 'not nice, a drag'."
+  },
+  {
+   "id": "tp-avoir-de-la-misere",
+   "type": "expression",
+   "level": "B1",
+   "term": "avoir de la misère à",
+   "en": [
+    "to have trouble (doing something)"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai de la misère à dormir ces temps-ci.",
+     "en": "I'm having trouble sleeping these days.",
+     "region": "qc"
+    }
+   ],
+   "register": "familier",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "avoir du mal à"
+    }
+   ]
+  },
+  {
+   "id": "tp-etre-brule",
+   "type": "expression",
+   "level": "B1",
+   "term": "être brûlé",
+   "en": [
+    "to be exhausted, burned out"
+   ],
+   "examples": [
+    {
+     "fr": "Après ma semaine, je suis brûlé.",
+     "en": "I'm exhausted after the week I've had.",
+     "region": "qc"
+    }
+   ],
+   "register": "familier",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "être épuisé"
+    },
+    {
+     "term": "être crevé",
+     "register": "familier",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "tp-checker",
+   "type": "word",
+   "level": "B1",
+   "term": "checker",
+   "en": [
+    "to check, to have a look at"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Checke ça, c'est vraiment beau.",
+     "en": "Look at that, it's really nice.",
+     "region": "qc"
+    }
+   ],
+   "register": "familier",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "regarder"
+    },
+    {
+     "term": "vérifier"
+    }
+   ],
+   "notes": "Also heard in France, especially at work, but far more common in Québec."
+  },
+  {
+   "id": "tp-pogner",
+   "type": "word",
+   "level": "B2",
+   "term": "pogner",
+   "en": [
+    "to grab, to catch",
+    "(ça pogne) to be a hit"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "J'ai pogné un rhume.",
+     "en": "I caught a cold.",
+     "region": "qc"
+    },
+    {
+     "fr": "Cette chanson-là pogne en ce moment.",
+     "en": "That song is a hit right now.",
+     "region": "qc"
+    }
+   ],
+   "register": "familier",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "attraper"
+    },
+    {
+     "term": "choper",
+     "register": "familier",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "tp-tiguidou",
+   "type": "word",
+   "level": "B2",
+   "term": "tiguidou",
+   "en": [
+    "perfect, all good"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "— On se voit à huit heures ? — Tiguidou !",
+     "en": "'See you at eight?' 'Perfect!'",
+     "region": "qc"
+    }
+   ],
+   "register": "familier",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "parfait"
+    },
+    {
+     "term": "nickel",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "notes": "Playful and a bit old-fashioned; people often say it with a smile."
+  },
+  {
+   "id": "tp-mdr",
+   "type": "word",
+   "level": "A2",
+   "term": "mdr",
+   "en": [
+    "LOL"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "Il a raté son bus deux fois mdr",
+     "en": "He missed his bus twice lol",
+     "region": "fr"
+    }
+   ],
+   "definition": "mort de rire",
+   "register": "familier",
+   "region": "fr",
+   "notes": "In Québec people mostly write « lol »."
+  },
+  {
+   "id": "tp-ptdr",
+   "type": "word",
+   "level": "B1",
+   "term": "ptdr",
+   "en": [
+    "ROFL, dying of laughter"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "ptdr j'ai vu ta vidéo",
+     "en": "rofl I saw your video",
+     "region": "fr"
+    }
+   ],
+   "definition": "pété de rire",
+   "register": "familier",
+   "region": "fr",
+   "synonyms": [
+    {
+     "term": "mdr",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tp-stp-svp",
+   "type": "word",
+   "level": "A2",
+   "term": "stp / svp",
+   "en": [
+    "please (informal / polite)"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "Tu peux m'envoyer l'adresse stp ?",
+     "en": "Can you send me the address please?"
+    }
+   ],
+   "definition": "s'il te plaît / s'il vous plaît",
+   "notes": "« svp » is fine in polite written French, signs and emails; « stp » is for people you say « tu » to."
+  },
+  {
+   "id": "tp-jsp",
+   "type": "word",
+   "level": "B1",
+   "term": "jsp",
+   "en": [
+    "dunno, IDK"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "jsp à quelle heure il arrive",
+     "en": "dunno what time he's getting here"
+    }
+   ],
+   "definition": "je (ne) sais pas",
+   "register": "familier"
+  },
+  {
+   "id": "tp-tkt",
+   "type": "word",
+   "level": "B1",
+   "term": "tkt",
+   "en": [
+    "don't worry, no worries"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "tkt, je m'en occupe",
+     "en": "don't worry, I'll handle it"
+    }
+   ],
+   "definition": "t'inquiète (pas)",
+   "register": "familier",
+   "notes": "« T'inquiète » is also said aloud, without the « pas »."
+  },
+  {
+   "id": "tp-bcp",
+   "type": "word",
+   "level": "A2",
+   "term": "bcp",
+   "en": [
+    "a lot, lots"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "Merci bcp !",
+     "en": "Thanks a lot!"
+    }
+   ],
+   "definition": "beaucoup",
+   "notes": "Also common in notes and quick emails."
+  },
+  {
+   "id": "tp-slt",
+   "type": "word",
+   "level": "A2",
+   "term": "slt",
+   "en": [
+    "hi"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "slt, ça va ?",
+     "en": "hi, how are you?"
+    }
+   ],
+   "definition": "salut",
+   "register": "familier"
+  },
+  {
+   "id": "tp-cc",
+   "type": "word",
+   "level": "A2",
+   "term": "cc",
+   "en": [
+    "hi, hey"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "cc, t'es dispo ce soir ?",
+     "en": "hey, are you free tonight?"
+    }
+   ],
+   "definition": "coucou",
+   "register": "familier",
+   "notes": "In an email header, CC means « copie conforme » (carbon copy), as in English."
+  },
+  {
+   "id": "tp-dsl",
+   "type": "word",
+   "level": "A2",
+   "term": "dsl",
+   "en": [
+    "sorry, soz"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "dsl, je serai en retard",
+     "en": "sorry, I'll be late"
+    }
+   ],
+   "definition": "désolé(e)",
+   "register": "familier"
+  },
+  {
+   "id": "tp-pk",
+   "type": "word",
+   "level": "A2",
+   "term": "pk / pq",
+   "en": [
+    "why"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "pk tu réponds pas ?",
+     "en": "why aren't you answering?"
+    }
+   ],
+   "definition": "pourquoi",
+   "register": "familier"
+  },
+  {
+   "id": "tp-mtn",
+   "type": "word",
+   "level": "A2",
+   "term": "mtn",
+   "en": [
+    "now"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "je pars mtn",
+     "en": "leaving now"
+    }
+   ],
+   "definition": "maintenant",
+   "register": "familier"
+  },
+  {
+   "id": "tp-jpp",
+   "type": "word",
+   "level": "B2",
+   "term": "jpp",
+   "en": [
+    "I can't even, I can't take it any more"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "encore une réunion jpp",
+     "en": "another meeting, I can't take it any more",
+     "region": "fr"
+    }
+   ],
+   "definition": "j'en peux plus",
+   "register": "familier",
+   "region": "fr",
+   "notes": "Used for exhaustion and for laughing too hard."
+  },
+  {
+   "id": "tp-jtm",
+   "type": "word",
+   "level": "A2",
+   "term": "jtm",
+   "en": [
+    "love you"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "bonne nuit jtm",
+     "en": "night, love you"
+    }
+   ],
+   "definition": "je t'aime",
+   "register": "familier"
+  },
+  {
+   "id": "tp-qqn-qqch",
+   "type": "word",
+   "level": "B1",
+   "term": "qqn / qqch",
+   "en": [
+    "someone / something"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "Tu connais qqn qui a une voiture ?",
+     "en": "Do you know someone with a car?"
+    }
+   ],
+   "definition": "quelqu'un / quelque chose",
+   "notes": "Common in notes, dictionaries and texts alike."
+  },
+  {
+   "id": "tp-bg",
+   "type": "word",
+   "level": "B2",
+   "term": "bg",
+   "en": [
+    "good-looking guy",
+    "(praise) legend"
+   ],
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "Merci pour le café, t'es un bg",
+     "en": "Thanks for the coffee, you're a legend",
+     "region": "fr"
+    }
+   ],
+   "definition": "beau gosse",
+   "register": "familier",
+   "region": "fr"
+  },
+  {
+   "id": "tp-rdv",
+   "type": "word",
+   "level": "A2",
+   "term": "RDV",
+   "en": [
+    "appointment",
+    "meeting, date"
+   ],
+   "gender": "m",
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "J'ai pris RDV chez le dentiste.",
+     "en": "I've booked a dentist appointment."
+    }
+   ],
+   "definition": "rendez-vous",
+   "notes": "Used well beyond texting: on websites, in emails and on signs."
+  },
+  {
+   "id": "tp-bd",
+   "type": "word",
+   "level": "A2",
+   "term": "BD",
+   "en": [
+    "comic, comic book, graphic novel"
+   ],
+   "gender": "f",
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "Il lit des BD tous les soirs.",
+     "en": "He reads comics every night."
+    }
+   ],
+   "definition": "bande dessinée",
+   "notes": "Comics are a major art form in the French-speaking world. Also spelled « bédé »."
+  },
+  {
+   "id": "tp-dispo",
+   "type": "word",
+   "level": "A2",
+   "term": "dispo",
+   "en": [
+    "free, available"
+   ],
+   "pos": "adjectif",
+   "examples": [
+    {
+     "fr": "T'es dispo samedi ?",
+     "en": "Are you free on Saturday?"
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "disponible"
+    }
+   ]
+  },
+  {
+   "id": "tp-d-acc",
+   "type": "expression",
+   "level": "A2",
+   "term": "d'acc",
+   "en": [
+    "OK, sure"
+   ],
+   "examples": [
+    {
+     "fr": "— On se voit à six heures ? — D'acc.",
+     "en": "'See you at six?' 'Sure.'"
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "d'accord"
+    },
+    {
+     "term": "ok",
+     "register": "familier"
+    }
+   ],
+   "notes": "Also written « dac » in texts."
+  },
+  {
+   "id": "tp-a-plus",
+   "type": "expression",
+   "level": "A2",
+   "term": "à plus / A+",
+   "en": [
+    "see you later",
+    "later!"
+   ],
+   "examples": [
+    {
+     "fr": "Bon, j'y vais, à plus !",
+     "en": "Right, I'm off, see you later!"
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "à tout à l'heure"
+    }
+   ],
+   "notes": "Often written « A+ » or « @+ » in messages."
+  },
+  {
+   "id": "tp-appli",
+   "type": "word",
+   "level": "A2",
+   "term": "appli",
+   "en": [
+    "app"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Tu peux réserver directement sur l'appli.",
+     "en": "You can book straight from the app."
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "application"
+    }
+   ]
+  },
+  {
+   "id": "tp-smartphone",
+   "type": "word",
+   "level": "A2",
+   "term": "smartphone",
+   "en": [
+    "smartphone"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai changé de smartphone le mois dernier.",
+     "en": "I got a new smartphone last month."
+    }
+   ],
+   "variants": [
+    {
+     "term": "téléphone intelligent",
+     "gender": "m",
+     "register": "courant",
+     "region": "qc"
+    },
+    {
+     "term": "cell",
+     "gender": "m",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "portable",
+     "gender": "m",
+     "register": "courant",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "tp-ia",
+   "type": "word",
+   "level": "B1",
+   "term": "IA",
+   "en": [
+    "AI, artificial intelligence"
+   ],
+   "gender": "f",
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "Mon téléphone trie mes photos grâce à l'IA.",
+     "en": "My phone sorts my photos using AI."
+    }
+   ],
+   "definition": "intelligence artificielle"
+  },
+  {
+   "id": "tp-liker",
+   "type": "word",
+   "level": "B1",
+   "term": "liker",
+   "en": [
+    "to like (a post)"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Elle a liké toutes mes photos.",
+     "en": "She liked all my photos."
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "aimer"
+    }
+   ]
+  },
+  {
+   "id": "tp-scroller",
+   "type": "word",
+   "level": "B1",
+   "term": "scroller",
+   "en": [
+    "to scroll"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "J'ai scrollé sur mon téléphone pendant une heure.",
+     "en": "I scrolled on my phone for an hour."
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "faire défiler"
+    }
+   ]
+  },
+  {
+   "id": "tp-abonne",
+   "type": "word",
+   "level": "B1",
+   "term": "abonné",
+   "en": [
+    "follower",
+    "subscriber"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Sa chaîne a dépassé les cent mille abonnés.",
+     "en": "Her channel has passed a hundred thousand subscribers."
+    }
+   ],
+   "notes": "Feminine: abonnée. Also the word for a subscriber to a newspaper or a season ticket.",
+   "feminine": [
+    "abonnée"
+   ]
+  },
+  {
+   "id": "tp-influenceur",
+   "type": "word",
+   "level": "B1",
+   "term": "influenceur",
+   "en": [
+    "influencer"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Cette marque paie des influenceurs pour parler de ses produits.",
+     "en": "This brand pays influencers to talk about its products."
+    }
+   ],
+   "notes": "Feminine: influenceuse.",
+   "feminine": [
+    "influenceuse"
+   ]
+  },
+  {
+   "id": "tp-mp",
+   "type": "word",
+   "level": "B1",
+   "term": "MP",
+   "en": [
+    "DM, private message"
+   ],
+   "gender": "m",
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "Envoie-moi l'adresse en MP.",
+     "en": "DM me the address."
+    }
+   ],
+   "definition": "message privé",
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "DM",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tp-hashtag",
+   "type": "word",
+   "level": "B1",
+   "term": "hashtag",
+   "en": [
+    "hashtag"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Ajoute le hashtag de l'événement.",
+     "en": "Add the event's hashtag."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mot-dièse",
+     "gender": "m",
+     "register": "courant",
+     "region": "fr",
+     "note": "Official term in France, rarely used."
+    },
+    {
+     "term": "mot-clic",
+     "gender": "m",
+     "register": "courant",
+     "region": "qc",
+     "note": "Official term in Québec."
+    }
+   ]
+  },
+  {
+   "id": "tp-podcast",
+   "type": "word",
+   "level": "B1",
+   "term": "podcast",
+   "en": [
+    "podcast"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'écoute des podcasts en français pour progresser.",
+     "en": "I listen to French podcasts to improve."
+    }
+   ],
+   "variants": [
+    {
+     "term": "balado",
+     "gender": "m",
+     "register": "courant",
+     "region": "qc"
+    }
+   ],
+   "notes": "In Québec, « balado » is the usual word in the media."
+  },
+  {
+   "id": "tp-selfie",
+   "type": "word",
+   "level": "A2",
+   "term": "selfie",
+   "en": [
+    "selfie"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On prend un selfie devant la tour ?",
+     "en": "Shall we take a selfie in front of the tower?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "égoportrait",
+     "gender": "m",
+     "register": "courant",
+     "region": "qc",
+     "note": "Official term in Québec."
+    }
+   ]
+  },
+  {
+   "id": "tp-spoiler",
+   "type": "word",
+   "level": "B1",
+   "term": "spoiler",
+   "en": [
+    "to spoil (a plot)",
+    "(nom) a spoiler"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Ne me spoile pas la fin !",
+     "en": "Don't spoil the ending for me!"
+    }
+   ],
+   "register": "familier",
+   "synonyms": [
+    {
+     "term": "divulgâcher",
+     "register": "courant",
+     "note": "Coined in Québec, now in French dictionaries."
+    }
+   ]
+  },
+  {
+   "id": "tp-inflation",
+   "type": "word",
+   "level": "B2",
+   "term": "inflation",
+   "en": [
+    "inflation"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'inflation a ralenti ce trimestre.",
+     "en": "Inflation slowed this quarter."
+    }
+   ]
+  },
+  {
+   "id": "tp-pouvoir-d-achat",
+   "type": "word",
+   "level": "B2",
+   "term": "pouvoir d'achat",
+   "en": [
+    "purchasing power",
+    "spending power"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La hausse des prix pèse sur le pouvoir d'achat des ménages.",
+     "en": "Rising prices are squeezing household spending power."
+    }
+   ],
+   "notes": "One of the most-used phrases in French public debate."
+  },
+  {
+   "id": "tp-cout-de-la-vie",
+   "type": "word",
+   "level": "B1",
+   "term": "coût de la vie",
+   "en": [
+    "cost of living"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le coût de la vie a beaucoup augmenté.",
+     "en": "The cost of living has gone up a lot."
+    }
+   ]
+  },
+  {
+   "id": "tp-menages",
+   "type": "word",
+   "level": "B2",
+   "term": "ménages",
+   "en": [
+    "households"
+   ],
+   "gender": "mpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les ménages les plus modestes sont les plus touchés.",
+     "en": "Low-income households are the hardest hit."
+    }
+   ],
+   "notes": "In the singular, « faire le ménage » means doing the housework."
+  },
+  {
+   "id": "tp-flambee-des-prix",
+   "type": "word",
+   "level": "C1",
+   "term": "flambée des prix",
+   "en": [
+    "surge in prices",
+    "soaring prices"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La flambée des prix de l'énergie inquiète les entreprises.",
+     "en": "Soaring energy prices worry businesses."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "hausse des prix",
+     "gender": "f"
+    }
+   ]
+  },
+  {
+   "id": "tp-recession",
+   "type": "word",
+   "level": "B2",
+   "term": "récession",
+   "en": [
+    "recession"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les économistes craignent une récession.",
+     "en": "Economists fear a recession."
+    }
+   ]
+  },
+  {
+   "id": "tp-taux-d-interet",
+   "type": "word",
+   "level": "B2",
+   "term": "taux d'intérêt",
+   "en": [
+    "interest rate"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La banque centrale a baissé ses taux d'intérêt.",
+     "en": "The central bank cut its interest rates."
+    }
+   ]
+  },
+  {
+   "id": "tp-pib",
+   "type": "word",
+   "level": "B2",
+   "term": "PIB",
+   "en": [
+    "GDP"
+   ],
+   "gender": "m",
+   "pos": "abréviation",
+   "examples": [
+    {
+     "fr": "Le PIB a progressé de 1 % sur un an.",
+     "en": "GDP grew by 1% year on year."
+    }
+   ],
+   "definition": "produit intérieur brut"
+  },
+  {
+   "id": "tp-deficit",
+   "type": "word",
+   "level": "B2",
+   "term": "déficit",
+   "en": [
+    "deficit"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le déficit public dépasse les prévisions.",
+     "en": "The public deficit is higher than forecast."
+    }
+   ]
+  },
+  {
+   "id": "tp-crise-du-logement",
+   "type": "word",
+   "level": "B2",
+   "term": "crise du logement",
+   "en": [
+    "housing crisis"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La crise du logement touche surtout les grandes villes.",
+     "en": "The housing crisis mostly affects big cities."
+    }
+   ]
+  },
+  {
+   "id": "tp-salaire-minimum",
+   "type": "word",
+   "level": "B1",
+   "term": "salaire minimum",
+   "en": [
+    "minimum wage"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le salaire minimum augmentera au printemps.",
+     "en": "The minimum wage will go up in the spring."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "SMIC",
+     "gender": "m",
+     "region": "fr",
+     "note": "France's minimum wage, « salaire minimum interprofessionnel de croissance »."
+    }
+   ]
+  },
+  {
+   "id": "tp-penurie-main-d-oeuvre",
+   "type": "word",
+   "level": "C1",
+   "term": "pénurie de main-d'œuvre",
+   "en": [
+    "labour shortage"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les restaurants font face à une pénurie de main-d'œuvre.",
+     "en": "Restaurants are facing a labour shortage."
+    }
+   ]
+  },
+  {
+   "id": "tp-reforme-des-retraites",
+   "type": "word",
+   "level": "B2",
+   "term": "réforme des retraites",
+   "en": [
+    "pension reform"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La réforme des retraites a provoqué plusieurs journées de grève.",
+     "en": "The pension reform led to several days of strikes.",
+     "region": "fr"
+    }
+   ],
+   "notes": "A recurring and much-debated subject in France, where the retirement age is set by law."
+  },
+  {
+   "id": "tp-systeme-de-sante",
+   "type": "word",
+   "level": "B2",
+   "term": "système de santé",
+   "en": [
+    "healthcare system"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le système de santé manque de personnel.",
+     "en": "The healthcare system is short of staff."
+    }
+   ]
+  },
+  {
+   "id": "tp-temps-d-attente",
+   "type": "word",
+   "level": "B1",
+   "term": "temps d'attente",
+   "en": [
+    "waiting time"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les temps d'attente aux urgences s'allongent.",
+     "en": "Waiting times in emergency departments are getting longer."
+    }
+   ]
+  },
+  {
+   "id": "tp-deserts-medicaux",
+   "type": "word",
+   "level": "C1",
+   "term": "déserts médicaux",
+   "en": [
+    "areas with too few doctors"
+   ],
+   "gender": "mpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les déserts médicaux s'étendent dans les zones rurales.",
+     "en": "Areas without enough doctors are spreading in the countryside.",
+     "region": "fr"
+    }
+   ],
+   "region": "fr",
+   "notes": "In Québec the news more often speaks of patients « sans médecin de famille »."
+  },
+  {
+   "id": "tp-sante-mentale",
+   "type": "word",
+   "level": "B2",
+   "term": "santé mentale",
+   "en": [
+    "mental health"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La santé mentale des jeunes est devenue une priorité.",
+     "en": "Young people's mental health has become a priority."
+    }
+   ]
+  },
+  {
+   "id": "tp-pandemie",
+   "type": "word",
+   "level": "B2",
+   "term": "pandémie",
+   "en": [
+    "pandemic"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La pandémie a changé notre façon de travailler.",
+     "en": "The pandemic changed the way we work."
+    }
+   ]
+  },
+  {
+   "id": "tp-demandeur-d-asile",
+   "type": "word",
+   "level": "C1",
+   "term": "demandeur d'asile",
+   "en": [
+    "asylum seeker"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le nombre de demandeurs d'asile a augmenté.",
+     "en": "The number of asylum seekers has risen."
+    }
+   ],
+   "notes": "Feminine: demandeuse d'asile.",
+   "feminine": [
+    "demandeuse d'asile"
+   ]
+  },
+  {
+   "id": "tp-sans-papiers",
+   "type": "word",
+   "level": "C1",
+   "term": "sans-papiers",
+   "en": [
+    "undocumented migrant"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Des sans-papiers ont manifesté devant la préfecture.",
+     "en": "Undocumented migrants protested outside the prefecture."
+    }
+   ],
+   "notes": "Invariable: un sans-papiers, des sans-papiers. Official texts say « étranger en situation irrégulière »."
+  },
+  {
+   "id": "tp-integration",
+   "type": "word",
+   "level": "B2",
+   "term": "intégration",
+   "en": [
+    "integration"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'apprentissage de la langue facilite l'intégration.",
+     "en": "Learning the language makes integration easier."
+    }
+   ]
+  },
+  {
+   "id": "tp-neutralite-carbone",
+   "type": "word",
+   "level": "C1",
+   "term": "neutralité carbone",
+   "en": [
+    "carbon neutrality",
+    "net zero"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le pays vise la neutralité carbone en 2050.",
+     "en": "The country is aiming for net zero by 2050."
+    }
+   ]
+  },
+  {
+   "id": "tp-transition-energetique",
+   "type": "word",
+   "level": "C1",
+   "term": "transition énergétique",
+   "en": [
+    "energy transition"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La transition énergétique demande des investissements massifs.",
+     "en": "The energy transition requires huge investment."
+    }
+   ]
+  },
+  {
+   "id": "tp-feux-de-foret",
+   "type": "word",
+   "level": "B1",
+   "term": "feux de forêt",
+   "en": [
+    "wildfires",
+    "forest fires"
+   ],
+   "gender": "mpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les feux de forêt ont forcé l'évacuation de plusieurs villages.",
+     "en": "Wildfires forced several villages to be evacuated."
+    }
+   ]
+  },
+  {
+   "id": "tp-sobriete-energetique",
+   "type": "word",
+   "level": "C1",
+   "term": "sobriété énergétique",
+   "en": [
+    "cutting energy use"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le plan de sobriété énergétique vise à baisser le chauffage.",
+     "en": "The energy-saving plan aims to turn the heating down.",
+     "region": "fr"
+    }
+   ],
+   "region": "fr",
+   "notes": "A common phrase in France since 2022."
+  },
+  {
+   "id": "tp-ia-generative",
+   "type": "word",
+   "level": "B2",
+   "term": "IA générative",
+   "en": [
+    "generative AI"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'IA générative inquiète certains métiers créatifs.",
+     "en": "Generative AI worries some creative professions."
+    }
+   ]
+  },
+  {
+   "id": "tp-desinformation",
+   "type": "word",
+   "level": "B2",
+   "term": "désinformation",
+   "en": [
+    "disinformation",
+    "misinformation"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La plateforme a supprimé des milliers de comptes de désinformation.",
+     "en": "The platform removed thousands of disinformation accounts."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "infox",
+     "gender": "f",
+     "region": "fr",
+     "note": "The official French term for 'fake news'."
+    },
+    {
+     "term": "fausses nouvelles",
+     "gender": "fpl",
+     "region": "qc"
+    },
+    {
+     "term": "fake news",
+     "gender": "fpl",
+     "register": "familier"
+    }
+   ]
+  },
+  {
+   "id": "tp-donnees-personnelles",
+   "type": "word",
+   "level": "B2",
+   "term": "données personnelles",
+   "en": [
+    "personal data"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'application collecte trop de données personnelles.",
+     "en": "The app collects too much personal data."
+    }
+   ],
+   "notes": "In the EU the rules are the RGPD (GDPR in English)."
+  },
+  {
+   "id": "tp-cyberattaque",
+   "type": "word",
+   "level": "B2",
+   "term": "cyberattaque",
+   "en": [
+    "cyberattack"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "L'hôpital a été victime d'une cyberattaque.",
+     "en": "The hospital was hit by a cyberattack."
+    }
+   ]
+  },
+  {
+   "id": "tp-reglementer",
+   "type": "word",
+   "level": "C1",
+   "term": "réglementer",
+   "en": [
+    "to regulate (with rules)"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "L'Union européenne veut réglementer l'IA.",
+     "en": "The European Union wants to regulate AI."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "encadrer"
+    },
+    {
+     "term": "réguler"
+    }
+   ],
+   "notes": "« La réglementation » is the set of rules; « la régulation » is keeping a market or system in balance."
+  },
+  {
+   "id": "tp-polemique",
+   "type": "word",
+   "level": "B2",
+   "term": "polémique",
+   "en": [
+    "controversy",
+    "row"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La décision a suscité une vive polémique.",
+     "en": "The decision caused a heated controversy."
+    }
+   ]
+  },
+  {
+   "id": "tp-levee-de-boucliers",
+   "type": "expression",
+   "level": "C1",
+   "term": "levée de boucliers",
+   "en": [
+    "an outcry",
+    "a storm of protest"
+   ],
+   "examples": [
+    {
+     "fr": "Le projet a provoqué une levée de boucliers chez les médecins.",
+     "en": "The plan caused an outcry among doctors."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-bras-de-fer",
+   "type": "expression",
+   "level": "C1",
+   "term": "bras de fer",
+   "en": [
+    "a standoff, a tug of war",
+    "arm wrestling"
+   ],
+   "examples": [
+    {
+     "fr": "Le bras de fer entre le gouvernement et les syndicats continue.",
+     "en": "The standoff between the government and the unions goes on."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-monter-au-creneau",
+   "type": "expression",
+   "level": "C1",
+   "term": "monter au créneau",
+   "en": [
+    "to step up (to defend or attack a position)"
+   ],
+   "examples": [
+    {
+     "fr": "La ministre est montée au créneau pour défendre la réforme.",
+     "en": "The minister stepped up to defend the reform."
+    }
+   ]
+  },
+  {
+   "id": "tp-selon-nos-informations",
+   "type": "expression",
+   "level": "B2",
+   "term": "selon nos informations",
+   "en": [
+    "according to our sources"
+   ],
+   "examples": [
+    {
+     "fr": "Selon nos informations, le ministre devrait démissionner.",
+     "en": "According to our sources, the minister is expected to resign."
+    }
+   ],
+   "notes": "A standard phrase in reports before a story is officially confirmed."
+  },
+  {
+   "id": "tp-a-l-heure-ou",
+   "type": "connector",
+   "level": "C1",
+   "term": "à l'heure où",
+   "en": [
+    "at a time when"
+   ],
+   "examples": [
+    {
+     "fr": "À l'heure où les prix augmentent, chaque euro compte.",
+     "en": "At a time when prices are rising, every euro counts."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "alors que"
+    }
+   ],
+   "uses": [
+    "sequence"
+   ]
+  },
+  {
+   "id": "tp-oeuvre",
+   "type": "word",
+   "level": "B1",
+   "term": "œuvre",
+   "en": [
+    "work (of art or literature)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "C'est l'œuvre la plus connue de Victor Hugo.",
+     "en": "It's Victor Hugo's best-known work."
+    }
+   ],
+   "notes": "Masculine in « le gros œuvre » (building) and, in a literary style, for an artist's whole output: « l'œuvre gravé de Rembrandt »."
+  },
+  {
+   "id": "tp-chef-d-oeuvre",
+   "type": "word",
+   "level": "B1",
+   "term": "chef-d'œuvre",
+   "en": [
+    "masterpiece"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Pour beaucoup, ce film est un chef-d'œuvre.",
+     "en": "For many people, this film is a masterpiece."
+    }
+   ],
+   "notes": "Plural: des chefs-d'œuvre (the s goes on chef, and isn't heard)."
+  },
+  {
+   "id": "tp-patrimoine",
+   "type": "word",
+   "level": "B2",
+   "term": "patrimoine",
+   "en": [
+    "heritage"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les Journées du patrimoine ouvrent des lieux habituellement fermés au public.",
+     "en": "Heritage Days open places that are usually closed to the public."
+    }
+   ]
+  },
+  {
+   "id": "tp-sculpteur",
+   "type": "word",
+   "level": "B2",
+   "term": "sculpteur",
+   "en": [
+    "sculptor"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Camille Claudel était une sculptrice de génie.",
+     "en": "Camille Claudel was a brilliant sculptor."
+    }
+   ],
+   "notes": "Feminine: sculptrice (or, in older usage, une femme sculpteur).",
+   "feminine": [
+    "sculptrice"
+   ]
+  },
+  {
+   "id": "tp-romancier",
+   "type": "word",
+   "level": "B2",
+   "term": "romancier",
+   "en": [
+    "novelist"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Elle est romancière et vit à Montréal.",
+     "en": "She's a novelist and lives in Montreal."
+    }
+   ],
+   "notes": "Feminine: romancière.",
+   "feminine": [
+    "romancière"
+   ]
+  },
+  {
+   "id": "tp-fable",
+   "type": "word",
+   "level": "B1",
+   "term": "fable",
+   "en": [
+    "fable"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les enfants apprennent encore les fables de La Fontaine par cœur.",
+     "en": "Children still learn La Fontaine's fables by heart."
+    }
+   ]
+  },
+  {
+   "id": "tp-strophe",
+   "type": "word",
+   "level": "B2",
+   "term": "strophe",
+   "en": [
+    "stanza, verse"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le poème compte quatre strophes.",
+     "en": "The poem has four stanzas."
+    }
+   ],
+   "notes": "« Un vers » is one line of a poem; « une strophe » is a group of lines."
+  },
+  {
+   "id": "tp-bande-dessinee",
+   "type": "word",
+   "level": "A2",
+   "term": "bande dessinée",
+   "en": [
+    "comic book, graphic novel"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il lit des bandes dessinées depuis qu'il est petit.",
+     "en": "He's read comics since he was little."
+    }
+   ],
+   "variants": [
+    {
+     "term": "BD",
+     "gender": "f",
+     "register": "familier"
+    }
+   ],
+   "notes": "Called « le neuvième art » in France and Belgium, where it is taken very seriously."
+  },
+  {
+   "id": "tp-mise-en-scene",
+   "type": "word",
+   "level": "B2",
+   "term": "mise en scène",
+   "en": [
+    "direction, staging (of a play or film)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La mise en scène est moderne, mais le texte n'a pas changé.",
+     "en": "The staging is modern, but the text hasn't changed."
+    }
+   ]
+  },
+  {
+   "id": "tp-metteur-en-scene",
+   "type": "word",
+   "level": "B2",
+   "term": "metteur en scène",
+   "en": [
+    "director (theatre, also film)"
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le metteur en scène a choisi des acteurs inconnus.",
+     "en": "The director chose unknown actors."
+    }
+   ],
+   "notes": "Feminine: metteuse en scène. For films, « réalisateur » is more common.",
+   "feminine": [
+    "metteuse en scène"
+   ]
+  },
+  {
+   "id": "tp-vernissage",
+   "type": "word",
+   "level": "C1",
+   "term": "vernissage",
+   "en": [
+    "private view, opening (of an exhibition)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "On est invités au vernissage jeudi soir.",
+     "en": "We're invited to the opening on Thursday evening."
+    }
+   ]
+  },
+  {
+   "id": "tp-il-etait-une-fois",
+   "type": "expression",
+   "level": "A2",
+   "term": "il était une fois",
+   "en": [
+    "once upon a time"
+   ],
+   "examples": [
+    {
+     "fr": "Il était une fois une princesse qui ne voulait pas se marier.",
+     "en": "Once upon a time there was a princess who didn't want to get married."
+    }
+   ]
+  },
+  {
+   "id": "tp-conte-de-fees",
+   "type": "expression",
+   "level": "B1",
+   "term": "conte de fées",
+   "en": [
+    "a fairy tale"
+   ],
+   "examples": [
+    {
+     "fr": "Leur histoire ressemble à un conte de fées.",
+     "en": "Their story is like a fairy tale."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom"
+  },
+  {
+   "id": "tp-a-l-affiche",
+   "type": "expression",
+   "level": "B1",
+   "term": "à l'affiche",
+   "en": [
+    "showing, on (at the cinema or theatre)"
+   ],
+   "examples": [
+    {
+     "fr": "Qu'est-ce qu'il y a à l'affiche cette semaine ?",
+     "en": "What's on this week?"
+    }
+   ]
+  },
+  {
+   "id": "tp-faire-un-tabac",
+   "type": "expression",
+   "level": "B2",
+   "term": "faire un tabac",
+   "en": [
+    "to be a huge hit"
+   ],
+   "examples": [
+    {
+     "fr": "Sa nouvelle chanson fait un tabac.",
+     "en": "His new song is a huge hit."
+    }
+   ],
+   "register": "familier"
+  },
+  {
+   "id": "tp-rentree-litteraire",
+   "type": "expression",
+   "level": "C1",
+   "term": "rentrée littéraire",
+   "en": [
+    "the autumn publishing season"
+   ],
+   "examples": [
+    {
+     "fr": "Plus de quatre cents romans sortent à la rentrée littéraire.",
+     "en": "More than four hundred novels come out in the autumn publishing season."
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "region": "fr",
+   "notes": "Late August to October in France, when most new novels and the big literary prizes come out."
+  }
+ ],
+ "topics": [
+  {
+   "id": "people",
+   "title": "Introducing yourself and others",
+   "summary": "Names, age, family situation, looks and personality.",
+   "entries": [
+    "lx-nom-noun",
+    "lx-prenom-noun",
+    "lx-age-noun",
+    "lx-adresse-noun",
+    "lx-anniversaire-noun",
+    "lx-naissance-noun",
+    "lx-celibataire-adj",
+    "lx-marie-adj",
+    "lx-veuf-noun",
+    "lx-naitre-verb",
+    "lx-homme-noun",
+    "lx-femme-noun",
+    "lx-garcon-noun",
+    "lx-fille-noun",
+    "lx-bebe-noun",
+    "lx-enfant-noun",
+    "lx-adolescent-noun",
+    "lx-ado-noun",
+    "lx-adulte-noun",
+    "lx-personne-noun",
+    "lx-gens-noun",
+    "lx-voisin-noun",
+    "lx-grand-adj",
+    "lx-petit-adj",
+    "lx-mince-adj",
+    "lx-gros-adj",
+    "lx-maigre-adj",
+    "lx-beau-adj",
+    "lx-joli-adj",
+    "lx-laid-adj",
+    "lx-jeune-adj",
+    "lx-vieux-adj",
+    "lx-age-adj",
+    "lx-blond-adj",
+    "lx-brun-adj",
+    "lx-roux-adj",
+    "lx-chauve-adj",
+    "lx-barbe-noun",
+    "lx-moustache-noun",
+    "lx-cheveu-noun",
+    "lx-oeil-noun",
+    "lx-gentil-adj",
+    "lx-sympa-adj",
+    "lx-sympathique-adj",
+    "lx-drole-adj",
+    "lx-serieux-adj",
+    "lx-timide-adj",
+    "lx-bavard-adj",
+    "lx-genereux-adj",
+    "lx-paresseux-adj",
+    "lx-courageux-adj",
+    "lx-intelligent-adj",
+    "lx-poli-adj",
+    "lx-impoli-adj",
+    "lx-honnete-adj",
+    "lx-caractere-noun",
+    "lx-personnalite-noun",
+    "lx-ressembler-verb",
+    "lx-decrire-verb",
+    "lx-presenter-verb",
+    "lx-appeler-verb",
+    "lx-habiter-verb",
+    "tp-marraine",
+    "tp-ne",
+    "tp-divorce-adj",
+    "tp-avoir-ans"
+   ],
+   "title_fr": "Se présenter et présenter quelqu’un",
+   "summary_fr": "Nom, âge, situation de famille, physique et caractère."
+  },
+  {
+   "id": "daily",
+   "title": "Daily life and routine",
+   "summary": "The time of day, the week, getting up, chores and habits.",
+   "entries": [
+    "lx-journee-noun",
+    "lx-matin-noun",
+    "lx-matinee-noun",
+    "lx-midi-noun",
+    "lx-apres-midi-noun",
+    "lx-soir-noun",
+    "lx-soiree-noun",
+    "lx-nuit-noun",
+    "lx-heure-noun",
+    "lx-minute-noun",
+    "lx-semaine-noun",
+    "fin-de-semaine",
+    "lx-lundi-noun",
+    "lx-mardi-noun",
+    "lx-mercredi-noun",
+    "lx-jeudi-noun",
+    "lx-vendredi-noun",
+    "lx-samedi-noun",
+    "lx-dimanche-noun",
+    "lx-reveil-noun",
+    "lx-reveiller-verb",
+    "lx-lever-verb",
+    "lx-laver-verb",
+    "lx-brosser-verb",
+    "lx-habiller-verb",
+    "lx-doucher-verb",
+    "lx-coucher-verb",
+    "lx-dormir-verb",
+    "lx-endormir-verb",
+    "lx-douche-noun",
+    "lx-bain-noun",
+    "lx-brosse-noun",
+    "lx-dentifrice-noun",
+    "lx-savon-noun",
+    "lx-serviette-noun",
+    "lx-habitude-noun",
+    "lx-routine-noun",
+    "lx-quotidien-adj",
+    "lx-menage-noun",
+    "lx-course-noun",
+    "lx-vaisselle-noun",
+    "lx-cuisiner-verb",
+    "lx-preparer-verb",
+    "lx-rentrer-verb",
+    "lx-sortir-verb",
+    "lx-partir-verb",
+    "lx-commencer-verb",
+    "lx-finir-verb",
+    "lx-parfois-adv",
+    "lx-rarement-adv",
+    "lx-tot-adv",
+    "lx-tard-adv",
+    "lx-presse-adj",
+    "lx-retard-noun",
+    "lx-calendrier-noun",
+    "lx-date-noun",
+    "lx-aujourd-hui-adv",
+    "lx-demain-adv",
+    "lx-hier-adv",
+    "tp-demi-heure"
+   ],
+   "title_fr": "Vie quotidienne",
+   "summary_fr": "Moments de la journée, semaine, lever, tâches ménagères et habitudes."
+  },
+  {
+   "id": "town",
+   "title": "In town and finding the way",
+   "summary": "Places in town, asking the way and following directions.",
+   "entries": [
+    "lx-ville-noun",
+    "lx-rue-noun",
+    "lx-avenue-noun",
+    "lx-boulevard-noun",
+    "lx-place-noun",
+    "lx-quartier-noun",
+    "lx-centre-noun",
+    "lx-mairie-noun",
+    "lx-eglise-noun",
+    "lx-cathedrale-noun",
+    "lx-gare-noun",
+    "le-la-poste",
+    "lx-banque-noun",
+    "lx-pharmacie-noun",
+    "lx-boulangerie-noun",
+    "lx-musee-noun",
+    "lx-parc-noun",
+    "lx-pont-noun",
+    "lx-coin-noun",
+    "lx-carrefour-noun",
+    "lx-feu-noun",
+    "lx-trottoir-noun",
+    "lx-immeuble-noun",
+    "lx-batiment-noun",
+    "le-la-tour",
+    "lx-monument-noun",
+    "lx-statue-noun",
+    "lx-fontaine-noun",
+    "lx-marche-noun",
+    "lx-hopital-noun",
+    "lx-ecole-noun",
+    "lx-bibliotheque-noun",
+    "lx-droite-noun",
+    "lx-gauche-noun",
+    "lx-tourner-verb",
+    "lx-traverser-verb",
+    "lx-continuer-verb",
+    "lx-suivre-verb",
+    "lx-monter-verb",
+    "lx-descendre-verb",
+    "lx-pres-adv",
+    "lx-loin-adv",
+    "lx-plan-noun",
+    "lx-carte-noun",
+    "lx-chemin-noun",
+    "lx-direction-noun",
+    "lx-perdu-adj",
+    "tp-clocher"
+   ],
+   "title_fr": "En ville",
+   "summary_fr": "Lieux de la ville, demander son chemin et suivre un itinéraire."
+  },
+  {
+   "id": "shopping",
+   "title": "Shopping and services",
+   "summary": "Shops, sizes, paying and returns, clothes, the post office and repairs.",
+   "entries": [
+    "lx-magasin-noun",
+    "lx-boutique-noun",
+    "lx-commerce-noun",
+    "lx-centre-noun",
+    "lx-vendeur-noun",
+    "lx-client-noun",
+    "lx-caisse-noun",
+    "lx-caissier-noun",
+    "lx-prix-noun",
+    "lx-etiquette-noun",
+    "lx-taille-noun",
+    "lx-pointure-noun",
+    "lx-essayer-verb",
+    "lx-cabine-noun",
+    "lx-acheter-verb",
+    "lx-payer-verb",
+    "lx-rembourser-verb",
+    "lx-remboursement-noun",
+    "lx-echanger-verb",
+    "lx-reduction-noun",
+    "lx-ticket-noun",
+    "lx-recu-noun",
+    "lx-sac-noun",
+    "lx-panier-noun",
+    "lx-chariot-noun",
+    "lx-livraison-noun",
+    "lx-livrer-verb",
+    "lx-commander-verb",
+    "lx-commande-noun",
+    "lx-vetement-noun",
+    "lx-chemise-noun",
+    "lx-pantalon-noun",
+    "lx-jupe-noun",
+    "lx-robe-noun",
+    "lx-chaussure-noun",
+    "lx-botte-noun",
+    "lx-manteau-noun",
+    "lx-pull-noun",
+    "lx-veste-noun",
+    "lx-chaussette-noun",
+    "lx-cravate-noun",
+    "lx-ceinture-noun",
+    "lx-chapeau-noun",
+    "lx-gant-noun",
+    "lx-echarpe-noun",
+    "lx-lettre-noun",
+    "lx-colis-noun",
+    "lx-timbre-noun",
+    "lx-enveloppe-noun",
+    "lx-facteur-noun",
+    "lx-coiffeur-noun",
+    "lx-reparation-noun",
+    "tp-faire-les-courses",
+    "tp-soldes",
+    "tp-baskets",
+    "tp-sandale",
+    "tp-cordonnier",
+    "tp-ca-fait-combien",
+    "tp-quelle-taille"
+   ],
+   "title_fr": "Achats et services",
+   "summary_fr": "Magasins, tailles, paiement et retours, vêtements, la poste et les réparations."
+  },
+  {
+   "id": "weather",
+   "title": "Weather and seasons",
+   "summary": "The forecast, rain and sun, heat and cold, and the four seasons.",
+   "entries": [
+    "lx-temps-noun",
+    "lx-meteo-noun",
+    "lx-soleil-noun",
+    "lx-pluie-noun",
+    "lx-pleuvoir-verb",
+    "lx-neige-noun",
+    "lx-neiger-verb",
+    "lx-vent-noun",
+    "lx-nuage-noun",
+    "lx-orage-noun",
+    "lx-tempete-noun",
+    "lx-brouillard-noun",
+    "lx-eclair-noun",
+    "lx-tonnerre-noun",
+    "lx-chaud-adj",
+    "lx-froid-adj",
+    "lx-frais-adj",
+    "lx-doux-adj",
+    "lx-humide-adj",
+    "lx-sec-adj",
+    "lx-temperature-noun",
+    "lx-degre-noun",
+    "lx-saison-noun",
+    "lx-printemps-noun",
+    "lx-ete-noun",
+    "lx-automne-noun",
+    "lx-hiver-noun",
+    "lx-ciel-noun",
+    "lx-climat-noun",
+    "lx-glace-noun",
+    "lx-chaleur-noun",
+    "lx-gel-noun",
+    "lx-geler-verb",
+    "lx-parapluie-noun",
+    "lx-beau-adj",
+    "lx-mauvais-adj",
+    "tp-canicule",
+    "pleuvoir-des-cordes",
+    "tp-grele",
+    "tp-verglas",
+    "tp-impermeable",
+    "tp-ensoleille",
+    "tp-nuageux",
+    "tp-pluvieux",
+    "tp-averse",
+    "tp-orageux",
+    "tp-il-fait-beau"
+   ],
+   "title_fr": "Météo et saisons",
+   "summary_fr": "Prévisions, pluie et soleil, chaleur et froid, et les quatre saisons."
+  },
+  {
+   "id": "leisure",
+   "title": "Sport and free time",
+   "summary": "Sports, games, hobbies, going out and holidays.",
+   "entries": [
+    "lx-loisir-noun",
+    "lx-sport-noun",
+    "lx-football-noun",
+    "lx-foot-noun",
+    "lx-tennis-noun",
+    "lx-natation-noun",
+    "lx-nager-verb",
+    "lx-courir-verb",
+    "lx-course-noun",
+    "lx-match-noun",
+    "lx-equipe-noun",
+    "lx-joueur-noun",
+    "lx-entraineur-noun",
+    "lx-entrainement-noun",
+    "lx-stade-noun",
+    "lx-piscine-noun",
+    "lx-gymnase-noun",
+    "lx-velo-noun",
+    "lx-randonnee-noun",
+    "lx-marcher-verb",
+    "lx-promenade-noun",
+    "lx-ski-noun",
+    "lx-skier-verb",
+    "lx-patin-noun",
+    "lx-patiner-verb",
+    "lx-hockey-noun",
+    "lx-basket-noun",
+    "lx-ballon-noun",
+    "lx-balle-noun",
+    "lx-but-noun",
+    "lx-gagner-verb",
+    "lx-perdre-verb",
+    "lx-score-noun",
+    "lx-jeu-noun",
+    "lx-carte-noun",
+    "lx-musique-noun",
+    "lx-instrument-noun",
+    "lx-guitare-noun",
+    "lx-piano-noun",
+    "lx-chanter-verb",
+    "lx-danser-verb",
+    "lx-lire-verb",
+    "lx-lecture-noun",
+    "lx-dessin-noun",
+    "lx-dessiner-verb",
+    "lx-peindre-verb",
+    "lx-photo-noun",
+    "lx-photographie-noun",
+    "lx-cinema-noun",
+    "lx-soiree-noun",
+    "lx-fete-noun",
+    "lx-invite-noun",
+    "lx-invitation-noun",
+    "lx-spectacle-noun",
+    "lx-concert-noun",
+    "lx-passe-temps-noun",
+    "lx-vacance-noun",
+    "lx-camping-noun",
+    "lx-chasse-noun",
+    "tp-echecs",
+    "tp-jardinage",
+    "tp-bricolage",
+    "tp-musculation",
+    "tp-tricot",
+    "tp-faire-du-sport",
+    "tp-supporter",
+    "tp-flipper"
+   ],
+   "title_fr": "Sport et loisirs",
+   "summary_fr": "Sports, jeux, passe-temps, sorties et vacances."
+  },
+  {
+   "id": "work",
+   "title": "Work and careers",
+   "summary": "Jobs, the office, meetings, contracts and job hunting.",
+   "entries": [
+    "lx-emploi-noun",
+    "le-la-poste",
+    "lx-entreprise-noun",
+    "lx-collegue-noun",
+    "lx-patron-noun",
+    "lx-salaire-noun",
+    "lx-reunion-noun",
+    "lx-entretien-noun",
+    "lx-candidature-noun",
+    "lx-embaucher-verb",
+    "lx-licencier-verb",
+    "lx-demissionner-verb",
+    "lx-chomage-noun",
+    "lx-contrat-noun",
+    "lx-stage-noun",
+    "lx-conge-noun",
+    "lx-promotion-noun",
+    "lx-syndicat-noun",
+    "lx-greve-noun",
+    "lx-retraite-noun",
+    "lx-dossier-noun",
+    "lx-tache-noun",
+    "lx-competence-noun",
+    "lx-boulot-noun",
+    "lx-metier-noun",
+    "lx-profession-noun",
+    "lx-carriere-noun",
+    "lx-employeur-noun",
+    "lx-employe-noun",
+    "lx-travailleur-noun",
+    "lx-cadre-noun",
+    "lx-directeur-noun",
+    "lx-gerant-noun",
+    "lx-responsable-noun",
+    "lx-equipe-noun",
+    "lx-bureau-noun",
+    "lx-usine-noun",
+    "lx-atelier-noun",
+    "lx-entrepreneur-noun",
+    "lx-client-noun",
+    "lx-fournisseur-noun",
+    "lx-societe-noun",
+    "lx-commerce-noun",
+    "lx-horaire-noun",
+    "lx-pause-noun",
+    "lx-cantine-noun",
+    "lx-postuler-verb",
+    "lx-recruter-verb",
+    "lx-recrutement-noun",
+    "lx-embauche-noun",
+    "lx-demission-noun",
+    "lx-licenciement-noun",
+    "lx-mission-noun",
+    "lx-projet-noun",
+    "lx-objectif-noun",
+    "lx-delai-noun",
+    "lx-rapport-noun",
+    "lx-presentation-noun",
+    "lx-conference-noun",
+    "lx-formation-noun",
+    "lx-experience-noun",
+    "lx-diplome-noun",
+    "lx-qualification-noun",
+    "lx-profil-noun",
+    "lx-annonce-noun",
+    "lx-offre-noun",
+    "lx-prime-noun",
+    "lx-augmentation-noun",
+    "lx-paie-noun",
+    "lx-negociation-noun",
+    "lx-accord-noun",
+    "lx-conflit-noun",
+    "lx-travail-noun",
+    "lx-agenda-noun",
+    "courriel",
+    "lx-signature-noun",
+    "lx-collaborer-verb",
+    "lx-gerer-verb",
+    "lx-diriger-verb",
+    "lx-organiser-verb",
+    "lx-planifier-verb",
+    "lx-negocier-verb",
+    "lx-convaincre-verb",
+    "lx-superviser-verb",
+    "lx-former-verb",
+    "lx-evaluer-verb",
+    "lx-competent-adj",
+    "lx-efficace-adj",
+    "lx-serieux-adj",
+    "lx-ponctuel-adj",
+    "lx-disponible-adj",
+    "lx-autonome-adj",
+    "lx-stagiaire-noun",
+    "lx-apprenti-noun",
+    "lx-apprentissage-noun",
+    "lx-chomeur-noun",
+    "lx-indemnite-noun",
+    "lx-mutation-noun",
+    "lx-hierarchie-noun",
+    "lx-superieur-noun",
+    "tp-salarie",
+    "tp-cv",
+    "tp-horaires",
+    "tp-echeance",
+    "tp-lettre-de-motivation",
+    "tp-teletravail",
+    "tp-faire-des-heures-sup",
+    "tp-poser-un-conge",
+    "tp-etre-debordee",
+    "tp-faire-le-point",
+    "tp-ordre-du-jour",
+    "tp-je-me-permets-de-vous-relancer",
+    "tp-cordialement",
+    "tp-poser-sa-candidature",
+    "tp-entretien-d-embauche",
+    "tp-compte-rendu",
+    "tp-remuneration",
+    "tp-filiale",
+    "tp-interim",
+    "tp-alternance",
+    "tp-motive",
+    "tp-polyvalent",
+    "tp-deleguer",
+    "tp-anciennete",
+    "tp-retraite-personne",
+    "tp-cotisation",
+    "tp-classeur",
+    "tp-photocopieuse"
+   ],
+   "title_fr": "Travail et carrière",
+   "summary_fr": "Emplois, bureau, réunions, contrats et recherche d’emploi."
+  },
+  {
+   "id": "health",
+   "title": "Health and medicine",
+   "summary": "The body, symptoms and illnesses, seeing a doctor, the pharmacy and the hospital.",
+   "entries": [
+    "lx-medecin-noun",
+    "lx-sante-noun",
+    "lx-maladie-noun",
+    "lx-douleur-noun",
+    "lx-fievre-noun",
+    "lx-rhume-noun",
+    "lx-grippe-noun",
+    "lx-toux-noun",
+    "lx-blessure-noun",
+    "lx-ordonnance-noun",
+    "lx-medicament-noun",
+    "lx-pharmacie-noun",
+    "lx-hopital-noun",
+    "lx-infirmier-noun",
+    "lx-patient-noun",
+    "lx-traitement-noun",
+    "lx-symptome-noun",
+    "lx-guerir-verb",
+    "lx-soigner-verb",
+    "lx-vaccin-noun",
+    "lx-piqure-noun",
+    "lx-allergie-noun",
+    "lx-chirurgien-noun",
+    "lx-operation-noun",
+    "lx-diagnostic-noun",
+    "lx-tension-noun",
+    "lx-cicatrice-noun",
+    "lx-malade-adj",
+    "lx-docteur-noun",
+    "lx-pharmacien-noun",
+    "lx-clinique-noun",
+    "lx-urgence-noun",
+    "lx-ambulance-noun",
+    "lx-pilule-noun",
+    "lx-comprime-noun",
+    "lx-sirop-noun",
+    "lx-injection-noun",
+    "lx-chirurgie-noun",
+    "lx-anesthesie-noun",
+    "lx-asthme-noun",
+    "lx-diabete-noun",
+    "lx-cancer-noun",
+    "lx-infection-noun",
+    "lx-virus-noun",
+    "lx-bacterie-noun",
+    "lx-blesse-adj",
+    "lx-plaie-noun",
+    "lx-brulure-noun",
+    "lx-fracture-noun",
+    "lx-pansement-noun",
+    "lx-platre-noun",
+    "lx-bequille-noun",
+    "lx-handicap-noun",
+    "lx-handicape-noun",
+    "lx-corps-noun",
+    "lx-tete-noun",
+    "lx-cerveau-noun",
+    "lx-visage-noun",
+    "lx-oeil-noun",
+    "lx-oreille-noun",
+    "lx-nez-noun",
+    "lx-bouche-noun",
+    "lx-dent-noun",
+    "lx-langue-noun",
+    "lx-gorge-noun",
+    "lx-cou-noun",
+    "lx-epaule-noun",
+    "lx-bras-noun",
+    "lx-coude-noun",
+    "lx-poignet-noun",
+    "lx-main-noun",
+    "lx-doigt-noun",
+    "lx-ongle-noun",
+    "lx-poitrine-noun",
+    "lx-coeur-noun",
+    "lx-poumon-noun",
+    "lx-estomac-noun",
+    "lx-ventre-noun",
+    "lx-foie-noun",
+    "lx-rein-noun",
+    "lx-intestin-noun",
+    "lx-vessie-noun",
+    "lx-peau-noun",
+    "lx-os-noun",
+    "lx-muscle-noun",
+    "lx-sang-noun",
+    "lx-veine-noun",
+    "lx-artere-noun",
+    "lx-nerf-noun",
+    "lx-dos-noun",
+    "lx-genou-noun",
+    "lx-jambe-noun",
+    "lx-cheville-noun",
+    "lx-pied-noun",
+    "lx-orteil-noun",
+    "lx-hanche-noun",
+    "lx-cuisse-noun",
+    "lx-pouls-noun",
+    "lx-respiration-noun",
+    "lx-souffle-noun",
+    "lx-sommeil-noun",
+    "lx-insomnie-noun",
+    "lx-fatigue-noun",
+    "lx-stress-noun",
+    "lx-depression-noun",
+    "lx-anxiete-noun",
+    "lx-traiter-verb",
+    "lx-souffrir-verb",
+    "lx-tousser-verb",
+    "lx-saigner-verb",
+    "lx-vomir-verb",
+    "lx-respirer-verb",
+    "lx-avaler-verb",
+    "lx-enfler-verb",
+    "lx-operer-verb",
+    "lx-examiner-verb",
+    "lx-prescrire-verb",
+    "lx-consulter-verb",
+    "lx-consultation-noun",
+    "lx-examen-noun",
+    "lx-analyse-noun",
+    "lx-echographie-noun",
+    "lx-remede-noun",
+    "lx-regime-noun",
+    "lx-hygiene-noun",
+    "lx-repos-noun",
+    "lx-retablissement-noun",
+    "lx-guerison-noun",
+    "lx-accouchement-noun",
+    "lx-grossesse-noun",
+    "lx-dentiste-noun",
+    "lx-psychologue-noun",
+    "lx-psychiatre-noun",
+    "lx-pediatre-noun",
+    "lx-specialiste-noun",
+    "lx-lunette-noun",
+    "lx-migraine-noun",
+    "lx-nausee-noun",
+    "lx-vertige-noun",
+    "tp-urgences",
+    "tp-prendre-rendez-vous",
+    "tp-avoir-mal-a",
+    "tp-se-sentir-mal",
+    "tp-arret-maladie",
+    "tp-generaliste",
+    "tp-carte-vitale",
+    "tp-attraper-froid",
+    "tp-se-faire-vacciner",
+    "tp-etre-enceinte",
+    "tp-prise-de-sang",
+    "tp-se-casser",
+    "tp-angine",
+    "tp-entorse",
+    "tp-mutuelle",
+    "tp-sage-femme",
+    "tp-radiographie",
+    "tp-kinesitherapeute",
+    "tp-ophtalmologue",
+    "tp-tension-arterielle"
+   ],
+   "title_fr": "Santé et médecine",
+   "summary_fr": "Le corps, symptômes et maladies, chez le médecin, pharmacie et hôpital."
+  },
+  {
+   "id": "travel",
+   "title": "Travel and transport",
+   "summary": "Trains, planes, hotels, directions and getting around.",
+   "entries": [
+    "lx-voyage-noun",
+    "lx-billet-noun",
+    "lx-gare-noun",
+    "lx-aeroport-noun",
+    "lx-vol-noun",
+    "lx-valise-noun",
+    "lx-bagage-noun",
+    "lx-passeport-noun",
+    "lx-reservation-noun",
+    "lx-correspondance-noun",
+    "lx-quai-noun",
+    "lx-retard-noun",
+    "lx-douane-noun",
+    "lx-sejour-noun",
+    "lx-etranger-noun",
+    "lx-carte-noun",
+    "lx-itineraire-noun",
+    "lx-embouteillage-noun",
+    "location",
+    "lx-annuler-verb",
+    "lx-aller-retour-noun",
+    "char",
+    "lx-vacance-noun",
+    "lx-voyager-verb",
+    "lx-touriste-noun",
+    "lx-tourisme-noun",
+    "lx-excursion-noun",
+    "lx-visite-noun",
+    "lx-guide-noun",
+    "lx-destination-noun",
+    "lx-aller-noun",
+    "lx-retour-noun",
+    "lx-ticket-noun",
+    "lx-reserver-verb",
+    "lx-visa-noun",
+    "lx-frontiere-noun",
+    "lx-avion-noun",
+    "lx-decoller-verb",
+    "lx-atterrir-verb",
+    "lx-embarquement-noun",
+    "lx-pilote-noun",
+    "lx-hotesse-noun",
+    "lx-train-noun",
+    "lx-wagon-noun",
+    "lx-metro-noun",
+    "lx-bus-noun",
+    "lx-autobus-noun",
+    "lx-arret-noun",
+    "lx-station-noun",
+    "lx-taxi-noun",
+    "lx-voiture-noun",
+    "lx-conducteur-noun",
+    "lx-permis-noun",
+    "autoroute",
+    "lx-route-noun",
+    "essence-gaz",
+    "lx-parking-noun",
+    "lx-stationner-verb",
+    "lx-panne-noun",
+    "lx-bateau-noun",
+    "lx-ferry-noun",
+    "lx-port-noun",
+    "lx-croisiere-noun",
+    "lx-velo-noun",
+    "lx-moto-noun",
+    "lx-trottoir-noun",
+    "lx-carrefour-noun",
+    "lx-hotel-noun",
+    "lx-auberge-noun",
+    "lx-camping-noun",
+    "lx-accueil-noun",
+    "lx-reception-noun",
+    "lx-plage-noun",
+    "lx-montagne-noun",
+    "lx-mer-noun",
+    "lx-campagne-noun",
+    "lx-capitale-noun",
+    "lx-region-noun",
+    "lx-depart-noun",
+    "lx-arrivee-noun",
+    "lx-direction-noun",
+    "tp-hebergement",
+    "tp-composter",
+    "tp-rater-le-train",
+    "tp-faire-escale",
+    "tp-enregistrer-bagages",
+    "tp-faire-du-stop",
+    "tp-c-est-par-ou",
+    "tp-tout-droit",
+    "tp-heure-de-pointe",
+    "tp-escale",
+    "tp-tramway",
+    "tp-peage",
+    "tp-pieton",
+    "tp-rond-point"
+   ],
+   "title_fr": "Voyages et transports",
+   "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements."
+  },
+  {
+   "id": "food",
+   "title": "Food and cooking",
+   "summary": "Meals, shopping for food, recipes and restaurants.",
+   "entries": [
+    "lx-repas-noun",
+    "breakfast",
+    "lx-dejeuner-noun",
+    "lx-diner-noun",
+    "lx-cuisine-noun",
+    "lx-recette-noun",
+    "lx-plat-noun",
+    "lx-entree-noun",
+    "lx-dessert-noun",
+    "lx-boulangerie-noun",
+    "lx-epicerie-noun",
+    "lx-legume-noun",
+    "lx-viande-noun",
+    "lx-poisson-noun",
+    "lx-fromage-noun",
+    "lx-gout-noun",
+    "lx-cuire-verb",
+    "lx-four-noun",
+    "lx-casserole-noun",
+    "lx-poele-noun",
+    "lx-addition-noun",
+    "lx-pourboire-noun",
+    "depanneur",
+    "bon-appetit",
+    "dejeuner-diner-souper",
+    "lx-nourriture-noun",
+    "lx-souper-noun",
+    "lx-gouter-noun",
+    "lx-cuisinier-noun",
+    "lx-ingredient-noun",
+    "lx-menu-noun",
+    "lx-pain-noun",
+    "lx-baguette-noun",
+    "lx-croissant-noun",
+    "lx-beurre-noun",
+    "lx-lait-noun",
+    "lx-yaourt-noun",
+    "lx-oeuf-noun",
+    "lx-boeuf-noun",
+    "lx-porc-noun",
+    "lx-poulet-noun",
+    "lx-agneau-noun",
+    "lx-jambon-noun",
+    "lx-saumon-noun",
+    "lx-thon-noun",
+    "lx-fruit-noun",
+    "lx-pomme-noun",
+    "lx-poire-noun",
+    "lx-banane-noun",
+    "lx-orange-noun",
+    "lx-citron-noun",
+    "lx-fraise-noun",
+    "lx-cerise-noun",
+    "lx-raisin-noun",
+    "lx-ananas-noun",
+    "lx-carotte-noun",
+    "lx-tomate-noun",
+    "lx-salade-noun",
+    "lx-oignon-noun",
+    "lx-ail-noun",
+    "lx-haricot-noun",
+    "lx-riz-noun",
+    "lx-farine-noun",
+    "lx-sucre-noun",
+    "lx-sel-noun",
+    "lx-poivre-noun",
+    "lx-huile-noun",
+    "lx-vinaigre-noun",
+    "lx-moutarde-noun",
+    "lx-sauce-noun",
+    "lx-soupe-noun",
+    "lx-gateau-noun",
+    "lx-tarte-noun",
+    "lx-chocolat-noun",
+    "lx-bonbon-noun",
+    "lx-confiture-noun",
+    "lx-miel-noun",
+    "lx-cafe-noun",
+    "lx-the-noun",
+    "lx-jus-noun",
+    "lx-vin-noun",
+    "lx-biere-noun",
+    "lx-boisson-noun",
+    "lx-bouillir-verb",
+    "lx-frire-verb",
+    "lx-griller-verb",
+    "lx-rotir-verb",
+    "lx-melanger-verb",
+    "lx-eplucher-verb",
+    "lx-verser-verb",
+    "lx-assiette-noun",
+    "lx-verre-noun",
+    "lx-tasse-noun",
+    "lx-bol-noun",
+    "lx-fourchette-noun",
+    "lx-couteau-noun",
+    "lx-frigo-noun",
+    "lx-refrigerateur-noun",
+    "lx-congelateur-noun",
+    "lx-restaurant-noun",
+    "lx-serveur-noun",
+    "lx-boucherie-noun",
+    "lx-supermarche-noun",
+    "lx-delicieux-adj",
+    "lx-sucre-adj",
+    "lx-amer-adj",
+    "lx-epice-adj",
+    "lx-vegetarien-adj",
+    "lx-bio-adj",
+    "lx-pate-noun",
+    "tp-chips",
+    "tp-cafetiere",
+    "tp-a-point",
+    "tp-faire-les-courses",
+    "tp-avoir-un-petit-creux",
+    "tp-faire-revenir",
+    "tp-a-emporter",
+    "tp-se-regaler",
+    "tp-carte-menu",
+    "tp-saucisson",
+    "tp-sale",
+    "tp-cuillere",
+    "tp-petits-pois",
+    "tp-peche-fruit",
+    "tp-vegan"
+   ],
+   "title_fr": "Cuisine et alimentation",
+   "summary_fr": "Repas, courses, recettes et restaurants."
+  },
+  {
+   "id": "housing",
+   "title": "Home and housing",
+   "summary": "Renting, moving, rooms and fixing things at home.",
+   "entries": [
+    "lx-logement-noun",
+    "lx-appartement-noun",
+    "lx-loyer-noun",
+    "lx-proprietaire-noun",
+    "lx-locataire-noun",
+    "lx-bail-noun",
+    "lx-demenager-verb",
+    "lx-quartier-noun",
+    "lx-voisin-noun",
+    "lx-chambre-noun",
+    "lx-salon-noun",
+    "lx-etage-noun",
+    "lx-ascenseur-noun",
+    "lx-chauffage-noun",
+    "lx-fuite-noun",
+    "lx-caution-noun",
+    "lx-emmenager-verb",
+    "lx-bricoler-verb",
+    "lx-maison-noun",
+    "lx-immeuble-noun",
+    "lx-agence-noun",
+    "lx-demenagement-noun",
+    "lx-couloir-noun",
+    "lx-escalier-noun",
+    "lx-rez-de-chaussee-noun",
+    "lx-cave-noun",
+    "lx-grenier-noun",
+    "lx-garage-noun",
+    "lx-jardin-noun",
+    "lx-balcon-noun",
+    "lx-terrasse-noun",
+    "lx-toit-noun",
+    "lx-mur-noun",
+    "lx-plafond-noun",
+    "lx-porte-noun",
+    "lx-fenetre-noun",
+    "lx-volet-noun",
+    "lx-serrure-noun",
+    "lx-sonnette-noun",
+    "lx-meuble-noun",
+    "lx-lit-noun",
+    "lx-chaise-noun",
+    "lx-fauteuil-noun",
+    "lx-canape-noun",
+    "lx-armoire-noun",
+    "lx-placard-noun",
+    "lx-lampe-noun",
+    "lx-tapis-noun",
+    "lx-rideau-noun",
+    "lx-miroir-noun",
+    "lx-electricite-noun",
+    "lx-gaz-noun",
+    "lx-facture-noun",
+    "lx-reparer-verb",
+    "lx-plombier-noun",
+    "lx-banlieue-noun",
+    "lx-menage-noun",
+    "lx-aspirateur-noun",
+    "lx-balai-noun",
+    "lx-poubelle-noun",
+    "lx-nettoyer-verb",
+    "lx-ranger-verb",
+    "lx-repasser-verb",
+    "lx-lessive-noun",
+    "lx-linge-noun",
+    "lx-toilette-noun",
+    "tp-micro-ondes",
+    "tp-salle-de-bains",
+    "tp-meuble",
+    "tp-travaux",
+    "tp-charges",
+    "tp-colocation",
+    "tp-etat-des-lieux",
+    "tp-trois-pieces",
+    "tp-faire-le-menage",
+    "tp-se-sentir-chez-soi",
+    "tp-etagere",
+    "tp-electricien"
+   ],
+   "title_fr": "Logement et maison",
+   "summary_fr": "Location, déménagement, pièces et petits travaux."
+  },
+  {
+   "id": "money",
+   "title": "Money and banking",
+   "summary": "Bank accounts, payments, loans, budgets and taxes.",
+   "entries": [
+    "lx-argent-noun",
+    "lx-banque-noun",
+    "lx-compte-noun",
+    "lx-monnaie-noun",
+    "lx-payer-verb",
+    "lx-depenser-verb",
+    "lx-economiser-verb",
+    "lx-pret-noun",
+    "lx-emprunt-noun",
+    "lx-interet-noun",
+    "lx-dette-noun",
+    "lx-facture-noun",
+    "lx-impot-noun",
+    "lx-budget-noun",
+    "lx-retrait-noun",
+    "lx-epargne-noun",
+    "lx-rembourser-verb",
+    "couter-les-yeux",
+    "lx-billet-noun",
+    "lx-piece-noun",
+    "lx-euro-noun",
+    "lx-dollar-noun",
+    "lx-centime-noun",
+    "lx-credit-noun",
+    "lx-taux-noun",
+    "lx-cheque-noun",
+    "lx-distributeur-noun",
+    "lx-guichet-noun",
+    "lx-couter-verb",
+    "lx-acheter-verb",
+    "lx-vendre-verb",
+    "lx-emprunter-verb",
+    "lx-preter-verb",
+    "lx-prix-noun",
+    "lx-tarif-noun",
+    "lx-reduction-noun",
+    "lx-solde-noun",
+    "lx-promotion-noun",
+    "lx-revenu-noun",
+    "lx-taxe-noun",
+    "lx-frais-noun",
+    "lx-cher-adj",
+    "lx-riche-adj",
+    "lx-pauvre-adj",
+    "lx-gratuit-adj",
+    "lx-investir-verb",
+    "lx-investissement-noun",
+    "lx-bourse-noun",
+    "lx-economie-noun",
+    "tp-carte-bancaire",
+    "tp-especes",
+    "tp-virement",
+    "tp-fin-du-mois",
+    "tp-faire-des-economies",
+    "tp-etre-fauche",
+    "tp-pret-immobilier",
+    "tp-decouvert",
+    "tp-rib"
+   ],
+   "title_fr": "Argent et banque",
+   "summary_fr": "Comptes, paiements, prêts, budget et impôts."
+  },
+  {
+   "id": "law",
+   "title": "Law and paperwork",
+   "summary": "Paperwork, rights, the courts and official procedures.",
+   "entries": [
+    "lx-loi-noun",
+    "lx-droit-noun",
+    "lx-avocat-noun",
+    "lx-juge-noun",
+    "lx-tribunal-noun",
+    "lx-proces-noun",
+    "lx-plainte-noun",
+    "lx-temoin-noun",
+    "lx-coupable-adj",
+    "lx-innocent-adj",
+    "lx-amende-noun",
+    "lx-contravention-noun",
+    "lx-formulaire-noun",
+    "lx-demarche-noun",
+    "lx-mairie-noun",
+    "lx-permis-noun",
+    "lx-signer-verb",
+    "lx-justice-noun",
+    "lx-police-noun",
+    "lx-policier-noun",
+    "lx-gendarme-noun",
+    "lx-crime-noun",
+    "lx-delit-noun",
+    "lx-vol-noun",
+    "lx-voleur-noun",
+    "lx-victime-noun",
+    "lx-accuse-noun",
+    "lx-prison-noun",
+    "lx-peine-noun",
+    "lx-condamner-verb",
+    "lx-arreter-verb",
+    "lx-enquete-noun",
+    "lx-preuve-noun",
+    "lx-contrat-noun",
+    "lx-demande-noun",
+    "lx-administration-noun",
+    "lx-declaration-noun",
+    "lx-document-noun",
+    "lx-certificat-noun",
+    "lx-citoyen-noun",
+    "lx-etranger-noun",
+    "lx-papier-noun",
+    "tp-justificatif",
+    "tp-prefecture",
+    "tp-porter-plainte",
+    "tp-piece-d-identite",
+    "tp-titre-de-sejour",
+    "tp-remplir-un-formulaire",
+    "tp-paperasse",
+    "tp-avoir-le-droit-de",
+    "tp-en-vigueur",
+    "tp-delai-de-retractation",
+    "tp-nationalite",
+    "tp-attestation",
+    "tp-carte-d-identite"
+   ],
+   "title_fr": "Droit et démarches",
+   "summary_fr": "Paperasse, droits, tribunaux et démarches officielles."
+  },
+  {
+   "id": "tech",
+   "title": "Technology and the internet",
+   "summary": "Phones, computers, apps, accounts and online life.",
+   "entries": [
+    "lx-ordinateur-noun",
+    "lx-portable-adj",
+    "lx-ecran-noun",
+    "lx-clavier-noun",
+    "lx-logiciel-noun",
+    "lx-application-noun",
+    "lx-fichier-noun",
+    "lx-telecharger-verb",
+    "lx-reseau-noun",
+    "lx-imprimante-noun",
+    "lx-batterie-noun",
+    "lx-recharger-verb",
+    "lx-sauvegarder-verb",
+    "lx-pirater-verb",
+    "lx-dossier-noun",
+    "courriel",
+    "lx-telephone-noun",
+    "lx-souris-noun",
+    "lx-internet-noun",
+    "lx-site-noun",
+    "lx-message-noun",
+    "lx-compte-noun",
+    "lx-connexion-noun",
+    "lx-connecter-verb",
+    "lx-installer-verb",
+    "lx-photo-noun",
+    "lx-video-noun",
+    "lx-camera-noun",
+    "lx-appareil-noun",
+    "lx-chargeur-noun",
+    "lx-cable-noun",
+    "lx-programme-noun",
+    "lx-code-noun",
+    "lx-informatique-noun",
+    "lx-intelligence-noun",
+    "lx-robot-noun",
+    "lx-numerique-adj",
+    "lx-donnee-noun",
+    "tp-mot-de-passe",
+    "tp-mise-a-jour",
+    "tp-piece-jointe",
+    "tp-navigateur",
+    "tp-reseaux-sociaux",
+    "tp-en-ligne",
+    "tp-planter",
+    "tp-brancher",
+    "tp-cliquer-sur",
+    "tp-wifi",
+    "tp-identifiant",
+    "tp-informaticien",
+    "tp-cle-usb",
+    "tp-mettre-a-jour"
+   ],
+   "title_fr": "Technologie et Internet",
+   "summary_fr": "Téléphones, ordinateurs, applis, comptes et vie en ligne."
+  },
+  {
+   "id": "environment",
+   "title": "Nature and the environment",
+   "summary": "Climate, pollution, recycling and the natural world.",
+   "entries": [
+    "lx-environnement-noun",
+    "lx-nature-noun",
+    "lx-climat-noun",
+    "lx-rechauffement-noun",
+    "lx-pollution-noun",
+    "lx-dechet-noun",
+    "lx-recycler-verb",
+    "lx-energie-noun",
+    "lx-ressource-noun",
+    "espece",
+    "lx-foret-noun",
+    "lx-inondation-noun",
+    "lx-tempete-noun",
+    "lx-carbone-noun",
+    "lx-durable-adj",
+    "lx-gaspiller-verb",
+    "lx-proteger-verb",
+    "lx-jetable-adj",
+    "lx-planete-noun",
+    "lx-terre-noun",
+    "lx-polluer-verb",
+    "lx-soleil-noun",
+    "lx-vent-noun",
+    "lx-arbre-noun",
+    "lx-fleur-noun",
+    "lx-plante-noun",
+    "lx-herbe-noun",
+    "lx-animal-noun",
+    "lx-oiseau-noun",
+    "lx-insecte-noun",
+    "lx-ocean-noun",
+    "lx-riviere-noun",
+    "lx-lac-noun",
+    "lx-desert-noun",
+    "lx-glacier-noun",
+    "lx-ile-noun",
+    "lx-parc-noun",
+    "lx-sauvegarder-verb",
+    "tp-secheresse",
+    "tp-rechauffement-climatique",
+    "tp-gaz-a-effet-de-serre",
+    "tp-trier-ses-dechets",
+    "tp-energies-renouvelables",
+    "tp-empreinte-carbone",
+    "tp-transition-ecologique",
+    "tp-canicule",
+    "tp-noyer",
+    "tp-pecher",
+    "tp-recyclage",
+    "tp-ecologie",
+    "tp-ecologique"
+   ],
+   "title_fr": "Nature et environnement",
+   "summary_fr": "Climat, pollution, recyclage et monde naturel."
+  },
+  {
+   "id": "politics",
+   "title": "Politics and institutions",
+   "summary": "Elections, parliaments and government in France, Québec and Canada, and the words of political debate.",
+   "entries": [
+    "lx-gouvernement-noun",
+    "lx-election-noun",
+    "lx-vote-noun",
+    "lx-voter-verb",
+    "lx-depute-noun",
+    "lx-ministre-noun",
+    "lx-president-noun",
+    "lx-parti-noun",
+    "lx-citoyen-noun",
+    "lx-manifestation-noun",
+    "lx-reforme-noun",
+    "lx-debat-noun",
+    "lx-pouvoir-verb",
+    "lx-sondage-noun",
+    "lx-mesure-noun",
+    "lx-parlement-noun",
+    "lx-elu-noun",
+    "lx-amendement-noun",
+    "lx-opposition-noun",
+    "lx-majorite-noun",
+    "lx-ministere-noun",
+    "lx-fonctionnaire-noun",
+    "lx-mandat-noun",
+    "lx-electeur-noun",
+    "lx-candidat-noun",
+    "lx-constitution-noun",
+    "lx-federal-adj",
+    "lx-municipal-adj",
+    "cela-dit",
+    "tp-inegalite",
+    "tp-la-gauche",
+    "tp-la-droite",
+    "tp-mener-campagne",
+    "tp-se-presenter",
+    "tp-prendre-position",
+    "tp-descendre-dans-la-rue",
+    "tp-langue-de-bois",
+    "tp-faire-la-une",
+    "tp-abstention",
+    "tp-assemblee-nationale",
+    "tp-senat",
+    "tp-chambre-des-communes",
+    "tp-circonscription",
+    "tp-premier-ministre",
+    "tp-president-republique",
+    "tp-projet-de-loi",
+    "tp-adopter-une-loi",
+    "tp-49-3",
+    "tp-motion-de-censure",
+    "tp-scrutin",
+    "tp-legislatives",
+    "tp-cohabitation",
+    "tp-gouvernement-minoritaire",
+    "tp-remaniement",
+    "tp-fonction-publique",
+    "tp-referendum",
+    "tp-souverainiste",
+    "tp-mairesse"
+   ],
+   "title_fr": "Politique et institutions",
+   "summary_fr": "Élections, parlements et gouvernements en France, au Québec et au Canada, et le vocabulaire du débat politique."
+  },
+  {
+   "id": "emotions",
+   "title": "Feelings and relationships",
+   "summary": "Moods, emotions, friendship, love and conflict.",
+   "entries": [
+    "lx-heureux-adj",
+    "lx-triste-adj",
+    "lx-fache-adj",
+    "lx-inquiet-adj",
+    "lx-fier-adj",
+    "lx-jaloux-adj",
+    "lx-decu-adj",
+    "lx-gene-adj",
+    "lx-colere-noun",
+    "lx-peur-noun",
+    "lx-honte-noun",
+    "lx-fierte-noun",
+    "lx-confiance-noun",
+    "lx-ami-noun",
+    "lx-couple-noun",
+    "lx-dispute-noun",
+    "lx-rupture-noun",
+    "lx-amitie-noun",
+    "avoir-le-cafard",
+    "avoir-le-trac",
+    "en-avoir-marre",
+    "tomber-amoureux",
+    "poser-un-lapin",
+    "lx-amour-noun",
+    "lx-copain-noun",
+    "lx-mari-noun",
+    "lx-femme-noun",
+    "lx-epoux-noun",
+    "lx-mariage-noun",
+    "lx-divorce-noun",
+    "lx-famille-noun",
+    "lx-parent-noun",
+    "lx-pere-noun",
+    "lx-mere-noun",
+    "lx-frere-noun",
+    "lx-soeur-noun",
+    "lx-enfant-noun",
+    "lx-fils-noun",
+    "lx-fille-noun",
+    "lx-cousin-noun",
+    "lx-oncle-noun",
+    "lx-tante-noun",
+    "lx-grand-pere-noun",
+    "lx-grand-mere-noun",
+    "lx-content-adj",
+    "lx-timide-adj",
+    "lx-nerveux-adj",
+    "lx-calme-adj",
+    "lx-surpris-adj",
+    "lx-aimer-verb",
+    "lx-adorer-verb",
+    "lx-detester-verb",
+    "lx-hair-verb",
+    "lx-embrasser-verb",
+    "lx-disputer-verb",
+    "lx-pardonner-verb",
+    "lx-rire-verb",
+    "lx-pleurer-verb",
+    "lx-sourire-verb",
+    "tp-soulage",
+    "tp-emu",
+    "tp-s-entendre-bien",
+    "tp-se-faire-du-souci",
+    "tp-se-reconcilier",
+    "tp-chum-blonde",
+    "tp-petit-ami"
+   ],
+   "title_fr": "Sentiments et relations",
+   "summary_fr": "Humeurs, émotions, amitié, amour et conflits."
+  },
+  {
+   "id": "education",
+   "title": "School and studies",
+   "summary": "School, university, exams and learning.",
+   "entries": [
+    "lx-ecole-noun",
+    "lx-lycee-noun",
+    "lx-universite-noun",
+    "lx-etudiant-noun",
+    "lx-professeur-noun",
+    "lx-cours-noun",
+    "lx-examen-noun",
+    "lx-note-noun",
+    "lx-bourse-noun",
+    "lx-inscription-noun",
+    "lx-reussir-verb",
+    "lx-echouer-verb",
+    "lx-reviser-verb",
+    "lx-apprendre-verb",
+    "lx-rentree-noun",
+    "lx-fac-noun",
+    "lx-bac-noun",
+    "lx-matiere-noun",
+    "lx-diplome-noun",
+    "lx-college-noun",
+    "lx-eleve-noun",
+    "lx-prof-noun",
+    "lx-maitre-noun",
+    "lx-maitresse-noun",
+    "lx-classe-noun",
+    "lx-lecon-noun",
+    "lx-devoir-noun",
+    "lx-exercice-noun",
+    "lx-controle-noun",
+    "lx-bulletin-noun",
+    "lx-licence-noun",
+    "lx-master-noun",
+    "lx-doctorat-noun",
+    "lx-histoire-noun",
+    "lx-physique-noun",
+    "lx-chimie-noun",
+    "lx-biologie-noun",
+    "lx-langue-noun",
+    "lx-cahier-noun",
+    "lx-stylo-noun",
+    "lx-crayon-noun",
+    "lx-gomme-noun",
+    "lx-regle-noun",
+    "lx-tableau-noun",
+    "lx-bibliotheque-noun",
+    "lx-etudier-verb",
+    "lx-enseigner-verb",
+    "lx-redoubler-verb",
+    "lx-inscrire-verb",
+    "lx-science-noun",
+    "tp-agrafeuse",
+    "tp-devoirs",
+    "tp-passer-un-examen",
+    "tp-secher-un-cours",
+    "tp-prendre-des-notes",
+    "tp-bachoter",
+    "tp-avoir-la-moyenne",
+    "tp-maths",
+    "tp-geographie",
+    "tp-recreation",
+    "tp-cartable"
+   ],
+   "title_fr": "École et études",
+   "summary_fr": "École, université, examens et apprentissage."
+  },
+  {
+   "id": "slang",
+   "title": "Slang and modern expressions",
+   "summary": "Casual French heard among friends today, in France and Québec, with a note on how casual or edgy each one is.",
+   "entries": [
+    "lx-kiffer-verb",
+    "lx-pote-noun",
+    "lx-mec-noun",
+    "lx-bosser-verb",
+    "lx-fric-noun",
+    "lx-thune-noun",
+    "lx-pognon-noun",
+    "lx-bouffer-verb",
+    "lx-bagnole-noun",
+    "lx-sympa-adj",
+    "lx-marrant-adj",
+    "lx-nickel-adj",
+    "lx-creve-adj",
+    "lx-dingue-adj",
+    "du-coup",
+    "avoir-la-flemme",
+    "pantoute",
+    "capoter",
+    "niaiser",
+    "c-est-plate",
+    "c-est-poche",
+    "en-masse",
+    "etre-en-beau-fusil",
+    "avoir-son-voyage",
+    "tp-verlan",
+    "tp-ouf",
+    "tp-relou",
+    "tp-chelou",
+    "tp-venere",
+    "tp-style",
+    "tp-chiller",
+    "tp-ghoster",
+    "tp-cringe",
+    "tp-avoir-le-seum",
+    "tp-c-est-chaud",
+    "tp-c-est-mort",
+    "tp-trop-bien",
+    "tp-grave",
+    "tp-genre",
+    "tp-en-mode",
+    "tp-j-avoue",
+    "tp-ca-passe-creme",
+    "tp-etre-en-pls",
+    "tp-wesh",
+    "tp-c-est-malade",
+    "tp-full",
+    "tp-c-est-le-fun",
+    "tp-avoir-de-la-misere",
+    "tp-etre-brule",
+    "tp-checker",
+    "tp-pogner",
+    "tp-tiguidou"
+   ],
+   "title_fr": "Argot et expressions actuelles",
+   "summary_fr": "Le français familier d’aujourd’hui entre amis, en France et au Québec, avec une note sur le registre de chaque mot."
+  },
+  {
+   "id": "texting",
+   "title": "Texting, abbreviations and online life",
+   "summary": "Abbreviations, texting shortcuts, short forms like resto and RDV, and words for apps and social media.",
+   "entries": [
+    "lx-texto-noun",
+    "lx-ordi-noun",
+    "lx-resto-noun",
+    "lx-appart-noun",
+    "lx-ado-noun",
+    "lx-perso-adj",
+    "lx-like-noun",
+    "tp-mdr",
+    "tp-ptdr",
+    "tp-stp-svp",
+    "tp-jsp",
+    "tp-tkt",
+    "tp-bcp",
+    "tp-slt",
+    "tp-cc",
+    "tp-dsl",
+    "tp-pk",
+    "tp-mtn",
+    "tp-jpp",
+    "tp-jtm",
+    "tp-qqn-qqch",
+    "tp-bg",
+    "tp-rdv",
+    "tp-bd",
+    "tp-dispo",
+    "tp-d-acc",
+    "tp-a-plus",
+    "tp-appli",
+    "tp-smartphone",
+    "tp-ia",
+    "tp-liker",
+    "tp-scroller",
+    "tp-abonne",
+    "tp-influenceur",
+    "tp-mp",
+    "tp-hashtag",
+    "tp-podcast",
+    "tp-selfie",
+    "tp-spoiler"
+   ],
+   "title_fr": "Textos, abréviations et vie en ligne",
+   "summary_fr": "Abréviations, raccourcis de texto, formes courtes comme resto et RDV, et mots des applis et des réseaux sociaux."
+  },
+  {
+   "id": "news",
+   "title": "In the news",
+   "summary": "Words that keep coming up in the news: the economy, work, health, migration, climate and technology.",
+   "entries": [
+    "lx-economie-noun",
+    "lx-croissance-noun",
+    "lx-dette-noun",
+    "lx-impot-noun",
+    "lx-crise-noun",
+    "lx-bilan-noun",
+    "lx-greve-noun",
+    "lx-syndicat-noun",
+    "lx-retraite-noun",
+    "lx-chomage-noun",
+    "lx-immigration-noun",
+    "lx-refugie-noun",
+    "lx-asile-noun",
+    "lx-frontiere-noun",
+    "lx-logement-noun",
+    "lx-loyer-noun",
+    "lx-subvention-noun",
+    "lx-sanction-noun",
+    "lx-vaccin-noun",
+    "enjeu",
+    "tp-inflation",
+    "tp-pouvoir-d-achat",
+    "tp-cout-de-la-vie",
+    "tp-menages",
+    "tp-flambee-des-prix",
+    "tp-recession",
+    "tp-taux-d-interet",
+    "tp-pib",
+    "tp-deficit",
+    "tp-crise-du-logement",
+    "tp-salaire-minimum",
+    "tp-penurie-main-d-oeuvre",
+    "tp-reforme-des-retraites",
+    "tp-systeme-de-sante",
+    "tp-temps-d-attente",
+    "tp-deserts-medicaux",
+    "tp-sante-mentale",
+    "tp-pandemie",
+    "tp-demandeur-d-asile",
+    "tp-sans-papiers",
+    "tp-integration",
+    "tp-neutralite-carbone",
+    "tp-transition-energetique",
+    "tp-feux-de-foret",
+    "tp-sobriete-energetique",
+    "tp-ia-generative",
+    "tp-desinformation",
+    "tp-donnees-personnelles",
+    "tp-cyberattaque",
+    "tp-reglementer",
+    "tp-polemique",
+    "tp-levee-de-boucliers",
+    "tp-bras-de-fer",
+    "tp-monter-au-creneau",
+    "tp-selon-nos-informations",
+    "tp-a-l-heure-ou"
+   ],
+   "title_fr": "Dans l’actualité",
+   "summary_fr": "Les mots qui reviennent sans cesse dans l’actualité : économie, travail, santé, migrations, climat et technologie."
+  },
+  {
+   "id": "culture",
+   "title": "Arts and culture",
+   "summary": "Books, theatre, film, music, museums, and the words for talking about a story or a poem.",
+   "entries": [
+    "lx-art-noun",
+    "lx-artiste-noun",
+    "lx-musee-noun",
+    "lx-exposition-noun",
+    "lx-peinture-noun",
+    "lx-tableau-noun",
+    "lx-peintre-noun",
+    "lx-sculpture-noun",
+    "lx-roman-noun",
+    "lx-poeme-noun",
+    "lx-poesie-noun",
+    "lx-poete-noun",
+    "lx-auteur-noun",
+    "lx-ecrivain-noun",
+    "lx-litterature-noun",
+    "lx-lecture-noun",
+    "lx-chapitre-noun",
+    "lx-personnage-noun",
+    "lx-conte-noun",
+    "lx-theatre-noun",
+    "lx-scene-noun",
+    "lx-acteur-noun",
+    "lx-comedien-noun",
+    "lx-film-noun",
+    "lx-cinema-noun",
+    "lx-realisateur-noun",
+    "lx-concert-noun",
+    "lx-chanson-noun",
+    "lx-chanteur-noun",
+    "lx-orchestre-noun",
+    "lx-opera-noun",
+    "lx-danse-noun",
+    "lx-danseur-noun",
+    "lx-festival-noun",
+    "lx-monument-noun",
+    "lx-vers-noun",
+    "lx-rime-noun",
+    "lx-recit-noun",
+    "lx-intrigue-noun",
+    "lx-dessin-noun",
+    "lx-photographie-noun",
+    "lx-musicien-noun",
+    "lx-spectacle-noun",
+    "lx-applaudir-verb",
+    "lx-galerie-noun",
+    "lx-musique-noun",
+    "lx-editeur-noun",
+    "lx-publier-verb",
+    "avoir-le-trac",
+    "tp-oeuvre",
+    "tp-chef-d-oeuvre",
+    "tp-patrimoine",
+    "tp-sculpteur",
+    "tp-romancier",
+    "tp-fable",
+    "tp-strophe",
+    "tp-bande-dessinee",
+    "tp-mise-en-scene",
+    "tp-metteur-en-scene",
+    "tp-vernissage",
+    "tp-il-etait-une-fois",
+    "tp-conte-de-fees",
+    "tp-a-l-affiche",
+    "tp-faire-un-tabac",
+    "tp-rentree-litteraire"
+   ],
+   "title_fr": "Arts et culture",
+   "summary_fr": "Livres, théâtre, cinéma, musique, musées, et les mots pour parler d’un récit ou d’un poème."
+  }
+ ]
+}

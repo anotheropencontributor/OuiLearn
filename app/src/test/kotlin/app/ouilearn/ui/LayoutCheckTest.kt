@@ -1,0 +1,672 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui
+
+import android.content.res.Configuration
+import android.content.res.Resources
+import android.graphics.Bitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.test.core.app.ActivityScenario
+import androidx.work.testing.WorkManagerTestInitHelper
+import app.ouilearn.OuiLearnActivity
+import app.ouilearn.OuiLearnApp
+import app.ouilearn.data.ThemeMode
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.about_title
+import app.ouilearn.ui.res.action_done
+import app.ouilearn.ui.res.action_next
+import app.ouilearn.ui.res.conj_change_setup
+import app.ouilearn.ui.res.conj_show_answer
+import app.ouilearn.ui.res.conj_start
+import app.ouilearn.ui.res.conj_title
+import app.ouilearn.ui.res.entry_your_progress
+import app.ouilearn.ui.res.gender_feminine_endings
+import app.ouilearn.ui.res.gender_pick_m
+import app.ouilearn.ui.res.gender_start_infinite
+import app.ouilearn.ui.res.gender_title
+import app.ouilearn.ui.res.lesson_gap_prompt
+import app.ouilearn.ui.res.lesson_phrases
+import app.ouilearn.ui.res.lesson_start
+import app.ouilearn.ui.res.lessons_for_you
+import app.ouilearn.ui.res.mistakes_mix_title
+import app.ouilearn.ui.res.mistakes_practise_mix
+import app.ouilearn.ui.res.mistakes_title
+import app.ouilearn.ui.res.nav_browse
+import app.ouilearn.ui.res.nav_phrasebook
+import app.ouilearn.ui.res.nav_progress
+import app.ouilearn.ui.res.nav_settings
+import app.ouilearn.ui.res.nav_today
+import app.ouilearn.ui.res.onboarding_appearance
+import app.ouilearn.ui.res.onboarding_level
+import app.ouilearn.ui.res.onboarding_pace
+import app.ouilearn.ui.res.onboarding_set_up
+import app.ouilearn.ui.res.onboarding_step_customize
+import app.ouilearn.ui.res.onboarding_topics
+import app.ouilearn.ui.res.phrase_levels_title
+import app.ouilearn.ui.res.phrase_linking_title
+import app.ouilearn.ui.res.phrase_loading
+import app.ouilearn.ui.res.phrasebook_practise
+import app.ouilearn.ui.res.practise_reveal
+import app.ouilearn.ui.res.rate_easy
+import app.ouilearn.ui.res.rate_good
+import app.ouilearn.ui.res.reading_intro
+import app.ouilearn.ui.res.reading_show_english
+import app.ouilearn.ui.res.routine_edit
+import app.ouilearn.ui.res.sayit_tab_lessons
+import app.ouilearn.ui.res.sayit_tab_reading
+import app.ouilearn.ui.res.sayit_tab_situations
+import app.ouilearn.ui.res.selfcheck_open
+import app.ouilearn.ui.res.settings_about
+import app.ouilearn.ui.res.settings_appearance
+import app.ouilearn.ui.res.settings_effects
+import app.ouilearn.ui.res.settings_general
+import app.ouilearn.ui.res.settings_study
+import app.ouilearn.ui.res.settings_theme
+import app.ouilearn.ui.res.stats_streak
+import app.ouilearn.ui.res.study_show_answer
+import app.ouilearn.ui.res.study_wait_go
+import app.ouilearn.ui.res.study_wait_later
+import app.ouilearn.ui.res.today_goal_left
+import app.ouilearn.ui.res.today_goal_met
+import app.ouilearn.ui.res.today_keep_going
+import app.ouilearn.ui.res.today_steps_waiting
+import app.ouilearn.ui.res.today_study
+import app.ouilearn.ui.res.topics_study
+import app.ouilearn.ui.res.topics_title
+import java.io.File
+import java.util.Locale
+import kotlinx.coroutines.runBlocking
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.getPluralString
+import org.jetbrains.compose.resources.getString
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
+
+/**
+ * Walks through setup and the main screens on a small phone (360 dp wide) in English and French, at normal
+ * and large font sizes, and on a tablet held both ways.
+ * Saves a screenshot of each screen to build/layout-check and lists every
+ * text cut short with an ellipsis or broken in the middle of a word.
+ *
+ * It does not fail on what it finds: layout is a judgement call, so read report.txt and the
+ * screenshots. CI uploads them as the layout-check artifact.
+ */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], qualifiers = "w360dp-h740dp-xhdpi", application = LayoutCheckApp::class)
+class LayoutCheckTest(private val language: String, private val fontScale: Float, private val screen: Screen, private val dark: Boolean) {
+
+    /** The screen sizes walked through, as Android resource qualifiers. */
+    enum class Screen(val label: String, val qualifiers: String) {
+        Phone("360 dp wide", ""),
+        TabletLandscape("tablet in landscape, 1280 by 800 dp", "-sw800dp-w1280dp-h800dp-xlarge-land"),
+        TabletPortrait("tablet in portrait, 800 by 1280 dp", "-sw800dp-w800dp-h1280dp-xlarge-port"),
+    }
+
+
+    companion object {
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0} font {1} {2} dark {3}")
+        fun params(): List<Array<Any>> = listOf(
+            arrayOf("en", 1.0f, Screen.Phone, false),
+            arrayOf("fr", 1.0f, Screen.Phone, false),
+            arrayOf("en", 1.3f, Screen.Phone, false),
+            arrayOf("fr", 1.3f, Screen.Phone, false),
+            arrayOf("en", 1.0f, Screen.TabletLandscape, false),
+            arrayOf("fr", 1.0f, Screen.TabletPortrait, false),
+            // Québec French and the dark theme, which the runs above don't reach.
+            arrayOf("fr-rCA", 1.0f, Screen.Phone, true),
+            arrayOf("en", 1.0f, Screen.TabletPortrait, true),
+            // Large text on a tablet held sideways, where two columns share the width.
+            arrayOf("fr", 1.3f, Screen.TabletLandscape, true),
+        )
+    }
+
+    @get:Rule
+    val compose = createEmptyComposeRule()
+
+    private val out = File(
+        "build/layout-check/$language-$fontScale" + (if (screen == Screen.Phone) "" else "-${screen.name}") + if (dark) "-dark" else "",
+    ).apply { deleteRecursively(); mkdirs() }
+    private val findings = linkedSetOf<String>()
+    private val errors = mutableListOf<String>()
+    private val configurations = mutableListOf<String>()
+    private lateinit var activity: OuiLearnActivity
+    private var shot = 0
+
+    @Test
+    fun walkThroughTheApp() {
+        // Font scale first, then the language: RuntimeEnvironment.setFontScale updates the live
+        // configuration in place, which Robolectric overwrites with a stale copy once anything has
+        // made a configuration context (as AppLanguage.wrap does), so it set neither. setQualifiers
+        // starts from a copy of the system configuration, so it carries the font scale through.
+        val system = Resources.getSystem()
+        system.configuration.fontScale = fontScale
+        system.displayMetrics.scaledDensity = system.displayMetrics.density * fontScale
+        RuntimeEnvironment.setQualifiers("+$language${screen.qualifiers}")
+        // The shared screens choose their strings by the default locale.
+        Locale.setDefault(if (language == "en") Locale.US else Locale.forLanguageTag(language.replace("-r", "-")))
+        val app = RuntimeEnvironment.getApplication() as OuiLearnApp
+        val deadline = System.currentTimeMillis() + 180_000
+        while (!app.container.deckReady.value && System.currentTimeMillis() < deadline) {
+            ShadowLooper.idleMainLooper()
+            Thread.sleep(50)
+        }
+        // Settings live in a process-wide DataStore, so start each run from a fresh install's state.
+        // The tour is a dialog, which Robolectric does not draw, so it is marked as seen.
+        runBlocking {
+            app.container.settings.update {
+                it.copy(onboarded = false, tutorialSeen = true, theme = if (dark) ThemeMode.Dark else ThemeMode.System)
+            }
+        }
+
+        ActivityScenario.launch(OuiLearnActivity::class.java).use { scenario ->
+            scenario.onActivity { activity = it }
+                checkConfiguration("setup")
+            step("onboarding") { onboarding() }
+        }
+        // Finishing setup navigates from a coroutine that Robolectric runs off the main thread,
+        // so mark setup done and start again, as the app does on its next launch.
+        runBlocking { app.container.settings.update { it.copy(onboarded = true) } }
+        ActivityScenario.launch(OuiLearnActivity::class.java).use { scenario ->
+            scenario.onActivity { activity = it }
+            checkConfiguration("app")
+            step("today") { compose.waitUntil(20_000) { studyButtonShown() }; capture("today"); scrollCapture("today", 2) }
+            step("topics") { click(Res.string.topics_title); waitFor(Res.string.topics_study); capture("topics"); scrollCapture("topics", 3); back() }
+            step("le or la") { gender() }
+            step("linking words") { phrases() }
+            step("study") { study() }
+            step("browse") { browse() }
+            step("learn") { learn() }
+            step("progress") { click(Res.string.nav_progress); waitFor(Res.string.stats_streak); capture("progress"); scrollCapture("progress", 2) }
+            step("routine") { click(Res.string.nav_progress); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2) }
+            step("conjugation") { conjugation() }
+            step("mistake drill") { mistakeDrill() }
+            step("settings") { settings() }
+            step("about") { click(Res.string.nav_settings); click(Res.string.settings_about); click(Res.string.about_title); capture("about"); scrollCapture("about", 2) }
+            // Last, since it uses up the day's cards: a short day with a small goal, to reach the
+            // screens that come once the cards are in their steps and once they are done.
+            // The settings outlive a run, so they are put back for the next one.
+            step("study to the end") {
+                var newPerDay = 0
+                var dailyGoal = 0
+                runBlocking {
+                    app.container.settings.update {
+                        newPerDay = it.newPerDay
+                        dailyGoal = it.dailyGoal
+                        it.copy(newPerDay = 4, dailyGoal = 6)
+                    }
+                }
+                try {
+                    studyToTheEnd()
+                } finally {
+                    runBlocking { app.container.settings.update { it.copy(newPerDay = newPerDay, dailyGoal = dailyGoal) } }
+                }
+            }
+        }
+
+        val report = buildString {
+            appendLine("Layout check: $language, font scale $fontScale, ${screen.label}" + if (dark) ", dark theme" else "")
+            appendLine()
+            configurations.forEach { appendLine(it) }
+            appendLine()
+            appendLine("Text problems (${findings.size}):")
+            findings.forEach { appendLine("- $it") }
+            appendLine()
+            appendLine("Steps that could not run (${errors.size}):")
+            errors.forEach { appendLine("- $it") }
+        }
+        File(out, "report.txt").writeText(report)
+        println(report)
+    }
+
+    /** Setup has four pages: welcome, French (region and level), start (pace), and the optional extras. */
+    private fun onboarding() {
+        capture("onboarding-welcome")
+        scrollCapture("onboarding-welcome", 1)
+        click(Res.string.onboarding_set_up)
+        waitFor(Res.string.onboarding_level)
+        capture("onboarding-french")
+        tryClick(Res.string.selfcheck_open)
+        scrollCapture("onboarding-french", 4)
+        click(Res.string.action_next)
+        waitFor(Res.string.onboarding_pace)
+        capture("onboarding-start")
+        scrollCapture("onboarding-start", 2)
+        click(Res.string.onboarding_step_customize)
+        waitFor(Res.string.onboarding_topics)
+        capture("onboarding-customize")
+        scrollCapture("onboarding-customize", 4)
+        back()
+        waitFor(Res.string.onboarding_pace)
+        click(Res.string.onboarding_appearance)
+        waitFor(Res.string.settings_theme)
+        // Let the sheet finish sliding up before the picture.
+        compose.mainClock.advanceTimeBy(1_000)
+        capture("onboarding-appearance")
+    }
+
+    private fun gender() {
+        click(Res.string.gender_title)
+        waitFor(Res.string.gender_feminine_endings)
+        capture("gender-lesson")
+        scrollCapture("gender-lesson", 3)
+        // Endless practice is the default mode, so its button is the one on screen.
+        click(Res.string.gender_start_infinite)
+        waitFor(Res.string.gender_pick_m)
+        capture("gender-question")
+        click(Res.string.gender_pick_m)
+        capture("gender-answer")
+        back()
+        back()
+    }
+
+    /** The Linking words trainer: its setup, a question, and the answer with its explanation. */
+    private fun phrases() {
+        click(Res.string.phrase_linking_title)
+        compose.waitUntil(20_000) { exists(Res.string.phrase_levels_title) && exists(Res.string.conj_start) }
+        // The first load builds the word finder that cuts the gaps, which is slow under Robolectric.
+        compose.waitUntil(180_000) { !exists(Res.string.phrase_loading) }
+        capture("phrases-setup")
+        scrollCapture("phrases-setup", 2)
+        click(Res.string.conj_start)
+        waitFor(Res.string.conj_change_setup)
+        capture("phrases-question")
+        // The choices are the buttons with text on them, apart from the one that goes back to the setup.
+        val skip = setOf(s(Res.string.conj_change_setup), s(Res.string.conj_show_answer))
+        val choice = hasClickAction() and SemanticsMatcher("a choice") { node ->
+            node.config.getOrNull(SemanticsProperties.Role) == Role.Button &&
+                node.config.getOrNull(SemanticsProperties.Text)?.joinToString("")?.let { it.isNotBlank() && it !in skip } == true
+        }
+        compose.onAllNodes(choice).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        capture("phrases-answer")
+        scrollCapture("phrases-answer", 1)
+        back()
+        back()
+    }
+
+    /** Conjugation: its setup and the first question, which is typed by default. */
+    private fun conjugation() {
+        click(Res.string.nav_today)
+        click(Res.string.conj_title)
+        waitFor(Res.string.conj_start)
+        capture("conjugation-setup")
+        scrollCapture("conjugation-setup", 3)
+        click(Res.string.conj_start)
+        waitFor(Res.string.conj_change_setup)
+        capture("conjugation-question")
+    }
+
+    /** A mixed drill from Common mistakes, opened from the Learn tab. */
+    private fun mistakeDrill() {
+        click(Res.string.nav_phrasebook)
+        click(Res.string.sayit_tab_situations)
+        waitFor(Res.string.phrasebook_practise)
+        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToIndex(0)
+        idle()
+        click(Res.string.mistakes_title)
+        waitFor(Res.string.mistakes_practise_mix)
+        click(Res.string.mistakes_practise_mix)
+        waitFor(Res.string.mistakes_mix_title)
+        capture("mistake-drill")
+    }
+
+    private fun study() {
+        click(Res.string.nav_today)
+        compose.waitUntil(20_000) { studyButtonShown() }
+        compose.onAllNodes(studyButton()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        waitFor(Res.string.study_show_answer)
+        capture("study-question")
+        click(Res.string.study_show_answer)
+        capture("study-answer")
+        scrollCapture("study-answer", 2)
+        back()
+    }
+
+    private fun studyToTheEnd() {
+        click(Res.string.nav_today)
+        compose.waitUntil(20_000) { studyButtonShown() }
+        compose.onAllNodes(studyButton()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        // Good leaves a new card in a learning step, so the session stops on the screen that waits for them.
+        gradeAll(Res.string.rate_good)
+        if (exists(Res.string.study_wait_later)) {
+            settle { shown(runBlocking { getPluralString(Res.plurals.today_goal_left, 2, 2) }) }
+            capture("study-waiting")
+            val studyNow = runBlocking { getPluralString(Res.plurals.study_wait_go, 2) }
+            compose.onAllNodes(hasText(studyNow) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            idle()
+            gradeAll(Res.string.rate_easy)
+        }
+        waitFor(Res.string.action_done)
+        settle { shown(s(Res.string.today_goal_met)) }
+        capture("study-end")
+        scrollCapture("study-end", 1)
+        click(Res.string.action_done)
+        waitFor(Res.string.today_keep_going)
+        settle {
+            shown(s(Res.string.today_goal_met)) &&
+                (1..4).none { shown(runBlocking { getPluralString(Res.plurals.today_steps_waiting, it, it) }) }
+        }
+        capture("today-done")
+    }
+
+    private fun shown(text: String) =
+        compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+
+    /** Counts read from the database reach a screen a moment after it opens. Waits for them, then goes on either way. */
+    private fun settle(condition: () -> Boolean) {
+        val _ = runCatching { compose.waitUntil(10_000, condition) }
+    }
+
+    /** Answers each card the session shows with [rating], until it has no card to show. */
+    private fun gradeAll(rating: StringResource) {
+        fun stopped() = exists(Res.string.study_wait_later) || exists(Res.string.action_done)
+        repeat(30) {
+            compose.waitUntil(20_000) { exists(Res.string.study_show_answer) || stopped() }
+            if (stopped()) return
+            click(Res.string.study_show_answer)
+            waitFor(rating)
+            click(rating)
+        }
+    }
+
+    private fun browse() {
+        click(Res.string.nav_browse)
+        capture("browse")
+        compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("relou")
+        idle()
+        capture("browse-search")
+        val result = hasText("relou") and hasClickAction() and !hasSetTextAction()
+        compose.waitUntil(20_000) { compose.onAllNodes(result).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
+        compose.onAllNodes(result).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        waitFor(Res.string.entry_your_progress)
+        capture("entry")
+        scrollCapture("entry", 4)
+        back()
+    }
+
+    private fun openText(title: String) {
+        val card = hasText(title) and hasClickAction()
+        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(card)
+        compose.onAllNodes(card).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        // The reader's English button, always in its top bar; the tap hint can sit below a long note at large text sizes.
+        waitFor(Res.string.reading_show_english)
+    }
+
+    private fun learn() {
+        click(Res.string.nav_phrasebook)
+        click(Res.string.sayit_tab_reading)
+        waitFor(Res.string.reading_intro)
+        capture("reading")
+        openText("Le corbeau et le renard")
+        capture("reading-text")
+        scrollCapture("reading-text", 2)
+        back()
+        // A long read opens on its first page, with the page controls.
+        // The search looks through every level.
+        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasSetTextAction())
+        compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Parure")
+        idle()
+        openText("La Parure")
+        capture("reading-long")
+        scrollCapture("reading-long", 3)
+        back()
+        click(Res.string.sayit_tab_lessons)
+        waitFor(Res.string.lessons_for_you)
+        capture("lessons")
+        scrollCapture("lessons", 3)
+        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToIndex(0)
+        idle()
+        // The first lesson picked for a new A1 learner.
+        val first = if (language.startsWith("fr")) "Dire bonjour et au revoir" else "Say hello and goodbye"
+        compose.onAllNodes(hasText(first) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        waitFor(Res.string.lesson_phrases)
+        capture("lesson")
+        scrollCapture("lesson", 6)
+        // A long lesson at a large font scale can still be mid-page after the captures, where
+        // neither Practise button is composed, so go back to the one at the top.
+        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToIndex(0)
+        idle()
+        val start = hasText(runBlocking { getPluralString(Res.plurals.lesson_start, 9, 9) }.substringBefore("("), substring = true) and hasClickAction()
+        compose.onAllNodes(start).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        waitFor(Res.string.lesson_gap_prompt)
+        capture("lesson-exercise")
+        // Back from an exercise lands on the lesson's page first: go back until the tabs show.
+        backUntil(Res.string.sayit_tab_situations)
+        click(Res.string.sayit_tab_situations)
+        waitFor(Res.string.phrasebook_practise)
+        capture("situations")
+        scrollCapture("situations", 2)
+        // The shortcuts sit at the top of a lazy list, so bring them back before clicking one.
+        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToIndex(0)
+        idle()
+        click(Res.string.mistakes_title)
+        waitFor(Res.string.mistakes_practise_mix)
+        capture("mistakes")
+        back()
+        click(Res.string.nav_phrasebook)
+        waitFor(Res.string.phrasebook_practise)
+        click(Res.string.phrasebook_practise)
+        waitFor(Res.string.practise_reveal)
+        capture("practise")
+        click(Res.string.practise_reveal)
+        capture("practise-revealed")
+        back()
+    }
+
+    private fun settings() {
+        click(Res.string.nav_settings)
+        capture("settings")
+        scrollCapture("settings", 12)
+        // The folders with the most rows, and the colour swatches.
+        val folders = listOf(
+            Res.string.settings_general to "general",
+            Res.string.settings_study to "study",
+            Res.string.settings_appearance to "appearance",
+            Res.string.settings_effects to "effects",
+        )
+        for ((title, name) in folders) {
+            // Beside the folder list, Back from the first folder leaves Settings.
+            if (!exists(title)) click(Res.string.nav_settings)
+            click(title)
+            capture("settings-$name")
+            scrollCapture("settings-$name", 4)
+            back()
+        }
+    }
+
+    /**
+     * Notes the language and font scale the screens were really drawn with. A run that silently
+     * falls back to English at the normal size would otherwise look like a clean pass.
+     */
+    private fun checkConfiguration(where: String) {
+        fun describe(config: Configuration) =
+            "${config.locales.toLanguageTags().ifEmpty { "none" }}, font scale ${config.fontScale}"
+        val used = activity.resources.configuration
+        configurations += "Configuration ($where): screens ${describe(used)}; app ${describe(activity.application.resources.configuration)}; " +
+            "system ${describe(Resources.getSystem().configuration)}; default locale ${Locale.getDefault().toLanguageTag()}"
+        val locale = if (used.locales.isEmpty) null else used.locales.get(0)
+        val region = language.substringAfter("-r", "")
+        val rightLanguage = locale != null && locale.language == language.substringBefore("-r") && (region.isEmpty() || locale.country == region)
+        if (!rightLanguage || used.fontScale != fontScale) {
+            errors += "$where: drawn in ${describe(used)} instead of $language, font scale $fontScale"
+        }
+    }
+
+    private fun step(name: String, block: () -> Unit) {
+        try {
+            if (::activity.isInitialized && name != "onboarding") home()
+            block()
+        } catch (t: Throwable) {
+            val reason = t.message?.lineSequence()?.map { it.trim() }?.filter { it.isNotEmpty() }?.take(2)?.joinToString(" ")
+            errors += "$name: ${t.javaClass.simpleName}: $reason"
+            val _ = runCatching { capture("failed-$name") }
+        }
+    }
+
+    private fun s(id: StringResource) = runBlocking { getString(id) }
+
+    /** Today's Study button, which says how many cards: "Study 25 cards". */
+    private fun studyButton() =
+        hasText(runBlocking { getPluralString(Res.plurals.today_study, 2, 2) }.substringBefore("2"), substring = true) and hasClickAction()
+
+    private fun studyButtonShown() = compose.onAllNodes(studyButton()).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+
+    private fun idle() {
+        compose.waitForIdle()
+        ShadowLooper.idleMainLooper()
+        compose.waitForIdle()
+    }
+
+    /** Text on screen, or the name of something shown as an icon alone, such as a tab. */
+    private fun named(id: StringResource) = hasText(s(id)) or hasContentDescription(s(id))
+
+    private fun exists(id: StringResource) = compose.onAllNodes(named(id)).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+
+    private fun waitFor(id: StringResource) {
+        compose.waitUntil(20_000) { exists(id) }
+    }
+
+    /** Clicks through semantics rather than touch, so a node half off screen or under a dialog still works. */
+    private fun click(id: StringResource) {
+        compose.onAllNodes(named(id) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+    }
+
+    private fun tryClick(id: StringResource) {
+        if (exists(id)) { val _ = runCatching { click(id) } }
+    }
+
+    /**
+     * Goes back until the navigation bar shows, so a step that stopped partway (on a screen without
+     * the bar) doesn't stop every step after it.
+     */
+    private fun home() {
+        repeat(6) {
+            if (exists(Res.string.nav_today) && exists(Res.string.nav_settings)) return
+            back()
+        }
+    }
+
+    private fun backUntil(id: StringResource) {
+        repeat(4) {
+            if (exists(id)) return
+            back()
+        }
+    }
+
+    private fun back() {
+        compose.runOnUiThread { activity.onBackPressedDispatcher.onBackPressed() }
+        idle()
+    }
+
+    private fun scrollCapture(name: String, times: Int) {
+        repeat(times) { i ->
+            val scrollable = compose.onAllNodes(hasScrollAction()).fetchSemanticsNodes(atLeastOneRootRequired = false)
+            if (scrollable.isEmpty()) return
+            val before = compose.onAllNodes(hasScrollAction()).onFirst().fetchSemanticsNode()
+                .config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange)?.value?.invoke()
+            compose.onAllNodes(hasScrollAction()).onFirst().performSemanticsAction(SemanticsActions.ScrollBy) { scrollBy -> val _ = scrollBy(0f, 1000f) }
+            idle()
+            val after = compose.onAllNodes(hasScrollAction()).onFirst().fetchSemanticsNode()
+                .config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange)?.value?.invoke()
+            if (before != null && before == after) return
+            idle()
+            capture("$name-scroll${i + 1}")
+        }
+    }
+
+    private fun capture(name: String) {
+        idle()
+        val roots = compose.onAllNodes(isRoot()).fetchSemanticsNodes().size
+        for (i in 0 until roots) {
+            val bitmap = compose.onAllNodes(isRoot())[i].captureToImage().asAndroidBitmap()
+            val suffix = if (i > 0) "-layer$i" else ""
+            val file = "%02d-%s%s".format(++shot, name, suffix)
+            File(out, "$file.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            // A smaller copy that CI prints into the log, for reading without the artifact.
+            val small = Bitmap.createScaledBitmap(bitmap, bitmap.width * 2 / 3, bitmap.height * 2 / 3, true)
+            File(out, "small").apply { mkdirs() }.resolve("$file.jpg").outputStream().use {
+                small.compress(Bitmap.CompressFormat.JPEG, 70, it)
+            }
+        }
+        checkText(name)
+    }
+
+    private fun checkText(screen: String) {
+        val nodes = compose
+            .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
+            .fetchSemanticsNodes(atLeastOneRootRequired = false)
+        for (node in nodes) {
+            val results = mutableListOf<TextLayoutResult>()
+            val _ = node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
+            val r = results.firstOrNull() ?: continue
+            val text = r.layoutInput.text.text
+            if (text.isBlank()) continue
+            val problems = mutableListOf<String>()
+            // Overflow flags are unreliable under Robolectric's fonts (every line reports it), so clipping
+            // is judged from the screenshots; ellipses and words broken across lines are reliable.
+            if ((0 until r.lineCount).any { r.isLineEllipsized(it) }) problems += "ellipsized"
+            for (line in 0 until r.lineCount - 1) {
+                val end = r.getLineEnd(line)
+                if (end in 1 until text.length && text[end - 1].isLetter() && text[end].isLetter()) {
+                    problems += "word broken at «${text.substring(maxOf(0, end - 8), minOf(text.length, end + 8))}»"
+                }
+            }
+            if (problems.isNotEmpty()) {
+                val shown = text.replace('\n', ' ').let { if (it.length > 70) it.take(70) + "…" else it }
+                findings += "[$screen] \"$shown\" (${r.size.width}x${r.size.height}px, ${r.lineCount} lines): ${problems.joinToString()}"
+            }
+        }
+    }
+}
+
+/** The real app, with WorkManager set up for tests first (reminders schedule work on start). */
+class LayoutCheckApp : OuiLearnApp() {
+    override fun onCreate() {
+        WorkManagerTestInitHelper.initializeTestWorkManager(this)
+        super.onCreate()
+    }
+}

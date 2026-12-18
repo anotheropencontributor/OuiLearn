@@ -1,0 +1,226 @@
+# Learner data
+
+What OuiLearn stores about a learner, where it lives, what form it takes in backups, and the rules that keep updates from losing any of it. Android, the desktop and the iPhone and iPad app all read and write the same data (see [PORTING.md](PORTING.md)).
+
+## What an update must keep
+
+No update may lose anything a learner has done. For every release:
+
+1. Updating the installed app keeps every card's schedule, flags and priorities, the review history, notes, the learner's own cards, lesson scores, missed genders and settings.
+2. A backup made by any earlier version restores in full.
+3. A backup made by the new version restores in earlier versions that share its format version. They skip what they don't know.
+
+The tests that enforce this are listed at the end of the page.
+
+## Where it is stored
+
+| What | Stored in (Android) | Backup file | Android backup and transfer |
+| --- | --- | --- | --- |
+| Card state: FSRS memory, flag, priority, first study | `cards` table | `cards` | Yes |
+| Review history | `reviews` table | `reviews` | Yes |
+| Notes | `notes` table | `notes` | Yes |
+| The learner's own cards | `entries` table, with `custom` set | `customEntries` | Yes |
+| Settings | DataStore `settings` | `settings` | Yes |
+| Lesson scores, and lessons marked done or not done by hand | `lesson_records`, `lesson_marks` tables | `lessons`, `lessonMarks` (from 1.0.0-rc.12) | Yes |
+| Nouns missed in Le or la | `gender_missed` table | `genderMissed` | Yes, from 0.4.0 |
+| Practice counts behind the points and stars: passages read, right answers in Le or la, Conjugation and the three phrase trainers (from 1.0.0-rc.17), finished rounds of Common mistakes and Situations | `activity_counts`, `readings_done` tables | `activity` | Yes, from 1.0.0-rc.11 |
+| Today's counts for the routine, and the study days on which the whole routine was done | `activity_counts`, `readings_today`, `routine_days` tables | `activity.routineDays` (the days only) | Yes, from 1.0.0-rc.12 |
+| Conjugation practice choices: exercise, direction, answer style, tenses, whether the tenses were picked by hand or follow the level (`tenses_picked`), and common verbs first (`common_verbs`, unset until the learner chooses) | `conjugation_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.11 |
+| Phrase trainer choices, one set per trainer with keys starting `Expressions_`, `Constructions_` or `LinkingWords_`: questions (`_exercises`), typed gaps (`_type_gaps`), levels (`_levels`), whether the levels were picked by hand (`_levels_picked`), round size (`_round`), and whether the questions and the typed gaps were picked by hand (`_exercises_picked`, `_type_gaps_picked`, from 1.0.0-rc.18; without them, saved questions that differ from the old defaults, or typed gaps turned on, count as picked) | `phrase_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.17 |
+| Sorting history, for Undo | `triage.xml` (SharedPreferences) | No | No |
+| Where the learner stopped in each long read they started (`positions`: « id page:paragraph », both from 0); a text read to its end is dropped, and positions follow renamed text IDs from `ids.json` | `reading_positions.xml` (SharedPreferences) | No | No, from 1.0.0-rc.18 |
+| Interface language | Android's own setting from Android 13, `app_language.xml` before | No | No |
+
+Up to 1.0.0-rc.11 the lesson scores, missed genders and practice counts were kept in `lessons.xml`, `gender.xml` and `activity_progress.xml` (SharedPreferences). From 1.0.0-rc.12 (database version 4), `ProgressMove` copies them into the database on the first start, in one transaction, and sets `moved_to_database` in each file so it never copies them again. The files are kept as they were, with their Android backup rules.
+
+Not learner data, and never backed up as such: the bundled entries and topic links, which are rebuilt from the decks in the APK. The sorting history only lets the learner undo their last 50 sorts on this phone, so a restore clears it. Places in long reads are only a bookmark on this device; a restore or a reset clears them, like the sorting history. Device-only settings stay out of backup files: the installed deck versions, the automatic backup toggle, the automatic backup folder and the time of the last automatic backup.
+
+Cards that are new, unflagged and without a priority are left out of backups, since that is how every card starts.
+
+Android's device backup takes the database file whole, with the decks in it as well as the progress: about 15 MB after install (about 18 MB with listening cards on), and about 105 bytes more for each review. Android stops backing up an app whose data passes 25 MB and doesn't tell the learner, so the "Yes" in the last column holds up to about 100,000 reviews (about 75,000 with listening cards on). On Android, Settings says so beside **Automatic backups**. The app's own backup files have no such limit, because they hold progress only.
+
+## Desktop
+
+The desktop app (see [DESKTOP.md](DESKTOP.md)) keeps the same data in one folder: `~/.local/share/ouilearn` on Linux (`$XDG_DATA_HOME/ouilearn` when that is set, which a Flatpak does), `%APPDATA%\OuiLearn` on Windows and `~/Library/Application Support/OuiLearn` on macOS. The `ouilearn.data` system property points it elsewhere: the portable Windows version sets it to a `data` folder beside `OuiLearn.exe`, and the tests to a temporary folder. The Microsoft Store copy uses `%APPDATA%\OuiLearn-Store` instead, which Windows keeps inside the package and deletes with it.
+
+| What | File |
+| --- | --- |
+| The database, with the same tables and migrations as on Android | `ouilearn.db` |
+| Settings | `settings.preferences_pb`, the same DataStore file as on Android |
+| Sorting history, last activity, Conjugation and phrase trainer choices, places in long reads | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `phrase_practice.json`, `reading_positions.json`, with the same keys as the Android preferences files |
+| Interface language (`tag`, empty for the system's), English spelling (`english`) and whether it has been set up (`set_up`) | `app_language.json` |
+| Window size and place (`window_x`, `window_y`, `window_width`, `window_height`, `window_maximized`), the tray icon (`tray`, on when unset), whether closing the window keeps the app in the tray (`close_to_tray`) and whether the tray notice has been shown (`told_about_tray`) | `desktop.json` |
+| Microsoft Store copy only: whether the one-time offer of daily backups was answered (`answered`); a reset removes it | `backup_offer.json` |
+| Held while the app is open, so a second copy doesn't open the same data | `.lock` |
+
+The small `.json` files are read once and rewritten whole on every change (`FileKeyValueStore`). One that can't be read starts empty, and a change that can't be written, on a full disk for instance, stays in memory and goes out with the next write, so neither stops the screen that asked.
+
+Backups are the same files on both, so a backup from a phone restores on a computer and the other way round. As on Android, what only matters on one computer (the language, the window, the sorting history) stays out of backups. Reset puts the language and spelling back to following the computer, as on Android, and leaves the window alone.
+
+## iPhone and iPad
+
+The iPhone and iPad app (see [IOS.md](IOS.md)) keeps the same data in `Library/Application Support/OuiLearn` inside the app, which is in the device's iCloud and computer backups: `ouilearn.db`, `settings.preferences_pb` and the small `.json` files, with the names and keys the desktop uses. Backups are the same files as everywhere else.
+
+| What | Where |
+| --- | --- |
+| Interface language | The app's own language in iOS, the `AppleLanguages` list in the app's defaults, which the Settings app's page for OuiLearn changes too |
+| English spelling (`english`) and whether it has been set up (`set_up`) | `app_language.json` |
+| The automatic backup folder | The `autoBackupFolder` setting, as a security-scoped bookmark with a `bookmark:` prefix |
+| The app icon | Kept by iOS, as Android keeps it; not in backups |
+| Reminders | Handed to iOS as local notifications for the coming two weeks and written again from the settings each time the app is open; nothing of them is stored by the app |
+| What the Today widget shows | `widget.json` in the folder the app shares with its widget (the App Group `group.app.ouilearn`): for today and the six days after, the number of cards left, the fraction of the daily goal done and the lines of text to show. The app rewrites it whole; nothing reads it back into the app, and it is not in backups |
+
+Reset removes the progress as on the other platforms, and the widget then asks to open OuiLearn again.
+
+## IDs
+
+Progress points at content by ID:
+
+- Entries: cards, reviews, notes, missed genders and the sorting history.
+- Lessons: lesson scores.
+- Reading passages: the passages read, in the practice counts.
+- Topics: the focused topics in settings, and the ones the learner put first.
+- Decks: the chosen decks and the installed deck versions in settings.
+
+Hand-written entries use a slug of the term (`avoir-beau`), the word list `lx-` and the lemma with its part of speech (`lx-chose-noun`), and topic cards `tp-`. The learner's own cards are `user-` and a random UUID, and no content ID may start with `user-`; the deck ID `custom` is theirs too. IDs are lowercase letters, digits and hyphens.
+
+### Rules
+
+1. An ID that has shipped keeps its meaning and is never reused. Fixing a card's text, meaning or level keeps its ID.
+2. An ID that leaves goes into `app/src/main/assets/deck/ids.json`, under its kind:
+   - `renamed`, mapped to the ID that replaces it, when its card or lesson lives on under another ID (two duplicate cards merged into one, or a card rebuilt under a new ID). On the next start, the app moves the learner's progress to the new ID, merging it with any progress there.
+   - `retired`, when nothing replaces it. A learner who studied it keeps the card, since deck updates never delete studied cards; nobody else sees it again.
+3. `tools/known_ids.txt` lists every ID that has ever been in the content, from every release tag and from `main`. After changing decks, lessons, topics or reading passages, run `python3 tools/update_ids.py`: it records the new IDs and lists any that left without an entry in `ids.json`. `IdRegistryTest` fails CI until both are done.
+
+A split (one card becoming two) is a rename to the closer of the two, plus a new ID for the other. Renaming a deck is possible but costly: the installer treats it as a new deck, so avoid it.
+
+### `ids.json`
+
+```json
+{
+ "format": 1,
+ "entries": {
+  "renamed": { "tp-bon-appetit": "bon-appetit" },
+  "retired": ["lx-gone-noun"]
+ },
+ "lessons": { "renamed": {}, "retired": [] },
+ "topics": { "renamed": {}, "retired": [] },
+ "decks": { "renamed": {}, "retired": [] },
+ "readings": { "renamed": {}, "retired": [] }
+}
+```
+
+Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later `b` to `c`); the app follows them to the end. `IdChanges` in core reads the file.
+
+### What happens to moved progress
+
+`IdUpdater` in `data` runs on every start, before the decks install, and after every restore. For each renamed entry it finds, it moves the cards, reviews, note, missed gender and sorting history to the new ID, and deletes the old entry. Lessons, topics, decks and the passages read are renamed in their own stores. When the learner had progress under both IDs, `ProgressMerge` in core decides what stays, so every platform merges the same way:
+
+- Cards, direction by direction: a card the learner never touched gives way to one they did. Between two studied cards, the one reviewed last wins, since it has the newest memory state, then the one reviewed more often. A priority set on either is kept.
+- Reviews: all of them, from both IDs.
+- Notes: both, the current card's first, unless they are the same.
+- Lesson scores: the better of the two best runs, the runs of both added up, and the later last run.
+
+## Stored names
+
+The database and settings store the Kotlin names of these enums, and backups store most of them too. Renaming one would make saved data unreadable, so `StoredNamesTest` (one in core, one in data) pins them all.
+
+| What | Stored as |
+| --- | --- |
+| Card state (`cards.state`, `reviews.stateBefore`, backups) | `New`, `Learning`, `Review`, `Relearning` |
+| Flag (`cards.flag`, backups) | `None`, `Shaky`, `Mastered`, `Ignored` |
+| Direction | `Recognition`, `Production` and `Listening` in the database; `fr_en`, `en_fr` and `audio_fr` in backups |
+| Rating (`reviews.rating`, backups) | 1 Again, 2 Hard, 3 Good, 4 Easy |
+| Level, type, region and gender (`entries` columns, settings) | The Kotlin names, such as `B2`, `Word`, `Quebec`, `Feminine` |
+| The same in deck files and the learner's own cards in backups | The deck format's names, such as `word`, `qc`, `f`, `familier` |
+| Setting choices | The names of the enums in `Settings.kt`, such as `FrenchToEnglish` |
+| Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
+| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine item (`day_LeOuLa`), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from |
+| Routine items and goals (the `routine` setting, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa` and `StreakDays` |
+| Practice choices kept on the device, and what Today offers to continue | The names of `ConjugationMode`, `TranslationDirection`, `VerbTense`, `PhraseKind`, `PhraseExercise` and `ActivityKind` |
+
+To rename one anyway, keep reading the old name, and convert stored rows with a database migration.
+
+The card type `Idiom` is still read: from 1.0.0-rc.17 idioms are filed with expressions, and a `types` setting with either `Expression` or `Idiom` gets both, so a learner who had either one on keeps idioms coming.
+
+Settings go into backups under their DataStore keys (`new_per_day`, `region`, `levels`), as text: `true` or `false`, numbers in decimal, choices by name, and sets separated by commas (`levels` is `A1,A2,B1`). A new setting adds a key; a key is never renamed or reused. A setting that is taken out keeps its key in `SettingsRepository.RETIRED`, which removes it from the store and so from new backups; an old backup that still has it is read without it. So far that is `advanced_settings`, the switch that hid rarely needed settings until 0.4.0. `BackupManagerTest.settingNamesInBackupsNeverChange` pins both lists. The routine (`routine`, from 1.0.0-rc.12) is one key whose text is JSON: its days, items, goals and switches. Unknown fields are ignored, and from 1.0.0-rc.17 so are items and goals of a kind the version doesn't know, with the rest of the routine kept (1.0.0-rc.15 and earlier give the default routine instead, so restoring a 1.0.0-rc.17 backup there resets a routine that has a trainer in it). A damaged value falls back to the default routine. A restore also checks every number (`Settings.sanitized`), so a damaged file can't set a value the app can't use, such as a day that starts at hour 30.
+
+## The backup file
+
+**Export backup** writes `ouilearn-<date>.ouilearn`, and automatic backups `ouilearn-auto-<date>.ouilearn`. Without a password the file is UTF-8 JSON; with one, the JSON is compressed and encrypted, as described below. Readers accept up to 256 MB of JSON (`BackupFile.MAX_JSON_BYTES`), as a file or once decompressed: at about 140 bytes a review, that is well over a million reviews. A byte-order mark in front of the JSON, which some text editors add when they save a file again, is skipped. A file is told from a backup by its first bytes (`BackupFile.looksLikeBackup`) before any more of it is read, and anything else is refused as not a backup. An export that has been asked for is finished even when the screen that asked closes, so the chosen file is never left empty. On the desktop every backup and export is written beside its place under another name and moved there once it is whole (`PathFiles`), so saving over an older backup on a full disk leaves the older one as it was.
+
+An automatic backup is written under a temporary name first, and the day's earlier one is only deleted once the new one is complete. While the app holds no progress (`BackupManager.hasProgress`: no card studied or marked, no note, no card of the learner's own, no lesson score and no practice count), as after a reset or a new install, it writes no automatic backup into a folder that already has one. An empty backup there would replace the day's earlier file and push the oldest of the seven out. A folder with no automatic backup still gets a first one. `Backup.kt` in core defines it, and `BackupFile` reads and writes the JSON on every platform.
+
+| Field | Type | Since | Holds |
+| --- | --- | --- | --- |
+| `format` | text | 0.1.0 | Always `ouilearn-backup` |
+| `version` | number | 0.1.0 | The format version, 1 |
+| `createdAt` | milliseconds | 0.1.0 | When the backup was made |
+| `appVersion` | text | 0.1.0 | The version of the app that made it |
+| `cards` | list | 0.1.0 | Every card that is not new, or is flagged or has a priority |
+| `reviews` | list | 0.1.0 | Every review, oldest first |
+| `customEntries` | list | 0.1.0 | The learner's own cards, in the deck format ([CONTENT.md](CONTENT.md)) |
+| `settings` | text to text | 0.1.0 | Settings by key, as above |
+| `notes` | entry ID to text | 0.1.0 | The learner's notes |
+| `lessons` | list | 0.3.0 | Each lesson's best run |
+| `genderMissed` | list of entry IDs | 0.4.0 | Nouns missed in Le or la, to bring back |
+| `activity` | object | 1.0.0-rc.11 | The practice counts behind the points and stars |
+| `lessonMarks` | lesson ID to true or false | 1.0.0-rc.12 | Lessons marked done (true) or not done (false) by hand, where that differs from the runs |
+
+Times are milliseconds since 1 January 1970, UTC.
+
+A **card** has `entryId`; `direction` (`fr_en`, `en_fr`, or `audio_fr` for a listening card, from 1.0.0-rc.17; a version that doesn't know a direction skips that card and its reviews); `state`; `step` (the learning or relearning step it is on); `stability` (days); `difficulty` (1 to 10 once studied); `due`, `lastReview` and `introducedAt` (times; the last two are left out until the card is first studied); `reps` and `lapses` (counts); `flag`; and `priority` (0, or more when the learner asked for the word).
+
+A **review** has `entryId`, `direction`, `reviewedAt`, `rating`, `stateBefore` (the card's state just before it), `intervalMinutes` (the interval it gave) and `durationMs` (how long the answer took).
+
+A **lesson** has `id`, `correct` and `total` (the best run), `runs` and `lastRun`.
+
+The **activity** object has `readingsDone` (the IDs of the passages read or marked read; marking one not read takes it out), `genderRight` (right answers in Le or la), `conjugationRight` (right answers on the first try in Conjugation), `expressionsRight`, `constructionsRight` and `linkingRight` (right answers on the first try in the three phrase trainers, from 1.0.0-rc.17; a backup without them sets them to zero), and `mistakeDrills` and `situationDrills` (finished rounds). Counts below zero are read as zero. A backup made before 1.0.0-rc.11 has no `activity`, and restoring it leaves the counts on the phone as they are; before that version a restore set them to zero.
+
+Readers skip fields they don't know and give missing ones their default. A field left out means empty, zero or null.
+
+### Encrypted files
+
+| Bytes | Holds |
+| --- | --- |
+| 4 | `OUIB` in ASCII |
+| 1 | The container version, 1 |
+| 4 | PBKDF2 iterations, big-endian |
+| 16 | Salt |
+| 12 | AES-GCM nonce |
+| The rest | AES-256-GCM ciphertext of the gzipped JSON, with its 16-byte tag at the end |
+
+The key is PBKDF2-HMAC-SHA256 of the password's UTF-8 bytes, with the salt and iteration count from the header, 256 bits long. The app writes 310,000 iterations; readers accept 10,000 to 10,000,000 and treat anything else as a damaged file. The four bytes `OUIB` are the cipher's associated data, so a changed header fails to decrypt. A wrong password and damaged encrypted data give the same error.
+
+### Changing the format
+
+- Adding a field: give it a default in `Backup.kt`, so backups without it still load, and keep `version` at 1, since earlier versions skip it. Add a backup made by the new version to `core/src/jvmTest/resources/backups`, a test that reads it, and a row to the table above.
+- Never remove or rename a field, or change what one means. A field that stops being used is still read from older backups.
+- Raise `version` only for a change that earlier versions would get wrong by skipping what they don't know, such as a field that changes how another one is read. Earlier versions then refuse the file as made by a newer version. The new version still reads every older one.
+- Change the container version only for a new kind of encryption. Readers must keep reading version 1.
+
+## Changing the database
+
+The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the version, add a migration, commit the schema. The rules:
+
+- Never drop or empty a table that holds progress, and never use Room's destructive fallback.
+- Every schema in `data/schemas` must migrate to the current one. `MigrationTest` builds each with a studied card and a review and checks they survive.
+- Moving data from one store to another (lesson scores from SharedPreferences into the database, as `ProgressMove` does) needs code that copies it on the first start, works for learners coming from any earlier version, and has a test that the copy is complete. Keep the old store's Android backup rule until no supported version writes it.
+
+## Tests
+
+| Test | Checks |
+| --- | --- |
+| `MigrationTest` (app) | Every exported schema migrates with its progress |
+| `DeckInstallerTest` (data) | A deck update keeps schedules, flags and notes, and removes only cards nobody touched |
+| `IdRegistryTest` (core) | Every ID is recorded, every ID that left is renamed or retired, none comes back, renames lead to content that exists |
+| `IdUpdaterTest` (app) | Progress moves from renamed IDs, chains included, and merges as above |
+| `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
+| `BackupFormatTest` (core) | Backups from every version load, also behind a byte-order mark, the encrypted layout, newer fields are skipped and a newer format is refused |
+| `BackupManagerTest` (data) | A restore brings back everything and wipes the password even when it fails, an export finishes when its screen closes, what counts as progress, and the setting names in backups |
+| `DesktopBackupsTest` (desktop) | An app with nothing studied leaves the automatic backups in its folder alone |
+| `PathFilesTest` (desktop) | A file is written whole, and a write that fails leaves the older file as it was |
+| `ProgressMoveTest` (app) | Lesson scores, missed genders and practice counts from the preferences files arrive whole in the database, once |
+| `StoredNamesTest` (core and data) | The stored names above |
+
+[MAINTAINING.md](../MAINTAINING.md#every-release) has the release steps that go with these.

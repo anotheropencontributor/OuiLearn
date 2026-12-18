@@ -1,0 +1,407 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.conjugation.ConjugationVerb
+import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Register
+import app.ouilearn.core.english.EnglishSpelling
+import app.ouilearn.core.gender.GenderQuestion
+import app.ouilearn.core.gender.NounGender
+import app.ouilearn.core.phrases.LinkingWords
+import app.ouilearn.core.phrases.PhraseItem
+import app.ouilearn.core.phrases.PhraseItems
+import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.text.GrammarWords
+import app.ouilearn.core.text.Homophones
+import app.ouilearn.core.text.Inflection
+import app.ouilearn.core.text.Inflections
+import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.WordForms
+import app.ouilearn.core.text.WordMarker
+import app.ouilearn.data.db.EntryRow
+import app.ouilearn.data.db.NoteEntity
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.TopicCount
+import app.ouilearn.data.db.writeTransaction
+import kotlin.concurrent.Volatile
+import kotlin.concurrent.atomics.AtomicLong
+import kotlin.concurrent.atomics.plusAssign
+import kotlin.uuid.Uuid
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+
+/**
+ * The words: the bundled decks once installed in the database, the learner's own cards and their
+ * notes, and the lists worked out from them. The files that ship with the app are read by [content].
+ */
+class DeckRepository(
+    private val db: OuiDatabase,
+    private val settings: SettingsRepository,
+    val content: ContentRepository,
+) {
+    private val installer = DeckInstaller(db)
+
+    @Volatile
+    private var meanings: Map<String, List<String>>? = null
+
+    /**
+     * Other French words whose first English meaning matches one of this entry's meanings, so a
+     * typed « débuter » for "to begin" counts as another way to say it rather than a mistake.
+     */
+    suspend fun sameMeaning(entry: Entry): List<String> {
+        val index = meanings ?: withContext(Dispatchers.IO) {
+            db.entries().glosses().groupBy({ meaningKey(it.gloss) }, { it.term }).also { meanings = it }
+        }
+        return entry.en.flatMap { it.split(',', ';') }.map(::meaningKey).filter { it.length >= 3 }
+            .flatMap { index[it].orEmpty() }.distinct().filter { it != entry.term }
+    }
+
+    /** The entries a French word can be a form of (forms.json), empty when it isn't in the decks. */
+    suspend fun formsOf(): (String) -> List<String> {
+        val forms = content.wordForms().forms
+        return { word -> forms[word].orEmpty().filter { it != WordForms.GRAMMAR } }
+    }
+
+    /** Words that sound like other words (homophones.json), for listening cards. */
+    suspend fun homophones(): Homophones = content.homophones()
+
+    /** The forms of [entry] a learner can't guess, for the line under its translation. */
+    suspend fun inflection(entry: Entry): Inflection? = withContext(Dispatchers.Default) {
+        Inflections.of(entry, content.wordForms().of(entry.id))
+    }
+
+    /** Every entry as a short row for Browse, updated as cards change. */
+    fun observeBrowseRows(): Flow<List<EntryRow>> = db.entries().observeRows()
+
+    fun observeNote(id: String): Flow<String?> = db.notes().observe(id)
+
+    suspend fun notesFor(ids: Collection<String>): Map<String, String> =
+        ids.chunked(QUERY_CHUNK).flatMap { db.notes().forEntries(it) }.associate { it.entryId to it.text }
+
+    suspend fun saveNote(id: String, text: String) {
+        withContext(NonCancellable) {
+            if (text.isBlank()) db.notes().delete(id)
+            else db.notes().upsert(listOf(NoteEntity(id, text.trim(), nowMillis())))
+        }
+    }
+
+    /** Installs the bundled decks that are new or have a newer version, and returns their IDs. */
+    suspend fun installBundledDecks(): List<String> = withContext(Dispatchers.IO) {
+        val index = content.bundledDecks()
+        // Settings and the database are stored apart, so a restore or a cleared database can leave
+        // version numbers behind with no cards. An empty database always gets the decks again.
+        val installed = if (db.cards().count() == 0) emptyMap() else settings.current().deckVersions
+        val updated = ArrayList<String>()
+        for (file in index) {
+            if ((installed[file.id] ?: 0) >= file.version) continue
+            installer.install(DeckParser.parse(content.deckJson(file)))
+            invalidateCaches()
+            settings.update { it.copy(deckVersions = it.deckVersions + (file.id to file.version)) }
+            if (settings.current().listeningCards) db.cards().addListeningCards()
+            updated += file.id
+        }
+        updated
+    }
+
+    /** A bundled entry in the chosen English spelling; the learner's own cards stay as they wrote them. */
+    private fun decode(json: String): Entry = DeckParser.decodeEntry(json).let { e ->
+        if (e.id.startsWith(CUSTOM_PREFIX)) e else EnglishSpelling.convert(e, Spelling.variant)
+    }
+
+    @Volatile
+    private var markerCache: WordMarker? = null
+
+    private val cacheGeneration = AtomicLong(0)
+
+    /**
+     * Finds the words of running text, for tapping and underlining them in lessons, situations and
+     * reading: every entry, the learner's own cards included, with its inflected forms from
+     * `deck/forms.json`, and the grammar words of `deck/grammar.json`. Built once, off the main thread.
+     */
+    suspend fun wordMarker(): WordMarker = markerCache ?: markerLock.withLock { markerCache ?: buildWordMarker() }
+
+    /** One build at a time: a text, Browse and a word's page opened together wait for the same one. */
+    private val markerLock = kotlinx.coroutines.sync.Mutex()
+
+    private suspend fun buildWordMarker(): WordMarker {
+        val gen = cacheGeneration.load()
+        val grammarJson = withContext(Dispatchers.IO) { content.grammarJson() }
+        val forms = content.wordForms()
+        return withContext(Dispatchers.Default) {
+            val words = db.entries().markWords().mapNotNull { w ->
+                runCatching { Level.valueOf(w.level) }.getOrNull()?.let {
+                    MarkWord(w.id, w.term, if (w.id.startsWith(CUSTOM_PREFIX)) w.gloss else Spelling.spell(w.gloss), it, POS.find(w.json)?.groupValues?.get(1), regional = w.region != Region.All.name)
+                }
+            }
+            val grammar = GrammarWords.markWords(GrammarWords.parse(grammarJson))
+            WordMarker(words, forms, grammar).also {
+                if (cacheGeneration.load() == gen) markerCache = it
+            }
+        }
+    }
+
+    @Volatile
+    private var regionalCache: Pair<Region, Map<String, String>>? = null
+
+    /**
+     * The term a learner in [region] sees, for each entry where it isn't the headword (*gaz* rather
+     * than *essence* in Québec, *ami / amie* with its feminine). Lists that come straight from the
+     * database use it to show the same word as the card.
+     */
+    suspend fun regionalTerms(region: Region): Map<String, String> {
+        regionalCache?.takeIf { it.first == region }?.let { return it.second }
+        val gen = cacheGeneration.load()
+        val terms = withContext(Dispatchers.Default) {
+            db.entries().withVariants().mapNotNull { row ->
+                val entry = DeckParser.decodeEntry(row.json) // Only the French is used.
+                entry.shownTerm(region).takeIf { it != entry.term }?.let { entry.id to it }
+            }.toMap()
+        }
+        if (cacheGeneration.load() == gen) regionalCache = region to terms
+        return terms
+    }
+
+    /**
+     * Every entry the learner has started or marked as known, kept up to date, so a word marked as
+     * known on its page loses its underline at once.
+     */
+    fun observeKnownIds(): Flow<Set<String>> = db.cards().observeKnownIds().map { it.toSet() }
+
+    /** Which of these entries the learner has started or marked as known. */
+    suspend fun knownAmong(ids: Collection<String>): Set<String> =
+        ids.chunked(QUERY_CHUNK).flatMap { db.cards().knownAmong(it) }.toSet()
+
+    /**
+     * Masculine and feminine nouns at the learner's levels, in the form their region uses, most
+     * frequent first. Left out: slang and vulgar words, and nouns that change with the person
+     * they describe (un petit, une petite; un salarié, une salariée), which have no single answer.
+     * Those are the nouns that are also adjectives in the deck, or whose note gives a feminine form.
+     */
+    suspend fun genderWords(settings: Settings): List<GenderQuestion> = withContext(Dispatchers.IO) {
+        val levels = settings.levels.ifEmpty { Level.entries.toSet() }.map { it.name }.sorted()
+        val key = levels.joinToString(",") + "/" + settings.region
+        genderWordsCache?.takeIf { it.first == key }?.let { return@withContext it.second }
+        val gen = cacheGeneration.load()
+        val adjectives = db.entries().ungenderedTerms().toHashSet()
+        db.entries().gendered(levels).mapNotNull { row ->
+            if (row.term in adjectives) return@mapNotNull null
+            val entry = decode(row.json)
+            if (entry.notes?.contains("Feminine", ignoreCase = true) == true) return@mapNotNull null
+            if (entry.region != Region.All && entry.region != settings.region && entry.variantFor(settings.region) == null) return@mapNotNull null
+            if (entry.registerFor(settings.region) in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
+            val gender = when (entry.genderFor(settings.region)) {
+                Gender.Masculine -> NounGender.Masculine
+                Gender.Feminine -> NounGender.Feminine
+                else -> return@mapNotNull null
+            }
+            GenderQuestion(entry.id, entry.termFor(settings.region), gender, entry.en.firstOrNull().orEmpty(), level = entry.level)
+        }.also { if (cacheGeneration.load() == gen) genderWordsCache = key to it }
+    }
+
+    /** Decoding every verb takes a moment, so every level's verbs are kept until the decks or the region change. */
+    @Volatile
+    private var verbsCache: Pair<Region, List<ConjugationVerb>>? = null
+
+    /**
+     * Verbs for Conjugation practice at the learner's levels, or at every level with [allLevels], most
+     * frequent first, in the form their region uses. Slang and vulgar verbs are left out, like unlisted
+     * ones, as in Le or la. Common verbs first needs être and avoir even for a learner who only studies B1.
+     */
+    suspend fun conjugationVerbs(settings: Settings, allLevels: Boolean = false): List<ConjugationVerb> {
+        val levels = if (allLevels) Level.entries.toSet() else settings.levels.ifEmpty { Level.entries.toSet() }
+        return everyVerb(settings.region).filter { it.level in levels }.distinctBy { it.infinitive }
+    }
+
+    private suspend fun everyVerb(region: Region): List<ConjugationVerb> = withContext(Dispatchers.IO) {
+        verbsCache?.takeIf { it.first == region }?.let { return@withContext it.second }
+        val gen = cacheGeneration.load()
+        db.entries().verbs(Level.entries.map { it.name }).mapNotNull { row ->
+            val entry = decode(row.json)
+            if (entry.region != Region.All && entry.region != region && entry.variantFor(region) == null) return@mapNotNull null
+            if (entry.registerFor(region) in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
+            val gloss = ConjugationVerb.glossFor(entry.en) ?: return@mapNotNull null
+            ConjugationVerb(entry.id, entry.termFor(region), gloss, entry.level)
+        }.also { if (cacheGeneration.load() == gen) verbsCache = region to it }
+    }
+
+    /**
+     * What the phrase trainer for [kind] can ask a learner in [region] about, at every level; the
+     * screen picks the levels. Gaps in the examples are found with the same [wordMarker] as texts.
+     */
+    suspend fun phraseItems(kind: PhraseKind, region: Region): List<PhraseItem> {
+        val terms = if (kind == PhraseKind.LinkingWords) LinkingWords.words.keys.toList() else listOf("")
+        val rows = withContext(Dispatchers.IO) { db.entries().phrases(kind.types.map { it.name }, terms) }
+        val grammar = if (kind == PhraseKind.LinkingWords) {
+            GrammarWords.parse(withContext(Dispatchers.IO) { content.grammarJson() })
+        } else {
+            emptyList()
+        }
+        val marker = wordMarker()
+        return withContext(Dispatchers.Default) {
+            val (wordList, handWritten) = rows.partition { it.deck == FREQUENCY_DECK }
+            PhraseItems.build(kind, region, handWritten.map { decode(it.json) }, wordList.map { decode(it.json) }, grammar, marker)
+                .sortedWith(compareBy({ it.level }, { it.term.lowercase() }))
+        }
+    }
+
+    /** All masculine and feminine nouns across every level, for browsing words under an ending rule. */
+    suspend fun allGenderWords(settings: Settings): List<GenderQuestion> =
+        genderWords(settings.copy(levels = Level.entries.toSet()))
+
+    /** Decoding thousands of entries takes a moment, so the last list is kept until the decks change. */
+    @Volatile
+    private var genderWordsCache: Pair<String, List<GenderQuestion>>? = null
+
+    fun observeTopicCounts(settings: Settings): Flow<Map<String, TopicCount>> =
+        db.topics().observeCounts(settings.regionsToStudy.map { it.name }).map { rows -> rows.associateBy { it.topic } }
+
+    /** Every word of [topic], the other region's too: lists show those as excluded rather than leaving them out. */
+    fun observeTopicEntries(topic: String): Flow<List<app.ouilearn.data.db.EntryRow>> =
+        db.topics().observeEntries(topic, Region.entries.map { it.name })
+
+    fun observe(id: String): Flow<Entry?> = db.entries().observe(id).map { it?.let { e -> decode(e.json) } }
+
+    suspend fun get(id: String): Entry? = db.entries().get(id)?.let { decode(it.json) }
+
+    /** In chunks: Android 11 and older allow at most 999 values in one query. */
+    suspend fun getAll(ids: Collection<String>): Map<String, Entry> =
+        ids.chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }.associate { it.id to decode(it.json) }
+
+    /** Every entry, decoded off the main thread: there are thousands. */
+    suspend fun allEntries(): List<Entry> = withContext(Dispatchers.Default) {
+        db.entries().all().map { decode(it.json) }
+    }
+
+    @Volatile
+    private var situationEntriesCache: List<Entry>? = null
+
+    /**
+     * The entries listed under at least one situation in Say it, about one in fifty. Only those are
+     * decoded, off the main thread, and they are kept until the decks change.
+     */
+    suspend fun situationEntries(): List<Entry> = situationEntriesCache ?: run {
+        val gen = cacheGeneration.load()
+        withContext(Dispatchers.Default) {
+            db.entries().withUses()
+                .map { decode(it.json) }
+                .filter { it.uses.isNotEmpty() }
+                .also { if (cacheGeneration.load() == gen) situationEntriesCache = it }
+        }
+    }
+
+    suspend fun customEntries(): List<Entry> = db.entries().custom().map { decode(it.json) }
+
+    suspend fun isCustom(id: String) = db.entries().get(id)?.custom == true
+
+    /** The id of the learner's own card spelled [term], if they made one (from a grammar word, say). */
+    suspend fun customIdForTerm(term: String): String? =
+        db.entries().custom().firstOrNull { it.term.equals(term.trim(), ignoreCase = true) }?.id
+
+    suspend fun saveCustom(entry: Entry): String {
+        val id = entry.id.ifBlank { CUSTOM_PREFIX + Uuid.random().toString() }
+        val saved = entry.copy(id = id)
+        val listening = settings.current().listeningCards
+        withContext(NonCancellable) {
+            db.writeTransaction {
+                db.entries().upsert(listOf(saved.toEntity(CUSTOM_DECK, custom = true, nowMillis())))
+                db.cards().insertIfMissing(DeckInstaller.newCards(id, listening))
+            }
+        }
+        // After the change is saved, so a list built meanwhile can't be kept with the old cards.
+        // A card made from a tapped word is found in texts opened from now on.
+        invalidateCaches()
+        return id
+    }
+
+    /** Forgets what was worked out from the cards, after a restore or a reset replaced them. */
+    fun invalidateCaches() {
+        cacheGeneration += 1L
+        meanings = null
+        genderWordsCache = null
+        verbsCache = null
+        situationEntriesCache = null
+        markerCache = null
+        regionalCache = null
+    }
+
+    /** Drops every piece of content converted to the old English spelling, after the learner picked another. */
+    fun spellingChanged() {
+        content.spellingChanged()
+        invalidateCaches()
+    }
+
+    suspend fun restoreCustom(entries: List<Entry>) {
+        val custom = entries.filter { it.id.startsWith(CUSTOM_PREFIX) }
+        if (custom.isEmpty()) return
+        val now = nowMillis()
+        db.entries().upsert(custom.map { it.toEntity(CUSTOM_DECK, custom = true, now) })
+        db.cards().insertIfMissing(custom.flatMap { DeckInstaller.newCards(it.id) })
+        // The backup's settings come in after this, and add the listening cards if they are on.
+        meanings = null
+    }
+
+    suspend fun deleteCustom(id: String) {
+        withContext(NonCancellable) {
+            db.writeTransaction {
+                db.cards().deleteFor(listOf(id))
+                db.entries().delete(listOf(id))
+                db.notes().delete(id)
+            }
+        }
+        invalidateCaches()
+    }
+
+    companion object {
+        /** The part of speech in an entry's stored json, e.g. "pos":"n. m.". */
+        private val POS = Regex("\"pos\"\\s*:\\s*\"([^\"]*)\"")
+        const val CUSTOM_DECK = "custom"
+        const val TOPICS_DECK = "topics"
+        const val FREQUENCY_DECK = "frequency"
+
+        /** The key sentences of lessons and Common mistakes, as cards (deck/sentences.json). */
+        const val SENTENCES_DECK = "sentences"
+        const val CUSTOM_PREFIX = "user-"
+
+        /** Tag on a card made from a Le or la ending rule (« -ence »): a rule to remember, not a word. */
+        const val ENDING_RULE_TAG = "ending-rule"
+
+        fun endingRuleId(ending: String) = "${CUSTOM_PREFIX}ending-$ending"
+
+        /** A card made from an ending rule, including those made before they had the tag and a fixed id. */
+        fun isEndingRule(custom: Boolean, term: String) = custom && term.startsWith("-")
+        private const val QUERY_CHUNK = 500
+        private val BRACKETED = Regex("\\(.*?\\)")
+
+        private fun meaningKey(gloss: String) =
+            EnglishSpelling.canonical(gloss).substringBefore(',').substringBefore(';').replace(BRACKETED, "").trim().lowercase().removePrefix("to ").trim()
+
+        fun searchText(entry: Entry): String = buildList {
+            add(entry.term)
+            addAll(entry.feminine)
+            addAll(entry.en)
+            entry.variants.forEach { add(it.term) }
+            entry.synonyms.forEach { add(it.term) }
+            addAll(entry.tags)
+        }.joinToString(" | ") { AnswerChecker.normalize(it, accents = false) }
+    }
+}

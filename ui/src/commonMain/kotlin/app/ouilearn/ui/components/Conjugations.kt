@@ -1,0 +1,264 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.components
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import app.ouilearn.core.text.VerbAuxiliary
+import app.ouilearn.core.text.VerbConjugation
+import app.ouilearn.core.text.VerbTense
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.conjugation_hide
+import app.ouilearn.ui.res.conjugation_show
+import app.ouilearn.ui.res.conjugation_summary
+import app.ouilearn.ui.res.section_conjugations
+import app.ouilearn.ui.res.tense_conditionnel
+import app.ouilearn.ui.res.tense_conditionnel_hint
+import app.ouilearn.ui.res.tense_conditionnel_passe
+import app.ouilearn.ui.res.tense_conditionnel_passe_hint
+import app.ouilearn.ui.res.tense_futur_anterieur
+import app.ouilearn.ui.res.tense_futur_anterieur_hint
+import app.ouilearn.ui.res.tense_futur_proche
+import app.ouilearn.ui.res.tense_futur_proche_hint
+import app.ouilearn.ui.res.tense_futur_simple
+import app.ouilearn.ui.res.tense_futur_simple_hint
+import app.ouilearn.ui.res.tense_imparfait
+import app.ouilearn.ui.res.tense_imparfait_hint
+import app.ouilearn.ui.res.tense_imperatif
+import app.ouilearn.ui.res.tense_imperatif_hint
+import app.ouilearn.ui.res.tense_passe_compose
+import app.ouilearn.ui.res.tense_passe_compose_hint
+import app.ouilearn.ui.res.tense_passe_recent
+import app.ouilearn.ui.res.tense_passe_recent_hint
+import app.ouilearn.ui.res.tense_passe_simple
+import app.ouilearn.ui.res.tense_passe_simple_hint
+import app.ouilearn.ui.res.tense_plus_que_parfait
+import app.ouilearn.ui.res.tense_plus_que_parfait_hint
+import app.ouilearn.ui.res.tense_present
+import app.ouilearn.ui.res.tense_present_hint
+import app.ouilearn.ui.res.tense_subjonctif
+import app.ouilearn.ui.res.tense_subjonctif_hint
+import app.ouilearn.ui.res.tense_subjonctif_passe
+import app.ouilearn.ui.res.tense_subjonctif_passe_hint
+import app.ouilearn.ui.theme.ExampleStyle
+import app.ouilearn.ui.theme.LocalCardFont
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * Expandable verb conjugation card for [EntryScreen]. Shows the auxiliary and past participle at a
+ * glance, and expands to fourteen tenses and moods with audio playback for each person.
+ */
+@Composable
+fun ConjugationSection(
+    conjugation: VerbConjugation,
+    settings: Settings,
+    onSpeak: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    englishGloss: String? = null,
+) {
+    var expanded by rememberSaveable(conjugation.infinitive) { mutableStateOf(false) }
+    var selectedTense by rememberSaveable(conjugation.infinitive) { mutableStateOf(VerbTense.Present) }
+    val auxWord = if (conjugation.auxiliary == VerbAuxiliary.Etre) "être" else "avoir"
+
+    Panel(modifier.fillMaxWidth()) {
+        Column {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(
+                        onClickLabel = stringResource(if (expanded) Res.string.conjugation_hide else Res.string.conjugation_show),
+                        role = Role.Button,
+                    ) { expanded = !expanded }
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        stringResource(Res.string.section_conjugations),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(
+                        stringResource(Res.string.conjugation_summary, auxWord, conjugation.pastParticiple),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Icon(
+                    if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                    contentDescription = null,
+                )
+            }
+            Unfold(expanded) {
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        conjugation.tenses.keys.forEach { tense ->
+                            FilterChip(
+                                selected = selectedTense == tense,
+                                onClick = { selectedTense = tense },
+                                label = { Text(tenseLabel(tense)) },
+                            )
+                        }
+                    }
+                    tenseHint(selectedTense)?.let { hint ->
+                        Text(
+                            hint.replaceFirstChar { it.uppercase() },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    val lines = conjugation.tenses[selectedTense].orEmpty()
+                    val impersonal = lines.size == 1 && selectedTense != VerbTense.Imperatif
+                    val cardFont = LocalCardFont.current
+                    val formStyle = ExampleStyle.copy(
+                        fontFamily = cardFont,
+                        fontSize = ExampleStyle.fontSize * settings.cardTextScale,
+                        lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
+                    )
+                    lines.forEachIndexed { idx, line ->
+                        if (idx > 0) HorizontalDivider()
+                        val translation = app.ouilearn.core.text.EnglishVerbGloss.translate(
+                            gloss = englishGloss,
+                            tense = selectedTense,
+                            personIndex = idx,
+                            impersonal = impersonal,
+                        )
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text(
+                                fr(line.pronoun),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.weight(0.42f),
+                            )
+                            Column(Modifier.weight(0.58f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(fr(line.form), style = formStyle)
+                                if (translation != null) {
+                                    Text(
+                                        en(translation),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                            IconButton(onClick = { onSpeak(line.spoken) }) {
+                                Icon(
+                                    Icons.AutoMirrored.Outlined.VolumeUp,
+                                    contentDescription = stringResource(Res.string.action_listen),
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun tenseLabel(tense: VerbTense): String = stringResource(
+    when (tense) {
+        VerbTense.Present -> Res.string.tense_present
+        VerbTense.PasseCompose -> Res.string.tense_passe_compose
+        VerbTense.Imparfait -> Res.string.tense_imparfait
+        VerbTense.FuturProche -> Res.string.tense_futur_proche
+        VerbTense.FuturSimple -> Res.string.tense_futur_simple
+        VerbTense.PlusQueParfait -> Res.string.tense_plus_que_parfait
+        VerbTense.Conditionnel -> Res.string.tense_conditionnel
+        VerbTense.ConditionnelPasse -> Res.string.tense_conditionnel_passe
+        VerbTense.FuturAnterieur -> Res.string.tense_futur_anterieur
+        VerbTense.Subjonctif -> Res.string.tense_subjonctif
+        VerbTense.SubjonctifPasse -> Res.string.tense_subjonctif_passe
+        VerbTense.Imperatif -> Res.string.tense_imperatif
+        VerbTense.PasseRecent -> Res.string.tense_passe_recent
+        VerbTense.PasseSimple -> Res.string.tense_passe_simple
+    },
+)
+
+/**
+ * A short English hint for a tense's French name, such as "near future" for Futur proche. Null in a
+ * French interface, where the name says it already.
+ */
+@Composable
+fun tenseHint(tense: VerbTense): String? {
+    if (frenchUi()) return null
+    return stringResource(
+        when (tense) {
+            VerbTense.Present -> Res.string.tense_present_hint
+            VerbTense.PasseCompose -> Res.string.tense_passe_compose_hint
+            VerbTense.Imparfait -> Res.string.tense_imparfait_hint
+            VerbTense.FuturProche -> Res.string.tense_futur_proche_hint
+            VerbTense.FuturSimple -> Res.string.tense_futur_simple_hint
+            VerbTense.PlusQueParfait -> Res.string.tense_plus_que_parfait_hint
+            VerbTense.Conditionnel -> Res.string.tense_conditionnel_hint
+            VerbTense.ConditionnelPasse -> Res.string.tense_conditionnel_passe_hint
+            VerbTense.FuturAnterieur -> Res.string.tense_futur_anterieur_hint
+            VerbTense.Subjonctif -> Res.string.tense_subjonctif_hint
+            VerbTense.SubjonctifPasse -> Res.string.tense_subjonctif_passe_hint
+            VerbTense.Imperatif -> Res.string.tense_imperatif_hint
+            VerbTense.PasseRecent -> Res.string.tense_passe_recent_hint
+            VerbTense.PasseSimple -> Res.string.tense_passe_simple_hint
+        },
+    )
+}
+
+/** The tense's French name, then its English hint in an English interface: "Futur proche · near future". */
+@Composable
+fun tenseLabelWithHint(tense: VerbTense): String =
+    tenseHint(tense)?.let { "${tenseLabel(tense)} · $it" } ?: tenseLabel(tense)
+

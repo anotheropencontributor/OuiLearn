@@ -1,0 +1,8555 @@
+# The cards a tap opens, most likely first, for each word of the lessons, texts, sentences, situations and mistakes. Written by tools/lock_deck.py --update; don't edit by hand.
+# key	readings
+a	lx-avoir-verb lx-a-noun
+abandon	
+abandonnant	lx-abandonner-verb
+abandonner	
+abandonné	lx-abandonner-verb lx-abandonne-adj
+abattre	
+abattue	lx-abattre-verb lx-abattu-adj
+able	
+abonde	lx-abonder-verb
+abonder	
+abonnement	
+aborde	lx-aborder-verb
+aborder	
+aborderai	lx-aborder-verb
+abordé	lx-aborder-verb
+about	
+aboutir	
+aboutissant	lx-aboutir-verb lx-aboutissant-noun
+abri	
+abriter	
+absence	
+absent	
+absolu	
+absolue	lx-absolu-adj
+absolument	
+absurde	
+absurdes	lx-absurde-adj
+abus	
+abuse	lx-abuser-verb
+abuser	
+abîme	lx-abime-noun lx-abimer-verb
+académie	
+acajou	
+accablé	lx-accabler-verb lx-accable-adj
+accablés	lx-accabler-verb lx-accable-adj
+accent	
+accents	lx-accent-noun
+acceptation	
+acceptations	lx-acceptation-noun
+accepte	lx-accepter-verb
+accepter	
+acceptera	lx-accepter-verb
+accepterais	lx-accepter-verb
+accepterait	lx-accepter-verb
+accepterons	lx-accepter-verb
+acceptez	lx-accepter-verb
+acceptions	lx-accepter-verb
+accepté	lx-accepter-verb
+accident	
+accidents	lx-accident-noun
+accommoder	
+accommodions	lx-accommoder-verb
+accompli	lx-accomplir-verb lx-accompli-adj
+accomplie	lx-accompli-adj lx-accomplir-verb
+accomplis	lx-accomplir-verb lx-accompli-adj
+accord	
+accorde	lx-accorder-verb
+accorder	
+accordez	lx-accorder-verb
+accourant	lx-accourir-verb
+accourir	
+accourt	lx-accourir-verb
+accourut	lx-accourir-verb
+accoutumé	lx-accoutumer-verb
+accrochant	lx-accrocher-verb
+accroché	lx-accrocher-verb
+accrochée	lx-accrocher-verb
+accroître	
+accueil	
+accueille	lx-accueillir-verb
+accueilli	lx-accueillir-verb
+accueillir	
+accumulation	
+accusations	lx-accusation-noun
+accuse	lx-accuser-verb
+accuser	
+accusons	lx-accuser-verb
+accusé	lx-accuser-verb lx-accuse-noun
+accusés	lx-accuse-noun lx-accuser-verb
+accès	
+achats	lx-achat-noun
+acheta	lx-acheter-verb
+acheter	
+acheteur	
+acheteuse	lx-acheteur-noun
+acheté	lx-acheter-verb
+achetée	lx-acheter-verb
+achetés	lx-acheter-verb
+achevait	lx-achever-verb
+achever	
+achevé	lx-achever-verb
+achevés	lx-achever-verb
+achète	lx-acheter-verb
+achèterais	lx-acheter-verb
+achève	lx-achever-verb
+acquiert	lx-acquerir-verb
+acquit	lx-acquerir-verb
+acquitter	
+acquitté	lx-acquitter-verb lx-acquitte-adj
+acquérir	
+acte	lx-acte-noun lx-acter-verb
+actes	lx-acte-noun
+acteur	
+acteurs	lx-acteur-noun
+actif	lx-actif-adj lx-actif-noun
+action	
+actions	lx-action-noun lx-acter-verb
+active	lx-actif-adj lx-activer-verb
+activités	lx-activite-noun
+actrice	lx-acteur-noun
+actualité	
+actuel	
+actuelle	lx-actuel-adj
+actuellement	
+actuelles	lx-actuel-adj
+adaptées	lx-adapter-verb
+addition	
+adieu	
+adjectif	
+adjectifs	lx-adjectif-noun
+admets	lx-admettre-verb
+admettez	lx-admettre-verb
+admettre	
+administratifs	lx-administratif-adj
+administration	
+administrations	lx-administration-noun
+admira	lx-admirer-verb
+admirable	
+admirables	lx-admirable-adj
+admirait	lx-admirer-verb
+admiratif	
+admiration	
+admirations	lx-admiration-noun
+admire	lx-admirer-verb
+admirer	
+admirée	lx-admirer-verb
+admises	lx-admettre-verb
+admissible	
+admissibles	lx-admissible-adj
+admission	
+admit	lx-admettre-verb
+ado	
+adopter	
+adora	lx-adorer-verb
+adorables	lx-adorable-adj
+adorais	lx-adorer-verb
+adorait	lx-adorer-verb
+adorateurs	lx-adorateur-noun
+adore	lx-adorer-verb
+adorent	lx-adorer-verb
+adorer	
+adoré	lx-adorer-verb
+adoucir	
+adresse	lx-adresse-noun lx-adresser-verb
+adresser	
+adressé	lx-adresser-verb
+adultes	lx-adulte-noun
+advenir	
+adversaires	lx-adversaire-noun
+advint	lx-advenir-verb
+affaibli	lx-affaiblir-verb
+affaiblir	
+affaire	lx-affaire-noun lx-affairer-verb
+affaires	lx-affaire-noun lx-affairer-verb
+affamé	lx-affamer-verb lx-affame-adj
+affection	
+affections	lx-affection-noun lx-affecter-verb
+affecté	lx-affecter-verb
+affirmation	
+affirmative	lx-affirmatif-adj
+affirme	lx-affirmer-verb
+affirment	lx-affirmer-verb
+affirmer	
+affirmez	lx-affirmer-verb
+affirmé	lx-affirmer-verb
+affliction	
+affligea	lx-affliger-verb
+affligeait	lx-affliger-verb
+affliger	
+affligé	lx-affliger-verb
+affluer	
+affolée	lx-affoler-verb
+affranchir	
+affranchissez	lx-affranchir-verb
+affreux	
+affront	
+agace	lx-agacer-verb
+agence	lx-agence-noun lx-agencer-verb
+agenda	
+agent	
+aggrave	lx-aggraver-verb
+aggraver	
+agi	lx-agir-verb
+agir	
+agissait	lx-agir-verb
+agit	lx-agir-verb
+agitaient	lx-agiter-verb
+agite	lx-agiter-verb
+agiter	
+agneau	
+agneaux	lx-agneau-noun
+agrandi	lx-agrandir-verb
+agrandir	
+agrandit	lx-agrandir-verb
+agressif	
+agressive	lx-agressif-adj
+agréable	
+agréer	
+ai	lx-avoir-verb
+aide	lx-aide-noun lx-aider-verb
+aident	lx-aider-verb
+aider	
+aiderai	lx-aider-verb
+aides	lx-aider-verb lx-aide-noun
+aidez	lx-aider-verb
+aidions	lx-aider-verb
+aidé	lx-aider-verb
+aie	lx-avoir-verb
+aient	lx-avoir-verb
+aies	lx-avoir-verb
+aigle	
+aigu	
+aile	
+ailes	lx-aile-noun
+aille	lx-aller-verb
+ailles	lx-aller-verb
+ailleurs	
+ailé	
+aimable	
+aimables	lx-aimable-adj
+aimais	lx-aimer-verb
+aimait	lx-aimer-verb
+aime	lx-aimer-verb
+aiment	lx-aimer-verb
+aimer	
+aimera	lx-aimer-verb
+aimerais	lx-aimer-verb
+aimes	lx-aimer-verb
+aimez	lx-aimer-verb
+aimât	lx-aimer-verb
+aimé	lx-aimer-verb lx-aime-adj
+aimée	lx-aimer-verb lx-aime-adj
+ainsi	
+air	
+airs	lx-air-noun
+ais	
+aise	
+aisé	
+aisément	
+ait	lx-avoir-verb
+ajoute	lx-ajouter-verb
+ajoutent	lx-ajouter-verb
+ajouter	
+ajouté	lx-ajouter-verb
+albatros	
+alignaient	lx-aligner-verb
+aligner	
+alla	lx-aller-verb
+allaient	lx-aller-verb
+allais	lx-aller-verb
+allait	lx-aller-verb
+allant	lx-aller-verb lx-allant-adj lx-allant-noun
+allemand	
+aller	lx-aller-verb lx-aller-noun
+aller-retour	
+allergique	
+allez	lx-aller-verb lx-aller-noun
+alliance	
+allions	lx-aller-verb
+allonge	lx-allonger-verb
+allongea	lx-allonger-verb
+allonger	
+allongé	lx-allonger-verb
+allons	lx-aller-verb
+allument	lx-allumer-verb
+allure	
+allusion	
+allèrent	lx-aller-verb
+allé	lx-aller-verb
+allée	lx-aller-verb lx-allee-noun
+allées	lx-allee-noun lx-aller-verb
+alléger	
+allégresse	
+allés	lx-aller-verb
+alors	
+alouettes	lx-alouette-noun
+alphabet	
+alternative	lx-alternative-noun lx-alternatif-adj
+amant	
+ambassade	
+ambassadeur	
+ambitieux	
+ambition	
+ambitions	lx-ambition-noun
+ambulance	
+amenait	lx-amener-verb
+amende	lx-amende-noun lx-amender-verb
+amener	
+amenée	lx-amener-verb
+amer	
+amers	lx-amer-adj
+ami	
+amical	
+amie	lx-ami-noun
+amies	lx-ami-noun
+aminci	lx-amincir-verb
+amis	lx-ami-noun
+amitié	
+amitiés	lx-amitie-noun
+amoindrir	
+amour	
+amour-propre	
+amoureux	lx-amoureux-adj lx-amoureux-noun
+amours	lx-amour-noun
+ample	
+amputer	
+amusaient	lx-amuser-verb
+amusant	lx-amusant-adj lx-amuser-verb
+amuse	lx-amuser-verb
+amuser	
+amusez	lx-amuser-verb
+amusés	lx-amuser-verb
+amène	lx-amener-verb lx-amene-adj
+amèrement	
+améliorer	
+américain	
+américaine	lx-americain-adj
+américains	lx-americain-adj
+an	
+analyse	lx-analyse-noun lx-analyser-verb
+ancien	
+ancienne	lx-ancien-adj
+anciennes	lx-ancien-adj
+anciens	lx-ancien-adj
+ancêtres	lx-ancetre-noun
+anecdote	
+anecdotes	lx-anecdote-noun
+ange	
+angine	
+anglais	
+anglaise	lx-anglais-noun
+anglican	
+angoisse	lx-angoisse-noun lx-angoisser-verb
+angoisses	lx-angoisse-noun lx-angoisser-verb
+anguille	
+anguilles	lx-anguille-noun
+animal	
+animateur	
+animaux	lx-animal-noun
+animé	lx-anime-adj lx-animer-verb
+animée	lx-animer-verb lx-anime-adj
+annexe	lx-annexe-adj lx-annexe-noun lx-annexer-verb
+anniversaire	
+annonce	lx-annoncer-verb lx-annonce-noun
+annoncent	lx-annoncer-verb
+annoncer	
+annonces	lx-annonce-noun lx-annoncer-verb
+annoncé	lx-annoncer-verb
+annonçait	lx-annoncer-verb
+annuel	
+annulation	
+annule	lx-annuler-verb
+annuler	
+annulé	lx-annuler-verb
+annulée	lx-annuler-verb
+année	
+années	lx-annee-noun
+anonyme	
+ans	lx-an-noun
+antichambre	
+antichambres	lx-antichambre-noun
+anticiper	
+antivol	
+antérieur	
+antérieures	lx-anterieur-adj
+anxieuse	lx-anxieux-adj
+août	
+apathie	
+apercevait	lx-apercevoir-verb
+apercevoir	
+aperçois	lx-apercevoir-verb
+aperçue	lx-apercevoir-verb
+aperçut	lx-apercevoir-verb
+aplomb	
+apostrophe	
+appareil	
+apparemment	
+apparence	
+apparent	
+appartement	
+appartenaient	lx-appartenir-verb
+appartenu	lx-appartenir-verb
+appartiens	lx-appartenir-verb
+appartient	lx-appartenir-verb
+apparu	lx-apparaitre-verb
+apparue	lx-apparaitre-verb
+apparues	lx-apparaitre-verb
+appel	
+appela	lx-appeler-verb
+appelais	lx-appeler-verb
+appelait	lx-appeler-verb
+appelant	lx-appeler-verb lx-appelant-noun
+appeler	
+appelez	lx-appeler-verb
+appelle	lx-appeler-verb
+appellerai	lx-appeler-verb
+appellerons	lx-appeler-verb
+appelles	lx-appeler-verb
+appels	lx-appel-noun
+appelé	lx-appeler-verb
+appelée	lx-appeler-verb
+appelés	lx-appeler-verb
+appendice	
+applaudi	lx-applaudir-verb
+applaudissent	lx-applaudir-verb
+applaudit	lx-applaudir-verb
+applicable	
+application	
+applique	lx-appliquer-verb lx-applique-noun
+appliquer	
+appliqué	lx-appliquer-verb lx-applique-adj
+apporta	lx-apporter-verb
+apportait	lx-apporter-verb
+apporte	lx-apporter-verb
+apporter	
+apporterait	lx-apporter-verb
+apporté	lx-apporter-verb
+apportés	lx-apporter-verb
+apprenait	lx-apprendre-verb
+apprenant	lx-apprendre-verb lx-apprenant-noun
+apprend	lx-apprendre-verb
+apprendrais	lx-apprendre-verb
+apprendre	
+apprends	lx-apprendre-verb
+apprenez	lx-apprendre-verb
+apprenons	lx-apprendre-verb
+appris	lx-apprendre-verb lx-appris-adj
+apprit	lx-apprendre-verb
+approcha	lx-approcher-verb
+approchait	lx-approcher-verb
+approche	lx-approcher-verb lx-approche-noun
+approcher	
+approches	lx-approche-noun lx-approcher-verb
+approprier	
+approuve	lx-approuver-verb
+approvisionnait	lx-approvisionner-verb
+approvisionner	
+approximation	
+apprécier	
+appréciées	lx-apprecier-verb
+appréhender	
+appui	
+appuie	lx-appuyer-verb
+appuyer	
+appuyée	lx-appuyer-verb
+appétit	
+après	* lx-apres-adv
+après-midi	
+aptitude	
+araignée	
+arbitraire	
+arbitre	lx-arbitre-noun lx-arbitrer-verb
+arbre	
+arbres	lx-arbre-noun
+arbuste	
+arc	
+arche	
+archer	
+archers	lx-archer-noun
+architecte	
+ardent	
+ardoise	
+ardoises	lx-ardoise-noun
+are	
+argent	
+argentait	lx-argenter-verb
+argenter	
+argenteries	lx-argenterie-noun
+argot	
+argue	lx-arguer-verb
+argument	
+argumentation	
+argumenter	
+arguments	lx-argument-noun
+aria	
+aristocratie	
+armateur	
+armateurs	lx-armateur-noun
+arme	lx-arme-noun lx-armer-verb
+armer	
+armes	lx-arme-noun lx-armer-verb
+armoire	
+armé	lx-armer-verb lx-arme-adj
+armée	lx-armee-noun lx-arme-adj lx-armer-verb
+arnaque	lx-arnaque-noun lx-arnaquer-verb
+arpenter	
+arrachant	lx-arracher-verb
+arrache	lx-arracher-verb
+arracher	
+arrachera	lx-arracher-verb
+arraché	lx-arracher-verb lx-arrache-adj lx-arrache-noun
+arrange	lx-arranger-verb
+arrangement	
+arrestation	
+arriva	lx-arriver-verb
+arrivant	lx-arriver-verb lx-arrivant-noun
+arrive	lx-arriver-verb
+arrivent	lx-arriver-verb
+arriver	
+arrivera	lx-arriver-verb
+arriverai	lx-arriver-verb
+arriverez	lx-arriver-verb
+arriverons	lx-arriver-verb
+arrives	lx-arriver-verb
+arrivez	lx-arriver-verb
+arriviez	lx-arriver-verb
+arrivions	lx-arriver-verb
+arrivons	lx-arriver-verb
+arrivèrent	lx-arriver-verb
+arrivé	lx-arriver-verb
+arrivée	lx-arrivee-noun lx-arriver-verb
+arrivées	lx-arriver-verb lx-arrivee-noun
+arrivés	lx-arriver-verb
+arrière	lx-arriere-noun lx-arriere-adj lx-arriere-adv lx-arrierer-verb
+arrière-plan	
+arrêt	
+arrêta	lx-arreter-verb
+arrêtai	lx-arreter-verb
+arrêtait	lx-arreter-verb
+arrêtant	lx-arreter-verb
+arrête	lx-arreter-verb
+arrêter	
+arrêtera	lx-arreter-verb
+arrêté	lx-arreter-verb lx-arrete-adj
+arrêtée	lx-arreter-verb lx-arrete-adj
+arrêtés	lx-arreter-verb lx-arrete-adj
+art	
+artichaut	
+article	
+articles	lx-article-noun
+articuler	
+articulé	lx-articule-adj lx-articuler-verb
+artifice	
+artificiellement	
+artificiels	lx-artificiel-adj
+artisans	lx-artisan-noun
+artiste	
+as	lx-avoir-verb lx-as-noun
+ascenseur	
+asile	
+asiles	lx-asile-noun
+aspect	
+asphyxie	lx-asphyxie-noun lx-asphyxier-verb
+assassin	
+assassiné	lx-assassiner-verb
+assembler	
+assemblèrent	lx-assembler-verb
+assemblée	lx-assemblee-noun lx-assembler-verb
+assemblées	lx-assemblee-noun lx-assembler-verb
+assemblés	lx-assembler-verb
+asseoir	
+asseyait	lx-asseoir-verb
+asseyant	lx-asseoir-verb
+assez	
+assieds	lx-asseoir-verb
+assiette	
+assis	lx-asseoir-verb lx-assis-adj
+assise	lx-asseoir-verb lx-assis-adj lx-assise-noun
+assises	lx-assise-noun lx-asseoir-verb lx-assis-adj
+assistance	
+assistant	lx-assistant-noun lx-assister-verb
+assister	
+assisté	lx-assister-verb
+assit	lx-asseoir-verb
+associant	lx-associer-verb
+association	
+associer	
+associé	lx-associe-noun lx-associer-verb
+assoit	lx-asseoir-verb
+assommé	lx-assommer-verb
+assortir	
+assoupis	lx-assoupir-verb lx-assoupi-adj
+assourdissant	
+assure	lx-assurer-verb
+assurent	lx-assurer-verb
+assurer	
+assurément	
+atlantique	
+atome	
+atomes	lx-atome-noun
+atrophie	lx-atrophie-noun lx-atrophier-verb
+attacha	lx-attacher-verb
+attache	lx-attacher-verb lx-attache-noun
+attacher	
+attaches	lx-attache-noun lx-attacher-verb
+attaché	lx-attacher-verb lx-attache-adj
+attachée	lx-attacher-verb lx-attache-adj
+attachées	lx-attacher-verb lx-attache-adj
+attachés	lx-attacher-verb lx-attache-adj
+attaquer	
+attaqué	lx-attaquer-verb
+atteindre	
+atteindrez	lx-atteindre-verb
+atteint	lx-atteindre-verb
+atteinte	lx-atteindre-verb lx-atteinte-noun
+atteints	lx-atteindre-verb
+attend	lx-attendre-verb
+attendais	lx-attendre-verb
+attendait	lx-attendre-verb
+attendez	lx-attendre-verb
+attendiez	lx-attendre-verb
+attendions	lx-attendre-verb
+attendit	lx-attendre-verb
+attendons	lx-attendre-verb
+attendre	
+attends	lx-attendre-verb
+attendu	lx-attendre-verb lx-attendu-adj
+attendues	lx-attendre-verb lx-attendu-adj
+attentat	
+attente	lx-attente-noun lx-attenter-verb
+attentif	
+attention	
+attentive	lx-attentif-adj
+atterrés	lx-atterrer-verb
+attestation	
+attira	lx-attirer-verb
+attirait	lx-attirer-verb
+attire	lx-attirer-verb
+attirer	
+attitude	
+attraction	
+attractive	lx-attractif-adj
+attraits	lx-attrait-noun
+attrape	lx-attraper-verb lx-attrape-noun
+attraper	
+attribuent	lx-attribuer-verb
+attribuer	
+attristaient	lx-attrister-verb
+attrister	
+au-dehors	
+au-delà	* lx-au-dela-noun
+au-dessus	lx-au-dessus-adv *
+au-devant	
+aube	lx-aube-noun *
+auberge	
+auberges	lx-auberge-noun
+audience	
+audiences	lx-audience-noun
+audio	
+auditeur	
+auditoire	
+augmentation	
+augmente	lx-augmenter-verb
+augmentent	lx-augmenter-verb
+augmenter	
+augmenté	lx-augmenter-verb
+auguste	
+auparavant	
+aura	lx-avoir-verb lx-aura-noun
+aurai	lx-avoir-verb
+auraient	lx-avoir-verb
+aurais	lx-avoir-verb
+aurait	lx-avoir-verb
+auras	lx-avoir-verb lx-aura-noun
+aurez	lx-avoir-verb
+auriez	lx-avoir-verb
+aurions	lx-avoir-verb
+aurons	lx-avoir-verb
+auront	lx-avoir-verb
+aurore	
+aussi	
+aussitôt	
+austère	
+autant	
+auteur	
+auteurs	lx-auteur-noun
+auto	
+automatique	
+automne	
+autorise	lx-autoriser-verb
+autorité	
+autoroute	
+autour	
+autre	lx-autre-adj *
+autrefois	lx-autrefois-adv *
+autrement	
+autres	* lx-autre-adj
+avaient	lx-avoir-verb
+avais	lx-avoir-verb
+avait	lx-avoir-verb
+avalé	lx-avaler-verb
+avance	lx-avance-noun lx-avancer-verb
+avancer	
+avancé	lx-avancer-verb lx-avance-adj
+avancés	lx-avance-adj lx-avancer-verb
+avant	* lx-avant-adv lx-avant-noun
+avant-bras	
+avantage	lx-avantage-noun lx-avantager-verb
+avantages	lx-avantage-noun lx-avantager-verb
+avança	lx-avancer-verb
+avançaient	lx-avancer-verb
+avançant	lx-avancer-verb
+avare	
+avec	* lx-avec-adv
+avenant	
+avenir	
+aventure	lx-aventure-noun lx-aventurer-verb
+aventures	lx-aventure-noun lx-aventurer-verb
+aventuriers	lx-aventurier-noun
+avertissements	lx-avertissement-noun
+aveuglant	lx-aveugler-verb lx-aveuglant-adj
+aveugles	lx-aveugle-adj lx-aveugler-verb
+avez	lx-avoir-verb
+aviez	lx-avoir-verb
+avion	
+avions	lx-avoir-verb lx-avion-noun
+aviron	
+avirons	lx-aviron-noun
+avis	
+avisa	lx-aviser-verb
+avise	lx-aviser-verb
+aviser	
+avocat	
+avocate	lx-avocat-noun
+avoir	lx-avoir-verb lx-avoir-noun
+avons	lx-avoir-verb
+avoue	lx-avouer-verb
+avouer	
+avoué	lx-avouer-verb lx-avoue-noun
+avril	
+axes	lx-axe-noun lx-axer-verb
+ayant	lx-avoir-verb
+ayez	lx-avoir-verb
+azur	
+aéroport	
+aînée	lx-aine-noun
+babines	lx-babine-noun
+baby	
+bac	
+bagage	
+bagages	lx-bagage-noun
+bagne	
+bagnole	
+bague	lx-bague-noun lx-baguer-verb
+baguette	
+baignant	lx-baigner-verb
+baigner	
+baigné	lx-baigner-verb
+bail	
+bain	
+bains	lx-bain-noun
+baisa	lx-baiser-verb
+baiser	lx-baiser-noun lx-baiser-verb
+baissa	lx-baisser-verb
+baissaient	lx-baisser-verb
+baisse	lx-baisser-verb lx-baisse-noun
+baisser	
+baissera	lx-baisser-verb
+baissé	lx-baisser-verb
+bal	
+balai	
+balance	lx-balancer-verb lx-balance-noun
+balaya	lx-balayer-verb
+balaye	lx-balayer-verb
+balayer	
+balayé	lx-balayer-verb
+balbutia	lx-balbutier-verb
+balcon	
+baleine	
+ballet	
+ban	
+bancs	lx-banc-noun
+banque	lx-banque-noun lx-banquer-verb
+banquet	
+bans	lx-ban-noun
+baptiste	
+bar	
+barba	lx-barber-verb
+barbe	lx-barbe-noun lx-barber-verb
+barbiche	
+barbier	
+baromètre	
+baron	
+barre	lx-barre-noun lx-barrer-verb
+barreau	
+barrette	
+barrières	lx-barriere-noun
+barré	lx-barrer-verb lx-barre-adj
+bars	lx-bar-noun
+bas	lx-bas-noun lx-bas-adj lx-bas-adv
+base	lx-base-noun lx-baser-verb
+bases	lx-base-noun lx-baser-verb
+basket	
+baskets	lx-basket-noun
+basse	lx-bas-adj lx-basse-noun
+bastille	
+bat	lx-battre-verb
+bataille	lx-bataille-noun lx-batailler-verb
+bateau	
+bateaux	lx-bateau-noun
+battait	lx-battre-verb
+battant	lx-battre-verb lx-battant-noun
+battantes	lx-battant-noun
+battent	lx-battre-verb
+batterie	
+battit	lx-battre-verb
+battre	
+battrez	lx-battre-verb
+battue	lx-battre-verb lx-battu-adj lx-battue-noun
+baume	
+baux	lx-bail-noun lx-bau-noun
+bavard	
+bavarde	lx-bavard-adj lx-bavarder-verb
+bavardes	lx-bavard-adj lx-bavarder-verb
+bavards	lx-bavard-adj
+beau	lx-beau-adj lx-beau-adv
+beaucoup	
+beauté	
+beaux	lx-beau-adj
+bec	
+bel	lx-beau-adj
+belge	
+belges	lx-belge-adj
+belle	lx-beau-adj
+belle-mère	lx-belle-mere-noun lx-beau-pere-noun
+belles	lx-beau-adj lx-belle-noun
+berce	lx-bercer-verb
+bercer	
+berge	
+bergers	lx-berger-noun
+bergère	lx-berger-noun
+bergères	lx-berger-noun
+besognes	lx-besogne-noun
+besoin	
+besoins	lx-besoin-noun
+bestiaux	lx-bestial-adj
+betterave	
+betteraves	lx-betterave-noun
+beurre	lx-beurre-noun lx-beurrer-verb
+bibelots	lx-bibelot-noun
+bible	
+bibliothèque	
+bien	lx-bien-adv lx-bien-noun lx-bien-adj
+bien-être	
+bienfait	
+bienfaits	lx-bienfait-noun
+biens	lx-bien-noun
+bientôt	
+bienveillante	lx-bienveillant-adj
+bienvenu	lx-bienvenu-noun lx-bienvenu-adj
+bijou	
+bijoutier	
+bijoux	lx-bijou-noun
+bilan	
+bill	
+billet	
+billets	lx-billet-noun
+billot	
+biques	lx-bique-noun
+birmane	lx-birman-adj
+biscuits	lx-biscuit-noun
+bise	
+bises	lx-bise-noun lx-bis-adj
+bisous	lx-bisou-noun
+bit	
+bite	lx-bite-noun lx-biter-verb
+bizarre	
+bière	
+black	
+blague	lx-blague-noun lx-blaguer-verb
+blagues	lx-blague-noun lx-blaguer-verb
+blanc	lx-blanc-adj lx-blanc-noun
+blanche	lx-blanc-adj lx-blanche-noun
+blanches	lx-blanc-adj lx-blanche-noun
+blancheur	
+blanchir	
+blanchit	lx-blanchir-verb
+blancs	lx-blanc-adj lx-blanc-noun
+blesse	lx-blesser-verb
+blessent	lx-blesser-verb
+blesser	
+blessure	
+blessures	lx-blessure-noun
+blessé	lx-blesser-verb lx-blesse-adj
+blessée	lx-blesser-verb lx-blesse-adj
+blessés	lx-blesse-adj lx-blesser-verb
+bleu	lx-bleu-adj lx-bleu-noun
+bleues	lx-bleu-adj
+bleus	lx-bleu-adj lx-bleu-noun
+blond	lx-blond-adj lx-blond-noun
+blonde	lx-blond-adj lx-blond-noun
+blondes	lx-blond-adj lx-blond-noun
+blonds	lx-blond-adj lx-blond-noun
+bloqué	lx-bloquer-verb lx-bloque-adj
+blushes	lx-blush-noun
+blâme	lx-blame-noun lx-blamer-verb
+blâment	lx-blamer-verb
+blâmer	
+blême	
+bodies	lx-body-noun
+body	
+bohème	
+boire	
+bois	lx-bois-noun lx-boire-verb
+boisson	
+boissons	lx-boisson-noun
+boit	lx-boire-verb
+boitant	lx-boiter-verb
+boivent	lx-boire-verb
+bol	
+bon	lx-bon-adj lx-bon-noun *
+bonbon	
+bond	
+bondée	lx-bonder-verb lx-bonde-adj
+bonheur	
+bonjour	
+bonne	lx-bon-adj lx-bonne-noun
+bonnes	lx-bon-adj lx-bonne-noun
+bonnet	
+bons	lx-bon-adj lx-bon-noun
+bonsoir	
+bonté	
+book	
+books	lx-book-noun
+bord	
+bordeaux	lx-bordeaux-adj lx-bordeaux-noun
+bords	lx-bord-noun
+bore	
+borne	lx-borne-noun lx-borner-verb
+bornes	lx-borne-noun lx-borner-verb
+boss	
+bosse	lx-bosser-verb lx-bosse-noun
+bosser	
+boston	
+botte	lx-botte-noun lx-botter-verb
+bottes	lx-botte-noun lx-botter-verb
+botté	lx-botter-verb
+bouc	
+bouche	lx-bouche-noun lx-boucher-verb
+boucher	lx-boucher-noun lx-boucher-verb
+bouchon	
+bouchons	lx-bouchon-noun lx-boucher-verb
+bouchée	lx-bouchee-noun lx-boucher-verb lx-bouche-adj
+bouclés	lx-boucler-verb lx-boucle-adj
+boudeur	
+boudin	
+bouffe	lx-bouffe-noun lx-bouffer-verb lx-bouffe-adj
+bouge	lx-bouger-verb lx-bouge-noun
+bougeons	lx-bouger-verb
+bouger	
+bougie	
+boulanger	
+boulangerie	
+bouleau	
+bouleversé	lx-bouleverser-verb
+boulot	
+bouquet	
+bouquin	
+bourgeoise	lx-bourgeois-noun
+bourgeoises	lx-bourgeois-noun
+bourreau	
+bourreaux	lx-bourreau-noun
+bout	lx-bout-noun lx-bouillir-verb
+bouteille	
+boutique	
+boutons	lx-bouton-noun lx-bouter-verb
+box	
+boxes	lx-boxe-noun lx-boxer-verb
+boycott	
+boîte	
+boîtes	lx-boite-noun
+bracelets	lx-bracelet-noun
+branche	lx-branche-noun lx-brancher-verb
+branches	lx-branche-noun lx-brancher-verb
+bras	
+brave	lx-brave-adj lx-brave-noun lx-braver-verb
+braver	
+braves	lx-brave-adj lx-brave-noun lx-braver-verb
+bravo	
+break	
+breaks	lx-break-noun
+bref	
+breton	
+bretonne	lx-breton-adj
+breuvage	
+bride	lx-bride-noun lx-brider-verb
+brider	
+bridge	lx-bridge-noun lx-bridger-verb
+brillante	lx-brillant-adj
+briller	
+brin	
+brio	
+briquet	
+brise	lx-brise-noun lx-briser-verb
+briser	
+brisé	lx-briser-verb lx-brise-adj
+britannique	
+british	
+broda	lx-broder-verb
+broder	
+brodée	lx-broder-verb lx-brode-adj
+brodés	lx-broder-verb lx-brode-adj
+bronze	lx-bronze-noun lx-bronzer-verb
+brosse	lx-brosse-noun lx-brosser-verb
+brossé	lx-brosser-verb
+brouillard	
+brouillons	lx-brouiller-verb lx-brouillon-noun lx-brouillon-adj
+broutait	lx-brouter-verb
+broute	lx-brouter-verb
+brouter	
+broutille	
+broyer	
+bruit	lx-bruit-noun lx-bruire-verb
+brume	
+brun	
+brunes	lx-brun-adj lx-brune-noun
+brusque	lx-brusque-adj lx-brusquer-verb
+brusquer	
+brutalement	
+brute	lx-brute-noun lx-brut-adj
+brutes	lx-brute-noun lx-brut-adj
+bruyante	lx-bruyant-adj
+bruyantes	lx-bruyant-adj
+bruyère	
+brève	
+brûle	lx-bruler-verb
+bu	lx-boire-verb
+budget	
+budgets	lx-budget-noun
+building	
+bulletin	
+bureau	
+bureaux	lx-bureau-noun
+bus	lx-bus-noun lx-boire-verb
+buses	lx-buse-noun
+business	
+but	lx-but-noun lx-boire-verb
+butte	lx-butte-noun lx-butter-verb
+butter	
+buvait	lx-boire-verb
+buvant	lx-boire-verb
+buvez	lx-boire-verb
+buvons	lx-boire-verb
+buée	
+bâillait	lx-bailler-verb
+bâiller	
+bâtiment	
+bâton	
+bâtons	lx-baton-noun
+bébé	
+bébés	lx-bebe-noun
+bégaya	lx-begayer-verb
+bénir	
+bénéfice	
+bénéfices	lx-benefice-noun
+bête	lx-bete-noun bete-stupid
+bêtes	lx-bete-noun bete-stupid
+bûche	
+bûcheron	
+bûcherons	lx-bucheron-noun
+bœuf	
+cabane	
+cabine	
+cabines	lx-cabine-noun
+cabinet	
+cabriole	
+cachait	lx-cacher-verb
+cache	lx-cacher-verb lx-cache-noun
+cachent	lx-cacher-verb
+cacher	
+cachez	lx-cacher-verb
+caché	lx-cacher-verb lx-cache-adj
+cachés	lx-cacher-verb lx-cache-adj
+cadeau	
+cadeaux	lx-cadeau-noun
+cadette	lx-cadet-noun lx-cadet-adj
+cadre	lx-cadre-noun lx-cadrer-verb
+cafard	
+cafards	lx-cafard-noun
+café	lx-cafe-noun lx-cafe-adj
+cafés	lx-cafe-noun
+caisse	
+cake	
+cakes	lx-cake-noun
+calamité	
+calamités	lx-calamite-noun
+calas	lx-caler-verb
+calcul	
+calcule	lx-calculer-verb
+calculs	lx-calcul-noun
+calices	lx-calice-noun
+calme	lx-calme-adj lx-calmer-verb
+calmement	
+calmer	
+calomnie	lx-calomnie-noun lx-calomnier-verb
+calomnier	
+calque	lx-calquer-verb
+calques	lx-calquer-verb
+camarade	
+camarades	lx-camarade-noun
+cambriolage	
+cambrioleur	
+came	lx-came-noun lx-camer-verb
+camera	lx-camer-verb
+camion	
+camions	lx-camion-noun
+camp	
+campagne	
+campagnes	lx-campagne-noun
+camps	lx-camp-noun
+caméra	
+cana	lx-caner-verb
+canadien	
+canadienne	lx-canadien-adj
+canadiennes	lx-canadien-adj
+canadiens	lx-canadien-adj
+canal	
+canapé	
+canard	
+candidat	
+candidate	lx-candidat-noun
+candidats	lx-candidat-noun
+candidature	
+candide	
+cannons	lx-canner-verb
+canons	lx-canon-noun lx-canon-adj
+canot	
+cap	
+capable	
+capables	lx-capable-adj
+capacité	
+capacités	lx-capacite-noun
+cape	
+capitaine	
+capitaines	lx-capitaine-noun
+capital	lx-capital-noun lx-capital-adj
+capitale	lx-capitale-noun lx-capital-adj
+capoter	
+caprice	
+capricieux	
+capsule	
+capte	lx-capter-verb
+capter	
+captif	
+captive	lx-captif-adj lx-captiver-verb
+capté	lx-capter-verb
+car	* lx-car-noun
+caractère	
+carafe	
+carcasses	lx-carcasse-noun
+cardinal	
+caresser	
+caresses	lx-caresse-noun lx-caresser-verb
+caricatures	lx-caricature-noun
+carnet	
+carottes	lx-carotte-noun
+carpe	
+carreaux	lx-carreau-noun
+carrière	
+carrosse	
+carrément	
+cars	lx-car-noun
+carte	lx-carte-noun lx-carter-verb
+cartes	lx-carte-noun lx-carter-verb
+carton	
+cartons	lx-carton-noun
+carême	
+cas	
+case	lx-case-noun lx-caser-verb
+cases	lx-case-noun lx-caser-verb
+cash	
+cassa	lx-casser-verb
+cassaient	lx-casser-verb
+cassant	lx-casser-verb lx-cassant-adj
+casse	lx-casser-verb lx-casse-noun
+casser	
+casserole	
+casseroles	lx-casserole-noun
+cassé	lx-casser-verb lx-casse-adj
+cassée	lx-casse-adj lx-casser-verb
+caste	
+catastrophe	
+catastrophes	lx-catastrophe-noun
+catch	
+catholique	
+cause	lx-cause-noun lx-causer-verb
+causer	
+causerie	
+causes	lx-cause-noun lx-causer-verb
+cavalerie	
+cavalier	
+cave	lx-cave-noun lx-caver-verb
+caves	lx-cave-noun
+cc	
+ceinture	lx-ceinture-noun lx-ceinturer-verb
+ceintures	lx-ceinture-noun
+cendre	
+cendres	lx-cendre-noun
+censeur	
+censeurs	lx-censeur-noun
+censé	
+cent	* lx-cent-noun
+centaines	lx-centaine-noun *
+centimes	lx-centime-noun
+centième	
+central	lx-central-adj *
+centre	lx-centre-noun lx-centrer-verb *
+centre-ville	
+centres	lx-centre-noun
+cependant	lx-cependant-adv *
+cercle	lx-cercle-noun lx-cercler-verb
+cercueil	
+cerise	
+cerises	lx-cerise-noun
+certain	lx-certain-adj *
+certaine	lx-certain-adj *
+certainement	
+certaines	* lx-certain-adj
+certains	* lx-certain-adj
+certes	
+certitude	
+cervelle	
+cessa	lx-cesser-verb
+cesse	lx-cesse-noun lx-cesser-verb
+cesser	
+cessera	lx-cesser-verb
+cesserez	lx-cesser-verb
+cessé	lx-cesser-verb
+chagrin	
+chair	
+chairs	lx-chair-noun
+chais	lx-chai-noun
+chaise	
+chaises	lx-chaise-noun
+chalet	
+chaleur	
+challenge	lx-challenge-noun lx-challenger-verb
+challenges	lx-challenge-noun lx-challenger-verb
+chambre	lx-chambre-noun lx-chambrer-verb
+chambres	lx-chambre-noun lx-chambrer-verb
+chamois	
+champ	
+champion	
+champs	lx-champ-noun
+chance	
+chanceux	
+chandail	
+chandelier	
+chandeliers	lx-chandelier-noun
+chandelle	
+change	lx-changer-verb lx-change-noun
+changea	lx-changer-verb
+changeait	lx-changer-verb
+changeante	lx-changeant-adj
+changement	
+changent	lx-changer-verb
+changer	
+changera	lx-changer-verb
+changerais	lx-changer-verb
+changerait	lx-changer-verb
+changes	lx-changer-verb lx-change-noun
+changé	lx-changer-verb
+changée	lx-changer-verb
+chanson	
+chansons	lx-chanson-noun
+chant	
+chantais	lx-chanter-verb
+chantait	lx-chanter-verb
+chante	lx-chanter-verb
+chanter	
+chanterait	lx-chanter-verb
+chantes	lx-chanter-verb
+chanteur	
+chanteuse	lx-chanteur-noun
+chantier	
+chantiez	lx-chanter-verb
+chanté	lx-chanter-verb
+chapeau	
+chapelet	
+chaperon	
+chapitre	lx-chapitre-noun lx-chapitrer-verb
+chapitres	lx-chapitre-noun
+char	
+charge	lx-charge-noun lx-charger-verb
+charges	lx-charge-noun lx-charger-verb
+chargé	lx-charger-verb lx-charge-adj
+chargés	lx-charger-verb lx-charge-adj
+charitable	
+charitables	lx-charitable-adj
+charmant	lx-charmant-adj lx-charmer-verb
+charmante	lx-charmant-adj
+charmantes	lx-charmant-adj
+charmants	lx-charmant-adj
+charme	lx-charme-noun lx-charmer-verb
+charmes	lx-charme-noun lx-charmer-verb
+charmé	lx-charmer-verb lx-charme-adj
+charpentier	
+charrette	
+charte	
+charter	
+chassaient	lx-chasser-verb
+chassait	lx-chasser-verb
+chasse	lx-chasse-noun lx-chasser-verb
+chasser	
+chasseraient	lx-chasser-verb
+chasseur	
+chasseurs	lx-chasseur-noun
+chassé	lx-chasser-verb
+chassée	lx-chasser-verb
+chassés	lx-chasser-verb
+chat	
+chats	lx-chat-noun
+chatte	lx-chatte-noun lx-chat-noun
+chaud	lx-chaud-adj * lx-chaud-noun
+chaude	lx-chaud-adj lx-chaud-noun
+chaudement	
+chauffage	
+chauffe	lx-chauffer-verb
+chauffé	lx-chauffer-verb
+chauffés	lx-chauffer-verb
+chausses	lx-chausser-verb
+chaussettes	lx-chaussette-noun
+chaussure	
+chaussures	lx-chaussure-noun
+chaussée	lx-chaussee-noun lx-chausser-verb
+chaînes	lx-chaine-noun
+check	
+chef	
+chelou	
+chemin	
+chemine	lx-cheminer-verb
+cheminer	
+cheminots	lx-cheminot-noun
+chemins	lx-chemin-noun
+cheminée	lx-cheminee-noun lx-cheminer-verb
+chemise	lx-chemise-noun lx-chemiser-verb
+chemises	lx-chemise-noun lx-chemiser-verb
+cher	lx-cher-adj lx-cher-adv
+chercha	lx-chercher-verb
+cherchaient	lx-chercher-verb
+cherchait	lx-chercher-verb
+cherchant	lx-chercher-verb
+cherche	lx-chercher-verb
+cherchent	lx-chercher-verb
+chercher	
+chercheur	
+cherchons	lx-chercher-verb
+cherchèrent	lx-chercher-verb
+cherché	lx-chercher-verb
+cherchée	lx-chercher-verb
+chers	lx-cher-adj
+cheval	
+chevalerie	
+chevalier	
+chevaliers	lx-chevalier-noun
+chevaux	lx-cheval-noun
+cheveu	
+cheveux	lx-cheveu-noun
+chic	lx-chic-adj *
+chicaner	
+chien	
+chienne	lx-chien-noun
+chiens	lx-chien-noun
+chiffon	
+chiffons	lx-chiffon-noun
+chiffre	lx-chiffre-noun lx-chiffrer-verb
+chiffres	lx-chiffre-noun lx-chiffrer-verb
+china	lx-chiner-verb
+chinois	
+chocolat	lx-chocolat-noun lx-chocolat-adj
+choisi	lx-choisir-verb
+choisie	lx-choisir-verb
+choisir	
+choisirais	lx-choisir-verb
+choisis	lx-choisir-verb
+choix	
+chorus	
+chose	
+choses	lx-chose-noun
+chou	
+choux	lx-chou-noun
+chroniques	lx-chronique-noun lx-chronique-adj
+chroniqueur	
+chu	lx-choir-verb
+chuchotées	lx-chuchoter-verb
+chum	
+chuter	
+chuté	lx-chuter-verb
+châtaignes	lx-chataigne-noun
+château	
+châtier	
+châtié	lx-chatier-verb
+chère	lx-cher-adj
+chèvre	
+chèvres	lx-chevre-noun
+chérie	lx-cheri-noun lx-cheri-adj lx-cherir-verb
+chérir	
+chérissais	lx-cherir-verb
+chêne	
+chômage	
+ci	lx-ci-adv *
+ci-joint	
+ciel	
+ciels	lx-ciel-noun
+cierge	
+cierges	lx-cierge-noun
+cigale	
+cigogne	
+ciné	
+cinéma	
+circonstances	lx-circonstance-noun
+circulation	
+cire	lx-cire-noun lx-cirer-verb
+ciseaux	lx-ciseau-noun
+citant	lx-citer-verb
+citation	
+citations	lx-citation-noun
+cite	lx-citer-verb
+cites	lx-citer-verb
+citoyen	
+citoyenne	lx-citoyen-noun
+citoyennes	lx-citoyen-noun
+citoyens	lx-citoyen-noun
+citron	
+citrons	lx-citron-noun
+citrouille	
+cité	lx-cite-noun lx-citer-verb
+cités	lx-cite-noun lx-citer-verb
+civil	
+civile	lx-civil-adj
+civilisation	
+civilité	
+civils	lx-civil-adj
+clair	lx-clair-adj lx-clair-noun
+claire	lx-clair-adj
+clairement	
+clarification	
+clarté	
+classe	lx-classe-noun lx-classer-verb
+classes	lx-classe-noun lx-classer-verb
+classique	
+classiques	lx-classique-adj
+clause	
+clauses	lx-clause-noun
+clef	
+client	
+cliente	lx-client-noun
+clients	lx-client-noun
+climat	
+climatisation	
+cloaque	
+cloaques	lx-cloaque-noun
+clocher	tp-clocher lx-clocher-verb
+clochers	tp-clocher
+clochettes	lx-clochette-noun
+clos	lx-clore-verb lx-clos-adj
+close	lx-clos-adj lx-clore-verb
+closes	lx-clos-adj lx-clore-verb
+cloud	
+clown	
+cloître	lx-cloitre-noun lx-cloitrer-verb
+club	
+clé	
+clément	
+clés	lx-cle-noun
+clôtures	lx-cloture-noun lx-cloturer-verb
+clôturé	lx-cloturer-verb
+coach	
+cochon	lx-cochon-noun lx-cochon-adj
+code	lx-code-noun lx-coder-verb
+coder	
+coffre	lx-coffre-noun lx-coffrer-verb
+coffret	
+coiffeur	
+coin	
+coins	lx-coin-noun
+colis	
+collaborer	
+collaborons	lx-collaborer-verb
+collation	
+colle	lx-coller-verb lx-colle-noun
+collection	
+coller	
+collier	
+collision	
+colloque	
+collusion	
+collège	
+collèges	lx-college-noun
+collègue	
+collègues	lx-collegue-noun
+colombe	
+colon	
+colonel	
+coloniaux	lx-colonial-adj lx-colonial-noun
+colonie	
+colonies	lx-colonie-noun
+colorées	lx-colorer-verb
+colosse	
+colère	
+combat	lx-combat-noun lx-combattre-verb
+combats	lx-combat-noun lx-combattre-verb
+combattrai	lx-combattre-verb
+combien	
+combinaisons	lx-combinaison-noun
+combine	lx-combine-noun lx-combiner-verb
+combiner	
+comblant	lx-combler-verb
+comble	lx-comble-noun lx-combler-verb
+combler	
+comestibles	lx-comestible-adj
+comique	lx-comique-adj lx-comique-noun
+comiques	lx-comique-adj lx-comique-noun
+commanda	lx-commander-verb
+commande	lx-commander-verb lx-commande-noun
+commandement	
+commander	
+commandes	lx-commande-noun lx-commander-verb
+commandé	lx-commander-verb
+commence	lx-commencer-verb
+commencement	
+commencent	lx-commencer-verb
+commencer	
+commencerait	lx-commencer-verb
+commences	lx-commencer-verb
+commencèrent	lx-commencer-verb
+commencé	lx-commencer-verb
+comment	lx-comment-adv *
+commenter	
+commençait	lx-commencer-verb
+commençons	lx-commencer-verb
+commerce	lx-commerce-noun lx-commercer-verb
+commercial	
+commerciaux	lx-commercial-adj
+commerçant	lx-commercant-noun lx-commercer-verb
+commerçants	lx-commercant-noun
+commettant	lx-commettre-verb
+commis	lx-commettre-verb lx-commis-noun
+commissaire	
+commissaires	lx-commissaire-noun
+commission	
+commit	lx-commettre-verb
+commode	lx-commode-adj lx-commode-noun
+commun	
+commune	lx-commun-adj lx-commune-noun
+communes	lx-commun-adj lx-commune-noun
+communication	
+communiquer	
+communiquerai	lx-communiquer-verb
+communs	lx-commun-adj
+commère	
+compact	
+compactes	lx-compact-adj
+compagne	lx-compagnon-noun
+compagnie	
+compagnies	lx-compagnie-noun
+compagnons	lx-compagnon-noun
+comparable	
+comparables	lx-comparable-adj
+comparaisons	lx-comparaison-noun
+comparant	lx-comparer-verb
+compare	lx-comparer-verb
+comparer	
+compares	lx-comparer-verb
+compassion	
+compensation	
+complet	lx-complet-adj lx-complet-noun
+complexes	lx-complexe-noun lx-complexe-adj lx-complexer-verb
+complice	lx-complice-adj lx-complice-noun
+compliment	
+compliments	lx-compliment-noun
+compliquant	lx-compliquer-verb
+complique	lx-compliquer-verb
+compliqué	lx-complique-adj lx-compliquer-verb
+complète	lx-complet-adj lx-completer-verb
+complètes	lx-complet-adj lx-completer-verb
+complément	
+complémentaire	
+compléter	
+composé	lx-composer-verb lx-compose-noun
+comprenais	lx-comprendre-verb
+comprenait	lx-comprendre-verb
+comprend	lx-comprendre-verb
+comprendra	lx-comprendre-verb
+comprendre	
+comprends	lx-comprendre-verb
+comprenne	lx-comprendre-verb
+comprennent	lx-comprendre-verb
+comprennes	lx-comprendre-verb
+comprimé	lx-comprime-noun lx-comprimer-verb
+compris	lx-comprendre-verb lx-compris-adj
+comprise	lx-comprendre-verb lx-compris-adj
+comprises	lx-comprendre-verb lx-compris-adj
+compromettre	
+compromis	lx-compromis-noun lx-compromettre-verb
+compromise	lx-compromettre-verb
+compromit	lx-compromettre-verb
+compréhensif	
+compréhension	
+compréhensive	lx-comprehensif-adj
+comptable	lx-comptable-noun lx-comptable-adj
+comptais	lx-compter-verb
+comptant	lx-compter-verb
+compte	lx-compte-noun lx-compter-verb
+compter	
+comptes	lx-compte-noun lx-compter-verb
+comptoir	
+compté	lx-compter-verb
+compétences	lx-competence-noun
+compétent	
+comte	
+comtesse	lx-comte-noun
+comté	
+concentrer	
+concernant	* lx-concerner-verb
+concernés	lx-concerner-verb
+concert	
+concession	
+concevoir	
+concis	
+concise	lx-concis-adj
+conclu	lx-conclure-verb
+conclure	
+conclusion	
+conclut	lx-conclure-verb
+concordance	
+concourir	
+concéder	
+condamnant	lx-condamner-verb
+condamné	lx-condamner-verb lx-condamne-noun lx-condamne-adj
+condition	
+conditionnel	
+conditions	lx-condition-noun
+condoléances	lx-condoleance-noun
+conduiraient	lx-conduire-verb
+conduire	
+conduisant	lx-conduire-verb
+conduisit	lx-conduire-verb
+conduisons	lx-conduire-verb
+conduit	lx-conduire-verb lx-conduit-noun
+conduite	lx-conduite-noun lx-conduire-verb
+confiait	lx-confier-verb
+confiance	
+confidente	lx-confident-noun
+confier	
+confinaient	lx-confiner-verb
+confine	lx-confiner-verb
+confiner	
+confirme	lx-confirmer-verb
+confirmer	
+confirmé	lx-confirmer-verb
+confirmée	lx-confirmer-verb
+confit	
+confits	lx-confit-adj
+confiture	
+confiât	lx-confier-verb
+conformer	
+conformité	
+confrontation	
+confus	
+confuse	lx-confus-adj
+confuses	lx-confus-adj
+conférence	
+congé	
+conjecture	
+conjectures	lx-conjecture-noun
+conjonctions	lx-conjonction-noun
+conjoncture	
+conjonctures	lx-conjoncture-noun
+conjugaison	
+conjuguer	
+connais	lx-connaitre-verb
+connaissais	lx-connaitre-verb
+connaissait	lx-connaitre-verb
+connaissance	
+connaissances	lx-connaissance-noun
+connaisse	lx-connaitre-verb
+connaissent	lx-connaitre-verb
+connaissez	lx-connaitre-verb
+connaît	lx-connaitre-verb
+connaître	
+connecteurs	lx-connecteur-noun
+connections	lx-connecter-verb
+connue	lx-connaitre-verb lx-connu-adj
+connus	lx-connaitre-verb lx-connu-adj
+connut	lx-connaitre-verb
+conque	
+consacre	lx-consacrer-verb
+consacrer	
+conscience	
+conseil	
+conseille	lx-conseiller-verb
+conseillent	lx-conseiller-verb
+conseiller	lx-conseiller-noun lx-conseiller-verb
+conseilles	lx-conseiller-verb
+conseillez	lx-conseiller-verb
+conseillé	lx-conseiller-verb
+conseils	lx-conseil-noun
+consent	lx-consentir-verb
+consentement	
+consentir	
+consentît	lx-consentir-verb
+conservait	lx-conserver-verb
+conservation	
+conserve	lx-conserve-noun lx-conserver-verb
+conserver	
+considère	lx-considerer-verb
+considérables	lx-considerable-adj
+considérais	lx-considerer-verb
+considérer	
+considérez	lx-considerer-verb
+considérons	lx-considerer-verb
+considéré	lx-considerer-verb
+consignes	lx-consigne-noun lx-consigner-verb
+consistait	lx-consister-verb
+consiste	lx-consister-verb
+consister	
+consola	lx-consoler-verb
+consolait	lx-consoler-verb
+consolation	
+console	lx-consoler-verb lx-console-noun
+consoler	
+consoles	lx-console-noun lx-consoler-verb
+consommateur	
+consommateurs	lx-consommateur-noun
+consommer	
+constable	
+constant	
+constante	lx-constant-adj lx-constante-noun
+constater	
+constaté	lx-constater-verb
+consterné	lx-consterner-verb
+constituent	lx-constituer-verb
+constituer	
+constitution	
+constitutionnel	
+constitutionnelle	lx-constitutionnel-adj
+constitutions	lx-constitution-noun
+constituée	lx-constituer-verb
+constituées	lx-constituer-verb
+construction	
+construire	
+construit	lx-construire-verb
+construite	lx-construire-verb
+consulta	lx-consulter-verb
+consultant	lx-consulter-verb lx-consultant-noun
+consulte	lx-consulter-verb
+consulté	lx-consulter-verb
+consumer	
+conséquence	
+conséquent	
+conta	lx-conter-verb
+contact	
+contacter	
+contacterons	lx-contacter-verb
+contait	lx-conter-verb
+conte	lx-conte-noun lx-conter-verb
+contemplaient	lx-contempler-verb
+contemplations	lx-contemplation-noun
+contenir	
+content	lx-content-adj lx-conter-verb
+contente	lx-content-adj lx-contenter-verb
+contentent	lx-contenter-verb
+contenter	
+contents	lx-content-adj
+conter	
+contes	lx-conte-noun lx-conter-verb
+contexte	
+continents	lx-continent-noun
+contingent	
+continua	lx-continuer-verb
+continuait	lx-continuer-verb
+continue	lx-continuer-verb lx-continu-adj
+continuer	
+continues	lx-continuer-verb lx-continu-adj
+continué	lx-continuer-verb
+contracter	
+contractions	lx-contraction-noun lx-contracter-verb
+contradiction	
+contraindre	
+contraint	lx-contraindre-verb lx-contraint-adj
+contraire	
+contrat	
+contrats	lx-contrat-noun
+contre	* lx-contrer-verb lx-contre-noun
+contribuer	
+contrôleurs	lx-controleur-noun
+convaincant	
+convaincante	lx-convaincant-adj
+convaincre	
+convaincu	lx-convaincre-verb lx-convaincu-adj
+convaincue	lx-convaincre-verb lx-convaincu-adj
+convainquant	lx-convaincre-verb
+convenable	
+convenir	
+convention	
+conventions	lx-convention-noun
+conversation	
+conversations	lx-conversation-noun
+converser	
+convertir	
+conviction	
+convient	lx-convenir-verb lx-convier-verb
+convint	lx-convenir-verb
+conçut	lx-concevoir-verb
+cool	
+copain	
+copie	lx-copie-noun lx-copier-verb
+copies	lx-copie-noun lx-copier-verb
+copine	lx-copain-noun lx-copiner-verb
+coq	
+coquets	lx-coquet-adj
+coquetteries	lx-coquetterie-noun
+coquillages	lx-coquillage-noun
+coquille	
+coquin	lx-coquin-noun lx-coquin-adj
+coquine	lx-coquin-adj lx-coquin-noun
+corbeau	
+corbeaux	lx-corbeau-noun
+corde	lx-corde-noun lx-corder-verb
+cordialement	
+cordon	
+corne	lx-corne-noun lx-corner-verb
+corneille	
+corner	lx-corner-verb lx-corner-noun
+corners	lx-corner-noun
+cornes	lx-corne-noun lx-corner-verb
+corps	
+correct	
+correcte	lx-correct-adj
+correctement	
+correcteurs	lx-correcteur-noun
+correction	
+correspondance	
+correspondent	lx-correspondre-verb
+corriger	
+corrigé	lx-corriger-verb
+corrompu	lx-corrompre-verb lx-corrompu-adj
+corrompus	lx-corrompu-adj lx-corrompre-verb
+corruption	
+cote	cote-rating lx-coter-verb
+coteau	
+coton	
+cottage	
+cou	
+coucha	lx-coucher-verb
+couche	lx-coucher-verb lx-couche-noun
+coucher	lx-coucher-verb lx-coucher-noun
+couches	lx-couche-noun lx-coucher-verb
+couchons	lx-coucher-verb
+couché	lx-coucher-verb lx-couche-adj
+couchée	lx-coucher-verb lx-couche-adj
+couchés	lx-coucher-verb lx-couche-adj
+coude	
+coudre	
+coulait	lx-couler-verb
+coule	lx-couler-verb
+couler	
+couleur	
+couleurs	lx-couleur-noun
+couleuvres	lx-couleuvre-noun
+coulé	lx-couler-verb
+country	
+coup	
+coupa	lx-couper-verb
+coupable	
+coupables	lx-coupable-adj
+coupait	lx-couper-verb
+coupant	lx-couper-verb lx-coupant-adj
+coupe	lx-coupe-noun lx-couper-verb
+couper	
+coupons	lx-coupon-noun lx-couper-verb
+coups	lx-coup-noun
+coupures	lx-coupure-noun
+coupé	lx-couper-verb lx-coupe-adj
+coupée	lx-couper-verb lx-coupe-adj
+coupés	lx-couper-verb lx-coupe-adj
+cour	
+courage	
+courageusement	
+courageuses	lx-courageux-adj
+courageux	
+couramment	
+courant	lx-courant-noun lx-courir-verb lx-courant-adj
+courante	lx-courant-adj lx-courante-noun
+courantes	lx-courant-adj lx-courante-noun
+courants	lx-courant-noun lx-courant-adj
+courber	
+courbé	lx-courber-verb
+courent	lx-courir-verb
+coureuse	lx-coureur-noun
+courir	
+couronne	lx-couronne-noun lx-couronner-verb
+couronner	
+couronnées	lx-couronner-verb lx-couronne-adj
+courriel	
+courrier	
+courriers	lx-courrier-noun
+cours	lx-cours-noun lx-courir-verb
+course	lx-course-noun lx-courser-verb
+courses	lx-course-noun lx-courser-verb
+court	lx-court-adj lx-courir-verb * lx-court-noun
+courte	lx-court-adj
+courtes	lx-court-adj
+courtier	
+courtiers	lx-courtier-noun
+courts	lx-court-adj lx-court-noun
+couru	lx-courir-verb
+courut	lx-courir-verb
+cousait	lx-coudre-verb
+cousin	
+cousine	lx-cousin-noun
+cousins	lx-cousin-noun
+couteau	
+couteaux	lx-couteau-noun
+coutume	
+couvent	lx-couvent-noun lx-couver-verb
+couvert	lx-couvrir-verb lx-couvert-noun lx-couvert-adj
+couverte	lx-couvrir-verb lx-couvert-adj
+couverts	lx-couvrir-verb lx-couvert-noun lx-couvert-adj
+couvertures	lx-couverture-noun
+couvre	lx-couvrir-verb
+couvrent	lx-couvrir-verb
+couvrir	
+couvée	lx-couver-verb
+cover	
+coût	
+coûtait	lx-couter-verb
+coûte	lx-couter-verb
+coûtent	lx-couter-verb
+coûter	
+coûterait	lx-couter-verb
+crack	
+craie	
+craignais	lx-craindre-verb
+craignez	lx-craindre-verb
+craindre	
+crains	lx-craindre-verb
+craint	lx-craindre-verb
+crainte	lx-crainte-noun lx-craindre-verb
+crapaud	
+crapauds	lx-crapaud-noun
+crash	
+crawls	lx-crawl-noun
+crescendo	
+cresson	
+creuse	lx-creuser-verb lx-creux-adj
+creuser	
+creusez	lx-creuser-verb
+creusée	lx-creuser-verb
+creva	lx-crever-verb
+crever	
+crevé	lx-crever-verb lx-creve-adj
+crevées	lx-crever-verb lx-creve-adj
+cri	
+cria	lx-crier-verb
+criait	lx-crier-verb
+criant	lx-crier-verb lx-criant-adj
+crie	lx-crier-verb
+crier	
+cries	lx-crier-verb
+criez	lx-crier-verb
+crime	
+crimes	lx-crime-noun
+criminels	lx-criminel-noun lx-criminel-adj
+crise	
+cristal	
+critique	le-la-critique critique-critical lx-critiquer-verb
+critiquent	lx-critiquer-verb
+critiquer	
+critiques	le-la-critique critique-critical lx-critiquer-verb
+crié	lx-crier-verb
+croc	
+croie	lx-croire-verb
+croient	lx-croire-verb
+croire	
+croiront	lx-croire-verb
+crois	lx-croire-verb
+croise	lx-croiser-verb
+croisement	
+croissant	lx-croissant-noun lx-croitre-verb
+croissants	lx-croissant-noun
+croisé	lx-croiser-verb lx-croise-noun
+croisée	lx-croiser-verb lx-croisee-noun
+croisées	lx-croiser-verb lx-croisee-noun
+croisés	lx-croiser-verb lx-croise-noun
+croit	lx-croire-verb
+croix	
+croque	lx-croquer-verb
+croquer	
+croquettes	lx-croquette-noun
+cross	
+crosses	lx-crosse-noun
+croyais	lx-croire-verb
+croyait	lx-croire-verb
+croyance	
+croyances	lx-croyance-noun
+croyez	lx-croire-verb
+cru	lx-croire-verb lx-cru-adj
+cruel	
+cruelle	lx-cruel-adj
+crus	lx-croire-verb lx-cru-adj
+crut	lx-croire-verb
+crèche	lx-creche-noun lx-crecher-verb
+crème	lx-creme-noun lx-creme-adj
+crève	lx-crever-verb lx-creve-noun
+créant	lx-creer-verb
+créatures	lx-creature-noun
+crécher	
+crédit	
+crée	lx-creer-verb
+créer	
+créé	lx-creer-verb
+crêpes	lx-crepe-noun lx-creper-verb
+crût	lx-croire-verb lx-croitre-verb
+cueillait	lx-cueillir-verb
+cueilli	lx-cueillir-verb
+cueillir	
+cuillerée	
+cuirassé	lx-cuirasse-noun lx-cuirasse-adj
+cuisinais	lx-cuisiner-verb
+cuisinant	lx-cuisiner-verb
+cuisine	lx-cuisine-noun lx-cuisiner-verb
+cuisiner	
+cuisinier	
+cuisson	
+cuit	lx-cuire-verb lx-cuit-adj
+culotte	
+culte	
+cultes	lx-culte-noun
+cultiva	lx-cultiver-verb
+cultivateur	
+cultiver	
+culture	
+cure	cure-treatment lx-curer-verb
+curieux	lx-curieux-adj lx-curieux-noun
+curling	
+curriculum	
+curé	lx-cure-noun lx-curer-verb
+cuver	
+cuvé	lx-cuver-verb
+cv	
+cyclistes	lx-cycliste-noun
+câble	lx-cable-noun lx-cabler-verb
+cède	lx-ceder-verb
+céder	
+célèbre	lx-celebre-adj lx-celebrer-verb
+célèbres	lx-celebre-adj lx-celebrer-verb
+célébrer	
+côte	
+côté	
+côtés	lx-cote-noun
+cœur	
+daigne	lx-daigner-verb
+daigner	
+dame	lx-dame-noun lx-damer-verb
+dames	lx-dame-noun lx-damer-verb
+damnation	
+dance	
+dancing	
+danger	
+dangereux	
+dangers	lx-danger-noun
+dansait	lx-danser-verb
+danse	lx-danse-noun lx-danser-verb
+dansent	lx-danser-verb
+danser	
+danses	lx-danse-noun lx-danser-verb
+danseuses	lx-danseur-noun
+dansez	lx-danser-verb
+dansé	lx-danser-verb
+data	lx-dater-verb
+date	lx-date-noun lx-dater-verb
+dates	lx-date-noun lx-dater-verb
+davantage	
+deal	
+deck	
+dedans	lx-dedans-adv lx-dedans-noun
+degré	
+degrés	lx-degre-noun
+dehors	lx-dehors-adv lx-dehors-noun
+demain	
+demanda	lx-demander-verb
+demandaient	lx-demander-verb
+demandais	lx-demander-verb
+demandait	lx-demander-verb
+demandant	lx-demander-verb
+demande	lx-demander-verb lx-demande-noun
+demandent	lx-demander-verb
+demander	
+demandes	lx-demander-verb lx-demande-noun
+demandeur	
+demandez	lx-demander-verb
+demandé	lx-demander-verb
+demandées	lx-demander-verb
+demeura	lx-demeurer-verb
+demeure	lx-demeure-noun lx-demeurer-verb
+demeurent	lx-demeurer-verb
+demeurer	
+demeurerai	lx-demeurer-verb
+demeuré	lx-demeurer-verb
+demi	* lx-demi-adj lx-demi-noun
+demi-heure	
+demi-siècle	
+demie	lx-demi-adj lx-demi-noun
+denrées	lx-denree-noun
+dense	
+dent	
+dentelle	lx-dentelle-noun lx-denteler-verb
+dentelée	lx-dentele-adj lx-denteler-verb
+dentiste	
+dents	lx-dent-noun
+depuis	* lx-depuis-adv
+dernier	
+derniers	lx-dernier-adj
+dernière	lx-dernier-adj
+dernièrement	
+dernières	lx-dernier-adj
+derrière	* lx-derriere-adv lx-derriere-noun
+descend	lx-descendre-verb
+descendaient	lx-descendre-verb
+descendait	lx-descendre-verb
+descendant	lx-descendre-verb lx-descendant-noun
+descendent	lx-descendre-verb
+descendit	lx-descendre-verb
+descendre	
+descends	lx-descendre-verb
+descendu	lx-descendre-verb
+descendues	lx-descendre-verb
+description	
+descriptions	lx-description-noun
+dessein	
+dessert	lx-dessert-noun lx-desservir-verb
+dessins	lx-dessin-noun
+dessous	lx-dessous-noun lx-dessous-adv
+dessus	lx-dessus-adv lx-dessus-noun
+desséchés	lx-dessecher-verb
+destin	
+destination	
+destinée	lx-destinee-noun lx-destiner-verb
+destinées	lx-destiner-verb lx-destinee-noun
+destinés	lx-destiner-verb
+dette	
+dettes	lx-dette-noun
+deuil	
+deuxième	
+devaient	lx-devoir-verb
+devait	lx-devoir-verb
+devant	* lx-devant-adv lx-devoir-verb lx-devant-noun
+devenait	lx-devenir-verb
+devenant	lx-devenir-verb
+devenir	lx-devenir-verb lx-devenir-noun
+devenu	lx-devenir-verb
+devenue	lx-devenir-verb
+devenus	lx-devenir-verb
+devez	lx-devoir-verb
+deviendra	lx-devenir-verb
+deviennent	lx-devenir-verb
+devient	lx-devenir-verb
+devine	lx-deviner-verb
+deviner	
+devineras	lx-deviner-verb
+devinez	lx-deviner-verb
+devint	lx-devenir-verb
+devis	
+devise	
+devoir	lx-devoir-verb lx-devoir-noun
+devoirs	lx-devoir-noun
+devons	lx-devoir-verb lx-devon-noun
+devrais	lx-devoir-verb
+devrait	lx-devoir-verb
+devras	lx-devoir-verb
+devriez	lx-devoir-verb
+diable	
+diabolique	
+dialogue	lx-dialogue-noun lx-dialoguer-verb
+dialogues	lx-dialogue-noun lx-dialoguer-verb
+diamant	
+diamants	lx-diamant-noun
+dictée	lx-dicter-verb lx-dictee-noun
+dieu	
+dieux	lx-dieu-noun
+diffamation	
+difficile	
+difficiles	lx-difficile-adj
+difficultés	lx-difficulte-noun
+diffère	lx-differer-verb
+différant	lx-differer-verb
+différences	lx-difference-noun
+différend	
+différends	lx-differend-noun
+différent	
+différente	lx-different-adj
+digital	
+digitale	lx-digital-adj
+digitales	lx-digital-adj
+digne	
+dignes	lx-digne-adj
+dignité	
+dignités	lx-dignite-noun
+digèrent	lx-digerer-verb
+dimanche	
+diminuer	
+diminuée	lx-diminuer-verb
+dingue	lx-dingue-adj lx-dinguer-verb
+dinosaures	lx-dinosaure-noun
+diplôme	lx-diplome-noun lx-diplomer-verb
+dira	lx-dire-verb
+dirai	lx-dire-verb
+dirais	lx-dire-verb
+dirait	lx-dire-verb
+dire	lx-dire-verb lx-dire-noun
+direct	lx-direct-adj lx-direct-noun
+directeur	lx-directeur-noun lx-directeur-adj
+directeurs	lx-directeur-noun lx-directeur-adj
+direction	
+directions	lx-direction-noun
+directrice	lx-directeur-noun lx-directeur-adj
+dirent	lx-dire-verb
+direz	lx-dire-verb
+dirigeait	lx-diriger-verb
+diront	lx-dire-verb
+dis	lx-dire-verb
+disaient	lx-dire-verb
+disait	lx-dire-verb
+disant	lx-dire-verb
+discount	
+discourir	
+discours	lx-discours-noun lx-discourir-verb
+discrimination	
+discriminations	lx-discrimination-noun
+discussion	
+discussions	lx-discussion-noun
+discuter	
+dise	lx-dire-verb
+disent	lx-dire-verb
+dises	lx-dire-verb
+disgrâce	
+disiez	lx-dire-verb
+dislocation	
+disons	lx-dire-verb
+disparaissait	lx-disparaitre-verb
+disparaît	lx-disparaitre-verb
+disparaître	
+disparu	lx-disparaitre-verb lx-disparu-adj lx-disparu-noun
+disparue	lx-disparaitre-verb lx-disparu-adj lx-disparu-noun
+disponible	
+disposer	
+disposez	lx-disposer-verb
+disposition	
+dispositions	lx-disposition-noun
+disposé	lx-disposer-verb lx-dispose-adj
+disproportionné	
+disproportionnées	lx-disproportionne-adj
+dispute	lx-dispute-noun lx-disputer-verb
+disputent	lx-disputer-verb
+disputer	
+disputes	lx-dispute-noun lx-disputer-verb
+disputé	lx-disputer-verb
+dissertation	
+dissiper	
+dissipé	lx-dissiper-verb lx-dissipe-adj
+distance	lx-distance-noun lx-distancer-verb
+distances	lx-distance-noun
+distinct	
+distincte	lx-distinct-adj
+distinction	
+distinctions	lx-distinction-noun
+distingue	lx-distinguer-verb
+distinguent	lx-distinguer-verb
+distinguer	
+distingué	lx-distinguer-verb
+distinguées	lx-distinguer-verb
+distributeur	
+distribués	lx-distribuer-verb lx-distribue-adj
+district	
+districts	lx-district-noun
+dit	lx-dire-verb lx-dit-noun
+dite	lx-dire-verb
+dites	lx-dire-verb
+divan	
+divans	lx-divan-noun
+divers	lx-divers-adj *
+diverses	lx-divers-adj *
+diversité	
+divine	lx-divin-adj
+divisé	lx-diviser-verb
+dixième	
+dizaines	lx-dizaine-noun
+do	
+docile	
+docteur	
+document	
+documents	lx-document-noun
+dodu	
+dodus	lx-dodu-adj
+doigt	
+dois	lx-devoir-verb
+doit	lx-devoir-verb
+doivent	lx-devoir-verb
+dollar	
+domaine	
+domestique	lx-domestique-noun lx-domestique-adj lx-domestiquer-verb
+domestiques	lx-domestique-noun lx-domestique-adj
+domicile	
+domine	lx-dominer-verb
+dommage	
+dompté	lx-dompter-verb
+don	
+donations	lx-donation-noun
+donna	lx-donner-verb
+donnaient	lx-donner-verb
+donnait	lx-donner-verb
+donne	lx-donner-verb lx-donne-noun
+donnent	lx-donner-verb
+donner	
+donnera	lx-donner-verb
+donnerai	lx-donner-verb
+donnez	lx-donner-verb
+donné	lx-donner-verb lx-donne-adj
+donnée	lx-donner-verb lx-donne-adj lx-donnee-noun
+données	lx-donnee-noun lx-donner-verb lx-donne-adj
+donnés	lx-donner-verb lx-donne-adj
+dons	lx-don-noun
+dormais	lx-dormir-verb
+dormait	lx-dormir-verb
+dormant	lx-dormir-verb lx-dormant-adj
+dorme	lx-dormir-verb
+dorment	lx-dormir-verb
+dormes	lx-dormir-verb
+dormeur	lx-dormeur-noun lx-dormeur-adj
+dormi	lx-dormir-verb
+dormir	
+dors	lx-dormir-verb
+dort	lx-dormir-verb
+dorée	lx-dore-adj lx-dorer-verb
+dorés	lx-dore-adj lx-dorer-verb
+dos	
+dossier	
+dot	
+double	lx-double-adj lx-doubler-verb
+douce	lx-doux-adj
+doucement	
+douche	lx-douche-noun lx-doucher-verb
+doue	lx-douer-verb
+douleur	
+doutait	lx-douter-verb
+doute	lx-doute-noun lx-douter-verb
+douter	
+doutes	lx-doute-noun lx-douter-verb
+doux	lx-doux-adj lx-doux-adv
+douzaine	
+doué	lx-douer-verb lx-doue-adj
+drag	
+dragon	
+dragons	lx-dragon-noun
+dramatique	
+drame	
+drapeau	
+drapes	lx-draper-verb
+dressa	lx-dresser-verb
+dresser	
+dresses	lx-dresser-verb
+dressing	
+drill	
+drink	
+drinks	lx-drink-noun
+drive	lx-driver-verb
+drivers	lx-driver-noun
+drives	lx-driver-verb
+droit	lx-droit-noun lx-droit-adj lx-droit-adv
+droite	lx-droite-noun lx-droit-adj
+droites	lx-droit-adj lx-droite-noun
+droits	lx-droit-noun lx-droit-adj
+droiture	
+drop	
+drops	lx-drop-noun
+drôle	lx-drole-adj lx-drole-noun
+duc	
+due	lx-devoir-verb
+duel	
+duels	lx-duel-noun
+dur	lx-dur-adj lx-dur-noun *
+dura	lx-durer-verb
+durable	
+durables	lx-durable-adj
+durait	lx-durer-verb
+dure	lx-dur-adj lx-durer-verb
+durement	
+durer	
+durs	lx-dur-adj lx-dur-noun
+duré	lx-durer-verb
+durée	lx-duree-noun lx-durer-verb
+dut	lx-devoir-verb
+duvets	lx-duvet-noun
+débarrasse	lx-debarrasser-verb
+débile	
+débiles	lx-debile-adj
+débordant	lx-deborder-verb lx-debordant-adj
+débrouiller	
+début	
+débutant	lx-debutant-noun lx-debuter-verb
+débutante	lx-debutant-noun
+déca	
+décaler	
+décembre	
+déchaînait	lx-dechainer-verb
+déchaîner	
+déchets	lx-dechet-noun
+déchira	lx-dechirer-verb
+déchirer	
+déchirons	lx-dechirer-verb
+déchéance	
+décide	lx-decider-verb
+décider	
+décides	lx-decider-verb
+décidiez	lx-decider-verb
+décidé	lx-decider-verb
+décision	
+déclara	lx-declarer-verb
+déclarant	lx-declarer-verb
+déclaration	
+déclarations	lx-declaration-noun
+déclare	lx-declarer-verb
+déclarer	
+déclaré	lx-declarer-verb
+déclassé	lx-declasser-verb
+déclassée	lx-declasser-verb
+déclencheurs	lx-declencheur-noun
+décoche	lx-decocher-verb
+décoder	
+décontractée	lx-decontracte-adj lx-decontracter-verb
+découle	lx-decouler-verb
+découragea	lx-decourager-verb
+découvert	lx-decouvrir-verb lx-decouvert-noun lx-decouvert-adj
+découvrait	lx-decouvrir-verb
+découvre	lx-decouvrir-verb
+découvrir	
+découvrit	lx-decouvrir-verb
+décret	
+décrets	lx-decret-noun
+décrire	
+décéder	
+décédé	lx-deceder-verb
+dédaignait	lx-dedaigner-verb
+dédaigner	
+dédaignez	lx-dedaigner-verb
+dédain	
+dédommagement	
+déesse	
+défaire	
+défait	lx-defaire-verb
+défaut	
+défauts	lx-defaut-noun
+défendant	lx-defendre-verb
+défendent	lx-defendre-verb
+défendrais	lx-defendre-verb
+défendre	
+défendu	lx-defendre-verb lx-defendu-adj
+défendue	lx-defendre-verb lx-defendu-adj
+défense	
+défi	
+défiance	
+déficience	
+déficiences	lx-deficience-noun
+définir	
+définitive	lx-definitif-adj
+définitivement	
+défis	lx-defi-noun lx-defaire-verb
+défit	lx-defaire-verb
+défont	lx-defaire-verb
+défricher	
+déférer	
+déféré	lx-deferer-verb
+dégoût	
+dégoûts	lx-degout-noun
+dégradation	
+dégustant	lx-deguster-verb
+déguster	
+déjeune	lx-dejeuner-verb
+déjeuner	lx-dejeuner-noun lx-dejeuner-verb
+déjà	
+délai	
+délais	lx-delai-noun
+délasser	
+délicat	
+délicatesses	lx-delicatesse-noun
+délicieuse	lx-delicieux-adj
+délicieusement	
+délicieux	
+délit	
+délits	lx-delit-noun
+déluge	
+démarche	lx-demarche-noun lx-demarcher-verb
+démarches	lx-demarche-noun
+démenti	lx-dementi-noun lx-dementir-verb
+démissionnera	lx-demissionner-verb
+démissionnerait	lx-demissionner-verb
+démissionné	lx-demissionner-verb
+démocratie	
+démocratique	
+démon	
+démontrer	
+déménage	lx-demenager-verb
+déménageait	lx-demenager-verb
+déménagement	
+déménagent	lx-demenager-verb
+déménageons	lx-demenager-verb
+déménager	
+déménagerai	lx-demenager-verb
+déménageurs	lx-demenageur-noun
+dénommé	lx-denomme-adj lx-denommer-verb
+dénommée	lx-denomme-adj lx-denommer-verb
+dénouait	lx-denouer-verb
+dénouer	
+dénégation	
+dénégations	lx-denegation-noun
+dépanneur	
+départ	lx-depart-noun lx-departir-verb
+départements	lx-departement-noun
+dépassait	lx-depasser-verb
+dépasse	lx-depasser-verb
+dépend	lx-dependre-verb
+dépendait	lx-dependre-verb
+dépendant	lx-dependre-verb lx-dependant-adj
+dépendre	
+dépens	
+dépense	lx-depenser-verb lx-depense-noun
+dépenser	
+dépenses	lx-depense-noun lx-depenser-verb
+dépit	
+déplacer	
+déplacée	lx-deplacer-verb lx-deplace-adj
+déplaise	lx-deplaire-verb
+déplaisir	
+déplorable	
+déployer	
+déployez	lx-deployer-verb
+déposant	lx-deposer-verb
+déposés	lx-deposer-verb
+dépouiller	
+dépourvu	lx-depourvu-adj lx-depourvoir-verb
+dépourvue	lx-depourvoir-verb lx-depourvu-adj
+déprimé	lx-deprimer-verb lx-deprime-adj
+déprécier	
+dépêche	lx-depecher-verb lx-depeche-noun
+dépêcher	
+dépêchez	lx-depecher-verb
+dépêchons	lx-depecher-verb
+dépêchée	lx-depecher-verb
+dépêchés	lx-depecher-verb
+dépôt	
+déracine	lx-deraciner-verb
+déraciner	
+dérange	lx-deranger-verb
+déranger	
+dérangerait	lx-deranger-verb
+dérive	lx-derive-noun lx-deriver-verb
+dériver	
+dérober	
+dérobé	lx-derober-verb lx-derobe-adj
+dérobée	lx-derober-verb lx-derobe-adj
+déroulait	lx-derouler-verb
+déroulée	lx-derouler-verb
+déroute	lx-deroute-noun lx-derouter-verb
+désaccord	
+désagréable	
+désaltérait	lx-desalterer-verb
+désaltérant	lx-desalterer-verb
+désaltérer	
+désastre	
+désastres	lx-desastre-noun
+désert	lx-desert-noun lx-desert-adj
+déserté	lx-deserter-verb
+désespoir	
+désespérez	lx-desesperer-verb
+désespéré	lx-desespere-adj lx-desesperer-verb
+désespérés	lx-desespere-adj lx-desesperer-verb
+désignations	lx-designation-noun
+désigne	lx-designer-verb
+désignent	lx-designer-verb
+désignerai	lx-designer-verb
+désinfectez	lx-desinfecter-verb
+désir	
+désirent	lx-desirer-verb
+désirer	
+désirez	lx-desirer-verb
+désirs	lx-desir-noun
+désiré	lx-desirer-verb
+désoler	
+désolerait	lx-desoler-verb
+désolé	lx-desole-adj lx-desoler-verb
+désolée	lx-desoler-verb lx-desole-adj
+désolés	lx-desoler-verb lx-desole-adj
+désormais	
+détail	
+détails	lx-detail-noun
+déterminées	lx-determine-adj lx-determiner-verb
+déterminés	lx-determine-adj lx-determiner-verb
+détestait	lx-detester-verb
+déteste	lx-detester-verb
+détestent	lx-detester-verb
+détester	
+détesté	lx-detester-verb
+détourne	lx-detourner-verb
+détourner	
+détresse	
+détruire	
+détruit	lx-detruire-verb
+développement	
+développer	
+déverser	
+dévoiler	
+dévouement	
+dévêtu	lx-devetir-verb
+déçu	lx-decu-adj decevoir
+dînait	lx-diner-verb
+dîne	lx-diner-verb
+dîner	lx-diner-noun lx-diner-verb
+dîners	lx-diner-noun
+dîné	lx-diner-verb
+dû	lx-devoir-verb lx-du-noun
+dût	lx-devoir-verb
+e-mail	
+eau	
+ecclésiastique	
+effectivement	
+effectue	lx-effectuer-verb
+effectuer	
+effet	
+efficace	
+effort	
+efforts	lx-effort-noun
+effraction	
+effrayé	lx-effrayer-verb lx-effraye-adj
+effroyable	
+email	
+emails	lx-email-noun
+emballage	
+emballer	
+emballé	lx-emballer-verb lx-emballe-adj
+embarrassaient	lx-embarrasser-verb
+embarrasses	lx-embarrasser-verb
+embarrassé	lx-embarrasser-verb lx-embarrasse-adj
+embauche	lx-embauche-noun lx-embaucher-verb
+embaucher	
+embaumé	lx-embaumer-verb
+embaumée	lx-embaumer-verb
+emblème	
+embouteillages	lx-embouteillage-noun
+embrassa	lx-embrasser-verb
+embrasse	lx-embrasser-verb lx-embrasse-noun
+embrasser	
+embrassé	lx-embrasser-verb
+embrouiller	
+embrouillé	lx-embrouiller-verb
+embrun	
+embruns	lx-embrun-noun
+embusquer	
+emmena	lx-emmener-verb
+emmener	lx-emmener-verb lx-expliquer-verb
+emmenée	lx-emmener-verb
+emmène	lx-emmener-verb
+emparé	lx-emparer-verb
+empire	lx-empire-noun lx-empirer-verb
+emplacement	
+emploi	
+emploie	lx-employer-verb
+emplois	lx-emploi-noun
+employait	lx-employer-verb
+employer	
+employeur	
+employons	lx-employer-verb
+employé	lx-employe-noun lx-employer-verb
+employés	lx-employe-noun lx-employer-verb
+empoisonné	lx-empoisonner-verb
+emporta	lx-emporter-verb
+emporte	lx-emporter-verb
+emportement	
+emportent	lx-emporter-verb
+emporter	
+emporté	lx-emporter-verb
+emportés	lx-emporter-verb
+empreindre	
+empreint	lx-empreindre-verb
+empreinte	lx-empreindre-verb lx-empreinte-noun
+empreintes	lx-empreinte-noun lx-empreindre-verb
+empressaient	lx-empresser-verb
+emprunta	lx-emprunter-verb
+empruntant	lx-emprunter-verb
+emprunte	lx-emprunter-verb
+emprunter	
+emprunterait	lx-emprunter-verb
+empêche	lx-empecher-verb
+empêchement	
+empêchent	lx-empecher-verb
+empêcher	
+empêchât	lx-empecher-verb
+empêché	lx-empecher-verb
+encadrer	
+enceinte	enceinte-pregnant lx-enceinte-noun
+enchanter	
+enchanteur	lx-enchanteur-noun lx-enchanteur-adj
+enchanté	lx-enchante-adj lx-enchanter-verb
+enchaîner	
+enchaîné	lx-enchainer-verb
+enchaînés	lx-enchainer-verb
+enclos	
+encore	
+encourage	lx-encourager-verb
+encourageantes	lx-encourageant-adj
+encourageants	lx-encourageant-adj
+encourager	
+encre	
+encyclopédie	
+endommagé	lx-endommager-verb
+endormaient	lx-endormir-verb
+endormait	lx-endormir-verb
+endormi	lx-endormir-verb lx-endormi-adj
+endormie	lx-endormi-adj
+endormir	
+endormit	lx-endormir-verb
+endors	lx-endormir-verb
+endort	lx-endormir-verb
+endroit	
+endurant	lx-endurer-verb lx-endurant-adj
+endure	lx-endurer-verb
+enfance	
+enfant	
+enfants	lx-enfant-noun
+enfer	
+enferma	lx-enfermer-verb
+enferme	lx-enfermer-verb
+enfermer	
+enfermé	lx-enfermer-verb
+enfermée	lx-enfermer-verb
+enfers	lx-enfer-noun
+enfin	
+enflammé	lx-enflammer-verb
+enflammée	lx-enflammer-verb
+enfler	
+enfoncer	
+enfonça	lx-enfoncer-verb
+enfonçait	lx-enfoncer-verb
+enfouir	
+enfouissait	lx-enfouir-verb
+enfouissent	lx-enfouir-verb
+enfuie	lx-enfuir-verb
+enfuit	lx-enfuir-verb
+engage	lx-engager-verb
+engagements	lx-engagement-noun
+engager	
+engagez	lx-engager-verb
+engagé	lx-engager-verb
+engraissent	lx-engraisser-verb
+engraisser	lx-entrer-verb
+enivrer	
+enivrez	lx-enivrer-verb
+enjeu	
+enjeux	enjeu
+enlever	
+enlevé	lx-enlever-verb
+enlevée	lx-enlever-verb
+enlève	lx-enlever-verb
+ennemi	
+ennemie	lx-ennemi-noun
+ennemis	lx-ennemi-noun
+ennui	
+ennuie	lx-ennuyer-verb
+ennuient	lx-ennuyer-verb
+ennuiera	lx-ennuyer-verb
+ennuierait	lx-ennuyer-verb
+ennuis	lx-ennui-noun
+ennuya	lx-ennuyer-verb
+ennuyais	lx-ennuyer-verb
+ennuyer	
+ennuyeux	
+ennuyé	lx-ennuyer-verb lx-ennuye-adj
+enquête	lx-enquete-noun lx-enqueter-verb
+enregistrer	
+enrhumer	
+enrichi	lx-enrichir-verb
+enroula	lx-enrouler-verb
+enseignant	lx-enseignant-noun lx-enseigner-verb
+enseignante	lx-enseignant-noun
+enseigne	lx-enseigne-noun lx-enseigner-verb
+enseignement	
+enseigner	
+ensemble	lx-ensemble-adv lx-ensemble-noun
+ensuite	
+entassés	lx-entasser-verb
+entend	lx-entendre-verb
+entendait	lx-entendre-verb
+entende	lx-entendre-verb
+entendent	lx-entendre-verb
+entendez	lx-entendre-verb
+entendis	lx-entendre-verb
+entendit	lx-entendre-verb
+entendra	lx-entendre-verb
+entendre	
+entends	lx-entendre-verb
+entendu	lx-entendre-verb lx-entendu-adj
+entendue	lx-entendre-verb lx-entendu-adj
+entente	
+enter	
+enterré	lx-enterrer-verb
+entier	
+entiers	lx-entier-adj
+entité	
+entités	lx-entite-noun
+entière	lx-entier-adj
+entièrement	
+entières	lx-entier-adj
+entoure	lx-entourer-verb
+entourer	
+entouré	lx-entourer-verb
+entourée	lx-entourer-verb
+entra	lx-entrer-verb
+entrailles	
+entrant	lx-entrer-verb lx-entrant-adj lx-entrant-noun
+entraîne	lx-entrainer-verb
+entraînement	
+entraînent	lx-entrainer-verb
+entraîner	
+entraîneur	
+entraîné	lx-entrainer-verb
+entraînée	lx-entrainer-verb
+entre	* lx-entrer-verb
+entremêlés	lx-entremeler-verb
+entreprendre	
+entreprise	lx-entreprise-noun lx-entreprendre-verb
+entreprises	lx-entreprise-noun lx-entreprendre-verb
+entrepôt	
+entrer	
+entres	lx-entrer-verb
+entretenaient	lx-entretenir-verb
+entretenait	lx-entretenir-verb
+entretenir	
+entretien	
+entretiens	lx-entretien-noun lx-entretenir-verb
+entretient	lx-entretenir-verb
+entrevue	lx-entrevue-noun lx-entrevoir-verb
+entrez	lx-entrer-verb
+entrèrent	lx-entrer-verb
+entré	lx-entrer-verb
+entrée	lx-entree-noun lx-entrer-verb
+entrées	lx-entree-noun lx-entrer-verb
+entrés	lx-entrer-verb
+entêtement	
+envahi	lx-envahir-verb
+envahir	
+enveloppaient	lx-envelopper-verb
+enveloppait	lx-envelopper-verb
+enveloppe	lx-enveloppe-noun lx-envelopper-verb
+enveloppent	lx-envelopper-verb
+envelopper	
+enveloppé	lx-envelopper-verb
+envers	* lx-envers-noun
+enviable	
+envie	lx-envie-noun lx-envier-verb
+envient	lx-envier-verb
+envier	
+envies	lx-envie-noun lx-envier-verb
+envieux	
+environ	
+envièrent	lx-envier-verb
+enviée	lx-envier-verb
+envoie	lx-envoyer-verb
+envoies	lx-envoyer-verb
+envolé	lx-envoler-verb
+envolées	lx-envoler-verb lx-envolee-noun
+envoya	lx-envoyer-verb
+envoyait	lx-envoyer-verb
+envoyant	lx-envoyer-verb
+envoyer	
+envoyez	lx-envoyer-verb
+envoyé	lx-envoyer-verb lx-envoye-noun
+envoyée	lx-envoyer-verb lx-envoye-noun
+ermite	
+erreur	
+erreurs	lx-erreur-noun
+es	lx-etre-verb
+escalier	
+escaliers	lx-escalier-noun
+escape	
+esclavage	
+esclave	
+esclaves	lx-esclave-noun
+espace	lx-espace-noun lx-espacer-verb
+espacées	lx-espacer-verb lx-espace-adj
+espagnol	
+espoir	
+espoirs	lx-espoir-noun
+esprit	
+esprits	lx-esprit-noun
+espèce	
+espère	lx-esperer-verb
+espérait	lx-esperer-verb
+espérance	
+espérances	lx-esperance-noun
+espérant	lx-esperer-verb
+espérer	
+essai	
+essaieriez	lx-essayer-verb
+essaies	lx-essayer-verb
+essais	lx-essai-noun
+essayage	
+essayait	lx-essayer-verb
+essayer	
+essayé	lx-essayer-verb
+essence	
+essentiel	
+essentiels	lx-essentiel-adj
+essor	
+essuyant	lx-essuyer-verb
+est	lx-etre-verb lx-est-noun
+estime	lx-estime-noun lx-estimer-verb
+estimer	
+ethnique	
+eu	lx-avoir-verb
+euphémisme	
+eurent	lx-avoir-verb
+euro	
+euros	lx-euro-noun
+eusse	lx-avoir-verb
+eussent	lx-avoir-verb
+eussiez	lx-avoir-verb
+eussé	lx-avoir-verb
+eut	lx-avoir-verb
+ex	
+exact	
+exactement	
+exactes	lx-exact-adj
+exacts	lx-exact-adj
+exagérer	
+exagéré	lx-exagerer-verb
+examen	
+examens	lx-examen-noun
+examine	lx-examiner-verb
+excellence	
+excellent	lx-excellent-adj lx-exceller-verb
+excellente	lx-excellent-adj
+excellentes	lx-excellent-adj
+exception	
+exceptionnelle	lx-exceptionnel-adj
+exceptions	lx-exception-noun lx-excepter-verb
+excepté	* lx-excepter-verb
+excessif	
+excessive	lx-excessif-adj
+excite	lx-exciter-verb
+excité	lx-exciter-verb lx-excite-adj
+excitée	lx-exciter-verb lx-excite-adj
+exclamation	
+excusait	lx-excuser-verb
+excuse	lx-excuser-verb lx-excuse-noun
+excuser	
+excuserait	lx-excuser-verb
+excuses	lx-excuse-noun lx-excuser-verb
+excusez	lx-excuser-verb
+excusez-moi	
+excusât	lx-excuser-verb
+excès	
+exemple	
+exemples	lx-exemple-noun
+exerce	lx-exercer-verb
+exercer	
+exercice	
+exercée	lx-exercer-verb
+exerçaient	lx-exercer-verb
+exhibition	
+exhumée	lx-exhumer-verb
+exige	lx-exiger-verb
+exigeait	lx-exiger-verb
+exiger	
+exil	
+exile	lx-exiler-verb
+exilé	lx-exiler-verb lx-exile-noun
+existait	lx-exister-verb
+existe	lx-exister-verb
+existence	
+existera	lx-exister-verb
+exotiques	lx-exotique-adj
+expert	
+experts	lx-expert-noun
+explication	
+expliquait	lx-expliquer-verb
+explique	lx-expliquer-verb
+expliquer	
+expliquez	lx-expliquer-verb
+expliqué	lx-expliquer-verb
+explosion	
+expo	
+expose	lx-exposer-verb
+exposé	lx-exposer-verb lx-expose-noun lx-expose-adj
+express	lx-express-adj lx-express-noun
+expresses	lx-expres-adj
+expression	
+expressions	lx-expression-noun
+expriment	lx-exprimer-verb
+exprimer	
+exprimé	lx-exprimer-verb
+exprès	lx-expres-adj lx-expres-adv
+expédierons	lx-expedier-verb
+expédition	
+expérience	
+expérimentés	lx-experimente-adj lx-experimenter-verb
+exquis	
+extase	
+extra	lx-extra-adj lx-extra-noun
+extraordinaire	
+extraordinaires	lx-extraordinaire-adj
+extravagance	
+extrémités	lx-extremite-noun
+extrême	
+extrêmement	
+extérieur	
+extérieurs	lx-exterieur-noun
+exécuter	
+exécutrice	lx-executeur-noun
+eût	lx-avoir-verb
+eûtes	lx-avoir-verb
+fable	
+fables	tp-fable
+fabriquer	
+fac	
+face	
+faces	lx-face-noun
+facile	
+facilement	
+facilite	lx-faciliter-verb
+facteur	
+facture	lx-facture-noun lx-facturer-verb
+faculté	
+facultés	lx-faculte-noun
+fade	lx-fade-adj lx-fader-verb
+fades	lx-fade-adj
+faible	lx-faible-adj lx-faible-noun
+faibles	lx-faible-adj lx-faible-noun
+faiblesse	
+failli	lx-faillir-verb lx-failli-noun
+faillir	
+faim	
+faire	
+fais	lx-faire-verb
+faisaient	lx-faire-verb
+faisais	lx-faire-verb
+faisait	lx-faire-verb
+faisant	lx-faire-verb
+faisiez	lx-faire-verb
+faisons	lx-faire-verb
+fait	lx-faire-verb lx-fait-noun lx-fait-adj
+faite	lx-faire-verb lx-fait-adj
+faites	lx-faire-verb lx-fait-adj
+faits	lx-fait-noun lx-faire-verb lx-fait-adj
+fallait	lx-falloir-verb
+falloir	
+fallu	lx-falloir-verb
+fallut	lx-falloir-verb
+familiale	lx-familial-adj
+familiarisé	lx-familiariser-verb
+familier	
+familiers	lx-familier-adj
+familière	lx-familier-adj
+famille	
+familles	lx-famille-noun
+famine	
+fan	
+fanatisme	
+fane	lx-fane-noun lx-faner-verb
+faner	
+fange	
+fantastiques	lx-fantastique-adj
+fantôme	
+fanées	lx-faner-verb lx-fane-adj
+faque	
+far	
+fardeau	
+farine	
+fasse	lx-faire-verb
+fassent	lx-faire-verb
+fasses	lx-faire-verb
+fassiez	lx-faire-verb
+fat	
+fatalité	
+fate	lx-fat-adj
+fatigant	
+fatigante	lx-fatigant-adj
+fatiguant	lx-fatiguer-verb
+fatigue	lx-fatigue-noun lx-fatiguer-verb
+fatigué	lx-fatiguer-verb lx-fatigue-adj
+fatiguée	lx-fatiguer-verb lx-fatigue-adj
+fatigués	lx-fatigue-adj lx-fatiguer-verb
+faubourg	
+faubourgs	lx-faubourg-noun
+fauché	lx-faucher-verb lx-fauche-adj
+faudra	lx-falloir-verb
+faudrait	lx-falloir-verb
+fausse	lx-faux-adj lx-fausser-verb
+faut	lx-falloir-verb
+faute	lx-faute-noun lx-fauter-verb
+fauteuil	
+fauteuils	lx-fauteuil-noun
+faux	lx-faux-adj lx-faux-noun lx-faux-adv
+faveur	
+favori	
+favorise	lx-favoriser-verb
+favoriser	
+favorisé	lx-favoriser-verb
+façon	
+façons	lx-facon-noun
+feeling	
+feelings	lx-feeling-noun
+femme	
+femmes	lx-femme-noun
+fendre	
+fenêtre	
+fenêtres	lx-fenetre-noun
+fer	
+fera	lx-faire-verb
+ferai	lx-faire-verb
+ferais	lx-faire-verb
+ferait	lx-faire-verb
+feras	lx-faire-verb
+feriez	lx-faire-verb
+ferma	lx-fermer-verb
+fermaient	lx-fermer-verb
+ferme	lx-ferme-noun lx-fermer-verb lx-ferme-adj *
+fermement	
+fermentation	
+fermer	
+fermeture	
+fermeté	
+fermière	lx-fermier-noun lx-fermier-adj
+fermé	lx-fermer-verb
+fermée	lx-fermer-verb
+fermées	lx-fermer-verb
+feront	lx-faire-verb
+fers	lx-fer-noun
+festin	
+festival	
+festivals	lx-festival-noun
+feu	lx-feu-noun lx-feu-adj
+feuillage	
+feuille	
+feuilles	lx-feuille-noun
+feutre	
+fiancé	lx-fiance-noun lx-fiancer-verb
+ficelle	lx-ficelle-noun lx-ficeler-verb
+fiction	
+fidèle	lx-fidele-adj lx-fidele-noun
+fidélité	
+fier	lx-fier-adj lx-fier-verb
+fiers	lx-fier-adj
+figure	lx-figure-noun lx-figurer-verb
+figures	lx-figure-noun lx-figurer-verb
+figées	lx-figer-verb lx-fige-adj
+fil	
+file	lx-filer-verb lx-file-noun
+filer	
+filet	
+filets	lx-filet-noun
+fille	
+filles	lx-fille-noun
+film	
+films	lx-film-noun
+filmé	lx-filmer-verb
+filou	
+fils	lx-fils-noun lx-fil-noun
+fin	lx-fin-noun lx-fin-adj *
+final	lx-final-adj lx-final-noun
+finale	lx-final-adj lx-finale-noun
+finalement	
+finance	lx-finance-noun lx-financer-verb
+financement	
+fine	lx-fin-adj lx-fine-noun
+finesse	
+fini	lx-finir-verb lx-fini-adj
+finies	lx-finir-verb lx-fini-adj
+finir	
+finira	lx-finir-verb
+finirai	lx-finir-verb
+finirait	lx-finir-verb
+finiras	lx-finir-verb
+finirons	lx-finir-verb
+finiront	lx-finir-verb
+finis	lx-finir-verb lx-fini-adj
+finissaient	lx-finir-verb
+finissais	lx-finir-verb
+finisse	lx-finir-verb
+finissent	lx-finir-verb
+finissiez	lx-finir-verb
+finissons	lx-finir-verb
+finit	lx-finir-verb
+fins	lx-fin-noun lx-fin-adj
+fiole	
+firent	lx-faire-verb
+fit	lx-faire-verb
+fixe	lx-fixe-adj lx-fixer-verb
+fixer	
+fixées	lx-fixer-verb
+fixés	lx-fixer-verb
+fière	lx-fier-adj
+fièvre	
+flairait	lx-flairer-verb
+flairer	
+flambeau	
+flamme	
+flanc	
+flancs	lx-flanc-noun
+flanquaient	lx-flanquer-verb
+flanquer	
+flatte	lx-flatter-verb
+flatteur	
+fleur	
+fleuriste	
+fleurs	lx-fleur-noun
+fleuve	
+fleuves	lx-fleuve-noun
+flipper	lx-flipper-verb tp-flipper
+flippé	lx-flipper-verb
+flips	lx-flip-noun
+flot	
+floues	lx-flou-adj lx-flouer-verb
+flow	
+flèche	
+fléau	
+fléaux	lx-fleau-noun
+foi	
+fois	
+folie	
+folle	lx-fou-adj lx-fou-noun
+follement	
+folles	lx-fou-adj lx-fou-noun
+fonctionne	lx-fonctionner-verb
+fonctions	lx-fonction-noun
+fond	lx-fond-noun lx-fondre-verb
+fondait	lx-fonder-verb
+fondamentale	lx-fondamental-adj
+fondamentales	lx-fondamental-adj
+fondateur	
+fondements	lx-fondement-noun
+fonder	
+fondre	
+fonds	lx-fonds-noun lx-fondre-verb
+fondé	lx-fonder-verb lx-fonde-adj
+fondée	lx-fonder-verb lx-fonde-adj
+fondées	lx-fonder-verb lx-fonde-adj
+font	lx-faire-verb
+fontaine	
+foot	
+football	
+force	lx-force-noun lx-forcer-verb *
+forces	lx-force-noun lx-forcer-verb
+forcée	lx-forcer-verb lx-force-adj
+forcés	lx-forcer-verb lx-force-adj
+forestier	
+forgeant	lx-forger-verb
+forgeron	
+forma	lx-former-verb
+formation	
+forme	lx-forme-noun lx-former-verb
+formel	
+formelle	lx-formel-adj
+forment	lx-former-verb
+former	
+formes	lx-forme-noun lx-former-verb
+formidable	
+formula	lx-formuler-verb
+formulaire	
+formulas	lx-formuler-verb
+formule	lx-formule-noun lx-formuler-verb
+formuler	
+formules	lx-formule-noun lx-formuler-verb
+formé	lx-former-verb
+fort	lx-fort-adv lx-fort-adj lx-fort-noun
+forte	lx-fort-adj *
+fortes	lx-fort-adj
+forts	lx-fort-adj lx-fort-noun
+fortune	
+forum	
+força	lx-forcer-verb
+forçat	
+forçats	lx-forcat-noun
+forêt	
+forêts	lx-foret-noun
+fossé	
+fou	lx-fou-adj lx-fou-noun
+foudre	
+foule	lx-foule-noun lx-fouler-verb
+fouler	
+four	
+fourmi	
+fourmis	lx-fourmi-noun
+fournier	
+fournir	
+fourrure	
+fourrures	lx-fourrure-noun
+fourré	lx-fourrer-verb lx-fourre-noun
+foyer	
+foyers	lx-foyer-noun
+fragile	
+fragments	lx-fragment-noun
+frais	lx-frais-adj lx-frais-noun *
+fraises	lx-fraise-noun
+franchement	
+franchirent	lx-franchir-verb
+franchise	lx-franchise-noun lx-franchiser-verb
+franchissait	lx-franchir-verb
+francs	lx-franc-noun lx-franc-adj
+français	
+française	lx-francais-adj
+frappa	lx-frapper-verb
+frappait	lx-frapper-verb
+frappant	lx-frapper-verb lx-frappant-adj
+frappe	lx-frapper-verb lx-frappe-noun
+frapper	
+frappez	lx-frapper-verb
+frappé	lx-frapper-verb lx-frappe-adj
+fraternité	
+fraîcheur	
+freins	lx-frein-noun
+frette	
+fric	
+frigo	
+frimousses	lx-frimousse-noun
+fripon	lx-fripon-noun lx-fripon-adj
+frisson	
+frissonnai	lx-frissonner-verb
+frissonner	
+frisée	lx-frise-adj lx-friser-verb
+frisés	lx-frise-adj lx-friser-verb
+frites	lx-frite-noun
+frivole	
+froid	lx-froid-adj lx-froid-noun
+froide	lx-froid-adj
+froissé	lx-froisser-verb lx-froisse-adj
+fromage	
+fromages	lx-fromage-noun
+front	
+frontières	lx-frontiere-noun
+frotta	lx-frotter-verb
+frottait	lx-frotter-verb
+frotte	lx-frotter-verb
+frotter	
+fruit	
+fruitier	
+fruits	lx-fruit-noun
+frère	
+frères	lx-frere-noun
+frémir	
+fréquence	
+fréquentent	lx-frequenter-verb
+frôla	lx-froler-verb
+frôler	
+fui	lx-fuir-verb
+fuient	lx-fuir-verb
+fuir	
+fuis	lx-fuir-verb
+fuit	lx-fuir-verb
+full	
+fumaient	lx-fumer-verb
+fumais	lx-fumer-verb
+fume	lx-fumer-verb
+fumer	
+fumeuse	lx-fumeur-noun lx-fumeux-adj
+fumier	
+fumée	lx-fumee-noun lx-fume-adj lx-fumer-verb
+furent	lx-etre-verb
+furie	
+furieuse	lx-furieux-adj
+furieux	
+fus	lx-etre-verb
+fuseau	
+fuseaux	lx-fuseau-noun
+fusil	
+fussent	lx-etre-verb
+fut	lx-etre-verb
+futur	
+future	lx-futur-noun
+futures	lx-futur-noun
+futurs	lx-futur-noun
+fâchait	lx-facher-verb
+fâche	lx-facher-verb
+fâcher	
+fâché	lx-facher-verb lx-fache-adj
+fâchée	lx-facher-verb lx-fache-adj
+fâchés	lx-facher-verb lx-fache-adj
+fèves	lx-feve-noun
+fécondité	
+fédéral	
+fée	
+fées	lx-fee-noun
+félicitations	lx-felicitation-noun
+félicite	lx-feliciter-verb
+félicité	lx-feliciter-verb lx-felicite-noun
+féminin	
+féminins	lx-feminin-adj
+février	
+fête	lx-fete-noun lx-feter-verb
+fêtes	lx-fete-noun lx-feter-verb
+fêtée	lx-feter-verb
+fît	lx-faire-verb
+fût	lx-etre-verb lx-fut-noun
+gageons	lx-gager-verb
+gager	
+gagerais	lx-gager-verb
+gageure	
+gagnais	lx-gagner-verb
+gagnait	lx-gagner-verb
+gagne	lx-gagner-verb
+gagner	
+gagneras	lx-gagner-verb
+gagné	lx-gagner-verb
+gai	
+gaieté	
+gaillarde	lx-gaillard-adj lx-gaillard-noun
+gain	
+gais	lx-gai-adj
+galanterie	
+galanteries	lx-galanterie-noun
+galants	lx-galant-adj
+galerie	
+galeries	lx-galerie-noun
+galette	
+gambader	
+gant	
+gants	lx-gant-noun
+garage	
+garagiste	
+garantie	lx-garantie-noun lx-garanti-adj lx-garantir-verb
+garantit	lx-garantir-verb
+gardait	lx-garder-verb
+garde	lx-garde-noun lx-garder-verb
+garder	
+garderai	lx-garder-verb
+gardes	lx-garde-noun lx-garder-verb
+gardez	lx-garder-verb
+gardé	lx-garder-verb
+gardée	lx-garder-verb
+gare	lx-gare-noun lx-garer-verb
+garou	
+garçon	
+garçons	lx-garcon-noun
+garés	lx-garer-verb
+gauche	lx-gauche-noun lx-gauche-adj
+gaulois	
+gave	lx-gaver-verb
+gazon	
+gelée	lx-gelee-noun lx-geler-verb
+gelées	lx-geler-verb lx-gelee-noun
+gelés	lx-gele-adj lx-geler-verb
+gendarmes	lx-gendarme-noun
+genoux	lx-genou-noun
+genre	
+genres	lx-genre-noun
+gens	
+gentil	lx-gentil-adj lx-gentil-noun
+gentille	lx-gentil-adj
+gentilles	lx-gentil-adj
+gentillesse	
+gentils	lx-gentil-adj lx-gentil-noun
+gentleman	
+gentlemen	lx-gentleman-noun
+germaine	lx-germain-adj
+germe	lx-germe-noun lx-germer-verb
+germer	
+geste	
+girl	
+girls	lx-girl-noun
+givre	lx-givre-noun lx-givrer-verb
+glace	lx-glace-noun lx-glacer-verb
+glacée	lx-glace-adj lx-glacer-verb
+glacées	lx-glace-adj lx-glacer-verb
+glaçons	lx-glacon-noun lx-glacer-verb
+glissa	lx-glisser-verb
+glissant	lx-glisser-verb lx-glissant-adj
+glisse	lx-glisser-verb lx-glisse-noun
+glisser	
+gloire	
+glorieuse	lx-glorieux-adj
+glorieux	
+glorifier	
+gluten	
+go	
+goal	
+goals	lx-goal-noun
+golf	
+gonfle	lx-gonfler-verb
+gonfler	
+gorge	lx-gorge-noun lx-gorger-verb
+gorgée	lx-gorgee-noun lx-gorger-verb
+gospel	
+gouffre	
+gouffres	lx-gouffre-noun
+gourde	
+gourdes	lx-gourde-noun
+gourmande	lx-gourmand-adj
+gourmandes	lx-gourmand-adj
+goutte	lx-goutte-noun * lx-goutter-verb
+gouttes	lx-goutte-noun lx-goutter-verb
+gouvernant	lx-gouverner-verb
+gouvernement	
+gouvernemental	
+gouvernements	lx-gouvernement-noun
+gouverner	
+gouverné	lx-gouverner-verb
+goût	
+goûtait	lx-gouter-verb
+goûter	lx-gouter-verb lx-gouter-noun
+gracieuse	lx-gracieux-adj
+gracieux	
+grain	
+grains	lx-grain-noun
+grammaire	
+grammes	lx-gramme-noun
+grand	lx-grand-adj lx-grand-noun *
+grand-mère	
+grand-père	
+grande	lx-grand-adj lx-grand-noun
+grandes	lx-grand-adj lx-grand-noun
+grandiose	
+grandir	
+grandit	lx-grandir-verb
+grands	lx-grand-adj lx-grand-noun
+graphique	lx-graphique-noun lx-graphique-adj
+gras	lx-gras-adj lx-gras-noun *
+grasses	lx-gras-adj
+gratuit	
+gratuite	lx-gratuit-adj
+grave	lx-grave-adj lx-graver-verb
+gravement	
+graver	
+graves	lx-grave-adj lx-graver-verb
+grec	
+green	
+grelottant	lx-grelotter-verb
+grelotter	
+grenier	
+greniers	lx-grenier-noun
+grenouille	
+grief	
+griffes	lx-griffe-noun lx-griffer-verb
+grille	lx-grille-noun lx-griller-verb
+grille-pain	
+grimaces	lx-grimace-noun lx-grimacer-verb
+grimpe	lx-grimper-verb
+gris	
+grisée	lx-griser-verb
+grive	
+gronder	
+grondé	lx-gronder-verb
+gros	lx-gros-adj lx-gros-noun *
+grosse	lx-gros-adj lx-grosse-noun lx-gros-noun
+grosses	lx-gros-adj lx-grosse-noun lx-gros-noun
+grossier	
+grossiers	lx-grossier-adj
+grotte	
+grouille	lx-grouiller-verb
+grouiller	
+groupe	lx-groupe-noun lx-grouper-verb
+groupes	lx-groupe-noun
+grâce	* lx-grace-noun
+grâces	lx-grace-noun
+grève	
+grèves	lx-greve-noun
+gré	
+guerre	
+guerres	lx-guerre-noun
+gueule	lx-gueule-noun lx-gueuler-verb
+guichet	
+guide	lx-guide-noun lx-guider-verb
+guider	
+guides	lx-guide-noun lx-guider-verb
+guillemets	lx-guillemet-noun
+guirlandes	lx-guirlande-noun
+guise	
+guitare	
+guère	
+gâteau	
+gâteaux	lx-gateau-noun
+gère	lx-gerer-verb
+géant	
+géants	lx-geant-adj
+gémir	
+gémit	lx-gemir-verb
+génial	
+géniaux	lx-genial-adj
+génie	
+général	lx-general-noun lx-general-adj
+générale	lx-general-adj lx-general-noun
+généralement	
+générales	lx-general-adj lx-general-noun
+généreuse	lx-genereux-adj
+généreux	
+géranium	
+gérer	
+géré	lx-gerer-verb
+gênait	lx-gener-verb
+gêne	lx-gener-verb gene-embarrassment
+gêner	
+gênes	lx-gener-verb gene-embarrassment
+gîte	
+habiles	lx-habile-adj
+habille	lx-habiller-verb
+habiller	
+habillez	lx-habiller-verb
+habillé	lx-habiller-verb lx-habille-adj
+habillée	lx-habiller-verb lx-habille-adj
+habit	
+habitais	lx-habiter-verb
+habitait	lx-habiter-verb
+habitante	lx-habitant-noun
+habitants	lx-habitant-noun
+habite	lx-habiter-verb
+habitent	lx-habiter-verb
+habiter	
+habiteras	lx-habiter-verb
+habites	lx-habiter-verb
+habitez	lx-habiter-verb
+habitons	lx-habiter-verb
+habits	lx-habit-noun
+habitude	
+habituerait	lx-habituer-verb
+habituât	lx-habituer-verb
+habité	lx-habiter-verb
+hachette	
+haie	
+haillon	
+haillons	lx-haillon-noun
+haine	
+hais	lx-hair-verb
+hait	lx-hair-verb
+haleine	
+hall	
+halles	lx-halle-noun
+hand	
+hante	lx-hanter-verb
+happening	
+hard	
+harder	
+hardi	
+hareng	
+harengs	lx-hareng-noun
+harmonie	
+hasard	
+hausse	lx-hausse-noun lx-hausser-verb
+haut	lx-haut-noun lx-haut-adv lx-haut-adj
+haute	lx-haut-adj lx-haute-noun
+hautement	
+hautes	lx-haut-adj
+hauts	lx-haut-adj lx-haut-noun
+haïr	
+haïssaient	lx-hair-verb
+haïssez	lx-hair-verb
+haïssons	lx-hair-verb
+henry	
+herbe	
+herbes	lx-herbe-noun
+hercule	
+hercules	lx-hercule-noun
+heure	
+heures	lx-heure-noun
+heureuse	lx-heureux-adj
+heureusement	
+heureux	
+heurte	lx-heurter-verb
+heurter	
+heurté	lx-heurter-verb
+hibou	
+hier	
+hirondelle	lx-hirondelle-noun lx-hirondeau-noun
+histoire	
+histoires	lx-histoire-noun
+historienne	lx-historien-noun
+hit	
+hiver	
+hiérarchie	
+hobbies	lx-hobby-noun
+holding	
+hommages	lx-hommage-noun
+homme	
+hommes	lx-homme-noun
+honneur	
+honnête	
+honnêtes	lx-honnete-adj
+honorable	
+honoré	lx-honorer-verb
+honte	
+honteux	
+horaire	lx-horaire-noun lx-horaire-adj
+horaires	lx-horaire-noun lx-horaire-adj
+horizon	
+horloge	
+horreur	
+horreurs	lx-horreur-noun
+horrible	
+horriblement	
+hospice	
+hospices	lx-hospice-noun
+hospitalier	
+hostile	
+hostiles	lx-hostile-adj
+hot	
+house	
+houx	
+huis	
+humain	
+humaine	lx-humain-adj
+humaines	lx-humain-adj
+humanitaire	
+humanité	
+humble	
+humeur	
+humide	
+humides	lx-humide-adj
+humiliant	lx-humiliant-adj lx-humilier-verb
+humiliation	
+humilié	lx-humilier-verb
+humour	
+hurlement	
+huée	lx-huer-verb lx-huee-noun
+huées	lx-huer-verb lx-huee-noun
+hymne	
+hyperbole	
+hypothèses	lx-hypothese-noun
+hâte	lx-hate-noun lx-hater-verb
+hâter	
+hâtons	lx-hater-verb
+hâtées	lx-hater-verb
+héberger	
+hélas	* lx-heler-verb
+héritage	
+héritière	lx-heritier-noun
+héritières	lx-heritier-noun
+héros	
+héroïque	
+héroïquement	
+hésitait	lx-hesiter-verb
+hésitant	lx-hesiter-verb lx-hesitant-adj
+hésitante	lx-hesitant-adj
+hésite	lx-hesiter-verb
+hôpital	
+hôte	
+hôtel	
+hôtes	lx-hote-noun
+ici	lx-ici-adv *
+ici-bas	
+identité	
+idiot	
+idéal	
+idée	
+idées	lx-idee-noun
+if	
+ignorance	
+ignorant	lx-ignorer-verb lx-ignorant-adj
+ignore	lx-ignorer-verb
+ignorer	
+illusion	
+illusoire	
+illégalité	
+image	lx-image-noun lx-imager-verb
+imaginaire	
+imaginaires	lx-imaginaire-adj
+imaginait	lx-imaginer-verb
+imagination	
+imagine	lx-imaginer-verb
+imaginent	lx-imaginer-verb
+imaginer	
+imagées	lx-image-adj lx-imager-verb
+imbécile	
+imitation	
+immaculés	lx-immacule-adj
+immense	
+immensité	
+immeubles	lx-immeuble-noun
+imminent	
+imminente	lx-imminent-adj
+immobile	
+immortel	
+immortelle	lx-immortel-adj
+immuable	
+immuables	lx-immuable-adj
+immédiat	
+immédiatement	
+imparfait	lx-imparfait-adj lx-imparfait-noun
+imparfaites	lx-imparfait-adj
+impatiemment	
+impatience	
+impatient	
+impatiente	lx-impatient-adj lx-impatienter-verb
+imperceptible	
+imperceptibles	lx-imperceptible-adj
+implication	
+importance	
+important	lx-important-adj lx-importer-verb
+importantes	lx-important-adj
+importants	lx-important-adj
+importe	lx-importer-verb
+importune	lx-importuner-verb lx-importun-adj
+impossibilité	
+impossible	
+impossibles	lx-impossible-adj
+imposteur	
+imposé	lx-imposer-verb lx-impose-adj
+impression	
+imprimer	
+imprimerie	
+imprimées	lx-imprimer-verb
+imprévue	lx-imprevu-adj
+impuissants	lx-impuissant-adj
+impératif	
+impôt	
+impôts	lx-impot-noun
+inacceptable	
+inachevé	
+inattaquable	
+incendie	lx-incendie-noun lx-incendier-verb
+incident	
+incises	lx-inciser-verb
+inclina	lx-incliner-verb
+inclus	lx-inclure-verb lx-inclus-adj
+incomplet	
+inconnu	
+inconnue	lx-inconnu-noun
+inconnues	lx-inconnu-noun
+inconnus	lx-inconnu-noun
+inconscient	lx-inconscient-adj lx-inconscient-noun
+inconstante	lx-inconstant-adj
+inconvénients	lx-inconvenient-noun
+incroyable	lx-incroyable-adj lx-incroyable-noun
+indemnisation	
+index	
+indicatif	lx-indicatif-noun lx-indicatif-adj
+indications	lx-indication-noun
+indicative	lx-indicatif-adj
+indifférentes	lx-indifferent-adj
+indifférents	lx-indifferent-adj
+indignaient	lx-indigner-verb
+indignation	
+indique	lx-indiquer-verb
+indirect	
+indirectes	lx-indirect-adj
+indispensable	
+individu	
+individus	lx-individu-noun
+indivisible	
+industrie	
+indéfinissable	
+indéniable	
+indépendamment	
+indépendance	
+indépendant	
+indépendantes	lx-independant-adj
+inestimables	lx-inestimable-adj
+inexplicable	
+inexpliqué	
+infect	
+infecte	lx-infect-adj lx-infecter-verb
+infecter	
+infection	
+infects	lx-infect-adj
+infecté	lx-infecter-verb
+infectée	lx-infecter-verb
+infeste	lx-infester-verb
+infester	
+infesté	lx-infester-verb
+infestée	lx-infester-verb
+infidélité	
+infini	lx-infini-noun lx-infini-adj
+infinie	lx-infini-adj
+infiniment	
+infirme	lx-infirme-adj lx-infirmer-verb
+infirmier	
+infirmière	lx-infirmier-noun
+influence	lx-influence-noun lx-influencer-verb
+information	
+informations	lx-information-noun
+informatique	lx-informatique-noun lx-informatique-adj
+informe	lx-informer-verb
+informels	lx-informel-adj
+infortune	
+infortunés	lx-infortune-adj
+infraction	
+infusion	
+inférieure	lx-inferieur-adj
+infériorité	
+ingrat	
+ingénieur	
+ingénieure	lx-ingenieur-noun
+ingénu	
+iniquité	
+iniquités	lx-iniquite-noun
+initiatives	lx-initiative-noun
+initier	
+initié	lx-initier-verb
+injures	lx-injure-noun
+injuriée	lx-injurier-verb
+injuste	
+injustement	
+injustice	
+injustices	lx-injustice-noun
+innocence	
+innocent	
+innocents	lx-innocent-adj
+innombrable	
+inoffensif	
+inoffensifs	lx-inoffensif-adj
+inouïe	lx-inoui-adj
+inquiet	
+inquisition	
+inquiète	lx-inquieter-verb lx-inquiet-adj
+inquiètent	lx-inquieter-verb
+inquiètes	lx-inquieter-verb lx-inquiet-adj
+inquiétait	lx-inquieter-verb
+inquiéter	
+inquiétez	lx-inquieter-verb
+inquiétude	
+inquiété	lx-inquieter-verb
+insaisissable	
+inscription	
+inscriptions	lx-inscription-noun
+inscrire	
+inscrites	lx-inscrire-verb
+insectes	lx-insecte-noun
+insensé	
+insensée	lx-insense-adj
+insensées	lx-insense-adj
+insert	
+insignifiant	
+insistait	lx-insister-verb
+insiste	lx-insister-verb
+insister	
+insisterait	lx-insister-verb
+insisté	lx-insister-verb
+inspecteur	
+inspection	
+inspire	lx-inspirer-verb
+inspirer	
+inspires	lx-inspirer-verb
+installer	
+instant	lx-instant-noun lx-instant-adj
+instants	lx-instant-noun lx-instant-adj
+instinct	
+institutions	lx-institution-noun
+instruction	
+instructions	lx-instruction-noun
+instruire	
+instrument	
+instruments	lx-instrument-noun
+insuffisant	
+insuffisante	lx-insuffisant-adj
+insuffisants	lx-insuffisant-adj
+insulte	lx-insulte-noun lx-insulter-verb
+intellectuelles	lx-intellectuel-adj
+intelligence	
+intelligent	
+intensifs	lx-intensif-adj
+intention	
+intentions	lx-intention-noun lx-intenter-verb
+interchangeable	
+interdire	
+interdit	lx-interdire-verb lx-interdit-adj lx-interdit-noun
+interdits	lx-interdit-adj lx-interdire-verb lx-interdit-noun
+international	
+internet	
+interrogent	lx-interroger-verb
+interroger	
+interruption	
+intervalles	intervalle
+intervenante	lx-intervenant-noun
+interview	
+intime	
+intimes	lx-intime-adj
+intimité	
+intoxication	
+introduction	
+introduire	
+introduis	lx-introduire-verb
+introduisez	lx-introduire-verb
+introduit	lx-introduire-verb
+intrusive	lx-intrusif-adj
+intéressant	lx-interessant-adj lx-interesser-verb
+intéresse	lx-interesser-verb
+intéressent	lx-interesser-verb
+intérieur	
+intérieurement	
+intérêt	
+intérêts	lx-interet-noun
+inutile	
+inutiles	lx-inutile-adj
+invention	
+inverse	lx-inverse-noun lx-inverser-verb
+inversion	
+investigation	
+investir	
+invincible	
+invisible	
+invisibles	lx-invisible-adj
+invitation	
+invitations	lx-invitation-noun
+invite	lx-inviter-verb
+invitent	lx-inviter-verb
+inviter	
+invité	lx-inviter-verb lx-invite-noun
+invitée	lx-inviter-verb lx-invite-noun
+invités	lx-invite-noun lx-inviter-verb
+involontaires	lx-involontaire-adj
+invoquer	
+inédites	lx-inedit-adj
+inégale	lx-inegal-adj
+inégalité	
+inégalités	tp-inegalite
+inévitables	lx-inevitable-adj
+ions	lx-ion-noun
+ira	lx-aller-verb
+irai	lx-aller-verb
+irais	lx-aller-verb
+irait	lx-aller-verb
+ironie	
+irons	lx-aller-verb
+irriter	
+irrité	lx-irriter-verb
+irruption	
+irréguliers	lx-irregulier-adj
+isole	lx-isoler-verb
+isolé	lx-isole-adj lx-isoler-verb
+issue	lx-issue-noun lx-issu-adj
+italien	
+italienne	lx-italien-adj
+ivoire	
+ivre	
+ivresse	
+jackpot	
+jacques	
+jade	
+jadis	
+jaillir	
+jalouse	lx-jaloux-adj lx-jalouser-verb
+jalouses	lx-jaloux-adj lx-jalouser-verb
+jalousie	
+jaloux	
+jamais	
+jambes	lx-jambe-noun
+jambon	
+janvier	
+japon	
+japonais	
+jardin	
+jargon	
+jaser	
+jaune	
+jazz	
+jean	
+jeanne	lx-jean-noun
+jeta	lx-jeter-verb
+jetait	lx-jeter-verb
+jetant	lx-jeter-verb
+jeter	
+jetez	lx-jeter-verb
+jette	lx-jeter-verb
+jettent	lx-jeter-verb
+jetée	lx-jeter-verb lx-jetee-noun
+jeudi	
+jeune	
+jeunes	lx-jeune-adj
+jeunesse	
+jeux	lx-jeu-noun
+ji	
+joaillier	
+job	
+jobs	une-job
+joie	
+joindre	
+joins	lx-joindre-verb
+joint	lx-joint-noun lx-joindre-verb
+joke	
+joli	
+jolie	lx-joli-adj
+jolies	lx-joli-adj
+jouais	lx-jouer-verb
+joue	lx-jouer-verb lx-joue-noun
+jouent	lx-jouer-verb
+jouer	
+joues	lx-joue-noun lx-jouer-verb
+joueurs	lx-joueur-noun
+joueuse	lx-joueur-noun
+joug	
+jouir	
+jouissait	lx-jouir-verb
+jouissance	
+jouissant	lx-jouir-verb
+jouit	lx-jouir-verb
+jour	
+journal	
+journalisme	
+journaliste	
+journalistes	lx-journaliste-noun
+journaux	lx-journal-noun
+journée	
+journées	lx-journee-noun
+jours	lx-jour-noun
+jouât	lx-jouer-verb
+joué	lx-jouer-verb lx-joue-adj
+jouée	lx-jouer-verb lx-joue-adj
+jovial	
+joviales	lx-jovial-adj
+joyeuse	lx-joyeux-adj
+joyeux	
+judiciaire	
+judicieuse	lx-judicieux-adj
+judicieux	
+juge	lx-juge-noun lx-juger-verb
+juger	
+jugera	lx-juger-verb
+juges	lx-juge-noun lx-juger-verb
+jugez	lx-juger-verb
+jugé	lx-juger-verb lx-juge-adj
+jugées	lx-juger-verb lx-juge-adj
+juillet	
+juin	
+juive	lx-juif-adj lx-juif-noun
+jules	
+julien	
+jumeaux	lx-jumeau-noun
+jungle	
+jupes	lx-jupe-noun
+jura	lx-jurer-verb
+juraient	lx-jurer-verb
+jurait	lx-jurer-verb
+jure	lx-jurer-verb
+jurer	
+juridique	
+jury	
+juré	lx-jurer-verb lx-jure-noun
+jurée	lx-jurer-verb lx-jure-noun
+jus	
+jusque-là	
+juste	lx-juste-adj lx-juste-adv lx-juste-noun
+justement	
+justes	lx-juste-adj lx-juste-noun
+justice	
+justificatif	
+justification	
+justifiée	lx-justifier-verb
+keuf	
+kid	
+kilo	
+kilomètres	lx-kilometre-noun
+kilos	lx-kilo-noun
+la	* lx-la-noun
+label	
+labeur	
+labour	
+laboureur	
+labours	lx-labour-noun
+lac	
+lace	lx-lacer-verb
+laces	lx-lacer-verb
+ladies	lx-lady-noun
+lady	
+laid	
+laide	lx-laid-adj
+laideur	
+laine	
+lais	lx-lai-adj
+laissa	lx-laisser-verb
+laissant	lx-laisser-verb
+laisse	lx-laisser-verb lx-laisse-noun
+laissent	lx-laisser-verb
+laisser	
+laissera	lx-laisser-verb
+laisserais	lx-laisser-verb
+laisserait	lx-laisser-verb
+laissez	lx-laisser-verb
+laissons	lx-laisser-verb
+laissé	lx-laisser-verb
+laissée	lx-laisser-verb
+laissées	lx-laisser-verb
+laissés	lx-laisser-verb
+lait	
+laitière	lx-laitier-adj lx-laitier-noun
+lamentable	
+lampe	
+lance	lx-lancer-verb lx-lance-noun
+lancement	
+lancer	lx-lancer-verb lx-lancer-noun
+lancé	lx-lancer-verb
+lancés	lx-lancer-verb
+land	
+lande	
+landes	lx-lande-noun
+lands	lx-land-noun
+langage	
+langages	lx-langage-noun
+langue	
+langues	lx-langue-noun
+languir	
+languis	lx-languir-verb
+lanière	
+lanières	lx-laniere-noun
+lapin	
+laquais	
+lard	
+large	lx-large-adj lx-large-noun
+larges	lx-large-adj lx-large-noun
+larmes	lx-larme-noun
+las	
+latin	lx-latin-noun lx-latin-adj
+latitude	
+latter	
+laurent	lx-laurer-verb
+lava	lx-laver-verb
+lavait	lx-laver-verb
+lave	lx-laver-verb lx-lave-noun
+lave-vaisselle	
+laver	
+lavé	lx-laver-verb
+lavée	lx-laver-verb
+laïque	
+leader	
+lecteur	
+lecteurs	lx-lecteur-noun
+lecture	
+lectures	lx-lecture-noun
+legs	
+lendemain	
+lent	
+lente	lx-lent-adj lx-lente-noun
+lentement	
+lenteur	
+lentille	
+lessive	lx-lessive-noun lx-lessiver-verb
+lest	
+lettre	
+lettres	lx-lettre-noun
+leva	lx-lever-verb
+levait	lx-lever-verb
+lever	lx-lever-verb lx-lever-noun
+levé	lx-lever-verb
+levés	lx-lever-verb
+leçon	
+leçons	lx-lecon-noun
+liberté	
+libertés	lx-liberte-noun
+libraire	
+librairie	
+libre	
+librement	
+libres	lx-libre-adj
+libère	lx-liberer-verb
+libérer	
+libéré	lx-liberer-verb lx-libere-adj
+libérée	lx-liberer-verb lx-libere-adj
+licence	
+lie	lx-lier-verb lx-lie-noun
+liens	lx-lien-noun
+lies	lx-lier-verb lx-lie-noun
+lieu	
+lieutenant	
+lieutenant-colonel	
+lieux	lx-lieu-noun
+lift	
+lifts	lx-lift-noun
+light	
+ligne	lx-ligne-noun lx-ligner-verb
+like	
+likes	lx-like-noun
+lime	lx-lime-noun lx-limer-verb
+limite	lx-limite-noun lx-limiter-verb
+limiter	
+limites	lx-limite-noun lx-limiter-verb
+limité	lx-limiter-verb lx-limite-adj
+limitée	lx-limiter-verb lx-limite-adj
+limités	lx-limite-adj lx-limiter-verb
+linge	
+lion	
+lions	lx-lion-noun lx-lier-verb
+liqueurs	lx-liqueur-noun
+lire	lx-lire-verb lx-lire-noun
+lis	lx-lire-verb lx-lis-noun
+lisais	lx-lire-verb
+lisait	lx-lire-verb
+lisant	lx-lire-verb
+lisière	
+listing	
+lit	lx-lit-noun lx-lire-verb
+litige	
+lits	lx-lit-noun
+littéraire	
+littéraires	lx-litteraire-adj
+live	
+lives	lx-live-noun
+living	
+livraison	
+livre	le-la-livre lx-livrer-verb
+livres	le-la-livre lx-livrer-verb
+lièvre	
+liée	lx-lier-verb
+liés	lx-lier-verb
+local	lx-local-adj lx-local-noun
+locales	lx-local-adj
+locataire	
+location	
+loge	lx-loge-noun lx-loger-verb
+logement	
+logiciel	
+logique	lx-logique-adj lx-logique-noun
+loi	
+loin	
+lois	lx-loi-noun
+loisir	
+loisirs	lx-loisir-noun
+long	lx-long-adj lx-long-noun *
+longe	lx-longer-verb
+longer	
+longs	lx-long-adj lx-long-noun
+longtemps	
+longue	lx-long-adj
+longues	lx-long-adj
+longueur	
+look	
+looks	lx-look-noun
+loose	
+lors	
+lot	
+loterie	
+loto	
+lots	lx-lot-noun
+loua	lx-louer-verb
+louable	
+louait	lx-louer-verb
+louanges	lx-louange-noun
+louche	lx-louche-adj lx-loucher-verb
+louer	
+loulou	
+louons	lx-louer-verb
+loup	
+loup-garou	
+lourd	lx-lourd-adj *
+lourde	lx-lourd-adj lx-lourder-verb
+louée	lx-louer-verb
+love	lx-lover-verb
+lover	
+loves	lx-lover-verb
+loyal	
+loyaux	lx-loyal-adj
+loyer	
+loyers	lx-loyer-noun
+lu	lx-lire-verb
+lue	lx-lire-verb
+lueur	
+lugubre	
+lui	* lx-luire-verb
+luire	
+luisants	lx-luisant-adj
+luit	lx-luire-verb
+lumière	
+lumières	lx-lumiere-noun
+lunch	
+lundi	
+lundis	lx-lundi-noun
+lune	
+lunettes	lx-lunette-noun
+lustre	lx-lustre-noun lx-lustrer-verb
+lut	lx-lire-verb lx-lut-noun
+lutte	lx-lutte-noun lx-lutter-verb
+luxe	lx-luxe-noun lx-luxer-verb
+luxes	lx-luxe-noun lx-luxer-verb
+lycée	
+lycées	lx-lycee-noun
+lyre	
+lyres	lx-lyre-noun
+lyrique	
+là	
+là-bas	
+là-dessus	
+là-haut	
+lâche	lx-lacher-verb lx-lache-adj
+lâches	lx-lache-adj lx-lacher-verb
+lèpre	
+lèse	lx-leser-verb
+lève	lx-lever-verb
+lèves	lx-lever-verb
+lèvres	lx-levre-noun
+léger	
+légers	lx-leger-adj
+légion	
+législateur	
+législateurs	lx-legislateur-noun
+législatif	
+législative	lx-legislatif-adj
+légitime	lx-legitime-adj lx-legitimer-verb
+légumes	lx-legume-noun
+légère	lx-leger-adj
+machinalement	
+machination	
+machinations	lx-machination-noun
+machine	lx-machine-noun lx-machiner-verb
+machines	lx-machine-noun lx-machiner-verb
+macère	lx-macerer-verb
+macérer	
+madame	
+madeleine	
+madeleines	lx-madeleine-noun
+mademoiselle	
+magasin	
+magasiner	
+magasins	lx-magasin-noun
+magazine	
+magicien	
+magie	
+magique	
+magiques	lx-magique-adj
+magistral	
+magistrate	lx-magistrat-noun
+magistrates	lx-magistrat-noun
+magistrature	
+magnifique	
+magnifiques	lx-magnifique-adj
+mai	
+maid	
+maigre	
+maigrit	lx-maigrir-verb
+mail	
+maille	
+main	
+mains	lx-main-noun
+maintenant	lx-maintenant-adv lx-maintenir-verb
+maintenir	
+maintenu	lx-maintenir-verb
+maire	
+mairie	
+maison	
+maisonnette	
+maisons	lx-maison-noun
+majesté	
+majeur	
+majeurs	lx-majeur-adj
+major	
+majorité	
+mal	lx-mal-adv lx-mal-noun lx-mal-adj
+malade	lx-malade-adj lx-malade-noun
+malades	lx-malade-noun lx-malade-adj
+maladie	
+maladroites	lx-maladroit-adj
+maladroits	lx-maladroit-adj
+male	lx-mal-adj
+malheur	
+malheureuse	lx-malheureux-adj
+malheureusement	
+malheureux	
+malheurs	lx-malheur-noun
+malice	
+malin	lx-malin-adj lx-malin-noun
+maman	
+mamie	
+management	
+manager	
+mandai	lx-mander-verb
+mandat	
+mandate	lx-mandater-verb
+mandats	lx-mandat-noun
+mander	
+mange	lx-manger-verb
+mangea	lx-manger-verb
+mangeait	lx-manger-verb
+mangeant	lx-manger-verb
+manger	lx-manger-verb lx-manger-noun
+mangerait	lx-manger-verb
+mangeriez	lx-manger-verb
+manges	lx-manger-verb
+mangeur	
+mangez	lx-manger-verb
+mangé	lx-manger-verb
+mangée	lx-manger-verb
+mangés	lx-manger-verb
+manifestants	lx-manifestant-noun
+manifestation	
+manifestations	lx-manifestation-noun
+manifester	
+manifestée	lx-manifester-verb
+manière	
+manqua	lx-manquer-verb
+manquait	lx-manquer-verb
+manque	lx-manquer-verb lx-manque-noun
+manquent	lx-manquer-verb
+manquer	
+manques	lx-manquer-verb lx-manque-noun
+manqué	lx-manquer-verb lx-manque-adj
+manteau	
+manuel	lx-manuel-noun lx-manuel-adj
+maquis	
+marais	
+marathon	
+marbre	
+marc	
+marchais	lx-marcher-verb
+marchait	lx-marcher-verb
+marchand	lx-marchand-noun lx-marchand-adj
+marchandage	
+marchandages	lx-marchandage-noun
+marchandant	lx-marchander-verb
+marchande	lx-marchand-noun lx-marchand-adj lx-marchander-verb
+marchands	lx-marchand-noun lx-marchand-adj
+marchant	lx-marcher-verb lx-marchant-adj
+marche	lx-marcher-verb marche-walk
+marchent	lx-marcher-verb
+marcher	
+marcherai	lx-marcher-verb
+marches	marche-walk lx-marcher-verb
+marché	lx-marche-noun lx-marcher-verb
+marchés	lx-marche-noun lx-marcher-verb
+mardi	
+mardis	lx-mardi-noun
+mare	
+mari	
+maria	lx-marier-verb
+mariage	
+mariages	lx-mariage-noun
+marie	lx-marier-verb
+marier	
+marierai	lx-marier-verb
+mariner	
+marines	lx-marine-noun lx-mariner-verb
+marins	lx-marin-noun lx-marin-adj
+maritime	
+marié	lx-marier-verb lx-marie-adj lx-marie-noun
+mariée	lx-marier-verb lx-marie-noun lx-marie-adj
+mariés	lx-marier-verb lx-marie-noun lx-marie-adj
+mark	
+marketing	
+marks	lx-mark-noun
+marque	lx-marque-noun lx-marquer-verb
+marquer	
+marques	lx-marque-noun lx-marquer-verb
+marquis	
+marqué	lx-marquer-verb
+marquée	lx-marquer-verb
+marraine	
+marron	lx-marron-adj lx-marron-noun
+mars	
+martial	
+martin	
+martyrisé	lx-martyriser-verb
+martyrisés	lx-martyriser-verb
+martyrs	lx-martyr-noun
+masculin	
+masculine	lx-masculin-adj
+masqué	lx-masque-adj lx-masquer-verb
+masse	lx-masse-noun lx-masser-verb
+masses	lx-masse-noun lx-masser-verb
+massif	
+massue	
+master	
+masters	lx-master-noun
+match	
+matches	lx-match-noun lx-matcher-verb
+mate	lx-mater-verb
+maternité	
+matin	
+matins	lx-matin-noun
+matinée	
+matière	
+matériel	lx-materiel-noun lx-materiel-adj
+maudite	lx-maudit-adj
+maudits	lx-maudit-adj
+mauvais	lx-mauvais-adj *
+mauvaise	lx-mauvais-adj
+mauvaises	lx-mauvais-adj
+maux	lx-mal-noun
+maxime	
+maçons	lx-macon-noun
+maître	
+maîtres	lx-maitre-noun
+maîtresse	
+maîtrise	lx-maitrise-noun lx-maitriser-verb
+maîtriser	
+mec	
+meeting	
+meetings	lx-meeting-noun
+meilleur	lx-meilleur-noun *
+meilleure	lx-meilleur-noun
+meilleurs	lx-meilleur-noun
+membre	
+membres	lx-membre-noun
+menace	lx-menace-noun lx-menacer-verb
+menaces	lx-menace-noun lx-menacer-verb
+mendiant	lx-mendiant-noun lx-mendier-verb
+mendiants	lx-mendiant-noun
+mendier	
+mener	
+mens	lx-mentir-verb
+mensonges	lx-mensonge-noun
+ment	lx-mentir-verb
+mental	
+mentales	lx-mental-adj
+menteur	lx-menteur-noun lx-menteur-adj
+menteuses	lx-menteur-adj lx-menteur-noun
+menti	lx-mentir-verb
+mention	
+mentir	
+menu	lx-menu-noun *
+mer	
+merci	
+mercredi	
+mers	lx-mer-noun
+merveille	
+merveilles	lx-merveille-noun
+merveilleuse	lx-merveilleux-adj
+merveilleuses	lx-merveilleux-adj
+merveilleux	
+message	
+messagerie	
+messages	lx-message-noun
+messe	
+messieurs	lx-monsieur-noun
+mesure	lx-mesure-noun lx-mesurer-verb
+mesurer	
+mesures	lx-mesure-noun lx-mesurer-verb
+met	lx-mettre-verb
+mets	lx-mettre-verb lx-mets-noun
+mettait	lx-mettre-verb
+mettant	lx-mettre-verb
+mette	lx-mettre-verb
+mettent	lx-mettre-verb
+mettons	lx-mettre-verb
+mettrai	lx-mettre-verb
+mettras	lx-mettre-verb
+mettre	
+meubles	lx-meuble-noun
+meuf	
+meunier	
+meure	lx-mourir-verb
+meurent	lx-mourir-verb
+meurs	lx-mourir-verb
+meurt	lx-mourir-verb
+meurtres	lx-meurtre-noun
+meurtrier	lx-meurtrier-noun lx-meurtrier-adj
+meurtrir	
+microscope	
+midi	lx-midi-noun *
+miette	
+miettes	lx-miette-noun
+mieux	lx-mieux-adv lx-mieux-noun
+mignon	lx-mignon-adj lx-mignon-noun
+milieu	lx-milieu-noun *
+militaire	
+militaires	lx-militaire-adj
+mille	* lx-mille-noun
+milliers	lx-millier-noun
+million	
+mime	lx-mime-noun lx-mimer-verb
+mimer	
+mina	lx-miner-verb
+mince	
+mine	lx-mine-noun lx-miner-verb
+ministre	
+ministres	lx-ministre-noun
+ministère	
+minuit	
+minuscule	
+minuscules	lx-minuscule-adj
+minute	lx-minute-noun lx-minuter-verb
+minutes	lx-minute-noun lx-minuter-verb
+miracle	
+miraculeuse	lx-miraculeux-adj
+mirant	lx-mirer-verb
+mirent	lx-mettre-verb lx-mirer-verb
+mirer	
+miroir	
+miroirs	lx-miroir-noun
+mis	lx-mettre-verb
+mise	lx-mettre-verb lx-mise-noun lx-miser-verb
+miser	
+mises	lx-mettre-verb lx-mise-noun lx-miser-verb
+misses	lx-mettre-verb
+mission	
+misère	
+misères	lx-misere-noun
+misérable	lx-miserable-adj lx-miserable-noun
+misérablement	
+misérables	lx-miserable-adj lx-miserable-noun
+miséricorde	
+mit	lx-mettre-verb
+mix	lx-mix-noun *
+mixes	lx-mixer-verb
+mode	
+modernes	lx-moderne-adj
+modes	le-la-mode
+modeste	
+modestes	lx-modeste-adj
+modestie	
+modération	
+modéré	lx-modere-adj lx-moderer-verb
+modérés	lx-modere-adj lx-moderer-verb
+moelleux	
+moi	* lx-moi-noun
+moindre	
+moineaux	lx-moineau-noun
+moins	lx-moins-adv lx-moins-noun
+mois	
+moisi	lx-moisir-verb lx-moisi-noun lx-moisi-adj
+moisson	
+moissons	lx-moisson-noun
+moitié	lx-moitie-noun *
+molle	lx-mou-adj
+moment	
+moments	lx-moment-noun
+momie	
+monarque	
+monceau	
+monceaux	lx-monceau-noun
+monde	lx-monde-noun lx-monder-verb
+mondes	lx-monde-noun
+monnaie	lx-monnaie-noun lx-monnayer-verb
+monologue	
+monotone	
+monseigneur	
+monsieur	
+monstre	
+monstres	lx-monstre-noun
+monta	lx-monter-verb
+montagne	
+montagnes	lx-montagne-noun
+montaient	lx-monter-verb
+montait	lx-monter-verb
+montant	lx-monter-verb lx-montant-noun
+monte	lx-monter-verb
+montent	lx-monter-verb
+monter	
+montra	lx-montrer-verb
+montrait	lx-montrer-verb
+montre	lx-montrer-verb lx-montre-noun
+montre-la-moi	lx-montrer-verb
+montrent	lx-montrer-verb
+montrer	
+montré	lx-montrer-verb
+montrées	lx-montrer-verb
+monté	lx-monter-verb lx-monte-adj
+montée	lx-monter-verb lx-montee-noun lx-monte-adj
+montés	lx-monter-verb lx-monte-adj
+monument	
+moquait	lx-moquer-verb
+moque	lx-moquer-verb lx-moque-noun
+moqueur	
+moqueurs	lx-moqueur-adj
+moqué	lx-moquer-verb
+moquées	lx-moquer-verb
+moral	lx-moral-noun lx-moral-adj
+morale	lx-morale-noun lx-moral-adj
+morales	lx-moral-adj lx-morale-noun
+moralité	
+moraux	lx-moral-adj lx-moral-noun
+morceau	
+morceaux	lx-morceau-noun
+mordre	
+mordu	lx-mordre-verb
+more	
+mores	lx-more-noun
+morne	
+mort	lx-mort-noun lx-mourir-verb lx-mort-adj
+morte	lx-mourir-verb lx-mort-adj lx-mort-noun
+mortel	
+mortels	lx-mortel-adj
+morts	lx-mort-noun lx-mourir-verb lx-mort-adj
+mot	
+motivation	
+mots	lx-mot-noun
+mouche	lx-mouche-noun lx-moucher-verb
+moucherons	lx-moucheron-noun lx-moucher-verb
+mouches	lx-mouche-noun lx-moucher-verb
+mouchoir	
+mouillés	lx-mouille-adj lx-mouiller-verb
+moule	lx-moule-noun lx-mouler-verb
+mouler	
+moulin	
+moulés	lx-mouler-verb
+mourait	lx-mourir-verb
+mourir	
+mourrai	lx-mourir-verb
+mourut	lx-mourir-verb
+mousquetaire	
+mousquetaires	lx-mousquetaire-noun
+mousse	lx-mousse-noun lx-mousser-verb
+mousser	
+moutons	lx-mouton-noun
+mouvement	
+mouvements	lx-mouvement-noun
+moyen	lx-moyen-noun lx-moyen-adj
+moyens	lx-moyen-noun lx-moyen-adj
+muet	
+muettes	lx-muet-adj
+mule	
+multiplieront	lx-multiplier-verb
+multiplié	lx-multiplier-verb
+multipliés	lx-multiplier-verb
+multitude	
+mur	
+murailles	lx-muraille-noun
+murmurant	lx-murmurer-verb lx-murmurant-adj
+murmure	lx-murmure-noun lx-murmurer-verb
+murmures	lx-murmure-noun lx-murmurer-verb
+murs	lx-mur-noun
+muse	lx-muse-noun lx-muser-verb
+musical	
+musicien	
+musiciens	lx-musicien-noun
+musique	
+must	
+musée	lx-musee-noun lx-muser-verb
+mute	lx-muter-verb
+mutiler	
+mutilé	lx-mutiler-verb lx-mutile-adj
+mutuellement	
+myope	
+mystère	
+mystérieux	
+mât	
+mâts	mat-mast
+mène	lx-mener-verb
+mère	
+mères	lx-mere-noun
+mécanique	lx-mecanique-adj lx-mecanique-noun
+méchamment	
+méchanceté	
+méchant	lx-mechant-adj lx-mechant-noun
+méchante	lx-mechant-adj
+méchantes	lx-mechant-adj
+médecin	
+médecine	
+médias	lx-media-noun
+médiocre	
+méfiance	
+méfie	lx-mefier-verb
+mélancolie	
+mélange	lx-melange-noun lx-melanger-verb
+mélanges	lx-melange-noun lx-melanger-verb
+mémoire	
+mémoires	le-la-memoire
+ménage	lx-menage-noun lx-menager-verb
+ménagers	lx-menager-adj
+ménages	lx-menage-noun lx-menager-verb
+mépris	lx-mepris-noun lx-meprendre-verb
+méprise	lx-mepriser-verb lx-meprise-noun
+mérite	lx-meriter-verb lx-merite-noun
+mériter	
+méritez	lx-meriter-verb
+méritât	lx-meriter-verb
+mérité	lx-meriter-verb
+métamorphose	lx-metamorphose-noun lx-metamorphoser-verb
+métamorphoses	lx-metamorphose-noun lx-metamorphoser-verb
+métaphore	
+méthode	
+méthodes	lx-methode-noun
+métier	
+métiers	lx-metier-noun
+métro	
+météo	
+mêle	lx-meler-verb
+mêlée	lx-meler-verb lx-melee-noun
+même	lx-meme-adv lx-meme-adj *
+mêmes	lx-meme-adj *
+mûres	lx-mur-adj
+mœurs	
+nage	lx-nage-noun lx-nager-verb
+nager	
+naguère	
+nain	
+naissance	
+naissent	lx-naitre-verb
+naissez	lx-naitre-verb
+naissiez	lx-naitre-verb
+nappe	lx-nappe-noun lx-napper-verb
+naquit	lx-naitre-verb
+narine	
+narrateur	
+narration	
+narrative	lx-narratif-adj
+natation	
+natif	
+nation	
+national	
+nationale	lx-national-adj lx-nationale-noun
+nationales	lx-national-adj lx-nationale-noun
+nationalité	
+nationalités	tp-nationalite
+nationaux	lx-national-adj
+nations	lx-nation-noun
+native	lx-natif-adj
+natives	lx-natif-adj
+nature	lx-nature-noun lx-nature-adj
+naturel	
+naturellement	
+naturelles	lx-naturel-adj
+naturels	lx-naturel-adj
+natures	lx-nature-noun
+naufrage	
+naval	
+navet	
+navigateur	
+navire	
+navires	lx-navire-noun
+naît	lx-naitre-verb
+naître	
+naïf	
+naïve	lx-naif-adj
+neck	
+neige	lx-neige-noun lx-neiger-verb
+neigeait	lx-neiger-verb
+neiger	
+neigé	lx-neiger-verb
+nerfs	lx-nerf-noun
+nerveux	
+net	lx-net-adj *
+nets	lx-net-adj
+nette	lx-net-adj
+neuf	* lx-neuf-adj
+neuve	lx-neuf-adj
+neuvième	
+news	
+nez	
+niaiser	
+nids	lx-nid-noun
+nie	lx-nier-verb
+nier	
+nique	lx-niquer-verb
+niqué	lx-niquer-verb
+niveau	
+noble	
+nobles	lx-noble-adj
+noblesse	
+noce	
+noces	lx-noce-noun
+noie	lx-noyer-verb
+noir	
+noire	lx-noir-adj lx-noire-noun
+noires	lx-noir-adj lx-noire-noun
+noirs	lx-noir-adj
+noisette	
+noix	
+nom	
+nombre	
+nombres	lx-nombre-noun
+nombreuses	lx-nombreux-adj
+nombreux	
+nominal	
+nommait	lx-nommer-verb
+nomme	lx-nommer-verb
+nommer	
+noms	lx-nom-noun
+non	lx-non-adv lx-non-noun *
+non-violent	
+nonobstant	
+nord	
+normal	
+normale	lx-normal-adj lx-normale-noun
+notable	
+notaire	
+notamment	
+note	lx-note-noun lx-noter-verb
+notes	lx-note-noun
+notice	
+notices	lx-notice-noun
+notion	
+nourri	lx-nourrir-verb lx-nourri-adj
+nourrir	
+nourriture	
+nouveau	lx-nouveau-adj lx-nouveau-noun
+nouveaux	lx-nouveau-adj lx-nouveau-noun
+nouvel	lx-nouveau-adj
+nouvelle	lx-nouveau-adj lx-nouvelle-noun lx-nouveau-noun
+nouvelles	lx-nouveau-adj lx-nouvelle-noun lx-nouveau-noun
+noué	lx-nouer-verb
+noyer	lx-noyer-verb tp-noyer
+noyés	lx-noyer-verb
+noël	
+nuage	
+nuages	lx-nuage-noun
+nuance	
+nuances	lx-nuance-noun
+nuancée	lx-nuance-adj
+nuancés	lx-nuance-adj
+nue	lx-nu-adj lx-nu-noun lx-nuer-verb
+nues	lx-nu-adj lx-nu-noun lx-nuer-verb
+nuisance	
+nuisible	lx-nuisible-adj lx-nuisible-noun
+nuisibles	lx-nuisible-adj lx-nuisible-noun
+nuit	lx-nuit-noun lx-nuire-verb
+nuits	lx-nuit-noun
+nul	* lx-nul-adj lx-nul-noun
+nulle	* lx-nul-adj
+numérique	
+numériques	lx-numerique-adj
+numéro	
+numéros	lx-numero-noun
+nuque	
+nurse	
+nuée	lx-nuee-noun lx-nuer-verb
+nuées	lx-nuee-noun
+né	lx-naitre-verb tp-ne
+néanmoins	
+nécessaire	lx-necessaire-adj lx-necessaire-noun
+nécessiteux	lx-necessiteux-noun lx-necessiteux-adj
+nécessité	lx-necessite-noun lx-necessiter-verb
+née	lx-naitre-verb tp-ne
+nées	lx-naitre-verb tp-ne
+néfaste	
+négation	
+négations	lx-negation-noun
+négligeant	lx-negliger-verb
+négligent	lx-negligent-adj lx-negliger-verb
+négociant	lx-negocier-verb lx-negociant-noun
+négociants	lx-negociant-noun
+négociations	lx-negociation-noun
+négocier	
+névrose	
+nœud	
+nœuds	lx-noeud-noun
+objectera	lx-objecter-verb
+objectif	lx-objectif-noun lx-objectif-adj
+objectifs	lx-objectif-noun lx-objectif-adj
+objection	
+objections	lx-objection-noun lx-objecter-verb
+objet	
+objets	lx-objet-noun
+obligation	
+obligations	lx-obligation-noun
+obligatoire	
+oblige	lx-obliger-verb
+obligeait	lx-obliger-verb
+obliger	
+obligé	lx-obliger-verb lx-oblige-adj
+obligée	lx-obliger-verb lx-oblige-adj
+obligés	lx-obliger-verb lx-oblige-adj
+obscur	
+obscure	lx-obscur-adj
+obscurité	
+observaient	lx-observer-verb
+observait	lx-observer-verb
+observe	lx-observer-verb
+obstacle	
+obstacles	lx-obstacle-noun
+obstinaient	lx-obstiner-verb
+obtenir	
+obtient	lx-obtenir-verb
+obéi	lx-obeir-verb
+obéir	
+obéiras	lx-obeir-verb
+obéissent	lx-obeir-verb
+obéit	lx-obeir-verb
+occasion	
+occasions	lx-occasion-noun
+occident	
+occupait	lx-occuper-verb
+occupations	lx-occupation-noun
+occupe	lx-occuper-verb
+occupent	lx-occuper-verb
+occuper	
+occupé	lx-occuper-verb lx-occupe-adj
+occupée	lx-occuper-verb lx-occupe-adj
+occupés	lx-occuper-verb lx-occupe-adj
+octobre	
+océan	
+odeur	
+odieuses	lx-odieux-adj
+odorant	
+offensé	lx-offenser-verb
+offensées	lx-offenser-verb
+offert	lx-offrir-verb
+offertes	lx-offrir-verb
+offerts	lx-offrir-verb
+office	
+offices	lx-office-noun
+officiel	
+officielle	lx-officiel-adj
+officielles	lx-officiel-adj
+officier	lx-officier-noun lx-officier-verb
+officiers	lx-officier-noun
+offrait	lx-offrir-verb
+offre	lx-offrir-verb lx-offre-noun
+offres	lx-offre-noun lx-offrir-verb
+offrir	
+ogre	
+oignon	
+oignons	lx-oignon-noun lx-oindre-verb
+oiseau	
+oiseaux	lx-oiseau-noun
+oisif	
+oisifs	lx-oisif-adj
+oisillons	lx-oisillon-noun
+olivier	
+ombre	lx-ombre-noun lx-ombrer-verb
+ombres	lx-ombre-noun lx-ombrer-verb
+once	
+onde	
+ongles	lx-ongle-noun
+ont	lx-avoir-verb
+open	
+opens	lx-open-noun
+opinion	
+opinions	lx-opinion-noun
+opposant	lx-opposer-verb lx-opposant-noun
+oppose	lx-opposer-verb
+opposer	
+opposez	lx-opposer-verb
+opposition	
+opposèrent	lx-opposer-verb
+opposée	lx-opposer-verb lx-oppose-adj
+oppresseur	
+oppression	
+oppriment	lx-opprimer-verb
+optimisme	
+optimiste	
+options	lx-option-noun lx-opter-verb
+opus	
+opère	lx-operer-verb
+opéra	lx-opera-noun lx-operer-verb
+opérer	
+or	or-metal *
+orage	
+oral	
+orange	lx-orange-noun lx-orange-adj
+ordinaire	lx-ordinaire-adj lx-ordinaire-noun
+ordinateur	
+ordonnance	
+ordonne	lx-ordonner-verb
+ordonnent	lx-ordonner-verb
+ordre	
+ordures	lx-ordure-noun
+oreille	
+oreilles	lx-oreille-noun
+orfèvres	lx-orfevre-noun
+organisation	
+organise	lx-organiser-verb
+organiser	
+organises	lx-organiser-verb
+organisé	lx-organiser-verb
+orgueil	
+orgueilleuse	lx-orgueilleux-adj
+orgueilleux	
+oriental	
+orientales	lx-oriental-adj
+original	lx-original-adj lx-original-noun
+origine	lx-origine-noun *
+originel	
+orpheline	lx-orphelin-noun
+orthographe	
+os	
+osait	lx-oser-verb
+ose	lx-oser-verb
+oser	
+oses	lx-oser-verb
+ouailles	lx-ouaille-noun
+oubliai	lx-oublier-verb
+oublie	lx-oublier-verb lx-oublie-noun
+oublier	
+oublierai	lx-oublier-verb
+oubliez	lx-oublier-verb
+oublié	lx-oublier-verb lx-oublie-adj
+oubliées	lx-oublier-verb lx-oublie-adj
+ouf	
+oui	
+ouin	
+ours	
+ourse	lx-ours-noun
+ourson	
+outil	
+outrage	lx-outrage-noun lx-outrager-verb
+outre	* lx-outre-noun lx-outrer-verb
+ouvert	lx-ouvrir-verb lx-ouvert-adj
+ouverte	lx-ouvert-adj lx-ouvrir-verb
+ouvertes	lx-ouvert-adj lx-ouvrir-verb
+ouverture	
+ouvrage	
+ouvraient	lx-ouvrir-verb
+ouvre	lx-ouvrir-verb
+ouvrent	lx-ouvrir-verb
+ouvres	lx-ouvrir-verb
+ouvrez	lx-ouvrir-verb
+ouvrier	lx-ouvrier-noun lx-ouvrier-adj
+ouvriers	lx-ouvrier-noun lx-ouvrier-adj
+ouvrir	
+ouvrit	lx-ouvrir-verb
+ouvrière	lx-ouvrier-adj lx-ouvriere-noun lx-ouvrier-noun
+oxymore	
+pacifique	
+pacte	
+page	
+pages	lx-page-noun
+paie	lx-payer-verb lx-paie-noun
+paiement	
+paient	lx-payer-verb
+paierai	lx-payer-verb
+paierez	lx-payer-verb
+paille	
+pain	
+pair	lx-pair-noun lx-pair-adj
+paire	lx-paire-noun lx-pair-adj
+pairs	lx-pair-noun lx-pair-adj
+paisible	
+paisibles	lx-paisible-adj
+paix	
+palace	
+palais	
+pale	
+pallient	lx-pallier-verb
+pallier	
+pamphlet	
+pamphlets	lx-pamphlet-noun
+pan	
+panache	
+pancakes	lx-pancake-noun
+pane	lx-paner-verb
+panic	
+panier	
+paniers	lx-panier-noun
+panne	
+panneau	
+panneaux	lx-panneau-noun
+pans	lx-pan-noun
+pantalon	
+panthéon	
+pantoufle	
+pantoufles	lx-pantoufle-noun
+pantoute	
+paon	
+papa	
+paperasse	
+paperasses	tp-paperasse
+papier	
+papiers	lx-papier-noun
+paquebot	
+paquet	
+par	* lx-par-noun
+par-ci	
+parade	lx-parader-verb
+paradis	
+paraissait	lx-paraitre-verb
+paraissent	lx-paraitre-verb
+paraissez	lx-paraitre-verb
+parait	lx-parer-verb
+parapluie	
+parasol	
+paraît	lx-paraitre-verb
+paraîtront	lx-paraitre-verb
+parc	
+parcours	lx-parcours-noun lx-parcourir-verb
+pardon	
+pardonner	
+pardonnez	lx-pardonner-verb
+pardonné	lx-pardonner-verb
+pardons	lx-pardon-noun
+pareil	lx-pareil-adj lx-pareil-adv
+pareille	lx-pareil-adj
+pareilles	lx-pareil-adj
+parent	lx-parent-noun lx-parent-adj lx-parer-verb
+parents	lx-parent-noun lx-parent-adj
+parer	
+parfait	lx-parfait-adj lx-parfaire-verb lx-parfait-noun
+parfaite	lx-parfait-adj lx-parfaire-verb lx-parfait-noun
+parfois	
+parfum	
+parfums	lx-parfum-noun
+parfumés	lx-parfume-adj lx-parfumer-verb
+pari	
+paria	lx-parier-verb lx-paria-noun
+parie	lx-parier-verb
+parier	
+paris	lx-pari-noun
+parié	lx-parier-verb
+parking	
+parkings	lx-parking-noun
+parla	lx-parler-verb
+parlaient	lx-parler-verb
+parlais	lx-parler-verb
+parlait	lx-parler-verb
+parlant	lx-parler-verb lx-parlant-adj
+parle	lx-parler-verb
+parlement	
+parlent	lx-parler-verb
+parler	lx-parler-verb lx-parler-noun
+parlerai	lx-parler-verb
+parleras	lx-parler-verb
+parleriez	lx-parler-verb
+parleront	lx-parler-verb
+parles	lx-parler-verb
+parlez	lx-parler-verb
+parlions	lx-parler-verb
+parlons	lx-parler-verb
+parlèrent	lx-parler-verb
+parlé	lx-parler-verb lx-parle-adj
+parlés	lx-parler-verb lx-parle-adj
+paroisse	
+parole	
+paroles	lx-parole-noun
+pars	lx-partir-verb
+part	lx-part-noun lx-partir-verb
+partage	lx-partager-verb lx-partage-noun
+partager	
+partagée	lx-partager-verb lx-partage-adj
+partaient	lx-partir-verb
+partant	lx-partir-verb lx-partant-adj
+partante	lx-partant-adj
+parte	lx-partir-verb
+partent	lx-partir-verb
+partes	lx-partir-verb
+partez	lx-partir-verb
+parti	lx-partir-verb lx-parti-noun lx-parti-adj
+participation	
+participe	lx-participer-verb lx-participe-noun
+participer	
+participes	lx-participer-verb lx-participe-noun
+particulier	lx-particulier-adj lx-particulier-noun
+particuliers	lx-particulier-adj lx-particulier-noun
+particulièrement	
+particulières	lx-particulier-adj lx-particulier-noun
+partie	lx-partie-noun lx-partir-verb
+partiel	
+parties	lx-partie-noun lx-partir-verb
+partiez	lx-partir-verb
+partions	lx-partir-verb
+partir	
+partira	lx-partir-verb
+partirai	lx-partir-verb
+partirais	lx-partir-verb
+partirait	lx-partir-verb
+partiras	lx-partir-verb
+partirent	lx-partir-verb
+partirez	lx-partir-verb
+partirons	lx-partir-verb
+partis	lx-partir-verb lx-parti-noun lx-parti-adj
+partisan	
+partisans	lx-partisan-noun
+partit	lx-partir-verb
+partons	lx-partir-verb
+partout	
+parts	lx-part-noun
+party	
+paru	lx-paraitre-verb
+parue	lx-paraitre-verb
+parure	
+parures	lx-parure-noun
+parut	lx-paraitre-verb
+parvenu	lx-parvenir-verb lx-parvenu-adj
+paré	lx-parer-verb lx-pare-adj
+parée	lx-parer-verb lx-pare-adj
+pas	lx-pas-adv lx-pas-noun
+pascal	
+passa	lx-passer-verb
+passage	
+passager	lx-passager-noun lx-passager-adj
+passagers	lx-passager-noun lx-passager-adj
+passages	lx-passage-noun
+passagère	lx-passager-adj lx-passager-noun
+passaient	lx-passer-verb
+passait	lx-passer-verb
+passant	lx-passer-verb lx-passant-noun lx-passant-adj
+passante	lx-passant-adj lx-passant-noun
+passants	lx-passant-noun lx-passant-adj
+passe	lx-passer-verb passe-pass
+passent	lx-passer-verb
+passeport	
+passer	lx-passer-verb lx-prendre-verb
+passera	lx-passer-verb
+passerai	lx-passer-verb
+passes	lx-passer-verb passe-pass
+passif	
+passion	
+passionnant	lx-passionnant-adj lx-passionner-verb
+passionnés	lx-passionne-adj lx-passionner-verb
+passions	lx-passion-noun lx-passer-verb
+passive	lx-passif-adj
+passives	lx-passif-adj
+passons	lx-passer-verb
+passé	lx-passer-verb lx-passe-noun lx-passe-adj *
+passés	lx-passer-verb lx-passe-adj lx-passe-noun
+pasteur	
+patch	
+paternel	
+paternelle	lx-paternel-adj
+patience	
+patient	lx-patient-noun lx-patient-adj
+patienter	
+patine	lx-patiner-verb lx-patine-noun
+patiner	
+patois	
+patrie	
+patrimoine	
+patriote	
+patriotes	lx-patriote-noun
+patriotiques	lx-patriotique-adj
+patriotisme	
+patron	
+pats	lx-pat-noun
+patte	
+pattes	lx-patte-noun
+pause	lx-pause-noun lx-pauser-verb
+pauvre	
+pauvres	lx-pauvre-adj
+pauvrette	lx-pauvret-noun
+pauvreté	
+pavé	lx-pave-noun lx-paver-verb
+payable	
+paye	lx-payer-verb lx-paye-noun
+payer	
+payerait	lx-payer-verb
+payez	lx-payer-verb
+payiez	lx-payer-verb
+payons	lx-payer-verb
+pays	
+paysage	
+paysan	
+payé	lx-payer-verb
+paître	
+peau	
+peigna	lx-peigner-verb
+peigner	
+peindre	
+peine	lx-peine-noun lx-peiner-verb
+peines	lx-peine-noun lx-peiner-verb
+peint	lx-peindre-verb
+peints	lx-peindre-verb
+peintures	lx-peinture-noun lx-peinturer-verb
+pelage	
+pelé	lx-peler-verb lx-pele-adj
+penalty	
+penche	lx-pencher-verb
+pencher	
+penché	lx-pencher-verb
+pendait	lx-pendre-verb
+pendant	* lx-pendant-adj lx-pendre-verb
+pendrai	lx-pendre-verb
+pendre	
+pendule	
+penny	
+pensa	lx-penser-verb
+pensais	lx-penser-verb
+pensait	lx-penser-verb
+pensant	lx-penser-verb lx-pensant-adj
+pense	lx-penser-verb
+pensent	lx-penser-verb
+penser	
+penses	lx-penser-verb
+pensez	lx-penser-verb
+pensionnaire	
+pensé	lx-penser-verb
+pensée	lx-pensee-noun lx-penser-verb
+pensées	lx-pensee-noun lx-penser-verb
+pente	
+people	
+perce	lx-percer-verb
+percher	
+perchoir	
+perché	lx-percher-verb
+perchée	lx-percher-verb
+percutés	lx-percuter-verb
+percée	lx-percer-verb lx-percee-noun
+perd	lx-perdre-verb
+perdait	lx-perdre-verb
+perdit	lx-perdre-verb
+perdons	lx-perdre-verb
+perdre	
+perdu	lx-perdre-verb lx-perdu-adj
+perdue	lx-perdre-verb lx-perdu-adj
+perdues	lx-perdu-adj lx-perdre-verb
+perdus	lx-perdre-verb lx-perdu-adj
+perfection	
+perfectionniste	
+perfectionné	lx-perfectionner-verb
+performance	
+perle	lx-perle-noun lx-perler-verb
+perles	lx-perle-noun
+permet	lx-permettre-verb
+permets	lx-permettre-verb
+permettait	lx-permettre-verb
+permettez	lx-permettre-verb
+permettre	
+permis	lx-permettre-verb lx-permis-noun
+permission	
+permit	lx-permettre-verb
+perpètre	lx-perpetrer-verb
+perpètrent	lx-perpetrer-verb
+perpétrer	
+perpétré	lx-perpetrer-verb
+perpétue	lx-perpetuer-verb
+perpétuel	
+perpétuelle	lx-perpetuel-adj
+perpétuent	lx-perpetuer-verb
+perpétuer	
+perpétué	lx-perpetuer-verb
+perron	
+persistent	lx-persister-verb
+personnage	
+personnages	lx-personnage-noun
+personne	* lx-personne-noun
+personnel	lx-personnel-adj lx-personnel-noun
+personnellement	
+personnes	lx-personne-noun
+perspective	lx-perspective-noun lx-perspectif-adj
+perspectives	lx-perspective-noun lx-perspectif-adj
+persuade	lx-persuader-verb
+persuader	
+persuaderiez	lx-persuader-verb
+persuadé	lx-persuader-verb
+persuasion	
+persuasive	lx-persuasif-adj
+persécuter	
+persécution	
+persécutions	lx-persecution-noun lx-persecuter-verb
+perte	
+perturbations	lx-perturbation-noun
+perturbé	lx-perturber-verb lx-perturbe-adj
+pervers	lx-pervers-noun lx-pervers-adj
+perverse	lx-pervers-adj lx-pervers-noun
+pesant	lx-peser-verb lx-pesant-adj
+pet	
+petit	lx-petit-adj lx-petit-noun *
+petit-déjeuner	
+petite	lx-petit-adj lx-petit-noun
+petite-fille	
+petites	lx-petit-adj lx-petit-noun
+petits	lx-petit-adj lx-petit-noun
+peu	lx-peu-noun lx-peu-adv
+peuplant	lx-peupler-verb
+peuple	lx-peuple-noun lx-peupler-verb
+peuples	lx-peuple-noun
+peupliers	lx-peuplier-noun
+peur	
+peut	lx-pouvoir-verb
+peut-être	
+peuvent	lx-pouvoir-verb
+peux	lx-pouvoir-verb
+pharmacie	
+philosophe	lx-philosophe-noun lx-philosopher-verb
+philosopher	
+philosophes	lx-philosophe-noun lx-philosopher-verb
+philosophie	
+philosophique	
+phone	
+phosphorescent	
+phosphorescente	lx-phosphorescent-adj
+photo	
+photos	lx-photo-noun
+phrase	
+phrases	lx-phrase-noun
+physiques	lx-physique-adj lx-physique-noun
+phénix	
+phénomène	
+piano	lx-piano-noun *
+piastre	
+piastres	lx-piastre-noun
+pic	
+pie	
+pied	
+pieds	lx-pied-noun
+pierre	
+pierres	lx-pierre-noun
+pieu	
+pieux	lx-pieux-adj lx-pieu-noun
+pignon	
+piles	lx-pile-noun lx-piler-verb
+pilote	lx-pilote-noun lx-piloter-verb
+pin	
+pins	lx-pin-noun
+pioche	lx-pioche-noun lx-piocher-verb
+pipe	lx-pipe-noun lx-piper-verb
+pique	lx-piquer-verb lx-pique-noun
+pique-nique	lx-pique-nique-noun lx-pique-niquer-verb
+pique-niqué	lx-pique-niquer-verb
+piquer	
+pirates	lx-pirate-noun lx-pirater-verb
+pire	
+pires	lx-pire-adj
+pis	* lx-pis-noun
+piscine	
+pistache	
+pistaches	lx-pistache-noun
+pistolets	lx-pistolet-noun
+pitch	
+pitié	
+pizza	
+pièce	
+pièces	lx-piece-noun
+piétonnes	tp-pieton
+placard	
+place	lx-place-noun lx-placer-verb
+placer	
+places	lx-place-noun lx-placer-verb
+placé	lx-placer-verb
+placée	lx-placer-verb
+plage	
+plaid	
+plaider	
+plaidez	lx-plaider-verb
+plaie	
+plaignait	lx-plaindre-verb
+plaindra	lx-plaindre-verb
+plaindre	
+plaine	
+plaint	lx-plaindre-verb
+plaintes	lx-plainte-noun lx-plaindre-verb
+plaints	lx-plaindre-verb
+plaira	lx-plaire-verb
+plaire	
+plaisanterie	
+plaisanteries	lx-plaisanterie-noun
+plaisantes	lx-plaisanter-verb lx-plaisant-adj
+plaisantez	lx-plaisanter-verb
+plaisent	lx-plaire-verb
+plaisir	
+plaisirs	lx-plaisir-noun
+plan	lx-plan-noun lx-plan-adj
+plancher	
+planchers	lx-plancher-noun
+planches	lx-planche-noun
+plane	lx-planer-verb lx-plan-adj
+planning	
+plans	lx-plan-noun lx-plan-adj
+plant	
+plante	lx-plante-noun lx-planter-verb
+plantes	lx-plante-noun lx-planter-verb
+plants	lx-plant-noun
+plantés	lx-planter-verb
+planète	
+plaqué	lx-plaquer-verb
+plat	lx-plat-noun lx-plat-adj
+plate	lx-plat-adj lx-plate-noun
+plateau	
+plats	lx-plat-noun lx-plat-adj
+plausible	
+plaça	lx-placer-verb
+plaît	lx-plaire-verb
+plein	lx-plein-adj * lx-plein-noun
+pleine	lx-plein-adj
+pleines	lx-plein-adj
+pleins	lx-plein-adj lx-plein-noun
+pleura	lx-pleurer-verb
+pleurait	lx-pleurer-verb
+pleure	lx-pleurer-verb
+pleurer	
+pleurez	lx-pleurer-verb
+pleurs	lx-pleur-noun
+pleuré	lx-pleurer-verb
+pleut	lx-pleuvoir-verb
+pleuvait	lx-pleuvoir-verb
+pleuve	lx-pleuvoir-verb
+pleuvoir	
+pleuvra	lx-pleuvoir-verb
+pleuvrait	lx-pleuvoir-verb
+plie	lx-plier-verb
+plier	
+plis	lx-pli-noun
+plomb	
+plombier	
+plongent	lx-plonger-verb
+plongé	lx-plonger-verb
+plot	
+plu	lx-pleuvoir-verb
+pluie	
+pluies	lx-pluie-noun
+plumage	
+plume	lx-plume-noun lx-plumer-verb
+plumes	lx-plume-noun lx-plumer-verb
+plus	lx-plus-adv lx-plus-noun lx-plaire-verb
+plutôt	
+pluvieux	
+poche	lx-poche-noun lx-pocher-verb
+poches	lx-poche-noun lx-pocher-verb
+poids	
+poil	
+poils	lx-poil-noun
+poing	
+poings	lx-poing-noun
+point	lx-point-noun lx-point-adv lx-poindre-verb
+pointe	lx-pointe-noun lx-pointer-verb
+pointer	
+pointez	lx-pointer-verb
+points	lx-point-noun
+pointure	
+poire	
+pois	
+poison	
+poisson	
+poissons	lx-poisson-noun
+poitrine	
+poli	lx-poli-adj lx-polir-verb
+police	lx-police-noun lx-policer-verb
+policier	lx-policier-noun lx-policier-adj
+policiers	lx-policier-noun lx-policier-adj
+policière	lx-policier-adj lx-policier-noun
+polie	lx-polir-verb lx-poli-adj
+polies	lx-poli-adj lx-polir-verb
+poliment	
+politesse	
+politique	lx-politique-noun lx-politique-adj
+politiques	lx-politique-adj lx-politique-noun
+pollution	
+pomme	lx-pomme-noun lx-pommer-verb
+pommes	lx-pomme-noun lx-pommer-verb
+pompe	lx-pompe-noun lx-pomper-verb
+pompier	
+ponctualité	
+pond	lx-pondre-verb
+ponds	lx-pondre-verb
+pont	
+pool	
+pope	
+populaire	
+populaires	lx-populaire-adj
+populations	lx-population-noun
+port	
+porta	lx-porter-verb
+portai	lx-porter-verb
+portait	lx-porter-verb
+portant	lx-porter-verb lx-portant-adj
+porte	lx-porte-noun lx-porter-verb
+portefeuille	
+porter	
+portes	lx-porte-noun lx-porter-verb
+portiez	lx-porter-verb
+portrait	
+ports	lx-port-noun
+porté	lx-porter-verb
+portées	lx-porter-verb lx-portee-noun
+portés	lx-porter-verb
+posa	lx-poser-verb
+posait	lx-poser-verb
+pose	lx-poser-verb lx-pose-noun
+poser	
+posez	lx-poser-verb
+position	
+positions	lx-position-noun
+positive	lx-positif-adj
+possessifs	lx-possessif-adj
+possession	
+possessive	lx-possessif-adj
+possessives	lx-possessif-adj
+possibilité	
+possibilités	lx-possibilite-noun
+possible	
+possibles	lx-possible-adj
+possède	lx-posseder-verb
+possèdent	lx-posseder-verb
+possédait	lx-posseder-verb
+post	
+postale	lx-postal-adj
+poste	le-la-poste lx-poster-verb
+posthumes	lx-posthume-adj
+postule	lx-postuler-verb
+postuler	
+postulé	lx-postuler-verb
+posture	
+posé	lx-poser-verb
+posée	lx-poser-verb
+posés	lx-poser-verb
+pot	
+pot-au-feu	
+pote	
+potence	
+potences	lx-potence-noun
+poteries	lx-poterie-noun
+pots	lx-pot-noun
+pouce	
+poudra	lx-poudrer-verb
+poule	
+poules	lx-poule-noun
+poulet	
+poulets	lx-poulet-noun
+poupée	
+pourpre	
+pourquoi	lx-pourquoi-adv *
+pourra	lx-pouvoir-verb
+pourrai	lx-pouvoir-verb
+pourraient	lx-pouvoir-verb
+pourrais	lx-pouvoir-verb
+pourrait	lx-pouvoir-verb
+pourras	lx-pouvoir-verb
+pourriez	lx-pouvoir-verb
+pourriture	
+pourront	lx-pouvoir-verb
+poursuite	
+poursuivait	lx-poursuivre-verb
+poursuivent	lx-poursuivre-verb
+poursuivi	lx-poursuivre-verb
+pourtant	
+pourvu	lx-pourvoir-verb
+poussa	lx-pousser-verb
+poussait	lx-pousser-verb
+pousse	lx-pousser-verb lx-pousse-noun
+pousser	
+poussiez	lx-pousser-verb
+poussière	
+poussé	lx-pousser-verb
+pouvaient	lx-pouvoir-verb
+pouvais	lx-pouvoir-verb
+pouvait	lx-pouvoir-verb
+pouvant	lx-pouvoir-verb
+pouvez	lx-pouvoir-verb
+pouviez	lx-pouvoir-verb
+pouvoir	lx-pouvoir-verb lx-pouvoir-noun
+pouvoirs	lx-pouvoir-noun
+pouvons	lx-pouvoir-verb
+poème	
+poèmes	lx-poeme-noun
+poète	
+poètes	lx-poete-noun
+poésie	
+poésies	lx-poesie-noun
+poétesse	lx-poete-noun
+poétique	
+prairie	
+prairies	lx-prairie-noun
+pratique	lx-pratique-adj lx-pratique-noun lx-pratiquer-verb
+premier	lx-premier-adj lx-premier-noun
+premiers	lx-premier-adj lx-premier-noun
+première	lx-premier-adj lx-premier-noun
+prenais	lx-prendre-verb
+prenait	lx-prendre-verb
+prenant	lx-prendre-verb lx-prenant-adj
+prend	lx-prendre-verb
+prendra	lx-prendre-verb
+prendrai	lx-prendre-verb
+prendrait	lx-prendre-verb
+prendre	
+prendrez	lx-prendre-verb
+prends	lx-prendre-verb
+prenez	lx-prendre-verb
+preniez	lx-prendre-verb
+prenions	lx-prendre-verb
+prenne	lx-prendre-verb
+prennent	lx-prendre-verb
+prenons	lx-prendre-verb
+prescription	
+prescrit	lx-prescrire-verb
+presque	
+pressait	lx-presser-verb
+presse	lx-presse-noun lx-presser-verb
+presses	lx-presse-noun lx-presser-verb
+pression	
+pressure	lx-pressurer-verb
+pressé	lx-presser-verb lx-presse-adj
+preuves	lx-preuve-noun
+pria	lx-prier-verb
+priait	lx-prier-verb
+priant	lx-prier-verb
+prie	lx-prier-verb
+prient	lx-prier-verb
+prier	
+primaire	
+prime	lx-prime-noun lx-primer-verb
+prince	
+princes	lx-prince-noun
+princesse	lx-princesse-noun lx-prince-noun
+principal	lx-principal-adj lx-principal-noun
+principales	lx-principal-adj lx-principal-noun
+principaux	lx-principal-adj lx-principal-noun
+principe	
+principes	lx-principe-noun
+printemps	
+prirent	lx-prendre-verb
+pris	lx-prendre-verb lx-pris-adj
+prise	lx-prendre-verb lx-prise-noun lx-pris-adj lx-priser-verb
+priser	
+prises	lx-prendre-verb lx-prise-noun lx-pris-adj lx-priser-verb
+prison	
+prisonnier	
+prisons	lx-prison-noun lx-priser-verb
+prit	lx-prendre-verb
+privations	lx-privation-noun
+priver	
+privilèges	lx-privilege-noun
+privé	lx-prive-adj lx-priver-verb
+prix	
+prière	
+prièrent	lx-prier-verb
+prié	lx-prier-verb
+probable	
+problème	
+problèmes	lx-probleme-noun
+problématique	
+prochain	lx-prochain-adj lx-prochain-noun
+prochaine	lx-prochain-adj lx-prochain-noun
+prochaines	lx-prochain-adj lx-prochain-noun
+prochains	lx-prochain-adj lx-prochain-noun
+proche	lx-proche-adj lx-proche-noun
+proches	lx-proche-adj lx-proche-noun
+proclame	lx-proclamer-verb
+proclamer	
+proclamez	lx-proclamer-verb
+proclamé	lx-proclamer-verb
+procureur	
+procès	
+procédé	lx-procede-noun lx-proceder-verb
+prodige	
+prodigue	lx-prodigue-adj lx-prodiguer-verb
+prodigué	lx-prodiguer-verb
+productions	lx-production-noun
+produire	
+produise	lx-produire-verb
+produit	lx-produire-verb lx-produit-noun
+prof	
+profane	lx-profane-adj lx-profaner-verb
+profanes	lx-profane-adj lx-profaner-verb
+professeur	
+professeure	lx-professeur-noun
+professeurs	lx-professeur-noun
+profession	
+professionnelles	lx-professionnel-adj
+professionnels	lx-professionnel-adj
+profit	
+profond	lx-profond-adj *
+profonde	lx-profond-adj
+profondeurs	lx-profondeur-noun
+programme	lx-programme-noun lx-programmer-verb
+programmes	lx-programme-noun lx-programmer-verb
+progresser	
+progressé	lx-progresser-verb
+progrès	
+proie	
+projet	
+projets	lx-projet-noun
+prolongé	lx-prolonger-verb
+prolétariat	
+promenade	
+promenais	lx-promener-verb
+promenait	lx-promener-verb
+promenant	lx-promener-verb
+promener	
+promenés	lx-promener-verb
+promesses	lx-promesse-noun
+promets	lx-promettre-verb
+promettre	
+promis	lx-promettre-verb
+promise	lx-promettre-verb
+promises	lx-promettre-verb
+promoteur	
+promotion	
+prompt	
+prompte	lx-prompt-adj
+promptement	
+promènent	lx-promener-verb
+promènerai	lx-promener-verb
+pronom	
+pronoms	lx-pronom-noun
+prophètes	lx-prophete-noun
+prophétesses	lx-prophete-noun
+proportion	
+proportionnés	lx-proportionne-adj
+propos	
+proposa	lx-proposer-verb
+propose	lx-proposer-verb
+proposent	lx-proposer-verb
+proposer	
+proposera	lx-proposer-verb
+proposes	lx-proposer-verb
+proposez	lx-proposer-verb
+proposition	
+propositions	lx-proposition-noun
+proposé	lx-proposer-verb
+propre	
+proprement	
+propreté	
+propriétaire	
+propriétaires	lx-proprietaire-noun
+propriété	
+prose	
+prospérité	
+protection	
+protestant	lx-protester-verb lx-protestant-adj
+protestation	
+proteste	lx-protester-verb
+protège	lx-proteger-verb
+protègent	lx-proteger-verb
+protéger	
+proue	
+prouvent	lx-prouver-verb
+prouver	
+proverbes	lx-proverbe-noun
+providence	
+province	
+provinces	lx-province-noun
+provincial	
+provinciale	lx-provincial-adj
+provision	
+provisions	lx-provision-noun
+provocant	
+provoquant	lx-provoquer-verb
+provoquer	
+provoqué	lx-provoquer-verb
+proximité	
+prussiens	lx-prussien-noun lx-prussien-adj
+près	* lx-pres-adv
+pré	
+préavis	
+précaution	
+précieuse	lx-precieux-adj
+précieuses	lx-precieux-adj
+précieux	
+précis	
+préciser	
+précision	
+précisé	lx-preciser-verb
+précisément	
+précédant	lx-preceder-verb
+précédent	lx-precedent-adj lx-precedent-noun
+précédente	lx-precedent-adj lx-precedent-noun
+préface	
+préfecture	
+préfère	lx-preferer-verb
+préfèrent	lx-preferer-verb
+préfères	lx-preferer-verb
+préférait	lx-preferer-verb
+préférence	
+préférer	
+préférerais	lx-preferer-verb
+préjudice	
+préjugés	lx-prejuge-noun lx-prejuger-verb
+prélevé	lx-prelever-verb
+prélèvement	
+prénom	
+préoccuper	
+préoccupâtes	lx-preoccuper-verb
+préoccupèrent	lx-preoccuper-verb
+prépare	lx-preparer-verb
+préparent	lx-preparer-verb
+préparer	
+préparé	lx-preparer-verb
+préparés	lx-preparer-verb
+présence	
+présent	lx-present-noun lx-present-adj
+présenta	lx-presenter-verb
+présentait	lx-presenter-verb
+présentation	
+présente	lx-presenter-verb lx-present-adj lx-presente-noun
+présentent	lx-presenter-verb
+présenter	lx-presenter-verb lx-poster-verb
+présenterai	lx-presenter-verb
+présenterait	lx-presenter-verb
+présentez	lx-presenter-verb
+présents	lx-present-adj lx-present-noun
+présenté	lx-presenter-verb
+présentés	lx-presenter-verb
+président	lx-president-noun lx-presider-verb
+présumer	
+présumé	lx-presume-adj lx-presumer-verb
+prétend	pretendre
+prétendent	pretendre
+prétendez	pretendre
+prétendre	
+prétends	pretendre
+prétentions	lx-pretention-noun
+prévenant	lx-prevenir-verb lx-prevenant-adj
+prévenez	lx-prevenir-verb
+prévenir	
+prévenu	lx-prevenir-verb lx-prevenu-noun
+prévisions	lx-prevision-noun
+prévoir	
+prévoit	lx-prevoir-verb
+prévoyance	
+prévoyons	lx-prevoir-verb
+prévue	lx-prevoir-verb
+prévues	lx-prevoir-verb
+prévus	lx-prevoir-verb
+prévôt	
+prévôts	lx-prevot-noun
+prêcher	
+prêt	lx-pret-adj lx-pret-noun
+prête	lx-pret-adj lx-preter-verb
+prêter	
+prêtes	lx-pret-adj lx-preter-verb
+prêteur	
+prêteurs	lx-preteur-noun
+prêteuse	lx-preteur-noun
+prêtre	
+prêtres	lx-pretre-noun
+prêté	lx-preter-verb
+prêtée	lx-preter-verb
+psychologie	
+pu	lx-pouvoir-verb
+public	lx-public-noun lx-public-adj
+publicité	
+publics	lx-public-adj lx-public-noun
+publient	lx-publier-verb
+publier	
+publique	lx-public-adj
+publiques	lx-public-adj
+publié	lx-publier-verb
+publiés	lx-publier-verb
+puis	* lx-puis-adv lx-pouvoir-verb
+puisque	
+puissance	
+puissances	lx-puissance-noun
+puissant	
+puissante	lx-puissant-adj
+puissants	lx-puissant-adj
+puisse	lx-pouvoir-verb
+puissent	lx-pouvoir-verb
+puisses	lx-pouvoir-verb
+puissions	lx-pouvoir-verb
+puits	
+pull	
+pulls	lx-pull-noun
+punaises	lx-punaise-noun
+puni	lx-punir-verb
+punisse	lx-punir-verb
+punit	lx-punir-verb
+punition	
+pure	lx-pur-adj
+purent	lx-pouvoir-verb
+pures	lx-pur-adj
+pureté	
+purge	lx-purger-verb lx-purge-noun
+purger	
+put	lx-pouvoir-verb
+pyramidal	
+pâle	
+pâli	lx-palir-verb
+pâlie	lx-palir-verb
+pâtissier	
+pâtissière	lx-patissier-noun
+père	
+pères	lx-pere-noun
+péché	lx-peche-noun pecher-sin
+pédant	
+pénalité	
+pénible	
+péninsule	
+pénètre	lx-penetrer-verb
+périodique	
+périr	
+pétri	lx-petri-adj lx-petrir-verb
+pétrie	lx-petrir-verb lx-petri-adj
+pétrir	
+pêche	tp-peche-fruit lx-pecher-verb
+pêcheur	
+pôle	
+pût	lx-pouvoir-verb
+quai	
+qualification	
+qualifications	lx-qualification-noun
+qualité	
+qualités	lx-qualite-noun
+quand	* lx-quand-adv
+quantité	
+quantités	lx-quantite-noun
+quart	
+quartet	
+quartier	
+quatrième	
+quatuor	
+quelconque	
+quelquefois	
+question	
+questions	lx-question-noun
+queue	
+quick	
+quint	
+quitta	lx-quitter-verb
+quittaient	lx-quitter-verb
+quittait	lx-quitter-verb
+quittant	lx-quitter-verb
+quitte	lx-quitter-verb lx-quitte-adj
+quitter	
+quitterai	lx-quitter-verb
+quittes	lx-quitter-verb lx-quitte-adj
+quittez	lx-quitter-verb
+quitté	lx-quitter-verb
+quittés	lx-quitter-verb
+quotidien	lx-quotidien-adj lx-quotidien-noun
+québécois	
+québécoise	lx-quebecois-adj
+raccourcis	lx-raccourci-noun lx-raccourcir-verb
+race	
+races	lx-race-noun
+racines	lx-racine-noun
+racontait	lx-raconter-verb
+raconte	lx-raconter-verb
+raconter	
+racontez	lx-raconter-verb
+raconté	lx-raconter-verb
+racontée	lx-raconter-verb
+radio	
+rafale	
+rafales	lx-rafale-noun
+raffermir	
+raffermiront	lx-raffermir-verb
+rafraîchir	
+rage	lx-rage-noun lx-rager-verb
+rageuse	lx-rageur-adj
+raille	lx-railler-verb
+railler	
+raillerie	
+raison	
+raisonnable	
+raisonnables	lx-raisonnable-adj
+raisonner	
+raisons	lx-raison-noun
+ramasse	lx-ramasser-verb
+ramassé	lx-ramasser-verb
+ramassés	lx-ramasser-verb
+rameau	
+ramena	lx-ramener-verb
+ramenait	lx-ramener-verb
+ramener	
+ramené	lx-ramener-verb
+ramenée	lx-ramener-verb
+rampants	lx-rampant-adj
+rampe	lx-rampe-noun lx-ramper-verb
+ramper	
+ramènent	lx-ramener-verb
+rancune	
+randonnée	lx-randonnee-noun lx-randonner-verb
+rang	
+range	lx-ranger-verb
+ranger	lx-ranger-verb lx-ranger-noun
+ranges	lx-ranger-verb
+rangé	lx-ranger-verb lx-range-adj
+ranime	lx-ranimer-verb
+ranimer	
+rap	
+rapide	lx-rapide-adj lx-rapide-noun
+rapidement	
+rapidité	
+rappelait	lx-rappeler-verb
+rappelant	lx-rappeler-verb
+rappeler	
+rappelle	lx-rappeler-verb
+rappellent	lx-rappeler-verb
+rappellerai	lx-rappeler-verb
+rappelles	lx-rappeler-verb
+rapport	
+rapporta	lx-rapporter-verb
+rapportait	lx-rapporter-verb
+rapporte	lx-rapporter-verb
+rapporter	
+rapporté	lx-rapporter-verb lx-rapporte-adj
+rapportée	lx-rapporter-verb lx-rapporte-adj
+rapprochements	lx-rapprochement-noun
+rare	
+rarement	
+rasant	lx-raser-verb
+rase	lx-ras-adj lx-raser-verb
+raser	
+rassurait	lx-rassurer-verb
+rassurer	
+rat	
+rate	lx-rater-verb lx-rate-noun
+rater	
+rates	lx-rater-verb lx-rate-noun
+rats	lx-rat-noun
+raté	lx-rater-verb lx-rate-adj
+rave	
+ravi	lx-ravir-verb lx-ravi-adj
+ravie	lx-ravir-verb lx-ravi-adj
+ravin	
+ravir	
+ravis	lx-ravir-verb lx-ravi-adj
+ravissant	lx-ravissant-adj lx-ravir-verb
+ravissement	
+ravisée	lx-raviser-verb
+ravit	lx-ravir-verb
+rayons	lx-rayon-noun lx-rayer-verb
+rebellions	lx-rebeller-verb
+rebuté	lx-rebuter-verb
+recette	
+recevaient	lx-recevoir-verb
+recevant	lx-recevoir-verb
+recevez	lx-recevoir-verb
+recevoir	
+recevons	lx-recevoir-verb
+recevrez	lx-recevoir-verb
+recherche	lx-recherche-noun lx-rechercher-verb
+recherché	lx-rechercher-verb lx-recherche-adj
+recherchée	lx-rechercher-verb lx-recherche-adj
+recherchés	lx-rechercher-verb lx-recherche-adj
+recommanda	lx-recommander-verb
+recommandable	
+recommandé	lx-recommander-verb lx-recommande-adj
+recommandée	lx-recommander-verb lx-recommande-adj
+reconnais	lx-reconnaitre-verb
+reconnaissait	lx-reconnaitre-verb
+reconnaissant	lx-reconnaissant-adj lx-reconnaitre-verb
+reconnaissante	lx-reconnaissant-adj
+reconnaît	lx-reconnaitre-verb
+reconnaître	
+reconnu	lx-reconnaitre-verb
+record	
+recourir	
+recouvrant	lx-recouvrir-verb
+recouvrer	
+recruteur	
+recruteuse	lx-recruteur-noun
+recueillait	lx-recueillir-verb
+recueille	lx-recueillir-verb
+recueillies	lx-recueillir-verb lx-recueilli-adj
+recueillir	
+recueillis	lx-recueillir-verb lx-recueilli-adj
+recule	lx-reculer-verb
+reculer	
+reculé	lx-reculer-verb lx-recule-adj
+redescend	lx-redescendre-verb
+redescendre	
+redevenir	
+redevenu	lx-redevenir-verb
+redeviendrait	lx-redevenir-verb
+redingote	
+rediscuter	
+redoubla	lx-redoubler-verb
+redouble	lx-redoubler-verb
+redoubles	lx-redoubler-verb
+redoutable	
+redoutables	lx-redoutable-adj
+redoutait	lx-redouter-verb
+redoutent	lx-redouter-verb
+redouter	
+redressait	lx-redresser-verb
+redresse	lx-redresser-verb
+redressé	lx-redresser-verb
+refaire	
+refermé	lx-refermer-verb
+reforme	lx-reformer-verb
+reformuler	
+refrain	
+refroidi	lx-refroidir-verb
+refus	
+refusai	lx-refuser-verb
+refusais	lx-refuser-verb
+refuse	lx-refuser-verb
+refusent	lx-refuser-verb
+refuser	
+refuserai	lx-refuser-verb
+refuserez	lx-refuser-verb
+refusé	lx-refuser-verb
+regain	
+regard	
+regarda	lx-regarder-verb
+regardaient	lx-regarder-verb
+regardais	lx-regarder-verb
+regardait	lx-regarder-verb
+regardant	lx-regarder-verb lx-regardant-adj
+regarde	lx-regarder-verb
+regardent	lx-regarder-verb
+regarder	
+regarderai	lx-regarder-verb
+regardes	lx-regarder-verb
+regardez	lx-regarder-verb
+regards	lx-regard-noun
+regardé	lx-regarder-verb
+regardée	lx-regarder-verb
+registre	
+registres	lx-registre-noun
+regret	
+regrets	lx-regret-noun
+regrettait	lx-regretter-verb
+regrette	lx-regretter-verb
+regretter	lx-regretter-verb lx-rester-verb
+regretteras	lx-regretter-verb
+rehausser	
+rehaussée	lx-rehausser-verb
+reine	
+rejoint	lx-rejoindre-verb
+relancer	
+relatifs	lx-relatif-adj
+relative	lx-relatif-adj
+relatives	lx-relatif-adj
+relever	
+relevé	lx-relever-verb lx-releve-noun
+relief	
+relier	
+relies	lx-relier-verb
+religieuses	lx-religieux-adj
+religieux	
+religion	
+relire	
+relis	lx-relire-verb
+relou	
+relu	lx-relire-verb
+reluire	
+reluisaient	lx-reluire-verb
+reluisantes	lx-reluisant-adj
+remarié	lx-remarier-verb
+remarqua	lx-remarquer-verb
+remarquable	
+remarque	lx-remarque-noun lx-remarquer-verb
+remarquer	
+remarques	lx-remarque-noun lx-remarquer-verb
+remarquez	lx-remarquer-verb
+remarqué	lx-remarquer-verb
+remarquée	lx-remarquer-verb
+rembourse	lx-rembourser-verb
+remboursement	
+rembourser	
+remboursé	lx-rembourser-verb
+remboursée	lx-rembourser-verb
+remercia	lx-remercier-verb
+remerciai	lx-remercier-verb
+remerciait	lx-remercier-verb
+remercie	lx-remercier-verb
+remerciements	lx-remerciement-noun
+remercient	lx-remercier-verb
+remercier	
+remet	lx-remettre-verb
+remets	lx-remettre-verb
+remettre	
+remis	lx-remettre-verb
+remise	lx-remise-noun lx-remettre-verb lx-remiser-verb
+remit	lx-remettre-verb
+remontant	lx-remonter-verb lx-remontant-noun lx-remontant-adj
+remonter	
+remontèrent	lx-remonter-verb
+remords	lx-remords-noun lx-remordre-verb
+remplacent	lx-remplacer-verb
+remplacer	
+remplacé	lx-remplacer-verb
+remplaçant	lx-remplacant-noun lx-remplacer-verb
+rempli	lx-remplir-verb lx-rempli-adj
+remplie	lx-rempli-adj
+remplir	
+rempliras	lx-remplir-verb
+remplis	lx-remplir-verb lx-rempli-adj
+remplissage	
+remplissant	lx-remplir-verb
+remplisses	lx-remplir-verb
+remplit	lx-remplir-verb
+remédier	
+renard	
+rencontrait	lx-rencontrer-verb
+rencontre	lx-rencontre-noun lx-rencontrer-verb
+rencontrer	
+rencontrez	lx-rencontrer-verb
+rencontré	lx-rencontrer-verb
+rencontrée	lx-rencontrer-verb
+rencontrés	lx-rencontrer-verb
+rend	lx-rendre-verb
+rendent	lx-rendre-verb
+rendez	lx-rendre-verb
+rendez-vous	
+rendiez	lx-rendre-verb
+rendirent	lx-rendre-verb
+rendit	lx-rendre-verb
+rendrai	lx-rendre-verb
+rendre	
+rends	lx-rendre-verb
+rendu	lx-rendre-verb lx-rendu-noun
+rendue	lx-rendre-verb
+rendues	lx-rendre-verb
+renfermé	lx-renfermer-verb
+renouveler	
+renseignement	
+renseigner	
+rente	lx-rente-noun lx-renter-verb
+rentes	lx-rente-noun lx-renter-verb
+rentra	lx-rentrer-verb
+rentraient	lx-rentrer-verb
+rentrais	lx-rentrer-verb lx-rentraire-verb
+rentrait	lx-rentrer-verb
+rentrant	lx-rentrer-verb
+rentre	lx-rentrer-verb
+rentrer	
+rentrons	lx-rentrer-verb
+rentré	lx-rentrer-verb
+rentrée	lx-rentrer-verb lx-rentree-noun
+rentrés	lx-rentrer-verb
+renverser	
+renversera	lx-renverser-verb
+renversé	lx-renverser-verb
+renvoie	lx-renvoyer-verb
+renvoya	lx-renvoyer-verb
+renvoyant	lx-renvoyer-verb
+renvoyer	
+renvoyé	lx-renvoyer-verb
+rené	lx-renaitre-verb
+reparaître	
+reparle	lx-reparler-verb
+reparlons	lx-reparler-verb
+reparti	lx-repartir-verb
+repartir	
+repartit	lx-repartir-verb
+repas	
+repassait	lx-repasser-verb
+repasser	
+repentance	
+repentant	lx-repentir-verb
+repentir	lx-repentir-verb lx-repentir-noun
+replace	lx-replacer-verb
+replaces	lx-replacer-verb
+repliait	lx-replier-verb
+replies	lx-replier-verb
+report	
+reporta	lx-reporter-verb
+reporter	lx-reporter-noun lx-reporter-verb
+reports	lx-report-noun
+reportée	lx-reporter-verb
+repos	
+repose	lx-reposer-verb
+reposer	
+reposes	lx-reposer-verb
+reposez	lx-reposer-verb
+reposé	lx-reposer-verb
+repousser	
+reprenait	lx-reprendre-verb
+reprend	lx-reprendre-verb
+reprendrait	lx-reprendre-verb
+reprendre	
+reprends	lx-reprendre-verb
+reprise	lx-reprise-noun lx-reprendre-verb lx-repriser-verb
+reprit	lx-reprendre-verb
+reproche	lx-reproche-noun lx-reprocher-verb
+reproches	lx-reproche-noun lx-reprocher-verb
+représentait	lx-representer-verb
+représentante	lx-representant-noun
+représentantes	lx-representant-noun
+représentants	lx-representant-noun
+représentation	
+représente	lx-representer-verb
+représentent	lx-representer-verb
+représentes	lx-representer-verb
+repu	
+repères	lx-repere-noun lx-reperer-verb
+respect	
+respectable	
+respecte	lx-respecter-verb
+respecter	
+respects	lx-respect-noun
+respectueux	
+respectée	lx-respecter-verb
+respectées	lx-respecter-verb
+respectés	lx-respecter-verb
+respire	lx-respirer-verb
+respires	lx-respirer-verb
+responsabilité	
+responsabilités	lx-responsabilite-noun
+responsable	lx-responsable-adj lx-responsable-noun
+ressemblaient	lx-ressembler-verb
+ressemblait	lx-ressembler-verb
+ressemble	lx-ressembler-verb
+ressemblent	lx-ressembler-verb
+ressembler	
+ressembles	lx-ressembler-verb
+ressent	lx-ressentir-verb
+resta	lx-rester-verb
+restaurant	lx-restaurant-noun lx-restaurer-verb
+restaurants	lx-restaurant-noun
+reste	lx-rester-verb lx-reste-noun
+restent	lx-rester-verb lx-ruer-verb
+rester	
+restera	lx-rester-verb
+resteras	lx-rester-verb
+restes	lx-rester-verb lx-reste-noun
+restez	lx-rester-verb
+restitué	lx-restituer-verb
+resto	
+restreindre	
+restreint	lx-restreindre-verb lx-restreint-adj
+restreintes	lx-restreindre-verb lx-restreint-adj
+restreints	lx-restreindre-verb lx-restreint-adj
+restriction	
+restrictions	lx-restriction-noun
+resté	lx-rester-verb
+restée	lx-rester-verb
+restés	lx-rester-verb
+retard	
+retarder	
+retards	lx-retard-noun
+retardé	lx-retarder-verb
+retenait	lx-retenir-verb
+retenir	
+retira	lx-retirer-verb
+retirer	
+retiré	lx-retirer-verb
+retour	
+retourna	lx-retourner-verb
+retournait	lx-retourner-verb
+retourne	lx-retourner-verb
+retourner	
+retournez	lx-retourner-verb
+retourné	lx-retourner-verb
+retournées	lx-retourner-verb
+retournés	lx-retourner-verb
+retraite	lx-retraite-noun lx-retraiter-verb
+retrancher	
+retrouve	lx-retrouver-verb
+retrouvent	lx-retrouver-verb
+retrouver	
+retrouverai	lx-retrouver-verb
+retrouvez	lx-retrouver-verb
+retrouvé	lx-retrouver-verb
+revaloir	
+revanche	
+revaudrai	lx-revaloir-verb
+revaudrais	lx-revaloir-verb
+revenaient	lx-revenir-verb
+revenait	lx-revenir-verb
+revenant	lx-revenir-verb lx-revenant-noun
+revendication	
+revenir	
+revenu	lx-revenir-verb lx-revenu-noun
+revenue	lx-revenir-verb
+revers	
+reverses	lx-reverser-verb
+reviendra	lx-revenir-verb
+reviendrai	lx-revenir-verb
+reviennes	lx-revenir-verb
+reviens	lx-revenir-verb
+revient	lx-revenir-verb
+revint	lx-revenir-verb
+revis	lx-revivre-verb
+revives	lx-revivre-verb
+revoir	
+revoit	lx-revoir-verb
+revue	lx-revue-noun lx-revoir-verb
+revêtir	
+revêtue	lx-revetir-verb
+rez-de-chaussée	
+reçoit	lx-recevoir-verb
+reçoivent	lx-recevoir-verb
+reçu	lx-recevoir-verb lx-recu-adj lx-recu-noun
+reçut	lx-recevoir-verb
+rhabilla	lx-rhabiller-verb
+rhume	
+ri	lx-rire-verb
+riaient	lx-rire-verb
+rib	
+ricanant	lx-ricaner-verb
+riche	
+richement	
+riches	lx-riche-adj
+richesses	lx-richesse-noun
+rideau	
+rider	
+rides	lx-ride-noun lx-rider-verb
+ridicule	lx-ridicule-adj lx-ridicule-noun
+ridicules	lx-ridicule-adj lx-ridicule-noun
+rien	* lx-rien-noun
+rigoles	lx-rigoler-verb lx-rigole-noun
+rigueur	
+rimant	lx-rimer-verb
+rime	lx-rimer-verb lx-rime-noun
+rimer	
+rimes	lx-rime-noun lx-rimer-verb
+ring	
+rings	lx-ring-noun
+rions	lx-rire-verb
+rira	lx-rire-verb
+riras	lx-rire-verb
+rire	lx-rire-verb lx-rire-noun
+ris	lx-rire-verb lx-ris-noun
+risible	
+risqua	lx-risquer-verb
+risque	lx-risque-noun lx-risquer-verb
+risques	lx-risque-noun lx-risquer-verb
+rit	lx-rire-verb
+rivage	
+rivalité	
+river	
+rivière	
+rivières	lx-riviere-noun
+robe	lx-robe-noun lx-rober-verb
+robes	lx-robe-noun lx-rober-verb
+robinet	
+roc	
+roche	
+rocher	
+rock	
+rogue	lx-rogue-noun lx-rogue-adj
+roi	lx-roi-noun *
+rois	lx-roi-noun
+romain	
+roman	
+romances	lx-romance-noun lx-romancer-verb
+romans	lx-roman-noun
+rompes	lx-rompre-verb
+rompre	
+romps	lx-rompre-verb
+rompu	lx-rompre-verb lx-rompu-adj
+rond	lx-rond-noun lx-rond-adj
+ronde	lx-rond-adj lx-ronde-noun
+ronge	lx-ronger-verb
+ronger	
+rongée	lx-ronger-verb
+root	
+rosaire	
+rose	lx-rose-adj lx-rose-noun lx-roser-verb
+roseau	
+roses	lx-rose-noun lx-rose-adj lx-roser-verb
+rosier	
+rossignol	
+rosée	lx-rosee-noun lx-roser-verb
+rot	
+rouge	
+rouges	lx-rouge-adj
+rougir	
+rougissait	lx-rougir-verb
+rougit	lx-rougir-verb
+roulait	lx-rouler-verb
+roule	lx-rouler-verb
+rouler	
+round	
+route	lx-route-noun lx-router-verb
+routes	lx-route-noun
+routine	
+roux	lx-roux-adj lx-roux-noun
+royal	
+royaume	
+royaumes	lx-royaume-noun
+rude	
+rudement	
+rue	lx-rue-noun lx-ruer-verb
+ruelle	
+rues	lx-rue-noun lx-ruer-verb
+rugissement	
+rugissements	lx-rugissement-noun
+rugit	lx-rugir-verb
+ruineront	lx-ruiner-verb
+ruines	lx-ruine-noun lx-ruiner-verb
+rumeur	
+rumeurs	lx-rumeur-noun
+running	
+rural	
+rush	
+rushes	lx-rush-noun
+russe	
+rustique	
+règle	lx-regle-noun lx-regler-verb
+règles	lx-regle-noun lx-regler-verb
+règne	lx-regne-noun lx-regner-verb
+réaction	
+réactions	lx-reaction-noun
+réagi	lx-reagir-verb
+réagir	
+réagit	lx-reagir-verb
+réaliser	
+réaliste	
+réalisé	lx-realiser-verb
+réalité	
+récemment	
+récent	
+récente	lx-recent-adj
+réception	
+réceptionniste	
+réciproquement	
+récit	
+réciter	
+récits	lx-recit-noun
+réclamation	
+réclamations	lx-reclamation-noun
+réclame	lx-reclamer-verb lx-reclame-noun
+réclamer	
+réclamons	lx-reclamer-verb
+récolte	lx-recolte-noun lx-recolter-verb
+récolter	
+récompense	lx-recompense-noun lx-recompenser-verb
+réconciliations	lx-reconciliation-noun
+rédiger	
+réduire	
+réduits	lx-reduire-verb lx-reduit-noun
+réel	lx-reel-adj lx-reel-noun
+réels	lx-reel-adj lx-reel-noun
+réexaminer	
+réflexion	
+réflexions	lx-reflexion-noun
+réfléchir	
+réfléchis	lx-reflechi-adj lx-reflechir-verb
+réfléchissez	lx-reflechir-verb
+réfléchit	lx-reflechir-verb
+réforme	
+référendum	
+région	
+régionale	lx-regional-adj
+régions	lx-region-noun
+régler	
+réglé	lx-regler-verb lx-regle-adj
+régnait	lx-regner-verb
+régner	
+régné	lx-regner-verb
+régulariser	
+réguliers	lx-regulier-adj
+régulières	lx-regulier-adj
+réjouir	
+réjouis	lx-rejouir-verb
+réjouissances	lx-rejouissance-noun
+rémission	
+réorganisé	lx-reorganiser-verb
+répand	lx-repandre-verb
+répandre	
+répandu	lx-repandre-verb lx-repandu-adj
+répandus	lx-repandre-verb lx-repandu-adj
+répare	lx-reparer-verb
+réparer	
+répertoire	
+répliqua	lx-repliquer-verb
+répliquer	
+répliqué	lx-repliquer-verb
+répond	lx-repondre-verb
+répondait	lx-repondre-verb
+répondez	lx-repondre-verb
+répondit	lx-repondre-verb
+répondre	
+répondront	lx-repondre-verb
+réponds	lx-repondre-verb
+répondu	lx-repondre-verb
+réponse	
+réponses	lx-reponse-noun
+réprimande	lx-reprimande-noun lx-reprimander-verb
+réprimandes	lx-reprimande-noun lx-reprimander-verb
+république	
+réputations	lx-reputation-noun
+répète	lx-repeter-verb
+répètent	lx-repeter-verb
+répétant	lx-repeter-verb
+répéter	
+répétitions	lx-repetition-noun
+réseau	
+réseaux	lx-reseau-noun
+réservait	lx-reserver-verb
+réservation	
+réserve	lx-reserve-noun lx-reserver-verb
+réserver	
+réservé	lx-reserver-verb lx-reserve-adj
+réside	lx-resider-verb
+résilier	
+résilié	lx-resilier-verb
+résistance	
+résiste	lx-resister-verb
+résistent	lx-resister-verb
+résister	
+résisterait	lx-resister-verb
+résistons	lx-resister-verb
+résisté	lx-resister-verb
+résolu	lx-resoudre-verb lx-resolu-adj
+résolus	lx-resoudre-verb lx-resolu-adj
+résolut	lx-resoudre-verb
+résolutions	lx-resolution-noun
+résolvait	lx-resoudre-verb
+résonance	
+résoudre	
+résultat	
+résultats	lx-resultat-noun
+résulté	lx-resulter-verb
+résume	lx-resumer-verb
+résumer	
+résumé	lx-resume-noun lx-resumer-verb
+réunie	lx-reunir-verb
+réunion	
+réunions	lx-reunion-noun
+réunissez	lx-reunir-verb
+réussi	lx-reussir-verb
+réussir	
+réussiras	lx-reussir-verb
+réussis	lx-reussir-verb
+réussite	
+réveil	
+réveillaient	lx-reveiller-verb
+réveillant	lx-reveiller-verb
+réveille	lx-reveiller-verb
+réveiller	
+réveillez	lx-reveiller-verb
+réveillon	
+réveillé	lx-reveiller-verb
+réveillée	lx-reveiller-verb
+réviser	
+révolution	
+révolutionnaire	
+révélaient	lx-reveler-verb
+révérence	
+rêva	lx-rever-verb
+rêvait	lx-rever-verb
+rêvant	lx-rever-verb
+rêve	lx-reve-noun lx-rever-verb
+rêver	
+rêves	lx-reve-noun lx-rever-verb
+rêveur	
+rêvé	lx-rever-verb lx-reve-adj
+rêvées	lx-rever-verb lx-reve-adj
+s	* lx-avoir-verb
+sabots	lx-sabot-noun
+sac	
+sachant	lx-savoir-verb
+sache	lx-savoir-verb
+saches	lx-savoir-verb
+sachiez	lx-savoir-verb
+sacrifice	
+sacrifices	lx-sacrifice-noun
+sacrifié	lx-sacrifier-verb lx-sacrifie-adj
+sacré	lx-sacre-adj lx-sacrer-verb
+sacs	lx-sac-noun
+sage	lx-sage-adj lx-sage-noun
+sages	lx-sage-adj lx-sage-noun
+sagesse	
+saignant	lx-saigner-verb lx-saignant-adj
+saigne	lx-saigner-verb
+saigner	
+saine	lx-sain-adj
+saint	
+sainte	lx-saint-noun
+sais	lx-savoir-verb
+saisi	lx-saisir-verb lx-saisi-adj
+saisir	
+saisit	lx-saisir-verb
+saison	
+saisons	lx-saison-noun
+sait	lx-savoir-verb
+salade	
+salades	lx-salade-noun
+saladier	
+salaire	
+salaires	lx-salaire-noun
+salarié	
+sale	lx-sale-adj lx-saler-verb
+sales	lx-sale-adj lx-saler-verb
+salir	
+salis	lx-salir-verb
+salle	
+salon	
+salons	lx-salon-noun lx-saler-verb
+salue	lx-saluer-verb
+saluer	
+salut	
+salutaires	lx-salutaire-adj
+salutation	
+salutations	lx-salutation-noun
+same	
+samedi	
+sang	
+sanglants	lx-sanglant-adj
+sanglot	
+sanglots	lx-sanglot-noun
+santé	
+saoule	lx-saoul-adj lx-saouler-verb
+sapins	lx-sapin-noun
+satin	
+satire	
+satisfaction	
+satisfaire	
+satisfait	lx-satisfaire-verb lx-satisfait-adj
+satisfaits	lx-satisfaire-verb lx-satisfait-adj
+sauf	* lx-sauf-adj
+saugrenu	
+saugrenues	lx-saugrenu-adj
+saules	lx-saule-noun
+saura	lx-savoir-verb
+saurai	lx-savoir-verb
+saurais	lx-savoir-verb lx-saurer-verb
+saurait	lx-savoir-verb
+saurions	lx-savoir-verb lx-saurer-verb
+sauront	lx-savoir-verb
+saut	
+sauta	lx-sauter-verb
+saute	lx-sauter-verb lx-saute-noun
+sauter	
+sauté	lx-sauter-verb
+sauvage	
+sauvages	lx-sauvage-adj
+sauve	lx-sauver-verb lx-sauf-adj
+sauver	
+sauverai	lx-sauver-verb
+sauveur	
+sauvé	lx-sauver-verb
+sauvée	lx-sauver-verb
+savaient	lx-savoir-verb
+savais	lx-savoir-verb
+savait	lx-savoir-verb
+savant	lx-savant-adj lx-savant-noun
+savantes	lx-savant-adj lx-savant-noun
+savants	lx-savant-noun lx-savant-adj
+savent	lx-savoir-verb
+savez	lx-savoir-verb
+saviez	lx-savoir-verb
+savoir	lx-savoir-verb lx-savoir-noun
+savoir-vivre	
+savonna	lx-savonner-verb
+savonner	
+savoureuse	lx-savoureux-adj
+scandale	
+scellé	lx-sceller-verb
+sciemment	
+science	
+sciences	lx-science-noun
+scolaire	
+scrupule	
+scène	
+scélérats	lx-scelerat-noun
+second	lx-second-adj lx-second-noun
+secondaire	
+seconde	lx-seconde-noun lx-second-adj lx-seconder-verb
+secondes	lx-seconde-noun lx-second-adj lx-seconder-verb
+seconds	lx-second-noun lx-second-adj
+secoue	lx-secouer-verb
+secouent	lx-secouer-verb
+secouer	
+secouera	lx-secouer-verb
+secours	lx-secours-noun lx-secourir-verb
+secouru	lx-secourir-verb
+secourus	lx-secourir-verb
+secret	lx-secret-noun lx-secret-adj
+secrète	lx-secret-adj lx-secreter-verb
+secrétaire	
+section	
+seiche	
+seigneur	
+seigneurs	lx-seigneur-noun
+sein	
+seizième	
+sel	
+self	
+seller	
+semaine	
+semaines	lx-semaine-noun
+semblable	
+semblables	lx-semblable-adj
+semblaient	lx-sembler-verb
+semblait	lx-sembler-verb
+semblant	lx-semblant-noun lx-sembler-verb
+semble	lx-sembler-verb
+sembler	
+semblez	lx-sembler-verb
+semblât	lx-sembler-verb
+semer	
+sens	lx-sens-noun lx-sentir-verb
+sensation	
+sensible	
+sensitive	lx-sensitif-adj
+sensé	
+sensée	lx-sense-adj
+sensés	lx-sense-adj
+sent	lx-sentir-verb
+sentaient	lx-sentir-verb
+sentais	lx-sentir-verb
+sentait	lx-sentir-verb
+sentant	lx-sentir-verb
+sentence	
+sentences	lx-sentence-noun
+senti	lx-sentir-verb
+sentiment	
+sentimental	
+sentiments	lx-sentiment-noun
+sentir	
+sentit	lx-sentir-verb
+septembre	
+septième	
+sera	lx-etre-verb
+serai	lx-etre-verb
+seraient	lx-etre-verb
+serais	lx-etre-verb
+serait	lx-etre-verb
+seras	lx-etre-verb
+serez	lx-etre-verb
+seriez	lx-etre-verb
+serions	lx-etre-verb
+serment	
+serons	lx-etre-verb
+seront	lx-etre-verb
+serpent	
+serpents	lx-serpent-noun
+serrait	lx-serrer-verb
+serré	lx-serrer-verb lx-serre-adj
+serrés	lx-serre-adj lx-serrer-verb
+sers	lx-servir-verb
+sert	lx-servir-verb
+servait	lx-servir-verb
+servant	lx-servir-verb lx-servant-noun
+servante	lx-servant-noun
+servantes	lx-servant-noun
+servants	lx-servant-noun
+serve	lx-servir-verb
+servent	lx-servir-verb
+serves	lx-servir-verb
+serveur	
+serveuse	lx-serveuse-noun lx-serveur-noun
+servez	lx-servir-verb
+servi	lx-servir-verb
+service	
+services	lx-service-noun
+servie	lx-servir-verb
+serviette	
+serviettes	lx-serviette-noun
+servile	
+serviles	lx-servile-adj
+servir	
+servis	lx-servir-verb
+servit	lx-servir-verb
+serviteur	
+servitude	
+set	
+sets	lx-set-noun
+seul	
+seule	lx-seul-adj
+seulement	
+seules	lx-seul-adj
+seuls	lx-seul-adj
+sexe	
+sexes	lx-sexe-noun
+shoot	
+shooting	
+shoots	lx-shoot-noun
+shop	lx-shop-noun *
+shopping	
+short	
+shot	
+show	
+shows	lx-show-noun
+si	lx-si-adv *
+sieste	
+sifflant	lx-siffler-verb lx-sifflant-adj
+siffler	
+signaler	
+signalé	lx-signaler-verb
+signature	
+signaux	lx-signal-noun
+signe	lx-signe-noun lx-signer-verb
+signer	
+signes	lx-signe-noun lx-signer-verb
+signez	lx-signer-verb
+signifiait	lx-signifier-verb
+signification	
+signifie	lx-signifier-verb
+signé	lx-signer-verb
+signée	lx-signer-verb
+signées	lx-signer-verb
+silence	
+simple	lx-simple-adj lx-simple-noun
+simplement	
+simples	lx-simple-adj lx-simple-noun
+sincère	
+sincérité	
+singe	lx-singe-noun lx-singer-verb
+singer	
+single	
+singles	lx-single-noun
+singulier	
+singulière	lx-singulier-adj
+sinistre	
+sinon	
+sirop	
+sirène	
+site	
+situation	
+situations	lx-situation-noun
+située	lx-situer-verb
+sitôt	
+siècle	
+siècles	lx-siecle-noun
+sièges	lx-siege-noun lx-sieger-verb
+skate	
+ski	
+skies	lx-skier-verb
+skip	
+skipper	
+skippers	lx-skipper-noun
+slave	
+slaves	lx-slave-adj
+sleeping	
+slip	
+slips	lx-slip-noun
+slow	
+social	
+sociale	lx-social-adj
+sociales	lx-social-adj
+sociaux	lx-social-adj
+société	
+sociétés	lx-societe-noun
+sofa	
+sofas	lx-sofa-noun
+soft	lx-soft-adj lx-soft-noun
+soie	
+soient	lx-etre-verb
+soif	
+soigné	lx-soigner-verb lx-soigne-adj
+soin	
+soins	lx-soin-noun
+soir	
+soirs	lx-soir-noun
+soirée	
+sois	lx-etre-verb
+soit	lx-etre-verb *
+sol	
+soldat	
+solde	lx-solde-noun lx-solder-verb
+soldes	lx-solde-noun lx-solder-verb
+soleil	
+soleils	lx-soleil-noun
+solennelle	lx-solennel-adj
+solidarité	
+solide	lx-solide-adj lx-solide-noun
+solides	lx-solide-adj lx-solide-noun
+solidité	
+solitaire	
+solitude	
+sollicitait	lx-solliciter-verb
+solliciter	
+solution	
+sombre	lx-sombre-adj lx-sombrer-verb
+sombrer	
+sombré	lx-sombrer-verb
+somme	le-la-somme lx-sommer-verb
+sommeil	
+sommes	lx-etre-verb le-la-somme lx-sommer-verb
+sommet	
+somnolant	lx-somnoler-verb
+somnoler	
+son	* lx-son-noun
+songea	lx-songer-verb
+songeait	lx-songer-verb
+songeant	lx-songer-verb
+songer	
+songeât	lx-songer-verb
+songé	lx-songer-verb
+sonna	lx-sonner-verb
+sonnait	lx-sonner-verb
+sonne	lx-sonner-verb
+sonner	
+sonnet	
+sonnets	lx-sonnet-noun
+sonné	lx-sonner-verb lx-sonne-adj
+sons	lx-son-noun
+sont	lx-etre-verb
+sors	lx-sortir-verb
+sort	lx-sortir-verb lx-sort-noun
+sortais	lx-sortir-verb
+sortait	lx-sortir-verb
+sortant	lx-sortir-verb lx-sortant-adj
+sorte	lx-sorte-noun lx-sortir-verb
+sortes	lx-sorte-noun lx-sortir-verb
+sortez	lx-sortir-verb
+sorti	lx-sortir-verb
+sortie	lx-sortie-noun lx-sortir-verb
+sorties	lx-sortie-noun lx-sortir-verb
+sortir	lx-sortir-verb lx-sortir-noun
+sortira	lx-sortir-verb
+sortirai	lx-sortir-verb
+sortirait	lx-sortir-verb
+sortis	lx-sortir-verb
+sortit	lx-sortir-verb
+sortons	lx-sortir-verb
+sot	lx-sot-noun lx-sot-adj
+sots	lx-sot-noun lx-sot-adj
+sottise	
+sottises	lx-sottise-noun
+sou	
+souci	
+soucient	lx-soucier-verb
+soucier	
+soudain	lx-soudain-adv lx-soudain-adj
+souffert	lx-souffrir-verb
+souffertes	lx-souffrir-verb
+soufflait	lx-souffler-verb
+souffler	
+souffles	lx-souffle-noun lx-souffler-verb
+soufflé	lx-souffler-verb
+souffrait	lx-souffrir-verb
+souffrance	
+souffrances	lx-souffrance-noun
+souffrez	lx-souffrir-verb
+souffrir	
+souhait	
+souhaitable	
+souhaitait	lx-souhaiter-verb
+souhaitant	lx-souhaiter-verb
+souhaite	lx-souhaiter-verb
+souhaiter	
+souhaiterais	lx-souhaiter-verb
+souhaitions	lx-souhaiter-verb
+souhaits	lx-souhait-noun
+souhaité	lx-souhaiter-verb
+souhaités	lx-souhaiter-verb
+soul	
+soulage	lx-soulager-verb
+soulevait	lx-soulever-verb
+soulier	
+souliers	lx-soulier-noun
+souligne	lx-souligner-verb
+souligner	
+souligné	lx-souligner-verb
+souls	lx-soul-noun
+soumet	lx-soumettre-verb
+soumettre	
+soumis	lx-soumettre-verb lx-soumis-adj
+soumit	lx-soumettre-verb
+soupe	lx-soupe-noun lx-souper-verb
+souper	lx-souper-noun lx-souper-verb
+soupirait	lx-soupirer-verb
+soupirant	lx-soupirer-verb lx-soupirant-noun
+soupirer	
+soupirs	lx-soupir-noun
+soupière	
+souplesse	
+soupçon	
+soupçonne	lx-soupconner-verb
+soupçonnés	lx-soupconner-verb
+soupçons	lx-soupcon-noun
+soupé	lx-souper-verb
+source	
+sources	lx-source-noun
+sourdine	
+sourds	lx-sourd-adj
+souri	lx-sourire-verb
+souriait	lx-sourire-verb
+souriant	lx-sourire-verb lx-souriant-adj
+souriante	lx-souriant-adj
+sourirait	lx-sourire-verb
+sourire	lx-sourire-noun lx-sourire-verb
+souris	lx-souris-noun lx-sourire-verb
+sous	* lx-sou-noun
+sous-officier	
+soutenez	lx-soutenir-verb
+soutenir	
+soutenons	lx-soutenir-verb
+soutenu	lx-soutenir-verb lx-soutenu-adj
+soutenue	lx-soutenir-verb lx-soutenu-adj
+soutenues	lx-soutenir-verb lx-soutenu-adj
+soutenus	lx-soutenir-verb lx-soutenu-adj
+souterrain	
+soutiendrai	lx-soutenir-verb
+soutiennent	lx-soutenir-verb
+soutiens	lx-soutenir-verb lx-soutien-noun
+soutient	lx-soutenir-verb
+souvenir	lx-souvenir-noun lx-souvenir-verb
+souvenirs	lx-souvenir-noun
+souvent	
+souveraineté	
+souviendrai	lx-souvenir-verb
+souvienne	lx-souvenir-verb
+souviens	lx-souvenir-verb
+souvient	lx-souvenir-verb
+souvint	lx-souvenir-verb
+soyez	lx-etre-verb
+soyons	lx-etre-verb
+soûle	lx-souler-verb
+spasme	
+speaker	
+speakers	lx-speaker-noun
+spectacle	
+spectacles	lx-spectacle-noun
+speech	
+speeches	lx-speech-noun
+speed	
+sphinx	
+sphère	
+spider	
+spins	lx-spin-noun
+spirituel	
+splendides	lx-splendide-adj
+spoiler	
+sport	
+sportif	lx-sportif-adj lx-sportif-noun
+sportive	lx-sportif-adj lx-sportif-noun
+sports	lx-sport-noun
+spot	
+spray	
+spécial	
+spéciale	lx-special-adj
+spécialiste	
+square	
+stabiliser	
+stabilisés	lx-stabiliser-verb lx-stabilise-adj
+stable	
+staff	
+stage	
+stages	lx-stage-noun
+stand	
+standard	lx-standard-adj lx-standard-noun
+standardiste	
+standing	
+stands	lx-stand-noun
+star	
+stars	lx-star-noun
+starter	
+station	
+stationnement	
+stationner	
+statue	lx-statue-noun lx-statuer-verb
+statut	
+steak	
+stock	
+stocks	lx-stock-noun
+stone	
+stones	lx-stone-adj
+stop	
+stops	lx-stop-noun
+store	
+stratégiques	lx-strategique-adj
+stream	
+stress	
+stresses	lx-stresser-verb
+stretch	
+strike	
+string	
+strip	
+strophe	
+structure	lx-structure-noun lx-structurer-verb
+structurer	
+structures	lx-structure-noun lx-structurer-verb
+stupide	
+stupéfait	
+stupéfaits	lx-stupefait-adj
+style	lx-style-noun lx-styler-verb
+stylo	
+stylos	lx-stylo-noun
+stéréotype	
+su	lx-savoir-verb
+subitement	
+subjective	lx-subjectif-adj
+sublime	lx-sublime-adj lx-sublimer-verb
+sublimes	lx-sublime-adj lx-sublimer-verb
+subsister	
+substitution	
+subtilités	lx-subtilite-noun
+subventionne	lx-subventionner-verb
+subventionner	
+succès	
+sucre	lx-sucre-noun lx-sucrer-verb
+sucré	lx-sucre-adj lx-sucrer-verb
+sucs	lx-suc-noun
+suez	lx-suer-verb
+suffirait	lx-suffire-verb
+suffisait	lx-suffire-verb
+suffisance	
+suffisant	lx-suffisant-adj lx-suffire-verb
+suffisent	lx-suffire-verb
+suffit	lx-suffire-verb
+suffocant	
+suffocation	
+suffrage	
+suggestion	
+suggérer	
+suis	lx-etre-verb lx-suivre-verb
+suisse	
+suit	lx-suivre-verb
+suite	
+suivait	lx-suivre-verb
+suivant	lx-suivant-adj lx-suivant-noun lx-suivre-verb *
+suivante	lx-suivant-adj lx-suivant-noun
+suivantes	lx-suivant-adj lx-suivant-noun
+suivent	lx-suivre-verb
+suivi	lx-suivre-verb lx-suivi-noun
+suivie	lx-suivre-verb
+suivies	lx-suivre-verb
+suivit	lx-suivre-verb
+suivra	lx-suivre-verb
+suivrai	lx-suivre-verb
+suivre	
+sujet	lx-sujet-noun lx-sujet-adj
+sujets	lx-sujet-noun lx-sujet-adj
+sujettes	lx-sujet-adj
+super	
+superbe	lx-superbe-adj lx-superbe-noun
+superbes	lx-superbe-adj lx-superbe-noun
+supermarché	
+superposés	lx-superpose-adj lx-superposer-verb
+superstitieux	
+superstition	
+supervise	lx-superviser-verb
+supplie	lx-supplier-verb
+supplier	
+support	
+supportable	
+supportait	supporter
+supporte	supporter
+supportent	supporter
+supporter	supporter tp-supporter
+supporters	tp-supporter
+supportons	supporter
+suppose	lx-supposer-verb
+supposer	
+suppositions	lx-supposition-noun
+supposé	lx-supposer-verb
+supprimer	
+supprimé	lx-supprimer-verb
+supprimées	lx-supprimer-verb
+supprimés	lx-supprimer-verb
+suprême	
+supérieure	lx-superieur-adj lx-superieur-noun
+supériorité	
+sur-le-champ	
+surexciter	
+surf	
+surface	
+surnom	
+surnommé	lx-surnommer-verb lx-surnomme-adj
+surprenante	lx-surprenant-adj
+surprenantes	lx-surprenant-adj
+surprend	lx-surprendre-verb
+surprendre	
+surpris	lx-surprendre-verb lx-surpris-adj
+surprise	lx-surprise-noun lx-surprendre-verb lx-surpris-adj
+surprises	lx-surprise-noun lx-surpris-adj lx-surprendre-verb
+surtout	
+surveillance	
+survenir	
+survint	lx-survenir-verb
+survive	lx-survivre-verb
+survives	lx-survivre-verb
+susciter	
+suspect	
+suspects	lx-suspect-noun
+suspendu	lx-suspendre-verb lx-suspendu-adj
+suspense	
+suspicion	
+sut	lx-savoir-verb
+sympa	
+sympas	lx-sympa-adj
+sympathie	
+sympathique	
+syndicat	
+syndicats	lx-syndicat-noun
+synthèse	
+system	
+système	
+sèche	lx-sec-adj lx-secher-verb
+sème	lx-semer-verb
+sève	
+sécher	
+séché	lx-secher-verb
+sécurité	
+séduire	
+séduisante	lx-seduisant-adj
+séduit	lx-seduire-verb
+séjour	
+sénat	
+sénateur	
+séparait	lx-separer-verb
+séparation	
+sépare	lx-separer-verb
+séparée	lx-separer-verb
+séparés	lx-separer-verb
+série	lx-serie-noun lx-serier-verb
+séries	lx-serie-noun lx-serier-verb
+sérieusement	
+sérieux	
+sévère	
+sûr	
+sûre	lx-sur-adj
+sûrement	
+sûres	lx-sur-adj
+sûreté	
+sœur	
+sœurs	lx-soeur-noun
+tabac	
+table	lx-table-noun lx-tabler-verb
+tableau	
+tableaux	lx-tableau-noun
+tachait	tacher-stain
+tache	tache-stain tacher-stain
+tacher	
+tachée	tacher-stain
+tact	
+taille	lx-taille-noun lx-tailler-verb
+tailler	
+taillé	lx-tailler-verb lx-taille-adj
+taire	
+taisent	lx-taire-verb
+tale	lx-taler-verb
+talents	lx-talent-noun
+tales	lx-taler-verb
+talus	
+tangible	
+tank	
+tanne	lx-tanner-verb
+tannée	lx-tanner-verb
+tant	
+tante	
+tantôt	
+tape	lx-taper-verb lx-tape-noun
+tapis	lx-tapis-noun lx-tapir-verb
+tapisserie	
+tapisseries	lx-tapisserie-noun
+tard	
+tarda	lx-tarder-verb
+tarte	
+tas	
+tasse	lx-tasse-noun lx-tasser-verb
+taupe	
+taux	
+taxi	
+technicien	
+technique	lx-technique-adj lx-technique-noun
+teenager	
+teindre	
+teint	lx-teint-noun lx-teindre-verb
+tellement	
+temple	
+temps	
+température	
+tempête	lx-tempete-noun lx-tempeter-verb
+tenait	lx-tenir-verb
+tenant	lx-tenir-verb lx-tenant-noun
+tenants	lx-tenant-noun
+tend	lx-tendre-verb
+tendance	
+tendre	lx-tendre-adj lx-tendre-verb
+tendus	lx-tendu-adj lx-tendre-verb
+tenez	lx-tenir-verb
+tenir	
+tennis	
+tentait	lx-tenter-verb
+tentation	
+tente	lx-tente-noun lx-tenter-verb
+tenter	
+tentures	lx-tenture-noun
+tenté	lx-tenter-verb
+tenu	lx-tenir-verb
+terme	
+termes	lx-terme-noun
+termine	lx-terminer-verb
+terminent	lx-terminer-verb
+terminer	
+terminé	lx-terminer-verb
+terminés	lx-terminer-verb
+ternie	lx-ternir-verb
+ternir	
+terrain	
+terre	lx-terre-noun lx-terrer-verb
+terres	lx-terre-noun lx-terrer-verb
+terrible	
+terriblement	
+test	
+teste	lx-tester-verb
+tester	
+texte	
+textes	lx-texte-noun
+texto	
+textos	lx-texto-noun
+thaïe	lx-thai-adj
+thèse	
+thé	
+théâtre	
+théâtres	lx-theatre-noun
+ticket	
+tickets	lx-ticket-noun
+tienne	* lx-tenir-verb
+tiennes	* lx-tenir-verb
+tiens	lx-tenir-verb *
+tient	lx-tenir-verb
+tiers	
+tilleul	
+timide	
+tint	lx-tenir-verb
+tira	lx-tirer-verb
+tirade	
+tirai	lx-tirer-verb
+tirais	lx-tirer-verb
+tire	lx-tirer-verb lx-tire-noun
+tirer	
+tiré	lx-tirer-verb
+tirés	lx-tirer-verb
+titre	lx-titre-noun lx-titrer-verb
+titres	lx-titre-noun lx-titrer-verb
+toast	
+toile	
+toilette	lx-toilette-noun lx-toiletter-verb
+toilettes	lx-toilette-noun lx-toiletter-verb
+toit	
+toits	lx-toit-noun
+tolérance	
+tomate	
+tomates	lx-tomate-noun
+tomba	lx-tomber-verb
+tombaient	lx-tomber-verb
+tombais	lx-tomber-verb
+tombant	lx-tomber-verb lx-tombant-adj
+tombe	lx-tomber-verb lx-tombe-noun
+tombeau	
+tomber	
+tomberont	lx-tomber-verb
+tombé	lx-tomber-verb
+tombée	lx-tomber-verb lx-tombee-noun
+tombées	lx-tomber-verb lx-tombee-noun
+tombés	lx-tomber-verb
+tome	
+ton	* lx-ton-noun
+tonne	lx-tonne-noun lx-tonner-verb
+tonner	
+top	
+toque	lx-toque-noun lx-toquer-verb
+torchons	lx-torchon-noun lx-torcher-verb
+torrents	lx-torrent-noun
+tort	
+tortue	
+torturaient	lx-torturer-verb
+torture	lx-torture-noun lx-torturer-verb
+tortures	lx-torture-noun lx-torturer-verb
+total	
+toucha	lx-toucher-verb
+touchaient	lx-toucher-verb
+touchait	lx-toucher-verb
+touche	lx-toucher-verb lx-touche-noun
+toucher	lx-toucher-verb lx-toucher-noun
+touches	lx-toucher-verb lx-touche-noun
+touché	lx-toucher-verb
+touchée	lx-toucher-verb
+toujours	
+tour	
+tourbillonne	lx-tourbillonner-verb
+tourbillonner	
+touriste	
+touristes	lx-touriste-noun
+tourment	
+tourmenter	
+tourna	lx-tourner-verb
+tourne	lx-tourner-verb
+tourner	
+tournes	lx-tourner-verb
+tournez	lx-tourner-verb
+tournures	lx-tournure-noun
+tourné	lx-tourner-verb
+tournée	lx-tournee-noun lx-tourner-verb
+tours	le-la-tour
+tousse	lx-tousser-verb
+tout	* lx-tout-adv lx-tout-noun
+toutefois	
+toux	
+trace	lx-trace-noun lx-tracer-verb
+track	
+tracé	lx-tracer-verb trace-route
+tracée	lx-tracer-verb
+trader	
+tradition	
+traduire	
+trafic	
+trafiquait	lx-trafiquer-verb
+trafiquer	
+tragédie	
+trahi	lx-trahir-verb
+trahison	
+train	
+trains	lx-train-noun
+traire	
+trait	lx-trait-noun lx-traire-verb
+traiter	
+traits	lx-trait-noun lx-traire-verb
+traité	lx-traiter-verb lx-traite-noun
+traitée	lx-traiter-verb
+traités	lx-traite-noun lx-traiter-verb
+trajet	
+tranche	lx-tranche-noun lx-trancher-verb
+tranches	lx-tranche-noun lx-trancher-verb
+tranchés	lx-trancher-verb lx-tranche-adj
+tranquille	
+tranquillement	
+tranquillité	
+transatlantique	
+transformation	
+transformations	lx-transformation-noun
+transformer	
+transformé	lx-transformer-verb
+transition	
+transitions	lx-transition-noun
+translation	
+transmettre	
+transport	
+transportent	lx-transporter-verb
+transports	lx-transport-noun
+transporté	lx-transporter-verb
+travail	
+travailla	lx-travailler-verb
+travaillaient	lx-travailler-verb
+travaillait	lx-travailler-verb
+travaillant	lx-travailler-verb
+travaille	lx-travailler-verb
+travaillent	lx-travailler-verb
+travailler	
+travailles	lx-travailler-verb
+travailleur	lx-travailleur-noun lx-travailleur-adj
+travaillez	lx-travailler-verb
+travaillons	lx-travailler-verb
+travaillé	lx-travailler-verb lx-travaille-adj
+travaillés	lx-travailler-verb lx-travaille-adj
+travaux	tp-travaux lx-travail-noun
+travelling	
+travers	
+traversant	lx-traverser-verb
+traverse	lx-traverser-verb lx-traverse-noun
+traverser	
+traversé	lx-traverser-verb
+traînaient	lx-trainer-verb
+traîneau	
+traîner	
+traînèrent	lx-trainer-verb
+traître	lx-traitre-noun lx-traitre-adj
+tremblaient	lx-trembler-verb
+tremblait	lx-trembler-verb
+tremblant	lx-trembler-verb lx-tremblant-adj
+tremble	lx-trembler-verb lx-tremble-noun
+tremper	
+trempé	lx-tremper-verb lx-trempe-adj
+tressaillir	
+tressaillis	lx-tressaillir-verb
+tressaillit	lx-tressaillir-verb
+tresses	lx-tresse-noun lx-tresser-verb
+tribunal	
+tribune	
+tribunes	lx-tribune-noun
+tribuns	lx-tribun-noun
+triché	lx-tricher-verb
+tricolore	
+triomphante	lx-triomphant-adj
+triomphe	lx-triomphe-noun lx-triompher-verb
+triste	
+tristement	
+tristes	lx-triste-adj
+tristesse	
+triton	
+trois-pièces	
+troisième	
+trompais	lx-tromper-verb
+trompait	lx-tromper-verb
+trompe	lx-tromper-verb lx-trompe-noun
+trompent	lx-tromper-verb
+tromper	
+tromperies	lx-tromperie-noun
+trompettes	lx-trompette-noun
+trompeur	
+trompeurs	lx-trompeur-adj
+trompeuses	lx-trompeur-adj
+trompé	lx-tromper-verb
+trompée	lx-tromper-verb
+trompés	lx-tromper-verb
+trop	
+trottoir	
+trou	
+trouble	lx-trouble-noun lx-trouble-adj lx-troubler-verb
+troublent	lx-troubler-verb
+troubler	
+troubles	lx-trouble-noun lx-trouble-adj lx-troubler-verb
+troublé	lx-troubler-verb
+troupe	
+troupeau	
+trous	lx-trou-noun
+trouva	lx-trouver-verb
+trouvai	lx-trouver-verb
+trouvait	lx-trouver-verb
+trouve	lx-trouver-verb
+trouvent	lx-trouver-verb
+trouver	
+trouvera	lx-trouver-verb
+trouverez	lx-trouver-verb
+trouverons	lx-trouver-verb
+trouves	lx-trouver-verb
+trouvez	lx-trouver-verb
+trouvèrent	lx-trouver-verb
+trouvé	lx-trouver-verb lx-trouve-adj
+trouvée	lx-trouver-verb lx-trouve-adj
+trouvés	lx-trouver-verb lx-trouve-adj
+troué	lx-trouer-verb lx-troue-adj
+truc	
+truie	
+truite	
+trust	
+très	
+trébucher	
+trésor	
+trésors	lx-tresor-noun
+trêve	
+trêves	lx-treve-noun
+trône	
+tu	* lx-taire-verb
+tuant	lx-tuer-verb lx-tuant-adj
+tue	lx-tuer-verb
+tuent	lx-tuer-verb
+tuer	
+tuerez	lx-tuer-verb
+tuez	lx-tuer-verb
+tulle	
+tuque	
+tut	lx-taire-verb
+tutoyer	
+tué	lx-tuer-verb
+tuée	lx-tuer-verb
+twist	
+twists	lx-twist-noun
+type	
+tyran	
+tyrannie	
+tyrannique	
+tyranniques	lx-tyrannique-adj
+tâche	lx-tache-noun lx-tacher-verb
+tâcher	
+tâchez	lx-tacher-verb
+tète	lx-teter-verb
+télé	
+télégraphe	
+téléphone	lx-telephone-noun lx-telephoner-verb
+téléphoner	
+téléphonez	lx-telephoner-verb
+téléphoné	lx-telephoner-verb
+téléphonées	lx-telephoner-verb
+téléphonés	lx-telephoner-verb
+télétravail	
+témoignage	
+témoigne	lx-temoigner-verb
+témoigner	
+témoignèrent	lx-temoigner-verb
+témoin	
+témoins	lx-temoin-noun
+témérité	
+ténor	
+ténèbres	
+ténébreuse	lx-tenebreux-adj
+téter	
+tête	
+têtes	lx-tete-noun
+têtu	
+tôt	
+unanime	
+underground	
+union	
+unions	lx-union-noun
+unique	
+uniquement	
+unis	lx-unir-verb lx-uni-adj
+unit	lx-unir-verb
+univers	
+universel	
+universelle	lx-universel-adj
+universitaire	
+université	
+universités	lx-universite-noun
+urgence	
+urgences	lx-urgence-noun
+urgent	lx-urgent-adj lx-urger-verb
+urgents	lx-urgent-adj
+usage	
+usages	lx-usage-noun
+usant	lx-user-verb
+use	lx-user-verb
+user	
+uses	lx-user-verb
+usine	
+usure	
+usuriers	lx-usurier-noun
+usurpation	
+ut	
+utile	
+utiles	lx-utile-adj
+utilisation	
+utilise	lx-utiliser-verb
+utilisent	lx-utiliser-verb
+utilité	
+utopique	
+va	lx-aller-verb
+vacances	lx-vacance-noun
+vache	lx-vache-noun lx-vache-adj
+vague	lx-vague-noun lx-vague-adj
+vaillants	lx-vaillant-adj
+vaille	lx-valoir-verb
+vain	
+vaincu	lx-vaincre-verb lx-vaincu-noun
+vainement	
+vaines	lx-vain-adj
+vainquit	lx-vaincre-verb
+vains	lx-vain-adj
+vais	lx-aller-verb
+vaisseau	
+vaisselle	
+vaisselles	lx-vaisselle-noun
+val	
+valait	lx-valoir-verb
+valet	
+valets	lx-valet-noun
+valeur	
+valeurs	lx-valeur-noun
+valise	
+vallée	
+valoir	
+valser	
+valu	lx-valoir-verb
+value	lx-valoir-verb
+values	lx-valoir-verb
+valve	
+van	
+vapeur	
+vapeurs	lx-vapeur-noun
+variant	lx-varier-verb
+vas	lx-aller-verb
+vase	
+vaste	
+vastes	lx-vaste-adj
+vaudrait	lx-valoir-verb
+vaut	lx-valoir-verb
+vautrait	lx-vautrer-verb
+vautrer	
+vaux	lx-valoir-verb lx-val-noun
+veau	
+veille	lx-veille-noun lx-veiller-verb
+veines	lx-veine-noun
+velours	
+venais	lx-venir-verb
+venait	lx-venir-verb
+venant	lx-venir-verb lx-venant-noun
+vend	lx-vendre-verb
+vendeur	
+vendeuse	lx-vendeur-noun
+vendez	lx-vendre-verb
+vendit	lx-vendre-verb
+vendre	
+vendredi	
+vends	lx-vendre-verb
+vendu	lx-vendre-verb lx-vendu-noun lx-vendu-adj
+vendue	lx-vendre-verb lx-vendu-adj lx-vendu-noun
+venez	lx-venir-verb
+venge	lx-venger-verb
+venger	
+vengerait	lx-venger-verb
+venin	
+venir	
+vent	
+vente	lx-vente-noun lx-venter-verb
+ventes	lx-vente-noun
+ventre	
+vents	lx-vent-noun
+venu	lx-venir-verb
+venue	lx-venir-verb lx-venue-noun
+venues	lx-venir-verb lx-venue-noun
+venus	lx-venir-verb
+verbal	
+verbe	
+verbes	lx-verbe-noun
+verdict	
+verdure	
+verlan	
+vermeil	
+vermisseau	
+verra	lx-voir-verb
+verraient	lx-voir-verb
+verrait	lx-voir-verb
+verras	lx-voir-verb
+verre	
+verrez	lx-voir-verb
+verrons	lx-voir-verb
+verront	lx-voir-verb
+vers	* lx-vers-noun
+verse	lx-verser-verb lx-verse-noun
+verser	
+verses	lx-verser-verb lx-verse-noun
+version	
+versions	lx-version-noun lx-verser-verb
+versé	lx-verser-verb lx-verse-adj
+versés	lx-verser-verb lx-verse-adj
+vert	
+verte	lx-vert-adj
+verts	lx-vert-adj
+vertu	
+vertueux	
+vertus	lx-vertu-noun
+verve	
+veste	
+vestibule	
+veuille	lx-vouloir-verb
+veuillent	lx-vouloir-verb
+veuillez	lx-vouloir-verb
+veule	
+veulent	lx-vouloir-verb
+veut	lx-vouloir-verb
+veuve	lx-veuve-noun lx-veuf-noun lx-veuf-adj
+veux	lx-vouloir-verb
+vexer	
+vexé	lx-vexer-verb lx-vexe-adj
+viande	lx-viande-noun lx-viander-verb
+vice	
+vices	lx-vice-noun
+vicomte	
+victimes	lx-victime-noun
+victoire	
+vidange	lx-vidange-noun lx-vidanger-verb
+vide	lx-vide-adj lx-vide-noun lx-vider-verb
+vides	lx-vide-adj lx-vide-noun lx-vider-verb
+vidées	lx-vider-verb
+vie	
+vieil	lx-vieux-adj
+vieillards	lx-vieillard-noun
+vieille	lx-vieux-adj lx-vieux-noun
+vieillesse	
+vieilli	lx-vieillir-verb lx-vieilli-adj
+vieillirai	lx-vieillir-verb
+viendra	lx-venir-verb
+viendrai	lx-venir-verb
+viendrais	lx-venir-verb
+viendrait	lx-venir-verb
+viendras	lx-venir-verb
+vienne	lx-venir-verb
+viennent	lx-venir-verb
+viennes	lx-venir-verb
+viens	lx-venir-verb
+vient	lx-venir-verb
+vies	lx-vie-noun
+vieux	lx-vieux-adj lx-vieux-noun
+vif	
+vigueur	
+vilain	lx-vilain-adj lx-vilain-noun
+village	
+villages	lx-village-noun
+ville	
+villes	lx-ville-noun
+vin	
+vingtaine	
+vinrent	lx-venir-verb
+vint	lx-venir-verb
+violemment	
+violence	
+violent	lx-violent-adj lx-violer-verb
+violentes	lx-violent-adj
+violents	lx-violent-adj
+violet	
+violette	lx-violet-adj lx-violette-noun
+violon	
+violons	lx-violon-noun lx-violer-verb
+violé	lx-violer-verb
+vipères	lx-vipere-noun
+virement	
+virgule	
+vis	lx-vivre-verb lx-voir-verb lx-vis-noun
+visage	
+viser	
+visible	
+visite	lx-visite-noun lx-visiter-verb
+visiter	
+visiteurs	lx-visiteur-noun
+visitez	lx-visiter-verb
+visité	lx-visiter-verb
+vit	lx-voir-verb lx-vivre-verb
+vite	
+vitesse	
+vitre	lx-vitre-noun lx-vitrer-verb
+vivacité	
+vivaient	lx-vivre-verb
+vivait	lx-vivre-verb
+vivant	lx-vivant-adj lx-vivant-noun lx-vivre-verb
+vivante	lx-vivant-adj
+vivantes	lx-vivant-adj
+vive	lx-vif-adj lx-vivre-verb
+vivement	
+vivent	lx-vivre-verb
+vivez	lx-vivre-verb
+vivons	lx-vivre-verb
+vivrais	lx-vivre-verb
+vivre	
+vocale	lx-vocal-adj
+vodka	
+voie	lx-voie-noun lx-voir-verb
+voient	lx-voir-verb
+voies	lx-voie-noun lx-voir-verb
+voila	lx-voiler-verb
+voile	le-la-voile lx-voiler-verb
+voiles	le-la-voile lx-voiler-verb
+voir	
+voire	
+vois	lx-voir-verb
+voisin	
+voisinage	
+voisine	lx-voisin-noun
+voisins	lx-voisin-noun
+voit	lx-voir-verb
+voiture	lx-voiture-noun lx-voiturer-verb
+voitures	lx-voiture-noun lx-voiturer-verb
+voix	
+vol	
+volaille	
+volailles	lx-volaille-noun
+volait	lx-voler-verb
+volants	lx-volant-adj lx-volant-noun
+volcan	
+vole	lx-voler-verb
+voler	
+voles	lx-voler-verb
+volets	lx-volet-noun
+voleur	lx-voleur-noun lx-voleur-adj
+voleurs	lx-voleur-noun lx-voleur-adj
+voleuse	lx-voleur-noun lx-voleur-adj
+volontaire	
+volontairement	
+volontiers	
+volonté	
+vols	lx-vol-noun
+voltigeant	lx-voltiger-verb
+volume	
+volumes	lx-volume-noun
+volé	lx-voler-verb
+volée	lx-voler-verb lx-volee-noun
+vont	lx-aller-verb
+vote	lx-vote-noun lx-voter-verb
+voter	
+votes	lx-vote-noun lx-voter-verb
+voudraient	lx-vouloir-verb
+voudrais	lx-vouloir-verb
+voudrait	lx-vouloir-verb
+voudriez	lx-vouloir-verb
+voudront	lx-vouloir-verb
+voulaient	lx-vouloir-verb
+voulais	lx-vouloir-verb
+voulait	lx-vouloir-verb
+voulant	lx-vouloir-verb
+voulez	lx-vouloir-verb
+vouliez	lx-vouloir-verb
+vouloir	
+voulu	lx-vouloir-verb
+voulut	lx-vouloir-verb
+voyage	lx-voyage-noun lx-voyager-verb
+voyageant	lx-voyager-verb
+voyager	
+voyagerais	lx-voyager-verb
+voyages	lx-voyage-noun lx-voyager-verb
+voyageur	
+voyageurs	lx-voyageur-noun
+voyageuse	lx-voyageur-noun
+voyagé	lx-voyager-verb
+voyaient	lx-voir-verb
+voyait	lx-voir-verb
+voyant	lx-voir-verb lx-voyant-adj lx-voyant-noun
+voyelle	
+voyez	lx-voir-verb
+voyons	lx-voir-verb
+vrai	lx-vrai-adj lx-vrai-noun
+vraie	lx-vrai-adj
+vraies	lx-vrai-adj
+vraiment	
+vrais	lx-vrai-adj lx-vrai-noun
+vraisemblable	
+vu	lx-voir-verb
+vue	lx-vue-noun lx-voir-verb
+vues	lx-voir-verb lx-vue-noun
+vus	lx-voir-verb
+vécu	lx-vivre-verb lx-vecu-noun lx-vecu-adj
+vécurent	lx-vivre-verb
+vécut	lx-vivre-verb
+végétarien	
+vélo	
+vélos	lx-velo-noun
+vénitienne	lx-venitien-adj
+vénérable	
+vérifier	
+véritable	
+véritablement	
+vérité	
+vérités	lx-verite-noun
+vêtements	lx-vetement-noun
+vêtue	lx-vetir-verb lx-vetu-adj
+vêtus	lx-vetir-verb lx-vetu-adj
+vînt	lx-venir-verb
+vœux	lx-voeu-noun
+wagon	
+water	
+week-end	fin-de-semaine
+wifi	
+won	
+xi	lx-xi-noun *
+yeux	lx-oeil-noun
+yoga	
+zone	lx-zone-noun lx-zoner-verb
+zéro	
+âge	
+âgées	lx-age-adj
+âme	
+âmes	lx-ame-noun
+âne	
+ânes	lx-ane-noun
+âtre	
+ère	
+ébranler	
+ébène	
+écarter	
+écervelés	lx-ecervele-noun
+échafaud	
+échange	lx-echange-noun lx-echanger-verb
+échanger	
+échappe	lx-echapper-verb
+échapper	
+écharpe	
+échauffer	
+échauffera	lx-echauffer-verb
+échec	
+échecs	lx-echec-noun
+échelles	lx-echelle-noun
+écho	
+échoir	
+échouer	
+échoué	lx-echouer-verb
+échu	lx-echoir-verb
+éclaboussaient	lx-eclabousser-verb
+éclabousser	
+éclairé	lx-eclairer-verb lx-eclaire-adj
+éclairées	lx-eclairer-verb lx-eclaire-adj
+éclairés	lx-eclairer-verb lx-eclaire-adj
+éclat	
+éclatante	lx-eclatant-adj
+éclate	lx-eclater-verb
+éclater	
+éclaté	lx-eclater-verb lx-eclate-adj
+école	
+écoles	lx-ecole-noun
+écologique	
+économe	lx-econome-adj lx-econome-noun
+économie	
+économies	lx-economie-noun
+économique	
+économise	lx-economiser-verb
+économistes	lx-economiste-noun
+écorche	lx-ecorcher-verb
+écorcher	
+écouta	lx-ecouter-verb
+écoutaient	lx-ecouter-verb
+écoutais	lx-ecouter-verb
+écoutait	lx-ecouter-verb
+écoutant	lx-ecouter-verb
+écoute	lx-ecouter-verb lx-ecoute-noun
+écouter	
+écoutez	lx-ecouter-verb
+écouté	lx-ecouter-verb
+écoutée	lx-ecouter-verb
+écoutées	lx-ecouter-verb
+écran	
+écrans	lx-ecran-noun
+écraser	
+écraserait	lx-ecraser-verb
+écria	lx-ecrier-verb
+écrin	
+écrirai	lx-ecrire-verb
+écrire	
+écris	lx-ecrire-verb
+écrit	lx-ecrire-verb lx-ecrit-noun lx-ecrit-adj
+écrite	lx-ecrire-verb lx-ecrit-adj
+écrites	lx-ecrire-verb lx-ecrit-adj
+écrits	lx-ecrire-verb lx-ecrit-noun lx-ecrit-adj
+écriture	
+écrivain	
+écrivains	lx-ecrivain-noun
+écrivait	lx-ecrire-verb
+écrive	lx-ecrire-verb
+écrivent	lx-ecrire-verb
+écrivit	lx-ecrire-verb
+écrié	lx-ecrier-verb
+écueil	
+écuelle	
+écume	lx-ecume-noun lx-ecumer-verb
+écœure	lx-ecoeurer-verb
+écœurer	
+édicter	
+édictées	lx-edicter-verb
+édifice	
+éditeur	
+édition	
+éducation	
+éduque	lx-eduquer-verb
+égal	
+égale	lx-egal-adj lx-egaler-verb
+également	
+égaler	
+égales	lx-egal-adj
+égalité	
+égarer	
+égarèrent	lx-egarer-verb
+égaux	lx-egal-adj
+église	
+églises	lx-eglise-noun
+égorger	
+égoïsme	
+élan	
+élance	lx-elancer-verb
+élancée	lx-elance-adj lx-elancer-verb
+élans	lx-elan-noun
+élastiques	lx-elastique-noun
+électeurs	lx-electeur-noun
+élections	lx-election-noun
+électoraux	lx-electoral-adj
+électricité	
+élever	
+élevé	lx-eleve-adj lx-elever-verb
+élevée	lx-eleve-adj lx-elever-verb
+élevés	lx-eleve-adj lx-elever-verb
+élise	lx-elire-verb
+éloge	
+éloges	eloge
+éloigne	lx-eloigner-verb
+éloignement	
+éloignent	lx-eloigner-verb
+éloigner	
+éloigné	lx-eloigner-verb lx-eloigne-adj
+éloignés	lx-eloigner-verb lx-eloigne-adj
+élue	lx-elu-noun
+élèves	lx-eleve-noun lx-elever-verb
+élégance	
+élégante	lx-elegant-adj
+éléments	lx-element-noun
+éléphant	
+élévation	
+émanent	lx-emaner-verb
+émeute	
+émigrés	lx-emigre-noun lx-emigrer-verb
+éminent	
+éminente	lx-eminent-adj
+émotion	
+ému	lx-emouvoir-verb tp-emu
+émue	lx-emouvoir-verb tp-emu
+émus	lx-emouvoir-verb tp-emu
+énergie	
+énergiques	lx-energique-adj
+énerve	lx-enerver-verb
+énigmatique	
+énoncer	
+énoncé	lx-enoncer-verb lx-enonce-noun
+énoncées	lx-enoncer-verb
+énoncés	lx-enonce-noun lx-enoncer-verb
+énorme	
+épaisse	lx-epais-adj
+épaisseur	
+épargner	
+épargnez	lx-epargner-verb
+épargnés	lx-epargner-verb
+éparpille	lx-eparpiller-verb
+éparpiller	
+épars	
+épaule	lx-epaule-noun lx-epauler-verb
+épaules	lx-epaule-noun lx-epauler-verb
+épeler	
+épicier	
+épicé	lx-epice-adj lx-epicer-verb
+épie	lx-epier-verb
+épier	
+épinards	lx-epinard-noun
+épingles	lx-epingle-noun lx-epingler-verb
+épié	lx-epier-verb
+éponge	lx-eponge-noun lx-eponger-verb
+époque	
+époques	lx-epoque-noun
+épousa	lx-epouser-verb
+épouse	lx-epoux-noun lx-epouser-verb
+épouser	
+épousé	lx-epouser-verb
+épousée	lx-epouser-verb
+épouvantable	
+épouvantables	lx-epouvantable-adj
+épouvante	lx-epouvante-noun lx-epouvanter-verb
+épouvanté	lx-epouvanter-verb
+époux	
+épreuve	
+éprouvait	lx-eprouver-verb
+éprouve	lx-eprouver-verb
+éprouver	
+épuisé	lx-epuiser-verb lx-epuise-adj
+épuisée	lx-epuiser-verb lx-epuise-adj
+épée	
+épées	lx-epee-noun
+équations	lx-equation-noun
+équipage	
+équipe	lx-equipe-noun lx-equiper-verb
+érable	
+érables	lx-erable-noun
+éruption	
+étable	
+établi	lx-etablir-verb lx-etabli-adj
+établie	lx-etablir-verb lx-etabli-adj
+établir	
+établissant	lx-etablir-verb
+établissements	lx-etablissement-noun
+étage	lx-etage-noun lx-etager-verb
+étaient	lx-etre-verb
+étais	lx-etre-verb lx-etai-noun
+était	lx-etre-verb
+étalait	lx-etaler-verb
+étaler	
+étang	
+étangs	lx-etang-noun
+étant	lx-etre-verb
+étapes	lx-etape-noun
+état	
+état-major	
+états	lx-etat-noun
+étayer	
+étayé	lx-etayer-verb
+éteignait	lx-eteindre-verb
+éteignirent	lx-eteindre-verb
+éteindre	
+éteinte	lx-eteindre-verb lx-eteint-adj
+étend	lx-etendre-verb
+étendards	lx-etendard-noun
+étendre	
+étendu	lx-etendre-verb lx-etendu-adj
+éternelle	lx-eternel-adj
+éternellement	
+éternels	lx-eternel-adj
+étiez	lx-etre-verb
+étincelles	lx-etincelle-noun lx-etinceler-verb
+étions	lx-etre-verb
+étiquette	lx-etiquette-noun lx-etiqueter-verb
+étoffes	lx-etoffe-noun lx-etoffer-verb
+étoile	lx-etoile-noun lx-etoiler-verb
+étoiles	lx-etoile-noun lx-etoiler-verb
+étonnant	lx-etonnant-adj lx-etonner-verb
+étonnante	lx-etonnant-adj
+étonne	lx-etonner-verb
+étonnement	
+étonner	
+étonné	lx-etonner-verb lx-etonne-adj
+étonnée	lx-etonner-verb lx-etonne-adj
+étonnés	lx-etonne-adj lx-etonner-verb
+étouffant	lx-etouffer-verb lx-etouffant-adj
+étouffer	
+étouffées	lx-etouffer-verb lx-etouffee-noun
+étourdi	lx-etourdi-adj lx-etourdir-verb
+étourdie	lx-etourdi-adj lx-etourdir-verb
+étourdir	
+étourdissante	lx-etourdissant-adj
+étrange	
+étranger	lx-etranger-noun lx-etranger-adj
+étrangers	lx-etranger-noun lx-etranger-adj
+étranges	lx-etrange-adj
+étrangères	lx-etranger-adj lx-etranger-noun
+étrier	
+étroit	
+étroites	lx-etroit-adj
+étroits	lx-etroit-adj
+étude	
+études	lx-etude-noun
+étudiant	lx-etudiant-noun lx-etudier-verb
+étudiante	lx-etudiant-noun
+étudiantes	lx-etudiant-noun
+étudiants	lx-etudiant-noun
+étudie	lx-etudier-verb
+étudier	
+étudié	lx-etudier-verb
+été	lx-etre-verb lx-ete-noun
+étés	lx-ete-noun
+évanouissaient	lx-evanouir-verb
+éveilla	lx-eveiller-verb
+éveillait	lx-eveiller-verb
+éveillée	lx-eveiller-verb lx-eveille-adj
+éveillés	lx-eveiller-verb lx-eveille-adj
+éventail	
+éventuel	
+éventuellement	
+évertue	lx-evertuer-verb
+évertuer	
+évidemment	
+évident	lx-evident-adj lx-evider-verb
+évitait	lx-eviter-verb
+évite	lx-eviter-verb
+éviter	
+évité	lx-eviter-verb
+évoquerai	lx-evoquer-verb
+événement	
+événements	lx-evenement-noun
+évêque	
+êtes	lx-etre-verb
+être	lx-etre-verb lx-etre-noun
+êtres	lx-etre-noun
+île	
+ôta	lx-oter-verb
+ôtant	lx-oter-verb
+ôter	
+œil	
+œuf	
+œufs	lx-oeuf-noun
+œuvre	tp-oeuvre lx-oeuvrer-verb
+œuvres	tp-oeuvre lx-oeuvrer-verb

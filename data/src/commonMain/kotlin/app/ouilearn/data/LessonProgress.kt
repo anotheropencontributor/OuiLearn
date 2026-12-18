@@ -1,0 +1,153 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.backup.BackupLesson
+import app.ouilearn.core.lessons.LessonRecord
+import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.progress.IdTable
+import app.ouilearn.core.progress.ProgressMerge
+import app.ouilearn.data.db.LessonMarkEntity
+import app.ouilearn.data.db.LessonRecordEntity
+import app.ouilearn.data.db.OuiDatabase
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/**
+ * The best run of each lesson the learner has finished, and lessons marked done or not done by
+ * hand. Kept in the database (lesson_records, lesson_marks) and in memory for the screens. It goes
+ * into backups and is cleared by Reset. Lessons never touch flashcard scheduling.
+ */
+class LessonProgress(private val db: OuiDatabase, private val writer: ProgressWriter) {
+    private val _records = MutableStateFlow<Map<String, LessonRecord>>(emptyMap())
+    val records: StateFlow<Map<String, LessonRecord>> = _records.asStateFlow()
+
+    private val _marks = MutableStateFlow<Map<String, Boolean>>(emptyMap())
+
+    /** Lessons marked done (true) or not done (false) by hand, over what [records] say. */
+    val marks: StateFlow<Map<String, Boolean>> = _marks.asStateFlow()
+
+    /** Lessons with a run good enough to pass, the ones whose sentences become cards. */
+    val passed: Set<String> get() = _records.value.filterValues { it.passed }.keys
+
+    /** Reads what is saved. Called on start, and after a restore, reset or rename wrote the database. */
+    suspend fun load() {
+        val (records, marks) = read()
+        locked(this) {
+            _records.value = records
+            _marks.value = marks
+        }
+    }
+
+    /** Records a finished run and says whether it beat the previous best. */
+    fun record(id: String, score: LessonScore, now: Long = nowMillis()): Boolean = locked(this) {
+        val old = _records.value[id]
+        val better = old == null || score.beats(old.best)
+        val record = LessonRecord(if (better) score else old.best, (old?.runs ?: 0) + 1, now)
+        _records.value += id to record
+        // A run good enough to pass overrides a "not done" mark. A weaker run leaves a "done" mark alone,
+        // so marking a lesson done by hand isn't undone by trying it again.
+        val mark = _marks.value[id]
+        if (mark != null && (record.passed || mark == record.passed)) _marks.value -= id
+        save()
+        better && old != null
+    }
+
+    /**
+     * Marks a lesson as done or not done by hand. Scores are kept either way: a mark only changes
+     * whether the lesson counts as done, and is dropped when it agrees with the runs.
+     */
+    fun mark(id: String, done: Boolean): Unit = locked(this) {
+        if (!validId(id)) return@locked
+        _marks.value = if (done == (_records.value[id]?.passed == true)) _marks.value - id else _marks.value + (id to done)
+        save()
+    }
+
+    fun exportMarks(): Map<String, Boolean> = _marks.value
+
+    fun export(): List<BackupLesson> = _records.value.toBackup()
+
+    /**
+     * Replaces the scores and marks with a backup's, in the database only: call it through
+     * [Progress.replacing], which reads them back. A backup made before marks were saved has none,
+     * and the device's are cleared too.
+     */
+    suspend fun replace(lessons: List<BackupLesson>, marks: Map<String, Boolean>) {
+        db.progress().replaceLessons(fromBackup(lessons).toRows(), marks.filterKeys(::validId).toMarkRows())
+    }
+
+    /** Clears scores and marks in the database; see [replace] for when to call it. */
+    suspend fun clear() {
+        db.progress().replaceLessons(emptyList(), emptyList())
+    }
+
+    /** Files scores under the current IDs of renamed lessons, merged with any score already there; see [replace]. */
+    suspend fun rename(table: IdTable) {
+        val (records, marks) = read()
+        val renamedMarks = if (marks.keys.any(table::isOld)) {
+            // A lesson's own mark wins over one from a lesson that moved into it.
+            marks.entries.sortedBy { !table.isOld(it.key) }.associate { table.current(it.key) to it.value }
+        } else {
+            marks
+        }
+        val all = records.toBackup()
+        val renamedRecords = if (all.none { table.isOld(it.id) }) records else fromBackup(
+            // Each lesson's own record comes first, so a moved one merges into it.
+            all.sortedBy { table.isOld(it.id) }
+                .groupBy { table.current(it.id) }
+                .map { (id, moved) -> moved.map { it.copy(id = id) }.reduce(ProgressMerge::lesson) },
+        )
+        if (renamedMarks != marks || renamedRecords != records) {
+            db.progress().replaceLessons(renamedRecords.toRows(), renamedMarks.toMarkRows())
+        }
+    }
+
+    private fun save() {
+        writer.write("lessons") {
+            val (records, marks) = locked(this) { _records.value to _marks.value }
+            db.progress().replaceLessons(records.toRows(), marks.toMarkRows())
+        }
+    }
+
+    private suspend fun read(): Pair<Map<String, LessonRecord>, Map<String, Boolean>> {
+        val records = db.progress().lessonRecords().associate { it.lessonId to LessonRecord(LessonScore(it.correct, it.total), it.runs, it.lastRun) }
+        val marks = db.progress().lessonMarks().associate { it.lessonId to it.done }
+        return records to marks
+    }
+
+    companion object {
+        /**
+         * The lessons that count as done: those with a run of at least two stars, unless
+         * marked not done, and those marked done.
+         */
+        fun done(records: Map<String, LessonRecord>, marks: Map<String, Boolean>): Set<String> =
+            (records.filter { (id, r) -> r.passed && marks[id] != false }.keys + marks.filterValues { it }.keys).toSet()
+
+        /** IDs as earlier versions could save them, so a backup reads the same everywhere. */
+        fun validId(id: String) = id.isNotBlank() && '|' !in id && '\n' !in id && '\r' !in id
+
+        internal fun fromBackup(lessons: List<BackupLesson>): Map<String, LessonRecord> =
+            lessons.filter { validId(it.id) && it.total > 0 && it.correct in 0..it.total }
+                .associate { it.id to LessonRecord(LessonScore(it.correct, it.total), it.runs.coerceAtLeast(1), it.lastRun) }
+
+        private fun Map<String, LessonRecord>.toBackup() = map { (id, r) ->
+            BackupLesson(id, r.best.correct, r.best.total, r.runs, r.lastRun)
+        }
+
+        private fun Map<String, LessonRecord>.toRows() = map { (id, r) ->
+            LessonRecordEntity(id, r.best.correct, r.best.total, r.runs, r.lastRun)
+        }
+
+        private fun Map<String, Boolean>.toMarkRows() = map { (id, done) -> LessonMarkEntity(id, done) }
+    }
+}

@@ -1,0 +1,3 @@
+/* Written by tools/build_ios_strings.py from ui/src/commonMain/composeResources. Do not edit by hand. */
+"Study with ${applicationName}" = "Study with ${applicationName}";
+"Look up a word in ${applicationName}" = "Look up a word in ${applicationName}";

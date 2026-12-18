@@ -1,0 +1,32 @@
+# The feminine shown on core and topic cards, which apply_feminines.py takes from forms.json. Written by tools/lock_deck.py --update; don't edit by hand.
+# key	term	feminine
+pecheur-sinner	pécheur	pécheresse
+tp-abonne	abonné	abonnée
+tp-cordonnier	cordonnier	cordonnière
+tp-demandeur-d-asile	demandeur d'asile	demandeuse d'asile
+tp-divorce-adj	divorcé	divorcée
+tp-electricien	électricien	électricienne
+tp-emu	ému	émue
+tp-ensoleille	ensoleillé	ensoleillée
+tp-influenceur	influenceur	influenceuse
+tp-informaticien	informaticien	informaticienne
+tp-metteur-en-scene	metteur en scène	metteuse en scène
+tp-meuble	meublé	meublée
+tp-motive	motivé	motivée
+tp-ne	né	née
+tp-nuageux	nuageux	nuageuse
+tp-orageux	orageux	orageuse
+tp-petit-ami	petit ami	petite amie
+tp-pieton	piéton	piétonne
+tp-pluvieux	pluvieux	pluvieuse
+tp-polyvalent	polyvalent	polyvalente
+tp-premier-ministre	Premier ministre	Première ministre
+tp-president-republique	président de la République	présidente de la République
+tp-retraite-personne	retraité	retraitée
+tp-romancier	romancier	romancière
+tp-salarie	salarié	salariée
+tp-sale	salé	salée
+tp-sculpteur	sculpteur	sculptrice
+tp-soulage	soulagé	soulagée
+tp-style	stylé	stylée
+tp-vegan	végan	végane

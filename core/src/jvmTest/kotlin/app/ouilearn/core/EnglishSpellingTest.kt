@@ -1,0 +1,127 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.answer.Verdict
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.english.EnglishSpelling
+import app.ouilearn.core.english.EnglishVariant
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+class EnglishSpellingTest {
+    private fun us(t: String) = EnglishSpelling.convert(t, EnglishVariant.US)
+    private fun ca(t: String) = EnglishSpelling.convert(t, EnglishVariant.Canada)
+    private fun uk(t: String) = EnglishSpelling.convert(t, EnglishVariant.UK)
+
+    @Test
+    fun eachVariantGetsItsSpelling() {
+        assertEquals("The color of the theater, organized and traveled.", us("The colour of the theatre, organised and travelled."))
+        assertEquals("The colour of the theatre, organized and travelled.", ca("The color of the theater, organised and traveled."))
+        assertEquals("The colour of the theatre, organised and travelled.", uk("The color of the theater, organized and traveled."))
+        assertEquals("Favourite neighbours analyse it", uk("Favorite neighbors analyze it"))
+        assertEquals("gray pajamas, aluminum, judgment", us("grey pyjamas, aluminium, judgement"))
+        assertEquals("grey pyjamas, aluminum, judgment", ca("gray pajamas, aluminium, judgement"))
+    }
+
+    @Test
+    fun caseIsKept() {
+        assertEquals("Colour", uk("Color"))
+        assertEquals("COLOUR", uk("COLOR"))
+    }
+
+    @Test
+    fun wordsWithOtherMeaningsOnlyChangeOneWay() {
+        // A cheque is a check in the US, but a check isn't always a cheque.
+        assertEquals("a check", us("a cheque"))
+        assertEquals("to check", uk("to check"))
+        assertEquals("a tire", ca("a tyre"))
+        assertEquals("to tire", uk("to tire"))
+        assertEquals("to practice", us("to practise"))
+        assertEquals("practice", uk("practice"))
+        assertEquals("a TV program", us("a TV programme"))
+        assertEquals("a gas meter", uk("a gas meter"))
+        // "analyses" is also a plural noun.
+        assertEquals("analyses", us("analyses"))
+    }
+
+    @Test
+    fun frenchIsLeftAlone() {
+        assertEquals("« le centre » means the center", us("« le centre » means the centre"))
+        assertEquals("near le centre commercial", us("near le centre commercial"))
+        assertEquals("une civilisation", us("une civilisation"))
+    }
+
+    @Test
+    fun wordsThatAreNotVariantsAreKept() {
+        listOf("advise", "surprise", "exercise", "comprise", "humorous", "honorary", "glamour", "rigorous", "meter", "order", "four", "your")
+            .forEach { assertEquals(it, us(it)); assertEquals(it, uk(it)) }
+    }
+
+    @Test
+    fun answersMatchAcrossVariants() {
+        assertTrue(EnglishSpelling.sameAnswer("colour", "color"))
+        assertTrue(EnglishSpelling.sameAnswer("to organise", "to organize"))
+        assertTrue(EnglishSpelling.sameAnswer("lift", "elevator"))
+        assertTrue(EnglishSpelling.sameAnswer("the lorry", "truck"))
+        assertTrue(EnglishSpelling.sameAnswer("courgette", "zucchini"))
+        assertTrue(EnglishSpelling.sameAnswer("fall", "autumn"))
+        assertTrue(EnglishSpelling.sameAnswer("flat", "apartment"))
+        assertTrue(EnglishSpelling.sameAnswer("driving licence", "driver's license"))
+        // A regional word with other meanings is not taken for its pair when it is the answer.
+        assertFalse(EnglishSpelling.sameAnswer("apartment", "flat"))
+        assertFalse(EnglishSpelling.sameAnswer("elevator", "lift"))
+        assertFalse(EnglishSpelling.sameAnswer("autumn", "fall"))
+        assertFalse(EnglishSpelling.sameAnswer("colour", "flavor"))
+    }
+
+    @Test
+    fun englishFieldsOfContentAreConverted() {
+        val json = """{"title":"Colours","title_fr":"Les couleurs","items":[{"en":"grey","fr":"gris"}],"tip":"« centre » is centre"}"""
+        val out = EnglishSpelling.convertJson(json, setOf("title", "en", "tip"), EnglishVariant.US)
+        assertEquals("""{"title":"Colors","title_fr":"Les couleurs","items":[{"en":"gray","fr":"gris"}],"tip":"« centre » is center"}""", out)
+    }
+
+    @Test
+    fun countriesPickTheirSpelling() {
+        assertEquals(EnglishVariant.Canada, EnglishVariant.forCountry("CA"))
+        assertEquals(EnglishVariant.US, EnglishVariant.forCountry("us"))
+        assertEquals(EnglishVariant.UK, EnglishVariant.forCountry("GB"))
+        assertEquals(EnglishVariant.UK, EnglishVariant.forCountry("AU"))
+        assertEquals(EnglishVariant.US, EnglishVariant.forCountry(""))
+    }
+
+    @Test
+    fun typedAnswersInAnyVariantCount() {
+        val entry = Entry("t1", EntryType.Word, Level.A1, "la couleur", listOf("colour"))
+        val checker = AnswerChecker()
+        assertEquals(Verdict.Correct, checker.checkEnglish("color", entry).verdict)
+        assertEquals(Verdict.Correct, checker.checkEnglish("the colour", entry).verdict)
+        assertEquals(Verdict.Close, checker.checkEnglish("colr", entry).verdict)
+        val truck = Entry("t2", EntryType.Word, Level.A1, "le camion", listOf("lorry"))
+        assertEquals(Verdict.Correct, checker.checkEnglish("truck", truck).verdict)
+    }
+
+    @Test
+    fun browseFindsAnySpelling() {
+        val text = "la couleur | colour"
+        assertTrue(app.ouilearn.core.text.BrowseSearch("color").matches(text))
+        assertEquals(1, app.ouilearn.core.text.BrowseSearch("color").rank(text))
+        assertTrue(app.ouilearn.core.text.BrowseSearch("couleur").matches(text))
+        assertFalse(app.ouilearn.core.text.BrowseSearch("colors").matches(text))
+    }
+}

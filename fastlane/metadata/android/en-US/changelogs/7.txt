@@ -1,0 +1,1 @@
+The first release candidate for OuiLearn 1.0. It has everything from 0.4.0-beta and installs over any earlier version, keeping all of your progress. Please report anything that doesn't work before 1.0 is final.

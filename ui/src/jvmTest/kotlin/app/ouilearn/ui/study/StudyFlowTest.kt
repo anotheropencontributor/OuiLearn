@@ -1,0 +1,200 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.study
+
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.AssetLoader
+import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.DeckInstaller
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.StatsRepository
+import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.platform.Sound
+import app.ouilearn.ui.platform.Sounds
+import app.ouilearn.ui.platform.Speaker
+import java.io.File
+import java.nio.file.Files
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+/**
+ * The end of the day's cards: cards in their learning steps wait, and the learner can go through
+ * them at once or take a few cards past the day's allowance, from the same queue.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+class StudyFlowTest {
+    private lateinit var db: OuiDatabase
+    private lateinit var settings: SettingsRepository
+    private lateinit var deck: DeckRepository
+
+    private object NoSounds : Sounds {
+        override fun play(sound: Sound, settings: Settings) = Unit
+
+        override fun preview(volume: Float) = Unit
+    }
+
+    private object NoSpeech : Speaker {
+        override val speaking: StateFlow<String?> = MutableStateFlow(null)
+
+        override fun speak(text: String, settings: Settings) = Unit
+
+        override fun stop() = Unit
+    }
+
+    private object NoAssets : AssetLoader {
+        override fun read(path: String): String = error("not used: $path")
+    }
+
+    @Before
+    fun setUp() = runBlocking {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        val folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
+        settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
+        settings.update { it.copy(newPerDay = NEW_PER_DAY) }
+        val entries = (1..12).map { Entry(id = "w$it", type = EntryType.Word, level = Level.A1, term = "mot$it", en = listOf("word $it")) }
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+        deck = DeckRepository(db, settings, ContentRepository(NoAssets))
+    }
+
+    @After
+    fun tearDown() {
+        db.close()
+        Dispatchers.resetMain()
+    }
+
+    private suspend fun open(more: Boolean = false): StudyViewModel {
+        val vm = StudyViewModel(
+            deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db),
+            startWithMore = more,
+        )
+        vm.settled { !it.loading }
+        return vm
+    }
+
+    /** Waits for [condition], then a moment more, so the save that led to it has finished. */
+    private suspend fun StudyViewModel.settled(condition: (StudyUiState) -> Boolean): StudyUiState {
+        withTimeout(10_000) { while (!condition(state.value)) delay(20) }
+        delay(100)
+        return state.value
+    }
+
+    /** Answers the card on screen and waits for the next card or an end screen. */
+    private suspend fun StudyViewModel.answer(rating: Rating = Rating.Good): StudyUiState {
+        val token = state.value.cardToken
+        assertNotNull(state.value.card)
+        reveal()
+        grade(rating)
+        return settled { it.card == null || it.cardToken != token }
+    }
+
+    /** The day's new cards, each answered once, so each is in a step that ends in ten minutes. */
+    private suspend fun StudyViewModel.learnTheDaysCards() {
+        repeat(NEW_PER_DAY) {
+            assertEquals(CardState.New, state.value.card?.state)
+            answer()
+        }
+        assertNotNull("cards in their steps wait", state.value.waitingUntil)
+        assertEquals(NEW_PER_DAY, state.value.remaining)
+    }
+
+    @Test
+    fun studyingTheWaitingCardsNowGoesThroughAllOfThem() = runBlocking {
+        val vm = open()
+        vm.learnTheDaysCards()
+
+        vm.studyAhead()
+        val seen = mutableListOf(vm.settled { it.card != null }.card!!.entryId)
+        repeat(NEW_PER_DAY - 1) {
+            val next = vm.answer()
+            assertNull("no second wait once the learner chose to go on", next.waitingUntil)
+            seen += next.card!!.entryId
+        }
+        assertEquals(NEW_PER_DAY, seen.toSet().size)
+        assertTrue(vm.answer().finished)
+        assertTrue(db.cards().touched().all { it.state == CardState.Review })
+    }
+
+    @Test
+    fun moreAddsAFewNewCardsPastTheDaysAllowance() = runBlocking {
+        val vm = open()
+        vm.learnTheDaysCards()
+
+        vm.more()
+        vm.settled { it.card != null }
+        repeat(StudyRepository.MORE_NEW) {
+            assertEquals(CardState.New, vm.state.value.card?.state)
+            vm.answer()
+        }
+        // The batch is over: every card of the session is in a step, and the screen offers the next batch.
+        val end = vm.state.value
+        assertNotNull(end.waitingUntil)
+        assertEquals(NEW_PER_DAY + StudyRepository.MORE_NEW, end.remaining)
+        assertFalse(end.noMore)
+        assertEquals(NEW_PER_DAY + StudyRepository.MORE_NEW, db.cards().introducedSince(0))
+    }
+
+    @Test
+    fun moreSaysSoWhenNothingIsLeft() = runBlocking {
+        settings.update { it.copy(newPerDay = 12) }
+        val vm = open()
+        repeat(12) { vm.answer() }
+        assertNotNull(vm.state.value.waitingUntil)
+        vm.more()
+        assertTrue(vm.settled { it.noMore }.waitingUntil != null)
+    }
+
+    @Test
+    fun keepingGoingFromTodayStartsWithTheNextBatch() = runBlocking {
+        open().learnTheDaysCards()
+
+        assertNotNull("a plain session has only the cards that wait", open().state.value.waitingUntil)
+        val going = open(more = true).state.value
+        assertNull(going.waitingUntil)
+        assertEquals(CardState.New, going.card?.state)
+        assertEquals(StudyRepository.MORE_NEW + NEW_PER_DAY, going.remaining)
+    }
+
+    private companion object {
+        const val NEW_PER_DAY = 3
+    }
+}

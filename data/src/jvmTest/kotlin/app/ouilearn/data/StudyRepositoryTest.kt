@@ -1,0 +1,750 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.db.CardEntity
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.ReviewEntity
+import java.time.LocalDate
+import java.time.ZoneId
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+class StudyRepositoryTest {
+    private lateinit var db: OuiDatabase
+    private lateinit var repo: StudyRepository
+    private val settings = Settings(newPerDay = 5)
+
+    @Before
+    fun setUp() = runBlocking {
+        db = memoryDatabase()
+        repo = StudyRepository(db)
+        val entries = (1..20).map { Entry(id = "w$it", type = EntryType.Word, level = Level.A2, term = "mot$it", en = listOf("word $it")) }
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+    }
+
+    @After
+    fun tearDown() = db.close()
+
+    @Test
+    fun newCardsAreCountedPerWord() = runBlocking {
+        val queue = repo.buildQueue(settings)
+        assertEquals(5, queue.size)
+        assertEquals(5, queue.map { it.entryId }.toSet().size)
+        assertTrue("production cards wait for a later day", queue.all { it.direction == Direction.Recognition })
+    }
+
+    @Test
+    fun sortingWordsDoesNotUseUpNewCards() = runBlocking {
+        (1..8).forEach { repo.setFlag("w$it", if (it % 2 == 0) Flag.Mastered else Flag.Shaky, settings) }
+        val fresh = repo.buildQueue(settings).filter { it.state == app.ouilearn.core.srs.CardState.New }
+        assertEquals(5, fresh.size)
+        assertTrue(fresh.none { it.entryId in (1..8).map { n -> "w$n" } })
+    }
+
+    @Test
+    fun learnItComesFirst() = runBlocking {
+        repo.prioritise("w20")
+        assertEquals("w20", repo.buildQueue(settings).first().entryId)
+    }
+
+    @Test
+    fun wordsAddedOnPurposeComeWhateverTheFilters() = runBlocking {
+        // An Arts and culture word with that topic not focused, and a Québec word for a learner in France.
+        val stanza = Entry(id = "t1", type = EntryType.Word, level = Level.C1, term = "strophe", en = listOf("stanza"))
+        DeckInstaller(db).install(
+            Deck(
+                id = "topics", version = 1, name = "Topics", license = "CC BY-SA 4.0", entries = listOf(stanza),
+                topics = listOf(Topic(id = "culture", title = "Arts and culture", summary = "", entries = listOf("t1"))),
+            ),
+        )
+        val boring = Entry(id = "q1", type = EntryType.Expression, level = Level.B1, term = "c'est plate", en = listOf("it's boring"), region = Region.Quebec)
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = listOf(boring)))
+        val plenty = settings.copy(newPerDay = 30, levels = setOf(Level.A2), types = setOf(EntryType.Word))
+        assertTrue(repo.buildQueue(plenty).none { it.entryId == "t1" || it.entryId == "q1" })
+        // Today's count is of words: the twenty A2 words, each only in its recognition direction today.
+        assertEquals(20, freshCount(plenty))
+
+        repo.prioritise("t1")
+        repo.prioritise("q1")
+        assertEquals(setOf("t1", "q1"), repo.buildQueue(plenty).take(2).map { it.entryId }.toSet())
+        assertEquals(22, freshCount(plenty))
+
+        // Once learned, the Québec word keeps coming back although the learner studies France French.
+        makeReview("q1", Direction.Recognition, noon - day)
+        assertTrue(repo.buildQueue(plenty, now = noon).any { it.entryId == "q1" && it.state == CardState.Review })
+        assertEquals(1, repo.observeDueCount(plenty, now = noon).first())
+    }
+
+    @Test
+    fun swearWordsNeverComeUpUnasked() = runBlocking {
+        // Children use the app: an unlisted word is never a new card or part of a level until the
+        // learner adds it themselves from Browse.
+        val swear = Entry(id = "s1", type = EntryType.Word, level = Level.A2, term = "juron", en = listOf("swear word"), unlisted = true)
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = listOf(swear)))
+        val plenty = settings.copy(newPerDay = 30, levels = setOf(Level.A2), types = setOf(EntryType.Word))
+        val regions = plenty.regionsToStudy.map { it.name }
+        assertTrue(repo.buildQueue(plenty).none { it.entryId == "s1" })
+        assertEquals(20, freshCount(plenty))
+        assertEquals(20, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
+
+        repo.prioritise("s1")
+        assertEquals("s1", repo.buildQueue(plenty).first().entryId)
+        assertEquals(21, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
+    }
+
+    @Test
+    fun aPassedLessonsSentencesJoinTheNewCardsAndNothingElse() = runBlocking {
+        fun sentence(lesson: String, n: Int) = Entry(
+            id = "ls-$lesson-$n", type = EntryType.Sentence, level = Level.A2, term = "Phrase $n.", en = listOf("Sentence $n."),
+            tags = listOf(lesson), unlisted = true,
+        )
+        val sentences = (1..3).map { sentence("a2-time", it) } + sentence("a2-time-off", 1)
+        DeckInstaller(db).install(Deck(id = "sentences", version = 1, name = "Sentences", license = "CC BY-SA 4.0", entries = sentences))
+        val plenty = settings.copy(newPerDay = 30)
+        val regions = plenty.regionsToStudy.map { it.name }
+        assertTrue(repo.buildQueue(plenty).none { it.entryId.startsWith("ls-") })
+        assertEquals(20, freshCount(plenty))
+
+        repo.setFlag("ls-a2-time-3", Flag.Ignored, plenty)
+        assertEquals(2, repo.addLessonSentences(listOf("a2-time")))
+        assertEquals(setOf("ls-a2-time-1", "ls-a2-time-2"), repo.buildQueue(plenty).take(2).map { it.entryId }.toSet())
+        // Once started, a sentence is a card in the queue but never a word of its level.
+        makeReview("ls-a2-time-1", Direction.Recognition, noon - day)
+        assertEquals(20, db.cards().observeLevelProgress(regions).first().single { it.level == "A2" }.total)
+        // A lesson passed again adds nothing twice.
+        assertEquals(0, repo.addLessonSentences(listOf("a2-time")))
+    }
+
+    @Test
+    fun aLongQueueOfLessonSentencesLeavesRoomForWords() = runBlocking {
+        val words = (1..20).map { Entry(id = "f$it", type = EntryType.Word, level = Level.A2, term = "fréquent$it", en = listOf("frequent $it"), rank = it) }
+        val harder = Entry(id = "h1", type = EntryType.Word, level = Level.B1, term = "difficile", en = listOf("hard"), rank = 1)
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = words + harder))
+        // Several lessons passed: far more sentences than two days of new cards.
+        val sentences = (1..40).map {
+            Entry(
+                id = "ls-a2-time-$it", type = EntryType.Sentence, level = Level.A2, term = "Phrase $it.", en = listOf("Sentence $it."),
+                tags = listOf("a2-time"), unlisted = true,
+            )
+        }
+        DeckInstaller(db).install(Deck(id = "sentences", version = 1, name = "Sentences", license = "CC BY-SA 4.0", entries = sentences))
+        assertEquals(40, repo.addLessonSentences(listOf("a2-time")))
+        // A word asked for that sorts after the sentences, being of a harder level.
+        repo.prioritise("h1")
+
+        val queue = repo.buildQueue(settings.copy(newPerDay = 9), now = noon).map { it.entryId }
+        assertEquals(9, queue.size)
+        assertEquals("a third of the day's new cards", 3, queue.count { it.startsWith("ls-") })
+        assertTrue("the word asked for still comes", "h1" in queue)
+        assertTrue("and so do ordinary words", queue.count { it.startsWith("f") } >= 3)
+    }
+
+    @Test
+    fun topicsChosenFirstComeBeforeEverythingElse() = runBlocking {
+        val health = (1..3).map { Entry(id = "h$it", type = EntryType.Word, level = Level.B1, term = "santé$it", en = listOf("health $it")) }
+        val work = (1..3).map { Entry(id = "k$it", type = EntryType.Word, level = Level.A2, term = "travail$it", en = listOf("work $it")) }
+        DeckInstaller(db).install(
+            Deck(
+                id = "topics", version = 1, name = "Topics", license = "CC BY-SA 4.0", entries = health + work,
+                topics = listOf(
+                    Topic(id = "health", title = "Health", summary = "", entries = health.map { it.id }),
+                    Topic(id = "work", title = "Work", summary = "", entries = work.map { it.id }),
+                ),
+            ),
+        )
+        val focused = settings.copy(topics = setOf("health", "work"))
+        // Mixed in, the B1 health words wait behind the easier A2 words.
+        assertTrue(repo.buildQueue(focused).none { it.entryId.startsWith("h") })
+
+        // First, they take the first places, and the rest of the day's new cards come as usual.
+        val queue = repo.buildQueue(focused.copy(firstTopics = setOf("health")))
+        assertEquals(5, queue.size)
+        assertEquals(setOf("h1", "h2", "h3"), queue.take(3).map { it.entryId }.toSet())
+        // A topic that is no longer focused is not put first.
+        assertTrue(repo.buildQueue(settings.copy(firstTopics = setOf("health"))).none { it.entryId.startsWith("h") })
+    }
+
+    @Test
+    fun wordsAddedOnPurposeComeBeforeTopicsChosenFirst() = runBlocking {
+        val health = (1..6).map { Entry(id = "h$it", type = EntryType.Word, level = Level.B1, term = "santé$it", en = listOf("health $it")) }
+        DeckInstaller(db).install(
+            Deck(
+                id = "topics", version = 1, name = "Topics", license = "CC BY-SA 4.0", entries = health,
+                topics = listOf(Topic(id = "health", title = "Health", summary = "", entries = health.map { it.id })),
+            ),
+        )
+        repo.prioritise("w20")
+        val queue = repo.buildQueue(settings.copy(topics = setOf("health"), firstTopics = setOf("health")))
+        assertEquals(5, queue.size)
+        assertEquals("w20", queue.first().entryId)
+        assertTrue(queue.drop(1).all { it.entryId.startsWith("h") })
+    }
+
+    private suspend fun installFrequent(level: Level = Level.A2, count: Int = 20) {
+        val words = (1..count).map { Entry(id = "f$it", type = EntryType.Word, level = level, term = "fréquent$it", en = listOf("frequent $it"), rank = it) }
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = words))
+    }
+
+    @Test
+    fun oneNewCardInFiveIsAnExpression() = runBlocking {
+        // setUp's twenty entries are in the core deck, the expressions and idioms.
+        installFrequent()
+        val queue = repo.buildQueue(settings.copy(newPerDay = 10), now = noon).map { it.entryId }
+        assertEquals(listOf("f1", "f2", "f3", "f4"), queue.take(4))
+        assertTrue(queue[4].startsWith("w"))
+        assertEquals(listOf("f5", "f6", "f7", "f8"), queue.subList(5, 9))
+        assertTrue(queue[9].startsWith("w"))
+
+        val oneInThree = repo.buildQueue(settings.copy(newPerDay = 6, phraseEvery = 3), now = noon).map { it.entryId.take(1) }
+        assertEquals(listOf("f", "f", "w", "f", "f", "w"), oneInThree)
+    }
+
+    @Test
+    fun theMixCarriesOnFromEarlierDays() = runBlocking {
+        installFrequent()
+        // Two words started on an earlier day: the next phrase comes after two more words, not four.
+        listOf("f1", "f2").forEach { makeReview(it, Direction.Recognition, noon + 30 * day) }
+        val queue = repo.buildQueue(settings, now = noon).map { it.entryId }
+        assertEquals(listOf("f3", "f4"), queue.take(2))
+        assertTrue(queue[2].startsWith("w"))
+        assertEquals(listOf("f5", "f6"), queue.subList(3, 5))
+    }
+
+    @Test
+    fun anEasierLevelsExpressionsComeBeforeAHarderLevelsWords() = runBlocking {
+        installFrequent(Level.B1)
+        val queue = repo.buildQueue(settings, now = noon).map { it.entryId }
+        assertTrue(queue.all { it.startsWith("w") })
+    }
+
+    @Test
+    fun randomOrderStaysWithinTheLevel() = runBlocking {
+        installFrequent(Level.B1)
+        repeat(5) {
+            val queue = repo.buildQueue(settings.copy(newCardOrder = NewCardOrder.Random), now = noon)
+            assertTrue(queue.all { it.entryId.startsWith("w") })
+        }
+    }
+
+    @Test
+    fun expressionsDoNotComeInAlphabeticalOrder() = runBlocking {
+        val queue = repo.buildQueue(settings.copy(newPerDay = 20), now = noon).map { it.entryId }
+        assertEquals(20, queue.size)
+        assertTrue(queue != queue.sorted())
+        assertEquals(queue, repo.buildQueue(settings.copy(newPerDay = 20), now = noon).map { it.entryId })
+    }
+
+    private suspend fun freshCount(s: Settings, now: Long = noon) = db.cards().observeFreshCount(
+        s.studyDirections.map { it.name }, s.levels.map { it.name }, s.types.map { it.name },
+        s.regionsToStudy.map { it.name }, s.decksToStudy, s.topics.toList(),
+        staggered = s.staggerDirections && s.directions == StudyDirections.Both,
+        dayStart = StudyDay(s.dayStartHour).start(now),
+        sentences = s.lessonCards,
+    ).first()
+
+    @Test
+    fun todaysNewCountIsWhatASessionCanIntroduce() = runBlocking {
+        // Every word was started today in its recognition direction, so no production card may
+        // start before tomorrow, and the session has no new card to show.
+        (1..20).forEach { n ->
+            db.cards().upsert(card("w$n", Direction.Recognition).copy(state = CardState.Learning, due = noon + 600_000, lastReview = noon, reps = 1, introducedAt = noon))
+        }
+        val plenty = settings.copy(newPerDay = 30)
+        assertTrue(repo.buildQueue(plenty, now = noon + 1_000).none { it.state == CardState.New })
+        assertEquals(0, freshCount(plenty, now = noon + 1_000))
+        // Without staggering, a word's other direction still waits for another day.
+        assertEquals(0, freshCount(plenty.copy(staggerDirections = false), now = noon + 1_000))
+        assertEquals(20, freshCount(plenty, now = noon + day))
+    }
+
+    @Test
+    fun easierWordsTakeOnlyTheirShareOfNewCards() = runBlocking {
+        val harder = (1..20).map { Entry(id = "b$it", type = EntryType.Word, level = Level.B1, term = "b$it", en = listOf("b $it")) }
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = harder))
+        val b1 = settings.copy(startLevel = Level.B1)
+
+        val off = repo.buildQueue(b1.copy(mixEasierWords = false))
+        assertEquals(5, off.size)
+        assertTrue("easier words stay out unless asked for", off.none { it.entryId.startsWith("w") })
+
+        val on = repo.buildQueue(b1.copy(mixEasierWords = true, easierPerDay = 2))
+        assertEquals(5, on.size)
+        assertEquals(2, on.count { it.entryId.startsWith("w") })
+
+        // The session says which cards are easier words, so the review screen can label them.
+        val session = repo.buildSession(b1.copy(mixEasierWords = true, easierPerDay = 2))
+        assertEquals(session.cards.filter { it.entryId.startsWith("w") }.map { it.entryId }.toSet(), session.easier)
+    }
+
+    private suspend fun card(id: String, direction: Direction) = db.cards().forEntry(id).first { it.direction == direction }
+
+    private suspend fun makeReview(id: String, direction: Direction, due: Long, state: CardState = CardState.Review) =
+        db.cards().upsert(card(id, direction).copy(state = state, stability = 5.0, difficulty = 5.0, due = due, lastReview = due - 86_400_000L, reps = 3, introducedAt = 1L))
+
+    private suspend fun logReview(stateBefore: CardState, at: Long) =
+        db.reviews().insert(ReviewEntity(entryId = "w20", direction = Direction.Recognition, reviewedAt = at, rating = 3, stateBefore = stateBefore, intervalMinutes = 10, durationMs = 1_000))
+
+    @Test
+    fun cardsHalfwayThroughTheirStepsStayWhenTheReviewLimitIsReached() = runBlocking {
+        val now = noon
+        makeReview("w1", Direction.Recognition, now - 60_000, CardState.Relearning)
+        (2..5).forEach { makeReview("w$it", Direction.Recognition, now - 86_400_000L) }
+        logReview(CardState.Review, now - 1_000)
+        val queue = repo.buildQueue(settings.copy(maxReviewsPerDay = 1), now = now).filter { it.state != CardState.New }
+        assertEquals(listOf("w1"), queue.map { it.entryId })
+    }
+
+    @Test
+    fun learningStepsDoNotUseUpTheReviewLimit() = runBlocking {
+        val now = noon
+        (1..3).forEach { makeReview("w$it", Direction.Recognition, now - 86_400_000L) }
+        repeat(5) { logReview(CardState.Learning, now - 1_000) }
+        val reviews = repo.buildQueue(settings.copy(maxReviewsPerDay = 3), now = now).filter { it.state == CardState.Review }
+        assertEquals(3, reviews.size)
+    }
+
+    @Test
+    fun onlyOneDirectionOfAWordPerSession() = runBlocking {
+        val now = noon
+        makeReview("w1", Direction.Recognition, now - 86_400_000L)
+        makeReview("w1", Direction.Production, now - 86_400_000L)
+        makeReview("w2", Direction.Recognition, now - 86_400_000L)
+        val queue = repo.buildQueue(settings, now = now)
+        assertEquals(1, queue.count { it.entryId == "w1" })
+        // w2's production card is new, but its other direction is already in the session.
+        assertEquals(1, queue.count { it.entryId == "w2" })
+    }
+
+    /** Noon on a fixed day, so a minute later is still the same study day wherever the tests run. */
+    private val noon = LocalDate.of(2026, 3, 10).atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+    private val day = 86_400_000L
+
+    @Test
+    fun aListeningCardComesOnlyWhenOnAndOnceItsWordHasStarted() = runBlocking {
+        val plenty = settings.copy(newPerDay = 30, directions = StudyDirections.FrenchToEnglish)
+        // w1 was started on an earlier day and isn't due today.
+        db.cards().upsert(
+            card("w1", Direction.Recognition).copy(
+                state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon - 3 * day, reps = 3, introducedAt = 1L,
+            ),
+        )
+        assertTrue(repo.buildQueue(plenty, now = noon).none { it.direction == Direction.Listening })
+
+        val on = plenty.copy(listeningCards = true)
+        repo.addListeningCards()
+        val queue = repo.buildQueue(on, now = noon)
+        assertEquals(listOf("w1"), queue.filter { it.direction == Direction.Listening }.map { it.entryId })
+        // A word is never met first by ear.
+        assertTrue(queue.filter { it.entryId != "w1" }.all { it.direction == Direction.Recognition })
+        assertEquals(20, freshCount(on, now = noon))
+
+        repo.setFlag("w1", Flag.Ignored, on, now = noon)
+        assertTrue(repo.buildQueue(on, now = noon).none { it.direction == Direction.Listening })
+    }
+
+    @Test
+    fun listeningCardsAddedLaterKeepTheWordsFlags() = runBlocking {
+        db.cards().deleteAll()
+        db.cards().insertIfMissing(
+            listOf(
+                CardEntity("w1", Direction.Recognition, flag = Flag.Ignored),
+                CardEntity("w1", Direction.Production, flag = Flag.Ignored),
+                CardEntity("w2", Direction.Recognition, priority = 1),
+            ),
+        )
+        repo.addListeningCards()
+        repo.addListeningCards()
+        assertEquals(Flag.Ignored, card("w1", Direction.Listening).flag)
+        assertEquals(Flag.None, card("w2", Direction.Listening).flag)
+        assertEquals(1, card("w2", Direction.Listening).priority)
+        assertEquals(CardState.New, card("w2", Direction.Listening).state)
+        assertEquals(5, db.cards().all().size)
+    }
+
+    @Test
+    fun aWordSortedAsNotSureGetsItsListeningCardOnceItIsSettled() = runBlocking {
+        val on = settings.copy(newPerDay = 30, directions = StudyDirections.FrenchToEnglish, listeningCards = true)
+        // Sorted as Not sure three days ago, before listening cards were turned on.
+        repo.setFlag("w1", Flag.Shaky, settings, now = noon - 3 * day)
+        repo.addListeningCards()
+        assertEquals(Flag.None, card("w1", Direction.Listening).flag)
+        // While the word is still shaky, it isn't heard yet.
+        assertTrue(repo.buildQueue(on, now = noon).none { it.entryId == "w1" && it.direction == Direction.Listening })
+
+        // Reviewed until it settled: the shaky mark is gone, and the word was never "introduced".
+        db.cards().upsert(card("w1", Direction.Recognition).copy(flag = Flag.None, stability = 30.0, due = noon + 20 * day, lastReview = noon - day))
+        val queue = repo.buildQueue(on, now = noon)
+        assertEquals(1, queue.count { it.entryId == "w1" && it.direction == Direction.Listening })
+        assertEquals(20, freshCount(on, now = noon))
+    }
+
+    @Test
+    fun aListeningCardLeftMarkedAsNotSureStillComes() = runBlocking {
+        val on = settings.copy(newPerDay = 30, directions = StudyDirections.FrenchToEnglish, listeningCards = true)
+        // How an earlier version left it: the word's shaky mark copied onto its new listening card.
+        db.cards().upsert(
+            card("w1", Direction.Recognition).copy(
+                state = CardState.Review, stability = 30.0, difficulty = 5.0, due = noon + 20 * day, lastReview = noon - day, reps = 4, introducedAt = noon - 9 * day,
+            ),
+        )
+        db.cards().upsert(CardEntity("w1", Direction.Listening, flag = Flag.Shaky))
+        val listening = repo.buildQueue(on, now = noon).single { it.entryId == "w1" && it.direction == Direction.Listening }
+        val (graded, _) = repo.grade(listening, Rating.Good, on, 1_000, now = noon)
+        assertEquals(Flag.None, graded.flag)
+    }
+
+    @Test
+    fun theOtherDirectionWaitsForAnotherDay() = runBlocking {
+        makeReview("w1", Direction.Recognition, noon - day)
+        makeReview("w1", Direction.Production, noon - day)
+        // w2's production card is new and may be introduced once its recognition card is known.
+        makeReview("w2", Direction.Recognition, noon - day)
+        repo.buildQueue(settings, now = noon).filter { it.state == CardState.Review }
+            .forEach { repo.grade(it, Rating.Good, settings, 1_000, now = noon) }
+
+        // A second session the same day: the other direction of w1 and w2 would give the answer away.
+        // Room for every new card, so w2's production card would be picked if it were allowed.
+        val plenty = settings.copy(newPerDay = 30)
+        val later = repo.buildQueue(plenty, now = noon + 60_000)
+        assertTrue(later.none { it.entryId == "w1" || it.entryId == "w2" })
+        assertEquals(0, repo.observeDueCount(settings, now = noon + 60_000).first())
+
+        val tomorrow = repo.buildQueue(plenty, now = noon + day)
+        assertEquals(1, tomorrow.count { it.entryId == "w1" })
+        assertEquals(1, tomorrow.count { it.entryId == "w2" })
+    }
+
+    @Test
+    fun aDirectionThatIsNotStudiedNeverHoldsAWordBack() = runBlocking {
+        makeReview("w1", Direction.Recognition, noon - day)
+        // Left halfway through its steps before the learner switched to French -> English only.
+        makeReview("w1", Direction.Production, noon - day, CardState.Learning)
+        val frenchFirst = settings.copy(directions = StudyDirections.FrenchToEnglish)
+        assertEquals(listOf(Direction.Recognition), repo.buildQueue(frenchFirst, now = noon).filter { it.entryId == "w1" }.map { it.direction })
+    }
+
+    @Test
+    fun reviewingASortedWordDoesNotUseUpANewCard() = runBlocking {
+        (1..3).forEach { repo.setFlag("w$it", Flag.Shaky, settings, now = noon) }
+        // Shaky words come back within three days, so by then all three are due.
+        val later = noon + StudyRepository.SHAKY_SPREAD_DAYS * day
+        val checks = repo.buildQueue(settings, now = later).filter { it.state == CardState.Review }
+        assertEquals(3, checks.size)
+        checks.forEach { repo.grade(it, Rating.Good, settings, 1_000, now = later) }
+        val fresh = repo.buildQueue(settings, now = later + 60_000).filter { it.state == CardState.New }
+        assertEquals(5, fresh.size)
+    }
+
+    @Test
+    fun todaysCountIsWhatASessionHolds() = runBlocking {
+        makeReview("w1", Direction.Recognition, noon - 60_000, CardState.Relearning)
+        (2..6).forEach {
+            makeReview("w$it", Direction.Recognition, noon - day)
+            makeReview("w$it", Direction.Production, noon - day)
+        }
+        // One review already done today counts against the limit of four.
+        db.reviews().insert(ReviewEntity(entryId = "w9", direction = Direction.Recognition, reviewedAt = noon - 1_000, rating = 3, stateBefore = CardState.Review, intervalMinutes = 10, durationMs = 1_000))
+        val limited = settings.copy(maxReviewsPerDay = 4)
+        val queue = repo.buildQueue(limited, now = noon).filter { it.state != CardState.New }
+        // w1 in its steps, then three of the five words, one direction each.
+        assertEquals(4, queue.size)
+        assertEquals(queue.size, repo.observeDueCount(limited, now = noon).first())
+        assertEquals(6, repo.observeDueCount(settings, now = noon).first())
+    }
+
+    @Test
+    fun forgettingAMasteredWordTakesTheFlagOff() = runBlocking {
+        repo.setFlag("w1", Flag.Mastered, settings)
+        val (after, _) = repo.grade(card("w1", Direction.Recognition), Rating.Again, settings, 1_000)
+        assertEquals(Flag.None, after.flag)
+        val (kept, _) = repo.grade(card("w1", Direction.Production), Rating.Good, settings, 1_000)
+        assertEquals(Flag.Mastered, kept.flag)
+    }
+
+    @Test
+    fun hardWordsAreThoseForgottenTwiceRecently() = runBlocking {
+        val now = System.currentTimeMillis()
+        fun miss(id: String, at: Long, before: CardState = CardState.Review) = ReviewEntity(
+            entryId = id, direction = Direction.Recognition, reviewedAt = at, rating = Rating.Again.grade,
+            stateBefore = before, intervalMinutes = 10, durationMs = 1_000,
+        )
+        // w1: three misses; w2: two; w3: one; w4: two but long ago; w5: two but set aside;
+        // w6: "Again" twice while still a new word, which is learning it, not forgetting it.
+        listOf("w1", "w1", "w1", "w2", "w2", "w3", "w5", "w5").forEach { db.reviews().insert(miss(it, now - 60_000)) }
+        db.reviews().insert(miss("w6", now - 60_000, CardState.New))
+        db.reviews().insert(miss("w6", now - 50_000, CardState.Learning))
+        repeat(2) { db.reviews().insert(miss("w4", now - 90L * 86_400_000L)) }
+        db.cards().setFlag("w5", Flag.Ignored)
+
+        val hard = db.reviews().observeHardWords(since = now - 30L * 86_400_000L, limit = 8).first()
+        assertEquals(listOf("w1" to 3, "w2" to 2), hard.map { it.id to it.misses })
+        assertEquals("mot1", hard.first().term)
+    }
+
+    @Test
+    fun studyModesSliceTheSingleQueue() = runBlocking {
+        makeReview("w1", Direction.Recognition, noon - day)
+        makeReview("w2", Direction.Recognition, noon - day)
+        val s = settings.copy(newPerDay = 3, maxReviewsPerDay = 10)
+
+        val reviewsOnly = repo.buildQueue(s, mode = StudyMode.ReviewsOnly, now = noon)
+        assertEquals(2, reviewsOnly.size)
+        assertTrue(reviewsOnly.all { it.state != CardState.New })
+
+        val newOnly = repo.buildQueue(s, mode = StudyMode.NewOnly, now = noon)
+        assertEquals(3, newOnly.size)
+        assertTrue(newOnly.all { it.state == CardState.New })
+
+        val all = repo.buildQueue(s, mode = StudyMode.All, now = noon)
+        assertEquals(5, all.size)
+    }
+
+    @Test
+    fun studyingAnIgnoredWordOnPurposeBringsItBack() = runBlocking {
+        repo.setFlag("w20", Flag.Ignored, settings)
+        repo.setFlag("w19", Flag.Shaky, settings)
+        assertTrue("an ignored word isn't in the study queue", "w20" !in repo.observeInQueue().first())
+        assertTrue("w19" in repo.observeInQueue().first())
+        repo.prioritise("w20")
+        repo.prioritiseAll(listOf("w19"))
+        assertTrue(db.cards().forEntry("w20").all { it.flag == Flag.None && it.priority == 1 })
+        assertEquals("w20", repo.buildQueue(settings).first { it.state == app.ouilearn.core.srs.CardState.New }.entryId)
+        assertTrue("other marks stay", db.cards().forEntry("w19").all { it.flag == Flag.Shaky })
+        assertTrue("w20" in repo.observeInQueue().first())
+    }
+
+    @Test
+    fun prioritisingManyAtOnceMatchesOneByOne() = runBlocking {
+        repo.prioritiseAll(listOf("w18", "w19", "w20"))
+        val first = repo.buildQueue(settings).take(3).map { it.entryId }.toSet()
+        assertEquals(setOf("w18", "w19", "w20"), first)
+        assertTrue(db.cards().forEntry("w17").all { it.priority == 0 })
+        repo.prioritiseAll(emptyList())
+    }
+
+    @Test
+    fun flaggingManyAtOnceMatchesOneByOne() = runBlocking {
+        val at = 1_700_000_000_000L
+        for (flag in listOf(Flag.Mastered, Flag.Shaky, Flag.Ignored)) {
+            db.cards().deleteAll()
+            DeckInstaller(db).install(
+                Deck(
+                    id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0",
+                    entries = (1..20).map { Entry(id = "w$it", type = EntryType.Word, level = Level.A2, term = "mot$it", en = listOf("word $it")) },
+                ),
+            )
+            repo.setFlag("w1", flag, settings, now = at)
+            repo.setFlagAll(listOf("w2", "w3"), flag, settings, now = at)
+            // Each word's due date is spread on its own, so only the rest has to match.
+            val byWord = listOf("w1", "w2", "w3").map { id -> db.cards().forEntry(id).sortedBy { it.direction }.map { it.copy(entryId = "", due = 0L) } }
+            assertEquals(flag.name, byWord[0], byWord[1])
+            assertEquals(flag.name, byWord[0], byWord[2])
+            assertTrue(flag.name, byWord[1].all { it.flag == flag })
+        }
+        repo.setFlagAll(emptyList(), Flag.Mastered, settings)
+    }
+
+    @Test
+    fun sortedWordsAreSpreadOverSeveralDays() = runBlocking {
+        val ids = (1..20).map { "w$it" }
+        repo.setFlagAll(ids.take(10), Flag.Shaky, settings, now = noon)
+        repo.setFlagAll(ids.drop(10), Flag.Mastered, settings, now = noon)
+        val shaky = ids.take(10).flatMap { db.cards().forEntry(it) }.map { (it.due - noon) / day }
+        assertTrue(shaky.toString(), shaky.all { it in 1..StudyRepository.SHAKY_SPREAD_DAYS.toLong() })
+        assertTrue(shaky.toString(), shaky.toSet().size > 1)
+        val mastered = ids.drop(10).flatMap { db.cards().forEntry(it) }.map { (it.due - noon) / day }
+        assertTrue(mastered.toString(), mastered.all { it > 150 })
+        assertTrue(mastered.toString(), mastered.toSet().size > 1)
+        // The same word sorted again lands on the same day, so sorting is repeatable.
+        val again = db.cards().forEntry("w1").map { it.due }
+        repo.setFlag("w1", Flag.Shaky, settings, now = noon)
+        assertEquals(again, db.cards().forEntry("w1").map { it.due })
+    }
+
+    @Test
+    fun newCardsWaitWhileReviewsPileUp() = runBlocking {
+        (1..5).forEach { makeReview("w$it", Direction.Recognition, noon - day) }
+        val behind = settings.copy(maxReviewsPerDay = 3)
+        assertTrue(repo.observeBehind(behind, now = noon).first())
+        val queue = repo.buildQueue(behind, now = noon)
+        assertEquals(3, queue.size)
+        assertTrue(queue.none { it.state == CardState.New })
+        // New-only sessions are paused too, so the count on Today and the session agree.
+        assertTrue(repo.buildQueue(behind, mode = StudyMode.NewOnly, now = noon).isEmpty())
+
+        val off = behind.copy(pauseNewWhenBehind = false)
+        assertEquals(false, repo.observeBehind(off, now = noon).first())
+        assertEquals(5, repo.buildQueue(off, now = noon).count { it.state == CardState.New })
+
+        val roomy = settings.copy(maxReviewsPerDay = 5)
+        assertEquals(false, repo.observeBehind(roomy, now = noon).first())
+        assertEquals(5, repo.buildQueue(roomy, now = noon).count { it.state == CardState.New })
+    }
+
+    @Test
+    fun todayShowsNewCardsAsPausedWhileReviewsPileUp() = runBlocking {
+        val now = System.currentTimeMillis()
+        (1..5).forEach { makeReview("w$it", Direction.Recognition, now - day) }
+        val store = SettingsRepository(testSettingsStore())
+        store.update { it.copy(newPerDay = 5, maxReviewsPerDay = 3) }
+        val stats = StatsRepository(db, store)
+        val paused = stats.today().first()
+        assertEquals(3, paused.dueNow)
+        assertEquals(0, paused.newAvailable)
+        assertTrue(paused.newPaused)
+        store.update { it.copy(pauseNewWhenBehind = false) }
+        val open = stats.today().first()
+        assertEquals(5, open.newAvailable)
+        assertEquals(false, open.newPaused)
+    }
+
+    @Test
+    fun theButtonsShowWhatTheCardThenGets() = runBlocking {
+        makeReview("w1", Direction.Recognition, noon - day)
+        val card = card("w1", Direction.Recognition)
+        val preview = repo.preview(card, settings, now = noon)
+        for (rating in Rating.entries) {
+            val (after, _) = repo.grade(card, rating, settings, 1_000, now = noon)
+            assertEquals(rating.name, preview.getValue(rating).memory.due, after.due)
+            db.cards().upsert(card)
+        }
+    }
+
+    @Test
+    fun studyDaysCountALateReviewAndTheNextMorningAsADayApart() = runBlocking {
+        val evening = LocalDate.of(2026, 3, 9).atTime(22, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val morning = LocalDate.of(2026, 3, 10).atTime(8, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val card = card("w1", Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = morning, lastReview = evening, reps = 3)
+        val days = repo.scheduler(settings).review(card.memory(), Rating.Good, morning, fuzz = false).memory.stability
+        val hours = repo.scheduler(settings.copy(studyDayIntervals = false)).review(card.memory(), Rating.Good, morning, fuzz = false).memory.stability
+        val dayLater = repo.scheduler(settings.copy(studyDayIntervals = false))
+            .review(card.memory(), Rating.Good, evening + day, fuzz = false).memory.stability
+        assertTrue("$days > $hours", days > hours)
+        assertEquals(dayLater, days, 1e-9)
+    }
+
+    @Test
+    fun topicPracticeTakesTheTopicsWordsWhateverTheirState() = runBlocking {
+        val health = (1..30).map { Entry(id = "h$it", type = EntryType.Word, level = Level.B1, term = "santé$it", en = listOf("health $it")) }
+        DeckInstaller(db).install(
+            Deck(
+                id = "topics", version = 1, name = "Topics", license = "CC BY-SA 4.0", entries = health,
+                topics = listOf(Topic(id = "health", title = "Health", summary = "", entries = health.map { it.id })),
+            ),
+        )
+        // Started words are not due yet, one is ignored: practice still offers the started ones first.
+        makeReview("h1", Direction.Recognition, noon + 30 * day)
+        makeReview("h2", Direction.Recognition, noon + 30 * day)
+        repo.setFlag("h3", Flag.Ignored, settings)
+        val cards = repo.practiceSession(settings, "health")
+        assertEquals(StudyRepository.PRACTICE_WORDS, cards.size)
+        assertEquals(cards.size, cards.map { it.entryId }.toSet().size)
+        assertTrue(cards.all { it.entryId.startsWith("h") })
+        assertTrue(cards.none { it.entryId == "h3" })
+        assertEquals(setOf("h1", "h2"), cards.take(2).map { it.entryId }.toSet())
+        assertTrue(cards.drop(2).all { it.state == CardState.New })
+    }
+
+    @Test
+    fun askingForMoreGoesPastTheDaysNewCards() = runBlocking {
+        val s = settings.copy(newPerDay = 3)
+        repo.buildQueue(s, now = noon).forEach { repo.grade(it, Rating.Good, s, 1_000, now = noon) }
+        val later = noon + 1_000
+        assertTrue(repo.buildQueue(s, mode = StudyMode.NewOnly, now = later).isEmpty())
+
+        val more = repo.buildQueue(s, mode = StudyMode.NewOnly, now = later, extra = Extra(fresh = 5))
+        assertEquals(5, more.size)
+        assertTrue(more.all { it.state == CardState.New })
+        // The same queue, further along: what a larger allowance would have brought, in that order.
+        assertEquals(repo.buildQueue(s.copy(newPerDay = 8), mode = StudyMode.NewOnly, now = later).map { it.entryId }, more.map { it.entryId })
+        // Nothing is stored: the next session is back to the day's allowance.
+        assertTrue(repo.buildQueue(s, mode = StudyMode.NewOnly, now = later).isEmpty())
+    }
+
+    @Test
+    fun askingForMoreReviewsGoesPastTheDailyMaximum() = runBlocking {
+        (1..6).forEach { makeReview("w$it", Direction.Recognition, noon - day) }
+        val s = settings.copy(maxReviewsPerDay = 2)
+        assertEquals(4, repo.observeReviewsHeld(s, now = noon).first())
+        assertEquals(2, repo.buildQueue(s, mode = StudyMode.ReviewsOnly, now = noon).size)
+        assertEquals(5, repo.buildQueue(s, mode = StudyMode.ReviewsOnly, now = noon, extra = Extra(reviews = 3)).size)
+        // New cards stay paused while reviews are held back, even in a batch that asks for them.
+        assertTrue(repo.buildQueue(s, now = noon, extra = Extra(fresh = 5)).none { it.state == CardState.New })
+        assertEquals(0, repo.observeReviewsHeld(s.copy(maxReviewsPerDay = 10), now = noon).first())
+    }
+
+    @Test
+    fun cardsStillInAStepAreToldApartFromThoseReady() = runBlocking {
+        val minute = 60_000L
+        makeReview("w1", Direction.Recognition, noon - minute, CardState.Learning)
+        makeReview("w2", Direction.Recognition, noon + 9 * minute, CardState.Relearning)
+        makeReview("w3", Direction.Recognition, noon + 5 * minute, CardState.Learning)
+        assertEquals(3, repo.observeDueCount(settings, now = noon).first())
+        assertEquals(StepsWaiting(2, noon + 5 * minute), repo.observeStepsWaiting(settings, now = noon, clock = { noon }).first())
+        assertEquals(StepsWaiting(1, noon + 9 * minute), repo.observeStepsWaiting(settings, now = noon, clock = { noon + 6 * minute }).first())
+        assertEquals(StepsWaiting(), repo.observeStepsWaiting(settings, now = noon, clock = { noon + 10 * minute }).first())
+    }
+
+    @Test
+    fun moreOffersTheReviewsHeldBackFirstThenNewCards() {
+        val done = TodayProgress(reviewedToday = 30, dueNow = 0, newAvailable = 0, newToday = 5, streak = Streak(1, 1, true))
+        assertTrue(done.more().none)
+        assertEquals(Extra(fresh = StudyRepository.MORE_NEW), done.copy(newBeyond = 40).more())
+        assertEquals(Extra(fresh = 2), done.copy(newBeyond = 2).more())
+        assertEquals(Extra(reviews = StudyRepository.MORE_REVIEWS), done.copy(reviewsHeld = 50, newBeyond = 40).more())
+        assertEquals(Extra(reviews = 7), done.copy(reviewsHeld = 7).more(StudyMode.ReviewsOnly))
+        assertEquals(Extra(fresh = StudyRepository.MORE_NEW), done.copy(reviewsHeld = 50, newBeyond = 40).more(StudyMode.NewOnly))
+        assertTrue(done.copy(newBeyond = 40).more(StudyMode.ReviewsOnly).none)
+        // The day's own cards come before anything extra. A card still in a step doesn't hold it up.
+        assertTrue(done.copy(dueNow = 3, newBeyond = 40).more().none)
+        assertEquals(Extra(fresh = StudyRepository.MORE_NEW), done.copy(dueNow = 3, waiting = 3, newBeyond = 40).more())
+        assertTrue(done.copy(newAvailable = 4, newBeyond = 40).more().none)
+    }
+
+    @Test
+    fun todayTellsWhatIsReadyAndWhatCouldStillBeDone() = runBlocking {
+        val now = System.currentTimeMillis()
+        (1..5).forEach { makeReview("w$it", Direction.Recognition, now - day) }
+        makeReview("w6", Direction.Recognition, now + 60_000, CardState.Learning)
+        val store = SettingsRepository(testSettingsStore())
+        store.update { it.copy(newPerDay = 0, maxReviewsPerDay = 3, pauseNewWhenBehind = false) }
+        val today = StatsRepository(db, store).today().first()
+        // The widget and the reminder keep counting the card in its step; a session shows three now.
+        assertEquals(4, today.dueNow)
+        assertEquals(1, today.waiting)
+        assertEquals(now + 60_000, today.nextStepAt)
+        assertEquals(3, today.dueReady)
+        assertEquals(2, today.reviewsHeld)
+        // Fourteen words not started yet, and the six started ones, whose other direction is still new.
+        assertEquals(20, today.newBeyond)
+        assertTrue(today.more().none)
+
+        store.update { it.copy(pauseNewWhenBehind = true) }
+        assertEquals(0, StatsRepository(db, store).today().first().newBeyond)
+    }
+}

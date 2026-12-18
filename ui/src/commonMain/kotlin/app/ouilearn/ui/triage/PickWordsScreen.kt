@@ -1,0 +1,388 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.triage
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.Sort
+import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.TriageHistory
+import app.ouilearn.data.db.EasyWord
+import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FootOfPage
+import app.ouilearn.ui.components.InfoButton
+import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_open_entry
+import app.ouilearn.ui.res.action_undo
+import app.ouilearn.ui.res.pick_all_levels
+import app.ouilearn.ui.res.pick_clear
+import app.ouilearn.ui.res.pick_done_hide
+import app.ouilearn.ui.res.pick_done_known
+import app.ouilearn.ui.res.pick_done_learn
+import app.ouilearn.ui.res.pick_empty
+import app.ouilearn.ui.res.pick_hide
+import app.ouilearn.ui.res.pick_intro
+import app.ouilearn.ui.res.pick_known
+import app.ouilearn.ui.res.pick_learn
+import app.ouilearn.ui.res.pick_none_found
+import app.ouilearn.ui.res.pick_search
+import app.ouilearn.ui.res.pick_select_all
+import app.ouilearn.ui.res.pick_selected
+import app.ouilearn.ui.res.pick_title
+import app.ouilearn.ui.theme.LocalCardFont
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.getPluralString
+import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+data class PickUi(
+    val loading: Boolean = true,
+    val words: List<EasyWord> = emptyList(),
+    val selected: Set<String> = emptySet(),
+)
+
+/** What was done to the last batch of words, so it can be undone from the snackbar. */
+data class PickBatch(val ids: List<String>, val sort: Sort)
+
+class PickWordsViewModel(
+    private val deck: DeckRepository,
+    private val deckReady: StateFlow<Boolean>,
+    private val settingsRepo: SettingsRepository,
+    private val study: StudyRepository,
+    private val triageHistory: TriageHistory,
+) : ViewModel() {
+    private val _state = MutableStateFlow(PickUi())
+    val state: StateFlow<PickUi> = _state.asStateFlow()
+
+    init {
+        viewModelScope.launch { load() }
+    }
+
+    /** Loads the list again, for when a word's page was opened and the word started or sorted there. */
+    fun refresh() {
+        viewModelScope.launch { load() }
+    }
+
+    private suspend fun load() {
+        deckReady.first { it }
+        val settings = settingsRepo.current()
+        // Shown as the card shows them: a learner in Québec sees « gaz », not « essence ».
+        val terms = deck.regionalTerms(settings.region)
+        val words = study.untriagedWords(settings).map { w -> terms[w.id]?.let { w.copy(term = it) } ?: w }
+        val wordIds = words.mapTo(HashSet(words.size)) { it.id }
+        _state.update { it.copy(loading = false, words = words, selected = it.selected.filterTo(HashSet()) { id -> id in wordIds }) }
+    }
+
+    fun toggle(id: String) = _state.update { s -> s.copy(selected = if (id in s.selected) s.selected - id else s.selected + id) }
+
+    fun select(ids: List<String>) = _state.update { s -> s.copy(selected = s.selected + ids) }
+
+    fun clear() = _state.update { it.copy(selected = emptySet()) }
+
+    private var applying = false
+
+    /**
+     * Learn puts the words first in the new cards; known marks them mastered; hide ignores them.
+     * Null while a batch is still being saved, so a second tap can't apply the same words twice.
+     */
+    suspend fun apply(sort: Sort): PickBatch? {
+        val ids = _state.value.selected.toList()
+        if (applying || ids.isEmpty()) return null
+        applying = true
+        // Runs in viewModelScope with NonCancellable so rotating or leaving doesn't stop a batch halfway.
+        return viewModelScope.async {
+            try {
+                withContext(NonCancellable) { save(ids, sort) }
+            } finally {
+                applying = false
+            }
+        }.await()
+    }
+
+    private suspend fun save(ids: List<String>, sort: Sort): PickBatch {
+        val settings: Settings = settingsRepo.current()
+        // One transaction for the whole batch, so the lists behind this screen update once.
+        when (sort) {
+            Sort.Learn -> study.prioritiseAll(ids)
+            Sort.Familiar -> study.setFlagAll(ids, Flag.Mastered, settings)
+            Sort.Ignore -> study.setFlagAll(ids, Flag.Ignored, settings)
+            Sort.Unsure -> study.setFlagAll(ids, Flag.Shaky, settings)
+        }
+        triageHistory.pushAll(ids, sort)
+        val done = ids.toSet()
+        _state.update { s -> s.copy(words = s.words.filter { it.id !in done }, selected = s.selected - done) }
+        return PickBatch(ids, sort)
+    }
+
+    /** Puts a batch back to new, skipping any word studied since. */
+    fun undo(batch: PickBatch) {
+        if (applying) return
+        applying = true
+        viewModelScope.launch {
+            try {
+                withContext(NonCancellable) {
+                    val undoneIds = study.undoSort(batch.ids, batch.sort)
+                    if (undoneIds.isNotEmpty()) triageHistory.remove(undoneIds, batch.sort)
+                }
+                load()
+            } finally {
+                applying = false
+            }
+        }
+    }
+}
+
+/** Every easier word in one list, to tick the ones to learn, mark as known or hide. */
+@Composable
+fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}) {
+    val vm = appViewModel { PickWordsViewModel(it.deck, it.deckReady, it.settings, it.study, it.triageHistory) }
+    val ui by vm.state.collectAsStateWithLifecycle()
+    // Back from a word's page, the list drops words that were added or sorted there.
+    var opened by rememberSaveable { mutableStateOf(false) }
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        if (opened) {
+            opened = false
+            vm.refresh()
+        }
+        onPauseOrDispose { }
+    }
+    var query by rememberSaveable { mutableStateOf("") }
+    var level by rememberSaveable { mutableStateOf("") }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+
+    val levels = remember(ui.words) { ui.words.map { it.level }.distinct().sorted() }
+    // Once the last word of the chosen level is sorted, its chip goes, so the list goes back to every level.
+    androidx.compose.runtime.LaunchedEffect(levels, ui.loading) {
+        if (!ui.loading && level.isNotEmpty() && level !in levels) level = ""
+    }
+    val indexed = remember(ui.words) {
+        ui.words.map { w -> Triple(w, AnswerChecker.normalize(w.term, accents = false), AnswerChecker.normalize(w.gloss, accents = false)) }
+    }
+    val needle = remember(query) { AnswerChecker.normalize(query, accents = false) }
+    val shown = remember(indexed, needle, level) {
+        indexed.mapNotNull { (w, term, gloss) ->
+            w.takeIf { (level.isEmpty() || w.level == level) && (needle.isEmpty() || needle in term || needle in gloss) }
+        }
+    }
+
+    fun act(sort: Sort) = scope.launch {
+        val batch = vm.apply(sort) ?: return@launch
+        val n = batch.ids.size
+        val message = when (sort) {
+            Sort.Learn -> getPluralString(Res.plurals.pick_done_learn, n, n)
+            Sort.Familiar -> getPluralString(Res.plurals.pick_done_known, n, n)
+            else -> getPluralString(Res.plurals.pick_done_hide, n, n)
+        }
+        // A new batch replaces the last one's message instead of waiting behind it.
+        snackbar.currentSnackbarData?.dismiss()
+        val result = snackbar.showSnackbar(message, actionLabel = getString(Res.string.action_undo), duration = SnackbarDuration.Long)
+        if (result == SnackbarResult.ActionPerformed) vm.undo(batch)
+    }
+
+    Scaffold(
+        topBar = { BackBar(stringResource(Res.string.pick_title), onBack) { InfoButton(FeatureInfo.EasierWords) } },
+        snackbarHost = { SnackbarHost(snackbar) },
+        bottomBar = {
+            if (ui.selected.isNotEmpty()) {
+                Surface(tonalElevation = 3.dp) {
+                    FootOfPage()
+                    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            val n = ui.selected.size
+                            Text(
+                                pluralStringResource(Res.plurals.pick_selected, n, n),
+                                style = MaterialTheme.typography.titleSmall,
+                                modifier = Modifier.weight(1f),
+                            )
+                            TextButton(onClick = vm::clear) { Text(stringResource(Res.string.pick_clear)) }
+                        }
+                        Row(
+                            Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            val pad = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+                            Button(
+                                onClick = { act(Sort.Learn) },
+                                shapes = pressShapes(),
+                                contentPadding = pad,
+                                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                            ) {
+                                Text(stringResource(Res.string.pick_learn), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                            }
+                            OutlinedButton(
+                                onClick = { act(Sort.Familiar) },
+                                shapes = pressShapes(),
+                                contentPadding = pad,
+                                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                            ) {
+                                Text(stringResource(Res.string.pick_known), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                            }
+                            OutlinedButton(
+                                onClick = { act(Sort.Ignore) },
+                                shapes = pressShapes(),
+                                contentPadding = pad,
+                                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                            ) {
+                                Text(stringResource(Res.string.pick_hide), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                            }
+                        }
+                    }
+                }
+            }
+        },
+    ) { padding ->
+        Column(Modifier.padding(padding).fillMaxSize()) {
+            if (ui.loading) {
+                LinearProgressIndicator(Modifier.fillMaxWidth())
+                return@Column
+            }
+            val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
+            LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+                LazyColumn(Modifier.fillMaxSize(), state = cueList, contentPadding = PaddingValues(bottom = 24.dp)) {
+                    item {
+                        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(stringResource(Res.string.pick_intro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            OutlinedTextField(
+                                value = query,
+                                onValueChange = { query = it },
+                                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                                label = { Text(stringResource(Res.string.pick_search)) },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                FilterChip(selected = level.isEmpty(), onClick = { level = "" }, label = { Text(stringResource(Res.string.pick_all_levels)) })
+                                levels.forEach { l -> FilterChip(selected = level == l, onClick = { level = l }, label = { Text(l) }) }
+                            }
+                            if (shown.isNotEmpty()) {
+                                TextButton(onClick = { vm.select(shown.map { it.id }) }) { Text(stringResource(Res.string.pick_select_all)) }
+                            }
+                        }
+                    }
+                    if (shown.isEmpty()) {
+                        item {
+                            Text(
+                                stringResource(if (ui.words.isEmpty()) Res.string.pick_empty else Res.string.pick_none_found),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(24.dp),
+                            )
+                        }
+                    }
+                    items(shown, key = { it.id }) { w ->
+                        WordRow(w, w.id in ui.selected, onToggle = { vm.toggle(w.id) }, onOpen = { opened = true; onOpenEntry(w.id) })
+                        HorizontalDivider(Modifier.padding(start = 64.dp))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onOpen: () -> Unit) {
+    // The box ticks the word; the rest of the row opens its page, as in Browse.
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(
+            checked = selected,
+            onCheckedChange = { onToggle() },
+            modifier = Modifier.padding(4.dp).semantics { contentDescription = word.term },
+        )
+        Row(
+            Modifier.weight(1f).heightIn(min = 48.dp).clickable(onClickLabel = stringResource(Res.string.action_open_entry), onClick = onOpen),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+        Spacer(Modifier.width(4.dp))
+        Column(Modifier.weight(1f)) {
+            Text(fr(word.term), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
+            Text(en(EnglishChoice.gloss(word.id, word.gloss)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+        }
+        Spacer(Modifier.width(8.dp))
+        Text(word.level, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 8.dp))
+        }
+    }
+}

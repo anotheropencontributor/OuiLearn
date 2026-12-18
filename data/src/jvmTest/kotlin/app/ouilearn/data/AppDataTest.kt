@@ -1,0 +1,155 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.phrases.PhraseKind
+import java.io.File
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * The start-up, restore and reset steps every platform's container shares. A store or step left out
+ * here would behave differently on Android, the desktop and iOS.
+ */
+class AppDataTest {
+    private val folder = tempDir()
+    private val errors = mutableListOf<String>()
+    private val data = open()
+
+    private fun open(beforeLoad: suspend () -> Unit = {}) = AppData(
+        database = memoryDatabase(),
+        settingsStore = testSettingsStore(),
+        assets = SourceAssets(),
+        files = PathFiles,
+        versionName = "test",
+        store = { name -> FileKeyValueStore(File(folder, "$name.json").path) },
+        log = { message, _ -> errors += message },
+        beforeLoad = beforeLoad,
+    )
+
+    @After
+    fun tearDown() = runBlocking { data.close() }
+
+    @Test
+    fun startInstallsTheDecksAndSaysWhenTheyAreReady() = runBlocking {
+        assertFalse(data.deckReady.value)
+        data.start().join()
+        assertTrue(data.deckReady.value)
+        val sentence = data.database.cards().forEntry("ls-a1-greetings-bonjour-madame")
+        assertTrue(sentence.isNotEmpty())
+        // No lesson is passed yet, so its sentences wait.
+        assertTrue(sentence.all { it.priority == 0 })
+        assertEquals(emptyList<String>(), errors)
+    }
+
+    @Test
+    fun startGivesPassedLessonsTheirSentencesWhenTheSentencesArrive() = runBlocking {
+        data.settings.update { it.copy(lessonCards = true) }
+        data.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
+        data.start().join()
+        assertTrue(data.database.cards().forEntry("ls-a1-greetings-bonjour-madame").any { it.priority > 0 })
+    }
+
+    @Test
+    fun progressIsReadBeforeTheContainerIsUsed() {
+        var moved = false
+        val other = open(beforeLoad = { moved = true })
+        try {
+            assertTrue(moved)
+        } finally {
+            runBlocking { other.close() }
+        }
+    }
+
+    @Test
+    fun restoreReplacesProgressAndForgetsTheSortingHistory() = runBlocking {
+        data.start().join()
+        val backup = File(folder, "backup.ouilearn").path
+        data.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
+        data.backups.export(backup, null)
+
+        data.lessonProgress.record("a1-numbers", LessonScore(correct = 5, total = 5))
+        data.triageHistory.push("lx-maison-nom", Sort.Familiar)
+        data.lastActivity.record(ActivityKind.Lesson, "a1-numbers")
+        data.restore(backup, null)
+
+        assertEquals(setOf("a1-greetings"), data.lessonProgress.passed)
+        assertEquals(emptyList<Pair<String, Sort>>(), data.triageHistory.all())
+        assertNull(data.lastActivity.current.value)
+    }
+
+    @Test
+    fun resetClearsEveryStore() = runBlocking {
+        data.start().join()
+        data.settings.update { it.copy(onboarded = true) }
+        data.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
+        data.triageHistory.push("lx-maison-nom", Sort.Familiar)
+        data.lastActivity.record(ActivityKind.Gender)
+        data.readingPositions.save("la-parure", ReadingPosition(2, 5))
+        data.conjugationSetup.update { it.copy(tensesPicked = true) }
+        data.phraseSetup.update(PhraseKind.Expressions) { it.copy(levelsPicked = true) }
+
+        data.resetEverything()
+
+        assertFalse(data.settings.current().onboarded)
+        assertEquals(emptySet<String>(), data.lessonProgress.passed)
+        assertEquals(emptyList<Pair<String, Sort>>(), data.triageHistory.all())
+        assertNull(data.lastActivity.current.value)
+        assertEquals(emptyMap<String, ReadingPosition>(), data.readingPositions.current.value)
+        assertFalse(data.conjugationSetup.choices.value.tensesPicked)
+        assertFalse(data.phraseSetup.choices(PhraseKind.Expressions).levelsPicked)
+        // The stores start empty when the app opens again, too.
+        assertNull(LastActivityStore(FileKeyValueStore(File(folder, "${AppData.LAST_ACTIVITY}.json").path)).current.value)
+    }
+
+    @Test
+    fun aRestoreWaitsForABackupThatHoldsTheData() = runBlocking {
+        data.start().join()
+        val backup = File(folder, "backup.ouilearn").path
+        data.backups.export(backup, null)
+        val holding = CompletableDeferred<Unit>()
+        var backupDone = false
+        val writer = launch(Dispatchers.IO) {
+            data.withDataLock {
+                holding.complete(Unit)
+                delay(300)
+                backupDone = true
+            }
+        }
+        holding.await()
+        val restore = async(Dispatchers.IO) {
+            data.restore(backup, null)
+            backupDone
+        }
+        assertTrue("the restore ran while the backup held the data", withTimeout(30_000) { restore.await() })
+        writer.join()
+    }
+
+    /** Backups as plain file paths, as the desktop names them. */
+    private object PathFiles : DocumentFiles<String> {
+        override fun readStart(file: String, limit: Int): ByteArray = File(file).inputStream().use { it.readNBytes(limit) }
+
+        override fun write(file: String, bytes: ByteArray) = File(file).writeBytes(bytes)
+    }
+}

@@ -1,0 +1,113 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStatus
+import app.ouilearn.core.routine.routineStreak
+import app.ouilearn.data.db.OuiDatabase
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.stateIn
+
+/** Where today's routine stands. */
+data class RoutineToday(
+    /** The routine with reviews and new words set to the study settings. */
+    val routine: Routine,
+    val status: RoutineStatus,
+    /** Today's study day, as an epoch day. */
+    val today: Long,
+    /** 1 for Monday to 7 for Sunday. */
+    val isoDay: Int,
+    /** Study days on which the whole routine was done. */
+    val doneDays: Set<Long>,
+    /** Routine days done in a row; rest days don't break it. */
+    val streak: Int,
+)
+
+/**
+ * Follows today's routine from the counts that the activities keep and the reviews in the database,
+ * records each study day on which all of it was done, and says so once, the moment it happens, so the
+ * app can celebrate on whatever screen the learner is.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+class RoutineTracker(
+    private val db: OuiDatabase,
+    private val settings: SettingsRepository,
+    private val activity: ActivityProgress,
+    scope: CoroutineScope,
+) {
+    private val _completed = MutableSharedFlow<Long>(extraBufferCapacity = 1)
+
+    /** A study day whose routine has just been finished. */
+    val completed: SharedFlow<Long> = _completed.asSharedFlow()
+
+    val today: StateFlow<RoutineToday?> = settings.settings.flatMapLatest { s ->
+        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour).flatMapLatest { (day, start) ->
+            combine(
+                db.reviews().observeCountSince(start),
+                db.cards().observeIntroducedSince(start),
+                activity.daily,
+                activity.routineDays,
+            ) { reviewed, introduced, daily, doneDays ->
+                val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay)
+                val iso = Routine.isoDayOf(day)
+                val counts = daily.on(day) + mapOf(RoutineKind.Reviews to reviewed, RoutineKind.NewWords to introduced)
+                RoutineToday(routine, routine.status(counts, iso), day, iso, doneDays, routineStreak(doneDays, day, routine.days))
+            }
+        }
+    }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    init {
+        today.onEach { t ->
+            if (t != null && t.status.complete && t.today !in t.doneDays) {
+                activity.recordRoutineDone(t.today)
+                _completed.tryEmit(t.today)
+            }
+        }.launchIn(scope)
+    }
+
+    /** The current study day and when it started, again each time a new one starts. */
+    private fun studyDays(dayStartHour: Int): Flow<Pair<Long, Long>> = flow {
+        val day = StudyDay(dayStartHour)
+        var last = Long.MIN_VALUE
+        while (true) {
+            val now = nowMillis()
+            val start = day.start(now)
+            if (start != last) {
+                last = start
+                emit(day.dayNumber(now) to start)
+            }
+            // A delay stops counting while the phone sleeps, so look at the clock every minute.
+            delay(CHECK_MS)
+        }
+    }.distinctUntilChanged()
+
+    private companion object {
+        const val CHECK_MS = 60_000L
+    }
+}

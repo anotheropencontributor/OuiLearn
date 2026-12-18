@@ -1,0 +1,98 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.platform
+
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.window.DialogProperties
+import java.util.TimeZone
+
+// The desktop has no notification permission and no settings screens to open; these keep the shared
+// screens working there.
+
+@Composable
+actual fun appVersion(): String = System.getProperty("ouilearn.version") ?: "dev"
+
+actual fun systemName(): String = "${System.getProperty("os.name")} ${System.getProperty("os.version")}"
+
+@Composable
+actual fun rememberSystemSettings(): SystemSettings = remember {
+    object : SystemSettings {
+        override fun openNotificationSettings() = Unit
+
+        override fun openSpeechSettings(): Boolean = false
+    }
+}
+
+@Composable
+actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit): NotificationPermission = remember {
+    object : NotificationPermission {
+        override fun needsAsking(): Boolean = false
+
+        override fun ask() = onResult(true)
+    }
+}
+
+@Composable
+actual fun KeepScreenOn(on: Boolean) = Unit
+
+@Composable
+actual fun DialogScrim(dim: Float) = Unit
+
+@Composable
+actual fun windowWidthDp(): Int = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp().value.toInt() }
+
+@Composable
+actual fun hasHardwareKeyboard(): Boolean = true
+
+actual fun commandIsMeta(): Boolean = System.getProperty("os.name").orEmpty().startsWith("Mac")
+
+actual fun pointsWithMouse(): Boolean = true
+
+actual fun bundlesSkia(): Boolean = true
+
+@Composable
+actual fun screenReaderOn(): Boolean = false
+
+@Composable
+actual fun tooltipIsInTheWay(): Boolean = false
+
+@Composable
+actual fun deviceInDarkTheme(): Boolean = isSystemInDarkTheme()
+
+actual fun fullWindowDialog(): DialogProperties = DialogProperties(usePlatformDefaultWidth = false)
+
+// Compose Multiplatform hears Esc as the back key on the desktop, and the screens' own handlers
+// (closing a panel before leaving, asking before a lesson is left half done) come before the
+// navigation's, as they do on Android.
+@OptIn(ExperimentalComposeUiApi::class)
+@Suppress("DEPRECATION")
+@Composable
+actual fun BackHandler(enabled: Boolean, onBack: () -> Unit) = androidx.compose.ui.backhandler.BackHandler(enabled, onBack)
+
+@Composable
+actual fun rememberSystemBack(): (() -> Unit)? = null
+
+@Composable
+actual fun rememberCloseApp(): (() -> Unit)? = null
+
+actual fun phoneInCanada(): Boolean {
+    return System.getProperty("user.country") == "CA" || isCanadianTimeZone(TimeZone.getDefault().id)
+}
+
+@Composable
+actual fun interfaceInCanada(): Boolean = LocalLocale.current.region == "CA"

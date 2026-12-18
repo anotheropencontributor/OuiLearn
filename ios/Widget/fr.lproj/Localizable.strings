@@ -1,0 +1,4 @@
+/* Written by tools/build_ios_strings.py from ui/src/commonMain/composeResources. Do not edit by hand. */
+"widget_description" = "Les cartes qu’il reste aujourd’hui, votre objectif du jour et votre série";
+"widget_name" = "Cartes du jour";
+"widget_setup" = "Ouvrez OuiLearn pour le configurer";

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copied by tools/build_android_strings.py from ui/src/commonMain/composeResources. Do not edit by hand. -->
+<resources>
+    <string name="gender_title">Le ou la ?</string>
+    <string name="reminder_channel">Rappels d’étude</string>
+    <plurals name="reminder_due">
+        <item quantity="one">%1$d carte est prête pour une révision</item>
+        <item quantity="many">%1$d cartes sont prêtes pour une révision</item>
+        <item quantity="other">%1$d cartes sont prêtes pour une révision</item>
+    </plurals>
+    <plurals name="reminder_goal">
+        <item quantity="one">Encore %1$d carte pour atteindre l’objectif du jour</item>
+        <item quantity="many">Encore %1$d cartes pour atteindre l’objectif du jour</item>
+        <item quantity="other">Encore %1$d cartes pour atteindre l’objectif du jour</item>
+    </plurals>
+    <string name="reminder_title">C’est l’heure du français</string>
+    <string name="routine_kind_conjugation">Conjugaison, bonnes réponses</string>
+    <string name="routine_kind_constructions">Constructions, bonnes réponses</string>
+    <string name="routine_kind_expressions">Expressions, bonnes réponses</string>
+    <string name="routine_kind_gender">Le ou la, bonnes réponses</string>
+    <string name="routine_kind_lessons">Leçons terminées</string>
+    <string name="routine_kind_linking">Mots de liaison, bonnes réponses</string>
+    <string name="routine_kind_mistakes">Séries d’erreurs courantes</string>
+    <string name="routine_kind_new_words">Nouveaux mots</string>
+    <string name="routine_kind_readings">Textes lus</string>
+    <string name="routine_kind_reviews">Révisions de cartes</string>
+    <string name="routine_kind_situations">Phrases de situations pratiquées</string>
+    <string name="routine_reminder_item">%1$s\u00a0: %2$d</string>
+    <string name="routine_reminder_left">Reste à faire aujourd’hui\u00a0: %1$s</string>
+    <string name="shortcut_gender_long">S’entraîner au genre des noms</string>
+    <string name="shortcut_lookup">Rechercher</string>
+    <string name="shortcut_lookup_long">Rechercher un mot</string>
+    <string name="shortcut_study">Réviser</string>
+    <string name="shortcut_study_long">Commencer à réviser</string>
+    <plurals name="streak_days">
+        <item quantity="one">Série de %1$d jour</item>
+        <item quantity="many">Série de %1$d jours</item>
+        <item quantity="other">Série de %1$d jours</item>
+    </plurals>
+    <string name="today_goal_met">Objectif du jour atteint</string>
+    <string name="widget_breakdown">À revoir : %1$d · Nouvelles cartes : %2$d</string>
+    <string name="widget_description">Les cartes qu’il reste aujourd’hui, votre objectif du jour et votre série</string>
+    <string name="widget_done">C’est tout pour aujourd’hui</string>
+    <string name="widget_goal">Aujourd’hui : %1$d sur %2$d</string>
+    <string name="widget_name">Cartes du jour</string>
+    <string name="widget_preview_goal">Aujourd’hui : 12 sur 30 · Série de 5 jours</string>
+    <string name="widget_setup">Ouvrez OuiLearn pour le configurer</string>
+    <string name="widget_to_study">à réviser aujourd’hui</string>
+    <string name="widget_to_study_short">à réviser</string>
+</resources>

@@ -1,0 +1,295 @@
+name: Release
+
+# Builds a release and saves it as a draft with every file attached and its notes written; a person
+# reads the draft and publishes it. Immutable releases are on, so nothing is published until the
+# files are there, and the tag only appears when the draft is published.
+#
+# Run it from the Actions tab (Release, Run workflow, with the version from app/build.gradle.kts),
+# which builds the branch picked there, or push a tag named v<version>, which builds that tag.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version, as versionName in app/build.gradle.kts (e.g. 1.0.0)"
+        required: true
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.check.outputs.tag }}
+      version: ${{ steps.check.outputs.version }}
+      sha: ${{ steps.check.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the version, the tag and that no release is published under it
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            tag="v${INPUT_VERSION#v}"
+          fi
+          version="${tag#v}"
+          sha="$GITHUB_SHA"
+
+          built=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+          if [ "$built" != "$version" ]; then
+            echo "::error::$tag doesn't match versionName \"$built\" in app/build.gradle.kts on ${GITHUB_REF_NAME} ($sha)."
+            exit 1
+          fi
+          if ! grep -q "^## $version " CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no entry headed \"## $version (versionCode N)\"."
+            exit 1
+          fi
+
+          # Publishing a draft uses its tag if the tag exists, wherever it points, so an existing tag
+          # must be on the commit this run builds.
+          tagged=$(git ls-remote origin "refs/tags/$tag^{}" | cut -f1)
+          [ -n "$tagged" ] || tagged=$(git ls-remote origin "refs/tags/$tag" | cut -f1)
+          if [ -n "$tagged" ] && [ "$tagged" != "$sha" ]; then
+            echo "::error::Tag $tag already exists on $tagged, not on $sha, the commit this run builds."
+            exit 1
+          fi
+
+          releases=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100")
+          existing=$(jq -r --arg t "$tag" 'first(.[] | select(.tag_name == $t)) | .draft' <<< "$releases")
+          if [ "$existing" = false ]; then
+            echo "::error::Release $tag is already published, and published releases can't be changed. Release the next version instead."
+            exit 1
+          fi
+
+          # Phones and Google Play only take an update with a higher versionCode.
+          code=$(sed -n 's/^ *versionCode = \([0-9]*\)$/\1/p' app/build.gradle.kts)
+          previous=$(jq -r --arg t "$tag" 'first(.[] | select(.draft == false and .tag_name != $t)) | .tag_name' <<< "$releases")
+          if [ -n "$previous" ]; then
+            previous_code=$(gh api "repos/$GITHUB_REPOSITORY/contents/app/build.gradle.kts?ref=$previous" --jq .content \
+              | base64 -d | sed -n 's/^ *versionCode = \([0-9]*\)$/\1/p')
+            if [ -z "$code" ] || [ -z "$previous_code" ] || [ "$code" -le "$previous_code" ]; then
+              echo "::error::versionCode ${code:-?} isn't above ${previous_code:-?}, the versionCode of $previous."
+              exit 1
+            fi
+          fi
+
+          {
+            echo "tag=$tag"
+            echo "version=$version"
+            echo "sha=$sha"
+          } >> "$GITHUB_OUTPUT"
+
+  # The desktop installers and Flatpak, built from the same commit by the Desktop packages workflow.
+  desktop:
+    needs: check
+    permissions:
+      contents: read
+    uses: ./.github/workflows/desktop.yml
+    with:
+      ref: ${{ needs.check.outputs.sha }}
+      fresh: true
+
+  # The unsigned iPhone and iPad app, built on a Mac by the iOS workflow from the same commit.
+  ios:
+    needs: check
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ios.yml
+    with:
+      ref: ${{ needs.check.outputs.sha }}
+      fresh: true
+      ipa_only: true
+
+  # The signed APK and app bundle, built while the desktop packages build.
+  android:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+          persist-credentials: false
+
+      - uses: ./.github/actions/android
+        with:
+          gradle-cache: "false"
+
+      - name: Build signed release
+        env:
+          KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          OUILEARN_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          OUILEARN_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          OUILEARN_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then echo "::error::RELEASE_KEYSTORE_BASE64 secret is not set"; exit 1; fi
+          trap 'rm -f release.jks' EXIT
+          echo "$KEYSTORE" | base64 -d > release.jks
+          export OUILEARN_STORE_FILE=release.jks
+          ./gradlew --no-build-cache :core:jvmTest :data:jvmTest :app:assembleRelease :app:bundleRelease
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ouilearn-android-release
+          path: |
+            app/build/outputs/apk/release/app-release.apk
+            app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    needs: [check, android, desktop, ios]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.check.outputs.tag }}
+      VERSION: ${{ needs.check.outputs.version }}
+      SHA: ${{ needs.check.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.check.outputs.sha }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ouilearn-android-release
+          path: android-release
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ouilearn-ios-ipa
+          path: ios-app
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: ouilearn-desktop-*
+          path: desktop-packages
+          merge-multiple: true
+
+      - name: Name the desktop packages
+        run: |
+          take() {
+            mapfile -t found < <(find desktop-packages -type f -name "*.$1")
+            if [ "${#found[@]}" -ne 1 ]; then echo "::error::Expected one .$1 file, found ${#found[@]}"; exit 1; fi
+            cp "${found[0]}" "$2"
+          }
+          take deb "OuiLearn-Linux-${TAG}-amd64.deb"
+          take rpm "OuiLearn-Linux-${TAG}-x86_64.rpm"
+          take flatpak "OuiLearn-Linux-${TAG}.flatpak"
+          take msi "OuiLearn-Windows-${TAG}.msi"
+          take zip "OuiLearn-Windows-portable-${TAG}.zip"
+          take msix "StoreUpload-OuiLearn-MicrosoftStore-${TAG}.msix"
+          take dmg "OuiLearn-macOS-${TAG}-arm64.dmg"
+
+      # docs/INSTALL.md and its French version as web pages with their pictures inside, to download
+      # with the packages.
+      - name: Write the install guides
+        run: |
+          python3 -m venv "$RUNNER_TEMP/guide"
+          "$RUNNER_TEMP/guide/bin/pip" install --quiet --disable-pip-version-check --require-hashes -r tools/install_guide_requirements.txt
+          "$RUNNER_TEMP/guide/bin/python" tools/build_install_guide.py docs/INSTALL.md "$TAG" "OuiLearn-Install-Guide-en-${TAG}.html"
+          "$RUNNER_TEMP/guide/bin/python" tools/build_install_guide.py docs/INSTALL.fr.md "$TAG" "OuiLearn-Install-Guide-fr-${TAG}.html"
+
+      # The notes start with the downloads, phone and installers first, since GitHub lists the files
+      # by name; then the version's CHANGELOG entry, with its headings in bold and its links made
+      # absolute, and GitHub's list of merged pull requests since the last published release.
+      - name: Write the release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          get="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
+          docs="https://github.com/$GITHUB_REPOSITORY/blob/$TAG/docs"
+          # Three parts under their own headings: the downloads, this version's CHANGELOG entry (its
+          # sections one level down) and GitHub's list of the pull requests merged since the last release.
+          cat > notes.md <<EOF
+          ## Downloads
+
+          | Device | File |
+          | --- | --- |
+          | Android phone or tablet | [OuiLearn-Android-$TAG.apk]($get/OuiLearn-Android-$TAG.apk) |
+          | Windows 10 or 11 | [OuiLearn-Windows-$TAG.msi]($get/OuiLearn-Windows-$TAG.msi) |
+          | Mac with Apple silicon | [OuiLearn-macOS-$TAG-arm64.dmg]($get/OuiLearn-macOS-$TAG-arm64.dmg) |
+          | Linux, any distribution | [OuiLearn-Linux-$TAG.flatpak]($get/OuiLearn-Linux-$TAG.flatpak) |
+          | Debian 13, Ubuntu 24.04 or later | [OuiLearn-Linux-$TAG-amd64.deb]($get/OuiLearn-Linux-$TAG-amd64.deb) |
+          | Fedora | [OuiLearn-Linux-$TAG-x86_64.rpm]($get/OuiLearn-Linux-$TAG-x86_64.rpm) |
+          | Windows, without installing | [OuiLearn-Windows-portable-$TAG.zip]($get/OuiLearn-Windows-portable-$TAG.zip) |
+
+          The [install guide]($docs/INSTALL.md) ([en français]($docs/INSTALL.fr.md)) says which file to pick, how to install, update and remove it, and what to do when Windows or macOS warns that the app isn’t signed. It is also attached below as a web page, \`OuiLearn-Install-Guide-en-$TAG.html\` and \`OuiLearn-Install-Guide-fr-$TAG.html\`. Each package has a \`.sha256\` beside it for checking the download, which is optional; the end of the guide shows how.
+
+          ## What's new in $TAG
+
+          EOF
+          awk -v v="$VERSION" 'index($0, "## " v " ") == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md \
+            | sed -e "s|](\([^):#][^):]*\))|](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/\1)|g" \
+            | sed -e '/./,$!d' >> notes.md
+
+          # The first published release has no earlier one to list pull requests from.
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq "first(.[] | select(.draft == false and .tag_name != \"$TAG\")) | .tag_name")
+          if [ -z "$previous" ]; then
+            echo "No earlier published release, so the notes have no list of pull requests."
+          elif generated=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+              -f tag_name="$TAG" -f target_commitish="$SHA" -f previous_tag_name="$previous" --jq .body); then
+            printf '\n%s\n' "$generated" | sed -e "s/^## What's Changed\$/## Pull requests since $previous/" >> notes.md
+          else
+            echo "::warning::GitHub's generated notes failed; the draft has the CHANGELOG entry only."
+          fi
+
+      # Google Play takes the app bundle, the Microsoft Store the unsigned .msix and App Store Connect
+      # the .ipa once it is signed, and none installs by itself, so their names say who they are for.
+      # GitHub lists a release's files by name, so the StoreUpload- prefix puts them after the downloads.
+      - name: Attach APK, app bundle, desktop packages, Store packages and install guides to the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk="OuiLearn-Android-${TAG}.apk"
+          aab="StoreUpload-OuiLearn-GooglePlay-${TAG}.aab"
+          cp android-release/apk/release/app-release.apk "$apk"
+          cp android-release/bundle/release/app-release.aab "$aab"
+          ipa="StoreUpload-OuiLearn-iOS-${TAG}.ipa"
+          cp ios-app/OuiLearn.ipa "$ipa"
+
+          files=("$apk" "$aab" OuiLearn-Linux-"${TAG}"-amd64.deb OuiLearn-Linux-"${TAG}"-x86_64.rpm OuiLearn-Linux-"${TAG}".flatpak
+            OuiLearn-Windows-"${TAG}".msi OuiLearn-Windows-portable-"${TAG}".zip StoreUpload-OuiLearn-MicrosoftStore-"${TAG}".msix
+            OuiLearn-macOS-"${TAG}"-arm64.dmg "$ipa")
+          for f in "${files[@]}"; do sha256sum "$f" > "$f.sha256"; done
+          guides=(OuiLearn-Install-Guide-en-"${TAG}".html OuiLearn-Install-Guide-fr-"${TAG}".html)
+
+          prerelease=false
+          case "$VERSION" in *-*) prerelease=true ;; esac
+
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq "first(.[] | select(.tag_name == \"$TAG\")) | .draft")
+          if [ "$existing" = false ]; then
+            echo "::error::Release $TAG was published while this run was building, so its files can't be attached."
+            exit 1
+          elif [ "$existing" = true ]; then
+            # A draft that is already there keeps its notes, which may have been edited by hand.
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --target "$SHA" --prerelease="$prerelease"
+            gh release upload "$TAG" "${files[@]}" "${files[@]/%/.sha256}" "${guides[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" "${files[@]}" "${files[@]/%/.sha256}" "${guides[@]}" --repo "$GITHUB_REPOSITORY" \
+              --draft --target "$SHA" --title "OuiLearn $TAG" --notes-file notes.md --prerelease="$prerelease"
+          fi
+          echo "Draft release $TAG is ready to read and publish: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases" >> "$GITHUB_STEP_SUMMARY"

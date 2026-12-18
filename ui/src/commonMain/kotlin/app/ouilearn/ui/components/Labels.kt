@@ -1,0 +1,236 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.PartOfSpeech
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Register
+import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.gender_f
+import app.ouilearn.ui.res.gender_fpl
+import app.ouilearn.ui.res.gender_m
+import app.ouilearn.ui.res.gender_mf
+import app.ouilearn.ui.res.gender_mpl
+import app.ouilearn.ui.res.level_a1
+import app.ouilearn.ui.res.level_a1_summary
+import app.ouilearn.ui.res.level_a2
+import app.ouilearn.ui.res.level_a2_summary
+import app.ouilearn.ui.res.level_b1
+import app.ouilearn.ui.res.level_b1_summary
+import app.ouilearn.ui.res.level_b2
+import app.ouilearn.ui.res.level_b2_summary
+import app.ouilearn.ui.res.level_c1
+import app.ouilearn.ui.res.level_c1_summary
+import app.ouilearn.ui.res.level_c2
+import app.ouilearn.ui.res.level_c2_summary
+import app.ouilearn.ui.res.pos_abbreviation_hint
+import app.ouilearn.ui.res.pos_adjective_hint
+import app.ouilearn.ui.res.pos_adjective_phrase_hint
+import app.ouilearn.ui.res.pos_adverb_hint
+import app.ouilearn.ui.res.pos_adverb_phrase_hint
+import app.ouilearn.ui.res.pos_concession_hint
+import app.ouilearn.ui.res.pos_conjunction_hint
+import app.ouilearn.ui.res.pos_conjunction_phrase_hint
+import app.ouilearn.ui.res.pos_correlation_hint
+import app.ouilearn.ui.res.pos_impersonal_phrase_hint
+import app.ouilearn.ui.res.pos_negation_hint
+import app.ouilearn.ui.res.pos_noun_hint
+import app.ouilearn.ui.res.pos_phrase_hint
+import app.ouilearn.ui.res.pos_preposition_hint
+import app.ouilearn.ui.res.pos_preposition_phrase_hint
+import app.ouilearn.ui.res.pos_pronominal_verb_hint
+import app.ouilearn.ui.res.pos_set_phrase_hint
+import app.ouilearn.ui.res.pos_structure_hint
+import app.ouilearn.ui.res.pos_verb_hint
+import app.ouilearn.ui.res.pos_verb_phrase_hint
+import app.ouilearn.ui.res.region_all
+import app.ouilearn.ui.res.region_france
+import app.ouilearn.ui.res.region_quebec
+import app.ouilearn.ui.res.register_formal
+import app.ouilearn.ui.res.register_informal
+import app.ouilearn.ui.res.register_literary
+import app.ouilearn.ui.res.register_neutral
+import app.ouilearn.ui.res.register_slang
+import app.ouilearn.ui.res.register_technical
+import app.ouilearn.ui.res.register_vulgar
+import app.ouilearn.ui.res.type_connector
+import app.ouilearn.ui.res.type_construction
+import app.ouilearn.ui.res.type_expression
+import app.ouilearn.ui.res.type_sentence
+import app.ouilearn.ui.res.type_word
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+fun Tag(text: String, container: Color, content: Color, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelMedium,
+        color = content,
+        modifier = modifier
+            .background(container, RoundedCornerShape(6.dp))
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+    )
+}
+
+/** A card's part of speech: the French name, with a short English one after it in the English interface. */
+@Composable
+fun PosTag(pos: String, modifier: Modifier = Modifier) {
+    Tag(posLabel(pos), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant, modifier)
+}
+
+@Composable
+fun posLabel(pos: String): String = posHint(pos)?.let { "$pos · $it" } ?: pos
+
+@Composable
+private fun posHint(pos: String): String? {
+    if (frenchUi()) return null
+    val res = when (PartOfSpeech.of(pos) ?: return null) {
+        PartOfSpeech.Noun -> Res.string.pos_noun_hint
+        PartOfSpeech.Adjective -> Res.string.pos_adjective_hint
+        PartOfSpeech.Verb -> Res.string.pos_verb_hint
+        PartOfSpeech.PronominalVerb -> Res.string.pos_pronominal_verb_hint
+        PartOfSpeech.Adverb -> Res.string.pos_adverb_hint
+        PartOfSpeech.Preposition -> Res.string.pos_preposition_hint
+        PartOfSpeech.Conjunction -> Res.string.pos_conjunction_hint
+        // The same word in English.
+        PartOfSpeech.Interjection -> return null
+        PartOfSpeech.Abbreviation -> Res.string.pos_abbreviation_hint
+        PartOfSpeech.Negation -> Res.string.pos_negation_hint
+        PartOfSpeech.Correlation -> Res.string.pos_correlation_hint
+        PartOfSpeech.Concession -> Res.string.pos_concession_hint
+        PartOfSpeech.Structure -> Res.string.pos_structure_hint
+        PartOfSpeech.SetPhrase -> Res.string.pos_set_phrase_hint
+        PartOfSpeech.Phrase -> Res.string.pos_phrase_hint
+        PartOfSpeech.VerbPhrase -> Res.string.pos_verb_phrase_hint
+        PartOfSpeech.AdverbPhrase -> Res.string.pos_adverb_phrase_hint
+        PartOfSpeech.AdjectivePhrase -> Res.string.pos_adjective_phrase_hint
+        PartOfSpeech.PrepositionPhrase -> Res.string.pos_preposition_phrase_hint
+        PartOfSpeech.ConjunctionPhrase -> Res.string.pos_conjunction_phrase_hint
+        PartOfSpeech.ImpersonalPhrase -> Res.string.pos_impersonal_phrase_hint
+    }
+    return stringResource(res)
+}
+
+@Composable
+fun RegisterTag(register: Register, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val (container, content) = when (register) {
+        Register.Formal, Register.Literary -> colors.primaryContainer to colors.onPrimaryContainer
+        Register.Neutral, Register.Technical -> colors.surfaceContainerHighest to colors.onSurfaceVariant
+        Register.Informal -> colors.secondaryContainer to colors.onSecondaryContainer
+        Register.Slang, Register.Vulgar -> colors.tertiaryContainer to colors.onTertiaryContainer
+    }
+    Tag(registerLabel(register), container, content, modifier)
+}
+
+@Composable
+fun RegionTag(region: Region, modifier: Modifier = Modifier) {
+    if (region == Region.All) return
+    Tag(
+        regionLabel(region),
+        MaterialTheme.colorScheme.surfaceContainerHighest,
+        MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier,
+    )
+}
+
+@Composable
+fun GenderTag(gender: Gender, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val (container, content) = when (gender) {
+        Gender.Masculine, Gender.MasculinePlural -> colors.primaryContainer to colors.onPrimaryContainer
+        Gender.Feminine, Gender.FemininePlural -> colors.tertiaryContainer to colors.onTertiaryContainer
+        Gender.Both -> colors.secondaryContainer to colors.onSecondaryContainer
+    }
+    Tag(genderLabel(gender), container, content, modifier)
+}
+
+@Composable
+fun registerLabel(register: Register) = stringResource(
+    when (register) {
+        Register.Formal -> Res.string.register_formal
+        Register.Neutral -> Res.string.register_neutral
+        Register.Informal -> Res.string.register_informal
+        Register.Slang -> Res.string.register_slang
+        Register.Vulgar -> Res.string.register_vulgar
+        Register.Literary -> Res.string.register_literary
+        Register.Technical -> Res.string.register_technical
+    },
+)
+
+@Composable
+fun regionLabel(region: Region) = stringResource(
+    when (region) {
+        Region.All -> Res.string.region_all
+        Region.France -> Res.string.region_france
+        Region.Quebec -> Res.string.region_quebec
+    },
+)
+
+@Composable
+fun genderLabel(gender: Gender) = stringResource(
+    when (gender) {
+        Gender.Masculine -> Res.string.gender_m
+        Gender.Feminine -> Res.string.gender_f
+        Gender.Both -> Res.string.gender_mf
+        Gender.MasculinePlural -> Res.string.gender_mpl
+        Gender.FemininePlural -> Res.string.gender_fpl
+    },
+)
+
+@Composable
+fun typeLabel(type: EntryType) = stringResource(
+    when (type) {
+        EntryType.Word -> Res.string.type_word
+        EntryType.Expression, EntryType.Idiom -> Res.string.type_expression
+        EntryType.Construction -> Res.string.type_construction
+        EntryType.Connector -> Res.string.type_connector
+        EntryType.Sentence -> Res.string.type_sentence
+    },
+)
+
+@Composable
+fun levelTitle(level: Level) = stringResource(
+    when (level) {
+        Level.A1 -> Res.string.level_a1
+        Level.A2 -> Res.string.level_a2
+        Level.B1 -> Res.string.level_b1
+        Level.B2 -> Res.string.level_b2
+        Level.C1 -> Res.string.level_c1
+        Level.C2 -> Res.string.level_c2
+    },
+)
+
+@Composable
+fun levelSummary(level: Level) = stringResource(
+    when (level) {
+        Level.A1 -> Res.string.level_a1_summary
+        Level.A2 -> Res.string.level_a2_summary
+        Level.B1 -> Res.string.level_b1_summary
+        Level.B2 -> Res.string.level_b2_summary
+        Level.C1 -> Res.string.level_c1_summary
+        Level.C2 -> Res.string.level_c2_summary
+    },
+)

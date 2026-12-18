@@ -1,0 +1,360 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.components
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.platform.pointsWithMouse
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_scroll_down
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.animMs
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * Content that overflows by less than this (or by less than [MinOverflowFraction] of the viewport,
+ * whichever is larger) counts as fitting: no fade or chevron for a sliver of padding.
+ */
+private val MinOverflow = 40.dp
+private const val MinOverflowFraction = 0.06f
+
+/** Where on the screen the buttons marked with [keepsScrollArrowOff] are, for the cue box around them. */
+private class KeptClear {
+    val bounds = mutableStateMapOf<Any, Rect>()
+}
+
+private val LocalKeptClear = compositionLocalOf<KeptClear?> { null }
+
+/**
+ * Marks the button a page is there for, such as a trainer's Start. The scroll arrow floats over the
+ * content, and at large text sizes such a button can stop right under it; while the two overlap the
+ * arrow hides and the fade alone says the page goes on. Does nothing outside a scroll cue box.
+ */
+fun Modifier.keepsScrollArrowOff(): Modifier = composed {
+    val kept = LocalKeptClear.current ?: return@composed this
+    val key = remember { Any() }
+    DisposableEffect(kept) { onDispose { kept.bounds.remove(key) } }
+    onGloballyPositioned { kept.bounds[key] = it.boundsInRoot() }
+}
+
+/**
+ * Wraps a vertically scrollable area with clear cues: a short fade at the top once it has scrolled
+ * and, whenever meaningful content lies below the fold, an optional thin trailing scrollbar thumb and
+ * a soft bottom fade with a tappable downward chevron that disappears once the learner nears the end.
+ * The chevron also hides while it would sit on a button marked with [keepsScrollArrowOff].
+ * With a mouse, a scrollbar to drag shows whatever [showScrollbar] says, as on any desktop page.
+ * [bottomInset] is the floating tabs' reach on a phone: the fade runs under them and the arrow sits
+ * above them. Without [showArrow] only the fade shows, for a page whose content already visibly runs
+ * on under the tabs.
+ */
+@Composable
+fun ScrollCueBox(
+    state: ScrollState,
+    fadeColor: Color,
+    modifier: Modifier = Modifier,
+    showScrollbar: Boolean = true,
+    showArrow: Boolean = true,
+    bottomInset: Dp = 0.dp,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    val animate = LocalAnimations.current
+    val thumbColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
+    val minOverflowPx = with(LocalDensity.current) { MinOverflow.roundToPx() }
+    val fallbackStepPx = with(LocalDensity.current) { 260.dp.roundToPx() }
+    val showMore by remember(state, minOverflowPx) {
+        derivedStateOf {
+            val max = state.maxValue
+            if (max == Int.MAX_VALUE || max <= 0) return@derivedStateOf false
+            val threshold = maxOf(minOverflowPx, (state.viewportSize * MinOverflowFraction).toInt())
+            max - state.value >= threshold
+        }
+    }
+    // With a mouse, a scrollbar to drag takes the thin thumb's place, on every page.
+    val mouse = pointsWithMouse()
+    val boxMod = if (showScrollbar && !mouse) {
+        modifier.drawWithContent {
+            drawContent()
+            val maxScroll = state.maxValue
+            val threshold = maxOf(minOverflowPx, (size.height * MinOverflowFraction).toInt())
+            if (maxScroll in threshold until Int.MAX_VALUE && size.height > 0f) {
+                val trackWidth = 3.dp.toPx()
+                val pad = 4.dp.toPx()
+                val trackHeight = (size.height - pad * 2).coerceAtLeast(1f)
+                val visibleFraction = size.height / (size.height + maxScroll)
+                val thumbHeight = (trackHeight * visibleFraction).coerceIn(24.dp.toPx(), trackHeight)
+                val scrollFraction = state.value.toFloat() / maxScroll
+                val thumbTop = pad + (trackHeight - thumbHeight) * scrollFraction
+                drawRoundRect(
+                    color = thumbColor,
+                    topLeft = Offset(size.width - trackWidth - 2.dp.toPx(), thumbTop),
+                    size = Size(trackWidth, thumbHeight),
+                    cornerRadius = CornerRadius(trackWidth / 2f, trackWidth / 2f),
+                )
+            }
+        }
+    } else {
+        modifier
+    }
+    val scrolled by remember(state) { derivedStateOf { state.value > 0 } }
+    val kept = remember { KeptClear() }
+    Box(modifier = boxMod) {
+        CompositionLocalProvider(LocalKeptClear provides kept) { content() }
+        TopScrollFade(scrolled, fadeColor)
+        if (mouse) Scrollbar(state)
+        BottomScrollFade(
+            visible = showMore,
+            fadeColor = fadeColor,
+            bottomInset = bottomInset,
+            kept = kept,
+            showArrow = showArrow,
+            onScrollDown = {
+                val step = if (state.viewportSize > 0) (state.viewportSize * 0.72f).toInt() else fallbackStepPx
+                scope.launch {
+                    val target = (state.value + step).coerceAtMost(state.maxValue)
+                    if (animate) state.animateScrollTo(target) else state.scrollTo(target)
+                }
+            },
+        )
+    }
+}
+
+/**
+ * Wraps a [LazyColumn] with a soft bottom fade and tappable downward chevron whenever meaningful
+ * content remains below the fold (ignoring tiny trailing padding). With a mouse it also has a
+ * scrollbar to drag.
+ */
+@Composable
+fun LazyScrollCueBox(
+    state: LazyListState,
+    fadeColor: Color,
+    modifier: Modifier = Modifier,
+    bottomInset: Dp = 0.dp,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    val animate = LocalAnimations.current
+    val minOverflowPx = with(LocalDensity.current) { MinOverflow.roundToPx() }
+    val fallbackStepPx = with(LocalDensity.current) { 260.dp.toPx() }
+    val showMore by remember(state, minOverflowPx) {
+        derivedStateOf {
+            val info = state.layoutInfo
+            val total = info.totalItemsCount
+            if (total == 0) return@derivedStateOf false
+            val last = info.visibleItemsInfo.lastOrNull() ?: return@derivedStateOf false
+            if (last.index < total - 1) return@derivedStateOf true
+            val contentEnd = last.offset + last.size
+            val viewportContentEnd = info.viewportEndOffset - info.afterContentPadding
+            val threshold = maxOf(minOverflowPx, (info.viewportSize.height * MinOverflowFraction).toInt())
+            contentEnd - viewportContentEnd >= threshold
+        }
+    }
+    val scrolled by remember(state) {
+        derivedStateOf { state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > 0 }
+    }
+    val kept = remember { KeptClear() }
+    Box(modifier = modifier) {
+        CompositionLocalProvider(LocalKeptClear provides kept) { content() }
+        TopScrollFade(scrolled, fadeColor)
+        if (pointsWithMouse()) Scrollbar(state)
+        BottomScrollFade(
+            visible = showMore,
+            fadeColor = fadeColor,
+            bottomInset = bottomInset,
+            kept = kept,
+            onScrollDown = {
+                val vp = state.layoutInfo.viewportSize.height
+                val step = if (vp > 0) vp * 0.72f else fallbackStepPx
+                scope.launch { if (animate) state.animateScrollBy(step) else state.scrollBy(step) }
+            },
+        )
+    }
+}
+
+/** [LazyScrollCueBox] for a [LazyVerticalGrid]. */
+@Composable
+fun LazyGridScrollCueBox(
+    state: LazyGridState,
+    fadeColor: Color,
+    modifier: Modifier = Modifier,
+    bottomInset: Dp = 0.dp,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    val animate = LocalAnimations.current
+    val minOverflowPx = with(LocalDensity.current) { MinOverflow.roundToPx() }
+    val fallbackStepPx = with(LocalDensity.current) { 260.dp.toPx() }
+    val showMore by remember(state, minOverflowPx) {
+        derivedStateOf {
+            val info = state.layoutInfo
+            val total = info.totalItemsCount
+            if (total == 0) return@derivedStateOf false
+            val last = info.visibleItemsInfo.lastOrNull() ?: return@derivedStateOf false
+            if (last.index < total - 1) return@derivedStateOf true
+            val contentEnd = last.offset.y + last.size.height
+            val viewportContentEnd = info.viewportEndOffset - info.afterContentPadding
+            val threshold = maxOf(minOverflowPx, (info.viewportSize.height * MinOverflowFraction).toInt())
+            contentEnd - viewportContentEnd >= threshold
+        }
+    }
+    val scrolled by remember(state) {
+        derivedStateOf { state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > 0 }
+    }
+    val kept = remember { KeptClear() }
+    Box(modifier = modifier) {
+        CompositionLocalProvider(LocalKeptClear provides kept) { content() }
+        TopScrollFade(scrolled, fadeColor)
+        if (pointsWithMouse()) Scrollbar(state)
+        BottomScrollFade(
+            visible = showMore,
+            fadeColor = fadeColor,
+            bottomInset = bottomInset,
+            kept = kept,
+            onScrollDown = {
+                val vp = state.layoutInfo.viewportSize.height
+                val step = if (vp > 0) vp * 0.72f else fallbackStepPx
+                scope.launch { if (animate) state.animateScrollBy(step) else state.scrollBy(step) }
+            },
+        )
+    }
+}
+
+/**
+ * Once the content has scrolled, it fades out just under the top edge, so it doesn't run straight
+ * into the bar or title held above it.
+ */
+@Composable
+private fun BoxScope.TopScrollFade(visible: Boolean, fadeColor: Color) {
+    val animate = LocalAnimations.current
+    val ms = animMs(200)
+    AnimatedVisibility(
+        visible = visible,
+        enter = if (animate) fadeIn(tween(ms)) else EnterTransition.None,
+        exit = if (animate) fadeOut(tween(ms)) else ExitTransition.None,
+        modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth(),
+    ) {
+        Box(Modifier.fillMaxWidth().height(16.dp).background(Brush.verticalGradient(listOf(fadeColor, Color.Transparent))))
+    }
+}
+
+@Composable
+private fun BoxScope.BottomScrollFade(
+    visible: Boolean,
+    fadeColor: Color,
+    bottomInset: Dp,
+    kept: KeptClear,
+    onScrollDown: () -> Unit,
+    showArrow: Boolean = true,
+) {
+    val animate = LocalAnimations.current
+    val ms = animMs(200)
+    // Where the arrow sits. It stays hidden until that is known, so it never shows for one frame
+    // on top of a button it should keep off.
+    var slot by remember { mutableStateOf<Rect?>(null) }
+    val arrowClear by remember(kept) {
+        derivedStateOf {
+            val at = slot
+            at != null && kept.bounds.values.none { !it.isEmpty && it.overlaps(at) }
+        }
+    }
+    AnimatedVisibility(
+        visible = visible,
+        enter = if (animate) fadeIn(tween(ms)) else EnterTransition.None,
+        exit = if (animate) fadeOut(tween(ms)) else ExitTransition.None,
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .fillMaxWidth(),
+    ) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(52.dp + bottomInset)
+                .background(Brush.verticalGradient(listOf(Color.Transparent, fadeColor))),
+            contentAlignment = Alignment.BottomCenter,
+        ) {
+            if (showArrow) Box(
+                Modifier.padding(bottom = bottomInset).size(48.dp).onGloballyPositioned { slot = it.boundsInRoot() },
+            ) {
+                AnimatedVisibility(
+                    visible = arrowClear,
+                    enter = if (animate) fadeIn(tween(ms)) else EnterTransition.None,
+                    exit = if (animate) fadeOut(tween(ms)) else ExitTransition.None,
+                ) {
+                    IconButton(onClick = onScrollDown, modifier = Modifier.size(48.dp)) {
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.95f),
+                            shadowElevation = 2.dp,
+                        ) {
+                            Icon(
+                                Icons.Outlined.KeyboardArrowDown,
+                                contentDescription = stringResource(Res.string.action_scroll_down),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.padding(6.dp).size(24.dp),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,42 @@
+# Google Play
+
+What Google Play asks for, where each item is in the repository, and what the app answers on Play's forms. The repository holds the store text, the graphics, the privacy policy and the signed app bundle.
+
+## What the repository provides
+
+| Play Console asks for | Where it is |
+| --- | --- |
+| App name (30 characters) | `fastlane/metadata/android/<language>/title.txt` |
+| Short description (80 characters) | `short_description.txt` |
+| Full description (4,000 characters) | `full_description.txt`, written with the simple HTML F-Droid shows (`<p>`, `<b>`, `<i>`, `<ul>`, `<li>`). Play documents no HTML for descriptions: look at the listing's preview, and if the paragraph or list tags show, paste the text without them, with a • before each list item |
+| Release notes, "What's new" (500 characters) | `changelogs/<versionCode>.txt` |
+| App icon, 512 × 512 PNG | `fastlane/metadata/android/en-US/images/icon.png` |
+| Feature graphic, 1024 × 500 PNG | `fastlane/metadata/android/<language>/images/featureGraphic.png`, drawn by `tools/make_feature_graphic.py`: the name, the app's one-line summary and three facts from the short description beside French word cards. Each listing has its own, since the text is in its language |
+| Privacy policy URL | `https://github.com/anotheropencontributor/OuiLearn/blob/main/PRIVACY.md` |
+| App bundle (`.aab`) | `StoreUpload-OuiLearn-GooglePlay-<tag>.aab` on each GitHub release, built by the Release workflow and signed with the release key |
+
+`tools/check_store_text.py` checks the text against the stricter limit of the two stores: Play's 30 characters for the name, where F-Droid takes 50, and the same limits for the rest. English (`en-US`) and French (`fr-FR`) listings are both written. The French listing uses France spelling and Play may show it to users in Canada, where the app itself uses Québec French.
+
+Phone screenshots are not in the repository. Play needs at least two (PNG or JPEG, each side between 320 and 3,840 pixels, the long side no more than twice the short one). The layout check that CI prints in its log and keeps as the `layout-check` artifact draws the English screens. F-Droid also shows screenshots placed in `fastlane/metadata/android/<language>/images/phoneScreenshots/` as `1.png`, `2.png` and so on.
+
+## What the app answers
+
+The listing's category is Education, the app is free, and the contact address is the one in [PRIVACY.md](../PRIVACY.md). Under App content:
+
+| Play asks about | Answer |
+| --- | --- |
+| Privacy policy | The URL above |
+| Ads | None |
+| App access | Every feature works without an account or special access |
+| Content rating | Category Reference, News or Educational |
+| Target audience | 13 and over. The reading texts include classic literature, history and law that deal with war, injustice, death and religion, though nothing explicit |
+| Data safety | No data collected and none shared. The app has no internet permission. Backups and Anki exports are files the user saves where they choose, and Android's own device backup is run by Android under the user's Google account, not by OuiLearn |
+| Advertising ID | Not used |
+| Government, financial, health and news apps | No |
+| Permissions | Notifications, for reminders, and the four that WorkManager adds for background work ([PRIVACY.md](../PRIVACY.md) lists them). None needs a declaration |
+
+## Each release
+
+The published GitHub release carries `StoreUpload-OuiLearn-GooglePlay-<tag>.aab` with its `.sha256`. That bundle goes to the Play track with `changelogs/<versionCode>.txt` as its release notes in each language. Play does not read the `fastlane` folder, so store text or graphics that changed are pasted into the listing by hand.
+
+`versionCode` must keep going up, and Play refuses a bundle whose `versionCode` it has already seen, so a release that fails review needs a new version.

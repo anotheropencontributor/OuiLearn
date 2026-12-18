@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# This file is part of OuiLearn, free software under the GNU General Public License version 3,
+# with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+#
+# Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+# the GPL allows.
+
+"""Build app/src/main/assets/deck/sentences.json from the key phrases of each lesson and the right
+examples of each Common mistake.
+
+Each becomes a card of type "sentence", unlisted, so it stays out of new cards, Browse and the word
+counts until the learner passes its lesson, or misses a drill of its mistake: the app then moves
+those sentences to the front of the new cards (setting "Sentences as cards"). From there they are
+reviewed in the one FSRS queue like any other card. The first tag says where a card comes from: the
+lesson id, or "mistake:" and the mistake id.
+
+A key phrase that is also the answer of one of its lesson's translate exercises takes that
+exercise's accepted answers as synonyms, so a typed card counts them too. A mistake's card has the
+wrong version in its note.
+
+IDs are "ls-<lesson>-<first words of the French>" and "mk-<mistake>-<first words>", so editing the
+start of a sentence changes its ID: run tools/update_ids.py afterwards and record the rename in
+ids.json.
+
+    python3 tools/build_sentences.py VERSION
+    python3 tools/build_sentences.py --check    # fails when sentences.json is out of date
+"""
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DECK_DIR = ROOT / "app/src/main/assets/deck"
+OUT = DECK_DIR / "sentences.json"
+SLUG_WORDS = 6
+# The lessons whose phrases belong to one region or register, so the card says so.
+REGION = {"b1-quebec": "qc", "c1-slang": "fr"}
+REGISTER = {"b1-quebec": "familier", "b2-casual": "familier", "c1-slang": "populaire"}
+
+
+def slug(text):
+    plain = unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode()
+    words = re.findall(r"[a-z0-9]+", plain)
+    return "-".join(words[:SLUG_WORDS])
+
+
+def unique(base, seen):
+    eid, n = base, 2
+    while eid in seen:
+        eid, n = f"{base}-{n}", n + 1
+    seen.add(eid)
+    return eid
+
+
+def entries():
+    lessons = json.loads((DECK_DIR / "lessons.json").read_text(encoding="utf-8"))["lessons"]
+    mistakes = json.loads((DECK_DIR / "mistakes.json").read_text(encoding="utf-8"))["mistakes"]
+    out, seen = [], set()
+    for lesson in lessons:
+        lid = lesson["id"]
+        accepted = {ex["answer"]: ex.get("accept", []) for ex in lesson.get("exercises", []) if ex["type"] == "translate"}
+        for phrase in lesson.get("phrases", []):
+            eid = unique(f"ls-{lid}-{slug(phrase['fr'])}", seen)
+            entry = {"id": eid, "type": "sentence", "level": lesson["level"], "term": phrase["fr"], "en": [phrase["en"]]}
+            if lid in REGISTER:
+                entry["register"] = REGISTER[lid]
+            if lid in REGION:
+                entry["region"] = REGION[lid]
+            others = [a for a in accepted.get(phrase["fr"], []) if a != phrase["fr"]]
+            if others:
+                entry["synonyms"] = [{"term": a} for a in others]
+            if phrase.get("note"):
+                entry["notes"] = phrase["note"]
+            entry["tags"] = [lid]
+            entry["unlisted"] = True
+            out.append(entry)
+    for mistake in mistakes:
+        mid = mistake["id"]
+        for example in mistake.get("examples", []):
+            eid = unique(f"mk-{mid}-{slug(example['right'])}", seen)
+            out.append({
+                "id": eid,
+                "type": "sentence",
+                "level": mistake["level"],
+                "term": example["right"],
+                "en": [example["en"]],
+                "notes": f"{mistake['summary']} Not « {example['wrong']} »",
+                "tags": [f"mistake:{mid}"],
+                "unlisted": True,
+            })
+    return out
+
+
+def main(arg):
+    current = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
+    built = entries()
+    if arg == "--check":
+        if current is None or current["entries"] != built:
+            sys.exit("sentences.json is out of date: run python3 tools/build_sentences.py VERSION")
+        return
+    deck = {
+        "id": "sentences",
+        "version": int(arg),
+        "name": "OuiLearn sentences from lessons and Common mistakes",
+        "license": "CC BY-SA 4.0",
+        "entries": built,
+    }
+    OUT.write_text(json.dumps(deck, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    index_path = DECK_DIR / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    decks = [d for d in index["decks"] if d["id"] != "sentences"]
+    decks.append({"id": "sentences", "file": "sentences.json", "version": int(arg)})
+    index["decks"] = decks
+    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(built)} sentences")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "--check")

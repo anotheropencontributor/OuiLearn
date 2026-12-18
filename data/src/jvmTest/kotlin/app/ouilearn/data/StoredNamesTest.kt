@@ -1,0 +1,73 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/**
+ * The database, settings and backups store these names, so learners' data depends on them: a
+ * renamed constant would make saved progress unreadable. To change one, keep reading the old name
+ * and convert it in a migration (docs/DATA.md). The shared names are pinned in core's StoredNamesTest.
+ */
+class StoredNamesTest {
+    @Test
+    fun preferenceStores() = assertEquals(
+        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions"),
+        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS),
+    )
+
+    @Test
+    fun readingPositionsKey() = assertEquals("positions", ReadingPositions.KEY)
+
+    @Test
+    fun directions() {
+        assertEquals(listOf("Recognition", "Production", "Listening"), Direction.entries.map { it.name })
+        assertEquals(listOf("fr_en", "en_fr", "audio_fr"), Direction.entries.map { it.key })
+    }
+
+    @Test
+    fun flags() = assertEquals(listOf("None", "Shaky", "Mastered", "Ignored"), Flag.entries.map { it.name })
+
+    @Test
+    fun sortingChoices() = assertEquals(listOf("Learn", "Unsure", "Familiar", "Ignore"), Sort.entries.map { it.name })
+
+    @Test
+    fun settingChoices() {
+        assertEquals(listOf("Both", "FrenchToEnglish", "EnglishToFrench"), StudyDirections.entries.map { it.name })
+        assertEquals(listOf("Flip", "Type"), AnswerMode.entries.map { it.name })
+        assertEquals(listOf("Never", "WhenShown", "AfterReveal"), Autoplay.entries.map { it.name })
+        assertEquals(listOf("FollowRegion", "France", "Quebec"), VoiceAccent.entries.map { it.name })
+        assertEquals(listOf("System", "Light", "Dark"), ThemeMode.entries.map { it.name })
+        assertEquals(listOf("ByLevel", "Random"), NewCardOrder.entries.map { it.name })
+        assertEquals(listOf("Serif", "Sans"), CardFont.entries.map { it.name })
+        assertEquals(listOf("Quick", "Normal", "Relaxed"), AnimationSpeed.entries.map { it.name })
+        assertEquals(
+            listOf("Classic", "Lavender", "Maple", "Riviera", "Pistachio", "Raspberry", "CafeAuLait", "Sunflower", "Tricolore"),
+            Palette.entries.map { it.name },
+        )
+    }
+
+    @Test
+    fun activityCounts() = assertEquals(
+        listOf("gender_right", "mistake_drills", "situation_drills", "conjugation_right", "expressions_right", "constructions_right", "linking_right"),
+        ActivityProgress.toCounts(ActivityProgress.State()).keys.toList(),
+    )
+
+    @Test
+    fun lastActivities() = assertEquals(
+        listOf("Gender", "Topic", "Lesson", "Reading", "Conjugation", "Situation", "Mistake", "Phrases"),
+        ActivityKind.entries.map { it.name },
+    )
+}

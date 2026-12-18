@@ -1,0 +1,39 @@
+<p>OuiLearn is a French course built on spaced repetition (FSRS), from your first words up to C2. It has texts to read at every level, lessons, and expressions for everyday situations. When a word in them is new to you, tap it to see what it means and add it to your cards. FSRS then shows it again shortly before you’re likely to forget it.</p>
+
+<p>A short setup asks for your level, region and pace. Beginners start with short lessons and simple retellings of well-known stories. If you know some French, a quick vocabulary check suggests your level, and you can sort the easier words one by one or pick them from a list.</p>
+
+<p><b>Reading, lessons and situations</b></p>
+<ul>
+<li>130+ texts with questions: everyday texts and retold stories first, originals from B2 (Molière, Voltaire, Hugo, George Sand, Colette, Proust…), philosophy and law from France and Québec. Long stories are read page by page</li>
+<li>100+ lessons from A1 to C2 on things you want to say and on grammar, with key phrases, examples, a conversation and exercises, suggested by your level and the words you know. Stars and points are optional</li>
+<li>Ways to thank someone, disagree or change the subject, from formal to casual, with a drill for picking the right register</li>
+<li>100+ common mistakes English speakers make (<i>je suis 20 ans</i>, <i>actuellement</i>…), and “Le or la?”, which teaches the endings that show a noun’s gender</li>
+<li>Endless conjugation practice in the tenses you pick, and trainers for expressions, constructions and linking words</li>
+<li>Look up a word from any app by selecting or sharing it, and turn missing words into your own cards</li>
+</ul>
+
+<p><b>Flashcards</b></p>
+<ul>
+<li>Tap any word in a lesson, story or situation for its meaning, gender, type and register, then add it to your new cards. An optional dashed underline shows the words you haven’t learned yet</li>
+<li>About 20,000 words, plus hand-written expressions (idioms included), constructions (<i>avoir beau</i>, <i>quitte à</i>…) and linking words, with examples, synonyms and register labels</li>
+<li>22 topics, from shopping and the weather to arts and culture, current slang (<i>avoir le seum</i>) and texting. Learn a topic first or mix it in</li>
+<li>France and Québec French: your region’s words and accent come first, and region-specific words show too</li>
+</ul>
+
+<p><b>Reviews</b></p>
+<ul>
+<li>French → English, English → French, or both, plus optional listening cards. Flip the card or type your answer, with checks for gender and accents</li>
+<li>Mark any card Mastered, Shaky or Ignored</li>
+<li>Interface in English, French or Québec French</li>
+</ul>
+
+<p><b>Your data</b></p>
+<ul>
+<li>No internet permission, no ads, no tracking</li>
+<li>Your progress is kept through updates. Export a backup (AES-256 encrypted if you set a password) to move to another phone, or back up every day to a folder you choose</li>
+<li>Export to Anki</li>
+</ul>
+
+<p>There is also a daily routine with goals, streaks and reminders, a widget, a study calendar and a list of the words you keep forgetting. Choose US, Canadian or UK English spelling, a wide layout, three app icons, your wallpaper’s colours or one of nine colour sets in light, dark or pure black, and adjust contrast, text size, font, animations, vibration, sounds and swipes.</p>
+
+<p><b>Content</b>: cards, lessons, translations and the simple retellings are CC BY-SA 4.0. The original texts in Reading are in the public domain, except the French Constitution (Licence Ouverte 2.0) and the Canadian Charter, reproduced as the law allows. The word list is adapted from Lexique 4.15 and Wiktionary (via Kaikki.org), and the word forms from Lexique. Send corrections from the app with “Report a problem with this card”. Reviews and suggestions are welcome on GitHub.</p>

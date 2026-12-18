@@ -1,0 +1,507 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.browse
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.deck.AlsoListedAs
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.text.LookupMatches
+import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.WordMarker
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.db.EntryRow
+import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.components.WordTools
+import app.ouilearn.ui.platform.Speaker
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+
+enum class Status { New, Learning, Known, Shaky, Mastered, Ignored }
+
+fun EntryRow.status(): Status = when (flagRank) {
+    3 -> Status.Ignored
+    2 -> Status.Mastered
+    1 -> Status.Shaky
+    else -> when {
+        learningCards > 0 -> Status.Learning
+        newCards == totalCards -> Status.New
+        else -> Status.Known
+    }
+}
+
+/** [BestMatch] is only offered while searching: without a search every row matches as well as any other. */
+enum class BrowseSort { BestMatch, Alphabetical, Level, Status }
+
+data class BrowseFilter(
+    val query: String = "",
+    // Each group can have several choices (A2 and B1, words and idioms); none chosen means all.
+    val statuses: Set<Status> = emptySet(),
+    val levels: Set<Level> = emptySet(),
+    val types: Set<EntryType> = emptySet(),
+    val regions: Set<Region> = emptySet(),
+    val customOnly: Boolean = false,
+    val includeVerbForms: Boolean = false,
+    /** The order the learner picked; none means best match while searching and A to Z otherwise. */
+    val sort: BrowseSort? = null,
+) {
+    /** Whether something is typed that a row can match: a query of only spaces lists everything. */
+    val searching: Boolean
+        get() = AnswerChecker.normalize(query, accents = false).isNotEmpty()
+
+    /** The order the list is in now. */
+    val shownSort: BrowseSort
+        get() = when {
+            sort == null || sort == BrowseSort.BestMatch && !searching -> autoSort
+            else -> sort
+        }
+
+    private val autoSort: BrowseSort
+        get() = if (searching) BrowseSort.BestMatch else BrowseSort.Alphabetical
+
+    /**
+     * The filter with [picked] as its order. Picking the order the list has anyway keeps no choice:
+     * A to Z picked with nothing typed leaves the next search on best match.
+     */
+    fun sortedBy(picked: BrowseSort): BrowseFilter = copy(sort = picked.takeIf { it != autoSort })
+
+    /**
+     * Grammar words (de, que, neuf as nine) are listed like any other word, but they are not cards:
+     * they have no progress, aren't the learner's own, and belong to every region.
+     */
+    val hidesGrammarWords: Boolean
+        get() = statuses.isNotEmpty() || customOnly || (types.isNotEmpty() && EntryType.Word !in types) || regions.isNotEmpty()
+
+    val activeCount: Int
+        get() = statuses.size + levels.size + types.size + regions.size + listOf(customOnly, includeVerbForms).count { it }
+
+    val canReset: Boolean
+        get() = activeCount > 0 || sort != null
+}
+
+typealias BrowseSearch = app.ouilearn.core.text.BrowseSearch
+
+data class BrowseRow(
+    val row: EntryRow,
+    /** The conjugated or inflected form that matched this entry, when different from its headword. */
+    val matchedForm: String? = null,
+)
+
+sealed interface BrowseItem {
+    val key: String
+    val sortKey: String
+    val displayTerm: String
+    val levelOrdinal: Int
+
+    /** Where the row goes in the Progress order; grammar words aren't cards and come last. */
+    val statusOrdinal: Int
+
+    data class Entry(
+        val browseRow: BrowseRow,
+        override val sortKey: String = BrowseSearch.sortKey(browseRow.row.term),
+    ) : BrowseItem {
+        override val key: String get() = browseRow.row.id
+        override val displayTerm: String get() = browseRow.row.term
+        override val levelOrdinal: Int get() = Level.entries.indexOfFirst { it.name == browseRow.row.level }.let { if (it < 0) Int.MAX_VALUE else it }
+        override val statusOrdinal: Int get() = browseRow.row.status().ordinal
+    }
+
+    data class Grammar(val word: MarkWord) : BrowseItem {
+        override val key: String get() = word.id
+        override val sortKey: String get() = BrowseSearch.sortKey(word.term)
+        override val displayTerm: String get() = word.term
+        override val levelOrdinal: Int get() = word.level.ordinal
+        override val statusOrdinal: Int get() = Int.MAX_VALUE
+    }
+
+    data class VerbForm(
+        val form: String,
+        val row: EntryRow,
+        // Worked out once when the forms are made, since there can be tens of thousands of them.
+        override val sortKey: String = BrowseSearch.sortKey(form),
+        val normalizedForm: String = AnswerChecker.normalize(form, accents = false),
+        val searchText: String = AnswerChecker.normalize("$form | ${row.term} | ${row.gloss}", accents = false),
+    ) : BrowseItem {
+        val infinitive: String get() = row.term
+        val gloss: String get() = EnglishChoice.gloss(row.id, row.gloss)
+        val entryId: String get() = row.id
+        val level: String get() = row.level
+        override val key: String get() = "vf:$form:${row.id}"
+        override val displayTerm: String get() = form
+        override val levelOrdinal: Int get() = Level.entries.indexOfFirst { it.name == row.level }.let { if (it < 0) Int.MAX_VALUE else it }
+        override val statusOrdinal: Int get() = row.status().ordinal
+    }
+}
+
+data class BrowseResults(
+    val items: List<BrowseItem>,
+    /** The filter the list was made for, which can lag behind the one on screen while typing. */
+    val filter: BrowseFilter,
+)
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class BrowseViewModel(
+    private val deck: DeckRepository,
+    private val deckReady: StateFlow<Boolean>,
+    private val settingsRepo: SettingsRepository,
+    private val speaker: Speaker,
+    private val study: StudyRepository,
+    initialQuery: String = "",
+) : ViewModel() {
+    val filter = MutableStateFlow(BrowseFilter(query = initialQuery))
+
+    private val allRows = deck.observeBrowseRows()
+
+    /**
+     * What a change of rows costs once (sort keys, the unlisted words, the hand-written terms), so a
+     * keystroke in a list of 20,000 words doesn't redo it.
+     */
+    private class RowsIndex(val rows: List<EntryRow>) {
+        val byId: Map<String, EntryRow> = rows.associateByTo(HashMap(rows.size * 2)) { it.id }
+        val sortKeys: Map<String, String> = rows.associateTo(HashMap(rows.size * 2)) { it.id to BrowseSearch.sortKey(it.term) }
+        val unlistedIds: Set<String> = rows.filterTo(ArrayList()) { it.unlisted }.mapTo(HashSet()) { it.id }
+
+        /**
+         * Terms of the hand-written and own cards. A grammar word with one of these spellings is the same
+         * word as the card (« puisque », « afin de »), so it isn't listed twice. A frequency or topic card
+         * that shares a spelling is another word (« car », a coach, is not « car », because), and the
+         * grammar word stays.
+         */
+        val deckTerms: Set<String> = rows.filter { !it.id.startsWith(FREQUENCY_PREFIX) && !it.id.startsWith(TOPIC_PREFIX) }
+            .mapTo(HashSet()) {
+                it.term.lowercase().replace('’', '\'').substringBefore(" +").substringBefore(" (").trim()
+            }
+    }
+
+    /** The newest rows read from the database, and the rows the list on screen was made from. */
+    private val latestIndex = MutableStateFlow<RowsIndex?>(null)
+    private val shownIndex = MutableStateFlow<RowsIndex?>(null)
+
+    private val index: Flow<RowsIndex> = allRows
+        .map { RowsIndex(it) }
+        .flowOn(Dispatchers.Default)
+        .onEach { latestIndex.value = it }
+
+    val hasCustom: StateFlow<Boolean> = allRows
+        .map { rows -> rows.any { it.custom } }
+        .distinctUntilChanged()
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    // Shown as the card shows them: a learner in Québec sees « gaz », not « essence ».
+    /** For the Excluded tag on words from the region the learner doesn't study. */
+    val settings: StateFlow<Settings?> = settingsRepo.settings
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private val regionalTerms = settingsRepo.settings
+        .map { it.region }
+        .distinctUntilChanged()
+        .map { region ->
+            deckReady.first { it }
+            deck.regionalTerms(region)
+        }
+
+    private val wordMarker = flow {
+        deckReady.first { it }
+        emit(deck.wordMarker())
+    }
+
+    /**
+     * Conjugated verb forms across all levels and simple tenses. Built off the main thread, only while
+     * the verb forms filter is on, and again only when the verbs themselves change, not every time a
+     * card is reviewed or flagged.
+     */
+    private val allVerbForms: StateFlow<List<BrowseItem.VerbForm>> = filter
+        .map { it.includeVerbForms }
+        .distinctUntilChanged()
+        .flatMapLatest { on ->
+            if (!on) {
+                flowOf(emptyList())
+            } else {
+                allRows
+                    .map { rows -> rows.filter { it.type == EntryType.Word.name && it.gender == null } }
+                    .distinctUntilChanged { a, b -> a.size == b.size && a.indices.all { a[it].id == b[it].id && a[it].term == b[it].term } }
+                    .map { verbs -> buildVerbForms(verbs) }
+            }
+        }
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private fun buildVerbForms(verbs: List<EntryRow>): List<BrowseItem.VerbForm> {
+        val simpleTenses = listOf(
+            app.ouilearn.core.text.VerbTense.Present,
+            app.ouilearn.core.text.VerbTense.Imparfait,
+            app.ouilearn.core.text.VerbTense.FuturSimple,
+            app.ouilearn.core.text.VerbTense.PasseSimple,
+            app.ouilearn.core.text.VerbTense.Conditionnel,
+            app.ouilearn.core.text.VerbTense.Subjonctif,
+            app.ouilearn.core.text.VerbTense.Imperatif,
+        )
+        val seen = HashSet<String>()
+        val out = ArrayList<BrowseItem.VerbForm>()
+        for (row in verbs) {
+            val conj = app.ouilearn.core.text.FrenchConjugator.conjugate(row.term, "verbe") ?: continue
+            fun addForm(raw: String) {
+                val f = raw.trim()
+                if (f.isEmpty() || ' ' in f || f.equals(row.term, ignoreCase = true)) return
+                if (seen.add("${f.lowercase()}|${row.id}")) {
+                    out += BrowseItem.VerbForm(form = f, row = row)
+                }
+            }
+            addForm(conj.pastParticiple)
+            for (tense in simpleTenses) {
+                for (line in conj.tenses[tense].orEmpty()) {
+                    addForm(line.form)
+                }
+            }
+        }
+        return out
+    }
+
+    /** The filter the list on screen was made for; while it differs from [filter], the list is catching up. */
+    private val shownFor = MutableStateFlow<BrowseFilter?>(null)
+
+    // Typing waits a moment so each letter doesn't start a search through every word.
+    @OptIn(FlowPreview::class)
+    private val settledFilter = filter.debounce { if (it.query.isEmpty()) 0L else 120L }
+
+    private class Inputs(
+        val index: RowsIndex,
+        val filter: BrowseFilter,
+        val terms: Map<String, String>,
+        val marker: app.ouilearn.core.text.WordMarker,
+        val verbForms: List<BrowseItem.VerbForm>,
+    )
+
+    val results: StateFlow<BrowseResults?> = combine(index, settledFilter, regionalTerms, wordMarker, allVerbForms) { idx, f, terms, marker, verbForms ->
+        Inputs(idx, f, terms, marker, verbForms)
+    }
+        // A newer filter or a change of cards drops the search under way rather than waiting for it.
+        .mapLatest { input ->
+            search(input).also {
+                shownFor.value = input.filter
+                shownIndex.value = input.index
+            }
+        }
+        // Thousands of rows are filtered on every keystroke: keep that off the main thread.
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /**
+     * True while the list is being made or remade, for the progress bar: a new search, or a card
+     * changed elsewhere (un-ignored on its page, say) and the list is catching up.
+     */
+    val busy: StateFlow<Boolean> = combine(filter, shownFor, latestIndex, shownIndex, results) { f, shown, latest, shownRows, r ->
+        r == null || shown != f || (latest != null && latest !== shownRows)
+    }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
+    private suspend fun search(input: Inputs): BrowseResults {
+        val context = currentCoroutineContext()
+        val idx = input.index
+        val rows = idx.rows
+        val f = input.filter
+        val terms = input.terms
+        val marker = input.marker
+        val search = BrowseSearch(f.query)
+        val lookup = if (!search.isEmpty) marker.lookup(f.query) else LookupMatches()
+        val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
+        lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
+
+        // A Le or la ending rule made into a card (« -ence ») isn't a word: it shows only under My cards.
+        fun matchesFilters(row: EntryRow): Boolean =
+            (!f.customOnly || row.custom) &&
+                (f.customOnly || !DeckRepository.isEndingRule(row.custom, row.term)) &&
+                (f.statuses.isEmpty() || row.status() in f.statuses) &&
+                (f.levels.isEmpty() || f.levels.any { it.name == row.level }) &&
+                (f.types.isEmpty() || f.types.any { it.name == row.type || it == EntryType.Expression && row.type == EntryType.Idiom.name } || alsoListedAs(row) in f.types) &&
+                (f.regions.isEmpty() || f.regions.any { it.name == row.region })
+
+        // Profanity and the like are listed only for someone searching for that word, or once started:
+        // a child typing « p » shouldn't see them among the results.
+        fun started(row: EntryRow) = row.newCards < row.totalCards || row.flagRank > 0
+        // A form match counts only when the query is a whole form of the word (« chiait »), not the
+        // first letters of one: « put » must not list « putain », nor « mer » « merdique ». A form that
+        // is also a form of an ordinary word (« fous », crazy) is a search for that word, not for « foutre ».
+        val ordinaryForm = lookup.entries.any { it.id !in lookup.partial && it.id !in idx.unlistedIds }
+        fun listed(row: EntryRow) = when {
+            // A lesson's or mistake's sentence isn't a word: it is found by searching for it, once started.
+            row.type == EntryType.Sentence.name -> !search.isEmpty && (started(row) || search.isWhole(row.searchText))
+            else -> !row.unlisted || started(row) || search.isWhole(row.searchText) ||
+                (row.id in formRank && row.id !in lookup.partial && !ordinaryForm)
+        }
+
+        /** A row that is shown, with what its place in the list depends on, worked out once. */
+        class Hit(val row: EntryRow, val sortKey: String, val textRank: Int)
+
+        val order = f.shownSort
+        val found = ArrayList<Hit>()
+        rows.forEachIndexed { i, row ->
+            if (i % 1024 == 0) context.ensureActive()
+            val textMatch = search.matches(row.searchText)
+            if ((textMatch || row.id in formRank) && matchesFilters(row) && listed(row)) {
+                val regional = terms[row.id]
+                val shown = if (regional != null) row.copy(term = regional) else row
+                val key = if (regional != null) BrowseSearch.sortKey(regional) else idx.sortKeys[row.id] ?: BrowseSearch.sortKey(row.term)
+                val textRank = if (order != BrowseSort.BestMatch) 0 else if (textMatch) search.rank(row.searchText) else Int.MAX_VALUE
+                found += Hit(shown, key, textRank)
+            }
+        }
+        context.ensureActive()
+
+        // Best match: the words a typed form belongs to (most common first), then the word itself, then
+        // closer matches before looser ones. Rows that match equally stay in the database's order, by
+        // level and then frequency. The other orders are applied to the whole list below.
+        val sorted: List<Hit> = when (order) {
+            BrowseSort.BestMatch -> found.sortedWith(
+                compareBy<Hit>(
+                    { hit ->
+                        val formIdx = formRank[hit.row.id]?.first
+                        when {
+                            formIdx != null -> 0
+                            hit.textRank == 0 -> 1
+                            hit.textRank == 1 -> 2
+                            else -> 3 + hit.textRank
+                        }
+                    },
+                    { hit -> formRank[hit.row.id]?.first ?: Int.MAX_VALUE },
+                    { hit -> hit.textRank },
+                ),
+            )
+            else -> found
+        }
+        context.ensureActive()
+
+        val entryItems = sorted.map { hit ->
+            val surface = formRank[hit.row.id]?.second
+            // « amie » found « ami / amie »: the row already shows it.
+            val showForm = surface != null && hit.row.term.split(SHOWN_PARTS).none {
+                AnswerChecker.normalize(surface, accents = false) == AnswerChecker.normalize(it, accents = false)
+            }
+            BrowseItem.Entry(BrowseRow(hit.row, if (showForm) surface else null), hit.sortKey)
+        }
+
+        // A Linking words or Constructions filter still lists the grammar words of that kind (« et », « ne… que »).
+        val grammarByType = f.hidesGrammarWords && f.statuses.isEmpty() && !f.customOnly && f.regions.isEmpty() &&
+            (EntryType.Connector in f.types || EntryType.Construction in f.types)
+        val grammarItems = when {
+            f.hidesGrammarWords && !grammarByType -> emptyList()
+            !search.isEmpty -> lookup.grammar.ifEmpty {
+                marker.allGrammarWords().filter { g -> search.matchesText("${g.term} ${g.gloss} ${g.note.orEmpty()}") }
+            }
+            else -> marker.allGrammarWords()
+        }.filter { g ->
+            (!grammarByType || AlsoListedAs.typeOf(g.term) in f.types) &&
+                (f.levels.isEmpty() || g.level in f.levels) &&
+                g.term.lowercase().replace('’', '\'') !in idx.deckTerms
+        }.map { BrowseItem.Grammar(it) }
+
+        val verbFormItems = if (f.includeVerbForms) {
+            val out = ArrayList<BrowseItem.VerbForm>()
+            input.verbForms.forEachIndexed { i, vf ->
+                if (i % 1024 == 0) context.ensureActive()
+                // The forms are made once; the card behind each one is read as it is now.
+                val row = idx.byId[vf.row.id] ?: return@forEachIndexed
+                if (matchesFilters(row) &&
+                    (!row.unlisted || started(row) || (!ordinaryForm && search.isWhole(vf.normalizedForm))) &&
+                    search.matches(vf.searchText)
+                ) {
+                    out += if (row === vf.row) vf else vf.copy(row = row)
+                }
+            }
+            // Closest first, as for the words: the typed form, then the forms of a verb typed whole, then
+            // forms that start with what is typed, each group A to Z.
+            if (order == BrowseSort.BestMatch) out.sortedWith(compareBy({ search.rank(it.searchText) }, { it.sortKey })) else out
+        } else {
+            emptyList()
+        }
+        context.ensureActive()
+
+        val all = entryItems + grammarItems + verbFormItems
+        val combined: List<BrowseItem> = when (order) {
+            BrowseSort.BestMatch ->
+                if (lookup.singleWord && lookup.grammar.isNotEmpty()) grammarItems + entryItems + verbFormItems else all
+            BrowseSort.Alphabetical -> all.sortedWith(compareBy({ it.sortKey }, { it.displayTerm.lowercase() }))
+            BrowseSort.Level -> all.sortedWith(compareBy({ it.levelOrdinal }, { it.sortKey }, { it.displayTerm.lowercase() }))
+            BrowseSort.Status -> all.sortedWith(
+                compareBy({ it.statusOrdinal }, { it.levelOrdinal }, { it.sortKey }, { it.displayTerm.lowercase() }),
+            )
+        }
+
+        return BrowseResults(combined, f)
+    }
+
+    /** The sheet a grammar word opens when tapped, the same as in a lesson or a story. */
+    val words = WordTools(deck, deckReady, settingsRepo, speaker, study, viewModelScope)
+
+    private companion object {
+        const val FREQUENCY_PREFIX = "lx-"
+        const val TOPIC_PREFIX = "tp-"
+    }
+
+    fun query(q: String) = filter.update { it.copy(query = q) }
+    fun status(s: Status) = filter.update { it.copy(statuses = it.statuses.toggle(s)) }
+    fun level(l: Level) = filter.update { it.copy(levels = it.levels.toggle(l)) }
+    fun type(t: EntryType) = filter.update { it.copy(types = it.types.toggle(t)) }
+    fun region(r: Region) = filter.update { it.copy(regions = it.regions.toggle(r)) }
+    private fun <T> Set<T>.toggle(item: T): Set<T> = if (item in this) this - item else this + item
+    fun toggleCustom() = filter.update { it.copy(customOnly = !it.customOnly) }
+    fun toggleVerbForms() = filter.update { it.copy(includeVerbForms = !it.includeVerbForms) }
+    fun sort(s: BrowseSort) = filter.update { it.sortedBy(s) }
+    fun clearFilters() = filter.update {
+        it.copy(
+            statuses = emptySet(),
+            levels = emptySet(),
+            types = emptySet(),
+            regions = emptySet(),
+            customOnly = false,
+            includeVerbForms = false,
+            sort = null,
+        )
+    }
+}
+
+/** The words of a row's term with its feminine: « auteur / autrice (auteure) ». */
+private val SHOWN_PARTS = Regex("\\s*[/()]\\s*")
+
+/**
+ * The other type a row is listed under in Browse. Only words without a gender: « car » the coach is
+ * a noun, and only the conjunction is a linking word.
+ */
+private fun alsoListedAs(row: EntryRow): EntryType? = AlsoListedAs.typeOf(row.term).takeIf { row.gender == null }

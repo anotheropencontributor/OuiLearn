@@ -1,0 +1,294 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.answer.Choices
+import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.Exercise
+import app.ouilearn.core.lessons.ExerciseType
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.LessonRecord
+import app.ouilearn.core.lessons.LessonRound
+import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.mistakes.Mistakes
+import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.text.GrammarWords
+import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.mistakes.DrillResult
+import java.io.File
+import kotlin.random.Random
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
+
+class LessonsTest {
+    private val deckDir = generateSequence(File("").canonicalFile) { it.parentFile }
+        .map { File(it, "app/src/main/assets/deck") }
+        .first { File(it, "lessons.json").isFile }
+    private val data = Lessons.parse(File(deckDir, "lessons.json").readText())
+
+    @Test
+    fun theRightChoiceIsNotAlwaysFirstOnScreen() {
+        val asked = data.lessons.flatMap { l -> l.exercises.filter { it.isChoice }.map { l.id to it } }
+        assertTrue(asked.size > 100)
+        // As written, the answer comes first; shown, it lands anywhere, about evenly.
+        val positions = asked.mapIndexed { i, (id, e) -> Choices.order(e.choices, "$id-$i").indexOf(e.answer) }
+        assertTrue(positions.all { it >= 0 })
+        val firstShare = positions.count { it == 0 }.toDouble() / positions.size
+        assertTrue(firstShare in 0.2..0.5, "answer shown first in ${(firstShare * 100).toInt()} % of questions")
+        // The same question on screen keeps its order; asked again under a new key, it can change.
+        val e = asked.first().second
+        assertEquals(Choices.order(e.choices, "1-0"), Choices.order(e.choices, "1-0"))
+        assertTrue((0 until 20).map { Choices.order(e.choices, "1-$it") }.toSet().size > 1)
+    }
+
+    @Test
+    fun bundledLessonsAreWellFormed() {
+        val lessons = data.lessons
+        assertEquals(lessons.size, lessons.map { it.id }.toSet().size, "duplicate lesson ids")
+        Level.entries.forEach { level ->
+            assertTrue(lessons.count { it.level == level } >= 10, "$level needs at least ten lessons")
+        }
+        // Levels run in order, so the library reads from easiest to hardest.
+        assertEquals(lessons.map { it.level }, lessons.map { it.level }.sorted())
+        lessons.forEach { l ->
+            assertTrue(!l.titleFr.isNullOrBlank() && !l.goalFr.isNullOrBlank(), "${l.id}: missing French title or goal")
+            assertTrue(l.tip.isNotBlank() && l.goal.isNotBlank(), "${l.id}: missing text")
+            assertTrue(l.examples.size >= 12, "${l.id}: needs at least twelve examples, has ${l.examples.size}")
+            assertTrue(l.exercises.size >= 7, "${l.id}: needs at least seven exercises")
+            assertTrue(l.dialogue.size >= 4, "${l.id}: needs a dialogue")
+            assertTrue(l.sections.isNotEmpty() && l.sections.all { it.examples.size >= 3 && !it.titleFr.isNullOrBlank() }, "${l.id}: sections need a French title and examples")
+            ExerciseType.entries.forEach { t -> assertTrue(l.exercises.any { it.type == t }, "${l.id}: no ${t.name} exercise") }
+            l.examples.forEach { assertTrue(it.fr.isNotBlank() && it.en.isNotBlank(), "${l.id}: blank example") }
+            l.exercises.forEach { e ->
+                assertTrue(e.en.isNotBlank() && e.answer.isNotBlank(), "${l.id}: blank exercise")
+                when (e.type) {
+                    ExerciseType.Gap -> assertEquals(1, Regex(Lessons.GAP).findAll(e.fr.orEmpty()).count(), "${l.id}: gap '${e.fr}'")
+                    ExerciseType.Reply -> assertTrue(!e.line.isNullOrBlank() && !e.lineEn.isNullOrBlank(), "${l.id}: reply without a line")
+                    ExerciseType.Build -> assertTrue(Lessons.tiles(e.answer).size >= 2, "${l.id}: '${e.answer}' is too short to build")
+                    ExerciseType.Translate -> {}
+                }
+                if (e.isChoice) {
+                    assertTrue(e.answer in e.choices, "${l.id}: answer '${e.answer}' is not a choice")
+                    assertEquals(e.choices.size, e.choices.toSet().size, "${l.id}: repeated choice")
+                    assertTrue(!e.why.isNullOrBlank(), "${l.id}: choice exercise without a why")
+                }
+            }
+        }
+    }
+
+    @Test
+    fun relatedLinksPointToRealSituationsAndMistakes() {
+        val situations = DeckParser.parseSituations(File(deckDir, "situations.json").readText()).map { it.id }.toSet()
+        val mistakes = app.ouilearn.core.mistakes.Mistakes.parse(File(deckDir, "mistakes.json").readText()).mistakes.map { it.id }.toSet()
+        data.lessons.forEach { l ->
+            l.situations.forEach { assertTrue(it in situations, "${l.id}: unknown situation $it") }
+            l.mistakes.forEach { assertTrue(it in mistakes, "${l.id}: unknown mistake $it") }
+        }
+        assertTrue(data.lessons.count { it.situations.isNotEmpty() || it.mistakes.isNotEmpty() } >= 45, "most lessons should link somewhere")
+    }
+
+    @Test
+    fun practiceLinksOpenSomethingReal() {
+        val core = DeckParser.parse(File(deckDir, "core.json").readText())
+        val byId = core.entries.associateBy { it.id }
+        val topics = DeckParser.parse(File(deckDir, "topics.json").readText()).topics.map { it.id }.toSet()
+        val grammar = GrammarWords.parse(File(deckDir, "grammar.json").readText()).map { it.term }.toSet()
+        val mistakes = Mistakes.parse(File(deckDir, "mistakes.json").readText()).mistakes
+        (data.lessons.map { it.id to it.practice } + mistakes.map { it.id to it.practice }).forEach { (id, p) ->
+            assertEquals(p.tenses.size, p.verbTenses.size, "$id: unknown tense in ${p.tenses}")
+            PhraseKind.entries.forEach { kind ->
+                p.phrases(kind).forEach { card ->
+                    val type = byId[card]?.type
+                    assertTrue(type != null && type in kind.types, "$id: $card is not a ${kind.name} card")
+                }
+            }
+            p.topics.forEach { assertTrue(it in topics, "$id: no topic $it") }
+        }
+        data.lessons.forEach { l -> l.teaches.forEach { assertTrue(it in grammar, "${l.id}: $it is not a grammar word") } }
+        // Every level has something to practise beside the lessons.
+        Level.entries.forEach { level ->
+            assertTrue(data.lessons.count { it.level == level && it.practice != Practice() } >= 8, "$level: too few practice links")
+        }
+        assertEquals(Practice.tensesOf(Practice.tenseKey(listOf(VerbTense.Imparfait, VerbTense.Conditionnel))), setOf(VerbTense.Imparfait, VerbTense.Conditionnel))
+        assertEquals(setOf("a", "b"), Practice.idsOf(Practice.idKey(listOf("a", "b"))))
+        assertTrue(Practice.tensesOf(null).isEmpty() && Practice.idsOf("").isEmpty())
+    }
+
+    @Test
+    fun lessonWordsAreRealEntries() {
+        val ids = listOf("core.json", "frequency.json")
+            .flatMap { DeckParser.parse(File(deckDir, it).readText()).entries.map { e -> e.id } }.toSet()
+        data.lessons.forEach { l -> l.words.forEach { assertTrue(it in ids, "${l.id}: no entry $it") } }
+    }
+
+    @Test
+    fun tilesLeaveOutTheFinalMarkAndKeepFrenchSpacing() {
+        assertEquals(listOf("C'est", "combien"), Lessons.tiles("C'est combien ?"))
+        assertEquals("?", Lessons.ending("C'est combien ?"))
+        assertEquals(listOf("Il", "pleut ;", "on", "reste"), Lessons.tiles("Il pleut ; on reste."))
+        assertEquals(listOf("Oui,", "mais", "d'un", "autre", "côté"), Lessons.tiles("Oui, mais d'un autre côté…"))
+    }
+
+    @Test
+    fun shuffledTilesAreNeverAlreadyInOrder() {
+        val e = Exercise(ExerciseType.Build, en = "See you tomorrow!", answer = "À demain !")
+        repeat(50) { seed ->
+            val tiles = Lessons.shuffledTiles(e, Random(seed))
+            assertNotEquals(listOf("À", "demain"), tiles)
+            assertTrue(Lessons.checkTiles(e, listOf("À", "demain")))
+        }
+    }
+
+    @Test
+    fun typedAnswersAreCheckedLikeDrills() {
+        val e = Exercise(ExerciseType.Translate, en = "Thank you, you too.", answer = "Merci, vous aussi.", accept = listOf("Merci, toi aussi."))
+        assertEquals(DrillResult.Correct, Lessons.check(e, "merci vous aussi"))
+        assertEquals(DrillResult.Correct, Lessons.check(e, "Merci, toi aussi !"))
+        assertEquals(DrillResult.Wrong, Lessons.check(e, "Merci beaucoup"))
+        val gap = Exercise(ExerciseType.Gap, en = "", answer = "au", fr = "J'habite ___ Canada.", choices = listOf("au", "en"))
+        assertEquals("J'habite au Canada.", gap.sentence)
+        assertEquals(DrillResult.Wrong, Lessons.check(gap, "en"))
+    }
+
+    @Test
+    fun starsAndPoints() {
+        assertEquals(3, LessonScore(9, 9).stars)
+        assertEquals(2, LessonScore(8, 10).stars)
+        assertEquals(1, LessonScore(5, 10).stars)
+        assertEquals(110, LessonScore(9, 9).points)
+        assertEquals(70, LessonScore(7, 9).points)
+    }
+
+    @Test
+    fun moreRoundsAddExamplesFromTheLesson() {
+        val lesson = data.lessons.first()
+        val round = Lessons.round(lesson, more = true, random = Random(1))
+        assertTrue(round.size > 4)
+        val examples = lesson.examples.map { it.fr }.toSet()
+        round.filter { it !in lesson.exercises }.forEach {
+            assertTrue(it.answer in examples)
+            assertEquals(ExerciseType.Build, it.type)
+        }
+        assertEquals(lesson.exercises, Lessons.round(lesson, more = false, random = Random(1)))
+    }
+
+    @Test
+    fun suggestionsFitTheLevelAndWhatIsKnown() {
+        val lessons = data.lessons
+        val b1 = Lessons.suggest(lessons, Level.B1, emptySet(), { 0f })
+        assertTrue(b1.all { it.level == Level.B1 })
+        // A lesson whose words the learner knows rises to the top of its level.
+        val known = lessons.last { it.level == Level.B1 && it.after.isEmpty() }
+        assertEquals(known, Lessons.suggest(lessons, Level.B1, emptySet(), { if (it == known) 1f else 0f }).first())
+        // Done lessons aren't suggested, and C2 learners get C2 lessons.
+        val done = lessons.filter { it.level == Level.C2 }.take(3).map { it.id }.toSet()
+        val c2 = Lessons.suggest(lessons, Level.C2, done, { 0f })
+        assertTrue(c2.isNotEmpty() && c2.none { it.id in done } && c2.all { it.level == Level.C2 })
+        // Above the highest level the library has, a learner gets that level's lessons.
+        val toC1 = lessons.filter { it.level <= Level.C1 }
+        assertTrue(Lessons.suggest(toC1, Level.C2, emptySet(), { 0f }).let { s -> s.isNotEmpty() && s.all { it.level == Level.C1 } })
+        assertFalse(Lessons.suggest(lessons, Level.A1, emptySet(), { 0f }).any { it.level > Level.A2 })
+    }
+
+    @Test
+    fun nextSkipsDoneLessons() {
+        val lessons = data.lessons
+        assertEquals(lessons[2], Lessons.next(lessons, lessons[0].id, setOf(lessons[1].id)))
+    }
+
+    @Test
+    fun aLongerPerfectRunIsNotABetterBest() {
+        assertFalse(LessonScore(18, 18).beats(LessonScore(8, 8)))
+        assertFalse(LessonScore(16, 18).beats(LessonScore(8, 9)))
+        assertTrue(LessonScore(17, 18).beats(LessonScore(7, 8)))
+        assertTrue(LessonScore(1, 8).beats(LessonScore(0, 0)))
+    }
+
+    @Test
+    fun gapsAreTypedFromB1WhenAsked() {
+        val gap = Exercise(ExerciseType.Gap, en = "I think of you.", answer = "à", fr = "Je pense ___ toi.", choices = listOf("à", "de"))
+        assertFalse(Lessons.typesGap(gap, Level.B1, typedGaps = false))
+        assertFalse(Lessons.typesGap(gap, Level.A2, typedGaps = true))
+        assertTrue(Lessons.typesGap(gap, Level.B2, typedGaps = true))
+        assertFalse(Lessons.typesGap(gap.copy(type = ExerciseType.Reply), Level.B2, typedGaps = true))
+        assertEquals(DrillResult.Correct, Lessons.checkTyped(gap, " À "))
+        assertEquals(DrillResult.AccentSlip, Lessons.checkTyped(gap, "a"))
+        assertEquals(DrillResult.Wrong, Lessons.checkTyped(gap, "de"))
+    }
+
+    @Test
+    fun aMissedExerciseComesBackOnceAndOnlyFirstTriesScore() {
+        val ex = (1..3).map { Exercise(ExerciseType.Gap, en = "e$it", answer = "a$it", fr = "___ $it", choices = listOf("a$it", "b")) }
+        var round = LessonRound(ex)
+        round = round.answer(0, right = true).answer(1, right = false).answer(2, right = false)
+        assertEquals(5, round.size)
+        assertEquals(ex[1], round[3])
+        assertEquals(ex[2], round[4])
+        assertTrue(round.isRepeat(3))
+        // A repeat answered right doesn't raise the score, and a repeat missed doesn't come back again.
+        round = round.answer(3, right = true).answer(4, right = false)
+        assertEquals(5, round.size)
+        assertEquals(LessonScore(1, 3), round.score)
+    }
+
+    @Test
+    fun overrulingAMissTakesItsRepeatOut() {
+        val ex = (1..3).map { Exercise(ExerciseType.Translate, en = "e$it", answer = "a$it") }
+        val round = LessonRound(ex).answer(0, right = false).answer(1, right = false).overrule(0)
+        assertEquals(listOf(ex[0], ex[1], ex[2], ex[1]), round.items)
+        assertEquals(LessonScore(1, 3), round.score)
+        // Overruling twice, or overruling a repeat, changes nothing.
+        assertEquals(round, round.overrule(0))
+        assertEquals(round, round.overrule(3))
+    }
+
+    @Test
+    fun aLessonCountsAsDoneFromTwoStars() {
+        assertFalse(LessonRecord(LessonScore(5, 9), 1, 0).passed)
+        assertTrue(LessonRecord(LessonScore(8, 10), 1, 0).passed)
+        assertTrue(LessonRecord(LessonScore(9, 9), 1, 0).passed)
+    }
+
+    @Test
+    fun suggestionsWaitForPrerequisites() {
+        fun lesson(id: String, after: List<String> = emptyList()) =
+            Lesson(id = id, level = Level.A2, title = id, goal = id, tip = id, after = after)
+        val basics = lesson("basics")
+        val built = lesson("built", after = listOf("basics"))
+        val lessons = listOf(built, basics)
+        // Even with every word known, a lesson comes after the one it builds on.
+        val known: (Lesson) -> Float = { if (it == built) 1f else 0f }
+        assertEquals(listOf(basics, built), Lessons.suggest(lessons, Level.A2, emptySet(), known))
+        assertEquals(listOf(built), Lessons.suggest(lessons, Level.A2, setOf("basics"), known))
+        // A prerequisite that isn't in the library doesn't hold a lesson back.
+        assertEquals(listOf(lesson("x", after = listOf("gone"))), Lessons.suggest(listOf(lesson("x", after = listOf("gone"))), Level.A2, emptySet(), { 0f }))
+    }
+
+    @Test
+    fun prerequisitesPointToEarlierLessons() {
+        val lessons = data.lessons
+        val position = lessons.withIndex().associate { it.value.id to it.index }
+        lessons.forEach { l ->
+            l.after.forEach { id ->
+                val at = position[id]
+                assertTrue(at != null, "${l.id}: prerequisite $id is not a lesson")
+                assertTrue(at < position.getValue(l.id), "${l.id}: prerequisite $id comes later in the library")
+            }
+        }
+    }
+}

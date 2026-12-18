@@ -1,0 +1,112 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.conjugation.ConjugationMode
+import app.ouilearn.core.conjugation.TranslationDirection
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Register
+import app.ouilearn.core.phrases.PhraseExercise
+import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.routine.GoalKind
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.srs.Rating
+import app.ouilearn.core.text.VerbTense
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlinx.serialization.KSerializer
+
+/**
+ * These names are stored: the database and settings keep the Kotlin names, deck files and backups
+ * the names in quotes. Learners' data depends on them, so renaming one would make saved progress
+ * unreadable. To change one, keep reading the old name and convert it in a migration (docs/DATA.md).
+ * The app's own stored names are pinned in its `StoredNamesTest`.
+ */
+class StoredNamesTest {
+    private fun KSerializer<*>.serialNames() = (0 until descriptor.elementsCount).map(descriptor::getElementName)
+
+    @Test
+    fun cardStates() = assertEquals(listOf("New", "Learning", "Review", "Relearning"), CardState.entries.map { it.name })
+
+    @Test
+    fun ratingsAreGradedOneToFour() = assertEquals(listOf(1, 2, 3, 4), Rating.entries.map { it.grade })
+
+    @Test
+    fun levels() {
+        assertEquals(listOf("A1", "A2", "B1", "B2", "C1", "C2"), Level.entries.map { it.name })
+        assertEquals(listOf("A1", "A2", "B1", "B2", "C1", "C2"), Level.serializer().serialNames())
+    }
+
+    @Test
+    fun entryTypes() {
+        assertEquals(listOf("Word", "Expression", "Construction", "Idiom", "Connector", "Sentence"), EntryType.entries.map { it.name })
+        assertEquals(listOf("word", "expression", "construction", "idiom", "connector", "sentence"), EntryType.serializer().serialNames())
+    }
+
+    @Test
+    fun regions() {
+        assertEquals(listOf("All", "France", "Quebec"), Region.entries.map { it.name })
+        assertEquals(listOf("all", "fr", "qc"), Region.serializer().serialNames())
+    }
+
+    @Test
+    fun genders() {
+        assertEquals(listOf("Masculine", "Feminine", "Both", "MasculinePlural", "FemininePlural"), Gender.entries.map { it.name })
+        assertEquals(listOf("m", "f", "mf", "mpl", "fpl"), Gender.serializer().serialNames())
+    }
+
+    @Test
+    fun routineItems() = assertEquals(
+        listOf("Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Lessons", "Readings", "Mistakes", "Situations"),
+        RoutineKind.entries.map { it.name },
+    )
+
+    @Test
+    fun phraseTrainers() {
+        assertEquals(listOf("Expressions", "Constructions", "LinkingWords"), PhraseKind.entries.map { it.name })
+        assertEquals(listOf("Meaning", "InFrench", "Gap", "Function"), PhraseExercise.entries.map { it.name })
+    }
+
+    @Test
+    fun registers() {
+        assertEquals(listOf("Formal", "Neutral", "Informal", "Slang", "Vulgar", "Literary", "Technical"), Register.entries.map { it.name })
+        assertEquals(
+            listOf("soutenu", "courant", "familier", "populaire", "vulgaire", "littéraire", "technique"),
+            Register.serializer().serialNames(),
+        )
+    }
+
+    /** Long-term goals are kept by name in the routine setting and in backups. */
+    @Test
+    fun routineGoals() = assertEquals(
+        listOf("CardsLearned", "StreakDays", "Lessons", "Readings", "Reviews", "RoutineDays"),
+        GoalKind.entries.map { it.name },
+    )
+
+    /** The practice screens keep their last choices by these names, so renaming one would forget them. */
+    @Test
+    fun practiceChoices() {
+        assertEquals(listOf("Conjugate", "Translate"), ConjugationMode.entries.map { it.name })
+        assertEquals(listOf("ToEnglish", "ToFrench", "Both"), TranslationDirection.entries.map { it.name })
+        assertEquals(
+            listOf(
+                "Present", "PasseCompose", "Imparfait", "FuturProche", "FuturSimple", "PlusQueParfait", "Conditionnel",
+                "ConditionnelPasse", "FuturAnterieur", "Subjonctif", "SubjonctifPasse", "Imperatif", "PasseRecent", "PasseSimple",
+            ),
+            VerbTense.entries.map { it.name },
+        )
+    }
+}

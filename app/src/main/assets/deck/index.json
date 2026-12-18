@@ -1,0 +1,24 @@
+{
+ "decks": [
+  {
+   "id": "core",
+   "file": "core.json",
+   "version": 25
+  },
+  {
+   "id": "frequency",
+   "file": "frequency.json",
+   "version": 27
+  },
+  {
+   "id": "topics",
+   "file": "topics.json",
+   "version": 18
+  },
+  {
+   "id": "sentences",
+   "file": "sentences.json",
+   "version": 5
+  }
+ ]
+}

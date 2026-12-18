@@ -1,0 +1,252 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.backup.Backup
+import app.ouilearn.core.backup.BackupActivity
+import app.ouilearn.core.backup.BackupCard
+import app.ouilearn.core.backup.BackupCodec
+import app.ouilearn.core.backup.BackupException
+import app.ouilearn.core.backup.BackupLesson
+import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.NoteEntity
+import app.ouilearn.data.db.OuiDatabase
+import java.io.File
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+class BackupManagerTest {
+    private lateinit var db: OuiDatabase
+    private val deckReady = MutableStateFlow(false)
+    private lateinit var manager: BackupManager<File>
+    private lateinit var settings: SettingsRepository
+    private lateinit var progress: Progress
+    private val lessons get() = progress.lessons
+    private val gender get() = progress.gender
+    private val activity get() = progress.activity
+
+    @Before
+    fun setUp() {
+        db = memoryDatabase()
+        settings = SettingsRepository(testSettingsStore())
+        progress = testProgress(db)
+        manager = BackupManager(PlainFiles, db, DeckRepository(db, settings, ContentRepository(SourceAssets())), settings, "test", deckReady, progress)
+    }
+
+    @After
+    fun tearDown() = db.close()
+
+    private fun card(entryId: String) = BackupCard(
+        entryId = entryId, direction = Direction.Recognition.key, state = CardState.Review.name, step = 0,
+        stability = 30.0, difficulty = 5.0, due = 1L, lastReview = 1L, reps = 4, lapses = 0, flag = "None", introducedAt = 1L,
+    )
+
+    private fun backupFile(vararg cards: BackupCard, activity: BackupActivity? = BackupActivity(listOf("cigale-fourmi-simple"), 40, 2, 1, 21)): File {
+        val backup = Backup(
+            createdAt = 1L, appVersion = "test", cards = cards.toList(), reviews = emptyList(), notes = mapOf("bundled" to "rhymes with bus"),
+            lessons = listOf(BackupLesson("a1-cafe", correct = 8, total = 9, runs = 2, lastRun = 5L)),
+            genderMissed = listOf("bundled"),
+            activity = activity,
+        )
+        val file = File.createTempFile("backup", ".json", tempDir()).apply { writeBytes(BackupCodec().encode(backup)) }
+        return file
+    }
+
+    @Test
+    fun restoreWaitsForTheDecksAndKeepsEverything() = runBlocking {
+        val uri = backupFile(card("bundled"), card("from-a-newer-version"))
+        val restore = async { manager.import(uri, null) }
+        delay(200)
+        assertFalse("restore must wait for the decks", restore.isCompleted)
+
+        val entry = Entry(id = "bundled", type = EntryType.Word, level = Level.A1, term = "bus", en = listOf("bus"))
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(entry)))
+        deckReady.value = true
+        restore.await()
+
+        val restored = db.cards().all().filter { it.direction == Direction.Recognition }.associateBy { it.entryId }
+        assertEquals(CardState.Review, restored.getValue("bundled").state)
+        assertEquals(30.0, restored.getValue("from-a-newer-version").stability, 0.0)
+        assertEquals("rhymes with bus", db.notes().all().single().text)
+        assertEquals(8, lessons.records.value.getValue("a1-cafe").best.correct)
+        assertEquals(2, lessons.records.value.getValue("a1-cafe").runs)
+        assertEquals(setOf("bundled"), gender.missed())
+        assertEquals(ActivityTotals(setOf("cigale-fourmi-simple"), 40, 2, 1, 21), activity.totals.value)
+    }
+
+    @Test
+    fun listeningCardsComeBackOnlyWhenTheBackupHasThemOn() = runBlocking {
+        val entry = Entry(id = "bundled", type = EntryType.Word, level = Level.A1, term = "bus", en = listOf("bus"))
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(entry)))
+        deckReady.value = true
+        fun listening() = runBlocking { db.cards().all().filter { it.direction == Direction.Listening } }
+
+        manager.import(backupFile(card("bundled")), null)
+        assertTrue(listening().isEmpty())
+
+        val on = Backup(createdAt = 1L, appVersion = "test", cards = listOf(card("bundled").copy(flag = "Shaky")), reviews = emptyList(), settings = mapOf("listening_cards" to "true"))
+        manager.import(File.createTempFile("backup", ".json", tempDir()).apply { writeBytes(BackupCodec().encode(on)) }, null)
+        assertEquals("None", listening().single().flag.name)
+    }
+
+    @Test
+    fun practiceCountsGoIntoBackups() = runBlocking {
+        deckReady.value = true
+        activity.markReading("corbeau-renard-simple", true)
+        activity.recordConjugationRight()
+        activity.recordGenderRight()
+        val file = File.createTempFile("export", ".ouilearn", tempDir())
+        manager.export(file, null)
+        val saved = BackupCodec().decode(file.readBytes(), null).activity
+        assertEquals(BackupActivity(listOf("corbeau-renard-simple"), 1, 0, 0, 1), saved)
+    }
+
+    @Test
+    fun aBackupWithoutPracticeCountsKeepsTheDevicesCounts() = runBlocking {
+        deckReady.value = true
+        activity.recordConjugationRight()
+        manager.import(backupFile(activity = null), null)
+        assertEquals(1, activity.totals.value.conjugationRight)
+    }
+
+    @Test
+    fun negativePracticeCountsFromABackupAreClamped() = runBlocking {
+        deckReady.value = true
+        manager.import(backupFile(activity = BackupActivity(genderRight = -5, conjugationRight = -1)), null)
+        assertEquals(ActivityTotals(), activity.totals.value)
+    }
+
+    @Test
+    fun aFailedRestoreStillWipesThePassword() = runBlocking {
+        val backup = Backup(createdAt = 1L, appVersion = "test", cards = emptyList(), reviews = emptyList())
+        val file = File.createTempFile("encrypted", ".ouilearn", tempDir()).apply {
+            writeBytes(BackupCodec().encode(backup, "correct horse".toCharArray()))
+        }
+        val wrong = "wrong horse".toCharArray()
+        val failure = runCatching { manager.import(file, wrong) }.exceptionOrNull()
+        assertTrue(failure is BackupException.WrongPassword)
+        assertTrue(wrong.all { it == ' ' })
+    }
+
+    @Test
+    fun aFileThatIsNotABackupIsRefusedAsOne() = runBlocking {
+        val photo = File.createTempFile("photo", ".jpg", tempDir()).apply { writeBytes(byteArrayOf(-1, -40, -1, -32, 0, 16)) }
+        val failure = runCatching { manager.import(photo, null) }.exceptionOrNull()
+        assertTrue(failure is BackupException.Unsupported)
+    }
+
+    @Test
+    fun aBackupSavedAgainWithAByteOrderMarkRestores() = runBlocking {
+        deckReady.value = true
+        val saved = backupFile()
+        saved.writeBytes(byteArrayOf(-17, -69, -65) + saved.readBytes())
+        manager.import(saved, null)
+        assertEquals(8, lessons.records.value.getValue("a1-cafe").best.correct)
+    }
+
+    @Test
+    fun aBackupIsFinishedWhenTheScreenThatAskedForItCloses() = runBlocking {
+        val file = File.createTempFile("export", ".ouilearn", tempDir())
+        // The decks aren't ready, so the export is still waiting when its caller is cancelled.
+        val export = launch { manager.export(file, null) }
+        delay(200)
+        export.cancel()
+        deckReady.value = true
+        export.join()
+        assertEquals("test", BackupCodec().decode(file.readBytes(), null).appVersion)
+    }
+
+    @Test
+    fun onlyAnAppWithSomethingStudiedHasProgress() = runBlocking {
+        val entry = Entry(id = "bundled", type = EntryType.Word, level = Level.A1, term = "bus", en = listOf("bus"))
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(entry)))
+        deckReady.value = true
+        settings.update { it.copy(onboarded = true, newPerDay = 5) }
+        assertFalse(manager.hasProgress())
+
+        activity.recordConjugationRight()
+        assertTrue(manager.hasProgress())
+        manager.reset()
+        assertFalse(manager.hasProgress())
+
+        manager.import(backupFile(card("bundled"), activity = null), null)
+        assertTrue(manager.hasProgress())
+        manager.reset()
+        assertFalse(manager.hasProgress())
+
+        db.notes().upsert(listOf(NoteEntity("bundled", "rhymes with bus", 1L)))
+        assertTrue(manager.hasProgress())
+    }
+
+    /**
+     * Backups store settings under these names, and a learner's settings are read back by them, so
+     * renaming one would quietly reset that setting. The device-only ones (deck versions and the
+     * automatic backup folder) are left out of backups, and so are retired settings, whose names are
+     * never used again.
+     */
+    @Test
+    fun settingNamesInBackupsNeverChange() = runBlocking {
+        settings.update { it }
+        val names = setOf(
+            "onboarded", "region", "show_other_region", "study_other_region", "directions", "stagger_directions",
+            "answer_mode", "strict_accents", "new_per_day", "max_reviews", "daily_goal", "retention", "levels",
+            "start_level", "types", "new_card_order", "review_mastered", "mix_easier_words", "easier_per_day",
+            "lesson_rewards", "mark_hard_words", "autoplay", "voice_accent", "speech_rate", "show_examples",
+            "show_register", "show_intervals", "card_text_scale", "day_start_hour", "theme", "dynamic_color",
+            "tutorial_seen", "pure_black", "high_contrast", "ui_text_scale", "card_font", "animations",
+            "animation_speed", "haptics", "sound_effects", "keep_screen_on", "reminders",
+            "reminder_minutes", "decks", "topics",
+            // 0.4.0
+            "first_topics", "palette", "celebrations", "sound_volume", "swipe_gestures",
+            // 1.0.0-rc.7
+            "reminder_times",
+            // 1.0.0-rc.12
+            "routine", "auto_mark_readings", "report_buttons", "wide_layout",
+            // 1.0.0-rc.13
+            "topic_practice_counts",
+            // 1.0.0-rc.14
+            "rail_side",
+            // 1.0.0-rc.15
+            "phrase_every", "study_day_intervals", "pause_new_when_behind",
+            // 1.0.0-rc.17
+            "lesson_translations", "lesson_typed_gaps", "lesson_cards", "show_articles", "gender_when_typing",
+            "listening_cards", "hide_tabs_on_scroll",
+            // 1.0.0
+            "key_hints",
+        )
+        assertEquals(names, settings.export().keys)
+        assertTrue(SettingsRepository.RETIRED.none { it in names })
+    }
+
+    /** A setting that was taken out is skipped when an old backup is restored, so it never comes back. */
+    @Test
+    fun retiredSettingsInOldBackupsAreDropped() = runBlocking {
+        settings.import(mapOf("advanced_settings" to "true", "new_per_day" to "12"))
+        val exported = settings.export()
+        assertEquals("12", exported["new_per_day"])
+        assertTrue("advanced_settings" !in exported)
+    }
+}

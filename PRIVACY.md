@@ -1,0 +1,30 @@
+# Privacy policy
+
+OuiLearn is copyright © 2026 Adil Amarsi and licensed under the GNU General Public License v3.0. It works offline and does not collect, store, send or share any personal data.
+
+## Network access and tracking
+
+The Android app has no `INTERNET` permission in its manifest (`app/src/main/AndroidManifest.xml`), and the desktop app and the iPhone and iPad app make no network connections. None of them has advertising, analytics or tracking libraries. What you study, type or set up stays on your device.
+
+## What is stored, and where
+
+Your study progress, review history, your own cards and your settings are stored on your device: on Android in the app's database (Room) and settings (DataStore), on a computer in OuiLearn's data folder, and on an iPhone or iPad in the app's own folder. [docs/DATA.md](docs/DATA.md) lists every piece and where it is kept.
+
+- Backups: when you export a backup or turn on automatic backups under **Settings → Backups and data**, OuiLearn writes the file only to the place you choose, encrypted with AES-256-GCM if you set a password.
+- Android device backup: Android can include OuiLearn's progress and settings in the device backup it keeps in your Google account, and restore them on a new phone. Android does this, not OuiLearn, and you can turn it off in your device settings.
+- iPhone and iPad backup: iOS includes the app's folder in the device's iCloud or computer backup, if you use one. An automatic backup folder you pick in iCloud Drive is synced by iOS. The Today widget reads the day's numbers from a file the app writes for it on the device.
+- Anki exports are saved where you choose, when you ask for one.
+
+## Permissions
+
+- Notifications (`POST_NOTIFICATIONS`), on Android 13 and later, are only requested when you turn on reminders. Reminders are scheduled on the device by Android's WorkManager, with no push server, and you can turn them off or take the permission back in your device settings.
+- Background work: WorkManager, the Android library that runs reminders and daily backups, brings four permissions of its own, which Android grants without asking. `RECEIVE_BOOT_COMPLETED` keeps reminders and backups scheduled after the phone restarts, and `WAKE_LOCK` lets one finish before the phone goes back to sleep. `FOREGROUND_SERVICE` and `ACCESS_NETWORK_STATE` are for long jobs and for jobs that wait for a connection; OuiLearn has neither. The second only tells an app whether the phone is online, and without the `INTERNET` permission nothing can be sent or received.
+- `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is a permission the app defines for itself, added by AndroidX so that other apps can't send it its own internal messages.
+
+The Android app's tests fail if the built app asks for any permission that is not listed here.
+
+On an iPhone or iPad the app asks for one permission, to show notifications, when you turn on reminders. iOS schedules them on the device.
+
+## Contact
+
+The source code is at <https://github.com/anotheropencontributor/OuiLearn>. For questions about this policy or the app, open an issue on GitHub or contact the maintainer at **amarsiadil@gmail.com**.

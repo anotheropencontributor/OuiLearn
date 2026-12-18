@@ -22,6 +22,7 @@ A test that fails twice fails the step. One that passes the second time leaves a
 run that names it, so a test that often needs its second run is seen.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -54,22 +55,15 @@ def start(udid, look, text_size):
 
 
 def wait_until_quiet(limit=60):
-    """Waits, [limit] seconds at most, until half of the Mac's processor time is idle."""
+    """Waits, [limit] seconds at most, until the Mac's load over the last minute is below its
+    number of processors, so the tests don't start while the build is still winding down."""
+    processors = os.cpu_count() or 1
     end = time.time() + limit
-    idle = None
-    while time.time() < end:
-        try:
-            sample = subprocess.run(["top", "-l", "2", "-n", "0", "-s", "3"], capture_output=True, text=True, timeout=30).stdout
-        except (OSError, subprocess.TimeoutExpired):
-            return
-        found = re.findall(r"CPU usage:.*?([\d.]+)% idle", sample)
-        if not found:
-            return
-        # The first sample is the average since the Mac started; the last is the last three seconds.
-        idle = float(found[-1])
-        if idle >= 50:
-            break
-    print(f"The Mac is {idle:.0f}% idle; starting the tests" if idle is not None else "Starting the tests", flush=True)
+    load = os.getloadavg()[0]
+    while load >= processors and time.time() < end:
+        time.sleep(5)
+        load = os.getloadavg()[0]
+    print(f"Load {load:.1f} on {processors} processors; starting the tests", flush=True)
 
 
 def run(udid, selection):

@@ -23,6 +23,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - The error summary of a failed iOS run names the test runner's error. When the runner died it used to show the last screenshot's base64 instead.
 - A run's downloads are kept for fewer days: the layout check's pictures for five days and one on `main`, the APKs for seven, and the desktop packages for five. A release's desktop packages are attached to its draft, so its run keeps them for a day, as it does the APK and the `.ipa`.
 - Desktop packages also runs for a change to the Gradle build files, so a new Gradle or plugin version is built into the installers before it is merged. A Gradle update used to reach the desktop packages only at the next release.
+- The desktop tests of notifications and the tray icon sometimes failed on a busy runner. The test bus they start reported itself ready before its message thread ran, and a test that connected in between was dropped and found the bus gone. They now wait for that thread too.
 - A study test failed when it ran in the ten minutes before 4 AM, where the learning steps it waits for crossed into the next study day. Its study day now starts twelve hours from the time it runs.
 - Fewer compiler warnings: unused return values, needless null checks and missing coroutine test opt-ins are fixed, and the two desktop tasks that used a form Gradle 10 removes are declared with `tasks.register`.
 

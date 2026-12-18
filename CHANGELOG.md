@@ -21,6 +21,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - At the runners' busy hours a simulator can take ten minutes to start, and tests failed because XCTest ran out of time launching the app, reading the screen or sending a key. The iOS jobs now stop Gradle before the tests, which frees up to 4 GB of the runner's 7, keep one simulator running at a time, start it before the tests, and run a test that failed once more. A test that needed its second run leaves a warning on the run.
 - Gradle's downloads for the iOS jobs are saved by the job that builds the app. Three jobs used to save them under one name, and the first to end won, which was the one that downloads the least.
 - The error summary of a failed iOS run names the test runner's error. When the runner died it used to show the last screenshot's base64 instead.
+- A run's downloads are kept for fewer days: the layout check's pictures for five days and one on `main`, the APKs for seven, and the desktop packages for five. A release's desktop packages are attached to its draft, so its run keeps them for a day, as it does the APK and the `.ipa`.
 
 ## 1.0.0 (versionCode 22)
 

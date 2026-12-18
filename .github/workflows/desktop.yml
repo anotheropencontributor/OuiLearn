@@ -193,7 +193,8 @@ jobs:
             desktop/build/compose/binaries/main/msix/*.msix
             desktop/build/compose/binaries/main/dmg/*.dmg
           if-no-files-found: error
-          retention-days: 14
+          # A release attaches the files to its draft, so its run keeps them for a day.
+          retention-days: ${{ inputs.ref && 1 || 5 }}
 
   flatpak:
     name: Flatpak
@@ -234,4 +235,5 @@ jobs:
           name: ouilearn-desktop-flatpak
           path: OuiLearn.flatpak
           if-no-files-found: error
-          retention-days: 14
+          # A release attaches the files to its draft, so its run keeps them for a day.
+          retention-days: ${{ inputs.ref && 1 || 5 }}

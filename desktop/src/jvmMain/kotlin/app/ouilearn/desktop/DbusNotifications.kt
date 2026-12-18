@@ -86,7 +86,7 @@ class DbusNotifications private constructor(
     }
 
     override fun close() {
-        runCatching { connection.close() }
+        val _ = runCatching { connection.close() }
     }
 
     companion object {

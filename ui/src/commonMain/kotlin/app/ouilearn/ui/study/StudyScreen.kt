@@ -427,7 +427,7 @@ fun StudyScreen(
                     actions = barActions,
                 )
             }
-            if (switchShown && counts != null) {
+            if (switchShown) {
                 StudyModeSwitch(mode, counts.dueNow, counts.newAvailable) { if (it != mode) onStudyMode(it, false) }
             }
         } },

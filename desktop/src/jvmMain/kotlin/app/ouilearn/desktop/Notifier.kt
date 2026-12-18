@@ -61,7 +61,7 @@ class Notifier(private val os: String = System.getProperty("os.name").orEmpty())
         scope.launch {
             if (bus?.show(title, text, getString(Res.string.desktop_open)) == true) return@launch
             val command = command(os, title, text) ?: return@launch
-            runCatching { ProcessBuilder(command).redirectErrorStream(true).start().waitFor() }
+            val _ = runCatching { ProcessBuilder(command).redirectErrorStream(true).start().waitFor() }
         }
     }
 

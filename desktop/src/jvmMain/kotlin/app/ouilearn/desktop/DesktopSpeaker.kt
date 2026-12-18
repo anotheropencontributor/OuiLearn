@@ -66,7 +66,9 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
         process = null
         _speaking.value = null
         running.destroy()
-        engine?.stopCommand()?.let { command -> runCatching { ProcessBuilder(command).start() } }
+        engine?.stopCommand()?.let { command ->
+            val _ = runCatching { ProcessBuilder(command).start() }
+        }
     }
 
     @Synchronized

@@ -177,6 +177,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         // starts from a copy of the system configuration, so it carries the font scale through.
         val system = Resources.getSystem()
         system.configuration.fontScale = fontScale
+        // Deprecated since Android 14, which scales sp by fontScale; set too for code that still reads it.
+        @Suppress("DEPRECATION")
         system.displayMetrics.scaledDensity = system.displayMetrics.density * fontScale
         RuntimeEnvironment.setQualifiers("+$language${screen.qualifiers}")
         // The shared screens choose their strings by the default locale.

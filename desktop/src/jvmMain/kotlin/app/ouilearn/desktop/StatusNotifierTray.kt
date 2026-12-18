@@ -190,7 +190,9 @@ class StatusNotifierTray private constructor(
     }
 
     private val watcherRestarted = DBusSigHandler<DBus.NameOwnerChanged> { signal ->
-        if (signal.name == WATCHER && signal.newOwner.isNotEmpty()) runCatching { register() }
+        if (signal.name == WATCHER && signal.newOwner.isNotEmpty()) {
+            val _ = runCatching { register() }
+        }
     }
 
     init {
@@ -210,7 +212,7 @@ class StatusNotifierTray private constructor(
     fun setMenu(items: List<TrayEntry>) {
         entries = items
         val next = revision.incrementAndGet()
-        runCatching { connection.sendMessage(DbusMenu.LayoutUpdated(MENU_PATH, UInt32(next), 0)) }
+        val _ = runCatching { connection.sendMessage(DbusMenu.LayoutUpdated(MENU_PATH, UInt32(next), 0)) }
     }
 
     private fun itemProperties(): Map<String, Variant<*>> = mapOf(
@@ -252,7 +254,7 @@ class StatusNotifierTray private constructor(
     private fun root() = MenuItem(0, properties(0)!!, entries.indices.map { Variant(child(it + 1)!!, LAYOUT) })
 
     override fun close() {
-        runCatching { connection.close() }
+        val _ = runCatching { connection.close() }
     }
 
     companion object {
@@ -280,10 +282,10 @@ class StatusNotifierTray private constructor(
                 }
                 StatusNotifierTray(connection, images.map(::pixmap), onActivate)
             } catch (_: Exception) {
-                runCatching { connection?.close() }
+                val _ = runCatching { connection?.close() }
                 null
             } catch (_: LinkageError) {
-                runCatching { connection?.close() }
+                val _ = runCatching { connection?.close() }
                 null
             }
         }

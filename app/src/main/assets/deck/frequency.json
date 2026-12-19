@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 28,
+ "version": 29,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -8958,9 +8958,8 @@
    "level": "A1",
    "term": "d'abord",
    "en": [
-    "first, at first, right away",
-    "primarily",
-    "for one thing"
+    "first, first of all",
+    "at first"
    ],
    "pos": "adverbe",
    "rank": 382,
@@ -21730,8 +21729,8 @@
    "level": "A2",
    "term": "finalement",
    "en": [
-    "finally; last; lastly",
-    "finally; eventually; after all"
+    "in the end, eventually",
+    "finally, lastly"
    ],
    "pos": "adverbe",
    "rank": 994,

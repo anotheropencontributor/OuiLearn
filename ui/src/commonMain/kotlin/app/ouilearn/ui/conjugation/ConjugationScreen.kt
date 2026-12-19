@@ -50,6 +50,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -72,6 +73,7 @@ import app.ouilearn.core.conjugation.ConjugationMode
 import app.ouilearn.core.conjugation.ConjugationQuestion
 import app.ouilearn.core.conjugation.ConjugationResult
 import app.ouilearn.core.conjugation.ConjugationSession
+import app.ouilearn.core.conjugation.ConjugationSlip
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.conjugation.SessionQuestion
 import app.ouilearn.core.conjugation.TranslationDirection
@@ -79,6 +81,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityProgress
 import app.ouilearn.data.ConjugationChoices
@@ -124,6 +127,7 @@ import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.conj_add_form
 import app.ouilearn.ui.res.conj_again_badge
+import app.ouilearn.ui.res.conj_also_right
 import app.ouilearn.ui.res.conj_answer_card
 import app.ouilearn.ui.res.conj_answer_card_help
 import app.ouilearn.ui.res.conj_answer_title
@@ -149,6 +153,11 @@ import app.ouilearn.ui.res.conj_no_verbs
 import app.ouilearn.ui.res.conj_none_left
 import app.ouilearn.ui.res.conj_not_yet
 import app.ouilearn.ui.res.conj_show_answer
+import app.ouilearn.ui.res.conj_slip_avoir
+import app.ouilearn.ui.res.conj_slip_etre
+import app.ouilearn.ui.res.conj_slip_etre_object
+import app.ouilearn.ui.res.conj_slip_subject
+import app.ouilearn.ui.res.conj_slip_tense
 import app.ouilearn.ui.res.conj_start
 import app.ouilearn.ui.res.conj_study_verb
 import app.ouilearn.ui.res.conj_tenses_for_level
@@ -773,6 +782,21 @@ private fun ExpectedAnswer(q: ConjugationQuestion, onSpeak: (String) -> Unit) {
     }
 }
 
+/** What a wrong answer got wrong, in a sentence, or null when the drill couldn't tell. */
+@Composable
+private fun slipText(slip: ConjugationSlip?): String? = when (slip) {
+    null -> null
+    is ConjugationSlip.Auxiliary -> stringResource(
+        when {
+            slip.needed == VerbAuxiliary.Avoir -> Res.string.conj_slip_avoir
+            slip.withObject -> Res.string.conj_slip_etre_object
+            else -> Res.string.conj_slip_etre
+        },
+    )
+    is ConjugationSlip.OtherSubject -> stringResource(Res.string.conj_slip_subject, slip.subjects.joinToString(", "))
+    is ConjugationSlip.OtherTense -> stringResource(Res.string.conj_slip_tense, tenseLabelWithHint(slip.tense))
+}
+
 @Composable
 private fun Feedback(
     q: ConjugationQuestion,
@@ -801,8 +825,18 @@ private fun Feedback(
                 style = MaterialTheme.typography.titleSmall,
             )
             val typed = answer.typed
+            // Both conjugate the verb many times, so they run once per answer, not on every recomposition.
+            val slip = remember(q, typed, good) { if (!good && !typed.isNullOrBlank()) ConjugationDrill.diagnose(q, typed) else null }
+            val otherForm = remember(q, typed, answer.result) {
+                answer.result != ConjugationResult.Wrong && !typed.isNullOrBlank() && ConjugationDrill.isOtherForm(q, typed)
+            }
             if (!good && !typed.isNullOrBlank()) {
                 Text(stringResource(Res.string.mistakes_you_answered, typed), style = MaterialTheme.typography.bodySmall)
+                slipText(slip)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            }
+            // « je paye » was right and the form below is « je paie »: say so, or it reads as a correction.
+            if (otherForm) {
+                Text(stringResource(Res.string.conj_also_right), style = MaterialTheme.typography.bodySmall)
             }
             if (typedMode || !good) ExpectedAnswer(q, onSpeak)
             if (!good && firstTry) {

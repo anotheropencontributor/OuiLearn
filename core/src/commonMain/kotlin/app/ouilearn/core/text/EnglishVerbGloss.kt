@@ -51,6 +51,8 @@ object EnglishVerbGloss {
         "meet" to Irr("meets", "met", "met"),
         "run" to Irr("runs", "ran", "run", "running"),
         "pay" to Irr("pays", "paid", "paid"),
+        "prepay" to Irr("prepays", "prepaid", "prepaid"),
+        "sublet" to Irr("sublets", "sublet", "sublet", "subletting"),
         "sit" to Irr("sits", "sat", "sat", "sitting"),
         "speak" to Irr("speaks", "spoke", "spoken"),
         "lie" to Irr("lies", "lay", "lain", "lying"),
@@ -182,6 +184,10 @@ object EnglishVerbGloss {
         "rebel" to "rebelled", "equip" to "equipped", "regret" to "regretted",
         "travel" to "travelled", "cancel" to "cancelled", "panic" to "panicked",
         "mimic" to "mimicked", "picnic" to "picnicked", "traffic" to "trafficked",
+        "allot" to "allotted", "embed" to "embedded", "extol" to "extolled", "format" to "formatted",
+        "fulfil" to "fulfilled", "handicap" to "handicapped", "incur" to "incurred", "propel" to "propelled",
+        "squat" to "squatted", "unpin" to "unpinned", "unplug" to "unplugged", "yap" to "yapped",
+        "zigzag" to "zigzagged", "bivouac" to "bivouacked", "frolic" to "frolicked",
     )
 
     private val SUBJECTS = listOf("I", "you", "he / she / one", "we", "you", "they")
@@ -305,9 +311,56 @@ object EnglishVerbGloss {
             VerbTense.FuturAnterieur -> "$subj will have $pp"
             VerbTense.Subjonctif -> "(that) $subj $presForm"
             VerbTense.SubjonctifPasse -> "(that) $subj $havePres $pp"
-            VerbTense.PasseRecent -> "$subj just $pastBe"
+            VerbTense.PasseRecent -> "$subj $havePres just $pp"
             VerbTense.PasseSimple -> "$subj $pastBe"
             VerbTense.Imperatif -> "$base!"
+        }
+    }
+
+    /**
+     * Other English wordings of the same line that a typed answer may use, without the subject: the
+     * progressive for the present (« je mange », I am eating), the progressive and the simple past
+     * for the imparfait (« je mangeais », I was eating; « je savais », I knew), and "just ate" for
+     * the passé récent. They are accepted, not shown: "I am knowing" is not English.
+     */
+    fun alsoAccepted(gloss: String?, tense: VerbTense, personIndex: Int, impersonal: Boolean = false): List<String> {
+        val raw = cleanGloss(gloss) ?: return emptyList()
+        val parts = raw.split(' ', limit = 2)
+        val verb = parts[0].lowercase()
+        if (verb.isEmpty() || !verb.all { it.isLetter() || it == '-' } || verb == "can" || verb == "must") return emptyList()
+        val idx = if (impersonal) 2 else personIndex.coerceIn(0, 5)
+        val tail = parts.getOrNull(1)?.takeIf { it.isNotEmpty() }?.let { " " + it.replace("oneself", REFL_OBJ[idx]) }.orEmpty()
+        val untruth = gloss.orEmpty().contains("untrue", ignoreCase = true)
+        val isBe = verb == "be"
+        val wasWere = if (idx == 0 || idx == 2) "was" else "were"
+        val past = when {
+            isBe -> wasWere
+            untruth && verb == "lie" -> "lied"
+            else -> pastTense(verb)
+        } + tail
+        val amIsAre = when (idx) {
+            0 -> "am"
+            2 -> "is"
+            else -> "are"
+        }
+        val ing = ingForm(verb) + tail
+        return when (tense) {
+            VerbTense.Present -> if (isBe) emptyList() else listOf("$amIsAre $ing")
+            VerbTense.Imparfait -> if (isBe) listOf("used to be$tail") else listOf("$wasWere $ing", past)
+            VerbTense.PasseRecent -> listOf("just $past")
+            else -> emptyList()
+        }
+    }
+
+    private fun ingForm(verb: String): String {
+        lookupIrregular(verb)?.ing?.let { return it }
+        val last = verb.substringAfterLast('-')
+        DOUBLE_PAST[last]?.let { return verb.dropLast(last.length) + it.removeSuffix("ed") + "ing" }
+        return when {
+            doublesLastLetter(verb) -> verb + verb.last() + "ing"
+            verb.endsWith("ie") -> verb.dropLast(2) + "ying"
+            verb.endsWith("e") && !verb.endsWith("ee") && !verb.endsWith("ye") && !verb.endsWith("oe") -> verb.dropLast(1) + "ing"
+            else -> verb + "ing"
         }
     }
 

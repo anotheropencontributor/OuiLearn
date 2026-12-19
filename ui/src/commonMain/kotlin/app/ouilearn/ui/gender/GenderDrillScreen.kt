@@ -454,6 +454,9 @@ private fun EndingsFlashcardScreen(
                                         rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) },
                                         style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
                                     )
+                                    rule.note?.let { note ->
+                                        Text(fr(if (frenchUi()) note.fr else note.en), style = MaterialTheme.typography.bodyMedium)
+                                    }
                                     if (rule.exceptions.isNotEmpty()) {
                                         Text(
                                             stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }),
@@ -691,7 +694,7 @@ private fun reason(file: GenderFile, question: GenderQuestion, french: Boolean):
         val (lead, meaning) = if (question.gender == NounGender.Masculine) "Le ${d.term}" to masculine else "La ${d.term}" to feminine
         return boldPart(text, lead, meaning)
     }
-    return AnnotatedString(ruleReason(file, question))
+    return AnnotatedString(ruleReason(file, question, french))
 }
 
 /** [text] with the part from [lead] to the end of [meaning] after it in bold, or plain if either is missing. */
@@ -707,10 +710,10 @@ fun boldPart(text: String, lead: String, meaning: String): AnnotatedString {
 }
 
 @Composable
-private fun ruleReason(file: GenderFile, question: GenderQuestion): String {
+private fun ruleReason(file: GenderFile, question: GenderQuestion, french: Boolean): String {
     val hint = GenderTrainer.hint(file, question.term, question.gender) ?: return stringResource(Res.string.gender_no_rule)
     val rule = hint.rule
-    return when {
+    val sentence = when {
         !hint.follows && question.gender == NounGender.Masculine -> stringResource(Res.string.gender_exception_m, rule.ending)
         !hint.follows -> stringResource(Res.string.gender_exception_f, rule.ending)
         rule.gender == NounGender.Masculine && rule.strength == Strength.Always -> stringResource(Res.string.gender_rule_always_m, rule.ending)
@@ -718,6 +721,8 @@ private fun ruleReason(file: GenderFile, question: GenderQuestion): String {
         rule.strength == Strength.Always -> stringResource(Res.string.gender_rule_always_f, rule.ending)
         else -> stringResource(Res.string.gender_rule_usually_f, rule.ending)
     }
+    // For -eur, what the noun means says more than the ending does, so that rule comes after it.
+    return rule.note?.let { sentence + " " + fr(if (french) it.fr else it.en) } ?: sentence
 }
 
 @Composable

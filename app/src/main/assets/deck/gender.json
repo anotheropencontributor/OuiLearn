@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "license": "CC BY-SA 4.0",
  "endings": [
   {
@@ -175,6 +175,12 @@
      "gender": "m",
      "en": "liver",
      "fr": "organe qui filtre le sang"
+    },
+    {
+     "term": "cookie",
+     "gender": "m",
+     "en": "cookie (biscuit)",
+     "fr": "biscuit rond aux pépites de chocolat"
     }
    ]
   },
@@ -247,6 +253,12 @@
      "gender": "m",
      "en": "field, estate",
      "fr": "secteur, ou propriété"
+    },
+    {
+     "term": "moine",
+     "gender": "m",
+     "en": "monk",
+     "fr": "religieux qui vit dans un monastère"
     }
    ]
   },
@@ -583,6 +595,10 @@
     "bonheur",
     "moteur"
    ],
+   "note": {
+    "en": "Jobs and machines in -eur are masculine (le facteur, le moteur). Qualities and feelings are feminine (la hauteur, la peur), except le bonheur, le malheur and l’honneur.",
+    "fr": "Les noms de métiers et de machines en -eur sont masculins (le facteur, le moteur). Les noms de qualités et de sentiments sont féminins (la hauteur, la peur), sauf le bonheur, le malheur et l’honneur."
+   },
    "exceptions": [
     {
      "term": "peur",
@@ -631,6 +647,60 @@
      "gender": "f",
      "en": "value",
      "fr": "ce que vaut une chose"
+    },
+    {
+     "term": "horreur",
+     "gender": "f",
+     "en": "horror",
+     "fr": "ce qu’on ressent devant une chose affreuse"
+    },
+    {
+     "term": "humeur",
+     "gender": "f",
+     "en": "mood",
+     "fr": "état d’esprit du moment"
+    },
+    {
+     "term": "hauteur",
+     "gender": "f",
+     "en": "height",
+     "fr": "dimension de bas en haut"
+    },
+    {
+     "term": "longueur",
+     "gender": "f",
+     "en": "length",
+     "fr": "distance d’un bout à l’autre"
+    },
+    {
+     "term": "largeur",
+     "gender": "f",
+     "en": "width",
+     "fr": "dimension d’un côté à l’autre"
+    },
+    {
+     "term": "profondeur",
+     "gender": "f",
+     "en": "depth",
+     "fr": "distance de la surface au fond"
+    },
+    {
+     "term": "douceur",
+     "gender": "f",
+     "en": "softness, gentleness",
+     "fr": "qualité de ce qui est doux"
+    },
+    {
+     "term": "rumeur",
+     "gender": "f",
+     "en": "rumour",
+     "fr": "nouvelle qui circule sans preuve"
+    },
+    {
+     "term": "faveur",
+     "gender": "f",
+     "en": "favour",
+     "fr": "avantage accordé à quelqu’un"
     }
    ]
   }

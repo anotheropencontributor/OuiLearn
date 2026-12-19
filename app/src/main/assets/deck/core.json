@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 25,
+ "version": 26,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -152,7 +152,7 @@
    "term": "ce n'est que",
    "en": [
     "it's only",
-    "not until (ce n'est qu'à… que)"
+    "not until"
    ],
    "pos": "locution",
    "examples": [
@@ -801,7 +801,7 @@
    "pos": "conjonction",
    "examples": [
     {
-     "fr": "Il est parti sans que personne ne le remarque.",
+     "fr": "Il est parti sans que personne le remarque.",
      "en": "He left without anyone noticing."
     }
    ],
@@ -1287,9 +1287,6 @@
     },
     {
      "term": "à l'inverse"
-    },
-    {
-     "term": "au contraire"
     }
    ],
    "uses": [
@@ -2252,7 +2249,13 @@
    "examples": [
     {
      "fr": "J'ai la flemme de faire la vaisselle.",
-     "en": "I can't be bothered to do the dishes."
+     "en": "I can't be bothered to do the dishes.",
+     "region": "fr"
+    },
+    {
+     "fr": "Je n'ai pas le goût de faire la vaisselle.",
+     "en": "I don't feel like doing the dishes.",
+     "region": "qc"
     }
    ],
    "variants": [
@@ -3355,8 +3358,8 @@
    "term": "c'est plate",
    "en": [
     "it's boring",
-    "that's too bad",
-    "what a drag"
+    "what a drag",
+    "that's too bad"
    ],
    "register": "familier",
    "region": "qc",
@@ -3370,6 +3373,11 @@
      "fr": "C'est plate que tu puisses pas venir.",
      "en": "Too bad you can't come.",
      "region": "qc"
+    },
+    {
+     "fr": "Encore une réunion ce soir ? C'est barbant.",
+     "en": "Another meeting tonight? What a drag.",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -3410,6 +3418,11 @@
      "fr": "Je suis tannée de l'hiver.",
      "en": "I'm sick of winter.",
      "region": "qc"
+    },
+    {
+     "fr": "J'en ai assez de l'hiver.",
+     "en": "I'm sick of winter.",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -3486,6 +3499,11 @@
      "fr": "Il a payé deux mille piasses pour ce char-là ? Il s'est fait passer un sapin.",
      "en": "He paid two grand for that car? He got taken for a ride.",
      "region": "qc"
+    },
+    {
+     "fr": "Il a payé deux mille euros pour cette voiture ? Il s'est fait rouler.",
+     "en": "He paid two thousand euros for that car? He's been had.",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -3588,6 +3606,11 @@
      "fr": "On a fait du pouce jusqu'à Rimouski.",
      "en": "We hitchhiked to Rimouski.",
      "region": "qc"
+    },
+    {
+     "fr": "On a fait de l'auto-stop jusqu'à Marseille.",
+     "en": "We hitchhiked to Marseille.",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -3804,6 +3827,11 @@
      "fr": "Mon père était en beau fusil quand il a vu l'auto.",
      "en": "My dad was furious when he saw the car.",
      "region": "qc"
+    },
+    {
+     "fr": "Mon père était furax quand il a vu la voiture.",
+     "en": "My dad was furious when he saw the car.",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -3894,6 +3922,11 @@
      "fr": "Inquiète-toi pas, on a du temps en masse.",
      "en": "Don't worry, we've got loads of time.",
      "region": "qc"
+    },
+    {
+     "fr": "T'inquiète, on a un max de temps.",
+     "en": "Don't worry, we've got loads of time.",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -3932,6 +3965,11 @@
      "fr": "Après quarante ans au bureau, il accroche ses patins.",
      "en": "After forty years at the office, he's hanging up his skates.",
      "region": "qc"
+    },
+    {
+     "fr": "Après vingt ans de carrière, il raccroche les crampons.",
+     "en": "After a twenty-year career, he's hanging up his boots.",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -6709,6 +6747,11 @@
      "fr": "Ton vol est annulé ? C'est poche.",
      "en": "Your flight's cancelled? That sucks.",
      "region": "qc"
+    },
+    {
+     "fr": "Ton vol est annulé ? C'est nul.",
+     "en": "Your flight's cancelled? That sucks.",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -7608,7 +7651,7 @@
    ],
    "examples": [
     {
-     "fr": "Je vous tiendrai au courant dès que j'en sais plus.",
+     "fr": "Je vous tiendrai au courant dès que j'en saurai plus.",
      "en": "I'll keep you posted as soon as I know more."
     }
    ],
@@ -7872,7 +7915,7 @@
   {
    "id": "ca-me-gonfle",
    "type": "expression",
-   "level": "B2",
+   "level": "A2",
    "term": "ça m'énerve",
    "en": [
     "it annoys me",
@@ -8277,7 +8320,7 @@
      "en": "A coffee, please."
     }
    ],
-   "notes": "Vous with strangers or several people, te with friends and family. In Belgium, s'il vous plaît can also mean 'here you are'.",
+   "notes": "Vous with strangers or several people, te with friends and family.",
    "uses": [
     "order",
     "politeness"
@@ -8938,9 +8981,10 @@
    "level": "B1",
    "term": "se mettre à",
    "en": [
-    "to start, to begin to (doing something)"
+    "to start (doing something)",
+    "to begin to"
    ],
-   "note": "Followed by an infinitive or a noun: il s'est mis à pleuvoir, it started to rain; chacun se mit à travailler, everyone set to work.",
+   "notes": "Followed by an infinitive or a noun: il s'est mis à pleuvoir, it started to rain; chacun se mit à travailler, everyone set to work.",
    "examples": [
     {
      "fr": "Tout à coup, il s'est mis à pleuvoir.",
@@ -9372,7 +9416,7 @@
      "en": "Drop it, he won't change his mind."
     }
    ],
-   "notes": "Verlan for laisser tomber. 1970s verlan, made famous by Renaud's song « Laisse béton » (1977). Everyone knows it, but it now sounds dated or jokey."
+   "notes": "Verlan for laisser tomber, made famous by Renaud's song « Laisse béton » (1977). Everyone knows it, but it now sounds dated or jokey."
   },
   {
    "id": "fr-un-truc-de-ouf",
@@ -9857,7 +9901,13 @@
    "examples": [
     {
      "fr": "On va prendre une marche au parc après le dîner.",
-     "en": "We're going for a walk in the park after lunch."
+     "en": "We're going for a walk in the park after lunch.",
+     "region": "qc"
+    },
+    {
+     "fr": "On va faire une promenade au parc après le déjeuner.",
+     "en": "We're going for a walk in the park after lunch.",
+     "region": "fr"
     }
    ]
   },
@@ -9879,7 +9929,13 @@
    "examples": [
     {
      "fr": "Je dois faire l'épicerie avant de rentrer.",
-     "en": "I have to do the grocery shopping before going home."
+     "en": "I have to do the grocery shopping before going home.",
+     "region": "qc"
+    },
+    {
+     "fr": "Je dois faire les courses avant de rentrer.",
+     "en": "I have to do the grocery shopping before going home.",
+     "region": "fr"
     }
    ]
   },
@@ -9901,7 +9957,13 @@
    "examples": [
     {
      "fr": "N'oublie pas de barrer la porte en partant.",
-     "en": "Don't forget to lock the door when leaving."
+     "en": "Don't forget to lock the door when leaving.",
+     "region": "qc"
+    },
+    {
+     "fr": "N'oublie pas de fermer la porte à clé en partant.",
+     "en": "Don't forget to lock the door when leaving.",
+     "region": "fr"
     }
    ]
   },
@@ -9972,7 +10034,13 @@
    "examples": [
     {
      "fr": "Ben voyons, tu peux pas être sérieux !",
-     "en": "Come on, you can't be serious!"
+     "en": "Come on, you can't be serious!",
+     "region": "qc"
+    },
+    {
+     "fr": "Mais enfin, tu ne peux pas être sérieux !",
+     "en": "Come on, you can't be serious!",
+     "region": "fr"
     }
    ],
    "notes": "In Québec it can also be a warm \"of course!\": « Ben voyons, ça me fait plaisir ! »"
@@ -10017,7 +10085,13 @@
    "examples": [
     {
      "fr": "Tu es de bonne heure aujourd'hui !",
-     "en": "You're early today!"
+     "en": "You're early today!",
+     "region": "qc"
+    },
+    {
+     "fr": "Tu es en avance aujourd'hui !",
+     "en": "You're early today!",
+     "region": "fr"
     }
    ]
   },
@@ -11631,7 +11705,13 @@
    "examples": [
     {
      "fr": "Avant mon entrevue, j'avais des papillons dans l'estomac.",
-     "en": "Before my interview, I had butterflies in my stomach."
+     "en": "Before my interview, I had butterflies in my stomach.",
+     "region": "qc"
+    },
+    {
+     "fr": "Avant mon entretien, j'avais des papillons dans le ventre.",
+     "en": "Before my interview, I had butterflies in my stomach.",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -11651,13 +11731,20 @@
    "level": "C1",
    "term": "niaiser avec la puck",
    "en": [
-    "to dither, to waste time"
+    "to dither",
+    "to shilly-shally"
    ],
    "register": "familier",
    "examples": [
     {
      "fr": "Arrête de niaiser avec la puck et décide-toi !",
-     "en": "Stop dithering and make up your mind!"
+     "en": "Stop dithering and make up your mind!",
+     "region": "qc"
+    },
+    {
+     "fr": "Arrête de te tâter et décide-toi !",
+     "en": "Stop dithering and make up your mind!",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -11971,13 +12058,14 @@
    "level": "B2",
    "term": "mettre son grain de sel",
    "en": [
-    "to put in one's two cents"
+    "to stick one's oar in",
+    "to butt in with one's opinion"
    ],
    "register": "familier",
    "examples": [
     {
      "fr": "Il faut toujours qu'il mette son grain de sel.",
-     "en": "He always has to put in his two cents."
+     "en": "He always has to stick his oar in."
     }
    ],
    "tags": [
@@ -12174,7 +12262,8 @@
    "level": "B2",
    "term": "avoir les yeux plus gros que le ventre",
    "en": [
-    "to bite off more than one can chew"
+    "to have eyes bigger than one's stomach",
+    "to take on more than one can manage"
    ],
    "examples": [
     {
@@ -13713,7 +13802,7 @@
    "examples": [
     {
      "fr": "J'étais malade, c'est pour ça que je n'ai pas appelé.",
-     "en": "I was sick, that's why I didn't call."
+     "en": "I was ill, that's why I didn't call."
     }
    ],
    "synonyms": [
@@ -14568,7 +14657,8 @@
    "notes": "Après tout gives a last reason that settles it. Puisque gives a reason the listener already knows and accepts.",
    "uses": [
     "concede",
-    "opinion"
+    "opinion",
+    "cause"
    ]
   },
   {
@@ -14838,8 +14928,8 @@
    "pos": "loc. prépositive",
    "examples": [
     {
-     "fr": "Range tes affaires de manière à trouver tout facilement.",
-     "en": "Put your things away so as to find everything easily."
+     "fr": "Range tes affaires de manière à tout retrouver facilement.",
+     "en": "Put your things away so that you can find everything easily."
     }
    ],
    "synonyms": [
@@ -16190,7 +16280,7 @@
   {
    "id": "rien-ne-sert-de",
    "type": "construction",
-   "level": "A2",
+   "level": "B2",
    "term": "rien ne sert de + infinitif",
    "en": [
     "there's no point (doing)",
@@ -16207,7 +16297,7 @@
   {
    "id": "partir-a-point",
    "type": "expression",
-   "level": "A2",
+   "level": "B2",
    "term": "partir à point",
    "en": [
     "to set off in good time"
@@ -16223,7 +16313,7 @@
   {
    "id": "mieux-vaut",
    "type": "construction",
-   "level": "A2",
+   "level": "B1",
    "term": "mieux vaut",
    "en": [
     "it's better to",
@@ -16409,7 +16499,7 @@
   {
    "id": "sans-autre-forme-de-proces",
    "type": "expression",
-   "level": "B1",
+   "level": "C1",
    "term": "sans autre forme de procès",
    "en": [
     "without further ado"
@@ -16426,7 +16516,7 @@
   {
    "id": "raison-du-plus-fort",
    "type": "expression",
-   "level": "B1",
+   "level": "B2",
    "term": "la raison du plus fort est toujours la meilleure",
    "en": [
     "might is right"
@@ -16489,7 +16579,7 @@
   {
    "id": "nuit-et-jour",
    "type": "expression",
-   "level": "B2",
+   "level": "B1",
    "term": "nuit et jour",
    "en": [
     "night and day",
@@ -16522,7 +16612,7 @@
   {
    "id": "a-peu-pres",
    "type": "expression",
-   "level": "B2",
+   "level": "A2",
    "term": "à peu près",
    "en": [
     "roughly",
@@ -16555,7 +16645,7 @@
   {
    "id": "sans-doute",
    "type": "expression",
-   "level": "B2",
+   "level": "A2",
    "term": "sans doute",
    "en": [
     "probably",
@@ -16638,7 +16728,7 @@
   {
    "id": "sans-raison",
    "type": "expression",
-   "level": "B2",
+   "level": "A2",
    "term": "sans raison",
    "en": [
     "for no reason"
@@ -16689,7 +16779,7 @@
   {
    "id": "depuis-quelque-temps",
    "type": "expression",
-   "level": "B2",
+   "level": "B1",
    "term": "depuis quelque temps",
    "en": [
     "for some time now",
@@ -16806,7 +16896,7 @@
   {
    "id": "en-plein",
    "type": "expression",
-   "level": "B2",
+   "level": "B1",
    "term": "en plein / en pleine",
    "en": [
     "in the middle of",
@@ -16839,7 +16929,7 @@
   {
    "id": "y-compris",
    "type": "expression",
-   "level": "B2",
+   "level": "B1",
    "term": "y compris",
    "en": [
     "including"
@@ -16956,7 +17046,7 @@
   {
    "id": "servir-de",
    "type": "construction",
-   "level": "C1",
+   "level": "B1",
    "term": "servir de",
    "en": [
     "to serve as",
@@ -16973,7 +17063,7 @@
   {
    "id": "de-suite",
    "type": "expression",
-   "level": "C1",
+   "level": "B1",
    "term": "de suite",
    "en": [
     "in a row",
@@ -16990,7 +17080,7 @@
   {
    "id": "a-carreaux",
    "type": "expression",
-   "level": "C1",
+   "level": "A2",
    "term": "à carreaux",
    "en": [
     "checked"
@@ -17006,7 +17096,7 @@
   {
    "id": "etre-tente-de",
    "type": "expression",
-   "level": "C1",
+   "level": "B2",
    "term": "être tenté de",
    "en": [
     "to be tempted to"
@@ -17021,7 +17111,7 @@
   {
    "id": "rendre-service",
    "type": "expression",
-   "level": "C1",
+   "level": "A2",
    "term": "rendre service (à qqn)",
    "en": [
     "to do (someone) a favour",
@@ -17702,7 +17792,7 @@
    "pos": "loc. prépositive",
    "examples": [
     {
-     "fr": "Elle prend des cours d'anglais en vue de son départ à Londres.",
+     "fr": "Elle prend des cours d'anglais en vue de son départ pour Londres.",
      "en": "She's taking English lessons in preparation for her move to London."
     },
     {
@@ -18327,7 +18417,7 @@
     },
     {
      "fr": "Où qu'on regarde, il y a des travaux.",
-     "en": "Wherever you look, there's roadwork."
+     "en": "Wherever you look, there are roadworks."
     }
    ],
    "notes": "Like quoi que and qui que, it takes the subjunctive."

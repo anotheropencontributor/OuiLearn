@@ -12,6 +12,7 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.text.EnglishVerbGloss
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbTense
@@ -19,6 +20,7 @@ import app.ouilearn.core.text.WordForms
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -333,5 +335,58 @@ class FrenchConjugatorTest {
             }
         }
         assertTrue(issues.isEmpty(), "EnglishVerbGloss issues (${issues.size}):\n${issues.take(25).joinToString("\n")}")
+    }
+
+    @Test
+    fun otherSpellingsAndAuxiliaries() {
+        fun others(verb: String, tense: VerbTense, person: Int) = FrenchConjugator.alternatives(verb, tense, person)
+        assertEquals(listOf("paye"), others("payer", VerbTense.Present, 0))
+        assertEquals(listOf("payent"), others("payer", VerbTense.Present, 5))
+        assertEquals(emptyList(), others("payer", VerbTense.Present, 3))
+        assertEquals(listOf("payerais"), others("payer", VerbTense.Conditionnel, 0))
+        assertEquals(listOf("me paye"), others("se payer", VerbTense.Present, 0))
+        // Verbs in -oyer and -uyer only change the y.
+        assertEquals(emptyList(), others("envoyer", VerbTense.Present, 0))
+        assertEquals(emptyList(), others("essuyer", VerbTense.Present, 0))
+        assertEquals(listOf("assois"), others("asseoir", VerbTense.Present, 0))
+        assertEquals(listOf("assoit"), others("asseoir", VerbTense.Present, 2))
+        assertEquals(listOf("assoyez"), others("asseoir", VerbTense.Present, 4))
+        assertEquals(listOf("assoient"), others("asseoir", VerbTense.Present, 5))
+        assertEquals(listOf("assoirai"), others("asseoir", VerbTense.FuturSimple, 0))
+        assertEquals(listOf("assoyais"), others("asseoir", VerbTense.Imparfait, 0))
+        assertEquals(listOf("assois-toi"), others("s'asseoir", VerbTense.Imperatif, 0))
+        // The participle is the same in both.
+        assertEquals(emptyList(), others("asseoir", VerbTense.PasseCompose, 0))
+        assertEquals(listOf("puis"), others("pouvoir", VerbTense.Present, 0))
+        assertEquals(emptyList(), others("pouvoir", VerbTense.Present, 1))
+        // Avoir is right for monter only with an object, which the drill's questions don't have.
+        assertEquals(emptyList(), others("monter", VerbTense.PasseCompose, 0))
+        assertTrue(FrenchConjugator.takesAvoirWithObject("monter"))
+        assertFalse(FrenchConjugator.takesAvoirWithObject("aller"))
+    }
+
+    @Test
+    fun englishPastFormsThatDoubleOrAreIrregular() {
+        fun said(gloss: String, tense: VerbTense) = EnglishVerbGloss.translate(gloss, tense, 0)
+        assertEquals("I allotted / have allotted", said("to allot", VerbTense.PasseCompose))
+        assertEquals("I zigzagged / have zigzagged", said("to zigzag", VerbTense.PasseCompose))
+        assertEquals("I have just formatted", said("to format", VerbTense.PasseRecent))
+        assertEquals("I sublet / have sublet", said("to sublet", VerbTense.PasseCompose))
+        assertEquals("I prepaid / have prepaid", said("to prepay", VerbTense.PasseCompose))
+        assertTrue("was frolicking" in EnglishVerbGloss.alsoAccepted("to frolic", VerbTense.Imparfait, 0))
+        assertTrue("am incurring" in EnglishVerbGloss.alsoAccepted("to incur", VerbTense.Present, 0))
+    }
+
+    @Test
+    fun verbsWithFewFormsAreKnownAsSuch() {
+        for (verb in listOf("advenir", "résulter", "incomber", "urger")) assertTrue(FrenchConjugator.thirdPersonOnly(verb), verb)
+        assertFalse(FrenchConjugator.thirdPersonOnly("venir"))
+        assertFalse(FrenchConjugator.thirdPersonOnly("arriver"))
+        // « poindre » is hardly used outside « il point » and « poindra », so it is left to the dictionary.
+        assertNull(FrenchConjugator.conjugate("poindre"))
+        // « renaître » goes like naître, with être, though its compound tenses are hardly used.
+        assertEquals("je suis rené", FrenchConjugator.conjugate("renaître")!!.tenses[VerbTense.PasseCompose]!![0].spoken)
+        assertTrue(FrenchConjugator.compoundTensesUnused("renaître"))
+        assertFalse(FrenchConjugator.compoundTensesUnused("naître"))
     }
 }

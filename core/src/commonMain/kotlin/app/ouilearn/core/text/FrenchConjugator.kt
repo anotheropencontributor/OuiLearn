@@ -91,7 +91,23 @@ object FrenchConjugator {
         "partir", "passer", "rentrer", "rester", "retourner", "revenir", "sortir", "tomber",
         "venir", "apparaître", "parvenir", "intervenir", "repartir", "redevenir", "ressortir",
         "retomber", "décéder", "redescendre", "remonter", "survenir", "advenir", "provenir",
+        "renaître",
     )
+
+    /**
+     * Verbs of movement that take avoir when they have an object: « j'ai monté les valises »,
+     * « elle a sorti le chien », « il a passé un an à Lyon ». The drill asks them in their sense of
+     * movement (to go up), so there avoir is wrong, and the feedback says when it is right.
+     */
+    private val AVOIR_WITH_OBJECT = setOf(
+        "monter", "descendre", "sortir", "entrer", "rentrer", "retourner", "passer",
+        "remonter", "redescendre", "ressortir",
+    )
+
+    /** Verbs used only for things and events, so only with il, elle, ils and elles: « il en résulte », « il advint que ». */
+    private val THIRD_PERSON_ONLY = setOf("advenir", "résulter", "incomber", "urger")
+
+    private val NO_COMPOUND_TENSES = setOf("renaître")
 
     /**
      * Reflexive verbs whose se is an indirect object (plaire à soi), so the participle never agrees:
@@ -107,7 +123,7 @@ object FrenchConjugator {
         "haïr", "faillir", "défaillir", "clore", "éclore", "choir", "déchoir", "échoir",
         "gésir", "ouïr", "quérir", "traire", "abstraire", "distraire", "extraire", "soustraire",
         "braire", "frire", "paître", "repaître", "saillir", "asservir", "bouillir", "débouillir",
-        "absoudre", "dissoudre", "foutre", "maudire", "bruire", "luire", "reluire",
+        "absoudre", "dissoudre", "foutre", "maudire", "bruire", "luire", "reluire", "poindre",
     )
 
     /** -eler / -eter verbs that double the consonant (appeler -> appelle, jeter -> jette). */
@@ -145,8 +161,52 @@ object FrenchConjugator {
     private val AUX_ETRE_COND = listOf("serais", "serais", "serait", "serions", "seriez", "seraient")
     private val AUX_AVOIR_SUBJ = listOf("aie", "aies", "ait", "ayons", "ayez", "aient")
     private val AUX_ETRE_SUBJ = listOf("sois", "sois", "soit", "soyons", "soyez", "soient")
+
+    /** « j'assieds » to « j'assois », « nous asseyons » to « nous assoyons », « j'assiérai » to « j'assoirai ». */
+    private val ASSEOIR_IN_OI = listOf(
+        Regex("assiér") to "assoir",
+        Regex("assieds") to "assois",
+        Regex("assied(?![a-zé])") to "assoit",
+        Regex("asseye(s|nt)(?![a-zé])") to "assoie$1",
+        Regex("asseye(?![a-zé])") to "assoie",
+        Regex("assey") to "assoy",
+    )
     private val ALLER_PRES = listOf("vais", "vas", "va", "allons", "allez", "vont")
     private val VENIR_PRES = listOf("viens", "viens", "vient", "venons", "venez", "viennent")
+
+    /** Whether [infinitive] takes avoir with a direct object: « je suis monté », but « j'ai monté les valises ». */
+    fun takesAvoirWithObject(infinitive: String): Boolean = baseOf(infinitive) in AVOIR_WITH_OBJECT
+
+    /**
+     * Whether the compound tenses of [infinitive] are out of use: the Académie says « rené » and the
+     * compound tenses of « renaître » are hardly used any more.
+     */
+    fun compoundTensesUnused(infinitive: String): Boolean = baseOf(infinitive) in NO_COMPOUND_TENSES
+
+    /** Whether [infinitive] is only used in the third person, such as « advenir » and « résulter ». */
+    fun thirdPersonOnly(infinitive: String): Boolean = baseOf(infinitive) in THIRD_PERSON_ONLY
+
+    private fun baseOf(term: String): String = REFLEXIVE.replace(term.trim(), "").trim().lowercase()
+
+    /**
+     * The other correct ways to write the line for [person] in [tense], each written like the line's
+     * own form (« me paye », « assois-toi »): the second spelling of verbs in -ayer, the second
+     * conjugation of asseoir and « je puis ».
+     */
+    fun alternatives(infinitive: String, tense: VerbTense, person: Int): List<String> {
+        val table = conjugate(infinitive) ?: return emptyList()
+        val form = table.tenses[tense]?.getOrNull(person)?.form ?: return emptyList()
+        val base = baseOf(infinitive)
+        val out = ArrayList<String>(1)
+        if (base.endsWith("ayer")) {
+            // « paie », « paierai », « paient » are also « paye », « payerai », « payent ».
+            val stem = base.dropLast(2)
+            out += form.replace(stem.dropLast(1) + "ie", stem + "e")
+        }
+        if (base == "asseoir") out += ASSEOIR_IN_OI.fold(form) { text, (pattern, to) -> pattern.replace(text, to) }
+        if (base == "pouvoir" && tense == VerbTense.Present && person == 0) out += form.replace("peux", "puis")
+        return out.filter { it != form }.distinct()
+    }
 
     fun conjugate(term: String, pos: String? = "verbe"): VerbConjugation? {
         if (pos == null || !pos.lowercase().startsWith("verb")) return null

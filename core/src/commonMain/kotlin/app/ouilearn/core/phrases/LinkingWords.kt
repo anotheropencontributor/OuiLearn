@@ -48,7 +48,7 @@ object LinkingWords {
         "lorsque" to (Level.B1 to setOf(Time)),
         "tandis que" to (Level.B1 to setOf(Contrast, Time)),
         "dès que" to (Level.B1 to setOf(Time)),
-        "depuis que" to (Level.B1 to setOf(Time, Cause)),
+        "depuis que" to (Level.B1 to setOf(Time)),
         "avant que" to (Level.B1 to setOf(Time)),
         "jusqu'à ce que" to (Level.B1 to setOf(Time)),
         "ainsi que" to (Level.B1 to setOf(Addition)),

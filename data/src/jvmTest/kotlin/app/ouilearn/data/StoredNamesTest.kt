@@ -60,10 +60,13 @@ class StoredNamesTest {
     }
 
     @Test
-    fun activityCounts() = assertEquals(
-        listOf("gender_right", "mistake_drills", "situation_drills", "conjugation_right", "expressions_right", "constructions_right", "linking_right"),
-        ActivityProgress.toCounts(ActivityProgress.State()).keys.toList(),
-    )
+    fun activityCounts() {
+        assertEquals(
+            listOf("gender_right", "mistake_drills", "situation_drills", "conjugation_right", "expressions_right", "constructions_right", "linking_right"),
+            ActivityProgress.toCounts(ActivityProgress.State()).keys.toList(),
+        )
+        assertEquals("goal_checked", ActivityProgress.GOAL_CHECKED)
+    }
 
     @Test
     fun lastActivities() = assertEquals(

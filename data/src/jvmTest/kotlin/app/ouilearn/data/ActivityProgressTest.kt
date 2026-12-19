@@ -85,6 +85,18 @@ class ActivityProgressTest {
     }
 
     @Test
+    fun everyRoutineDayIsKept() = runBlocking {
+        // "Days the whole routine was done" counts them all, and the routine streak can pass a year.
+        val days = (1L..1_000L).toList()
+        progress.replacing { activity.replace(BackupActivity(routineDays = days)) }
+        assertEquals(1_000, activity.routineDays.value.size)
+        activity.recordRoutineDone(1_001L)
+        val again = reopen()
+        assertEquals((1L..1_001L).toSet(), again.routineDays.value)
+        assertEquals((1L..1_001L).toList(), again.export().routineDays)
+    }
+
+    @Test
     fun aRestoreKeepsTodaysCountsAndARenameMovesReadings() = runBlocking {
         activity.recordGenderRight()
         progress.replacing { activity.replace(BackupActivity(listOf("old-text"), genderRight = 7, routineDays = listOf(1L, 2L))) }

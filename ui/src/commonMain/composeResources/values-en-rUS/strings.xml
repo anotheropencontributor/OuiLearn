@@ -164,7 +164,10 @@
     <string name="interval_hours">%1$d h</string>
     <string name="interval_days">%1$d d</string>
     <string name="interval_months">%1$d mo</string>
-    <string name="interval_years">%1$s y</string>
+    <plurals name="interval_years">
+        <item quantity="one">%1$s y</item>
+        <item quantity="other">%1$s y</item>
+    </plurals>
 
     <string name="verdict_correct">Correct</string>
     <string name="verdict_accents">Right word, check the accents: %1$s</string>
@@ -1134,7 +1137,7 @@
     <string name="info_situations_title">Situations</string>
     <string name="info_situations_body">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Tap one to open it, or add it to your new cards. The drill asks you to pick the right one for who you’re talking to.</string>
     <string name="info_reading_title">Reading</string>
-    <string name="info_reading_body">Stories, poems, speeches, essays and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few songs at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Tap any word for its meaning, gender and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
+    <string name="info_reading_body">Stories, poems, speeches, essays and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Tap any word for its meaning, gender and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="info_easier_title">Easier words</string>
     <string name="info_easier_body">Words below your level that you haven’t sorted yet. Sort them one by one, or pick from a list. Words you know stop coming up; the ones you don’t go first in your new cards. You can also let a few of them join your new cards each day.</string>
     <string name="info_mistakes_title">Common mistakes</string>
@@ -1445,7 +1448,7 @@
     <string name="settings_mark_words_summary_click">A dashed line under words at or above your level that you haven’t learned yet, in lessons, situations and reading. Click any word to see what it means.</string>
     <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The ones that fit your level and the words you already know are picked for you, but every lesson is open. Click a word in an example to see what it means and add it to your new cards. “Practice it”, after the examples, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
     <string name="info_situations_body_click">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Click one to open it, or add it to your new cards. The drill asks you to pick the right one for who you’re talking to.</string>
-    <string name="info_reading_body_click">Stories, poems, speeches, essays and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few songs at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Click any word for its meaning, gender and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
+    <string name="info_reading_body_click">Stories, poems, speeches, essays and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Click any word for its meaning, gender and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="reading_intro_click">Stories, poems, speeches and laws by level, from simple retellings to the originals. Pick a level, search or filter, and click a word to see what it means.</string>
     <string name="reading_tap_hint_click">Click a word for its meaning. Click the speaker to hear a paragraph.</string>
     <string name="settings_reminder_help_open">Only while OuiLearn is open, and only if you haven’t met your goal and cards are waiting</string>

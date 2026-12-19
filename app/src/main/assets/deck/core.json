@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 26,
+ "version": 27,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -562,9 +562,6 @@
      "term": "il y a lieu de + infinitif",
      "register": "soutenu"
     }
-   ],
-   "uses": [
-    "surprise"
    ]
   },
   {
@@ -2114,9 +2111,6 @@
      "term": "être donné",
      "register": "familier"
     }
-   ],
-   "uses": [
-    "surprise"
    ]
   },
   {
@@ -3398,7 +3392,6 @@
    ],
    "notes": "Plate is pronounced like « platte » and has the same form in the masculine and feminine: un film plate, une soirée plate.",
    "uses": [
-    "surprise",
     "sympathy"
    ]
   },
@@ -14992,8 +14985,7 @@
    ],
    "notes": "Il faut + infinitive is general (il faut manger); il faut que names who must.",
    "uses": [
-    "advise",
-    "order"
+    "advise"
    ]
   },
   {
@@ -15049,8 +15041,7 @@
    ],
    "notes": "Il suffit que + subjunctive names the person: il suffit que tu signes ici.",
    "uses": [
-    "advise",
-    "help"
+    "advise"
    ]
   },
   {
@@ -15074,8 +15065,7 @@
     }
    ],
    "uses": [
-    "advise",
-    "order"
+    "advise"
    ]
   },
   {
@@ -15307,10 +15297,7 @@
      "en": "He made me laugh."
     }
    ],
-   "notes": "The past participle fait never agrees here: la voiture que j'ai fait réparer.",
-   "uses": [
-    "help"
-   ]
+   "notes": "The past participle fait never agrees here: la voiture que j'ai fait réparer."
   },
   {
    "id": "se-faire-infinitif",
@@ -15331,9 +15318,6 @@
      "fr": "Il s'est fait voler son vélo.",
      "en": "He had his bike stolen."
     }
-   ],
-   "uses": [
-    "help"
    ]
   },
   {
@@ -15355,9 +15339,6 @@
      "fr": "Ils ont laissé tomber le projet.",
      "en": "They dropped the project."
     }
-   ],
-   "uses": [
-    "help"
    ]
   },
   {
@@ -15552,8 +15533,7 @@
    ],
    "notes": "Often a friendly warning: t'as intérêt à être là ! Stronger than tu devrais: it hints that there will be trouble if you don't.",
    "uses": [
-    "advise",
-    "order"
+    "advise"
    ]
   },
   {

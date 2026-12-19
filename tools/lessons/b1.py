@@ -479,7 +479,10 @@ LESSONS = [
                   "Congratulations! I'm delighted for you.", "Good news calls for congratulations."),
             build("Je suis fier de toi.", "I'm proud of you.", extra=["que"]),
             build("Je suis ravi que tu sois là.", "I'm delighted you're here.", extra=["es"]),
-            translate("I'm happy to see you.", "Je suis content de te voir.", accept=["Je suis contente de te voir.", "Je suis heureux de te voir.", "Je suis heureuse de te voir."]),
+            translate("I'm happy to see you.", "Je suis content de te voir.",
+                      accept=["Je suis contente de te voir.", "Je suis heureux de te voir.", "Je suis heureuse de te voir.",
+                              "Je suis content de vous voir.", "Je suis contente de vous voir.", "Je suis heureux de vous voir.",
+                              "Je suis heureuse de vous voir."]),
         ],
         more=[
             section("Sympathy", "La compassion",
@@ -897,7 +900,7 @@ LESSONS = [
         more=[
             section("Money matters", "Les questions d'argent",
                     "« Un virement » is a bank transfer and « un prélèvement » a direct debit. « Retirer de l'argent » is to take out cash, "
-                    "« au distributeur » in France and « au guichet automatique » in Québec. In Québec, pay paid straight into your account "
+                    "« au distributeur » in France and « au guichet automatique » in Québec. In Québec, a salary paid straight into your account "
                     "is « un dépôt direct ».",
                     [
                         ("Je vous fais un virement ce soir.", "I'll transfer the money to you tonight."),

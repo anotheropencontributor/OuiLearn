@@ -74,6 +74,13 @@ interface EntryDao {
     suspend fun verbs(levels: List<String>): List<EntryEntity>
 
     /**
+     * Every verb's id, for the verb forms Browse lists: an adjective such as « premier » has no gender
+     * either. A learner's own card has no part of speech, so it stays in, as before.
+     */
+    @Query("""SELECT id FROM entries WHERE type = 'Word' AND (json LIKE '%"pos":"verbe%' OR (custom = 1 AND json NOT LIKE '%"pos":%'))""")
+    suspend fun verbIds(): List<String>
+
+    /**
      * For the phrase trainers: bundled hand-written entries of [types], and the word list's entries
      * spelled as one of [terms] (the linking adverbs, which are filed as words).
      */
@@ -568,6 +575,15 @@ interface ReviewDao {
         """
     )
     fun observeQuarterHours(): Flow<List<DayCount>>
+
+    /** [observeQuarterHours] from [since] on, read once. */
+    @Query(
+        """
+        SELECT reviewedAt / 900000 AS day, COUNT(*) AS count, SUM(durationMs) AS millis
+        FROM reviews WHERE reviewedAt >= :since GROUP BY day ORDER BY day
+        """
+    )
+    suspend fun quarterHoursSince(since: Long): List<DayCount>
 
     /** Reviews of words in any of [topics], so Stars and points can show topics apart from other reviews. */
     @Query("SELECT COUNT(*) FROM reviews WHERE entryId IN (SELECT entryId FROM entry_topics WHERE topic IN (:topics))")

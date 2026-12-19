@@ -755,7 +755,7 @@
     {
      "title": "Phone numbers",
      "title_fr": "Les numéros de téléphone",
-     "text": "French phone numbers are read in pairs: 06 12 45 78 90 is « zéro six, douze, quarante-cinq, soixante-dix-huit, quatre-vingt-dix ». In Québec, numbers are usually read digit by digit, like in English.",
+     "text": "French phone numbers are read in pairs: 06 12 45 78 90 is « zéro six, douze, quarante-cinq, soixante-dix-huit, quatre-vingt-dix ». In Québec, phone numbers are usually read digit by digit, like in English.",
      "examples": [
       {
        "fr": "Quel est ton numéro ?",
@@ -7627,7 +7627,7 @@
     },
     {
      "fr": "Bonne fête, Julie !",
-     "en": "Happy birthday, Julie!",
+     "en": "Happy birthday, Julie! (in Québec)",
      "note": "Québec. In France, « bonne fête » is for a saint's day."
     },
     {
@@ -10923,7 +10923,11 @@
      "accept": [
       "Je suis contente de te voir.",
       "Je suis heureux de te voir.",
-      "Je suis heureuse de te voir."
+      "Je suis heureuse de te voir.",
+      "Je suis content de vous voir.",
+      "Je suis contente de vous voir.",
+      "Je suis heureux de vous voir.",
+      "Je suis heureuse de vous voir."
      ]
     }
    ],
@@ -12253,7 +12257,7 @@
     {
      "title": "Money matters",
      "title_fr": "Les questions d'argent",
-     "text": "« Un virement » is a bank transfer and « un prélèvement » a direct debit. « Retirer de l'argent » is to take out cash, « au distributeur » in France and « au guichet automatique » in Québec. In Québec, pay paid straight into your account is « un dépôt direct ».",
+     "text": "« Un virement » is a bank transfer and « un prélèvement » a direct debit. « Retirer de l'argent » is to take out cash, « au distributeur » in France and « au guichet automatique » in Québec. In Québec, a salary paid straight into your account is « un dépôt direct ».",
      "examples": [
       {
        "fr": "Je vous fais un virement ce soir.",
@@ -17113,7 +17117,7 @@
     },
     {
      "fr": "Vous trouverez ci-joint mon curriculum vitæ.",
-     "en": "Please find my CV attached."
+     "en": "Please find my curriculum vitae attached."
     },
     {
      "fr": "Je me tiens à votre disposition pour un entretien.",
@@ -17201,7 +17205,7 @@
     {
      "type": "gap",
      "fr": "Vous trouverez ___ mon curriculum vitæ.",
-     "en": "Please find my CV attached.",
+     "en": "Please find my curriculum vitae attached.",
      "choices": [
       "ci-joint",
       "joint ici",
@@ -17257,7 +17261,7 @@
     },
     {
      "type": "build",
-     "en": "Please find my CV attached.",
+     "en": "Please find my curriculum vitae attached.",
      "answer": "Vous trouverez ci-joint mon curriculum vitæ.",
      "extra": [
       "attaché"
@@ -19151,7 +19155,8 @@
      "accept": [
       "Je n'ai pas un rond.",
       "Je suis fauché.",
-      "J'ai plus un rond."
+      "J'ai plus un rond.",
+      "Je suis fauchée."
      ]
     }
    ],
@@ -19985,7 +19990,8 @@
     },
     {
      "fr": "Ce n'est pas bête, ton idée.",
-     "en": "That's a clever idea of yours."
+     "en": "That's a clever idea of yours.",
+     "note": "Litotes: « pas bête » means clever."
     },
     {
      "fr": "Bravo, c'est malin !",
@@ -23156,7 +23162,7 @@
    "phrases": [
     {
      "fr": "Il nous a quittés l'an dernier.",
-     "en": "He passed away last year.",
+     "en": "He passed away last year (literally: he left us).",
      "note": "A euphemism for « il est mort »."
     },
     {
@@ -23167,11 +23173,6 @@
     {
      "fr": "Je te l'ai dit mille fois.",
      "en": "I've told you a thousand times."
-    },
-    {
-     "fr": "Ce n'est pas bête, ton idée.",
-     "en": "That's quite a clever idea of yours.",
-     "note": "Litotes: « pas bête » means clever."
     },
     {
      "fr": "Va, je ne te hais point.",
@@ -23814,12 +23815,12 @@
    "phrases": [
     {
      "fr": "Il étoit tard quand ils arrivèrent.",
-     "en": "It was late when they arrived.",
+     "en": "It was late when they arrived (old spelling).",
      "note": "Old spelling of « il était »."
     },
     {
      "fr": "Les François aiment la conversation.",
-     "en": "The French love conversation.",
+     "en": "The French love conversation (old spelling).",
      "note": "« François » was the old spelling of « Français »."
     },
     {

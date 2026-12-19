@@ -49,6 +49,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
@@ -185,7 +186,9 @@ class BrowseViewModel(
 ) : ViewModel() {
     val filter = MutableStateFlow(BrowseFilter(query = initialQuery))
 
+    // One query for the list, the verb forms and the My cards filter: each reads every word with its cards.
     private val allRows = deck.observeBrowseRows()
+        .shareIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), replay = 1)
 
     /**
      * What a change of rows costs once (sort keys, the unlisted words, the hand-written terms), so a
@@ -256,7 +259,11 @@ class BrowseViewModel(
                 allRows
                     .map { rows -> rows.filter { it.type == EntryType.Word.name && it.gender == null } }
                     .distinctUntilChanged { a, b -> a.size == b.size && a.indices.all { a[it].id == b[it].id && a[it].term == b[it].term } }
-                    .map { verbs -> buildVerbForms(verbs) }
+                    .map { candidates ->
+                        // Only verbs: « premier » conjugated as if it were one would list « premions ».
+                        val verbIds = deck.verbIds()
+                        buildVerbForms(candidates.filter { it.id in verbIds })
+                    }
             }
         }
         .flowOn(Dispatchers.Default)

@@ -13,6 +13,8 @@
 F-Droid reads the title, the short and full descriptions and the changelog for each versionCode
 from fastlane/metadata/android/<language>/, and the same text is pasted into Google Play. Text over
 these limits is cut off or rejected. The title's is Google Play's; F-Droid takes 50 characters.
+English text has no em dash, and French text, apart from changelogs already published, has its
+no-break spaces before : ; ? ! » and after «.
 
     title.txt              30 characters
     short_description.txt  80 characters
@@ -55,6 +57,10 @@ def main() -> int:
                 problems.append(f"{path.relative_to(ROOT)} has {length} characters, over the limit of {limit}")
             if lang.name.startswith("en") and "—" in text:
                 problems.append(f"{path.relative_to(ROOT)} contains an em dash (—)")
+            # Older changelogs are left as they were published.
+            current = path.parent.name != "changelogs" or path.stem == str(version_code)
+            if lang.name.startswith("fr") and current and re.search(r" [:;?!»]|« ", text):
+                problems.append(f"{path.relative_to(ROOT)} has a plain space where French takes a no-break space (before : ; ? ! » and after «)")
     for p in problems:
         print(f"::error title=Store text::{p}")
     return 1 if problems else 0

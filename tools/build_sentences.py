@@ -18,8 +18,9 @@ reviewed in the one FSRS queue like any other card. The first tag says where a c
 lesson id, or "mistake:" and the mistake id.
 
 A key phrase that is also the answer of one of its lesson's translate exercises takes that
-exercise's accepted answers as synonyms, so a typed card counts them too. A mistake's card has the
-wrong version in its note.
+exercise's accepted answers as synonyms, so a typed card counts them too, and so do the forms in
+tools/sentence_address.tsv (the other "you") and tools/sentence_gender.tsv (said by or to a woman).
+A mistake's card has the wrong version in its note.
 
 IDs are "ls-<lesson>-<first words of the French>" and "mk-<mistake>-<first words>", so editing the
 start of a sentence changes its ID: run tools/update_ids.py afterwards and record the rename in
@@ -37,10 +38,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 OUT = DECK_DIR / "sentences.json"
+# The same sentence with the other "you" (tu or vous), where the English doesn't say which is meant,
+# and said by or to a woman, where it doesn't say who speaks or is spoken to.
+OTHER_FORMS = (ROOT / "tools/sentence_address.tsv", ROOT / "tools/sentence_gender.tsv")
 SLUG_WORDS = 6
 # The lessons whose phrases belong to one region or register, so the card says so.
-REGION = {"b1-quebec": "qc", "c1-slang": "fr"}
-REGISTER = {"b1-quebec": "familier", "b2-casual": "familier", "c1-slang": "populaire"}
+REGION = {"b1-quebec": "qc", "b2-quebec-speech": "qc", "c1-slang": "fr"}
+REGISTER = {"b1-quebec": "familier", "b2-quebec-speech": "familier", "b2-casual": "familier", "c1-slang": "populaire", "c2-older-french": "littéraire"}
 
 
 def slug(text):
@@ -57,13 +61,47 @@ def unique(base, seen):
     return eid
 
 
+def other_forms():
+    """Card id to the card's other forms: the other "you", then the other gender (OTHER_FORMS)."""
+    out = {}
+    for path in OTHER_FORMS:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                eid, other = line.split("\t")
+                out.setdefault(eid, []).append(other)
+    return out
+
+
+def with_other_forms(entry, forms):
+    """Adds the card's other forms to its right answers, after the lesson's own."""
+    others = [s["term"] for s in entry.get("synonyms", [])]
+    others += [a for a in forms.get(entry["id"], []) if a != entry["term"] and a not in others]
+    if not others:
+        return entry
+    # In the place the lesson's own synonyms take, before the notes and tags.
+    out = {k: v for k, v in entry.items() if k != "synonyms"}
+    keys = list(out)
+    at = next(i for i, k in enumerate(keys) if k in ("notes", "tags"))
+    items = list(out.items())
+    items.insert(at, ("synonyms", [{"term": a} for a in others]))
+    return dict(items)
+
+
 def entries():
+    forms = other_forms()
     lessons = json.loads((DECK_DIR / "lessons.json").read_text(encoding="utf-8"))["lessons"]
     mistakes = json.loads((DECK_DIR / "mistakes.json").read_text(encoding="utf-8"))["mistakes"]
     out, seen = [], set()
     for lesson in lessons:
         lid = lesson["id"]
-        accepted = {ex["answer"]: ex.get("accept", []) for ex in lesson.get("exercises", []) if ex["type"] == "translate"}
+        # A phrase may be a translate exercise's answer or one of the answers it accepts
+        # (« remboursée » where the exercise asks for « remboursé »): either way the others count too.
+        accepted = {}
+        for ex in lesson.get("exercises", []):
+            if ex["type"] == "translate":
+                answers = [ex["answer"], *ex.get("accept", [])]
+                for a in answers:
+                    accepted.setdefault(a, []).extend(x for x in answers if x not in accepted[a])
         for phrase in lesson.get("phrases", []):
             eid = unique(f"ls-{lid}-{slug(phrase['fr'])}", seen)
             entry = {"id": eid, "type": "sentence", "level": lesson["level"], "term": phrase["fr"], "en": [phrase["en"]]}
@@ -78,12 +116,12 @@ def entries():
                 entry["notes"] = phrase["note"]
             entry["tags"] = [lid]
             entry["unlisted"] = True
-            out.append(entry)
+            out.append(with_other_forms(entry, forms))
     for mistake in mistakes:
         mid = mistake["id"]
         for example in mistake.get("examples", []):
             eid = unique(f"mk-{mid}-{slug(example['right'])}", seen)
-            out.append({
+            out.append(with_other_forms({
                 "id": eid,
                 "type": "sentence",
                 "level": mistake["level"],
@@ -92,7 +130,10 @@ def entries():
                 "notes": f"{mistake['summary']} Not « {example['wrong']} »",
                 "tags": [f"mistake:{mid}"],
                 "unlisted": True,
-            })
+            }, forms))
+    unknown = set(forms) - {e["id"] for e in out}
+    if unknown:
+        sys.exit(f"tools/sentence_address.tsv or sentence_gender.tsv names cards that don't exist: {', '.join(sorted(unknown))}")
     return out
 
 

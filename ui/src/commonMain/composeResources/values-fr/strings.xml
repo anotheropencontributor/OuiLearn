@@ -184,7 +184,11 @@
     <string name="interval_hours">%1$d h</string>
     <string name="interval_days">%1$d j</string>
     <string name="interval_months">%1$d mois</string>
-    <string name="interval_years">%1$s an</string>
+    <plurals name="interval_years">
+        <item quantity="one">%1$s an</item>
+        <item quantity="many">%1$s ans</item>
+        <item quantity="other">%1$s ans</item>
+    </plurals>
 
     <string name="verdict_correct">Juste</string>
     <string name="verdict_accents">Bon mot, vérifiez les accents : %1$s</string>
@@ -472,7 +476,7 @@
     <string name="anki_export_help">Un fichier texte qu’Anki peut importer (Fichier → Importer)</string>
     <string name="anki_exported">Fichier Anki enregistré</string>
 
-    <string name="about_title">À propos d’OuiLearn</string>
+    <string name="about_title">À propos de OuiLearn</string>
     <string name="about_summary">Licences, sources et remerciements</string>
     <string name="about_body">OuiLearn aide à retenir, des premiers mots jusqu’au niveau avancé, le vocabulaire, les expressions et les tournures qui rendent un français naturel, grâce à la répétition espacée.</string>
     <string name="about_source">Logiciel libre sous licence GNU GPL v3. Code source :</string>
@@ -589,7 +593,7 @@
     <string name="tour_learn_title">Lecture, leçons et situations</string>
     <string name="tour_learn_body">Des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit, des leçons de A1 à C2 et des expressions pour des situations réelles.\n\nTouchez un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
     <string name="tour_states_title">Parcourir et marquer</string>
-    <string name="tour_states_body">Cherchez n’importe quel mot en français ou en anglais, ou touchez + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nNe plus afficher : mis de côté jusqu’à ce que vous le repreniez.</string>
+    <string name="tour_states_body">Cherchez n’importe quel mot en français ou en anglais, ou touchez + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nNe plus afficher : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_progress_title">Progrès et votre routine</string>
     <string name="tour_progress_body">Prévoyez une routine pour les jours de votre choix, ajoutez des objectifs à long terme, et voyez vos séries et vos mots les plus difficiles.</string>
     <string name="tour_settings_title">À votre façon</string>
@@ -837,7 +841,7 @@
     <string name="auto_backup_kept">Rien à sauvegarder pour l’instant. Les sauvegardes déjà présentes dans ce dossier n’ont pas été modifiées.</string>
     <string name="system_backup_note">La sauvegarde de l’appareil faite par Android n’inclut plus OuiLearn dès que l’application contient plus de 25 Mo, ce que des années d’étude quotidienne peuvent atteindre. Les sauvegardes automatiques n’ont pas cette limite.</string>
     <string name="store_backup_title">Gardez une copie de votre progression</string>
-    <string name="store_backup_body">Cette copie d’OuiLearn vient du Microsoft Store. Quand elle est désinstallée, Windows supprime votre progression avec elle, et OuiLearn ne peut pas vous prévenir à ce moment-là.\n\nLes sauvegardes automatiques enregistrent une copie chaque jour dans le dossier de votre choix, par exemple Documents, qui reste en place quand l’application est supprimée. « Restaurer une sauvegarde », dans les Réglages, récupère tout.</string>
+    <string name="store_backup_body">Cette copie de OuiLearn vient du Microsoft Store. Quand elle est désinstallée, Windows supprime votre progression avec elle, et OuiLearn ne peut pas vous prévenir à ce moment-là.\n\nLes sauvegardes automatiques enregistrent une copie chaque jour dans le dossier de votre choix, par exemple Documents, qui reste en place quand l’application est supprimée. « Restaurer une sauvegarde », dans les Réglages, récupère tout.</string>
     <string name="store_backup_choose">Choisir un dossier</string>
     <string name="store_backup_later">Plus tard</string>
     <string name="store_backup_note">Désinstaller cette copie du Microsoft Store supprime sa progression. Laissez les sauvegardes automatiques activées, ou exportez d’abord une sauvegarde.</string>
@@ -1191,7 +1195,7 @@
     <string name="info_situations_title">Situations</string>
     <string name="info_situations_body">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Touchez une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice vous demande de choisir celle qui convient à votre interlocuteur.</string>
     <string name="info_reading_title">Lecture</string>
-    <string name="info_reading_body">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques chansons au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient la page où vous en êtes. Touchez un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
+    <string name="info_reading_body">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient la page où vous en êtes. Touchez un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
     <string name="info_easier_title">Mots plus faciles</string>
     <string name="info_easier_body">Les mots sous votre niveau que vous n’avez pas encore triés. Triez-les un par un ou choisissez-les dans une liste. Ceux que vous connaissez ne reviennent plus, les autres passent en tête de vos nouvelles cartes. Vous pouvez aussi en glisser quelques-uns chaque jour dans vos nouvelles cartes.</string>
     <string name="info_mistakes_title">Erreurs fréquentes</string>
@@ -1373,7 +1377,7 @@
     <string name="routine_kind_linking">Mots de liaison, bonnes réponses</string>
     <string name="routine_kind_lessons">Leçons terminées</string>
     <string name="routine_kind_readings">Textes lus</string>
-    <string name="routine_kind_mistakes">Séries d’erreurs courantes</string>
+    <string name="routine_kind_mistakes">Erreurs fréquentes, séries terminées</string>
     <string name="routine_kind_situations">Phrases de situations pratiquées</string>
     <string name="routine_goal_cards">Cartes apprises</string>
     <string name="routine_goal_streak">Jours d’affilée à l’objectif quotidien</string>
@@ -1399,7 +1403,7 @@
     <string name="routine_reminder_item">%1$s\u00a0: %2$d</string>
     <string name="settings_routine">Routine</string>
     <string name="settings_routine_summary">Pratique quotidienne, jours, rappels et objectifs à long terme</string>
-    <string name="routine_day_done">%1$s, faite</string>
+    <string name="routine_day_done">%1$s, routine faite</string>
     <string name="routine_day_planned">%1$s, jour de routine</string>
     <string name="routine_day_rest">%1$s, jour de repos</string>
 
@@ -1497,7 +1501,7 @@
     <string name="reminder_times_hint_click">Cliquez sur une heure pour la modifier, ou ajoutez-en une autre</string>
     <string name="tour_grading_body_click">Retrouvez la réponse, cliquez sur Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sous chaque bouton indique quand la carte revient.</string>
     <string name="tour_learn_body_click">Des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit, des leçons de A1 à C2 et des expressions pour des situations réelles.\n\nCliquez sur un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
-    <string name="tour_states_body_click">Cherchez n’importe quel mot en français ou en anglais, ou cliquez sur + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nNe plus afficher : mis de côté jusqu’à ce que vous le repreniez.</string>
+    <string name="tour_states_body_click">Cherchez n’importe quel mot en français ou en anglais, ou cliquez sur + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nNe plus afficher : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_settings_body_click">Changez votre niveau, votre rythme, les couleurs, les sons et les rappels, sauvegardez votre progression ou revoyez cette visite.\n\nLe menu Aller et ses raccourcis permettent de changer de page.</string>
     <string name="stats_hard_help_click">Oubliés au moins deux fois ces 30 derniers jours. Cliquez sur l’un d’eux pour le revoir.</string>
     <string name="lesson_tap_hint_click">Cliquez sur un mot français pour voir ce qu’il veut dire.</string>
@@ -1506,7 +1510,7 @@
     <string name="settings_mark_words_summary_click">Un trait pointillé sous les mots de votre niveau ou au-dessus que vous n’avez pas encore appris, dans les leçons, les situations et les lectures. Cliquez sur un mot pour voir ce qu’il veut dire.</string>
     <string name="info_lessons_body_click">Chaque leçon porte sur quelque chose que vous voudrez savoir dire. Lisez l’idée et les exemples, écoutez-les, puis entraînez-vous. Celles qui correspondent à votre niveau et aux mots que vous connaissez déjà sont choisies pour vous, mais toutes sont ouvertes. Cliquez sur un mot dans un exemple pour voir ce qu’il veut dire et l’ajouter à vos nouvelles cartes. « Pour s’entraîner », après les exemples, ouvre la conjugaison aux temps de la leçon, « Le ou la ? », un entraînement qui commence par les expressions de la leçon ou les mots d’un thème, sans changer vos choix.</string>
     <string name="info_situations_body_click">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Cliquez sur une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice vous demande de choisir celle qui convient à votre interlocuteur.</string>
-    <string name="info_reading_body_click">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques chansons au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient la page où vous en êtes. Cliquez sur un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
+    <string name="info_reading_body_click">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient la page où vous en êtes. Cliquez sur un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
     <string name="reading_intro_click">Des récits, des poèmes, des discours et des lois par niveau, des adaptations en français simple aux originaux. Choisissez un niveau, cherchez ou filtrez, et cliquez sur un mot pour voir ce qu’il veut dire.</string>
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>
     <string name="settings_reminder_help_open">Seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>

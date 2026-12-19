@@ -11,10 +11,10 @@ Checklists for each release and for regular upkeep: dependencies every few month
    - A new backup field has a default, and a backup made by this version is in `core/src/jvmTest/resources/backups` with a test that reads it.
    - No stored name, setting key or backup field was renamed (`StoredNamesTest` and `BackupFormatTest` fail if one was).
 3. Bump the version in `app/build.gradle.kts`: `versionCode` goes up by one, and `versionName` follows [semantic versioning](https://semver.org/): after 1.0.0, a release of fixes only raises the last number (1.0.1), and one with new features the middle one (1.1.0). A version with a suffix, such as the release candidates up to 1.0.0-rc.18, is published as a pre-release. The desktop packages take both from this file.
-4. Write the changelog: the full list in `CHANGELOG.md`, and a short version in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (plain sentences, under 500 characters; F-Droid shows it to users). `python3 tools/check_store_text.py`, also run by CI, checks this limit and those of the titles and descriptions.
+4. Write the changelog: the full list in `CHANGELOG.md`, and a short version in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and `fr-FR/changelogs/<versionCode>.txt` (plain sentences, under 500 characters; F-Droid shows it to users). `python3 tools/check_store_text.py`, also run by CI, checks this limit and those of the titles and descriptions, and the no-break spaces of the French text.
 5. Update the store text in `fastlane/metadata/android/en-US/` and `fr-FR/` if features changed, and write the `fr-FR` changelog too.
 6. Release from the Actions tab. Open Actions › Release › Run workflow, keep `main` as the branch, type the version from `app/build.gradle.kts` (such as `1.0.1`) and run it. Pushing a tag `v<version>` runs the same workflow on the tagged commit.
-   - It checks that the version matches `versionName` and has a `CHANGELOG.md` entry, that `versionCode` is above the last published release's, if there is one, that no release under the tag `v<version>` is published and that an existing tag of that name is on the commit it builds.
+   - It checks that CI has passed on the commit it builds, that the version matches `versionName` and has a `CHANGELOG.md` entry, that `versionCode` is above the last published release's, if there is one, that no release under the tag `v<version>` is published and that an existing tag of that name is on the commit it builds.
    - It builds, from that commit and at the same time, the signed APK and Google Play bundle, the desktop packages and the unsigned iPhone and iPad app. The release builds the `.ipa` alone and runs no tests: CI runs on each pull request and on each push to `main`, and the iOS tests on those that change what the iOS app is built from. The iOS layout check runs on `main` only, after the merge. Look at their results before you publish the draft.
    - It saves a draft release titled `OuiLearn v<version>`, marked as a pre-release when the version has a suffix. The draft has the APK, the Linux `.flatpak`, `.deb` and `.rpm`, the Windows `.msi` and portable `.zip` and the macOS `.dmg`, each named `OuiLearn-<system>-<tag>` and with its `.sha256`. The Google Play `.aab`, the Microsoft Store `.msix` and the unsigned iOS `.ipa` start with `StoreUpload-`, so they come after the downloads.
    - It attaches the install guide: `docs/INSTALL.md` and `docs/INSTALL.fr.md` made into single web pages by `tools/build_install_guide.py` (`OuiLearn-Install-Guide-en-<tag>.html` and `-fr-`), with Python-Markdown pinned by hash in `tools/install_guide_requirements.txt`.
@@ -118,12 +118,12 @@ Then, either way:
 ```sh
 python3 tools/apply_cefr_overrides.py
 python3 tools/apply_unlisted.py
+python3 tools/build_topics.py <next topics version>
 python3 tools/build_forms.py Lexique4.15.txt --keep
 python3 tools/apply_feminines.py
 python3 tools/apply_frequency_fixes.py
 python3 tools/apply_crude_meanings.py
 python3 tools/fit_examples.py
-python3 tools/build_topics.py <next topics version>
 python3 tools/build_homophones.py Lexique4.15.txt
 python3 tools/build_vocabulary_check.py <next version>
 ```
@@ -148,7 +148,7 @@ The same goes for any deliberate change to a card, such as a new row in `frequen
 Card reports arrive as GitHub issues with the **content** label. For each:
 
 1. Check the claim against a dictionary (Le Robert, Larousse, Usito for Québec, Wiktionnaire).
-2. Fix it where the card comes from: `core.json`, `tools/topics/data.py` (then rebuild topics), `mistakes.json`, or `tools/frequency_fixes.tsv` (then run `python3 tools/apply_frequency_fixes.py` and `python3 tools/lock_deck.py --update`).
+2. Fix it where the card comes from: `core.json`, `tools/topics/data.py` (then rebuild topics and run `python3 tools/apply_feminines.py` and `python3 tools/apply_crude_meanings.py`, which put back what the rebuild leaves out), `mistakes.json`, or `tools/frequency_fixes.tsv` (then run `python3 tools/apply_frequency_fixes.py` and `python3 tools/lock_deck.py --update`).
 3. Bump the deck version in the deck file and `index.json`. See [docs/CONTENT.md](docs/CONTENT.md#shipping-a-content-update).
 
 To check the translations of the hand-written content in bulk, run `python3 tools/export_translation_check.py OUT_DIR` (it needs `pip install reportlab`). It writes a French-only and an English-only PDF with matching ids: the card terms and examples, topic and situation names, Common mistakes examples, the le or la exceptions and the interface text. Run each through a translator and compare by id. `--lessons OUT_DIR VERSION` exports only the lessons, and `--quebec OUT_DIR` everything specific to Québec French (Québec cards and the Québec forms of other cards, the Québec lesson, notes about Québec and the interface wording that differs), for a check with a French (Canada) translator. `gender.json` and `mistakes.json` are edited directly; core cards in `core.json`; topic cards in `tools/topics/data.py`.

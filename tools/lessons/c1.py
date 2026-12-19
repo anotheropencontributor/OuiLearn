@@ -38,7 +38,7 @@ LESSONS = [
                   "Sorry, I'm broke.", "A casual question, a casual answer."),
             build("Je vous saurais gré de bien vouloir me répondre.", "I would be grateful if you would kindly reply.", extra=["que"]),
             build("On se grouille, on va rater le train !", "Hurry up, we'll miss the train!", extra=["hâte"]),
-            translate("I'm broke. (casual)", "J'ai pas un rond.", accept=["Je n'ai pas un rond.", "Je suis fauché.", "J'ai plus un rond."]),
+            translate("I'm broke. (casual)", "J'ai pas un rond.", accept=["Je n'ai pas un rond.", "Je suis fauché.", "J'ai plus un rond.", "Je suis fauchée."]),
         ],
         more=[
             section("Register ladders", "Les échelles de registre",
@@ -295,7 +295,7 @@ LESSONS = [
         "ironie faux",
         [
             ("C'est pas faux.", "Fair point. (literally: it's not false)"),
-            ("Ce n'est pas bête, ton idée.", "That's a clever idea of yours."),
+            ("Ce n'est pas bête, ton idée.", "That's a clever idea of yours.", "Litotes: « pas bête » means clever."),
             ("Bravo, c'est malin !", "Well done, that was smart! (ironic)"),
             ("C'est pas gagné.", "It's far from certain."),
             ("Il n'est pas très doué, hein.", "He's not exactly talented, is he."),

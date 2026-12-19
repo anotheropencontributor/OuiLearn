@@ -340,6 +340,26 @@ class StudyRepositoryTest {
         assertEquals(1, queue.count { it.entryId == "w2" })
     }
 
+    @Test
+    fun aSessionHoldsAsManyReviewsAsTodaySaysWithListeningCards() = runBlocking {
+        // Every word has all three directions due, the most overdue words first. The session takes
+        // one direction of each word, and still fills what is left of the daily limit.
+        db.cards().addListeningCards()
+        val listening = settings.copy(listeningCards = true, maxReviewsPerDay = 10, pauseNewWhenBehind = false, newPerDay = 0)
+        for (n in 1..20) for (d in Direction.entries) {
+            db.cards().upsert(
+                card("w$n", d).copy(
+                    state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon - 10 * day + n * 1_000L,
+                    lastReview = noon - 15 * day, reps = 3, introducedAt = 1L,
+                ),
+            )
+        }
+        assertEquals(10, repo.observeDueCount(listening, now = noon).first())
+        val queue = repo.buildQueue(listening, now = noon)
+        assertEquals(10, queue.size)
+        assertEquals(10, queue.map { it.entryId }.toSet().size)
+    }
+
     /** Noon on a fixed day, so a minute later is still the same study day wherever the tests run. */
     private val noon = LocalDate.of(2026, 3, 10).atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
     private val day = 86_400_000L

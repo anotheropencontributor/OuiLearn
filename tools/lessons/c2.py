@@ -210,10 +210,9 @@ LESSONS = [
         "joins opposites (« cette obscure clarté », Corneille). Everyday speech is full of them, and so are speeches, ads and the press.",
         "euphémisme hyperbole oxymore exagérer disparaître",
         [
-            ("Il nous a quittés l'an dernier.", "He passed away last year.", "A euphemism for « il est mort »."),
+            ("Il nous a quittés l'an dernier.", "He passed away last year (literally: he left us).", "A euphemism for « il est mort »."),
             ("Je meurs de faim !", "I'm starving!", "Hyperbole: no one is actually dying."),
             ("Je te l'ai dit mille fois.", "I've told you a thousand times."),
-            ("Ce n'est pas bête, ton idée.", "That's quite a clever idea of yours.", "Litotes: « pas bête » means clever."),
             ("Va, je ne te hais point.", "Go, I do not hate you.", "Chimène in Corneille's Le Cid: she means she still loves him."),
             ("Il régnait un silence assourdissant.", "There was a deafening silence.", "An oxymoron: silence can't deafen."),
         ],
@@ -398,8 +397,8 @@ LESSONS = [
         "the old spellings. Words have changed meaning too: in a classical tragedy, « ennui » is deep grief and « étonné » is thunderstruck.",
         "jadis naguère ennui étonner point:adverbe",
         [
-            ("Il étoit tard quand ils arrivèrent.", "It was late when they arrived.", "Old spelling of « il était »."),
-            ("Les François aiment la conversation.", "The French love conversation.", "« François » was the old spelling of « Français »."),
+            ("Il étoit tard quand ils arrivèrent.", "It was late when they arrived (old spelling).", "Old spelling of « il était »."),
+            ("Les François aiment la conversation.", "The French love conversation (old spelling).", "« François » was the old spelling of « Français »."),
             ("Je ne l'ai point vu.", "I haven't seen him at all.", "« Ne… point », a stronger « ne… pas », is now literary or regional."),
             ("Jadis, il y avait ici une forêt.", "Long ago there was a forest here."),
             ("Il y a moult façons de le dire.", "There are many ways of saying it.", "« Moult », an old word for many, is used today as a joke."),

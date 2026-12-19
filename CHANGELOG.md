@@ -2,7 +2,9 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
-## Unreleased
+## 1.0.1 (versionCode 23)
+
+Changing the daily goal no longer rewrites your streak: each day the goal was met is kept as it happened, in backups too. The trainers take every correct answer, Conjugation says what went wrong, and about seventy more phrases have a gap to fill. Typed sentence cards take tu or vous, and the feminine, where the English doesn't say which, more glossary words in the texts open their card, and OuiLearn is on the Microsoft Store.
 
 ### Trainers
 
@@ -25,6 +27,24 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Eighteen phrases change level. *Rien ne sert de*, *partir à point* and *sans autre forme de procès* were at A2 or B1 and are literary; *rendre service*, *à carreaux*, *sans doute*, *à peu près* and *ça m'énerve* were at B2 or C1 and are everyday. Progress on a card is not affected.
 - British wording in three translations: "roadworks", "I was ill" and "to stick one's oar in" for *mettre son grain de sel*. The note on *s'il vous plaît* no longer speaks of Belgium, and *au contraire* is no longer listed as a synonym of *en revanche*.
 
+### Lessons, situations and app text
+
+- The sentences of *Understand spoken Québec French* (*Tu viens-tu avec nous ?*, *Faque on y va ?*) are Québec cards in casual French, like those of *Chat with Quebecers*, so a France learner who passes the lesson no longer gets them as new cards unless they study the other region's words. The sentences of *Read older French* are marked literary.
+- A sentence card takes every answer its lesson's exercise takes: *Je voudrais être remboursée* also takes *remboursé*, *Est-ce que tu parles anglais ?* the vous forms, and five more cards their exercise's other answers.
+- Two sentence cards asked "He passed away last year" for different French: *Il nous a quittés l'an dernier* now reads "(literally: he left us)". The formal letter's *curriculum vitæ* is no longer asked as "CV", Québec's *Bonne fête, Julie !* says "(in Québec)", since in France it wishes a happy saint's day, and *Il étoit tard* and *Les François* say "(old spelling)".
+- Practise situations no longer offers phrases that don't fit the situation: *faire*, *se faire* and *laisser + infinitif* and *il suffit de* for not understanding, *il faut que*, *il est temps de* and *avoir intérêt à* for ordering and paying, and *coûter les yeux de la tête*, *avoir de quoi* and *c'est plate* for surprising news.
+- In French, a review two years or more away reads « 2,4 ans », not « 2,4 an ». In Québec French, « Routine faite pour aujourd'hui! » had a space before the exclamation mark, because the Québec strings were built without removing a space written as an escape.
+- French wording: the Common mistakes item of the routine reads « Erreurs fréquentes, séries terminées », with the name the rest of the app uses and in the form of the items beside it (« Leçons terminées »), not « Séries d'erreurs courantes », which read as runs of mistakes; a screen reader reads a done routine day as « lundi, routine faite », and the tour's « Ne plus afficher » agrees with « carte ». Help on Reading says the originals at B1 are a few short texts, a children's story among them, not only songs. The app's name is never elided: « À propos de OuiLearn », as « que OuiLearn » already was, in the app and in the French install guide.
+- *Numbers and prices* says it's phone numbers that Québec reads digit by digit.
+- A typed sentence card takes tu or vous where the English "you" doesn't say which: *Vous avez des enfants ?* is right for "Do you have children?", and *Regardez, il neige !* for "Look, it's snowing!". 147 cards gained the other form, and the *Express feelings* exercise "I'm happy to see you" takes *Je suis content de vous voir* too. Where the sentence settles it, it stays: a customer in a shop or café, a formal letter, an office, a presentation, a card marked "(polite)" or "(casual)", familiar and Québec speech, and Corneille.
+- A typed sentence card takes the feminine where the English doesn't say who speaks or is spoken to: *Je suis prête, et toi ?*, *Tu as l'air fatiguée* and *Je suis ravie que tu sois là* were only close. 49 cards gained it, with the vous form where the card takes vous too. *On* and *nous* meaning a group the speaker is in take the feminine as well, in set phrases too (*On n'est pas sorties de l'auberge*, *nous sommes toutes concernées*), and *Je suis infirmière à l'hôpital* takes *infirmier*. The *Switch registers* exercise "I'm broke" takes *Je suis fauchée* as well as *fauché*. Cards whose English says who it is, such as *Tu es sortie hier soir ?* "(to a woman)", keep one form.
+- *Ce n'est pas bête, ton idée* was a card in both *Irony and understatement* and *Use figures of speech*. It is one card now, in *Irony and understatement*, with the note on litotes; progress on the other moves to it.
+
+### Setup and Browse
+
+- *Check your vocabulary* in setup is built again from the current levels: it was built before the B1 words were re-sorted, so ten of its B1 words were no longer the evenly spread ones. It also leaves out more words an English speaker reads without knowing French, those that are an English word with a French ending, such as *correctement*, *panique* and *scientifiquement*, a list of others such as *impressionnant*, *rapprochement* and *réfrigérer*, and false friends such as *sympathique* and *convenable*, which a learner would wrongly say they know. Each level's list is cut into twenty stretches by rank and each gives the word nearest its middle, so a word left out later changes only its own stretch. This time almost every word is new: 115 of the 120.
+- Browse lists verb forms for verbs only. With **Conjugated verb forms** on, adjectives and adverbs such as *premier*, *cher* and *clair* were conjugated as if they were verbs, and Browse listed made-up forms such as « premions ». Browse also reads the word list once after a change to a card, not three times.
+
 ### Reading
 
 - A word a text's glossary explains opens its card whenever the card means the same, with the text's meaning under it as In this text. Before, the card's first meaning had to match: *pousse* in *Le soleil veut se marier*, glossed "grows (pousser)", showed only the glossary because pousser's first meaning is "to push", and adding it made a second card of your own. Any meaning on the card now counts, so does the word the glossary names in brackets, and "cherries" matches "cherry". About 560 glossary words in 117 texts now open their card.
@@ -36,6 +56,14 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - OuiLearn is on the Microsoft Store. The README links to it with Microsoft's badge, and the install guide, in English and French, gives it as the easiest way on Windows 10 and 11: nothing to download, no SmartScreen warning, and the Store installs updates. It shows the winget command, `winget install 9NLR0GPDM2P5 --source msstore`, and says that the Store copy keeps its own progress, apart from a `.msi` copy, and deletes it when uninstalled. The release notes point to the Store under Downloads.
 - docs/MICROSOFT_STORE.md lists the steps that send each release to the Store, and docs/DESKTOP.md gives the Store copy's full data folder.
 
+### Study and progress
+
+- Changing the daily goal no longer rewrites your streak. Each day the goal was met is now kept as it happened, so raising the goal from 25 to 30 keeps a streak built at 25, and lowering it doesn't turn days with fewer reviews into a streak that never was. The streak, the best streak, the widget and the goal **Days in a row at the daily goal** all count this way. On the first study day after the update, the days before are worked out once from your reviews with the goal you have then. Backups keep the days too; a backup from an earlier version has them worked out from its reviews after a restore (database version 5).
+- With listening cards on, a study session could hold fewer reviews than Today said were ready, as few as two in three when all three directions of many words were due at once. A session now fills what is left of the daily review limit, one direction of each word as before.
+- The routine kept only the last 400 days on which all of it was done, so the long-term goal **Days the routine was done** stopped at 400 and the routine streak could not pass it. Every such day is now kept, in backups too.
+- Nouns missed in Le or la go into backups oldest first, as the app keeps them, instead of in alphabetical order. Past 200 missed words the oldest leaves the list first, after a restore too.
+- On Android, iPhone and iPad, after a change of time zone, Today, Progress and the routine move to the new study day within a minute. They used to wait for the study day to end in the old time zone, and could count reviews from the day before or start the routine afresh hours early or late.
+
 ### Builds and checks
 
 - The iOS tests run in one job on a Mac in place of two, and only for a change to what the iOS app is built from, on pull requests and on `main` alike. The layout check has a workflow of its own, which runs on `main` when the shared screens, the iOS app or the libraries' versions change, and by hand from the Actions tab. The unsigned `.ipa` has another, which runs when the iOS app or the build files change and at each release. Before, a pull request started four Mac jobs and every push to `main` three, also for a change to the documents alone.
@@ -46,6 +74,10 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Desktop packages also runs for a change to the Gradle build files, so a new Gradle or plugin version is built into the installers before it is merged. A Gradle update used to reach the desktop packages only at the next release.
 - The desktop tests of notifications and the tray icon sometimes failed on a busy runner. The test bus they start reported itself ready before its message thread ran, and a test that connected in between was dropped and found the bus gone. They now wait for that thread too.
 - A study test failed when it ran in the ten minutes before 4 AM, where the learning steps it waits for crossed into the next study day. Its study day now starts twelve hours from the time it runs.
+- A release needs CI to have passed on the commit it builds. The release workflow runs only the core and data tests, so it could release a commit whose app tests, lint or layout check had failed.
+- `tools/check_repo.py`, and so CI, fails while `vocabulary_check.json` or `sentences.json` is out of date with the decks.
+- `tools/check_store_text.py` fails when the French store text, or the version's French changelog for F-Droid, has a plain space before : ; ? ! » or after «, where French takes a no-break space.
+- MAINTAINING.md runs `build_topics.py` before `build_forms.py` and `apply_feminines.py` when the word list is rebuilt. In the old order the topic cards lost 29 feminines, and 18 person nouns such as *électricien* lost the gender `mf` that lets them take *la*. docs/ARCHITECTURE.md and docs/DESIGN.md no longer say that back follows the finger on Android, which the app opts out of, and say that each reminder time has its own job.
 - Fewer compiler warnings: unused return values, needless null checks and missing coroutine test opt-ins are fixed, and the two desktop tasks that used a form Gradle 10 removes are declared with `tasks.register`.
 
 ## 1.0.0 (versionCode 22)

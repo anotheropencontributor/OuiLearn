@@ -856,7 +856,7 @@ LESSONS = [
         "anniversaire fête Noël cadeau souhaiter réveillon #lx-voeu-noun fêter",
         [
             ("Joyeux anniversaire !", "Happy birthday!"),
-            ("Bonne fête, Julie !", "Happy birthday, Julie!", "Québec. In France, « bonne fête » is for a saint's day."),
+            ("Bonne fête, Julie !", "Happy birthday, Julie! (in Québec)", "Québec. In France, « bonne fête » is for a saint's day."),
             ("Bonne année, et meilleurs vœux !", "Happy New Year, and best wishes!"),
             ("Joyeux Noël et bonnes fêtes !", "Merry Christmas and happy holidays!"),
             ("Félicitations pour ton nouveau travail !", "Congratulations on your new job!"),

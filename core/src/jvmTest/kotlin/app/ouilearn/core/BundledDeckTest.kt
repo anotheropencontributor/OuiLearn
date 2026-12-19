@@ -11,7 +11,9 @@
 
 package app.ouilearn.core
 
+import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
+import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.DeckParser
@@ -43,6 +45,17 @@ class BundledDeckTest {
     private val written = decks.filter { it.id == "core" || it.id == "topics" }.flatMap { it.entries }
     private val all = decks.flatMap { it.entries }
     private val situations = DeckParser.parseSituations(File(dir, "situations.json").readText())
+
+    /**
+     * Sentence cards' other forms: with the other "you" (tools/sentence_address.tsv) and said by or
+     * to a woman (tools/sentence_gender.tsv).
+     */
+    private val otherForms: Map<String, List<String>> =
+        listOf("tools/sentence_address.tsv", "tools/sentence_gender.tsv")
+            .flatMap { File(dir.parentFile.parentFile.parentFile.parentFile.parentFile, it).readLines() }
+            .filter { it.isNotBlank() && !it.startsWith("#") }
+            .map { it.split('\t') }
+            .groupBy({ it[0] }, { it[1] })
 
     @Test
     fun idsAreUniqueAndStable() {
@@ -255,11 +268,46 @@ class BundledDeckTest {
         sentences.forEach { e ->
             val lesson = lessons.first { it.id == e.tags.first() }
             assertTrue(lesson.level == e.level, "${e.id} has another level than its lesson")
-            // Other right answers come from the lesson's own translate exercise for that phrase.
-            val accepted = lesson.exercises.filter { it.type == ExerciseType.Translate && it.answer == e.term }.flatMap { it.accept }
-            assertEquals(accepted.filter { it != e.term }.toSet(), e.synonyms.map { it.term }.toSet(), "${e.id}: synonyms out of date")
+            // Other right answers come from the lesson's own translate exercises that ask for or accept the phrase.
+            val accepted = lesson.exercises
+                .filter { it.type == ExerciseType.Translate && (it.answer == e.term || e.term in it.accept) }
+                .flatMap { listOf(it.answer) + it.accept }
+            // And the sentence with the other "you" or the other gender, where the English doesn't say.
+            val other = otherForms[e.id].orEmpty()
+            assertEquals((accepted + other).filter { it != e.term }.toSet(), e.synonyms.map { it.term }.toSet(), "${e.id}: synonyms out of date")
         }
         assertTrue(all.filter { it.type == EntryType.Sentence }.all { it in cards }, "Sentences belong in sentences.json")
+    }
+
+    @Test
+    fun typedSentenceCardsTakeTheOtherYouWhereTheEnglishDoesntSay() {
+        val checker = AnswerChecker()
+        val children = all.first { it.id == "ls-a1-family-tu-as-des-enfants" }
+        assertEquals(Verdict.Correct, checker.checkFrench("Vous avez des enfants ?", children, Region.France).verdict)
+        // In a café the sentence settles it: the customer says vous.
+        val cafe = all.first { it.id == "ls-a1-cafe-vous-avez-des-croissants" }
+        assertEquals(Verdict.Wrong, checker.checkFrench("Tu as des croissants ?", cafe, Region.France).verdict)
+        val cards = all.map { it.id }.toSet()
+        assertTrue(otherForms.keys.all { it in cards }, "tools/sentence_address.tsv or sentence_gender.tsv names cards that don't exist")
+    }
+
+    @Test
+    fun typedSentenceCardsTakeTheFeminineWhereTheEnglishDoesntSayWhoSpeaks() {
+        val checker = AnswerChecker()
+        val ready = all.first { it.id == "ls-a1-verbs-je-suis-pret-et-toi" }
+        assertEquals(Verdict.Correct, checker.checkFrench("Je suis prête, et toi ?", ready, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("Je suis prête, et vous ?", ready, Region.France).verdict)
+        val tired = all.first { it.id == "ls-a2-describe-people-tu-as-l-air-fatigue" }
+        assertEquals(Verdict.Correct, checker.checkFrench("Vous avez l'air fatiguée.", tired, Region.France).verdict)
+        // A card written in the feminine takes the masculine.
+        val nurse = all.first { it.id == "ls-a2-work-studies-je-suis-infirmiere-a-l-hopital" }
+        assertEquals(Verdict.Correct, checker.checkFrench("Je suis infirmier à l'hôpital.", nurse, Region.France).verdict)
+        // « On » meaning a group the speaker is in agrees with it, in a set phrase too.
+        val auberge = all.first { it.id == "ls-c1-idioms-on-n-est-pas-sortis-de" }
+        assertEquals(Verdict.Correct, checker.checkFrench("On n'est pas sorties de l'auberge.", auberge, Region.France).verdict)
+        // Where the English says who it is, the other gender is still only close.
+        val wentOut = all.first { it.id == "ls-a2-went-tu-es-sortie-hier-soir" }
+        assertEquals(Verdict.Close, checker.checkFrench("Tu es sorti hier soir ?", wentOut, Region.France).verdict)
     }
 
     @Test
@@ -272,6 +320,7 @@ class BundledDeckTest {
             val mistake = mistakes.first { MISTAKE + it.id == e.tags.first() }
             assertEquals(mistake.level, e.level, "${e.id} has another level than its mistake")
             assertTrue(e.notes.orEmpty().contains(mistake.examples.first { it.right == e.term }.wrong), "${e.id}: the note shows the wrong version")
+            assertEquals(otherForms[e.id].orEmpty().toSet(), e.synonyms.map { it.term }.toSet(), "${e.id}: synonyms out of date")
         }
     }
 

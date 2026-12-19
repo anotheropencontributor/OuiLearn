@@ -15,6 +15,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Lesson scores, missed genders and practice counts. Each list is small (a few hundred rows at
@@ -43,6 +44,16 @@ interface ProgressDao {
     @Query("SELECT * FROM activity_counts")
     suspend fun activityCounts(): List<ActivityCountEntity>
 
+    @Query("SELECT day FROM goal_days")
+    suspend fun goalDays(): List<Long>
+
+    @Query("SELECT day FROM goal_days")
+    fun observeGoalDays(): Flow<List<Long>>
+
+    /** One of the named numbers in activity_counts, or null while it isn't set. */
+    @Query("SELECT value FROM activity_counts WHERE name = :name")
+    fun observeCount(name: String): Flow<Long?>
+
     @Insert
     suspend fun insertLessonRecords(rows: List<LessonRecordEntity>)
 
@@ -63,6 +74,9 @@ interface ProgressDao {
 
     @Insert
     suspend fun insertActivityCounts(rows: List<ActivityCountEntity>)
+
+    @Insert
+    suspend fun insertGoalDays(rows: List<GoalDayEntity>)
 
     @Query("DELETE FROM lesson_records")
     suspend fun clearLessonRecords()
@@ -85,6 +99,9 @@ interface ProgressDao {
     @Query("DELETE FROM activity_counts")
     suspend fun clearActivityCounts()
 
+    @Query("DELETE FROM goal_days")
+    suspend fun clearGoalDays()
+
     @Transaction
     suspend fun replaceLessons(records: List<LessonRecordEntity>, marks: List<LessonMarkEntity>) {
         clearLessonRecords()
@@ -105,6 +122,7 @@ interface ProgressDao {
         readingsDone: List<ReadingDoneEntity>,
         readingsToday: List<ReadingTodayEntity>,
         routineDays: List<RoutineDayEntity>,
+        goalDays: List<GoalDayEntity>,
     ) {
         clearActivityCounts()
         insertActivityCounts(counts)
@@ -114,5 +132,7 @@ interface ProgressDao {
         insertReadingsToday(readingsToday)
         clearRoutineDays()
         insertRoutineDays(routineDays)
+        clearGoalDays()
+        insertGoalDays(goalDays)
     }
 }

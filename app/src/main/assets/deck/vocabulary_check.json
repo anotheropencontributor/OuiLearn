@@ -1,44 +1,39 @@
 {
- "version": 4,
+ "version": 5,
  "words": [
   {
-   "id": "lx-croire-verb",
-   "term": "croire",
+   "id": "lx-venir-verb",
+   "term": "venir",
    "level": "A1"
   },
   {
-   "id": "lx-toujours-adv",
-   "term": "toujours",
+   "id": "lx-partir-verb",
+   "term": "partir",
    "level": "A1"
   },
   {
-   "id": "lx-vrai-adj",
-   "term": "vrai",
+   "id": "lx-chercher-verb",
+   "term": "chercher",
    "level": "A1"
   },
   {
-   "id": "lx-soir-noun",
-   "term": "soir",
+   "id": "lx-beau-adj",
+   "term": "beau",
    "level": "A1"
   },
   {
-   "id": "lx-assez-adv",
-   "term": "assez",
+   "id": "lx-annee-noun",
+   "term": "année",
    "level": "A1"
   },
   {
-   "id": "lx-soeur-noun",
-   "term": "sœur",
+   "id": "lx-ville-noun",
+   "term": "ville",
    "level": "A1"
   },
   {
-   "id": "lx-cote-noun",
-   "term": "côté",
-   "level": "A1"
-  },
-  {
-   "id": "lx-papa-noun",
-   "term": "papa",
+   "id": "lx-loin-adv",
+   "term": "loin",
    "level": "A1"
   },
   {
@@ -47,218 +42,228 @@
    "level": "A1"
   },
   {
-   "id": "lx-soiree-noun",
-   "term": "soirée",
+   "id": "lx-drole-adj",
+   "term": "drôle",
    "level": "A1"
   },
   {
-   "id": "lx-bateau-noun",
-   "term": "bateau",
+   "id": "lx-avion-noun",
+   "term": "avion",
    "level": "A1"
   },
   {
-   "id": "lx-pres-adv",
-   "term": "près",
+   "id": "lx-traverser-verb",
+   "term": "traverser",
    "level": "A1"
   },
   {
-   "id": "lx-vetement-noun",
-   "term": "vêtement",
+   "id": "lx-chaud-adj",
+   "term": "chaud",
    "level": "A1"
   },
   {
-   "id": "lx-deuxieme-adj",
-   "term": "deuxième",
+   "id": "lx-oiseau-noun",
+   "term": "oiseau",
    "level": "A1"
   },
   {
-   "id": "lx-dimanche-noun",
-   "term": "dimanche",
+   "id": "lx-chapeau-noun",
+   "term": "chapeau",
    "level": "A1"
   },
   {
-   "id": "lx-droit-adv",
-   "term": "droit",
+   "id": "lx-douche-noun",
+   "term": "douche",
    "level": "A1"
   },
   {
-   "id": "lx-ouest-noun",
-   "term": "ouest",
+   "id": "lx-pomme-noun",
+   "term": "pomme",
    "level": "A1"
   },
   {
-   "id": "lx-gare-noun",
-   "term": "gare",
+   "id": "lx-mardi-noun",
+   "term": "mardi",
    "level": "A1"
   },
   {
-   "id": "lx-savon-noun",
-   "term": "savon",
+   "id": "lx-printemps-noun",
+   "term": "printemps",
    "level": "A1"
   },
   {
-   "id": "lx-confiture-noun",
-   "term": "confiture",
+   "id": "lx-juillet-noun",
+   "term": "juillet",
    "level": "A1"
   },
   {
-   "id": "lx-rappeler-verb",
-   "term": "rappeler",
+   "id": "lx-echarpe-noun",
+   "term": "écharpe",
+   "level": "A1"
+  },
+  {
+   "id": "lx-tellement-adv",
+   "term": "tellement",
    "level": "A2"
   },
   {
-   "id": "lx-cheri-noun",
-   "term": "chéri",
+   "id": "lx-reve-noun",
+   "term": "rêve",
    "level": "A2"
   },
   {
-   "id": "lx-pire-adj",
-   "term": "pire",
+   "id": "lx-vivant-adj",
+   "term": "vivant",
    "level": "A2"
   },
   {
-   "id": "lx-parole-noun",
-   "term": "parole",
+   "id": "lx-plaisanter-verb",
+   "term": "plaisanter",
    "level": "A2"
   },
   {
-   "id": "lx-nourriture-noun",
-   "term": "nourriture",
+   "id": "lx-camion-noun",
+   "term": "camion",
    "level": "A2"
   },
   {
-   "id": "lx-ennuyer-verb",
-   "term": "ennuyer",
+   "id": "lx-fatiguer-verb",
+   "term": "fatiguer",
    "level": "A2"
   },
   {
-   "id": "lx-toit-noun",
-   "term": "toit",
+   "id": "lx-coller-verb",
+   "term": "coller",
    "level": "A2"
   },
   {
-   "id": "lx-ramasser-verb",
-   "term": "ramasser",
+   "id": "lx-millier-noun",
+   "term": "millier",
    "level": "A2"
   },
   {
-   "id": "lx-rapprocher-verb",
-   "term": "rapprocher",
+   "id": "lx-levre-noun",
+   "term": "lèvre",
    "level": "A2"
   },
   {
-   "id": "lx-aile-noun",
-   "term": "aile",
+   "id": "lx-embeter-verb",
+   "term": "embêter",
    "level": "A2"
   },
   {
-   "id": "lx-ceinture-noun",
-   "term": "ceinture",
+   "id": "lx-etape-noun",
+   "term": "étape",
    "level": "A2"
   },
   {
-   "id": "lx-emballer-verb",
-   "term": "emballer",
+   "id": "lx-malheureux-adj",
+   "term": "malheureux",
    "level": "A2"
   },
   {
-   "id": "lx-drapeau-noun",
-   "term": "drapeau",
+   "id": "lx-monnaie-noun",
+   "term": "monnaie",
    "level": "A2"
   },
   {
-   "id": "lx-ouvrier-noun",
-   "term": "ouvrier",
+   "id": "lx-cravate-noun",
+   "term": "cravate",
    "level": "A2"
   },
   {
-   "id": "lx-gras-adj",
-   "term": "gras",
+   "id": "lx-oreiller-noun",
+   "term": "oreiller",
    "level": "A2"
   },
   {
-   "id": "lx-bruyant-adj",
-   "term": "bruyant",
+   "id": "lx-epicerie-noun",
+   "term": "épicerie",
    "level": "A2"
   },
   {
-   "id": "lx-enseignant-noun",
-   "term": "enseignant",
+   "id": "lx-thon-noun",
+   "term": "thon",
    "level": "A2"
   },
   {
-   "id": "lx-blouson-noun",
-   "term": "blouson",
+   "id": "lx-rentree-noun",
+   "term": "rentrée",
    "level": "A2"
   },
   {
-   "id": "lx-ecossais-adj",
-   "term": "écossais",
+   "id": "lx-bibliothecaire-noun",
+   "term": "bibliothécaire",
    "level": "A2"
   },
   {
-   "id": "lx-troisiemement-adv",
-   "term": "troisièmement",
+   "id": "lx-menuisier-noun",
+   "term": "menuisier",
    "level": "A2"
   },
   {
-   "id": "lx-attaquer-verb",
-   "term": "attaquer",
+   "id": "lx-gamin-noun",
+   "term": "gamin",
    "level": "B1"
   },
   {
-   "id": "lx-proces-noun",
-   "term": "procès",
+   "id": "lx-eloigner-verb",
+   "term": "éloigner",
    "level": "B1"
   },
   {
-   "id": "lx-piege-noun",
-   "term": "piège",
+   "id": "lx-piquer-verb",
+   "term": "piquer",
    "level": "B1"
   },
   {
-   "id": "lx-fiston-noun",
-   "term": "fiston",
+   "id": "lx-avertir-verb",
+   "term": "avertir",
    "level": "B1"
   },
   {
-   "id": "lx-vaincre-verb",
-   "term": "vaincre",
+   "id": "lx-puer-verb",
+   "term": "puer",
    "level": "B1"
   },
   {
-   "id": "lx-poussiere-noun",
-   "term": "poussière",
+   "id": "lx-parvenir-verb",
+   "term": "parvenir",
    "level": "B1"
   },
   {
-   "id": "lx-appliquer-verb",
-   "term": "appliquer",
+   "id": "lx-entrepot-noun",
+   "term": "entrepôt",
    "level": "B1"
   },
   {
-   "id": "lx-chevalier-noun",
-   "term": "chevalier",
+   "id": "lx-harceler-verb",
+   "term": "harceler",
    "level": "B1"
   },
   {
-   "id": "lx-correctement-adv",
-   "term": "correctement",
+   "id": "lx-achever-verb",
+   "term": "achever",
    "level": "B1"
   },
   {
-   "id": "lx-mouiller-verb",
-   "term": "mouiller",
+   "id": "lx-doue-adj",
+   "term": "doué",
    "level": "B1"
   },
   {
-   "id": "lx-decouper-verb",
-   "term": "découper",
+   "id": "lx-cheville-noun",
+   "term": "cheville",
    "level": "B1"
   },
   {
-   "id": "lx-conte-noun",
-   "term": "conte",
+   "id": "lx-baisse-noun",
+   "term": "baisse",
+   "level": "B1"
+  },
+  {
+   "id": "lx-veuf-noun",
+   "term": "veuf",
    "level": "B1"
   },
   {
@@ -267,53 +272,48 @@
    "level": "B1"
   },
   {
-   "id": "lx-venue-noun",
-   "term": "venue",
+   "id": "lx-gentiment-adv",
+   "term": "gentiment",
    "level": "B1"
   },
   {
-   "id": "lx-chomage-noun",
-   "term": "chômage",
+   "id": "lx-colle-noun",
+   "term": "colle",
    "level": "B1"
   },
   {
-   "id": "lx-annuaire-noun",
-   "term": "annuaire",
+   "id": "lx-demenagement-noun",
+   "term": "déménagement",
    "level": "B1"
   },
   {
-   "id": "lx-creche-noun",
-   "term": "crèche",
+   "id": "lx-tabouret-noun",
+   "term": "tabouret",
    "level": "B1"
   },
   {
-   "id": "lx-abonnement-noun",
-   "term": "abonnement",
+   "id": "lx-couette-noun",
+   "term": "couette",
    "level": "B1"
   },
   {
-   "id": "lx-decontracte-adj",
-   "term": "décontracté",
+   "id": "lx-vantard-noun",
+   "term": "vantard",
    "level": "B1"
   },
   {
-   "id": "lx-bricoleur-noun",
-   "term": "bricoleur",
-   "level": "B1"
-  },
-  {
-   "id": "lx-averer-verb",
-   "term": "avérer",
+   "id": "lx-maudit-adj",
+   "term": "maudit",
    "level": "B2"
   },
   {
-   "id": "lx-detenu-noun",
-   "term": "détenu",
+   "id": "lx-cambriolage-noun",
+   "term": "cambriolage",
    "level": "B2"
   },
   {
-   "id": "lx-faucher-verb",
-   "term": "faucher",
+   "id": "lx-retomber-verb",
+   "term": "retomber",
    "level": "B2"
   },
   {
@@ -322,263 +322,263 @@
    "level": "B2"
   },
   {
-   "id": "lx-pourchasser-verb",
-   "term": "pourchasser",
+   "id": "lx-endommager-verb",
+   "term": "endommager",
    "level": "B2"
   },
   {
-   "id": "lx-combler-verb",
-   "term": "combler",
+   "id": "lx-balade-noun",
+   "term": "balade",
    "level": "B2"
   },
   {
-   "id": "lx-contourner-verb",
-   "term": "contourner",
+   "id": "lx-cambrioler-verb",
+   "term": "cambrioler",
    "level": "B2"
   },
   {
-   "id": "lx-coutume-noun",
-   "term": "coutume",
+   "id": "lx-egarer-verb",
+   "term": "égarer",
    "level": "B2"
   },
   {
-   "id": "lx-soupirer-verb",
-   "term": "soupirer",
+   "id": "lx-alimenter-verb",
+   "term": "alimenter",
    "level": "B2"
   },
   {
-   "id": "lx-gifler-verb",
-   "term": "gifler",
+   "id": "lx-deplaire-verb",
+   "term": "déplaire",
    "level": "B2"
   },
   {
-   "id": "lx-luire-verb",
-   "term": "luire",
+   "id": "lx-fosse-noun",
+   "term": "fosse",
    "level": "B2"
   },
   {
-   "id": "lx-maltraiter-verb",
-   "term": "maltraiter",
+   "id": "lx-equipier-noun",
+   "term": "équipier",
    "level": "B2"
   },
   {
-   "id": "lx-glacer-verb",
-   "term": "glacer",
+   "id": "lx-lavage-noun",
+   "term": "lavage",
    "level": "B2"
   },
   {
-   "id": "lx-allume-adj",
-   "term": "allumé",
+   "id": "lx-raide-adj",
+   "term": "raide",
    "level": "B2"
   },
   {
-   "id": "lx-renaitre-verb",
-   "term": "renaître",
+   "id": "lx-roder-verb",
+   "term": "rôder",
    "level": "B2"
   },
   {
-   "id": "lx-vitrine-noun",
-   "term": "vitrine",
+   "id": "lx-torpille-noun",
+   "term": "torpille",
    "level": "B2"
   },
   {
-   "id": "lx-issu-adj",
-   "term": "issu",
+   "id": "lx-briquet-noun",
+   "term": "briquet",
    "level": "B2"
   },
   {
-   "id": "lx-contrebande-noun",
-   "term": "contrebande",
+   "id": "lx-caser-verb",
+   "term": "caser",
    "level": "B2"
   },
   {
-   "id": "lx-veuf-adj",
-   "term": "veuf",
+   "id": "lx-portant-adj",
+   "term": "portant",
    "level": "B2"
   },
   {
-   "id": "lx-saintete-noun",
-   "term": "sainteté",
+   "id": "lx-redemander-verb",
+   "term": "redemander",
    "level": "B2"
   },
   {
-   "id": "lx-douille-noun",
-   "term": "douille",
+   "id": "lx-galere-noun",
+   "term": "galère",
    "level": "C1"
   },
   {
-   "id": "lx-trentaine-noun",
-   "term": "trentaine",
+   "id": "lx-mendiant-noun",
+   "term": "mendiant",
    "level": "C1"
   },
   {
-   "id": "lx-facturer-verb",
-   "term": "facturer",
+   "id": "lx-broyer-verb",
+   "term": "broyer",
    "level": "C1"
   },
   {
-   "id": "lx-indemne-adj",
-   "term": "indemne",
+   "id": "lx-topo-noun",
+   "term": "topo",
    "level": "C1"
   },
   {
-   "id": "lx-adoucir-verb",
-   "term": "adoucir",
+   "id": "lx-ecoeurant-adj",
+   "term": "écœurant",
    "level": "C1"
   },
   {
-   "id": "lx-minet-noun",
-   "term": "minet",
+   "id": "lx-valse-noun",
+   "term": "valse",
    "level": "C1"
   },
   {
-   "id": "lx-reveur-noun",
-   "term": "rêveur",
+   "id": "lx-raccourcir-verb",
+   "term": "raccourcir",
    "level": "C1"
   },
   {
-   "id": "lx-bourdonnement-noun",
-   "term": "bourdonnement",
+   "id": "lx-palourde-noun",
+   "term": "palourde",
    "level": "C1"
   },
   {
-   "id": "lx-cagoule-noun",
-   "term": "cagoule",
+   "id": "lx-rodeur-noun",
+   "term": "rôdeur",
    "level": "C1"
   },
   {
-   "id": "lx-farfelu-adj",
-   "term": "farfelu",
+   "id": "lx-extincteur-noun",
+   "term": "extincteur",
    "level": "C1"
   },
   {
-   "id": "lx-maillon-noun",
-   "term": "maillon",
+   "id": "lx-engourdir-verb",
+   "term": "engourdir",
    "level": "C1"
   },
   {
-   "id": "lx-patee-noun",
-   "term": "pâtée",
+   "id": "lx-taillader-verb",
+   "term": "taillader",
    "level": "C1"
   },
   {
-   "id": "lx-serbe-noun",
-   "term": "serbe",
+   "id": "lx-rondelle-noun",
+   "term": "rondelle",
    "level": "C1"
   },
   {
-   "id": "lx-scientifiquement-adv",
-   "term": "scientifiquement",
+   "id": "lx-chuchotement-noun",
+   "term": "chuchotement",
    "level": "C1"
   },
   {
-   "id": "lx-commanditaire-noun",
-   "term": "commanditaire",
+   "id": "lx-patauger-verb",
+   "term": "patauger",
    "level": "C1"
   },
   {
-   "id": "lx-cautionner-verb",
-   "term": "cautionner",
+   "id": "lx-envouter-verb",
+   "term": "envoûter",
    "level": "C1"
   },
   {
-   "id": "lx-bourde-noun",
-   "term": "bourde",
+   "id": "lx-brouilleur-noun",
+   "term": "brouilleur",
    "level": "C1"
   },
   {
-   "id": "lx-laquais-noun",
-   "term": "laquais",
+   "id": "lx-poulpe-noun",
+   "term": "poulpe",
    "level": "C1"
   },
   {
-   "id": "lx-indirectement-adv",
-   "term": "indirectement",
+   "id": "lx-mitrailler-verb",
+   "term": "mitrailler",
    "level": "C1"
   },
   {
-   "id": "lx-desinteresser-verb",
-   "term": "désintéresser",
+   "id": "lx-desservir-verb",
+   "term": "desservir",
    "level": "C1"
   },
   {
-   "id": "lx-contrecoeur-noun",
-   "term": "contrecœur",
+   "id": "lx-rembarrer-verb",
+   "term": "rembarrer",
    "level": "C2"
   },
   {
-   "id": "lx-remontrer-verb",
-   "term": "remontrer",
+   "id": "lx-volage-adj",
+   "term": "volage",
    "level": "C2"
   },
   {
-   "id": "lx-etendu-adj",
-   "term": "étendu",
+   "id": "lx-disponibilite-noun",
+   "term": "disponibilité",
    "level": "C2"
   },
   {
-   "id": "lx-kiki-noun",
-   "term": "kiki",
+   "id": "lx-probant-adj",
+   "term": "probant",
    "level": "C2"
   },
   {
-   "id": "lx-esseule-adj",
-   "term": "esseulé",
+   "id": "lx-gateux-adj",
+   "term": "gâteux",
    "level": "C2"
   },
   {
-   "id": "lx-superbement-adv",
-   "term": "superbement",
+   "id": "lx-tourbillonner-verb",
+   "term": "tourbillonner",
    "level": "C2"
   },
   {
-   "id": "lx-otarie-noun",
-   "term": "otarie",
+   "id": "lx-rancart-noun",
+   "term": "rancart",
    "level": "C2"
   },
   {
-   "id": "lx-localement-adv",
-   "term": "localement",
+   "id": "lx-avenant-adj",
+   "term": "avenant",
    "level": "C2"
   },
   {
-   "id": "lx-libanais-adj",
-   "term": "libanais",
+   "id": "lx-astronef-noun",
+   "term": "astronef",
    "level": "C2"
   },
   {
-   "id": "lx-pouilleux-adj",
-   "term": "pouilleux",
+   "id": "lx-aiguillage-noun",
+   "term": "aiguillage",
    "level": "C2"
   },
   {
-   "id": "lx-fideicommis-noun",
-   "term": "fidéicommis",
+   "id": "lx-glissiere-noun",
+   "term": "glissière",
    "level": "C2"
   },
   {
-   "id": "lx-deltaplane-noun",
-   "term": "deltaplane",
+   "id": "lx-recoupement-noun",
+   "term": "recoupement",
    "level": "C2"
   },
   {
-   "id": "lx-seculaire-adj",
-   "term": "séculaire",
+   "id": "lx-telepherique-noun",
+   "term": "téléphérique",
    "level": "C2"
   },
   {
-   "id": "lx-craneur-noun",
-   "term": "crâneur",
+   "id": "lx-reveche-adj",
+   "term": "revêche",
    "level": "C2"
   },
   {
-   "id": "lx-pleureur-noun",
-   "term": "pleureur",
+   "id": "lx-becher-verb",
+   "term": "bêcher",
    "level": "C2"
   },
   {
-   "id": "lx-chatoyant-adj",
-   "term": "chatoyant",
+   "id": "lx-foulure-noun",
+   "term": "foulure",
    "level": "C2"
   },
   {
@@ -587,18 +587,18 @@
    "level": "C2"
   },
   {
-   "id": "lx-compo-noun",
-   "term": "compo",
+   "id": "lx-recueilli-adj",
+   "term": "recueilli",
    "level": "C2"
   },
   {
-   "id": "lx-decuver-verb",
-   "term": "décuver",
+   "id": "lx-cabillaud-noun",
+   "term": "cabillaud",
    "level": "C2"
   },
   {
-   "id": "lx-uniformement-adv",
-   "term": "uniformément",
+   "id": "lx-offrant-noun",
+   "term": "offrant",
    "level": "C2"
   }
  ]

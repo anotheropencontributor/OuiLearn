@@ -30,7 +30,7 @@ import androidx.room.migration.Migration
     entities = [
         EntryEntity::class, CardEntity::class, ReviewEntity::class, EntryTopicEntity::class, NoteEntity::class,
         LessonRecordEntity::class, LessonMarkEntity::class, GenderMissEntity::class, ReadingDoneEntity::class,
-        ReadingTodayEntity::class, RoutineDayEntity::class, ActivityCountEntity::class,
+        ReadingTodayEntity::class, RoutineDayEntity::class, ActivityCountEntity::class, GoalDayEntity::class,
     ],
     version = OuiDatabase.VERSION,
     exportSchema = true,
@@ -39,6 +39,8 @@ import androidx.room.migration.Migration
         AutoMigration(from = 2, to = 3),
         // Adds the progress tables. ProgressMove fills them from the old preferences files.
         AutoMigration(from = 3, to = 4),
+        // Adds goal_days, the days the daily goal was met. It starts empty and is filled from the reviews.
+        AutoMigration(from = 4, to = 5),
     ],
 )
 @ConstructedBy(OuiDatabaseConstructor::class)
@@ -51,7 +53,7 @@ abstract class OuiDatabase : RoomDatabase() {
     abstract fun progress(): ProgressDao
 
     companion object {
-        const val VERSION = 4
+        const val VERSION = 5
         const val NAME = "ouilearn.db"
 
         /** Hand-written migrations, for changes Room cannot work out on its own (renames, data moves). */

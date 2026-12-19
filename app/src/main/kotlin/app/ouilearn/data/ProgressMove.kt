@@ -58,6 +58,8 @@ class ProgressMove(private val context: Context, private val db: OuiDatabase) {
                     readingsDone = s.totals.readingsDone.map(::ReadingDoneEntity),
                     readingsToday = s.readToday.map(::ReadingTodayEntity),
                     routineDays = s.routineDays.map(::RoutineDayEntity),
+                    // Filled from the reviews on the first study day, like every database from before them.
+                    goalDays = emptyList(),
                 )
             }
         }
@@ -115,9 +117,7 @@ class ProgressMove(private val context: Context, private val db: OuiDatabase) {
                 counts,
                 readingsDone = prefs.getStringSet("readings", emptySet()).orEmpty().toSet(),
                 readToday = prefs.getStringSet("read_today", emptySet()).orEmpty().toSet(),
-                routineDays = ActivityProgress.keepRecent(
-                    prefs.getStringSet("routine_days", emptySet()).orEmpty().mapNotNullTo(HashSet()) { it.toLongOrNull() },
-                ),
+                routineDays = prefs.getStringSet("routine_days", emptySet()).orEmpty().mapNotNullTo(HashSet()) { it.toLongOrNull() },
             )
         }
     }

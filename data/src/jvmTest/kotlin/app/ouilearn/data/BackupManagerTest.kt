@@ -125,6 +125,18 @@ class BackupManagerTest {
     }
 
     @Test
+    fun missedGendersKeepTheirOrderThroughABackup() = runBlocking {
+        deckReady.value = true
+        // Oldest first: past 200 missed words, the oldest leaves the list first, after a restore too.
+        listOf("table", "arbre", "maison").forEach { gender.record(it, correct = false) }
+        val file = File.createTempFile("export", ".ouilearn", tempDir())
+        manager.export(file, null)
+        assertEquals(listOf("table", "arbre", "maison"), BackupCodec().decode(file.readBytes(), null).genderMissed)
+        manager.import(file, null)
+        assertEquals(listOf("table", "arbre", "maison"), gender.missed().toList())
+    }
+
+    @Test
     fun aBackupWithoutPracticeCountsKeepsTheDevicesCounts() = runBlocking {
         deckReady.value = true
         activity.recordConjugationRight()

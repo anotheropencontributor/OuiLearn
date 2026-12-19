@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.datetime.LocalDate
 
 /** Where today's routine stands. */
 data class RoutineToday(
@@ -47,6 +48,8 @@ data class RoutineToday(
     val doneDays: Set<Long>,
     /** Routine days done in a row; rest days don't break it. */
     val streak: Int,
+    /** Today's reviews have reached the daily goal. */
+    val goalMet: Boolean = false,
 )
 
 /**
@@ -67,7 +70,7 @@ class RoutineTracker(
     val completed: SharedFlow<Long> = _completed.asSharedFlow()
 
     val today: StateFlow<RoutineToday?> = settings.settings.flatMapLatest { s ->
-        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour).flatMapLatest { (day, start) ->
+        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour).onEach { (day, _) -> catchUpGoalDays(day, s) }.flatMapLatest { (day, start) ->
             combine(
                 db.reviews().observeCountSince(start),
                 db.cards().observeIntroducedSince(start),
@@ -77,18 +80,41 @@ class RoutineTracker(
                 val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay)
                 val iso = Routine.isoDayOf(day)
                 val counts = daily.on(day) + mapOf(RoutineKind.Reviews to reviewed, RoutineKind.NewWords to introduced)
-                RoutineToday(routine, routine.status(counts, iso), day, iso, doneDays, routineStreak(doneDays, day, routine.days))
+                RoutineToday(
+                    routine, routine.status(counts, iso), day, iso, doneDays, routineStreak(doneDays, day, routine.days),
+                    goalMet = reviewed >= s.dailyGoal.coerceAtLeast(1),
+                )
             }
         }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
     init {
         today.onEach { t ->
+            if (t != null && t.goalMet) activity.recordGoalMet(t.today)
             if (t != null && t.status.complete && t.today !in t.doneDays) {
                 activity.recordRoutineDone(t.today)
                 _completed.tryEmit(t.today)
             }
         }.launchIn(scope)
+    }
+
+    /**
+     * Records the days before today on which the daily goal was met and that the app hasn't
+     * recorded yet: the whole history the first time, then the days it wasn't running at their
+     * end. A restore calls it too, for a backup whose days have to be worked out from its reviews.
+     */
+    suspend fun catchUpGoalDays() {
+        val s = settings.current()
+        if (s.onboarded) catchUpGoalDays(StudyDay(s.dayStartHour).dayNumber(nowMillis()), s)
+    }
+
+    private suspend fun catchUpGoalDays(today: Long, s: Settings) {
+        val day = StudyDay(s.dayStartHour)
+        val goal = s.dailyGoal.coerceAtLeast(1)
+        activity.catchUpGoalDays(today) { after ->
+            val since = if (after == null) 0L else day.startOf(LocalDate.fromEpochDays(after + 1))
+            day.byDay(db.reviews().quarterHoursSince(since)).filterValues { it.count >= goal }.keys
+        }
     }
 
     /**

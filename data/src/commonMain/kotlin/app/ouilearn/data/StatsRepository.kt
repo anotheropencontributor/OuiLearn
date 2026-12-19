@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.data.db.DayCount
 import app.ouilearn.data.db.HardWord
 import app.ouilearn.data.db.LevelCount
 import app.ouilearn.data.db.OuiDatabase
@@ -23,8 +24,10 @@ import kotlinx.datetime.plus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 
 data class Streak(val current: Int, val best: Int, val goalMetToday: Boolean)
 
@@ -110,15 +113,15 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
                 sentences = s.lessonCards,
             ).combine(study.observeBehind(s, now)) { fresh, behind -> fresh to behind },
             db.cards().observeIntroducedSince(dayStart),
-            db.reviews().observeQuarterHours(),
-        ) { reviewed, due, (fresh, behind), introduced, days ->
+            observeGoalHistory(),
+        ) { reviewed, due, (fresh, behind), introduced, history ->
             val available = minOf(fresh, (s.newPerDay - introduced).coerceAtLeast(0))
             TodayProgress(
                 reviewedToday = reviewed,
                 dueNow = due.count,
                 newAvailable = if (behind) 0 else available,
                 newToday = introduced,
-                streak = streak(day.byDay(days).mapValues { it.value.count }, s.dailyGoal, day.date(now)),
+                streak = streak(history.met(day, s.dailyGoal), day.date(now)),
                 newPaused = behind && available > 0,
                 waiting = due.steps.count,
                 nextStepAt = due.steps.nextAt,
@@ -135,12 +138,13 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         val directions = s.studyDirections.map { it.name }
         val regions = s.regionsToStudy.map { it.name }
         combine(
-            db.reviews().observeQuarterHours(),
+            observeGoalHistory(),
             db.cards().observeUpcoming(day.startOf(today.plus(FORECAST_DAYS, DateTimeUnit.DAY)), directions, regions, s.reviewMastered),
             db.cards().observeMaturity(),
             db.reviews().observeMatureReviews(monthAgo),
             db.reviews().observeMaturePasses(monthAgo),
-        ) { days, upcoming, cards, matureReviews, passes ->
+        ) { history, upcoming, cards, matureReviews, passes ->
+            val days = history.quarters
             val byDay = day.byDay(days).mapValues { it.value.count }
             val forecast = IntArray(FORECAST_DAYS)
             for (due in upcoming) {
@@ -157,7 +161,7 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
                 totalReviews = days.sumOf { it.count },
                 retention = if (matureReviews >= 10) passes.toDouble() / matureReviews else null,
                 counts = cards.groupingBy { classify(it.state, it.flag, it.stability) }.eachCount(),
-                streak = streak(byDay, s.dailyGoal, today),
+                streak = streak(history.met(day, s.dailyGoal), today),
                 calendar = calendar(byDay, today),
                 dailyGoal = s.dailyGoal.coerceAtLeast(1),
             )
@@ -210,9 +214,30 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         else -> Maturity.Young
     }
 
-    private fun streak(byDay: Map<Long, Int>, goal: Int, today: LocalDate): Streak {
-        val target = goal.coerceAtLeast(1)
-        val met = byDay.filterValues { it >= target }.keys
+    /**
+     * The reviews by quarter hour, with the days the daily goal was met as they were recorded
+     * ([ActivityProgress.recordGoalMet]) and the last day those are complete for.
+     */
+    private class GoalHistory(val quarters: List<DayCount>, val recorded: Set<Long>, val checked: Long?) {
+        /**
+         * The days the goal was met: the recorded ones, and after the last day checked (today, and
+         * any day the app hasn't gone through yet) those whose reviews reach the goal as it is now.
+         */
+        fun met(day: StudyDay, goal: Int): Set<Long> {
+            val target = goal.coerceAtLeast(1)
+            val counted = day.byDay(quarters).filter { (d, c) -> (checked == null || d > checked) && c.count >= target }.keys
+            return recorded + counted
+        }
+    }
+
+    private fun observeGoalHistory(): Flow<GoalHistory> = combine(
+        db.reviews().observeQuarterHours(),
+        // Both tables are written again with every practice answer; only a change matters here.
+        db.progress().observeGoalDays().map { it.toSet() }.distinctUntilChanged(),
+        db.progress().observeCount(ActivityProgress.GOAL_CHECKED).distinctUntilChanged(),
+    ) { quarters, recorded, checked -> GoalHistory(quarters, recorded, checked) }
+
+    private fun streak(met: Set<Long>, today: LocalDate): Streak {
         val todayNumber = today.toEpochDays()
         val goalMetToday = todayNumber in met
         var current = 0

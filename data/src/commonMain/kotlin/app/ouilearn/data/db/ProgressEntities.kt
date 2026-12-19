@@ -63,6 +63,15 @@ data class RoutineDayEntity(
     @PrimaryKey val day: Long,
 )
 
+/**
+ * A study day (an epoch day) on which the daily goal was met, kept as it happened, so changing the
+ * goal later doesn't rewrite the streak. Days up to activity_counts' `goal_checked` are complete.
+ */
+@Entity(tableName = "goal_days")
+data class GoalDayEntity(
+    @PrimaryKey val day: Long,
+)
+
 /** A named number: practice totals, today's routine counts and the day they are for. */
 @Entity(tableName = "activity_counts")
 data class ActivityCountEntity(

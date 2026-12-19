@@ -576,6 +576,15 @@ interface ReviewDao {
     )
     fun observeQuarterHours(): Flow<List<DayCount>>
 
+    /** [observeQuarterHours] from [since] on, read once. */
+    @Query(
+        """
+        SELECT reviewedAt / 900000 AS day, COUNT(*) AS count, SUM(durationMs) AS millis
+        FROM reviews WHERE reviewedAt >= :since GROUP BY day ORDER BY day
+        """
+    )
+    suspend fun quarterHoursSince(since: Long): List<DayCount>
+
     /** Reviews of words in any of [topics], so Stars and points can show topics apart from other reviews. */
     @Query("SELECT COUNT(*) FROM reviews WHERE entryId IN (SELECT entryId FROM entry_topics WHERE topic IN (:topics))")
     fun observeTopicReviews(topics: List<String>): Flow<Int>

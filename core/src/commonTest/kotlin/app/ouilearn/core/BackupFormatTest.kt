@@ -134,6 +134,24 @@ class BackupFormatTest {
     }
 
     @Test
+    fun backupsFrom101KeepTheDaysTheGoalWasMet() {
+        val backup = read("1.0.1.ouilearn")
+        checkCommonParts(backup, laterCards = 4)
+        val activity = assertNotNull(backup.activity)
+        assertEquals(listOf(20805L, 20806L, 20807L), activity.goalDays)
+        assertEquals(20808L, activity.goalDaysThrough)
+    }
+
+    @Test
+    fun backupsBefore101HaveNoGoalDays() {
+        listOf("1.0.0-rc.11.ouilearn", "1.0.0-rc.12.ouilearn", "1.0.0-rc.17.ouilearn").forEach {
+            val activity = assertNotNull(read(it).activity, it)
+            assertNull(activity.goalDays, it)
+            assertNull(activity.goalDaysThrough, it)
+        }
+    }
+
+    @Test
     fun backupsBefore100Rc16HaveNoTrainerCounts() {
         val activity = assertNotNull(read("1.0.0-rc.12.ouilearn").activity)
         assertEquals(listOf(0, 0, 0), listOf(activity.expressionsRight, activity.constructionsRight, activity.linkingRight))
@@ -206,8 +224,10 @@ class BackupFormatTest {
     /** When the format gains a field, add a backup from that version and point this test at it. */
     @Test
     fun theAppWritesTheNewestFormat() {
-        val backup = read("1.0.0-rc.17.ouilearn")
+        val backup = read("1.0.1.ouilearn")
         assertEquals(backup, codec.decode(codec.encode(backup)))
-        assertEquals(bytes("1.0.0-rc.17.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
+        assertEquals(bytes("1.0.1.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
+        // A backup without the days the goal was met is written as it was, without them.
+        assertEquals(bytes("1.0.0-rc.17.ouilearn").decodeToString(), BackupFile.encodeJson(read("1.0.0-rc.17.ouilearn")))
     }
 }

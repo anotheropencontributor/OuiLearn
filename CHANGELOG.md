@@ -53,6 +53,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Study and progress
 
+- Changing the daily goal no longer rewrites your streak. Each day the goal was met is now kept as it happened, so raising the goal from 25 to 30 keeps a streak built at 25, and lowering it doesn't turn days with fewer reviews into a streak that never was. The streak, the best streak, the widget and the goal Days in a row at the daily goal all count this way. On the first study day after the update, the days before are worked out once from your reviews with the goal you have then. Backups keep the days too; a backup from an earlier version has them worked out from its reviews after a restore (database version 5).
 - With listening cards on, a study session could hold fewer reviews than Today said were ready, as few as two in three when all three directions of many words were due at once. A session now fills what is left of the daily review limit, one direction of each word as before.
 - The routine kept only the last 400 days on which all of it was done, so the long-term goal Days the whole routine was done stopped at 400 and the routine streak could not pass it. Every such day is now kept, in backups too.
 - Nouns missed in Le or la go into backups oldest first, as the app keeps them, instead of in alphabetical order. Past 200 missed words the oldest leaves the list first, after a restore too.

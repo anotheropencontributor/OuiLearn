@@ -124,6 +124,8 @@ class AppData(
         // A backup from an older version can use IDs that have been renamed since.
         ids.update()
         addPassedLessonSentences()
+        // A backup made before the days the goal was met were kept has them worked out from its reviews.
+        routine.catchUpGoalDays()
         triageHistory.clear()
         lastActivity.clear()
         readingPositions.clear()

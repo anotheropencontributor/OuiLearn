@@ -92,7 +92,8 @@ class BackupManager<F>(
         progress.lessons.export().isNotEmpty() ||
             progress.lessons.exportMarks().isNotEmpty() ||
             progress.gender.missed().isNotEmpty() ||
-            progress.activity.export() != BackupActivity() ||
+            // The days the goal was met come from reviews, which the cards below already answer for.
+            progress.activity.export().copy(goalDays = null, goalDaysThrough = null) != BackupActivity() ||
             // Nearly every studied card answers the first, cheap question; the second also finds cards only marked.
             db.cards().introducedSince(0) > 0 ||
             db.cards().touched().isNotEmpty() ||

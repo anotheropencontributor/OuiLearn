@@ -22,6 +22,7 @@ import app.ouilearn.ui.res.interval_years
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 import kotlin.time.Duration
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -32,7 +33,11 @@ fun formatInterval(interval: Duration): String {
         minutes < 60 * 24 -> stringResource(Res.string.interval_hours, (minutes / 60.0).roundToInt())
         interval.inWholeDays < 31 -> stringResource(Res.string.interval_days, interval.inWholeDays)
         interval.inWholeDays < 365 -> stringResource(Res.string.interval_months, (interval.inWholeDays / 30.4).roundToInt())
-        else -> stringResource(Res.string.interval_years, oneDecimal(interval.inWholeDays / 365.0))
+        else -> {
+            val years = interval.inWholeDays / 365.0
+            // The whole years pick the form: French keeps the singular below two (« 1,5 an », « 2,5 ans »).
+            pluralStringResource(Res.plurals.interval_years, ((years * 10).roundToLong() / 10).toInt(), oneDecimal(years))
+        }
     }
 }
 

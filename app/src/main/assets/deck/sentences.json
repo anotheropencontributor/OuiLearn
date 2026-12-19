@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 5,
+ "version": 6,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1399,6 +1399,23 @@
    "term": "Est-ce que tu parles anglais ?",
    "en": [
     "Do you speak English?"
+   ],
+   "synonyms": [
+    {
+     "term": "Est-ce que vous parlez anglais ?"
+    },
+    {
+     "term": "Vous parlez anglais ?"
+    },
+    {
+     "term": "Tu parles anglais ?"
+    },
+    {
+     "term": "Parlez-vous anglais ?"
+    },
+    {
+     "term": "Parles-tu anglais ?"
+    }
    ],
    "tags": [
     "a1-questions"
@@ -2978,7 +2995,7 @@
    "level": "A2",
    "term": "Bonne fête, Julie !",
    "en": [
-    "Happy birthday, Julie!"
+    "Happy birthday, Julie! (in Québec)"
    ],
    "notes": "Québec. In France, « bonne fête » is for a saint's day.",
    "tags": [
@@ -4099,6 +4116,14 @@
    "en": [
     "That's not what I'd ordered."
    ],
+   "synonyms": [
+    {
+     "term": "Ce n'est pas ce que j'ai commandé."
+    },
+    {
+     "term": "C'est pas ce que j'ai commandé."
+    }
+   ],
    "tags": [
     "b1-complain"
    ],
@@ -4810,6 +4835,23 @@
    "en": [
     "I'd like a refund."
    ],
+   "synonyms": [
+    {
+     "term": "Je voudrais être remboursé."
+    },
+    {
+     "term": "Je voudrais un remboursement."
+    },
+    {
+     "term": "J'aimerais être remboursé."
+    },
+    {
+     "term": "J'aimerais être remboursée."
+    },
+    {
+     "term": "J'aimerais un remboursement."
+    }
+   ],
    "notes": "A man says « remboursé ».",
    "tags": [
     "b1-travel-trouble"
@@ -5455,6 +5497,11 @@
    "term": "On n'avait jamais vu la mer.",
    "en": [
     "We had never seen the sea."
+   ],
+   "synonyms": [
+    {
+     "term": "Nous n'avions jamais vu la mer."
+    }
    ],
    "tags": [
     "b1-plus-que-parfait"
@@ -6781,7 +6828,7 @@
    "level": "B2",
    "term": "Vous trouverez ci-joint mon curriculum vitæ.",
    "en": [
-    "Please find my CV attached."
+    "Please find my curriculum vitae attached."
    ],
    "tags": [
     "b2-formal-letter"
@@ -6822,6 +6869,8 @@
    "en": [
     "Are you coming with us?"
    ],
+   "register": "familier",
+   "region": "qc",
    "notes": "Casual Québec. Standard: tu viens avec nous ?",
    "tags": [
     "b2-quebec-speech"
@@ -6836,6 +6885,8 @@
    "en": [
     "Is it far from here?"
    ],
+   "register": "familier",
+   "region": "qc",
    "notes": "Casual Québec.",
    "tags": [
     "b2-quebec-speech"
@@ -6850,6 +6901,8 @@
    "en": [
     "I'm tired, you know."
    ],
+   "register": "familier",
+   "region": "qc",
    "notes": "Often heard as « chu fatigué ».",
    "tags": [
     "b2-quebec-speech"
@@ -6864,6 +6917,8 @@
    "en": [
     "We ate, and then we left."
    ],
+   "register": "familier",
+   "region": "qc",
    "tags": [
     "b2-quebec-speech"
    ],
@@ -6877,6 +6932,8 @@
    "en": [
     "So, shall we go?"
    ],
+   "register": "familier",
+   "region": "qc",
    "tags": [
     "b2-quebec-speech"
    ],
@@ -6890,6 +6947,8 @@
    "en": [
     "Your idea's pretty good."
    ],
+   "register": "familier",
+   "region": "qc",
    "notes": "« Pas pire » means pretty good.",
    "tags": [
     "b2-quebec-speech"
@@ -7075,6 +7134,29 @@
    "term": "Appelle-moi quand tu seras arrivée.",
    "en": [
     "Call me when you've arrived."
+   ],
+   "synonyms": [
+    {
+     "term": "Appelle-moi quand tu seras arrivé."
+    },
+    {
+     "term": "Appelez-moi quand vous serez arrivé."
+    },
+    {
+     "term": "Appelez-moi quand vous serez arrivée."
+    },
+    {
+     "term": "Appelez-moi quand vous serez arrivés."
+    },
+    {
+     "term": "Appelez-moi quand vous serez arrivées."
+    },
+    {
+     "term": "Appelle-moi dès que tu seras arrivé."
+    },
+    {
+     "term": "Appelle-moi dès que tu seras arrivée."
+    }
    ],
    "tags": [
     "b2-futur-anterieur"
@@ -9146,7 +9228,7 @@
    "level": "C2",
    "term": "Il nous a quittés l'an dernier.",
    "en": [
-    "He passed away last year."
+    "He passed away last year (literally: he left us)."
    ],
    "notes": "A euphemism for « il est mort ».",
    "tags": [
@@ -9216,6 +9298,17 @@
    "term": "Il régnait un silence assourdissant.",
    "en": [
     "There was a deafening silence."
+   ],
+   "synonyms": [
+    {
+     "term": "Il y avait un silence assourdissant."
+    },
+    {
+     "term": "Il y eut un silence assourdissant."
+    },
+    {
+     "term": "C'était un silence assourdissant."
+    }
    ],
    "notes": "An oxymoron: silence can't deafen.",
    "tags": [
@@ -9410,8 +9503,9 @@
    "level": "C2",
    "term": "Il étoit tard quand ils arrivèrent.",
    "en": [
-    "It was late when they arrived."
+    "It was late when they arrived (old spelling)."
    ],
+   "register": "littéraire",
    "notes": "Old spelling of « il était ».",
    "tags": [
     "c2-older-french"
@@ -9424,8 +9518,9 @@
    "level": "C2",
    "term": "Les François aiment la conversation.",
    "en": [
-    "The French love conversation."
+    "The French love conversation (old spelling)."
    ],
+   "register": "littéraire",
    "notes": "« François » was the old spelling of « Français ».",
    "tags": [
     "c2-older-french"
@@ -9440,6 +9535,7 @@
    "en": [
     "I haven't seen him at all."
    ],
+   "register": "littéraire",
    "notes": "« Ne… point », a stronger « ne… pas », is now literary or regional.",
    "tags": [
     "c2-older-french"
@@ -9454,6 +9550,7 @@
    "en": [
     "Long ago there was a forest here."
    ],
+   "register": "littéraire",
    "tags": [
     "c2-older-french"
    ],
@@ -9467,6 +9564,7 @@
    "en": [
     "There are many ways of saying it."
    ],
+   "register": "littéraire",
    "notes": "« Moult », an old word for many, is used today as a joke.",
    "tags": [
     "c2-older-french"
@@ -9481,6 +9579,7 @@
    "en": [
     "I can't see a thing."
    ],
+   "register": "littéraire",
    "notes": "« Ne… goutte », an old negation, survives in this phrase.",
    "tags": [
     "c2-older-french"
@@ -9560,6 +9659,17 @@
    "term": "Qui l'eût cru ?",
    "en": [
     "Who would have thought it?"
+   ],
+   "synonyms": [
+    {
+     "term": "Qui l'aurait cru ?"
+    },
+    {
+     "term": "Qui aurait cru ça ?"
+    },
+    {
+     "term": "Qui l'aurait pensé ?"
+    }
    ],
    "tags": [
     "c2-literary-subjunctive"

@@ -799,7 +799,7 @@ LESSONS = extend(_LESSONS, {
                     ]),
             section("Phone numbers", "Les numéros de téléphone",
                     "French phone numbers are read in pairs: 06 12 45 78 90 is « zéro six, douze, quarante-cinq, soixante-dix-huit, quatre-vingt-dix ». "
-                    "In Québec, numbers are usually read digit by digit, like in English.",
+                    "In Québec, phone numbers are usually read digit by digit, like in English.",
                     [
                         ("Quel est ton numéro ?", "What's your number?"),
                         ("C'est le zéro six, douze, trente-quatre…", "It's oh-six, twelve, thirty-four…"),

@@ -25,6 +25,16 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Eighteen phrases change level. *Rien ne sert de*, *partir à point* and *sans autre forme de procès* were at A2 or B1 and are literary; *rendre service*, *à carreaux*, *sans doute*, *à peu près* and *ça m'énerve* were at B2 or C1 and are everyday. Progress on a card is not affected.
 - British wording in three translations: "roadworks", "I was ill" and "to stick one's oar in" for *mettre son grain de sel*. The note on *s'il vous plaît* no longer speaks of Belgium, and *au contraire* is no longer listed as a synonym of *en revanche*.
 
+### Lessons, situations and app text
+
+- The sentences of *Understand spoken Québec French* (*Tu viens-tu avec nous ?*, *Faque on y va ?*) are Québec cards in casual French, like those of *Chat with Quebecers*, so a France learner who passes the lesson no longer gets them as new cards unless they study the other region's words. The sentences of *Read older French* are marked literary.
+- A sentence card takes every answer its lesson's exercise takes: *Je voudrais être remboursée* also takes *remboursé*, *Est-ce que tu parles anglais ?* the vous forms, and five more cards their exercise's other answers.
+- Two sentence cards asked "He passed away last year" for different French: *Il nous a quittés l'an dernier* now reads "(literally: he left us)". The formal letter's *curriculum vitæ* is no longer asked as "CV", Québec's *Bonne fête, Julie !* says "(in Québec)", since in France it wishes a happy saint's day, and *Il étoit tard* and *Les François* say "(old spelling)".
+- Practise situations no longer offers phrases that don't fit the situation: *faire*, *se faire* and *laisser + infinitif* and *il suffit de* for not understanding, *il faut que*, *il est temps de* and *avoir intérêt à* for ordering and paying, and *coûter les yeux de la tête*, *avoir de quoi* and *c'est plate* for surprising news.
+- In French, a review two years or more away reads « 2,4 ans », not « 2,4 an ». In Québec French, « Routine faite pour aujourd'hui! » had a space before the exclamation mark, because the Québec strings were built without removing a space written as an escape.
+- French wording: Routine names Common mistakes « Erreurs fréquentes » as the rest of the app does, a screen reader reads a done routine day as « lundi, routine faite », and the tour's « Ne plus afficher » agrees with « carte ». Help on Reading says the originals at B1 are a few short texts, a children's story among them, not only songs.
+- *Numbers and prices* says it's phone numbers that Québec reads digit by digit. *Check your vocabulary* in setup takes its B1 words from the current levels: ten of them had moved to another level.
+
 ### Reading
 
 - A word a text's glossary explains opens its card whenever the card means the same, with the text's meaning under it as In this text. Before, the card's first meaning had to match: *pousse* in *Le soleil veut se marier*, glossed "grows (pousser)", showed only the glossary because pousser's first meaning is "to push", and adding it made a second card of your own. Any meaning on the card now counts, so does the word the glossary names in brackets, and "cherries" matches "cherry". About 560 glossary words in 117 texts now open their card.

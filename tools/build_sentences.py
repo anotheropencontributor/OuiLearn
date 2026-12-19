@@ -39,8 +39,8 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 OUT = DECK_DIR / "sentences.json"
 SLUG_WORDS = 6
 # The lessons whose phrases belong to one region or register, so the card says so.
-REGION = {"b1-quebec": "qc", "c1-slang": "fr"}
-REGISTER = {"b1-quebec": "familier", "b2-casual": "familier", "c1-slang": "populaire"}
+REGION = {"b1-quebec": "qc", "b2-quebec-speech": "qc", "c1-slang": "fr"}
+REGISTER = {"b1-quebec": "familier", "b2-quebec-speech": "familier", "b2-casual": "familier", "c1-slang": "populaire", "c2-older-french": "littéraire"}
 
 
 def slug(text):
@@ -63,7 +63,14 @@ def entries():
     out, seen = [], set()
     for lesson in lessons:
         lid = lesson["id"]
-        accepted = {ex["answer"]: ex.get("accept", []) for ex in lesson.get("exercises", []) if ex["type"] == "translate"}
+        # A phrase may be a translate exercise's answer or one of the answers it accepts
+        # (« remboursée » where the exercise asks for « remboursé »): either way the others count too.
+        accepted = {}
+        for ex in lesson.get("exercises", []):
+            if ex["type"] == "translate":
+                answers = [ex["answer"], *ex.get("accept", [])]
+                for a in answers:
+                    accepted.setdefault(a, []).extend(x for x in answers if x not in accepted[a])
         for phrase in lesson.get("phrases", []):
             eid = unique(f"ls-{lid}-{slug(phrase['fr'])}", seen)
             entry = {"id": eid, "type": "sentence", "level": lesson["level"], "term": phrase["fr"], "en": [phrase["en"]]}

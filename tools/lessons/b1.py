@@ -897,7 +897,7 @@ LESSONS = [
         more=[
             section("Money matters", "Les questions d'argent",
                     "« Un virement » is a bank transfer and « un prélèvement » a direct debit. « Retirer de l'argent » is to take out cash, "
-                    "« au distributeur » in France and « au guichet automatique » in Québec. In Québec, pay paid straight into your account "
+                    "« au distributeur » in France and « au guichet automatique » in Québec. In Québec, a salary paid straight into your account "
                     "is « un dépôt direct ».",
                     [
                         ("Je vous fais un virement ce soir.", "I'll transfer the money to you tonight."),

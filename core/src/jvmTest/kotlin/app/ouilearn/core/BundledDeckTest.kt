@@ -255,8 +255,10 @@ class BundledDeckTest {
         sentences.forEach { e ->
             val lesson = lessons.first { it.id == e.tags.first() }
             assertTrue(lesson.level == e.level, "${e.id} has another level than its lesson")
-            // Other right answers come from the lesson's own translate exercise for that phrase.
-            val accepted = lesson.exercises.filter { it.type == ExerciseType.Translate && it.answer == e.term }.flatMap { it.accept }
+            // Other right answers come from the lesson's own translate exercises that ask for or accept the phrase.
+            val accepted = lesson.exercises
+                .filter { it.type == ExerciseType.Translate && (it.answer == e.term || e.term in it.accept) }
+                .flatMap { listOf(it.answer) + it.accept }
             assertEquals(accepted.filter { it != e.term }.toSet(), e.synonyms.map { it.term }.toSet(), "${e.id}: synonyms out of date")
         }
         assertTrue(all.filter { it.type == EntryType.Sentence }.all { it in cards }, "Sentences belong in sentences.json")

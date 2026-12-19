@@ -118,12 +118,12 @@ Then, either way:
 ```sh
 python3 tools/apply_cefr_overrides.py
 python3 tools/apply_unlisted.py
+python3 tools/build_topics.py <next topics version>
 python3 tools/build_forms.py Lexique4.15.txt --keep
 python3 tools/apply_feminines.py
 python3 tools/apply_frequency_fixes.py
 python3 tools/apply_crude_meanings.py
 python3 tools/fit_examples.py
-python3 tools/build_topics.py <next topics version>
 python3 tools/build_homophones.py Lexique4.15.txt
 python3 tools/build_vocabulary_check.py <next version>
 ```
@@ -148,7 +148,7 @@ The same goes for any deliberate change to a card, such as a new row in `frequen
 Card reports arrive as GitHub issues with the **content** label. For each:
 
 1. Check the claim against a dictionary (Le Robert, Larousse, Usito for Québec, Wiktionnaire).
-2. Fix it where the card comes from: `core.json`, `tools/topics/data.py` (then rebuild topics), `mistakes.json`, or `tools/frequency_fixes.tsv` (then run `python3 tools/apply_frequency_fixes.py` and `python3 tools/lock_deck.py --update`).
+2. Fix it where the card comes from: `core.json`, `tools/topics/data.py` (then rebuild topics and run `python3 tools/apply_feminines.py` and `python3 tools/apply_crude_meanings.py`, which put back what the rebuild leaves out), `mistakes.json`, or `tools/frequency_fixes.tsv` (then run `python3 tools/apply_frequency_fixes.py` and `python3 tools/lock_deck.py --update`).
 3. Bump the deck version in the deck file and `index.json`. See [docs/CONTENT.md](docs/CONTENT.md#shipping-a-content-update).
 
 To check the translations of the hand-written content in bulk, run `python3 tools/export_translation_check.py OUT_DIR` (it needs `pip install reportlab`). It writes a French-only and an English-only PDF with matching ids: the card terms and examples, topic and situation names, Common mistakes examples, the le or la exceptions and the interface text. Run each through a translator and compare by id. `--lessons OUT_DIR VERSION` exports only the lessons, and `--quebec OUT_DIR` everything specific to Québec French (Québec cards and the Québec forms of other cards, the Québec lesson, notes about Québec and the interface wording that differs), for a check with a French (Canada) translator. `gender.json` and `mistakes.json` are edited directly; core cards in `core.json`; topic cards in `tools/topics/data.py`.

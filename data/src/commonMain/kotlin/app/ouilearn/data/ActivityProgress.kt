@@ -148,7 +148,16 @@ class ActivityProgress(
     suspend fun catchUpGoalDays(today: Long, metSince: suspend (after: Long?) -> Set<Long>) = writer.exclusive {
         val saved = read()
         val after = saved.goalChecked.takeIf { it != Long.MIN_VALUE }
-        if (after != null && after >= today - 1) return@exclusive
+        if (after != null && after >= today - 1) {
+            // Checked past yesterday: a clock that was ahead, a backup from such a device, or a time
+            // zone further east. Until then today's reviews wouldn't count, so go back to yesterday;
+            // the days after it are only checked again, and recorded days stay.
+            if (after > today - 1) {
+                save(saved.copy(goalChecked = today - 1))
+                locked(this) { show(state.copy(goalChecked = today - 1)) }
+            }
+            return@exclusive
+        }
         val met = metSince(after).filterTo(HashSet()) { it < today && (after == null || it > after) }
         save(saved.copy(goalDays = saved.goalDays + met, goalChecked = today - 1))
         locked(this) { show(state.copy(goalDays = state.goalDays + met, goalChecked = maxOf(state.goalChecked, today - 1))) }

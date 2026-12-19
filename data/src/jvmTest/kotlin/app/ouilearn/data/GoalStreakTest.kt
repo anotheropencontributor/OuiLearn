@@ -171,6 +171,36 @@ class GoalStreakTest {
         assertFalse(streak().goalMetToday)
     }
 
+    @Test
+    fun aDayCheckedAheadOfTodayGoesBackToYesterday() = runBlocking {
+        val activity = progress.activity
+        val asked = mutableListOf<Long?>()
+        // The clock was a month ahead when the app went through the reviews.
+        activity.catchUpGoalDays(130) { after -> asked += after; setOf(90L, 120L) }
+        assertEquals(129L, activity.export().goalDaysThrough)
+        // Put right, today is day 100: the days from yesterday on are checked again as they end.
+        activity.catchUpGoalDays(100) { after -> asked += after; emptySet() }
+        assertEquals(99L, activity.export().goalDaysThrough)
+        assertEquals(setOf(90L, 120L), activity.export().goalDays!!.toSet())
+        activity.catchUpGoalDays(101) { after -> asked += after; setOf(100L) }
+        assertEquals(listOf(null, 99L), asked)
+        assertEquals(setOf(90L, 100L, 120L), activity.export().goalDays!!.toSet())
+        progress.flush()
+        assertEquals(100L, testProgress(db).also { it.load() }.activity.export().goalDaysThrough)
+    }
+
+    @Test
+    fun aBackupCheckedAheadOfTodayStillCountsTodayFromTheReviews() = runBlocking {
+        catchUp()
+        reviews(0, 2)
+        // A backup from a device whose clock was ahead, restored here (the restore then catches up).
+        val ahead = day.dayNumber(today) + 30
+        progress.replacing { progress.activity.replace(BackupActivity(goalDays = emptyList(), goalDaysThrough = ahead)) }
+        catchUp()
+        assertEquals(day.dayNumber(today) - 1, progress.activity.export().goalDaysThrough)
+        assertTrue(streak().goalMetToday)
+    }
+
     /** Waits until today is [met] in the saved days the goal was met, and says whether it got there. */
     private suspend fun recorded(met: Boolean): Boolean = withTimeoutOrNull {
         db.progress().observeGoalDays().first { (day.dayNumber(today) in it) == met }

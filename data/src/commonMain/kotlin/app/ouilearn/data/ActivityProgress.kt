@@ -118,7 +118,7 @@ class ActivityProgress(
 
     fun recordRoutineDone(day: Long): Unit = locked(this) {
         if (day in state.routineDays) return@locked
-        change { it.copy(routineDays = keepRecent(it.routineDays + day)) }
+        change { it.copy(routineDays = it.routineDays + day) }
     }
 
     fun recordLesson() = locked(this) { change { counted(it, RoutineKind.Lessons) } }
@@ -210,7 +210,7 @@ class ActivityProgress(
                     constructionsRight = backup.constructionsRight.coerceAtLeast(0),
                     linkingRight = backup.linkingRight.coerceAtLeast(0),
                 ),
-                routineDays = keepRecent(backup.routineDays.toSet()),
+                routineDays = backup.routineDays.toSet(),
             ),
         )
     }
@@ -277,10 +277,6 @@ class ActivityProgress(
         const val DAY_PREFIX = "day_"
         const val READ_TODAY_DAY = "read_today_day"
         const val CELEBRATED = "routine_celebrated"
-        const val MAX_ROUTINE_DAYS = 400
-
-        /** A year and a bit is enough for any streak the card shows. */
-        fun keepRecent(days: Set<Long>): Set<Long> = days.sorted().takeLast(MAX_ROUTINE_DAYS).toSet()
 
         fun toCounts(s: State): Map<String, Long> = buildMap {
             put(GENDER, s.totals.genderRight.toLong())

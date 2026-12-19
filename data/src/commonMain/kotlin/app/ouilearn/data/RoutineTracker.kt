@@ -91,11 +91,14 @@ class RoutineTracker(
         }.launchIn(scope)
     }
 
-    /** The current study day and when it started, again each time a new one starts. */
+    /**
+     * The current study day and when it started, again each time a new one starts. The day is worked
+     * out in the time zone the device is in at each check, so it follows a learner who travels.
+     */
     private fun studyDays(dayStartHour: Int): Flow<Pair<Long, Long>> = flow {
-        val day = StudyDay(dayStartHour)
         var last = Long.MIN_VALUE
         while (true) {
+            val day = StudyDay(dayStartHour)
             val now = nowMillis()
             val start = day.start(now)
             if (start != last) {

@@ -106,7 +106,8 @@ class StudyRepository(private val db: OuiDatabase) {
         val learningIds = learning.map { it.entryId }.toSet()
         // One direction of a word per day: « chat » just before "cat" would give the answer away.
         // The query skips a card whose other direction was already studied today, and distinctBy
-        // keeps one of two directions that are due together. The other one comes up on a later day.
+        // keeps one of the directions that are due together. The other ones come up on a later day.
+        // So the query reads up to one card per direction studied for each review left.
         val reviews = if (reviewsLeft == 0) emptyList() else db.cards().due(
             until = day.end(now),
             dayStart = dayStart,
@@ -114,7 +115,7 @@ class StudyRepository(private val db: OuiDatabase) {
             regions = regions,
             includeMastered = settings.reviewMastered,
             topic = topic,
-            limit = reviewsLeft * 2 + learningIds.size,
+            limit = reviewsLeft * directions.size + learningIds.size,
         ).filter { it.entryId !in learningIds }.distinctBy { it.entryId }.shuffled().take(reviewsLeft)
         val busy = learningIds + reviews.map { it.entryId }
 

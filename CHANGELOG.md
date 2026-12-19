@@ -36,6 +36,13 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - OuiLearn is on the Microsoft Store. The README links to it with Microsoft's badge, and the install guide, in English and French, gives it as the easiest way on Windows 10 and 11: nothing to download, no SmartScreen warning, and the Store installs updates. It shows the winget command, `winget install 9NLR0GPDM2P5 --source msstore`, and says that the Store copy keeps its own progress, apart from a `.msi` copy, and deletes it when uninstalled. The release notes point to the Store under Downloads.
 - docs/MICROSOFT_STORE.md lists the steps that send each release to the Store, and docs/DESKTOP.md gives the Store copy's full data folder.
 
+### Study and progress
+
+- With listening cards on, a study session could hold fewer reviews than Today said were ready, as few as two in three when all three directions of many words were due at once. A session now fills what is left of the daily review limit, one direction of each word as before.
+- The routine kept only the last 400 days on which all of it was done, so the long-term goal Days the whole routine was done stopped at 400 and the routine streak could not pass it. Every such day is now kept, in backups too.
+- Nouns missed in Le or la go into backups oldest first, as the app keeps them, instead of in alphabetical order. Past 200 missed words the oldest leaves the list first, after a restore too.
+- On Android, iPhone and iPad, after a change of time zone, Today, Progress and the routine move to the new study day within a minute. They used to wait for the study day to end in the old time zone, and could count reviews from the day before or start the routine afresh hours early or late.
+
 ### Builds and checks
 
 - The iOS tests run in one job on a Mac in place of two, and only for a change to what the iOS app is built from, on pull requests and on `main` alike. The layout check has a workflow of its own, which runs on `main` when the shared screens, the iOS app or the libraries' versions change, and by hand from the Actions tab. The unsigned `.ipa` has another, which runs when the iOS app or the build files change and at each release. Before, a pull request started four Mac jobs and every push to `main` three, also for a change to the documents alone.

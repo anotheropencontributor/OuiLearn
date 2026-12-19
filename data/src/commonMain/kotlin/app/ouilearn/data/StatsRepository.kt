@@ -181,17 +181,19 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
     /** Re-runs [block] when settings change and again when a new study day starts, so an open screen doesn't show yesterday. */
     private fun <T> withDay(block: (Settings, Long) -> Flow<T>): Flow<T> = settings.settings.flatMapLatest { s ->
         flow {
-            val day = StudyDay(s.dayStartHour)
-            var start = day.start(nowMillis())
+            var start = StudyDay(s.dayStartHour).start(nowMillis())
             emit(nowMillis())
             while (true) {
                 // A coroutine's delay stops counting while the phone sleeps, so check the clock every
-                // minute rather than once at the end of the day.
+                // minute rather than once at the end of the day. The study day is worked out again
+                // each time, in the time zone the device is in now, so a learner who travels sees
+                // the day where they are.
                 val before = nowMillis()
-                delay((day.end(before) - before + 1_000).coerceIn(1_000, DAY_CHECK_MS))
+                delay((StudyDay(s.dayStartHour).end(before) - before + 1_000).coerceIn(1_000, DAY_CHECK_MS))
                 val now = nowMillis()
-                if (day.start(now) != start) {
-                    start = day.start(now)
+                val current = StudyDay(s.dayStartHour).start(now)
+                if (current != start) {
+                    start = current
                     emit(now)
                 }
             }

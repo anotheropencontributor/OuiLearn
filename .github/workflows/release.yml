@@ -28,6 +28,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      actions: read
     outputs:
       tag: ${{ steps.check.outputs.tag }}
       version: ${{ steps.check.outputs.version }}
@@ -37,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check the version, the tag and that no release is published under it
+      - name: Check CI, the version, the tag and that no release is published under it
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,6 +59,14 @@ jobs:
           fi
           if ! grep -q "^## $version " CHANGELOG.md; then
             echo "::error::CHANGELOG.md has no entry headed \"## $version (versionCode N)\"."
+            exit 1
+          fi
+
+          # CI runs the app's tests and lint, which this workflow doesn't, so it must have passed on this commit.
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$sha&per_page=100" \
+            --jq '[.workflow_runs[] | select(.conclusion == "success")] | length')
+          if [ "${passed:-0}" -eq 0 ]; then
+            echo "::error::CI hasn't passed on $sha yet. Wait for its run to pass, then release again."
             exit 1
           fi
 

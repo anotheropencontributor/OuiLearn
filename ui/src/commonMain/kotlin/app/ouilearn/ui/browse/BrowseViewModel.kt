@@ -260,7 +260,7 @@ class BrowseViewModel(
                     .map { rows -> rows.filter { it.type == EntryType.Word.name && it.gender == null } }
                     .distinctUntilChanged { a, b -> a.size == b.size && a.indices.all { a[it].id == b[it].id && a[it].term == b[it].term } }
                     .map { candidates ->
-                        // Only verbs: conjugating « libre » or « premier » as if they were would list « librons ».
+                        // Only verbs: « premier » conjugated as if it were one would list « premions ».
                         val verbIds = deck.verbIds()
                         buildVerbForms(candidates.filter { it.id in verbIds })
                     }

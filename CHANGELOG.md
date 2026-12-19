@@ -39,7 +39,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Setup and Browse
 
-- *Check your vocabulary* in setup takes its words from the current levels: ten of its B1 words had moved to another level. It also leaves out more words an English speaker reads without knowing French, those that are an English word with a French ending, such as *exactement*, *panique* and *scientifiquement*. The words are spread evenly over each level's list, so leaving some out changes most of the others: about three in four of the words it asks are new.
+- *Check your vocabulary* in setup is built again from the current levels: it was built before the B1 words were re-sorted, so ten of its B1 words were no longer the evenly spread ones. It also leaves out more words an English speaker reads without knowing French, those that are an English word with a French ending, such as *correctement*, *panique* and *scientifiquement*. The words are spread evenly over each level's list, so leaving some out changes most of the others: about three in four of the words it asks are new.
 - Browse lists verb forms for verbs only. With **Conjugated verb forms** on, adjectives and adverbs such as *premier*, *cher* and *clair* were conjugated as if they were verbs, and Browse listed made-up forms such as « premions ». Browse also reads the word list once after a change to a card, not three times.
 
 ### Reading
@@ -55,9 +55,9 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Study and progress
 
-- Changing the daily goal no longer rewrites your streak. Each day the goal was met is now kept as it happened, so raising the goal from 25 to 30 keeps a streak built at 25, and lowering it doesn't turn days with fewer reviews into a streak that never was. The streak, the best streak, the widget and the goal Days in a row at the daily goal all count this way. On the first study day after the update, the days before are worked out once from your reviews with the goal you have then. Backups keep the days too; a backup from an earlier version has them worked out from its reviews after a restore (database version 5).
+- Changing the daily goal no longer rewrites your streak. Each day the goal was met is now kept as it happened, so raising the goal from 25 to 30 keeps a streak built at 25, and lowering it doesn't turn days with fewer reviews into a streak that never was. The streak, the best streak, the widget and the goal **Days in a row at the daily goal** all count this way. On the first study day after the update, the days before are worked out once from your reviews with the goal you have then. Backups keep the days too; a backup from an earlier version has them worked out from its reviews after a restore (database version 5).
 - With listening cards on, a study session could hold fewer reviews than Today said were ready, as few as two in three when all three directions of many words were due at once. A session now fills what is left of the daily review limit, one direction of each word as before.
-- The routine kept only the last 400 days on which all of it was done, so the long-term goal Days the whole routine was done stopped at 400 and the routine streak could not pass it. Every such day is now kept, in backups too.
+- The routine kept only the last 400 days on which all of it was done, so the long-term goal **Days the routine was done** stopped at 400 and the routine streak could not pass it. Every such day is now kept, in backups too.
 - Nouns missed in Le or la go into backups oldest first, as the app keeps them, instead of in alphabetical order. Past 200 missed words the oldest leaves the list first, after a restore too.
 - On Android, iPhone and iPad, after a change of time zone, Today, Progress and the routine move to the new study day within a minute. They used to wait for the study day to end in the old time zone, and could count reviews from the day before or start the routine afresh hours early or late.
 
@@ -73,7 +73,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A study test failed when it ran in the ten minutes before 4 AM, where the learning steps it waits for crossed into the next study day. Its study day now starts twelve hours from the time it runs.
 - A release needs CI to have passed on the commit it builds. The release workflow runs only the core and data tests, so it could release a commit whose app tests, lint or layout check had failed.
 - `tools/check_repo.py`, and so CI, fails while `vocabulary_check.json` or `sentences.json` is out of date with the decks.
-- MAINTAINING.md runs `build_topics.py` before `build_forms.py` and `apply_feminines.py` when the word list is rebuilt. In the old order the topic cards lost 32 feminines. docs/ARCHITECTURE.md and docs/DESIGN.md no longer say that back follows the finger on Android, which the app opts out of, and say that each reminder time has its own job.
+- MAINTAINING.md runs `build_topics.py` before `build_forms.py` and `apply_feminines.py` when the word list is rebuilt. In the old order the topic cards lost 29 feminines, and 18 person nouns such as *électricien* lost the gender `mf` that lets them take *la*. docs/ARCHITECTURE.md and docs/DESIGN.md no longer say that back follows the finger on Android, which the app opts out of, and say that each reminder time has its own job.
 - Fewer compiler warnings: unused return values, needless null checks and missing coroutine test opt-ins are fixed, and the two desktop tasks that used a form Gradle 10 removes are declared with `tasks.register`.
 
 ## 1.0.0 (versionCode 22)

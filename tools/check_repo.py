@@ -235,8 +235,9 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
     # Files built from the decks must be rebuilt when the decks change.
     import build_sentences
     import build_vocabulary_check
-    if json.loads(build_sentences.OUT.read_text(encoding="utf-8"))["entries"] != build_sentences.entries():
-        errors.append(("Generated file", "sentences.json is out of date: run python3 tools/build_sentences.py VERSION"))
+    sentences = json.loads(build_sentences.OUT.read_text(encoding="utf-8"))
+    if sentences["entries"] != build_sentences.entries():
+        errors.append(("Generated file", f"sentences.json is out of date: run python3 tools/build_sentences.py {sentences['version'] + 1}"))
     check = json.loads(build_vocabulary_check.OUT.read_text(encoding="utf-8"))
     if build_vocabulary_check.build(check["version"]) != check:
         errors.append(("Generated file", f"vocabulary_check.json is out of date: run python3 tools/build_vocabulary_check.py {check['version'] + 1}"))

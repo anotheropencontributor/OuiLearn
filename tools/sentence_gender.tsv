@@ -4,9 +4,9 @@
 # gets each mix here (« Je suis prête, et vous ? »). A card written in the feminine gets the
 # masculine (« Je suis infirmier »).
 # Left out on purpose: cards whose English says who it is ("(to a woman)", "(a girl)", "(two
-# women)"), a "you" nobody knows (« Qui que vous soyez, vous êtes le bienvenu »), and set phrases
-# where « on » or « nous » means people in general (« On n'est pas sortis de l'auberge », « On en
-# est réduits aux conjectures », « nous sommes tous concernés »).
+# women)"), and a "you" nobody knows (« Qui que vous soyez, vous êtes le bienvenu »). Where « on »
+# or « nous » means a group the speaker is in, women say the feminine, set phrases included (« On
+# n'est pas sorties de l'auberge »).
 # card id<TAB>other form
 ls-a1-introduce-je-suis-anglais-je-viens-de	Je suis anglaise. Je viens de Londres.
 ls-a1-verbs-je-suis-pret-et-toi	Je suis prête, et toi ?
@@ -50,6 +50,8 @@ ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis content que vous soye
 ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis contente que vous soyez venu.
 ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis contente que vous soyez venue.
 ls-c1-idioms-je-me-suis-leve-du-pied	Je me suis levée du pied gauche.
+ls-c1-idioms-on-n-est-pas-sortis-de	On n'est pas sorties de l'auberge.
+ls-c1-persuade-comment-ne-pas-voir-que-nous	Comment ne pas voir que nous sommes toutes concernées ?
 ls-c2-inversion-a-peine-etions-nous-sortis-qu	À peine étions-nous sorties qu'il s'est mis à pleuvoir.
 ls-c2-literary-ne-si-je-ne-m-abuse-nous	Si je ne m'abuse, nous nous sommes déjà rencontrées.
 mk-il-y-a-je-suis-arrive-il-y-a	Je suis arrivée il y a deux ans.
@@ -65,3 +67,4 @@ mk-esperer-indicatif-j-espere-que-tu-es-bien	J'espère que vous êtes bien arriv
 mk-apres-avoir-apres-avoir-fini-le-travail-je	Après avoir fini le travail, je suis sortie.
 mk-etre-avoir-je-suis-alle-au-cinema	Je suis allée au cinéma.
 mk-etre-avoir-je-me-suis-reveille-tard	Je me suis réveillée tard.
+mk-conjecture-conjoncture-on-en-est-reduits-aux-conjectures	On en est réduites aux conjectures.

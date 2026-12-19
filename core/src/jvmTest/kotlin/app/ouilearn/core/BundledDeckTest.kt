@@ -302,6 +302,9 @@ class BundledDeckTest {
         // A card written in the feminine takes the masculine.
         val nurse = all.first { it.id == "ls-a2-work-studies-je-suis-infirmiere-a-l-hopital" }
         assertEquals(Verdict.Correct, checker.checkFrench("Je suis infirmier à l'hôpital.", nurse, Region.France).verdict)
+        // « On » meaning a group the speaker is in agrees with it, in a set phrase too.
+        val auberge = all.first { it.id == "ls-c1-idioms-on-n-est-pas-sortis-de" }
+        assertEquals(Verdict.Correct, checker.checkFrench("On n'est pas sorties de l'auberge.", auberge, Region.France).verdict)
         // Where the English says who it is, the other gender is still only close.
         val wentOut = all.first { it.id == "ls-a2-went-tu-es-sortie-hier-soir" }
         assertEquals(Verdict.Close, checker.checkFrench("Tu es sorti hier soir ?", wentOut, Region.France).verdict)

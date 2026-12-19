@@ -8375,6 +8375,11 @@
    "en": [
     "We're not out of the woods yet."
    ],
+   "synonyms": [
+    {
+     "term": "On n'est pas sorties de l'auberge."
+    }
+   ],
    "tags": [
     "c1-idioms"
    ],
@@ -8444,6 +8449,11 @@
    "term": "Comment ne pas voir que nous sommes tous concernés ?",
    "en": [
     "How can we fail to see that this concerns us all?"
+   ],
+   "synonyms": [
+    {
+     "term": "Comment ne pas voir que nous sommes toutes concernées ?"
+    }
    ],
    "tags": [
     "c1-persuade"
@@ -13667,6 +13677,11 @@
    "term": "On en est réduits aux conjectures.",
    "en": [
     "We're reduced to guesswork."
+   ],
+   "synonyms": [
+    {
+     "term": "On en est réduites aux conjectures."
+    }
    ],
    "notes": "A conjecture is a guess; the conjoncture is the situation. Not « On en est réduits aux conjonctures. »",
    "tags": [

@@ -109,6 +109,11 @@
    "en": [
     "I'm English. I'm from London."
    ],
+   "synonyms": [
+    {
+     "term": "Je suis anglaise. Je viens de Londres."
+    }
+   ],
    "tags": [
     "a1-introduce"
    ],
@@ -1031,6 +1036,12 @@
    "synonyms": [
     {
      "term": "Je suis prêt, et vous ?"
+    },
+    {
+     "term": "Je suis prête, et toi ?"
+    },
+    {
+     "term": "Je suis prête, et vous ?"
     }
    ],
    "tags": [
@@ -1293,6 +1304,11 @@
    "term": "Je suis en retard, désolé !",
    "en": [
     "I'm running late, sorry!"
+   ],
+   "synonyms": [
+    {
+     "term": "Je suis en retard, désolée !"
+    }
    ],
    "tags": [
     "a1-messages"
@@ -1939,6 +1955,11 @@
    "en": [
     "I went to Rome last summer."
    ],
+   "synonyms": [
+    {
+     "term": "Je suis allée à Rome l'été dernier."
+    }
+   ],
    "tags": [
     "a2-went"
    ],
@@ -1972,6 +1993,11 @@
    "term": "Nous sommes restés à la maison.",
    "en": [
     "We stayed at home."
+   ],
+   "synonyms": [
+    {
+     "term": "Nous sommes restées à la maison."
+    }
    ],
    "tags": [
     "a2-went"
@@ -2016,6 +2042,11 @@
    "term": "Je suis tombé dans l'escalier.",
    "en": [
     "I fell down the stairs."
+   ],
+   "synonyms": [
+    {
+     "term": "Je suis tombée dans l'escalier."
+    }
    ],
    "tags": [
     "a2-went"
@@ -2503,6 +2534,11 @@
    "en": [
     "Good idea, I'm in."
    ],
+   "synonyms": [
+    {
+     "term": "Bonne idée, je suis partante."
+    }
+   ],
    "tags": [
     "a2-invite"
    ],
@@ -2515,6 +2551,11 @@
    "term": "Désolé, je ne peux pas, je travaille.",
    "en": [
     "Sorry, I can't, I'm working."
+   ],
+   "synonyms": [
+    {
+     "term": "Désolée, je ne peux pas, je travaille."
+    }
    ],
    "tags": [
     "a2-invite"
@@ -2949,6 +2990,12 @@
    "synonyms": [
     {
      "term": "Vous avez l'air fatigué."
+    },
+    {
+     "term": "Tu as l'air fatiguée."
+    },
+    {
+     "term": "Vous avez l'air fatiguée."
     }
    ],
    "tags": [
@@ -2989,6 +3036,11 @@
    "term": "Je suis infirmière à l'hôpital.",
    "en": [
     "I'm a nurse at the hospital."
+   ],
+   "synonyms": [
+    {
+     "term": "Je suis infirmier à l'hôpital."
+    }
    ],
    "tags": [
     "a2-work-studies"
@@ -3379,6 +3431,11 @@
    "en": [
     "This is the town where I was born."
    ],
+   "synonyms": [
+    {
+     "term": "Voici la ville où je suis née."
+    }
+   ],
    "tags": [
     "a2-relatives"
    ],
@@ -3422,6 +3479,11 @@
    "term": "Je me souviens du jour où on s'est rencontrés.",
    "en": [
     "I remember the day we met."
+   ],
+   "synonyms": [
+    {
+     "term": "Je me souviens du jour où on s'est rencontrées."
+    }
    ],
    "notes": "Où also works for times: le jour où, l'année où.",
    "tags": [
@@ -3654,6 +3716,12 @@
    "synonyms": [
     {
      "term": "Vous n'êtes pas obligé de venir."
+    },
+    {
+     "term": "Tu n'es pas obligée de venir."
+    },
+    {
+     "term": "Vous n'êtes pas obligée de venir."
     }
    ],
    "tags": [
@@ -3707,6 +3775,11 @@
    "term": "Je suis arrivé il y a trois jours.",
    "en": [
     "I arrived three days ago."
+   ],
+   "synonyms": [
+    {
+     "term": "Je suis arrivée il y a trois jours."
+    }
    ],
    "tags": [
     "a2-how-long"
@@ -3777,6 +3850,11 @@
    "term": "Quand j'étais petit, j'habitais à la campagne.",
    "en": [
     "When I was little, I lived in the country."
+   ],
+   "synonyms": [
+    {
+     "term": "Quand j'étais petite, j'habitais à la campagne."
+    }
    ],
    "tags": [
     "b1-childhood"
@@ -3873,6 +3951,11 @@
    "term": "Il pleuvait, alors on est restés à l'intérieur.",
    "en": [
     "It was raining, so we stayed inside."
+   ],
+   "synonyms": [
+    {
+     "term": "Il pleuvait, alors on est restées à l'intérieur."
+    }
    ],
    "tags": [
     "b1-story"
@@ -4369,6 +4452,11 @@
    "en": [
     "I'd like a refund."
    ],
+   "synonyms": [
+    {
+     "term": "Je voudrais être remboursée."
+    }
+   ],
    "tags": [
     "b1-complain"
    ],
@@ -4515,6 +4603,12 @@
    "synonyms": [
     {
      "term": "Je suis ravi que vous soyez là."
+    },
+    {
+     "term": "Je suis ravie que tu sois là."
+    },
+    {
+     "term": "Je suis ravie que vous soyez là."
     }
    ],
    "tags": [
@@ -4579,6 +4673,11 @@
    "en": [
     "I'm disappointed she isn't coming."
    ],
+   "synonyms": [
+    {
+     "term": "Je suis déçue qu'elle ne vienne pas."
+    }
+   ],
    "tags": [
     "b1-feelings"
    ],
@@ -4595,6 +4694,12 @@
    "synonyms": [
     {
      "term": "Je suis fier de vous."
+    },
+    {
+     "term": "Je suis fière de toi."
+    },
+    {
+     "term": "Je suis fière de vous."
     }
    ],
    "tags": [
@@ -5865,6 +5970,11 @@
    "en": [
     "When I arrived, the film had already started."
    ],
+   "synonyms": [
+    {
+     "term": "Quand je suis arrivée, le film avait déjà commencé."
+    }
+   ],
    "tags": [
     "b1-plus-que-parfait"
    ],
@@ -6161,6 +6271,11 @@
    "en": [
     "If I'd known, I'd have come earlier."
    ],
+   "synonyms": [
+    {
+     "term": "Si j'avais su, je serais venue plus tôt."
+    }
+   ],
    "tags": [
     "b2-regrets"
    ],
@@ -6443,6 +6558,11 @@
    "en": [
     "Oh dear, I'm sorry."
    ],
+   "synonyms": [
+    {
+     "term": "Oh mince, je suis désolée."
+    }
+   ],
    "tags": [
     "b2-react"
    ],
@@ -6468,6 +6588,11 @@
    "term": "Je suis prêt à baisser le prix de dix pour cent.",
    "en": [
     "I'm willing to lower the price by ten per cent."
+   ],
+   "synonyms": [
+    {
+     "term": "Je suis prête à baisser le prix de dix pour cent."
+    }
    ],
    "tags": [
     "b2-negotiate"
@@ -6724,6 +6849,11 @@
    "en": [
     "As it was raining, we stayed at home."
    ],
+   "synonyms": [
+    {
+     "term": "Comme il pleuvait, on est restées à la maison."
+    }
+   ],
    "tags": [
     "b2-cause"
    ],
@@ -6809,6 +6939,11 @@
    "term": "Le magasin était fermé, du coup je suis rentré.",
    "en": [
     "The shop was closed, so I went home."
+   ],
+   "synonyms": [
+    {
+     "term": "Le magasin était fermé, du coup je suis rentrée."
+    }
    ],
    "tags": [
     "b2-cause"
@@ -6974,6 +7109,11 @@
    "term": "Bref, je suis rentré à pied.",
    "en": [
     "Anyway, I walked home."
+   ],
+   "synonyms": [
+    {
+     "term": "Bref, je suis rentrée à pied."
+    }
    ],
    "tags": [
     "b2-anecdote"
@@ -7363,6 +7503,11 @@
    ],
    "register": "familier",
    "region": "qc",
+   "synonyms": [
+    {
+     "term": "J'suis fatiguée, là."
+    }
+   ],
    "notes": "Often heard as « chu fatigué ».",
    "tags": [
     "b2-quebec-speech"
@@ -7379,6 +7524,11 @@
    ],
    "register": "familier",
    "region": "qc",
+   "synonyms": [
+    {
+     "term": "On a mangé, pis on est parties."
+    }
+   ],
    "tags": [
     "b2-quebec-speech"
    ],
@@ -7467,6 +7617,11 @@
    "term": "La raison pour laquelle je suis venu est simple.",
    "en": [
     "The reason I came is simple."
+   ],
+   "synonyms": [
+    {
+     "term": "La raison pour laquelle je suis venue est simple."
+    }
    ],
    "tags": [
     "b2-dont-lequel"
@@ -7786,6 +7941,24 @@
    "synonyms": [
     {
      "term": "Je suis content que vous soyez venu."
+    },
+    {
+     "term": "Je suis content que tu sois venue."
+    },
+    {
+     "term": "Je suis contente que tu sois venu."
+    },
+    {
+     "term": "Je suis contente que tu sois venue."
+    },
+    {
+     "term": "Je suis content que vous soyez venue."
+    },
+    {
+     "term": "Je suis contente que vous soyez venu."
+    },
+    {
+     "term": "Je suis contente que vous soyez venue."
     }
    ],
    "tags": [
@@ -8112,6 +8285,9 @@
     },
     {
      "term": "J'ai plus un rond."
+    },
+    {
+     "term": "Je suis fauchée."
     }
    ],
    "notes": "Familier for « je n'ai pas d'argent ».",
@@ -8167,6 +8343,11 @@
    "term": "Je me suis levé du pied gauche.",
    "en": [
     "I got out of bed on the wrong side."
+   ],
+   "synonyms": [
+    {
+     "term": "Je me suis levée du pied gauche."
+    }
    ],
    "tags": [
     "c1-idioms"
@@ -10276,6 +10457,11 @@
    "en": [
     "We had barely gone out when it started to rain."
    ],
+   "synonyms": [
+    {
+     "term": "À peine étions-nous sorties qu'il s'est mis à pleuvoir."
+    }
+   ],
    "tags": [
     "c2-inversion"
    ],
@@ -10358,6 +10544,11 @@
    "term": "Si je ne m'abuse, nous nous sommes déjà rencontrés.",
    "en": [
     "If I'm not mistaken, we've met before."
+   ],
+   "synonyms": [
+    {
+     "term": "Si je ne m'abuse, nous nous sommes déjà rencontrées."
+    }
    ],
    "tags": [
     "c2-literary-ne"
@@ -10638,6 +10829,11 @@
    "en": [
     "I arrived two years ago."
    ],
+   "synonyms": [
+    {
+     "term": "Je suis arrivée il y a deux ans."
+    }
+   ],
    "notes": "'Ago' comes before the time in French. Not « Je suis arrivé deux ans il y a. »",
    "tags": [
     "mistake:il-y-a"
@@ -10871,6 +11067,11 @@
    "term": "Je suis fatigué, je vais me reposer un peu.",
    "en": [
     "I'm tired, I'm going to rest a bit."
+   ],
+   "synonyms": [
+    {
+     "term": "Je suis fatiguée, je vais me reposer un peu."
+    }
    ],
    "notes": "To rest is se reposer. Not « Je suis fatigué, je vais rester un peu. »",
    "tags": [
@@ -11157,6 +11358,11 @@
    "en": [
     "I went to the cinema."
    ],
+   "synonyms": [
+    {
+     "term": "Je suis allée au cinéma."
+    }
+   ],
    "notes": "Most verbs use avoir in the passé composé, but not all. Not « J'ai allé au cinéma. »",
    "tags": [
     "mistake:etre-avoir"
@@ -11184,6 +11390,11 @@
    "term": "Je me suis réveillé tard.",
    "en": [
     "I woke up late."
+   ],
+   "synonyms": [
+    {
+     "term": "Je me suis réveillée tard."
+    }
    ],
    "notes": "Most verbs use avoir in the passé composé, but not all. Not « Je m'ai réveillé tard. »",
    "tags": [
@@ -11378,6 +11589,11 @@
    "en": [
     "If I'd known, I wouldn't have come."
    ],
+   "synonyms": [
+    {
+     "term": "Si j'avais su, je ne serais pas venue."
+    }
+   ],
    "notes": "After si meaning if, never the future or the conditional. Not « Si j'aurais su, je ne serais pas venu. »",
    "tags": [
     "mistake:si-imparfait"
@@ -11391,6 +11607,11 @@
    "term": "Quand je serai grand, je serai pilote.",
    "en": [
     "When I grow up, I'll be a pilot."
+   ],
+   "synonyms": [
+    {
+     "term": "Quand je serai grande, je serai pilote."
+    }
    ],
    "notes": "After quand and dès que, a future event takes the future. Not « Quand je suis grand, je serai pilote. »",
    "tags": [
@@ -11739,6 +11960,11 @@
    "en": [
     "After arriving, I had a rest."
    ],
+   "synonyms": [
+    {
+     "term": "Après être arrivée, je me suis reposée."
+    }
+   ],
    "notes": "Après que takes the indicative; avant que takes the subjunctive. Not « Après arriver, je me suis reposé. »",
    "tags": [
     "mistake:apres-que"
@@ -11897,6 +12123,11 @@
    "term": "Je suis étudiant.",
    "en": [
     "I'm a student."
+   ],
+   "synonyms": [
+    {
+     "term": "Je suis étudiante."
+    }
    ],
    "notes": "After être, a job has no article. Not « Je suis un étudiant. »",
    "tags": [
@@ -12266,6 +12497,12 @@
    "synonyms": [
     {
      "term": "Tu n'es pas obligé de venir si tu es occupé."
+    },
+    {
+     "term": "Vous n'êtes pas obligée de venir si vous êtes occupée."
+    },
+    {
+     "term": "Tu n'es pas obligée de venir si tu es occupée."
     }
    ],
    "notes": "For don't have to, say pas obligé or pas besoin. Not « Vous ne devez pas venir si vous êtes occupé. »",
@@ -12566,6 +12803,11 @@
    "term": "Après avoir fini le travail, je suis sorti.",
    "en": [
     "After finishing work, I went out."
+   ],
+   "synonyms": [
+    {
+     "term": "Après avoir fini le travail, je suis sortie."
+    }
    ],
    "notes": "After après, use the past infinitive. Not « Après finir le travail, je suis sorti. »",
    "tags": [
@@ -13021,6 +13263,12 @@
    "synonyms": [
     {
      "term": "J'espère que vous êtes bien arrivé."
+    },
+    {
+     "term": "J'espère que tu es bien arrivée."
+    },
+    {
+     "term": "J'espère que vous êtes bien arrivée."
     }
    ],
    "notes": "Espérer takes the indicative. Not « J'espère que tu sois bien arrivé. »",

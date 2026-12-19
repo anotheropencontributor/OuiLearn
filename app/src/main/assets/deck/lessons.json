@@ -19985,7 +19985,8 @@
     },
     {
      "fr": "Ce n'est pas bête, ton idée.",
-     "en": "That's a clever idea of yours."
+     "en": "That's a clever idea of yours.",
+     "note": "Litotes: « pas bête » means clever."
     },
     {
      "fr": "Bravo, c'est malin !",
@@ -23167,11 +23168,6 @@
     {
      "fr": "Je te l'ai dit mille fois.",
      "en": "I've told you a thousand times."
-    },
-    {
-     "fr": "Ce n'est pas bête, ton idée.",
-     "en": "That's quite a clever idea of yours.",
-     "note": "Litotes: « pas bête » means clever."
     },
     {
      "fr": "Va, je ne te hais point.",

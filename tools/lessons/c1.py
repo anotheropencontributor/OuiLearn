@@ -295,7 +295,7 @@ LESSONS = [
         "ironie faux",
         [
             ("C'est pas faux.", "Fair point. (literally: it's not false)"),
-            ("Ce n'est pas bête, ton idée.", "That's a clever idea of yours."),
+            ("Ce n'est pas bête, ton idée.", "That's a clever idea of yours.", "Litotes: « pas bête » means clever."),
             ("Bravo, c'est malin !", "Well done, that was smart! (ironic)"),
             ("C'est pas gagné.", "It's far from certain."),
             ("Il n'est pas très doué, hein.", "He's not exactly talented, is he."),

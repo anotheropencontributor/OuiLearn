@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 6,
+ "version": 7,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -77,6 +77,11 @@
    "term": "Ça va bien, merci. Et vous ?",
    "en": [
     "I'm fine, thank you. And you?"
+   ],
+   "synonyms": [
+    {
+     "term": "Ça va bien, merci. Et toi ?"
+    }
    ],
    "tags": [
     "a1-greetings"
@@ -212,6 +217,11 @@
    "term": "Tu as des enfants ?",
    "en": [
     "Do you have children?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous avez des enfants ?"
+    }
    ],
    "tags": [
     "a1-family"
@@ -493,6 +503,11 @@
    "en": [
     "Do you like the cinema?"
    ],
+   "synonyms": [
+    {
+     "term": "Vous aimez le cinéma ?"
+    }
+   ],
    "tags": [
     "a1-likes"
    ],
@@ -631,6 +646,11 @@
    "en": [
     "Are you free on Thursday?"
    ],
+   "synonyms": [
+    {
+     "term": "Vous êtes libre jeudi ?"
+    }
+   ],
    "tags": [
     "a1-days"
    ],
@@ -696,6 +716,11 @@
    "en": [
     "Go straight on."
    ],
+   "synonyms": [
+    {
+     "term": "Va tout droit."
+    }
+   ],
    "tags": [
     "a1-directions"
    ],
@@ -708,6 +733,11 @@
    "term": "Tournez à gauche après le pont.",
    "en": [
     "Turn left after the bridge."
+   ],
+   "synonyms": [
+    {
+     "term": "Tourne à gauche après le pont."
+    }
    ],
    "tags": [
     "a1-directions"
@@ -998,6 +1028,11 @@
    "en": [
     "I'm ready, and you?"
    ],
+   "synonyms": [
+    {
+     "term": "Je suis prêt, et vous ?"
+    }
+   ],
    "tags": [
     "a1-verbs"
    ],
@@ -1036,6 +1071,11 @@
    "term": "Qu'est-ce que vous faites dimanche ?",
    "en": [
     "What are you doing on Sunday?"
+   ],
+   "synonyms": [
+    {
+     "term": "Qu'est-ce que tu fais dimanche ?"
+    }
    ],
    "tags": [
     "a1-verbs"
@@ -1094,6 +1134,11 @@
    "en": [
     "Can you say that again, please?"
    ],
+   "synonyms": [
+    {
+     "term": "Tu peux répéter, s'il te plaît ?"
+    }
+   ],
    "tags": [
     "a1-understand"
    ],
@@ -1106,6 +1151,11 @@
    "term": "Vous pouvez parler plus lentement ?",
    "en": [
     "Can you speak more slowly?"
+   ],
+   "synonyms": [
+    {
+     "term": "Tu peux parler plus lentement ?"
+    }
    ],
    "tags": [
     "a1-understand"
@@ -1159,6 +1209,11 @@
    "term": "Qu'est-ce que tu fais le week-end ?",
    "en": [
     "What do you do at the weekend?"
+   ],
+   "synonyms": [
+    {
+     "term": "Qu'est-ce que vous faites le week-end ?"
+    }
    ],
    "notes": "In Québec: la fin de semaine.",
    "tags": [
@@ -1291,6 +1346,11 @@
    "en": [
     "Where are you?"
    ],
+   "synonyms": [
+    {
+     "term": "Vous êtes où ?"
+    }
+   ],
    "notes": "In speech and texts, often « t'es où ? ».",
    "tags": [
     "a1-messages"
@@ -1345,6 +1405,11 @@
    "term": "Tu veux du pain ?",
    "en": [
     "Do you want some bread?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous voulez du pain ?"
+    }
    ],
    "tags": [
     "a1-articles"
@@ -1430,6 +1495,11 @@
    "en": [
     "Where do you live?"
    ],
+   "synonyms": [
+    {
+     "term": "Tu habites où ?"
+    }
+   ],
    "notes": "Casual: the question word at the end, with no est-ce que.",
    "tags": [
     "a1-questions"
@@ -1443,6 +1513,14 @@
    "term": "Comment tu t'appelles ?",
    "en": [
     "What's your name?"
+   ],
+   "synonyms": [
+    {
+     "term": "Comment vous vous appelez ?"
+    },
+    {
+     "term": "Comment vous appelez-vous ?"
+    }
    ],
    "notes": "Casual. More formally: « Comment vous appelez-vous ? »",
    "tags": [
@@ -1495,6 +1573,11 @@
    "en": [
     "Why are you laughing?"
    ],
+   "synonyms": [
+    {
+     "term": "Pourquoi est-ce que vous riez ?"
+    }
+   ],
    "tags": [
     "a1-questions"
    ],
@@ -1507,6 +1590,11 @@
    "term": "Attendez ici, s'il vous plaît.",
    "en": [
     "Wait here, please."
+   ],
+   "synonyms": [
+    {
+     "term": "Attends ici, s'il te plaît."
+    }
    ],
    "tags": [
     "a1-imperative"
@@ -1521,6 +1609,11 @@
    "en": [
     "Take your coat, it's cold."
    ],
+   "synonyms": [
+    {
+     "term": "Prenez votre manteau, il fait froid."
+    }
+   ],
    "tags": [
     "a1-imperative"
    ],
@@ -1533,6 +1626,11 @@
    "term": "Tournez à gauche après la poste.",
    "en": [
     "Turn left after the post office."
+   ],
+   "synonyms": [
+    {
+     "term": "Tourne à gauche après la poste."
+    }
    ],
    "tags": [
     "a1-imperative"
@@ -1547,6 +1645,11 @@
    "en": [
     "Look, it's snowing!"
    ],
+   "synonyms": [
+    {
+     "term": "Regardez, il neige !"
+    }
+   ],
    "tags": [
     "a1-imperative"
    ],
@@ -1559,6 +1662,11 @@
    "term": "Ne touche pas, c'est chaud !",
    "en": [
     "Don't touch, it's hot!"
+   ],
+   "synonyms": [
+    {
+     "term": "Ne touchez pas, c'est chaud !"
+    }
    ],
    "notes": "For a negative order, ne and pas go around the verb.",
    "tags": [
@@ -1743,6 +1851,11 @@
    "en": [
     "What did you do this weekend?"
    ],
+   "synonyms": [
+    {
+     "term": "Qu'est-ce que vous avez fait ce week-end ?"
+    }
+   ],
    "tags": [
     "a2-weekend"
    ],
@@ -1886,6 +1999,11 @@
    "en": [
     "Did you go out last night? (to a woman)"
    ],
+   "synonyms": [
+    {
+     "term": "Vous êtes sortie hier soir ?"
+    }
+   ],
    "tags": [
     "a2-went"
    ],
@@ -1963,6 +2081,11 @@
    "term": "Tu te lèves tôt le week-end ?",
    "en": [
     "Do you get up early at weekends?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous vous levez tôt le week-end ?"
+    }
    ],
    "tags": [
     "a2-routine"
@@ -2326,6 +2449,11 @@
    "en": [
     "Do you fancy going to the cinema tonight?"
    ],
+   "synonyms": [
+    {
+     "term": "Ça vous dit d'aller au cinéma ce soir ?"
+    }
+   ],
    "tags": [
     "a2-invite"
    ],
@@ -2338,6 +2466,11 @@
    "term": "Tu veux venir dîner samedi ?",
    "en": [
     "Do you want to come for dinner on Saturday?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous voulez venir dîner samedi ?"
+    }
    ],
    "tags": [
     "a2-invite"
@@ -2482,6 +2615,11 @@
    "en": [
     "It really suits you."
    ],
+   "synonyms": [
+    {
+     "term": "Ça te va très bien."
+    }
+   ],
    "tags": [
     "a2-clothes"
    ],
@@ -2521,6 +2659,11 @@
    "en": [
     "What are you going to do tonight?"
    ],
+   "synonyms": [
+    {
+     "term": "Qu'est-ce que vous allez faire ce soir ?"
+    }
+   ],
    "tags": [
     "a2-plans"
    ],
@@ -2546,6 +2689,11 @@
    "term": "Attention, tu vas tomber !",
    "en": [
     "Careful, you're going to fall!"
+   ],
+   "synonyms": [
+    {
+     "term": "Attention, vous allez tomber !"
+    }
    ],
    "tags": [
     "a2-plans"
@@ -2630,6 +2778,11 @@
    "en": [
     "You sing better than me."
    ],
+   "synonyms": [
+    {
+     "term": "Vous chantez mieux que moi."
+    }
+   ],
    "tags": [
     "a2-compare"
    ],
@@ -2682,6 +2835,11 @@
    "en": [
     "Hold on, I'll put you through to her."
    ],
+   "synonyms": [
+    {
+     "term": "Ne quitte pas, je te la passe."
+    }
+   ],
    "tags": [
     "a2-phone"
    ],
@@ -2694,6 +2852,11 @@
    "term": "Elle n'est pas là. Vous voulez laisser un message ?",
    "en": [
     "She's not here. Would you like to leave a message?"
+   ],
+   "synonyms": [
+    {
+     "term": "Elle n'est pas là. Tu veux laisser un message ?"
+    }
    ],
    "tags": [
     "a2-phone"
@@ -2708,6 +2871,11 @@
    "en": [
     "Could you ask her to call me back?"
    ],
+   "synonyms": [
+    {
+     "term": "Peux-tu lui dire de me rappeler ?"
+    }
+   ],
    "tags": [
     "a2-phone"
    ],
@@ -2720,6 +2888,11 @@
    "term": "Je vous entends mal.",
    "en": [
     "I can barely hear you."
+   ],
+   "synonyms": [
+    {
+     "term": "Je t'entends mal."
+    }
    ],
    "tags": [
     "a2-phone"
@@ -2772,6 +2945,11 @@
    "term": "Tu as l'air fatigué.",
    "en": [
     "You look tired."
+   ],
+   "synonyms": [
+    {
+     "term": "Vous avez l'air fatigué."
+    }
    ],
    "tags": [
     "a2-describe-people"
@@ -3037,6 +3215,11 @@
    "en": [
     "Congratulations on your new job!"
    ],
+   "synonyms": [
+    {
+     "term": "Félicitations pour votre nouveau travail !"
+    }
+   ],
    "tags": [
     "a2-celebrations"
    ],
@@ -3062,6 +3245,11 @@
    "term": "Tu connais Léa ? Oui, je la connais bien.",
    "en": [
     "Do you know Léa? Yes, I know her well."
+   ],
+   "synonyms": [
+    {
+     "term": "Vous connaissez Léa ? Oui, je la connais bien."
+    }
    ],
    "tags": [
     "a2-object-pronouns"
@@ -3118,6 +3306,11 @@
    "term": "Tu peux m'aider ?",
    "en": [
     "Can you help me?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous pouvez m'aider ?"
+    }
    ],
    "tags": [
     "a2-object-pronouns"
@@ -3212,6 +3405,11 @@
    "en": [
     "Is that the book you recommended to me?"
    ],
+   "synonyms": [
+    {
+     "term": "C'est le livre que vous m'avez conseillé ?"
+    }
+   ],
    "tags": [
     "a2-relatives"
    ],
@@ -3266,6 +3464,11 @@
    "en": [
     "This is my friend Julie."
    ],
+   "synonyms": [
+    {
+     "term": "Je vous présente mon amie Julie."
+    }
+   ],
    "notes": "Mon before a vowel, even for a woman.",
    "tags": [
     "a2-possessives"
@@ -3305,6 +3508,11 @@
    "term": "Vous avez votre billet ?",
    "en": [
     "Have you got your ticket?"
+   ],
+   "synonyms": [
+    {
+     "term": "Tu as ton billet ?"
+    }
    ],
    "tags": [
     "a2-possessives"
@@ -3443,6 +3651,11 @@
    "en": [
     "You don't have to come."
    ],
+   "synonyms": [
+    {
+     "term": "Vous n'êtes pas obligé de venir."
+    }
+   ],
    "tags": [
     "a2-obligation"
    ],
@@ -3546,6 +3759,11 @@
    "term": "Tu habites ici depuis quand ?",
    "en": [
     "How long have you lived here?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous habitez ici depuis quand ?"
+    }
    ],
    "tags": [
     "a2-how-long"
@@ -3761,6 +3979,12 @@
     },
     {
      "term": "Je trouve que tu as raison."
+    },
+    {
+     "term": "Je crois que vous avez raison."
+    },
+    {
+     "term": "Je trouve que vous avez raison."
     }
    ],
    "tags": [
@@ -3789,6 +4013,11 @@
    "en": [
     "What do you think about it?"
    ],
+   "synonyms": [
+    {
+     "term": "Qu'est-ce que vous en pensez ?"
+    }
+   ],
    "tags": [
     "b1-opinion"
    ],
@@ -3815,6 +4044,11 @@
    "en": [
     "I completely agree with you."
    ],
+   "synonyms": [
+    {
+     "term": "Je suis tout à fait d'accord avec vous."
+    }
+   ],
    "tags": [
     "b1-agree"
    ],
@@ -3827,6 +4061,11 @@
    "term": "Tu as raison.",
    "en": [
     "You're right."
+   ],
+   "synonyms": [
+    {
+     "term": "Vous avez raison."
+    }
    ],
    "tags": [
     "b1-agree"
@@ -3916,6 +4155,11 @@
    "en": [
     "You could ask your bank."
    ],
+   "synonyms": [
+    {
+     "term": "Tu pourrais demander à ta banque."
+    }
+   ],
    "tags": [
     "b1-advice"
    ],
@@ -3928,6 +4172,11 @@
    "term": "À ta place, je dirais la vérité.",
    "en": [
     "If I were you, I'd tell the truth."
+   ],
+   "synonyms": [
+    {
+     "term": "À votre place, je dirais la vérité."
+    }
    ],
    "tags": [
     "b1-advice"
@@ -3942,6 +4191,11 @@
    "en": [
     "You ought to see a doctor."
    ],
+   "synonyms": [
+    {
+     "term": "Il faudrait que vous voyiez un médecin."
+    }
+   ],
    "tags": [
     "b1-advice"
    ],
@@ -3955,6 +4209,11 @@
    "en": [
     "Why don't you try yoga?"
    ],
+   "synonyms": [
+    {
+     "term": "Pourquoi vous n'essayez pas le yoga ?"
+    }
+   ],
    "tags": [
     "b1-advice"
    ],
@@ -3967,6 +4226,11 @@
    "term": "Je te conseille de réserver à l'avance.",
    "en": [
     "I'd advise you to book in advance."
+   ],
+   "synonyms": [
+    {
+     "term": "Je vous conseille de réserver à l'avance."
+    }
    ],
    "tags": [
     "b1-advice"
@@ -3994,6 +4258,11 @@
    "en": [
     "I'll call you tonight."
    ],
+   "synonyms": [
+    {
+     "term": "Je vous appellerai ce soir."
+    }
+   ],
    "tags": [
     "b1-future"
    ],
@@ -4006,6 +4275,11 @@
    "term": "Quand je serai à Paris, je t'écrirai.",
    "en": [
     "When I'm in Paris, I'll write to you."
+   ],
+   "synonyms": [
+    {
+     "term": "Quand je serai à Paris, je vous écrirai."
+    }
    ],
    "tags": [
     "b1-future"
@@ -4050,6 +4324,11 @@
    "term": "Je te promets que je viendrai.",
    "en": [
     "I promise you I'll come."
+   ],
+   "synonyms": [
+    {
+     "term": "Je vous promets que je viendrai."
+    }
    ],
    "tags": [
     "b1-future"
@@ -4233,6 +4512,11 @@
    "en": [
     "I'm delighted you're here."
    ],
+   "synonyms": [
+    {
+     "term": "Je suis ravi que vous soyez là."
+    }
+   ],
    "tags": [
     "b1-feelings"
    ],
@@ -4255,6 +4539,18 @@
     },
     {
      "term": "Je suis heureuse de te voir."
+    },
+    {
+     "term": "Je suis content de vous voir."
+    },
+    {
+     "term": "Je suis contente de vous voir."
+    },
+    {
+     "term": "Je suis heureux de vous voir."
+    },
+    {
+     "term": "Je suis heureuse de vous voir."
     }
    ],
    "tags": [
@@ -4295,6 +4591,11 @@
    "term": "Je suis fier de toi.",
    "en": [
     "I'm proud of you."
+   ],
+   "synonyms": [
+    {
+     "term": "Je suis fier de vous."
+    }
    ],
    "tags": [
     "b1-feelings"
@@ -4353,6 +4654,11 @@
    "en": [
     "What would you do if you won the lottery?"
    ],
+   "synonyms": [
+    {
+     "term": "Qu'est-ce que vous feriez si vous gagniez au loto ?"
+    }
+   ],
    "tags": [
     "b1-if"
    ],
@@ -4365,6 +4671,11 @@
    "term": "Si tu venais, ce serait super.",
    "en": [
     "If you came, it would be great."
+   ],
+   "synonyms": [
+    {
+     "term": "Si vous veniez, ce serait super."
+    }
    ],
    "tags": [
     "b1-if"
@@ -4405,6 +4716,11 @@
    "en": [
     "'Are you going to the market?' 'Yes, I'm going (there).'"
    ],
+   "synonyms": [
+    {
+     "term": "Vous allez au marché ? — Oui, j'y vais."
+    }
+   ],
    "tags": [
     "b1-y-en"
    ],
@@ -4431,6 +4747,11 @@
    "en": [
     "'Do you want some coffee?' 'No thanks, I've already had some.'"
    ],
+   "synonyms": [
+    {
+     "term": "Vous voulez du café ? — Non merci, j'en ai déjà bu."
+    }
+   ],
    "tags": [
     "b1-y-en"
    ],
@@ -4443,6 +4764,11 @@
    "term": "Combien de frères as-tu ? — J'en ai trois.",
    "en": [
     "'How many brothers do you have?' 'I have three.'"
+   ],
+   "synonyms": [
+    {
+     "term": "Combien de frères avez-vous ? — J'en ai trois."
+    }
    ],
    "tags": [
     "b1-y-en"
@@ -4717,6 +5043,11 @@
    "term": "Je te passe un coup de fil demain.",
    "en": [
     "I'll give you a call tomorrow."
+   ],
+   "synonyms": [
+    {
+     "term": "Je vous passe un coup de fil demain."
+    }
    ],
    "tags": [
     "b1-coup"
@@ -5016,6 +5347,11 @@
    "en": [
     "I recommend it, it's really worth it."
    ],
+   "synonyms": [
+    {
+     "term": "Je vous le conseille, ça vaut vraiment le coup."
+    }
+   ],
    "tags": [
     "b1-recommend"
    ],
@@ -5042,6 +5378,11 @@
    "en": [
     "I won't tell you anything, I don't want to spoil it."
    ],
+   "synonyms": [
+    {
+     "term": "Je ne vous dis rien, je ne veux pas vous spoiler."
+    }
+   ],
    "notes": "Québec also says « divulgâcher ».",
    "tags": [
     "b1-recommend"
@@ -5055,6 +5396,11 @@
    "term": "Tu me prêtes ton vélo ? Oui, je te le prête.",
    "en": [
     "Will you lend me your bike? Yes, I'll lend it to you."
+   ],
+   "synonyms": [
+    {
+     "term": "Vous me prêtez votre vélo ? Oui, je vous le prête."
+    }
    ],
    "tags": [
     "b1-pronoun-order"
@@ -5117,6 +5463,11 @@
    "en": [
     "Don't talk to me about it!"
    ],
+   "synonyms": [
+    {
+     "term": "Ne m'en parlez pas !"
+    }
+   ],
    "tags": [
     "b1-pronoun-order"
    ],
@@ -5129,6 +5480,11 @@
    "term": "Montre-la-moi.",
    "en": [
     "Show it to me."
+   ],
+   "synonyms": [
+    {
+     "term": "Montrez-la-moi."
+    }
    ],
    "notes": "In a positive order: the verb, then le, la or les, then moi, toi, lui, nous, vous or leur.",
    "tags": [
@@ -5170,6 +5526,11 @@
    "en": [
     "Don't phone while you're driving!"
    ],
+   "synonyms": [
+    {
+     "term": "Ne téléphonez pas en conduisant !"
+    }
+   ],
    "tags": [
     "b1-gerund"
    ],
@@ -5182,6 +5543,11 @@
    "term": "En sortant du métro, tournez à droite.",
    "en": [
     "When you come out of the metro, turn right."
+   ],
+   "synonyms": [
+    {
+     "term": "En sortant du métro, tourne à droite."
+    }
    ],
    "tags": [
     "b1-gerund"
@@ -5263,6 +5629,11 @@
    "en": [
     "Have you seen Venice? It's magnificent!"
    ],
+   "synonyms": [
+    {
+     "term": "Vous avez vu Venise ? C'est magnifique !"
+    }
+   ],
    "tags": [
     "b1-cest-il-est"
    ],
@@ -5303,6 +5674,11 @@
    "en": [
     "You have to come tomorrow."
    ],
+   "synonyms": [
+    {
+     "term": "Il faut que vous veniez demain."
+    }
+   ],
    "tags": [
     "b1-subjunctive"
    ],
@@ -5315,6 +5691,11 @@
    "term": "Je veux que tu sois là.",
    "en": [
     "I want you to be there."
+   ],
+   "synonyms": [
+    {
+     "term": "Je veux que vous soyez là."
+    }
    ],
    "tags": [
     "b1-subjunctive"
@@ -5342,6 +5723,11 @@
    "en": [
     "I'm telling you so that you know."
    ],
+   "synonyms": [
+    {
+     "term": "Je vous le dis pour que vous le sachiez."
+    }
+   ],
    "tags": [
     "b1-subjunctive"
    ],
@@ -5354,6 +5740,11 @@
    "term": "Rentre avant qu'il pleuve.",
    "en": [
     "Come home before it rains."
+   ],
+   "synonyms": [
+    {
+     "term": "Rentrez avant qu'il pleuve."
+    }
    ],
    "tags": [
     "b1-subjunctive"
@@ -5394,6 +5785,11 @@
    "en": [
     "Do you know where he lives?"
    ],
+   "synonyms": [
+    {
+     "term": "Vous savez où il habite ?"
+    }
+   ],
    "tags": [
     "b1-indirect-questions"
    ],
@@ -5406,6 +5802,11 @@
    "term": "Dis-moi ce que tu veux.",
    "en": [
     "Tell me what you want."
+   ],
+   "synonyms": [
+    {
+     "term": "Dites-moi ce que vous voulez."
+    }
    ],
    "tags": [
     "b1-indirect-questions"
@@ -5432,6 +5833,11 @@
    "term": "Pouvez-vous me dire à quelle heure part le train ?",
    "en": [
     "Can you tell me what time the train leaves?"
+   ],
+   "synonyms": [
+    {
+     "term": "Peux-tu me dire à quelle heure part le train ?"
+    }
    ],
    "tags": [
     "b1-indirect-questions"
@@ -5529,6 +5935,11 @@
    "en": [
     "Had you finished your homework?"
    ],
+   "synonyms": [
+    {
+     "term": "Vous aviez fini vos devoirs ?"
+    }
+   ],
    "tags": [
     "b1-plus-que-parfait"
    ],
@@ -5548,6 +5959,9 @@
     },
     {
      "term": "Je veux que tu sois honnête envers moi."
+    },
+    {
+     "term": "Je veux que vous soyez honnête envers moi."
     }
    ],
    "tags": [
@@ -5614,6 +6028,11 @@
    "term": "Il n'est pas nécessaire que tu viennes.",
    "en": [
     "You don't need to come."
+   ],
+   "synonyms": [
+    {
+     "term": "Il n'est pas nécessaire que vous veniez."
+    }
    ],
    "tags": [
     "b2-doubt"
@@ -5723,6 +6142,11 @@
    "term": "Tu aurais pu me prévenir !",
    "en": [
     "You could have warned me!"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous auriez pu me prévenir !"
+    }
    ],
    "tags": [
     "b2-regrets"
@@ -5985,6 +6409,12 @@
     },
     {
      "term": "Tu blagues ?"
+    },
+    {
+     "term": "Vous rigolez ?"
+    },
+    {
+     "term": "Vous blaguez ?"
     }
    ],
    "tags": [
@@ -6307,6 +6737,11 @@
    "en": [
     "Since you're here, help me."
    ],
+   "synonyms": [
+    {
+     "term": "Puisque vous êtes là, aidez-moi."
+    }
+   ],
    "tags": [
     "b2-cause"
    ],
@@ -6319,6 +6754,11 @@
    "term": "Grâce à toi, j'ai eu le poste.",
    "en": [
     "Thanks to you, I got the job."
+   ],
+   "synonyms": [
+    {
+     "term": "Grâce à vous, j'ai eu le poste."
+    }
    ],
    "tags": [
     "b2-cause"
@@ -6478,6 +6918,11 @@
    "en": [
     "Believe it or not, I ran into my old teacher yesterday."
    ],
+   "synonyms": [
+    {
+     "term": "Figurez-vous que j'ai croisé mon ancien prof hier."
+    }
+   ],
    "tags": [
     "b2-anecdote"
    ],
@@ -6634,6 +7079,11 @@
    "en": [
     "We're going to the cinema tonight, are you up for it?"
    ],
+   "synonyms": [
+    {
+     "term": "On va au ciné ce soir, ça vous dit ?"
+    }
+   ],
    "tags": [
     "b2-sound-native"
    ],
@@ -6672,6 +7122,11 @@
    "term": "Ton appel tombe à pic !",
    "en": [
     "Your call comes at just the right moment!"
+   ],
+   "synonyms": [
+    {
+     "term": "Votre appel tombe à pic !"
+    }
    ],
    "tags": [
     "b2-sound-native"
@@ -6763,6 +7218,11 @@
    "term": "Tu as vu les infos ce matin ?",
    "en": [
     "Did you see the news this morning?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous avez vu les infos ce matin ?"
+    }
    ],
    "notes": "In Québec: les nouvelles.",
    "tags": [
@@ -6975,6 +7435,11 @@
    "term": "Voilà l'outil dont tu as besoin.",
    "en": [
     "Here's the tool you need."
+   ],
+   "synonyms": [
+    {
+     "term": "Voilà l'outil dont vous avez besoin."
+    }
    ],
    "notes": "Avoir besoin de, so dont.",
    "tags": [
@@ -7237,6 +7702,11 @@
    "en": [
     "You make me laugh!"
    ],
+   "synonyms": [
+    {
+     "term": "Vous me faites rire !"
+    }
+   ],
    "tags": [
     "b2-faire-faire"
    ],
@@ -7264,6 +7734,11 @@
    "en": [
     "Don't keep me waiting."
    ],
+   "synonyms": [
+    {
+     "term": "Ne me faites pas attendre."
+    }
+   ],
    "tags": [
     "b2-faire-faire"
    ],
@@ -7290,6 +7765,11 @@
    "en": [
     "Let me finish, please."
    ],
+   "synonyms": [
+    {
+     "term": "Laissez-moi finir, s'il vous plaît."
+    }
+   ],
    "tags": [
     "b2-faire-faire"
    ],
@@ -7302,6 +7782,11 @@
    "term": "Je suis content que tu sois venu.",
    "en": [
     "I'm glad you came."
+   ],
+   "synonyms": [
+    {
+     "term": "Je suis content que vous soyez venu."
+    }
    ],
    "tags": [
     "b2-subjunctive-past"
@@ -7328,6 +7813,11 @@
    "term": "Je regrette que vous n'ayez pas pu venir.",
    "en": [
     "I'm sorry you couldn't come."
+   ],
+   "synonyms": [
+    {
+     "term": "Je regrette que tu n'aies pas pu venir."
+    }
    ],
    "tags": [
     "b2-subjunctive-past"
@@ -7368,6 +7858,11 @@
    "en": [
     "You have to be finished by noon."
    ],
+   "synonyms": [
+    {
+     "term": "Il faut que vous ayez fini avant midi."
+    }
+   ],
    "tags": [
     "b2-subjunctive-past"
    ],
@@ -7394,6 +7889,11 @@
    "en": [
     "Your letter? I read it yesterday."
    ],
+   "synonyms": [
+    {
+     "term": "Votre lettre ? Je l'ai lue hier."
+    }
+   ],
    "tags": [
     "b2-agreement"
    ],
@@ -7406,6 +7906,11 @@
    "term": "Quelle robe as-tu choisie ?",
    "en": [
     "Which dress did you choose?"
+   ],
+   "synonyms": [
+    {
+     "term": "Quelle robe avez-vous choisie ?"
+    }
    ],
    "tags": [
     "b2-agreement"
@@ -7510,6 +8015,11 @@
    "term": "Range tes affaires de façon à laisser le passage.",
    "en": [
     "Put your things away so as to leave room to get past."
+   ],
+   "synonyms": [
+    {
+     "term": "Rangez vos affaires de façon à laisser le passage."
+    }
    ],
    "tags": [
     "b2-purpose"
@@ -7696,6 +8206,11 @@
    "term": "Arrête de tourner autour du pot.",
    "en": [
     "Stop beating about the bush."
+   ],
+   "synonyms": [
+    {
+     "term": "Arrêtez de tourner autour du pot."
+    }
    ],
    "tags": [
     "c1-idioms"
@@ -7998,6 +8513,12 @@
    "en": [
     "That's a clever idea of yours."
    ],
+   "synonyms": [
+    {
+     "term": "Ce n'est pas bête, votre idée."
+    }
+   ],
+   "notes": "Litotes: « pas bête » means clever.",
    "tags": [
     "c1-irony"
    ],
@@ -8292,6 +8813,11 @@
    "en": [
     "Personally, I think you're right."
    ],
+   "synonyms": [
+    {
+     "term": "Moi, je pense que vous avez raison."
+    }
+   ],
    "tags": [
     "c1-emphasis"
    ],
@@ -8503,6 +9029,11 @@
    "en": [
     "You're the only person who can help me."
    ],
+   "synonyms": [
+    {
+     "term": "Vous êtes la seule personne qui puisse m'aider."
+    }
+   ],
    "tags": [
     "c1-subjunctive"
    ],
@@ -8547,6 +9078,11 @@
    "en": [
     "Wherever you go, I'll follow you."
    ],
+   "synonyms": [
+    {
+     "term": "Où que vous alliez, je vous suivrai."
+    }
+   ],
    "tags": [
     "c1-subjunctive"
    ],
@@ -8559,6 +9095,11 @@
    "term": "Qui que vous soyez, vous êtes le bienvenu.",
    "en": [
     "Whoever you are, you're welcome."
+   ],
+   "synonyms": [
+    {
+     "term": "Qui que tu sois, tu es le bienvenu."
+    }
    ],
    "tags": [
     "c1-subjunctive"
@@ -8807,6 +9348,11 @@
    "en": [
     "Your point of view is interesting, but mine is different."
    ],
+   "synonyms": [
+    {
+     "term": "Ton point de vue est intéressant, mais le mien est différent."
+    }
+   ],
    "tags": [
     "c1-possessive-pronouns"
    ],
@@ -8832,6 +9378,11 @@
    "term": "Mon idée rejoint la vôtre sur un point.",
    "en": [
     "My idea agrees with yours on one point."
+   ],
+   "synonyms": [
+    {
+     "term": "Mon idée rejoint la tienne sur un point."
+    }
    ],
    "tags": [
     "c1-possessive-pronouns"
@@ -8871,6 +9422,11 @@
    "term": "Je ne parle pas de votre projet, je parle du nôtre.",
    "en": [
     "I'm not talking about your project, I'm talking about ours."
+   ],
+   "synonyms": [
+    {
+     "term": "Je ne parle pas de ton projet, je parle du nôtre."
+    }
    ],
    "tags": [
     "c1-possessive-pronouns"
@@ -9258,20 +9814,11 @@
    "en": [
     "I've told you a thousand times."
    ],
-   "tags": [
-    "c2-figures"
+   "synonyms": [
+    {
+     "term": "Je vous l'ai dit mille fois."
+    }
    ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c2-figures-ce-n-est-pas-bete-ton",
-   "type": "sentence",
-   "level": "C2",
-   "term": "Ce n'est pas bête, ton idée.",
-   "en": [
-    "That's quite a clever idea of yours."
-   ],
-   "notes": "Litotes: « pas bête » means clever.",
    "tags": [
     "c2-figures"
    ],
@@ -9621,6 +10168,11 @@
    "en": [
     "Stay, if only for an hour."
    ],
+   "synonyms": [
+    {
+     "term": "Reste, ne fût-ce qu'une heure."
+    }
+   ],
    "tags": [
     "c2-literary-subjunctive"
    ],
@@ -9763,6 +10315,11 @@
    "en": [
     "I couldn't tell you."
    ],
+   "synonyms": [
+    {
+     "term": "Je ne saurais te dire."
+    }
+   ],
    "tags": [
     "c2-literary-ne"
    ],
@@ -9814,6 +10371,11 @@
    "term": "Partez avant qu'il ne soit trop tard.",
    "en": [
     "Leave before it's too late."
+   ],
+   "synonyms": [
+    {
+     "term": "Pars avant qu'il ne soit trop tard."
+    }
    ],
    "tags": [
     "c2-literary-ne"
@@ -9883,6 +10445,11 @@
    "en": [
     "You're right."
    ],
+   "synonyms": [
+    {
+     "term": "Vous avez raison."
+    }
+   ],
    "notes": "Many states that English describes with 'to be' use avoir in French. Not « Tu es raison. »",
    "tags": [
     "mistake:avoir-faim"
@@ -9910,6 +10477,11 @@
    "term": "J'ai froid, tu peux fermer la fenêtre ?",
    "en": [
     "I'm cold, can you close the window?"
+   ],
+   "synonyms": [
+    {
+     "term": "J'ai froid, vous pouvez fermer la fenêtre ?"
+    }
    ],
    "notes": "For how warm or cold you feel, use avoir. Not « Je suis froid, tu peux fermer la fenêtre ? »",
    "tags": [
@@ -9967,6 +10539,11 @@
    "en": [
     "I'm excited to see you."
    ],
+   "synonyms": [
+    {
+     "term": "J'ai hâte de vous voir."
+    }
+   ],
    "notes": "Looking forward to something. Not « Je suis excitée de te voir. »",
    "tags": [
     "mistake:excite"
@@ -9980,6 +10557,11 @@
    "term": "Ton explication a du sens.",
    "en": [
     "Your explanation makes sense."
+   ],
+   "synonyms": [
+    {
+     "term": "Votre explication a du sens."
+    }
    ],
    "notes": "Saying something makes sense. Not « Ton explication fait du sens. »",
    "tags": [
@@ -10008,6 +10590,11 @@
    "term": "Tu as fini avec l'ordinateur ?",
    "en": [
     "Are you done with the computer?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous avez fini avec l'ordinateur ?"
+    }
    ],
    "notes": "Saying you've finished. Not « Tu es fini avec l'ordinateur ? »",
    "tags": [
@@ -10149,6 +10736,11 @@
    "en": [
     "You look like your father."
    ],
+   "synonyms": [
+    {
+     "term": "Vous ressemblez à votre père."
+    }
+   ],
    "notes": "The opposite trap: verbs that need à where English has none. Not « Tu ressembles ton père. »",
    "tags": [
     "mistake:needs-a"
@@ -10190,6 +10782,11 @@
    "term": "Tu sais nager ?",
    "en": [
     "Can you swim?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous savez nager ?"
+    }
    ],
    "notes": "Two verbs for 'to know'. Not « Tu connais nager ? »",
    "tags": [
@@ -10401,6 +10998,11 @@
    "en": [
     "I'm sympathetic to your situation."
    ],
+   "synonyms": [
+    {
+     "term": "Je comprends votre situation."
+    }
+   ],
    "notes": "Sympathetic is compréhensif. Not « Je suis sympathique à ta situation. »",
    "tags": [
     "mistake:sympathique"
@@ -10597,6 +11199,11 @@
    "en": [
     "You have to come."
    ],
+   "synonyms": [
+    {
+     "term": "Il faut que vous veniez."
+    }
+   ],
    "notes": "Some phrases always trigger the subjunctive. Not « Il faut que tu viens. »",
    "tags": [
     "mistake:subjonctif"
@@ -10625,6 +11232,11 @@
    "en": [
     "I hope you'll be there."
    ],
+   "synonyms": [
+    {
+     "term": "J'espère que vous serez là."
+    }
+   ],
    "notes": "Some phrases always trigger the subjunctive. Not « J'espère que tu sois là. »",
    "tags": [
     "mistake:subjonctif"
@@ -10639,6 +11251,11 @@
    "en": [
     "'Do you have children?' 'Yes, I have three.'"
    ],
+   "synonyms": [
+    {
+     "term": "— Vous avez des enfants ? — Oui, j'en ai trois."
+    }
+   ],
    "notes": "French needs a pronoun where English can leave it out. Not « — Tu as des enfants ? — Oui, j'ai trois. »",
    "tags": [
     "mistake:en-y"
@@ -10652,6 +11269,11 @@
    "term": "— Tu vas à Lyon demain ? — Oui, j'y vais.",
    "en": [
     "'Are you going to Lyon tomorrow?' 'Yes, I am.'"
+   ],
+   "synonyms": [
+    {
+     "term": "— Vous allez à Lyon demain ? — Oui, j'y vais."
+    }
    ],
    "notes": "French needs a pronoun where English can leave it out. Not « — Tu vas à Lyon demain ? — Oui, je vais. »",
    "tags": [
@@ -10737,6 +11359,11 @@
    "en": [
     "If you come tomorrow, we'll go to the museum."
    ],
+   "synonyms": [
+    {
+     "term": "Si vous venez demain, on ira au musée."
+    }
+   ],
    "notes": "After si meaning if, never the future or the conditional. Not « Si tu viendras demain, on ira au musée. »",
    "tags": [
     "mistake:si-imparfait"
@@ -10778,6 +11405,11 @@
    "term": "Je t'écrirai quand je serai à Rome.",
    "en": [
     "I'll write to you when I'm in Rome."
+   ],
+   "synonyms": [
+    {
+     "term": "Je vous écrirai quand je serai à Rome."
+    }
    ],
    "notes": "After quand and dès que, a future event takes the future. Not « Je t'écrirai quand je suis à Rome. »",
    "tags": [
@@ -10947,6 +11579,11 @@
    "en": [
     "I'm thinking of you."
    ],
+   "synonyms": [
+    {
+     "term": "Je pense à vous."
+    }
+   ],
    "notes": "Penser à is to think about; penser de is to have an opinion of. Not « Je pense de toi. »",
    "tags": [
     "mistake:penser-a-de"
@@ -10960,6 +11597,11 @@
    "term": "Qu'est-ce que tu penses de mon idée ?",
    "en": [
     "What do you think of my idea?"
+   ],
+   "synonyms": [
+    {
+     "term": "Qu'est-ce que vous pensez de mon idée ?"
+    }
    ],
    "notes": "Penser à is to think about; penser de is to have an opinion of. Not « Qu'est-ce que tu penses à mon idée ? »",
    "tags": [
@@ -11045,6 +11687,11 @@
    "en": [
     "What I'm talking about is your future."
    ],
+   "synonyms": [
+    {
+     "term": "Ce dont je parle, c'est de votre avenir."
+    }
+   ],
    "notes": "With a verb built with de, what is ce dont. Not « Ce que je parle, c'est de ton avenir. »",
    "tags": [
     "mistake:ce-dont"
@@ -11058,6 +11705,11 @@
    "term": "Le livre dont je t'ai parlé est sorti.",
    "en": [
     "The book I told you about is out."
+   ],
+   "synonyms": [
+    {
+     "term": "Le livre dont je vous ai parlé est sorti."
+    }
    ],
    "notes": "With a verb built with de, what is ce dont. Not « Le livre que je t'ai parlé est sorti. »",
    "tags": [
@@ -11100,6 +11752,11 @@
    "term": "Rentre avant qu'il fasse nuit.",
    "en": [
     "Come home before it gets dark."
+   ],
+   "synonyms": [
+    {
+     "term": "Rentrez avant qu'il fasse nuit."
+    }
    ],
    "notes": "Après que takes the indicative; avant que takes the subjunctive. Not « Rentre avant qu'il fait nuit. »",
    "tags": [
@@ -11409,6 +12066,11 @@
    "en": [
     "I'll see you on Monday."
    ],
+   "synonyms": [
+    {
+     "term": "Je vous vois lundi."
+    }
+   ],
    "notes": "Le before a day means every week. Not « Je te vois sur lundi. »",
    "tags": [
     "mistake:lundi-le-lundi"
@@ -11549,6 +12211,11 @@
    "en": [
     "Let me introduce my friend Paul."
    ],
+   "synonyms": [
+    {
+     "term": "Je vous présente mon ami Paul."
+    }
+   ],
    "notes": "Introduire means to insert or bring in. Not « Je t'introduis mon ami Paul. »",
    "tags": [
     "mistake:presenter"
@@ -11577,6 +12244,11 @@
    "en": [
     "You don't have to pay, it's free."
    ],
+   "synonyms": [
+    {
+     "term": "Vous n'avez pas besoin de payer, c'est gratuit."
+    }
+   ],
    "notes": "For don't have to, say pas obligé or pas besoin. Not « Tu ne dois pas payer, c'est gratuit. »",
    "tags": [
     "mistake:ne-pas-devoir"
@@ -11590,6 +12262,11 @@
    "term": "Vous n'êtes pas obligé de venir si vous êtes occupé.",
    "en": [
     "You don't have to come if you're busy."
+   ],
+   "synonyms": [
+    {
+     "term": "Tu n'es pas obligé de venir si tu es occupé."
+    }
    ],
    "notes": "For don't have to, say pas obligé or pas besoin. Not « Vous ne devez pas venir si vous êtes occupé. »",
    "tags": [
@@ -11843,6 +12520,11 @@
    "en": [
     "Do you want tea or coffee?"
    ],
+   "synonyms": [
+    {
+     "term": "Vous voulez du thé ou du café ?"
+    }
+   ],
    "notes": "Ou is or, où is where. Not « Tu veux du thé où du café ? »",
    "tags": [
     "mistake:ou-ou"
@@ -11912,6 +12594,11 @@
    "term": "Ferme la porte avant de partir.",
    "en": [
     "Shut the door before you leave."
+   ],
+   "synonyms": [
+    {
+     "term": "Fermez la porte avant de partir."
+    }
    ],
    "notes": "Before + -ing is avant de + infinitive. Not « Ferme la porte avant partir. »",
    "tags": [
@@ -11997,6 +12684,11 @@
    "en": [
     "I miss you."
    ],
+   "synonyms": [
+    {
+     "term": "Vous me manquez."
+    }
+   ],
    "notes": "With manquer, the person missed is the subject. Not « Je manque toi. »",
    "tags": [
     "mistake:manquer"
@@ -12038,6 +12730,11 @@
    "term": "Ça dépend de toi.",
    "en": [
     "It's up to you."
+   ],
+   "synonyms": [
+    {
+     "term": "Ça dépend de vous."
+    }
    ],
    "notes": "Dépendre takes de. Not « Ça dépend sur toi. »",
    "tags": [
@@ -12095,6 +12792,11 @@
    "en": [
     "Can you bring some bread?"
    ],
+   "synonyms": [
+    {
+     "term": "Vous pouvez apporter du pain ?"
+    }
+   ],
    "notes": "Mener for people, porter for things. Not « Tu peux amener du pain ? »",
    "tags": [
     "mistake:amener-apporter"
@@ -12109,6 +12811,11 @@
    "en": [
     "I don't know what you want."
    ],
+   "synonyms": [
+    {
+     "term": "Je ne sais pas ce que vous voulez."
+    }
+   ],
    "notes": "Inside a sentence, qu'est-ce que becomes ce que. Not « Je ne sais pas qu'est-ce que tu veux. »",
    "tags": [
     "mistake:ce-que-indirect"
@@ -12122,6 +12829,11 @@
    "term": "Dis-moi ce qui ne va pas.",
    "en": [
     "Tell me what's wrong."
+   ],
+   "synonyms": [
+    {
+     "term": "Dites-moi ce qui ne va pas."
+    }
    ],
    "notes": "Inside a sentence, qu'est-ce que becomes ce que. Not « Dis-moi qu'est-ce qui ne va pas. »",
    "tags": [
@@ -12179,6 +12891,11 @@
    "en": [
     "Do you know those people?"
    ],
+   "synonyms": [
+    {
+     "term": "Vous connaissez ces gens-là ?"
+    }
+   ],
    "notes": "Ces is these or those, ses is his, her or its. Not « Tu connais ses gens-là ? »",
    "tags": [
     "mistake:ces-ses"
@@ -12235,6 +12952,11 @@
    "en": [
     "Your dress? I put it in the wardrobe."
    ],
+   "synonyms": [
+    {
+     "term": "Votre robe ? Je l'ai mise dans l'armoire."
+    }
+   ],
    "notes": "With avoir, the participle agrees with a direct object placed before it. Not « Ta robe ? Je l'ai mis dans l'armoire. »",
    "tags": [
     "mistake:accord-cod"
@@ -12263,6 +12985,11 @@
    "en": [
     "You're the one who's right."
    ],
+   "synonyms": [
+    {
+     "term": "C'est vous qui avez raison."
+    }
+   ],
    "notes": "After c'est moi qui, the verb agrees with moi. Not « C'est toi qui a raison. »",
    "tags": [
     "mistake:moi-qui-ai"
@@ -12290,6 +13017,11 @@
    "term": "J'espère que tu es bien arrivé.",
    "en": [
     "I hope you got there safely."
+   ],
+   "synonyms": [
+    {
+     "term": "J'espère que vous êtes bien arrivé."
+    }
    ],
    "notes": "Espérer takes the indicative. Not « J'espère que tu sois bien arrivé. »",
    "tags": [
@@ -12500,6 +13232,11 @@
    "term": "Quoi que tu dises, je pars.",
    "en": [
     "Whatever you say, I'm leaving."
+   ],
+   "synonyms": [
+    {
+     "term": "Quoi que vous disiez, je pars."
+    }
    ],
    "notes": "Quoique is although; quoi que is whatever. Not « Quoique tu dises, je pars. »",
    "tags": [

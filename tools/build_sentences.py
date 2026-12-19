@@ -37,6 +37,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 OUT = DECK_DIR / "sentences.json"
+# The same sentence with the other "you" (tu or vous), where the English doesn't say which is meant.
+ADDRESS = ROOT / "tools/sentence_address.tsv"
 SLUG_WORDS = 6
 # The lessons whose phrases belong to one region or register, so the card says so.
 REGION = {"b1-quebec": "qc", "b2-quebec-speech": "qc", "c1-slang": "fr"}
@@ -57,7 +59,33 @@ def unique(base, seen):
     return eid
 
 
+def other_address():
+    """Card id to the sentence said with the other "you", from tools/sentence_address.tsv."""
+    out = {}
+    for line in ADDRESS.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            eid, other = line.split("\t")
+            out.setdefault(eid, []).append(other)
+    return out
+
+
+def with_other_address(entry, address):
+    """Adds the card's other-"you" forms to its right answers, after the lesson's own."""
+    others = [s["term"] for s in entry.get("synonyms", [])]
+    others += [a for a in address.get(entry["id"], []) if a != entry["term"] and a not in others]
+    if not others:
+        return entry
+    # In the place the lesson's own synonyms take, before the notes and tags.
+    out = {k: v for k, v in entry.items() if k != "synonyms"}
+    keys = list(out)
+    at = next(i for i, k in enumerate(keys) if k in ("notes", "tags"))
+    items = list(out.items())
+    items.insert(at, ("synonyms", [{"term": a} for a in others]))
+    return dict(items)
+
+
 def entries():
+    address = other_address()
     lessons = json.loads((DECK_DIR / "lessons.json").read_text(encoding="utf-8"))["lessons"]
     mistakes = json.loads((DECK_DIR / "mistakes.json").read_text(encoding="utf-8"))["mistakes"]
     out, seen = [], set()
@@ -85,12 +113,12 @@ def entries():
                 entry["notes"] = phrase["note"]
             entry["tags"] = [lid]
             entry["unlisted"] = True
-            out.append(entry)
+            out.append(with_other_address(entry, address))
     for mistake in mistakes:
         mid = mistake["id"]
         for example in mistake.get("examples", []):
             eid = unique(f"mk-{mid}-{slug(example['right'])}", seen)
-            out.append({
+            out.append(with_other_address({
                 "id": eid,
                 "type": "sentence",
                 "level": mistake["level"],
@@ -99,7 +127,10 @@ def entries():
                 "notes": f"{mistake['summary']} Not « {example['wrong']} »",
                 "tags": [f"mistake:{mid}"],
                 "unlisted": True,
-            })
+            }, address))
+    unknown = set(address) - {e["id"] for e in out}
+    if unknown:
+        sys.exit(f"{ADDRESS.relative_to(ROOT)} names cards that don't exist: {', '.join(sorted(unknown))}")
     return out
 
 

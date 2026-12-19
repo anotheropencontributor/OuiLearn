@@ -11,7 +11,9 @@
 
 package app.ouilearn.core
 
+import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
+import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.DeckParser
@@ -43,6 +45,13 @@ class BundledDeckTest {
     private val written = decks.filter { it.id == "core" || it.id == "topics" }.flatMap { it.entries }
     private val all = decks.flatMap { it.entries }
     private val situations = DeckParser.parseSituations(File(dir, "situations.json").readText())
+
+    /** Sentence cards' forms with the other "you", from tools/sentence_address.tsv. */
+    private val otherAddress: Map<String, List<String>> =
+        File(dir.parentFile.parentFile.parentFile.parentFile.parentFile, "tools/sentence_address.tsv").readLines()
+            .filter { it.isNotBlank() && !it.startsWith("#") }
+            .map { it.split('\t') }
+            .groupBy({ it[0] }, { it[1] })
 
     @Test
     fun idsAreUniqueAndStable() {
@@ -259,9 +268,23 @@ class BundledDeckTest {
             val accepted = lesson.exercises
                 .filter { it.type == ExerciseType.Translate && (it.answer == e.term || e.term in it.accept) }
                 .flatMap { listOf(it.answer) + it.accept }
-            assertEquals(accepted.filter { it != e.term }.toSet(), e.synonyms.map { it.term }.toSet(), "${e.id}: synonyms out of date")
+            // And the sentence with the other "you", where the English doesn't say tu or vous.
+            val other = otherAddress[e.id].orEmpty()
+            assertEquals((accepted + other).filter { it != e.term }.toSet(), e.synonyms.map { it.term }.toSet(), "${e.id}: synonyms out of date")
         }
         assertTrue(all.filter { it.type == EntryType.Sentence }.all { it in cards }, "Sentences belong in sentences.json")
+    }
+
+    @Test
+    fun typedSentenceCardsTakeTheOtherYouWhereTheEnglishDoesntSay() {
+        val checker = AnswerChecker()
+        val children = all.first { it.id == "ls-a1-family-tu-as-des-enfants" }
+        assertEquals(Verdict.Correct, checker.checkFrench("Vous avez des enfants ?", children, Region.France).verdict)
+        // In a café the sentence settles it: the customer says vous.
+        val cafe = all.first { it.id == "ls-a1-cafe-vous-avez-des-croissants" }
+        assertEquals(Verdict.Wrong, checker.checkFrench("Tu as des croissants ?", cafe, Region.France).verdict)
+        val cards = all.map { it.id }.toSet()
+        assertTrue(otherAddress.keys.all { it in cards }, "tools/sentence_address.tsv names cards that don't exist")
     }
 
     @Test
@@ -274,6 +297,7 @@ class BundledDeckTest {
             val mistake = mistakes.first { MISTAKE + it.id == e.tags.first() }
             assertEquals(mistake.level, e.level, "${e.id} has another level than its mistake")
             assertTrue(e.notes.orEmpty().contains(mistake.examples.first { it.right == e.term }.wrong), "${e.id}: the note shows the wrong version")
+            assertEquals(otherAddress[e.id].orEmpty().toSet(), e.synonyms.map { it.term }.toSet(), "${e.id}: synonyms out of date")
         }
     }
 

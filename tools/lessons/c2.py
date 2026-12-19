@@ -213,7 +213,6 @@ LESSONS = [
             ("Il nous a quittés l'an dernier.", "He passed away last year (literally: he left us).", "A euphemism for « il est mort »."),
             ("Je meurs de faim !", "I'm starving!", "Hyperbole: no one is actually dying."),
             ("Je te l'ai dit mille fois.", "I've told you a thousand times."),
-            ("Ce n'est pas bête, ton idée.", "That's quite a clever idea of yours.", "Litotes: « pas bête » means clever."),
             ("Va, je ne te hais point.", "Go, I do not hate you.", "Chimène in Corneille's Le Cid: she means she still loves him."),
             ("Il régnait un silence assourdissant.", "There was a deafening silence.", "An oxymoron: silence can't deafen."),
         ],

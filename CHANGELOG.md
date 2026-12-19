@@ -33,7 +33,12 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Practise situations no longer offers phrases that don't fit the situation: *faire*, *se faire* and *laisser + infinitif* and *il suffit de* for not understanding, *il faut que*, *il est temps de* and *avoir intérêt à* for ordering and paying, and *coûter les yeux de la tête*, *avoir de quoi* and *c'est plate* for surprising news.
 - In French, a review two years or more away reads « 2,4 ans », not « 2,4 an ». In Québec French, « Routine faite pour aujourd'hui! » had a space before the exclamation mark, because the Québec strings were built without removing a space written as an escape.
 - French wording: Routine names Common mistakes « Erreurs fréquentes » as the rest of the app does, a screen reader reads a done routine day as « lundi, routine faite », and the tour's « Ne plus afficher » agrees with « carte ». Help on Reading says the originals at B1 are a few short texts, a children's story among them, not only songs.
-- *Numbers and prices* says it's phone numbers that Québec reads digit by digit. *Check your vocabulary* in setup takes its B1 words from the current levels: ten of them had moved to another level.
+- *Numbers and prices* says it's phone numbers that Québec reads digit by digit.
+
+### Setup and Browse
+
+- *Check your vocabulary* in setup takes its words from the current levels: ten of its B1 words had moved to another level. It also leaves out more words an English speaker reads without knowing French, those that are an English word with a French ending, such as *exactement*, *panique* and *scientifiquement*.
+- Browse lists verb forms for verbs only. With **Conjugated verb forms** on, adjectives and adverbs such as *premier*, *cher* and *clair* were conjugated as if they were verbs, and Browse listed made-up forms such as « premions ». Browse also reads the word list once after a change to a card, not three times.
 
 ### Reading
 
@@ -63,6 +68,9 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Desktop packages also runs for a change to the Gradle build files, so a new Gradle or plugin version is built into the installers before it is merged. A Gradle update used to reach the desktop packages only at the next release.
 - The desktop tests of notifications and the tray icon sometimes failed on a busy runner. The test bus they start reported itself ready before its message thread ran, and a test that connected in between was dropped and found the bus gone. They now wait for that thread too.
 - A study test failed when it ran in the ten minutes before 4 AM, where the learning steps it waits for crossed into the next study day. Its study day now starts twelve hours from the time it runs.
+- A release needs CI to have passed on the commit it builds. The release workflow runs only the core and data tests, so it could release a commit whose app tests, lint or layout check had failed.
+- `tools/check_repo.py`, and so CI, fails while `vocabulary_check.json` or `sentences.json` is out of date with the decks.
+- MAINTAINING.md runs `build_topics.py` before `build_forms.py` and `apply_feminines.py` when the word list is rebuilt. In the old order the topic cards lost 32 feminines. docs/ARCHITECTURE.md and docs/DESIGN.md no longer say that back follows the finger on Android, which the app opts out of, and say that each reminder time has its own job.
 - Fewer compiler warnings: unused return values, needless null checks and missing coroutine test opt-ins are fixed, and the two desktop tasks that used a form Gradle 10 removes are declared with `tasks.register`.
 
 ## 1.0.0 (versionCode 22)

@@ -83,7 +83,7 @@ class AppData(
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY))
     override val readingPositions = ReadingPositions(store(READING_POSITIONS))
     override val deckReady = MutableStateFlow(false)
-    override val routine = RoutineTracker(database, settings, activityProgress, scope)
+    override val routine = RoutineTracker(database, settings, activityProgress, scope, log)
     override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
 
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */
@@ -125,7 +125,13 @@ class AppData(
         ids.update()
         addPassedLessonSentences()
         // A backup made before the days the goal was met were kept has them worked out from its reviews.
-        routine.catchUpGoalDays()
+        // The backup is in by now, so a failure here only leaves that to the next start.
+        try {
+            routine.catchUpGoalDays()
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            log("Could not work out the days the daily goal was met", e)
+        }
         triageHistory.clear()
         lastActivity.clear()
         readingPositions.clear()

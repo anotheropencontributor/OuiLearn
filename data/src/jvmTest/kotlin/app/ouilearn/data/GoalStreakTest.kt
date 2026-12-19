@@ -103,9 +103,8 @@ class GoalStreakTest {
         reviews(0, 2)
         assertTrue(streak().goalMetToday)
         // The tracker records the day as soon as the reviews reach the goal.
-        val tracker = RoutineTracker(db, settings, progress.activity, scope)
-        withTimeoutOrNull { tracker.today.first { it?.goalMet == true } }
-        progress.flush()
+        RoutineTracker(db, settings, progress.activity, scope)
+        assertTrue(recorded(true))
         settings.update { it.copy(dailyGoal = 10) }
         assertTrue(streak().goalMetToday)
         assertEquals(1, streak().current)
@@ -153,6 +152,29 @@ class GoalStreakTest {
         assertEquals(exported.goalDays, progress.activity.export().goalDays)
         assertFalse(streak().goalMetToday)
     }
+
+    @Test
+    fun anUndoneReviewTakesTodayBackBelowTheGoal() = runBlocking {
+        catchUp()
+        reviews(0, 1)
+        val last = db.reviews().insert(
+            ReviewEntity(
+                entryId = "last", direction = Direction.Recognition, reviewedAt = day.startOf(today) + 3 * 3_600_000L,
+                rating = 3, stateBefore = CardState.Review, intervalMinutes = 1_440, durationMs = 1_000,
+            ),
+        )
+        RoutineTracker(db, settings, progress.activity, scope)
+        assertTrue(recorded(true))
+        // Undo deletes the review that reached the goal.
+        db.reviews().delete(last)
+        assertTrue(recorded(false))
+        assertFalse(streak().goalMetToday)
+    }
+
+    /** Waits until today is [met] in the saved days the goal was met, and says whether it got there. */
+    private suspend fun recorded(met: Boolean): Boolean = withTimeoutOrNull {
+        db.progress().observeGoalDays().first { (day.dayNumber(today) in it) == met }
+    } != null
 
     private suspend fun <T> withTimeoutOrNull(block: suspend () -> T): T? = kotlinx.coroutines.withTimeoutOrNull(10_000) { block() }
 }

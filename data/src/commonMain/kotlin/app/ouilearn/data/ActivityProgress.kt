@@ -132,6 +132,12 @@ class ActivityProgress(
         change { it.copy(goalDays = it.goalDays + day) }
     }
 
+    /** An undone review took [day] back below the goal it was met at. */
+    fun forgetGoalMet(day: Long): Unit = locked(this) {
+        if (day !in state.goalDays) return@locked
+        change { it.copy(goalDays = it.goalDays - day) }
+    }
+
     /**
      * Records the days before [today] on which the goal was met and that aren't checked yet: the
      * first time, every day in the review history, and after that the days the app wasn't running

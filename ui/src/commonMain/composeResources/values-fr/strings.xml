@@ -476,7 +476,7 @@
     <string name="anki_export_help">Un fichier texte qu’Anki peut importer (Fichier → Importer)</string>
     <string name="anki_exported">Fichier Anki enregistré</string>
 
-    <string name="about_title">À propos d’OuiLearn</string>
+    <string name="about_title">À propos de OuiLearn</string>
     <string name="about_summary">Licences, sources et remerciements</string>
     <string name="about_body">OuiLearn aide à retenir, des premiers mots jusqu’au niveau avancé, le vocabulaire, les expressions et les tournures qui rendent un français naturel, grâce à la répétition espacée.</string>
     <string name="about_source">Logiciel libre sous licence GNU GPL v3. Code source :</string>
@@ -841,7 +841,7 @@
     <string name="auto_backup_kept">Rien à sauvegarder pour l’instant. Les sauvegardes déjà présentes dans ce dossier n’ont pas été modifiées.</string>
     <string name="system_backup_note">La sauvegarde de l’appareil faite par Android n’inclut plus OuiLearn dès que l’application contient plus de 25 Mo, ce que des années d’étude quotidienne peuvent atteindre. Les sauvegardes automatiques n’ont pas cette limite.</string>
     <string name="store_backup_title">Gardez une copie de votre progression</string>
-    <string name="store_backup_body">Cette copie d’OuiLearn vient du Microsoft Store. Quand elle est désinstallée, Windows supprime votre progression avec elle, et OuiLearn ne peut pas vous prévenir à ce moment-là.\n\nLes sauvegardes automatiques enregistrent une copie chaque jour dans le dossier de votre choix, par exemple Documents, qui reste en place quand l’application est supprimée. « Restaurer une sauvegarde », dans les Réglages, récupère tout.</string>
+    <string name="store_backup_body">Cette copie de OuiLearn vient du Microsoft Store. Quand elle est désinstallée, Windows supprime votre progression avec elle, et OuiLearn ne peut pas vous prévenir à ce moment-là.\n\nLes sauvegardes automatiques enregistrent une copie chaque jour dans le dossier de votre choix, par exemple Documents, qui reste en place quand l’application est supprimée. « Restaurer une sauvegarde », dans les Réglages, récupère tout.</string>
     <string name="store_backup_choose">Choisir un dossier</string>
     <string name="store_backup_later">Plus tard</string>
     <string name="store_backup_note">Désinstaller cette copie du Microsoft Store supprime sa progression. Laissez les sauvegardes automatiques activées, ou exportez d’abord une sauvegarde.</string>

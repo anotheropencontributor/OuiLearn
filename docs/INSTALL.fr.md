@@ -36,17 +36,17 @@ Chaque fichier est construit à partir du code source public par GitHub Actions,
 
 OuiLearn s’ouvre alors sur la configuration, qui vous demande votre langue, votre niveau et combien étudier chaque jour.
 
-<img src="images/install/android-first-run.png" width="300" alt="Premier écran d’OuiLearn sur un téléphone : Bienvenue, avec les choix de langue, de thème et de couleurs">
+<img src="images/install/android-first-run.png" width="300" alt="Premier écran de OuiLearn sur un téléphone : Bienvenue, avec les choix de langue, de thème et de couleurs">
 
 Pour retirer cette autorisation au navigateur ou à l’application Fichiers, désactivez-la dans **Paramètres**, **Applis**, **Accès spéciaux des applis**, **Installation d’applis inconnues** ([aide de Google](https://support.google.com/pixelphone/answer/7391672?hl=fr)). Les noms des menus varient un peu selon le fabricant du téléphone.
 
-Mettre à jour : téléchargez le nouveau fichier `.apk` et installez-le de la même façon. Il remplace l’application et garde votre progression. Android n’installe une mise à jour que si elle est signée avec la même clé que l’application déjà installée ; une copie d’OuiLearn venue d’ailleurs peut donc refuser de se mettre à jour. Dans ce cas, exportez une sauvegarde (voir plus bas), désinstallez, installez la nouvelle copie et restaurez la sauvegarde.
+Mettre à jour : téléchargez le nouveau fichier `.apk` et installez-le de la même façon. Il remplace l’application et garde votre progression. Android n’installe une mise à jour que si elle est signée avec la même clé que l’application déjà installée ; une copie de OuiLearn venue d’ailleurs peut donc refuser de se mettre à jour. Dans ce cas, exportez une sauvegarde (voir plus bas), désinstallez, installez la nouvelle copie et restaurez la sauvegarde.
 
 **Votre progression** est conservée dans l’application, où les autres applications ne peuvent pas la lire. La désinstallation l’efface : exportez d’abord une sauvegarde.
 
-Désinstaller : appuyez longuement sur l’icône d’OuiLearn et choisissez **Désinstaller**, ou allez dans **Paramètres**, **Applis**, **OuiLearn**, **Désinstaller**.
+Désinstaller : appuyez longuement sur l’icône de OuiLearn et choisissez **Désinstaller**, ou allez dans **Paramètres**, **Applis**, **OuiLearn**, **Désinstaller**.
 
-Google prévoit d’exiger que les applications installées hors d’une boutique viennent d’un développeur enregistré, d’abord dans quelques pays, puis partout à partir de 2027 ([FAQ de Google](https://developer.android.com/developer-verification/guides/faq), en anglais). Si votre téléphone indique qu’OuiLearn vient d’un développeur non validé, l’[aide de Google](https://support.google.com/android/answer/17588095?hl=fr) décrit le réglage, à faire une seule fois, qui l’autorise.
+Google prévoit d’exiger que les applications installées hors d’une boutique viennent d’un développeur enregistré, d’abord dans quelques pays, puis partout à partir de 2027 ([FAQ de Google](https://developer.android.com/developer-verification/guides/faq), en anglais). Si votre téléphone indique que OuiLearn vient d’un développeur non validé, l’[aide de Google](https://support.google.com/android/answer/17588095?hl=fr) décrit le réglage, à faire une seule fois, qui l’autorise.
 
 ## Windows
 
@@ -76,7 +76,7 @@ Désinstaller : faites un clic droit sur OuiLearn dans le menu Démarrer et cho
 
 À la première ouverture, OuiLearn commence par la configuration :
 
-![Première fenêtre d’OuiLearn sur un ordinateur : la configuration, avec ses trois étapes sur le côté](images/install/desktop-first-run.png)
+![Première fenêtre de OuiLearn sur un ordinateur : la configuration, avec ses trois étapes sur le côté](images/install/desktop-first-run.png)
 
 Si Windows indique que l’application a été bloquée sans proposer **Exécuter quand même**, c’est que Smart App Control est activé. Il bloque toute application non signée et ne permet aucune exception pour une seule application ([FAQ de Microsoft](https://support.microsoft.com/fr-fr/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). Il se désactive dans l’application Sécurité Windows, à la rubrique du contrôle des applications et du navigateur ; c’est à vous de décider, car cela concerne toutes les applications.
 
@@ -86,18 +86,18 @@ Mettre à jour : téléchargez le nouveau fichier `.msi` et ouvrez-le. Il rempl
 
 **Votre progression** se trouve dans `%APPDATA%\OuiLearn`. Tapez ce chemin dans la barre d’adresse de l’Explorateur de fichiers pour l’ouvrir.
 
-Désinstaller : dans **Paramètres**, **Applications**, **Applications installées**, choisissez **⋯** à côté d’OuiLearn, puis **Désinstaller** (sous Windows 10 : **Applications et fonctionnalités**, OuiLearn, **Désinstaller**). Votre progression reste dans `%APPDATA%\OuiLearn` tant que vous ne supprimez pas ce dossier.
+Désinstaller : dans **Paramètres**, **Applications**, **Applications installées**, choisissez **⋯** à côté de OuiLearn, puis **Désinstaller** (sous Windows 10 : **Applications et fonctionnalités**, OuiLearn, **Désinstaller**). Votre progression reste dans `%APPDATA%\OuiLearn` tant que vous ne supprimez pas ce dossier.
 
 ## macOS
 
 1. Ouvrez `OuiLearn-macOS-<version>-arm64.dmg` et faites glisser OuiLearn sur le dossier Applications, dans la fenêtre qui s’ouvre.
 2. Ouvrez OuiLearn depuis Applications. macOS refuse de l’ouvrir, car Apple n’a pas pu vérifier qu’il ne contient pas de logiciel malveillant. Choisissez **Terminé**.
-3. Ouvrez le menu Pomme, **Réglages Système**, **Confidentialité et sécurité**, puis faites défiler jusqu’à **Sécurité**. À côté du message indiquant qu’OuiLearn a été bloqué, choisissez **Ouvrir quand même**. Ce bouton reste affiché environ une heure après votre tentative d’ouverture.
+3. Ouvrez le menu Pomme, **Réglages Système**, **Confidentialité et sécurité**, puis faites défiler jusqu’à **Sécurité**. À côté du message indiquant que OuiLearn a été bloqué, choisissez **Ouvrir quand même**. Ce bouton reste affiché environ une heure après votre tentative d’ouverture.
 4. Choisissez encore **Ouvrir quand même** dans la fenêtre qui suit, puis saisissez votre mot de passe de session.
 
 OuiLearn s’ouvre alors, et s’ouvrira ensuite comme n’importe quelle autre application. Apple décrit ces étapes dans [Ouvrir une app Mac d’un développeur non identifié](https://support.apple.com/fr-fr/guide/mac-help/mh40616/mac) et [Ouvrir des apps en toute sécurité sur votre Mac](https://support.apple.com/fr-fr/102445). Depuis macOS 15 Sequoia, cliquer sur l’app en maintenant la touche Contrôle puis choisir **Ouvrir** ne suffit plus : il faut passer par les Réglages Système.
 
-Si macOS indique qu’OuiLearn « est endommagé et ne peut pas être ouvert », le téléchargement est abîmé : téléchargez-le à nouveau. Pour vous assurer que la nouvelle copie est entière, voyez [Vérifier le téléchargement](#vérifier-le-téléchargement-facultatif).
+Si macOS indique que OuiLearn « est endommagé et ne peut pas être ouvert », le téléchargement est abîmé : téléchargez-le à nouveau. Pour vous assurer que la nouvelle copie est entière, voyez [Vérifier le téléchargement](#vérifier-le-téléchargement-facultatif).
 
 Mettre à jour : ouvrez le nouveau fichier `.dmg`, faites glisser OuiLearn sur Applications et choisissez **Remplacer**. Votre progression est conservée. macOS peut redemander confirmation de la même façon.
 

@@ -16,12 +16,14 @@ import app.ouilearn.core.conjugation.ConjugationMode
 import app.ouilearn.core.conjugation.ConjugationQuestion
 import app.ouilearn.core.conjugation.ConjugationResult
 import app.ouilearn.core.conjugation.ConjugationSession
+import app.ouilearn.core.conjugation.ConjugationSlip
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.conjugation.SessionQuestion
 import app.ouilearn.core.conjugation.TranslationDirection
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbTense
 import java.io.File
 import kotlin.random.Random
@@ -303,6 +305,107 @@ class ConjugationDrillTest {
             val answer = if (q.answerInEnglish) ConjugationDrill.englishAnswers(q).last() else q.french
             val result = ConjugationDrill.check(q, answer)
             assertEquals(ConjugationResult.Correct, result, "${q.infinitive} ${q.tense} ${q.person}: $answer")
+        }
+    }
+
+    @Test
+    fun otherCorrectFormsAreRight() {
+        // Verbs in -ayer keep the y or change it to i.
+        val payer = question("payer", "to pay", VerbTense.Present, 0)
+        assertEquals(ConjugationResult.Correct, check(payer, "je paie"))
+        assertEquals(ConjugationResult.Correct, check(payer, "je paye"))
+        assertEquals(ConjugationResult.Correct, check(question("payer", "to pay", VerbTense.FuturSimple, 0), "je payerai"))
+        assertEquals(ConjugationResult.Correct, check(question("essayer", "to try", VerbTense.Present, 2), "elle essaye"))
+        assertEquals(ConjugationResult.Wrong, check(question("payer", "to pay", VerbTense.Present, 3), "nous paions"))
+        // « asseoir » has two conjugations.
+        assertEquals(ConjugationResult.Correct, check(question("asseoir", "to seat", VerbTense.Present, 0), "j'assois"))
+        assertEquals(ConjugationResult.Correct, check(question("asseoir", "to seat", VerbTense.Present, 0), "j'assieds"))
+        assertEquals(ConjugationResult.Correct, check(question("asseoir", "to seat", VerbTense.Present, 3), "nous assoyons"))
+        assertEquals(ConjugationResult.Correct, check(question("asseoir", "to seat", VerbTense.FuturSimple, 0), "j'assoirai"))
+        assertEquals(ConjugationResult.Correct, check(question("asseoir", "to seat", VerbTense.Subjonctif, 0), "que j'assoie"))
+        assertEquals(ConjugationResult.Correct, check(question("pouvoir", "can", VerbTense.Present, 0), "je puis"))
+        // The drill asks these in their sense of movement, where avoir is wrong.
+        val monter = question("monter", "to go up", VerbTense.PasseCompose, 0)
+        assertEquals(ConjugationResult.Correct, check(monter, "je suis monté"))
+        assertEquals(ConjugationResult.Wrong, check(monter, "j'ai monté"))
+        assertEquals(ConjugationResult.Wrong, check(question("sortir", "to go out", VerbTense.PasseCompose, 2), "elle a sorti"))
+        assertEquals(ConjugationResult.Wrong, check(question("aller", "to go", VerbTense.PasseCompose, 0), "j'ai allé"))
+        assertEquals(ConjugationResult.Wrong, check(question("manger", "to eat", VerbTense.PasseCompose, 0), "je suis mangé"))
+
+        assertTrue(ConjugationDrill.isOtherForm(payer, "je paye"))
+        assertFalse(ConjugationDrill.isOtherForm(monter, "j'ai monté"))
+        assertFalse(ConjugationDrill.isOtherForm(payer, "je paie"))
+        assertFalse(ConjugationDrill.isOtherForm(payer, "paie"))
+        assertFalse(ConjugationDrill.isOtherForm(monter, "je suis montée"))
+        assertFalse(ConjugationDrill.isOtherForm(payer, "je payes"))
+    }
+
+    @Test
+    fun englishTakesTheOtherWaysToSayATense() {
+        val imparfait = question("manger", "to eat", VerbTense.Imparfait, 0, inEnglish = true)
+        assertEquals(ConjugationResult.Correct, check(imparfait, "I used to eat"))
+        assertEquals(ConjugationResult.Correct, check(imparfait, "I was eating"))
+        assertEquals(ConjugationResult.Correct, check(imparfait, "I ate"))
+        assertEquals(ConjugationResult.Wrong, check(imparfait, "I have eaten"))
+        assertEquals(ConjugationResult.Correct, check(question("savoir", "to know", VerbTense.Imparfait, 0, inEnglish = true), "I knew"))
+        assertEquals(ConjugationResult.Correct, check(question("être", "to be", VerbTense.Imparfait, 2, inEnglish = true), "she was"))
+        val present = question("manger", "to eat", VerbTense.Present, 0, inEnglish = true)
+        assertEquals(ConjugationResult.Correct, check(present, "I eat"))
+        assertEquals(ConjugationResult.Correct, check(present, "I'm eating"))
+        assertEquals(ConjugationResult.Correct, check(question("voyager", "to travel", VerbTense.Present, 5, inEnglish = true), "they are traveling"))
+        assertEquals(ConjugationResult.Correct, check(question("mourir", "to die", VerbTense.Present, 2, inEnglish = true), "he is dying"))
+        val recent = question("manger", "to eat", VerbTense.PasseRecent, 0, inEnglish = true)
+        assertEquals("I have just eaten", recent.english)
+        assertEquals(ConjugationResult.Correct, check(recent, "I've just eaten"))
+        assertEquals(ConjugationResult.Correct, check(recent, "I just ate"))
+        // The futur simple is not the futur proche.
+        assertEquals(ConjugationResult.Wrong, check(question("manger", "to eat", VerbTense.FuturSimple, 0, inEnglish = true), "I am going to eat"))
+
+        assertTrue(ConjugationDrill.isOtherForm(imparfait, "I was eating"))
+        assertFalse(ConjugationDrill.isOtherForm(imparfait, "I used to eat"))
+        assertFalse(ConjugationDrill.isOtherForm(imparfait, "used to eat"))
+    }
+
+    @Test
+    fun aWrongAnswerIsToldApartWhereItCanBe() {
+        fun slip(infinitive: String, tense: VerbTense, person: Int, typed: String) = ConjugationDrill.diagnose(question(infinitive, "to do", tense, person), typed)
+        assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Etre), slip("aller", VerbTense.PasseCompose, 0, "j'ai allé"))
+        assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Etre), slip("se lever", VerbTense.PasseCompose, 0, "je m'ai levé"))
+        assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Avoir), slip("manger", VerbTense.PasseCompose, 0, "je suis mangé"))
+        // Avoir is right for these with a direct object, and the feedback says so.
+        assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Etre, withObject = true), slip("monter", VerbTense.PasseCompose, 0, "j'ai monté"))
+        assertEquals(ConjugationSlip.Auxiliary(VerbAuxiliary.Etre, withObject = true), slip("sortir", VerbTense.PlusQueParfait, 5, "ils avaient sorti"))
+        assertEquals(ConjugationSlip.OtherSubject(listOf("nous")), slip("manger", VerbTense.Present, 4, "mangeons"))
+        assertEquals(ConjugationSlip.OtherSubject(listOf("je", "il / elle / on / iel")), slip("manger", VerbTense.Present, 1, "mange"))
+        assertEquals(ConjugationSlip.OtherSubject(listOf("vous")), slip("manger", VerbTense.Subjonctif, 3, "que vous mangiez"))
+        assertEquals(ConjugationSlip.OtherSubject(listOf("il / elle / on / iel")), slip("finir", VerbTense.Subjonctif, 5, "qu'il finisse"))
+        assertEquals(ConjugationSlip.OtherTense(VerbTense.Conditionnel), slip("manger", VerbTense.FuturSimple, 0, "je mangerais"))
+        assertEquals(ConjugationSlip.OtherTense(VerbTense.Imparfait), slip("finir", VerbTense.PasseCompose, 2, "il finissait"))
+        // Nothing to say about a right answer, a missing accent or a form no tense has.
+        assertEquals(null, slip("manger", VerbTense.Present, 0, "je mange"))
+        assertEquals(null, slip("manger", VerbTense.PasseCompose, 0, "j'ai mange"))
+        assertEquals(null, slip("manger", VerbTense.Present, 0, "je mangi"))
+        assertEquals(null, ConjugationDrill.diagnose(question("manger", "to eat", VerbTense.Present, 0, inEnglish = true), "I eated"))
+    }
+
+    @Test
+    fun renaitreIsNotAskedInTenseNobodyUses() {
+        val drill = ConjugationDrill(listOf(ConjugationVerb("r", "renaître", "to be reborn")), VerbTense.entries.toSet(), ConjugationMode.Conjugate)
+        val random = Random(5)
+        val asked = (1..200).map { assertNotNull(drill.next(random)).tense }.toSet()
+        assertTrue(VerbTense.Present in asked)
+        assertTrue(asked.none { it in setOf(VerbTense.PasseCompose, VerbTense.PlusQueParfait, VerbTense.FuturAnterieur, VerbTense.ConditionnelPasse, VerbTense.SubjonctifPasse) }, "$asked")
+    }
+
+    @Test
+    fun verbsOnlyUsedInTheThirdPersonAreAskedInItAlone() {
+        val verbs = listOf("advenir", "résulter", "incomber", "urger").mapIndexed { n, v -> ConjugationVerb("v$n", v, "to happen") }
+        val drill = ConjugationDrill(verbs, VerbTense.entries.toSet(), ConjugationMode.Conjugate)
+        val random = Random(2)
+        repeat(300) {
+            val q = assertNotNull(drill.next(random))
+            assertTrue(q.person == 2 || q.person == 5, "${q.infinitive} asked for ${q.subject}")
+            assertTrue(q.tense != VerbTense.Imperatif, "${q.infinitive} has no imperative")
         }
     }
 }

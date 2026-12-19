@@ -22,6 +22,11 @@ import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.text.GrammarWords
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -53,6 +58,27 @@ class BundledDeckTest {
             (e.variants + e.synonyms + e.antonyms).forEach { if (it.term.isBlank()) fail("Blank alternative in ${e.id}") }
             e.examples.forEach { if (it.fr.isBlank() || it.en.isBlank()) fail("Blank example in ${e.id}") }
             if (e.synonyms.any { it.term == e.term }) fail("${e.id} lists itself as a synonym")
+        }
+    }
+
+    @Test
+    fun entriesUseOnlyTheKeysTheAppReads() {
+        // The parser skips a key it doesn't know, so a misspelt one (« note » for « notes ») hides
+        // what was written under it without any error.
+        val entryKeys = setOf(
+            "id", "type", "level", "term", "en", "gender", "pos", "register", "region", "definition", "examples", "variants",
+            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "feminine", "crude",
+        )
+        val exampleKeys = setOf("fr", "en", "region")
+        val alternativeKeys = setOf("term", "register", "region", "note", "gender")
+        fun keys(element: JsonElement?) = (element as? JsonArray).orEmpty().flatMap { it.jsonObject.keys }.toSet()
+        for (deck in index) {
+            for (entry in Json.parseToJsonElement(File(dir, deck.file).readText()).jsonObject.getValue("entries").jsonArray) {
+                val e = entry.jsonObject
+                val unknown = (e.keys - entryKeys) + (keys(e["examples"]) - exampleKeys) +
+                    (listOf("variants", "synonyms", "antonyms").flatMap { keys(e[it]) } - alternativeKeys)
+                assertTrue(unknown.isEmpty(), "${e["id"]} in ${deck.file} has keys the app doesn't read: $unknown")
+            }
         }
     }
 

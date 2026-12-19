@@ -17,6 +17,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.text.EnglishVerbGloss
 import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbConjugation
 import app.ouilearn.core.text.VerbTense
 import kotlin.random.Random
@@ -62,6 +63,21 @@ data class ConjugationQuestion(
 }
 
 enum class ConjugationResult { Correct, AccentSlip, Wrong }
+
+/** What a wrong French answer got wrong, where the drill can tell. Shown under the answer. */
+sealed interface ConjugationSlip {
+    /**
+     * The verb takes the other auxiliary: « j'ai allé » for « je suis allé ». [withObject] is true
+     * for a verb of movement, which takes avoir with a direct object (« j'ai monté les valises »).
+     */
+    data class Auxiliary(val needed: VerbAuxiliary, val withObject: Boolean = false) : ConjugationSlip
+
+    /** The form belongs to other subjects in the tense asked: « mangeons » for « vous … ». */
+    data class OtherSubject(val subjects: List<String>) : ConjugationSlip
+
+    /** The form is the right person in another tense: « je mangeais » for the futur simple. */
+    data class OtherTense(val tense: VerbTense) : ConjugationSlip
+}
 
 /**
  * Builds questions for the endless conjugation practice from the learner's verbs and the tenses they
@@ -109,11 +125,17 @@ class ConjugationDrill(
                 pool.remove(verb)
                 return@repeat
             }
-            val available = tenses.filter { !table.tenses[it].isNullOrEmpty() }
+            // « advenir » and « résulter » have no je, tu, nous or vous, and no imperative.
+            val thirdOnly = FrenchConjugator.thirdPersonOnly(verb.infinitive)
+            // « je suis rené » is hardly used any more.
+            val noCompound = FrenchConjugator.compoundTensesUnused(verb.infinitive)
+            val available = tenses.filter {
+                !table.tenses[it].isNullOrEmpty() && !(thirdOnly && it == VerbTense.Imperatif) && !(noCompound && it in COMPOUND)
+            }
             if (available.isEmpty()) return@repeat
             val tense = available[random.nextInt(available.size)]
             val lines = table.tenses.getValue(tense)
-            val person = random.nextInt(lines.size)
+            val person = if (thirdOnly && lines.size == 6) THIRD_PERSONS[random.nextInt(THIRD_PERSONS.size)] else random.nextInt(lines.size)
             val english = englishFor(verb, tense, person, table) ?: return@repeat
             val inEnglish = mode == ConjugationMode.Translate && when (direction) {
                 TranslationDirection.ToEnglish -> true
@@ -164,6 +186,7 @@ class ConjugationDrill(
             VerbTense.FuturAnterieur, VerbTense.Subjonctif, VerbTense.SubjonctifPasse,
         )
         private const val MAX_TRIES = 60
+        private val THIRD_PERSONS = listOf(2, 5)
 
         /** With common verbs first: how often a question uses one of the most frequent verbs. */
         const val COMMON_EVERY = 5
@@ -225,10 +248,14 @@ class ConjugationDrill(
          * (elles or iels for ils), and, where être makes the participle agree, the feminine and plural
          * forms the subject allows. « vous » can be one person, so it takes all four.
          */
-        fun frenchAnswers(question: ConjugationQuestion): List<String> {
+        fun frenchAnswers(question: ConjugationQuestion): List<String> = frenchAnswers(question, otherForms = true)
+
+        private fun frenchAnswers(question: ConjugationQuestion, otherForms: Boolean): List<String> {
             val table = FrenchConjugator.conjugate(question.infinitive) ?: return listOf(question.french)
             val line = table.tenses[question.tense]?.getOrNull(question.person) ?: return listOf(question.french)
-            if (question.tense == VerbTense.Imperatif) return listOf(line.form)
+            // Also right: « je paye » for « je paie », « j'assois », « je puis » (see FrenchConjugator.alternatives).
+            val others = if (otherForms) FrenchConjugator.alternatives(question.infinitive, question.tense, question.person) else emptyList()
+            if (question.tense == VerbTense.Imperatif) return listOf(line.form) + others
             val impersonal = isImpersonal(table)
             val agrees = question.tense in COMPOUND && table.participleAgrees && !impersonal
             val pp = table.pastParticiple
@@ -264,9 +291,10 @@ class ConjugationDrill(
             return buildList {
                 add(question.french)
                 subjects.forEach { (subject, verbForms) ->
-                    verbForms.forEach { form ->
+                    val all = verbForms.map { it to elidedJe } + others.map { it to (it.first() in VOWELS) }
+                    all.forEach { (form, elided) ->
                         add(form)
-                        val joined = if (subject == "je" && elidedJe) "j’$form" else "$subject $form"
+                        val joined = if (subject == "je" && elided) "j’$form" else "$subject $form"
                         add(joined)
                         if (subjunctive) add(if (joined.first() in VOWELS) "qu’$joined" else "que $joined")
                     }
@@ -276,8 +304,66 @@ class ConjugationDrill(
 
         private const val VOWELS = "aeiouy"
 
+        /**
+         * What the wrong French answer [typed] got wrong, or null when the drill can't tell: the other
+         * auxiliary, a form that goes with other subjects in the tense asked, or the right person of
+         * another tense. Accents are not held against the learner here.
+         */
+        fun diagnose(question: ConjugationQuestion, typed: String): ConjugationSlip? {
+            if (question.answerInEnglish || typed.isBlank()) return null
+            val table = FrenchConjugator.conjugate(question.infinitive) ?: return null
+            val lines = table.tenses[question.tense] ?: return null
+            val loose = AnswerChecker.normalize(typed, accents = false)
+
+            fun fits(tense: VerbTense, person: Int): Boolean {
+                val line = table.tenses[tense]?.getOrNull(person) ?: return false
+                val other = question.copy(tense = tense, person = person, subject = subjectLabel(line.pronoun), french = line.spoken)
+                return frenchAnswers(other).any { AnswerChecker.normalize(it, accents = false) == loose }
+            }
+            if (fits(question.tense, question.person)) return null
+
+            val words = loose.split(' ', '\'').filter { it.isNotEmpty() }
+            if (question.tense in COMPOUND && words.size >= 2) {
+                val participle = AnswerChecker.normalize(table.pastParticiple, accents = false)
+                val wrong = if (table.auxiliary == VerbAuxiliary.Etre) "avoir" else "être"
+                if (words.last().startsWith(participle) && words.dropLast(1).any { it in auxiliaryForms(wrong, question.tense) }) {
+                    return ConjugationSlip.Auxiliary(table.auxiliary, withObject = FrenchConjugator.takesAvoirWithObject(question.infinitive))
+                }
+            }
+            val subjects = lines.indices.filter { it != question.person && fits(question.tense, it) }
+                .map { subjectLabel(lines[it].pronoun).removePrefix("que ").removePrefix("qu’") }
+            if (subjects.isNotEmpty()) return ConjugationSlip.OtherSubject(subjects)
+            return table.tenses.keys.firstOrNull { tense ->
+                tense != question.tense && samePerson(question.tense, question.person, tense, lines.size)?.let { fits(tense, it) } == true
+            }?.let { ConjugationSlip.OtherTense(it) }
+        }
+
+        /** The line of [tense] for the subject of line [person] in [asked]: the imperative has only tu, nous and vous. */
+        private fun samePerson(asked: VerbTense, person: Int, tense: VerbTense, size: Int): Int? = when {
+            size == 1 || (asked == VerbTense.Imperatif) == (tense == VerbTense.Imperatif) -> person
+            tense == VerbTense.Imperatif -> IMPERATIVE_PERSONS.indexOf(person).takeIf { it >= 0 }
+            else -> IMPERATIVE_PERSONS.getOrNull(person)
+        }
+
+        /** The forms of « avoir » or « être » that build [tense], without accents. */
+        private fun auxiliaryForms(auxiliary: String, tense: VerbTense): Set<String> =
+            FrenchConjugator.conjugate(auxiliary)?.tenses?.get(AUXILIARY_TENSE[tense])
+                ?.map { AnswerChecker.normalize(it.form, accents = false) }.orEmpty().toSet()
+
+        /** The lines of the other tenses that the imperative's tu, nous and vous stand for. */
+        private val IMPERATIVE_PERSONS = listOf(1, 3, 4)
+        private val AUXILIARY_TENSE = mapOf(
+            VerbTense.PasseCompose to VerbTense.Present,
+            VerbTense.PlusQueParfait to VerbTense.Imparfait,
+            VerbTense.FuturAnterieur to VerbTense.FuturSimple,
+            VerbTense.ConditionnelPasse to VerbTense.Conditionnel,
+            VerbTense.SubjonctifPasse to VerbTense.Subjonctif,
+        )
+
         /** Every English answer that counts: each subject and each " / " choice, with or without « that ». */
-        fun englishAnswers(question: ConjugationQuestion): List<String> {
+        fun englishAnswers(question: ConjugationQuestion): List<String> = englishAnswers(question, otherForms = true)
+
+        private fun englishAnswers(question: ConjugationQuestion, otherForms: Boolean): List<String> {
             val text = question.english.lowercase().replace('’', '\'')
             if (question.tense == VerbTense.Imperatif) return listOf(text)
             val subjunctive = text.startsWith("(that) ")
@@ -285,8 +371,10 @@ class ConjugationDrill(
             val subjectText = if (body.startsWith("it ")) "it" else ENGLISH_SUBJECTS[question.person.coerceIn(0, 5)].joinToString(" / ")
             val predicate = body.removePrefix("$subjectText ")
             val subjects = if (subjectText == "it") listOf("it") else ENGLISH_SUBJECTS[question.person.coerceIn(0, 5)]
+            // « je mange » is also "I am eating", « je savais » also "I knew".
+            val others = if (otherForms) EnglishVerbGloss.alsoAccepted(question.gloss, question.tense, question.person, impersonal = subjectText == "it") else emptyList()
             return buildList {
-                predicate.split(" / ").forEach { choice ->
+                (predicate.split(" / ") + others.map { it.lowercase() }).forEach { choice ->
                     add(choice)
                     subjects.forEach { subject ->
                         add("$subject $choice")
@@ -299,6 +387,20 @@ class ConjugationDrill(
         private fun checkEnglish(question: ConjugationQuestion, typed: String): ConjugationResult {
             val accepted = englishAnswers(question).flatMap { englishReadings(it) }.toSet()
             return if (englishReadings(typed).any { it in accepted }) ConjugationResult.Correct else ConjugationResult.Wrong
+        }
+
+        /**
+         * True when the right answer [typed] is a correct form other than the one the drill shows:
+         * « je paye » for « je paie », "I was eating" for "I used to eat". The screen then says both are right, so the form it shows doesn't read as a correction.
+         */
+        fun isOtherForm(question: ConjugationQuestion, typed: String): Boolean {
+            if (typed.isBlank() || check(question, typed) == ConjugationResult.Wrong) return false
+            if (question.answerInEnglish) {
+                val shown = englishAnswers(question, otherForms = false).flatMap { englishReadings(it) }.toSet()
+                return englishReadings(typed).none { it in shown }
+            }
+            val loose = AnswerChecker.normalize(typed, accents = false)
+            return frenchAnswers(question, otherForms = false).none { AnswerChecker.normalize(it, accents = false) == loose }
         }
 
         /** The ways an English answer can be read: contractions spelled out, and 's or 'd both ways. */

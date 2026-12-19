@@ -101,7 +101,15 @@ internal object ConstructionGaps {
                     afterWord = false
                     i++
                 }
-                token in NOTATION -> { skip = WIDE; afterWord = false }
+                token in NOTATION -> {
+                    // « en vouloir à qqn » is « tu m'en veux »: the person is often a pronoun before
+                    // the verb, so the « à » that brings it in is not part of the gap.
+                    if (token == "qqn" && afterWord && parts.size > 1 && "à" in parts.last().forms) parts.removeAt(parts.lastIndex)
+                    skip = WIDE
+                    afterWord = false
+                }
+                // « félicitations ! », « ça te dit ? »: the mark is not a word of the phrase.
+                token.none { it.isLetter() } -> Unit
                 else -> {
                     for (piece in elided(token)) {
                         val verb = verbAllowed && piece !in FUNCTION_WORDS
@@ -131,7 +139,21 @@ internal object ConstructionGaps {
 
     private fun spellings(word: String): Set<String> = when (word) {
         "se" -> setOf("se", "s'", "me", "m'", "te", "t'", "nous", "vous")
-        else -> setOfNotNull(word, ELISION[word])
+        "soi" -> setOf("soi", "moi", "toi", "lui", "elle", "nous", "vous", "eux", "elles")
+        // « rater son train » is « j'ai raté mon train », « trier ses déchets » is « on trie les déchets ».
+        "son" -> setOf("son", "mon", "ton", "notre", "votre", "leur", "le", "l'")
+        "sa" -> setOf("sa", "ma", "ta", "notre", "votre", "leur", "la", "l'")
+        "ses" -> setOf("ses", "mes", "tes", "nos", "vos", "leurs", "les")
+        // « passer un examen » is « je passe mon examen », « remplir un formulaire » is « remplissez ce formulaire ».
+        "un" -> setOf("un", "le", "l'", "mon", "ton", "son", "notre", "votre", "leur", "ce", "cet")
+        "une" -> setOf("une", "la", "l'", "ma", "ta", "sa", "notre", "votre", "leur", "cette")
+        // « c'est sympa » is « c'était sympa », « il est temps de » is « il était temps de ».
+        "est" -> setOf("est", "était", "sera", "serait")
+        else -> setOfNotNull(
+            word, ELISION[word],
+            // « quoiqu'il », « lorsqu'on », « puisqu'elle ».
+            if (word.length > 3 && word.endsWith("que")) word.dropLast(1) + "'" else null,
+        ) + if (word.length > 3 && word !in FUNCTION_WORDS) setOf(word + "e", word + "s", word + "es") else emptySet()
     }
 
     /** Every written form of a verb, or null when [word] isn't one the conjugator knows. */
@@ -176,7 +198,7 @@ internal object ConstructionGaps {
         "infinitif", "nom", "adjectif", "subjonctif", "conditionnel", "imparfait", "indicatif",
         "qqn", "qqch", "gérondif", "participe", "passé", "présent", "proposition",
     )
-    private val FUNCTION_WORDS = setOf("ne", "pas", "se", "en", "si", "plus", "aussi", "trop", "assez", "pour", "de", "à", "le", "la", "les", "ta", "je")
-    private val ELIDED = mapOf("s" to "se", "n" to "ne", "qu" to "que", "d" to "de", "j" to "je", "l" to "le")
-    private val ELISION = mapOf("se" to "s'", "ne" to "n'", "que" to "qu'", "de" to "d'", "je" to "j'", "le" to "l'", "la" to "l'", "si" to "s'", "me" to "m'", "te" to "t'")
+    private val FUNCTION_WORDS = setOf("ne", "pas", "se", "en", "si", "plus", "aussi", "trop", "assez", "pour", "de", "à", "le", "la", "les", "ta", "je", "tu", "vous")
+    private val ELIDED = mapOf("s" to "se", "n" to "ne", "qu" to "que", "d" to "de", "j" to "je", "l" to "le", "c" to "ce")
+    private val ELISION = mapOf("se" to "s'", "ne" to "n'", "que" to "qu'", "de" to "d'", "je" to "j'", "le" to "l'", "la" to "l'", "si" to "s'", "me" to "m'", "te" to "t'", "ce" to "c'")
 }

@@ -86,11 +86,19 @@ object PhraseItems {
 
     private fun item(entry: Entry, region: Region, marker: WordMarker?, kind: PhraseKind, functions: Set<LinkFunction>): PhraseItem {
         val term = if (otherRegion(entry, region)) standIn(entry, region)!!.term else entry.termFor(region)
-        // The examples show the headword, so a learner given another form gets no gap to fill.
-        val gaps = marker != null && term == entry.term
         val examples = entry.examplesFor(region, includeOther = false).map { ex ->
-            val mark = if (gaps) marker.marks(ex.fr).firstOrNull { it.word.id == entry.id } else null
-            val found = if (mark == null && gaps && kind == PhraseKind.Constructions) ConstructionGaps.find(entry.term, ex.fr) else null
+            // The marker only knows the headword, not the form another region is given.
+            val mark = if (marker != null && term == entry.term) marker.marks(ex.fr).firstOrNull { it.word.id == entry.id } else null
+            // The marker reads « bien qu'il » and « quoique » as grammar words and misses « j'ai raté
+            // mon train » for rater son train, so what it doesn't give back is looked for word by word.
+            // That also finds « faire du stop » in the example written for France on faire du pouce.
+            // « mon copain / ma copine » is either one in a sentence.
+            val sides = if (" / " in term && term.none { it == '+' || it == '…' }) term.split(AnswerChecker.SLASH).map { it.trim() } else emptyList()
+            val found = if (mark == null && marker != null) {
+                ConstructionGaps.find(term, ex.fr) ?: sides.firstNotNullOfOrNull { ConstructionGaps.find(it, ex.fr) }
+            } else {
+                null
+            }
             when {
                 mark != null -> PhraseExample.at(ex.fr, ex.en, mark.start, mark.end)
                 found != null -> PhraseExample.at(ex.fr, ex.en, found.first, found.last + 1)
@@ -98,6 +106,8 @@ object PhraseItems {
             }
         }
         val others = (entry.variants + entry.synonyms).map { it.term } + entry.term.split(AnswerChecker.SLASH) + term.split(AnswerChecker.SLASH)
+        val elsewhere = (entry.variants + entry.synonyms).filter { region != Region.All && it.region != Region.All && it.region != region }.map { it.term } +
+            (if (otherRegion(entry, region)) entry.term.split(AnswerChecker.SLASH) else emptyList())
         return PhraseItem(
             id = entry.id,
             term = term,
@@ -109,6 +119,7 @@ object PhraseItems {
             shape = PhraseShape.of(term, entry.pos, kind),
             // A note is about the card's own phrase, so a stand-in from the other region goes without.
             note = entry.notes?.takeIf { term == entry.termFor(region) && !otherRegion(entry, region) },
+            elsewhere = elsewhere.map { it.trim() }.toSet(),
         )
     }
 

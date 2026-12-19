@@ -104,6 +104,25 @@ class GenderTrainerTest {
     }
 
     @Test
+    fun theEurRuleSaysWhatTheMeaningDecides() {
+        // Counting alone misleads here: up to B1 the feminine nouns in -eur are nearly as many as the masculine.
+        val eur = file.endings.first { it.ending == "eur" }
+        val note = eur.note ?: error("-eur has no note")
+        val deckGender = nouns.associate { it.term to (if (it.gender == Gender.Masculine) m else f) }
+        for (text in listOf(note.en, note.fr)) {
+            for ((article, term) in Regex("""\b(le|la) (\p{L}+eur)\b""").findAll(text).map { it.groupValues[1] to it.groupValues[2] }) {
+                assertEquals(if (article == "le") m else f, deckGender.getValue(term), "$article $term in the note")
+            }
+            assertTrue("l’honneur" in text)
+        }
+        assertEquals(m, deckGender["honneur"])
+        val listed = eur.exceptions.map { it.term }
+        val missing = nouns.filter { it.term.endsWith("eur") && it.gender == Gender.Feminine && it.level <= Level.B1 && ' ' !in it.term && !it.unlisted }
+            .map { it.term }.distinct() - listed.toSet()
+        assertEquals(emptyList(), missing, "everyday feminine nouns in -eur that the lesson doesn't list")
+    }
+
+    @Test
     fun frenchCluesDoNotGiveTheGenderAway() {
         // The clue shows before the learner picks le or la, so it can't start with an article or
         // point at the word with « elle ».

@@ -34,7 +34,11 @@ enum class NounGender {
 @Serializable
 data class RuleBreaker(val term: String, val gender: NounGender, val en: String, val fr: String)
 
-/** An ending that points to one gender, with words that show it and the common words that don't. */
+/**
+ * An ending that points to one gender, with words that show it and the common words that don't.
+ * [note] is for an ending that meaning splits better than counting does: -eur is masculine for
+ * jobs and machines and feminine for qualities and feelings.
+ */
 @Serializable
 data class EndingRule(
     val ending: String,
@@ -42,6 +46,7 @@ data class EndingRule(
     val strength: Strength,
     val examples: List<String>,
     val exceptions: List<RuleBreaker> = emptyList(),
+    val note: Sense? = null,
 )
 
 @Serializable

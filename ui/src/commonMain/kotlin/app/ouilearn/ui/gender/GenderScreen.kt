@@ -146,7 +146,7 @@ internal suspend fun addEndingRuleToFsrs(container: AppServices, rule: EndingRul
         en = listOf("$genderLabel ($strengthLabel): e.g. $examples"),
         level = Level.A2,
         gender = if (rule.gender == NounGender.Masculine) Gender.Masculine else Gender.Feminine,
-        notes = exceptions,
+        notes = listOfNotNull(rule.note?.en, exceptions).joinToString(" ").ifEmpty { null },
     )
     val id = container.deck.saveCustom(entry)
     container.study.prioritise(id)
@@ -381,6 +381,10 @@ private fun RuleRow(rule: EndingRule, onClick: () -> Unit) {
                     )
                 }
                 Text(rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) }, style = MaterialTheme.typography.bodyLarge)
+                rule.note?.let { note ->
+                    // English with French words in it, so it is spaced as French is.
+                    Text(fr(if (frenchUi()) note.fr else note.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 if (rule.exceptions.isNotEmpty()) {
                     Text(
                         stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }),

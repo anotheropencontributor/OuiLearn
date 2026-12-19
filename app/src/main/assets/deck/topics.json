@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 18,
+ "version": 19,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -3934,7 +3934,13 @@
    "examples": [
     {
      "fr": "Je te présente ma blonde, Julie.",
-     "en": "This is my girlfriend, Julie."
+     "en": "This is my girlfriend, Julie.",
+     "region": "qc"
+    },
+    {
+     "fr": "Je te présente ma copine, Julie.",
+     "en": "This is my girlfriend, Julie.",
+     "region": "fr"
     }
    ],
    "region": "qc",
@@ -4014,7 +4020,8 @@
    "level": "A2",
    "term": "passer un examen",
    "en": [
-    "to take an exam (not 'to pass')"
+    "to take an exam",
+    "to sit an exam"
    ],
    "examples": [
     {
@@ -4570,7 +4577,7 @@
    "id": "tp-genre",
    "type": "expression",
    "level": "B1",
-   "term": "genre (« like »)",
+   "term": "genre (tic de langage)",
    "en": [
     "like (as a filler or before a quote)"
    ],
@@ -4717,6 +4724,11 @@
      "fr": "Le show était malade !",
      "en": "The show was amazing!",
      "region": "qc"
+    },
+    {
+     "fr": "Tu as vu ce but ? C'est ouf !",
+     "en": "Did you see that goal? That's amazing!",
+     "region": "fr"
     }
    ],
    "register": "familier",
@@ -4782,6 +4794,11 @@
      "fr": "C'était le fun, on se refait ça la semaine prochaine.",
      "en": "That was fun, let's do it again next week.",
      "region": "qc"
+    },
+    {
+     "fr": "C'était sympa, on remet ça la semaine prochaine.",
+     "en": "That was fun, let's do it again next week.",
+     "region": "fr"
     }
    ],
    "register": "familier",
@@ -4834,6 +4851,11 @@
      "fr": "Après ma semaine, je suis brûlé.",
      "en": "I'm exhausted after the week I've had.",
      "region": "qc"
+    },
+    {
+     "fr": "Après cette semaine, je suis crevé.",
+     "en": "I'm exhausted after this week.",
+     "region": "fr"
     }
    ],
    "register": "familier",

@@ -106,6 +106,8 @@ data class PhraseItem(
     val shape: PhraseShape = PhraseShape.Other,
     /** The card's note on how the phrase is used, shown once the learner has answered. */
     val note: String? = null,
+    /** Those of [others] that belong to the other region, which a typed gap doesn't take as right. */
+    val elsewhere: Set<String> = emptySet(),
 ) {
     /** The meaning shown in a question: the first two, which is what the card leads with. */
     val meaning: String get() = meanings.take(2).joinToString("; ")
@@ -142,7 +144,8 @@ enum class PhraseShape {
             val plain = term.replace(NOTES, "").replace(NOTATION, "").replace("…", " ").trim().lowercase().replace('’', '\'')
             val p = pos?.lowercase().orEmpty()
             when {
-                "conj" in p -> return Clause
+                // « or » and « ou bien » are conjunctions that join, like « mais » and « ou ».
+                "conj" in p -> return if (kind == PhraseKind.LinkingWords && plain in JOINERS) Joiner else Clause
                 "prép" in p -> return BeforeNoun
                 "adverb" in p -> return Adverb
                 p.startsWith("verbe") || "verbale" in p -> return Verb
@@ -151,7 +154,7 @@ enum class PhraseShape {
                 val last = plain.split(' ').last()
                 return when {
                     plain in JOINERS -> Joiner
-                    last == "que" || last == "qu'" || plain in CLAUSE_WORDS -> Clause
+                    last in CLAUSE_ENDINGS || plain in CLAUSE_WORDS -> Clause
                     last == "de" || last == "à" || plain in BEFORE_NOUN -> BeforeNoun
                     else -> Adverb
                 }
@@ -166,8 +169,9 @@ enum class PhraseShape {
         private val NOTATION = Regex("""\s*\+.*$""")
         private val VERB_ENDING = Regex("(er|ir|re|oir)$")
         private val LEADING = setOf("se", "s", "ne", "n", "en", "y", "pas")
-        private val NOT_VERBS = setOf("hier", "super", "cher", "mer", "fer", "enfer", "hiver", "notre", "votre", "autre", "entre", "contre", "comme", "plutôt", "noir", "soir", "espoir", "plaisir", "désir", "avenir", "loisir", "premier", "dernier", "entier")
-        private val JOINERS = setOf("et", "mais", "ou", "or", "ni", "car", "donc", "puis")
+        private val NOT_VERBS = setOf("hier", "super", "cher", "mer", "fer", "enfer", "hiver", "notre", "votre", "autre", "entre", "contre", "comme", "plutôt", "noir", "soir", "espoir", "plaisir", "désir", "avenir", "loisir", "premier", "dernier", "entier", "bonsoir", "fier", "genre", "arrière", "pire", "guère", "encore")
+        private val JOINERS = setOf("et", "mais", "ou", "ou bien", "or", "ni", "car", "donc", "puis")
+        private val CLAUSE_ENDINGS = setOf("que", "qu'", "si", "où")
         private val CLAUSE_WORDS = setOf("si", "quand", "lorsque", "comme", "puisque", "où", "dès que", "pendant que", "parce que")
         private val BEFORE_NOUN = setOf("malgré", "pendant", "avant", "après", "sans", "selon", "dès", "depuis", "lors de", "grâce à", "à cause de", "au lieu de", "quant à")
     }
@@ -272,9 +276,11 @@ class PhraseDrill(
     /**
      * The card's synonyms and variants a typed gap accepts too. Only where the sentence has the
      * phrase as it is written (« Pour peu qu' », not « en ai marre », since synonyms are listed in the
-     * infinitive), only fixed words (no qqn or …), and only those that take the same mood (« pour
-     * autant que + subjonctif », not « si jamais »). When the sentence elides the phrase, the
-     * synonym is accepted elided too.
+     * infinitive), only fixed words (no qqn or …), only those the learner's region uses (not Québec's
+     * « anyway » for France), and only those that take the same mood (« pour autant que +
+     * subjonctif », not « si jamais »). When the sentence elides the phrase, the
+     * synonym is accepted elided too. [SYNONYM_MISFITS] lists the sentences where a synonym or
+     * variant on the card doesn't fit.
      */
     private fun typedSynonyms(item: PhraseItem, example: PhraseExample): Set<String> {
         val elided = example.missing.endsWith("'") || example.missing.endsWith("’")
@@ -282,8 +288,9 @@ class PhraseDrill(
         val term = key(bare(item.term))
         if (written != (if (elided) term.dropLast(1) else term)) return emptySet()
         val needs = notation(item.term)
+        val misfits = SYNONYM_MISFITS[example.fr].orEmpty()
         return item.others.asSequence()
-            .filter { notation(it) == needs }
+            .filter { notation(it) == needs && it !in misfits && it !in item.elsewhere }
             .map { bare(it) }
             .filter { it.isNotEmpty() && it.none { c -> c in "…/+" } && SLOTS.none { slot -> slot in it.split(' ') } }
             .filter { key(it) != term }
@@ -400,15 +407,51 @@ class PhraseDrill(
             if (right.any { clean(it, false) == clean(answer, false) }) {
                 return if (strictAccents) PhraseResult.Wrong else PhraseResult.AccentSlip
             }
+            // « vaut le coup » for the gap « vaut vraiment le coup »: the adverb is the sentence's, not the phrase's.
+            val shorter = right.flatMap { withoutAddedAdverb(it, question.item.term) }
+            if (shorter.any { ReformSpelling.same(clean(answer, true), clean(it, true)) }) return PhraseResult.Correct
+            if (shorter.any { clean(it, false) == clean(answer, false) }) {
+                return if (strictAccents) PhraseResult.Wrong else PhraseResult.AccentSlip
+            }
             if (alsoRight.any { ReformSpelling.same(clean(answer, true), clean(it, true)) || (!strictAccents && clean(it, false) == clean(answer, false)) }) {
                 return PhraseResult.AlsoRight
             }
             return PhraseResult.Wrong
         }
 
+        /** [gap] without each adverb in it that [term] doesn't have: « ai le cafard » for « ai souvent le cafard ». */
+        private fun withoutAddedAdverb(gap: String, term: String): List<String> {
+            val words = gap.trim().split(' ')
+            val own = key(term).split(' ').toSet()
+            return words.indices.filter { words[it].lowercase() in ADDED_ADVERBS && key(words[it]) !in own }
+                .map { i -> words.filterIndexed { n, _ -> n != i }.joinToString(" ") }
+        }
+
+        private val ADDED_ADVERBS = setOf(
+            "souvent", "toujours", "vraiment", "trop", "enfin", "déjà", "bien", "encore", "aussi", "très",
+            "tellement", "beaucoup", "parfois", "vite",
+        )
         private val BRACKETS = Regex("""\([^)]*\)""")
         private val MULTI_SPACE = Regex("\\s+")
         private val NOT_A_LETTER = Regex("[^\\p{L}]+")
+        /**
+         * Example sentences where one of the card's other phrases can't go in the gap: the sentence
+         * uses a sense the synonym doesn't have (« il y a deux jours », ago), the synonym doesn't fit
+         * the words around the gap (« on a beaucoup temps »), or the variant is a whole sentence of its
+         * own (« tu viens ce soir ? » for est-ce que).
+         */
+        internal val SYNONYM_MISFITS: Map<String, Set<String>> = mapOf(
+            "Je suis arrivé il y a deux jours." to setOf("il existe"),
+            "Pourvu qu'il fasse beau demain !" to setOf("à condition que + subjonctif"),
+            "Est-ce que tu viens ce soir ?" to setOf("tu viens ce soir ?", "viens-tu ce soir ?", "tu viens-tu ce soir ?"),
+            // « Quoique… » on its own takes back what was said; « bien que » needs a clause after it.
+            "C'était bien. Quoique… un peu long." to setOf("bien que + subjonctif"),
+            // « beaucoup » needs « de » before a noun, and only « en masse » goes after it.
+            "T'inquiète, on a un max de temps." to setOf("beaucoup"),
+            "Inquiète-toi pas, on a du temps en masse." to setOf("beaucoup", "plein de", "des tonnes de"),
+            // The sentence is about boredom, not bad luck.
+            "Encore une réunion ce soir ? C'est barbant." to setOf("c'est dommage"),
+        )
         private val SLOTS = setOf("qqn", "qqch", "quelqu'un", "quelque", "infinitif", "nom", "subjonctif")
         private val NOTATION = Regex("""\+\s*([^)]*)""")
         private val ELIDABLE = setOf("que", "de", "ne", "le", "je", "se", "me", "te")

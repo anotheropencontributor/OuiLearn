@@ -33,6 +33,9 @@ internal object Interchangeable {
         listOf("tant pis", "ce n'est pas grave"),
         listOf("ce n'est pas la mer à boire", "ce n'est pas grave", "c'est du gâteau"),
         listOf("tant mieux", "trop bien"),
+        listOf("trop bien", "c'est trop bien", "c'est ouf", "c'est malade"),
+        listOf("c'est dommage", "tant pis", "pas de chance !"),
+        listOf("tant pis", "c'est la vie"),
         // Feelings
         listOf("c'est dommage", "c'est plate", "c'est poche"),
         listOf("ça m'est égal", "ça ne me fait ni chaud ni froid"),
@@ -49,12 +52,17 @@ internal object Interchangeable {
         listOf("tourner autour du pot", "noyer le poisson"),
         listOf("raconter des salades", "parler à travers son chapeau"),
         listOf("peigner la girafe", "se tourner les pouces", "perdre son temps"),
+        listOf("perdre son temps", "niaiser avec la puck", "se tâter"),
+        listOf("en faire tout un plat", "en faire tout un fromage"),
+        listOf("avoir tort", "se mettre le doigt dans l'œil"),
         listOf("avoir un poil dans la main", "avoir la flemme (de + infinitif)"),
         listOf("mettre la main à la pâte", "donner un coup de main (à qqn)"),
         // Outcomes
         listOf("c'est la fin des haricots", "les carottes sont cuites"),
         listOf("pour des prunes", "en vain"),
         listOf("c'est mort", "rien à faire"),
+        listOf("les carottes sont cuites", "c'est mort"),
+        listOf("pour des prunes", "sans raison"),
         listOf("tomber dans le panneau", "se faire passer un sapin", "se faire rouler"),
         listOf("faire un tabac", "se vendre comme des petits pains"),
         listOf("tourner la page", "passer l'éponge"),
@@ -66,6 +74,7 @@ internal object Interchangeable {
         listOf("sur le coup", "au début (de)"),
         listOf("à coup sûr", "sans doute"),
         listOf("sans mentir", "à la vérité"),
+        listOf("à la longue", "petit à petit", "peu à peu"),
         // Others
         listOf("valoir le coup", "ça vaut le coup (de + infinitif)", "valoir la peine"),
         listOf("tomber amoureux (de qqn)", "avoir le coup de foudre (pour qqn / qqch)", "tomber en amour (avec qqn)"),
@@ -73,13 +82,22 @@ internal object Interchangeable {
         listOf("mon œil !", "quand les poules auront des dents"),
         listOf("malin comme un singe", "rusé comme un renard"),
         listOf("faire des économies", "se serrer la ceinture"),
+        listOf("se serrer la ceinture", "avoir du mal à boucler les fins de mois"),
+        listOf("ça marche", "ça te dit ?"),
         // Constructions
         listOf("avoir intérêt à + infinitif", "tu devrais + infinitif"),
+        listOf("ce n'est pas la peine de + infinitif", "rien ne sert de + infinitif"),
+        listOf("tenir à + infinitif / nom", "avoir envie de"),
+        listOf("avoir tendance à + infinitif", "avoir l'habitude de + infinitif"),
         // Linking words whose job labels differ but whose sentences take either
         listOf("au fait", "d'ailleurs"),
         listOf("au fait", "sinon"),
         listOf("après tout", "puisque"),
         listOf("après tout", "d'ailleurs"),
+        listOf("d'ailleurs", "de toute façon"),
+        listOf("en dernier lieu", "pour conclure", "en conclusion"),
+        listOf("force est de constater que", "toujours est-il que", "il n'empêche que / n'empêche que"),
+        listOf("à condition de + infinitif", "à force de + infinitif / nom"),
     )
 
     /** Every term in the list, for the test that checks each one still exists in a trainer. */

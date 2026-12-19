@@ -1606,6 +1606,9 @@ prussien	nom	Prussian (person)
 ouvrière	nom	worker (woman), factory worker; worker (bee or ant)
 bouchère	nom	butcher (woman); butcher's wife
 servant	nom	(servante) servant, maid; (servant) altar server
+# Linking words asked in the trainers: an old sense, and one meaning listed twice.
+d'abord	adverbe	first, first of all; at first
+finalement	adverbe	in the end, eventually; finally, lastly
 # Nouns in EITHER_GENDER whose other sense is a thing, which is masculine only.
 guide	nom	guide (person); (le) guidebook
 mime	nom	mime artist; (le) mime, pantomime (the art)

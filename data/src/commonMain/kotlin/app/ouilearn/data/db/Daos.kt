@@ -73,8 +73,11 @@ interface EntryDao {
     )
     suspend fun verbs(levels: List<String>): List<EntryEntity>
 
-    /** Every verb's id, for the verb forms Browse lists: an adjective such as « libre » has no gender either. */
-    @Query("""SELECT id FROM entries WHERE type = 'Word' AND json LIKE '%"pos":"verbe%'""")
+    /**
+     * Every verb's id, for the verb forms Browse lists: an adjective such as « premier » has no gender
+     * either. A learner's own card has no part of speech, so it stays in, as before.
+     */
+    @Query("""SELECT id FROM entries WHERE type = 'Word' AND (json LIKE '%"pos":"verbe%' OR (custom = 1 AND json NOT LIKE '%"pos":%'))""")
     suspend fun verbIds(): List<String>
 
     /**

@@ -170,13 +170,15 @@ class BrowseSortTest {
 
     @Test
     fun verbFormsComeFromVerbsOnly() = browse {
+        // The learner's own cards have no part of speech, so their forms are still listed.
+        deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "glombiner", en = listOf("to glombine")))
         toggleVerbForms()
         query("glomb")
         val now = filter.value
         val forms = withTimeout(20_000) {
             results.filterNotNull().first { it.filter == now && it.items.any { item -> item is BrowseItem.VerbForm } }.items
         }.filterIsInstance<BrowseItem.VerbForm>()
-        assertEquals(setOf("glomber"), forms.map { it.infinitive }.toSet())
+        assertEquals(setOf("glomber", "glombiner"), forms.map { it.infinitive }.toSet())
         assertTrue(forms.any { it.form == "glombons" })
     }
 

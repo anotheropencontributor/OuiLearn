@@ -39,7 +39,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Setup and Browse
 
-- *Check your vocabulary* in setup is built again from the current levels: it was built before the B1 words were re-sorted, so ten of its B1 words were no longer the evenly spread ones. It also leaves out more words an English speaker reads without knowing French, those that are an English word with a French ending, such as *correctement*, *panique* and *scientifiquement*. The words are spread evenly over each level's list, so leaving some out changes most of the others: about three in four of the words it asks are new.
+- *Check your vocabulary* in setup is built again from the current levels: it was built before the B1 words were re-sorted, so ten of its B1 words were no longer the evenly spread ones. It also leaves out more words an English speaker reads without knowing French, those that are an English word with a French ending, such as *correctement*, *panique* and *scientifiquement*, a list of others such as *impressionnant*, *rapprochement* and *réfrigérer*, and false friends such as *sympathique* and *convenable*, which a learner would wrongly say they know. Each level's list is cut into twenty stretches by rank and each gives the word nearest its middle, so a word left out later changes only its own stretch. This time almost every word is new: 116 of the 120.
 - Browse lists verb forms for verbs only. With **Conjugated verb forms** on, adjectives and adverbs such as *premier*, *cher* and *clair* were conjugated as if they were verbs, and Browse listed made-up forms such as « premions ». Browse also reads the word list once after a change to a card, not three times.
 
 ### Reading

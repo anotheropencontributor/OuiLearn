@@ -167,7 +167,7 @@ The key phrases of every lesson and the right examples of Common mistakes as car
 
 ### vocabulary_check.json
 
-The words of *Check your vocabulary* in setup, built by `python3 tools/build_vocabulary_check.py VERSION` from `frequency.json` (`--check` says whether it is up to date): twenty words a level, evenly spread by rank, leaving out cognates, words spelled like English ones, slang and familiar words, and terms already taken at an easier level. `VocabularyCheckTest` checks that every level has enough words and that each is still in the frequency deck. Rebuild it after the frequency deck changes.
+The words of *Check your vocabulary* in setup, built by `python3 tools/build_vocabulary_check.py VERSION` from `frequency.json` (`--check` says whether it is up to date): twenty words a level, evenly spread by rank, leaving out cognates, words spelled like English ones, the look-alikes and false friends in the script's `LOOKALIKES`, slang and familiar words, and terms already taken at an easier level. Each level's list is cut into twenty equal stretches by rank, and each stretch gives the word nearest its middle that isn't left out, so adding a word to `LOOKALIKES` changes only its own stretch. `VocabularyCheckTest` checks that every level has enough words and that each is still in the frequency deck. Rebuild it after the frequency deck changes.
 
 ### reading.json
 

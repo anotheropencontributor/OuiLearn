@@ -15,9 +15,12 @@ Real words come from the frequency deck, twenty a level, evenly spread by rank s
 and hard ends are both there; the app picks eight a level at random. Left out: words that look
 like their English meaning (« important », « téléphone »), also once a French ending is swapped
 for the English one (« exactement », « panique »), or are spelled like an English word
-(« notice », « water »), which an English speaker would recognise without knowing French; words
-marked familiar or slang, which a careful learner may never have met; and a term already taken at
-an easier level.
+(« notice », « water »), which an English speaker would recognise without knowing French, and the
+look-alikes in LOOKALIKES that those tests miss; words marked familiar or slang, which a careful
+learner may never have met; and a term already taken at an easier level.
+
+Each level's list is cut into twenty equal stretches by rank, and each stretch gives the word
+nearest its middle that isn't left out. Leaving a word out changes only its own stretch's pick.
 
     python3 tools/build_vocabulary_check.py VERSION
     python3 tools/build_vocabulary_check.py --check
@@ -37,6 +40,15 @@ PER_LEVEL = 20
 POS = {"nom", "verbe", "adjectif", "adverbe"}
 # French endings and the English ones they match, so « exactement » is read as exactly.
 ENDINGS = (("iquement", "ically"), ("ement", "ly"), ("ment", "ly"), ("ique", "ic"), ("eux", "ous"), ("ite", "ity"))
+# Words an English speaker reads at sight that the spelling tests above don't catch, and false
+# friends they would wrongly say they know.
+LOOKALIKES = {
+    "agriculteur", "atelier", "bale", "bipeur", "blocage", "boxe", "convenable", "embarquement", "fusionner",
+    "gogo", "générique", "impressionnant", "intenter", "intègre", "lacs", "laquais", "magnifier",
+    "maltraitance", "monte", "narcotrafiquant", "perturbation", "potage", "poésie", "progéniture",
+    "promiscuité", "purificateur", "rapprochement", "rimer", "réfléchissant", "réfrigérer", "silencieux",
+    "stressant", "sympathique", "séculaire", "ultérieurement",
+}
 
 
 def fold(text):
@@ -69,14 +81,19 @@ def build(version):
             (e for e in entries
              if e["level"] == level and e["type"] == "word" and e.get("rank") and not e.get("unlisted")
              and e.get("region", "all") == "all" and e.get("pos") in POS and not e.get("register")
-             and re.fullmatch(r"[a-zàâçéèêëîïôûùüÿœæ]{4,}", e["term"]) and not looks_english(e, english) and e["term"] not in taken),
+             and re.fullmatch(r"[a-zàâçéèêëîïôûùüÿœæ]{4,}", e["term"])),
             key=lambda e: e["rank"],
         )
-        if len(pool) < PER_LEVEL:
-            problems.append(f"{level}: only {len(pool)} words to choose from")
-            continue
         step = len(pool) / PER_LEVEL
-        chosen = [pool[int(i * step + step / 2)] for i in range(PER_LEVEL)]
+        chosen = []
+        for i in range(PER_LEVEL):
+            start, end, middle = int(i * step), int((i + 1) * step), int(i * step + step / 2)
+            nearest = (pool[j] for j in sorted(range(start, end), key=lambda j: abs(j - middle)))
+            pick = next((e for e in nearest if e["term"] not in LOOKALIKES and e["term"] not in taken and not looks_english(e, english)), None)
+            if pick is None:
+                problems.append(f"{level}: no word to choose from in stretch {i + 1}")
+                break
+            chosen.append(pick)
         taken |= {e["term"] for e in chosen}
         words += [{"id": e["id"], "term": e["term"], "level": level} for e in chosen]
     if problems:

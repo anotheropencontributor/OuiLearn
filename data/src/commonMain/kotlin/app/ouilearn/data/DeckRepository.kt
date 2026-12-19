@@ -232,6 +232,8 @@ class DeckRepository(
         return everyVerb(settings.region).filter { it.level in levels }.distinctBy { it.infinitive }
     }
 
+    suspend fun verbIds(): Set<String> = db.entries().verbIds().toHashSet()
+
     private suspend fun everyVerb(region: Region): List<ConjugationVerb> = withContext(Dispatchers.IO) {
         verbsCache?.takeIf { it.first == region }?.let { return@withContext it.second }
         val gen = cacheGeneration.load()

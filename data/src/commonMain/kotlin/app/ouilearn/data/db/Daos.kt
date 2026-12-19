@@ -73,6 +73,10 @@ interface EntryDao {
     )
     suspend fun verbs(levels: List<String>): List<EntryEntity>
 
+    /** Every verb's id, for the verb forms Browse lists: an adjective such as « libre » has no gender either. */
+    @Query("""SELECT id FROM entries WHERE type = 'Word' AND json LIKE '%"pos":"verbe%'""")
+    suspend fun verbIds(): List<String>
+
     /**
      * For the phrase trainers: bundled hand-written entries of [types], and the word list's entries
      * spelled as one of [terms] (the linking adverbs, which are filed as words).

@@ -45,10 +45,14 @@ import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
-/** Searching lists the best matches first, and an order the learner picks holds while they search. */
+/**
+ * Searching lists the best matches first, an order the learner picks holds while they search, and
+ * the verb forms are those of verbs only.
+ */
 @OptIn(ExperimentalCoroutinesApi::class)
 class BrowseSortTest {
     private lateinit var db: OuiDatabase
@@ -84,6 +88,8 @@ class BrowseSortTest {
             Entry(id = "w1", type = EntryType.Word, level = Level.A1, term = "abrimbal", en = listOf("first thing")),
             Entry(id = "w2", type = EntryType.Word, level = Level.A1, term = "brimbalet", en = listOf("second thing")),
             Entry(id = "w3", type = EntryType.Word, level = Level.B2, term = "brimbal", en = listOf("third thing")),
+            Entry(id = "v1", type = EntryType.Word, level = Level.A1, term = "glomber", en = listOf("to glomb"), pos = "verbe"),
+            Entry(id = "a1", type = EntryType.Word, level = Level.A1, term = "glombier", en = listOf("glombish"), pos = "adjectif"),
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
         deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
@@ -160,6 +166,18 @@ class BrowseSortTest {
         assertNull(filter.value.sort)
         query("brimbal")
         assertEquals(BrowseSort.BestMatch, filter.value.shownSort)
+    }
+
+    @Test
+    fun verbFormsComeFromVerbsOnly() = browse {
+        toggleVerbForms()
+        query("glomb")
+        val now = filter.value
+        val forms = withTimeout(20_000) {
+            results.filterNotNull().first { it.filter == now && it.items.any { item -> item is BrowseItem.VerbForm } }.items
+        }.filterIsInstance<BrowseItem.VerbForm>()
+        assertEquals(setOf("glomber"), forms.map { it.infinitive }.toSet())
+        assertTrue(forms.any { it.form == "glombons" })
     }
 
     @Test

@@ -13,7 +13,8 @@
 The check shows single words, one at a time, and asks whether the learner knows each.
 Real words come from the frequency deck, twenty a level, evenly spread by rank so a level's easy
 and hard ends are both there; the app picks eight a level at random. Left out: words that look
-like their English meaning (« important », « téléphone ») or are spelled like an English word
+like their English meaning (« important », « téléphone »), also once a French ending is swapped
+for the English one (« exactement », « panique »), or are spelled like an English word
 (« notice », « water »), which an English speaker would recognise without knowing French; words
 marked familiar or slang, which a careful learner may never have met; and a term already taken at
 an easier level.
@@ -34,6 +35,8 @@ OUT = DECK_DIR / "vocabulary_check.json"
 LEVELS = ("A1", "A2", "B1", "B2", "C1", "C2")
 PER_LEVEL = 20
 POS = {"nom", "verbe", "adjectif", "adverbe"}
+# French endings and the English ones they match, so « exactement » is read as exactly.
+ENDINGS = (("iquement", "ically"), ("ement", "ly"), ("ment", "ly"), ("ique", "ic"), ("eux", "ous"), ("ite", "ity"))
 
 
 def fold(text):
@@ -49,9 +52,10 @@ def looks_english(entry, english):
     term = fold(entry["term"])
     if term in english:
         return True
+    spellings = [term] + [term[: -len(fr)] + en for fr, en in ENDINGS if term.endswith(fr)]
     for gloss in entry.get("en", []):
         for word in re.findall(r"[a-z]+", re.sub(r"\(.*?\)", "", gloss.lower())):
-            if len(word) >= 3 and SequenceMatcher(None, term, word).ratio() >= 0.7:
+            if len(word) >= 3 and any(SequenceMatcher(None, spelling, word).ratio() >= 0.7 for spelling in spellings):
                 return True
     return False
 

@@ -2,7 +2,9 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
-## Unreleased
+## 1.0.1 (versionCode 23)
+
+Changing the daily goal no longer rewrites your streak: each day the goal was met is kept as it happened, in backups too. The trainers take every correct answer, Conjugation says what went wrong, and about seventy more phrases have a gap to fill. Typed sentence cards take tu or vous, and the feminine, where the English doesn't say which, more glossary words in the texts open their card, and OuiLearn is on the Microsoft Store.
 
 ### Trainers
 

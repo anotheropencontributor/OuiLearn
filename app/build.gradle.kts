@@ -36,8 +36,8 @@ android {
         applicationId = "io.github.anotheropencontributor.ouilearn"
         minSdk = libs.versions.androidMinSdk.get().toInt()
         targetSdk = libs.versions.androidTargetSdk.get().toInt()
-        versionCode = 22
-        versionName = "1.0.0"
+        versionCode = 23
+        versionName = "1.0.1"
     }
 
     signingConfigs {

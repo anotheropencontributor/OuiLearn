@@ -38,7 +38,7 @@ LESSONS = [
                   "Sorry, I'm broke.", "A casual question, a casual answer."),
             build("Je vous saurais gré de bien vouloir me répondre.", "I would be grateful if you would kindly reply.", extra=["que"]),
             build("On se grouille, on va rater le train !", "Hurry up, we'll miss the train!", extra=["hâte"]),
-            translate("I'm broke. (casual)", "J'ai pas un rond.", accept=["Je n'ai pas un rond.", "Je suis fauché.", "J'ai plus un rond."]),
+            translate("I'm broke. (casual)", "J'ai pas un rond.", accept=["Je n'ai pas un rond.", "Je suis fauché.", "J'ai plus un rond.", "Je suis fauchée."]),
         ],
         more=[
             section("Register ladders", "Les échelles de registre",

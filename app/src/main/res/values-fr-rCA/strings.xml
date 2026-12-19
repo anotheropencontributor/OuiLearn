@@ -20,7 +20,7 @@
     <string name="routine_kind_gender">Le ou la, bonnes réponses</string>
     <string name="routine_kind_lessons">Leçons terminées</string>
     <string name="routine_kind_linking">Mots de liaison, bonnes réponses</string>
-    <string name="routine_kind_mistakes">Séries d’erreurs fréquentes</string>
+    <string name="routine_kind_mistakes">Erreurs fréquentes, séries terminées</string>
     <string name="routine_kind_new_words">Nouveaux mots</string>
     <string name="routine_kind_readings">Textes lus</string>
     <string name="routine_kind_reviews">Révisions de cartes</string>

@@ -1377,7 +1377,7 @@
     <string name="routine_kind_linking">Mots de liaison, bonnes réponses</string>
     <string name="routine_kind_lessons">Leçons terminées</string>
     <string name="routine_kind_readings">Textes lus</string>
-    <string name="routine_kind_mistakes">Séries d’erreurs fréquentes</string>
+    <string name="routine_kind_mistakes">Erreurs fréquentes, séries terminées</string>
     <string name="routine_kind_situations">Phrases de situations pratiquées</string>
     <string name="routine_goal_cards">Cartes apprises</string>
     <string name="routine_goal_streak">Jours d’affilée à l’objectif quotidien</string>

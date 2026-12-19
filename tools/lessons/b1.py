@@ -479,7 +479,10 @@ LESSONS = [
                   "Congratulations! I'm delighted for you.", "Good news calls for congratulations."),
             build("Je suis fier de toi.", "I'm proud of you.", extra=["que"]),
             build("Je suis ravi que tu sois là.", "I'm delighted you're here.", extra=["es"]),
-            translate("I'm happy to see you.", "Je suis content de te voir.", accept=["Je suis contente de te voir.", "Je suis heureux de te voir.", "Je suis heureuse de te voir."]),
+            translate("I'm happy to see you.", "Je suis content de te voir.",
+                      accept=["Je suis contente de te voir.", "Je suis heureux de te voir.", "Je suis heureuse de te voir.",
+                              "Je suis content de vous voir.", "Je suis contente de vous voir.", "Je suis heureux de vous voir.",
+                              "Je suis heureuse de vous voir."]),
         ],
         more=[
             section("Sympathy", "La compassion",

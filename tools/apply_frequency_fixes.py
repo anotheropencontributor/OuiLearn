@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# This file is part of OuiLearn, free software under the GNU General Public License version 3,
+# with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+#
+# Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+# the GPL allows.
+
+"""Apply the hand-kept corrections of build_frequency_deck.py to frequency.json without a rebuild.
+
+A full rebuild needs the Lexique and Wiktionary downloads. This applies only the parts kept in the
+repository: the meanings in tools/frequency_fixes.tsv, the builder's register and region
+exceptions (NO_REGISTER, REGISTER_FIXES, NO_REGION), the genders in EITHER_GENDER and USUAL_GENDER,
+the capitals in CAPITALISED and its synonym rules. Ids, levels and
+everything else stay. Run it after every build, once the levels, unlisted marks and feminines are
+in, since the synonym rules read them (MAINTAINING.md lists the order).
+
+On A1 to B2 cards a one-word synonym stays only when it is a listed card of its own or a form of
+this card (« amie » on « ami », which has no card of its own), and slang
+synonyms go from cards that have no label: Wiktionary gathers synonyms from every sense of a word,
+so these cards listed rare slang (« artiche » for « argent ») and misspellings (« incrédible »).
+Typed answers accept synonyms, so a wrong one marks a wrong answer right. Synonyms from a sense
+the card doesn't teach (« falloir » for « prendre ») are dropped by hand in SYNONYM_FIXES, and so
+are wrong opposites (« prêter » for « louer »).
+
+Usage:
+  python3 tools/apply_frequency_fixes.py          # rewrite frequency.json
+  python3 tools/apply_frequency_fixes.py --check  # list cards that differ, exit 1 if any
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_frequency_deck as builder  # noqa: E402
+
+DECK = builder.DECK_DIR / "frequency.json"
+SLANG = {"populaire", "vulgaire"}
+
+
+def lemma(entry):
+    term = entry["term"]
+    if term.lower() in builder.CAPITALISED:
+        return term.lower()
+    if entry["pos"] == "verbe":
+        for prefix in ("se ", "s'"):
+            if term.startswith(prefix):
+                return term[len(prefix):]
+    return term
+
+
+def own_forms():
+    """Form -> card ids, from forms.json: « amie » is a form of the card « ami »."""
+    forms = json.loads((builder.DECK_DIR / "forms.json").read_text(encoding="utf-8"))["forms"]
+    return {form: {i.lstrip("*") for i in ids} for form, ids in forms.items()}
+
+
+def listed_cards(frequency):
+    cards = {}
+    others = [json.loads((builder.DECK_DIR / name).read_text(encoding="utf-8"))["entries"] for name in ("core.json", "topics.json")]
+    for entry in frequency + [e for deck in others for e in deck]:
+        if not entry.get("unlisted") and entry.get("type") != "sentence":
+            cards.setdefault(entry["term"].lower(), []).append(entry)
+    return cards
+
+
+def keeps(entry, synonym, cards, forms):
+    if builder.SYNONYM_FIXES.get((lemma(entry), synonym["term"]), synonym) is None:
+        return False
+    # The card shows its feminine itself (apply_feminines.py).
+    if synonym["term"].lower() in {f.lower() for f in entry.get("feminine", ())}:
+        return False
+    if entry["level"] in ("C1", "C2"):
+        return True
+    others = cards.get(synonym["term"].lower(), [])
+    if not entry.get("register") and (synonym.get("register") in SLANG or any(o.get("register") in SLANG for o in others)):
+        return False
+    return bool(others) or " " in synonym["term"] or entry["id"] in forms.get(synonym["term"].lower(), ())
+
+
+def differences(entries):
+    """(entry, field, wanted value) for every card the fixes would change; None removes the field."""
+    found = []
+    cards = listed_cards(entries)
+    forms = own_forms()
+    for entry in entries:
+        key = (lemma(entry), entry["pos"])
+        spelling = builder.CAPITALISED.get(key[0], entry["term"])
+        if entry["term"] != spelling:
+            found.append((entry, "term", spelling))
+        fix = builder.FIXES.get(key)
+        if fix and entry["en"] != fix[:4]:
+            found.append((entry, "en", fix[:4]))
+        register = builder.REGISTER_FIXES.get(key)
+        if register and entry.get("register") != register:
+            found.append((entry, "register", register))
+        elif key in builder.NO_REGISTER and "register" in entry:
+            found.append((entry, "register", None))
+        if entry["pos"] == "nom" and key[0] in builder.EITHER_GENDER and entry.get("gender") != "mf":
+            found.append((entry, "gender", "mf"))
+        elif entry["pos"] == "nom" and entry.get("gender") != builder.USUAL_GENDER.get(key[0], entry.get("gender")):
+            found.append((entry, "gender", builder.USUAL_GENDER[key[0]]))
+        if key in builder.NO_REGION and "region" in entry:
+            found.append((entry, "region", None))
+        if "synonyms" in entry:
+            kept = [s for s in entry["synonyms"] if keeps(entry, s, cards, forms)]
+            if kept != entry["synonyms"]:
+                found.append((entry, "synonyms", kept or None))
+        if "antonyms" in entry:
+            kept = [a for a in entry["antonyms"] if builder.SYNONYM_FIXES.get((key[0], a["term"]), a) is not None]
+            if kept != entry["antonyms"]:
+                found.append((entry, "antonyms", kept or None))
+    return found
+
+
+def main():
+    check = "--check" in sys.argv[1:]
+    data = json.loads(DECK.read_text(encoding="utf-8"))
+    found = differences(data["entries"])
+    if check:
+        for entry, field, value in found:
+            print(f"{entry['id']}: {field} is {entry.get(field)!r}, tools want {value!r}")
+        return 1 if found else 0
+    for entry, field, value in found:
+        if value is None:
+            del entry[field]
+        else:
+            entry[field] = value
+    DECK.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Applied {len(found)} fixes to {DECK}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

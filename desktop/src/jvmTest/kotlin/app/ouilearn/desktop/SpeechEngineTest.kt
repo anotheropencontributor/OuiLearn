@@ -1,0 +1,66 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import app.ouilearn.data.VoiceAccent
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class SpeechEngineTest {
+    @Test
+    fun speechDispatcherNeverTakesTheTextForAnOption() {
+        val command = SpeechEngine.SpeechDispatcher("/usr/bin/spd-say").command("-ence", VoiceAccent.France, 1.5f)
+        assertEquals(listOf("--", "-ence"), command.takeLast(2))
+        assertEquals("50", command[command.indexOf("--rate") + 1])
+        assertEquals("fr", command[command.indexOf("--language") + 1])
+    }
+
+    @Test
+    fun eSpeakAndSayReadTheTextFromTheirInput() {
+        val espeak = SpeechEngine.ESpeak("/usr/bin/espeak-ng")
+        assertTrue("-ence" !in espeak.command("-ence", VoiceAccent.France, 1f))
+        assertEquals("-ence", espeak.input("-ence"))
+        val say = SpeechEngine.Say("Thomas", "Amélie")
+        assertEquals(listOf("say", "-v", "Amélie", "-r", "180"), say.command("chat", VoiceAccent.Quebec, 1f))
+        assertEquals("Thomas", say.command("chat", VoiceAccent.France, 1f)[2])
+    }
+
+    @Test
+    fun picksTheMacVoicesFromSaysList() {
+        val list = """
+            Alex                en_US    # Most people recognize me by my voice.
+            Amélie              fr_CA    # Bonjour, je m’appelle Amélie.
+            Thomas              fr_FR    # Bonjour, je m’appelle Thomas.
+        """.trimIndent()
+        assertEquals("Thomas", SpeechEngine.voiceFor(list, "fr_FR"))
+        assertEquals("Amélie", SpeechEngine.voiceFor(list, "fr_CA"))
+        assertNull(SpeechEngine.voiceFor(list, "fr_BE"))
+    }
+
+    @Test
+    fun windowsAsksForTheAccentsCulture() {
+        val script = SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.Quebec, 0.5f).last()
+        assertTrue("'fr-CA'" in script)
+        assertTrue("Rate = -5" in script)
+    }
+
+    @Test
+    fun linuxPrefersSpeechDispatcherThenESpeak() {
+        val both = mapOf("spd-say" to "/usr/bin/spd-say", "espeak-ng" to "/usr/bin/espeak-ng")
+        assertIs<SpeechEngine.SpeechDispatcher>(SpeechEngine.find("Linux", onPath = { both[it] }))
+        assertIs<SpeechEngine.ESpeak>(SpeechEngine.find("Linux", onPath = { if (it == "espeak-ng") "/app/bin/espeak-ng" else null }))
+        assertNull(SpeechEngine.find("Linux", onPath = { null }))
+    }
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#FFFBF8FF</color>
+    <!-- App icons, drawn by tools/make_icon.py. The default one, also behind the shortcut icons. -->
+    <color name="launcher_background">#FF26302D</color>
+    <color name="launcher_foreground">#FFFFFFFF</color>
+    <color name="launcher_accent">#FF7ED69B</color>
+    <color name="launcher_accent_last">#FF2FA55A</color>
+    <!-- Original: the icon of 1.0.0-rc.15. -->
+    <color name="launcher_original_background">#FF2B2D31</color>
+    <color name="launcher_original_foreground">#FFFFFFFF</color>
+    <color name="launcher_original_accent">#FFE8574F</color>
+    <color name="launcher_original_accent_last">#FFE8574F</color>
+    <!-- Wallpaper colours: the system's on Android 12 and later (values-v31), the default icon's before. -->
+    <color name="launcher_wallpaper_background">#FF26302D</color>
+    <color name="launcher_wallpaper_foreground">#FFFFFFFF</color>
+    <color name="launcher_wallpaper_accent">#FF7ED69B</color>
+    <color name="launcher_wallpaper_accent_last">#FF2FA55A</color>
+    <!-- Home-screen widget, matching the app's light theme. -->
+    <color name="widget_background">#FFFBF8FF</color>
+    <color name="widget_text">#FF1B1B21</color>
+    <color name="widget_text_secondary">#FF46464F</color>
+    <color name="widget_accent">#FF1F3A7A</color>
+    <color name="widget_on_accent">#FFFFFFFF</color>
+    <color name="widget_track">#FFE3E1EC</color>
+</resources>

@@ -1,0 +1,80 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.OuiDatabase
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Test
+
+/** Today's new cards, which stop being counted once the number can't change what Today offers. */
+class TodayCountsTest {
+    private lateinit var db: OuiDatabase
+    private lateinit var settings: SettingsRepository
+    private lateinit var stats: StatsRepository
+
+    @Before
+    fun setUp() = runBlocking {
+        db = memoryDatabase()
+        settings = SettingsRepository(testSettingsStore())
+        settings.update { it.copy(onboarded = true, newPerDay = 10) }
+        stats = StatsRepository(db, settings)
+        val entries = (1..60).map { Entry(id = "w$it", type = EntryType.Word, level = Level.A2, term = "mot$it", en = listOf("word $it")) }
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+    }
+
+    @After
+    fun tearDown() = db.close()
+
+    private suspend fun introduce(count: Int) {
+        val now = nowMillis()
+        (1..count).forEach { n ->
+            db.cards().upsert(db.cards().forEntry("w$n").first { it.direction == Direction.Recognition }.copy(introducedAt = now, state = app.ouilearn.core.srs.CardState.Learning, lastReview = now, due = now + 600_000))
+        }
+    }
+
+    @Test
+    fun manyNewWordsGiveTheDaysAllowanceAndOneBatchMore() = runBlocking {
+        val start = stats.today().first()
+        assertEquals(10, start.newAvailable)
+        assertEquals(StudyRepository.MORE_NEW, start.newBeyond)
+        assertEquals(Extra(), start.more())
+
+        introduce(10)
+        val done = stats.today().first()
+        assertEquals(0, done.newAvailable)
+        assertEquals(10, done.newToday)
+        // Counted up to the day's allowance and one batch, whatever is left of today's.
+        assertEquals(10 + StudyRepository.MORE_NEW, done.newBeyond)
+        assertEquals(Extra(fresh = StudyRepository.MORE_NEW), done.copy(dueNow = 0, waiting = 0).more())
+    }
+
+    @Test
+    fun fewNewWordsAreCountedExactly() = runBlocking {
+        settings.update { it.copy(newPerDay = 100) }
+        val today = stats.today().first()
+        assertEquals(60, today.newAvailable)
+        assertEquals(0, today.newBeyond)
+
+        settings.update { it.copy(newPerDay = 57) }
+        assertEquals(57, stats.today().first().newAvailable)
+        assertEquals(3, stats.today().first().newBeyond)
+    }
+}

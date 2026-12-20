@@ -1,0 +1,118 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.components
+
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
+
+/**
+ * Text that may wrap between words but never splits one: at large text sizes on a narrow screen,
+ * the size steps down from [max] towards [min] until every word fits on its line. For short labels
+ * in narrow places, such as tabs and figure tiles.
+ */
+class WholeWords(private val min: TextUnit, private val max: TextUnit) : TextAutoSize {
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
+        var size = max.value
+        while (size > min.value) {
+            val layout = performLayout(constraints, text, size.sp)
+            if (!layout.splitsWord(text.text) && !layout.didOverflowWidth) return size.sp
+            size -= STEP
+        }
+        return min
+    }
+
+    override fun equals(other: Any?) = other is WholeWords && other.min == min && other.max == max
+
+    override fun hashCode() = 31 * min.hashCode() + max.hashCode()
+
+    private companion object {
+        const val STEP = 0.5f
+    }
+}
+
+private fun TextLayoutResult.splitsWord(text: String): Boolean =
+    (0 until lineCount - 1).any { line ->
+        val end = getLineEnd(line)
+        end in 1 until text.length && text[end - 1].isLetter() && text[end].isLetter()
+    }
+
+/**
+ * One text size for the labels of a row of buttons, so that a long label doesn't come out smaller
+ * than its neighbours: the largest size, from [style]'s down to [min], at which each of [labels] fits
+ * [room] on one line.
+ */
+@Composable
+fun sharedLabelSize(labels: List<String>, room: Dp, style: TextStyle, min: TextUnit = SMALLEST_LABEL): TextUnit {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(labels, room, style, min, density) {
+        val width = with(density) { room.toPx() }
+        var size = style.fontSize.value
+        while (size > min.value) {
+            if (measurer.fit(labels, style.copy(fontSize = size.sp), width)) break
+            size -= SHARED_STEP
+        }
+        maxOf(size, min.value).sp
+    }
+}
+
+/**
+ * Whether each of [labels] fits [room] on one line at the smallest size [sharedLabelSize] goes down
+ * to. Where they don't, at the largest system text sizes, the row needs another shape.
+ */
+@Composable
+fun labelsFit(labels: List<String>, room: Dp, style: TextStyle, min: TextUnit = SMALLEST_LABEL): Boolean {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(labels, room, style, min, density) {
+        measurer.fit(labels, style.copy(fontSize = min), with(density) { room.toPx() })
+    }
+}
+
+private fun TextMeasurer.fit(labels: List<String>, style: TextStyle, width: Float): Boolean =
+    labels.all { measure(it, style, maxLines = 1, softWrap = false).size.width <= width }
+
+private val SMALLEST_LABEL = 10.sp
+
+private const val SHARED_STEP = 0.5f
+
+/**
+ * What a search field says while it is empty, kept to one line: at large text sizes it shrinks
+ * rather than wraps, so the field is as tall empty as with a word typed in it. Without the wrap
+ * turned off, a hint too long even at the smallest size lost its last words to a second line
+ * that never showed.
+ */
+@Composable
+fun SearchHint(text: String) {
+    Text(
+        text,
+        maxLines = 1,
+        softWrap = false,
+        overflow = TextOverflow.Ellipsis,
+        autoSize = TextAutoSize.StepBased(minFontSize = SMALLEST_LABEL, maxFontSize = MaterialTheme.typography.bodyLarge.fontSize),
+    )
+}

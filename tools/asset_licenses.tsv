@@ -1,0 +1,12 @@
+# Every file in app/src/main/res/raw and ui/src/commonMain/composeResources/font needs a line here: file<TAB>licence<TAB>source. Licences must be GPL v3 compatible.
+sound_correct.wav	CC0-1.0	tools/make_sounds.py (synthesised for OuiLearn)
+sound_done.wav	CC0-1.0	tools/make_sounds.py (synthesised for OuiLearn)
+sound_goal.wav	CC0-1.0	tools/make_sounds.py (synthesised for OuiLearn)
+literata_regular.ttf	OFL-1.1	Literata by TypeTogether, built by tools/build_fonts.py (licence: LICENSES/OFL-1.1-Literata.txt)
+literata_italic.ttf	OFL-1.1	Literata by TypeTogether, built by tools/build_fonts.py (licence: LICENSES/OFL-1.1-Literata.txt)
+literata_medium.ttf	OFL-1.1	Literata by TypeTogether, built by tools/build_fonts.py (licence: LICENSES/OFL-1.1-Literata.txt)
+literata_semibold.ttf	OFL-1.1	Literata by TypeTogether, built by tools/build_fonts.py (licence: LICENSES/OFL-1.1-Literata.txt)
+inter_regular.ttf	OFL-1.1	Inter by Rasmus Andersson, built by tools/build_fonts.py (licence: LICENSES/OFL-1.1-Inter.txt)
+inter_italic.ttf	OFL-1.1	Inter by Rasmus Andersson, built by tools/build_fonts.py (licence: LICENSES/OFL-1.1-Inter.txt)
+inter_medium.ttf	OFL-1.1	Inter by Rasmus Andersson, built by tools/build_fonts.py (licence: LICENSES/OFL-1.1-Inter.txt)
+inter_semibold.ttf	OFL-1.1	Inter by Rasmus Andersson, built by tools/build_fonts.py (licence: LICENSES/OFL-1.1-Inter.txt)

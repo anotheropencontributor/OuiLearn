@@ -1,0 +1,214 @@
+# Design
+
+This page describes what OuiLearn is for, how each part of it behaves, and why. [ARCHITECTURE.md](ARCHITECTURE.md) maps the code.
+
+## What the app is for
+
+OuiLearn helps people learn French and keep it. That means words, but also the expressions, grammar constructions (*avoir beau*, *quitte à*), linking words, and idioms that make French sound natural. The original brief came from a B2 learner aiming for C1–C2, so depth at the top end matters. The app must also work for someone starting from zero, and for intermediate learners who skipped "obvious" words along the way.
+
+Spaced repetition is at the centre of the app. Lessons, reading, situations, and looking a word up from another app are there so the learner meets words in context. Each of them lets the learner add a word to the same FSRS queue with one tap. No feature should add a second review queue, a second score, or another idea of what "knowing a word" means.
+
+The links go both ways. Lessons are suggested from the words the learner already knows, the underline shows which words in a text they haven't learned yet, and a word's page lists where they will meet it. A lesson or a mistake ends with links to the trainers that practise the same point: Conjugation in its tenses, Le or la, or a phrase trainer that asks the lesson's phrases first. These links open the trainers as they are. Nothing is scored separately, and the learner's own trainer choices are left alone.
+
+Requirements that shape everything else:
+
+- Spaced repetition, with cards that can be marked Mastered, Shaky (known, but not well), or Ignored.
+- France and Québec French together, with the learner's region first and the other visible.
+- Rich cards: translations, examples, synonyms, opposites, and register (soutenu, courant, familier…).
+- Both directions (French → English and English → French), and a choice between flipping and typing.
+- Progress survives app updates and can be moved to another device. Backups can be encrypted.
+- Free software (GPL-3.0), with free data only, credited properly, and suitable for F-Droid.
+- No servers. The app works fully offline.
+- It should not read as machine-made. Copy is plain and specific, and code comments are rare and only explain why.
+
+## How each part works
+
+### Scheduling
+
+FSRS-6 is the scheduler used by modern Anki. It is well documented and openly licensed (the reference implementation, py-fsrs, is MIT). It predicts recall better than SM-2 and lets the learner pick a target retention instead of tuning ease factors. The port lives in `core/srs/Fsrs.kt` and uses the published default weights. `FsrsReferenceTest` checks it review by review against results from py-fsrs. Per-user weights are not trained, since that needs a few thousand reviews per learner. Time between reviews counts in study days by default, as in Anki, since a learner who reviews late at night and again the next morning has slept in between.
+
+### Daily limits and extra cards
+
+New cards a day and the maximum of reviews keep the workload steady. Every new card adds reviews for weeks, and a learner who starts too many stops coming back. So the limits hold by themselves, and the day's cards have an end. A learner with time left can still go on, a few cards at a time: each tap adds five new words, or twenty of the reviews the maximum held back. They come from the same queue in the same order. Nothing is stored, and the next day starts from the usual limits. The button says what it adds and that new words mean more reviews later. New cards never continue on their own, and they stay paused while reviews are held back.
+
+A session never ends on a bare countdown. When the only cards left are in a learning step of a few minutes, the screen says so. It offers to go through them now, to take a few more cards while they wait, or to stop. Today's button counts the cards that can be answered at once.
+
+### Mastered and shaky cards
+
+Marking a card mastered sets its stability to at least 180 days, so it comes back rarely but still comes back (this can be turned off in Settings). Marking it shaky sets stability to 3 days and makes it due in one to three days, so sorting a hundred words doesn't bring a hundred back the next morning. Mastered intervals are fuzzed for the same reason. The shaky flag clears itself once the card's stability passes 21 days. The mastered flag clears itself when the card is forgotten (rated Again), since a forgotten word isn't mastered and shouldn't be hidden when mastered words are switched off. The flags change the memory model instead of hiding cards.
+
+### Card directions
+
+Each entry has a recognition card (French → English) and a production card (English → French). They are scheduled separately because recognising a word and producing it are different skills. By default the production card is held back until the recognition card has been seen on an earlier day, so a new word is never asked both ways on the same day. Later on, if both directions of a word are due, a session asks only one of them and leaves the other for the next day. Seeing « chat » → cat just before cat → ? would give the answer away and inflate the second result.
+
+A third direction, listening, is off by default. It plays the French and asks for the meaning, or for what was heard when the learner types. It is a card of the same entry in the same queue, not a separate listening mode. It only starts once another direction of the word has started on an earlier day, because hearing a word is practice for a word already met, not a way to meet it. When another common word sounds the same (*vert*, *verre*, *vers*), the card says so and shows the part of speech, and typing the other word counts as hearing right. It does the same when another card has the same spelling (*avoir* the verb and the noun), so the learner knows which is asked. Typing asks for the article only when it is spoken. Listening cards are made for every entry when the setting is turned on. Turning it off keeps them and their progress, so switching back loses nothing.
+
+### Where the content comes from
+
+- Core deck: hand-written. Constructions, idioms, register ladders, and regional pairs are where open dictionaries are weakest and where an advanced learner gains the most.
+- Frequency deck: about 19,700 cards for the 20,000 most frequent lemmas of Lexique 4.15, with glosses, examples, and synonyms from English Wiktionary via Kaikki.org. A word whose noun and adjective mean the same thing has one card. Generated by `tools/build_frequency_deck.py`, so it can be rebuilt when either source updates.
+- Topic decks: short themed lists (work, health, travel…). A topic links to words that already exist in the other decks and adds only what is missing, mostly collocations and set phrases. A word that appears in a topic is not learned twice.
+- Modern French: two topics cover current slang and texting abbreviations. These cards have a register and a note on how casual, dated, or regional each one is, so a learner can recognise *avoir le seum* and know where not to say it.
+- Only CC BY-SA or more permissive data is bundled. Each source is credited in `NOTICE.md` and in the app's About screen, with a description of what was changed.
+
+### Homograph genders
+
+Lexique marks words like *poêle* or *poste* as epicene because it does not separate homographs. Showing "m/f" for *la banque* would teach the wrong thing. So the frequency builder takes the gender from Wiktionary's headword line, picks the entry with the most senses as the main one, and adds a note for the other meaning (*la poêle* is a pan, *le poêle* a stove). A short override list in the builder handles the few words where that guess is wrong.
+
+### Levels
+
+The setup asks for a level, but all levels stay enabled. The level decides the order of new cards: cards at or above the learner's level come first, easier ones later. Within a level, the most frequent words come first, with an expression or idiom from the core deck after every four words. A beginner meets « bonjour » and « merci » early, without a long run of idioms. The learner can change how often expressions come, or shuffle each level instead. Above A1, the learner can sort the easier words quickly (know it / not sure / learn it). "Know it" marks the card mastered, and "not sure" marks it shaky so it gets checked within a few days. "Learn it" moves it to the front of the new-card queue. A B2 learner can still have gaps in A2 vocabulary, and hiding easier cards would leave those gaps open.
+
+### Topic focus
+
+Focused topics feed the daily new cards, in one of two ways the learner picks when focusing. **Mix it in** is the default: within each level, the topic's words come before others, so focusing on *Health* does not push C1 medical terms ahead of everyday A2 words. **This topic first** is for someone who needs that vocabulary now, for a new job or a hospital stay. The day's new cards come from the topic, easiest first, after any words the learner added on purpose. This goes on until all the topic's words at the learner's levels have been started. Then everything else carries on, without the learner having to switch anything back. Several first topics take turns. A word added on purpose still comes ahead of them, since the sheet that adds it promises it comes first. A topic can also be practised on its own. Such a session gets up to 10 new cards even if the daily allowance is used up, because the learner asked for it explicitly. Turning off **Topic practice counts as reviews** (in Settings, or right in the topic's word list) makes topic practice a free run instead. It takes up to 20 of the topic's words in any state and grades them in memory only, with Again bringing a card back a few cards later. The learner can then drill a topic before a trip without changing when anything comes up.
+
+### Common mistakes
+
+Mistakes English speakers make (*je suis 20 ans*, *actuellement*, *depuis* with the wrong tense) don't fit flashcards well, because the fix is a rule, not a word. So each one gets a short explanation with wrong and right examples, and a few drills. The mistakes themselves have no schedule. When a drill is missed and **Sentences as cards** is on, the right versions of that mistake's examples join the new cards as sentence cards (see the lessons below). The fix is then reviewed in the one FSRS queue.
+
+### Conjugation practice
+
+Conjugation is drilled on its own screen, with no schedule, for the same reason as Common mistakes. An ending is a pattern to repeat until it is automatic, and a card per form would flood the review queue. The drill keeps no memory of which forms a learner knows, so it adds no second notion of knowing a word. What it does remember is a missed form, which comes back once a few questions later. A form the learner wants to keep goes to FSRS through **Make a card**, and the verb itself through **Study**, so anything worth remembering ends up in the one queue. Endings must be typed exactly, since they are what is being trained. But every subject and agreement French allows is accepted, so a learner who writes *elle est allée* for *il est allé* is not marked wrong.
+
+### Phrase trainers
+
+Expressions, constructions, and linking words each have a trainer on Today, built like Conjugation: a setup screen, rounds at the learner's levels, then the results. Like Conjugation, they keep no score of their own, so FSRS stays the one notion of knowing a phrase. A missed phrase comes back at the end of the round, and the results offer to study it, which puts its card in the queue.
+
+The questions go beyond what a card asks. A gap in a real example, typed if the learner wants, trains the form a construction needs in a sentence (*j'ai beau*, *elle a beau*). For linking words, the question that matters most is what job the word does. Wrong choices are never phrases that could also be right, so a learner is never marked wrong for knowing a synonym. Where possible they are the same kind of phrase as the answer, so grammar alone doesn't give it away. The defaults follow the learner's level. From B2, the question on what a linking word does is left unticked, since gaps ask the same thing in context, and gaps are typed, since the aim there is to produce the phrase.
+
+Idioms are filed with expressions. The decks couldn't keep a clear line between the two: *avoir le trac* reads as an expression, *tant bien que mal* as an idiom, and *poser un lapin* as both. A learner also studies both the same way. So there is one type, Expressions, which the settings and filters say include idioms. The idiom families are tags, so « animal idioms » finds them in Browse.
+
+### Lessons
+
+Learn has three sections: **Reading**, **Lessons**, and **Situations**, which groups expressions by what they are used for. Reading comes first because there is something in it for every level and every day. Lessons are sorted by level. Each one is built around something the learner wants to be able to say, such as ordering at a café, telling a story in the past, or pushing back politely in a meeting, rather than around a grammar heading. Grammar appears inside the lesson that needs it, with examples first. A few points that no situation covers well get a lesson of their own at the end of their level, still built from examples rather than tables: articles, object and relative pronouns, the passive, and the futur antérieur, for example. Each lesson has key phrases, two or three sections of examples, a short conversation, and exercises of four kinds, so the learner reads, recognises, builds, and finally produces the sentence. Every answer comes with an explanation, as in Common mistakes.
+
+Once a lesson is passed, its six key sentences can join the new cards (on by default). So can the right example of a Common mistake the learner gets wrong in a drill. They are cards of their own type in the one FSRS queue, kept out of Browse, the word counts, and the new-card filters. Grammar gets reviewed the way words are, without a second review system. Sentences take at most a third of a day's new cards, so passing three lessons in an evening doesn't push words out for a week. Turning the setting off stops new ones and keeps the ones already started. A typed sentence is checked word by word, against the lesson's other accepted translations too. When it is wrong, the words that differ are underlined. A lesson counts as done from two stars, so a round of mostly wrong answers doesn't tick it off. A missed exercise comes back once at the end of the round, in a new order.
+
+Multiple-choice answers in lessons, reading questions, and Common mistakes are shuffled each time they are shown. The hand-written exercises list the answer first, and a learner who notices that stops reading the choices.
+
+Lessons are suggested, not locked. The suggestion uses the level from setup and how many of the lesson's words the learner already knows from their cards. The lessons and the flashcards feed each other: a lesson can move its words to the front of the new cards, and words learned in reviews make the matching lessons rise. Every lesson stays open, for the same reason levels are not a filter.
+
+Stars, points, and the streak badge are on by default. They show how a lesson went, and one switch on the Lessons tab or in Settings turns them off. Scores are kept in the database with the rest of the progress, and are in backups like everything else.
+
+### Reading
+
+An A2 learner can't read a fable in seventeenth-century verse, so Reading has three kinds of text:
+
+- from A1 to B2, stories retold in simple French in our own words (the stories themselves are in the public domain)
+- from A1 to B2, everyday texts written for the app, such as a note on the fridge or a text message from Montréal
+- from B2, the originals, with a glossary for the old words, and at B1 a few songs and very short pieces
+
+Authentic texts are preferred, even though that puts most of them at the higher levels. They range from fables, songs, and poems to plays, stories, and novels. There is also philosophy, politics, and law from France, Québec, and Canada, from Montaigne's friend La Boétie to Papineau. The originals are in the public domain, with two exceptions: the French Constitution, reused under the Licence Ouverte, and the Canadian Charter, which Canada lets anyone reproduce. So they can all ship with the app, and each one says where it comes from. Québec's own laws are left out because reproducing them needs a licence.
+
+Each text has a short note on why it matters and what was argued about it. Where an author's record includes antisemitism or something similar, the note ends with one plain sentence after `Author controversy:`. The sentence is the same on each of their texts and gives no verdict, so the learner meets these texts as they are known in France and Québec. Texts with explicit content are left out.
+
+Long texts, such as a whole short story by Maupassant, are read a page at a time, with questions after each page and the place kept, because a learner reads in short sittings. The library starts with what the learner can read next and anything they left half read. Below that, the learner can search, pick a level, and filter. A list of a hundred texts is only useful if the right one is easy to find. Within a level, the suggested order starts with the texts written or retold for learners, then the originals, each shortest first, and the long reads last. A tapped word goes into the same FSRS queue as everything else. Originals are copied word for word from a named printed edition (as transcribed on Wikisource), and Today offers one text at the learner's level each day. Every text ends with two or three comprehension questions, each with the line that answers it, so reading is checked as well as done. The questions keep no score.
+
+### Tapping a word, and the underline
+
+Every word in a lesson, a story, or a situation that is in the decks can be tapped. The sheet shows what a card shows (meaning, gender, type, register, and an example) and one action, **Add to my new cards**. That is the same "learn it" as when sorting easier words. A word added this way is always studied, even when the learner's settings would otherwise leave it out, for instance a topic they haven't focused on, the other region, or a level or card type they turned off. They asked for that word, and the sheet tells them it comes first among their new cards.
+
+The dashed underline is on by default, and one switch turns it off in Settings or in the feature info sheets. It marks only the words at or above the learner's level that they haven't learned yet. Underlining every unknown A1 word for a beginner, or every known word for anyone, would be noise. The line is dashed, under the baseline, and in the accent colour, so it doesn't look like a link or a spelling mistake. Matching only knows regular forms, so irregular verbs are left unmarked rather than guessed. The same rule covers ambiguity. An everyday word spelled like a rarer noun (« il est », « son livre ») is only taken as the noun after a determiner. A word used only in France or only in Québec never takes the spelling of a general word, because a wrong meaning is worse than none.
+
+### Info buttons
+
+Features that have settings or need a sentence of explanation get a small (i) next to their title. It explains what the feature is for in two or three sentences and has the feature's switches.
+
+### Picking easier words from a list
+
+Sorting easier words one by one works well for a few dozen, but a B2 learner can have hundreds below their level. **Pick from a list** shows them all at once, with search and level filters, so the learner can tick the ones they know (or want) and act on them together. Today has one row for them, **Fill in the gaps**, which opens the one-by-one sorting. The list is a button at the top of that screen, and both share one Undo.
+
+### Appearance
+
+The look aims to be quiet and easy to read, closer to a notebook than a dashboard. Two typefaces come with the app, so it looks the same on every phone and on the desktop: Literata for French and headings, and Inter for everything read quickly. There are five text styles (a large heading, a title, a strong line, body text, and small text) and one accent colour. Spacing and corners come from a short shared list in `ui/theme/Tokens.kt`. Related things sit together in panels on a slightly darker ground, with no outlines or shadows. Lists are rows with a chevron and a thin line between them, except on Today. Today keeps the day's study in one panel at the top. It holds the goal as a bar, one button to study, one to carry on with what was done last, and the routine when it has more in it than the day's cards. Review only and New only are a switch at the top of the study screen rather than buttons on Today. Icons are plain, with no tinted discs, and there are no decorative illustrations or emoji. Charts use colour only to tell stages apart, and say what they show to screen readers. Any area that scrolls shows a soft fade and a down arrow at the bottom while there is more below, so nothing is missed on a small phone. The cue stays hidden when the content fits or is only a little too tall. The arrow steps aside while a page's Start button is under it, and the fade stays. Today shows the fade alone, since its page already runs on visibly under the floating tabs. `check_repo.py` fails if a scrolling screen or dialog doesn't use the shared `ScrollCueBox` or `LazyScrollCueBox`, unless a `// scroll-cue:` comment says why it needs none. Everything that affects reading can be adjusted: theme, pure black, higher contrast, app text size, card text size, and font.
+
+Animations serve a purpose. They show a new card arriving and the answer opening, and a screen settles in from top to bottom the first time it opens. The goal bar fills after a session, so the progress just made is visible, and charts grow in. A check mark and a small celebration mark a finished session or daily goal. Most animations last under half a second, and the goal bar and charts take a little longer. They follow the animation speed setting. One setting switches them off, and so does the system's own (Android's animation setting, or Reduce Motion on an iPhone or iPad).
+
+Besides the wallpaper's colours, there are nine colour sets: the original blue, three calm ones (Lavender, Pistachio, Café au lait), and five brighter ones (Maple, Riviera, Raspberry, Sunflower, Tricolore). Each is generated from one seed colour by the same rules as Material 3's own schemes. So every set has the same contrast in light, dark, and pure black, and none of them changes the layout.
+
+### Tabs and motion
+
+The app follows Material 3 Expressive where it helps, and keeps its own type, colours, and quiet panels. Motion comes from Material's expressive springs, which settle like real objects and can be interrupted without a jolt. Small things (a switch, the tab indicator, a chevron, a pressed button, the next question) use the quick spring with its slight settle. Anything that moves a whole page, a panel, or the height of a section uses a spring of the same speed with no overshoot, since a page that overshoots shows a gap at its edge. The app's springs are passed to Material's own components too, so the Animations switch and Animation speed reach switches, sheets, and indicators as well.
+
+On a phone, the five tabs are icons in a slim pill that floats above the bottom edge, with the page running on under it. Each icon is a 48 dp target with little padding around it. Every screen names itself at the top, so the tabs need no labels. Each tab's name is its TalkBack label and shows on a long press, or on hover with a mouse. The open tab sits on a soft indicator that travels to the next one, its leading edge a little ahead of the other, so it stretches as it goes. The pill slides away while a page scrolls down and comes back on a scroll up or at the end of the page, so long pages get the whole screen. **Hide tabs while scrolling** turns that off, and it never happens while TalkBack or a keyboard is in use, since both need the tabs in reach. Today, whose page runs on under the pill, has no chevrons. Elsewhere, one shared 20 dp chevron ends a row that opens another page, and it nudges towards that page while the row is pressed. Filled, tonal, and outlined buttons tighten their corners a step while pressed, and answers in the drills blend to their colour instead of switching. Material's spiky and bubbly shapes, its expressive fonts, its wavy progress bars, and its shape-shifting loading indicator are left out, because they would draw the eye away from the French.
+
+### Wide screens and keyboards
+
+A tablet should not look like a stretched phone. On a wide screen the tabs move to a rail down the side, with their names. From about a laptop's width they become a sidebar that also holds search and the day's progress, as in desktop apps. Pages keep to a readable width rather than filling it. Screens that ask one thing at a time (setup, studying, the drills, and the trainers) keep to a narrower column, so answers stay the size of a phone's rather than stretching across the screen. Today uses two columns, with studying and Learn under it on one side and practice on the other, each column as tall as its own content. Browse and Look up show the chosen word beside the list, so the list stays in view.
+
+A page that is read (a text, a lesson, a situation, a common mistake, or a word's own page) gets an overview in a panel beside it once the page is wide enough. The panel holds what would otherwise sit above or below the text, such as a text's title, its place among its pages, its note, and its glossary, or a lesson's aim, outline, and words. The panel stands on the tabs' side, as a book's contents do, and keeps its place while the text scrolls. It is spaced on one rhythm: 24 dp between its sections, 8 dp from a heading to what it heads, and 16 dp before a button or a progress bar. A button in the top bar, over the panel, sets it aside for the visit. The text then comes to the middle unchanged, and the end of the page keeps what belongs there: the glossary, the practice button, the links, and a word's note and progress.
+
+Studying keeps its card in the middle of the page, where a flashcard is expected, and uses the room beside it. Once the page has room for a panel at the card's side, the session's overview stands in the bottom right corner. It holds the cards left, the choice between all the day's cards, its reviews, and its new cards, and the daily goal with the streak. An arrow at the panel's top folds it down to the goal's bar, level with the answer buttons, and the app remembers the fold. The top bar has no button for this panel, and runs the whole width of the page, so Close is at its edge. The answer buttons stand on the page under the card, with the same margin above them as below, and a card longer than the page fades out before it reaches them. Opening and folding the panel, and the switch and the title that change places with it, move on the theme's springs.
+
+A trainer, a drill, and a lesson's questions follow the same plan, since each shows one question at a time. The question keeps to the middle of the page, and the corner panel holds the round. For a round with an end, that is the question's number and a bar. For one without, it is the running score and the way back to the setup. A narrow page says the same in a line under its top bar.
+
+On a wide layout every page's top bar runs the whole width of the page. Back, Close, and the page's buttons stand at its edges, as they do in a desktop window, and what is under the bar keeps to a column in the middle. The empty page at the column's sides scrolls the page too, and with a mouse the scrollbar stands at the page's far edge, not at the column's. A bar of actions at the foot of such a page, as for the words ticked in Pick easier words, is a rounded panel at the foot of the column.
+
+The tabs' names follow **App text size**, and the sidebar widens for them rather than cutting them short. A switch lets the tabs keep their size instead, as a browser's own bars do when a page is zoomed. A zoom or a pinch on a page shows the setting's name and value in a small card at the top for a moment. With bigger text, the page takes more of the window. First the text's column grows with its letters, so a line keeps its count of words, and then the panel takes the room that is left. The rail slides away under a screen opened from a tab and comes back with the tab, as the screen itself does.
+
+With a keyboard attached, the common actions have keys: search, the five tabs, showing the answer, the four grades, and undo. Buttons only show their key then, so a touch screen without a keyboard stays uncluttered.
+
+### Moving between screens, vibration and sound
+
+Screens move the way they are arranged. A screen you open slides in from the right on a spring and slides back out when you leave. The tabs, setup steps, and tour pages slide towards the side they sit on. The same layout makes sideways swipes predictable. On a tab, a swipe moves to the next tab, and the Learn tab's own three tabs come first. On a page you came to from somewhere, a swipe to the right goes back. Once a question is answered, a swipe to the left is the same as Next. A swipe never answers or grades anything and never leaves a round of exercises half done. Swiping can be turned off.
+
+Vibration and sound mark only what the learner did: a right or wrong answer, a grade, a word sorted, a tab changed (vibration only), a finished lesson, and the daily goal. The sounds are three short, soft mallet notes made for the app, rising for a right answer and resolving for a finished lesson or goal. There is no sound for a wrong answer or for moving around the app. Sounds are on by default and can be turned off in setup or Settings. They have their own volume and stay silent when the phone is on silent or vibrate. Confetti is kept for the daily goal, a new best streak, and a lesson finished with stars, and it has its own switch.
+
+### Looking up a word from another app
+
+Selecting a word in any app and choosing OuiLearn (or sharing it) opens the app's own search with the word filled in. Back returns to the reading. If the word isn't in the decks, the same screen offers to make it a card, already filled in. Nothing leaves the phone, because the search runs on the bundled decks.
+
+### Interface language
+
+The interface is in English, France French, or Québec French. The language is picked on the first page of setup, which is labelled in both languages, or in Settings. The three are offered by name, with the one that matches the device selected, and that choice keeps following the device. Under the language, the first page has the theme (follow the system, light, or dark) and the colour set. The look is often the first thing people want to change, for instance a light app on a computer set to dark. The rest of the look is under **Change appearance**, which starts with the colours too. Changing the language redraws the app in place, without restarting the screen. Card glosses and the common-mistakes explanations stay in English on purpose. The app is for English speakers, and a gloss in French would teach nothing at the levels where it matters. Topic and situation titles have French versions because they are part of the navigation. Another interface language needs its strings and one line of code ([MAINTAINING.md](../MAINTAINING.md#adding-an-interface-language)). Card meanings and explanations stay in English in every interface language.
+
+### Setup and the tour
+
+The first launch opens with the interface language, a line on what the app does, and two points on how it works. Setup then has two short pages and an optional third:
+
+- Your French: region and level
+- Plan: new cards a day, a reminder, checking the easier words, and the app's look
+- Customise more (optional): topics, what goes into the flashcards, card direction, answer style, reading aloud, and sounds
+
+Each choice has a default, and the whole setup can be skipped. Setup keeps reading short. Each level is described in a few plain words on one line. Longer explanations, such as what the CEFR letters mean and how the two Frenches differ, sit behind an (i) after the question. A short self-check of six "I can…" statements, one per CEFR level, suggests a starting point. Beside it, an optional vocabulary check asks yes or no about up to 48 words, eight per level from the easiest up. It suggests the first level where the learner knows fewer than 70 % of them. It stops as soon as that level is clear, and Back undoes the last answer. Words that look like English or are slang are left out of the list, since they would measure something else. After setup, a six-page tour follows the tabs in order: Today (with how to grade), Learn, Browse and marking cards, Progress and the routine, and Settings. It has a Skip button on every page and can be replayed from Settings. Each page names its tab and shows the tab's icon, since the tab bar shows icons only. Every answer maps to a normal setting and can be changed later in Settings or on the Topics screen. Nothing is locked in by the setup.
+
+### Answer checking
+
+Typed answers are compared after normalising case, punctuation, and whitespace. A missing accent is accepted with a warning (unless strict accents are on), except where it makes another word, such as *ou* for *où* or *sur* for *sûr*. *Oe* for *œ* is accepted with the same warning even with strict accents, since that is how most keyboards type it. A space after an apostrophe is ignored. Spellings from the 1990 reform (*boite*, *connaitre*, *évènement*, *je cèderai*, *aigüe*) are right with or without strict accents, either way round. The circumflex still counts where it tells words apart (*dû*, *mû*, *mûr*, *sûr*, *jeûne*, *il croît*), and in the passé simple and imperfect subjunctive (*vous vîtes*, *nous vînmes*, *qu'il fût*). The words the reform joins are right with or without their hyphen (*weekend*, *piquenique*, *portemonnaie*), and any other hyphen is part of the spelling (*grand-mère*). The deck words it spells another way are right either way too (*ognon*, *nénufar*, *assoir*, *exéma*, *révolver*, *interpeler*). In the conjugation trainer, the verbs in -eler and -eter that double their consonant may take a grave accent instead (*il étiquète*, *elle ruissèlera*). That covers all of them except *appeler*, *jeter*, and their families. A noun such as *une étiquette* has one spelling. The lists are in `ReformSpelling` and hold only words that are in the decks. They leave out the participles *dissout* and *absout*, which are also the third person of the present.
+
+A wrong article is called out as a gender mistake. A listed variant or synonym, or another card's word with the same English meaning, counts as correct with a note. A one- or two-letter typo is reported as close. The learner always grades the card, so a lenient checker never hides a mistake.
+
+### Regional forms
+
+A card shows the learner's own region first. When a word belongs to the other region, the card swaps in the variant that learner would use, preferring an everyday word used everywhere (*char* becomes *voiture* for a learner in France, not *bagnole*). Every form a learner can be shown carries its own gender, register, and region, because Québec *gaz* is masculine even though *essence* is feminine.
+
+### Personal notes
+
+Any card, bundled or custom, can hold a note of the learner's own. Notes live in their own table, are shown on the back of the card, and go into backups. Deck updates never touch them.
+
+### No server
+
+Feedback and card corrections open a pre-filled GitHub issue in the browser. There is no account, sync service, or analytics. The Android app doesn't request the INTERNET permission.
+
+### Backups
+
+A backup without a password is gzipped JSON. With **Compress backups** off, it is plain JSON, readable in any text editor, which is also what a version before 1.1.0 can restore. With a password, the JSON is gzip-compressed and then encrypted with AES-256-GCM, using a key derived with PBKDF2-HMAC-SHA256 (310,000 iterations, random salt). A restored backup has its numbers checked, so a damaged or hand-edited file can't leave the app with settings it can't use.
+
+Android's own backup and device-to-device transfer also include the database, settings, lesson scores, and missed genders, so switching phones with the system tools keeps progress. The backup file is for everything else: other ROMs, installs without Google backup, keeping a copy, and moving to a computer, an iPhone, or an iPad.
+
+The backup is the one form of progress every platform shares, so its format only grows. New fields come with a default and older versions skip them, and a backup from any version must restore in every later one. [DATA.md](DATA.md) has the format and the rules.
+
+### Updates and progress
+
+Content and progress are separate. Decks are versioned JSON shipped in the APK. Progress (card state and review history) lives in the database and refers to cards by stable ids. A deck update upserts entries. It only deletes an entry if the entry was removed from the deck and the learner never studied, flagged, prioritised, or wrote a note on it. Database structure changes ship as Room migrations, never as a destructive rebuild. Schemas are exported to `data/schemas`, and CI fails if they are not committed. Tests check that both deck updates and every migration keep progress.
+
+IDs are permanent. Every ID that has been in the content is recorded. An ID that leaves is either renamed to its replacement, so the app moves the learner's progress there, or retired and never used again. [DATA.md](DATA.md) has the rules and the tests that hold every release to them.
+
+### One program on every platform
+
+The Android app, the desktop app, and the iPhone and iPad app are the same program. What isn't about one platform lives in Kotlin Multiplatform modules that all three build: `core` (scheduling, answer checking, content, the backup format, and IDs), `data` (the database, settings, and backups), and `ui` (the screens). So every platform schedules a card, checks an answer, and reads a backup with the same code. A backup made on one restores on any other, and a fix reaches them all. The Python tools only generate content and never ship. [PORTING.md](PORTING.md) describes the split.
+
+### Reproducible builds
+
+Release builds leave out VCS info and Google's dependency metadata block, use a pinned Gradle wrapper with a checksum, and do not embed timestamps. One keep rule stops R8 from optimising a coroutines helper differently from one build to the next. The two small native libraries that come with Compose and DataStore are packaged without stripping. Gradle only strips them when an Android NDK is installed, which would make the APK depend on the build machine. Signing details come from a local file or environment variables and are never committed. The repository carries the fastlane metadata that F-Droid reads, and the app has no proprietary library.

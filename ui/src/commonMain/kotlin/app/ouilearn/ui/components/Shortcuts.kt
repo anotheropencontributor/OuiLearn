@@ -1,0 +1,97 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.components
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isAltPressed
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.type
+import app.ouilearn.ui.platform.commandIsMeta
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.key_cmd
+import app.ouilearn.ui.res.key_ctrl
+import app.ouilearn.ui.theme.TypeScale
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * The keys screens listen for while they are shown. The app's root holds the keyboard focus when
+ * nothing else does and passes each key it gets here, so a screen can react to keys without
+ * holding the focus itself. A text field that has the focus keeps the keys it types.
+ */
+class KeyHandlers {
+    private val handlers = mutableStateListOf<(KeyEvent) -> Boolean>()
+
+    internal fun add(handler: (KeyEvent) -> Boolean) { handlers.add(handler) }
+
+    internal fun remove(handler: (KeyEvent) -> Boolean) { handlers.remove(handler) }
+
+    /** Offers [event] to the screen shown last first; true when one of them used it. */
+    fun handle(event: KeyEvent): Boolean = handlers.asReversed().any { it(event) }
+}
+
+val LocalKeyHandlers = staticCompositionLocalOf<KeyHandlers?> { null }
+
+/** True while a physical keyboard is attached and the keyboard hints setting is on: buttons then show the keys that work for them. */
+val LocalShowShortcuts = staticCompositionLocalOf { false }
+
+/** Listens for keys while this is shown and [enabled]; [onKey] returns true for a key it used. */
+@Composable
+fun KeyHandler(enabled: Boolean = true, onKey: (KeyEvent) -> Boolean) {
+    val handlers = LocalKeyHandlers.current ?: return
+    val current by rememberUpdatedState(onKey)
+    DisposableEffect(handlers, enabled) {
+        if (!enabled) return@DisposableEffect onDispose {}
+        val handler: (KeyEvent) -> Boolean = { current(it) }
+        handlers.add(handler)
+        onDispose { handlers.remove(handler) }
+    }
+}
+
+/** A key pressed down with no modifier keys held. */
+fun KeyEvent.isPlainPress(): Boolean =
+    type == KeyEventType.KeyDown && !isCtrlPressed && !isMetaPressed && !isAltPressed
+
+/**
+ * A key pressed down with Ctrl, or with Cmd on a Mac. On a Mac, Ctrl is left to text fields, where
+ * Ctrl K and Ctrl A move the cursor.
+ */
+fun KeyEvent.isCommandPress(): Boolean {
+    if (type != KeyEventType.KeyDown || isAltPressed) return false
+    return if (commandIsMeta()) isMetaPressed && !isCtrlPressed else isCtrlPressed || isMetaPressed
+}
+
+/** How a shortcut with the command key reads: "Ctrl K", or "⌘K" on a Mac. */
+@Composable
+fun commandKey(key: String): String = stringResource(if (commandIsMeta()) Res.string.key_cmd else Res.string.key_ctrl, key)
+
+/** The key for an action, in small type beside or under its label, shown only with a keyboard attached. */
+@Composable
+fun ShortcutHint(
+    keys: String,
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+) {
+    if (!LocalShowShortcuts.current) return
+    Text(keys, style = TypeScale.Small, color = color, modifier = modifier)
+}

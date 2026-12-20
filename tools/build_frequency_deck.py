@@ -1,0 +1,1863 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# This file is part of OuiLearn, free software under the GNU General Public License version 3,
+# with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+#
+# Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+# the GPL allows.
+
+"""Build app/src/main/assets/deck/frequency.json from Lexique and Wiktionary.
+
+Inputs (not stored in the repository):
+  Lexique 4.15     http://www.lexique.org/  (CC BY-SA 4.0)  -> Lexique4.15.txt
+  Kaikki.org French extract of English Wiktionary (CC BY-SA 4.0 / GFDL)
+                   https://kaikki.org/dictionary/French/   -> kaikki.org-dictionary-French.jsonl
+
+Usage:
+  python3 tools/build_frequency_deck.py Lexique4.15.txt kaikki.org-dictionary-French.jsonl [--limit 20000]
+
+To add words past the shipped ones without touching them (their ids, levels and fixes stay as
+they are, since learners' progress points at them):
+
+  python3 tools/build_frequency_deck.py Lexique4.15.txt kaikki.org-dictionary-French.jsonl --extend --limit 20000 --version N
+"""
+import argparse
+import csv
+import json
+import re
+import sys
+import unicodedata
+from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fit_examples  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+DECK_DIR = ROOT / "app/src/main/assets/deck"
+
+POS = {"NOM": ("noun", "nom"), "VER": ("verb", "verbe"), "ADJ": ("adj", "adjectif"), "ADV": ("adv", "adverbe")}
+# Ranks up to 8,000 were the whole deck until rc.12; the words added past it are C1 up to 12,000
+# and C2 after that, the rare and literary words a learner meets in books (*scintillant*).
+LEVELS = [(800, "A1"), (2000, "A2"), (3500, "B1"), (5500, "B2"), (12000, "C1")]
+OFFENSIVE = {"offensive", "derogatory", "pejorative", "slur", "ethnic", "vulgar"}
+SKIP_TAGS = {"form-of", "alt-of", "obsolete", "archaic", "rare", "abbreviation", "misspelling", "nonstandard", "historical"}
+# Homographs where Wiktionary's entry order puts the rarer gender first.
+MAIN_GENDER = {"mort": "f", "crêpe": "f", "bouffe": "f", "plastique": "m", "cartouche": "f", "tire": "f",
+               "juge": "mf", "suspense": "m", "coke": "f"}
+# A man or a woman: « un pilote », « une pilote ». Lexique and Wiktionary's headword give the masculine only.
+EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste", "protagoniste", "oncologue",
+                 "gréviste", "syndicaliste", "bagagiste", "métallurgiste", "impérialiste",
+                 "fidèle", "juste", "incendiaire", "retardataire", "prolétaire", "mandataire", "commanditaire",
+                 "sous-secrétaire", "naze", "addict", "senior", "disciple", "alchimiste",
+                 # Older dictionaries give these as masculine; a woman is « une gendarme », « une coach ».
+                 "gendarme", "stratège", "coach", "manager", "leader", "vigile", "mercenaire", "oligarque",
+                 "mécano", "mono",
+                 # The person; the thing is masculine, and its meaning says « (le) ».
+                 "guide", "mime",
+                 # « un cop », « une cop » (a friend).
+                 "cop"}
+# Wiktionary lists both genders, but one is standard today.
+USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
+                # The gender Wiktionary or Lexique gives here is not the one the dictionaries give.
+                "arc-en-ciel": "m", "nord-est": "m", "acétylène": "m", "félon": "m", "patch": "m", "croco": "m",
+                "postiche": "m", "mycose": "f", "insatisfaction": "f", "mégatonne": "f", "mob": "f", "asse": "f",
+                "samba": "f", "superbe": "f",
+                # Plural only, so « les » or « des » and never « un » or « une ».
+                "fiançailles": "fpl", "ténèbres": "fpl", "mœurs": "fpl", "entrailles": "fpl", "obsèques": "fpl",
+                "prémices": "fpl", "vêpres": "fpl", "annales": "fpl", "arrhes": "fpl",
+                "dépens": "mpl", "pourparlers": "mpl", "beaux-parents": "mpl", "confins": "mpl", "gravats": "mpl",
+                # One gender in use, though Lexique or Wiktionary gives both or the other.
+                "graphique": "m", "pseudonyme": "m", "brownie": "m", "sitcom": "f", "récup": "f", "caniche": "m",
+                "doberman": "m", "hybride": "m", "quinoa": "m", "synopsis": "m", "miso": "m", "typhoïde": "f",
+                "party": "m", "sévices": "mpl", "das": "m"}
+# Wiktionary labels its first sense, and the card shows other meanings (tools/frequency_fixes.tsv) or
+# the label is wrong for them: « chef » is literary as "head" of a body, not as "boss".
+NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), ("cependant", "adverbe"),
+               ("couche", "nom"), ("industrie", "nom"), ("autrefois", "adverbe"), ("depuis", "adverbe"),
+               ("pire", "adjectif"), ("vélo", "nom"), ("maman", "nom"), ("bio", "adjectif"), ("email", "nom"),
+               ("raté", "adjectif"), ("appât", "nom"), ("flot", "nom"), ("lointain", "adjectif"), ("non", "nom"),
+               ("ivre", "adjectif"), ("défoncé", "adjectif"),
+               # Neutral today, or labelled for a sense the card does not show first.
+               ("tournure", "nom"), ("relaxe", "nom"), ("puéril", "adjectif"), ("incessamment", "adverbe"),
+               ("pâtir", "verbe"), ("abject", "adjectif"), ("reddition", "nom"), ("faner", "verbe"),
+               ("raffoler", "verbe"), ("converser", "verbe"), ("lustre", "nom"), ("nacelle", "nom"),
+               ("rougeur", "nom"), ("fortuné", "adjectif"), ("abreuver", "verbe"), ("fronde", "nom"),
+               ("poilu", "adjectif"), ("impair", "nom"), ("trempe", "nom"), ("fourbe", "nom"), ("démordre", "verbe"),
+               ("sombrer", "verbe"), ("pernicieux", "adjectif"), ("habitacle", "nom"), ("dandiner", "verbe"),
+               ("glisse", "nom"), ("rechigner", "verbe"), ("bouché", "adjectif"), ("volley", "nom"), ("milord", "nom"),
+               ("nuée", "nom"), ("nonne", "nom"), ("mère-grand", "nom"), ("mobylette", "nom")}
+# Wiktionary has no label, or a stronger one than the word carries today.
+REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier",
+                  # Familiar in the dictionaries; Wiktionary has no label, or calls it slang.
+                  ("rogne", "nom"): "familier", ("cuistot", "nom"): "familier", ("dingo", "adjectif"): "familier",
+                  ("ripou", "adjectif"): "familier", ("beauf", "nom"): "familier", ("bicoque", "nom"): "familier",
+                  ("enquiquiner", "verbe"): "familier", ("keum", "nom"): "familier", ("télé", "nom"): "familier",
+                  ("prof", "nom"): "familier", ("copain", "nom"): "familier", ("super", "adjectif"): "familier",
+                  ("gars", "nom"): "familier", ("fiston", "nom"): "familier", ("louper", "verbe"): "familier",
+                  ("machin", "nom"): "familier", ("cramer", "verbe"): "familier", ("camer", "verbe"): "familier",
+                  ("magner", "verbe"): "familier", ("vomi", "nom"): "familier", ("relax", "adjectif"): "familier",
+                  ("deal", "nom"): "familier", ("gamin", "nom"): "familier", ("gamin", "adjectif"): "familier",
+                  ("embêter", "verbe"): "familier", ("pub", "nom"): "familier", ("business", "nom"): "familier",
+                  ("blaguer", "verbe"): "familier", ("épatant", "adjectif"): "familier",
+                  ("ringard", "adjectif"): "familier", ("baratin", "nom"): "familier", ("bide", "nom"): "familier",
+                  ("stone", "adjectif"): "familier", ("sœurette", "nom"): "familier", ("siroter", "verbe"): "familier",
+                  ("reluquer", "verbe"): "familier", ("hand", "nom"): "familier", ("trique", "nom"): "familier",
+                  ("fourguer", "verbe"): "familier", ("goinfrer", "verbe"): "familier",
+                  ("balèze", "adjectif"): "familier", ("empiffrer", "verbe"): "familier", ("apéro", "nom"): "familier",
+                  ("renversant", "adjectif"): "familier", ("lâcheur", "nom"): "familier",
+                  ("mouise", "nom"): "familier", ("grassouillet", "adjectif"): "familier",
+                  ("assommant", "adjectif"): "familier", ("largué", "adjectif"): "familier",
+                  ("binoclard", "adjectif"): "familier", ("requinquer", "verbe"): "familier",
+                  ("farfouiller", "verbe"): "familier", ("mitard", "nom"): "familier",
+                  ("cachotterie", "nom"): "familier", ("foufoune", "nom"): "familier",
+                  ("rouspéter", "verbe"): "familier", ("regardant", "adjectif"): "familier",
+                  ("zig", "nom"): "familier", ("instit", "nom"): "familier", ("lèche-bottes", "nom"): "familier",
+                  ("débrouillard", "adjectif"): "familier", ("bazarder", "verbe"): "familier",
+                  ("nympho", "nom"): "familier", ("mocheté", "nom"): "familier", ("rancart", "nom"): "familier",
+                  ("turlupiner", "verbe"): "familier", ("râleur", "nom"): "familier", ("blagueur", "nom"): "familier",
+                  ("feignant", "nom"): "familier", ("bedaine", "nom"): "familier",
+                  ("baragouiner", "verbe"): "familier", ("pleurnicherie", "nom"): "familier",
+                  ("chiqué", "nom"): "familier", ("relooker", "verbe"): "familier", ("asticoter", "verbe"): "familier",
+                  ("luné", "adjectif"): "familier", ("désaper", "verbe"): "familier",
+                  ("chaparder", "verbe"): "familier", ("papotage", "nom"): "familier", ("racontar", "nom"): "familier",
+                  ("bébête", "adjectif"): "familier", ("ronchonner", "verbe"): "familier",
+                  ("esbroufe", "nom"): "familier", ("dermato", "nom"): "familier", ("crâneur", "nom"): "familier",
+                  ("blablater", "verbe"): "familier", ("turbin", "nom"): "familier", ("bath", "adjectif"): "familier",
+                  ("petiot", "adjectif"): "familier", ("sainte-nitouche", "nom"): "familier",
+                  ("fichtrement", "adverbe"): "familier", ("parlote", "nom"): "familier",
+                  ("antisèche", "nom"): "familier", ("tintouin", "nom"): "familier", ("fourbi", "nom"): "familier",
+                  ("bosseur", "nom"): "familier", ("bosseur", "adjectif"): "familier",
+                  ("cafarder", "verbe"): "familier", ("nécro", "nom"): "familier",
+                  ("couillonner", "verbe"): "familier", ("troquet", "nom"): "familier",
+                  ("cachottier", "adjectif"): "familier", ("mollasson", "adjectif"): "familier",
+                  ("binz", "nom"): "familier", ("calva", "nom"): "familier", ("peinturlurer", "verbe"): "familier",
+                  ("dadais", "nom"): "familier", ("couci-couça", "adverbe"): "familier", ("sana", "nom"): "familier",
+                  ("tripotage", "nom"): "familier", ("déveine", "nom"): "familier",
+                  ("tristounet", "adjectif"): "familier", ("fifty-fifty", "adverbe"): "familier",
+                  ("zozoter", "verbe"): "familier", ("pauvret", "nom"): "familier", ("sniffer", "verbe"): "familier",
+                  ("bizut", "nom"): "familier", ("minet", "nom"): "familier", ("camelote", "nom"): "familier",
+                  ("rigolade", "nom"): "familier", ("gogo", "nom"): "familier", ("batifoler", "verbe"): "familier",
+                  ("moucharder", "verbe"): "familier", ("ampli", "nom"): "familier",
+                  ("dégouliner", "verbe"): "familier", ("femmelette", "nom"): "familier",
+                  ("paf", "adjectif"): "familier", ("rafistoler", "verbe"): "familier", ("prépa", "nom"): "familier",
+                  ("rager", "verbe"): "familier", ("sonné", "adjectif"): "familier", ("causette", "nom"): "familier",
+                  ("bavasser", "verbe"): "familier", ("mâchouiller", "verbe"): "familier",
+                  ("culotté", "adjectif"): "familier", ("boui-boui", "nom"): "familier",
+                  ("goinfre", "nom"): "familier", ("cafouiller", "verbe"): "familier",
+                  ("rondelet", "adjectif"): "familier", ("grippe-sou", "nom"): "familier",
+                  ("roublard", "nom"): "familier", ("lino", "nom"): "familier", ("papouille", "nom"): "familier",
+                  ("lèche-vitrine", "nom"): "familier", ("maigrelet", "adjectif"): "familier",
+                  ("ramdam", "nom"): "familier", ("micmac", "nom"): "familier", ("noceur", "nom"): "familier",
+                  ("kawa", "nom"): "familier", ("caca", "adjectif"): "familier", ("haute", "nom"): "familier",
+                  ("puceau", "adjectif"): "familier", ("der", "nom"): "familier", ("gourer", "verbe"): "familier",
+                  ("joke", "nom"): "familier", ("fauché", "adjectif"): "familier", ("nickel", "adjectif"): "familier",
+                  ("check", "nom"): "familier", ("bouille", "nom"): "familier", ("taffe", "nom"): "familier",
+                  ("déglinguer", "verbe"): "familier"}
+# Said in France too.
+NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
+             # Said in France: « le running », « un drugstore ».
+             ("drugstore", "nom"), ("running", "nom")}
+# Lexique writes every lemma in lower case. These cards show their capital; ids and fixes keep the
+# lower-case lemma.
+CAPITALISED = {"noël": "Noël"}
+# Wiktionary usage examples with a mistake in the French: the fixed sentence and its English, or None
+# to leave the example out (book quotations that came in untagged, garbled or old dictionary text).
+EXAMPLE_FIXES = {
+    "Elle est parti de ce côté !": ("Elle est partie de ce côté !", "She went that way!"),
+    "Le meurtre, la trahison, ces sont les crimes punissable par la loi d'une peine lourde.":
+        ("Le meurtre, la trahison : ce sont des crimes que la loi punit d'une peine lourde.",
+         "Murder, treason: these are crimes the law punishes with a heavy sentence."),
+    "C'est lequel le plus pire ?": ("C'est lequel, le pire ?", "Which one is the worst?"),
+    "Il les a tués! Il a tué tous!": ("Il les a tous tués !", "He killed them all!"),
+    "Je vivais autrefois dans un duplex, puis je suis déménagé dans un immeuble.":
+        ("Je vivais autrefois dans un duplex, puis j'ai déménagé dans un immeuble.",
+         "I used to live in a duplex, then I moved into an apartment building."),
+    "Tenez votre tête droit.": ("Tenez-vous droit.", "Sit up straight."),
+    "Mon blouson a éte chopé par un voleur.": ("Mon blouson a été chopé par un voleur.", "My jacket was stolen by a thief."),
+    "A cet instant précis, il a décidé de doubler la mise.":
+        ("À cet instant précis, il a décidé de doubler la mise.", "At that precise instant, he decided to double the bet."),
+    "Nous avons été doublé ce coup-ci.": ("Nous avons été doublés ce coup-ci.", "We've been double-crossed this time."),
+    "Il mesure 1,81 mètres": ("Il mesure 1,81 mètre.", "He measures 1.81 metres."),
+    "Sa bêtise nous a énormément retardé.": ("Sa bêtise nous a énormément retardés.", None),
+    "Qu'est ce qui te tracasse tant ?": ("Qu'est-ce qui te tracasse tant ?", "What's bothering you so much?"),
+    "Ca n'a strictement rien avoir avec toi. Tu t'occupes de tes fesses!":
+        ("Ça n'a strictement rien à voir avec toi. Tu t'occupes de tes fesses !",
+         "This has absolutely nothing to do with you. Go mind your own business!"),
+    "Mais surtout n'va pas dépenser plus qu'il ne faut. N'achète pas un tas de rubans et de babioles qui ne servent à rien.":
+        ("Mais surtout ne va pas dépenser plus qu'il ne faut. N'achète pas un tas de rubans et de babioles qui ne servent à rien.",
+         "But whatever you do, don't spend more than you need to. Don't buy a pile of ribbons and useless trinkets."),
+    "En français, le pluriel des mots finissant en al finissent en aux à part quelques exceptions comme carnaval et chacal.":
+        ("En français, les mots en -al font leur pluriel en -aux, à part quelques exceptions comme carnaval et chacal.",
+         "In French, words ending in -al form their plural in -aux, apart from a few exceptions like carnaval and chacal."),
+    "Le Tibet, anciennement Thibet, est situ située au l'ouest du Chine.": None,
+    "A la fontaine je m'abreuve, j'étanche ma soif.":
+        ("À la fontaine je m'abreuve, j'étanche ma soif.", "From the fountain I drink, I quench my thirst."),
+    "Les maisons de cette rue sont numérotés de 1 à 100":
+        ("Les maisons de cette rue sont numérotées de 1 à 100.", "The houses in this street are numbered from 1 to 100."),
+    "Plusieurs mots de la langue française tel que bijou sont issus du breton.":
+        ("Plusieurs mots de la langue française, tels que bijou, sont issus du breton.",
+         "Several French words, such as bijou, come from Breton."),
+    "Vous avez eu les prémices de son coeur.": ("Vous avez eu les prémices de son cœur.", "You were the first to win over her heart."),
+    "Ca m'a pris une plombe de venir jusqu'ici.": ("Ça m'a pris une plombe de venir jusqu'ici.", None),
+    "quelle déception!": ("Quelle déception !", "What a disappointment!"),
+    "Citronata, limonade. Item, saulse faite avec du jus de citron.": None,
+    "Limonea, limonnade.": None,
+    "― Allons voir le vieux singe ! soupira Maigret, qui n'avait jamais pu sentir le juge Coméliau.": None,
+    "Tu causes le céfran, mec ?": None,
+    "Tu causes le céfran, mec?": None,
+    "Une puissante voiture de marque étrangère stoppa au bout de l’avenue Ruysdaël, tout près de l’entrée du parc Monceau.": None,
+    # C1 and C2 examples with a wrong translation, a slip in the French or a wrong fact; None for a sentence
+    # that is no use to a learner or not for children.
+    "C’est une affaire qui ne lui a donné que des déboires.":
+        ("C’est une affaire qui ne lui a donné que des déboires.", "That business brought him nothing but setbacks."),
+    "spécialiste émérite en réseautique": ("spécialiste émérite en réseautique", "highly skilled network specialist"),
+    "On le voit tantôt.": ("On le voit tantôt.", "We're seeing him in a little while."),
+    "bouge d'un mur": ("bouge d'un mur", "bulge in a wall"),
+    "bouge de tonneau": ("bouge de tonneau", "bulge of a barrel"),
+    "J'ai hâte d'aller souper !": ("J'ai hâte d'aller souper !", "I can't wait to have dinner!"),
+    "C'est un homme battu.": ("C'est un homme battu.", "He's a battered man."),
+    "Le cœur possède la puissance première d’élaborer le sang.": None,
+    "J'appréhende beaucoup les évènements à venir.":
+        ("J'appréhende beaucoup les évènements à venir.", "I'm dreading the events to come."),
+    "Ils s'effondrent quand après leur première rencontre une attirance mutuelle les pousse dans les bras l'un de l'autre.":
+        None,
+    "parler chiffons, causer chiffons": ("parler chiffons, causer chiffons", "to talk about clothes"),
+    "Je te kiffe grave.": ("Je te kiffe grave.", "I'm really into you."),
+    "Libéré des charges qu’il avait contractées.": None,
+    "Plein d'admiration pour son adversaire, chacun lève sa propre visière : \"Elsseneur ! ...\", \"Réginald ! ...\"":
+        None,
+    "Les symptômes de la démence peuvent être classifiés réversibles ou irréversibles, aux dépens de l’étiologie de la maladie.":
+        None,
+    "Je ne peux être qu'indifférent à votre détresse, de même que vous étiez à la mienne.": None,
+    "Je lui suis indifférent.": ("Je lui suis indifférent.", "He's indifferent to me."),
+    "Il est en la protection et sauvegarde du roi.": None,
+    "Dans tous les cas, on accorde à l'assuré une seule prestation par mutilation.": None,
+    "Les phéromones émanent de glandes endocrines.":
+        ("Les phéromones émanent de glandes exocrines.", "Pheromones emanate from exocrine glands."),
+    "Le visionnement de pornographie peut influencer la vision d'une femme sur ses parties génitales.": None,
+    "c'est un pan à part": ("tout un pan de mur", "a whole section of wall"),
+    "entourer de barbelés": ("entourer de barbelés", "to surround with barbed wire"),
+    "Le grillage n'est pas assez serré.": ("Le grillage n'est pas assez serré.", "The wire mesh isn't fine enough."),
+    "Le grillage des saucisses est à point.": None,
+    "Ce vin m'entête.": None,
+    "Sous cette chapelle était le caveau de telle famille.":
+        ("Sous cette chapelle était le caveau de telle famille.", "Under this chapel was the vault of a certain family."),
+    "Les préparations de ciguë, d'opium, etc., sont des remèdes anodins.": None,
+    "Sevrer son tout-petit, c'est grandir et devenir mère dans la réalité quotidienne.": None,
+    "Je veux caresser ses cuisses velues.": ("des bras velus", "hairy arms"),
+    "Faire des haltères": ("faire des haltères", "to lift weights"),
+    "retrancher sur l'alcool": None,
+    "je suis bredouille, rentrer bredouille": ("rentrer bredouille", "to come back empty-handed"),
+    "Avant l’examen, elle était fébrile et ne pouvait pas se concentrer.":
+        ("Avant l’examen, elle était fébrile et ne pouvait pas se concentrer.", "Before the exam, she was jittery and couldn't concentrate."),
+    "retourner sur le gril d'école": None,
+    "J’habite dans la cité, moi, mais mon ami-ci habite dans le hameau.":
+        ("un hameau de quelques maisons", "a hamlet of a few houses"),
+    "Veuillez agréer l'expression de mes sentiments respectueux.":
+        ("Veuillez agréer l'expression de mes sentiments respectueux.", "Yours faithfully (literally: please accept the expression of my respectful feelings)."),
+    "L'équipe adverse a repris l'ascendant du match.":
+        ("L'équipe adverse a repris l'ascendant dans le match.", "The other team regained the upper hand in the match."),
+    "Il n’y a jamais lieu, en matière criminelle, à départager les juges, l’avis le plus doux étant toujours celui qui prévaut.":
+        None,
+    "Il manque de savoir-vivre": ("Il manque de savoir-vivre.", "He has no manners."),
+    "Je, soussignée Barbe-Nicole Ponsardin, Veuve Clicquot, vous mandons dix caisses de notre champagne.":
+        ("Je soussignée, Marie Dupont, déclare avoir reçu la somme de cent euros.", "I, the undersigned Marie Dupont, declare that I have received the sum of one hundred euros."),
+    "Moi, j'aime la levrette.": None,
+    "L'idéologie islamiste radicale a causé vingt millions de morts dans le nord du Nigéria.": None,
+    "Elle habite une maison modeste dans un quartier méconnu de son amant.": None,
+    "Jésus est né dans une mangeoire.": ("Jésus a été couché dans une mangeoire.", "Jesus was laid in a manger."),
+    "L'emplacement standard pour la confection d'une fistule A-V est l'avant-bras non-dominant des patients.": None,
+    "Il a eu quelques démêlés avec la justice.":
+        ("Il a eu quelques démêlés avec la justice.", "He has had a few brushes with the law."),
+    "Il ne se rend pas compte qu’il est complètement tocard.":
+        ("Il ne se rend pas compte qu’il est complètement tocard.", "He doesn't realise he's completely useless."),
+    "Israël a levé mercredi son bouclage de la Cisjordanie et rouvert l'esplanade des Mosquées de Jérusalem au public.":
+        None,
+    "Ils sont entrés dans l'histoire du patinage artistique en exécutant un quadruple salto, une première en couple.":
+        None,
+    "C'est comparatif à un autre.": None,
+    "J'aimerais trop de zinzin apprendre cette langue.": None,
+    "J'ai envie de caner.": None,
+    "Elle est une véritable lèche-vitrine.": None,
+    "On donne de l’altesse sérénissime à tel prince.": None,
+    "Jean va organiser une surprise-partie pour son anniversaire de mariage avec Elisabeth.":
+        ("Jean va organiser une surprise-partie pour son anniversaire de mariage avec Elisabeth.", "Jean is going to throw a party for his and Elisabeth's wedding anniversary."),
+    "Et que veux-tu pour tes étrennes ?":
+        ("Et que veux-tu pour tes étrennes ?", "And what would you like as a New Year's present?"),
+    "J'ai demandé à la lune et le soleil ne le sait pas.": None,
+    "Beaucoup sont appelés mais peu sont élus.":
+        ("Beaucoup sont appelés mais peu sont élus.", "Many are called, but few are chosen."),
+    "Il est incontestable que je suis assez bouché de croire ça.": None,
+    "Cette meuf est chaude !": None,
+    "Cette meuf est chaude!": None,
+    "Quel mec a volé mon pantalon ?": ("Quel mec a volé mon pantalon ?", "Which guy stole my trousers?"),
+    "Quel mec a volé mon pantalon?": ("Quel mec a volé mon pantalon ?", "Which guy stole my trousers?"),
+    "Des pluies torrentielles se sont abattues la semaine dernière.":
+        ("Des pluies torrentielles se sont abattues la semaine dernière.", "Torrential rain fell last week."),
+    "Professeur de français, professeur de mathématiques.":
+        ("Professeur de français, professeur de mathématiques.", "French teacher, maths teacher."),
+    "Donne-moi une raison de t’aimer.": ("Donne-moi une raison de t’aimer.", "Give me a reason to love you."),
+    "Il y a des fortes chances que vos neurones fonctionnent bien":
+        ("Il y a de fortes chances que vos neurones fonctionnent bien.", "There's every chance your neurons are working well."),
+    "Il a choisi la mauvaise réponse.": ("Il a choisi la mauvaise réponse.", "He chose the wrong answer."),
+    "elle prend un café": ("elle prend un café", "she's drinking a coffee, she's having a coffee"),
+    "Ils ont parlé plusieurs heures avant d’aller se coucher.":
+        ("Ils ont parlé plusieurs heures avant d’aller se coucher.", "They talked for several hours before going to bed."),
+    "Il reste un peu de riz dans le frigo, si tu veux.":
+        ("Il reste un peu de riz dans le frigo, si tu veux.", "There's a bit of rice left in the fridge, if you want."),
+    "Dire qu'on fait des cookies, c'est bien, mais il faut ensuite les partager.":
+        ("Dire qu'on fait des cookies, c'est bien, mais il faut ensuite les partager.", "Saying you're making cookies is all very well, but then you have to share them."),
+    "Les premiers TGV atlantiques étaient orange.":
+        ("Les premiers TGV étaient orange.", "The first TGV trains were orange."),
+    "Il a bu une pinte de beurre fondu.": None,
+    "Zidane est un des meilleurs joueurs de foot du monde.":
+        ("Zidane a été un des meilleurs joueurs de foot du monde.", "Zidane was one of the best football players in the world."),
+    "faire soif": ("faire soif", "to make you thirsty"),
+    "Qui a volé mon pantalon ?": ("Qui a volé mon pantalon ?", "Who stole my trousers?"),
+    "Qui a volé mon pantalon?": ("Qui a volé mon pantalon ?", "Who stole my trousers?"),
+    "Il est nécessaire qu'on fasse l'amour.": None,
+    "le haut Moyen-Âge": None,
+    "Ils ont retrouvé le trésor qu'ils avaient enterré.":
+        ("Ils ont retrouvé le trésor qu'ils avaient enterré.", "They found the treasure they had buried."),
+    "faire partie de": ("faire partie de", "to be part of, to belong to"),
+    "Il ne faut pas douter de la bonne foi de son interlocuteur.":
+        ("Il ne faut pas douter de la bonne foi de son interlocuteur.", "One must not doubt the good faith of the person one is talking to."),
+    "C'est la faute à pas de chance.": ("C'est la faute à pas de chance.", "It's nobody's fault, just bad luck."),
+    "mariage pluvieux, mariage heureux":
+        ("mariage pluvieux, mariage heureux", "rainy wedding, happy marriage (proverb)"),
+    "Sonner à la porte.": ("Sonner à la porte.", "To ring the doorbell."),
+    "Est-ce que tu avales ?": None,
+    "Est-ce que tu avales?": None,
+    "Il va fêter son quarantième anniversaire demain.":
+        ("Il va fêter son quarantième anniversaire demain.", "He is going to celebrate his 40th birthday tomorrow."),
+    "Il s'agit d'une phrase à double sens.":
+        ("Il s'agit d'une phrase à double sens.", "It's a sentence with a double meaning."),
+    "Mettez ce livre là-dessus.": ("Mettez ce livre là-dessus.", "Put this book on top of that."),
+    "Il craint la chaleur.": ("Il craint la chaleur.", "He can't stand the heat."),
+    "Elle m'a dit d'aller siffler là-haut sur la colline.": None,
+    "Le Québec est une province du Canada dont les frontières correspondent au territoire de la nation québécoise.":
+        None,
+    "Le médecin va le guérir.": ("Le médecin va le guérir.", "The doctor is going to cure him."),
+    "Les agriculteurs souhaitent bloquer le prix de leur blé.": None,
+    "Ils n'ont pas fait le moindre effort pour être polis avec lui.":
+        ("Ils n'ont pas fait le moindre effort pour être polis avec lui.", "They didn't make the slightest effort to be polite to him."),
+    "moteur Diesel": ("moteur Diesel", "diesel engine"),
+    "pot d’eau": ("pot d’eau", "pot of water, jug of water"),
+    "La réduction des coûts a permis à l’entreprise de rester compétitive.":
+        ("La réduction des coûts a permis à l’entreprise de rester compétitive.", "The reduction in costs has allowed the company to stay competitive."),
+    "Elle adore jouer au bowling.": ("Elle adore jouer au bowling.", "She loves going bowling."),
+    "laid comme un pou": ("laid comme un pou", "as ugly as sin (word for word: ugly as a louse)"),
+    "Un chasseur sachant chasser doit savoir chasser sans son chien.":
+        ("Un chasseur sachant chasser doit savoir chasser sans son chien.", "A hunter who knows how to hunt must know how to hunt without his dog. (a French tongue-twister)"),
+    "déclarer la guerre à quelqu'un": ("déclarer la guerre à quelqu'un", "to declare war on someone"),
+    "Sur votre jeune sein laissez rouler ma tête.": None,
+    "Elle a de gros seins.": None,
+    "éjaculation interne": ("médecine interne", "internal medicine"),
+    "J'ai noyé mon chien dans le fleuve.": None,
+    "Est-ce qu'il s'adressait à la table?": ("Est-ce qu'il s'adressait à la table ?", "Was he addressing the table?"),
+    "La hauteur du Mont Everest est de 8.848 mètres.":
+        ("La hauteur du mont Everest est de 8 849 mètres.", "The height of Mount Everest is 8,849 metres."),
+    "Je suis gynécologue de formation.": ("Je suis gynécologue de formation.", "I'm a gynaecologist by training."),
+    "Avec toute cette glace, la conduite d'eau a éclaté.":
+        ("Avec toute cette glace, la conduite d'eau a éclaté.", "With all this ice, the water pipe (duct) burst."),
+    "compagnie aérienne": ("compagnie aérienne", "airline, air carrier"),
+    "Cela n’est pas à portée de vue.": ("Cela n’est pas à portée de vue.", "It isn't within range of sight."),
+    "Mec, t'abuses, ça fait au moins trente minutes que je t'attends !":
+        ("Mec, t'abuses, ça fait au moins trente minutes que je t'attends !", "Mate, you're going too far, I've been waiting for you for at least thirty minutes!"),
+    "Mec, t'abuses, ça fait au moins trente minutes que je t'attends!":
+        ("Mec, t'abuses, ça fait au moins trente minutes que je t'attends !", "Mate, you're going too far, I've been waiting for you for at least thirty minutes!"),
+    "Les forces américaines ont envahi le territoire iraquien.":
+        ("Les forces américaines ont envahi le territoire irakien.", "The American forces invaded Iraqi territory."),
+    "Vous êtes le bienvenu": ("Vous êtes le bienvenu.", "You're welcome here."),
+    "Je ne plaisante pas avec lui - c'est mon supérieur":
+        ("Je ne plaisante pas avec lui : c'est mon supérieur.", "I don't joke around with him: he's my superior."),
+    "évoluer en 2ème division": ("évoluer en 2e division", "to play in the second division"),
+    "Il a tranché ses jours.": None,
+    "Nid d'espions": ("nid d'espions", "nest of spies"),
+    "Les Nations Unies sont une organisation internationale.":
+        ("Les Nations unies sont une organisation internationale.", "The United Nations is an international organisation."),
+    "L'avoir une «intello» comme copine de classe, ça dépannait bien quand on n'avait pas compris un truc.":
+        ("Avoir une « intello » comme copine de classe, ça dépannait bien quand on n'avait pas compris un truc.", "Having a swot as a classmate helped out when you hadn't understood something."),
+    "Le voile est transparent.": ("Le voile est transparent.", "The veil is see-through."),
+    "Lance Armstrong a affirmé sa suprématie sur le Tour de France durant sept années.":
+        ("Lance Armstrong a affirmé sa suprématie sur le Tour de France durant sept années, avant d'être déchu de ses titres pour dopage.", "Lance Armstrong asserted his supremacy over the Tour de France for seven years, before being stripped of his titles for doping."),
+    "Le système de justice pénal en France est inquisitoire, alors que celui du Canada est contradictoire.":
+        ("Le système de justice pénale en France est inquisitoire, alors que celui du Canada est contradictoire.", "The French criminal justice system is inquisitorial, whereas the Canadian system is adversarial."),
+    "En Europe continentale, la virgule permet de noter la partie décimale; pi vaut environ 3,1415.":
+        ("En Europe continentale, la virgule permet de noter la partie décimale ; pi vaut environ 3,1416.", "In continental Europe, the comma is used to mark the decimal part; pi is about 3.1416."),
+    "Et que veux-tu pour tes étrennes?":
+        ("Et que veux-tu pour tes étrennes ?", "And what would you like as a New Year's present?"),
+    "Le Muséum d'Histoire naturelle":
+        ("le Muséum national d'histoire naturelle", "the National Museum of Natural History (in Paris)"),
+    "Ce serait du gâchis pour moi.": ("Ce serait du gâchis pour moi.", "That would be a waste for me."),
+    "Sors tes habits de la malle et range-les dans l'armoire !":
+        ("Sors tes habits de la malle et range-les dans l'armoire !", "Take your clothes out of the trunk and put them away in the wardrobe!"),
+    "Sors tes habits de la malle et range-les dans l'armoire!":
+        ("Sors tes habits de la malle et range-les dans l'armoire !", "Take your clothes out of the trunk and put them away in the wardrobe!"),
+    "Dumont a une grande trappe et est démagogue.": None,
+    "Le rapport émane du groupe de travail mis en place il y a deux ans à Bali sous l'égide de la Convention des Nations Unies.":
+        "Le rapport émane du groupe de travail mis en place il y a deux ans à Bali sous l'égide de la Convention des Nations unies.",
+    "des fructueuses collaborations économiques":
+        ("de fructueuses collaborations économiques", "fruitful economic collaborations"),
+    "Qu’est-ce que vous portez donc là, mon petit fieu ? — Des crapauds qui t’ont vue au sabbat, vieille sorcière, répondit celui-ci.":
+        None,
+    "Qu’est-ce que vous portez donc là, mon petit fieu? — Des crapauds qui t’ont vue au sabbat, vieille sorcière, répondit celui-ci.":
+        None,
+    "L'espace est franchi qui sépare la fantaisie à laquelle on ne croit pas de la poésie qui envoûte.": None,
+    "Plein d'admiration pour son adversaire, chacun lève sa propre visière: \"Elsseneur! ...\", \"Réginald! ...\"":
+        None,
+    "un regard farouche": ("un regard farouche", "a wild, fierce look"),
+    "Bon, il est temps que j'aille me pioncer !": "Bon, il est temps que j'aille pioncer !",
+    "Bon, il est temps que j'aille me pioncer!": "Bon, il est temps que j'aille pioncer !",
+    "Lac Titicaca a une profondeur moyenne de 284 m":
+        ("Le lac Titicaca a une profondeur moyenne d'environ 107 m.", "Lake Titicaca has an average depth of about 107 m."),
+    "La libération du prisonnier a lieu avant-hier.":
+        ("La libération du prisonnier a eu lieu avant-hier.", "The release of the prisoner took place the day before yesterday."),
+    "On ne saurait soutenir l’éclat du soleil.":
+        ("On ne saurait soutenir l’éclat du soleil.", "One cannot bear the brilliance of the sun."),
+    "Il vivait dans l'extrême pauvreté à l'époque.":
+        ("Il vivait dans l'extrême pauvreté à l'époque.", "He was living in extreme poverty at the time."),
+    "il faut encore du temps": ("il faut encore du temps", "more time is needed"),
+    "le xxiᵉ siècle": ("le XXIᵉ siècle", "the 21st century"),
+    "La chaîne est trop courte, nous n'y arriverons pas.":
+        ("La chaîne est trop courte, nous n'y arriverons pas.", "The chain is too short, we won't manage."),
+    "Il convient de la tenir à une certaine distance.":
+        ("Il convient de la tenir à une certaine distance.", "It is advisable to keep her at a certain distance."),
+    "Il s'agit d'une motion de censure.": ("Il s'agit d'une motion de censure.", "It is a motion of no confidence."),
+    "Il n'aime pas s'exprimer ouvertement. Il parle d'habitude avec ambiguïté.":
+        ("Il n'aime pas s'exprimer ouvertement. Il parle d'habitude avec ambiguïté.", "He doesn't like to express himself openly. He usually speaks with ambiguity."),
+    "une grande part de tarte": ("une grande part de tarte", "a large portion (slice) of tart"),
+    "Il y a deux parties principales de ce truc.":
+        ("Ce truc a deux parties principales.", "This thing has two main parts."),
+    "avec bien de plaisir": None,
+    "Le bus va nous mener au château.": ("Le bus va nous mener au château.", "The bus will take us to the castle."),
+    "Nous allons partager les bénéfices": ("Nous allons partager les bénéfices.", "We are going to share the profits."),
+    "Ils partagèrent la succession en deux":
+        ("Ils partagèrent la succession en deux.", "They divided the estate in two."),
+    "Je me dépêche.": ("Je me dépêche.", "I'm hurrying."),
+    "Dépêche-toi, là. Faut qu'on arrive à l'heure de temps en temps.":
+        ("Dépêche-toi, là. Faut qu'on arrive à l'heure de temps en temps.", "Come on, hurry up. We have to be on time once in a while."),
+    "Elle m'a filé des classes d'anglais.": None,
+    "Sonner la cloche.": ("Sonner la cloche.", "To ring the bell."),
+    "tirer à la cible.": ("tirer à la cible", "to shoot at the target"),
+    "Notre cible de l'année sera le consommateur de 14-16 ans.":
+        ("Notre cible de l'année sera le consommateur de 14-16 ans.", "Our target for the year will be consumers aged 14 to 16."),
+    "Il se guérira peu à peu.": ("Il guérira peu à peu.", "He will recover little by little."),
+    "Faire sa fuite.": ("prendre la fuite", "to make one's escape, to run away"),
+    "Il jette la boule.": ("Il lance la boule.", "He throws the ball."),
+    "Le poisson se mange avec du blanc.": ("Le poisson se mange avec du blanc.", "Fish is eaten with white wine."),
+    "enseigner des enfants et des adolescents":
+        ("enseigner à des enfants et à des adolescents", "to teach children and teenagers"),
+    "Une bande de Goths a été signalée dans la région.":
+        ("Une bande de Goths a été signalée dans la région.", "A band of Goths has been reported (identified) in the area."),
+    "Il faut vider la poubelle.": ("Il faut vider la poubelle.", "The bin needs emptying."),
+    "Le bleu ressemble au roquefort.": ("Le roquefort est un bleu.", "Roquefort is a blue cheese."),
+    "Est-ce qu'il s'adressait à la table ?": ("Est-ce qu'il s'adressait à la table ?", "Was he addressing the table?"),
+    "Je m'aperçois de mon erreur.": ("Je m'aperçois de mon erreur.", "I notice my mistake."),
+    "Il est carrément stupide.": ("Il est carrément stupide.", "He is completely stupid."),
+    "On assiste également à une haine réciproque entre les supporters des deux clubs.":
+        ("On assiste également à une haine réciproque entre les supporters des deux clubs.", "We are also seeing mutual hatred between the supporters of the two clubs."),
+    "Un aspirateur a pour fonction de nettoyer le sol en aspirant la poussière qui s'y trouve.":
+        ("Un aspirateur a pour fonction de nettoyer le sol en aspirant la poussière qui s'y trouve.", "The function of a vacuum cleaner is to clean the floor by sucking up the dust on it."),
+    "Le hurling est un sport inconnu en dehors de l'Irlande.": None,
+    "manquer à sa promesse": ("manquer à sa promesse", "to break one's promise"),
+    "J'attends ma retraite avec impatience.":
+        ("J'attends ma retraite avec impatience.", "I can't wait for my retirement."),
+    "Il fait suffisamment chaud.": ("Il fait suffisamment chaud.", "It is warm enough."),
+    "Je fais cuire le repas.": ("Je fais cuire le repas.", "I'm cooking the meal."),
+    "lutter contre la discrimination": ("lutter contre la discrimination", "to fight against discrimination"),
+    "faire le tour du propriétaire": ("faire le tour du propriétaire", "to look round the property, to be shown round"),
+    "l'homme est un animal social.": ("L'homme est un animal social.", "Man is a social animal."),
+    "langue franche": ("parler d'une manière franche", "to speak frankly"),
+    "Ça te botterait d'aller au ciné ?": ("Ça te botterait d'aller au ciné ?", "Would you like to go to the cinema?"),
+    "Ça te botterait d'aller au ciné?": ("Ça te botterait d'aller au ciné ?", "Would you like to go to the cinema?"),
+    "Le régime s'est fait très impopulaire en imposant le vin.":
+        ("Le régime s'est rendu très impopulaire en imposant le vin.", "The regime made itself very unpopular by taxing wine."),
+    "la formation juridique": ("la formation juridique", "legal training"),
+    "intoxication saturnine par le plomb": ("intoxication au plomb", "lead poisoning"),
+    "Sois silencieux. / Sois silencieuse. / Soyez silencieux. / Soyez silencieuses.":
+        ("Soyez silencieux.", "Be quiet."),
+    "nom d'instrument": None,
+    "Quelqu'un doit corriger son erreur.":
+        ("Quelqu'un doit corriger son erreur.", "Someone must correct their mistake."),
+    "Sa santé me tracasse.": ("Sa santé me tracasse.", "Her health worries me."),
+    "précipiter quelqu'un d'un bâtiment": ("précipiter quelqu'un d'un bâtiment", "to throw someone off a building"),
+    "coup de foudre": ("coup de foudre", "love at first sight (word for word: lightning strike)"),
+    "à plusieurs reprises": ("à plusieurs reprises", "several times"),
+    "des champignons hallucinogènes": ("des champignons hallucinogènes", "magic mushrooms"),
+    "bon an, mal an": ("bon an, mal an", "taking the good years with the bad"),
+    "À colombe saoule les cerises sont amères.": None,
+    "Nid de mitrailleuses": ("nid de mitrailleuses", "machine gun nest"),
+    "un parc à thèmes": ("un parc à thème", "a theme park"),
+    "Au clair de la lune, mon ami Pierrot, Donnez-moi une plume pour écrire un mot...":
+        ("Au clair de la lune, mon ami Pierrot, prête-moi ta plume pour écrire un mot.", "By the light of the moon, my friend Pierrot, lend me your pen to write a note."),
+    "L'Inquisition espagnole s'appelle ainsi parce qu'elle était la contribution -ardente- de l'état espagnol à la lutte contre l'hérésie":
+        None,
+    "Les pantalons sont en promotion, profitez-en !":
+        ("Les pantalons sont en promotion, profitez-en !", "Trousers are on special offer, make the most of it!"),
+    "Les pantalons sont en promotion, profitez-en!":
+        ("Les pantalons sont en promotion, profitez-en !", "Trousers are on special offer, make the most of it!"),
+    "Pour se prémunir des cambriolages, rien ne vaut l'alarme anti-intrusion, qui repère une présence humaine indésirable.":
+        ("Pour se prémunir des cambriolages, rien ne vaut l'alarme anti-intrusion, qui repère une présence humaine indésirable.", "To guard against burglary, nothing beats a burglar alarm, which detects an unwanted human presence."),
+    "Le restaurant se situe à 200m de l'hôtel.":
+        ("Le restaurant se situe à 200 m de l'hôtel.", "The restaurant is 200 m from the hotel."),
+    "comédie musicale": ("comédie musicale", "musical (show or film)"),
+    "Il a une barbe bien fournie.": ("Il a une barbe bien fournie.", "He has a thick beard."),
+    "ligne directrice": ("ligne directrice", "guideline"),
+    "Il s’était embrouillé dans ses calculs en vérifiant les stocks.":
+        ("Il s’était embrouillé dans ses calculs en vérifiant les stocks.", "He had got muddled in his sums while checking the stock."),
+    "Au sortir du printemps": ("au sortir du printemps", "at the end of spring"),
+    "Je l'ai laissé chanter à sa guise.": ("Je l'ai laissé chanter à sa guise.", "I let him sing as he pleased."),
+    "gravement blessé": ("gravement blessé", "seriously injured"),
+    "les excès de drogue.": ("un excès de vitesse", "speeding (word for word: an excess of speed)"),
+    "Je ne parle jamais avec elle car elle chuchote toujours à quiconque l'écoute sur tout le monde.": None,
+    "entamer un pain, un melon, un pâté":
+        ("entamer un pain, un melon, un pâté", "to cut into a loaf, a melon, a pâté (to start it)"),
+    "On s'est régalés.": ("On s'est régalés.", "We had a great meal."),
+    "une bonne résolution": ("une bonne résolution", "a good resolution"),
+    "immunité diplomatique": ("immunité diplomatique", "diplomatic immunity"),
+    "Le revers a blessé son orgueil.": ("Le revers a blessé son orgueil.", "The setback hurt his pride."),
+    "Des pyromanes ont incendié le bâtiment la nuit dernière.":
+        ("Des pyromanes ont incendié le bâtiment la nuit dernière.", "Arsonists burned down the building last night."),
+    "la plupart de nos difficultés réside dans la perte de nos marchandises":
+        ("La plupart de nos difficultés résident dans la perte de nos marchandises.", "Most of our difficulties lie in the loss of our goods."),
+    "Ces jeunots n'ont pas l'air du genre bavards.":
+        ("Ces jeunots n'ont pas l'air du genre bavard.", "These young people do not seem to be the talkative type."),
+    "feindre de dormir": ("feindre de dormir", "to feign sleep, to pretend to be asleep"),
+    "famille ouvrière": ("famille ouvrière", "working-class family"),
+    "le réveillon du jour de l'an / le réveillon du Nouvel An / le réveillon de Saint-Sylvestre":
+        ("le réveillon du Nouvel An", "New Year's Eve"),
+    "Il était tantôt adulé, tantôt critiqué.":
+        ("Il était tantôt adulé, tantôt critiqué.", "He was sometimes adored, sometimes criticised."),
+    "La sauce est trop salée ; je vais l'adoucir un peu.":
+        ("La sauce est trop salée ; je vais l'adoucir un peu.", "The sauce is too salty; I'll make it a bit milder."),
+    "La sauce est trop salée; je vais l'adoucir un peu.":
+        ("La sauce est trop salée ; je vais l'adoucir un peu.", "The sauce is too salty; I'll make it a bit milder."),
+    "Le vent ridait la surface du lac.":
+        ("Le vent ridait la surface du lac.", "The wind rippled the surface of the lake."),
+    "un caractère bien trempé": ("un caractère bien trempé", "a strong character (word for word: well tempered)"),
+    "Le jeune homme s'est moqué de son ami à cause de sa lâcheté.":
+        ("Le jeune homme s'est moqué de son ami à cause de sa lâcheté.", "The young man mocked his friend for his cowardice."),
+    "taux de pénétration": ("taux de pénétration", "penetration rate"),
+    "Ton t-shirt s'assortit à ton pantalon.":
+        ("Ton tee-shirt est assorti à ton pantalon.", "Your T-shirt matches your trousers."),
+    "En Europe continentale, la virgule permet de noter la partie décimale ; pi vaut environ 3,1415.":
+        ("En Europe continentale, la virgule permet de noter la partie décimale ; pi vaut environ 3,1416.", "In continental Europe, the comma is used to mark the decimal part; pi is about 3.1416."),
+    "Le gouvernement a haussé le prix du pétrole.":
+        ("Le gouvernement a haussé le prix du pétrole.", "The government has raised the price of oil."),
+    "une retombée nucléaire": ("des retombées radioactives", "radioactive fallout"),
+    "bar laitier": ("bar laitier", "dairy bar (an ice cream stand, in Québec)"),
+    "taper un squat": ("taper un squat", "to squat somewhere"),
+    "un contrôle d'alcoolémie": ("un contrôle d'alcoolémie", "a breath test (for blood alcohol)"),
+    "se frayer un chemin à travers quelque chose":
+        ("se frayer un chemin à travers quelque chose", "to force one's way through something"),
+    "Le verdict en réalité était attendu.":
+        ("Le verdict en réalité était attendu.", "In fact, the verdict was expected."),
+    "Je suis le titulaire d'abonnement haut débit avec un forfait illimité.":
+        ("Je suis titulaire d'un abonnement haut débit avec un forfait illimité.", "I have a broadband subscription with an unlimited plan."),
+    "Quelle pointure faites-vous ?": ("Quelle pointure faites-vous ?", "What shoe size are you?"),
+    "Quelle pointure faites-vous?": ("Quelle pointure faites-vous ?", "What shoe size are you?"),
+    "château gonflable": ("château gonflable", "bouncy castle, inflatable castle"),
+    "petite vie bien rangée, mener une vie bien rangée":
+        ("mener une vie bien rangée", "to lead a quiet, well-ordered life"),
+    "avoir un empêchement": ("avoir un empêchement", "to be held up (something has come up)"),
+    "Les douaniers lui ont infligé une fouille rectale": None,
+    "une noire pointée": ("une noire pointée", "a dotted crotchet (a dotted quarter note)"),
+    "S’immoler par le feu.": ("s'immoler par le feu", "to set oneself on fire (as a sacrifice)"),
+    "plaque à induction": ("plaque à induction", "induction hob"),
+    "valeur vénale": ("valeur vénale", "market value"),
+    "bien famé ; mal famé": ("un quartier mal famé", "a disreputable neighbourhood"),
+    "bien famé; mal famé": ("un quartier mal famé", "a disreputable neighbourhood"),
+    "Ça m'insupporte.": ("Ça m'insupporte.", "It gets on my nerves."),
+    "Le flegme de cet homme me met au désespoir.":
+        ("Le flegme de cet homme me met au désespoir.", "This man's composure drives me to despair."),
+    "la langue a fourché": ("Ma langue a fourché.", "It was a slip of the tongue."),
+    "le terroir de vallée du Rhône": ("le terroir de la vallée du Rhône", "the land of the Rhône Valley"),
+    "Ça bouchonne sur l'autoroute.": ("Ça bouchonne sur l'autoroute.", "There's a traffic jam on the motorway."),
+    "La taille des haies au sécateur donne un aspect beaucoup plus naturel à la végétation qu'en utilisant un taille-haie.":
+        ("La taille des haies au sécateur donne un aspect beaucoup plus naturel à la végétation qu'en utilisant un taille-haie.", "Trimming a hedge with secateurs gives the vegetation a much more natural look than using a hedge trimmer."),
+    "Il était richement vêtu.": ("Il était richement vêtu.", "He was richly dressed."),
+    "croquant aux amandes": ("croquant aux amandes", "crunchy almond biscuit"),
+    "des efforts soutenus": ("des efforts soutenus", "sustained efforts"),
+    "pocher un œil à quelqu'un, donner un œil au beurre noir à quelqu'un":
+        ("pocher un œil à quelqu'un", "to give someone a black eye"),
+    "L'école accueille 170 élèves dans des salles propres, mais pauvrement dotées.":
+        ("L'école accueille 170 élèves dans des salles propres, mais pauvrement dotées.", "The school takes 170 pupils in clean but poorly equipped classrooms."),
+}
+FRENCH_SPACE = re.compile(r"(?<=[^\s?!])(?=[?!;])|(?<=[^\s\d])(?=:(?:\s|$))")
+
+
+def fix_example(example):
+    """[example] with its French fixed and spaced the French way (« vrai ? »), or None to leave it out."""
+    fix = EXAMPLE_FIXES.get(example["fr"], example["fr"])
+    if fix is None:
+        return None
+    fr, en = (fix, None) if isinstance(fix, str) else fix
+    return {"fr": FRENCH_SPACE.sub(" ", fr), "en": en or example["en"]}
+
+
+# Wiktionary sense lines that describe usage instead of translating.
+NOT_A_GLOSS = re.compile(r"^(used |synonym of|alternative |form of|plural of|feminine of|abbreviation of|"
+                         r"initialism of|the most common|clipping of|ellipsis of)", re.IGNORECASE)
+MAX_GLOSS = 60
+ALL_SENSES = re.compile(r"\s*\((?:all (?:senses|meanings|forms)|see [^()]*)\)")
+# Verbs only used pronominally, where Wiktionary also lists a rare non-reflexive sense.
+PRONOMINAL = {"souvenir", "méfier", "évanouir", "écrouler", "emparer", "suicider", "repentir", "abstenir",
+              "attarder", "démener", "affairer", "moquer", "enfuir", "évader"}
+# Verbs that start with an aspirated h keep « se » in full.
+H_ASPIRE = {"hâter", "heurter", "hisser", "hasarder", "hérisser"}
+# The other-gender sense is too obscure to be worth a note.
+NO_NOTE = {"espace", "part", "période", "liquide", "pipe", "barbe", "marine", "aigle", "tata", "suspense",
+           "foudre", "tire", "pique", "bouffe"}
+# Wiktionary's synonyms here are archaic negation words, not alternatives.
+NO_SYNONYMS = {"pas"}
+# Wiktionary's examples are for a sense the card doesn't show (« moi avec », me too, is regional).
+NO_EXAMPLES = {"avec"}
+# A few of Wiktionary's examples have the English where the French should be.
+ENGLISH_WORDS = re.compile(r"\b(the|with|you|is|was|I)\b")
+FRENCH_WORDS = re.compile(r"\b(le|la|les|un|une|de|du|des|et|est|je|tu|il|elle|on|ce|ça|en|à|pas|que|qui)\b", re.IGNORECASE)
+# Synonyms that are wrong for the card: from a sense it doesn't show (bécosses is a « lieu » only as
+# an outhouse), not French, or from a region the app doesn't cover where France and Québec use the word
+# for something else (tapette). None drops the synonym; the others get their usual spelling.
+SYNONYM_FIXES = {
+    ("lieu", "bécosses"): None,
+    ("baiser", "patin, pelle"): None,
+    ("gland", "balane, balanus"): None,
+    ("lieu", "anus mundi"): None,
+    ("tong", "slache"): None,
+    ("tong", "tapette"): None,
+    ("vue", "visionnement"): None,
+    ("pétard", "péteux"): None,
+    ("beaucoup", "brâment"): None,
+    # Synonyms of a sense the card no longer lists (tools/frequency_fixes.tsv).
+    ("tourte", "tourte voyageuse"): None,
+    ("tourte", "colombe voyageuse"): None,
+    ("tourte", "pigeon migrateur"): None,
+    ("lambda", "noctuelle gamma"): None,
+    ("harpe", "pierre d'attente"): None,
+    ("bouillotte", "bouilloire"): None,
+    ("amérindien", "indien"): None,
+    ("protestant", "parpaillot"): None,
+    ("laideron", "boudin"): None,
+    ("laideron", "cageot"): None,
+    ("laideron", "guenon"): None,
+    ("fraise", "mamelon"): None,
+    ("fraise", "tétin"): None,
+    ("fraise", "téton"): None,
+    # Synonyms from a sense the card doesn't teach, or a near miss a learner would take as the same word.
+    ("prendre", "falloir"): None,
+    ("falloir", "prendre"): None,
+    ("passer", "réussir"): None,
+    ("oublier", "laisser"): None,
+    ("marcher", "déplacer"): None,
+    ("marcher", "mouvoir"): None,
+    ("garçon", "homme"): None,
+    ("vrai", "honnête"): None,
+    ("vrai", "sincère"): None,
+    ("mot", "message"): None,
+    ("écrire", "correspondre"): None,
+    ("poser", "reposer"): None,
+    ("quatrième", "quart"): None,
+    ("cinquième", "quint"): None,
+    ("gilet", "chandail"): None,
+    ("buffet", "ventre"): None,
+    ("doucher", "décevoir"): None,
+    ("étui", "douille"): None,
+    ("brioche", "bévue"): None,
+    ("brioche", "boulette"): None,
+    ("brioche", "bide"): None,
+    ("incorrect", "défectueux"): None,
+    ("locataire", "preneur"): None,
+    ("séduisant", "séducteur"): None,
+    ("retard", "demeure"): None,
+    ("blesser", "offenser"): None,
+    ("malade", "taré"): None,
+    ("malade", "fou"): None,
+    ("passé", "dernier"): None,
+    ("sale", "méprisable"): None,
+    ("sale", "vil"): None,
+    ("impossible", "insupportable"): None,
+    ("boîte", "entreprise"): None,
+    ("marché", "contrat"): None,
+    ("société", "fréquentation"): None,
+    ("glace", "verre"): None,
+    ("allumer", "démarrer"): None,
+    ("démarrer", "allumer"): None,
+    ("montre", "étalage"): None,
+    ("os", "hic"): None,
+    ("déchirer", "gérer"): None,
+    ("chanceux", "fortuné"): None,
+    ("malheureux", "insignifiant"): None,
+    ("cruel", "pénible"): None,
+    ("amant", "amateur"): None,
+    ("décoller", "partir"): None,
+    ("désastre", "faillite"): None,
+    ("cabane", "cabine"): None,
+    ("jurer", "détonner"): None,
+    ("chaud", "partant"): None,
+    ("produire", "arriver"): None,
+    ("capter", "entraver"): None,
+    ("tailler", "décamper"): None,
+    ("épais", "imbécile"): None,
+    ("tranche", "dos"): None,
+    ("si", "aussi"): None,
+    ("si", "tout"): None,
+    ("bien", "alors"): None,
+    ("regarder", "concerner"): None,
+    ("aider", "obliger"): None,
+    ("entendre", "exiger"): None,
+    ("fleur", "aide"): None,
+    ("fleur", "faveur"): None,
+    ("fleur", "service"): None,
+    ("chaud", "canon"): None,
+    ("chaud", "tendu"): None,
+    ("chaud", "prêt"): None,
+    ("magasin", "chargeur"): None,
+    ("verre", "lentille"): None,
+    ("long", "épais"): None,
+    ("long", "grand"): None,
+    ("long", "haut"): None,
+    ("long", "large"): None,
+    ("crayon", "plume"): None,
+    ("crayon", "stylo"): None,
+    ("cousin", "moustique"): None,
+    ("déjà", "de un"): None,
+    ("juste", "ne que"): None,
+    ("faire", "s'adapter à"): None,
+    ("mal", "problème"): None,
+    ("mal", "misère"): None,
+    ("mal", "difficulté"): None,
+    ("faire", "s'habituer à"): None,
+    ("savoir", "pouvoir"): None,
+    ("bon", "exact"): None,
+    ("passer", "se produire"): None,
+    ("passer", "arriver"): None,
+    ("pourquoi", "pourquoi que"): None,
+    ("maintenant", "à cette heure"): None,
+    ("maintenant", "aujourd'hui"): None,
+    ("aujourd'hui", "à cette heure"): None,
+    ("temps", "le temps qui passe"): None,
+    ("temps", "le temps qu'il fait"): None,
+    ("toujours", "encore"): None,
+    ("déjà", "encore"): None,
+    ("encore", "davantage"): None,
+    ("sûr", "sécuritaire"): None,
+    ("arrêter", "serrer"): None,
+    ("comment", "comment c’est que"): None,
+    ("trop", "fin"): None,
+    ("entendre", "vouloir dire"): None,
+    ("entendre", "savoir"): None,
+    ("mieux", "plus"): None,
+    ("fille", "fille des rues"): None,
+    ("jouer", "ne tenir qu’à un fil"): None,
+    ("main", "louche"): None,
+    ("main", "pince"): None,
+    ("peur", "souci"): None,
+    ("marcher", "aller"): None,
+    ("mot", "note"): None,
+    ("heureux", "bon"): None,
+    ("enfin", "du moins"): None,
+    ("enfin", "néanmoins"): None,
+    ("enfin", "plutôt"): None,
+    ("enfin", "toutefois"): None,
+    ("fête", "partie"): None,
+    ("tourner", "orbiter"): None,
+    ("gentil", "joli"): None,
+    ("envie", "tache de naissance"): None,
+    ("envie", "tache de vin"): None,
+    ("envie", "petite peau"): None,
+    ("attention", "curiosité"): None,
+    ("attention", "intérêt"): None,
+    ("depuis", "entre-temps"): None,
+    ("fort", "ferme"): None,
+    ("fort", "grand"): None,
+    ("fort", "gros"): None,
+    ("important", "grand"): None,
+    ("important", "gros"): None,
+    ("triste", "déçu"): None,
+    ("soleil", "tournesol"): None,
+    ("animal", "bestial"): None,
+    ("fenêtre", "châssis"): None,
+    ("adresse", "entrée"): None,
+    ("ordinateur", "calculateur"): None,
+    ("dîner", "manger"): None,
+    ("dîner", "déjeuner"): None,
+    ("couleur", "enseigne"): None,
+    ("couleur", "flush"): None,
+    ("oreille", "feuille"): None,
+    ("vent", "pet"): None,
+    ("vent", "paroles en l'air"): None,
+    ("vent", "instrument à vent"): None,
+    ("voisin", "similaire"): None,
+    ("anglais", "langue de Shakespeare"): None,
+    ("français", "langue de Molière//langue de Voltaire"): None,
+    ("allemand", "langue de Goethe"): None,
+    ("allemand", "langue de Schiller"): None,
+    ("allemand", "langue de Charlemagne"): None,
+    ("allemand", "langue des Francs"): None,
+    ("espagnol", "langue de Cervantes"): None,
+    ("russe", "langue de Tolstoï"): None,
+    ("blanc", "blanc d'œuf"): None,
+    ("blanc", "glaire"): None,
+    ("droit", "juste"): None,
+    ("pomme", "pommeau"): None,
+    ("bleu", "craie"): None,
+    ("jus", "café"): None,
+    ("jus", "noir"): None,
+    ("jus", "petit noir"): None,
+    ("boisson", "consommation d'alcool"): None,
+    ("exercice", "année fiscale"): None,
+    ("serviette", "mallette"): None,
+    ("football", "pelote au pied"): None,
+    ("football", "football canadien"): None,
+    ("légume", "jardinage"): None,
+    ("légume", "verdure"): None,
+    ("mouton", "moumoute"): None,
+    ("euro", "balle"): None,
+    ("tomate", "pomme d'amour"): None,
+    ("supermarché", "moyenne surface"): None,
+    ("marron", "noir marron"): None,
+    ("tenir", "se comporter"): None,
+    ("conduire", "se comporter"): None,
+    ("coup", "fois"): None,
+    ("espérer", "attendre"): None,
+    ("espérer", "patienter"): None,
+    ("sauver", "économiser"): None,
+    ("retourner", "remuer"): None,
+    ("poser", "rester"): None,
+    ("ramener", "débarquer"): None,
+    ("protéger", "favoriser"): None,
+    ("prison", "enclos"): None,
+    ("bizarre", "baroque"): None,
+    ("vérifier", "prouver"): None,
+    ("permettre", "consentir"): None,
+    ("permettre", "habiliter"): None,
+    ("erreur", "mauvaise évaluation"): None,
+    ("avocat", "poire d'avocat"): None,
+    ("président", "animateur"): None,
+    ("force", "violence"): None,
+    ("patron", "proxénète"): None,
+    ("lumière", "feu de circulation"): None,
+    ("lumière", "feu tricolore"): None,
+    ("lumière", "phare"): None,
+    ("pire", "mauvais"): None,
+    ("pire", "grave"): None,
+    ("règle", "menstruation"): None,
+    ("club", "bâton"): None,
+    ("fier", "hautain"): None,
+    ("avancer", "dépanner"): None,
+    ("dépêcher", "envoyer"): None,
+    ("but", "point"): None,
+    ("bruit", "ouï-dire"): None,
+    ("membre", "arbalète"): None,
+    ("membre", "article"): None,
+    ("membre", "asperge"): None,
+    ("caméra", "appareil photo"): None,
+    ("image", "vision"): None,
+    ("machine", "voiture"): None,
+    ("machine", "char"): None,
+    ("résultat", "résultat financier"): None,
+    ("sortie", "prise"): None,
+    ("pierre", "immobilier"): None,
+    ("taille", "coupe"): None,
+    ("public", "commun"): None,
+    ("pont", "bridge"): None,
+    ("appareil", "système"): None,
+    ("campagne", "paysage"): None,
+    ("bâtiment", "navire"): None,
+    ("bâtiment", "bateau"): None,
+    ("bâtiment", "vaisseau"): None,
+    ("son", "musique"): None,
+    ("son", "morceau"): None,
+    ("os", "accroc"): None,
+    ("fabriquer", "ficher"): None,
+    ("déménager", "déchirer"): None,
+    ("déménager", "envoyer du pâté"): None,
+    ("déménager", "casser la baraque"): None,
+    ("univers", "domaine"): None,
+    ("ramasser", "se pelotonner"): None,
+    ("style", "aiguille"): None,
+    ("gaz", "essence"): None,
+    ("sourire", "souris"): None,
+    ("malin", "méchant"): None,
+    ("caisse", "voiture"): None,
+    ("singe", "macaque"): None,
+    ("clown", "macaque"): None,
+    ("peinture", "troisième art"): None,
+    ("embêter", "avoir son compte"): None,
+    ("gardien", "baby-sitter"): None,
+    ("aveugle", "miro"): None,
+    ("vomir", "débecter"): None,
+    ("supérieur", "supérieur ou égal"): None,
+    ("inférieur", "inférieur ou égal"): None,
+    ("malheur", "tristesse"): None,
+    ("fini", "complet"): None,
+    ("huile", "gros bonnet"): None,
+    ("huile", "ponte"): None,
+    ("sécher", "brosser"): None,
+    ("sécher", "faire bleu"): None,
+    ("moderne", "avancé"): None,
+    ("collège", "académie"): None,
+    ("collège", "cycle"): None,
+    ("indien", "amérindien"): None,
+    ("indien", "Amérindien"): None,
+    ("pratique", "commun"): None,
+    ("pratique", "quotidien"): None,
+    ("cuisinier", "coq"): None,
+    ("oreiller", "coussin"): None,
+    ("coussin", "oreiller"): None,
+    ("champignon", "maison de crapaud"): None,
+    ("gras", "grossier"): None,
+    ("premièrement", "de un"): None,
+    ("gilet", "pull"): None,
+    ("violon", "violoniste"): None,
+    ("pareil", "quand même"): None,
+    ("doucher", "décourager"): None,
+    ("cafétéria", "café"): None,
+    ("poire", "pigeon"): None,
+    ("poire", "gogo"): None,
+    ("mécanicien", "agent de conduite"): None,
+    ("poêle", "détecteur de métaux"): None,
+    ("embouteillage", "mise en bouteille"): None,
+    ("boucherie", "carnage"): None,
+    ("pastèque", "sein"): None,
+    ("pastèque", "lolo"): None,
+    ("pollution", "profanation"): None,
+    ("pollution", "souillure"): None,
+    ("peureux", "anxieux"): None,
+    ("programmeur", "programmateur"): None,
+    ("gars", "bougre"): None,
+    ("mec", "bougre"): None,
+    ("tromper", "faire une erreur"): None,
+    ("empêcher", "se retenir de"): None,
+    ("jurer", "faire tache"): None,
+    ("attaquer", "ronger"): None,
+    ("attaquer", "détériorer"): None,
+    ("attaquer", "entreprendre"): None,
+    ("tueur", "bourreau"): None,
+    ("bosser", "entraîner"): None,
+    ("bombe", "avion de chasse"): None,
+    ("bombe", "canon"): None,
+    ("filer", "passer"): None,
+    ("produire", "se passer"): None,
+    ("faillir", "In the sense expressing failure"): None,
+    ("piquer", "poindre"): None,
+    ("imbécile", "ariane limoge"): None,
+    ("viser", "regarder"): None,
+    ("violence", "ardeur"): None,
+    ("violence", "fougue"): None,
+    ("déchirer", "assurer"): None,
+    ("repérer", "trouver son chemin"): None,
+    ("plaque", "jeton"): None,
+    ("plaque", "brique"): None,
+    ("plaque", "bâton"): None,
+    ("cependant", "pendant ce temps-là"): None,
+    ("cependant", "tandis que"): None,
+    ("communauté", "Union européenne"): None,
+    ("communauté", "communautés européennes"): None,
+    ("amant", "passionné"): None,
+    ("amant", "friand"): None,
+    ("sauvage", "des champs"): None,
+    ("sauvage", "des prés"): None,
+    ("sauvage", "des bois"): None,
+    ("sauvage", "marron"): None,
+    ("canon", "bombe"): None,
+    ("canon", "avion de chasse"): None,
+    ("bourse", "scrotum"): None,
+    ("poumon", "éponge"): None,
+    ("franc", "entier"): None,
+    ("franc", "complet"): None,
+    ("pompe", "godasse"): None,
+    ("pompe", "chaussure"): None,
+    ("palais", "goût"): None,
+    ("vilain", "cruel"): None,
+    ("cimetière", "cime"): None,
+    ("maîtriser", "asservir"): None,
+    ("maîtriser", "assujettir"): None,
+    ("chauffer", "allumer"): None,
+    ("chauffer", "aguicher"): None,
+    ("définitivement", "assurément"): None,
+    ("définitivement", "certainement"): None,
+    ("assumer", "présumer"): None,
+    ("composer", "transiger"): None,
+    ("compagnon", "mari"): None,
+    ("compagnon", "femme"): None,
+    ("connexion", "identifiant"): None,
+    ("flèche", "tête"): None,
+    ("accoucher", "balancer"): None,
+    ("accoucher", "cracher le morceau"): None,
+    ("surmonter", "couvrir"): None,
+    ("frappe", "bombe"): None,
+    ("frappe", "avion de chasse"): None,
+    ("frappe", "missile"): None,
+    ("gonfler", "saouler"): None,
+    ("gonfler", "peler"): None,
+    ("gonfler", "taper sur le système"): None,
+    ("gonfler", "casser les pieds"): None,
+    ("escroc", "fourbe"): None,
+    ("dominer", "être roi"): None,
+    ("dépôt", "abcès"): None,
+    ("thème", "radical"): None,
+    ("filet", "frein"): None,
+    ("frein", "filet"): None,
+    ("concept", "connaissance"): None,
+    ("brique", "pavé"): None,
+    ("brique", "plaque"): None,
+    ("brique", "bâton"): None,
+    ("brique", "patate"): None,
+    ("conquérir", "surmonter"): None,
+    ("historique", "à marquer d'une pierre blanche"): None,
+    ("gentiment", "en douceur"): None,
+    ("immobilier", "immeuble"): None,
+    ("épais", "lent"): None,
+    ("matelas", "tacos français"): None,
+    ("glaçon", "iceberg"): None,
+    ("veau", "chiot"): None,
+    ("chiot", "veau"): None,
+    ("évier", "lavabo"): None,
+    ("réveillon", "la veille"): None,
+    ("patin", "pantoufle"): None,
+    ("patin", "pelle"): None,
+    ("phoque", "loup de mer"): None,
+    ("incorrect", "vicieux"): None,
+    ("incorrect", "abusif"): None,
+    ("raquette", "palette"): None,
+    ("tartine", "pavé"): None,
+    ("agriculteur", "habitant"): None,
+    ("climatisation", "air climatisation"): None,
+    ("bouilloire", "bouillotte"): None,
+    ("infusion", "décoction"): None,
+    ("surpoids", "obésité"): None,
+    ("échalote", "oignon vert"): None,
+    ("ficher", "faire"): None,
+    ("ficher", "fabriquer"): None,
+    ("piger", "entraver"): None,
+    ("péter", "lâcher une caisse"): None,
+    ("péter", "lâcher une perle"): None,
+    ("péter", "lâcher Médor"): None,
+    ("péter", "lâcher une ruine"): None,
+    ("navrer", "agacer"): None,
+    ("navrer", "contrarier"): None,
+    ("navrer", "fâcher"): None,
+    ("kidnapper", "voler"): None,
+    ("cap", "cible"): None,
+    ("missile", "avion de chasse"): None,
+    ("missile", "bombe"): None,
+    ("missile", "frappe"): None,
+    ("pervers", "porc"): None,
+    ("mal", "laid"): None,
+    ("surprenant", "épatant"): None,
+    ("surprenant", "choquant"): None,
+    ("jalousie", "amarante tricolore"): None,
+    ("jalousie", "fleur de jalousie"): None,
+    ("jalousie", "bouquet parfait"): None,
+    ("jalousie", "bouquet tout fait"): None,
+    ("grange", "magasin"): None,
+    ("vagin", "abricot"): None,
+    ("vagin", "affaire"): None,
+    ("vagin", "amande"): None,
+    ("col", "cou"): None,
+    ("original", "autographe"): None,
+    ("vapeur", "gaz"): None,
+    ("aviser", "voir"): None,
+    ("aviser", "décider"): None,
+    ("recueillir", "gagner"): None,
+    ("résolu", "audacieux"): None,
+    ("résolu", "énergique"): None,
+    ("banal", "communal"): None,
+    ("demeure", "retard"): None,
+    ("apparition", "apparition au bâton"): None,
+    ("apparition", "présence"): None,
+    ("apparition", "présence au bâton"): None,
+    ("artifice", "appareil"): None,
+    ("artifice", "dispositif"): None,
+    ("coco", "carburant"): None,
+    ("coco", "œuf"): None,
+    ("principal", "préfet"): None,
+    ("remords", "j'aurais dû"): None,
+    ("réconcilier", "rajuster"): None,
+    ("alcoolique", "alcoolisé"): None,
+    ("accidentellement", "au hasard"): None,
+    ("préservatif", "bottine"): None,
+    ("spectateur", "regardant"): None,
+    ("global", "globulaire"): None,
+    ("global", "sphérique"): None,
+    ("enseigne", "couleur"): None,
+    ("chauve-souris", "souris chaude"): None,
+    ("claque", "shoe claque"): None,
+    ("bourreau", "taule"): None,
+    ("pétard", "bombe"): None,
+    ("sentier", "route"): None,
+    ("coquille", "bourdon"): None,
+    ("coquille", "mastic"): None,
+    ("recherché", "fréquenté"): None,
+    ("recherché", "suivi"): None,
+    ("camer", "se gbaner"): None,
+    ("renouveler", "se réinventer"): None,
+    ("contravention", "fait de contrevenir à quelque chose"): None,
+    ("exagérer", "charier"): {"term": "charrier", "register": "familier"},
+    ("baby-sitter", "gardien m"): {"term": "gardien", "region": "qc"},
+    ("tong", "gougonne"): {"term": "gougoune", "register": "familier", "region": "qc"},
+    # 1.0.2 review. Synonyms from a sense the card doesn't show (« bise » on « bec », a beak), other
+    # things (« étable » for « écurie ») and a slur (« newfie »).
+    ("débrouiller", "se démerder"): None,
+    ("débrouiller", "tirer son plan"): None,
+    ("obliger", "devoir"): None,
+    ("élargir", "grandir"): None,
+    ("caoutchouc", "gomme"): None,
+    ("caoutchouc", "imperméable"): None,
+    ("niaiseux", "newfie"): None,
+    ("baraque", "armoire à glace"): None,
+    ("cafard", "bigot"): None,
+    ("cafard", "hypocrite"): None,
+    ("bec", "bise"): None,
+    ("bec", "bisou"): None,
+    ("station-service", "poste à gaz"): None,
+    ("veille", "le réveillon"): None,
+    ("débile", "débile mental"): None,
+    ("téton", "mamelle"): None,
+    ("écurie", "étable"): None,
+    ("limousine", "berline"): None,
+    ("vibrer", "faire vibrer"): None,
+    ("menacer", "proférer des menaces à l'encontre de"): None,
+    ("bridge", "pont"): None,
+    ("ridicule", "absurde"): None,
+    ("maîtriser", "commander"): None,
+    ("pétard", "flingue"): None,
+    # Opposites that are no word in use (« inimportance », « télédécharger »), belong to a technical
+    # sense (« coda » for « attaque », « vivace » for « annuel ») or are no opposite (« prêter » for « louer »).
+    ("là", "ici"): None,
+    ("ami", "antagoniste"): None,
+    ("ami", "contradicteur"): None,
+    ("droit", "non-droit"): None,
+    ("probablement", "improbablement"): None,
+    ("lumière", "ténèbre"): None,
+    ("attaque", "coda"): None,
+    ("attaque", "noyau"): None,
+    ("noyau", "attaque"): None,
+    ("noyau", "coda"): None,
+    ("silence", "cacophonie"): None,
+    ("silence", "mélodie"): None,
+    ("espoir", "désespérance"): None,
+    ("importance", "inimportance"): None,
+    ("calme", "agitation"): None,
+    ("calme", "turbulence"): None,
+    ("supérieur", "strictement inférieur"): None,
+    ("inférieur", "strictement supérieur"): None,
+    ("sauvage", "anthropisé"): None,
+    ("limiter", "illimiter"): None,
+    ("télécharger", "télédécharger"): None,
+    ("casse", "non-casse"): None,
+    ("belle-mère", "parâtre"): None,
+    ("aîné", "puîné"): None,
+    ("annuel", "pérenne"): None,
+    ("annuel", "vivace"): None,
+    ("maladroit", "dextre"): None,
+    ("tactique", "atactique"): None,
+    ("générosité", "ingénérosité"): None,
+    ("inonder", "exonder"): None,
+    ("transparent", "faux-ami"): None,
+    ("embarquement", "désembarquement"): None,
+    ("lettre", "esprit"): None,
+    ("dos", "tranchant"): None,
+    ("louer", "prêter"): None,
+    ("immeuble", "meuble"): None,
+    ("doux", "raide"): None,
+    ("raide", "doux"): None,
+    ("policier", "criminel"): None,
+    ("policier", "prisonnier"): None,
+    ("malin", "bénin"): None,
+    ("guerre", "non-violence"): None,
+    ("mêler", "purifier"): None,
+    ("féroce", "humain"): None,
+    ("utilisé", "inusité"): None,
+    ("crédible", "incroyable"): None,
+    ("break", "berline"): None,
+    ("finale", "initiale"): None,
+    ("triste", "béat"): None,
+    ("triste", "bienheureux"): None,
+    ("triste", "comblé"): None,
+    ("long", "bas"): None,
+    ("long", "étroit"): None,
+    # Synonyms from another sense of the word, crude ones, and words from regions the app does not cover.
+    ("accordeur", "accordoir"): None,
+    ("accoster", "juxtaposer"): None,
+    ("albanais", "skypétare"): None,
+    ("anus", "antre"): None,
+    ("avancement", "avant-toit"): None,
+    ("boute-en-train", "agaceur"): None,
+    ("boute-en-train", "souffleur"): None,
+    ("candeur", "franchise"): None,
+    ("candeur", "honnêteté"): None,
+    ("candide", "franc"): None,
+    ("candide", "honnête"): None,
+    ("chapon", "rascasse rouge"): None,
+    ("charbonnier", "morue charbonnière"): None,
+    ("charpentier", "menuisier"): None,
+    ("chouchou", "chayote"): None,
+    ("clebs", "SDF"): None,
+    ("consul", "échevin"): None,
+    ("conversion", "dérivation zéro"): None,
+    ("copuler", "baiser"): None,
+    ("daiquiri", "ti-punch"): None,
+    ("demi-dieu", "héros"): None,
+    ("doudou", "doudoune"): None,
+    ("dressé", "en érection"): None,
+    ("droitier", "droitiste"): None,
+    ("débardeur", "chemisette"): None,
+    ("débardeur", "finette"): None,
+    ("décalage", "timeshifting"): None,
+    ("décarcasser", "se casser le cul"): None,
+    ("déceler", "se montrer"): None,
+    ("déguerpir", "embêter"): None,
+    ("démocratique", "républicain"): None,
+    ("dénoter", "détonner"): None,
+    ("dénoter", "faire tache"): None,
+    ("dénoter", "jurer"): None,
+    ("détonner", "dénoter"): None,
+    ("enjouer", "mettre en joue"): None,
+    ("enjouer", "viser"): None,
+    ("fellation", "gâterie"): None,
+    ("fellation", "pipe"): None,
+    ("fellation", "plume"): None,
+    ("fellation", "pompier"): None,
+    ("flaque", "gouille"): None,
+    ("frivole", "vain"): None,
+    ("glouglou", "gloussement"): None,
+    ("gourer", "douter"): None,
+    ("gourer", "méfier"): None,
+    ("gousse", "légume"): None,
+    ("grenadier", "migrainier"): None,
+    ("guimbarde", "campurgne"): None,
+    ("imprégner", "féconder"): None,
+    ("imprégner", "inséminer"): None,
+    ("inaudible", "audible"): None,
+    ("incessamment", "sans cesse"): None,
+    ("inséminer", "enspermer"): None,
+    ("inversion", "déviance"): None,
+    ("inévitablement", "certainement"): None,
+    ("jalon", "bornoyer"): None,
+    ("limier", "tayau"): None,
+    ("lombric", "lèche"): None,
+    ("loucher", "avoir un œil qui dit merde à l'autre"): None,
+    ("loupe", "flemme"): None,
+    ("lèche-bottes", "lèche-cul"): None,
+    ("lécheur", "lèche-cul"): None,
+    ("mah-jong", "tuile"): None,
+    ("mangeable", "that can be eaten without harm"): None,
+    ("massue", "quille"): None,
+    ("masturbation", "manualisation"): None,
+    ("merlan", "coiffeur"): None,
+    ("merlan", "perruquier"): None,
+    ("merle", "estorneau"): None,
+    ("motte", "mont de Vénus"): None,
+    ("muer", "dumer"): None,
+    ("mule", "bouletteux"): None,
+    ("nord-américain", "canado-américain"): None,
+    ("nougat", "fusil"): None,
+    ("obsolète", "redondant"): None,
+    ("obsolète", "superflu"): None,
+    ("perdrix", "caille"): None,
+    ("petiot", "menuet"): None,
+    ("pinot", "açaï"): None,
+    ("pinot", "palmier pinot"): None,
+    ("piquant", "froid"): None,
+    ("piquant", "glacé"): None,
+    ("piton", "clou"): None,
+    ("polystyrène", "frigolite"): None,
+    ("polystyrène", "sagex"): None,
+    ("pommeau", "pommette"): None,
+    ("prospérité", "pérennité"): None,
+    ("pâture", "savanne"): None,
+    ("quiche", "gifle"): None,
+    ("quiche", "ouiche"): None,
+    ("rajuster", "réconcilier"): None,
+    ("recroqueviller", "racrapoter"): None,
+    ("regardant", "à cheval"): None,
+    ("retracer", "se rappeler"): None,
+    ("roc", "tour"): None,
+    ("rogne", "gale"): None,
+    ("roseau", "sagne"): None,
+    ("rouspéter", "disputer"): None,
+    ("rouspéter", "gronder"): None,
+    ("réclame", "avertissement"): None,
+    ("résignation", "démission"): None,
+    ("réticence", "aposiopèse"): None,
+    ("sauterelle", "fausse équerre"): None,
+    ("selle", "chaise percée"): None,
+    ("selle", "soutadaire"): None,
+    ("socialisme", "phase inférieure du communisme"): None,
+    ("socialisme", "première phase du communisme"): None,
+    ("softball", "balle de balle de molle"): None,
+    ("softball", "balle de balle-molle"): None,
+    ("sultan", "soudan"): None,
+    ("svelte", "dégagé"): None,
+    ("synthèse", "analyse"): None,
+    ("sécrétion", "-rrhée"): None,
+    ("toque", "scutellaire"): None,
+    ("ultérieurement", "finalement"): None,
+    ("ultérieurement", "à la fin"): None,
+    ("ultérieurement", "à terme"): None,
+    ("vanner", "déconner"): None,
+    ("velours", "héliotrope argenté"): None,
+    ("vieillesse", "ancienneté"): None,
+    ("zizi", "zouzou"): None,
+    ("écrevisse", "cancre"): None,
+    ("édit", "oukase/ukase"): None,
+    ("épiler", "dépiler"): None,
+    ("étoffer", "confectionner"): None,
+    ("étoffer", "farcir"): None,
+    ("vitre", "verre"): {"term": "verre"},
+}
+# Examples are left out when the English swears or the French uses a word from tools/unlisted.tsv,
+# so cards a child may see stay clean. The swearing words themselves are unlisted cards.
+SWEARING = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|cunt|dick|cock|pussy|arse\w*|asshole|bastard|whore|slut|piss\w*|"
+                      r"bollocks|wank\w*|tits?|boobs?|twat|crap\w*|damn\w*|goddamn|bloody|penis|horny)\b", re.IGNORECASE)
+UNLISTED_TERMS = {line.split("#", 1)[1].split("(")[0].strip()
+                  for line in (Path(__file__).with_name("unlisted.tsv")).read_text(encoding="utf-8").splitlines()
+                  if line.strip() and not line.startswith("#") and "#" in line} - {"a", "baiser", "cochon", "monté"}
+# (Those four have a listed homograph: a, avoir; un baiser, a kiss; un cochon, a pig; monté, climbed.)
+WORD = re.compile(r"[a-zàâäçéèêëîïôöùûüÿœæ]+")
+
+
+def swears(fr, en):
+    return bool(SWEARING.search(en)) or any(w in UNLISTED_TERMS for w in WORD.findall(fr.lower()))
+
+
+# Synonyms no longer in use, such as « aéroplane » for « avion ».
+OLD_TAGS = {"obsolete", "archaic"}
+RARE_TAGS = {"slang", "colloquial", "dated", "regional", "dialectal", "Quebec", "Louisiana", "Belgium", "Switzerland", "Africa"}
+REGISTERS = [
+    ({"vulgar"}, "vulgaire"),
+    ({"slang"}, "populaire"),
+    ({"colloquial", "informal", "familiar"}, "familier"),
+    ({"literary", "poetic"}, "littéraire"),
+    ({"formal"}, "soutenu"),
+]
+QUEBEC = {"Quebec", "Canada", "North-America", "Canadian"}
+FRANCE = {"France", "Europe", "European"}
+# Places the app doesn't teach: in Louisiana « espoir » is also a boyfriend and « drapeau » a nappy.
+OTHER_REGIONS = {"Louisiana", "Cajun", "Acadia", "Missouri", "Belgium", "Switzerland", "Luxembourg", "Africa",
+                 "Southern-Africa", "Morocco", "Algeria", "Tunisia", "Maghreb", "Congo", "Rwanda", "Burundi",
+                 "Cameroon", "Senegal", "Ivory-Coast", "Haiti", "Antilles", "Réunion", "New-Caledonia", "Lebanon",
+                 "Vietnam", "Lyon", "Marseille", "Toulouse", "Alsace", "Lorraine", "Normandy", "Picardy",
+                 "Brittany", "Provence"}
+DIALECT = {"dialectal", "regional"}
+
+
+def elsewhere(tags):
+    return bool(tags & (OTHER_REGIONS | DIALECT)) and not tags & (QUEBEC | FRANCE)
+
+
+def other_region(sense):
+    """A sense only used where the app doesn't teach. Wiktionary's region tags also spread from the
+    headword line (« poison m or (Louisiana) f ») to every sense, so the sense's own label decides."""
+    if not elsewhere(set(sense.get("tags", []))):
+        return False
+    label = re.match(r"\(([^)]*)\)", (sense.get("raw_glosses") or [""])[0])
+    if not label or "also" in label.group(1) or "especially" in label.group(1):
+        return False
+    label = label.group(1).replace("-", " ")
+    return (any(r.replace("-", " ") in label for r in OTHER_REGIONS)
+            or (any(d in label for d in DIALECT) and " or " not in label))
+
+
+def slug(text):
+    text = unicodedata.normalize("NFD", text.lower())
+    text = "".join(c for c in text if unicodedata.category(c) != "Mn").replace("œ", "oe").replace("æ", "ae")
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+# The shipped deck keeps its few crude words unlisted (tools/unlisted.tsv) so that nobody's progress is
+# lost. Words added with --extend are new, so a crude one is simply left out, and a crude extra
+# meaning of an innocent word is dropped (astiquer is to polish, not the slang sense).
+CRUDE_EN = re.compile(
+    r"\b(fuck\w*|shit\w*|cunt\w*|wank\w*|dick|arse\w*|ass|asshole\w*|pussy|bitch\w*|bastard\w*|"
+    r"piss\w*|penis\w*|testic\w*|sodomi\w*|dildo\w*|clit\w*|whore\w*|tits|titty|boobs?|schlong|willy|"
+    r"shag\w*|knockers|bugger\w*|prostitut\w*|sexual\w*|sexy|retard\w*|scumbag|jerk off|bone)\b",
+    re.IGNORECASE,
+)
+SKIP_NEW = {"chaude-pisse", "tapiner"}
+
+
+def crude_terms():
+    path = Path(__file__).resolve().parent / "profanity_terms.txt"
+    return {line.strip() for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.startswith("#")}
+
+
+def clean_new(entry, crude):
+    """A new word without its crude meanings, or None when nothing decent is left of it."""
+    registers = entry.get("register")
+    registers = [registers] if isinstance(registers, str) else (registers or [])
+    term = re.sub(r"^(se |s['’])", "", entry["term"])
+    if "vulgaire" in registers or term in crude or term in SKIP_NEW:
+        return None
+    entry["en"] = [g.replace(" — ", ": ") for g in entry["en"] if not CRUDE_EN.search(g)]
+    if not entry["en"]:
+        return None
+    for key in ("synonyms", "antonyms"):
+        if key in entry:
+            entry[key] = [w for w in entry[key] if re.sub(r"^(se |s['’])", "", w["term"]) not in crude]
+            if not entry[key]:
+                del entry[key]
+    if "examples" in entry:
+        entry["examples"] = [x for x in entry["examples"] if not CRUDE_EN.search(x["en"])
+                             and not set(re.findall(r"[\w’'-]+", x["fr"].lower())) & crude]
+        if not entry["examples"]:
+            del entry["examples"]
+    return entry
+
+
+def level_for(rank):
+    for limit, level in LEVELS:
+        if rank <= limit:
+            return level
+    return "C2"
+
+
+def register_for(tags):
+    for keys, label in REGISTERS:
+        if keys & tags:
+            return label
+    return None
+
+
+def region_for(tags):
+    if tags & QUEBEC:
+        return "qc"
+    if tags & FRANCE:
+        return "fr"
+    return None
+
+
+def read_lexique(path):
+    lemmas = {}
+    genders = defaultdict(set)
+    with open(path, encoding="utf-8") as f:
+        rows = csv.reader(f, delimiter="\t")
+        next(rows)
+        for row in rows:
+            lemma, cgram, genre, freq_lemma = row[3], row[4], row[6], row[11]
+            if cgram not in POS or not lemma.isalpha() and "-" not in lemma and "'" not in lemma:
+                continue
+            if lemma[0].isupper() or any(ch.isdigit() for ch in lemma):
+                continue
+            key = (lemma, cgram)
+            freq = float(freq_lemma or 0)
+            lemmas[key] = max(lemmas.get(key, 0.0), freq)
+            if cgram == "NOM" and row[0] == lemma and genre:
+                genders[lemma].add(genre)
+    ranked = sorted(lemmas.items(), key=lambda kv: -kv[1])
+    return [(lemma, cgram) for (lemma, cgram), _ in ranked], genders
+
+
+def read_fixes(path):
+    fixes = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                lemma, pos, glosses = line.split("\t")
+                fixes[(lemma, pos)] = [g.strip() for g in glosses.split(";")]
+    return fixes
+
+
+FIXES = read_fixes(Path(__file__).with_name("frequency_fixes.tsv"))
+
+
+def read_kaikki(path, wanted):
+    """Wiktionary entries for the wanted (lemma, pos) pairs, and the œ spellings of lemmas Lexique writes with "oe"."""
+    entries = defaultdict(list)
+    spelled = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            d = json.loads(line)
+            word, pos = d.get("word") or "", d.get("pos")
+            key = (word, pos)
+            if key in wanted:
+                entries[key].append(d)
+            elif "œ" in word and (word.replace("œ", "oe"), pos) in wanted:
+                # Lexique spells sœur, cœur and œil as soeur, coeur and oeil: without this they never match.
+                entries[(word, pos)].append(d)
+                spelled[word.replace("œ", "oe")] = word
+    return entries, spelled
+
+
+# Wiktionary writes some senses as sentences, with a capital: « A mental representation », « to pant (To
+# breathe heavily) ». A meaning starts in lower case unless its first word is a name (« Monday », « French »),
+# so these first words lose their capital, at the start of a meaning and of a bracket.
+PLAIN_FIRST_WORDS = set("""
+    A An To One Any Some Something Someone The Its Which Either Having Relating Related Relative Pertaining
+    Very Extremely Exceedingly Emotionally Physically Specifically Originally Without Action Acting Ensuing
+    Large Strong Style Situation Circulation Television Chaste Supply Set Line Sound Bottle Indignation
+    Intensitive Similar Savings Worthy Incapable Supporter Unable Done Figurative Borne Torture Identifiable
+    Intermittent Water Telecommunication Full Marked Cool Doll Taking Distributed Area Division Word Plot
+    Loose Military Pre-1990 Thoroughbred Mafioso Hell Heaven Passion Patronage Gibbon Halo Chicane Reflexive
+""".split())
+FIRST_WORD = re.compile(r"(^|^\([^()]*\) |\()([A-Z][\w-]*)(?=[\s,:;)]|$)")
+
+
+def plain_capitals(gloss):
+    """« To embark (upon) » -> « to embark (upon) »; « Monday » and « German (the German language) » keep their names."""
+    def lower(m):
+        word = m.group(2)
+        return m.group(1) + (word[0].lower() + word[1:] if word in PLAIN_FIRST_WORDS else word)
+
+    # Twice: « (Reflexive) To lose » has a capital in its bracket and one after it.
+    return FIRST_WORD.sub(lower, FIRST_WORD.sub(lower, gloss))
+
+
+def clean_gloss(gloss):
+    """Drop Wiktionary's long bracketed explanations: « error (the condition of one who…) » -> « error »."""
+    gloss = plain_capitals(gloss)
+    gloss = re.sub(r"\s*\([^()]{25,}\)", "", gloss).strip(" ;,")
+    # Notes to the dictionary's reader, not meanings: « promise (all meanings) », « (see usage notes) ».
+    gloss = ALL_SENSES.sub("", gloss).strip(" ;,")
+    if len(gloss) > MAX_GLOSS:
+        cut = max(gloss.rfind(",", 0, MAX_GLOSS), gloss.rfind(";", 0, MAX_GLOSS))
+        if cut > 0:
+            gloss = gloss[:cut]
+    # A cut inside a bracket leaves it open: « subtitle (textual versions of the dialogue in films ».
+    while gloss.count("(") > gloss.count(")"):
+        gloss = gloss[: gloss.rfind("(")].strip(" ;,")
+    # Some senses are written as sentences: « a computer, a computing device. ». « etc. » keeps its stop.
+    if gloss.endswith(".") and not gloss.endswith("etc.") and not gloss.endswith(".."):
+        gloss = gloss[:-1].rstrip()
+    return gloss
+
+
+def pronominal(lemma, entries):
+    """« absenter » -> « s'absenter » when Wiktionary has no non-reflexive sense at all."""
+    senses = [s for d in entries for s in d.get("senses", []) if s.get("glosses")]
+    if lemma not in PRONOMINAL and (not senses or not all("reflexive" in s.get("tags", []) for s in senses)):
+        return lemma
+    if lemma[0] in "aeiouéèêâîôûy" or (lemma[0] == "h" and lemma not in H_ASPIRE):
+        return "s'" + lemma
+    return "se " + lemma
+
+
+def usable(sense):
+    tags = set(sense.get("tags", []))
+    return (sense.get("glosses") and not (tags & SKIP_TAGS) and not other_region(sense)
+            and not sense.get("form_of") and not sense.get("alt_of"))
+
+
+def alternatives(items, term, limit):
+    out, seen = [], {term}
+    for item in items:
+        word = item.get("word", "").strip()
+        if not word or word in seen or len(word) > 40:
+            continue
+        seen.add(word)
+        tags = set(item.get("tags", []))
+        if tags & OLD_TAGS or "vulgar" in tags or word in UNLISTED_TERMS or elsewhere(tags) \
+                or SYNONYM_FIXES.get((term, word), word) is None:
+            continue
+        if (term, word) in SYNONYM_FIXES:
+            fixed = SYNONYM_FIXES[(term, word)]
+            if fixed["term"] not in seen:
+                seen.add(fixed["term"])
+                out.append(dict(fixed))
+            if len(out) == limit:
+                break
+            continue
+        alt = {"term": word}
+        register = register_for(tags)
+        region = region_for(tags)
+        if register:
+            alt["register"] = register
+        if region:
+            alt["region"] = region
+        out.append(alt)
+        if len(out) == limit:
+            break
+    return out
+
+
+def head_gender(entry, lemma):
+    for head in entry.get("head_templates", []):
+        text = head.get("expansion", "")
+        if not text.startswith(lemma):
+            continue
+        rest = text[len(lemma):].strip()
+        if rest.startswith("by sense") or re.match(r"^m or f\b", rest) or re.match(r"^f or m\b", rest):
+            return "mf"
+        m = re.match(r"^(m|f)( pl)?\b", rest)
+        if m:
+            return m.group(1) + ("pl" if m.group(2) else "")
+    return None
+
+
+def noun_gender(lemma, kaikki, lexique):
+    """Pick the main gender and the dictionary entries that go with it.
+
+    Homographs such as le poêle / la poêle get one card for the main word and
+    a note about the other. Wiktionary lists homographs in no particular order,
+    so the entry with the most senses is taken as the main one.
+    """
+    main, note, entries = sourced_gender(lemma, kaikki, lexique)
+    # Only the gender changes: the card keeps the senses the sources' own gender picked.
+    return ("mf", None, entries) if lemma in EITHER_GENDER else (main, note, entries)
+
+
+def sourced_gender(lemma, kaikki, lexique):
+    single = next(iter(lexique)) if len(lexique) == 1 and lexique <= {"m", "f"} else None
+    tagged = [(head_gender(d, lemma), d) for d in kaikki]
+    if lemma in MAIN_GENDER:
+        main = MAIN_GENDER[lemma]
+        tagged.sort(key=lambda t: t[0] != main)
+        ranked = [t for t in tagged if t[0]]
+        return main, other_note(lemma, main, ranked), [d for g, d in tagged if not g or g == main or main == "mf"]
+    if not any(g for g, _ in tagged):
+        return single or ("mf" if lexique else None), None, kaikki
+    first = next((x for d in kaikki for x in d.get("senses", []) if usable(x)), None)
+    if first and "by-personal-gender" in first.get("tags", []):
+        return "mf", None, kaikki
+    if single:
+        return single, None, [d for g, d in tagged if not g or g[0] == single] or kaikki
+    def weight(item):
+        return len([x for x in item[1].get("senses", []) if usable(x)])
+    ranked = sorted([t for t in tagged if t[0]], key=weight, reverse=True)
+    main = ranked[0][0]
+    same = [d for g, d in tagged if not g or g == main or main == "mf"]
+    return main, other_note(lemma, main, ranked), same
+
+
+def other_note(lemma, main, ranked):
+    if lemma in NO_NOTE:
+        return None
+    note = None
+    other = next(((g, d) for g, d in ranked if g != main and g != "mf" and main != "mf" and g[0] != main[0]), None)
+    if other:
+        gloss = next((x["glosses"][-1] for x in other[1].get("senses", [])
+                      if usable(x) and not set(x.get("tags", [])) & (OFFENSIVE | RARE_TAGS)), None)
+        if gloss and len(gloss) <= 60:
+            article = "la" if other[0].startswith("f") else "le"
+            if lemma[0] in "aeiouéèêhâîôû":
+                article = "l’"
+            note = f"Also {'feminine' if other[0].startswith('f') else 'masculine'}: {article}{'' if article.endswith('’') else ' '}{lemma} means “{gloss}”."
+    return note
+
+
+def dialogue(en):
+    """English has no dialogue dash: « A. — B. » becomes 'A.' 'B.'. Any other dash: None, skip it."""
+    if "—" not in en:
+        return en
+    turns = [t.strip() for t in re.split(r"\s*—\s*", en) if t.strip()]
+    if len(turns) == 2 and all(t[-1] in ".!?…" for t in turns):
+        return " ".join(f"'{t}'" for t in turns)
+    return None
+
+
+def examples_for(senses, keep=lambda example: True):
+    """Wiktionary's own usage examples, two at most, of those [keep] accepts. Quotations from books and
+    songs are left out: they aren't Wiktionary's to license, they lose their source here, and many use
+    old spelling."""
+    examples = []
+    for s in senses:
+        for ex in s.get("examples", []):
+            fr, en = ex.get("text", "").strip(), (ex.get("english") or ex.get("translation") or "").strip()
+            if ex.get("type") == "quotation" or not fr or not en or "\n" in fr + en or "please add" in en:
+                continue
+            # Brackets are Wiktionary's notes: « 45 [quarante-cinq] », « […] ».
+            if "[" in fr or (ENGLISH_WORDS.search(fr) and not FRENCH_WORDS.search(fr)):
+                continue
+            en = dialogue(en)
+            if not en:
+                continue
+            fixed = fix_example({"fr": fr, "en": en})
+            if fixed and len(fr) <= 140 and len(en) <= 160 and not swears(fr, en) and keep(fixed):
+                examples.append(fixed)
+            if len(examples) == 2:
+                return examples
+    return examples
+
+
+# Notes for nouns whose everyday meaning is the plural one, kept with the gloss fixes in frequency_fixes.tsv.
+PLURAL_NOTES = {
+    "lunette": "For glasses, French uses the plural: des lunettes, mes lunettes de soleil.",
+    "économie": "Faire des économies: to save money.",
+}
+# Notes on a card that teaches a harmless meaning of a word that is an insult elsewhere.
+WARNING_NOTES = {
+    "gosse": "In Québec, « gosse » is a vulgar word for a testicle: say « enfant » or « jeune » there.",
+    "tapette": "Said of a person, « tapette » is a homophobic slur, and a strong one in Québec. "
+               "For the tool, « une tapette à mouches » is always safe.",
+    "bamboula": "Said of a person, « bamboula » is a racist slur.",
+    "chien": "« Une chienne » is a female dog; said of a woman, it is a vulgar insult.",
+    "chatte": "« Un chat » is the usual word for any cat. « Chatte » is also vulgar slang for the vulva, "
+              "so take care with it out of context.",
+}
+
+
+def grammar_meanings():
+    """The first meaning of each word in grammar.json: « neuf » is nine before it is brand new."""
+    words = json.loads((DECK_DIR / "grammar.json").read_text(encoding="utf-8")).get("words", [])
+    # A bracket naming a region stays: « pis » for « puis » is Québec speech only.
+    return {w["term"].lower(): re.sub(r"\s*\((?![^)]*Québec)[^)]*\)", "", w["en"]).split(";")[0].strip()
+            for w in words if w.get("term") and w.get("en")}
+
+
+# Cards for a rarer word spelled like a grammar word: the card says so, or a learner who looks up
+# « mille » meets only "mile". Adverbs and prepositions with the same meaning need no note.
+GRAMMAR_HOMOGRAPH_POS = {"nom", "adjectif"}
+
+
+def grammar_note(entry, meanings):
+    meaning = meanings.get(entry["term"].lower())
+    if not meaning or entry.get("pos") not in GRAMMAR_HOMOGRAPH_POS or meaning in entry["en"][0]:
+        return
+    note = f"Also the grammar word « {entry['term']} »: {meaning}."
+    entry["notes"] = f"{entry['notes']} {note}" if entry.get("notes") else note
+
+
+def build_entry(lemma, cgram, rank, kaikki, genders):
+    gender, note = None, None
+    if cgram == "NOM":
+        gender, note, kaikki = noun_gender(lemma, kaikki, genders.get(lemma, set()))
+        gender = USUAL_GENDER.get(lemma, gender)
+    senses = [s for d in kaikki for s in d.get("senses", []) if usable(s)]
+    if not senses:
+        return None
+    if set(senses[0].get("tags", [])) & (OFFENSIVE - {"vulgar"}):
+        return None
+    senses = senses[:1] + [s for s in senses[1:] if not set(s.get("tags", [])) & OFFENSIVE]
+    glosses = []
+    for s in senses:
+        gloss = clean_gloss(s["glosses"][-1].strip())
+        if gloss and len(gloss) <= MAX_GLOSS and not NOT_A_GLOSS.match(gloss) and gloss not in glosses:
+            glosses.append(gloss)
+        if len(glosses) == 3:
+            break
+    fix = FIXES.get((lemma, POS[cgram][1]))
+    if fix:
+        glosses = fix[:4]
+    if not glosses:
+        return None
+
+    first_tags = set(senses[0].get("tags", []))
+    entry = {
+        "id": f"lx-{slug(lemma)}-{POS[cgram][0]}",
+        # Lexique lists a few set phrases as one lemma (à l'improviste, d'ores et déjà).
+        "type": "expression" if " " in lemma else "word",
+        "level": level_for(rank),
+        "term": pronominal(lemma, kaikki) if cgram == "VER" else CAPITALISED.get(lemma, lemma),
+        "en": glosses,
+        "pos": POS[cgram][1],
+        "rank": rank,
+    }
+    if cgram == "NOM":
+        if gender:
+            entry["gender"] = gender
+        if note:
+            entry["notes"] = note
+        for extra in (PLURAL_NOTES.get(lemma), WARNING_NOTES.get(lemma)):
+            if extra:
+                entry["notes"] = f"{entry['notes']} {extra}" if entry.get("notes") else extra
+    register = REGISTER_FIXES.get((lemma, POS[cgram][1])) or register_for(first_tags)
+    if register and (lemma, POS[cgram][1]) not in NO_REGISTER:
+        entry["register"] = register
+    regions = {region_for(set(s.get("tags", []))) for s in senses[:3]}
+    if regions == {"qc"} and (lemma, POS[cgram][1]) not in NO_REGION:
+        entry["region"] = "qc"
+
+    # Examples for the meanings on the card come first.
+    shown = [s for s in senses if clean_gloss(s["glosses"][-1].strip()) in glosses]
+    # Only examples that show one of the card's first meanings (see fit_examples.py).
+    fitting = lambda x: fit_examples.fits(glosses, x, lemma)
+    examples = examples_for(shown + [s for s in senses if s not in shown], fitting) if lemma not in NO_EXAMPLES else []
+    if examples:
+        entry["examples"] = examples
+
+    syn = alternatives([x for s in senses for x in s.get("synonyms", [])] + [x for d in kaikki for x in d.get("synonyms", [])], lemma, 4)
+    ant = alternatives([x for s in senses for x in s.get("antonyms", [])] + [x for d in kaikki for x in d.get("antonyms", [])], lemma, 3)
+    if syn and lemma not in NO_SYNONYMS:
+        entry["synonyms"] = syn
+    if ant:
+        entry["antonyms"] = ant
+    entry["tags"] = ["fréquence"]
+    return entry
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("lexique")
+    parser.add_argument("kaikki")
+    parser.add_argument("--limit", type=int, default=20000)
+    parser.add_argument("--version", type=int, default=1)
+    parser.add_argument("--extend", action="store_true",
+                        help="keep the shipped entries as they are and add new words after them, up to --limit in all")
+    args = parser.parse_args()
+
+    ranked, genders = read_lexique(args.lexique)
+    core = json.loads((DECK_DIR / "core.json").read_text(encoding="utf-8"))
+    core_terms = {e["term"] for e in core["entries"]}
+
+    out = DECK_DIR / "frequency.json"
+    shipped = json.loads(out.read_text(encoding="utf-8"))["entries"] if args.extend else []
+    # A new word must not take an id that has ever meant something else, nor repeat a word another
+    # deck already has (topic cards keep their own ids, so the word stays there).
+    taken = {e["id"] for e in shipped}
+    registry = json.loads((DECK_DIR / "ids.json").read_text(encoding="utf-8"))["entries"]
+    taken |= set(registry.get("retired", [])) | set(registry.get("renamed", {}))
+    other_words = set()
+    if args.extend:
+        for name in ("core.json", "topics.json"):
+            for e in json.loads((DECK_DIR / name).read_text(encoding="utf-8"))["entries"]:
+                other_words.add(e["term"].lower())
+        other_words |= {e["term"].lower() for e in shipped}
+
+    candidates = [(l, c) for l, c in ranked if l not in core_terms][: args.limit * 2]
+    wanted = {(l, POS[c][0]) for l, c in candidates}
+    kaikki, spelled = read_kaikki(args.kaikki, wanted)
+    for plain, proper in spelled.items():
+        genders[proper] = genders.get(plain, set())
+    candidates = [(spelled.get(l, l), c) for l, c in candidates]
+
+    entries, ids = [], set()
+    added = []
+    crude = crude_terms() if args.extend else set()
+    meanings = grammar_meanings()
+    for lemma, cgram in candidates:
+        found = kaikki.get((lemma, POS[cgram][0]))
+        if not found:
+            continue
+        entry = build_entry(lemma, cgram, len(entries) + 1, found, genders)
+        if not entry or entry["id"] in ids:
+            continue
+        # Merged (ids.json "renamed") and retired cards stay gone; IdRegistryTest fails if one comes back.
+        if not args.extend and entry["id"] in taken:
+            continue
+        ids.add(entry["id"])
+        grammar_note(entry, meanings)
+        entries.append(entry)
+        if args.extend and entry["id"] not in taken and entry["term"].lower() not in other_words:
+            if clean_new(entry, crude):
+                added.append(entry)
+        if len(shipped) + len(added) >= args.limit if args.extend else len(entries) == args.limit:
+            break
+    if args.extend:
+        # New words go after the shipped ones in the file and keep the rank and level of this build;
+        # rank only orders words within a level, so it may sit beside a shipped word's rank.
+        entries = shipped + added
+
+    deck = {
+        "id": "frequency",
+        "version": args.version,
+        "name": "Most frequent words",
+        "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); "
+        "glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
+        "entries": entries,
+    }
+    if args.extend:
+        out.write_text(json.dumps(deck, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    else:
+        out.write_text(json.dumps(deck, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"{len(entries)} entries -> {out} ({out.stat().st_size // 1024} KiB)", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,78 @@
+# The same sentence said by a woman or to a woman (or by or to a group of women), for sentence
+# cards whose English doesn't say who speaks or is spoken to: build_sentences.py adds it to the
+# card's other right answers, after the other "you" of tools/sentence_address.tsv. A card with both
+# gets each mix here (« Je suis prête, et vous ? »). A card written in the feminine gets the
+# masculine (« Je suis infirmier »). Vous meaning a group of women takes the feminine plural
+# (« Vous n'êtes pas obligées de venir »).
+# Left out on purpose: cards whose English says who it is ("(to a woman)", "(a girl)", "(two
+# women)"), and a "you" nobody knows (« Qui que vous soyez, vous êtes le bienvenu », or « les
+# bienvenus » for several). Where « on » or « nous » means a group the speaker is in, women say the
+# feminine, set phrases included (« On n'est pas sorties de l'auberge »).
+# card id<TAB>other form
+ls-a1-introduce-je-suis-anglais-je-viens-de	Je suis anglaise. Je viens de Londres.
+ls-a1-verbs-je-suis-pret-et-toi	Je suis prête, et toi ?
+ls-a1-verbs-je-suis-pret-et-toi	Je suis prête, et vous ?
+ls-a1-messages-je-suis-en-retard-desole	Je suis en retard, désolée !
+ls-a2-went-je-suis-alle-a-rome-l	Je suis allée à Rome l'été dernier.
+ls-a2-went-nous-sommes-restes-a-la-maison	Nous sommes restées à la maison.
+ls-a2-went-je-suis-tombe-dans-l-escalier	Je suis tombée dans l'escalier.
+ls-a2-invite-bonne-idee-je-suis-partant	Bonne idée, je suis partante.
+ls-a2-invite-desole-je-ne-peux-pas-je	Désolée, je ne peux pas, je travaille.
+ls-a2-describe-people-tu-as-l-air-fatigue	Tu as l'air fatiguée.
+ls-a2-describe-people-tu-as-l-air-fatigue	Vous avez l'air fatiguée.
+ls-a2-describe-people-tu-as-l-air-fatigue	Vous avez l'air fatiguées.
+ls-a2-work-studies-je-suis-infirmiere-a-l-hopital	Je suis infirmier à l'hôpital.
+ls-a2-relatives-voici-la-ville-ou-je-suis	Voici la ville où je suis née.
+ls-a2-relatives-je-me-souviens-du-jour-ou	Je me souviens du jour où on s'est rencontrées.
+ls-a2-obligation-tu-n-es-pas-oblige-de	Tu n'es pas obligée de venir.
+ls-a2-obligation-tu-n-es-pas-oblige-de	Vous n'êtes pas obligée de venir.
+ls-a2-obligation-tu-n-es-pas-oblige-de	Vous n'êtes pas obligées de venir.
+ls-a2-how-long-je-suis-arrive-il-y-a	Je suis arrivée il y a trois jours.
+ls-b1-childhood-quand-j-etais-petit-j-habitais	Quand j'étais petite, j'habitais à la campagne.
+ls-b1-story-il-pleuvait-alors-on-est-restes	Il pleuvait, alors on est restées à l'intérieur.
+ls-b1-complain-je-voudrais-etre-rembourse	Je voudrais être remboursée.
+ls-b1-feelings-je-suis-ravi-que-tu-sois	Je suis ravie que tu sois là.
+ls-b1-feelings-je-suis-ravi-que-tu-sois	Je suis ravie que vous soyez là.
+ls-b1-feelings-je-suis-decu-qu-elle-ne	Je suis déçue qu'elle ne vienne pas.
+ls-b1-feelings-je-suis-fier-de-toi	Je suis fière de toi.
+ls-b1-feelings-je-suis-fier-de-toi	Je suis fière de vous.
+ls-b1-plus-que-parfait-quand-je-suis-arrive-le-film	Quand je suis arrivée, le film avait déjà commencé.
+ls-b2-regrets-si-j-avais-su-je-serais	Si j'avais su, je serais venue plus tôt.
+ls-b2-react-oh-mince-je-suis-desole	Oh mince, je suis désolée.
+ls-b2-negotiate-je-suis-pret-a-baisser-le	Je suis prête à baisser le prix de dix pour cent.
+ls-b2-cause-le-magasin-etait-ferme-du-coup	Le magasin était fermé, du coup je suis rentrée.
+ls-b2-cause-comme-il-pleuvait-on-est-restes	Comme il pleuvait, on est restées à la maison.
+ls-b2-anecdote-bref-je-suis-rentre-a-pied	Bref, je suis rentrée à pied.
+ls-b2-quebec-speech-j-suis-fatigue-la	J'suis fatiguée, là.
+ls-b2-quebec-speech-on-a-mange-pis-on-est	On a mangé, pis on est parties.
+ls-b2-dont-lequel-la-raison-pour-laquelle-je-suis	La raison pour laquelle je suis venue est simple.
+ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis content que tu sois venue.
+ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis contente que tu sois venu.
+ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis contente que tu sois venue.
+ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis content que vous soyez venue.
+ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis contente que vous soyez venu.
+ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis contente que vous soyez venue.
+ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis contente que vous soyez venus.
+ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis content que vous soyez venues.
+ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis contente que vous soyez venues.
+ls-c1-idioms-je-me-suis-leve-du-pied	Je me suis levée du pied gauche.
+ls-c1-idioms-on-n-est-pas-sortis-de	On n'est pas sorties de l'auberge.
+ls-c1-persuade-comment-ne-pas-voir-que-nous	Comment ne pas voir que nous sommes toutes concernées ?
+ls-c2-inversion-a-peine-etions-nous-sortis-qu	À peine étions-nous sorties qu'il s'est mis à pleuvoir.
+ls-c2-literary-ne-si-je-ne-m-abuse-nous	Si je ne m'abuse, nous nous sommes déjà rencontrées.
+mk-il-y-a-je-suis-arrive-il-y-a	Je suis arrivée il y a deux ans.
+mk-rester-je-suis-fatigue-je-vais-me	Je suis fatiguée, je vais me reposer un peu.
+mk-si-imparfait-si-j-avais-su-je-ne	Si j'avais su, je ne serais pas venue.
+mk-quand-futur-quand-je-serai-grand-je-serai	Quand je serai grande, je serai pilote.
+mk-apres-que-apres-etre-arrive-je-me-suis	Après être arrivée, je me suis reposée.
+mk-job-no-article-je-suis-etudiant	Je suis étudiante.
+mk-ne-pas-devoir-vous-n-etes-pas-oblige-de	Vous n'êtes pas obligée de venir si vous êtes occupée.
+mk-ne-pas-devoir-vous-n-etes-pas-oblige-de	Tu n'es pas obligée de venir si tu es occupée.
+mk-ne-pas-devoir-vous-n-etes-pas-oblige-de	Vous n'êtes pas obligées de venir si vous êtes occupées.
+mk-esperer-indicatif-j-espere-que-tu-es-bien	J'espère que tu es bien arrivée.
+mk-esperer-indicatif-j-espere-que-tu-es-bien	J'espère que vous êtes bien arrivée.
+mk-esperer-indicatif-j-espere-que-tu-es-bien	J'espère que vous êtes bien arrivées.
+mk-apres-avoir-apres-avoir-fini-le-travail-je	Après avoir fini le travail, je suis sortie.
+mk-etre-avoir-je-suis-alle-au-cinema	Je suis allée au cinéma.
+mk-etre-avoir-je-me-suis-reveille-tard	Je me suis réveillée tard.
+mk-conjecture-conjoncture-on-en-est-reduits-aux-conjectures	On en est réduites aux conjectures.

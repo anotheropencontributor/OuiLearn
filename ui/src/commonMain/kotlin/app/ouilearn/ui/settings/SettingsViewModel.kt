@@ -1,0 +1,286 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.settings
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.backup.BackupException
+import app.ouilearn.data.BackupManager
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.ui.platform.AutoBackupResult
+import app.ouilearn.ui.platform.Sounds
+import app.ouilearn.ui.platform.Speaker
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+sealed interface BackupPrompt {
+    data class ImportPassword(val uri: String, val wrong: Boolean = false) : BackupPrompt
+    data class ConfirmImport(val uri: String, val password: CharArray?) : BackupPrompt
+}
+
+/** What the Settings screen tells the learner after a backup, restore or check. The screen picks the words. */
+enum class SettingsMessage {
+    BackupExported,
+    AnkiExported,
+    BackupImported,
+    BackupFailed,
+    BackupUnreadable,
+    BackupUnsupported,
+    AutoBackupFailed,
+
+    /** There was no progress to save, and the folder's earlier backups were left as they are. */
+    AutoBackupKept,
+    VoiceUnavailable,
+}
+
+class SettingsViewModel(
+    private val settingsRepo: SettingsRepository,
+    private val backups: BackupManager<String>,
+    private val speaker: Speaker,
+    private val sounds: Sounds,
+    /** Writes an automatic backup now. */
+    private val autoBackup: suspend () -> AutoBackupResult,
+    private val restore: suspend (String, CharArray?) -> Unit,
+    private val resetAll: suspend () -> Unit,
+    /** Adds the sentences of every lesson already passed, for when lesson sentences are turned on. */
+    private val addPassedLessonSentences: suspend () -> Unit = {},
+    /** Gives every word a listening card, for when listening cards are turned on. */
+    private val addListeningCards: suspend () -> Unit = {},
+) : ViewModel() {
+    val settings: StateFlow<Settings?> = settingsRepo.settings
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private val _message = MutableStateFlow<SettingsMessage?>(null)
+    val message: StateFlow<SettingsMessage?> = _message.asStateFlow()
+
+    private val _prompt = MutableStateFlow<BackupPrompt?>(null)
+    val prompt: StateFlow<BackupPrompt?> = _prompt.asStateFlow()
+
+    private val _busy = MutableStateFlow(false)
+    val busy: StateFlow<Boolean> = _busy.asStateFlow()
+
+    private val _resetDone = MutableStateFlow(false)
+    val resetDone: StateFlow<Boolean> = _resetDone.asStateFlow()
+
+    /** Held from the export dialog until the file picker returns, then wiped. */
+    private var exportPassword: CharArray? = null
+
+    fun setExportPassword(password: CharArray?) {
+        exportPassword?.fill(' ')
+        exportPassword = password
+    }
+
+    fun update(transform: (Settings) -> Settings) = viewModelScope.launch { settingsRepo.update(transform) }
+
+    fun setLessonCards(on: Boolean) = viewModelScope.launch {
+        settingsRepo.update { it.copy(lessonCards = on) }
+        if (on) addPassedLessonSentences()
+    }
+
+    fun setListeningCards(on: Boolean) = viewModelScope.launch {
+        // The cards first, so a session started right after already finds them.
+        if (on) addListeningCards()
+        settingsRepo.update { it.copy(listeningCards = on) }
+    }
+
+    fun showMessage(message: SettingsMessage) {
+        _message.value = message
+    }
+
+    /** Saves the chosen folder, then writes a first backup into it, so the learner sees it works. */
+    fun setAutoBackupFolder(uri: String) {
+        val chosen = { s: Settings -> s.copy(autoBackup = true, autoBackupFolder = uri) }
+        val started = runBusy {
+            _message.value = try {
+                // Saved first: the backup reads the folder from settings.
+                settingsRepo.update(chosen)
+                autoBackupMessage()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                SettingsMessage.AutoBackupFailed
+            }
+        }
+        // Something else is running: keep the folder, and the daily backup will use it.
+        if (!started) update(chosen)
+    }
+
+    /** Writes an automatic backup right away, so the learner sees the folder works. */
+    fun backupNow() = runBusy {
+        _message.value = try {
+            autoBackupMessage()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            SettingsMessage.AutoBackupFailed
+        }
+    }
+
+    private suspend fun autoBackupMessage(): SettingsMessage = when (autoBackup()) {
+        AutoBackupResult.Saved -> SettingsMessage.BackupExported
+        AutoBackupResult.Kept -> SettingsMessage.AutoBackupKept
+        AutoBackupResult.Failed -> SettingsMessage.AutoBackupFailed
+    }
+
+    fun resetEverything() = runBusy {
+        try {
+            resetAll()
+            _resetDone.value = true
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            _message.value = SettingsMessage.BackupFailed
+        }
+    }
+
+    fun resetHandled() {
+        _resetDone.value = false
+    }
+
+    fun messageShown() {
+        _message.value = null
+    }
+
+    fun dismissPrompt() {
+        (_prompt.value as? BackupPrompt.ConfirmImport)?.password?.fill(' ')
+        _prompt.value = null
+    }
+
+    fun testVoice() = viewModelScope.launch {
+        speaker.speak("Bonjour ! On se voit demain matin.", settingsRepo.current())
+    }
+
+    /** Plays the right-answer sound at [volume], so the learner hears the volume they picked. */
+    fun previewSound(volume: Float) {
+        sounds.preview(volume)
+    }
+
+    fun export(uri: String, expectEncrypted: Boolean = false) {
+        val password = exportPassword
+        exportPassword = null
+        if (expectEncrypted && password == null) {
+            _message.value = SettingsMessage.BackupFailed
+            return
+        }
+        // Once started, the export wipes the password itself.
+        intoPickedFile(dropped = { password?.fill(' ') }) {
+            backups.export(uri, password)
+            SettingsMessage.BackupExported
+        }
+    }
+
+    fun exportAnki(uri: String) {
+        intoPickedFile {
+            backups.exportAnki(uri, onlyStarted = false)
+            SettingsMessage.AnkiExported
+        }
+    }
+
+    /**
+     * Writes a file the learner has just picked. The picker has already made it, so if a backup or a
+     * restore is still running the write waits for it, where dropping it would leave an empty file
+     * and say nothing.
+     */
+    private fun intoPickedFile(dropped: () -> Unit = {}, block: suspend () -> SettingsMessage) {
+        if (work(block)) return
+        viewModelScope.launch {
+            var started = false
+            try {
+                _busy.first { !it }
+                started = work(block)
+            } finally {
+                if (!started) dropped()
+            }
+        }
+    }
+
+    fun pickedImport(uri: String) {
+        viewModelScope.launch {
+            // A file picked while a backup is still being written is asked about once that ends.
+            _busy.first { !it }
+            _prompt.value = try {
+                if (backups.isEncrypted(uri)) BackupPrompt.ImportPassword(uri) else BackupPrompt.ConfirmImport(uri, null)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _message.value = SettingsMessage.BackupUnreadable
+                null
+            }
+        }
+    }
+
+    fun confirmPassword(uri: String, password: CharArray) {
+        _prompt.value = BackupPrompt.ConfirmImport(uri, password)
+    }
+
+    fun import(uri: String, password: CharArray?) {
+        _prompt.value = null
+        val started = runBusy {
+            _message.value = try {
+                restore(uri, password)
+                SettingsMessage.BackupImported
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: BackupException.WrongPassword) {
+                _prompt.value = BackupPrompt.ImportPassword(uri, wrong = true)
+                null
+            } catch (e: BackupException) {
+                SettingsMessage.BackupUnsupported
+            } catch (e: Exception) {
+                SettingsMessage.BackupUnreadable
+            }
+        }
+        // Once started, the restore wipes the password itself.
+        if (!started) password?.fill(' ')
+    }
+
+    /** Runs [block] unless another backup, restore or reset is still going. Returns false if it didn't start. */
+    private fun work(block: suspend () -> SettingsMessage): Boolean = runBusy {
+        _message.value = try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            SettingsMessage.BackupFailed
+        }
+    }
+
+    /**
+     * One file or data operation at a time, so a second tap can't start a reset while a backup is
+     * being written. Returns false if one is already running.
+     */
+    private fun runBusy(block: suspend () -> Unit): Boolean {
+        if (_busy.value) return false
+        _busy.value = true
+        viewModelScope.launch {
+            try {
+                block()
+            } finally {
+                _busy.value = false
+            }
+        }
+        return true
+    }
+
+    override fun onCleared() {
+        speaker.stop()
+        setExportPassword(null)
+        (_prompt.value as? BackupPrompt.ConfirmImport)?.password?.fill(' ')
+    }
+}

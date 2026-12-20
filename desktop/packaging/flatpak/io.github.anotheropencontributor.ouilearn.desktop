@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=OuiLearn
+GenericName=French vocabulary
+GenericName[fr]=Vocabulaire français
+Comment=Learn French words and expressions, and keep them
+Comment[fr]=Apprenez des mots et des expressions en français, et retenez-les
+Exec=ouilearn
+Icon=io.github.anotheropencontributor.ouilearn
+Terminal=false
+Categories=Education;Languages;
+Keywords=French;vocabulary;flashcards;spaced repetition;FSRS;
+Keywords[fr]=français;vocabulaire;cartes;répétition espacée;FSRS;
+StartupWMClass=app-ouilearn-desktop-MainKt

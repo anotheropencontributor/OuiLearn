@@ -1,0 +1,39 @@
+OuiLearn is a French course for English speakers, from beginner to advanced (CEFR levels A1–C2). Each word you learn becomes a flashcard that comes back just before you’d forget it (spaced repetition, using the same FSRS algorithm as Anki). You also get texts to read and lessons at every level, and everyday expressions. Click a new word in any of them to look it up and add it to your cards.
+
+A short setup asks for your level, region, and pace. Beginners start with short lessons and simple retellings of well-known stories. If you know some French, a quick vocabulary check suggests your level, and you can sort the easier words one by one or pick them from a list.
+
+The app is in English, French, or Québec French, and its English can use US, Canadian, or UK spelling. You learn the French of France or of Québec, whichever you choose.
+
+Reading, lessons, and situations
+• 130+ texts with questions. Everyday texts and retold stories come first, then originals from B2 (Molière, Voltaire, Hugo, George Sand, Colette, Proust…) and philosophy and law from France, Québec, and Canada. Long stories are read page by page and open where you stopped
+• 100+ lessons from A1 to C2, on things you want to say and on grammar, with key phrases, examples, a conversation, and exercises, suggested by your level and the words you know
+• Ways to thank someone, disagree, or change the subject, from formal to casual, with a drill on choosing the right formality (register)
+• 100+ common mistakes English speakers make (je suis 20 ans, actuellement…), and “Le or la?”, which teaches the endings that show a noun’s gender
+• Conjugation practice in the tenses you pick, for as long as you like, and trainers for expressions, constructions, and linking words
+
+Flashcards
+• About 20,000 words, most common first, plus hand-written expressions and idioms, constructions (avoir beau, quitte à…), and linking words, with examples, synonyms, and formality labels
+• 22 topics, from shopping and the weather to arts and culture, current slang (avoir le seum), and texting. Learn a topic first or mix it in
+• France and Québec French. Your region’s words and accent come first, and the other region’s words are labelled
+• French to English, English to French, or both, plus optional listening cards. Flip the card or type your answer, with gender and accents checked
+• Mark any card Mastered, Shaky, or Ignored
+
+Made for a computer
+• Every answer has its own key. Ctrl K searches from any page, and Ctrl / lists all the shortcuts
+• Right-click a word in Browse or a word list to add it to your cards, mark it, or copy it. You can select and copy the French in lessons and texts
+• Wide windows get a sidebar, Progress in two columns, lessons and topics in a grid, and an overview beside a text, lesson, or word
+• Studying and the trainers keep the card in the middle of the window, with the session’s progress in a small panel in the corner
+• Ctrl and the mouse wheel, or a pinch on a touchpad, changes the text size on any page
+• The tray icon keeps OuiLearn running when you minimise it. Reminders come as Windows notifications while it is open or in the tray
+
+Your data
+• Works offline and makes no network connections: no account, no ads, and no tracking
+• Export a backup, with an optional password (AES-256 encryption), and restore it in the Android app or on another computer. You can also back up daily to a folder you choose. There is no syncing between devices
+• Uninstalling the Store app deletes its progress, so after setup OuiLearn offers to turn on daily backups
+• Export your cards to Anki, another flashcard app
+
+A daily routine plans your study, with goals, streaks, and reminders. There are also a study calendar and a list of the words you keep forgetting. You can choose one of nine colour sets in light, dark, or pure black. You can also adjust contrast, text size, font, animations, and sounds.
+
+Listening cards and audio use the French voices installed in Windows.
+
+Cards, lessons, translations, and the simple retellings are under CC BY-SA 4.0. The original texts in Reading are in the public domain, except the French Constitution (Licence Ouverte 2.0) and the Canadian Charter, reproduced as the law allows. The word list is adapted from Lexique 4.15 and Wiktionary (via Kaikki.org). OuiLearn is free software (GPL v3). To send a correction, use “Report a problem with this card” in the app.

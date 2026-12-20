@@ -1,0 +1,165 @@
+# The same sentence with the other "you", for sentence cards whose English doesn't say whether
+# tu or vous is meant: build_sentences.py adds it to the card's other right answers. Where the
+# sentence agrees with vous, it also gets vous meaning several people (« Vous êtes libres jeudi ? »),
+# unless the English says one person (« Vous êtes la seule personne… »); the feminine plural is in
+# tools/sentence_gender.tsv.
+# Left out on purpose: cards where the sentence settles it (a shop, a waiter, a formal letter, an
+# office, a presentation, a cue such as "(polite)", familiar or Québec speech, a quotation, and the
+# register lesson that sets « Pourriez-vous » against « Tu me réponds, hein »).
+# card id<TAB>other form
+ls-a1-greetings-ca-va-bien-merci-et-vous	Ça va bien, merci. Et toi ?
+ls-a1-family-tu-as-des-enfants	Vous avez des enfants ?
+ls-a1-likes-tu-aimes-le-cinema	Vous aimez le cinéma ?
+ls-a1-days-tu-es-libre-jeudi	Vous êtes libre jeudi ?
+ls-a1-days-tu-es-libre-jeudi	Vous êtes libres jeudi ?
+ls-a1-directions-allez-tout-droit	Va tout droit.
+ls-a1-directions-tournez-a-gauche-apres-le-pont	Tourne à gauche après le pont.
+ls-a1-verbs-je-suis-pret-et-toi	Je suis prêt, et vous ?
+ls-a1-verbs-qu-est-ce-que-vous-faites	Qu'est-ce que tu fais dimanche ?
+ls-a1-understand-vous-pouvez-repeter-s-il-vous	Tu peux répéter, s'il te plaît ?
+ls-a1-understand-vous-pouvez-parler-plus-lentement	Tu peux parler plus lentement ?
+ls-a1-free-time-qu-est-ce-que-tu-fais	Qu'est-ce que vous faites le week-end ?
+ls-a1-messages-tu-es-ou	Vous êtes où ?
+ls-a1-articles-tu-veux-du-pain	Vous voulez du pain ?
+ls-a1-questions-vous-habitez-ou	Tu habites où ?
+ls-a1-questions-comment-tu-t-appelles	Comment vous vous appelez ?
+ls-a1-questions-comment-tu-t-appelles	Comment vous appelez-vous ?
+ls-a1-questions-pourquoi-est-ce-que-tu-ris	Pourquoi est-ce que vous riez ?
+ls-a1-imperative-attendez-ici-s-il-vous-plait	Attends ici, s'il te plaît.
+ls-a1-imperative-prends-ton-manteau-il-fait-froid	Prenez votre manteau, il fait froid.
+ls-a1-imperative-tournez-a-gauche-apres-la-poste	Tourne à gauche après la poste.
+ls-a1-imperative-regarde-il-neige	Regardez, il neige !
+ls-a1-imperative-ne-touche-pas-c-est-chaud	Ne touchez pas, c'est chaud !
+ls-a2-weekend-qu-est-ce-que-tu-as	Qu'est-ce que vous avez fait ce week-end ?
+ls-a2-went-tu-es-sortie-hier-soir	Vous êtes sortie hier soir ?
+ls-a2-routine-tu-te-leves-tot-le-week	Vous vous levez tôt le week-end ?
+ls-a2-invite-ca-te-dit-d-aller-au	Ça vous dit d'aller au cinéma ce soir ?
+ls-a2-invite-tu-veux-venir-diner-samedi	Vous voulez venir dîner samedi ?
+ls-a2-clothes-ca-vous-va-tres-bien	Ça te va très bien.
+ls-a2-plans-qu-est-ce-que-tu-vas	Qu'est-ce que vous allez faire ce soir ?
+ls-a2-plans-attention-tu-vas-tomber	Attention, vous allez tomber !
+ls-a2-compare-tu-chantes-mieux-que-moi	Vous chantez mieux que moi.
+ls-a2-phone-ne-quittez-pas-je-vous-la	Ne quitte pas, je te la passe.
+ls-a2-phone-elle-n-est-pas-la-vous	Elle n'est pas là. Tu veux laisser un message ?
+ls-a2-phone-pouvez-vous-lui-dire-de-me	Peux-tu lui dire de me rappeler ?
+ls-a2-phone-je-vous-entends-mal	Je t'entends mal.
+ls-a2-describe-people-tu-as-l-air-fatigue	Vous avez l'air fatigué.
+ls-a2-describe-people-tu-as-l-air-fatigue	Vous avez l'air fatigués.
+ls-a2-celebrations-felicitations-pour-ton-nouveau-travail	Félicitations pour votre nouveau travail !
+ls-a2-object-pronouns-tu-connais-lea-oui-je-la	Vous connaissez Léa ? Oui, je la connais bien.
+ls-a2-object-pronouns-tu-peux-m-aider	Vous pouvez m'aider ?
+ls-a2-relatives-c-est-le-livre-que-tu	C'est le livre que vous m'avez conseillé ?
+ls-a2-possessives-je-te-presente-mon-amie-julie	Je vous présente mon amie Julie.
+ls-a2-possessives-vous-avez-votre-billet	Tu as ton billet ?
+ls-a2-obligation-tu-n-es-pas-oblige-de	Vous n'êtes pas obligé de venir.
+ls-a2-obligation-tu-n-es-pas-oblige-de	Vous n'êtes pas obligés de venir.
+ls-a2-how-long-tu-habites-ici-depuis-quand	Vous habitez ici depuis quand ?
+ls-b1-opinion-je-pense-que-tu-as-raison	Je crois que vous avez raison.
+ls-b1-opinion-je-pense-que-tu-as-raison	Je trouve que vous avez raison.
+ls-b1-opinion-qu-est-ce-que-tu-en	Qu'est-ce que vous en pensez ?
+ls-b1-agree-je-suis-tout-a-fait-d	Je suis tout à fait d'accord avec vous.
+ls-b1-agree-tu-as-raison	Vous avez raison.
+ls-b1-advice-vous-pourriez-demander-a-votre-banque	Tu pourrais demander à ta banque.
+ls-b1-advice-a-ta-place-je-dirais-la	À votre place, je dirais la vérité.
+ls-b1-advice-il-faudrait-que-tu-voies-un	Il faudrait que vous voyiez un médecin.
+ls-b1-advice-pourquoi-tu-n-essaies-pas-le	Pourquoi vous n'essayez pas le yoga ?
+ls-b1-advice-je-te-conseille-de-reserver-a	Je vous conseille de réserver à l'avance.
+ls-b1-future-je-t-appellerai-ce-soir	Je vous appellerai ce soir.
+ls-b1-future-quand-je-serai-a-paris-je	Quand je serai à Paris, je vous écrirai.
+ls-b1-future-je-te-promets-que-je-viendrai	Je vous promets que je viendrai.
+ls-b1-feelings-je-suis-ravi-que-tu-sois	Je suis ravi que vous soyez là.
+ls-b1-feelings-je-suis-fier-de-toi	Je suis fier de vous.
+ls-b1-if-qu-est-ce-que-tu-ferais	Qu'est-ce que vous feriez si vous gagniez au loto ?
+ls-b1-if-si-tu-venais-ce-serait-super	Si vous veniez, ce serait super.
+ls-b1-y-en-tu-vas-au-marche-oui-j	Vous allez au marché ? — Oui, j'y vais.
+ls-b1-y-en-tu-veux-du-cafe-non-merci	Vous voulez du café ? — Non merci, j'en ai déjà bu.
+ls-b1-y-en-combien-de-freres-as-tu-j	Combien de frères avez-vous ? — J'en ai trois.
+ls-b1-coup-je-te-passe-un-coup-de	Je vous passe un coup de fil demain.
+ls-b1-recommend-je-te-le-conseille-ca-vaut	Je vous le conseille, ça vaut vraiment le coup.
+ls-b1-recommend-je-ne-te-dis-rien-je	Je ne vous dis rien, je ne veux pas vous spoiler.
+ls-b1-pronoun-order-tu-me-pretes-ton-velo-oui	Vous me prêtez votre vélo ? Oui, je vous le prête.
+ls-b1-pronoun-order-ne-m-en-parle-pas	Ne m'en parlez pas !
+ls-b1-pronoun-order-montre-la-moi	Montrez-la-moi.
+ls-b1-gerund-ne-telephone-pas-en-conduisant	Ne téléphonez pas en conduisant !
+ls-b1-gerund-en-sortant-du-metro-tournez-a	En sortant du métro, tourne à droite.
+ls-b1-cest-il-est-tu-as-vu-venise-c-est	Vous avez vu Venise ? C'est magnifique !
+ls-b1-subjunctive-il-faut-que-tu-viennes-demain	Il faut que vous veniez demain.
+ls-b1-subjunctive-je-veux-que-tu-sois-la	Je veux que vous soyez là.
+ls-b1-subjunctive-je-te-le-dis-pour-que	Je vous le dis pour que vous le sachiez.
+ls-b1-subjunctive-rentre-avant-qu-il-pleuve	Rentrez avant qu'il pleuve.
+ls-b1-indirect-questions-tu-sais-ou-il-habite	Vous savez où il habite ?
+ls-b1-indirect-questions-dis-moi-ce-que-tu-veux	Dites-moi ce que vous voulez.
+ls-b1-indirect-questions-pouvez-vous-me-dire-a-quelle	Peux-tu me dire à quelle heure part le train ?
+ls-b1-plus-que-parfait-tu-avais-fini-tes-devoirs	Vous aviez fini vos devoirs ?
+ls-b2-doubt-il-n-est-pas-necessaire-que	Il n'est pas nécessaire que vous veniez.
+ls-b2-regrets-tu-aurais-pu-me-prevenir	Vous auriez pu me prévenir !
+ls-b2-react-tu-plaisantes	Vous rigolez ?
+ls-b2-react-tu-plaisantes	Vous blaguez ?
+ls-b2-cause-puisque-tu-es-la-aide-moi	Puisque vous êtes là, aidez-moi.
+ls-b2-cause-grace-a-toi-j-ai-eu	Grâce à vous, j'ai eu le poste.
+ls-b2-anecdote-figure-toi-que-j-ai-croise	Figurez-vous que j'ai croisé mon ancien prof hier.
+ls-b2-sound-native-on-va-au-cine-ce-soir	On va au ciné ce soir, ça vous dit ?
+ls-b2-sound-native-ton-appel-tombe-a-pic	Votre appel tombe à pic !
+ls-b2-news-tu-as-vu-les-infos-ce	Vous avez vu les infos ce matin ?
+ls-b2-dont-lequel-voila-l-outil-dont-tu-as	Voilà l'outil dont vous avez besoin.
+ls-b2-faire-faire-tu-me-fais-rire	Vous me faites rire !
+ls-b2-faire-faire-ne-me-fais-pas-attendre	Ne me faites pas attendre.
+ls-b2-faire-faire-laisse-moi-finir-s-il-te	Laissez-moi finir, s'il vous plaît.
+ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis content que vous soyez venu.
+ls-b2-subjunctive-past-je-suis-content-que-tu-sois	Je suis content que vous soyez venus.
+ls-b2-subjunctive-past-je-regrette-que-vous-n-ayez	Je regrette que tu n'aies pas pu venir.
+ls-b2-subjunctive-past-il-faut-que-tu-aies-fini	Il faut que vous ayez fini avant midi.
+ls-b2-agreement-ta-lettre-je-l-ai-lue	Votre lettre ? Je l'ai lue hier.
+ls-b2-agreement-quelle-robe-as-tu-choisie	Quelle robe avez-vous choisie ?
+ls-b2-purpose-range-tes-affaires-de-facon-a	Rangez vos affaires de façon à laisser le passage.
+ls-c1-idioms-arrete-de-tourner-autour-du-pot	Arrêtez de tourner autour du pot.
+ls-c1-irony-ce-n-est-pas-bete-ton	Ce n'est pas bête, votre idée.
+ls-c1-emphasis-moi-je-pense-que-tu-as	Moi, je pense que vous avez raison.
+ls-c1-subjunctive-tu-es-la-seule-personne-qui	Vous êtes la seule personne qui puisse m'aider.
+ls-c1-subjunctive-ou-que-tu-ailles-je-te	Où que vous alliez, je vous suivrai.
+ls-c1-subjunctive-qui-que-vous-soyez-vous-etes	Qui que tu sois, tu es le bienvenu.
+ls-c1-subjunctive-qui-que-vous-soyez-vous-etes	Qui que vous soyez, vous êtes les bienvenus.
+ls-c1-possessive-pronouns-votre-point-de-vue-est-interessant	Ton point de vue est intéressant, mais le mien est différent.
+ls-c1-possessive-pronouns-mon-idee-rejoint-la-votre-sur	Mon idée rejoint la tienne sur un point.
+ls-c1-possessive-pronouns-je-ne-parle-pas-de-votre	Je ne parle pas de ton projet, je parle du nôtre.
+ls-c2-figures-je-te-l-ai-dit-mille	Je vous l'ai dit mille fois.
+ls-c2-literary-subjunctive-restez-ne-fut-ce-qu-une	Reste, ne fût-ce qu'une heure.
+ls-c2-literary-ne-je-ne-saurais-vous-dire	Je ne saurais te dire.
+ls-c2-literary-ne-partez-avant-qu-il-ne-soit	Pars avant qu'il ne soit trop tard.
+mk-avoir-faim-tu-as-raison	Vous avez raison.
+mk-chaud-froid-j-ai-froid-tu-peux-fermer	J'ai froid, vous pouvez fermer la fenêtre ?
+mk-excite-j-ai-hate-de-te-voir	J'ai hâte de vous voir.
+mk-sens-ton-explication-a-du-sens	Votre explication a du sens.
+mk-finir-tu-as-fini-avec-l-ordinateur	Vous avez fini avec l'ordinateur ?
+mk-needs-a-tu-ressembles-a-ton-pere	Vous ressemblez à votre père.
+mk-savoir-connaitre-tu-sais-nager	Vous savez nager ?
+mk-sympathique-je-comprends-ta-situation	Je comprends votre situation.
+mk-subjonctif-il-faut-que-tu-viennes	Il faut que vous veniez.
+mk-subjonctif-j-espere-que-tu-seras-la	J'espère que vous serez là.
+mk-en-y-tu-as-des-enfants-oui-j	— Vous avez des enfants ? — Oui, j'en ai trois.
+mk-en-y-tu-vas-a-lyon-demain-oui	— Vous allez à Lyon demain ? — Oui, j'y vais.
+mk-si-imparfait-si-tu-viens-demain-on-ira	Si vous venez demain, on ira au musée.
+mk-quand-futur-je-t-ecrirai-quand-je-serai	Je vous écrirai quand je serai à Rome.
+mk-penser-a-de-je-pense-a-toi	Je pense à vous.
+mk-penser-a-de-qu-est-ce-que-tu-penses	Qu'est-ce que vous pensez de mon idée ?
+mk-ce-dont-ce-dont-je-parle-c-est	Ce dont je parle, c'est de votre avenir.
+mk-ce-dont-le-livre-dont-je-t-ai	Le livre dont je vous ai parlé est sorti.
+mk-apres-que-rentre-avant-qu-il-fasse-nuit	Rentrez avant qu'il fasse nuit.
+mk-lundi-le-lundi-je-te-vois-lundi	Je vous vois lundi.
+mk-presenter-je-te-presente-mon-ami-paul	Je vous présente mon ami Paul.
+mk-ne-pas-devoir-tu-n-as-pas-besoin-de	Vous n'avez pas besoin de payer, c'est gratuit.
+mk-ne-pas-devoir-vous-n-etes-pas-oblige-de	Tu n'es pas obligé de venir si tu es occupé.
+mk-ne-pas-devoir-vous-n-etes-pas-oblige-de	Vous n'êtes pas obligés de venir si vous êtes occupés.
+mk-ou-ou-tu-veux-du-the-ou-du	Vous voulez du thé ou du café ?
+mk-avant-de-ferme-la-porte-avant-de-partir	Fermez la porte avant de partir.
+mk-manquer-tu-me-manques	Vous me manquez.
+mk-dependre-de-ca-depend-de-toi	Ça dépend de vous.
+mk-amener-apporter-tu-peux-apporter-du-pain	Vous pouvez apporter du pain ?
+mk-ce-que-indirect-je-ne-sais-pas-ce-que	Je ne sais pas ce que vous voulez.
+mk-ce-que-indirect-dis-moi-ce-qui-ne-va	Dites-moi ce qui ne va pas.
+mk-ces-ses-tu-connais-ces-gens-la	Vous connaissez ces gens-là ?
+mk-accord-cod-ta-robe-je-l-ai-mise	Votre robe ? Je l'ai mise dans l'armoire.
+mk-moi-qui-ai-c-est-toi-qui-as-raison	C'est vous qui avez raison.
+mk-esperer-indicatif-j-espere-que-tu-es-bien	J'espère que vous êtes bien arrivé.
+mk-esperer-indicatif-j-espere-que-tu-es-bien	J'espère que vous êtes bien arrivés.
+mk-quoique-quoi-que-quoi-que-tu-dises-je-pars	Quoi que vous disiez, je pars.

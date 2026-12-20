@@ -1,0 +1,104 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.routine.ItemStatus
+import app.ouilearn.core.routine.Routine
+import kotlin.time.Instant
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.plus
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toLocalDateTime
+
+/**
+ * Reminders for a system that can't run the app at the reminder time, as iOS can't: the app hands
+ * over the coming days' reminders each time it is open, with what each one says. Today's say what is
+ * left now. Later days are written as if nothing were done on them yet, which holds until the
+ * learner next opens the app, and then they are written again.
+ */
+object ReminderSchedule {
+    /** How many days ahead reminders are handed over. A learner away for longer stops hearing from the app. */
+    const val DAYS = 14
+
+    /** iOS keeps 64 waiting notifications for an app; the soonest of these fit with room to spare. */
+    const val MAX = 60
+
+    /** A reminder at [at], in study day [day]; [today] when that is the study day going on now. */
+    data class Slot(val at: Long, val day: Long, val today: Boolean)
+
+    /** What a reminder says, in the words Android's and the desktop's use. */
+    sealed interface Says {
+        /** What is left of the day's routine. */
+        data class RoutineLeft(val items: List<ItemStatus>) : Says
+
+        /** Cards ready for review. */
+        data class Due(val cards: Int) : Says
+
+        /** Cards left to reach the daily goal, when none is due and new ones wait. */
+        data class Goal(val left: Int) : Says
+    }
+
+    /**
+     * The reminders after [now] at the learner's [times] (minutes after midnight), soonest first, for
+     * [DAYS] days and at most [MAX]. A time the clocks skip comes at the first moment after it.
+     */
+    fun slots(now: Long, times: List<Int>, dayStartHour: Int, zone: TimeZone = TimeZone.currentSystemDefault()): List<Slot> {
+        val minutes = times.map { it.coerceIn(0, 24 * 60 - 1) }.distinct().sorted().take(5)
+        val studyDay = StudyDay(dayStartHour, zone)
+        val current = studyDay.dayNumber(now)
+        val first = Instant.fromEpochMilliseconds(now).toLocalDateTime(zone).date
+        return (0 until DAYS)
+            .flatMap { offset ->
+                val date = first.plus(offset, DateTimeUnit.DAY)
+                minutes.map { LocalDateTime(date, LocalTime(it / 60, it % 60)).toInstant(zone).toEpochMilliseconds() }
+            }
+            .filter { it > now }
+            .sorted()
+            .take(MAX)
+            .map { at -> studyDay.dayNumber(at).let { Slot(at, it, it == current) } }
+    }
+
+    /**
+     * What the reminder at [slot] says, or null when there is nothing to remind of. Today's goes by
+     * [today] and [progress], as Android's reminder does when it is due. A later day's has that day's
+     * whole routine, or the cards due by then ([dueLater]).
+     */
+    fun says(slot: Slot, settings: Settings, today: RoutineToday?, progress: TodayProgress, dueLater: Int): Says? {
+        val routine = settings.routine
+        if (routine.enabled) {
+            val status = if (slot.today) {
+                (today ?: return null).status
+            } else {
+                routine.withLinked(settings.dailyGoal, settings.newPerDay).status(emptyMap(), Routine.isoDayOf(slot.day))
+            }
+            if (status.routineDay) return status.remaining.takeIf { it.isNotEmpty() }?.let { Says.RoutineLeft(it) }
+            if (routine.remindOnRoutineDaysOnly) return null
+        }
+        if (!slot.today) {
+            val newWait = settings.newPerDay > 0 && (progress.newAvailable + progress.newBeyond > 0 || progress.newPaused)
+            return when {
+                dueLater > 0 -> Says.Due(dueLater)
+                newWait -> Says.Goal(settings.dailyGoal)
+                else -> null
+            }
+        }
+        val left = settings.dailyGoal - progress.reviewedToday
+        return when {
+            left <= 0 || (progress.dueNow <= 0 && progress.newAvailable <= 0) -> null
+            progress.dueNow > 0 -> Says.Due(progress.dueNow)
+            else -> Says.Goal(left)
+        }
+    }
+}

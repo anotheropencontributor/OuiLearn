@@ -1,0 +1,134 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.settings
+
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.data.AssetLoader
+import app.ouilearn.data.BackupManager
+import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.DocumentFiles
+import app.ouilearn.data.Progress
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.platform.AutoBackupResult
+import app.ouilearn.ui.platform.Sound
+import app.ouilearn.ui.platform.Sounds
+import app.ouilearn.ui.platform.Speaker
+import java.io.File
+import java.nio.file.Files
+import java.util.zip.GZIPInputStream
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+/** A file picked for a backup is written even when another backup was still running as it was picked. */
+@OptIn(ExperimentalCoroutinesApi::class)
+class SettingsExportTest {
+    private lateinit var db: OuiDatabase
+    private lateinit var folder: File
+    private lateinit var vm: SettingsViewModel
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val folderBackup = CompletableDeferred<AutoBackupResult>()
+
+    private object NoSounds : Sounds {
+        override fun play(sound: Sound, settings: Settings) = Unit
+
+        override fun preview(volume: Float) = Unit
+    }
+
+    private object NoSpeech : Speaker {
+        override val speaking: StateFlow<String?> = MutableStateFlow(null)
+
+        override fun speak(text: String, settings: Settings) = Unit
+
+        override fun stop() = Unit
+    }
+
+    private object NoAssets : AssetLoader {
+        override fun read(path: String): String = error("not used: $path")
+    }
+
+    private object PathFiles : DocumentFiles<String> {
+        override fun readStart(file: String, limit: Int): ByteArray = File(file).inputStream().use { it.readNBytes(limit) }
+
+        override fun write(file: String, bytes: ByteArray) = File(file).writeBytes(bytes)
+    }
+
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
+        val settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
+        val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
+        val backups = BackupManager(PathFiles, db, deck, settings, "test", MutableStateFlow(true), Progress(db, scope))
+        vm = SettingsViewModel(
+            settingsRepo = settings,
+            backups = backups,
+            speaker = NoSpeech,
+            sounds = NoSounds,
+            autoBackup = { folderBackup.await() },
+            restore = { _, _ -> },
+            resetAll = {},
+        )
+    }
+
+    @After
+    fun tearDown() {
+        scope.cancel()
+        db.close()
+        Dispatchers.resetMain()
+    }
+
+    @Test
+    fun anExportPickedDuringAnotherBackupIsWrittenOnceThatOneEnds() = runBlocking {
+        // The system's picker has made the file by the time it hands it over.
+        val picked = File(folder, "picked.ouilearn").apply { writeBytes(ByteArray(0)) }
+        vm.backupNow()
+        assertTrue(vm.busy.value)
+
+        vm.export(picked.path)
+        delay(300)
+        assertEquals(0L, picked.length())
+
+        folderBackup.complete(AutoBackupResult.Saved)
+        withTimeout(10_000) { while (picked.length() == 0L || vm.busy.value) delay(20) }
+        // Compressed, as backups are by default.
+        assertTrue(GZIPInputStream(picked.inputStream()).use { it.readBytes() }.decodeToString().contains("ouilearn-backup"))
+        assertEquals(SettingsMessage.BackupExported, vm.message.value)
+        assertFalse(vm.busy.value)
+    }
+}

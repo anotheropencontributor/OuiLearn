@@ -1,0 +1,143 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.reading.ReadingFilter
+import app.ouilearn.core.reading.ReadingForm
+import app.ouilearn.core.reading.ReadingKind
+import app.ouilearn.core.reading.ReadingLength
+import app.ouilearn.core.reading.ReadingLibrary
+import app.ouilearn.core.reading.ReadingParagraph
+import app.ouilearn.core.reading.ReadingSort
+import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.reading.ReadingTheme
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+
+class ReadingLibraryTest {
+    private fun text(
+        id: String,
+        level: Level = Level.B2,
+        kind: ReadingKind = ReadingKind.Original,
+        form: ReadingForm = ReadingForm.Story,
+        theme: ReadingTheme = ReadingTheme.Literature,
+        region: Region? = null,
+        title: String = id,
+        author: String = "Victor Hugo",
+        year: Int = 1850,
+        words: Int = 50,
+        pages: Int = 1,
+    ) = ReadingText(
+        id = id, level = level, kind = kind, title = title, titleEn = "$title in English", author = author, work = "W",
+        year = year, form = form, theme = theme, region = region,
+        paragraphs = (0 until pages).map { n -> ReadingParagraph(List(words) { "mot" }.joinToString(" "), "en", page = if (pages > 1) "$n" else null) },
+    )
+
+    private val texts = listOf(
+        text("fable", level = Level.A1, kind = ReadingKind.Retold, form = ReadingForm.Fable, author = "Jean de La Fontaine", year = 1668),
+        text("poeme", form = ReadingForm.Poem, title = "L’Étranger", author = "Charles Baudelaire", year = 1869, words = 20),
+        text("charte", form = ReadingForm.Law, theme = ReadingTheme.Rights, region = Region.Quebec, author = "Loi constitutionnelle du Canada", year = 1982),
+        text("roman", form = ReadingForm.Novel, author = "Émile Zola", year = 1885, words = 400, pages = 3),
+        text("essai", form = ReadingForm.Essay, theme = ReadingTheme.Ideas, author = "Blaise Pascal", year = 1670, words = 90),
+    )
+
+    private fun ids(filter: ReadingFilter, read: Set<String> = emptySet()) = ReadingLibrary.apply(texts, filter, read).map { it.id }
+
+    @Test
+    fun oneLevelAtATimeInTheShippedOrder() {
+        assertEquals(listOf("poeme", "charte", "roman", "essai"), ids(ReadingFilter(level = Level.B2)))
+        assertEquals(listOf("fable"), ids(ReadingFilter(level = Level.A1)))
+        assertEquals(texts.map { it.id }, ids(ReadingFilter()))
+    }
+
+    @Test
+    fun choicesInOneGroupWidenAndGroupsNarrow() {
+        assertEquals(listOf("poeme", "roman"), ids(ReadingFilter(forms = setOf(ReadingForm.Poem, ReadingForm.Novel))))
+        assertEquals(listOf("roman"), ids(ReadingFilter(forms = setOf(ReadingForm.Poem, ReadingForm.Novel), lengths = setOf(ReadingLength.Long))))
+        assertEquals(listOf("charte"), ids(ReadingFilter(regions = setOf(Region.Quebec))))
+        assertEquals(listOf("fable", "poeme", "roman", "essai"), ids(ReadingFilter(regions = setOf(Region.France))))
+        assertEquals(listOf("essai"), ids(ReadingFilter(themes = setOf(ReadingTheme.Ideas))))
+        assertEquals(listOf("fable"), ids(ReadingFilter(kinds = setOf(ReadingKind.Retold))))
+        assertEquals(listOf("poeme", "essai"), ids(ReadingFilter(level = Level.B2, unreadOnly = true), read = setOf("charte", "roman")))
+    }
+
+    @Test
+    fun searchIgnoresCaseAccentsAndApostrophes() {
+        assertEquals(listOf("poeme"), ids(ReadingFilter(query = "l'etranger")))
+        assertEquals(listOf("poeme"), ids(ReadingFilter(query = "letranger")))
+        assertEquals(listOf("poeme"), ids(ReadingFilter(query = "BAUDELAIRE")))
+        assertEquals(listOf("roman"), ids(ReadingFilter(query = "zola")))
+        assertEquals(listOf("essai"), ids(ReadingFilter(query = "essai in english")))
+        assertEquals(emptyList(), ids(ReadingFilter(query = "proust")))
+    }
+
+    @Test
+    fun sortsByLengthAuthorAndYear() {
+        assertEquals(listOf("poeme", "charte", "essai", "roman"), ids(ReadingFilter(level = Level.B2, sort = ReadingSort.Shortest)))
+        assertEquals(listOf("poeme", "charte", "essai", "roman"), ids(ReadingFilter(level = Level.B2, sort = ReadingSort.Author)))
+        assertEquals(listOf("essai", "poeme", "roman", "charte"), ids(ReadingFilter(level = Level.B2, sort = ReadingSort.Year)))
+    }
+
+    @Test
+    fun theWordCountIsOfTheTextsOwnParagraphs() {
+        val long = text("long", words = 100)
+        assertEquals(100, long.wordCount)
+        // The count is kept once made, so a changed copy must count again.
+        val short = long.copy(paragraphs = listOf(ReadingParagraph("Un, deux… trois !", "en")))
+        assertEquals(3, short.wordCount)
+        assertEquals(1, short.minutes)
+        assertEquals(100, long.wordCount)
+    }
+
+    @Test
+    fun theNextTextIsTheFirstUnread() {
+        assertEquals("charte", ReadingLibrary.next(texts, Level.B2, setOf("poeme"))?.id)
+        assertNull(ReadingLibrary.next(texts, Level.A1, setOf("fable")))
+    }
+
+    @Test
+    fun theFilterCountLeavesOutLevelSearchAndSort() {
+        assertEquals(0, ReadingFilter(level = Level.C1, query = "x", sort = ReadingSort.Year).count)
+        val busy = ReadingFilter(level = Level.C1, forms = setOf(ReadingForm.Poem, ReadingForm.Song), unreadOnly = true)
+        assertEquals(2, busy.count)
+        assertEquals(ReadingFilter(level = Level.C1), busy.cleared())
+    }
+
+    @Test
+    fun authorsSortByLastName() {
+        assertEquals("la fontaine", ReadingLibrary.authorKey("Jean de La Fontaine"))
+        assertEquals("hugo", ReadingLibrary.authorKey("Victor Hugo"))
+        assertEquals("balzac", ReadingLibrary.authorKey("Honoré de Balzac"))
+        assertEquals("rousseau", ReadingLibrary.authorKey("Jean-Jacques Rousseau"))
+        assertEquals("gouges", ReadingLibrary.authorKey("Olympe de Gouges"))
+        // A hyphenated last name is one name, and some last names take several words.
+        assertEquals("desbordes-valmore", ReadingLibrary.authorKey("Marceline Desbordes-Valmore"))
+        assertEquals("leprince de beaumont", ReadingLibrary.authorKey("Jeanne-Marie Leprince de Beaumont"))
+        assertEquals("aubert de gaspe", ReadingLibrary.authorKey("Philippe Aubert de Gaspé fils"))
+        // A title before the name is not a first name, and some writers are known by their whole name.
+        assertEquals("aulnoy", ReadingLibrary.authorKey("Madame d'Aulnoy"))
+        assertEquals("la fayette", ReadingLibrary.authorKey("Madame de La Fayette"))
+        assertEquals("segur", ReadingLibrary.authorKey("Comtesse de Ségur"))
+        assertEquals("marie de france", ReadingLibrary.authorKey("Marie de France"))
+        assertEquals("christine de pizan", ReadingLibrary.authorKey("Christine de Pizan"))
+        // A pen name sorts as it is credited, without the real name in brackets after it.
+        assertEquals("fadette", ReadingLibrary.authorKey("Fadette (Henriette Dessaulles)"))
+        assertEquals("barry", ReadingLibrary.authorKey("Robertine Barry (Françoise)"))
+        // A body is not a first name and a last name.
+        assertEquals("republique francaise", ReadingLibrary.authorKey("République française"))
+        assertEquals("loi constitutionnelle du canada", ReadingLibrary.authorKey("Loi constitutionnelle du Canada"))
+        assertEquals("chanson populaire", ReadingLibrary.authorKey("Chanson populaire"))
+    }
+}

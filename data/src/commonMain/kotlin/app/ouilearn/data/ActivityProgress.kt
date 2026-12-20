@@ -1,0 +1,380 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.backup.BackupActivity
+import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.progress.IdTable
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.data.db.ActivityCountEntity
+import app.ouilearn.data.db.GoalDayEntity
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.ReadingDoneEntity
+import app.ouilearn.data.db.ReadingTodayEntity
+import app.ouilearn.data.db.RoutineDayEntity
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+data class ActivityTotals(
+    val readingsDone: Set<String> = emptySet(),
+    val genderRight: Int = 0,
+    val mistakeDrills: Int = 0,
+    val situationDrills: Int = 0,
+    val conjugationRight: Int = 0,
+    val expressionsRight: Int = 0,
+    val constructionsRight: Int = 0,
+    val linkingRight: Int = 0,
+) {
+    /** Right answers on the first try in the three phrase trainers together. */
+    val phrasesRight: Int get() = expressionsRight + constructionsRight + linkingRight
+
+    /** Right answers on the first try in one phrase trainer. */
+    fun right(kind: PhraseKind): Int = when (kind) {
+        PhraseKind.Expressions -> expressionsRight
+        PhraseKind.Constructions -> constructionsRight
+        PhraseKind.LinkingWords -> linkingRight
+    }
+
+    /** Points earned from non-lesson, non-FSRS practice activities. */
+    val practicePoints: Int
+        get() = readingsDone.size * 25 + genderRight * 2 + mistakeDrills * 20 + situationDrills * 20 + conjugationRight * 2 + phrasesRight * 2
+
+    /**
+     * Stars earned from Reading and completed drill rounds (1 star per passage or drill round), and
+     * one per 20 right answers in the endless drills.
+     */
+    val practiceStars: Int
+        get() = readingsDone.size + mistakeDrills + situationDrills + (genderRight / 20) + (conjugationRight / 20) +
+            PhraseKind.entries.sumOf { right(it) / 20 }
+}
+
+/** The routine item a phrase trainer's right answers count towards. */
+val PhraseKind.routineKind: RoutineKind
+    get() = when (this) {
+        PhraseKind.Expressions -> RoutineKind.Expressions
+        PhraseKind.Constructions -> RoutineKind.Constructions
+        PhraseKind.LinkingWords -> RoutineKind.LinkingWords
+    }
+
+/** What was done on one study day (an epoch day), for the routine. Reviews and new words come from the database. */
+data class DailyActivity(val day: Long = Long.MIN_VALUE, val counts: Map<RoutineKind, Int> = emptyMap()) {
+    /** The counts if they are for [today]; a new study day starts from nothing. */
+    fun on(today: Long): Map<RoutineKind, Int> = if (day == today) counts else emptyMap()
+}
+
+/**
+ * Lightweight optional gamification counter across Reading, Le or la, Conjugation, the phrase
+ * trainers, Common mistakes and Situations so every activity counts alongside FSRS reviews and lessons without touching FSRS
+ * scheduling. Saved in backups, and cleared on Reset. Kept in the database (activity_counts,
+ * readings_done, readings_today, routine_days) and in memory for the screens.
+ */
+class ActivityProgress(
+    private val db: OuiDatabase,
+    private val writer: ProgressWriter,
+    private val today: () -> Long = { todayEpochDay() },
+) {
+    /** Everything this store keeps, as one value so a save always writes a whole, consistent state. */
+    data class State(
+        val totals: ActivityTotals = ActivityTotals(),
+        val daily: DailyActivity = DailyActivity(),
+        val routineDays: Set<Long> = emptySet(),
+        val celebratedDay: Long = Long.MIN_VALUE,
+        val readToday: Set<String> = emptySet(),
+        val readTodayDay: Long = Long.MIN_VALUE,
+        /** Study days on which the daily goal was met. */
+        val goalDays: Set<Long> = emptySet(),
+        /** The last study day [goalDays] is complete for, once the reviews have been gone through. */
+        val goalChecked: Long = Long.MIN_VALUE,
+    )
+
+    private var state = State()
+
+    private val _totals = MutableStateFlow(ActivityTotals())
+    val totals: StateFlow<ActivityTotals> = _totals.asStateFlow()
+
+    private val _daily = MutableStateFlow(DailyActivity())
+    /** Today's counts for the routine. Kept on this device only: a backup has the totals and [routineDays]. */
+    val daily: StateFlow<DailyActivity> = _daily.asStateFlow()
+
+    private val _routineDays = MutableStateFlow<Set<Long>>(emptySet())
+    /** Study days on which the whole routine was done. */
+    val routineDays: StateFlow<Set<Long>> = _routineDays.asStateFlow()
+
+    /** The last study day the routine's confetti was shown, so it shows once a day. */
+    val celebratedDay: Long get() = locked(this) { state.celebratedDay }
+
+    /** Reads what is saved. Called on start, and after a restore, reset or rename wrote the database. */
+    suspend fun load() {
+        val saved = read()
+        locked(this) { show(saved) }
+    }
+
+    fun markCelebrated(day: Long) = locked(this) { change { it.copy(celebratedDay = day) } }
+
+    fun recordRoutineDone(day: Long): Unit = locked(this) {
+        if (day in state.routineDays) return@locked
+        change { it.copy(routineDays = it.routineDays + day) }
+    }
+
+    /** Today's daily goal is met: the day counts for the streak whatever the goal is changed to later. */
+    fun recordGoalMet(day: Long): Unit = locked(this) {
+        if (day in state.goalDays) return@locked
+        change { it.copy(goalDays = it.goalDays + day) }
+    }
+
+    /** An undone review took [day] back below the goal it was met at. */
+    fun forgetGoalMet(day: Long): Unit = locked(this) {
+        if (day !in state.goalDays) return@locked
+        change { it.copy(goalDays = it.goalDays - day) }
+    }
+
+    /**
+     * Records the days before [today] on which the goal was met and that aren't checked yet: the
+     * first time, every day in the review history, and after that the days the app wasn't running
+     * at their end. [metSince] gives the days on which the reviews reach the daily goal, from the
+     * study day after the one given (all of them for null). It runs with no other save in between,
+     * so a restore or reset can't interleave with it; checked days are never worked out again.
+     */
+    suspend fun catchUpGoalDays(today: Long, metSince: suspend (after: Long?) -> Set<Long>) = writer.exclusive {
+        val saved = read()
+        val after = saved.goalChecked.takeIf { it != Long.MIN_VALUE }
+        if (after != null && after >= today - 1) {
+            // Checked past yesterday: a clock that was ahead, a backup from such a device, or a time
+            // zone further east. Until then today's reviews wouldn't count, so go back to yesterday;
+            // the days after it are only checked again, and recorded days stay.
+            if (after > today - 1) {
+                save(saved.copy(goalChecked = today - 1))
+                locked(this) { show(state.copy(goalChecked = today - 1)) }
+            }
+            return@exclusive
+        }
+        val met = metSince(after).filterTo(HashSet()) { it < today && (after == null || it > after) }
+        save(saved.copy(goalDays = saved.goalDays + met, goalChecked = today - 1))
+        locked(this) { show(state.copy(goalDays = state.goalDays + met, goalChecked = maxOf(state.goalChecked, today - 1))) }
+    }
+
+    fun recordLesson() = locked(this) { change { counted(it, RoutineKind.Lessons) } }
+
+    fun countReading(id: String): Unit = locked(this) {
+        if (id.isBlank()) return@locked
+        // Each text opened counts once a day for the routine. Whether it is read is [markReading].
+        // The list has a day of its own: the routine's day moves on with any activity, and would make
+        // yesterday's list look like today's.
+        val day = today()
+        val todayIds = if (state.readTodayDay == day) state.readToday else emptySet()
+        if (id in todayIds) return@locked
+        change { counted(it, RoutineKind.Readings, day).copy(readToday = todayIds + id, readTodayDay = day) }
+    }
+
+    /** Marks a text as read or not read, by hand or on reaching its end. It counts once for the points and stars. */
+    fun markReading(id: String, done: Boolean): Unit = locked(this) {
+        val ids = state.totals.readingsDone
+        if (id.isBlank() || (id in ids) == done) return@locked
+        change { it.copy(totals = it.totals.copy(readingsDone = if (done) ids + id else ids - id)) }
+    }
+
+    fun recordGenderRight() = locked(this) {
+        change {
+            counted(it, RoutineKind.LeOuLa).let { s -> s.copy(totals = s.totals.copy(genderRight = s.totals.genderRight + 1)) }
+        }
+    }
+
+    fun recordConjugationRight() = locked(this) {
+        change {
+            counted(it, RoutineKind.Conjugation).let { s -> s.copy(totals = s.totals.copy(conjugationRight = s.totals.conjugationRight + 1)) }
+        }
+    }
+
+    /** A right answer on the first try in one of the phrase trainers. */
+    fun recordPhraseRight(kind: PhraseKind) = locked(this) {
+        change {
+            counted(it, kind.routineKind).let { s ->
+                s.copy(
+                    totals = when (kind) {
+                        PhraseKind.Expressions -> s.totals.copy(expressionsRight = s.totals.expressionsRight + 1)
+                        PhraseKind.Constructions -> s.totals.copy(constructionsRight = s.totals.constructionsRight + 1)
+                        PhraseKind.LinkingWords -> s.totals.copy(linkingRight = s.totals.linkingRight + 1)
+                    },
+                )
+            }
+        }
+    }
+
+    fun recordMistakeDrill() = locked(this) {
+        change {
+            counted(it, RoutineKind.Mistakes).let { s -> s.copy(totals = s.totals.copy(mistakeDrills = s.totals.mistakeDrills + 1)) }
+        }
+    }
+
+    fun recordSituationDrill() = locked(this) {
+        change {
+            counted(it, RoutineKind.Situations).let { s -> s.copy(totals = s.totals.copy(situationDrills = s.totals.situationDrills + 1)) }
+        }
+    }
+
+    fun export(): BackupActivity = _totals.value.let {
+        val (goalDays, goalChecked) = locked(this) { state.goalDays to state.goalChecked }
+        BackupActivity(
+            it.readingsDone.sorted(), it.genderRight, it.mistakeDrills, it.situationDrills, it.conjugationRight,
+            routineDays = _routineDays.value.sorted(),
+            expressionsRight = it.expressionsRight,
+            constructionsRight = it.constructionsRight,
+            linkingRight = it.linkingRight,
+            // Left out until there is something to say, so a backup of an app that has never been
+            // through its reviews is read like one from an earlier version.
+            goalDays = goalDays.sorted().takeUnless { it.isEmpty() && goalChecked == Long.MIN_VALUE },
+            goalDaysThrough = goalChecked.takeIf { it != Long.MIN_VALUE },
+        )
+    }
+
+    /**
+     * Takes the counts from a backup, in the database only: call it through [Progress.replacing].
+     * A backup made before they were saved has none, and the device's stay. Today's routine counts
+     * are the device's own and stay too. The days the goal was met go with the reviews: a backup
+     * without them has them worked out again from its reviews ([catchUpGoalDays]).
+     */
+    suspend fun replace(backup: BackupActivity?) {
+        val current = read()
+        val goalDays = backup?.goalDays
+        val goals = current.copy(
+            goalDays = goalDays?.toSet().orEmpty(),
+            goalChecked = backup?.goalDaysThrough?.takeIf { goalDays != null } ?: Long.MIN_VALUE,
+        )
+        if (backup == null) return save(goals)
+        save(
+            current.copy(
+                totals = ActivityTotals(
+                    readingsDone = backup.readingsDone.filter { it.isNotBlank() }.toSet(),
+                    genderRight = backup.genderRight.coerceAtLeast(0),
+                    mistakeDrills = backup.mistakeDrills.coerceAtLeast(0),
+                    situationDrills = backup.situationDrills.coerceAtLeast(0),
+                    conjugationRight = backup.conjugationRight.coerceAtLeast(0),
+                    expressionsRight = backup.expressionsRight.coerceAtLeast(0),
+                    constructionsRight = backup.constructionsRight.coerceAtLeast(0),
+                    linkingRight = backup.linkingRight.coerceAtLeast(0),
+                ),
+                routineDays = backup.routineDays.toSet(),
+                goalDays = goals.goalDays,
+                goalChecked = goals.goalChecked,
+            ),
+        )
+    }
+
+    /** Files finished readings under the current IDs of renamed texts, in the database only; see [replace]. */
+    suspend fun rename(table: IdTable) {
+        val current = read()
+        val done = current.totals.readingsDone
+        if (done.any(table::isOld)) {
+            save(current.copy(totals = current.totals.copy(readingsDone = done.mapTo(LinkedHashSet(), table::current))))
+        }
+    }
+
+    /** Clears everything, in the database only; see [replace]. */
+    suspend fun clear() = save(State())
+
+    private fun counted(s: State, kind: RoutineKind, day: Long = today()): State {
+        val current = s.daily.on(day)
+        return s.copy(daily = DailyActivity(day, current + (kind to (current[kind] ?: 0) + 1)))
+    }
+
+    private fun change(next: (State) -> State) {
+        show(next(state))
+        writer.write("activity") { save(locked(this) { state }) }
+    }
+
+    private fun show(s: State) {
+        state = s
+        _totals.value = s.totals
+        _daily.value = s.daily
+        _routineDays.value = s.routineDays
+    }
+
+    private suspend fun save(s: State) {
+        db.progress().replaceActivity(
+            counts = toCounts(s).map { (name, value) -> ActivityCountEntity(name, value) },
+            readingsDone = s.totals.readingsDone.map(::ReadingDoneEntity),
+            readingsToday = s.readToday.map(::ReadingTodayEntity),
+            routineDays = s.routineDays.map(::RoutineDayEntity),
+            goalDays = s.goalDays.map(::GoalDayEntity),
+        )
+    }
+
+    private suspend fun read(): State {
+        val dao = db.progress()
+        return fromCounts(
+            dao.activityCounts().associate { it.name to it.value },
+            readingsDone = dao.readingsDone().toSet(),
+            readToday = dao.readingsToday().toSet(),
+            routineDays = dao.routineDays().toSet(),
+        ).copy(goalDays = dao.goalDays().toSet())
+    }
+
+    companion object {
+        // Names in activity_counts. They are stored names (docs/DATA.md), the same as the keys of
+        // the preferences file the counts lived in before version 4.
+        const val GENDER = "gender_right"
+        const val MISTAKES = "mistake_drills"
+        const val SITUATIONS = "situation_drills"
+        const val CONJUGATION = "conjugation_right"
+        const val EXPRESSIONS = "expressions_right"
+        const val CONSTRUCTIONS = "constructions_right"
+        const val LINKING = "linking_right"
+        const val DAY = "day"
+        const val DAY_PREFIX = "day_"
+        const val READ_TODAY_DAY = "read_today_day"
+        const val CELEBRATED = "routine_celebrated"
+        const val GOAL_CHECKED = "goal_checked"
+
+        fun toCounts(s: State): Map<String, Long> = buildMap {
+            put(GENDER, s.totals.genderRight.toLong())
+            put(MISTAKES, s.totals.mistakeDrills.toLong())
+            put(SITUATIONS, s.totals.situationDrills.toLong())
+            put(CONJUGATION, s.totals.conjugationRight.toLong())
+            put(EXPRESSIONS, s.totals.expressionsRight.toLong())
+            put(CONSTRUCTIONS, s.totals.constructionsRight.toLong())
+            put(LINKING, s.totals.linkingRight.toLong())
+            if (s.daily.day != Long.MIN_VALUE) {
+                put(DAY, s.daily.day)
+                s.daily.counts.forEach { (kind, n) -> if (n > 0) put(DAY_PREFIX + kind.name, n.toLong()) }
+            }
+            if (s.readTodayDay != Long.MIN_VALUE) put(READ_TODAY_DAY, s.readTodayDay)
+            if (s.celebratedDay != Long.MIN_VALUE) put(CELEBRATED, s.celebratedDay)
+            if (s.goalChecked != Long.MIN_VALUE) put(GOAL_CHECKED, s.goalChecked)
+        }
+
+        fun fromCounts(counts: Map<String, Long>, readingsDone: Set<String>, readToday: Set<String>, routineDays: Set<Long>): State {
+            fun int(name: String) = (counts[name] ?: 0L).coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
+            return State(
+                totals = ActivityTotals(
+                    readingsDone = readingsDone.filterTo(LinkedHashSet()) { it.isNotBlank() },
+                    genderRight = int(GENDER),
+                    mistakeDrills = int(MISTAKES),
+                    situationDrills = int(SITUATIONS),
+                    conjugationRight = int(CONJUGATION),
+                    expressionsRight = int(EXPRESSIONS),
+                    constructionsRight = int(CONSTRUCTIONS),
+                    linkingRight = int(LINKING),
+                ),
+                daily = DailyActivity(
+                    counts[DAY] ?: Long.MIN_VALUE,
+                    RoutineKind.entries.associateWith { int(DAY_PREFIX + it.name) }.filterValues { it > 0 },
+                ),
+                routineDays = routineDays,
+                celebratedDay = counts[CELEBRATED] ?: Long.MIN_VALUE,
+                readToday = readToday,
+                readTodayDay = counts[READ_TODAY_DAY] ?: Long.MIN_VALUE,
+                goalChecked = counts[GOAL_CHECKED] ?: Long.MIN_VALUE,
+            )
+        }
+    }
+}

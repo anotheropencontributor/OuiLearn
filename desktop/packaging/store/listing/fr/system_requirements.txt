@@ -1,0 +1,1 @@
+Les cartes d’écoute et l’audio demandent une voix française de synthèse vocale installée dans Windows

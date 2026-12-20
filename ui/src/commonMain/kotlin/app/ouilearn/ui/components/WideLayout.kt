@@ -1,0 +1,154 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInParent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
+
+/**
+ * True on a wide screen (a tablet, or a phone on its side) while the Wide layout setting is on:
+ * the tabs go down the side, Today shows two columns and other pages keep to [Readable]'s width.
+ */
+val LocalWideLayout = staticCompositionLocalOf { false }
+
+/** From this width (in dp) a screen counts as wide; Material's medium window size starts here. */
+const val WIDE_SCREEN_DP = 600
+
+/** True when the five pages sit beside the full sidebar, which shows the day's progress and streak at its foot. */
+val LocalSidebar = staticCompositionLocalOf { false }
+
+/** A screen whose shorter side is at least this wide (in dp) is a tablet, not a phone on its side. */
+private val TABLET_DP = 600.dp
+
+/** True on a screen the size of a tablet's, whichever way it is held. */
+@Composable
+fun tabletScreen(): Boolean {
+    val window = LocalWindowInfo.current.containerSize
+    return with(LocalDensity.current) { minOf(window.width, window.height).toDp() } >= TABLET_DP
+}
+
+/** Lines longer than this are hard to read, and lists this wide leave the eye a long way to travel. */
+val ReadableWidth = 840.dp
+
+/**
+ * One thing at a time, such as a setup step, a card or a question with its answers, keeps to this
+ * width on a wide layout, so answer buttons stay a size a thumb or an eye can take in at once.
+ */
+val FocusWidth = 640.dp
+
+/**
+ * The widest a page is under its top bar on a wide layout, set by [PageColumn] and kept by
+ * [PageScaffold]. Unspecified where a page fills the screen or lays itself out for the width.
+ */
+val LocalPageColumn = compositionLocalOf { Dp.Unspecified }
+
+/**
+ * Gives a page at most [maxWidth] for what it has under its top bar on a wide layout. The page
+ * itself takes the whole width: its [PageScaffold] runs the top bar across it, so Back and the
+ * page's buttons stand at the edges as in a desktop window, and keeps the rest to a column in the
+ * middle. Elsewhere the page fills the screen.
+ */
+@Composable
+fun PageColumn(maxWidth: Dp = ReadableWidth, content: @Composable () -> Unit) {
+    if (!LocalWideLayout.current) {
+        content()
+        return
+    }
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        CompositionLocalProvider(LocalPageColumn provides maxWidth, content = content)
+    }
+}
+
+/** What a page has beside its top bar, such as a row of sections under it, at the width of the page's column. */
+@Composable
+fun Modifier.pageColumn(): Modifier = fillMaxWidth().wrapContentWidth().widthIn(max = LocalPageColumn.current).fillMaxWidth()
+
+/**
+ * A page's Scaffold. The top bar takes the page's whole width. The content, the bottom bar and the
+ * snackbar keep to the page's column ([LocalPageColumn]) in the middle of it. The empty page at the
+ * column's sides scrolls its main list, whose scrollbar stands at the page's far edge ([PageScroll]).
+ *
+ * A page shows no [bottomBar] with null, not with a bar that draws nothing. The Scaffold pads the
+ * content and lifts the snackbar and a floating button clear of the navigation bar only while it has
+ * no bottom bar at all, and a bar kept to the column is always there.
+ */
+@Composable
+fun PageScaffold(
+    modifier: Modifier = Modifier,
+    topBar: @Composable () -> Unit = {},
+    bottomBar: (@Composable () -> Unit)? = null,
+    snackbarHost: @Composable () -> Unit = {},
+    floatingActionButton: @Composable () -> Unit = {},
+    content: @Composable (PaddingValues) -> Unit,
+) {
+    Scaffold(
+        modifier = modifier,
+        topBar = topBar,
+        bottomBar = { if (bottomBar != null) Box(Modifier.pageColumn()) { bottomBar() } },
+        snackbarHost = { Box(Modifier.pageColumn()) { snackbarHost() } },
+        floatingActionButton = floatingActionButton,
+    ) { padding ->
+        val column = LocalPageColumn.current
+        val scroll = remember { PageScroll() }
+        val density = LocalDensity.current.density
+        SideEffect { scroll.density = density }
+        val wide = LocalWideLayout.current
+        Box(Modifier.fillMaxSize().onGloballyPositioned { scroll.page = it }) {
+            if (wide) PageSides(scroll)
+            // A page without a column of the scaffold's may centre one itself, and says where it is.
+            val place = if (column.isSpecified) Modifier.onGloballyPositioned { scroll.column = it.boundsInParent() } else Modifier
+            Box(Modifier.fillMaxSize().wrapContentWidth().widthIn(max = column).fillMaxWidth().then(place)) {
+                CompositionLocalProvider(LocalPageScroll provides scroll.takeIf { wide }) { content(padding) }
+            }
+        }
+    }
+}
+
+/**
+ * Centres [content] at no more than [maxWidth] on a wide layout; elsewhere it fills the screen.
+ * For part of a page. A whole page takes [PageColumn], which leaves its top bar the full width.
+ */
+@Composable
+fun Readable(maxWidth: Dp = ReadableWidth, content: @Composable () -> Unit) {
+    if (!LocalWideLayout.current) {
+        content()
+        return
+    }
+    Box(
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Box(Modifier.widthIn(max = maxWidth).fillMaxSize()) { content() }
+    }
+}

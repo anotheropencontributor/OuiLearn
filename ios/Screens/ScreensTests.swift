@@ -1,0 +1,366 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+import UIKit
+import XCTest
+
+/**
+ * Photographs setup, the tour and each tab, printing the images into the test log as
+ * `LAYOUTIMG name part total base64` lines (the CI log is where they can be read), with the
+ * accessibility tree of each screen so the native bars can be checked too.
+ */
+final class ScreensTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    override func setUp() {
+        continueAfterFailure = true
+    }
+
+    /** Setup from a fresh install, step by step, then every page of the tour that follows it. */
+    func testSetup() {
+        app.launchArguments = ["-freshStart"]
+        app.launch()
+        XCTAssertTrue(appears(button("Set up"), within: 60), "setup shows")
+        sleep(2)
+        shoot("setup-welcome")
+        // Choosing a language redraws setup in place, and choosing the first one brings it back.
+        // On a busy simulator the first tap can land before setup takes touches, so it is tried twice.
+        press("Français (France)")
+        if !button("Configurer").waitForExistence(timeout: 15) {
+            print("LAYOUTNOTE setup was still English after the tap on Français (France); tapping again")
+            press("Français (France)")
+        }
+        XCTAssertTrue(button("Configurer").waitForExistence(timeout: 15), "setup turns French in place")
+        shoot("setup-welcome-fr")
+        press("English")
+        XCTAssertTrue(button("Set up").waitForExistence(timeout: 10), "setup turns English again")
+        press("Set up")
+        shoot("setup-french")
+        press("Next")
+        shoot("setup-plan")
+        if tap(labelStartingWith: "Customi") {
+            shoot("setup-customise")
+        }
+        press("Start")
+
+        for page in 1...8 {
+            let done = button("Get started")
+            XCTAssertTrue(done.exists || button("Next").waitForExistence(timeout: 10), "the tour shows")
+            shoot("tour\(page)")
+            if done.exists {
+                done.tap()
+                break
+            }
+            press("Next")
+        }
+        sleep(2)
+        shoot("after-tour")
+    }
+
+    func testTabs() {
+        app.launchArguments = ["-screenshots"]
+        app.launch()
+        let tabs = app.tabBars.buttons
+        XCTAssertTrue(appears(tabs.firstMatch, within: 60), "the tab bar shows")
+        sleep(3)
+        shoot("today")
+
+        // A page pushed on Today's stack, then back with the bar's back button.
+        if tap(labelStartingWith: "Topics") {
+            shoot("pushed")
+            app.navigationBars.buttons.firstMatch.tap()
+            sleep(2)
+        }
+        // A study session over the tabs, then closed with its close button.
+        if tap(labelStartingWith: "Study") {
+            shoot("task")
+            // The ⋯ menu as a system menu, closed again by a tap beside it.
+            let more = app.navigationBars.buttons["More options"]
+            if more.waitForExistence(timeout: 5) {
+                // The count of cards left is the bar's title, and has to be on it as words too.
+                let titled = app.navigationBars.allElementsBoundByIndex.contains { bar in
+                    !bar.identifier.isEmpty && bar.buttons["More options"].exists && bar.staticTexts[bar.identifier].exists
+                }
+                XCTAssertTrue(titled, "a session's bar shows the count of cards left")
+                more.tap()
+                sleep(2)
+                shoot("task-menu")
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)).tap()
+                sleep(2)
+                shoot("task-after-menu")
+            }
+            app.navigationBars.buttons.firstMatch.tap()
+            sleep(2)
+        }
+        // A phrase trainer, which also opens over the tabs.
+        if tap(labelStartingWith: "Expressions and idioms") {
+            sleep(2)
+            shoot("phrases")
+            app.navigationBars.buttons.firstMatch.tap()
+            sleep(2)
+        }
+
+        for i in 1..<tabs.count {
+            tabs.element(boundBy: i).tap()
+            sleep(3)
+            waitWhileLoading()
+            shoot("tab\(i)")
+            // Learn's (i): a system sheet, closed with its close button.
+            let info = app.navigationBars.buttons["info.circle"]
+            if i == 1 && info.exists {
+                info.tap()
+                sleep(2)
+                shoot("sheet")
+                let close = app.buttons.matching(NSPredicate(format: "label ==[c] %@", "close")).firstMatch
+                if close.exists {
+                    close.tap()
+                } else {
+                    // Without the button, dragged down from above its grabber.
+                    print("LAYOUTNOTE the sheet has no close button")
+                    app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.068))
+                        .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.98)))
+                }
+                sleep(2)
+                shoot("after-sheet")
+            }
+            // A long text from Reading's library in the reader, and its second page.
+            if i == 1 {
+                openReading("Parure", title: "La Parure")
+                openLesson("Say hello and goodbye")
+            }
+        }
+
+        // Browse is the last tab. A scroll that starts on a word moves the list and leaves the word's menu shut.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+            .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)))
+        sleep(2)
+        shoot("browse-scrolled")
+        let menuItem = app.buttons["Copy the French"]
+        XCTAssertFalse(menuItem.exists, "a scroll opened a word's menu")
+        if menuItem.exists {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.06)).tap()
+            sleep(2)
+        }
+
+        // A word found by searching Browse, and its page.
+        let search = app.searchFields.firstMatch
+        if search.waitForExistence(timeout: 10) {
+            search.tap()
+            search.typeText("maison")
+            sleep(2)
+            skipKeyboardTips()
+            waitWhileLoading()
+            shoot("search")
+            let row = app.descendants(matching: .any)
+                .matching(NSPredicate(format: "label BEGINSWITH %@ AND elementType != %d", "maison", XCUIElement.ElementType.searchField.rawValue))
+                .firstMatch
+            if row.waitForExistence(timeout: 20) {
+                // A long press gives the word's actions in a menu, and its first action opens the word's page.
+                row.press(forDuration: 1.2)
+                sleep(2)
+                shoot("word-menu")
+                press("Open full entry")
+                sleep(1)
+                shoot("word")
+            } else {
+                print("LAYOUTNOTE no row for maison")
+            }
+        } else {
+            print("LAYOUTNOTE no search field")
+        }
+
+        // With a keyboard: ⌘4 goes to Progress from wherever the app is, and ⌘/ lists the shortcuts.
+        app.typeKey("4", modifierFlags: .command)
+        sleep(2)
+        shoot("keys-progress")
+        app.typeKey("/", modifierFlags: .command)
+        sleep(2)
+        shoot("keys-list")
+        let close = app.buttons["Close"]
+        if close.waitForExistence(timeout: 5) { close.tap() } else { print("LAYOUTNOTE no shortcut list") }
+        sleep(1)
+        shoot("keys-after")
+
+        // Links into the app, as its Shortcuts actions and the actions under its icon follow them:
+        // a search for a word, then a study session over whatever shows.
+        app.open(URL(string: "ouilearn://lookup?q=bonjour")!)
+        sleep(3)
+        waitWhileLoading()
+        shoot("link-lookup")
+        app.open(URL(string: "ouilearn://study")!)
+        sleep(3)
+        shoot("link-study")
+        XCTAssertTrue(app.navigationBars.buttons["More options"].waitForExistence(timeout: 5), "the study link opens a session")
+        app.navigationBars.buttons.firstMatch.tap()
+        sleep(2)
+        shoot("link-after")
+
+        // The app's theme against the device's: set to the look the simulator doesn't have, the
+        // bars iOS draws change with the page, at once and after the app starts anew, and the
+        // first choice still names the device's own look.
+        let deviceDark = UIScreen.main.traitCollection.userInterfaceStyle == .dark
+        tabs.element(boundBy: 3).tap()
+        sleep(2)
+        if tap(labelStartingWith: "Appearance"), tap(labelStartingWith: "Theme"), tap(labelStartingWith: deviceDark ? "Light" : "Dark") {
+            shoot("theme-other")
+            app.terminate()
+            app.launch()
+            XCTAssertTrue(appears(tabs.firstMatch, within: 60), "the tab bar shows after a new start")
+            sleep(3)
+            shoot("theme-other-start")
+            tabs.element(boundBy: 3).tap()
+            sleep(2)
+            // The theme is put back whatever the checks say: the tests after this one share its data.
+            if tap(labelStartingWith: "Appearance"), tap(labelStartingWith: "Theme") {
+                shoot("theme-choices")
+                let device = deviceDark ? "Follow system (dark)" : "Follow system (light)"
+                let named = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", device)).firstMatch
+                XCTAssertTrue(named.exists, "the theme choice names the device's look, not the app's")
+                XCTAssertTrue(tap(labelStartingWith: "Follow system"), "the theme is put back")
+                shoot("theme-device")
+            } else {
+                XCTFail("the theme could not be put back")
+            }
+        } else {
+            XCTFail("the theme choices could not be reached")
+        }
+    }
+
+    /** The Today widget in each of its shapes, light and dark, on the page the app has for this test. */
+    func testWidget() {
+        app.launchArguments = ["-widgetPreview"]
+        app.launch()
+        XCTAssertTrue(appears(app.staticTexts["widget-preview"], within: 240), "the widget page shows")
+        sleep(1)
+        shoot("widget")
+        app.swipeUp()
+        sleep(1)
+        shoot("widget-large")
+        app.swipeUp()
+        sleep(1)
+        shoot("widget-setup")
+    }
+
+    private func openReading(_ words: String, title: String) {
+        var field = app.textFields.firstMatch
+        if !field.waitForExistence(timeout: 5) {
+            field = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Search titles")).firstMatch
+        }
+        guard field.waitForExistence(timeout: 5) else {
+            print("LAYOUTNOTE no reading search field")
+            return
+        }
+        field.tap()
+        sleep(1)
+        app.typeText(words)
+        sleep(2)
+        skipKeyboardTips()
+        shoot("reading-search")
+        // Return puts the keyboard away, so the texts found show.
+        app.typeText("\n")
+        sleep(2)
+        let card = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@ AND elementType != %d", title, XCUIElement.ElementType.textField.rawValue))
+            .firstMatch
+        guard card.waitForExistence(timeout: 10) else {
+            print("LAYOUTNOTE no reading titled \(title)")
+            shoot("reading-found")
+            return
+        }
+        card.tap()
+        sleep(3)
+        shoot("reader")
+        app.swipeLeft()
+        sleep(2)
+        shoot("reader-page2")
+        // The translation switch in the bar shows that it is on.
+        let english = app.navigationBars.buttons["translate"]
+        if english.exists {
+            english.tap()
+            sleep(2)
+            shoot("reader-english")
+            english.tap()
+            sleep(1)
+        } else {
+            print("LAYOUTNOTE no translation button")
+        }
+        app.navigationBars.buttons.firstMatch.tap()
+        sleep(2)
+    }
+
+    /** A new simulator's keyboard opens with a page of tips over it; its Continue button puts it away. */
+    private func skipKeyboardTips() {
+        let go = app.buttons["Continue"]
+        if go.exists {
+            go.tap()
+            sleep(1)
+        }
+    }
+
+    /**
+     * Opens the lesson titled [title] and starts its practice, where the bar's back button goes back
+     * to the lesson's text first and leaves the lesson only from there.
+     */
+    private func openLesson(_ title: String) {
+        guard tap(labelStartingWith: "Lessons") else { return }
+        shoot("lessons")
+        guard tap(labelStartingWith: title) else { return }
+        shoot("lesson")
+        if tap(labelStartingWith: "Practice (") {
+            shoot("lesson-practice")
+            app.navigationBars.buttons.firstMatch.tap()
+            sleep(2)
+            shoot("lesson-after-back")
+            let practice = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Practice (")).firstMatch
+            XCTAssertTrue(practice.exists, "back from a lesson's practice returns to its text")
+        }
+        app.navigationBars.buttons.firstMatch.tap()
+        sleep(2)
+    }
+
+    private func button(_ label: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch
+    }
+
+    /** Taps the button labelled [label] and waits for the screen to settle. */
+    private func press(_ label: String) {
+        let element = button(label)
+        guard element.waitForExistence(timeout: 10) else {
+            XCTFail("no button labelled \(label)")
+            return
+        }
+        element.tap()
+        sleep(2)
+    }
+
+    /** Waits up to half a minute for Browse's list to finish loading. */
+    private func waitWhileLoading() {
+        let loading = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Looking through")).firstMatch
+        let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: loading)
+        _ = XCTWaiter.wait(for: [gone], timeout: 30)
+    }
+
+    /** Taps the first element whose label starts with [prefix]; false, noted in the log, if there is none. */
+    private func tap(labelStartingWith prefix: String) -> Bool {
+        let element = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", prefix)).firstMatch
+        guard element.waitForExistence(timeout: 10) else {
+            print("LAYOUTNOTE nothing labelled \(prefix)")
+            return false
+        }
+        element.tap()
+        sleep(3)
+        return true
+    }
+
+    private func shoot(_ name: String) {
+        printShot(of: app, name)
+    }
+}

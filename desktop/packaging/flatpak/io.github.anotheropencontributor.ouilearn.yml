@@ -1,0 +1,70 @@
+# The Flatpak bundle of the desktop app, built by .github/workflows/desktop.yml from the app image
+# that `./gradlew :desktop:createDistributable` makes (packed as ouilearn-app.tar.gz beside this file).
+# eSpeak NG comes with it, because the sandbox can't reach the system's speech commands.
+id: io.github.anotheropencontributor.ouilearn
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+command: ouilearn
+finish-args:
+  # Java draws its windows through X11 (XWayland on Wayland desktops).
+  - --share=ipc
+  - --socket=x11
+  - --device=dri
+  # Sounds and speech.
+  - --socket=pulseaudio
+  # Backups and exports go wherever the learner picks in their home folder.
+  - --filesystem=home
+  # Reminders as desktop notifications.
+  - --talk-name=org.freedesktop.Notifications
+  # The tray icon, which registers with the desktop's tray host.
+  - --talk-name=org.kde.StatusNotifierWatcher
+modules:
+  - name: pcaudiolib
+    buildsystem: autotools
+    config-opts:
+      - --disable-static
+    sources:
+      - type: git
+        url: https://github.com/espeak-ng/pcaudiolib.git
+        tag: '1.3'
+        commit: e907571bad7dee296fb56a409a0f7c5a0c57d38a
+    cleanup:
+      - /include
+      - /lib/*.la
+
+  - name: espeak-ng
+    buildsystem: autotools
+    no-parallel-make: true
+    config-opts:
+      - --disable-static
+      - --without-sonic
+    sources:
+      - type: git
+        url: https://github.com/espeak-ng/espeak-ng.git
+        tag: '1.52.0'
+        commit: 4870adfa25b1a32b4361592f1be8a40337c58d6c
+    cleanup:
+      - /include
+      - /lib/*.la
+
+  - name: ouilearn
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib/ouilearn /app/bin
+      - cp -a OuiLearn/. /app/lib/ouilearn/
+      - ln -s /app/lib/ouilearn/bin/OuiLearn /app/bin/ouilearn
+      - install -Dm644 io.github.anotheropencontributor.ouilearn.desktop -t /app/share/applications
+      - install -Dm644 io.github.anotheropencontributor.ouilearn.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 ouilearn.png /app/share/icons/hicolor/512x512/apps/io.github.anotheropencontributor.ouilearn.png
+      - install -Dm644 OuiLearn/lib/app/resources/LICENSE OuiLearn/lib/app/resources/NOTICE.md -t /app/share/licenses/io.github.anotheropencontributor.ouilearn
+    sources:
+      - type: archive
+        path: ouilearn-app.tar.gz
+        strip-components: 0
+      - type: file
+        path: io.github.anotheropencontributor.ouilearn.desktop
+      - type: file
+        path: io.github.anotheropencontributor.ouilearn.metainfo.xml
+      - type: file
+        path: ../ouilearn.png

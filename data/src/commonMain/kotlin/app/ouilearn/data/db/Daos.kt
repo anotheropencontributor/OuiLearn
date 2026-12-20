@@ -1,0 +1,730 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data.db
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Upsert
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface EntryDao {
+    @Upsert
+    suspend fun upsert(entries: List<EntryEntity>)
+
+    @Query("SELECT * FROM entries WHERE id = :id")
+    suspend fun get(id: String): EntryEntity?
+
+    @Query("SELECT * FROM entries WHERE id = :id")
+    fun observe(id: String): Flow<EntryEntity?>
+
+    @Query("SELECT * FROM entries WHERE id IN (:ids)")
+    suspend fun getAll(ids: List<String>): List<EntryEntity>
+
+    @Query("SELECT * FROM entries WHERE term IN (:terms)")
+    suspend fun withTerms(terms: List<String>): List<EntryEntity>
+
+    @Query("SELECT * FROM entries ORDER BY level, COALESCE(rank, 999999), term")
+    suspend fun all(): List<EntryEntity>
+
+    @Query("SELECT id, term, gloss, gender FROM entries WHERE type != 'Sentence'")
+    suspend fun glosses(): List<TermGloss>
+
+    /**
+     * Every entry, the learner's own cards included, light: what the app needs to find words in a text.
+     * Le or la ending rules made into cards (« -ence ») aren't words, so they are left out.
+     */
+    @Query("SELECT id, term, gloss, level, region, json FROM entries WHERE NOT (custom = 1 AND term LIKE '-%') AND type != 'Sentence'")
+    suspend fun markWords(): List<MarkRow>
+
+    /** Entries with variants or a feminine: the only ones whose term can change with the learner's region or be shown longer. */
+    @Query("SELECT * FROM entries WHERE json LIKE '%\"variants\"%' OR json LIKE '%\"feminine\"%'")
+    suspend fun withVariants(): List<EntryEntity>
+
+    /** Entries tagged with communicative situations (Say it). */
+    @Query("SELECT * FROM entries WHERE json LIKE '%\"uses\"%'")
+    suspend fun withUses(): List<EntryEntity>
+
+    /** Plain masculine or feminine words, most frequent first, for the le or la trainer. */
+    @Query(
+        """
+        SELECT * FROM entries e
+        WHERE type = 'Word' AND gender IN ('Masculine', 'Feminine') AND level IN (:levels) AND NOT ($UNLISTED)
+        ORDER BY COALESCE(rank, 999999), term
+        """,
+    )
+    suspend fun gendered(levels: List<String>): List<EntryEntity>
+
+    /** Verbs at the given levels, most frequent first, for Conjugation practice. */
+    @Query(
+        """
+        SELECT * FROM entries e
+        WHERE type = 'Word' AND json LIKE '%"pos":"verbe%' AND level IN (:levels) AND NOT ($UNLISTED)
+        ORDER BY COALESCE(rank, 999999), term
+        """,
+    )
+    suspend fun verbs(levels: List<String>): List<EntryEntity>
+
+    /**
+     * Every verb's id, for the verb forms Browse lists: an adjective such as « premier » has no gender
+     * either. A learner's own card has no part of speech, so it stays in, as before.
+     */
+    @Query("""SELECT id FROM entries WHERE type = 'Word' AND (json LIKE '%"pos":"verbe%' OR (custom = 1 AND json NOT LIKE '%"pos":%'))""")
+    suspend fun verbIds(): List<String>
+
+    /**
+     * For the phrase trainers: bundled hand-written entries of [types], and the word list's entries
+     * spelled as one of [terms] (the linking adverbs, which are filed as words).
+     */
+    @Query(
+        """
+        SELECT * FROM entries
+        WHERE custom = 0 AND ((deck != 'frequency' AND type IN (:types)) OR (deck = 'frequency' AND term IN (:terms)))
+        """,
+    )
+    suspend fun phrases(types: List<String>, terms: List<String>): List<EntryEntity>
+
+    /** Words with no gender: adjectives, verbs and adverbs. */
+    @Query("SELECT DISTINCT term FROM entries WHERE type = 'Word' AND gender IS NULL")
+    suspend fun ungenderedTerms(): List<String>
+
+    @Query("SELECT * FROM entries WHERE custom = 1")
+    suspend fun custom(): List<EntryEntity>
+
+    /** Only the IDs, for work that would otherwise load every entry's JSON just to read its ID. */
+    @Query("SELECT id FROM entries")
+    suspend fun allIds(): List<String>
+
+    @Query("SELECT id FROM entries WHERE deck = :deck")
+    suspend fun idsInDeck(deck: String): List<String>
+
+    /**
+     * The sentence cards from one source: their first tag is a lesson id, or "mistake:" and a Common
+     * mistake's id (tools/build_sentences.py).
+     */
+    @Query("SELECT id FROM entries WHERE type = 'Sentence' AND json LIKE '%\"tags\":[\"' || :source || '\"%'")
+    suspend fun sentencesOf(source: String): List<String>
+
+    /** Which of [ids] are sentence cards. */
+    @Query("SELECT id FROM entries WHERE type = 'Sentence' AND id IN (:ids)")
+    suspend fun sentencesAmong(ids: List<String>): List<String>
+
+    @Query("DELETE FROM entries WHERE id IN (:ids)")
+    suspend fun delete(ids: List<String>)
+
+    @Query("DELETE FROM entries WHERE custom = 1")
+    suspend fun deleteCustom()
+
+    @Query(
+        """
+        SELECT e.id, e.term, e.gloss, e.gender, e.level, e.type, e.region, e.custom, e.searchText, ($UNLISTED) AS unlisted,
+            COALESCE(a.flagRank, 0) AS flagRank, COALESCE(a.newCards, 0) AS newCards, COALESCE(a.learningCards, 0) AS learningCards,
+            COALESCE(a.totalCards, 0) AS totalCards, COALESCE(a.priority, 0) AS priority
+        FROM entries e LEFT JOIN ($CARD_SUMMARY) a ON a.entryId = e.id
+        ORDER BY e.level, COALESCE(e.rank, 999999), e.term COLLATE NOCASE, e.id
+        """
+    )
+    fun observeRows(): Flow<List<EntryRow>>
+}
+
+/**
+ * Each entry's cards summed up for a list row: its strongest mark (ignored, mastered, shaky), how many
+ * cards are new or in their steps, and its priority. Summing the cards on their own and joining the
+ * result is quicker than grouping every entry joined with its cards.
+ */
+private const val CARD_SUMMARY = """
+    SELECT entryId, MAX(CASE flag WHEN 'Ignored' THEN 3 WHEN 'Mastered' THEN 2 WHEN 'Shaky' THEN 1 ELSE 0 END) AS flagRank,
+        SUM(CASE WHEN state = 'New' THEN 1 ELSE 0 END) AS newCards,
+        SUM(CASE WHEN state IN ('Learning', 'Relearning') THEN 1 ELSE 0 END) AS learningCards,
+        COUNT(*) AS totalCards, MAX(priority) AS priority
+    FROM cards GROUP BY entryId
+"""
+
+/**
+ * True for an entry the decks keep out of every list (profanity, the letter a). It is stored in the
+ * entry's JSON only when true, so the test needs no column of its own. A learner who adds one on
+ * purpose (priority above 0) or has already started it still gets it.
+ */
+private const val UNLISTED = """e.json LIKE '%"unlisted":true%'"""
+
+/** What [CardDao.fresh] returns: every new card, only the core deck's expressions and idioms, or only the other words. */
+const val PART_ALL = 0
+const val PART_PHRASES = 1
+const val PART_WORDS = 2
+
+/**
+ * True when card `c` has no mark that keeps a new card back. A listening card that an earlier version
+ * made with its word's Not sure mark is let through too: the mark meant nothing on a new card.
+ */
+private const val FRESH_FLAG = "(c.flag = 'None' OR (c.flag = 'Shaky' AND c.direction = 'Listening'))"
+
+/**
+ * True when the other direction of card `c`'s word, in a direction being studied, is in its learning
+ * steps or was reviewed since `:dayStart`. A direction the learner doesn't study never holds a card back.
+ */
+private const val SIBLING_BUSY = """
+    SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction AND s.direction IN (:directions)
+        AND (s.state IN ('Learning', 'Relearning') OR s.lastReview >= :dayStart)
+"""
+
+@Dao
+interface CardDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIfMissing(cards: List<CardEntity>)
+
+    @Upsert
+    suspend fun upsert(card: CardEntity)
+
+    @Query("SELECT COUNT(*) FROM cards")
+    suspend fun count(): Int
+
+    @Upsert
+    suspend fun upsertAll(cards: List<CardEntity>)
+
+    @Query("SELECT * FROM cards WHERE entryId = :entryId")
+    suspend fun forEntry(entryId: String): List<CardEntity>
+
+    @Query("SELECT * FROM cards WHERE entryId IN (:entryIds)")
+    suspend fun forEntries(entryIds: List<String>): List<CardEntity>
+
+    /** Entry IDs already started, flagged, or prioritised in the main FSRS queue. An ignored word isn't in it. */
+    @Query("SELECT DISTINCT entryId FROM cards WHERE flag != 'Ignored' AND (priority > 0 OR state != 'New' OR flag != 'None')")
+    fun observeInQueue(): Flow<List<String>>
+
+    /** Cards with any progress, flag or priority: the only ones a backup needs to export. */
+    @Query("SELECT * FROM cards WHERE state != 'New' OR flag != 'None' OR priority != 0")
+    suspend fun touched(): List<CardEntity>
+
+    @Query("SELECT * FROM cards WHERE entryId = :entryId")
+    fun observeForEntry(entryId: String): Flow<List<CardEntity>>
+
+    @Query("SELECT * FROM cards")
+    suspend fun all(): List<CardEntity>
+
+    @Query("DELETE FROM cards WHERE entryId IN (:ids)")
+    suspend fun deleteFor(ids: List<String>)
+
+    @Query("DELETE FROM cards")
+    suspend fun deleteAll()
+
+    @Query("SELECT entryId FROM cards WHERE entryId IN (:ids) AND (state != 'New' OR flag != 'None' OR priority != 0)")
+    suspend fun touchedAmong(ids: List<String>): List<String>
+
+    /** Which of [ids] have cards at all. */
+    @Query("SELECT DISTINCT entryId FROM cards WHERE entryId IN (:ids)")
+    suspend fun presentAmong(ids: List<String>): List<String>
+
+    @Query("UPDATE cards SET priority = :priority WHERE entryId = :entryId")
+    suspend fun setPriority(entryId: String, priority: Int)
+
+    /** Asks for a word on purpose: it comes first among new cards, and comes back if it was ignored. */
+    @Query("UPDATE cards SET priority = 1, flag = CASE WHEN flag = 'Ignored' THEN 'None' ELSE flag END WHERE entryId = :entryId")
+    suspend fun prioritise(entryId: String)
+
+    /** Of [ids], the entries whose cards are all still new, unflagged and not asked for. */
+    @Query(
+        """
+        SELECT entryId FROM cards WHERE entryId IN (:ids)
+        GROUP BY entryId HAVING MAX(state != 'New' OR flag != 'None' OR priority != 0) = 0
+        """
+    )
+    suspend fun untouchedAmong(ids: List<String>): List<String>
+
+    /**
+     * Gives every word that lacks one a new [Direction.Listening] card, with the flag and priority of
+     * its French to English card, so a word marked as known or ignored stays that way. A Not sure mark
+     * isn't copied: it belongs to a card that has been reviewed, and a new card with it would never come.
+     */
+    @Query(
+        """
+        INSERT OR IGNORE INTO cards (entryId, direction, state, step, stability, difficulty, due, lastReview, reps, lapses, flag, introducedAt, priority)
+        SELECT entryId, 'Listening', 'New', 0, 0.0, 0.0, 0, NULL, 0, 0, CASE WHEN flag = 'Shaky' THEN 'None' ELSE flag END, NULL, priority
+        FROM cards WHERE direction = 'Recognition'
+        """
+    )
+    suspend fun addListeningCards()
+
+    /** Entries the learner has started studying or marked as known, among [ids]. */
+    @Query("SELECT DISTINCT entryId FROM cards WHERE entryId IN (:ids) AND (state != 'New' OR flag = 'Mastered')")
+    suspend fun knownAmong(ids: List<String>): List<String>
+
+    @Query("SELECT DISTINCT entryId FROM cards WHERE state != 'New' OR flag = 'Mastered'")
+    fun observeKnownIds(): Flow<List<String>>
+
+    /** Every easier word not sorted yet, light enough to list them all and pick by hand. */
+    @Query(
+        """
+        SELECT e.id AS id, e.term AS term, e.gloss AS gloss, e.level AS level FROM entries e
+        WHERE e.level < :below AND e.deck IN (:decks) AND e.region IN (:regions)
+            AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
+            AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
+            AND NOT ($UNLISTED)
+        ORDER BY e.level, e.deck != 'core', COALESCE(e.rank, 999999), e.id
+        """
+    )
+    suspend fun untriagedWords(below: String, decks: List<String>, topics: List<String>, regions: List<String>): List<EasyWord>
+
+    @Query(
+        """
+        SELECT e.id FROM entries e
+        WHERE e.level < :below AND e.deck IN (:decks) AND e.region IN (:regions)
+            AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
+            AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
+            AND NOT ($UNLISTED)
+        ORDER BY e.level, e.deck != 'core', COALESCE(e.rank, 999999), e.id
+        LIMIT :limit
+        """
+    )
+    suspend fun untriaged(below: String, decks: List<String>, topics: List<String>, regions: List<String>, limit: Int): List<String>
+
+    @Query(
+        """
+        SELECT COUNT(*) FROM entries e
+        WHERE e.level < :below AND e.deck IN (:decks) AND e.region IN (:regions)
+            AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
+            AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
+            AND NOT ($UNLISTED)
+        """
+    )
+    fun observeUntriaged(below: String, decks: List<String>, topics: List<String>, regions: List<String>): Flow<Int>
+
+    @Query("UPDATE cards SET flag = :flag WHERE entryId = :entryId")
+    suspend fun setFlag(entryId: String, flag: Flag)
+
+    /**
+     * Review cards due by [until], oldest first. Cards in their learning steps come from [learning].
+     *
+     * One direction of a word per day: a card waits while the word's other direction is in its
+     * learning steps or was already reviewed since [dayStart], since « chat » just before "cat"
+     * would give the answer away. It comes up on a later day instead. Words from a region the learner
+     * doesn't study, and words kept out of the lists (profanity), only come back if they added them on
+     * purpose (priority above 0), as in [fresh].
+     */
+    @Query(
+        """
+        SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
+        WHERE c.state = 'Review' AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
+            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND (:topic IS NULL OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic))
+            AND NOT EXISTS ($SIBLING_BUSY)
+        ORDER BY c.due
+        LIMIT :limit
+        """
+    )
+    suspend fun due(
+        until: Long,
+        dayStart: Long,
+        directions: List<String>,
+        regions: List<String>,
+        includeMastered: Boolean,
+        topic: String?,
+        limit: Int,
+    ): List<CardEntity>
+
+    /** How many words [due] would offer, at most one card each. The daily review limit is applied by the caller. */
+    @Query(
+        """
+        SELECT COUNT(DISTINCT c.entryId) FROM cards c JOIN entries e ON e.id = c.entryId
+        WHERE c.state = 'Review' AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
+            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND NOT EXISTS ($SIBLING_BUSY)
+        """
+    )
+    fun observeDueWordCount(until: Long, dayStart: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<Int>
+
+    /**
+     * Cards in their learning or relearning steps that are due by [until]. Never limited: a card
+     * left halfway through its steps would otherwise wait until tomorrow.
+     */
+    @Query(
+        """
+        SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
+        WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
+            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND (:topic IS NULL OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic))
+        ORDER BY c.due
+        """
+    )
+    suspend fun learning(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean, topic: String?): List<CardEntity>
+
+    /**
+     * A topic's cards for free practice, whatever their state or due date: started words first, then
+     * new ones, each group in random order. Ignored words and words outside the regions studied are
+     * left out, unless the learner added the word on purpose.
+     */
+    @Query(
+        """
+        SELECT c.* FROM entry_topics t JOIN entries e ON e.id = t.entryId JOIN cards c ON c.entryId = e.id
+        WHERE t.topic = :topic AND c.flag != 'Ignored' AND c.direction IN (:directions)
+            AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+        ORDER BY c.state = 'New', RANDOM()
+        LIMIT :limit
+        """
+    )
+    suspend fun practice(topic: String, directions: List<String>, regions: List<String>, limit: Int): List<CardEntity>
+
+    /** How many cards [learning] would return. */
+    @Query(
+        """
+        SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId
+        WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
+            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+        """
+    )
+    fun observeLearningCount(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<Int>
+
+    /**
+     * When each card [learning] would return is due, soonest first, so a screen can tell the cards
+     * whose step is over from those that come back in a few minutes.
+     */
+    @Query(
+        """
+        SELECT c.due FROM cards c JOIN entries e ON e.id = c.entryId
+        WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
+            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+        ORDER BY c.due
+        """
+    )
+    fun observeLearningDue(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Long>>
+
+    /**
+     * New cards for a session. A word the learner added on purpose (from a lesson, a text, a
+     * situation or the sorting screen, so its priority is above 0) skips the level, type, region,
+     * deck and topic filters: it was asked for, so it must come even if it's an Arts and culture word
+     * with that topic not focused, or a Québec word for a learner in France.
+     *
+     * [part] keeps only the expressions and idioms of the core deck ([PART_PHRASES]), only the
+     * other words ([PART_WORDS]), or both ([PART_ALL]). Within a level, ranked words come by
+     * frequency and the rest in a fixed shuffled order (a hash of the row number), so the core
+     * deck's « à » phrases don't all come first. With [random], each level is shuffled instead.
+     *
+     * A [Direction.Listening] card waits until another direction of its word, with no mark, was
+     * started on an earlier day: hearing a word is practice for one already met. A word sorted as Not
+     * sure or Mostly familiar counts as started on the day it was sorted.
+     *
+     * Without [sentences] (Sentences as cards turned off), no sentence card starts, though the ones
+     * already queued keep their place for when it is turned back on.
+     *
+     * With a [topic], the topic's words are picked out first: the CASE below asks the same again,
+     * but SQLite can only start from the topic's list when it is said on its own, and otherwise goes
+     * through every new card.
+     */
+    @Query(
+        """
+        SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
+        WHERE c.state = 'New' AND $FRESH_FLAG AND c.direction IN (:directions)
+            AND (:topic IS NULL OR c.entryId IN (SELECT entryId FROM entry_topics WHERE topic = :topic))
+            AND CASE WHEN :topic IS NULL THEN c.priority > 0 OR (e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions)
+                    AND e.deck IN (:decks) AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
+                    AND NOT ($UNLISTED))
+                ELSE e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions) AND NOT ($UNLISTED)
+                    AND EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic) END
+            AND (c.direction = 'Recognition' OR (NOT :staggered AND c.direction != 'Listening') OR EXISTS (
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != 'Listening'
+                    AND (s.direction = 'Recognition' OR c.direction = 'Listening')
+                    AND (c.direction != 'Listening' OR s.flag = 'None')
+                    AND s.state != 'New' AND COALESCE(s.introducedAt, s.lastReview) < :dayStart))
+            AND NOT EXISTS (
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
+                    AND (s.introducedAt >= :dayStart OR s.lastReview >= :dayStart))
+            AND (:part = $PART_ALL OR (:part = $PART_PHRASES) = (e.deck = 'core'))
+            AND (:sentences OR e.type != 'Sentence')
+        ORDER BY c.priority DESC, e.custom DESC, e.level < :startLevel,
+            e.level, NOT EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)),
+            CASE WHEN :random THEN RANDOM() ELSE 0 END,
+            e.deck != 'core', COALESCE(e.rank, 999999),
+            CASE WHEN e.rank IS NULL THEN (e.rowid * 2654435761) % 4294967296 ELSE 0 END, e.id, c.direction
+        LIMIT :limit
+        """
+    )
+    suspend fun fresh(
+        directions: List<String>,
+        levels: List<String>,
+        types: List<String>,
+        regions: List<String>,
+        decks: List<String>,
+        topics: List<String>,
+        topic: String?,
+        startLevel: String,
+        staggered: Boolean,
+        dayStart: Long,
+        random: Boolean,
+        part: Int,
+        limit: Int,
+        sentences: Boolean,
+    ): List<CardEntity>
+
+    /** How many words of each level, and how many expressions and idioms, the learner has started in study. */
+    @Query(
+        """
+        SELECT e.level AS level, e.deck = 'core' AS phrase, COUNT(DISTINCT e.id) AS count
+        FROM cards c JOIN entries e ON e.id = c.entryId
+        WHERE c.introducedAt IS NOT NULL AND e.type != 'Sentence'
+        GROUP BY e.level, e.deck = 'core'
+        """
+    )
+    suspend fun startedByLevel(): List<StartedCount>
+
+    /**
+     * How many words [fresh] could introduce today, by the same rules, so Today and the widget never
+     * offer new cards that a session then can't find. A word counts once, as a session takes one
+     * direction of it a day.
+     *
+     * The count stops at [limit]: Today only needs to know whether there are more than a day and a
+     * batch of extra cards can take, and reading every new card again after each answer was the
+     * slowest part of keeping Today up to date.
+     */
+    @Query(
+        """
+        SELECT COUNT(*) FROM (SELECT DISTINCT c.entryId FROM cards c JOIN entries e ON e.id = c.entryId
+        WHERE c.state = 'New' AND $FRESH_FLAG AND c.direction IN (:directions)
+            AND (c.priority > 0 OR (e.level IN (:levels) AND e.type IN (:types) AND e.region IN (:regions) AND e.deck IN (:decks)
+                AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
+                AND NOT ($UNLISTED)))
+            AND (c.direction = 'Recognition' OR (NOT :staggered AND c.direction != 'Listening') OR EXISTS (
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != 'Listening'
+                    AND (s.direction = 'Recognition' OR c.direction = 'Listening')
+                    AND (c.direction != 'Listening' OR s.flag = 'None')
+                    AND s.state != 'New' AND COALESCE(s.introducedAt, s.lastReview) < :dayStart))
+            AND NOT EXISTS (
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
+                    AND (s.introducedAt >= :dayStart OR s.lastReview >= :dayStart))
+            AND (:sentences OR e.type != 'Sentence')
+        LIMIT :limit)
+        """
+    )
+    fun observeFreshCount(
+        directions: List<String>,
+        levels: List<String>,
+        types: List<String>,
+        regions: List<String>,
+        decks: List<String>,
+        topics: List<String>,
+        staggered: Boolean,
+        dayStart: Long,
+        sentences: Boolean,
+        limit: Int,
+    ): Flow<Int>
+
+    /**
+     * Cards first shown from [since] up to, but not at, [until]. The day's counts stop at the end of
+     * the day, so cards and reviews dated later, from a clock that was ahead for a while, don't
+     * count as today's until their day comes.
+     */
+    @Query("SELECT COUNT(*) FROM cards WHERE introducedAt >= :since AND introducedAt < :until")
+    suspend fun introducedSince(since: Long, until: Long): Int
+
+    @Query(
+        "SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId WHERE c.introducedAt >= :since AND c.introducedAt < :until AND e.level < :below",
+    )
+    suspend fun introducedBelowSince(since: Long, until: Long, below: String): Int
+
+    @Query("SELECT COUNT(*) FROM cards WHERE introducedAt >= :since AND introducedAt < :until")
+    fun observeIntroducedSince(since: Long, until: Long): Flow<Int>
+
+    @Query(
+        """
+        SELECT c.due FROM cards c JOIN entries e ON e.id = c.entryId
+        WHERE c.state != 'New' AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
+            AND c.direction IN (:directions) AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND c.due < :until
+        """
+    )
+    fun observeUpcoming(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Long>>
+
+    @Query("SELECT state, flag, stability FROM cards")
+    fun observeMaturity(): Flow<List<CardMaturity>>
+
+    @Query(
+        """
+        SELECT e.level AS level, COUNT(DISTINCT e.id) AS total,
+            COUNT(DISTINCT CASE WHEN c.state != 'New' OR c.flag = 'Mastered' THEN e.id END) AS started
+        FROM entries e
+        LEFT JOIN cards c ON c.entryId = e.id
+        WHERE e.region IN (:regions) AND e.deck != 'topics' AND e.type != 'Sentence'
+            AND (NOT ($UNLISTED) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND (s.state != 'New' OR s.flag = 'Mastered' OR s.priority > 0)))
+        GROUP BY e.level
+        ORDER BY e.level
+        """
+    )
+    fun observeLevelProgress(regions: List<String>): Flow<List<LevelCount>>
+}
+
+data class CardMaturity(val state: String, val flag: String, val stability: Double)
+
+@Dao
+interface ReviewDao {
+    @Insert
+    suspend fun insert(review: ReviewEntity): Long
+
+    @Insert
+    suspend fun insertAll(reviews: List<ReviewEntity>)
+
+    @Query("DELETE FROM reviews WHERE id = :id")
+    suspend fun delete(id: Long)
+
+    @Query("DELETE FROM reviews")
+    suspend fun deleteAll()
+
+    @Query("SELECT * FROM reviews ORDER BY reviewedAt")
+    suspend fun all(): List<ReviewEntity>
+
+    /** Which of [ids] have been reviewed. */
+    @Query("SELECT DISTINCT entryId FROM reviews WHERE entryId IN (:ids)")
+    suspend fun presentAmong(ids: List<String>): List<String>
+
+    /** Files every review of [from] under [to], when an entry's ID changes. */
+    @Query("UPDATE reviews SET entryId = :to WHERE entryId = :from")
+    suspend fun move(from: String, to: String)
+
+    /** Reviews of cards that had graduated, which is what the daily review limit counts, from [since] up to, but not at, [until]. */
+    @Query("SELECT COUNT(*) FROM reviews WHERE reviewedAt >= :since AND reviewedAt < :until AND stateBefore = 'Review'")
+    suspend fun countGraduatedSince(since: Long, until: Long): Int
+
+    @Query("SELECT COUNT(*) FROM reviews WHERE reviewedAt >= :since AND reviewedAt < :until AND stateBefore = 'Review'")
+    fun observeGraduatedSince(since: Long, until: Long): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM reviews WHERE reviewedAt >= :since AND reviewedAt < :until")
+    fun observeCountSince(since: Long, until: Long): Flow<Int>
+
+    @Query(
+        """
+        SELECT reviewedAt / 900000 AS day, COUNT(*) AS count, SUM(durationMs) AS millis
+        FROM reviews GROUP BY day ORDER BY day
+        """
+    )
+    fun observeQuarterHours(): Flow<List<DayCount>>
+
+    /** [observeQuarterHours] from [since] on: the reviews the streak still has to count are recent. */
+    @Query(
+        """
+        SELECT reviewedAt / 900000 AS day, COUNT(*) AS count, SUM(durationMs) AS millis
+        FROM reviews WHERE reviewedAt >= :since GROUP BY day ORDER BY day
+        """
+    )
+    fun observeQuarterHoursSince(since: Long): Flow<List<DayCount>>
+
+    /** [observeQuarterHours] from [since] on, read once. */
+    @Query(
+        """
+        SELECT reviewedAt / 900000 AS day, COUNT(*) AS count, SUM(durationMs) AS millis
+        FROM reviews WHERE reviewedAt >= :since GROUP BY day ORDER BY day
+        """
+    )
+    suspend fun quarterHoursSince(since: Long): List<DayCount>
+
+    /** Reviews of words in any of [topics], so Stars and points can show topics apart from other reviews. */
+    @Query("SELECT COUNT(*) FROM reviews WHERE entryId IN (SELECT entryId FROM entry_topics WHERE topic IN (:topics))")
+    fun observeTopicReviews(topics: List<String>): Flow<Int>
+
+    @Query("SELECT * FROM reviews WHERE entryId = :entryId ORDER BY reviewedAt DESC")
+    fun observeForEntry(entryId: String): Flow<List<ReviewEntity>>
+
+    @Query(
+        """
+        SELECT COUNT(*) FROM reviews WHERE reviewedAt >= :since AND stateBefore = 'Review'
+        """
+    )
+    fun observeMatureReviews(since: Long): Flow<Int>
+
+    @Query(
+        """
+        SELECT COUNT(*) FROM reviews WHERE reviewedAt >= :since AND stateBefore = 'Review' AND rating > 1
+        """
+    )
+    fun observeMaturePasses(since: Long): Flow<Int>
+
+    /**
+     * Words forgotten at least twice since [since], most often first, leaving out words set aside.
+     * Only a word that had been learned can be forgotten: "Again" during a new word's first steps
+     * is still learning it, and doesn't count.
+     */
+    @Query(
+        """
+        SELECT e.id AS id, e.term AS term, e.gloss AS gloss, COUNT(*) AS misses
+        FROM reviews r JOIN entries e ON e.id = r.entryId
+        WHERE r.reviewedAt >= :since AND r.rating = 1 AND r.stateBefore = 'Review'
+            AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = r.entryId AND c.flag = 'Ignored')
+        GROUP BY e.id
+        HAVING COUNT(*) >= 2
+        ORDER BY misses DESC, MAX(r.reviewedAt) DESC
+        LIMIT :limit
+        """
+    )
+    fun observeHardWords(since: Long, limit: Int): Flow<List<HardWord>>
+}
+
+@Dao
+interface NoteDao {
+    @Query("SELECT text FROM notes WHERE entryId = :entryId")
+    fun observe(entryId: String): Flow<String?>
+
+    @Query("SELECT * FROM notes WHERE entryId IN (:ids)")
+    suspend fun forEntries(ids: List<String>): List<NoteEntity>
+
+    @Query("SELECT * FROM notes")
+    suspend fun all(): List<NoteEntity>
+
+    @Upsert
+    suspend fun upsert(notes: List<NoteEntity>)
+
+    @Query("DELETE FROM notes WHERE entryId = :entryId")
+    suspend fun delete(entryId: String)
+
+    @Query("DELETE FROM notes")
+    suspend fun deleteAll()
+}
+
+@Dao
+interface TopicDao {
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(rows: List<EntryTopicEntity>)
+
+    @Query("DELETE FROM entry_topics")
+    suspend fun clearAll()
+
+    @Query("DELETE FROM entry_topics WHERE entryId = :entryId")
+    suspend fun removeEntry(entryId: String)
+
+    @Query(
+        """
+        SELECT t.topic AS topic, COUNT(DISTINCT t.entryId) AS total,
+            COUNT(DISTINCT CASE WHEN c.state != 'New' OR c.flag != 'None' THEN t.entryId END) AS started
+        FROM entry_topics t
+        JOIN entries e ON e.id = t.entryId
+        LEFT JOIN cards c ON c.entryId = t.entryId
+        WHERE e.region IN (:regions)
+        GROUP BY t.topic
+        """
+    )
+    fun observeCounts(regions: List<String>): Flow<List<TopicCount>>
+
+    @Query(
+        """
+        SELECT e.id, e.term, e.gloss, e.gender, e.level, e.type, e.region, e.custom, e.searchText, ($UNLISTED) AS unlisted,
+            COALESCE(MAX(CASE c.flag WHEN 'Ignored' THEN 3 WHEN 'Mastered' THEN 2 WHEN 'Shaky' THEN 1 ELSE 0 END), 0) AS flagRank,
+            COALESCE(SUM(CASE WHEN c.state = 'New' THEN 1 ELSE 0 END), 0) AS newCards,
+            COALESCE(SUM(CASE WHEN c.state IN ('Learning', 'Relearning') THEN 1 ELSE 0 END), 0) AS learningCards,
+            COUNT(c.entryId) AS totalCards,
+            COALESCE(MAX(c.priority), 0) AS priority
+        FROM entry_topics t
+        JOIN entries e ON e.id = t.entryId
+        LEFT JOIN cards c ON c.entryId = e.id
+        WHERE t.topic = :topic AND e.region IN (:regions)
+        GROUP BY e.id
+        ORDER BY e.level, COALESCE(e.rank, 999999), e.term COLLATE NOCASE
+        """
+    )
+    fun observeEntries(topic: String, regions: List<String>): Flow<List<EntryRow>>
+}

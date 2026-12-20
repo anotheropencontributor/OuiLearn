@@ -1,0 +1,416 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.triage
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Undo
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.data.Autoplay
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.Sort
+import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.TriageHistory
+import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.Headword
+import app.ouilearn.ui.components.InfoButton
+import app.ouilearn.ui.components.ScreenBar
+import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.ChoiceKeyHint
+import app.ouilearn.ui.components.AnswerKeys
+import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.centredPage
+import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_close
+import app.ouilearn.ui.res.action_done
+import app.ouilearn.ui.res.action_undo
+import app.ouilearn.ui.res.today_easier_pick
+import app.ouilearn.ui.res.triage_done_body
+import app.ouilearn.ui.res.triage_done_title
+import app.ouilearn.ui.res.triage_familiar
+import app.ouilearn.ui.res.triage_familiar_help
+import app.ouilearn.ui.res.triage_ignore
+import app.ouilearn.ui.res.triage_ignore_help
+import app.ouilearn.ui.res.triage_learn
+import app.ouilearn.ui.res.triage_learn_help
+import app.ouilearn.ui.res.triage_mix
+import app.ouilearn.ui.res.triage_progress
+import app.ouilearn.ui.res.triage_reassure
+import app.ouilearn.ui.res.triage_title
+import app.ouilearn.ui.res.triage_unsure
+import app.ouilearn.ui.res.triage_unsure_help
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+data class TriageUi(
+    val loading: Boolean = true,
+    val settings: Settings = Settings(),
+    val entry: Entry? = null,
+    val sorted: Int = 0,
+    val counts: Map<Sort, Int> = emptyMap(),
+    val canUndo: Boolean = false,
+    val left: Int = 0,
+)
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class TriageViewModel(
+    private val deck: DeckRepository,
+    private val deckReady: StateFlow<Boolean>,
+    private val settingsRepo: SettingsRepository,
+    private val speaker: Speaker,
+    private val study: StudyRepository,
+    private val triageHistory: TriageHistory,
+) : ViewModel() {
+    private val _state = MutableStateFlow(TriageUi())
+    val state: StateFlow<TriageUi> = _state.asStateFlow()
+
+    private val queue = ArrayDeque<Entry>()
+    private val history = triageHistory
+    private var saving = false
+
+    init {
+        viewModelScope.launch {
+            deckReady.first { it }
+            _state.update { it.copy(settings = settingsRepo.current(), canUndo = history.all().isNotEmpty()) }
+            refill()
+            show()
+        }
+        viewModelScope.launch {
+            settingsRepo.settings.collect { s -> _state.update { it.copy(settings = s) } }
+        }
+        viewModelScope.launch {
+            deckReady.first { it }
+            settingsRepo.settings
+                .distinctUntilChangedBy { listOf(it.startLevel, it.decksToStudy, it.topics, it.regionsToStudy) }
+                .flatMapLatest { study.observeUntriaged(it) }
+                .collect { n -> _state.update { it.copy(left = n) } }
+        }
+    }
+
+    fun sort(choice: Sort) {
+        val entry = _state.value.entry ?: return
+        if (saving) return
+        saving = true
+        viewModelScope.launch {
+            try {
+                val settings = _state.value.settings
+                when (choice) {
+                    Sort.Familiar -> study.setFlag(entry.id, Flag.Mastered, settings)
+                    Sort.Unsure -> study.setFlag(entry.id, Flag.Shaky, settings)
+                    Sort.Ignore -> study.setFlag(entry.id, Flag.Ignored, settings)
+                    Sort.Learn -> study.prioritise(entry.id)
+                }
+                history.push(entry.id, choice)
+                _state.update {
+                    it.copy(sorted = it.sorted + 1, counts = it.counts + (choice to (it.counts[choice] ?: 0) + 1))
+                }
+                if (queue.isEmpty()) refill()
+                show()
+            } finally {
+                saving = false
+            }
+        }
+    }
+
+    /** Puts the last sorted word back, even one sorted before the screen was last closed. */
+    fun undo() {
+        if (saving) return
+        saving = true
+        viewModelScope.launch {
+            try {
+                var undone = false
+                while (true) {
+                    val (id, choice) = history.pop() ?: break
+                    val entry = deck.getAll(listOf(id))[id] ?: continue
+                    // Studied or changed elsewhere since: undoing would lose that, so skip it.
+                    if (study.undoSort(listOf(id), choice).isEmpty()) continue
+                    _state.value.entry?.let { queue.addFirst(it) }
+                    queue.removeAll { it.id == id }
+                    queue.addFirst(entry)
+                    _state.update {
+                        val count = it.counts[choice] ?: 0
+                        if (count > 0) it.copy(sorted = it.sorted - 1, counts = it.counts + (choice to count - 1)) else it
+                    }
+                    undone = true
+                    break
+                }
+                // Nothing left that could be undone: keep the current word on screen rather than
+                // skipping past it, and grey out Undo.
+                if (undone) show() else _state.update { it.copy(canUndo = false) }
+            } finally {
+                saving = false
+            }
+        }
+    }
+
+    /** Takes out words sorted somewhere else since they were queued, such as in Pick from a list. */
+    fun dropSorted() {
+        if (saving) return
+        val current = _state.value.entry
+        saving = true
+        viewModelScope.launch {
+            try {
+                val ids = queue.map { it.id } + listOfNotNull(current?.id)
+                if (ids.isNotEmpty()) {
+                    val touched = study.touchedAmong(ids)
+                    if (touched.isNotEmpty()) {
+                        queue.removeAll { it.id in touched }
+                        if (current != null && current.id in touched && _state.value.entry == current) {
+                            if (queue.isEmpty()) refill()
+                            show()
+                        }
+                    }
+                }
+                _state.update { it.copy(canUndo = history.all().isNotEmpty()) }
+            } finally {
+                saving = false
+            }
+        }
+    }
+
+    fun setMix(on: Boolean) {
+        viewModelScope.launch { settingsRepo.update { it.copy(mixEasierWords = on) } }
+    }
+
+    private suspend fun refill() {
+        val ids = study.untriaged(_state.value.settings)
+        val entries = deck.getAll(ids)
+        val queued = queue.map { it.id }.toSet()
+        ids.filter { it !in queued }.mapNotNull { entries[it] }.forEach { queue.addLast(it) }
+    }
+
+    private fun show() {
+        val entry = queue.removeFirstOrNull()
+        _state.update { it.copy(loading = false, entry = entry, canUndo = history.all().isNotEmpty()) }
+        val settings = _state.value.settings
+        if (entry != null && settings.autoplay != Autoplay.Never) speak(entry.headwordFor(settings))
+    }
+
+    fun speak(text: String) = speaker.speak(text, _state.value.settings)
+
+    override fun onCleared() {
+        speaker.stop()
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
+    val vm = appViewModel { TriageViewModel(it.deck, it.deckReady, it.settings, it.speaker, it.study, it.triageHistory) }
+    val ui by vm.state.collectAsStateWithLifecycle()
+    val haptics = rememberHaptics(ui.settings.haptics)
+    // A light tick for each word sorted, the same as changing tabs.
+    fun sort(choice: Sort) {
+        haptics.tick()
+        vm.sort(choice)
+    }
+    // Back from the list, the words just sorted there shouldn't come up again here.
+    LaunchedEffect(Unit) { vm.dropSorted() }
+
+    PageScaffold(
+        topBar = {
+            ScreenBar(
+                stringResource(Res.string.triage_title),
+                actions = {
+                    InfoButton(FeatureInfo.EasierWords)
+                    BarButton(stringResource(Res.string.today_easier_pick), "checklist", onClick = onPickWords) {
+                        Tip(stringResource(Res.string.today_easier_pick)) {
+                            IconButton(onClick = onPickWords) {
+                                Icon(Icons.Outlined.Checklist, contentDescription = stringResource(Res.string.today_easier_pick))
+                            }
+                        }
+                    }
+                    BarButton(stringResource(Res.string.action_undo), "arrow.uturn.backward", onClick = vm::undo, enabled = ui.canUndo) {
+                        Tip(stringResource(Res.string.action_undo)) {
+                            IconButton(onClick = vm::undo, enabled = ui.canUndo) {
+                                Icon(Icons.AutoMirrored.Outlined.Undo, contentDescription = stringResource(Res.string.action_undo))
+                            }
+                        }
+                    }
+                },
+                onBack = onClose,
+            ) { barActions ->
+                TopAppBar(
+                    title = { BarTitle(stringResource(Res.string.triage_title)) },
+                    navigationIcon = {
+                        Tip(stringResource(Res.string.action_close)) {
+                            IconButton(onClick = onClose) {
+                                Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.action_close))
+                            }
+                        }
+                    },
+                    actions = barActions,
+                )
+            }
+        },
+    ) { padding ->
+        // The Scaffold's padding already clears the navigation bar, which the buttons' own padding then leaves alone.
+        Column(Modifier.padding(padding).consumeWindowInsets(padding).centredPage()) {
+            if (ui.loading) {
+                LinearProgressIndicator(Modifier.fillMaxWidth())
+                return@Column
+            }
+            val entry = ui.entry
+            // 1 to 4 sort the word, in the order the buttons read.
+            val order = listOf(Sort.Learn, Sort.Unsure, Sort.Familiar, Sort.Ignore)
+            AnswerKeys(count = order.size, choosing = true, onChoose = { sort(order[it]) }, onNext = null, enabled = entry != null)
+            if (entry == null) {
+                Column(
+                    Modifier.fillMaxSize().padding(32.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(stringResource(Res.string.triage_done_title), style = MaterialTheme.typography.headlineSmall)
+                    Spacer(Modifier.heightIn(min = 8.dp))
+                    Text(
+                        stringResource(Res.string.triage_done_body),
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.heightIn(min = 24.dp))
+                    Button(onClick = onClose, shapes = pressShapes()) { Text(stringResource(Res.string.action_done)) }
+                }
+                return@Column
+            }
+
+            Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    pluralStringResource(Res.plurals.triage_reassure, ui.left, ui.left),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(
+                    Modifier.fillMaxWidth().toggleable(value = ui.settings.mixEasierWords, role = Role.Switch, onValueChange = vm::setMix),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(Res.string.triage_mix), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    Switch(checked = ui.settings.mixEasierWords, onCheckedChange = null)
+                }
+            }
+            val cueScroll = rememberScrollState()
+            ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(cueScroll).padding(20.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Headword(entry, ui.settings, vm::speak)
+                    Spacer(Modifier.heightIn(min = 16.dp))
+                    Text(
+                        entry.en.joinToString("; ") { en(it) },
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Text(
+                pluralStringResource(Res.plurals.triage_progress, ui.sorted, ui.sorted, ui.counts[Sort.Familiar] ?: 0, ui.counts[Sort.Learn] ?: 0),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 20.dp),
+            )
+            Column(
+                Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SortButton(Res.string.triage_learn, Res.string.triage_learn_help, 0, Modifier.weight(1f).fillMaxHeight(), filled = true) { sort(Sort.Learn) }
+                    SortButton(Res.string.triage_unsure, Res.string.triage_unsure_help, 1, Modifier.weight(1f).fillMaxHeight()) { sort(Sort.Unsure) }
+                }
+                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SortButton(Res.string.triage_familiar, Res.string.triage_familiar_help, 2, Modifier.weight(1f).fillMaxHeight()) { sort(Sort.Familiar) }
+                    SortButton(Res.string.triage_ignore, Res.string.triage_ignore_help, 3, Modifier.weight(1f).fillMaxHeight()) { sort(Sort.Ignore) }
+                }
+            }
+        }
+    }
+}
+
+/** A sorting choice with a one-line reminder of what it does, so no choice is a guess. */
+@Composable
+private fun SortButton(label: StringResource, help: StringResource, index: Int, modifier: Modifier = Modifier, filled: Boolean = false, onClick: () -> Unit) {
+    val pad = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)
+    val content: @Composable RowScope.() -> Unit = {
+        ChoiceKeyHint(index, Modifier.padding(end = 10.dp))
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(stringResource(label), textAlign = TextAlign.Center)
+            Text(stringResource(help), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+        }
+    }
+    if (filled) {
+        FilledTonalButton(onClick = onClick, shapes = pressShapes(), contentPadding = pad, modifier = modifier.heightIn(min = 64.dp), content = content)
+    } else {
+        OutlinedButton(onClick = onClick, shapes = pressShapes(), contentPadding = pad, modifier = modifier.heightIn(min = 64.dp), content = content)
+    }
+}

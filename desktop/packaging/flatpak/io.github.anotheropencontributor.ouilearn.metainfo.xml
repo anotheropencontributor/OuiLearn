@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.anotheropencontributor.ouilearn</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>OuiLearn</name>
+  <summary>Learn French words and expressions, and keep them</summary>
+  <summary xml:lang="fr">Apprenez des mots et des expressions en français, et retenez-les</summary>
+  <developer id="io.github.anotheropencontributor">
+    <name>Adil Amarsi</name>
+  </developer>
+  <description>
+    <p>
+      OuiLearn teaches French to English speakers, from beginner to advanced (CEFR levels A1–C2).
+      Each word you learn becomes a flashcard that comes back just before you’d forget it
+      (spaced repetition, using the FSRS algorithm). There are about 20,000 words, plus expressions,
+      lessons, texts to read, and conjugation and gender practice, in France or Québec French.
+      It works offline, with no ads or tracking, and keeps everything on your computer.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.anotheropencontributor.ouilearn.desktop</launchable>
+  <url type="homepage">https://github.com/anotheropencontributor/OuiLearn</url>
+  <content_rating type="oars-1.1"/>
+</component>

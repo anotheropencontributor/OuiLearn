@@ -1,0 +1,804 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.settings
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.followsTabs
+import app.ouilearn.ui.components.ConfirmDialog
+import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.PageColumn
+import app.ouilearn.ui.components.ReadableWidth
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.outlined.Backup
+import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Clear
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Style
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.Vibration
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.data.AnimationSpeed
+import app.ouilearn.data.Autoplay
+import app.ouilearn.data.Palette
+import app.ouilearn.data.StudyDirections
+import app.ouilearn.data.ThemeMode
+import app.ouilearn.data.VoiceAccent
+import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.ReminderTimeDialog
+import app.ouilearn.ui.components.ScreenBar
+import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.SearchHint
+import app.ouilearn.ui.components.SearchInBar
+import app.ouilearn.ui.components.Swipe
+import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.sideStep
+import app.ouilearn.ui.components.sideSwipe
+import app.ouilearn.ui.feedback.rememberFeedback
+import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.DateStyle
+import app.ouilearn.ui.platform.LocalOpenedBackup
+import app.ouilearn.ui.platform.autoBackupResult
+import app.ouilearn.ui.platform.deviceInDarkTheme
+import app.ouilearn.ui.platform.rememberBackupFolderPicker
+import app.ouilearn.ui.platform.rememberCreateDocument
+import app.ouilearn.ui.platform.rememberDateFormatter
+import app.ouilearn.ui.platform.rememberNotificationPermission
+import app.ouilearn.ui.platform.rememberOpenDocument
+import app.ouilearn.ui.platform.rememberSystemSettings
+import app.ouilearn.ui.platform.timeOfDay
+import app.ouilearn.ui.platform.today
+import app.ouilearn.ui.rememberLanguageSettings
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_back
+import app.ouilearn.ui.res.action_cancel
+import app.ouilearn.ui.res.action_open_settings
+import app.ouilearn.ui.res.anki_exported
+import app.ouilearn.ui.res.auto_backup_failed
+import app.ouilearn.ui.res.auto_backup_kept
+import app.ouilearn.ui.res.autoplay_never
+import app.ouilearn.ui.res.autoplay_reveal
+import app.ouilearn.ui.res.autoplay_shown
+import app.ouilearn.ui.res.backup_confirm_body
+import app.ouilearn.ui.res.backup_confirm_title
+import app.ouilearn.ui.res.backup_exported
+import app.ouilearn.ui.res.backup_failed
+import app.ouilearn.ui.res.backup_imported
+import app.ouilearn.ui.res.backup_replace
+import app.ouilearn.ui.res.backup_unreadable
+import app.ouilearn.ui.res.backup_unsupported
+import app.ouilearn.ui.res.direction_en_fr
+import app.ouilearn.ui.res.direction_fr_en
+import app.ouilearn.ui.res.directions_both
+import app.ouilearn.ui.res.nav_settings
+import app.ouilearn.ui.res.palette_cafe
+import app.ouilearn.ui.res.palette_classic
+import app.ouilearn.ui.res.palette_lavender
+import app.ouilearn.ui.res.palette_maple
+import app.ouilearn.ui.res.palette_pistachio
+import app.ouilearn.ui.res.palette_raspberry
+import app.ouilearn.ui.res.palette_riviera
+import app.ouilearn.ui.res.palette_sunflower
+import app.ouilearn.ui.res.palette_tricolore
+import app.ouilearn.ui.res.region_france
+import app.ouilearn.ui.res.region_quebec
+import app.ouilearn.ui.res.reminder_permission_denied
+import app.ouilearn.ui.res.settings_about
+import app.ouilearn.ui.res.settings_appearance
+import app.ouilearn.ui.res.settings_appearance_preview
+import app.ouilearn.ui.res.settings_cards
+import app.ouilearn.ui.res.settings_content
+import app.ouilearn.ui.res.settings_data
+import app.ouilearn.ui.res.settings_effects
+import app.ouilearn.ui.res.settings_folder_about
+import app.ouilearn.ui.res.settings_folder_appearance
+import app.ouilearn.ui.res.settings_folder_cards
+import app.ouilearn.ui.res.settings_folder_content
+import app.ouilearn.ui.res.settings_folder_data
+import app.ouilearn.ui.res.settings_folder_effects
+import app.ouilearn.ui.res.settings_folder_general
+import app.ouilearn.ui.res.settings_folder_pronunciation
+import app.ouilearn.ui.res.settings_folder_study
+import app.ouilearn.ui.res.settings_general
+import app.ouilearn.ui.res.settings_pronunciation
+import app.ouilearn.ui.res.settings_search
+import app.ouilearn.ui.res.settings_search_clear
+import app.ouilearn.ui.res.settings_search_none
+import app.ouilearn.ui.res.settings_study
+import app.ouilearn.ui.res.settings_tts_unavailable
+import app.ouilearn.ui.res.speed_normal
+import app.ouilearn.ui.res.speed_quick
+import app.ouilearn.ui.res.speed_relaxed
+import app.ouilearn.ui.res.theme_dark
+import app.ouilearn.ui.res.theme_light
+import app.ouilearn.ui.res.theme_system_dark
+import app.ouilearn.ui.res.theme_system_light
+import app.ouilearn.ui.res.voice_follow_region
+import app.ouilearn.ui.theme.LocalAnimationSpeed
+import app.ouilearn.ui.theme.LocalAnimations
+import kotlin.time.Instant
+import kotlinx.coroutines.launch
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsScreen(
+    onAbout: () -> Unit,
+    onTriage: () -> Unit,
+    onTopics: () -> Unit,
+    onTutorial: () -> Unit,
+    onRoutine: () -> Unit,
+    onResetDone: () -> Unit,
+    resetTick: Int = 0,
+) {
+    val vm = appViewModel { c ->
+        SettingsViewModel(
+            c.settings, c.backups, c.speaker, c.sounds,
+            autoBackup = c::autoBackupResult,
+            restore = c::restore,
+            resetAll = c::resetEverything,
+            addPassedLessonSentences = { c.study.addLessonSentences(c.lessonProgress.passed) },
+            addListeningCards = { c.study.addListeningCards() },
+        )
+    }
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    val message by vm.message.collectAsStateWithLifecycle()
+    val prompt by vm.prompt.collectAsStateWithLifecycle()
+    val busy by vm.busy.collectAsStateWithLifecycle()
+    val resetDone by vm.resetDone.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    val languages = rememberLanguageSettings()
+    val system = rememberSystemSettings()
+    val feedback = rememberFeedback()
+    val languageState = remember { mutableStateOf(languages.language()) }
+    val englishState = remember { mutableStateOf(languages.english()) }
+    val deck = appContainer().deck
+
+    LaunchedEffect(resetDone) {
+        if (resetDone) {
+            vm.resetHandled()
+            // Like a fresh install, the interface language and the spelling go back to following the
+            // phone, so setup selects the device's language again. Setup opens first: if either
+            // change restarts the screen, it comes back on setup.
+            englishState.value = EnglishChoice.Default
+            languageState.value = AppLanguage.System
+            onResetDone()
+            languages.setLanguage(AppLanguage.System)
+            languages.setEnglish(EnglishChoice.Default, deck::spellingChanged)
+        }
+    }
+
+    val messageText = message?.let { stringResource(it.text) }
+    LaunchedEffect(messageText) {
+        if (messageText != null) {
+            snackbar.showSnackbar(messageText)
+            vm.messageShown()
+        }
+    }
+
+    var exportExpectEncrypted by rememberSaveable { mutableStateOf(false) }
+    val exportLauncher = rememberCreateDocument("application/octet-stream") { uri ->
+        val encrypted = exportExpectEncrypted
+        exportExpectEncrypted = false
+        if (uri != null) vm.export(uri, expectEncrypted = encrypted) else vm.setExportPassword(null)
+    }
+    val ankiLauncher = rememberCreateDocument("text/plain") { uri ->
+        uri?.let(vm::exportAnki)
+    }
+    val importLauncher = rememberOpenDocument { uri ->
+        uri?.let(vm::pickedImport)
+    }
+    // A backup opened from outside the app, where the system offers that, is asked about like a picked one.
+    val opened = LocalOpenedBackup.current
+    LaunchedEffect(opened.file) {
+        val file = opened.file ?: return@LaunchedEffect
+        opened.file = null
+        vm.pickedImport(file)
+    }
+    val scope = rememberCoroutineScope()
+    val permDeniedMsg = stringResource(Res.string.reminder_permission_denied)
+    val openSettingsLabel = stringResource(Res.string.action_open_settings)
+    val notificationPermission = rememberNotificationPermission { granted ->
+        vm.update { it.copy(remindersEnabled = granted) }
+        if (!granted) {
+            scope.launch {
+                val res = snackbar.showSnackbar(message = permDeniedMsg, actionLabel = openSettingsLabel)
+                if (res == SnackbarResult.ActionPerformed) system.openNotificationSettings()
+            }
+        }
+    }
+
+    val exportDialogState = rememberSaveable { mutableStateOf(false) }
+    var exportDialog by exportDialogState
+    val editingReminderIndexState = rememberSaveable { mutableStateOf<Int?>(null) }
+    var editingReminderIndex by editingReminderIndexState
+    val resetDialogState = rememberSaveable { mutableStateOf(false) }
+    var resetDialog by resetDialogState
+    val levelCheckDialogState = rememberSaveable { mutableStateOf(false) }
+    var levelCheckDialog by levelCheckDialogState
+    val feedbackDialogState = rememberSaveable { mutableStateOf<Boolean?>(null) }
+    var feedbackDialog by feedbackDialogState
+    val folderLauncher = rememberBackupFolderPicker(
+        previous = { settings?.autoBackupFolder.orEmpty() },
+        onPicked = vm::setAutoBackupFolder,
+        onFailed = { vm.showMessage(SettingsMessage.AutoBackupFailed) },
+    )
+
+    var query by remember { mutableStateOf("") }
+    val trimmedQuery = query.trim()
+    var openName by remember { mutableStateOf<String?>(null) }
+    val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose {
+            query = ""
+            openName = null
+        }
+    }
+    var handledResetTick by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(resetTick) }
+    LaunchedEffect(resetTick) {
+        if (resetTick != handledResetTick) {
+            handledResetTick = resetTick
+            query = ""
+            openName = null
+        }
+    }
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+    val animate = LocalAnimations.current
+    val speed = LocalAnimationSpeed.current
+
+    val searchField: @Composable () -> Unit = searchField@{
+        // iOS puts the search field in its navigation bar.
+        if (SearchInBar(query, stringResource(Res.string.settings_search)) { query = it }) return@searchField
+        OutlinedTextField(
+            value = query,
+            onValueChange = { query = it },
+            placeholder = { SearchHint(stringResource(Res.string.settings_search)) },
+            leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+            trailingIcon = {
+                if (query.isNotEmpty()) {
+                    Tip(stringResource(Res.string.settings_search_clear)) {
+                        IconButton(onClick = { query = "" }) {
+                            Icon(Icons.Outlined.Clear, contentDescription = stringResource(Res.string.settings_search_clear))
+                        }
+                    }
+                }
+            },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        )
+    }
+    // The open folder's rows, or every row that matches while searching.
+    val folders: @Composable (SettingsNav, Settings) -> Unit = { nav, s ->
+        Folder(SettingsFolder.General, nav) { GeneralFolder(languages, deck, s, vm, notificationPermission, editingReminderIndexState, englishState, languageState) }
+        Folder(SettingsFolder.Study, nav) { StudyFolder(s, vm, onRoutine) }
+        Folder(SettingsFolder.Content, nav) { ContentFolder(s, vm, onTopics, onTriage, levelCheckDialogState) }
+        Folder(SettingsFolder.Cards, nav) { CardsFolder(s, vm) }
+        Folder(SettingsFolder.Pronunciation, nav) { PronunciationFolder(system, s, vm) }
+        Folder(SettingsFolder.Appearance, nav) { AppearanceFolder(s, { vm.update(it) }, showPreview = nav.query.isEmpty()) }
+        Folder(SettingsFolder.Effects, nav) { EffectsFolder(s, vm) }
+        Folder(SettingsFolder.Data, nav) { DataFolder(s, vm, ankiLauncher, folderLauncher, importLauncher, exportDialogState, resetDialogState) }
+        Folder(SettingsFolder.About, nav) { AboutFolder(vm, onAbout, onTutorial, feedbackDialogState) }
+        if (nav.query.isNotEmpty() && !nav.match.any) {
+            Text(
+                stringResource(Res.string.settings_search_none, nav.query),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(16.dp),
+            )
+        }
+    }
+
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    // With room for both, the folders stay listed beside the open one, as in a desktop app's preferences.
+    val twoPane = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
+    // Beside the list, Back returns from a picked folder to the first one, then leaves Settings.
+    BackHandler(enabled = resumed && (trimmedQuery.isNotEmpty() || openFolder != null)) {
+        if (trimmedQuery.isNotEmpty()) query = "" else openName = null
+    }
+    PageColumn(if (twoPane) TWO_PANE_MAX_WIDTH else ReadableWidth) {
+    PageScaffold(
+        modifier = Modifier.sideSwipe(accepts = { it == Swipe.Previous && ((openFolder != null && !twoPane) || trimmedQuery.isNotEmpty()) }) {
+            if (trimmedQuery.isNotEmpty()) query = "" else openName = null
+        },
+        topBar = {
+            val title = stringResource(openFolder?.takeIf { !twoPane }?.title ?: Res.string.nav_settings)
+            val inFolder = openFolder != null && trimmedQuery.isEmpty() && !twoPane
+            // In a folder, the bar goes back to the list of folders.
+            ScreenBar(title, onBack = if (inFolder) ({ openName = null }) else null) {
+                TopAppBar(
+                    title = { BarTitle(title) },
+                    navigationIcon = {
+                        if (inFolder) {
+                            Tip(stringResource(Res.string.action_back)) {
+                                IconButton(onClick = { openName = null }) {
+                                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
+                                }
+                            }
+                        }
+                    },
+                )
+            }
+        },
+        snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = app.ouilearn.ui.components.LocalTabBarClearance.current).followsTabs()) },
+    ) { padding ->
+        val s = settings ?: return@PageScaffold
+        if (twoPane) {
+            val selected = openFolder ?: SettingsFolder.General
+            Row(
+                Modifier
+                    .padding(padding)
+                    .consumeWindowInsets(padding)
+                    .fillMaxSize(),
+            ) {
+                val listScroll = rememberScrollState()
+                ScrollCueBox(
+                    state = listScroll,
+                    fadeColor = MaterialTheme.colorScheme.background,
+                    modifier = Modifier.width(FOLDER_LIST_WIDTH).fillMaxHeight(),
+                ) {
+                    Column(
+                        Modifier
+                            .fillMaxSize()
+                            .verticalScroll(listScroll)
+                            .selectableGroup()
+                            .padding(bottom = 24.dp),
+                    ) {
+                        searchField()
+                        SettingsFolder.entries.forEach { folder ->
+                            FolderItem(folder, selected = trimmedQuery.isEmpty() && folder == selected) {
+                                query = ""
+                                openName = folder.name.takeUnless { folder == SettingsFolder.General }
+                            }
+                        }
+                    }
+                }
+                // Searching shows the matching rows of every folder in place of the open one.
+                AnimatedContent(
+                    targetState = if (trimmedQuery.isEmpty()) selected else null,
+                    transitionSpec = {
+                        if (animate) {
+                            sideStep(forward = (targetState?.ordinal ?: -1) > (initialState?.ordinal ?: -1), speed)
+                        } else {
+                            EnterTransition.None togetherWith ExitTransition.None
+                        }
+                    },
+                    label = "settings folder",
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                ) { shown ->
+                    val match = SearchMatch()
+                    val nav = SettingsNav(trimmedQuery, shown, match)
+                    val scroll = rememberScrollState()
+                    app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
+                    ScrollCueBox(
+                        state = scroll,
+                        fadeColor = MaterialTheme.colorScheme.background,
+                        bottomInset = app.ouilearn.ui.components.LocalTabBarClearance.current,
+                        modifier = Modifier.fillMaxSize(),
+                    ) {
+                        Column(
+                            Modifier
+                                .fillMaxSize()
+                                .imePadding()
+                                .verticalScroll(scroll)
+                                .padding(bottom = app.ouilearn.ui.components.tabPageBottom(24.dp)),
+                        ) {
+                            if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                            if (shown != null) {
+                                Text(
+                                    stringResource(shown.title),
+                                    style = MaterialTheme.typography.titleLarge,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).semantics { heading() },
+                                )
+                            }
+                            folders(nav, s)
+                        }
+                    }
+                }
+            }
+            return@PageScaffold
+        }
+        // A folder slides in from the side and back out, like the app's other screens.
+        AnimatedContent(
+            targetState = openFolder,
+            transitionSpec = {
+                if (animate) sideStep(forward = targetState != null, speed) else EnterTransition.None togetherWith ExitTransition.None
+            },
+            label = "settings folder",
+            modifier = Modifier
+                .padding(padding)
+                .consumeWindowInsets(padding)
+                .fillMaxSize(),
+        ) { shown ->
+            val match = SearchMatch()
+            val nav = SettingsNav(trimmedQuery, shown, match)
+            val scroll = rememberScrollState()
+            app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
+            ScrollCueBox(
+                state = scroll,
+                fadeColor = MaterialTheme.colorScheme.background,
+                showScrollbar = false,
+                bottomInset = app.ouilearn.ui.components.LocalTabBarClearance.current,
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                Column(
+                    Modifier
+                        .fillMaxSize()
+                        .imePadding()
+                        .verticalScroll(scroll)
+                        .padding(bottom = app.ouilearn.ui.components.tabPageBottom(24.dp)),
+                ) {
+                    if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                    if (shown == null) searchField()
+                    if (nav.query.isEmpty() && shown == null) {
+                        SettingsFolder.entries.forEach { folder ->
+                            ListItem(
+                                leadingContent = { Icon(folder.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                                content = { Text(stringResource(folder.title)) },
+                                supportingContent = { Text(stringResource(folder.summary)) },
+                                modifier = Modifier.clickable { openName = folder.name },
+                            )
+                        }
+                    }
+                    folders(nav, s)
+                }
+            }
+        }
+    }
+    }
+    }
+
+    if (exportDialog) {
+        ExportDialog(
+            onDismiss = { exportDialog = false },
+            onConfirm = { password ->
+                exportDialog = false
+                exportExpectEncrypted = password != null
+                vm.setExportPassword(password)
+                if (!exportLauncher.launch("ouilearn-${today()}.ouilearn")) {
+                    exportExpectEncrypted = false
+                    vm.setExportPassword(null)
+                    vm.showMessage(SettingsMessage.BackupFailed)
+                }
+            },
+        )
+    }
+
+    if (resetDialog) {
+        ResetDialog(
+            onDismiss = { resetDialog = false },
+            onBackUpFirst = {
+                resetDialog = false
+                exportDialog = true
+            },
+            onConfirm = {
+                resetDialog = false
+                vm.resetEverything()
+            },
+        )
+    }
+
+    editingReminderIndex?.let { idx ->
+        val times = settings?.reminderTimes ?: listOf(19 * 60)
+        val initial = if (idx in times.indices) times[idx] else ((times.lastOrNull() ?: (19 * 60)) + 60) % (24 * 60)
+        ReminderTimeDialog(
+            initialMinutes = initial,
+            onDismiss = { editingReminderIndex = null },
+            onSave = { minutes ->
+                editingReminderIndex = null
+                vm.update { cur ->
+                    val updated = if (idx in cur.reminderTimes.indices) {
+                        cur.reminderTimes.toMutableList().apply { this[idx] = minutes }
+                    } else {
+                        cur.reminderTimes + minutes
+                    }
+                    cur.withReminderTimes(updated)
+                }
+            },
+        )
+    }
+
+    if (levelCheckDialog) {
+        val current = settings?.startLevel ?: Level.A1
+        app.ouilearn.ui.components.LevelCheckDialog(
+            current = current,
+            onDismiss = { levelCheckDialog = false },
+            onApply = { level ->
+                levelCheckDialog = false
+                vm.update { it.copy(startLevel = level) }
+            },
+        )
+    }
+
+    feedbackDialog?.let { isFeature ->
+        FeedbackDialog(
+            featureRequest = isFeature,
+            onDismiss = { feedbackDialog = null },
+            onSend = { title, details ->
+                feedbackDialog = null
+                feedback.general(featureRequest = isFeature, title = title, details = details)
+            },
+        )
+    }
+
+    when (val p = prompt) {
+        is BackupPrompt.ImportPassword -> PasswordDialog(
+            wrong = p.wrong,
+            onDismiss = vm::dismissPrompt,
+            onConfirm = { vm.confirmPassword(p.uri, it) },
+        )
+        is BackupPrompt.ConfirmImport -> ConfirmDialog(
+            title = stringResource(Res.string.backup_confirm_title),
+            text = stringResource(Res.string.backup_confirm_body),
+            confirm = stringResource(Res.string.backup_replace),
+            cancel = stringResource(Res.string.action_cancel),
+            onConfirm = { vm.import(p.uri, p.password) },
+            onCancel = vm::dismissPrompt,
+            destructive = true,
+        )
+        null -> Unit
+    }
+}
+
+/** The groups Settings is split into, in the order they're listed. */
+internal enum class SettingsFolder(val title: StringResource, val summary: StringResource, val icon: ImageVector) {
+    General(Res.string.settings_general, Res.string.settings_folder_general, Icons.Outlined.Tune),
+    Study(Res.string.settings_study, Res.string.settings_folder_study, Icons.Outlined.School),
+    Content(Res.string.settings_content, Res.string.settings_folder_content, Icons.Outlined.Category),
+    Cards(Res.string.settings_cards, Res.string.settings_folder_cards, Icons.Outlined.Style),
+    Pronunciation(Res.string.settings_pronunciation, Res.string.settings_folder_pronunciation, Icons.AutoMirrored.Outlined.VolumeUp),
+    Appearance(Res.string.settings_appearance, Res.string.settings_folder_appearance, Icons.Outlined.Palette),
+    Effects(Res.string.settings_effects, Res.string.settings_folder_effects, Icons.Outlined.Vibration),
+    Data(Res.string.settings_data, Res.string.settings_folder_data, Icons.Outlined.Backup),
+    About(Res.string.settings_about, Res.string.settings_folder_about, Icons.Outlined.Info),
+}
+
+/** The colour choice that follows the wallpaper (Android 12 and later). */
+internal const val WALLPAPER = "wallpaper"
+
+/** A colour set's main colour, its second colour and its accent, for its swatch. */
+internal fun ColorScheme.swatch(): List<Color> = listOf(primary, secondaryContainer, tertiary)
+
+internal class SettingsNav(val query: String, val open: SettingsFolder?, val match: SearchMatch)
+
+/** From this width Settings lists its folders beside the open one. */
+private val TWO_PANE_WIDTH = 840.dp
+private val TWO_PANE_MAX_WIDTH = 1200.dp
+private val FOLDER_LIST_WIDTH = 320.dp
+
+/** A folder in the list beside the open one, marked while it is open. */
+@Composable
+private fun FolderItem(folder: SettingsFolder, selected: Boolean, onClick: () -> Unit) {
+    NavigationDrawerItem(
+        label = { Text(stringResource(folder.title)) },
+        icon = { Icon(folder.icon, contentDescription = null) },
+        selected = selected,
+        onClick = onClick,
+        modifier = Modifier.padding(horizontal = 12.dp),
+    )
+}
+
+/** Shows a folder's rows when it is open, or the rows that match while searching. */
+@Composable
+private fun Folder(folder: SettingsFolder, nav: SettingsNav, content: @Composable () -> Unit) {
+    when {
+        nav.query.isNotEmpty() -> {
+            val filter = SettingsFilter(nav.query, stringResource(folder.title), nav.match)
+            CompositionLocalProvider(LocalSettingsFilter provides filter) { content() }
+        }
+        nav.open == folder -> content()
+    }
+}
+
+
+@Composable
+fun directionsLabel(d: StudyDirections) = stringResource(
+    when (d) {
+        StudyDirections.Both -> Res.string.directions_both
+        StudyDirections.FrenchToEnglish -> Res.string.direction_fr_en
+        StudyDirections.EnglishToFrench -> Res.string.direction_en_fr
+    },
+)
+
+@Composable
+internal fun autoplayLabel(a: Autoplay) = stringResource(
+    when (a) {
+        Autoplay.Never -> Res.string.autoplay_never
+        Autoplay.WhenShown -> Res.string.autoplay_shown
+        Autoplay.AfterReveal -> Res.string.autoplay_reveal
+    },
+)
+
+@Composable
+internal fun voiceLabel(v: VoiceAccent, region: Region) = when (v) {
+    VoiceAccent.FollowRegion -> stringResource(Res.string.voice_follow_region, regionLabel(region))
+    VoiceAccent.France -> stringResource(Res.string.region_france)
+    VoiceAccent.Quebec -> stringResource(Res.string.region_quebec)
+}
+
+@Composable
+internal fun speedLabel(a: AnimationSpeed) = stringResource(
+    when (a) {
+        AnimationSpeed.Quick -> Res.string.speed_quick
+        AnimationSpeed.Normal -> Res.string.speed_normal
+        AnimationSpeed.Relaxed -> Res.string.speed_relaxed
+    },
+)
+
+@Composable
+internal fun themeLabel(t: ThemeMode) = stringResource(
+    when (t) {
+        ThemeMode.System -> if (deviceInDarkTheme()) Res.string.theme_system_dark else Res.string.theme_system_light
+        ThemeMode.Light -> Res.string.theme_light
+        ThemeMode.Dark -> Res.string.theme_dark
+    },
+)
+
+@Composable
+internal fun paletteLabel(p: Palette) = stringResource(
+    when (p) {
+        Palette.Classic -> Res.string.palette_classic
+        Palette.Lavender -> Res.string.palette_lavender
+        Palette.Maple -> Res.string.palette_maple
+        Palette.Riviera -> Res.string.palette_riviera
+        Palette.Pistachio -> Res.string.palette_pistachio
+        Palette.Raspberry -> Res.string.palette_raspberry
+        Palette.CafeAuLait -> Res.string.palette_cafe
+        Palette.Sunflower -> Res.string.palette_sunflower
+        Palette.Tricolore -> Res.string.palette_tricolore
+    },
+)
+
+@Composable
+internal fun AppearancePreviewCard(settings: app.ouilearn.data.Settings) {
+    val headStyle = MaterialTheme.typography.headlineSmall
+    val exampleStyle = app.ouilearn.ui.theme.ExampleStyle
+    val cardFont = app.ouilearn.ui.theme.LocalCardFont.current
+    Panel(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        Column(
+            Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                stringResource(Res.string.settings_appearance_preview),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            androidx.compose.foundation.layout.FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    // As a card shows the noun, with or without un or une (Settings, Study).
+                    app.ouilearn.ui.components.fr(if (settings.showArticles) "une maison" else "maison"),
+                    style = headStyle.copy(
+                        fontFamily = cardFont,
+                        fontSize = headStyle.fontSize * settings.cardTextScale,
+                        lineHeight = headStyle.lineHeight * settings.cardTextScale,
+                    ),
+                )
+                app.ouilearn.ui.components.GenderTag(app.ouilearn.core.deck.Gender.Feminine)
+            }
+            Text(
+                "house; home",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                app.ouilearn.ui.components.fr("Notre maison est près de la gare."),
+                style = exampleStyle.copy(
+                    fontFamily = cardFont,
+                    fontSize = exampleStyle.fontSize * settings.cardTextScale,
+                    lineHeight = exampleStyle.lineHeight * settings.cardTextScale,
+                ),
+            )
+        }
+    }
+}
+
+@Composable
+internal fun dateTimeLabel(millis: Long): String {
+    val local = Instant.fromEpochMilliseconds(millis).toLocalDateTime(TimeZone.currentSystemDefault())
+    val date = rememberDateFormatter(DateStyle.Medium)(local.date)
+    val time = timeOfDay(local.hour * 60 + local.minute)
+    return "$date, $time"
+}
+
+/** The words for each message. */
+internal val SettingsMessage.text: StringResource
+    get() = when (this) {
+        SettingsMessage.BackupExported -> Res.string.backup_exported
+        SettingsMessage.AnkiExported -> Res.string.anki_exported
+        SettingsMessage.BackupImported -> Res.string.backup_imported
+        SettingsMessage.BackupFailed -> Res.string.backup_failed
+        SettingsMessage.BackupUnreadable -> Res.string.backup_unreadable
+        SettingsMessage.BackupUnsupported -> Res.string.backup_unsupported
+        SettingsMessage.AutoBackupFailed -> Res.string.auto_backup_failed
+        SettingsMessage.AutoBackupKept -> Res.string.auto_backup_kept
+        SettingsMessage.VoiceUnavailable -> Res.string.settings_tts_unavailable
+    }

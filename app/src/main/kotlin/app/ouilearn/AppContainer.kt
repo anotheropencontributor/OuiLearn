@@ -1,0 +1,88 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn
+
+import android.content.Context
+import android.util.Log
+import app.ouilearn.data.AndroidAssets
+import app.ouilearn.data.AndroidDocumentFiles
+import app.ouilearn.data.AndroidKeyValueStore
+import app.ouilearn.data.AppData
+import app.ouilearn.data.AutoBackup
+import app.ouilearn.data.DataServices
+import app.ouilearn.data.ProgressMove
+import app.ouilearn.data.openDatabase
+import app.ouilearn.data.settingsStore
+import app.ouilearn.sound.AndroidSounds
+import app.ouilearn.speech.AndroidSpeaker
+import app.ouilearn.ui.platform.AppServices
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+
+/**
+ * Android's [AppServices]: the learner's data in the app's private files, kept in [data] as on every
+ * platform, with the phone's speech, sounds and launcher icons.
+ */
+class AppContainer private constructor(
+    val context: Context,
+    val data: AppData,
+) : AppServices, DataServices by data {
+    constructor(context: Context) : this(context, openData(context))
+
+    val database get() = data.database
+    val progress get() = data.progress
+    val ids get() = data.ids
+
+    override val speaker = AndroidSpeaker(context)
+    override val sounds = AndroidSounds(context)
+
+    init {
+        // Sounds load as soon as they are turned on, so even the first one plays on time.
+        scope.launch {
+            settings.settings.map { it.soundEffects }.distinctUntilChanged().collect { on -> if (on) sounds.prepare() }
+        }
+    }
+
+    suspend fun addPassedLessonSentences() = data.addPassedLessonSentences()
+
+    override val launcherIcons = AndroidLauncherIcons(context)
+
+    /** Writes today's automatic backup now; false when the folder can't be written to. */
+    override suspend fun autoBackupNow(): Boolean = AutoBackup.run(context, this)
+
+    // Android's device backup leaves the app out once its data passes 25 MB.
+    override val systemBackupLimited = true
+
+    /** Serializes backups against restore and reset so a backup never reads a half-replaced database. */
+    suspend fun <T> withDataLock(block: suspend () -> T): T = data.withDataLock(block)
+
+    private companion object {
+        fun openData(context: Context): AppData {
+            val database = openDatabase(context)
+            return AppData(
+                database = database,
+                settingsStore = context.settingsStore,
+                assets = AndroidAssets(context),
+                files = AndroidDocumentFiles(context.contentResolver),
+                versionName = versionName(context),
+                store = { name -> AndroidKeyValueStore(context, name) },
+                log = { message, error -> Log.e("OuiLearn", message, error) },
+                // An update from a version that kept progress in preferences files copies it into the database first.
+                beforeLoad = { ProgressMove(context, database).run() },
+            )
+        }
+
+        fun versionName(context: Context): String =
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "unknown"
+    }
+}

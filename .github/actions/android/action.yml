@@ -1,0 +1,76 @@
+name: Android toolchain
+description: JDK 21, Gradle and the Android SDK packages the app builds against.
+inputs:
+  gradle-cache:
+    description: >-
+      Use the Gradle cache: "true" to use it and, on main, save it; "restore" to use it without ever
+      saving it; "false" to build from scratch, as releases do.
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: 21
+
+    # Validates the Gradle wrapper checksum and sets GRADLE_USER_HOME, which on Windows is a folder
+    # on the runner's faster drive, not the home folder. Its own cache stays off: the open one
+    # (basic) also saves after a failed build, and the default since v6 is a proprietary component.
+    - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      with:
+        cache-provider: basic
+        cache-disabled: true
+
+    # Where Gradle keeps its downloads, and the workflow file's name without ".yml" for the key.
+    # On Windows the builds run without a Gradle daemon: one left running after the last build
+    # keeps its lock files from being read, and the cache below could not be saved.
+    - id: gradle
+      shell: bash
+      run: |
+        home=${GRADLE_USER_HOME:-$HOME/.gradle}
+        workflow=${GITHUB_WORKFLOW_REF%@*}
+        printf 'home=%s\n' "$home" >> "$GITHUB_OUTPUT"
+        printf 'workflow=%s\n' "$(basename "$workflow" .yml)" >> "$GITHUB_OUTPUT"
+        if [ "$RUNNER_OS" = Windows ]; then
+          mkdir -p "$home"
+          echo "org.gradle.daemon=false" >> "$home/gradle.properties"
+        fi
+
+    # Downloaded plugins and libraries, and the Gradle distribution. Only a job on main that ended
+    # well saves them: a build that failed before it had downloaded anything would otherwise leave
+    # an almost empty entry that every later job then restores. Other branches restore only. Each
+    # workflow has its own entry for a system, since the Android build, the desktop packages and
+    # the iOS app need different libraries; without one yet, a job starts from another workflow's.
+    # The first job to end takes the entry, so where a workflow's jobs build different things, only
+    # the one that downloads the most saves ("true") and the others pass "restore".
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      if: inputs.gradle-cache == 'true' && github.ref == 'refs/heads/main'
+      with:
+        path: |
+          ${{ steps.gradle.outputs.home }}/caches
+          ${{ steps.gradle.outputs.home }}/wrapper
+        key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ steps.gradle.outputs.workflow }}-${{ hashFiles('**/*.gradle.kts', 'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
+        restore-keys: |
+          gradle-${{ runner.os }}-${{ runner.arch }}-${{ steps.gradle.outputs.workflow }}-
+          gradle-${{ runner.os }}-${{ runner.arch }}-
+
+    - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      if: inputs.gradle-cache == 'restore' || (inputs.gradle-cache == 'true' && github.ref != 'refs/heads/main')
+      with:
+        path: |
+          ${{ steps.gradle.outputs.home }}/caches
+          ${{ steps.gradle.outputs.home }}/wrapper
+        key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ steps.gradle.outputs.workflow }}-${{ hashFiles('**/*.gradle.kts', 'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
+        restore-keys: |
+          gradle-${{ runner.os }}-${{ runner.arch }}-${{ steps.gradle.outputs.workflow }}-
+          gradle-${{ runner.os }}-${{ runner.arch }}-
+
+    # Not on Windows, where sdkmanager is a batch file and the Android plugin fetches the platform itself.
+    - name: Install Android SDK packages
+      if: runner.os != 'Windows'
+      shell: bash
+      run: |
+        sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+        [ -x "$sdk" ] || sdk=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)
+        (yes || true) | "$sdk" "platforms;android-37.2" "build-tools;36.0.0" > /dev/null

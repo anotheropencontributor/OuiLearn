@@ -1,0 +1,179 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStatus
+import app.ouilearn.core.routine.routineStreak
+import app.ouilearn.data.db.OuiDatabase
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.datetime.LocalDate
+import kotlin.concurrent.Volatile
+
+/** Where today's routine stands. */
+data class RoutineToday(
+    /** The routine with reviews and new words set to the study settings. */
+    val routine: Routine,
+    val status: RoutineStatus,
+    /** Today's study day, as an epoch day. */
+    val today: Long,
+    /** 1 for Monday to 7 for Sunday. */
+    val isoDay: Int,
+    /** Study days on which the whole routine was done. */
+    val doneDays: Set<Long>,
+    /** Routine days done in a row; rest days don't break it. */
+    val streak: Int,
+    /** Today's reviews. */
+    val reviewed: Int = 0,
+    /** The daily goal, at least 1. */
+    val goal: Int = 1,
+) {
+    /** Today's reviews have reached the daily goal. */
+    val goalMet: Boolean get() = reviewed >= goal
+}
+
+/**
+ * Follows today's routine from the counts that the activities keep and the reviews in the database,
+ * records each study day on which all of it was done, and says so once, the moment it happens, so the
+ * app can celebrate on whatever screen the learner is.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+class RoutineTracker(
+    private val db: OuiDatabase,
+    private val settings: SettingsRepository,
+    private val activity: ActivityProgress,
+    scope: CoroutineScope,
+    private val log: (message: String, error: Throwable) -> Unit = { _, _ -> },
+) {
+    private val _completed = MutableSharedFlow<Long>(extraBufferCapacity = 1)
+
+    /** A study day whose routine has just been finished. */
+    val completed: SharedFlow<Long> = _completed.asSharedFlow()
+
+    val today: StateFlow<RoutineToday?> = settings.settings.flatMapLatest { s ->
+        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) ->
+            // Up to the end of the day: reviews dated later, from a clock that was ahead, aren't today's.
+            val end = StudyDay(s.dayStartHour).end(start)
+            combine(
+                db.reviews().observeCountSince(start, end),
+                db.cards().observeIntroducedSince(start, end),
+                activity.daily,
+                activity.routineDays,
+            ) { reviewed, introduced, daily, doneDays ->
+                val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay)
+                val iso = Routine.isoDayOf(day)
+                val counts = daily.on(day) + mapOf(RoutineKind.Reviews to reviewed, RoutineKind.NewWords to introduced)
+                RoutineToday(
+                    routine, routine.status(counts, iso), day, iso, doneDays, routineStreak(doneDays, day, routine.days),
+                    reviewed = reviewed,
+                    goal = s.dailyGoal.coerceAtLeast(1),
+                )
+            }
+        }
+    }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    /** The day this run saw the goal met, and the goal it was met at. A restore forgets it. */
+    @Volatile
+    private var metAt: Pair<Long, Int>? = null
+
+    init {
+        today.onEach { t ->
+            if (t != null && t.goalMet) {
+                if (metAt?.first != t.today) metAt = t.today to t.goal
+                activity.recordGoalMet(t.today)
+            } else if (t != null) {
+                // An undone review can take today back below the goal it was met at; a goal raised
+                // after it was met leaves the day met.
+                val (day, goal) = metAt ?: (Long.MIN_VALUE to 0)
+                if (day == t.today && t.reviewed < goal) {
+                    metAt = null
+                    activity.forgetGoalMet(t.today)
+                }
+            }
+            if (t != null && t.status.complete && t.today !in t.doneDays) {
+                activity.recordRoutineDone(t.today)
+                _completed.tryEmit(t.today)
+            }
+        }.launchIn(scope)
+    }
+
+    /**
+     * Records the days before today on which the daily goal was met and that the app hasn't
+     * recorded yet: the whole history the first time, then the days it wasn't running at their
+     * end. A restore calls it too, for a backup whose days have to be worked out from its reviews.
+     */
+    suspend fun catchUpGoalDays() {
+        metAt = null
+        val s = settings.current()
+        if (s.onboarded) catchUpGoalDays(StudyDay(s.dayStartHour).dayNumber(nowMillis()), s)
+    }
+
+    /** [catchUpGoalDays] for the routine's own flow, which a failure mustn't stop: it is tried again the next study day. */
+    private suspend fun tryCatchUp(today: Long, s: Settings) {
+        try {
+            catchUpGoalDays(today, s)
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            log("Could not work out the days the daily goal was met", e)
+        }
+    }
+
+    private suspend fun catchUpGoalDays(today: Long, s: Settings) {
+        val day = StudyDay(s.dayStartHour)
+        val goal = s.dailyGoal.coerceAtLeast(1)
+        activity.catchUpGoalDays(today) { after ->
+            val since = if (after == null) 0L else day.startOf(LocalDate.fromEpochDays(after + 1))
+            day.byDay(db.reviews().quarterHoursSince(since)).filterValues { it.count >= goal }.keys
+        }
+    }
+
+    /**
+     * The current study day and when it started, again each time a new one starts. The day is worked
+     * out in the time zone the device is in at each check, so it follows a learner who travels.
+     */
+    private fun studyDays(dayStartHour: Int): Flow<Pair<Long, Long>> = flow {
+        var last = Long.MIN_VALUE
+        while (true) {
+            val day = StudyDay(dayStartHour)
+            val now = nowMillis()
+            val start = day.start(now)
+            if (start != last) {
+                last = start
+                emit(day.dayNumber(now) to start)
+            }
+            // A delay stops counting while the phone sleeps, so look at the clock every minute.
+            delay(CHECK_MS)
+        }
+    }.distinctUntilChanged()
+
+    private companion object {
+        const val CHECK_MS = 60_000L
+    }
+}

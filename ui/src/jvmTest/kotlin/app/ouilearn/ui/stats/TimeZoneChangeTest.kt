@@ -1,0 +1,124 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.stats
+
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.Progress
+import app.ouilearn.data.RoutineTracker
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.StatsRepository
+import app.ouilearn.data.StudyDay
+import app.ouilearn.data.TodayProgress
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.ReviewEntity
+import java.io.File
+import java.nio.file.Files
+import java.util.TimeZone
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Today follows the device into another time zone without waiting for the old one's day to end. */
+@OptIn(ExperimentalCoroutinesApi::class)
+class TimeZoneChangeTest {
+    private val savedZone: TimeZone = TimeZone.getDefault()
+    private val db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
+        .setDriver(BundledSQLiteDriver())
+        .setQueryCoroutineContext(Dispatchers.IO)
+        .build()
+
+    @After
+    fun tearDown() {
+        TimeZone.setDefault(savedZone)
+        db.close()
+    }
+
+    /** Lets the database's background reads finish and their results arrive, until [condition] holds. */
+    private fun TestScope.until(condition: () -> Boolean) {
+        repeat(250) {
+            runCurrent()
+            if (condition()) return
+            Thread.sleep(20)
+        }
+        runCurrent()
+    }
+
+    /**
+     * Settings in UTC with the day starting at 4, and one review between the start of today in UTC
+     * and in UTC+14, so it counts in only one of them. Returns how many reviews today has in UTC.
+     */
+    private suspend fun setUp(settings: SettingsRepository): Int {
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
+        settings.update { it.copy(onboarded = true, dayStartHour = 4) }
+        val now = System.currentTimeMillis()
+        val utcStart = StudyDay(4, kotlinx.datetime.TimeZone.UTC).start(now)
+        val islandsStart = StudyDay(4, kotlinx.datetime.TimeZone.of("Pacific/Kiritimati")).start(now)
+        db.reviews().insert(
+            ReviewEntity(
+                entryId = "w1", direction = Direction.Recognition, reviewedAt = minOf(utcStart, islandsStart), rating = 3,
+                stateBefore = CardState.Review, intervalMinutes = 1_440, durationMs = 1_000,
+            ),
+        )
+        return if (utcStart < islandsStart) 1 else 0
+    }
+
+    private fun settings(): SettingsRepository {
+        val folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
+        return SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
+    }
+
+    @Test
+    fun todayMovesToTheStudyDayOfTheNewTimeZone() = runTest {
+        val settings = settings()
+        val inUtc = setUp(settings)
+
+        var latest: TodayProgress? = null
+        backgroundScope.launch { StatsRepository(db, settings).today().collect { latest = it } }
+        until { latest != null }
+        assertEquals(inUtc, latest?.reviewedToday)
+
+        TimeZone.setDefault(TimeZone.getTimeZone("Pacific/Kiritimati"))
+        advanceTimeBy(61_000)
+        until { latest?.reviewedToday != inUtc }
+        assertTrue("Today still counts the old time zone's day", latest?.reviewedToday == 1 - inUtc)
+    }
+
+    @Test
+    fun theRoutineMovesToTheStudyDayOfTheNewTimeZone() = runTest {
+        val settings = settings()
+        val inUtc = setUp(settings)
+        val progress = Progress(db, backgroundScope)
+        progress.load()
+        val routine = RoutineTracker(db, settings, progress.activity, backgroundScope)
+        fun reviews() = routine.today.value?.status?.items?.single { it.item.kind == RoutineKind.Reviews }?.done
+        until { reviews() != null }
+        assertEquals(inUtc, reviews())
+
+        TimeZone.setDefault(TimeZone.getTimeZone("Pacific/Kiritimati"))
+        advanceTimeBy(61_000)
+        until { reviews() != inUtc }
+        assertTrue("The routine still counts the old time zone's day", reviews() == 1 - inUtc)
+    }
+}

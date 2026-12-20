@@ -1,0 +1,687 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ios
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.window.ComposeUIViewController
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import app.ouilearn.data.Settings
+import app.ouilearn.data.ThemeMode
+import app.ouilearn.ui.BrowseRoute
+import app.ouilearn.ui.GenderDrillRoute
+import app.ouilearn.ui.GenderRoute
+import app.ouilearn.ui.IosLanguage
+import app.ouilearn.ui.Launch
+import app.ouilearn.ui.LookUpRoute
+import app.ouilearn.ui.Navigator
+import app.ouilearn.ui.OnboardingRoute
+import app.ouilearn.ui.PhrasebookRoute
+import app.ouilearn.ui.ProgressRoute
+import app.ouilearn.ui.RouteScreen
+import app.ouilearn.ui.SettingsRoute
+import app.ouilearn.ui.StudyRoute
+import app.ouilearn.ui.TabState
+import app.ouilearn.ui.TodayRoute
+import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.BarSearch
+import app.ouilearn.ui.components.InterfaceLanguage
+import app.ouilearn.ui.components.KeyHandlers
+import app.ouilearn.ui.components.LocalKeyHandlers
+import app.ouilearn.ui.components.LocalNativeBar
+import app.ouilearn.ui.components.LocalNativeAlerts
+import app.ouilearn.ui.components.LocalNativeSheets
+import app.ouilearn.ui.components.LocalRegion
+import app.ouilearn.ui.components.LocalShowShortcuts
+import app.ouilearn.ui.components.LocalTabReselect
+import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.NativeBar
+import app.ouilearn.ui.components.NativeBarButton
+import app.ouilearn.ui.components.PageColumn
+import app.ouilearn.ui.components.ShortcutAction
+import app.ouilearn.ui.components.ShortcutSheet
+import app.ouilearn.ui.components.TextSizePopup
+import app.ouilearn.ui.components.WIDE_SCREEN_DP
+import app.ouilearn.ui.components.textSizePinch
+import app.ouilearn.ui.isTaskRoute
+import app.ouilearn.ui.pageMaxWidth
+import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.platform.LocalOpenedBackup
+import app.ouilearn.ui.platform.OpenedBackup
+import app.ouilearn.ui.platform.hasHardwareKeyboard
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_back
+import app.ouilearn.ui.res.action_close
+import app.ouilearn.ui.res.desktop_menu_go
+import app.ouilearn.ui.res.shortcut_gender_long
+import app.ouilearn.ui.res.shortcut_lookup_long
+import app.ouilearn.ui.res.shortcut_study_long
+import app.ouilearn.ui.res.nav_browse
+import app.ouilearn.ui.res.nav_phrasebook
+import app.ouilearn.ui.res.nav_progress
+import app.ouilearn.ui.res.nav_settings
+import app.ouilearn.ui.res.nav_today
+import app.ouilearn.ui.routine.RoutineCelebration
+import app.ouilearn.ui.theme.OuiLearnTheme
+import app.ouilearn.ui.tutorial.TutorialDialog
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
+import platform.Foundation.NSFileManager
+import platform.UIKit.UIViewController
+
+/**
+ * What the SwiftUI app does with the pages: tab stacks, the stack shown over the tabs for a task
+ * (a study session, a drill, a card being written), and setup before the tabs. The Swift side
+ * implements it.
+ */
+interface PageHost {
+    /** Shows [page], opened from [from]: on [from]'s stack, or over the tabs for a task. */
+    fun open(from: Page, page: Page)
+
+    /** Takes [page] away. False when it isn't in front, so a double tap can't close two. */
+    fun close(page: Page): Boolean
+
+    /** Puts [with] in [page]'s place. */
+    fun replace(page: Page, with: Page)
+
+    fun showTab(index: Int)
+
+    /** Shows tab [index] at its first page, with the pages opened from it and any task gone. */
+    fun showTabStart(index: Int)
+
+    /** The page in front, on the tab that shows or in the task over the tabs; null until setup is done. */
+    fun front(): Page?
+
+    /** Setup is done: the tabs, with setup's pages gone. */
+    fun finishSetup()
+
+    /** Everything was reset: setup again, every page gone. */
+    fun restart()
+
+    /** The interface language changed: the pages follow by themselves, the tab names need reloading. */
+    fun languageChanged()
+}
+
+/** A button in a page's navigation bar, or an item in a button's menu, as Swift shows it. */
+class BarItem internal constructor(button: NativeBarButton) {
+    val label = button.label
+
+    /** An SF Symbol name; empty for a button that shows [label], such as Done. */
+    val symbol = button.symbol
+    val enabled = button.enabled
+    val on = button.on
+    val menu: List<BarItem> = button.menu.map(::BarItem)
+    private var action = button.onClick
+
+    fun press() = action()
+
+    /** Takes the actions of [other], which looks the same and was made for what the screen shows now. */
+    internal fun takeActions(other: BarItem) {
+        action = other.action
+        menu.indices.forEach { menu[it].takeActions(other.menu[it]) }
+    }
+
+    internal fun looksLike(other: BarItem): Boolean =
+        label == other.label && symbol == other.symbol && enabled == other.enabled && on == other.on &&
+            menu.size == other.menu.size && menu.indices.all { menu[it].looksLike(other.menu[it]) }
+}
+
+private var lastPageId = 0L
+
+/**
+ * One page of the app: a route drawn by the shared screens in its own view controller, with its own
+ * view models, which [dispose] lets go once Swift has taken the page away. Its title and buttons go
+ * to the native navigation bar.
+ */
+class Page internal constructor(internal val route: Any, private val pages: Pages) {
+    val id = ++lastPageId
+
+    /** A task, shown over the tabs with a close button rather than pushed on a tab's stack. */
+    val isTask = isTaskRoute(route)
+
+    /** Setup, shown before the tabs. */
+    val isSetup = route == OnboardingRoute
+
+    var title = ""
+        private set
+
+    /** The page has a back step of its own, such as closing a Settings folder, for its bar's back or close button. */
+    var hasBack = false
+        private set
+
+    /**
+     * The screen has a step to take before it may be left (unsaved changes, a lesson's practice): a
+     * pushed page's back button then calls [goBack] instead of leaving the page.
+     */
+    var holdsBack = false
+        private set
+    private var backHolds = 0
+
+    var buttons: List<BarItem> = emptyList()
+        private set
+
+    /** The page has a search field in its bar, which stays for as long as the page does. */
+    val hasSearch = route == BrowseRoute || route == SettingsRoute || route is LookUpRoute
+
+    /** The placeholder of the page's search field in the bar. */
+    var searchPrompt = ""
+        private set
+
+    /** What is in the page's search field. */
+    var searchQuery = ""
+        private set
+    private var onQuery: ((String) -> Unit)? = null
+
+    /** The learner typed in the bar's search field. */
+    fun typeInSearch(text: String) {
+        if (text == searchQuery) return
+        searchQuery = text
+        onQuery?.invoke(text)
+    }
+
+    /** The screen's background colour as ARGB, for what SwiftUI draws around it; 0 until it is known. */
+    var backgroundColor = 0
+        private set
+
+    internal fun background(argb: Int) {
+        if (argb == backgroundColor) return
+        backgroundColor = argb
+        onChange?.invoke()
+    }
+
+    /** The colour, as ARGB, of a panel at the foot of the screen, for the strip under it; 0 when there is none. */
+    var footColor = 0
+        private set
+
+    /** Swift's: called after [title], [hasBack], [holdsBack], [buttons], the search field, [backgroundColor] or [footColor] change. */
+    var onChange: (() -> Unit)? = null
+
+    private var backAction: (() -> Unit)? = null
+    internal var reselectTick by mutableIntStateOf(0)
+    internal val owner = PageOwner()
+    internal val sheets = IosSheets(this)
+    internal val alerts = IosAlerts(this)
+
+    internal val navigator = object : Navigator {
+        override fun open(route: Any) = pages.host?.open(this@Page, Page(route, pages)) ?: Unit
+
+        override fun close(): Boolean = pages.host?.close(this@Page) ?: false
+
+        override fun replace(route: Any) = pages.host?.replace(this@Page, Page(route, pages)) ?: Unit
+
+        override fun showTab(index: Int) = pages.host?.showTab(index) ?: Unit
+
+        override fun finishSetup() = pages.host?.finishSetup() ?: Unit
+
+        override fun restart() = pages.host?.restart() ?: Unit
+    }
+
+    /** The page's view controller, made the first time Swift asks for it. */
+    val controller: UIViewController by lazy {
+        pages.live += this
+        ComposeUIViewController { pages.Content(this) }
+    }
+
+    /** What the bar's back or close button does: the page's own back step, or closing it. */
+    fun goBack() {
+        val action = backAction
+        if (action != null) action() else navigator.close()
+    }
+
+    /** The page's tab was tapped while showing it: back to its top, as each tab does. */
+    fun reselect() {
+        reselectTick++
+        if (route == SettingsRoute) pages.settingsResetTick++
+    }
+
+    /** Closes the sheets and alerts over the page, as if the learner had closed each. */
+    internal fun closePresented() {
+        alerts.cancelAll()
+        sheets.closeAll()
+    }
+
+    /** Lets go of the page's view models; Swift calls it once the page is gone for good. */
+    fun dispose() {
+        pages.live -= this
+        owner.viewModelStore.clear()
+    }
+
+    /** What the screen publishes for the navigation bar. */
+    internal val bar = object : NativeBar {
+        override fun title(title: String) {
+            if (this@Page.title == title) return
+            this@Page.title = title
+            onChange?.invoke()
+        }
+
+        override fun back(onBack: (() -> Unit)?) {
+            backAction = onBack
+            if (hasBack == (onBack != null)) return
+            hasBack = onBack != null
+            onChange?.invoke()
+        }
+
+        override fun holdBack(held: Boolean) {
+            backHolds += if (held) 1 else -1
+            if (holdsBack == (backHolds > 0)) return
+            holdsBack = backHolds > 0
+            onChange?.invoke()
+        }
+
+        override fun buttons(buttons: List<NativeBarButton>) {
+            val items = buttons.map(::BarItem)
+            val shown = this@Page.buttons
+            if (items.size == shown.size && items.indices.all { items[it].looksLike(shown[it]) }) {
+                // Swift keeps the buttons it was given: they take the new actions, so a press and a
+                // line of a menu always do what the screen does now.
+                shown.indices.forEach { shown[it].takeActions(items[it]) }
+            } else {
+                this@Page.buttons = items
+                onChange?.invoke()
+            }
+        }
+
+        override fun foot(argb: Int?) {
+            if ((argb ?: 0) == footColor) return
+            footColor = argb ?: 0
+            onChange?.invoke()
+        }
+
+        override fun search(search: BarSearch?) {
+            onQuery = search?.onQuery
+            // A field the screen takes away keeps its words; what is typed there then waits for it.
+            val prompt = search?.prompt ?: searchPrompt
+            val query = search?.query ?: searchQuery
+            if (prompt == searchPrompt && query == searchQuery) return
+            searchPrompt = prompt
+            searchQuery = query
+            onChange?.invoke()
+        }
+    }
+}
+
+/** Holds a page's view models until the page is gone. */
+internal class PageOwner : ViewModelStoreOwner {
+    override val viewModelStore = ViewModelStore()
+}
+
+/** The tabs, in order, with the SF Symbol each shows. */
+private val tabRoutes = listOf(TodayRoute, PhrasebookRoute, BrowseRoute, ProgressRoute, SettingsRoute)
+private val tabLabels = listOf(Res.string.nav_today, Res.string.nav_phrasebook, Res.string.nav_browse, Res.string.nav_progress, Res.string.nav_settings)
+
+/** What the iPad's menu bar and the ⌘ keys offer: search, the five pages in the order of [tabRoutes], and the list of shortcuts. */
+private val MENU_ACTIONS = listOf(
+    ShortcutAction.Search,
+    ShortcutAction.Today,
+    ShortcutAction.Learn,
+    ShortcutAction.Browse,
+    ShortcutAction.Progress,
+    ShortcutAction.Settings,
+    ShortcutAction.Shortcuts,
+)
+
+/** A line of the iPad's menu bar: what it does, its name in the interface language, and the key pressed with ⌘. */
+class MenuCommand internal constructor(val action: String, val label: String, val key: String)
+
+/**
+ * An action under the app's icon on the Home Screen: the place it opens (as [Pages.follow] takes
+ * it), its name in the interface language and its SF Symbol.
+ */
+class QuickAction internal constructor(val place: String, val title: String, val symbol: String)
+
+/**
+ * The pages as Swift sees them: the tabs, setup, a page for each route, and the layer above them
+ * all for the tour and the confetti.
+ */
+class Pages internal constructor(private val services: IosContainer) {
+    internal var host: PageHost? = null
+    private val scope = MainScope()
+    private var learnTab by mutableIntStateOf(0)
+    internal var settingsResetTick by mutableIntStateOf(0)
+    private var fresh by mutableIntStateOf(0)
+
+    /** The pages whose view controllers exist and haven't been let go. */
+    internal val live = mutableSetOf<Page>()
+
+    /** Swift's: the layer above the pages needs touches (the tour shows) or lets them through. */
+    var onOverlayTouches: ((Boolean) -> Unit)? = null
+
+    /**
+     * Hands [show] the theme chosen in Settings, now and each time it changes: 0 to follow the
+     * device, 1 for light, 2 for dark. The bars, sheets, menus and alerts are iOS's own and would
+     * otherwise follow the device alone, dark words on a dark page with the app set to dark on a
+     * light phone. Swift gives the app's windows that look.
+     */
+    fun whenThemeChanges(show: (Int) -> Unit) {
+        scope.launch {
+            services.settingsState.filterNotNull().map { it.theme }.distinctUntilChanged().collect { theme ->
+                show(
+                    when (theme) {
+                        ThemeMode.System -> 0
+                        ThemeMode.Light -> 1
+                        ThemeMode.Dark -> 2
+                    },
+                )
+            }
+        }
+    }
+
+    init {
+        scope.launch { snapshotFlow { IosLanguage.shown }.drop(1).collect { host?.languageChanged() } }
+        // A new English spelling starts every page afresh, with new view models, as on Android and the desktop.
+        IosLanguage.onFreshStart = {
+            live.forEach { it.owner.viewModelStore.clear() }
+            fresh++
+        }
+    }
+
+    fun attach(host: PageHost) {
+        this.host = host
+    }
+
+    val tabCount = tabRoutes.size
+
+    /** SF Symbols for the tabs, in order. */
+    val tabSymbols = listOf("sun.max", "book", "magnifyingglass", "chart.line.uptrend.xyaxis", "gearshape")
+
+    /** Index of the search tab, which iOS shows apart from the others. */
+    val searchTab = tabRoutes.indexOf(BrowseRoute)
+
+    /** The tabs from left to right: the tab bar keeps the search tab apart, at its end. */
+    private val tabBarOrder = tabRoutes.indices.filter { it != searchTab } + searchTab
+
+    /** The root page of tab [index]. */
+    fun tab(index: Int) = Page(tabRoutes[index], this)
+
+    /** The first page of setup. */
+    fun setup() = Page(OnboardingRoute, this)
+
+    /** Hands [done] the tab names in the interface language, then the words for Close and Back. */
+    fun loadLabels(done: (List<String>) -> Unit) {
+        scope.launch { done((tabLabels + Res.string.action_close + Res.string.action_back).map { getString(it) }) }
+    }
+
+    private var shortcutsShown by mutableStateOf(false)
+
+    /**
+     * Hands [done] the menu's name and its lines, named and keyed from the table the desktop's menus
+     * and the list of shortcuts use.
+     */
+    fun loadCommands(done: (String, List<MenuCommand>) -> Unit) {
+        scope.launch {
+            val lines = MENU_ACTIONS.map { action ->
+                val shortcut = AppShortcuts[action]
+                MenuCommand(action.name, getString(shortcut.label), shortcut.keys.first { it.command }.name.lowercase())
+            }
+            done(getString(Res.string.desktop_menu_go), lines)
+        }
+    }
+
+    /** Does what the menu bar's line named [action] says. */
+    fun runCommand(action: String) {
+        ShortcutAction.entries.firstOrNull { it.name == action }?.let { perform(it) }
+    }
+
+    /** The pages and search wait for setup to be done; the list of shortcuts opens from anywhere. */
+    private fun perform(action: ShortcutAction) {
+        when (action) {
+            ShortcutAction.Shortcuts -> shortcutsShown = true
+            ShortcutAction.Search -> if (services.settingsState.value?.onboarded == true) host?.showTab(searchTab)
+            else -> {
+                val tab = MENU_ACTIONS.indexOf(action) - 1
+                if (tab in tabRoutes.indices && services.settingsState.value?.onboarded == true) host?.showTab(tab)
+            }
+        }
+    }
+
+    /** The same shortcuts from a keyboard, for the keys the menu bar doesn't list, such as ⌘F beside ⌘K. */
+    private fun commandKey(event: KeyEvent): Boolean {
+        perform(AppShortcuts.match(event, MENU_ACTIONS) ?: return false)
+        return true
+    }
+
+    /** Hands [done] the actions for the app's icon, the three Android has under its own. */
+    fun loadQuickActions(done: (List<QuickAction>) -> Unit) {
+        scope.launch {
+            done(
+                listOf(
+                    QuickAction(PLACE_STUDY, getString(Res.string.shortcut_study_long), "rectangle.on.rectangle.angled"),
+                    QuickAction(PLACE_LOOKUP, getString(Res.string.shortcut_lookup_long), "magnifyingglass"),
+                    QuickAction(PLACE_GENDER, getString(Res.string.shortcut_gender_long), "questionmark.circle"),
+                ),
+            )
+        }
+    }
+
+    private var started = false
+    private var asked: Launch? = null
+    private val openedBackup = OpenedBackup()
+
+    /**
+     * Opens what was asked for from outside the app: a study session, the le or la drill or a search,
+     * for [text] if there is some. Links (`ouilearn://study`, `ouilearn://gender`,
+     * `ouilearn://lookup?q=chat`), the actions under the app's icon and the Shortcuts actions all come
+     * here. Asked before the pages exist, it waits for them; before setup is done there is nothing to
+     * open, as on Android.
+     */
+    fun follow(place: String, text: String?) {
+        asked = when (place) {
+            PLACE_STUDY -> Launch.Study
+            PLACE_GENDER -> Launch.Gender
+            PLACE_LOOKUP -> Launch.lookUp(text)
+            else -> return
+        }
+        deliver()
+    }
+
+    /**
+     * A backup file opened from Files, Mail or AirDrop, which iOS copied to [path] in the app's
+     * Inbox: Settings shows and asks before restoring it, as for a file picked there. The copy of a
+     * file opened earlier is deleted.
+     */
+    fun openBackup(path: String) {
+        val files = NSFileManager.defaultManager
+        val folder = path.substringBeforeLast('/')
+        if (folder.endsWith("/Inbox")) {
+            files.contentsOfDirectoryAtPath(folder, null)?.filterIsInstance<String>().orEmpty()
+                .map { "$folder/$it" }.filter { it != path }.forEach { files.removeItemAtPath(it, null) }
+        }
+        openedBackup.file = path
+        deliver()
+    }
+
+    private fun deliver() {
+        val host = host?.takeIf { started } ?: return
+        val launch = asked
+        asked = null
+        val front = host.front()
+        if (front == null) {
+            openedBackup.file = null
+            return
+        }
+        if (openedBackup.file != null) {
+            front.closePresented()
+            host.showTabStart(tabRoutes.indexOf(SettingsRoute))
+            return
+        }
+        val route: Any = when (launch) {
+            is Launch.LookUp -> LookUpRoute(launch.text)
+            Launch.Study -> StudyRoute()
+            Launch.Gender -> GenderRoute
+            // A search with nothing to search for is the search tab.
+            Launch.Search -> {
+                front.closePresented()
+                host.showTab(searchTab)
+                return
+            }
+            else -> return
+        }
+        val there = front.route
+        // Already there: a second study session or drill over the first would only be in the way.
+        if (there == route || (there is StudyRoute && route is StudyRoute) || (there is GenderDrillRoute && route == GenderRoute)) return
+        front.closePresented()
+        if (there is LookUpRoute && route is LookUpRoute) host.replace(front, Page(route, this)) else host.open(front, Page(route, this))
+    }
+
+    private var skipSetup = false
+
+    /**
+     * Starts on the tabs as if setup and the tour were done, for the screenshot tests in a debug
+     * build; call before [whenReady].
+     */
+    fun skipSetupForScreenshots() {
+        skipSetup = true
+    }
+
+    /** Hands [done] whether setup has been done, once the settings are read. */
+    fun whenReady(done: (Boolean) -> Unit) {
+        scope.launch {
+            if (skipSetup) services.settings.update { it.copy(onboarded = true, tutorialSeen = true) }
+            done(services.settingsState.filterNotNull().first { !skipSetup || it.onboarded }.onboarded)
+            started = true
+            deliver()
+        }
+    }
+
+    /** The layer above every page: the confetti when the day's routine is done, the tour after setup, and the list of shortcuts. */
+    fun overlay(): UIViewController = ComposeUIViewController(configure = { opaque = false }) {
+        Themed { settings ->
+            RoutineCelebration()
+            val tour = settings.onboarded && !settings.tutorialSeen
+            LaunchedEffect(tour, shortcutsShown) { onOverlayTouches?.invoke(tour || shortcutsShown) }
+            if (shortcutsShown) ShortcutSheet(onDismiss = { shortcutsShown = false })
+            if (tour) {
+                val scope = rememberCoroutineScope()
+                TutorialDialog(
+                    onDone = { scope.launch { services.settings.update { it.copy(tutorialSeen = true) } } },
+                    onShowTab = { host?.showTab(it) },
+                    tabOrder = tabBarOrder,
+                    swipesBetweenTabs = false,
+                )
+            }
+        }
+    }
+
+    @Composable
+    private fun Themed(content: @Composable (Settings) -> Unit) {
+        val settings by services.settingsState.collectAsState()
+        val s = settings ?: return
+        InterfaceLanguage(IosLanguage.shown) {
+            OuiLearnTheme(s) {
+                CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides services) { content(s) }
+            }
+        }
+    }
+
+    @Composable
+    internal fun Content(page: Page) {
+        key(fresh) {
+            PageContent(page)
+        }
+    }
+
+    @Composable
+    private fun PageContent(page: Page) {
+        CompositionLocalProvider(LocalViewModelStoreOwner provides page.owner) {
+            Themed { settings ->
+                val keyHandlers = remember { KeyHandlers() }
+                val focus = remember { FocusRequester() }
+                var focused by remember { mutableStateOf(false) }
+                // Keys reach the page's own shortcuts whenever nothing inside it has the focus.
+                LaunchedEffect(focused) {
+                    if (!focused) { val _ = runCatching { focus.requestFocus() } }
+                }
+                val background = MaterialTheme.colorScheme.background
+                SideEffect { page.background(background.toArgb()) }
+                val pinch = textSizePinch()
+                BoxWithConstraints(
+                    Modifier
+                        .fillMaxSize()
+                        .background(background)
+                        // SwiftUI already keeps the page clear of the status bar, the bars and the home
+                        // indicator, yet Compose is still told the window's insets: without this a
+                        // screen that pads for them leaves the space twice.
+                        .consumeWindowInsets(WindowInsets.systemBars.union(WindowInsets.displayCutout))
+                        .then(pinch.modifier)
+                        .onKeyEvent { keyHandlers.handle(it) || commandKey(it) }
+                        .onFocusChanged { focused = it.hasFocus }
+                        .focusRequester(focus)
+                        .focusable(),
+                ) {
+                    val wide = settings.wideLayout && maxWidth.value >= WIDE_SCREEN_DP
+                    CompositionLocalProvider(
+                        LocalNativeBar provides page.bar,
+                        LocalNativeSheets provides page.sheets,
+                        LocalNativeAlerts provides page.alerts,
+                        LocalTabReselect provides page.reselectTick,
+                        LocalWideLayout provides wide,
+                        LocalKeyHandlers provides keyHandlers,
+                        LocalShowShortcuts provides (hasHardwareKeyboard() && settings.keyHints),
+                        LocalOpenedBackup provides openedBackup,
+                    ) {
+                        val width = pageMaxWidth(page.route, wide)
+                        if (width == null) Route(page) else PageColumn(width) { Route(page) }
+                    }
+                    TextSizePopup(pinch.changes, settings.uiTextScale, pinch.step)
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun Route(page: Page) {
+        val tabs = TabState(learnTab, { learnTab = it }, settingsResetTick)
+        RouteScreen(page.route, page.navigator, tabs)
+    }
+
+    private companion object {
+        const val PLACE_STUDY = "study"
+        const val PLACE_GENDER = "gender"
+        const val PLACE_LOOKUP = "lookup"
+    }
+}

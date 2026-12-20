@@ -1,0 +1,134 @@
+name: CI
+
+# Pull requests are checked once, from the pull_request event; pushes are checked on main only.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request replaces its run. Each commit on main keeps its own run, since a
+# release waits for CI to pass on the commit it builds.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Quick checks first, so a stale file fails in seconds rather than after the build.
+      - name: Check generated strings, asset licences, source file notices, repo checks and store text
+        run: |
+          python3 tools/build_quebec_strings.py --check
+          python3 tools/build_android_strings.py --check
+          python3 tools/build_ios_strings.py --check
+          python3 tools/check_assets.py
+          python3 tools/license_headers.py --check
+          python3 tools/check_store_text.py
+          python3 tools/check_repo.py
+
+      - uses: ./.github/actions/android
+
+      - name: Build and test
+        run: |
+          set -o pipefail
+          # lintDebug runs every lint check, so the release build's shorter "vital" lint pass would
+          # only repeat part of it here. Release builds (release.yml) still run it.
+          ./gradlew --stacktrace :core:jvmTest :data:jvmTest :ui:jvmTest :desktop:jvmTest :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:lintDebug \
+            -x :app:lintVitalRelease 2>&1 | tee build.log
+
+      # F-Droid builds on Linux like this job. The iOS targets stay off without -Pouilearn.ios=true,
+      # so no Kotlin/Native toolchain may have been downloaded.
+      - name: Check no Kotlin/Native toolchain was downloaded
+        run: |
+          if [ -d "$HOME/.konan" ]; then
+            echo "::error title=Kotlin/Native::The build downloaded a Kotlin/Native toolchain ($HOME/.konan); iOS targets must stay off unless -Pouilearn.ios=true."
+            exit 1
+          fi
+
+      - name: Check Room schema is committed
+        # Also after a failed build, so a new schema can be copied even when its tests fail.
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain data/schemas)" ]; then
+            git add -N data/schemas
+            diff=$(git diff --no-color data/schemas | head -c 3500 | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')
+            echo "::warning title=Schema diff::$diff"
+            # The whole of each new or changed file, to copy into data/schemas from this log.
+            git status --porcelain data/schemas | awk '{print $2}' | while read -r f; do
+              find "$f" -type f | while read -r file; do
+                echo "::group::SCHEMAFILE $file"
+                sed 's/^/SCHEMA| /' "$file"
+                echo "::endgroup::"
+              done
+            done
+            echo "::error title=Room schema::Commit the generated files in data/schemas so database migrations can be checked."
+            exit 1
+          fi
+
+      - name: Check library licences (GPL v3)
+        run: |
+          mkdir -p build
+          ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > build/runtime-deps.txt
+          ./gradlew -q :desktop:dependencies --configuration jvmRuntimeClasspath > build/desktop-deps.txt
+          python3 tools/check_licenses.py build/runtime-deps.txt build/desktop-deps.txt
+
+      - name: Summarise errors
+        if: failure()
+        run: python3 .github/scripts/annotate_errors.py build.log
+
+      - name: Print layout check
+        if: always()
+        run: python3 .github/scripts/print_layout_check.py app/build/layout-check
+
+      - name: Print first-install timing
+        if: always()
+        run: cat app/build/install-timing/report.txt 2>/dev/null || echo "No timing report"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: layout-check
+          path: app/build/layout-check/
+          if-no-files-found: ignore
+          # The pull request's run has the same pictures, so main keeps its copy for a day.
+          retention-days: ${{ github.event_name == 'push' && 1 || 5 }}
+
+      - name: Name debug APK for direct download
+        if: success()
+        run: cp app/build/outputs/apk/debug/*.apk build/ouilearn-debug.apk
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: success()
+        with:
+          path: build/ouilearn-debug.apk
+          archive: false
+          retention-days: 7
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: success()
+        with:
+          name: ouilearn-release-unsigned
+          path: app/build/outputs/apk/release/*.apk
+          retention-days: 7
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reports
+          path: |
+            app/build/reports/
+            core/build/reports/
+            data/build/reports/
+            ui/build/reports/
+            desktop/build/reports/
+          retention-days: 7

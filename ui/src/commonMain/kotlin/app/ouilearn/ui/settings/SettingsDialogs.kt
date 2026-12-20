@@ -1,0 +1,170 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.settings
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedSecureTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_cancel
+import app.ouilearn.ui.res.action_continue
+import app.ouilearn.ui.res.backup_choose_file
+import app.ouilearn.ui.res.backup_encrypt
+import app.ouilearn.ui.res.backup_encrypt_help
+import app.ouilearn.ui.res.backup_export
+import app.ouilearn.ui.res.backup_password
+import app.ouilearn.ui.res.backup_password_repeat
+import app.ouilearn.ui.res.backup_password_short
+import app.ouilearn.ui.res.backup_password_title
+import app.ouilearn.ui.res.backup_wrong_password
+import app.ouilearn.ui.res.reset_backup_first
+import app.ouilearn.ui.res.reset_confirm
+import app.ouilearn.ui.res.reset_confirm_body
+import app.ouilearn.ui.res.reset_confirm_title
+import app.ouilearn.ui.res.reset_understand
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit) {
+    var encrypt by remember { mutableStateOf(false) }
+    // Plain remember, not rememberSaveable, so a password never goes into the saved state.
+    val password = remember { TextFieldState() }
+    val repeat = remember { TextFieldState() }
+    val tooShort = encrypt && password.text.length < 8
+    val mismatch = encrypt && !password.text.contentEquals(repeat.text)
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(Res.string.backup_export)) },
+        text = {
+            val cueScroll = androidx.compose.foundation.rememberScrollState()
+            ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                Column(Modifier.verticalScroll(cueScroll), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SwitchRow(stringResource(Res.string.backup_encrypt), encrypt, { encrypt = it }, stringResource(Res.string.backup_encrypt_help))
+                    if (encrypt) {
+                        OutlinedSecureTextField(
+                            password,
+                            label = { Text(stringResource(Res.string.backup_password)) },
+                            supportingText = { if (tooShort) Text(stringResource(Res.string.backup_password_short)) },
+                        )
+                        OutlinedSecureTextField(
+                            repeat,
+                            label = { Text(stringResource(Res.string.backup_password_repeat)) },
+                            isError = mismatch && repeat.text.isNotEmpty(),
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(enabled = !tooShort && !mismatch, onClick = { onConfirm(if (encrypt) password.chars() else null) }) {
+                Text(stringResource(Res.string.backup_choose_file))
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) } },
+    )
+}
+
+/** Erasing everything needs a deliberate tick, and offers a backup first. */
+@Composable
+internal fun ResetDialog(onDismiss: () -> Unit, onBackUpFirst: () -> Unit, onConfirm: () -> Unit) {
+    var understood by rememberSaveable { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Outlined.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+        title = { Text(stringResource(Res.string.reset_confirm_title)) },
+        text = {
+            val cueScroll = androidx.compose.foundation.rememberScrollState()
+            ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
+                Column(Modifier.verticalScroll(cueScroll), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(stringResource(Res.string.reset_confirm_body))
+                    OutlinedButton(onClick = onBackUpFirst, shapes = pressShapes(), modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(Res.string.reset_backup_first))
+                    }
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .toggleable(understood, role = Role.Checkbox) { understood = it },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Checkbox(checked = understood, onCheckedChange = null)
+                        Text(stringResource(Res.string.reset_understand), Modifier.padding(start = 8.dp))
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                enabled = understood,
+                onClick = onConfirm,
+                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            ) { Text(stringResource(Res.string.reset_confirm)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) } },
+    )
+}
+
+@Composable
+internal fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (CharArray) -> Unit) {
+    val password = remember { TextFieldState() }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(Res.string.backup_password_title)) },
+        text = {
+            OutlinedSecureTextField(
+                password,
+                label = { Text(stringResource(Res.string.backup_password)) },
+                isError = wrong,
+                supportingText = { if (wrong) Text(stringResource(Res.string.backup_wrong_password)) },
+            )
+        },
+        confirmButton = {
+            TextButton(enabled = password.text.isNotEmpty(), onClick = { onConfirm(password.chars()) }) {
+                Text(stringResource(Res.string.action_continue))
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) } },
+    )
+}
+
+/** The typed password as characters, without making a String of it. */
+private fun TextFieldState.chars(): CharArray = CharArray(text.length) { text[it] }

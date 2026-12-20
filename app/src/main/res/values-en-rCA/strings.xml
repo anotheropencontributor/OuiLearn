@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copied by tools/build_android_strings.py from ui/src/commonMain/composeResources. Do not edit by hand. -->
+<resources>
+    <string name="gender_title">Le or la?</string>
+    <string name="reminder_channel">Study reminders</string>
+    <plurals name="reminder_due">
+        <item quantity="one">%1$d card is ready for review</item>
+        <item quantity="other">%1$d cards are ready for review</item>
+    </plurals>
+    <plurals name="reminder_goal">
+        <item quantity="one">%1$d card left to reach today’s goal</item>
+        <item quantity="other">%1$d cards left to reach today’s goal</item>
+    </plurals>
+    <string name="reminder_title">Time for French</string>
+    <string name="routine_kind_conjugation">Conjugation, right answers</string>
+    <string name="routine_kind_constructions">Constructions, right answers</string>
+    <string name="routine_kind_expressions">Expressions and idioms, right answers</string>
+    <string name="routine_kind_gender">Le or la, right answers</string>
+    <string name="routine_kind_lessons">Lessons finished</string>
+    <string name="routine_kind_linking">Linking words, right answers</string>
+    <string name="routine_kind_mistakes">Common mistakes rounds</string>
+    <string name="routine_kind_new_words">New words</string>
+    <string name="routine_kind_readings">Texts read</string>
+    <string name="routine_kind_reviews">Flashcard reviews</string>
+    <string name="routine_kind_situations">Situation phrases practised</string>
+    <string name="routine_reminder_item">%1$s: %2$d</string>
+    <string name="routine_reminder_left">Still to do today: %1$s</string>
+    <string name="shortcut_gender_long">Practise le or la</string>
+    <string name="shortcut_lookup">Look up</string>
+    <string name="shortcut_lookup_long">Look up a word</string>
+    <string name="shortcut_study">Study</string>
+    <string name="shortcut_study_long">Start studying</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d-day streak</item>
+        <item quantity="other">%1$d-day streak</item>
+    </plurals>
+    <string name="today_goal_met">Daily goal reached</string>
+    <string name="widget_breakdown">To review: %1$d · New cards: %2$d</string>
+    <string name="widget_description">Cards left today, your daily goal and your streak</string>
+    <string name="widget_done">All done for today</string>
+    <string name="widget_goal">Today: %1$d of %2$d</string>
+    <string name="widget_name">Today’s cards</string>
+    <string name="widget_preview_goal">Today: 12 of 30 · 5-day streak</string>
+    <string name="widget_setup">Open OuiLearn to set it up</string>
+    <string name="widget_to_study">left to study today</string>
+    <string name="widget_to_study_short">left to study</string>
+</resources>

@@ -1,0 +1,269 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.backup.Backup
+import app.ouilearn.core.backup.BackupCodec
+import app.ouilearn.core.backup.BackupException
+import app.ouilearn.core.backup.BackupFile
+import app.ouilearn.core.backup.BackupLesson
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.routine.RoutineKind
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/**
+ * Every version's backups must load in every later version, on every platform. The files in
+ * `jvmTest/resources/backups` were written by each release; see the README there. The encrypted one
+ * is read in `EncryptedBackupTest` on the JVM and by the iOS app's tests.
+ */
+class BackupFormatTest {
+    private val codec = BackupCodec()
+
+    private fun bytes(name: String): ByteArray = testResource("backups/$name")
+
+    private fun read(name: String, password: String? = null): Backup = codec.decode(bytes(name), password?.toCharArray())
+
+    /** What every version's backup holds, whichever version wrote it. */
+    private fun checkCommonParts(backup: Backup, laterCards: Int = 0) {
+        assertEquals(Backup.FORMAT, backup.format)
+        assertEquals(1, backup.version)
+        assertEquals(4 + laterCards, backup.cards.size)
+        val bonAppetit = backup.cards.first { it.entryId == "tp-bon-appetit" }
+        assertEquals("fr_en", bonAppetit.direction)
+        assertEquals("Review", bonAppetit.state)
+        assertEquals(21.5, bonAppetit.stability)
+        assertEquals(1_766_100_000_000L, bonAppetit.lastReview)
+        val own = backup.cards.first { it.entryId.startsWith("user-") }
+        assertNull(own.lastReview)
+        assertNull(own.introducedAt)
+        assertEquals(1, own.priority)
+        assertEquals("Mastered", backup.cards.first { it.entryId == "lx-vie-noun" }.flag)
+        assertEquals(listOf(3, 1, 3), backup.reviews.take(3).map { it.rating })
+        assertEquals(listOf("New", "Review", "Learning"), backup.reviews.take(3).map { it.stateBefore })
+        val entry = backup.customEntries.single()
+        assertEquals(own.entryId, entry.id)
+        assertEquals(Gender.Feminine, entry.gender)
+        assertEquals(Region.Quebec, entry.region)
+        assertEquals("Quebec", backup.settings["region"])
+        assertEquals("food,travel", backup.settings["topics"])
+        assertEquals("« quelque chose » is masculine: quelque chose de bon", backup.notes["lx-chose-noun"])
+    }
+
+    @Test
+    fun backupsFrom010AlphaTo020BetaLoad() {
+        val backup = read("0.1.0-alpha.ouilearn")
+        checkCommonParts(backup)
+        assertEquals(emptyList(), backup.lessons)
+        assertEquals(emptyList(), backup.genderMissed)
+    }
+
+    @Test
+    fun backupsFrom030AlphaLoadWithLessonScores() {
+        val backup = read("0.3.0-alpha.ouilearn")
+        checkCommonParts(backup)
+        assertEquals(listOf(BackupLesson("a1-cafe", 8, 9, 2, 1_767_000_000_000L)), backup.lessons)
+        assertEquals(emptyList(), backup.genderMissed)
+    }
+
+    @Test
+    fun backupsFrom040AlphaLoadWithMissedGenders() {
+        val backup = read("0.4.0-alpha.ouilearn")
+        checkCommonParts(backup)
+        assertEquals(1, backup.lessons.size)
+        assertEquals(listOf("lx-chose-noun", "lx-vie-noun"), backup.genderMissed)
+    }
+
+    @Test
+    fun backupsFrom100Rc11LoadWithPracticeCounts() {
+        val backup = read("1.0.0-rc.11.ouilearn")
+        checkCommonParts(backup)
+        assertEquals(listOf("lx-chose-noun", "lx-vie-noun"), backup.genderMissed)
+        val activity = assertNotNull(backup.activity)
+        assertEquals(listOf("cigale-fourmi-simple", "corbeau-renard-simple"), activity.readingsDone)
+        assertEquals(47, activity.genderRight)
+        assertEquals(3, activity.mistakeDrills)
+        assertEquals(2, activity.situationDrills)
+        assertEquals(25, activity.conjugationRight)
+    }
+
+    @Test
+    fun backupsFrom100Rc12LoadWithRoutineDaysAndLessonMarks() {
+        val backup = read("1.0.0-rc.12.ouilearn")
+        checkCommonParts(backup)
+        val activity = assertNotNull(backup.activity)
+        assertEquals(listOf(20434L, 20435L), activity.routineDays)
+        assertEquals(25, activity.conjugationRight)
+        val routine = app.ouilearn.core.routine.Routine.decode(assertNotNull(backup.settings["routine"]))
+        assertEquals(setOf(1, 2, 3, 4, 5), routine.days)
+        assertEquals(3, routine.items.size)
+        assertEquals(mapOf("a1-cafe" to false, "a1-bonjour" to true), backup.lessonMarks)
+    }
+
+    @Test
+    fun backupsFrom100Rc16LoadWithListeningCardsSentencesAndTrainerCounts() {
+        val backup = read("1.0.0-rc.17.ouilearn")
+        checkCommonParts(backup, laterCards = 4)
+        assertEquals(listOf("fr_en", "audio_fr"), backup.cards.filter { it.entryId == "lx-vert-adj" }.map { it.direction })
+        assertEquals(listOf("audio_fr"), backup.reviews.filter { it.entryId == "lx-vert-adj" }.map { it.direction })
+        assertTrue(backup.cards.any { it.entryId.startsWith("ls-") && it.priority == 1 })
+        assertTrue(backup.cards.any { it.entryId.startsWith("mk-") && it.state == "Review" })
+        val activity = assertNotNull(backup.activity)
+        assertEquals(listOf(12, 3, 21), listOf(activity.expressionsRight, activity.constructionsRight, activity.linkingRight))
+        assertEquals("true", backup.settings["listening_cards"])
+        assertEquals("false", backup.settings["gender_when_typing"])
+        val routine = app.ouilearn.core.routine.Routine.decode(assertNotNull(backup.settings["routine"]))
+        assertEquals(
+            listOf(RoutineKind.Reviews, RoutineKind.Expressions, RoutineKind.LinkingWords),
+            routine.items.map { it.kind },
+        )
+    }
+
+    @Test
+    fun backupsFrom101KeepTheDaysTheGoalWasMet() {
+        val backup = read("1.0.1.ouilearn")
+        checkCommonParts(backup, laterCards = 4)
+        val activity = assertNotNull(backup.activity)
+        assertEquals(listOf(20805L, 20806L, 20807L), activity.goalDays)
+        assertEquals(20808L, activity.goalDaysThrough)
+    }
+
+    /** 1.1.0 gzips a backup without a password unless Compress backups is off. */
+    @Test
+    fun backupsFrom110AreGzippedAndHoldTheCompressionSetting() {
+        val bytes = bytes("1.1.0.ouilearn")
+        assertTrue(BackupFile.isGzipped(bytes) && !codec.isEncrypted(bytes))
+        assertTrue(BackupFile.looksLikeBackup(bytes.copyOf(BackupFile.START_BYTES)))
+        val backup = read("1.1.0.ouilearn")
+        checkCommonParts(backup, laterCards = 4)
+        assertEquals("1.1.0", backup.appVersion)
+        assertEquals("true", backup.settings["compress_backups"])
+        assertEquals(listOf(20805L, 20806L, 20807L), assertNotNull(backup.activity).goalDays)
+    }
+
+    @Test
+    fun backupsBefore101HaveNoGoalDays() {
+        listOf("1.0.0-rc.11.ouilearn", "1.0.0-rc.12.ouilearn", "1.0.0-rc.17.ouilearn").forEach {
+            val activity = assertNotNull(read(it).activity, it)
+            assertNull(activity.goalDays, it)
+            assertNull(activity.goalDaysThrough, it)
+        }
+    }
+
+    @Test
+    fun backupsBefore100Rc16HaveNoTrainerCounts() {
+        val activity = assertNotNull(read("1.0.0-rc.12.ouilearn").activity)
+        assertEquals(listOf(0, 0, 0), listOf(activity.expressionsRight, activity.constructionsRight, activity.linkingRight))
+    }
+
+    @Test
+    fun backupsBefore100Rc12HaveNoRoutineDaysOrLessonMarks() {
+        assertEquals(emptyList(), assertNotNull(read("1.0.0-rc.11.ouilearn").activity).routineDays)
+        assertEquals(emptyMap(), read("1.0.0-rc.11.ouilearn").lessonMarks)
+    }
+
+    @Test
+    fun backupsBefore100Rc11HaveNoPracticeCounts() {
+        listOf("0.1.0-alpha.ouilearn", "0.3.0-alpha.ouilearn", "0.4.0-alpha.ouilearn").forEach {
+            assertNull(read(it).activity, it)
+        }
+    }
+
+    @Test
+    fun aBackupFromANewerVersionOfTheSameFormatLoads() {
+        val newer = bytes("0.4.0-alpha.ouilearn").decodeToString()
+            .replaceFirst("\"cards\":[", "\"somethingNew\":{\"a\":[1,2]},\"cards\":[")
+            .replaceFirst("\"priority\":0}", "\"priority\":0,\"alsoNew\":true}")
+        assertEquals(read("0.4.0-alpha.ouilearn").cards, BackupFile.decodeJson(newer).cards)
+    }
+
+    @Test
+    fun aBackupInANewerFormatIsRefused() {
+        val future = bytes("0.4.0-alpha.ouilearn").decodeToString().replaceFirst("\"version\":1", "\"version\":2")
+        val error = assertFailsWith<BackupException.Unsupported> { BackupFile.decodeJson(future) }
+        assertEquals("Made by a newer version of OuiLearn", error.message)
+
+        val incompatible = """{"format":"ouilearn-backup","version":2,"cards":"not-a-list"}"""
+        val incompatibleError = assertFailsWith<BackupException.Unsupported> { BackupFile.decodeJson(incompatible) }
+        assertEquals("Made by a newer version of OuiLearn", incompatibleError.message)
+    }
+
+    /** Some text editors put a byte-order mark at the start of a file they save. */
+    @Test
+    fun aBackupSavedAgainWithAByteOrderMarkLoads() {
+        val plain = bytes("1.0.0-rc.17.ouilearn")
+        val marked = byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) + plain
+        assertEquals(codec.decode(plain), codec.decode(marked))
+        assertTrue(BackupFile.looksLikeBackup(marked.copyOf(BackupFile.START_BYTES)))
+    }
+
+    @Test
+    fun aFileIsToldFromABackupByItsFirstBytes() {
+        fun looks(start: String) = BackupFile.looksLikeBackup(start.encodeToByteArray())
+        assertTrue(looks("{\"format\":"))
+        assertTrue(looks(" \r\n\t{"))
+        assertTrue(looks("OUIB\u0001"))
+        assertTrue(BackupFile.looksLikeBackup(bytes("0.4.0-alpha-encrypted.ouilearn").copyOf(BackupFile.START_BYTES)))
+        assertTrue(BackupFile.looksLikeBackup(bytes("1.0.1-gzipped.ouilearn").copyOf(BackupFile.START_BYTES)))
+        assertTrue(!looks(""))
+        assertTrue(!looks("    "))
+        assertTrue(!looks("[1, 2]"))
+        assertTrue(!looks("#separator:tab"))
+        assertTrue(!BackupFile.looksLikeBackup(byteArrayOf(0xFF.toByte(), 0xD8.toByte(), 0xFF.toByte(), 0xE0.toByte())))
+    }
+
+    /** 1.0.1.ouilearn gzipped outside the app, so each platform reads gzip it didn't write itself. */
+    @Test
+    fun aGzippedBackupReadsAsItsJson() {
+        assertTrue(BackupFile.isGzipped(bytes("1.0.1-gzipped.ouilearn")))
+        assertTrue(!codec.isEncrypted(bytes("1.0.1-gzipped.ouilearn")))
+        assertEquals(read("1.0.1.ouilearn"), read("1.0.1-gzipped.ouilearn"))
+        val cut = bytes("1.0.1-gzipped.ouilearn").let { it.copyOf(it.size / 2) }
+        assertFailsWith<BackupException.Unsupported> { codec.decode(cut) }
+    }
+
+    @Test
+    fun aCompressedBackupIsItsJsonGzipped() {
+        val backup = read("1.0.1.ouilearn")
+        val packed = codec.encode(backup, compress = true)
+        assertTrue(BackupFile.isGzipped(packed) && !codec.isEncrypted(packed))
+        assertTrue(BackupFile.looksLikeBackup(packed.copyOf(BackupFile.START_BYTES)))
+        assertEquals(backup, codec.decode(packed))
+        assertTrue(packed.size < bytes("1.0.1.ouilearn").size / 2, "${packed.size} bytes")
+        // Without compression the file is the JSON itself, which every version reads.
+        assertEquals(BackupFile.encodeJson(backup), codec.encode(backup, compress = false).decodeToString())
+    }
+
+    @Test
+    fun phraseTrainerCountsAreWrittenOnlyOnceThereAreAny() {
+        val backup = read("1.0.0-rc.12.ouilearn")
+        val activity = assertNotNull(backup.activity).copy(expressionsRight = 4, linkingRight = 21)
+        val json = BackupFile.encodeJson(backup.copy(activity = activity))
+        assertTrue("\"expressionsRight\":4" in json && "\"linkingRight\":21" in json && "constructionsRight" !in json, json)
+        assertEquals(activity, BackupFile.decodeJson(json).activity)
+    }
+
+    /** When the format gains a field, add a backup from that version and point this test at it. */
+    @Test
+    fun theAppWritesTheNewestFormat() {
+        val backup = read("1.0.1.ouilearn")
+        assertEquals(backup, codec.decode(codec.encode(backup)))
+        assertEquals(bytes("1.0.1.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
+        // A backup without the days the goal was met is written as it was, without them.
+        assertEquals(bytes("1.0.0-rc.17.ouilearn").decodeToString(), BackupFile.encodeJson(read("1.0.0-rc.17.ouilearn")))
+    }
+}

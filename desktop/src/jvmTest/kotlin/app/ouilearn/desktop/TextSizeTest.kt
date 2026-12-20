@@ -1,0 +1,180 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pinch
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.components.TextSizePopup
+import app.ouilearn.ui.components.pinchTextSize
+import app.ouilearn.ui.components.steppedTextScale
+import app.ouilearn.ui.theme.LocalAppTextScale
+import app.ouilearn.ui.theme.TabsTextSize
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/**
+ * Changing the App text size from a page: Ctrl and scrolling in the desktop window, a pinch on a
+ * tablet, the steps both take, and the popup that names the setting while it changes.
+ */
+@OptIn(ExperimentalTestApi::class)
+class TextSizeTest {
+
+    @Test
+    fun scrollingWithCtrlStepsTheTextSize() {
+        // A wheel: each notch up is one size bigger, each notch down one smaller.
+        val wheel = ScrollZoom()
+        assertEquals(1, wheel.steps(-1f, 1_000))
+        assertEquals(1, wheel.steps(-1f, 1_050))
+        assertEquals(-1, wheel.steps(1f, 1_100))
+        assertEquals(-3, wheel.steps(3f, 1_150))
+
+        // A touchpad: small moves add up to a step, and the rest counts towards the next.
+        val pad = ScrollZoom()
+        assertEquals(listOf(0, 0, 1, 0, 0, 1), List(6) { i -> pad.steps(-0.375f, 2_000L + i * 16) })
+
+        // Turning round or pausing starts again, so half a step left over is not kept.
+        val turned = ScrollZoom()
+        assertEquals(0, turned.steps(-0.75f, 3_000))
+        assertEquals(0, turned.steps(0.5f, 3_016))
+        assertEquals(-1, turned.steps(0.5f, 3_032))
+        assertEquals(0, turned.steps(-0.75f, 3_048))
+        assertEquals(0, turned.steps(-0.75f, 4_000))
+    }
+
+    @Test
+    fun aPinchStepsTheTextSizeAndScrollingWithTwoFingersDoesNot() = runDesktopComposeUiTest(width = 800, height = 600) {
+        var steps = 0
+        val scroll = ScrollState(0)
+        setContent {
+            Box(Modifier.fillMaxSize().testTag("page").pinchTextSize(enabled = true) { steps += it }) {
+                Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
+                    repeat(40) { Text("Line $it", Modifier.height(48.dp)) }
+                }
+            }
+        }
+        // Two fingers 100 px apart move to 300 px apart: three times as far, eleven times a tenth more.
+        onNodeWithTag("page").performTouchInput { pinch(Offset(350f, 300f), Offset(250f, 300f), Offset(450f, 300f), Offset(550f, 300f)) }
+        assertEquals(11, steps)
+        // And back together. The last steps are short of a finger's slop, so a few are not taken.
+        steps = 0
+        onNodeWithTag("page").performTouchInput { pinch(Offset(250f, 300f), Offset(350f, 300f), Offset(550f, 300f), Offset(450f, 300f)) }
+        assertTrue(steps in -11..-8, "$steps steps")
+        // Side by side up the page, the same distance apart: the page scrolls and the size stays.
+        steps = 0
+        onNodeWithTag("page").performTouchInput { pinch(Offset(300f, 500f), Offset(300f, 200f), Offset(500f, 500f), Offset(500f, 200f)) }
+        assertEquals(0, steps)
+        assertTrue(scroll.value > 0)
+    }
+
+    @Test
+    fun theStepsKeepToTheSlidersRange() {
+        assertEquals(1.05f, steppedTextScale(1f, 1))
+        assertEquals(0.95f, steppedTextScale(1f, -1))
+        assertEquals(1.4f, steppedTextScale(1.35f, 3))
+        assertEquals(0.85f, steppedTextScale(0.9f, -11))
+        assertEquals(1f, steppedTextScale(1.3f, 0))
+    }
+
+    @Test
+    fun theTabsFollowTheAppTextSizeUnlessToldNotTo() = runDesktopComposeUiTest(width = 800, height = 600) {
+        var following = 0f
+        var fixed = 0f
+        setContent {
+            // The device at 1.25 and App text size at 140 %, as the theme hands them on.
+            CompositionLocalProvider(LocalDensity provides Density(1f, 1.25f * 1.4f), LocalAppTextScale provides 1.4f) {
+                TabsTextSize(follow = true) { following = LocalDensity.current.fontScale }
+                TabsTextSize(follow = false) { fixed = LocalDensity.current.fontScale }
+            }
+        }
+        waitForIdle()
+        assertEquals(1.75f, following, 0.001f)
+        assertEquals(1.25f, fixed, 0.001f)
+    }
+
+    @Test
+    fun thePopupNamesTheSettingWhileItChangesAndThenGoes() = runDesktopComposeUiTest(width = 800, height = 600) {
+        // The screens can start afresh with changes already counted, as after a new English
+        // spelling on the desktop: those were shown before and show nothing now.
+        var changes by mutableIntStateOf(3)
+        setContent { Box(Modifier.fillMaxSize()) { TextSizePopup(changes, 1.15f) {} } }
+        waitForIdle()
+        assertTrue(onAllNodesWithText("115%").fetchSemanticsNodes().isEmpty())
+        changes++
+        waitUntil(timeoutMillis = 5_000) { onAllNodesWithText("115%").fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(1, onAllNodesWithText("App text size").fetchSemanticsNodes().size)
+        waitUntil(timeoutMillis = 10_000) { onAllNodesWithText("115%").fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test
+    fun thePopupStaysUnderThePointerAndItsButtonsChangeTheSize() = runDesktopComposeUiTest(width = 800, height = 600) {
+        var changes by mutableIntStateOf(0)
+        var scale by mutableFloatStateOf(1.35f)
+        val taken = mutableListOf<Int>()
+        setContent {
+            Box(Modifier.fillMaxSize()) {
+                TextSizePopup(changes, scale) { steps ->
+                    taken += steps
+                    scale = steppedTextScale(scale, steps)
+                }
+            }
+        }
+        changes++
+        waitUntil(timeoutMillis = 5_000) { onAllNodesWithText("135%").fetchSemanticsNodes().isNotEmpty() }
+
+        // With the pointer over it, it stays well past its usual time.
+        onNodeWithText("App text size").performMouseInput { moveTo(center) }
+        mainClock.advanceTimeBy(5_000)
+        assertTrue(onAllNodesWithText("135%").fetchSemanticsNodes().isNotEmpty())
+
+        // Its buttons change the size a step at a time, as far as the slider goes.
+        onNodeWithContentDescription("Bigger text").performClick()
+        assertEquals(listOf(1), taken)
+        waitUntil(timeoutMillis = 5_000) { onAllNodesWithText("140%").fetchSemanticsNodes().isNotEmpty() }
+        onNodeWithContentDescription("Bigger text").assertIsNotEnabled()
+        onNodeWithContentDescription("Smaller text").assertIsEnabled().performClick()
+        assertEquals(listOf(1, -1), taken)
+        waitUntil(timeoutMillis = 5_000) { onAllNodesWithText("135%").fetchSemanticsNodes().isNotEmpty() }
+
+        // Once the pointer leaves, it goes after the usual time.
+        onNodeWithText("App text size").performMouseInput { exit() }
+        waitUntil(timeoutMillis = 10_000) { onAllNodesWithText("135%").fetchSemanticsNodes().isEmpty() }
+    }
+}

@@ -1,0 +1,166 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.foundation.DefaultContextMenuRepresentation
+import androidx.compose.foundation.LocalContextMenuRepresentation
+import androidx.compose.foundation.LocalScrollbarStyle
+import androidx.compose.foundation.ScrollbarStyle
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import app.ouilearn.data.FileKeyValueStore
+import app.ouilearn.ui.Launch
+import app.ouilearn.ui.LocalDesktopLanguage
+import app.ouilearn.ui.OuiLearnNavHost
+import app.ouilearn.ui.components.InterfaceLanguage
+import app.ouilearn.ui.components.LocalRegion
+import app.ouilearn.ui.components.TextSizePopup
+import app.ouilearn.ui.components.rememberTextSizeStep
+import app.ouilearn.ui.platform.AppServices
+import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.OuiLearnTheme
+import java.io.File
+
+/** Everything the desktop app keeps while it runs, around the shared [DesktopContainer]. */
+class DesktopApp(
+    val folder: File,
+    version: String,
+    val languages: Languages = Languages.stored(folder),
+    storeCopy: Boolean = DataFolder.isStoreCopy(),
+) {
+    val container = DesktopContainer(folder, version, storeCopy)
+
+    /** The desktop's own choices, which backups leave out: the window's place and the tray. */
+    val prefs = FileKeyValueStore(File(folder, "desktop.json").path)
+    val notifier = Notifier()
+    private val reminders = DesktopReminders(container, notifier)
+
+    fun start() {
+        container.start()
+        reminders.start()
+    }
+
+    /** The tray icon, on unless turned off. Minimising the window then hides it there. */
+    var tray: Boolean
+        get() = prefs.boolean(KEY_TRAY, true)
+        set(value) = prefs.edit { putBoolean(KEY_TRAY, value) }
+
+    /** Whether closing the window leaves the app running in the tray instead of quitting it. */
+    var closeToTray: Boolean
+        get() = prefs.boolean(KEY_CLOSE_TO_TRAY, false)
+        set(value) = prefs.edit { putBoolean(KEY_CLOSE_TO_TRAY, value) }
+
+    /** Whether the learner was told once that the app is still running in the tray. */
+    var toldAboutTray: Boolean
+        get() = prefs.boolean(KEY_TOLD_TRAY, false)
+        set(value) = prefs.edit { putBoolean(KEY_TOLD_TRAY, value) }
+
+    private companion object {
+        const val KEY_TRAY = "tray"
+        const val KEY_CLOSE_TO_TRAY = "close_to_tray"
+        const val KEY_TOLD_TRAY = "told_about_tray"
+    }
+}
+
+/**
+ * The shared screens in the window. A new interface language changes their words in place, where
+ * they are; a new English spelling starts them afresh with new view models, as Android does.
+ */
+@Composable
+fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0) {
+    var fresh by remember { mutableIntStateOf(0) }
+    DisposableEffect(app.languages) {
+        app.languages.onChange = { restart -> if (restart) fresh++ }
+        onDispose { app.languages.onChange = null }
+    }
+    val saved = rememberSaveableStateHolder()
+    val owner = remember(fresh) { ScreensOwner() }
+    DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
+    LaunchedEffect(fresh) { if (fresh > 0) saved.removeState(fresh - 1) }
+    key(fresh) {
+        saved.SaveableStateProvider(fresh) {
+            CompositionLocalProvider(LocalViewModelStoreOwner provides owner, LocalDesktopLanguage provides app.languages) {
+                InterfaceLanguage(app.languages.shown) {
+                    AppScreens(app.container, launch, onLaunchHandled, textSizeChanges)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The screens in the app's theme, as the Android activity shows them. Each time [textSizeChanges]
+ * goes up, a popup over them names the App text size and its new value, with buttons to change it.
+ */
+@Composable
+fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0) {
+    val settings by services.settingsState.collectAsState()
+    val s = settings ?: return
+    OuiLearnTheme(s) {
+        val colors = MaterialTheme.colorScheme
+        // Right-click menus and scrollbars in the app's colours, light or dark, instead of Swing's grey.
+        val menus = remember(colors) {
+            DefaultContextMenuRepresentation(
+                backgroundColor = colors.surfaceContainerHigh,
+                textColor = colors.onSurface,
+                itemHoverColor = colors.onSurface.copy(alpha = 0.08f),
+            )
+        }
+        val fade = if (LocalAnimations.current) 200 else 0
+        val scrollbars = remember(colors, fade) {
+            ScrollbarStyle(
+                minimalHeight = 32.dp,
+                thickness = 8.dp,
+                shape = RoundedCornerShape(4.dp),
+                hoverDurationMillis = fade,
+                unhoverColor = colors.onSurfaceVariant.copy(alpha = 0.3f),
+                hoverColor = colors.onSurfaceVariant.copy(alpha = 0.6f),
+            )
+        }
+        CompositionLocalProvider(
+            LocalRegion provides s.region,
+            LocalAppServices provides services,
+            LocalContextMenuRepresentation provides menus,
+            LocalScrollbarStyle provides scrollbars,
+        ) {
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                OuiLearnNavHost(onboarded = s.onboarded, hapticsOn = s.haptics, launch = launch, onLaunchHandled = onLaunchHandled)
+                TextSizePopup(textSizeChanges, s.uiTextScale, rememberTextSizeStep())
+            }
+        }
+    }
+}
+
+/** Holds the screens' view models until a fresh start clears them. */
+private class ScreensOwner : ViewModelStoreOwner {
+    override val viewModelStore = ViewModelStore()
+}

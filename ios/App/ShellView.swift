@@ -1,0 +1,311 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+import OuiLearnKit
+import SwiftUI
+import UIKit
+
+/** The app's frame: setup, or the tabs, with a task shown over them. */
+struct ShellView: View {
+    @EnvironmentObject private var shell: Shell
+
+    var body: some View {
+        Group {
+            if !shell.ready {
+                Color("LaunchBackground").ignoresSafeArea()
+            } else if !shell.onboarded, let setup = shell.setup {
+                NavigationStack(path: $shell.setupPath) {
+                    PageScreen(item: setup, place: .root)
+                        .id(setup)
+                        .navigationDestination(for: PageItem.self) { PageScreen(item: $0, place: .pushed) }
+                }
+            } else {
+                TabsView()
+            }
+        }
+        .fullScreenCover(isPresented: Binding(get: { shell.task != nil }, set: { if !$0 { shell.closeTask() } })) {
+            TaskView()
+        }
+        .onAppear { OverlayWindow.show(shell.pages) }
+    }
+}
+
+/** The five tabs: a tab bar on iPhone, a sidebar on a wide iPad window. */
+private struct TabsView: View {
+    @EnvironmentObject private var shell: Shell
+
+    var body: some View {
+        let selection = Binding(
+            get: { shell.tab },
+            set: { tab in if tab == shell.tab { shell.reselect(tab) } else { shell.tab = tab } }
+        )
+        TabView(selection: selection) {
+            ForEach(shell.roots.indices, id: \.self) { i in
+                Tab(shell.label(i), systemImage: shell.pages.tabSymbols[i], value: i, role: i == Int(shell.pages.searchTab) ? .search : nil) {
+                    NavigationStack(path: $shell.paths[i]) {
+                        PageScreen(item: shell.roots[i], place: .root)
+                            .id(shell.roots[i])
+                            .navigationDestination(for: PageItem.self) { PageScreen(item: $0, place: .pushed) }
+                    }
+                }
+            }
+        }
+        .tabViewStyle(.sidebarAdaptable)
+    }
+}
+
+/** A task over the tabs, with its own stack and a close button on its first page. */
+private struct TaskView: View {
+    @EnvironmentObject private var shell: Shell
+
+    var body: some View {
+        if let task = shell.task {
+            NavigationStack(path: $shell.taskPath) {
+                PageScreen(item: task, place: .task)
+                    .id(task)
+                    .navigationDestination(for: PageItem.self) { PageScreen(item: $0, place: .pushed) }
+            }
+        }
+    }
+}
+
+/** Where a page sits, which decides its bar's leading button. */
+enum Place {
+    /** The first page of a tab or of setup: a back button only for a step of its own, such as a Settings folder. */
+    case root
+    /** Pushed on a stack: the system's back button and swipe, unless the screen has a step of its own first. */
+    case pushed
+    /** The first page of a task: a close button, which asks the screen first. */
+    case task
+}
+
+/** One page: the shared screen, with its title and buttons in the navigation bar. */
+struct PageScreen: View {
+    @ObservedObject var item: PageItem
+    let place: Place
+    @EnvironmentObject private var shell: Shell
+
+    var body: some View {
+        // Decided once per page, so the page's view is never rebuilt when the screen's search shows.
+        if item.page.hasSearch {
+            // French words typed on an English keyboard mustn't be corrected into English ones.
+            page.searchable(text: $item.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: item.searchPrompt)
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
+        } else {
+            page
+        }
+    }
+
+    private var ownBack: Bool { place == .pushed && item.holdsBack }
+
+    private var page: some View {
+        // Inside the safe area: the shared screens leave room for the bars only from the insets they are given.
+        PageController(page: item.page)
+            .background {
+                // Behind the bars and under the screen: its own colour, or that of the panel at its foot.
+                GeometryReader { space in
+                    VStack(spacing: 0) {
+                        item.background
+                        (item.foot ?? item.background).frame(height: space.safeAreaInsets.bottom)
+                    }
+                    .ignoresSafeArea()
+                }
+            }
+            .navigationTitle(item.title)
+            .navigationBarTitleDisplayMode(.inline)
+            // A screen with a step of its own before leaving takes the back button and the swipe.
+            .navigationBarBackButtonHidden(ownBack)
+            .toolbar {
+                if place == .task {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button { item.page.goBack() } label: { Image(systemName: "xmark") }
+                            .accessibilityLabel(shell.closeLabel)
+                    }
+                } else if ownBack || (place == .root && item.hasBack) {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button { item.page.goBack() } label: { Image(systemName: "chevron.backward") }
+                            .accessibilityLabel(shell.backLabel)
+                    }
+                }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    ForEach(item.buttons.indices, id: \.self) { i in BarButtonView(item: item.buttons[i]) }
+                }
+            }
+    }
+}
+
+/** A screen's button in the navigation bar: an SF Symbol or a word, or a menu of further actions. */
+private struct BarButtonView: View {
+    let item: BarItem
+
+    var body: some View {
+        if !item.menu.isEmpty {
+            Menu {
+                ForEach(item.menu.indices, id: \.self) { i in
+                    let entry = item.menu[i]
+                    Button { entry.press() } label: {
+                        if entry.on {
+                            Label(entry.label, systemImage: "checkmark")
+                        } else if entry.symbol.isEmpty {
+                            Text(entry.label)
+                        } else {
+                            Label(entry.label, systemImage: entry.symbol)
+                        }
+                    }
+                    .disabled(!entry.enabled)
+                }
+            } label: {
+                Image(systemName: item.symbol)
+            }
+            .accessibilityLabel(item.label)
+        } else if item.symbol.isEmpty {
+            Button(item.label) { item.press() }
+                .disabled(!item.enabled)
+        } else {
+            // A switch that is on is filled where its symbol has a filled form, and tinted in any case.
+            Button { item.press() } label: {
+                Image(systemName: item.symbol)
+                    .symbolVariant(item.on ? .fill : .none)
+                    .foregroundStyle(item.on ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
+            }
+                .accessibilityLabel(item.label)
+                .accessibilityAddTraits(item.on ? .isSelected : [])
+                .disabled(!item.enabled)
+        }
+    }
+}
+
+/**
+ * A page's Compose view controller in SwiftUI. The page keeps one controller; SwiftUI can make more
+ * than one holder for a page, so the holder that comes on screen takes the controller in.
+ */
+private struct PageController: UIViewControllerRepresentable {
+    let page: Page
+
+    func makeUIViewController(context: Context) -> PageHolder { PageHolder(page) }
+
+    func updateUIViewController(_ holder: PageHolder, context: Context) {}
+}
+
+final class PageHolder: UIViewController {
+    private let page: Page
+
+    init(_ page: Page) {
+        self.page = page
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("not from a storyboard") }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        adopt()
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        adopt()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        Keys.shared.toFront()
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        Keys.shared.toFront()
+    }
+
+    private func adopt() {
+        let controller = page.controller
+        if controller.parent === self { return }
+        if controller.parent != nil {
+            controller.willMove(toParent: nil)
+            controller.view.removeFromSuperview()
+            controller.removeFromParent()
+        }
+        addChild(controller)
+        controller.view.frame = view.bounds
+        controller.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(controller.view)
+        controller.didMove(toParent: self)
+    }
+}
+
+/**
+ * The theme chosen in Settings, given to the app's windows. The pages draw themselves in it; the
+ * bars, sheets, menus and alerts are iOS's own and take the window's look, and so does the status
+ * bar. Without this they follow the device alone: dark words on a dark page when the app is set
+ * to dark on a phone that is light.
+ */
+enum Look {
+    private static var style = UIUserInterfaceStyle.unspecified
+    private static var watching = false
+
+    /** 0 follows the device, 1 is light, 2 dark, as `Pages.whenThemeChanges` hands them over. */
+    static func show(_ theme: Int32) {
+        style = theme == 1 ? .light : theme == 2 ? .dark : .unspecified
+        watch()
+        apply()
+    }
+
+    // The theme is known before the app has a window: the settings are read while iOS is still
+    // making the first one. So each window takes the look as it appears, that first one too.
+    private static func watch() {
+        guard !watching else { return }
+        watching = true
+        for name in [UIWindow.didBecomeVisibleNotification, UIScene.didActivateNotification] {
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { _ in apply() }
+        }
+    }
+
+    static func apply() {
+        for scene in UIApplication.shared.connectedScenes {
+            guard let scene = scene as? UIWindowScene else { continue }
+            for window in scene.windows { window.overrideUserInterfaceStyle = style }
+        }
+    }
+}
+
+/**
+ * A window above the app for the tour after setup and the confetti when the day's routine is done,
+ * so they show over a task too. It takes touches only while the tour shows.
+ */
+final class OverlayWindow: UIWindow {
+    private static var shown: OverlayWindow?
+    private var touches = false
+
+    static func show(_ pages: Pages) {
+        guard shown == nil,
+              let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first
+        else { return }
+        let window = OverlayWindow(windowScene: scene)
+        window.windowLevel = .normal + 1
+        window.backgroundColor = .clear
+        let controller = pages.overlay()
+        controller.view.backgroundColor = .clear
+        controller.view.accessibilityElementsHidden = true
+        window.rootViewController = controller
+        pages.onOverlayTouches = { [weak window] on in
+            window?.touches = on.boolValue
+            controller.view.accessibilityElementsHidden = !on.boolValue
+        }
+        window.isHidden = false
+        shown = window
+    }
+
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        touches ? super.hitTest(point, with: event) : nil
+    }
+}

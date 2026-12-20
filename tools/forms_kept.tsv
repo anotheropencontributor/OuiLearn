@@ -1,0 +1,220 @@
+# The reviewed order of a form's readings, where tools/build_forms.py would get another one from
+# Lexique 4.15's counts.
+#
+# Lexique 4.15 counts film subtitles, where « puis » is more often « je puis » than the adverb and
+# « désolé » more often filed under the verb than the adjective. A row here puts the reading a learner
+# most likely means first: a card's own spelling, or a noun or an adjective, before a verb form spelled
+# the same (« absorbant », « joues », « critique »). A few rows add a second reading Lexique doesn't
+# give, such as « princesses » under « prince » and « admirent » under « admettre ».
+#
+# A row is the whole list for its form, most likely reading first; "*" is the grammar word. A reading
+# Lexique has of a card the row doesn't name is added by build_forms.py where its count puts it. After
+# changing a row, run build_forms.py and tools/lock_deck.py --update (MAINTAINING.md).
+# form	readings
+abattues	lx-abattu-adj lx-abattre-verb
+abbesses	lx-abbesse-noun lx-abbe-noun
+abîmes	lx-abime-noun lx-abimer-verb
+admirent	lx-admirer-verb lx-admettre-verb
+agressions	lx-agression-noun lx-agresser-verb
+allumée	lx-allume-adj lx-allumer-verb
+allumées	lx-allume-adj lx-allumer-verb
+allumés	lx-allume-adj lx-allumer-verb
+allées	lx-allee-noun lx-aller-verb
+annonce	lx-annoncer-verb lx-annonce-noun
+approches	lx-approche-noun lx-approcher-verb
+assassines	lx-assassin-noun lx-assassiner-verb
+assises	lx-assise-noun lx-asseoir-verb lx-assis-adj
+assurée	lx-assure-adj lx-assurer-verb
+autres	* lx-autre-adj
+baiser	lx-baiser-noun lx-baiser-verb
+balances	lx-balance-noun lx-balancer-verb
+baux	lx-bail-noun lx-bau-noun
+blâme	lx-blame-noun lx-blamer-verb
+blâmes	lx-blame-noun lx-blamer-verb
+bouchères	lx-bouchere-noun lx-boucher-noun
+boxes	lx-boxe-noun lx-boxer-verb
+branchés	lx-brancher-verb lx-branche-adj
+brise	lx-brise-noun lx-briser-verb
+brisée	lx-brise-adj lx-briser-verb
+brûlée	lx-brule-adj lx-bruler-verb
+brûlées	lx-brule-adj lx-bruler-verb
+bête	lx-bete-noun bete-stupid
+cane	lx-cane-noun lx-canard-noun lx-caner-verb
+canes	lx-cane-noun lx-canard-noun lx-caner-verb
+cassée	lx-casse-adj lx-casser-verb
+centaines	lx-centaine-noun *
+certaines	* lx-certain-adj
+chasses	lx-chasse-noun lx-chasser-verb
+chattes	lx-chatte-noun lx-chat-noun
+cires	lx-cire-noun lx-cirer-verb
+cloche	lx-cloche-noun lx-clocher-verb lx-cloche-adj
+close	lx-clos-adj lx-clore-verb
+cochonnes	lx-cochon-adj lx-cochon-noun
+colles	lx-colle-noun lx-coller-verb
+commande	lx-commander-verb lx-commande-noun
+connes	lx-con-noun lx-con-adj
+contrariées	lx-contrarie-adj lx-contrarier-verb
+contrées	lx-contrer-verb lx-contree-noun
+convaincues	lx-convaincu-adj lx-convaincre-verb
+coordonnée	lx-coordonnee-noun lx-coordonner-verb
+copine	lx-copain-noun lx-copiner-verb
+copines	lx-copain-noun lx-copiner-verb
+correspondant	lx-correspondant-noun lx-correspondre-verb
+crachée	lx-crache-adj lx-cracher-verb
+creuses	lx-creux-adj lx-creuser-verb
+critique	le-la-critique critique-critical lx-critiquer-verb
+crue	lx-croire-verb lx-cru-adj lx-croitre-verb lx-crue-noun
+crues	lx-cru-adj lx-crue-noun lx-croire-verb lx-croitre-verb
+crèches	lx-creche-noun lx-crecher-verb
+câline	lx-calin-noun lx-caliner-verb
+danses	lx-danse-noun lx-danser-verb
+disparus	lx-disparu-noun lx-disparu-adj lx-disparaitre-verb
+distraite	lx-distrait-adj lx-distraire-verb
+distraites	lx-distrait-adj lx-distraire-verb
+distraits	lx-distrait-adj lx-distraire-verb
+dopes	lx-dope-noun lx-doper-verb
+douées	lx-doue-adj lx-douer-verb
+doués	lx-doue-adj lx-douer-verb
+défoncée	lx-defonce-adj lx-defoncer-verb
+défoncés	lx-defonce-adj lx-defoncer-verb
+déhanchées	lx-dehanche-adj lx-dehancher-verb
+délires	lx-delire-noun lx-delirer-verb
+déplacées	lx-deplace-adj lx-deplacer-verb
+déprimée	lx-deprime-adj lx-deprimer-verb
+dépêches	lx-depeche-noun lx-depecher-verb
+désespéré	lx-desespere-adj lx-desesperer-verb
+désolé	lx-desole-adj lx-desoler-verb
+désolées	lx-desole-adj lx-desoler-verb
+détachée	lx-detache-adj lx-detacher-verb
+détachés	lx-detache-adj lx-detacher-verb
+déterminées	lx-determine-adj lx-determiner-verb
+déterminés	lx-determine-adj lx-determiner-verb
+dîmes	lx-dire-verb lx-dime-noun
+effrayées	lx-effraye-adj lx-effrayer-verb
+enseigne	lx-enseigne-noun lx-enseigner-verb
+enseignes	lx-enseigne-noun lx-enseigner-verb
+escalades	lx-escalade-noun lx-escalader-verb
+espionnes	lx-espion-noun lx-espionner-verb
+estime	lx-estime-noun lx-estimer-verb
+excités	lx-excite-adj lx-exciter-verb
+fatigues	lx-fatigue-noun lx-fatiguer-verb
+fatigués	lx-fatigue-adj lx-fatiguer-verb
+fermes	lx-ferme-noun lx-fermer-verb lx-ferme-adj
+fiches	lx-fiche-noun lx-ficher-verb
+foires	lx-foire-noun lx-foirer-verb
+foncé	lx-fonce-adj lx-foncer-verb
+fraîche	lx-frais-adj lx-frais-noun
+fraîches	lx-frais-adj lx-frais-noun
+fréquentes	lx-frequent-adj lx-frequenter-verb
+garde	lx-garde-noun lx-garder-verb
+gelés	lx-gele-adj lx-geler-verb
+goutte	lx-goutte-noun * lx-goutter-verb
+griffons	lx-griffer-verb lx-griffon-noun
+grillée	lx-grille-adj lx-griller-verb
+grillés	lx-grille-adj lx-griller-verb
+grosses	lx-gros-adj lx-grosse-noun lx-gros-noun
+gâtées	lx-gate-adj lx-gater-verb
+habillées	lx-habille-adj lx-habiller-verb
+handicapé	lx-handicape-noun lx-handicaper-verb
+infecte	lx-infect-adj lx-infecter-verb
+innocentes	lx-innocent-adj lx-innocenter-verb
+interdites	lx-interdit-adj lx-interdire-verb lx-interdit-noun
+interdits	lx-interdit-adj lx-interdire-verb lx-interdit-noun
+intéressées	lx-interesse-adj lx-interesser-verb
+jeûnes	jeune-fast lx-jeuner-verb
+joues	lx-joue-noun lx-jouer-verb
+lances	lx-lance-noun lx-lancer-verb
+lasse	lx-las-adj lx-lasser-verb
+lasses	lx-las-adj lx-lasser-verb
+limitées	lx-limite-adj lx-limiter-verb
+limités	lx-limite-adj lx-limiter-verb
+lourd	lx-lourd-adj *
+manquées	lx-manque-adj lx-manquer-verb
+manqués	lx-manque-adj lx-manquer-verb
+marchande	lx-marchand-noun lx-marchand-adj lx-marchander-verb
+marchandes	lx-marchand-noun lx-marchand-adj lx-marchander-verb
+menaçant	lx-menacant-adj lx-menacer-verb
+menteuses	lx-menteur-adj lx-menteur-noun
+mentons	lx-menton-noun lx-mentir-verb
+meublé	tp-meuble lx-meubler-verb
+minettes	lx-minette-noun lx-minet-noun
+mitrailleuses	lx-mitrailleuse-noun lx-mitrailleur-noun
+montres	lx-montre-noun lx-montrer-verb
+mortes	lx-mort-adj lx-mourir-verb lx-mort-noun
+mouillé	lx-mouille-adj lx-mouiller-verb
+mélanges	lx-melange-noun lx-melanger-verb
+navrées	lx-navre-adj lx-navrer-verb
+non	lx-non-adv lx-non-noun *
+nouvelles	lx-nouveau-adj lx-nouvelle-noun lx-nouveau-noun
+obsédés	lx-obsede-noun lx-obseder-verb
+offre	lx-offrir-verb lx-offre-noun
+ouverte	lx-ouvert-adj lx-ouvrir-verb
+ouvrières	lx-ouvriere-noun lx-ouvrier-noun lx-ouvrier-adj
+particulières	lx-particulier-adj lx-particulier-noun
+patronnes	lx-patron-noun lx-patronner-verb
+plainte	lx-plainte-noun lx-plaindre-verb
+poli	lx-poli-adj lx-polir-verb
+polis	lx-poli-adj lx-polir-verb
+porteuses	lx-porteur-adj lx-porteur-noun
+portières	lx-portiere-noun lx-portier-noun
+pouilleuses	lx-pouilleux-adj lx-pouilleux-noun
+presses	lx-presse-noun lx-presser-verb
+pressions	lx-pression-noun lx-presser-verb
+pressés	lx-presse-adj lx-presser-verb
+princesses	lx-princesse-noun lx-prince-noun
+principales	lx-principal-adj lx-principal-noun
+présentes	lx-present-adj lx-presenter-verb lx-presente-noun
+puis	* lx-puis-adv lx-pouvoir-verb
+rase	lx-ras-adj lx-raser-verb
+ratés	lx-rate-adj lx-rater-verb
+recouvrais	lx-recouvrir-verb lx-recouvrer-verb
+relâche	lx-relache-noun lx-relacher-verb
+relèves	releve-relief lx-relever-verb
+remarque	lx-remarque-noun lx-remarquer-verb
+reproche	lx-reproche-noun lx-reprocher-verb
+retraité	tp-retraite-personne lx-retraiter-verb
+retraitée	tp-retraite-personne lx-retraiter-verb
+revit	lx-revoir-verb lx-revivre-verb
+rognes	lx-rogne-noun lx-rogner-verb
+rousses	lx-roux-adj lx-rousse-noun lx-roux-noun
+ruses	lx-ruse-noun lx-ruser-verb
+rusés	lx-ruse-adj lx-ruser-verb
+règnes	lx-regne-noun lx-regner-verb
+régentes	lx-regent-noun lx-regenter-verb
+rôtis	lx-roti-noun lx-rotir-verb
+salives	lx-salive-noun lx-saliver-verb
+salons	lx-salon-noun lx-saler-verb
+salvatrice	lx-salvateur-adj lx-sauveur-noun
+satisfaites	lx-satisfait-adj lx-satisfaire-verb
+savant	lx-savant-adj lx-savant-noun
+sens	lx-sens-noun lx-sentir-verb
+serres	lx-serre-noun lx-serrer-verb
+serveuses	lx-serveuse-noun lx-serveur-noun
+souffles	lx-souffle-noun lx-souffler-verb
+souvenir	lx-souvenir-noun lx-souvenir-verb
+subit	lx-subit-adj lx-subir-verb
+sue	lx-suer-verb lx-savoir-verb
+supervisions	lx-supervision-noun lx-superviser-verb
+sus	lx-savoir-verb * lx-sus-adv
+tente	lx-tente-noun lx-tenter-verb
+tombes	lx-tombe-noun lx-tomber-verb
+traités	lx-traite-noun lx-traiter-verb
+truande	lx-truand-noun lx-truander-verb
+truandes	lx-truand-noun lx-truander-verb
+vache	lx-vache-noun lx-vache-adj
+veilles	lx-veille-noun lx-veiller-verb
+veuves	lx-veuve-noun lx-veuf-noun lx-veuf-adj
+visas	lx-visa-noun lx-viser-verb
+vissent	lx-voir-verb lx-visser-verb
+vit	lx-voir-verb lx-vivre-verb
+vive	lx-vif-adj lx-vivre-verb
+vives	lx-vif-adj lx-vivre-verb
+vue	lx-vue-noun lx-voir-verb
+émissions	lx-emission-noun lx-emettre-verb
+émues	tp-emu lx-emouvoir-verb
+épouses	lx-epoux-noun lx-epouser-verb
+éteintes	lx-eteint-adj lx-eteindre-verb
+éteints	lx-eteint-adj lx-eteindre-verb
+étonnées	lx-etonne-adj lx-etonner-verb
+étonnés	lx-etonne-adj lx-etonner-verb
+éveillées	lx-eveille-adj lx-eveiller-verb

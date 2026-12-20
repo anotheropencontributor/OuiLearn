@@ -1,0 +1,112 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.conjugation
+
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.data.AssetLoader
+import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.ConjugationSetup
+import app.ouilearn.data.DeckInstaller
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.FileKeyValueStore
+import app.ouilearn.data.Progress
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.db.OuiDatabase
+import java.io.File
+import java.nio.file.Files
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Test
+
+/** A card made from a Conjugation question is filed at its verb's level. */
+@OptIn(ExperimentalCoroutinesApi::class)
+class ConjugationCardTest {
+    private lateinit var db: OuiDatabase
+    private lateinit var deck: DeckRepository
+    private lateinit var vm: ConjugationViewModel
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    private object NoAssets : AssetLoader {
+        override fun read(path: String): String = error("not used: $path")
+    }
+
+    @Before
+    fun setUp() = runBlocking {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        val folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
+        val settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
+        // The learner studies B2 only; common verbs first still asks about the one A2 verb.
+        settings.update { it.copy(levels = setOf(Level.B2), startLevel = Level.A1) }
+        val verb = Entry(id = "v-parler", type = EntryType.Word, level = Level.A2, term = "parler", en = listOf("to speak"), pos = "verbe")
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(verb)))
+        deck = DeckRepository(db, settings, ContentRepository(NoAssets))
+        vm = ConjugationViewModel(
+            Progress(db, scope).activity,
+            ConjugationSetup(FileKeyValueStore(File(folder, "conjugation.json").path)),
+            deck,
+            MutableStateFlow(true),
+            scope,
+            StudyRepository(db),
+        )
+        vm.loadVerbs(settings.current())
+        withTimeout(10_000) { while (vm.verbs.value == null) delay(20) }
+    }
+
+    @After
+    fun tearDown() {
+        scope.cancel()
+        db.close()
+        Dispatchers.resetMain()
+    }
+
+    @Test
+    fun aCardFromAVerbOutsideTheLearnersLevelsKeepsTheVerbsLevel() = runBlocking {
+        vm.start()
+        val question = vm.asked.value!!.question
+        assertEquals("v-parler", question.verbId)
+        vm.makeCard(question, "")
+        val made = withTimeout(10_000) {
+            var found = deck.customEntries()
+            while (found.isEmpty()) {
+                delay(20)
+                found = deck.customEntries()
+            }
+            found.single()
+        }
+        assertEquals(question.french, made.term)
+        assertEquals(Level.A2, made.level)
+    }
+}

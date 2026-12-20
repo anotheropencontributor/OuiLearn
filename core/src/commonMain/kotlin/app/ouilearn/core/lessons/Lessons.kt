@@ -1,0 +1,308 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core.lessons
+
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.mistakes.Drill
+import app.ouilearn.core.mistakes.DrillResult
+import app.ouilearn.core.mistakes.Mistakes
+import kotlin.random.Random
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+@Serializable
+data class LessonFile(val version: Int, val lessons: List<Lesson>)
+
+/**
+ * A lesson is built around one thing a learner wants to be able to say. It explains the point in
+ * English, shows it in examples and a short dialogue, then practises it. [words] are deck entry ids
+ * the lesson uses, so the app can tell how many of them the learner already knows.
+ */
+@Serializable
+data class Lesson(
+    val id: String,
+    val level: Level,
+    val title: String,
+    @SerialName("title_fr") val titleFr: String? = null,
+    val goal: String,
+    @SerialName("goal_fr") val goalFr: String? = null,
+    val tip: String,
+    val words: List<String> = emptyList(),
+    val phrases: List<LessonLine> = emptyList(),
+    val sections: List<LessonSection> = emptyList(),
+    val dialogue: List<DialogueLine> = emptyList(),
+    val exercises: List<Exercise> = emptyList(),
+    /** Say it situations that go with this lesson. */
+    val situations: List<String> = emptyList(),
+    /** Common mistakes that go with this lesson. */
+    val mistakes: List<String> = emptyList(),
+    /** Lessons that teach what this one builds on. Suggestions prefer a lesson once these are done. */
+    val after: List<String> = emptyList(),
+    /** Trainers and topics that practise what the lesson teaches. */
+    val practice: Practice = Practice(),
+    /** Grammar words (terms in grammar.json) the lesson is about, for their pages to point back here. */
+    val teaches: List<String> = emptyList(),
+) {
+    fun title(french: Boolean): String = if (french) titleFr ?: title else title
+    fun goal(french: Boolean): String = if (french) goalFr ?: goal else goal
+
+    /** Every French example in the lesson, in the order it is shown. */
+    val examples: List<LessonLine>
+        get() = phrases + sections.flatMap { it.examples } + dialogue.map { LessonLine(it.fr, it.en) }
+}
+
+@Serializable
+data class LessonLine(val fr: String, val en: String, val note: String? = null)
+
+@Serializable
+data class LessonSection(
+    val title: String,
+    @SerialName("title_fr") val titleFr: String? = null,
+    val text: String,
+    val examples: List<LessonLine> = emptyList(),
+) {
+    fun title(french: Boolean): String = if (french) titleFr ?: title else title
+}
+
+@Serializable
+data class DialogueLine(val speaker: String, val fr: String, val en: String)
+
+@Serializable
+enum class ExerciseType {
+    /** Pick the word that fills the gap (___) in [Exercise.fr]. */
+    @SerialName("gap") Gap,
+
+    /** Someone says [Exercise.line]; pick the best answer. */
+    @SerialName("reply") Reply,
+
+    /** Put the words of [Exercise.answer] in order. */
+    @SerialName("build") Build,
+
+    /** Type the French for [Exercise.en]. */
+    @SerialName("translate") Translate,
+}
+
+@Serializable
+data class Exercise(
+    val type: ExerciseType,
+    /** The English meaning of the whole answer sentence. */
+    val en: String,
+    val answer: String,
+    val fr: String? = null,
+    val line: String? = null,
+    @SerialName("line_en") val lineEn: String? = null,
+    val choices: List<String> = emptyList(),
+    val accept: List<String> = emptyList(),
+    val extra: List<String> = emptyList(),
+    val why: String? = null,
+) {
+    val isChoice: Boolean get() = type == ExerciseType.Gap || type == ExerciseType.Reply
+
+    /** The finished French sentence: the gap filled in, or the answer itself. */
+    val sentence: String
+        get() = if (type == ExerciseType.Gap && fr != null) fr.replace(Lessons.GAP, answer) else answer
+}
+
+/** How well a run through a lesson went. */
+data class LessonScore(val correct: Int, val total: Int) {
+    val stars: Int
+        get() = when {
+            total <= 0 -> 0
+            correct >= total -> 3
+            correct * 5 >= total * 4 -> 2
+            else -> 1
+        }
+
+    /** Ten points a right answer, and twenty more for a perfect run. */
+    val points: Int get() = correct * 10 + if (total > 0 && correct >= total) 20 else 0
+
+    /**
+     * A better run than [other]: a higher share of right answers. The same share is not better, so a
+     * perfect run of the longer "more practice" round doesn't earn more than a perfect short one.
+     */
+    fun beats(other: LessonScore): Boolean {
+        if (total <= 0) return false
+        if (other.total <= 0) return true
+        return correct.toLong() * other.total > other.correct.toLong() * total
+    }
+}
+
+/** What the app has recorded for a lesson: the best run so far. */
+data class LessonRecord(val best: LessonScore, val runs: Int, val lastRun: Long) {
+    val stars: Int get() = best.stars
+    val points: Int get() = best.points
+
+    /** Good enough to count the lesson as done. A run with most answers wrong doesn't. */
+    val passed: Boolean get() = stars >= Lessons.DONE_STARS
+}
+
+/**
+ * A round being played: the exercises asked so far and still to come. A missed exercise is asked
+ * once more at the end; the score counts first tries only, out of [firstTries].
+ */
+data class LessonRound(
+    val items: List<Exercise> = emptyList(),
+    val firstTries: Int = items.size,
+    val correct: Int = 0,
+    /** For each exercise after [firstTries], the position of the first try it repeats. */
+    val repeats: List<Int> = emptyList(),
+) {
+    val size: Int get() = items.size
+    val score: LessonScore get() = LessonScore(correct, firstTries)
+
+    operator fun get(index: Int): Exercise? = items.getOrNull(index)
+
+    fun isRepeat(index: Int): Boolean = index >= firstTries
+
+    fun answer(index: Int, right: Boolean): LessonRound = when {
+        index !in items.indices || isRepeat(index) -> this
+        right -> copy(correct = correct + 1)
+        else -> copy(items = items + items[index], repeats = repeats + index)
+    }
+
+    /** The learner says a wrong first try was right after all: it counts, and isn't asked again. */
+    fun overrule(index: Int): LessonRound {
+        val at = repeats.indexOf(index)
+        if (isRepeat(index) || at < 0) return this
+        // Only an exercise not yet reached can be taken out.
+        return copy(
+            items = items.filterIndexed { i, _ -> i != firstTries + at },
+            repeats = repeats.filterIndexed { i, _ -> i != at },
+            correct = correct + 1,
+        )
+    }
+}
+
+object Lessons {
+    const val GAP = "___"
+
+    /** The stars a run needs for the lesson to count as done. */
+    const val DONE_STARS = 2
+
+    /** How many sentences made from the lesson's own examples a "more practice" round adds. */
+    const val EXTRA_PRACTICE = 10
+
+    private val json = Json { ignoreUnknownKeys = true }
+
+    fun parse(text: String): LessonFile = json.decodeFromString(LessonFile.serializer(), text)
+
+    fun check(exercise: Exercise, given: String): DrillResult =
+        if (exercise.isChoice) {
+            if (given == exercise.answer) DrillResult.Correct else DrillResult.Wrong
+        } else {
+            Mistakes.check(Drill(prompt = exercise.en, answer = exercise.answer, accept = exercise.accept), given)
+        }
+
+    /** From B1, a learner can type the missing word of a gap instead of picking it (setting "Type the gaps"). */
+    val TYPED_GAPS_FROM = Level.B1
+
+    fun typesGap(exercise: Exercise, level: Level, typedGaps: Boolean): Boolean =
+        typedGaps && exercise.type == ExerciseType.Gap && level >= TYPED_GAPS_FROM
+
+    /** A typed gap: case, spacing and punctuation don't count; a missing accent is a slip. */
+    fun checkTyped(exercise: Exercise, given: String): DrillResult =
+        Mistakes.check(Drill(prompt = exercise.en, answer = exercise.answer), given)
+
+    private val closing = Regex("""\s*([?!.…]+)$""")
+    private val whitespace = Regex("""\s+""")
+
+    /** The punctuation that ends [sentence], shown after the tiles rather than as a tile of its own. */
+    fun ending(sentence: String): String = closing.find(sentence.trim())?.groupValues?.get(1).orEmpty()
+
+    /**
+     * The tiles of a sentence to rebuild: its words, with punctuation that stands alone (a French
+     * colon or semicolon) joined to the word before it, and the final ?, ! or full stop left out.
+     */
+    fun tiles(sentence: String): List<String> {
+        val words = sentence.trim().replace(closing, "").split(whitespace).filter { it.isNotEmpty() }
+        val out = mutableListOf<String>()
+        for (w in words) {
+            if (out.isNotEmpty() && w.all { it in ":;!?»…" }) out[out.lastIndex] = out.last() + " " + w
+            else if (out.isNotEmpty() && out.last() == "«") out[out.lastIndex] = "« $w"
+            else out += w
+        }
+        return out
+    }
+
+    /** The tiles in a random order that is never the right one, plus any distractors. */
+    fun shuffledTiles(exercise: Exercise, random: Random): List<String> {
+        val tiles = tiles(exercise.answer)
+        val all = tiles + exercise.extra
+        if (tiles.isEmpty() || all.toSet().size < 2) return all
+        var shuffled: List<String>
+        do shuffled = all.shuffled(random) while (shuffled.take(tiles.size) == tiles)
+        return shuffled
+    }
+
+    fun checkTiles(exercise: Exercise, picked: List<String>): Boolean = picked == tiles(exercise.answer)
+
+    /**
+     * A practice round: the lesson's own exercises in their written order, which goes from
+     * recognising to producing. With [more], up to [EXTRA_PRACTICE] exercises made from the
+     * lesson's examples are added, each a sentence to rebuild from tiles, so a lesson can
+     * be practised again without repeating the same questions.
+     */
+    fun round(lesson: Lesson, more: Boolean, random: Random): List<Exercise> {
+        if (!more) return lesson.exercises
+        val asked = lesson.exercises.map { it.sentence }.toSet()
+        val made = lesson.examples
+            .filter { it.fr !in asked && it.fr.split(' ').size in 3..14 && !it.fr.endsWith(",") && GAP !in it.fr }
+            .distinctBy { it.fr }
+            .shuffled(random)
+            .take(EXTRA_PRACTICE)
+            // Rebuilt from tiles, not typed: an example has no list of other right answers, so a typed
+            // translation would mark correct French wrong.
+            .map { line -> Exercise(ExerciseType.Build, en = line.en, answer = line.fr) }
+        return (lesson.exercises.shuffled(random).take(4) + made).shuffled(random)
+    }
+
+    /** The lessons a learner gets the most from next, best first. */
+    fun suggest(
+        lessons: List<Lesson>,
+        learner: Level,
+        done: Set<String>,
+        knownShare: (Lesson) -> Float,
+        limit: Int = 3,
+    ): List<Lesson> {
+        val cap = limit.coerceAtLeast(0)
+        if (cap == 0) return emptyList()
+        // A learner above the highest level the library has gets that level's lessons.
+        val top = lessons.maxOfOrNull { it.level.ordinal } ?: return emptyList()
+        val target = minOf(learner.ordinal, top)
+        val open = lessons.filter { it.id !in done }
+        val ids = lessons.mapTo(HashSet()) { it.id }
+        fun score(l: Lesson): Float? {
+            val level = when (l.level.ordinal - target) {
+                0 -> 1f
+                -1 -> 0.6f
+                1 -> 0.3f
+                else -> return null
+            }
+            val share = knownShare(l).let { if (it.isFinite()) it else 0f }
+            // A lesson whose groundwork isn't done waits behind the ones that lay it.
+            val missing = l.after.count { it !in done && it in ids }
+            return level + 0.8f * share - missing
+        }
+        val ranked = open.mapNotNull { l -> score(l)?.let { l to it } }
+            .sortedByDescending { it.second }
+            .map { it.first }
+        return ranked.take(cap)
+    }
+
+    /** The lesson after [id] in the library, at any level, that isn't in [done]. */
+    fun next(lessons: List<Lesson>, id: String, done: Set<String>): Lesson? {
+        val i = lessons.indexOfFirst { it.id == id }
+        if (i < 0) return null
+        return (lessons.drop(i + 1) + lessons.take(i)).firstOrNull { it.id !in done }
+    }
+}

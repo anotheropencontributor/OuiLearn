@@ -1,0 +1,279 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.deck.Alternative
+import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Register
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.OuiDatabase
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotSame
+import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+/** What the deck keeps between screens, and when it works it out again. */
+class DeckRepositoryTest {
+    private lateinit var db: OuiDatabase
+    private lateinit var deck: DeckRepository
+    private val settings = Settings(levels = Level.entries.toSet())
+
+    @Before
+    fun setUp() = runBlocking {
+        db = memoryDatabase()
+        deck = DeckRepository(db, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+        val entries = listOf(
+            Entry(id = "parler", type = EntryType.Word, level = Level.A1, term = "parler", en = listOf("to speak"), pos = "verbe"),
+            Entry(id = "finir", type = EntryType.Word, level = Level.A2, term = "finir", en = listOf("to finish"), pos = "verbe"),
+            Entry(id = "maison", type = EntryType.Word, level = Level.A1, term = "maison", en = listOf("house"), pos = "nom"),
+        )
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+    }
+
+    @After
+    fun tearDown() = db.close()
+
+    @Test
+    fun browseRowsSumUpEachWordsCards() = runBlocking {
+        val more = listOf(
+            Entry(id = "zut", type = EntryType.Word, level = Level.A1, term = "zut", en = listOf("damn"), unlisted = true),
+            Entry(id = "Abri", type = EntryType.Word, level = Level.A1, term = "abri", en = listOf("shelter"), rank = 50),
+            Entry(id = "abri", type = EntryType.Word, level = Level.A1, term = "Abri", en = listOf("Shelter"), rank = 50),
+        )
+        DeckInstaller(db).install(Deck(id = "extra", version = 1, name = "Extra", license = "CC BY-SA 4.0", entries = more))
+        val study = StudyRepository(db)
+        study.setFlag("finir", Flag.Mastered, settings)
+        study.prioritise("maison")
+        val speak = db.cards().forEntry("parler")
+        db.cards().upsert(speak.first().copy(state = CardState.Learning, due = 1, lastReview = 1, reps = 1))
+        db.cards().upsert(speak.last().copy(flag = Flag.Shaky))
+        // A row with no cards at all, as the learner's own word could be for a moment.
+        db.cards().deleteFor(listOf("zut"))
+
+        val rows = db.entries().observeRows().first()
+        assertEquals(listOf("Abri", "abri", "maison", "parler", "zut", "finir"), rows.map { it.id })
+        val byId = rows.associateBy { it.id }
+        with(byId.getValue("parler")) {
+            assertEquals(1, flagRank)
+            assertEquals(1, newCards)
+            assertEquals(1, learningCards)
+            assertEquals(2, totalCards)
+            assertEquals(0, priority)
+        }
+        assertEquals(2, byId.getValue("finir").flagRank)
+        assertEquals(1, byId.getValue("maison").priority)
+        assertEquals(2, byId.getValue("maison").newCards)
+        with(byId.getValue("zut")) {
+            assertTrue(unlisted)
+            assertEquals(listOf(0, 0, 0, 0, 0), listOf(flagRank, newCards, learningCards, totalCards, priority))
+        }
+        assertEquals(false, byId.getValue("parler").unlisted)
+    }
+
+    @Test
+    fun anotherWayToSayItIsAWordOfTheSameKind() = runBlocking {
+        val words = listOf(
+            Entry(id = "boire", type = EntryType.Word, level = Level.A1, term = "boire", en = listOf("to drink"), pos = "verbe"),
+            Entry(id = "boisson", type = EntryType.Word, level = Level.A1, term = "boisson", en = listOf("drink"), pos = "nom", gender = Gender.Feminine),
+            Entry(id = "breuvage", type = EntryType.Word, level = Level.B2, term = "breuvage", en = listOf("drink, beverage"), pos = "nom", gender = Gender.Masculine),
+            Entry(id = "pouvoir", type = EntryType.Word, level = Level.A1, term = "pouvoir", en = listOf("can, to be able to"), pos = "verbe"),
+            Entry(id = "canette", type = EntryType.Word, level = Level.B1, term = "canette", en = listOf("can"), pos = "nom", gender = Gender.Feminine),
+            Entry(id = "gentil", type = EntryType.Word, level = Level.A1, term = "gentil", en = listOf("kind, sweet"), pos = "adjectif"),
+            Entry(id = "aimable", type = EntryType.Word, level = Level.A2, term = "aimable", en = listOf("kind"), pos = "adjectif"),
+            Entry(id = "genre", type = EntryType.Word, level = Level.A2, term = "genre", en = listOf("kind, sort"), pos = "nom", gender = Gender.Masculine),
+            Entry(id = "influencer", type = EntryType.Word, level = Level.B2, term = "influencer", en = listOf("influence"), pos = "verbe"),
+            Entry(id = "influer", type = EntryType.Word, level = Level.C1, term = "influer", en = listOf("to influence"), pos = "verbe"),
+            Entry(id = "influence", type = EntryType.Word, level = Level.B1, term = "influence", en = listOf("influence"), pos = "nom", gender = Gender.Feminine),
+            Entry(id = "tomber-amoureux", type = EntryType.Expression, level = Level.B1, term = "tomber amoureux", en = listOf("to fall in love")),
+            Entry(id = "s-eprendre", type = EntryType.Word, level = Level.C1, term = "s'éprendre", en = listOf("to fall in love"), pos = "verbe pronominal"),
+            Entry(id = "user-1", type = EntryType.Word, level = Level.A1, term = "bibine", en = listOf("drink")),
+        )
+        val fresh = memoryDatabase()
+        try {
+            DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
+            val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+            suspend fun alsoRight(id: String): Set<String> = repo.sameMeaning(words.first { it.id == id }).toSet()
+            // "drink" the noun and "to drink" the verb are not each other's answer.
+            assertEquals(setOf("breuvage", "bibine"), alsoRight("boisson"))
+            assertEquals(setOf("bibine"), alsoRight("boire"))
+            assertEquals(setOf("boisson", "bibine"), alsoRight("breuvage"))
+            // A verb is a verb whatever its first meaning starts with.
+            assertEquals(emptySet<String>(), alsoRight("pouvoir"))
+            assertEquals(emptySet<String>(), alsoRight("canette"))
+            assertEquals(setOf("influer"), alsoRight("influencer"))
+            assertEquals(emptySet<String>(), alsoRight("influence"))
+            // "kind" the adjective and "kind" the noun.
+            assertEquals(setOf("aimable"), alsoRight("gentil"))
+            assertEquals(emptySet<String>(), alsoRight("genre"))
+            // An expression that is a verb takes a verb.
+            assertEquals(setOf("s'éprendre"), alsoRight("tomber-amoureux"))
+            // The learner's own card doesn't say what kind of word it is, so it takes and gives any.
+            assertEquals(setOf("boisson", "breuvage", "boire"), alsoRight("user-1"))
+        } finally {
+            fresh.close()
+        }
+    }
+
+    @Test
+    fun aWordSpelledLikeAnotherListedCardIsFound() = runBlocking {
+        val words = listOf(
+            Entry(id = "avoir-verb", type = EntryType.Word, level = Level.A1, term = "avoir", en = listOf("to have"), pos = "verbe"),
+            Entry(id = "avoir-noun", type = EntryType.Word, level = Level.C1, term = "avoir", en = listOf("asset"), pos = "nom", gender = Gender.Masculine),
+            Entry(id = "bitte-noun", type = EntryType.Word, level = Level.C2, term = "bitte", en = listOf("bollard"), pos = "nom", gender = Gender.Feminine),
+            Entry(id = "bitte-other", type = EntryType.Word, level = Level.C2, term = "bitte", en = listOf("other"), pos = "nom", unlisted = true),
+        )
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = words))
+        val maison = deck.get("maison")!!
+        // « bitte » has one listed card, so that card is alone; the unlisted one is spelled like it.
+        assertEquals(setOf("avoir-verb", "avoir-noun", "bitte-other"), deck.spelledLikeAnother(words + maison))
+        assertEquals(emptySet<String>(), deck.spelledLikeAnother(emptyList()))
+    }
+
+    @Test
+    fun aRegionalWordInAListHasItsOwnGender() = runBlocking {
+        val job = Entry(
+            id = "une-job", type = EntryType.Word, level = Level.B1, term = "job", en = listOf("job"), pos = "nom",
+            gender = Gender.Both, register = Register.Informal,
+            variants = listOf(Alternative("boulot", Register.Informal, Region.France, gender = Gender.Masculine)),
+        )
+        val friend = Entry(
+            id = "ami", type = EntryType.Word, level = Level.A1, term = "ami", en = listOf("friend"), pos = "nom",
+            gender = Gender.Both, feminine = listOf("amie"),
+        )
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = listOf(job, friend)))
+        val rows = deck.observeBrowseRows().first().associateBy { it.id }
+        val france = deck.regionalTerms(Region.France)
+        // In France the card shows « boulot », which is masculine; « job » is either only in Québec.
+        rows.getValue("une-job").shownAs(france["une-job"]).let { assertEquals("boulot" to Gender.Masculine.name, it.term to it.gender) }
+        rows.getValue("ami").shownAs(france["ami"]).let { assertEquals("ami / amie" to Gender.Both.name, it.term to it.gender) }
+        rows.getValue("maison").let { assertSame(it, it.shownAs(france["maison"])) }
+        assertEquals(null, deck.regionalTerms(Region.Quebec)["une-job"])
+    }
+
+    /** The app adds the sentences of passed lessons only when this says the sentences deck came in. */
+    @Test
+    fun bundledDecksSayWhichOnesWereInstalled() = runBlocking {
+        val fresh = memoryDatabase()
+        try {
+            val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+            val first = repo.installBundledDecks()
+            assertTrue(first.toString(), DeckRepository.SENTENCES_DECK in first && "frequency" in first)
+            assertEquals(emptyList<String>(), repo.installBundledDecks())
+        } finally {
+            fresh.close()
+        }
+    }
+
+    @Test
+    fun conjugationVerbsAreKeptUntilTheDecksChange() = runBlocking {
+        val first = deck.conjugationVerbs(settings)
+        assertEquals(setOf("parler", "finir"), first.map { it.infinitive }.toSet())
+        // The verbs are decoded once; each call only picks the levels.
+        assertSame(first.first(), deck.conjugationVerbs(settings).first())
+
+        val a1 = deck.conjugationVerbs(settings.copy(levels = setOf(Level.A1)))
+        assertEquals(listOf("parler"), a1.map { it.infinitive })
+        assertSame(first.first { it.infinitive == "parler" }, a1.single())
+        val every = deck.conjugationVerbs(settings.copy(levels = setOf(Level.C1)), allLevels = true)
+        assertEquals(setOf("parler", "finir"), every.map { it.infinitive }.toSet())
+
+        deck.invalidateCaches()
+        val again = deck.conjugationVerbs(settings)
+        assertNotSame(first.first(), again.first())
+        assertEquals(first, again)
+    }
+
+    @Test
+    fun wordFinderIsBuiltOnceForScreensOpenedTogether() = runBlocking {
+        val markers = (1..4).map { async(Dispatchers.Default) { deck.wordMarker() } }.awaitAll()
+        markers.forEach { assertSame(markers.first(), it) }
+        assertTrue(markers.first().lookup("parler").entries.any { it.id == "parler" })
+    }
+
+    @Test
+    fun aWordsPageFindsTheTextsAndLessonsThatUseIt() = runBlocking {
+        val marker = deck.wordMarker()
+        val texts = deck.textUses()
+        val reading = deck.content.reading().texts
+        val lessons = deck.content.lessons().lessons
+        val inTexts = reading.filter { t -> t.paragraphs.any { p -> marker.marks(p.fr).any { it.word.id == "maison" } } }.map { it.id }
+        val inLessons = lessons.filter { l -> l.examples.any { e -> marker.marks(e.fr).any { it.word.id == "maison" } } }.map { it.id }
+        assertTrue(inTexts.isNotEmpty() && inLessons.isNotEmpty())
+        assertEquals(inTexts, texts.of("maison"))
+        // A word card's page reads only the texts: the lessons are read once a grammar word's page asks.
+        val lessonsRead = async(start = CoroutineStart.UNDISPATCHED) { deck.lessonUses() }
+        assertTrue(!lessonsRead.isCompleted)
+        val inLessonUses = lessonsRead.await()
+        assertEquals(inLessons, inLessonUses.of("maison"))
+        // A grammar word's page lists them too.
+        val de = marker.allGrammarWords().first { it.term == "de" }
+        assertTrue(texts.of(de.id).isNotEmpty() && inLessonUses.of(de.id).isNotEmpty())
+        assertSame(texts, deck.textUses())
+        assertSame(inLessonUses, deck.lessonUses())
+        deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglub", en = listOf("gizmo")))
+        assertNotSame(texts, deck.textUses())
+        assertNotSame(inLessonUses, deck.lessonUses())
+    }
+
+    @Test
+    fun aWordsPageClosedWhileItsTextsAreReadStillKeepsThem() = runBlocking {
+        deck.wordMarker()
+        deck.content.reading()
+        val closed = launch(Dispatchers.Default) { deck.textUses() }
+        // Reading every text takes a few hundred milliseconds; the page closes partway through.
+        Thread.sleep(100)
+        closed.cancel()
+        closed.join()
+        // The next page finds them kept, without waiting for the texts to be read again.
+        val next = launch(start = CoroutineStart.UNDISPATCHED) { deck.textUses() }
+        assertTrue(next.isCompleted)
+    }
+
+    @Test
+    fun aNewCardIsFoundByTheNextWordFinder() = runBlocking {
+        val before = deck.wordMarker()
+        val id = deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglub", en = listOf("gizmo")))
+        val after = deck.wordMarker()
+        assertNotSame(before, after)
+        assertTrue(after.lookup("zorglub").entries.any { it.id == id })
+        assertTrue(after.lookup("parler").entries.any { it.id == "parler" })
+    }
+
+    /** The page of a deleted card can still be saving the note typed on it. */
+    @Test
+    fun aNoteSavedAfterItsCardWasDeletedIsNotKept() = runBlocking {
+        val id = deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglub", en = listOf("gizmo")))
+        deck.saveNote(id, "from a comic")
+        deck.saveNote("maison", "chez moi")
+        assertEquals(mapOf(id to "from a comic", "maison" to "chez moi"), deck.notesFor(listOf(id, "maison")))
+
+        deck.deleteCustom(id)
+        deck.saveNote(id, "from a comic strip")
+        assertEquals(listOf("maison"), db.notes().all().map { it.entryId })
+    }
+}

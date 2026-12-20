@@ -1,0 +1,158 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.study
+
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.AssetLoader
+import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.DeckInstaller
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.StatsRepository
+import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.platform.Sound
+import app.ouilearn.ui.platform.Sounds
+import app.ouilearn.ui.platform.Speaker
+import java.io.File
+import java.nio.file.Files
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+/**
+ * Free topic practice leaves reviews and scheduling alone, but what the learner asks for on
+ * purpose, a mark from the ⋮ menu or a note, is saved as it is anywhere else.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+class FreePracticeTest {
+    private lateinit var db: OuiDatabase
+    private lateinit var settings: SettingsRepository
+    private lateinit var vm: StudyViewModel
+
+    private object NoSounds : Sounds {
+        override fun play(sound: Sound, settings: Settings) = Unit
+
+        override fun preview(volume: Float) = Unit
+    }
+
+    private object NoSpeech : Speaker {
+        override val speaking: StateFlow<String?> = MutableStateFlow(null)
+
+        override fun speak(text: String, settings: Settings) = Unit
+
+        override fun stop() = Unit
+    }
+
+    /** No bundled files: the cards come from the small deck installed below. */
+    private object NoAssets : AssetLoader {
+        override fun read(path: String): String = error("not used: $path")
+    }
+
+    @Before
+    fun setUp() = runBlocking {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        val folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
+        settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
+        settings.update { it.copy(topicPracticeCounts = false) }
+        val entries = (1..6).map { Entry(id = "w$it", type = EntryType.Word, level = Level.A1, term = "mot$it", en = listOf("word $it")) }
+        val topic = Topic(id = "tp-food", title = "Food", summary = "Food", entries = entries.map { it.id })
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries, topics = listOf(topic)))
+        vm = session()
+        withTimeout(10_000) { while (vm.state.value.card == null) delay(20) }
+    }
+
+    private fun session(): StudyViewModel {
+        val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
+        return StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), topic = "tp-food")
+    }
+
+    @After
+    fun tearDown() {
+        db.close()
+        Dispatchers.resetMain()
+    }
+
+    private suspend fun settle() {
+        // The view model saves on its own scope; give the database a moment, then read it back.
+        delay(300)
+    }
+
+    @Test
+    fun isFreePracticeAndRatingsWriteNothing() = runBlocking {
+        assertTrue(vm.state.value.practice)
+        vm.reveal()
+        vm.grade(Rating.Good)
+        settle()
+        assertEquals(emptyList<Any>(), db.cards().touched())
+    }
+
+    @Test
+    fun aMarkFromTheMenuIsSaved() = runBlocking {
+        val id = vm.state.value.card!!.entryId
+        vm.flag(Flag.Mastered)
+        settle()
+        assertTrue(db.cards().touched().filter { it.entryId == id }.all { it.flag == Flag.Mastered })
+        assertTrue(db.cards().touched().any { it.entryId == id })
+    }
+
+    @Test
+    fun masteredWordsArePractisedEvenWhenTheyArentReviewed() = runBlocking {
+        settings.update { it.copy(reviewMastered = false) }
+        StudyRepository(db).setFlagAll((1..6).map { "w$it" }, Flag.Mastered, settings.current())
+        val practice = session()
+        withTimeout(10_000) { while (practice.state.value.loading) delay(20) }
+        settle()
+        // Each card was dropped as it came up, so the session ended before it began.
+        assertFalse(practice.state.value.finished)
+        assertEquals(6, practice.state.value.remaining)
+        practice.reveal()
+        practice.grade(Rating.Good)
+        settle()
+        assertEquals(5, practice.state.value.remaining)
+    }
+
+    @Test
+    fun aNoteIsSaved() = runBlocking {
+        val id = vm.state.value.entry!!.id
+        vm.saveNote("au marché")
+        settle()
+        assertEquals(mapOf(id to "au marché"), DeckRepository(db, settings, ContentRepository(NoAssets)).notesFor(listOf(id)))
+    }
+}

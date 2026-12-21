@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 38,
+ "version": 39,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -2761,7 +2761,7 @@
    "term": "désoler",
    "en": [
     "to upset, to distress",
-    "(être désolé) to be sorry"
+    "(se désoler) to be upset"
    ],
    "pos": "verbe",
    "rank": 113,
@@ -2770,8 +2770,12 @@
    ],
    "examples": [
     {
-     "fr": "Ne quittez pas… Désolée, sa ligne est occupée.",
-     "en": "Hold on… Sorry, his line is busy."
+     "fr": "Cette nouvelle me désole.",
+     "en": "This news upsets me."
+    },
+    {
+     "fr": "Ne te désole pas pour si peu.",
+     "en": "Don't get upset over so little."
     }
    ]
   },
@@ -4453,6 +4457,12 @@
    "rank": 185,
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Il porte des lunettes et une barbe.",
+     "en": "He wears glasses and has a beard."
+    }
    ]
   },
   {
@@ -6714,7 +6724,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "With a noun or a pronoun after it, « avant » is the grammar word: before."
   },
   {
    "id": "lx-telephone-noun",
@@ -8938,7 +8949,8 @@
     {
      "term": "depuis lors"
     }
-   ]
+   ],
+   "notes": "With a noun or a pronoun after it, « depuis » is the grammar word: since, for."
   },
   {
    "id": "lx-d-abord-adv",
@@ -12866,14 +12878,26 @@
    "level": "B2",
    "term": "avec",
    "en": [
-    "with it (familiar: faire avec, to make do)"
+    "with it, with them (with nothing after it)",
+    "(faire avec) to make do"
    ],
    "pos": "adverbe",
    "rank": 566,
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "examples": [
+    {
+     "fr": "Il a pris mon parapluie et il est parti avec.",
+     "en": "He took my umbrella and went off with it."
+    },
+    {
+     "fr": "Ce n'est pas idéal, mais il faudra faire avec.",
+     "en": "It's not ideal, but we'll have to make do."
+    }
+   ],
+   "notes": "With a noun or a pronoun after it, « avec » is the grammar word: with."
   },
   {
    "id": "lx-ficher-verb",
@@ -14316,12 +14340,12 @@
    ],
    "examples": [
     {
-     "fr": "Je suis ravi que tu sois là.",
-     "en": "I'm delighted you're here."
+     "fr": "Ce cadeau va la ravir.",
+     "en": "This present will delight her."
     },
     {
-     "fr": "Nous serions ravis de vous recevoir.",
-     "en": "We'd be delighted to have you."
+     "fr": "Elle lui a ravi la première place.",
+     "en": "She snatched first place from him."
     }
    ]
   },
@@ -14808,8 +14832,12 @@
    "rank": 656,
    "examples": [
     {
-     "fr": "Vous êtes obligé de payer la facture.",
-     "en": "You have to pay the bill."
+     "fr": "Rien ne t'oblige à accepter.",
+     "en": "Nothing forces you to accept."
+    },
+    {
+     "fr": "La pluie nous a obligés à rentrer.",
+     "en": "The rain forced us to go home."
     }
    ],
    "synonyms": [
@@ -18205,8 +18233,12 @@
    "rank": 821,
    "examples": [
     {
-     "fr": "Est-ce que vous êtes convaincu qu'il nous a dit que la vérité ?",
-     "en": "Are you convinced that he told us the truth?"
+     "fr": "Ses arguments ont convaincu le jury.",
+     "en": "Her arguments convinced the jury."
+    },
+    {
+     "fr": "J'ai essayé de la convaincre de venir.",
+     "en": "I tried to persuade her to come."
     }
    ],
    "tags": [
@@ -19703,6 +19735,16 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Il a trouvé un travail pour l'été.",
+     "en": "He found a summer job."
+    },
+    {
+     "fr": "Je suis allé à Rome l'été dernier.",
+     "en": "I went to Rome last summer."
+    }
    ]
   },
   {
@@ -20077,10 +20119,6 @@
     "fréquence"
    ],
    "examples": [
-    {
-     "fr": "Il y a un problème avec ma commande.",
-     "en": "There's a problem with my order."
-    },
     {
      "fr": "Ce n'est pas ce que j'avais commandé.",
      "en": "That's not what I'd ordered."
@@ -22116,7 +22154,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "With a noun or a pronoun after it, « devant » is the grammar word: in front of."
   },
   {
    "id": "lx-ile-noun",
@@ -22743,8 +22782,12 @@
    "rank": 1051,
    "examples": [
     {
-     "fr": "pièce jointe",
-     "en": "email attachment"
+     "fr": "Je joins le contrat à ce message.",
+     "en": "I'm attaching the contract to this message."
+    },
+    {
+     "fr": "Les deux routes se joignent ici.",
+     "en": "The two roads join up here."
     }
    ],
    "tags": [
@@ -24263,10 +24306,6 @@
     {
      "fr": "Elle a les yeux verts.",
      "en": "She has green eyes."
-    },
-    {
-     "fr": "Tu préfères le vert ou le bleu ?",
-     "en": "Do you prefer the green or the blue?"
     }
    ],
    "tags": [
@@ -27776,8 +27815,8 @@
      "en": "Gently! It's no use to tighten this screw too much."
     },
     {
-     "fr": "Ton nœud de cravate n'est pas assez serré.",
-     "en": "Your tie's knot isn't tightened enough."
+     "fr": "Il m'a serré la main.",
+     "en": "He shook my hand."
     }
    ],
    "tags": [
@@ -32333,6 +32372,16 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a un problème avec ma commande.",
+     "en": "There's a problem with my order."
+    },
+    {
+     "fr": "Je me permets de vous contacter au sujet de ma commande.",
+     "en": "I am writing to you about my order."
+    }
    ]
   },
   {
@@ -35209,6 +35258,12 @@
    "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Je voudrais parler au responsable.",
+     "en": "I'd like to speak to the manager."
+    }
    ]
   },
   {
@@ -36466,6 +36521,16 @@
    ],
    "feminine": [
     "fatiguée"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as l'air fatigué.",
+     "en": "You look tired."
+    },
+    {
+     "fr": "Non, je suis toujours fatigué ! Je me couche à dix heures.",
+     "en": "No, I'm always tired! I go to bed at ten."
+    }
    ]
   },
   {
@@ -37226,8 +37291,12 @@
    "rank": 1798,
    "examples": [
     {
-     "fr": "Paré de fleurs.",
-     "en": "Adorned with flowers."
+     "fr": "Le gardien a paré le tir.",
+     "en": "The goalkeeper parried the shot."
+    },
+    {
+     "fr": "On avait paré la salle de fleurs.",
+     "en": "They had adorned the hall with flowers."
     }
    ],
    "tags": [
@@ -41512,8 +41581,12 @@
    ],
    "examples": [
     {
-     "fr": "Je ne suis pas satisfait de cette réponse.",
-     "en": "I'm not satisfied with this answer."
+     "fr": "Cette réponse ne me satisfait pas.",
+     "en": "This answer doesn't satisfy me."
+    },
+    {
+     "fr": "On ne peut pas satisfaire tout le monde.",
+     "en": "You can't satisfy everyone."
     }
    ]
   },
@@ -43869,8 +43942,12 @@
    "rank": 2158,
    "examples": [
     {
-     "fr": "Je suis parvenu à l'église",
+     "fr": "Je suis parvenu à l'église.",
      "en": "I've reached the church."
+    },
+    {
+     "fr": "Elle est parvenue à le convaincre.",
+     "en": "She succeeded in convincing him."
     }
    ],
    "tags": [
@@ -47888,6 +47965,16 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Je n'aime pas trop le froid.",
+     "en": "I'm not too keen on the cold."
+    },
+    {
+     "fr": "Il fait un froid de canard ce matin.",
+     "en": "It's freezing cold this morning."
+    }
    ]
   },
   {
@@ -48571,8 +48658,8 @@
    ],
    "examples": [
     {
-     "fr": "Compte tenu de mes résultats, une augmentation me semble justifiée.",
-     "en": "Given my results, a raise seems justified."
+     "fr": "Rien ne justifie une telle violence.",
+     "en": "Nothing justifies such violence."
     }
    ]
   },
@@ -53024,8 +53111,12 @@
    ],
    "examples": [
     {
-     "fr": "Étant donné que le budget est limité, il faut faire des choix.",
-     "en": "Given that the budget is limited, choices must be made."
+     "fr": "Il faut limiter les dépenses.",
+     "en": "We need to limit spending."
+    },
+    {
+     "fr": "Essaie de limiter le temps passé sur ton téléphone.",
+     "en": "Try to limit the time you spend on your phone."
     }
    ]
   },
@@ -55152,8 +55243,12 @@
    ],
    "examples": [
     {
-     "fr": "Grève dans les transports : trafic très perturbé.",
-     "en": "Transport strike: severe disruption."
+     "fr": "La grève perturbe les transports.",
+     "en": "The strike is disrupting transport."
+    },
+    {
+     "fr": "Le bruit me perturbe quand je travaille.",
+     "en": "Noise disturbs me when I'm working."
     }
    ]
   },
@@ -73392,8 +73487,8 @@
    "rank": 3807,
    "examples": [
     {
-     "fr": "Le débat est clos. / La discussion est close.",
-     "en": "The discussion is closed."
+     "fr": "Elle a clos la réunion par un discours.",
+     "en": "She closed the meeting with a speech."
     }
    ],
    "tags": [
@@ -85618,6 +85713,12 @@
    "rank": 4500,
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Il se brosse les dents.",
+     "en": "He brushes his teeth."
+    }
    ]
   },
   {
@@ -87029,6 +87130,12 @@
    ],
    "feminine": [
     "satisfaite"
+   ],
+   "examples": [
+    {
+     "fr": "Je ne suis pas satisfait de cette réponse.",
+     "en": "I'm not satisfied with this answer."
+    }
    ]
   },
   {
@@ -87173,6 +87280,16 @@
    ],
    "accept": [
     "chuffed"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis ravi que tu sois là.",
+     "en": "I'm delighted you're here."
+    },
+    {
+     "fr": "Nous serions ravis de vous recevoir.",
+     "en": "We'd be delighted to have you."
+    }
    ]
   },
   {
@@ -89864,6 +89981,12 @@
    "rank": 4748,
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Je me douche et je m'habille.",
+     "en": "I shower and get dressed."
+    }
    ]
   },
   {
@@ -133899,12 +134022,13 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Il est cinq heures et demie.",
-     "en": "It is half past five."
+     "fr": "Le demi de mêlée a marqué un essai.",
+     "en": "The scrum half scored a try."
     },
     {
-     "fr": "Elle sera là dans une demi-heure.",
-     "en": "She will be here in half an hour."
+     "fr": "Un demi, s'il vous plaît !",
+     "en": "A glass of beer, please!",
+     "region": "fr"
     }
    ],
    "tags": [
@@ -161454,8 +161578,8 @@
    "rank": 8879,
    "examples": [
     {
-     "fr": "Ton tee-shirt est assorti à ton pantalon.",
-     "en": "Your T-shirt matches your trousers."
+     "fr": "Elle assortit toujours son sac à ses chaussures.",
+     "en": "She always matches her bag to her shoes."
     }
    ],
    "tags": [
@@ -222769,7 +222893,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "Also the grammar word « la »: the."
   },
   {
    "id": "lx-portoricain-adj",
@@ -332557,7 +332682,7 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "Elle est une vraie coquette.",
+     "fr": "C'est une vraie coquette.",
      "en": "She's such a flirt."
     }
    ],

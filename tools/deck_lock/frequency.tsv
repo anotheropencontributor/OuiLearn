@@ -1469,7 +1469,7 @@ lx-avance-noun	avance	nom	A2	f					progression, advance | advance | (romantic) a
 lx-avancee-noun	avancée	nom	C1	f					advance, progress, breakthrough			
 lx-avancement-noun	avancement	nom	C1	m					promotion (at work) | progress	promotion		
 lx-avancer-verb	avancer	verbe	A2						to advance, to go forward | to progress | to bring forward, to advance			
-lx-avant-adv	avant	adverbe	A1						beforehand; earlier			
+lx-avant-adv	avant	adverbe	A1						beforehand; earlier			With a noun or a pronoun after it, « avant » is the grammar word: before.
 lx-avant-bras-noun	avant-bras	nom	C1	m					forearm			
 lx-avant-coureur-adj	avant-coureur	adjectif	C2						(signe avant-coureur) early warning sign, precursory sign	prémonitoire | annonciateur		
 lx-avant-dernier-adj	avant-dernier	adjectif	C2		avant-dernière				penultimate, second-to-last, last but one	pénultième		
@@ -1489,7 +1489,7 @@ lx-avarie-adj	avarié	adjectif	C2		avariée				spoiled, rotten (food) | damaged 
 lx-avarie-noun	avarie	nom	C2	f					damage (to a ship, to cargo)			
 lx-avarier-verb	s'avarier	verbe	C2						to go off, to rot, to spoil			
 lx-avatar-noun	avatar	nom	B2	m					avatar | misadventures, incidents	aléa | péripétie | bouleversement		
-lx-avec-adv	avec	adverbe	B2			familier			with it (familiar: faire avec, to make do)			
+lx-avec-adv	avec	adverbe	B2			familier			with it, with them (with nothing after it) | (faire avec) to make do			With a noun or a pronoun after it, « avec » is the grammar word: with.
 lx-avenant-adj	avenant	adjectif	C2		avenante				pleasant, welcoming			
 lx-avenement-noun	avènement	nom	C2	m					advent, coming | accession (to the throne)			
 lx-avenir-noun	avenir	nom	A2	m					future	futur	passé | présent	
@@ -5540,7 +5540,7 @@ lx-deprime-adj	déprimé	adjectif	C1		déprimée				depressed, dejected
 lx-deprimer-verb	déprimer	verbe	B1						to depress, to deject | to be depressed, to be dejected	broyer du noir		
 lx-deprogrammer-verb	déprogrammer	verbe	C2						to cancel, to take off the schedule			
 lx-depuceler-verb	dépuceler	verbe	C2					yes	(informal) to take (someone's) virginity | (figurative) to use for the first time	désillusionner | désabuser		
-lx-depuis-adv	depuis	adverbe	A1						ever since, since then	depuis lors		
+lx-depuis-adv	depuis	adverbe	A1						ever since, since then	depuis lors		With a noun or a pronoun after it, « depuis » is the grammar word: since, for.
 lx-depute-noun	député	nom	B1	mf	députée				deputy (delegate) | Member of Parliament			
 lx-der-noun	der	nom	C1	mf		familier			(la der des ders) the war to end all wars, the very last one | (dix de der) ten points for the last trick (belote)			
 lx-deraciner-verb	déraciner	verbe	C2						to uproot, to deracinate (a tree) | to deracinate (a person)		enraciner	
@@ -5679,7 +5679,7 @@ lx-desobligeant-adj	désobligeant	adjectif	C2		désobligeante				derogatory, dis
 lx-desolant-adj	désolant	adjectif	C2		désolante				distressing, disappointing			
 lx-desolation-noun	désolation	nom	C2	f					desolation			
 lx-desole-adj	désolé	adjectif	A1		désolée				sorry | desolate			
-lx-desoler-verb	désoler	verbe	B2						to upset, to distress | (être désolé) to be sorry			
+lx-desoler-verb	désoler	verbe	B2						to upset, to distress | (se désoler) to be upset			
 lx-desopilant-adj	désopilant	adjectif	C2		désopilante				hilarious	hilarant		
 lx-desordonne-adj	désordonné	adjectif	C2		désordonnée				disorderly, untidy			
 lx-desordre-noun	désordre	nom	B1	m					disorder, chaos | mess	bazar (register: familier) | cirque (register: familier)		
@@ -5783,7 +5783,7 @@ lx-devaliser-verb	dévaliser	verbe	C1						to burgle; to rob
 lx-devaloriser-verb	dévaloriser	verbe	C2						to devalue, to belittle | to reduce the value of			
 lx-devaluer-verb	dévaluer	verbe	C2						to devalue			
 lx-devancer-verb	devancer	verbe	C1						to get ahead of, to outstrip | to arrive before | to anticipate (a wish, an objection)	prendre de court | coiffer sur le poteau		
-lx-devant-adv	devant	adverbe	A1						in front, at the front			
+lx-devant-adv	devant	adverbe	A1						in front, at the front			With a noun or a pronoun after it, « devant » is the grammar word: in front of.
 lx-devant-noun	devant	nom	B2	m					front			Also the grammar word « devant »: in front of.
 lx-devanture-noun	devanture	nom	C2	f					shop front | shop window, window display	vitrine		
 lx-devastateur-adj	dévastateur	adjectif	C1		dévastatrice				devastating			
@@ -10855,7 +10855,7 @@ lx-la-bas-adv	là-bas	adverbe	A1						there, over there | down there | yonder
 lx-la-dedans-adv	là-dedans	adverbe	A2						inside there | in this affair, (having to do) with this			
 lx-la-dessus-adv	là-dessus	adverbe	A2						on that, on top of it | about that, on that subject | thereupon, at that	sur ce | sur ces entrefaites	là-dessous	
 lx-la-haut-adv	là-haut	adverbe	A2						up there			
-lx-la-noun	la	nom	C2	m					la, the note 'A'			
+lx-la-noun	la	nom	C2	m					la, the note 'A'			Also the grammar word « la »: the.
 lx-label-noun	label	nom	C1	m					quality label | record label			
 lx-labeur-noun	labeur	nom	C1	m					toil	travail (register: littéraire)		
 lx-labo-noun	labo	nom	B1	m		familier			lab (laboratory)			

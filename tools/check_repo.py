@@ -213,8 +213,31 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
     for entry, field, value in apply_frequency_fixes.differences(frequency):
         errors.append(("Frequency fixes", f"{entry['id']} {field} is {entry.get(field)!r}, tools want {value!r} (run apply_frequency_fixes.py)"))
 
-    # The feminines from feminine.tsv and forms.json must be on the cards (apply_feminines.py).
     import copy
+    # Every example shows the card's own word: fit_examples.py has nothing to change in frequency.json, and
+    # the hand-written cards don't have « Désolée », the adjective, on a verb card either.
+    import fit_examples
+    fitted = copy.deepcopy({"entries": frequency})
+    dropped, added = fit_examples.fit(fitted)
+    if fitted["entries"] != frequency:
+        errors.append(("Examples", f"frequency.json: {dropped} examples don't fit their card and {added} could be added (run fit_examples.py)"))
+    lx_ids = {e["id"]: e for e in frequency}
+    for entry_id, examples in fit_examples.OWN_EXAMPLES.items():
+        if entry_id not in lx_ids:
+            errors.append(("Examples", f"fit_examples.py: OWN_EXAMPLES has {entry_id}, which is no frequency card"))
+            continue
+        for example in examples:
+            if not fit_examples.fits(lx_ids[entry_id]["en"], example, lx_ids[entry_id]["term"]):
+                errors.append(("Examples", f"fit_examples.py: « {example['fr']} » doesn't use a meaning of {entry_id}"))
+    readings = fit_examples.Readings()
+    for entry in all_entries.values():
+        if entry["id"].startswith("lx-"):
+            continue
+        for example in entry.get("examples", []):
+            if (entry["term"], example["fr"]) not in fit_examples.KEEP and not readings.shows(entry, example):
+                errors.append(("Examples", f"{entry['id']}: « {example['fr']} » has « {entry['term']} » only as another word"))
+
+    # The feminines from feminine.tsv and forms.json must be on the cards (apply_feminines.py).
     import apply_feminines
     listed, adjective_forms = apply_feminines.read_list(), apply_feminines.adjective_forms()
     for entry_id in sorted(set(listed) - set(all_entries)):

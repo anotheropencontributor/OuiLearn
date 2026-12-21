@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 31,
+ "version": 32,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -4294,7 +4294,7 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Je vais au dép chercher du lait.",
+     "fr": "Je vais au dépanneur chercher du lait.",
      "en": "I'm going to the corner store for milk.",
      "region": "qc"
     }
@@ -4637,7 +4637,7 @@
    ],
    "examples": [
     {
-     "fr": "Le petit-déj est servi jusqu'à dix heures.",
+     "fr": "Le petit-déjeuner est servi jusqu'à dix heures.",
      "en": "Breakfast is served until ten.",
      "region": "fr"
     }

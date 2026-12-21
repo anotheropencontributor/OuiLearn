@@ -666,8 +666,46 @@ class WordMarkerTest {
         assertEquals(null, id("Ça s'écrit avec deux L.", "l"))
         assertEquals("lx-monsieur-noun", id("M. de Lauzun épouse dimanche.", "m"))
         assertEquals("lx-monsieur-noun", id("M. et Mme Loisel.", "m"))
-        // « résolu » after « être » is solved, the verb; resolute is the adjective's sense.
+        // « résolu » after « être » is solved, the verb; resolute is the adjective's sense, which « à » or « de » after it shows.
         assertEquals("lx-resoudre-verb", id("Le problème est résolu.", "résolu"))
+        assertEquals("lx-resolu-adj", id("Soyez résolus de ne servir plus, et vous voilà libres.", "résolus"))
+        assertEquals("lx-resolu-adj", id("Je suis résolu à partir.", "résolu"))
+        assertEquals("lx-eloigne-adj", id("Il y a un prince, qui n'est pas éloigné d'ici.", "éloigné"))
+        assertEquals("lx-eloigner-verb", id("Il a été éloigné de ses fonctions.", "éloigné"))
+    }
+
+    @Test
+    fun aParticipleUsedAsAnAdjectiveOpensTheAdjective() {
+        val marker = bundledMarker(topics = true)
+        fun id(text: String, word: String): String? =
+            marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(word, ignoreCase = true) }?.word?.id
+        // After « être », also where the participle is first a noun (« surprise », « armées ») or past a negation.
+        assertEquals("lx-surpris-adj", id("Je ne suis pas surprise qu'il y ait une grève.", "surprise"))
+        assertEquals("lx-arme-adj", id("Les pattes de cet animal sont armées de griffes.", "armées"))
+        assertEquals("lx-convaincu-adj", id("Elle n'était point convaincue.", "convaincue"))
+        assertEquals("lx-fini-adj", id("Ce n'est pas bientôt fini ce boucan !", "fini"))
+        assertEquals("lx-peuple-adj", id("La région est très peu peuplée.", "peuplée"))
+        // After « rester », « demeurer », « sembler » too.
+        assertEquals("lx-etonne-adj", id("Il resta étonné devant ce malheur.", "étonné"))
+        assertEquals("lx-fatigue-adj", id("Elle semble fatiguée.", "fatiguée"))
+        // A form in -ant, or one that is no participle, can't be the verb right after « être ».
+        assertEquals("lx-partant-adj", id("Bonne idée, je suis partant.", "partant"))
+        assertEquals("tp-venere", id("Elle était vénère qu'on arrive en retard.", "vénère"))
+        assertEquals("lx-foutu-adj", id("Mon ordi est foutu.", "foutu"))
+        // Right after its noun.
+        assertEquals("lx-battu-adj", id("C'est un homme battu.", "battu"))
+        assertEquals("lx-pensant-adj", id("L'homme n'est qu'un roseau, mais c'est un roseau pensant.", "pensant"))
+        assertEquals("lx-fatigue-adj", id("Tu as l'air fatigué.", "fatigué"))
+        assertEquals("lx-disparu-adj", id("On a retrouvé l'enfant disparu.", "disparu"))
+        // The verb: compound tenses, who does it or what it governs after it, and a present that looks the same.
+        assertEquals("lx-partir-verb", id("Elle est partie hier.", "partie"))
+        assertEquals("lx-ecrire-verb", id("Les livres écrits par des femmes.", "écrits"))
+        assertEquals("lx-passer-verb", id("Essaie de limiter le temps passé sur ton téléphone.", "passé"))
+        assertEquals("lx-aller-verb", id("Les prix, dans une fourchette allant de 96 % à 77 %.", "allant"))
+        assertEquals("lx-oublier-verb", id("Personne n'a sans doute oublié.", "oublié"))
+        assertEquals("lx-faire-verb", id("Le loup fait des signes.", "fait"))
+        assertEquals("lx-cuire-verb", id("Le repas cuit.", "cuit"))
+        assertEquals("lx-faire-verb", id("Il était bien aise d'avoir fait venir son maître.", "fait"))
         assertEquals("grammar:hélas", id("Hélas, il est parti.", "hélas"))
         assertEquals("grammar:la plupart", marker.tappable("La plupart des gens.").firstOrNull()?.word?.id)
         // A feminine that Lexique files under no card opens the card that shows it.

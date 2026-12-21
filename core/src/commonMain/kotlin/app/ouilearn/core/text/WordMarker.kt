@@ -838,16 +838,23 @@ class WordMarker(
         ) {
             candidates.firstOrNull { it.isVerb() && !it.isInfinitive(text) }?.let { return it }
         }
-        // « elle est partie », « ils ont été faits »: after an auxiliary, the participle rather than the noun.
-        if (chosen.isNoun() && around.afterAuxiliary) candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { return it }
+        // « elle est partie », « ils ont été faits »: after an auxiliary, the participle rather than the noun,
+        // unless it is an adjective after « être » (« je ne suis pas surprise », « ils sont armés »).
+        if (chosen.isNoun() && around.afterAuxiliary) {
+            candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { verb ->
+                return (if (around.afterEte) null else adjectiveAfterEtre(verb, text, candidates, around)) ?: verb
+            }
+        }
         // « il est calme », « je suis anglais »: after « être » with no determiner, the adjective.
         if (chosen.isNoun() && around.afterEtre) candidates.firstOrNull { it.isAdjective() }?.let { return it }
-        // « je suis fatigué », « la porte est fermée », « il a été blessé »: a participle after « être » is the
-        // adjective when it has a card of its own. « Elle est partie », « il est mort » and « il s'est blessé »
-        // are compound tenses, and « battu par » or « la maison a été vendue » (not « corrupt ») passives, so
-        // they keep the verb.
-        if (chosen.isVerb() && around.afterEtre && !around.reflexiveEtre && around.next != "par" && chosen.hasParticiple(text) &&
-            REFLEXIVE.replace(chosen.term.lowercase(), "").trim() !in ETRE_VERBS
+        if (chosen.isVerb()) adjectiveAfterEtre(chosen, text, candidates, around)?.let { return it }
+        // « un homme battu », « l'enfant disparu », « un roseau pensant »: right after its noun, a participle with
+        // an adjective card of its own is that adjective. It stays the verb with who does it, a place or an object
+        // after it (« des livres écrits par des femmes », « le temps passé sur ton téléphone », « une fourchette
+        // allant de 96 à 77 % »), near an auxiliary (« personne n'a sans doute oublié »), and where it is also the
+        // present (« le loup fait des signes », « le repas cuit »).
+        if (chosen.isVerb() && around.afterNoun && !around.determiner && !around.auxiliaryNear && around.next !in AFTER_VERBAL_PARTICIPLE &&
+            if (text.endsWith("ant")) !around.nextIsWord else chosen.hasParticiple(text) && !chosen.isPresentToo(text)
         ) {
             candidates.firstOrNull { it.isAdjective() && it.term !in OTHER_SENSE_ADJECTIVES }?.let { return it }
         }
@@ -874,6 +881,25 @@ class WordMarker(
         return chosen
     }
 
+    /**
+     * The adjective card for [verb]'s form [text] after « être » or a verb like « rester », or null to keep
+     * the verb. « Je suis fatigué », « la porte est fermée », « il resta étonné », « je suis partant »: a
+     * participle there is the adjective when it has a card of its own. « Elle est partie », « il est mort »
+     * and « il s'est blessé » are compound tenses, and « battu par » or « la maison a été vendue » (not
+     * « corrupt ») passives, so they keep the verb. A form that is no participle can't follow « être » as a
+     * verb: « elle était vénère », « mon ordi est foutu » (a verb the conjugator doesn't know).
+     */
+    private fun adjectiveAfterEtre(verb: MarkWord, text: String, candidates: List<MarkWord>, around: Around): MarkWord? {
+        if (!(around.afterEtre || around.afterCopula) || around.reflexiveEtre || around.next == "par") return null
+        if (REFLEXIVE.replace(verb.term.lowercase(), "").trim() in ETRE_VERBS && !text.endsWith("ant")) return null
+        val participle = verb.hasParticiple(text) || text.endsWith("ant")
+        if (!participle && (verb.isInfinitive(text) || !around.afterEtre)) return null
+        // « soyez résolus de ne servir plus », « il n'est pas éloigné d'ici »: the adjective's own sense.
+        return candidates.firstOrNull {
+            it.isAdjective() && (it.term !in OTHER_SENSE_ADJECTIVES || (!around.afterEte && around.next in OTHER_SENSE_BEFORE[it.term].orEmpty()))
+        }
+    }
+
     /** What is next to a word, for [single]. */
     private class Around(
         val determiner: Boolean,
@@ -884,6 +910,12 @@ class WordMarker(
         val afterAuxiliary: Boolean = false,
         val afterAvoir: Boolean = false,
         val afterEtre: Boolean = false,
+        /** After a verb like « rester » or « sembler », which an adjective follows: « il resta étonné ». */
+        val afterCopula: Boolean = false,
+        /** After « été »: « il a été éloigné de ses fonctions » is a passive. */
+        val afterEte: Boolean = false,
+        /** An auxiliary among the three words before, with no determiner between: « d'avoir fait venir », « n'a sans doute oublié », but not « c'est un homme battu ». */
+        val auxiliaryNear: Boolean = false,
         val afterInfinitiveVerb: Boolean = false,
         val afterPrepositionEn: Boolean = false,
         val afterNoun: Boolean = false,
@@ -934,6 +966,10 @@ class WordMarker(
             afterAuxiliary = verbBefore != null && (verbBefore in COMPOUND_AUX || verbBefore == "été"),
             afterAvoir = verbBefore != null && verbBefore in AVOIR_AUX,
             afterEtre = verbBefore != null && (verbBefore in ETRE_AUX || verbBefore in ETRE_OTHER),
+            afterCopula = verbBefore != null && verbBefore in COPULAS,
+            afterEte = verbBefore == "été",
+            auxiliaryNear = (1..3).asSequence().map { tokens.getOrNull(i - it)?.text }.takeWhile { it != null && it !in DETERMINERS }
+                .any { it in COMPOUND_AUX || it in AUXILIARY_OTHER },
             afterInfinitiveVerb = verbBefore != null && verbBefore !in COMPOUND_AUX && takesInfinitive(verbBefore),
             // « il en reste » is the pronoun.
             afterPrepositionEn = before == "en" && twoBefore !in BEFORE_VERB,
@@ -1184,6 +1220,22 @@ class WordMarker(
         private val LONE_LETTERS = setOf("m", "l", "s", "t", "d", "n", "j", "c")
         /** Adjectives whose meaning is not the passive's: « vendu » (corrupt), « recherché » (prized), « étendu » (extensive), « résolu » (resolute, where « le problème est résolu » is solved). */
         private val OTHER_SENSE_ADJECTIVES = setOf("vendu", "arrêté", "recherché", "étendu", "suspendu", "paré", "éloigné", "résolu")
+        private val AUXILIARY_OTHER = setOf("avoir", "être", "ayant", "étant", "eu", "été")
+        /** After a participle, words that start what it governs, so it is the verb: « le temps passé sur », « fondées sur la race ». */
+        private val AFTER_VERBAL_PARTICIPLE = setOf(
+            "à", "au", "aux", "sur", "dans", "de", "d", "du", "des", "en", "avec", "pour", "chez", "par", "contre", "vers", "sous", "entre",
+            "depuis", "pendant", "le", "la", "l", "les", "un", "une",
+        )
+        /** The words after one of [OTHER_SENSE_ADJECTIVES] that show its own sense: « résolu à partir » is resolute, « éloigné d'ici » far. */
+        private val OTHER_SENSE_BEFORE = mapOf("résolu" to setOf("à", "de", "d"), "éloigné" to setOf("de", "d"))
+        /** Forms of the verbs other than « être » that an adjective follows: « il resta étonné », « elle semble fatiguée ». */
+        private val COPULAS = setOf(
+            "reste", "restes", "restent", "restait", "restaient", "resta", "restèrent", "restera", "resteront", "resterait", "rester", "resté",
+            "demeure", "demeurent", "demeurait", "demeuraient", "demeura", "demeurèrent", "demeurer",
+            "semble", "semblent", "semblait", "semblaient", "sembla", "semblèrent", "semblerait", "sembler",
+            "paraît", "paraissent", "paraissait", "paraissaient", "parut", "parurent", "paraître",
+            "devient", "deviennent", "devenait", "devenaient", "devint", "devinrent", "deviendra", "devenir", "devenu", "devenue", "devenus", "devenues",
+        )
         private val REFLEXIVE_BEFORE_ETRE = setOf("s", "se", "m", "me", "t", "te")
         /** Verbs whose compound tenses take « être », so « être » + participle is the verb: « elle est partie ». */
         private val ETRE_VERBS = setOf(
@@ -1286,7 +1338,10 @@ class WordMarker(
             "ne", "n", "me", "m", "te", "t", "se", "s", "lui", "y",
         )
         /** Adverbs that can sit inside a compound tense: « elle était déjà arrivée », « il n'est pas parti ». */
-        private val INSIDE_COMPOUND = setOf("pas", "plus", "jamais", "déjà", "bien", "enfin", "toujours", "encore", "vraiment", "aussi", "tout", "presque")
+        private val INSIDE_COMPOUND = setOf(
+            "pas", "plus", "jamais", "déjà", "bien", "enfin", "toujours", "encore", "vraiment", "aussi", "tout", "presque",
+            "point", "guère", "bientôt", "peu", "très",
+        )
         /** Words never taken from the decks on their own: « a » is « il a », never the letter. Grammar words still count. */
         private val NEVER_ALONE = setOf("a", "y", "en", "ou", "où", "à", "de", "du", "des", "le", "la", "les", "un", "une")
         /**
@@ -1393,6 +1448,12 @@ class WordMarker(
             if (lemma.isEmpty() || ' ' in lemma) return false
             val pp = FrenchConjugator.pastParticiple(lemma) ?: return false
             return matchesParticiple(text, pp)
+        }
+
+        /** Whether [text] is also this verb's present: the participles in -t of « faire », « écrire », « cuire ». */
+        private fun MarkWord.isPresentToo(text: String): Boolean {
+            val lemma = REFLEXIVE.replace(term.lowercase(), "").trim()
+            return text == FrenchConjugator.pastParticiple(lemma) && text.endsWith("t")
         }
 
         private fun matchesParticiple(token: String, pp: String): Boolean {

@@ -660,7 +660,7 @@ private fun StepList(steps: List<String>, step: Int, nextLabel: String, onStep: 
         if (LocalShowShortcuts.current) {
             Column(Modifier.padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 KeyLine(stringResource(Res.string.key_enter), nextLabel)
-                KeyLine(stringResource(Res.string.key_esc), stringResource(Res.string.action_back))
+                if (step > 0) KeyLine(stringResource(Res.string.key_esc), stringResource(Res.string.action_back))
             }
         }
     }

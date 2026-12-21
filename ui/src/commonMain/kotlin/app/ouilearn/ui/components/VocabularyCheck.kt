@@ -86,7 +86,7 @@ fun VocabularyCheckCard(load: suspend () -> VocabularyCheckFile, onSuggest: (Lev
                     .padding(vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(stringResource(Res.string.vocabcheck_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                Text(stringResource(Res.string.vocabcheck_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f).padding(end = 12.dp))
                 Text(
                     stringResource(if (open) Res.string.selfcheck_hide else Res.string.selfcheck_open),
                     style = MaterialTheme.typography.labelLarge,
@@ -108,9 +108,11 @@ private fun VocabularyCheckSteps(load: suspend () -> VocabularyCheckFile, onSugg
     val items = remember(file, seed) { file?.let { VocabularyCheck.pick(it, Random(seed)) }.orEmpty() }
 
     if (!started || items.isEmpty()) {
-        Text(stringResource(Res.string.vocabcheck_intro), style = MaterialTheme.typography.bodyMedium)
-        Button(onClick = { started = true }, shapes = pressShapes(), enabled = items.isNotEmpty(), modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(Res.string.vocabcheck_start))
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(Res.string.vocabcheck_intro), style = MaterialTheme.typography.bodyMedium)
+            Button(onClick = { started = true }, shapes = pressShapes(), enabled = items.isNotEmpty(), modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(Res.string.vocabcheck_start))
+            }
         }
         return
     }

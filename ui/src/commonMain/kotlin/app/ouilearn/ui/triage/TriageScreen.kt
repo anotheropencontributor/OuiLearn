@@ -16,10 +16,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -64,6 +62,7 @@ import app.ouilearn.data.TriageHistory
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.InfoButton
@@ -71,6 +70,7 @@ import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.ChoiceKeyHint
@@ -345,12 +345,12 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
 
             Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    pluralStringResource(Res.plurals.triage_reassure, ui.left, ui.left),
+                    pluralStringResource(Res.plurals.triage_reassure, ui.left, grouped(ui.left)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Row(
-                    Modifier.fillMaxWidth().toggleable(value = ui.settings.mixEasierWords, role = Role.Switch, onValueChange = vm::setMix),
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = ui.settings.mixEasierWords, role = Role.Switch, onValueChange = vm::setMix),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(stringResource(Res.string.triage_mix), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
@@ -375,7 +375,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                 }
             }
             Text(
-                pluralStringResource(Res.plurals.triage_progress, ui.sorted, ui.sorted, ui.counts[Sort.Familiar] ?: 0, ui.counts[Sort.Learn] ?: 0),
+                pluralStringResource(Res.plurals.triage_progress, ui.sorted, grouped(ui.sorted), grouped(ui.counts[Sort.Familiar] ?: 0), grouped(ui.counts[Sort.Learn] ?: 0)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 20.dp),
@@ -384,13 +384,13 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                 Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SortButton(Res.string.triage_learn, Res.string.triage_learn_help, 0, Modifier.weight(1f).fillMaxHeight(), filled = true) { sort(Sort.Learn) }
-                    SortButton(Res.string.triage_unsure, Res.string.triage_unsure_help, 1, Modifier.weight(1f).fillMaxHeight()) { sort(Sort.Unsure) }
+                EqualButtons(Modifier.fillMaxWidth()) {
+                    SortButton(Res.string.triage_learn, Res.string.triage_learn_help, 0, filled = true) { sort(Sort.Learn) }
+                    SortButton(Res.string.triage_unsure, Res.string.triage_unsure_help, 1) { sort(Sort.Unsure) }
                 }
-                Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SortButton(Res.string.triage_familiar, Res.string.triage_familiar_help, 2, Modifier.weight(1f).fillMaxHeight()) { sort(Sort.Familiar) }
-                    SortButton(Res.string.triage_ignore, Res.string.triage_ignore_help, 3, Modifier.weight(1f).fillMaxHeight()) { sort(Sort.Ignore) }
+                EqualButtons(Modifier.fillMaxWidth()) {
+                    SortButton(Res.string.triage_familiar, Res.string.triage_familiar_help, 2) { sort(Sort.Familiar) }
+                    SortButton(Res.string.triage_ignore, Res.string.triage_ignore_help, 3) { sort(Sort.Ignore) }
                 }
             }
         }
@@ -399,7 +399,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
 
 /** A sorting choice with a one-line reminder of what it does, so no choice is a guess. */
 @Composable
-private fun SortButton(label: StringResource, help: StringResource, index: Int, modifier: Modifier = Modifier, filled: Boolean = false, onClick: () -> Unit) {
+private fun SortButton(label: StringResource, help: StringResource, index: Int, filled: Boolean = false, onClick: () -> Unit) {
     val pad = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)
     val content: @Composable RowScope.() -> Unit = {
         ChoiceKeyHint(index, Modifier.padding(end = 10.dp))
@@ -409,8 +409,8 @@ private fun SortButton(label: StringResource, help: StringResource, index: Int, 
         }
     }
     if (filled) {
-        FilledTonalButton(onClick = onClick, shapes = pressShapes(), contentPadding = pad, modifier = modifier.heightIn(min = 64.dp), content = content)
+        FilledTonalButton(onClick = onClick, shapes = pressShapes(), contentPadding = pad, modifier = Modifier.heightIn(min = 64.dp), content = content)
     } else {
-        OutlinedButton(onClick = onClick, shapes = pressShapes(), contentPadding = pad, modifier = modifier.heightIn(min = 64.dp), content = content)
+        OutlinedButton(onClick = onClick, shapes = pressShapes(), contentPadding = pad, modifier = Modifier.heightIn(min = 64.dp), content = content)
     }
 }

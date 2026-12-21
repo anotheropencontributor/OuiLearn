@@ -55,3 +55,26 @@ fun SideBySideOrStacked(
         }
     }
 }
+
+/**
+ * Puts buttons side by side in equal shares of the width, each as tall as the tallest. The height is
+ * worked out at the exact width the buttons get: a row of weights rounds that width by a pixel, and a
+ * label that only just fitted then broke into a second line with no room for it.
+ */
+@Composable
+fun EqualButtons(
+    modifier: Modifier = Modifier,
+    spacing: Dp = 8.dp,
+    content: @Composable () -> Unit,
+) {
+    Layout(content, modifier) { measurables, constraints ->
+        val gap = spacing.roundToPx()
+        val share = ((constraints.maxWidth - gap * (measurables.size - 1)) / measurables.size.coerceAtLeast(1)).coerceAtLeast(0)
+        val height = measurables.maxOfOrNull { it.minIntrinsicHeight(share) } ?: 0
+        val placeables = measurables.map { it.measure(Constraints(minWidth = share, maxWidth = share, minHeight = height)) }
+        val rowHeight = placeables.maxOfOrNull { it.height } ?: 0
+        layout(constraints.maxWidth, rowHeight) {
+            placeables.forEachIndexed { i, it -> it.placeRelative(i * (share + gap), (rowHeight - it.height) / 2) }
+        }
+    }
+}

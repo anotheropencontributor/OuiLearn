@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 27,
+ "version": 28,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -4191,6 +4191,12 @@
     {
      "fr": "Les enfants jouent dans la cour pendant la récréation.",
      "en": "The children play in the yard at break."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "récré",
+     "register": "familier"
     }
    ],
    "notes": "Usually shortened to la récré."

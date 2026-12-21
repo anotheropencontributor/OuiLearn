@@ -1,5 +1,5 @@
 {
- "version": 21,
+ "version": 22,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -2309,6 +2309,106 @@
    ]
   },
   {
+   "id": "souhaits-ridicules-simple",
+   "level": "A2",
+   "kind": "retold",
+   "title": "Les souhaits ridicules",
+   "title_en": "The Ridiculous Wishes",
+   "author": "Charles Perrault",
+   "work": "Les Souhaits ridicules",
+   "year": 1693,
+   "form": "tale",
+   "theme": "literature",
+   "note": "Retold in simple A2 French after Perrault's comic tale in verse of 1693, published a few years before his famous fairy tales. Stories of three wasted wishes are told all over Europe; Perrault's moral is that wretched, blind and fickle people are not fit to make wishes, and few of them can make good use of what heaven gives them.",
+   "paragraphs": [
+    {
+     "fr": "Un pauvre bûcheron travaille dans la forêt. Il est fatigué et il dit : « Ma vie est trop dure ! »",
+     "en": "A poor woodcutter is working in the forest. He is tired and says: \"My life is too hard!\""
+    },
+    {
+     "fr": "Tout à coup, Jupiter, le roi des dieux, arrive. « Je t'ai entendu. Tu vas avoir trois souhaits. Choisis bien ! »",
+     "en": "Suddenly Jupiter, the king of the gods, appears. \"I heard you. You will have three wishes. Choose well!\""
+    },
+    {
+     "fr": "Le bûcheron rentre à la maison et il raconte tout à sa femme, Fanchon. Ils commencent à rêver : de l'or, un château… Mais le bûcheron a faim, et il dit sans réfléchir : « Ah, je voudrais un bon boudin ! »",
+     "en": "The woodcutter goes home and tells everything to his wife, Fanchon. They start to dream: gold, a castle… But the woodcutter is hungry, and he says without thinking: \"Ah, I'd like a nice sausage!\""
+    },
+    {
+     "fr": "Et voilà : un long boudin arrive sur la table. Fanchon est furieuse. « Un boudin ! Tu as perdu un souhait pour un boudin ! »",
+     "en": "And there it is: a long sausage appears on the table. Fanchon is furious. \"A sausage! You've wasted a wish on a sausage!\""
+    },
+    {
+     "fr": "Le bûcheron se fâche aussi : « Je voudrais ce boudin au bout de ton nez ! » Et le boudin se colle au nez de Fanchon.",
+     "en": "The woodcutter gets angry too: \"I wish this sausage were on the end of your nose!\" And the sausage sticks to Fanchon's nose."
+    },
+    {
+     "fr": "Il reste un souhait. Le bûcheron peut devenir roi… mais une reine avec un boudin sur le nez ? Non. Il utilise le dernier souhait pour libérer le nez de sa femme.",
+     "en": "There is one wish left. The woodcutter could become king… but a queen with a sausage on her nose? No. He uses the last wish to free his wife's nose."
+    },
+    {
+     "fr": "Ils ne deviennent pas riches, mais ce soir-là, ils mangent le boudin ensemble.",
+     "en": "They don't become rich, but that evening they eat the sausage together."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "or",
+     "en": "gold"
+    },
+    {
+     "term": "bûcheron",
+     "en": "woodcutter"
+    },
+    {
+     "term": "souhait",
+     "en": "wish"
+    },
+    {
+     "term": "boudin",
+     "en": "blood sausage"
+    },
+    {
+     "term": "se fâche",
+     "en": "gets angry (se fâcher)"
+    },
+    {
+     "term": "se colle",
+     "en": "sticks (se coller)"
+    }
+   ],
+   "lessons": [
+    "a2-went",
+    "a2-plans"
+   ],
+   "topics": [
+    "culture"
+   ],
+   "questions": [
+    {
+     "question": "Combien de souhaits Jupiter donne-t-il au bûcheron ?",
+     "question_en": "How many wishes does Jupiter give the woodcutter?",
+     "choices": [
+      "trois",
+      "un",
+      "sept"
+     ],
+     "answer": "trois",
+     "why": "« Tu vas avoir trois souhaits. »"
+    },
+    {
+     "question": "Pourquoi le bûcheron ne devient-il pas roi ?",
+     "question_en": "Why doesn't the woodcutter become king?",
+     "choices": [
+      "Il utilise le dernier souhait pour le nez de sa femme.",
+      "Jupiter refuse.",
+      "Il préfère rester bûcheron."
+     ],
+     "answer": "Il utilise le dernier souhait pour le nez de sa femme.",
+     "why": "« Il utilise le dernier souhait pour libérer le nez de sa femme. »"
+    }
+   ]
+  },
+  {
    "id": "cadichon-simple",
    "level": "A2",
    "kind": "retold",
@@ -2409,106 +2509,6 @@
      ],
      "answer": "des salades et des choux",
      "why": "« J'ai mangé toutes ses salades et tous ses choux. »"
-    }
-   ]
-  },
-  {
-   "id": "souhaits-ridicules-simple",
-   "level": "A2",
-   "kind": "retold",
-   "title": "Les souhaits ridicules",
-   "title_en": "The Ridiculous Wishes",
-   "author": "Charles Perrault",
-   "work": "Les Souhaits ridicules",
-   "year": 1693,
-   "form": "tale",
-   "theme": "literature",
-   "note": "Retold in simple A2 French after Perrault's comic tale in verse of 1693, published a few years before his famous fairy tales. Stories of three wasted wishes are told all over Europe; Perrault's moral is that wretched, blind and fickle people are not fit to make wishes, and few of them can make good use of what heaven gives them.",
-   "paragraphs": [
-    {
-     "fr": "Un pauvre bûcheron travaille dans la forêt. Il est fatigué et il dit : « Ma vie est trop dure ! »",
-     "en": "A poor woodcutter is working in the forest. He is tired and says: \"My life is too hard!\""
-    },
-    {
-     "fr": "Tout à coup, Jupiter, le roi des dieux, arrive. « Je t'ai entendu. Tu vas avoir trois souhaits. Choisis bien ! »",
-     "en": "Suddenly Jupiter, the king of the gods, appears. \"I heard you. You will have three wishes. Choose well!\""
-    },
-    {
-     "fr": "Le bûcheron rentre à la maison et il raconte tout à sa femme, Fanchon. Ils commencent à rêver : de l'or, un château… Mais le bûcheron a faim, et il dit sans réfléchir : « Ah, je voudrais un bon boudin ! »",
-     "en": "The woodcutter goes home and tells everything to his wife, Fanchon. They start to dream: gold, a castle… But the woodcutter is hungry, and he says without thinking: \"Ah, I'd like a nice sausage!\""
-    },
-    {
-     "fr": "Et voilà : un long boudin arrive sur la table. Fanchon est furieuse. « Un boudin ! Tu as perdu un souhait pour un boudin ! »",
-     "en": "And there it is: a long sausage appears on the table. Fanchon is furious. \"A sausage! You've wasted a wish on a sausage!\""
-    },
-    {
-     "fr": "Le bûcheron se fâche aussi : « Je voudrais ce boudin au bout de ton nez ! » Et le boudin se colle au nez de Fanchon.",
-     "en": "The woodcutter gets angry too: \"I wish this sausage were on the end of your nose!\" And the sausage sticks to Fanchon's nose."
-    },
-    {
-     "fr": "Il reste un souhait. Le bûcheron peut devenir roi… mais une reine avec un boudin sur le nez ? Non. Il utilise le dernier souhait pour libérer le nez de sa femme.",
-     "en": "There is one wish left. The woodcutter could become king… but a queen with a sausage on her nose? No. He uses the last wish to free his wife's nose."
-    },
-    {
-     "fr": "Ils ne sont pas devenus riches, mais ce soir-là, ils ont mangé le boudin ensemble.",
-     "en": "They didn't become rich, but that evening they ate the sausage together."
-    }
-   ],
-   "glossary": [
-    {
-     "term": "or",
-     "en": "gold"
-    },
-    {
-     "term": "bûcheron",
-     "en": "woodcutter"
-    },
-    {
-     "term": "souhait",
-     "en": "wish"
-    },
-    {
-     "term": "boudin",
-     "en": "blood sausage"
-    },
-    {
-     "term": "se fâche",
-     "en": "gets angry (se fâcher)"
-    },
-    {
-     "term": "se colle",
-     "en": "sticks (se coller)"
-    }
-   ],
-   "lessons": [
-    "a2-went",
-    "a2-plans"
-   ],
-   "topics": [
-    "culture"
-   ],
-   "questions": [
-    {
-     "question": "Combien de souhaits Jupiter donne-t-il au bûcheron ?",
-     "question_en": "How many wishes does Jupiter give the woodcutter?",
-     "choices": [
-      "trois",
-      "un",
-      "sept"
-     ],
-     "answer": "trois",
-     "why": "« Tu vas avoir trois souhaits. »"
-    },
-    {
-     "question": "Pourquoi le bûcheron ne devient-il pas roi ?",
-     "question_en": "Why doesn't the woodcutter become king?",
-     "choices": [
-      "Il utilise le dernier souhait pour le nez de sa femme.",
-      "Jupiter refuse.",
-      "Il préfère rester bûcheron."
-     ],
-     "answer": "Il utilise le dernier souhait pour le nez de sa femme.",
-     "why": "« Il utilise le dernier souhait pour libérer le nez de sa femme. »"
     }
    ]
   },
@@ -2981,7 +2981,7 @@
       "L'eau est trop profonde."
      ],
      "answer": "Il boit plus bas que le loup.",
-     "why": "« Je bois plus bas que vous » : the water flows from the wolf to the lamb, not the other way."
+     "why": "« Je bois plus bas que vous »: the water flows from the wolf to the lamb, not the other way."
     },
     {
      "question": "Que montre la fin de la fable ?",
@@ -17510,7 +17510,7 @@
       "entendre un quatuor"
      ],
      "answer": "être lui-même ce dont parlait le livre",
-     "why": "« Il me semblait que j'étais moi-même ce dont parlait l'ouvrage » : a church, a quartet, a royal rivalry."
+     "why": "« Il me semblait que j'étais moi-même ce dont parlait l'ouvrage »: a church, a quartet, a royal rivalry."
     }
    ]
   },
@@ -19466,7 +19466,7 @@
     },
     {
      "fr": "Ce n'est pas la peur : si la nécessité y était, la force du pays, dans son éloignement de l'Angleterre et sa proximité des États-Unis, pourrait effectuer cet objet. — Ce n'est pas le scrupule ; quiconque est familiarisé avec la connaissance de l'histoire de la juste et glorieuse révolution des États-Unis, voit un concert si unanime des hommes les plus éclairés et les plus vertueux de tous les pays du monde, qui applaudissent à la résistance héroïque et morale qu'opposèrent les Américains à l'usurpation du parlement britannique, qui voulut les dépouiller et approprier leur revenu, comme il prétend aujourd'hui de faire du nôtre, que ce serait pour ainsi dire s'associer aux réputations les plus grandes et les plus pures des temps modernes, que de marcher avec succès dans la voie qu'ont tracée les patriotes de 74. La situation des deux pays est différente ; et nos amis d'Angleterre ne la comprennent pas, quand ils nous croient dignes de blâme et une race inférieure, si nous ne résistons pas immédiatement.",
-     "en": "It is not fear: if it were necessary, the strength of the country, far from England and close to the United States, could achieve that end. Nor is it scruple: anyone who knows the history of the just and glorious revolution of the United States sees such unanimous agreement among the most enlightened and virtuous men of every country in the world, applauding the heroic and moral resistance the Americans put up against the usurpation of the British Parliament, which tried to strip them and take their revenue, as it now claims to do with ours, that to follow successfully the road traced by the patriots of '74 would be, so to speak, to join the greatest and purest reputations of modern times. The situation of the two countries is different; and our friends in England do not understand it when they think us blameworthy, and an inferior race, if we do not resist at once."
+     "en": "It is not fear: if it were necessary, the strength of the country, far from England and close to the United States, could achieve that end. Nor is it scruple: anyone who knows the history of the just and glorious revolution of the United States sees such unanimous agreement among the most enlightened and virtuous men of every country in the world, applauding the heroic and moral resistance the Americans put up against the usurpation of the British Parliament, which tried to strip them and take their revenue, as it now means to do with ours, that to follow successfully the road traced by the patriots of '74 would be, so to speak, to join the greatest and purest reputations of modern times. The situation of the two countries is different; and our friends in England do not understand it when they think us blameworthy, and an inferior race, if we do not resist at once."
     },
     {
      "fr": "[…] Le flot démocratique a coulé irrésistiblement par une pente qui, devenant de plus en plus rapide, renversera, sans violents efforts, les impuissants obstacles que l'on peut tenter de lui opposer. Dans ces circonstances, faut-il abattre, ou n'est-il pas mieux d'user un mauvais gouvernement, par la résistance constitutionnelle que l'on peut, que l'on doit lui faire éprouver en parlement ? Certains du succès des futures élections dans un avenir de plusieurs années, faut-il meurtrir l'arbre violemment le premier jour d'automne, avec des pierres et des bâtons, quand tout indique que les fruits tomberont au second jour ?",
@@ -19555,7 +19555,7 @@
     },
     {
      "term": "prétend",
-     "en": "claims (prétendre)"
+     "en": "means to, intends (prétendre de)"
     },
     {
      "term": "quiconque",

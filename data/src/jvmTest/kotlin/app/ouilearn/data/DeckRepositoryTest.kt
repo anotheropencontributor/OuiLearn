@@ -115,6 +115,8 @@ class DeckRepositoryTest {
             Entry(id = "influence", type = EntryType.Word, level = Level.B1, term = "influence", en = listOf("influence"), pos = "nom", gender = Gender.Feminine),
             Entry(id = "tomber-amoureux", type = EntryType.Expression, level = Level.B1, term = "tomber amoureux", en = listOf("to fall in love")),
             Entry(id = "s-eprendre", type = EntryType.Word, level = Level.C1, term = "s'éprendre", en = listOf("to fall in love"), pos = "verbe pronominal"),
+            Entry(id = "chassis", type = EntryType.Word, level = Level.C1, term = "châssis", en = listOf("chassis, frame", "(Québec, informal) window"), pos = "nom", gender = Gender.Masculine),
+            Entry(id = "piastre", type = EntryType.Word, level = Level.B2, term = "piastre", en = listOf("(Québec, informal) dollar, buck"), pos = "nom", gender = Gender.Feminine),
             Entry(id = "user-1", type = EntryType.Word, level = Level.A1, term = "bibine", en = listOf("drink")),
         )
         val fresh = memoryDatabase()
@@ -136,6 +138,8 @@ class DeckRepositoryTest {
             assertEquals(emptySet<String>(), alsoRight("genre"))
             // An expression that is a verb takes a verb.
             assertEquals(setOf("s'éprendre"), alsoRight("tomber-amoureux"))
+            // Two cards with the same label, "(Québec, informal)", don't mean the same.
+            assertEquals(emptySet<String>(), alsoRight("chassis"))
             // The learner's own card doesn't say what kind of word it is, so it takes and gives any.
             assertEquals(setOf("boisson", "breuvage", "boire"), alsoRight("user-1"))
         } finally {
@@ -233,6 +237,20 @@ class DeckRepositoryTest {
         val again = deck.conjugationVerbs(settings)
         assertNotSame(first.first(), again.first())
         assertEquals(first, again)
+    }
+
+    @Test
+    fun conjugationVerbsMeanWhatTheLearnersRegionMeans() = runBlocking {
+        val meal = listOf("to have lunch (France), to have breakfast (Québec)")
+        deck.saveCustom(Entry(id = "", type = EntryType.Word, term = "déjeuner", en = meal, level = Level.A1, pos = "verbe"))
+        deck.saveCustom(Entry(id = "", type = EntryType.Word, term = "luncher", en = listOf("to have lunch"), level = Level.A1, pos = "verbe"))
+        val france = settings.copy(region = Region.France)
+        val quebec = settings.copy(region = Region.Quebec)
+        suspend fun gloss(s: Settings) = deck.conjugationVerbs(s).first { it.infinitive == "déjeuner" }.gloss
+        assertEquals("to have lunch (France)", gloss(france))
+        assertEquals("to have breakfast (Québec)", gloss(quebec))
+        assertEquals(listOf("déjeuner"), deck.verbMeanings(france).sharing("to have lunch", "luncher"))
+        assertEquals(emptyList<String>(), deck.verbMeanings(quebec).sharing("to have lunch", "luncher"))
     }
 
     @Test

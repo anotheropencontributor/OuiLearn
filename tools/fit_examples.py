@@ -16,8 +16,8 @@ under "beer", « une tumeur maligne » under "clever". An example stays only if 
 word from one of the card's first two meanings, and only if its French has the card's own word:
 « Désolée », the adjective, is no example for the verb « désoler », nor « ma commande » for
 « commander » (Readings). Cards from A1 to B1 left without an example get one from the lessons, where
-the same checks hold and the French is written for learners. OWN_EXAMPLES replaces the examples of
-cards that had none left for the meaning they show.
+the same checks hold and the French is written for learners. tools/own_examples.tsv replaces the
+examples of cards that had none left for the meaning they show, or none fit for the card's level.
 
     python3 tools/fit_examples.py            # rewrite frequency.json in place
     python3 tools/fit_examples.py --check    # list what would change and fail if anything would
@@ -39,6 +39,14 @@ REGIONAL_LESSONS = {"b1-quebec", "c1-slang", "b2-casual"}
 KEEP = {
     ("essayer", "J'ai essayé d'apprendre le piano."),
     ("aussi", "Mon fils est devenu aussi grand que moi."),
+    ("aussi", "Il est aussi grand que moi."),
+    ("battement", "des battements de cœur"),
+    ("chômage", "Il est au chômage depuis un an."),
+    ("crochet", "On a fait un crochet par Lyon."),
+    ("excès", "une amende pour excès de vitesse"),
+    ("guise", "J'utilise ce pot en guise de vase."),
+    ("maudit", "Mario est un maudit bon joueur."),
+    ("rancune", "Sans rancune !"),
     ("doter", "L'école accueille 170 élèves dans des salles propres, mais pauvrement dotées."),
     ("charrette", "être charrette"),
     ("guignol", "Quel guignol !"),
@@ -65,249 +73,22 @@ DROP = {
     # The colour as a noun, which has no card of its own.
     ("vert", "Tu préfères le vert ou le bleu ?"),
 }
-# Examples written for cards whose own showed the word only as another word (« Désolée », the
-# adjective, on « désoler »), had none for the meaning shown, or had a slip in the French. They
-# replace the card's examples and must fit it like any other.
-OWN_EXAMPLES = {
-    # The first cards a new learner meets: a sentence they can read, about nothing grim.
-    "lx-etre-verb": [
-        {"fr": "Elle est française.", "en": "She is French."},
-        {"fr": "Nous sommes à la maison.", "en": "We are at home."},
-    ],
-    "lx-dire-verb": [
-        {"fr": "Elle dit toujours la vérité.", "en": "She always tells the truth."},
-        {"fr": "Il lui a dit de partir.", "en": "He told him to go away."},
-    ],
-    "lx-vouloir-verb": [
-        {"fr": "Tu veux un café ?", "en": "Do you want a coffee?"},
-        {"fr": "Je veux voir le soleil.", "en": "I want to see the sun."},
-    ],
-    "lx-penser-verb": [
-        {"fr": "Qu'est-ce que tu en penses ?", "en": "What do you think?"},
-        {"fr": "Je pense souvent à elle.", "en": "I often think about her."},
-    ],
-    "lx-laisser-verb": [
-        {"fr": "Tu peux laisser ton sac ici.", "en": "You can leave your bag here."},
-        {"fr": "Laisse-moi t'aider.", "en": "Let me help you."},
-    ],
-    "lx-quand-adv": [
-        {"fr": "Quand pars-tu ?", "en": "When are you leaving?"},
-        {"fr": "Je ne sais pas quand il arrive.", "en": "I don't know when he's arriving."},
-    ],
-    "lx-desoler-verb": [
-        {"fr": "Cette nouvelle me désole.", "en": "This news upsets me."},
-        {"fr": "Ne te désole pas pour si peu.", "en": "Don't get upset over so little."},
-    ],
-    "lx-ravir-verb": [
-        {"fr": "Ce cadeau va la ravir.", "en": "This present will delight her."},
-        {"fr": "Elle lui a ravi la première place.", "en": "She snatched first place from him."},
-    ],
-    "lx-obliger-verb": [
-        {"fr": "Rien ne t'oblige à accepter.", "en": "Nothing forces you to accept."},
-        {"fr": "La pluie nous a obligés à rentrer.", "en": "The rain forced us to go home."},
-    ],
-    "lx-convaincre-verb": [
-        {"fr": "Ses arguments ont convaincu le jury.", "en": "Her arguments convinced the jury."},
-        {"fr": "J'ai essayé de la convaincre de venir.", "en": "I tried to persuade her to come."},
-    ],
-    "lx-serrer-verb": [
-        {"fr": "Doucement ! Ça ne sert à rien de trop serrer cette vis.", "en": "Gently! It's no use to tighten this screw too much."},
-        {"fr": "Il m'a serré la main.", "en": "He shook my hand."},
-    ],
-    "lx-satisfaire-verb": [
-        {"fr": "Cette réponse ne me satisfait pas.", "en": "This answer doesn't satisfy me."},
-        {"fr": "On ne peut pas satisfaire tout le monde.", "en": "You can't satisfy everyone."},
-    ],
-    "lx-limiter-verb": [
-        {"fr": "Il faut limiter les dépenses.", "en": "We need to limit spending."},
-        {"fr": "Essaie de limiter le temps passé sur ton téléphone.", "en": "Try to limit the time you spend on your phone."},
-    ],
-    "lx-perturber-verb": [
-        {"fr": "La grève perturbe les transports.", "en": "The strike is disrupting transport."},
-        {"fr": "Le bruit me perturbe quand je travaille.", "en": "Noise disturbs me when I'm working."},
-    ],
-    "lx-clore-verb": [
-        {"fr": "Elle a clos la réunion par un discours.", "en": "She closed the meeting with a speech."},
-    ],
-    "lx-parer-verb": [
-        {"fr": "Le gardien a paré le tir.", "en": "The goalkeeper parried the shot."},
-        {"fr": "On avait paré la salle de fleurs.", "en": "They had adorned the hall with flowers."},
-    ],
-    "lx-joindre-verb": [
-        {"fr": "Je joins le contrat à ce message.", "en": "I'm attaching the contract to this message."},
-        {"fr": "L'Yonne se joint à la Seine à Montereau.", "en": "The Yonne joins the Seine at Montereau."},
-    ],
-    "lx-assortir-verb": [
-        {"fr": "Elle assortit toujours son sac à ses chaussures.", "en": "She always matches her bag to her shoes."},
-    ],
-    "lx-justifier-verb": [
-        {"fr": "Rien ne justifie une telle violence.", "en": "Nothing justifies such violence."},
-    ],
-    "lx-parvenir-verb": [
-        {"fr": "Je suis parvenu à l'église.", "en": "I've reached the church."},
-        {"fr": "Elle est parvenue à le convaincre.", "en": "She succeeded in convincing him."},
-    ],
-    "lx-demi-noun": [
-        {"fr": "Le demi de mêlée a marqué un essai.", "en": "The scrum half scored a try."},
-        {"fr": "Un demi, s'il vous plaît !", "en": "A glass of beer, please!", "region": "fr"},
-    ],
-    "lx-coquette-noun": [
-        {"fr": "C'est une vraie coquette.", "en": "She's such a flirt."},
-    ],
-    "lx-avec-adv": [
-        {"fr": "Il a pris mon parapluie et il est parti avec.", "en": "He took my umbrella and went off with it."},
-        {"fr": "Ce n'est pas idéal, mais il faudra faire avec.", "en": "It's not ideal, but we'll have to make do."},
-    ],
-    "lx-chercher-verb": [
-        {"fr": "Je cherche du boulot.", "en": "I'm looking for some work."},
-        {"fr": "Je suis venu chercher mes clés.", "en": "I've come to pick up my keys."},
-    ],
-    "lx-demarrer-verb": [
-        {"fr": "Démarre la voiture !", "en": "Start the car!"},
-        {"fr": "Fais démarrer la voiture !", "en": "Get the car started!"},
-    ],
-    "lx-reaction-noun": [
-        {"fr": "réaction en chaîne", "en": "chain reaction"},
-        {"fr": "Sa réaction m'a surpris.", "en": "His reaction surprised me."},
-    ],
-    "lx-casse-pipe-noun": [
-        {"fr": "Ils vont au casse-pipe.", "en": "They're heading for certain death."},
-    ],
-    "lx-regle-noun": [
-        {"fr": "C'est la règle.", "en": "That's the rule."},
-        {"fr": "J'ai besoin d'une règle pour tracer un trait.", "en": "I need a ruler to draw a line."},
-    ],
-    "lx-niveau-noun": [
-        {"fr": "Quel est ton niveau en français ?", "en": "What's your level in French?"},
-        {"fr": "Le niveau de l'eau a monté.", "en": "The water level has risen."},
-    ],
-    "lx-societe-noun": [
-        {"fr": "Il travaille pour une société d'informatique.", "en": "He works for an IT company."},
-    ],
-    "lx-chaussure-noun": [
-        {"fr": "J'ai perdu une chaussure.", "en": "I've lost a shoe."},
-    ],
-    "lx-exercice-noun": [
-        {"fr": "Faites l'exercice numéro trois.", "en": "Do exercise number three."},
-        {"fr": "l'exercice de son autorité", "en": "the exercise of his authority"},
-    ],
-    "lx-cuisiner-verb": [
-        {"fr": "J'adore cuisiner pour mes amis.", "en": "I love cooking for my friends."},
-        {"fr": "Les policiers m'ont cuisiné tout l'après-midi.", "en": "The police grilled me all afternoon."},
-    ],
-    "lx-salade-noun": [
-        {"fr": "Je vais prendre une salade verte.", "en": "I'll have a green salad."},
-        {"fr": "raconter des salades", "en": "to talk nonsense"},
-    ],
-    "lx-fourchette-noun": [
-        {"fr": "Pourriez-vous m'apporter une fourchette ?", "en": "Could you bring me a fork?"},
-        {"fr": "Le prix se situe dans une fourchette de 10 à 15 euros.", "en": "The price is in a range of 10 to 15 euros."},
-    ],
-    "lx-culture-noun": [
-        {"fr": "Je m'intéresse à la culture française.", "en": "I'm interested in French culture."},
-        {"fr": "bouillon de culture", "en": "culture medium"},
-    ],
-    "lx-classique-adj": [
-        {"fr": "J'écoute surtout de la musique classique.", "en": "I mostly listen to classical music."},
-        {"fr": "C'est une erreur classique.", "en": "It's a classic mistake."},
-    ],
-    "lx-revolution-noun": [
-        {"fr": "la Révolution française", "en": "the French Revolution"},
-        {"fr": "la révolution démographique", "en": "The demographic revolution"},
-    ],
-    "lx-majeur-adj": [
-        {"fr": "C'est un problème majeur.", "en": "It's a major problem."},
-        {"fr": "Elle sera majeure en mai.", "en": "She comes of age in May."},
-    ],
-    "lx-absolu-adj": [
-        {"fr": "oreille absolue", "en": "absolute pitch, perfect pitch"},
-        {"fr": "le pouvoir absolu", "en": "absolute power"},
-    ],
-    "lx-simple-adj": [
-        {"fr": "C'est très simple.", "en": "It's very simple."},
-        {"fr": "un aller simple pour Lyon", "en": "a single ticket to Lyon"},
-    ],
-    "lx-marquer-verb": [
-        {"fr": "Il a marqué deux buts.", "en": "He scored two goals."},
-        {"fr": "Marquer la page dans le livre", "en": "Mark a page in a book."},
-    ],
-    "lx-fortement-adv": [
-        {"fr": "Je vous le déconseille fortement.", "en": "I strongly advise against it."},
-    ],
-    "lx-echouer-verb": [
-        {"fr": "Il a échoué à son examen.", "en": "He failed his exam."},
-    ],
-    "lx-croiser-verb": [
-        {"fr": "Il croise les bras.", "en": "He folds his arms."},
-        {"fr": "Je l'ai croisé dans la rue ce matin.", "en": "I bumped into him in the street this morning."},
-    ],
-    "lx-sort-noun": [
-        {"fr": "Le sort en a décidé autrement.", "en": "Fate decided otherwise."},
-    ],
-    "lx-revivre-verb": [
-        {"fr": "Je revis cette scène chaque nuit.", "en": "I relive that scene every night."},
-    ],
-    "lx-confondre-verb": [
-        {"fr": "Je confonds toujours les deux jumeaux.", "en": "I always confuse the two twins."},
-        {"fr": "Vous me confondez avec quelqu'un d'autre.", "en": "You're confusing me with someone else."},
-    ],
-    "lx-squat-noun": [
-        {"fr": "Ils vivent dans un squat.", "en": "They live in a squat."},
-    ],
-    "lx-puceau-adj": [
-        {"fr": "Il est toujours puceau.", "en": "He's still a virgin."},
-        {"fr": "Elle est toujours pucelle.", "en": "She is still a virgin."},
-    ],
-    "lx-membre-noun": [
-        {"fr": "un membre de la famille", "en": "a family member"},
-        {"fr": "Cet État était alors membre de la confédération germanique.", "en": "At the time, this state was a member of the German Confederation."},
-    ],
-    "lx-blanc-noun": [
-        {"fr": "Le blanc est ma couleur préférée.", "en": "White is my favourite colour."},
-    ],
-    "lx-peu-noun": [
-        {"fr": "Je parle un peu français.", "en": "I speak a little French."},
-        {"fr": "Tu veux un peu de café ?", "en": "Would you like a bit of coffee?"},
-    ],
-    "lx-si-adv": [
-        {"fr": "Si tu veux, on peut y aller demain.", "en": "If you want, we can go tomorrow."},
-        {"fr": "Cela n'aurait pas été une si bonne idée.", "en": "That wouldn't have been such a good idea."},
-    ],
-    "lx-gouter-verb": [
-        {"fr": "Je goûterai ta tarte demain car j’ai goûté un fameux tiramisu tout à l'heure.", "en": "I will taste your pie tomorrow, since I have just tasted an excellent tiramisu."},
-        {"fr": "Cette tarte goûte la cannelle.", "en": "This pie tastes like cinnamon.", "region": "qc"},
-    ],
-    "lx-souper-noun": [
-        {"fr": "Veuillez m'excuser, je serai en retard pour le souper.", "en": "Excuse me, I'll be late for dinner.", "region": "qc"},
-    ],
-    "lx-souper-verb": [
-        {"fr": "J'ai hâte d'aller souper !", "en": "I can't wait to have dinner!", "region": "qc"},
-    ],
-    "lx-tantot-adv": [
-        {"fr": "On le voit tantôt.", "en": "We're seeing him in a little while.", "region": "qc"},
-        {"fr": "Il était tantôt adulé, tantôt critiqué.", "en": "He was sometimes adored, sometimes criticised."},
-    ],
-    "lx-sou-noun": [
-        {"fr": "Tu peux me prêter des sous ?", "en": "Can you lend me some cash?"},
-        {"fr": "Ça va être six piastres et vingt-cinq sous, s'il te plaît.", "en": "That'll be six dollars and twenty-five cents, please.", "region": "qc"},
-    ],
-    "lx-parente-noun": [
-        {"fr": "J'ai de la parenté en Beauce.", "en": "I have relatives in Beauce.", "region": "qc"},
-    ],
-    "lx-maudit-adj": [
-        {"fr": "Mario est un maudit bon joueur.", "en": "Mario is a darn good player.", "region": "qc"},
-    ],
-    "lx-laitier-adj": [
-        {"fr": "produit laitier", "en": "dairy product"},
-        {"fr": "bar laitier", "en": "dairy bar (an ice cream stand, in Québec)", "region": "qc"},
-    ],
-    "lx-cop-noun": [
-        {"fr": "Tu travailles avec les cops de Gatineau ?", "en": "Do you work with the Gatineau cops?", "region": "qc"},
-    ],
-}
+
+
+def read_own_examples():
+    """Card id -> its examples, from own_examples.tsv."""
+    own = {}
+    for line in Path(__file__).with_name("own_examples.tsv").read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            entry_id, fr, en, *region = line.split("\t")
+            own.setdefault(entry_id, []).append({"fr": fr, "en": en, **({"region": region[0]} if region else {})})
+    return own
+
+
+OWN_EXAMPLES = read_own_examples()
 STOP = set("to a an the of one's oneself someone something sb sth or and in on at for "
            "with from by as up out off into over etc that this it its not no".split())
-IRREGULAR = {'go':['went','gone','goes','going'],'take':['took','taken','takes'],'leave':['left','leaves'],'see':['saw','seen','sees'],'make':['made','makes'],'do':['did','done','does'],'have':['had','has','having'],'say':['said','says'],'get':['got','gotten','gets'],'come':['came','comes','coming'],'give':['gave','given','gives'],'know':['knew','known','knows'],'think':['thought'],'find':['found'],'tell':['told'],'become':['became'],'feel':['felt'],'bring':['brought'],'begin':['began','begun'],'keep':['kept'],'hold':['held'],'write':['wrote','written'],'stand':['stood'],'hear':['heard'],'let':['lets'],'mean':['meant'],'meet':['met'],'run':['ran'],'pay':['paid'],'sit':['sat'],'speak':['spoke','spoken'],'lie':['lay','lain','lied'],'lead':['led'],'grow':['grew','grown'],'lose':['lost'],'fall':['fell','fallen'],'send':['sent'],'build':['built'],'understand':['understood'],'draw':['drew','drawn'],'break':['broke','broken'],'spend':['spent'],'rise':['rose','risen'],'drive':['drove','driven'],'buy':['bought'],'wear':['wore','worn'],'choose':['chose','chosen'],'eat':['ate','eaten'],'drink':['drank','drunk'],'sleep':['slept'],'sell':['sold'],'teach':['taught'],'catch':['caught'],'fight':['fought'],'throw':['threw','thrown'],'forget':['forgot','forgotten'],'swim':['swam'],'sing':['sang','sung'],'fly':['flew','flown','flies'],'hide':['hid','hidden'],'shake':['shook'],'steal':['stole','stolen'],'bite':['bit','bitten'],'freeze':['froze','frozen'],'wake':['woke','woken'],'ride':['rode','ridden'],'feed':['fed'],'hang':['hung'],'shoot':['shot'],'dig':['dug'],'bear':['bore','born','borne'],'child':['children'],'man':['men'],'woman':['women'],'person':['people'],'foot':['feet'],'tooth':['teeth'],'mouse':['mice'],'good':['better','best'],'bad':['worse','worst'],'die':['died','dead','death'],'be':['was','were','been','am','is','are']}
+IRREGULAR = {'go':['went','gone','goes','going'],'take':['took','taken','takes'],'leave':['left','leaves'],'see':['saw','seen','sees'],'make':['made','makes'],'do':['did','done','does'],'have':['had','has','having'],'say':['said','says'],'get':['got','gotten','gets'],'come':['came','comes','coming'],'give':['gave','given','gives'],'know':['knew','known','knows'],'think':['thought'],'find':['found'],'tell':['told'],'become':['became'],'feel':['felt'],'bring':['brought'],'begin':['began','begun'],'keep':['kept'],'hold':['held'],'write':['wrote','written'],'stand':['stood'],'hear':['heard'],'let':['lets'],'mean':['meant'],'meet':['met'],'run':['ran'],'pay':['paid'],'sit':['sat'],'speak':['spoke','spoken'],'lie':['lay','lain','lied'],'lead':['led'],'grow':['grew','grown'],'lose':['lost'],'fall':['fell','fallen'],'send':['sent'],'build':['built'],'understand':['understood'],'draw':['drew','drawn'],'break':['broke','broken'],'spend':['spent'],'rise':['rose','risen'],'drive':['drove','driven'],'buy':['bought'],'wear':['wore','worn'],'choose':['chose','chosen'],'eat':['ate','eaten'],'drink':['drank','drunk'],'sleep':['slept'],'sell':['sold'],'teach':['taught'],'catch':['caught'],'fight':['fought'],'throw':['threw','thrown'],'forget':['forgot','forgotten'],'swim':['swam'],'sing':['sang','sung'],'fly':['flew','flown','flies'],'hide':['hid','hidden'],'shake':['shook'],'steal':['stole','stolen'],'bite':['bit','bitten'],'freeze':['froze','frozen'],'wake':['woke','woken'],'ride':['rode','ridden'],'feed':['fed'],'hang':['hung'],'shoot':['shot'],'dig':['dug'],'bear':['bore','born','borne'],'child':['children'],'man':['men'],'woman':['women'],'person':['people'],'foot':['feet'],'tooth':['teeth'],'mouse':['mice'],'good':['better','best'],'bad':['worse','worst'],'overcome':['overcame'],'light':['lit'],'sink':['sank','sunk'],'win':['won'],'ring':['rang','rung'],'die':['died','dead','death'],'be':['was','were','been','am','is','are']}
 
 
 def _stem(word):
@@ -315,8 +96,12 @@ def _stem(word):
     if len(w) > 4 and w[-3:] in ("ies", "ied"):
         w = w[:-3] + "y"
     for suffix in ("ing", "ed", "es", "s", "e"):
-        if len(w) > (3 if suffix == "s" else 4) and w.endswith(suffix):
-            return w[: -len(suffix)]
+        if len(w) > (3 if suffix in ("s", "e") else 4) and w.endswith(suffix) and not (suffix == "s" and w.endswith("ss")):
+            w = w[: -len(suffix)]
+            # « getting » and « stopped » are « get » and « stop ».
+            if suffix in ("ing", "ed") and len(w) > 3 and w[-1] == w[-2] and w[-1] not in "aeioulszf":
+                w = w[:-1]
+            return w
     return w
 
 
@@ -324,7 +109,8 @@ def _keys(gloss):
     words = [w for w in re.findall(r"[a-zA-Z]+", re.sub(r"\([^)]*\)", "", gloss)) if w.lower() not in STOP and len(w) > 1]
     out = set()
     for w in words:
-        out.add(_stem(w))
+        # The whole word too: "live" starts "livestream", and "liv" is too short to count for that.
+        out.update((w.lower(), _stem(w)))
         out.update(_stem(x) for x in IRREGULAR.get(w.lower(), []))
     return out
 

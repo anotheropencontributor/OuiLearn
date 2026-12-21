@@ -76,6 +76,7 @@ import app.ouilearn.core.conjugation.ConjugationSlip
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.conjugation.SessionQuestion
 import app.ouilearn.core.conjugation.TranslationDirection
+import app.ouilearn.core.conjugation.VerbMeanings
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -235,6 +236,7 @@ class ConjugationViewModel(
     val verbs: StateFlow<List<ConjugationVerb>?> = _verbs.asStateFlow()
     private var verbsKey: String? = null
     private var allVerbs: List<ConjugationVerb>? = null
+    private var meanings = VerbMeanings.NONE
 
     private var session: ConjugationSession? = null
     private val _asked = MutableStateFlow<AskedQuestion?>(null)
@@ -265,6 +267,7 @@ class ConjugationViewModel(
         viewModelScope.launch {
             deckReady.first { it }
             allVerbs = deck.conjugationVerbs(settings, allLevels = true)
+            meanings = deck.verbMeanings(settings)
             _verbs.value = deck.conjugationVerbs(settings)
         }
     }
@@ -280,7 +283,7 @@ class ConjugationViewModel(
         val common = c.commonVerbsFirst(_level.value)
         val verbs = (if (common) allVerbs else null) ?: _verbs.value.orEmpty()
         if (verbs.isEmpty()) return
-        session = ConjugationSession(ConjugationDrill(verbs, tenses ?: c.tensesFor(_level.value), c.mode, c.direction, common, EnglishChoice.variant))
+        session = ConjugationSession(ConjugationDrill(verbs, tenses ?: c.tensesFor(_level.value), c.mode, c.direction, common, EnglishChoice.variant, meanings))
         _score.value = 0 to 0
         _started.value = true
         askedCount = 0

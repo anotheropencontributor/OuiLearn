@@ -16,12 +16,16 @@ import kotlinx.serialization.json.Json
 
 /**
  * The other words that sound like one entry: [like] are headwords to show, [forms] other spellings.
- * [like] is empty when only other spellings sound the same (« vit » for « vie »).
+ * [like] is empty when only other spellings sound the same (« vit » for « vie »). For a noun, [bare]
+ * repeats those that can't follow an article: « un marché » isn't « marcher », « marché » alone may be.
  */
 @Serializable
-data class SoundsLike(val like: List<String> = emptyList(), val forms: List<String> = emptyList()) {
+data class SoundsLike(val like: List<String> = emptyList(), val forms: List<String> = emptyList(), val bare: List<String> = emptyList()) {
     /** Every spelling a listener could write down for the sound. */
     val all: List<String> get() = like + forms
+
+    /** What is left once the noun is heard with its article, or null when nothing is. */
+    fun afterArticle(): SoundsLike? = SoundsLike(like.filter { it !in bare }, forms.filter { it !in bare }).takeIf { it.all.isNotEmpty() }
 }
 
 /**

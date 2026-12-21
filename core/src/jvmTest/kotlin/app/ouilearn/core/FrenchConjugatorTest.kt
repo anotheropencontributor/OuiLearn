@@ -533,7 +533,12 @@ class FrenchConjugatorTest {
             assertEquals("I got stuck / have gotten stuck", gloss.translate("(s'enliser) to get stuck", VerbTense.PasseCompose, 0, variant = variant))
             assertEquals("I forgot / have forgotten", gloss.translate("to forget", VerbTense.PasseCompose, 0, variant = variant))
         }
-        assertEquals("I get used to", gloss.translate("(s'habituer à) to get (someone) used to", VerbTense.Present, 0))
+        // An object in the middle of the verb stays: "I get used to" would be « je m'habitue à ».
+        assertEquals("I get someone used to", gloss.translate("(habituer à) to get (someone) used to", VerbTense.Present, 0))
+        assertEquals("I speak a language badly", gloss.translate("to speak (a language) badly", VerbTense.Present, 0))
+        assertEquals("I breathe life into", gloss.translate("to breathe (life, courage) into", VerbTense.Present, 0))
+        assertEquals("I go home", gloss.translate("to go (back) home", VerbTense.Present, 0))
+        assertEquals("I escape", gloss.translate("to escape (from)", VerbTense.Present, 0))
     }
 
     @Test
@@ -602,6 +607,8 @@ class FrenchConjugatorTest {
         assertEquals(emptyList(), others("asseoir", VerbTense.PasseCompose, 0))
         assertEquals(listOf("puis"), others("pouvoir", VerbTense.Present, 0))
         assertEquals(emptyList(), others("pouvoir", VerbTense.Present, 1))
+        assertEquals(listOf("veux"), others("vouloir", VerbTense.Imperatif, 0))
+        assertEquals(listOf("voulez"), others("vouloir", VerbTense.Imperatif, 2))
         // Avoir is right for monter only with an object, which the drill's questions don't have.
         assertEquals(emptyList(), others("monter", VerbTense.PasseCompose, 0))
         assertTrue(FrenchConjugator.takesAvoirWithObject("monter"))

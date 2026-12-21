@@ -25,6 +25,7 @@ import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.text.GrammarWords
+import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.plainCharacters
 import kotlinx.serialization.json.Json
@@ -563,6 +564,43 @@ class BundledDeckTest {
             }
         }
         assertTrue(wrong.isEmpty(), "${wrong.size} answers typed as shown are not right:\n" + wrong.take(40).joinToString("\n"))
+    }
+
+    @Test
+    fun wordsThatSoundTheSameAreHeardRight() {
+        val homophones = Homophones.parse(File(dir, "homophones.json").readText())
+        val byId = all.associateBy { it.id }
+        val named = all.filterNot { it.unlisted }.map { it.term }.toSet()
+        for ((id, sound) in homophones.words) {
+            val entry = byId[id] ?: fail("homophones.json: no card $id")
+            assertTrue(sound.all.isNotEmpty() && entry.term !in sound.all && sound.all.toSet().size == sound.all.size, "$id: $sound")
+            assertTrue(named.containsAll(sound.like), "$id names a word with no card: ${sound.like}")
+            assertTrue(sound.all.containsAll(sound.bare) && (sound.bare.isEmpty() || entry.pos == PartOfSpeech.Noun.french), "$id: $sound")
+        }
+        val checker = AnswerChecker()
+        fun heard(typed: String, term: String, article: Boolean = false): Set<Verdict> {
+            val cards = all.filter { it.term == term && it.id.startsWith("lx-") }
+            assertTrue(cards.isNotEmpty(), term)
+            return cards.map {
+                val sounds = homophones.of(it.id)
+                val same = if (article) sounds?.afterArticle() else sounds
+                checker.checkHeard(typed, it, Region.France, same?.all.orEmpty(), sounds?.bare.orEmpty()).verdict
+            }.toSet()
+        }
+        // Lexique also lists « cours » and « marché » as forms of verbs, and gives « blessé » and « blesser » two sounds.
+        val same = listOf("court" to "cours", "cours" to "court", "marcher" to "marché", "aller" to "allée", "blesser" to "blessé", "session" to "cession", "elle" to "aile", "rit" to "ris")
+        for ((typed, term) in same) assertEquals(setOf(Verdict.SameSound), heard(typed, term), "« $typed » for « $term »")
+        // « hockey » and « hoquet » differ in Québec, and « corner » the noun ends like « fer ».
+        for ((typed, term) in listOf("coter" to "côté", "botter" to "beauté", "halle" to "ale", "let" to "lait", "call" to "col", "hoquet" to "hockey", "pommer" to "paumer")) {
+            assertTrue(Verdict.SameSound !in heard(typed, term), "« $typed » for « $term »")
+        }
+        // Heard as « un marché », it can't be « marcher »: the ear was right and the word wasn't.
+        for ((typed, term) in listOf("marcher" to "marché", "un marcher" to "marché", "une entrer" to "entrée", "invitez" to "invité", "corner" to "cornée")) {
+            assertEquals(setOf(Verdict.Close), heard(typed, term, article = true), "« $typed » for « $term »")
+        }
+        for ((typed, term) in listOf("un court" to "cours", "aller" to "allée", "session" to "cession", "blesser" to "blessé")) {
+            assertEquals(setOf(Verdict.SameSound), heard(typed, term, article = true), "« $typed » for « $term »")
+        }
     }
 
     @Test

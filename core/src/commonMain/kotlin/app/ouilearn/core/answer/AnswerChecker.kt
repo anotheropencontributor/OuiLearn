@@ -139,13 +139,19 @@ class AnswerChecker(
     /**
      * What a learner wrote down after hearing [entry]. Another word with the same sound (« verre »
      * for « vert ») was heard right, so it counts as [Verdict.SameSound], with or without an article.
+     * [ruledOut] are those the article heard with the word leaves out, « marcher » for « un marché »:
+     * the sound was right and the word wasn't, a near miss.
      */
-    fun checkHeard(input: String, entry: Entry, region: Region, soundsLike: List<String>): AnswerResult {
+    fun checkHeard(input: String, entry: Entry, region: Region, soundsLike: List<String>, ruledOut: List<String> = emptyList()): AnswerResult {
         val result = checkFrench(input, entry, region)
         if (result.verdict != Verdict.Close && result.verdict != Verdict.Wrong) return result
         val body = splitArticle(tidy(input)).second
-        val heard = soundsLike.any { normalize(it, accents = true) == normalize(body, accents = true) }
-        return if (heard) AnswerResult(Verdict.SameSound, entry.termFor(region)) else result
+        fun among(words: List<String>) = words.any { normalize(it, accents = true) == normalize(body, accents = true) }
+        return when {
+            among(soundsLike) -> AnswerResult(Verdict.SameSound, entry.termFor(region))
+            among(ruledOut) -> AnswerResult(Verdict.Close, entry.termFor(region))
+            else -> result
+        }
     }
 
     /**

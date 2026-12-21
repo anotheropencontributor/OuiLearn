@@ -117,6 +117,17 @@ object FrenchConjugator {
     )
 
     /**
+     * Verbs that dictionaries conjugate with either auxiliary, some with a shade of meaning: « il est
+     * apparu », « il a apparu »; « elle a disparu », « elle est disparue »; « elle est demeurée »,
+     * « elle a demeuré ». The table shows the usual one. « convenir » isn't here: it takes être only
+     * for "to agree", and the drill asks it as "to suit".
+     */
+    private val EITHER_AUXILIARY = setOf(
+        "apparaître", "réapparaître", "paraître", "reparaître", "disparaître", "accourir", "demeurer",
+        "éclore", "trépasser", "ressusciter", "déménager",
+    )
+
+    /**
      * Verbs of movement that take avoir when they have an object: « j'ai monté les valises »,
      * « elle a sorti le chien », « il a passé un an à Lyon ». The drill asks them in their sense of
      * movement (to go up), so there avoir is wrong, and the feedback says when it is right.
@@ -205,6 +216,7 @@ object FrenchConjugator {
         Regex("assey") to "assoy",
     )
     private val ASSEOIR = setOf("asseoir", "rasseoir")
+    private val VOULOIR_IMPERATIVE = listOf("veux", "voulons", "voulez")
     private val ALLER_PRES = listOf("vais", "vas", "va", "allons", "allez", "vont")
     private val VENIR_PRES = listOf("viens", "viens", "vient", "venons", "venez", "viennent")
 
@@ -225,7 +237,7 @@ object FrenchConjugator {
     /**
      * The other correct ways to write the line for [person] in [tense], each written like the line's
      * own form (« me paye », « assois-toi »): the second spelling of verbs in -ayer, the second
-     * conjugation of asseoir and « je puis ».
+     * conjugation of asseoir, « je puis » and « voulez » for « veuillez ».
      */
     fun alternatives(infinitive: String, tense: VerbTense, person: Int): List<String> {
         val table = conjugate(infinitive) ?: return emptyList()
@@ -239,6 +251,8 @@ object FrenchConjugator {
         }
         if (base in ASSEOIR) out += ASSEOIR_IN_OI.fold(form) { text, (pattern, to) -> pattern.replace(text, to) }
         if (base == "pouvoir" && tense == VerbTense.Present && person == 0) out += form.replace("peux", "puis")
+        // « ne m'en veux pas », « ne m'en voulez pas » (TLFi).
+        if (base == "vouloir" && tense == VerbTense.Imperatif) VOULOIR_IMPERATIVE.getOrNull(person)?.let { out += it }
         return out.filter { it != form }.distinct()
     }
 
@@ -313,7 +327,13 @@ object FrenchConjugator {
         return conjugateBase(base)?.pastParticiple
     }
 
-    fun conjugate(term: String, pos: String? = "verbe"): VerbConjugation? {
+    fun conjugate(term: String, pos: String? = "verbe"): VerbConjugation? = conjugate(term, pos, otherAuxiliary = false)
+
+    /** The table of a verb that takes either auxiliary, « disparaître », with the one [conjugate] doesn't use. Null for the rest. */
+    fun withOtherAuxiliary(infinitive: String): VerbConjugation? =
+        if (infinitive.trim() in EITHER_AUXILIARY) conjugate(infinitive, "verbe", otherAuxiliary = true) else null
+
+    private fun conjugate(term: String, pos: String?, otherAuxiliary: Boolean): VerbConjugation? {
         if (pos == null || !pos.lowercase().startsWith("verb")) return null
         val trimmed = term.trim()
         if (trimmed.isEmpty() || "/" in trimmed || "(" in trimmed || "+" in trimmed) return null
@@ -322,7 +342,7 @@ object FrenchConjugator {
         val reflexive = REFLEXIVE.containsMatchIn(trimmed) || base in ALWAYS_REFLEXIVE
 
         val raw = conjugateBase(base) ?: return null
-        val aux = if (reflexive || base in ETRE_VERBS) VerbAuxiliary.Etre else VerbAuxiliary.Avoir
+        val aux = if (reflexive || (base in ETRE_VERBS) != otherAuxiliary) VerbAuxiliary.Etre else VerbAuxiliary.Avoir
         val tenses = linkedMapOf<VerbTense, List<ConjugatedLine>>()
         fun simple(tense: VerbTense, forms: List<String>, subjunctive: Boolean = false) {
             if (forms.isNotEmpty()) tenses[tense] = formatSimple(forms, reflexive, base, subjunctive, raw.impersonal)

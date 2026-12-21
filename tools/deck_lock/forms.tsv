@@ -595,6 +595,7 @@ assurément
 atlantique	
 atome	
 atomes	lx-atome-noun
+atouts	lx-atout-noun
 atrophie	lx-atrophie-noun lx-atrophier-verb
 attacha	lx-attacher-verb
 attache	lx-attacher-verb lx-attache-noun
@@ -2231,6 +2232,7 @@ dignité
 dignités	lx-dignite-noun
 digèrent	lx-digerer-verb
 dimanche	
+dimanches	lx-dimanche-noun
 diminuer	
 diminuée	lx-diminuer-verb
 dingue	lx-dingue-adj lx-dinguer-verb
@@ -2277,6 +2279,7 @@ disparu	lx-disparaitre-verb lx-disparu-adj lx-disparu-noun
 disparue	lx-disparu-adj lx-disparaitre-verb lx-disparu-noun
 dispendieuse	qc-dispendieux
 dispendieux	
+disponibilité	
 disponible	
 disposer	
 disposez	lx-disposer-verb
@@ -2535,6 +2538,7 @@ déluge
 démarche	lx-demarche-noun lx-demarcher-verb
 démarches	lx-demarche-noun
 démenti	lx-dementi-noun lx-dementir-verb
+démission	
 démissionnera	lx-demissionner-verb
 démissionnerait	lx-demissionner-verb
 démissionné	lx-demissionner-verb
@@ -2879,6 +2883,7 @@ entretenaient	lx-entretenir-verb
 entretenait	lx-entretenir-verb
 entretenir	
 entretien	
+entretiennent	lx-entretenir-verb
 entretiens	lx-entretien-noun lx-entretenir-verb
 entretient	lx-entretenir-verb
 entrevue	lx-entrevue-noun lx-entrevoir-verb
@@ -3100,6 +3105,7 @@ fallait	lx-falloir-verb
 falloir	
 fallu	lx-falloir-verb
 fallut	lx-falloir-verb
+fameux	
 familiale	lx-familial-adj
 familiarisé	lx-familiariser-verb
 familier	
@@ -3298,6 +3304,7 @@ foot
 football	
 force	lx-force-noun lx-forcer-verb *
 forces	lx-force-noun lx-forcer-verb
+forcé	lx-forcer-verb lx-force-adj
 forcée	lx-forcer-verb lx-force-adj
 forcés	lx-forcer-verb lx-force-adj
 forestier	
@@ -3579,6 +3586,7 @@ grandit	lx-grandir-verb
 grands	lx-grand-adj lx-grand-noun
 graphique	lx-graphique-noun lx-graphique-adj
 gras	lx-gras-adj lx-gras-noun *
+grasse	lx-gras-adj
 grasses	lx-gras-adj
 gratuit	
 gratuite	lx-gratuit-adj
@@ -3720,6 +3728,7 @@ heureux
 heurte	lx-heurter-verb
 heurter	
 heurté	lx-heurter-verb
+heurtés	lx-heurter-verb
 hibou	
 hier	
 hirondelle	lx-hirondelle-noun lx-hirondeau-noun
@@ -4528,6 +4537,7 @@ mange	lx-manger-verb
 mangea	lx-manger-verb
 mangeait	lx-manger-verb
 mangeant	lx-manger-verb
+mangent	lx-manger-verb
 manger	lx-manger-verb lx-manger-noun
 mangerait	lx-manger-verb
 mangeriez	lx-manger-verb
@@ -4856,6 +4866,7 @@ mousquetaire
 mousquetaires	lx-mousquetaire-noun
 mousse	lx-mousse-noun lx-mousser-verb
 mousser	
+mouton	
 moutons	lx-mouton-noun
 mouvement	
 mouvements	lx-mouvement-noun
@@ -5845,6 +5856,7 @@ potence
 potences	lx-potence-noun
 poteries	lx-poterie-noun
 pots	lx-pot-noun
+poubelle	
 pouce	
 poule	
 poules	lx-poule-noun
@@ -7050,7 +7062,6 @@ sauf	* lx-sauf-adj
 saugrenu	
 saugrenues	lx-saugrenu-adj
 saules	lx-saule-noun
-saura	lx-savoir-verb
 saurai	lx-savoir-verb
 saurais	lx-savoir-verb
 saurait	lx-savoir-verb
@@ -7434,6 +7445,7 @@ soutient	lx-soutenir-verb
 souvenir	lx-souvenir-noun lx-souvenir-verb
 souvenirs	lx-souvenir-noun
 souvent	
+souvenues	lx-souvenir-verb
 souveraineté	
 souviendrai	lx-souvenir-verb
 souvienne	lx-souvenir-verb
@@ -8001,6 +8013,7 @@ télé
 télégraphe	
 téléphone	lx-telephone-noun lx-telephoner-verb
 téléphoner	
+téléphonerai	lx-telephoner-verb
 téléphonez	lx-telephoner-verb
 téléphoné	lx-telephoner-verb
 téléphonées	lx-telephoner-verb
@@ -8377,6 +8390,7 @@ yoga
 zone	lx-zone-noun lx-zoner-verb
 zéro	
 âge	
+âgé	
 âgées	lx-age-adj
 âme	
 âmes	lx-ame-noun
@@ -8563,6 +8577,7 @@ zéro
 éprouvait	lx-eprouver-verb
 éprouve	lx-eprouver-verb
 éprouver	
+épuisante	lx-epuisant-adj
 épuisé	lx-epuiser-verb lx-epuise-adj
 épuisée	lx-epuiser-verb lx-epuise-adj
 épée	
@@ -8647,6 +8662,8 @@ zéro
 étudié	lx-etudier-verb
 été	lx-etre-verb lx-ete-noun
 étés	lx-ete-noun
+évacuez	lx-evacuer-verb
+évanouie	lx-evanouir-verb
 évanouissaient	lx-evanouir-verb
 éveilla	lx-eveiller-verb
 éveillait	lx-eveiller-verb

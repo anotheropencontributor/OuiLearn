@@ -39,6 +39,17 @@ class EnglishSpellingTest {
     }
 
     @Test
+    fun medicalAndRareWordsGetTheirSpelling() {
+        assertEquals("oedema, haemoglobin, paediatrics, septicaemia", uk("edema, hemoglobin, pediatrics, septicemia"))
+        assertEquals("edema, hemoglobin, pediatrics, septicemia", us("oedema, haemoglobin, paediatrics, septicaemia"))
+        assertEquals("edema, hemoglobin, mollusc, dishonour", ca("oedema, haemoglobin, mollusk, dishonor"))
+        assertEquals("to distil, to instil, tranquillity, discoloured", uk("to distill, to instill, tranquility, discolored"))
+        assertEquals("to distill, to instill, tranquility, discolored", us("to distil, to instil, tranquillity, discoloured"))
+        assertTrue(EnglishSpelling.sameAnswer("palaeontologist", "paleontologist"))
+        assertEquals("defencemen", uk("defensemen"))
+    }
+
+    @Test
     fun caseIsKept() {
         assertEquals("Colour", uk("Color"))
         assertEquals("COLOUR", uk("COLOR"))

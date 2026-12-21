@@ -20,8 +20,11 @@ import app.ouilearn.core.conjugation.ConjugationSlip
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.conjugation.SessionQuestion
 import app.ouilearn.core.conjugation.TranslationDirection
+import app.ouilearn.core.conjugation.VerbMeanings
+import app.ouilearn.core.conjugation.VerbSenses
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbTense
@@ -307,7 +310,6 @@ class ConjugationDrillTest {
         assertEquals(ConjugationResult.Correct, check(q, "I have burnt"))
     }
 
-    /** Every verb in the bundled decks that the drill can ask about gives a question it accepts. */
     @Test
     fun aMeaningThatBelongsToAnotherVerbIsSkipped() {
         assertEquals("to dispatch", ConjugationVerb.glossFor(listOf("to hurry (se dépêcher)", "to dispatch")))
@@ -322,8 +324,194 @@ class ConjugationDrillTest {
         assertEquals("to tare (weigh)", ConjugationVerb.glossFor(listOf("(informal, taré) crazy, nuts", "to tare (weigh)"), "tarer"))
         assertEquals("can, to be able to", ConjugationVerb.glossFor(listOf("can, to be able to"), "pouvoir"))
         assertEquals("not to know, to be unaware of", ConjugationVerb.glossFor(listOf("not to know, to be unaware of"), "ignorer"))
+        // A bracket that gives its own English only adds to the sense.
+        val delude = "to deceive, to delude (se leurrer: to delude oneself)"
+        assertEquals(delude, ConjugationVerb.glossFor(listOf(delude), "leurrer"))
+        // The reflexive under a label is still another verb.
+        assertEquals(null, ConjugationVerb.glossFor(listOf("(informal, se gourer) to get it wrong"), "gourer"))
+        assertEquals("to block", ConjugationVerb.glossFor(listOf("(informal: se barrer) to clear off", "to block"), "barrer"))
+        // Two senses written as one.
+        assertEquals("to scold", ConjugationVerb.glossFor(listOf("to scold; (se chicaner) to argue"), "chicaner"))
     }
 
+    @Test
+    fun aMeaningOfTheOtherRegionIsLeftOut() {
+        val lunch = listOf("to have lunch (France), to have breakfast (Québec)")
+        assertEquals("to have lunch (France)", ConjugationVerb.glossFor(lunch, "déjeuner", Region.France))
+        assertEquals("to have breakfast (Québec)", ConjugationVerb.glossFor(lunch, "déjeuner", Region.Quebec))
+        val chialer = listOf("to cry (France)", "to complain, to moan (Québec)")
+        assertEquals("to cry (France)", ConjugationVerb.glossFor(chialer, "chialer", Region.France))
+        assertEquals("to complain, to moan (Québec)", ConjugationVerb.glossFor(chialer, "chialer", Region.Quebec))
+        // A Québec sense doesn't jump ahead of the usual one.
+        val mouiller = listOf("to make wet, to get wet", "(Québec) to rain")
+        assertEquals("to make wet, to get wet", ConjugationVerb.glossFor(mouiller, "mouiller", Region.Quebec))
+        assertEquals(listOf("to make wet, to get wet"), VerbSenses.forRegion(mouiller, Region.France))
+        assertEquals(mouiller, VerbSenses.forRegion(mouiller, Region.All))
+    }
+
+    @Test
+    fun aCardsWordingsKnowWhoseTheyAre() {
+        val wordings = VerbSenses.wordings(
+            listOf(
+                "to stuff, to cram (a bag)", "(se bourrer) (informal) to get drunk", "(of a referee) to blow the whistle for",
+                "(bourrer le crâne) to brainwash", "(informal) to wreck", "(se bourrer de) to stuff oneself with", "stuffed",
+            ),
+            "bourrer", Region.France,
+        )
+        assertEquals(
+            listOf("bourrer: to stuff", "bourrer: to cram (a bag)", "se bourrer: to get drunk", "bourrer: to blow the whistle for", "bourrer: to wreck"),
+            wordings.map { "${it.infinitive}: ${it.english}" },
+        )
+        assertEquals(listOf("to stuff"), wordings.filter { it.first }.map { it.english })
+        assertEquals(listOf("to cram (a bag)", "to blow the whistle for"), wordings.filter { it.narrowed }.map { it.english })
+    }
+
+    /** The drill's only question about [infinitive] in [tense], with the meanings of [cards]. */
+    private fun asked(infinitive: String, tense: VerbTense, person: Int, toEnglish: Boolean, cards: Map<String, List<String>>): ConjugationQuestion {
+        val meanings = VerbMeanings(cards.flatMap { (verb, senses) -> VerbSenses.wordings(senses, verb, Region.France) })
+        val verb = ConjugationVerb("v", infinitive, ConjugationVerb.glossFor(cards.getValue(infinitive), infinitive, Region.France)!!)
+        val direction = if (toEnglish) TranslationDirection.ToEnglish else TranslationDirection.ToFrench
+        val drill = ConjugationDrill(listOf(verb), setOf(tense), ConjugationMode.Translate, direction, meanings = meanings)
+        val random = Random(1)
+        return generateSequence { drill.next(random) }.first { it.person == person }
+    }
+
+    @Test
+    fun anyMeaningOnTheCardTranslatesTheFrench() {
+        val cards = mapOf(
+            "relever" to listOf("to raise, to lift", "to note, to notice", "(relever de) to come under"),
+            "lever" to listOf("to raise", "(se lever) to get up"),
+        )
+        val q = asked("relever", VerbTense.Present, 2, toEnglish = true, cards)
+        assertEquals("he / she / one raises", q.english)
+        for (typed in listOf("he raises", "she lifts", "he is lifting", "one notices", "it comes under")) {
+            assertEquals(ConjugationResult.Correct, check(q, typed), typed)
+        }
+        assertFalse(ConjugationDrill.isOtherForm(q, "he raises"))
+        assertTrue(ConjugationDrill.isOtherForm(q, "he lifts"))
+        assertEquals(ConjugationResult.Wrong, check(q, "he lift"))
+        assertEquals(ConjugationResult.Wrong, check(q, "he lifted"))
+        // « il se lève » gets up; « il lève » doesn't.
+        assertEquals(ConjugationResult.Wrong, check(asked("lever", VerbTense.Present, 2, toEnglish = true, cards), "he gets up"))
+    }
+
+    @Test
+    fun anotherVerbWithTheSameMeaningTranslatesTheEnglish() {
+        val cards = mapOf(
+            "arrêter" to listOf("to stop", "to arrest", "(s'arrêter) to stop"),
+            "cesser" to listOf("to cease, to stop"),
+            "jouer" to listOf("to play"),
+            "lire" to listOf("to read", "to play (a video)"),
+            "avoir" to listOf("to have"),
+            "disposer" to listOf("(disposer de) to have", "to arrange"),
+            "savoir" to listOf("to know (a fact)"),
+            "connaître" to listOf("to know (a person)"),
+        )
+        val stop = asked("arrêter", VerbTense.PasseCompose, 0, toEnglish = false, cards)
+        assertEquals("j’ai arrêté", stop.french)
+        for (typed in listOf("j'ai arrêté", "j'ai cessé", "je me suis arrêtée", "me suis arrêté")) {
+            assertEquals(ConjugationResult.Correct, check(stop, typed), typed)
+        }
+        assertTrue(ConjugationDrill.isOtherForm(stop, "j'ai cessé"))
+        assertEquals(ConjugationResult.Wrong, check(stop, "je cesse"))
+        assertEquals(null, ConjugationDrill.diagnose(stop, "j'ai cessé"))
+        assertEquals(ConjugationSlip.OtherTense(VerbTense.Present), ConjugationDrill.diagnose(stop, "j'arrête"))
+        assertEquals(ConjugationResult.Correct, check(asked("savoir", VerbTense.Present, 0, toEnglish = false, cards), "je connais"))
+        // "To play (a video)" and « disposer de » need the rest of their meaning.
+        assertEquals(ConjugationResult.Wrong, check(asked("jouer", VerbTense.Present, 0, toEnglish = false, cards), "je lis"))
+        assertEquals(ConjugationResult.Wrong, check(asked("avoir", VerbTense.Present, 0, toEnglish = false, cards), "je dispose"))
+        // Conjugate names the verb, so only that verb is right.
+        val named = ConjugationDrill(
+            listOf(ConjugationVerb("a", "arrêter", "to stop")), setOf(VerbTense.Present), ConjugationMode.Conjugate,
+            meanings = VerbMeanings(VerbSenses.wordings(cards.getValue("cesser"), "cesser", Region.France)),
+        ).next(Random(1))!!
+        assertEquals(emptyList(), named.sameMeaning)
+    }
+
+    @Test
+    fun aFormTwoVerbsShareTakesTheEnglishOfEither() {
+        val cards = mapOf("être" to listOf("to be"), "suivre" to listOf("to follow"))
+        val suis = asked("être", VerbTense.Present, 0, toEnglish = true, cards)
+        assertEquals(ConjugationResult.Correct, check(suis, "I am"))
+        assertEquals(ConjugationResult.Correct, check(suis, "I follow"))
+        assertEquals(ConjugationResult.Wrong, check(asked("être", VerbTense.Present, 1, toEnglish = true, cards), "you follow"))
+    }
+
+    /** [VerbMeanings.SAME_FORMS] names every pair of verbs in the decks with a form in common in one tense and person. */
+    @Test
+    fun everyPairOfVerbsWithSharedFormsIsListed() {
+        val dir = File("../app/src/main/assets/deck")
+        val verbs = listOf("core.json", "frequency.json").flatMap { name ->
+            DeckParser.parse(File(dir, name).readText()).entries.filter { it.pos == "verbe" && !it.unlisted }.map { it.term }
+        }.distinct()
+        val byForm = HashMap<Triple<VerbTense, Int, String>, MutableSet<String>>()
+        for (verb in verbs) {
+            FrenchConjugator.conjugate(verb)?.tenses?.forEach { (tense, lines) ->
+                lines.forEachIndexed { person, line -> if (line.form.isNotBlank()) byForm.getOrPut(Triple(tense, person, line.form)) { sortedSetOf() } += verb }
+            }
+        }
+        val pairs = byForm.values.filter { it.size > 1 }.toSet()
+        assertEquals(VerbMeanings.SAME_FORMS.entries.map { sortedSetOf(it.key, it.value) }.toSet<Set<String>>(), pairs.toSet<Set<String>>())
+    }
+
+    @Test
+    fun aMeaningInTheNegativeCanBeTyped() {
+        val q = question("ignorer", "to be unaware of", VerbTense.Present, 0, inEnglish = true).copy(otherGlosses = listOf("not to know"))
+        assertEquals(ConjugationResult.Correct, check(q, "I don't know"))
+        assertEquals(ConjugationResult.Correct, check(q, "I do not know"))
+        assertEquals(ConjugationResult.Wrong, check(q, "I know"))
+        val past = question("ignorer", "to be unaware of", VerbTense.PasseCompose, 2, inEnglish = true).copy(otherGlosses = listOf("not to know"))
+        assertEquals(ConjugationResult.Correct, check(past, "she didn't know"))
+        assertEquals(ConjugationResult.Correct, check(past, "he hasn't known"))
+        val future = question("ignorer", "to be unaware of", VerbTense.FuturSimple, 5, inEnglish = true).copy(otherGlosses = listOf("not to know"))
+        assertEquals(ConjugationResult.Correct, check(future, "they won't know"))
+    }
+
+    @Test
+    fun englishPronounsAndTheSubjunctiveAreMarkedLoosely() {
+        val wash = question("se laver", "to wash oneself", VerbTense.Present, 2, inEnglish = true)
+        for (typed in listOf("he washes himself", "she washes herself", "it washes itself", "one washes oneself", "he washes themselves")) {
+            assertEquals(ConjugationResult.Correct, check(wash, typed), typed)
+        }
+        assertEquals(ConjugationResult.Correct, check(question("se laver", "to wash oneself", VerbTense.Present, 4, inEnglish = true), "you wash yourself"))
+        assertEquals(ConjugationResult.Correct, check(question("se laver", "to wash oneself", VerbTense.Imperatif, 2, inEnglish = true), "wash yourself"))
+        assertEquals(ConjugationResult.Wrong, check(question("se laver", "to wash oneself", VerbTense.Present, 5, inEnglish = true), "they wash himself"))
+        val mind = question("se raviser", "to change one's mind", VerbTense.Present, 2, inEnglish = true)
+        assertEquals(ConjugationResult.Correct, check(mind, "she changes her mind"))
+        assertEquals(ConjugationResult.Correct, check(mind, "he changes his mind"))
+        val eat = question("manger", "to eat", VerbTense.Subjonctif, 2, inEnglish = true)
+        for (typed in listOf("that he eats", "that he eat", "he eat", "that it eats", "that she is eating")) {
+            assertEquals(ConjugationResult.Correct, check(eat, typed), typed)
+        }
+        assertEquals(ConjugationResult.Wrong, check(question("manger", "to eat", VerbTense.Present, 2, inEnglish = true), "he eat"))
+        assertEquals(ConjugationResult.Correct, check(question("être", "to be", VerbTense.Subjonctif, 0, inEnglish = true), "that I be"))
+        val used = question("habituer", "(habituer à) to get (someone) used to", VerbTense.Present, 0, inEnglish = true)
+        for (typed in listOf("I get someone used to", "I get somebody used to", "I get used to")) {
+            assertEquals(ConjugationResult.Correct, check(used, typed), typed)
+        }
+    }
+
+    @Test
+    fun verbsWithEitherAuxiliaryTakeBoth() {
+        val apparaitre = question("apparaître", "to appear", VerbTense.PasseCompose, 2)
+        assertEquals("il est apparu", apparaitre.french)
+        for (typed in listOf("il est apparu", "elle est apparue", "il a apparu", "elle a apparu")) {
+            assertEquals(ConjugationResult.Correct, check(apparaitre, typed), typed)
+        }
+        assertEquals(ConjugationResult.Wrong, check(apparaitre, "elle a apparue"))
+        assertEquals(null, ConjugationDrill.diagnose(apparaitre, "il a apparu"))
+        assertTrue(ConjugationDrill.isOtherForm(apparaitre, "il a apparu"))
+        val disparaitre = question("disparaître", "to disappear", VerbTense.PlusQueParfait, 5)
+        for (typed in listOf("ils avaient disparu", "ils étaient disparus", "elles étaient disparues")) {
+            assertEquals(ConjugationResult.Correct, check(disparaitre, typed), typed)
+        }
+        assertEquals(ConjugationResult.Wrong, check(question("grandir", "to grow", VerbTense.PasseCompose, 0), "je suis grandi"))
+        // « nous sommes convenus de partir » is "we agreed"; "it suited" is only « il a convenu ».
+        assertEquals(ConjugationResult.Wrong, check(question("convenir", "to suit", VerbTense.PasseCompose, 2), "il est convenu"))
+        assertEquals(ConjugationResult.Correct, check(question("vouloir", "to want", VerbTense.Imperatif, 2), "voulez"))
+    }
+
+    /** Every verb in the bundled decks that the drill can ask about gives a question it accepts. */
     @Test
     fun everyBundledVerbAcceptsItsOwnAnswer() {
         val dir = File("../app/src/main/assets/deck")

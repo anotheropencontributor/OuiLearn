@@ -26,14 +26,26 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A few cards that taught the same thing twice are now one card, and what you had learned on either card stays.
 - Some advanced word meanings are reworded so that each answer they list is accepted when typed, and part of a set phrase such as "more or less" no longer counts as a right answer on its own.
 - A typed English answer to a proverb needs the whole saying: "like son" is no answer for « tel père, tel fils ».
-- Some of the most common words have simpler examples.
-- Fixed some inaccuracies in word cards and their examples, phrase and topic cards, and lessons, including a few lesson exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
+- Everyday words that came as late as C1 or C2, such as « courgette », « dictée », « lave-linge », and « covoiturage », are now at B1 or B2. A few rare ones moved up.
+- About 220 more nouns for people at C1 and C2 show their feminine, such as « développeuse », « votante », and « charpentière », and a tap on it in a text opens the card.
+- C1 and C2 word cards have clearer meanings, fewer synonyms that didn't fit, and informal and literary labels where they were missing.
+- More than 800 common words have new examples: short, everyday sentences at the word's level.
+- Many A1 to B2 word cards have clearer meanings. The most common one comes first, repeated ones are merged, and a meaning that only the reflexive verb has is marked, such as « (se plaindre) to complain ». Their synonyms and opposites no longer include words that mean something else.
+- Typed answers in lessons and Common mistakes accept more ways to say the same thing, such as « À quelle heure ouvre le magasin ? » for « Quand est-ce que le magasin ouvre ? ».
+- Fixed some inaccuracies in word cards and their examples, phrase and topic cards, lessons, Common mistakes, and reading texts, including some exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
 
 ### Typed answers
 
 - An answer or a search copied from a PDF or another app now counts as it reads. An accent that came apart from its letter, a curly or other apostrophe, a space after « j' », a no-break or thin space, or a character that shows nothing no longer makes a right answer wrong or a word hard to find. This holds when studying, in Conjugation, the phrase trainers, lessons, and Common mistakes, and in Browse. A card of your own made from such text is saved with its accents joined to their letters, and search finds the ones you already have.
 - Lessons and Common mistakes now follow **Strict accents**, as their info sheets said. There and in the trainers, an accent counts as it does when studying: « ou » for « où » and « a » for « à » are wrong, since each is another word, and « oe » for « œ » is fine even with strict accents. **Count it as right** is there for an answer you know was right.
 - Two or more of a card's meanings typed at once, such as "house, home", are right when each one is. They were marked wrong when the card lists them as separate meanings.
+- **English spelling** covers more British and American pairs, such as oedema and edema, haemoglobin and hemoglobin, tranquillity and tranquility, and defenceman and defenseman. Either spelling counts when typed.
+- A typed French word no longer counts as right only because its card has the same label, such as « piastre » (Québec, informal) for « châssis ».
+- In Conjugation's Translate, any meaning on the verb's card counts: « il lève » can be "he raises" or "he lifts". From English into French, another verb with the same meaning is right too, such as « j'ai cessé » for "I stopped". The answer then shows the drill's own form as well.
+- Conjugation accepts either auxiliary where French uses both, as in « il est apparu » and « il a apparu ». In English it also accepts "it", "himself", "herself", and "that he eat".
+- Conjugation uses the meaning your region gives a verb: « déjeuner » is lunch in France and breakfast in Québec. It also asks verbs it used to skip, such as « rassasier » and « leurrer ».
+- A typed gap in the phrase trainers accepts more of the card's synonyms, such as « lorsque » for « au moment où », and no longer accepts a few that didn't fit the sentence. More pairs that mean nearly the same, such as « se faire du souci » and « se faire des cheveux blancs », are never offered against each other.
+- On a listening card, more words written as they sound count as heard right: « court » for « cours », « blesser » for « blessé », « session » for « cession ». The card also says that another word sounds the same, as it already did for « vert » and « verre ». When you hear a noun with its article, only another noun counts: « marcher » for « un marché » is now a near miss. A few pairs that don't sound the same, such as « côté » and « coter », are gone.
 
 ### Browse
 
@@ -75,6 +87,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - About 250 nouns that were never asked now are, such as « le café », « la vache », « le plan », and « le feu ». They were left out because a word spelled the same is an adjective or a verb.
 - A noun with two genders, such as « le tour » and « la tour », opens and adds the card for the gender shown. A card you add from the lists keeps its English meaning when the interface is in French.
 - A round of endings finishes with its sound and says so when every answer was right, as the other rounds do.
+- Nouns that dictionaries give both genders, such as « relâche », are no longer asked.
 
 ### Topics
 

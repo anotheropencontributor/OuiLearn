@@ -423,7 +423,9 @@ private fun EntryPage(
                                     conjugation = conjugation,
                                     settings = state.settings,
                                     onSpeak = { vm.speak(it) },
-                                    englishGloss = ConjugationVerb.glossFor(entry.en, headTerm),
+                                    // A word only the other region uses still gets its English.
+                                    englishGloss = ConjugationVerb.glossFor(entry.en, headTerm, state.settings.region)
+                                        ?: ConjugationVerb.glossFor(entry.en, headTerm),
                                 )
                             }
                         }

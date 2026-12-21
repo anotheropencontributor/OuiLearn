@@ -164,8 +164,10 @@ Every card in `frequency.json` has been read and corrected by hand: levels, gend
 For each difference after a rebuild, decide which value is right. If the old value is, fix the card where its fixes live, never in the JSON. That is a row in `tools/frequency_fixes.tsv`, `cefr_overrides.tsv`, `unlisted.tsv`, or `feminine.tsv`, or an entry in a table of `build_frequency_deck.py`:
 
 - `MAIN_GENDER`, `EITHER_GENDER`, and `USUAL_GENDER` for genders
-- `NO_REGISTER`, `REGISTER_FIXES`, `NO_REGION`, and `FRANCE_ONLY` for labels
-- `SYNONYM_FIXES` for synonyms
+- `NO_REGISTER`, `REGISTER_FIXES`, `NO_REGION`, `FRANCE_ONLY`, and `QUEBEC_ONLY` for labels
+- `SYNONYM_FIXES` for synonyms and antonyms
+
+Examples aren't in the lock. A card's own ones are rows of `tools/own_examples.tsv`, applied by `fit_examples.py`.
 
 Then run the steps again. If the new value is right, leave it. Once every remaining difference is wanted, run `python3 tools/lock_deck.py --update` and commit the lock with the decks. The lock's diff in the pull request is the list of reviewed values that changed.
 

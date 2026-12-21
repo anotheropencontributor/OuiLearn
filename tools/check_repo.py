@@ -226,11 +226,11 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
     lx_ids = {e["id"]: e for e in frequency}
     for entry_id, examples in fit_examples.OWN_EXAMPLES.items():
         if entry_id not in lx_ids:
-            errors.append(("Examples", f"fit_examples.py: OWN_EXAMPLES has {entry_id}, which is no frequency card"))
+            errors.append(("Examples", f"own_examples.tsv has {entry_id}, which is no frequency card"))
             continue
         for example in examples:
             if not fit_examples.fits(lx_ids[entry_id]["en"], example, lx_ids[entry_id]["term"]):
-                errors.append(("Examples", f"fit_examples.py: « {example['fr']} » doesn't use a meaning of {entry_id}"))
+                errors.append(("Examples", f"own_examples.tsv: « {example['fr']} » doesn't use a meaning of {entry_id}"))
     readings = fit_examples.Readings()
     for entry in all_entries.values():
         if entry["id"].startswith("lx-"):

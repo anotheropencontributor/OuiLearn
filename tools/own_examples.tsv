@@ -1,0 +1,1331 @@
+# entry_id	French	English	region (qc, fr, or left out)
+# The examples of a frequency card, in place of the ones Wiktionary or the lessons give it: up to two
+# rows a card, shown in this order. A card needs its own when the others show another meaning or another
+# word (« Désolée », the adjective, on « désoler »), tell of something grim on a beginner's card, or have
+# a slip. Applied by fit_examples.py. The English uses a word from one of the card's first two meanings.
+# Sorted by entry_id.
+lx-abonner-verb	Je me suis abonné à un magazine.	I subscribed to a magazine.
+lx-abriter-verb	Ce toit nous abrite de la pluie.	This roof shelters us from the rain.
+lx-abriter-verb	Le bâtiment abrite un musée.	The building houses a museum.
+lx-absenter-verb	Je dois m'absenter une heure.	I have to leave for an hour.
+lx-absolu-adj	le pouvoir absolu	absolute power
+lx-abuser-verb	Tu abuses !	You're going too far!
+lx-accent-noun	Elle parle anglais avec un fort accent français.	She speaks English with a strong French accent.
+lx-accent-noun	Tu as oublié l'accent sur le e.	You forgot the accent on the e.
+lx-acces-noun	L'accès au jardin est gratuit.	Access to the garden is free.
+lx-accouchement-noun	salle d'accouchement	delivery room
+lx-accoucher-verb	Elle a accouché d'un petit garçon.	She gave birth to a little boy.
+lx-achat-noun	C'était un bon achat.	It was a good buy.
+lx-acheter-verb	J'achète du pain tous les jours.	I buy bread every day.
+lx-acheter-verb	Elle s'est acheté un nouveau manteau.	She bought herself a new coat.
+lx-acteur-noun	C'est un acteur célèbre.	He's a famous actor.
+lx-actif-adj	Elle est très active.	She's very active.
+lx-action-noun	une bonne action	a good deed
+lx-action-noun	un film d'action	an action film
+lx-addition-noun	L'addition, s'il vous plaît.	The bill, please.
+lx-adieu-noun	Elle est partie sans un adieu.	She left without a farewell.
+lx-adjectif-noun	L'adjectif s'accorde avec le nom.	The adjective agrees with the noun.
+lx-adresser-verb	Cette lettre m'est adressée.	This letter is addressed to me.
+lx-aerien-adj	le trafic aérien	air traffic
+lx-affaiblir-verb	La maladie l'a affaibli.	The illness weakened him.
+lx-affaire-noun	C'est une bonne affaire !	It's a good deal!
+lx-affaire-noun	C'est une affaire importante.	It's an important matter.
+lx-agenouiller-verb	Elle s'est agenouillée près de l'enfant.	She knelt down beside the child.
+lx-aide-noun	J'ai besoin d'aide.	I need help.
+lx-aide-noun	Merci pour votre aide.	Thank you for your help.
+lx-aider-verb	Tu peux m'aider ?	Can you help me?
+lx-aider-verb	J'aide mon frère à porter ses cartons.	I'm helping my brother carry his boxes.
+lx-aiguille-noun	une aiguille à coudre	a sewing needle
+lx-ailleurs-adv	Allons ailleurs.	Let's go somewhere else.
+lx-ailleurs-adv	nulle part ailleurs	nowhere else
+lx-aimer-verb	Je t'aime.	I love you.
+lx-aimer-verb	J'aime bien ce film.	I like this film.
+lx-ainsi-adv	Ainsi, tout le monde est content.	In this way, everyone is happy.
+lx-air-noun	Ouvre la fenêtre, on a besoin d'air.	Open the window, we need some air.
+lx-air-noun	l'air de la mer	sea air
+lx-allemand-adj	J’ai acheté une voiture allemande.	I've bought a German car.
+lx-allemand-adj	Elle est allemande.	She is German.
+lx-aller-noun	un aller simple pour Nice	a single ticket to Nice
+lx-allumer-verb	Tu peux allumer la lumière ?	Can you turn on the light?
+lx-allumer-verb	Elle a allumé une bougie.	She lit a candle.
+lx-allusion-noun	Il a fait allusion à son âge.	He made an allusion to his age.
+lx-ami-noun	C'est mon meilleur ami.	He's my best friend.
+lx-ami-noun	Elle est partie avec des amis.	She went away with friends.
+lx-amoureux-adj	Je suis amoureuse de lui.	I'm in love with him.
+lx-amoureux-adj	Il est tombé amoureux d'elle.	He fell in love with her.
+lx-ancien-adj	C'est mon ancien professeur.	He's my former teacher.
+lx-ancien-adj	une ville très ancienne	a very old city
+lx-angle-noun	un angle droit	a right angle
+lx-angle-noun	Le café est à l'angle de la rue.	The café is on the corner of the street.
+lx-anticiper-verb	Il faut anticiper les problèmes.	You have to anticipate problems.
+lx-apercevoir-verb	J'ai aperçu Marie dans la foule.	I caught sight of Marie in the crowd.
+lx-apercevoir-verb	Je me suis aperçu de mon erreur.	I noticed my mistake.
+lx-apparaitre-verb	Un message est apparu à l'écran.	A message appeared on the screen.
+lx-apprendre-verb	J'apprends le français.	I'm learning French.
+lx-apprendre-verb	Elle m'a appris à nager.	She taught me to swim.
+lx-apprentissage-noun	l'apprentissage du français	learning French
+lx-apprentissage-noun	Il est en apprentissage chez un boulanger.	He's doing an apprenticeship with a baker.
+lx-argent-noun	Je n'ai pas d'argent sur moi.	I have no money on me.
+lx-argument-noun	C'est un bon argument.	That's a good argument.
+lx-argument-noun	Son principal argument de vente, c'est le prix.	Its main selling point is the price.
+lx-arroser-verb	J'arrose les plantes tous les soirs.	I water the plants every evening.
+lx-assez-adv	Il n'y a pas assez de chaises.	There aren't enough chairs.
+lx-assez-adv	C'est assez loin.	It's quite far.
+lx-assister-verb	J'ai assisté à la réunion.	I attended the meeting.
+lx-assister-verb	Nous assistons au match.	We're attending the match.
+lx-assortir-verb	Elle assortit toujours son sac à ses chaussures.	She always matches her bag to her shoes.
+lx-athlete-noun	C'est une grande athlète.	She's a great athlete.
+lx-attacher-verb	Attachez votre ceinture.	Fasten your seat belt.
+lx-attacher-verb	Elle s'est attachée à ce chien.	She has become attached to that dog.
+lx-attaquer-verb	Le chien a attaqué le facteur.	The dog attacked the postman.
+lx-attendre-verb	J'attends le bus.	I'm waiting for the bus.
+lx-attendre-verb	Attends-moi !	Wait for me!
+lx-attirant-adj	Je le trouve très attirant.	I find him very attractive.
+lx-attraper-verb	Attrape la balle !	Catch the ball!
+lx-attraper-verb	J'ai attrapé un rhume.	I've caught a cold.
+lx-aussi-adv	Moi aussi.	Me too.
+lx-aussi-adv	Il est aussi grand que moi.	He is as tall as me.
+lx-automatique-adj	une porte automatique	an automatic door
+lx-autorise-adj	Le stationnement est autorisé.	Parking is allowed.
+lx-avant-noun	l'avant de la voiture	the front of the car
+lx-avec-adv	Il a pris mon parapluie et il est parti avec.	He took my umbrella and went off with it.
+lx-avec-adv	Ce n'est pas idéal, mais il faudra faire avec.	It's not ideal, but we'll have to make do.
+lx-aveu-noun	Il a fait des aveux complets.	He made a full confession.
+lx-avoir-verb	J'ai deux frères.	I have two brothers.
+lx-avoir-verb	Elle a une maison à la campagne.	She has a house in the country.
+lx-avouer-verb	J'avoue que j'ai eu peur.	I admit I was scared.
+lx-baisse-noun	une baisse des prix	a drop in prices
+lx-bataillon-noun	un bataillon de soldats	a battalion of soldiers
+lx-batiment-noun	Ce bâtiment est très ancien.	This building is very old.
+lx-battement-noun	des battements de cœur	heartbeats
+lx-bavard-adj	Ma voisine est très bavarde.	My neighbour is very chatty.
+lx-bazar-noun	Quel bazar dans ta chambre !	What a mess in your room!
+lx-bidon-adj	C'est une excuse bidon.	It's a phoney excuse.
+lx-bienvenu-noun	Vous êtes le bienvenu.	You're welcome here.
+lx-bienvenu-noun	Vous serez toujours les bienvenus ici.	You will always be welcome here.
+lx-bilan-noun	Il est temps de faire le bilan.	It's time to make an assessment.
+lx-billet-noun	un billet de train	a train ticket
+lx-billet-noun	Vous avez un billet de dix euros ?	Do you have a ten-euro note?
+lx-biologique-adj	des légumes biologiques	organic vegetables
+lx-bizarre-adj	C'est bizarre.	That's odd.
+lx-bizarre-adj	J'ai entendu un bruit bizarre.	I heard a strange noise.
+lx-bla-bla-noun	Son discours, c'est un blabla prétentieux pour présenter des banalités.	His speech is just pretentious waffle, dressing up platitudes.
+lx-blanc-noun	Le blanc est ma couleur préférée.	White is my favourite colour.
+lx-blanchir-verb	Ses cheveux ont blanchi.	His hair has turned white.
+lx-blanchir-verb	La neige a blanchi les toits.	The snow has whitened the roofs.
+lx-blesser-verb	Elle s'est blessée en tombant.	She injured herself when she fell.
+lx-blesser-verb	Je ne voulais pas te blesser.	I didn't want to hurt your feelings.
+lx-bloquer-verb	Un camion bloque la rue.	A lorry is blocking the street.
+lx-boisson-noun	Quelle est votre boisson préférée ?	What's your favourite drink?
+lx-bol-noun	un bol de lait	a bowl of milk
+lx-bol-noun	un bol de soupe	a bowl of soup
+lx-bon-adj	C'est une bonne idée.	That's a good idea.
+lx-bon-adj	C'est la bonne réponse.	That's the right answer.
+lx-borgne-adj	changer son cheval borgne pour un cheval aveugle	to change a one-eyed horse for a blind one
+lx-borgne-adj	Au royaume des aveugles, les borgnes sont rois.	In the land of the blind, the one-eyed man is king.
+lx-bosser-verb	Elle bosse dans un garage.	She works in a garage.
+lx-bosser-verb	Je dois bosser ce week-end.	I have to work this weekend.
+lx-botte-noun	des bottes en cuir	leather boots
+lx-botter-verb	Elle botte le ballon très loin.	She kicks the ball a long way.
+lx-bouffer-verb	On bouffe où ce soir ?	Where are we eating tonight?
+lx-bouffer-verb	J'ai la dalle, j'ai pas encore bouffé.	I'm famished, I haven't eaten yet.
+lx-bouteille-noun	une bouteille d'eau	a bottle of water
+lx-bouteille-noun	La bouteille est vide.	The bottle is empty.
+lx-braquage-noun	un braquage de banque	a bank robbery
+lx-break-noun	On fait un break ?	Shall we take a break?
+lx-breton-adj	une crêpe bretonne	a Breton crêpe
+lx-brique-noun	un mur de briques	a brick wall
+lx-brique-noun	une brique de lait	a milk carton
+lx-briser-verb	Le vase s'est brisé en tombant.	The vase broke when it fell.
+lx-briser-verb	Elle lui a brisé le cœur.	She broke his heart.
+lx-bruler-verb	Le gâteau a brûlé.	The cake has burnt.
+lx-bruler-verb	Je me suis brûlé la main.	I burned my hand.
+lx-brulure-noun	J'ai une brûlure à la main.	I have a burn on my hand.
+lx-calendrier-noun	Il y a un calendrier au mur.	There's a calendar on the wall.
+lx-calibre-noun	une arme de gros calibre	a large-calibre weapon
+lx-cambriolage-noun	Il y a eu un cambriolage dans l'immeuble.	There has been a burglary in the building.
+lx-camp-noun	On a monté le camp près du lac.	We set up camp near the lake.
+lx-capital-adj	C'est une étape capitale.	It's a crucial step.
+lx-caractere-noun	Il a un caractère difficile.	He has a difficult personality.
+lx-caractere-noun	caractère chinois	Chinese character
+lx-caravane-noun	On a passé l'été dans une caravane.	We spent the summer in a caravan.
+lx-carrement-adv	Il est carrément en colère.	He's really angry.
+lx-cas-noun	Dans ce cas, je reste.	In that case, I'm staying.
+lx-casse-pipe-noun	Ils vont au casse-pipe.	They're heading for certain death.
+lx-cassette-noun	une cassette vidéo	a video cassette
+lx-cauchemar-noun	J'ai fait un cauchemar.	I had a nightmare.
+lx-cauchemar-noun	C'était un rêve ou un cauchemar ?	Was it a dream or a nightmare?
+lx-cense-adj	Tu es censé être au travail !	You're supposed to be at work!
+lx-cense-adj	Je ne suis pas censé te le dire.	I'm not supposed to tell you.
+lx-centaine-noun	une centaine de personnes	about a hundred people
+lx-cercueil-noun	Ils ont porté le cercueil jusqu'à l'église.	They carried the coffin to the church.
+lx-cerner-verb	La police a cerné la maison.	The police surrounded the house.
+lx-certain-adj	J'en suis certain.	I'm certain of it.
+lx-certain-adj	un certain temps	a certain amount of time
+lx-chaine-noun	Pouvez-vous changer de chaîne, s'il vous plaît ?	Can you change the channel, please?
+lx-chaine-noun	une chaîne en or	a gold chain
+lx-chaleur-noun	La chaleur est insupportable.	The heat is unbearable.
+lx-chaleur-noun	Il craint la chaleur.	He can't stand the heat.
+lx-champignon-noun	une omelette aux champignons	a mushroom omelette
+lx-chance-noun	Bonne chance !	Good luck!
+lx-chance-noun	Tu as de la chance !	You're lucky!
+lx-change-noun	un bureau de change	a currency exchange
+lx-chapitre-noun	J'ai lu le premier chapitre.	I've read the first chapter.
+lx-charge-noun	Cette charge est trop lourde.	This load is too heavy.
+lx-chasser-verb	Le chat chasse les souris.	The cat hunts mice.
+lx-chauffage-noun	Tu peux allumer le chauffage ?	Can you turn on the heating?
+lx-chauffer-verb	Le four chauffe.	The oven is heating up.
+lx-chaussure-noun	J'ai perdu une chaussure.	I've lost a shoe.
+lx-chercher-verb	Je cherche du boulot.	I'm looking for some work.
+lx-chercher-verb	Je suis venu chercher mes clés.	I've come to pick up my keys.
+lx-chimique-adj	un produit chimique	a chemical product
+lx-chiot-noun	Elle a eu un chiot pour son anniversaire.	She got a puppy for her birthday.
+lx-choix-noun	Tu n'as pas le choix.	You have no choice.
+lx-choix-noun	Il y a beaucoup de choix.	There's a lot of choice.
+lx-chomage-noun	Il est au chômage depuis un an.	He's been out of work for a year.
+lx-chomeur-noun	Il est chômeur depuis six mois.	He has been unemployed for six months.
+lx-choper-verb	J'ai chopé un rhume.	I've caught a cold.
+lx-choper-verb	Il s’est fait choper par les flics en sortant de chez lui.	He was caught by the cops when he left his house.
+lx-chronique-adj	Elle souffre d'une maladie chronique.	She suffers from a chronic illness.
+lx-chute-noun	Il a fait une mauvaise chute.	He had a bad fall.
+lx-chute-noun	la chute des prix	the fall in prices
+lx-cible-noun	La flèche a touché la cible.	The arrow hit the target.
+lx-ciel-noun	Le ciel est bleu.	The sky is blue.
+lx-ciel-noun	Il n'y a pas un nuage dans le ciel.	There isn't a cloud in the sky.
+lx-cinema-noun	On va au cinéma ce soir ?	Shall we go to the cinema this evening?
+lx-cite-noun	Il a grandi dans une cité de banlieue.	He grew up on a housing estate in the suburbs.
+lx-clair-noun	un dîner au clair de lune	a dinner by moonlight
+lx-classique-adj	J'écoute surtout de la musique classique.	I mostly listen to classical music.
+lx-classique-adj	C'est une erreur classique.	It's a classic mistake.
+lx-cle-noun	Où sont mes clés ?	Where are my keys?
+lx-client-noun	Les clients sont contents.	The customers are happy.
+lx-cliquer-verb	Cliquez sur le bouton rouge.	Click on the red button.
+lx-clore-verb	Il a clos la réunion à midi.	He closed the meeting at noon.
+lx-coin-noun	La boulangerie est au coin de la rue.	The bakery is on the corner of the street.
+lx-coince-adj	La porte est coincée.	The door is stuck.
+lx-coince-adj	Il est un peu coincé.	He's a bit uptight.
+lx-coller-verb	Colle le timbre sur l'enveloppe.	Stick the stamp on the envelope.
+lx-combien-adv	C'est combien ?	How much is it?
+lx-combien-adv	Tu as combien de frères ?	How many brothers do you have?
+lx-commandement-noun	Il a pris le commandement du navire.	He took command of the ship.
+lx-commander-verb	Vous avez commandé ?	Have you ordered?
+lx-commander-verb	Ce n'est pas ce que j'avais commandé.	That's not what I'd ordered.
+lx-commencer-verb	Le film commence à huit heures.	The film starts at eight.
+lx-commencer-verb	Il commence à pleuvoir.	It's starting to rain.
+lx-commercant-noun	les commerçants du quartier	the local shopkeepers
+lx-commuer-verb	commuer la peine de quelqu'un	to commute someone's sentence
+lx-commun-adj	une salle commune	a common room
+lx-competence-noun	Ce travail demande des compétences en informatique.	This job requires computer skills.
+lx-complet-adj	L'hôtel est complet.	The hotel is full.
+lx-complet-adj	la liste complète	the complete list
+lx-complot-noun	une théorie du complot	a conspiracy theory
+lx-comporter-verb	Il s'est mal comporté.	He behaved badly.
+lx-comporter-verb	Le test comporte dix questions.	The test includes ten questions.
+lx-composition-noun	la composition de l'équipe	the make-up of the team
+lx-comprendre-verb	Je ne comprends pas.	I don't understand.
+lx-comprendre-verb	Tu comprends la question ?	Do you understand the question?
+lx-compris-adj	Tout est compris dans le prix.	Everything is included in the price.
+lx-compris-adj	C'est compris ?	Is that understood?
+lx-comptoir-noun	On a pris un café au comptoir.	We had a coffee at the counter.
+lx-concours-noun	Elle a gagné un concours de chant.	She won a singing competition.
+lx-concurrence-noun	Il y a beaucoup de concurrence dans ce secteur.	There's a lot of competition in this sector.
+lx-condamner-verb	Il a été condamné à deux ans de prison.	He was sentenced to two years in prison.
+lx-condition-noun	à une condition	on one condition
+lx-condition-noun	Il est en bonne condition physique.	He's in good physical condition.
+lx-condoleance-noun	Toutes mes condoléances.	My sincere condolences.
+lx-conduite-noun	J'ai été puni pour ma mauvaise conduite.	I was punished for my bad behaviour.
+lx-conduite-noun	Elle prend des leçons de conduite.	She's taking driving lessons.
+lx-confiance-noun	J'ai confiance en toi.	I trust you.
+lx-confiance-noun	C'est une question de confiance.	It's a matter of trust.
+lx-confier-verb	Elle m'a confié un secret.	She confided a secret to me.
+lx-confier-verb	Je te confie mes clés.	I'm entrusting my keys to you.
+lx-confondre-verb	Je confonds toujours les deux jumeaux.	I always confuse the two twins.
+lx-confondre-verb	Vous me confondez avec quelqu'un d'autre.	You're confusing me with someone else.
+lx-connaissance-noun	Il a une bonne connaissance de l'anglais.	He has a good knowledge of English.
+lx-connaissance-noun	C'est une vieille connaissance.	He's an old acquaintance.
+lx-connaitre-verb	Je connais bien Paris.	I know Paris well.
+lx-connaitre-verb	Vous connaissez un bon restaurant dans le coin ?	Do you know a good restaurant around here?
+lx-conseiller-verb	Qu'est-ce que vous me conseillez ?	What do you advise?
+lx-conseiller-verb	Je te conseille ce restaurant.	I recommend this restaurant.
+lx-consequence-noun	Cette erreur a eu de graves conséquences.	That mistake had serious consequences.
+lx-conserver-verb	À conserver au frais.	Keep in a cool place.
+lx-consommation-noun	la consommation d'électricité	electricity consumption
+lx-consommer-verb	à consommer avec modération	consume in moderation
+lx-contagieux-adj	une maladie contagieuse	a contagious disease
+lx-contenir-verb	Cette boîte contient de vieilles photos.	This box contains old photos.
+lx-contenir-verb	Cette salle peut contenir deux cents personnes.	This room can hold two hundred people.
+lx-contenter-verb	Il se contente de peu.	He is content with little.
+lx-contraire-noun	C'est le contraire.	It's the opposite.
+lx-contraire-noun	Le contraire de « grand », c'est « petit ».	The opposite of “big” is “small”.
+lx-contrevenir-verb	contrevenir à un règlement	to contravene a rule
+lx-contribuer-verb	Chacun a contribué au projet.	Everyone contributed to the project.
+lx-convaincre-verb	Ses arguments ont convaincu le jury.	Her arguments convinced the jury.
+lx-convaincre-verb	J'ai essayé de la convaincre de venir.	I tried to persuade her to come.
+lx-convenir-verb	Cette date me convient.	That date suits me.
+lx-convenir-verb	Nous avons convenu d'un prix.	We agreed on a price.
+lx-convention-noun	la convention sur l’avenir de l’Europe	the convention on the future of Europe
+lx-convertir-verb	convertir des euros en dollars	to convert euros into dollars
+lx-convertir-verb	Elle s'est convertie à l'islam.	She converted to Islam.
+lx-cool-adj	C'est cool !	That's cool!
+lx-cool-adj	Ton frère est vraiment cool.	Your brother is really cool.
+lx-cop-noun	Tu travailles avec les cops de Gatineau ?	Do you work with the Gatineau cops?	qc
+lx-coquette-noun	C'est une vraie coquette.	She's such a flirt.
+lx-correspondance-noun	J'ai raté ma correspondance à Lyon.	I missed my connection in Lyon.
+lx-correspondre-verb	La description correspond à la photo.	The description matches the photo.
+lx-couler-verb	Ton nez coule.	Your nose is running.
+lx-couler-verb	Le bateau a coulé.	The boat sank.
+lx-couper-verb	Tu peux couper le pain ?	Can you cut the bread?
+lx-couper-verb	J'ai besoin de me faire couper les cheveux.	I need to get my hair cut.
+lx-courage-noun	Il faut du courage pour dire ça.	It takes courage to say that.
+lx-couramment-adv	Elle parle couramment l'espagnol.	She speaks Spanish fluently.
+lx-cours-noun	J'ai cours de français à dix heures.	I have a French class at ten.
+lx-cout-noun	le coût de la vie	the cost of living
+lx-couter-verb	Ça coûte combien ?	How much does it cost?
+lx-couter-verb	Il coûte dix-huit euros.	It costs eighteen euros.
+lx-crampe-noun	J'ai une crampe au mollet.	I have a cramp in my calf.
+lx-crime-noun	C'est un crime puni par la loi.	It's a crime punished by law.
+lx-crochet-noun	Il a accroché son manteau au crochet.	He hung his coat on the hook.
+lx-crochet-noun	On a fait un crochet par Lyon.	We made a detour via Lyon.
+lx-croire-verb	Je ne te crois pas.	I don't believe you.
+lx-croire-verb	Je crois que c'est vrai.	I believe that it is true.
+lx-croiser-verb	Il croise les bras.	He folds his arms.
+lx-croiser-verb	Je l'ai croisé dans la rue ce matin.	I bumped into him in the street this morning.
+lx-cueillir-verb	On a cueilli des pommes.	We picked some apples.
+lx-cuisine-noun	Papa est dans la cuisine.	Dad is in the kitchen.
+lx-cuisine-noun	J'adore la cuisine italienne.	I love Italian cooking.
+lx-cuisiner-verb	J'adore cuisiner pour mes amis.	I love cooking for my friends.
+lx-cuisiner-verb	Tu cuisines souvent ?	Do you cook often?
+lx-cuivre-noun	une casserole en cuivre	a copper saucepan
+lx-culture-noun	Je m'intéresse à la culture française.	I'm interested in French culture.
+lx-culture-noun	la culture du riz	rice growing
+lx-curieux-adj	Les enfants sont curieux.	Children are curious.
+lx-cycle-noun	le cycle des saisons	the cycle of the seasons
+lx-danse-noun	Elle prend des cours de danse.	She takes dance classes.
+lx-deces-noun	la date du décès	the date of death
+lx-dechainer-verb	Son discours a déchaîné la colère de la foule.	His speech unleashed the anger of the crowd.
+lx-dechet-noun	Jetez vos déchets à la poubelle.	Put your rubbish in the bin.
+lx-decider-verb	J'ai décidé d'aller à Paris pour l'été.	I decided to go to Paris for the summer.
+lx-decider-verb	C'est toi qui décides.	You decide.
+lx-declarer-verb	Il a déclaré qu'il partait.	He declared that he was leaving.
+lx-decoller-verb	L'avion décolle à midi.	The plane takes off at noon.
+lx-decoller-verb	Cela m'a pris beaucoup de temps de décoller toutes les affiches.	It took me a long time to unstick all the posters.
+lx-deconner-verb	Arrête de déconner !	Stop messing around!
+lx-decouverte-noun	C'est une découverte importante.	It's an important discovery.
+lx-decu-adj	Je suis très déçu.	I'm very disappointed.
+lx-decu-adj	Je suis déçu qu'elle ne vienne pas.	I'm disappointed she isn't coming.
+lx-degat-noun	La tempête a fait beaucoup de dégâts.	The storm did a lot of damage.
+lx-degenerer-verb	La discussion a vite dégénéré.	The discussion quickly got out of hand.
+lx-degueulasse-adj	C'est dégueulasse !	That's disgusting!
+lx-dehors-adv	Les enfants jouent dehors.	The children are playing outside.
+lx-dehors-adv	Il fait froid dehors.	It's cold outside.
+lx-deja-adv	As-tu déjà visité la Suisse ?	Have you visited Switzerland before?
+lx-deja-adv	Le train est déjà parti.	The train has already left.
+lx-delai-noun	On m'a donné un délai de deux semaines.	I was given a deadline of two weeks.
+lx-delicat-adj	C'est une question délicate.	It's a delicate question.
+lx-demain-adv	On se voit demain.	See you tomorrow.
+lx-demain-adv	Demain, c'est dimanche.	Tomorrow is Sunday.
+lx-demande-noun	une demande d'emploi	a job application
+lx-demande-noun	à la demande de mon père	at my father's request
+lx-demander-verb	Demande à ton frère.	Ask your brother.
+lx-demander-verb	Je peux te demander quelque chose ?	Can I ask you something?
+lx-demarrer-verb	Démarre la voiture !	Start the car!
+lx-demarrer-verb	Fais démarrer la voiture !	Get the car started!
+lx-demenager-verb	Ils déménagent samedi.	They're moving on Saturday.
+lx-demenager-verb	On a déménagé à Nice.	We moved to Nice.
+lx-demi-adj	Il a trois ans et demi.	He's three and a half.
+lx-demi-noun	Le demi de mêlée a marqué un essai.	The scrum half scored a try.
+lx-demi-noun	Un demi, s'il vous plaît !	A glass of beer, please!	fr
+lx-demissionner-verb	Elle a démissionné hier.	She resigned yesterday.
+lx-demontrer-verb	L'étude démontre que le sommeil est essentiel.	The study demonstrates that sleep is essential.
+lx-denoncer-verb	Il a dénoncé son voisin à la police.	He reported his neighbour to the police.
+lx-depanner-verb	Tu peux me dépanner ?	Can you help me out?
+lx-deposer-verb	Déposez vos sacs ici.	Put your bags down here.
+lx-deposer-verb	Dépose-moi à la gare.	Drop me off at the station.
+lx-depression-noun	Elle souffre de dépression.	She suffers from depression.
+lx-dernier-adj	Il est parti le mois dernier.	He left last month.
+lx-dernier-adj	C'est mon dernier jour ici.	It's my last day here.
+lx-deroger-verb	Il a dérogé à son habitude de se retirer à huit heures.	He broke his habit of retiring at eight o'clock.
+lx-descendre-verb	Je descends au prochain arrêt.	I'm getting off at the next stop.
+lx-descendre-verb	Tu descends ? On t'attend.	Are you coming down? We're waiting for you.
+lx-desirer-verb	Elle désire apprendre l'italien.	She wants to learn Italian.
+lx-desirer-verb	Tout le monde désire être heureux.	Everyone wants to be happy.
+lx-desoler-verb	Cette nouvelle me désole.	This news upsets me.
+lx-dessin-noun	Elle fait de très beaux dessins.	She does very beautiful drawings.
+lx-dessus-adv	Il y a une chaise, mais ne t'assieds pas dessus.	There's a chair, but don't sit on it.
+lx-detenir-verb	Il détient le record du monde.	He holds the world record.
+lx-detourner-verb	À cause de la météo, notre vol a été détourné sur Marseille.	Our flight has been redirected to Marseille due to the weather.
+lx-detruire-verb	Le feu a détruit la maison.	The fire destroyed the house.
+lx-deuil-noun	Elle est en deuil.	She is in mourning.
+lx-devant-adv	Mets-toi devant !	Stand in front!
+lx-devant-adv	Je marche devant.	I'm walking in front.
+lx-devoir-noun	Tu as fait tes devoirs ?	Have you done your homework?
+lx-devoir-noun	C'est mon devoir.	It's my duty.
+lx-devouer-verb	Elle se dévoue à ses patients.	She devotes herself to her patients.
+lx-diabete-noun	Elle a du diabète.	She has diabetes.
+lx-difference-noun	Quelle est la différence ?	What's the difference?
+lx-difficile-adj	C'est une question difficile.	It's a difficult question.
+lx-difficile-adj	Le français, c'est difficile ?	Is French difficult?
+lx-difficulte-noun	Elle lit sans difficulté.	She reads without difficulty.
+lx-diplomatique-adj	les relations diplomatiques	diplomatic relations
+lx-dire-verb	Elle dit toujours la vérité.	She always tells the truth.
+lx-dire-verb	Il lui a dit de partir.	He told him to go away.
+lx-directeur-adj	idée directrice	guiding idea
+lx-discours-noun	Le président a fait un long discours.	The president gave a long speech.
+lx-disputer-verb	Ils se disputent tout le temps.	They argue all the time.
+lx-distance-noun	Quelle est la distance entre Paris et Lyon ?	What's the distance between Paris and Lyon?
+lx-distinguer-verb	Je n'arrive pas à les distinguer.	I can't distinguish between them.
+lx-distinguer-verb	On distingue la côte au loin.	You can make out the coast in the distance.
+lx-dodo-noun	Allez, au dodo !	Come on, time to sleep!
+lx-doigt-noun	Elle s'est coupé le doigt.	She cut her finger.
+lx-doigt-noun	Elle a mis un doigt de pied dans l'eau.	She put a toe in the water.
+lx-dommage-noun	C'est dommage !	That's a pity!
+lx-dommage-noun	Le vent a causé des dommages.	The wind caused some damage.
+lx-donneur-noun	un donneur de sang	a blood donor
+lx-double-adj	une chambre double	a double room
+lx-doubler-verb	Le prix a doublé.	The price has doubled.
+lx-doute-noun	Il n'y a aucun doute.	There's no doubt.
+lx-douter-verb	J'en doute.	I doubt it.
+lx-douter-verb	Je doute qu'il vienne.	I doubt he'll come.
+lx-drole-adj	C'est très drôle !	That's very funny!
+lx-drole-adj	Elle est vraiment drôle.	She's really funny.
+lx-durer-verb	Un match de football dure 90 minutes.	A football match lasts 90 minutes.
+lx-durer-verb	Ça va durer longtemps ?	Is it going to last long?
+lx-eau-noun	Un verre d'eau, s'il vous plaît.	A glass of water, please.
+lx-eau-noun	L'eau est froide.	The water is cold.
+lx-ecart-noun	Il y a dix ans d'écart entre eux.	There's a ten-year gap between them.
+lx-echanger-verb	On a échangé nos numéros de téléphone.	We exchanged phone numbers.
+lx-echapper-verb	Il a échappé à la police.	He escaped from the police.
+lx-echec-noun	Ce projet est un échec.	This project is a failure.
+lx-echec-noun	Il a peur de l'échec.	He's afraid of failure.
+lx-echouer-verb	Il a échoué à son examen.	He failed his exam.
+lx-eclairer-verb	Cette lampe éclaire bien la pièce.	This lamp lights up the room well.
+lx-eclat-noun	l'éclat du soleil	the brightness of the sun
+lx-eclat-noun	des éclats de verre	fragments of glass
+lx-economie-noun	l'économie du pays	the country's economy
+lx-ecouler-verb	Trois mois se sont écoulés.	Three months have passed.
+lx-ecouler-verb	Ils ont écoulé tout leur stock.	They have sold off all their stock.
+lx-ecouteur-noun	J'ai perdu mes écouteurs.	I've lost my headphones.
+lx-ecrire-verb	Tu écris très bien.	You write very well.
+lx-ecrire-verb	J'écris un message à ma sœur.	I'm writing a message to my sister.
+lx-effort-noun	Fais un petit effort !	Make a little effort!
+lx-egarer-verb	J'ai égaré mes clés.	I've misplaced my keys.
+lx-egratignure-noun	Il s'en est sorti sans une égratignure.	He came out of it without a scratch.
+lx-ejecter-verb	Il s'est fait éjecter du bar.	He got ejected from the bar.
+lx-elu-noun	les élus locaux	local politicians
+lx-embaucher-verb	L'usine embauche.	The factory is hiring.
+lx-embrouiller-verb	Tu m'embrouilles avec tes explications !	You're confusing me with your explanations!
+lx-embuscade-noun	Les soldats sont tombés dans une embuscade.	The soldiers fell into an ambush.
+lx-emission-noun	C'est mon émission préférée.	It's my favourite programme.
+lx-emploi-noun	Il cherche un emploi.	He's looking for a job.
+lx-emprunter-verb	Je peux emprunter ton vélo ?	Can I borrow your bike?
+lx-emprunter-verb	J'ai emprunté un livre à la bibliothèque.	I borrowed a book from the library.
+lx-encourager-verb	Mes parents m'ont toujours encouragé.	My parents have always encouraged me.
+lx-endormi-adj	Le bébé est endormi.	The baby is asleep.
+lx-endroit-noun	C'est un bel endroit.	It's a beautiful place.
+lx-endroit-noun	Je connais un endroit tranquille.	I know a quiet spot.
+lx-energie-noun	Je n'ai plus d'énergie.	I have no energy left.
+lx-energie-noun	l'énergie solaire	solar energy
+lx-enfantin-adj	un jeu enfantin	a children's game
+lx-enlever-verb	Enlève tes chaussures, s'il te plaît.	Take off your shoes, please.
+lx-ennemi-noun	C'est mon pire ennemi.	He's my worst enemy.
+lx-ennuyer-verb	Je m'ennuie.	I'm bored.
+lx-ennuyer-verb	Ce film m'a ennuyé.	That film bored me.
+lx-enseigner-verb	Elle enseigne l'anglais à des enfants.	She teaches English to children.
+lx-ensemble-noun	L'ensemble du groupe est d'accord.	The whole group agrees.
+lx-entamer-verb	Ils ont entamé les négociations.	They have started the negotiations.
+lx-entamer-verb	Le pain est déjà entamé.	The loaf has already been cut into.
+lx-entendre-verb	Je vous entends mal.	I can't hear you very well.
+lx-entendre-verb	Tu entends ce bruit ?	Can you hear that noise?
+lx-entier-adj	Il a mangé un gâteau entier.	He ate a whole cake.
+lx-entier-adj	dans le monde entier	throughout the entire world
+lx-entrainer-verb	Il entraîne une équipe de football.	He coaches a football team.
+lx-entreprise-noun	Elle travaille dans une grande entreprise.	She works for a big company.
+lx-entrer-verb	Entrez, la porte est ouverte.	Come in, the door is open.
+lx-entrer-verb	Il est entré dans la salle.	He entered the room.
+lx-envahir-verb	Les fourmis ont envahi la cuisine.	Ants have invaded the kitchen.
+lx-environ-adv	Il y a environ vingt personnes.	There are about twenty people.
+lx-environ-adv	C'est à environ dix kilomètres.	It's about ten kilometres away.
+lx-epargner-verb	Ils épargnent pour acheter une maison.	They're saving to buy a house.
+lx-epicerie-noun	Il y a une épicerie au coin de la rue.	There's a grocery shop on the corner of the street.
+lx-epinard-noun	Je déteste les épinards.	I hate spinach.
+lx-epoque-noun	À cette époque, je vivais à Lyon.	At that time, I was living in Lyon.
+lx-eprouver-verb	Elle éprouve beaucoup de joie.	She feels great joy.
+lx-erreur-noun	C'est une erreur.	It's a mistake.
+lx-erreur-noun	Il y a une erreur dans l'addition.	There's an error in the bill.
+lx-esclavage-noun	l'abolition de l'esclavage	the abolition of slavery
+lx-espace-noun	Je manque d'espace.	I'm short on space.
+lx-espace-noun	un voyage dans l'espace	a journey into space
+lx-espagnol-noun	J'apprends l'espagnol.	I'm learning Spanish.
+lx-essayer-verb	Je peux essayer ces chaussures ?	Can I try on these shoes?
+lx-essayer-verb	J'essaie de comprendre.	I'm trying to understand.
+lx-essentiel-adj	L'eau est essentielle à la vie.	Water is essential to life.
+lx-etage-noun	un immeuble de dix étages	a ten-storey building
+lx-etendre-verb	Elle a étendu une nappe sur l'herbe.	She spread a cloth on the grass.
+lx-eternite-noun	Ça a duré une éternité.	It lasted an eternity.
+lx-etiquette-noun	Regarde le prix sur l'étiquette.	Look at the price on the label.
+lx-etonner-verb	Ça m'étonne.	That surprises me.
+lx-etonner-verb	Sa réponse nous a étonnés.	His answer surprised us.
+lx-etrangler-verb	Il s'est étranglé de rire.	He choked with laughter.
+lx-etre-verb	Elle est française.	She is French.
+lx-etre-verb	Nous sommes à la maison.	We are at home.
+lx-etroit-adj	une rue étroite	a narrow street
+lx-evident-adj	C'est évident !	It's obvious!
+lx-evoluer-verb	La situation évolue vite.	The situation is changing fast.
+lx-exagerer-verb	Tu exagères !	You're exaggerating!
+lx-exagerer-verb	Je n'ai rien dit quand c'était seulement un peu de jalousie, mais là, tu exagères vraiment.	I didn't say anything when it was just a bit of jealousy, but now you're really going too far.
+lx-examen-noun	J'ai un examen demain.	I have an exam tomorrow.
+lx-examen-noun	un examen médical	a medical examination
+lx-exces-noun	un excès de sucre	an excess of sugar
+lx-exces-noun	une amende pour excès de vitesse	a fine for speeding
+lx-exemple-noun	Vous avez un exemple ?	Do you have an example?
+lx-exercice-noun	Faites l'exercice numéro trois.	Do exercise number three.
+lx-exercice-noun	Le médecin m'a dit de faire de l'exercice.	The doctor told me to do some exercise.
+lx-exiger-verb	Ce travail exige de la patience.	This job requires patience.
+lx-experience-noun	Elle a beaucoup d'expérience.	She has a lot of experience.
+lx-experience-noun	une expérience scientifique	a scientific experiment
+lx-expert-noun	C'est un expert en vin.	He's an expert on wine.
+lx-expliquer-verb	Tu peux m'expliquer ?	Can you explain it to me?
+lx-expres-adv	Je ne l'ai pas fait exprès.	I didn't do it on purpose.
+lx-exprimer-verb	Elle a du mal à s'exprimer en anglais.	She has trouble expressing herself in English.
+lx-extreme-adj	Il fait un froid extrême.	The cold is extreme.
+lx-facile-adj	C'est facile !	It's easy!
+lx-facile-adj	Un exercice facile.	An easy exercise.
+lx-faible-adj	Il est encore faible.	He is still weak.
+lx-faillir-verb	J'ai failli tomber.	I almost fell.
+lx-faillir-verb	Tu as failli à ta mission.	You failed your mission.
+lx-faire-verb	Qu'est-ce que tu fais ?	What are you doing?
+lx-faire-verb	Je fais la vaisselle.	I'm doing the washing-up.
+lx-familial-adj	une réunion familiale	a family gathering
+lx-fantoche-noun	gouvernement fantoche	puppet government
+lx-fantoche-noun	un État fantoche	a puppet state
+lx-fantome-noun	Tu crois aux fantômes ?	Do you believe in ghosts?
+lx-fatigue-noun	Je tombe de fatigue.	I'm dropping with tiredness.
+lx-faute-noun	une faute d'orthographe	a spelling mistake
+lx-faute-noun	C'est ma faute.	It's my fault.
+lx-feu-adj	Elle était la sœur de feu Jean Dupont.	She was the sister of the late Jean Dupont.
+lx-feu-noun	Le feu est rouge, arrête-toi.	The traffic light is red, stop.
+lx-feu-noun	On a fait un feu sur la plage.	We made a fire on the beach.
+lx-fidele-adj	un client fidèle	a loyal customer
+lx-fidele-adj	Le chien était toujours fidèle à son maître.	The dog was always loyal to his owner.
+lx-fier-verb	Je me fie à lui.	I trust him.
+lx-figure-noun	Elle s'est lavé la figure.	She washed her face.
+lx-fil-noun	Il me faut du fil et une aiguille.	I need a needle and thread.
+lx-fille-noun	Cette fille est dans ma classe.	That girl is in my class.
+lx-fille-noun	Ils ont deux filles.	They have two daughters.
+lx-fini-adj	C'est fini !	It's finished!
+lx-finir-verb	J'ai fini mes devoirs.	I've finished my homework.
+lx-finir-verb	Le film finit à dix heures.	The film finishes at ten.
+lx-fleur-noun	Il m'a offert des fleurs.	He gave me flowers.
+lx-fleur-noun	Quelle jolie fleur !	What a pretty flower!
+lx-fleuve-noun	La Seine est un fleuve.	The Seine is a river.
+lx-fleuve-noun	L'Amazone est un fleuve d'Amérique du Sud.	The Amazon is a river in South America.
+lx-flot-noun	J'ai reçu un flot de lettres.	I received a flood of letters.
+lx-flotte-noun	une flotte de taxis	a fleet of taxis
+lx-fluide-noun	un fluide corporel	a body fluid
+lx-flute-noun	Elle joue de la flûte.	She plays the flute.
+lx-fonction-noun	Quelle est la fonction de ce bouton ?	What's the function of this button?
+lx-fond-noun	Bien sûr, les cabines sont au fond.	Of course, the fitting rooms are at the back.
+lx-fond-noun	au fond du lac	at the bottom of the lake
+lx-foot-noun	Il regarde le foot à la télé.	He watches football on TV.
+lx-foot-noun	Elle joue au foot.	She plays football.
+lx-football-noun	Il joue au football le samedi.	He plays football on Saturdays.
+lx-formation-noun	Elle suit une formation d'infirmière.	She's doing her training as a nurse.
+lx-fort-adj	Il est très fort.	He is very strong.
+lx-fort-adj	Je voudrais un café bien fort.	I'd like a nice strong coffee.
+lx-fortement-adv	Je vous le déconseille fortement.	I strongly advise against it.
+lx-fortune-noun	Cette maison coûte une fortune.	That house costs a fortune.
+lx-foudre-noun	La foudre est tombée sur un arbre.	Lightning struck a tree.
+lx-foudre-noun	C'était le coup de foudre.	It was love at first sight.
+lx-fourchette-noun	Pourriez-vous m'apporter une fourchette ?	Could you bring me a fork?
+lx-fourchette-noun	Il manque une fourchette sur la table.	There's a fork missing on the table.
+lx-fourmi-noun	Une fourmi m'a piqué.	An ant bit me.
+lx-fourmi-noun	J'ai des fourmis dans les jambes.	I have pins and needles in my legs.
+lx-fragile-adj	Attention, c'est fragile !	Careful, it's fragile!
+lx-frais-adj	Ces légumes sont très frais.	These vegetables are very fresh.
+lx-frais-adj	une boisson bien fraîche	a nice cool drink
+lx-franc-adj	Sois franc avec moi.	Be frank with me.
+lx-franc-noun	Ça coûtait dix francs.	It cost ten francs.
+lx-francais-adj	Elle est française.	She is French.
+lx-francais-adj	Il parle très bien le français.	He speaks French very well.
+lx-franchir-verb	Elle a franchi la ligne d'arrivée.	She crossed the finish line.
+lx-franchir-verb	Des milliers de camions franchissent la frontière chaque jour.	Thousands of trucks cross the border every day.
+lx-frapper-verb	On frappe à la porte.	Someone is knocking at the door.
+lx-frapper-verb	Il a frappé la balle très fort.	He hit the ball very hard.
+lx-frere-noun	J'ai un frère et une sœur.	I have a brother and a sister.
+lx-frere-noun	Mon frère n'a rien fait.	My brother didn't do anything.
+lx-futur-noun	On ne peut pas prédire le futur.	You can't predict the future.
+lx-gachis-noun	Quel gâchis !	What a waste!
+lx-gamme-noun	Ils ont une large gamme de produits.	They have a wide range of products.
+lx-gamme-noun	Elle fait ses gammes au piano.	She is playing her scales on the piano.
+lx-garder-verb	Tu peux garder le livre.	You can keep the book.
+lx-garder-verb	Elle garde toutes ses vieilles lettres.	She keeps all her old letters.
+lx-gauche-noun	C'est à gauche.	It's on the left.
+lx-gauche-noun	à votre gauche	to your left
+lx-gens-noun	Il y a beaucoup de gens dans la rue.	There are a lot of people in the street.
+lx-gens-noun	Ces gens sont très gentils.	Those people are very kind.
+lx-gentil-adj	Elle est très gentille.	She is very kind.
+lx-gentil-adj	C'est gentil, merci !	That's kind of you, thank you!
+lx-girafe-noun	La girafe a un très long cou.	The giraffe has a very long neck.
+lx-glisser-verb	Attention, ça glisse !	Careful, it's slippery!
+lx-glisser-verb	J'ai glissé sur la glace.	I slipped on the ice.
+lx-gout-noun	Je n'aime pas le goût du café.	I don't like the taste of coffee.
+lx-gout-noun	Ils ont le même goût musical.	They have the same taste in music.
+lx-gouter-verb	Goûte cette sauce, elle est délicieuse.	Taste this sauce, it's delicious.
+lx-gouter-verb	Cette tarte goûte la cannelle.	This pie tastes like cinnamon.	qc
+lx-gouvernement-noun	Le gouvernement a changé.	The government has changed.
+lx-grammaire-noun	un exercice de grammaire	a grammar exercise
+lx-grandir-verb	Vous avez grandi où ?	Where did you grow up?
+lx-grandir-verb	Les enfants grandissent vite.	Children grow up fast.
+lx-gratuit-adj	L'entrée est gratuite.	Admission is free of charge.
+lx-gravite-noun	la gravité de la situation	the gravity of the situation
+lx-gre-noun	Elle est partie de son plein gré.	She left of her own free will.
+lx-greve-noun	Les enseignants sont en grève.	The teachers are on strike.
+lx-griffe-noun	Le chat a sorti ses griffes.	The cat got its claws out.
+lx-grille-noun	La grille du parc est fermée.	The park gate is closed.
+lx-gros-adj	Il a un gros chien.	He has a big dog.
+lx-gros-adj	C'est un gros problème.	It's a big problem.
+lx-gros-noun	Le gros du travail est fait.	The bulk of the work is done.
+lx-guere-adv	Il ne mange guère.	He hardly eats.
+lx-guerir-verb	Ce médicament l'a guéri.	This medicine cured him.
+lx-guerir-verb	Il va guérir.	He's going to recover.
+lx-guise-noun	Fais à ta guise.	Do as you like.
+lx-guise-noun	J'utilise ce pot en guise de vase.	I use this jar as a vase.
+lx-habituer-verb	Je me suis habitué au froid.	I've got used to the cold.
+lx-haine-noun	un regard plein de haine	a look full of hatred
+lx-hauteur-noun	Quelle est la hauteur de la tour ?	What's the height of the tower?
+lx-heros-noun	C'est le héros du film.	He's the hero of the film.
+lx-hesiter-verb	N'hésitez pas à me contacter.	Don't hesitate to contact me.
+lx-hesiter-verb	J'hésite entre les deux.	I'm hesitating between the two.
+lx-hetero-adj	Il est hétéro.	He's straight.
+lx-heureux-adj	Je suis très heureux ici.	I'm very happy here.
+lx-heureux-adj	Ils sont heureux ensemble.	They are happy together.
+lx-historique-adj	un monument historique	a historic monument
+lx-honnete-adj	Sois honnête avec moi.	Be honest with me.
+lx-honteux-adj	Il était honteux de son erreur.	He was ashamed of his mistake.
+lx-honteux-adj	C'est honteux !	It's shameful!
+lx-humain-adj	le corps humain	the human body
+lx-humain-adj	C'est humain.	It's only human.
+lx-humanite-noun	l'histoire de l'humanité	the history of humanity
+lx-illuminer-verb	La lune illumine le jardin.	The moon lights up the garden.
+lx-imaginaire-adj	un ami imaginaire	an imaginary friend
+lx-immeuble-noun	J'habite dans un vieil immeuble.	I live in an old apartment building.
+lx-important-adj	Il est important de se brosser les dents.	It is important to brush your teeth.
+lx-important-adj	Une partie importante du budget va au loyer.	A large part of the budget goes on rent.
+lx-importer-verb	Peu importe.	It doesn't matter.
+lx-importer-verb	La France importe du café.	France imports coffee.
+lx-imposer-verb	Je ne veux pas t'imposer mon choix.	I don't want to impose my choice on you.
+lx-impossible-adj	C'est impossible !	That's impossible!
+lx-impossible-adj	Cet enfant est impossible !	This kid is unbearable!
+lx-incendier-verb	La voiture a été incendiée.	The car was set on fire.
+lx-incorrect-adj	La réponse est incorrecte.	The answer is incorrect.
+lx-inculper-verb	Il a été inculpé de vol.	He has been charged with theft.
+lx-information-noun	Je cherche des informations sur les horaires.	I'm looking for information about the timetable.
+lx-information-noun	C'est une information importante.	That's an important piece of information.
+lx-informer-verb	Je vous informerai demain.	I'll inform you tomorrow.
+lx-inondation-noun	La pluie a provoqué des inondations.	The rain caused floods.
+lx-inspirer-verb	Inspirez, puis expirez.	Breathe in, then breathe out.
+lx-inspirer-verb	Ce voyage m'a inspiré.	That trip inspired me.
+lx-instant-noun	Un instant, s'il vous plaît.	One moment, please.
+lx-instant-noun	Attends un instant.	Wait a moment.
+lx-instrument-noun	Tu joues d'un instrument ?	Do you play an instrument?
+lx-intelligence-noun	l'intelligence artificielle	artificial intelligence
+lx-intention-noun	Je n'ai pas l'intention de partir.	I have no intention of leaving.
+lx-interessant-adj	C'est un livre très intéressant.	It's a very interesting book.
+lx-interessant-adj	C'est intéressant, ton travail ?	Is your job interesting?
+lx-interesser-verb	Ça ne m'intéresse pas.	That doesn't interest me.
+lx-interesser-verb	Elle s'intéresse à l'histoire.	She's interested in history.
+lx-internet-noun	Je l'ai trouvé sur internet.	I found it on the internet.
+lx-interpretation-noun	C'est une question d'interprétation.	It's a matter of interpretation.
+lx-intestin-noun	gros intestin	large intestine
+lx-intestin-noun	intestin grêle	small intestine
+lx-invasion-noun	une invasion de fourmis	an invasion of ants
+lx-involontairement-adv	Il a renversé le vase involontairement.	He knocked the vase over unintentionally.
+lx-isolement-noun	Elle souffre de son isolement.	She suffers from her isolation.
+lx-ivre-adj	Il est complètement ivre.	He's completely drunk.
+lx-ivre-adj	ivre de bonheur	drunk with happiness
+lx-jaloux-adj	Elle est jalouse de sa sœur.	She's jealous of her sister.
+lx-jamais-adv	Il ne boit jamais de café.	He never drinks coffee.
+lx-jamais-adv	Elle est plus belle que jamais.	She is more beautiful than ever.
+lx-jambe-noun	J'ai mal à la jambe.	My leg hurts.
+lx-joindre-verb	Je joins le contrat à ce message.	I'm attaching the contract to this message.
+lx-joindre-verb	L'Yonne se joint à la Seine à Montereau.	The Yonne joins the Seine at Montereau.
+lx-jouer-verb	Les enfants jouent dans le jardin.	The children are playing in the garden.
+lx-jouer-verb	Tu veux jouer avec moi ?	Do you want to play with me?
+lx-jouir-verb	Elle jouit d'une bonne santé.	She enjoys good health.
+lx-judiciaire-adj	le système judiciaire	the judicial system
+lx-juger-verb	Ne juge pas trop vite.	Don't judge too quickly.
+lx-jurer-verb	Je te jure que c'est vrai.	I swear it's true.
+lx-justement-adv	C'est justement ce que je voulais dire.	That's exactly what I meant.
+lx-justifier-verb	Rien ne justifie une telle violence.	Nothing justifies such violence.
+lx-la-adv	Je t'attendrai là.	I'll wait for you there.
+lx-la-adv	Je suis toujours là.	I'm still here.
+lx-la-bas-adv	Ma maison est là-bas.	My house is over there.
+lx-la-bas-adv	N'allez pas là-bas, c'est dangereux.	Don't go over there, it's dangerous.
+lx-laid-adj	Ce bâtiment est vraiment laid.	This building is really ugly.
+lx-laisser-verb	Tu peux laisser ton sac ici.	You can leave your bag here.
+lx-laisser-verb	Laisse-moi t'aider.	Let me help you.
+lx-laitier-adj	produit laitier	dairy product
+lx-laitier-adj	bar laitier	dairy bar (an ice cream stand, in Québec)	qc
+lx-langue-noun	Elle parle trois langues.	She speaks three languages.
+lx-langue-noun	le français, ma langue maternelle	French, my native language
+lx-lecture-noun	Ma sœur adore la lecture.	My sister loves reading.
+lx-legume-noun	Il faut manger des légumes.	You should eat vegetables.
+lx-lendemain-noun	Il est revenu le lendemain.	He came back the next day.
+lx-lever-verb	Je me lève tout de suite.	I'm getting up right away.
+lx-lever-verb	Tu te lèves à quelle heure ?	What time do you get up?
+lx-liberation-noun	la libération des otages	the release of the hostages
+lx-libre-adj	Cette place est libre ?	Is this seat free?
+lx-libre-adj	Tu es libre samedi ?	Are you free on Saturday?
+lx-limiter-verb	Il faut limiter les dépenses.	We need to limit spending.
+lx-limiter-verb	Essaie de limiter le temps passé sur ton téléphone.	Try to limit the time you spend on your phone.
+lx-lire-verb	Elle lit le journal.	She is reading the newspaper.
+lx-lire-verb	J'aime lire au lit.	I like reading in bed.
+lx-localiser-verb	La police a localisé le téléphone.	The police have located the phone.
+lx-loger-verb	On loge chez des amis.	We're staying with friends.
+lx-loi-noun	C'est la loi.	That's the law.
+lx-loi-noun	La loi interdit de fumer ici.	The law forbids smoking here.
+lx-loin-adv	C'est loin d'ici ?	Is it far from here?
+lx-loin-adv	Elle habite trop loin.	She lives too far away.
+lx-lointain-adj	un pays lointain	a distant country
+lx-loup-noun	Le loup vit dans la forêt.	The wolf lives in the forest.
+lx-lourd-adj	Cette valise est trop lourde.	This suitcase is too heavy.
+lx-lutte-noun	la lutte contre la pauvreté	the fight against poverty
+lx-madame-noun	Madame Martin habite ici.	Mrs Martin lives here.
+lx-magasin-noun	Le magasin ferme à sept heures.	The shop closes at seven.
+lx-magasin-noun	Il travaille dans un magasin de chaussures.	He works in a shoe shop.
+lx-magique-adj	une baguette magique	a magic wand
+lx-magnetique-adj	un champ magnétique	a magnetic field
+lx-magnifique-adj	La vue est magnifique.	The view is magnificent.
+lx-majeur-adj	C'est un problème majeur.	It's a major problem.
+lx-majeur-adj	Elle sera majeure en mai.	She comes of age in May.
+lx-majorite-noun	La majorité des élèves sont d'accord.	The majority of the pupils agree.
+lx-mal-adj	Ce n'est pas mal !	It's not bad!
+lx-malade-adj	Je suis malade.	I'm ill.
+lx-malade-adj	Elle est si malade qu’elle ne peut pas venir.	She is so ill that she cannot come.
+lx-malheur-noun	Un malheur n'arrive jamais seul.	Misfortune never comes alone.
+lx-malle-noun	une vieille malle au grenier	an old trunk in the attic
+lx-manger-noun	Le manger est bon dans cette boulangerie.	The food is good in this bakery.
+lx-manger-verb	Qu'est-ce qu'on mange ce soir ?	What are we eating this evening?
+lx-manger-verb	J'ai mangé de la viande à midi.	I ate some meat for lunch.
+lx-manoeuvre-noun	Il a raté sa manœuvre et rayé la voiture.	He got the manoeuvre wrong and scratched the car.
+lx-manque-noun	C'est un manque de respect.	It's a lack of respect.
+lx-marche-noun	Je vais au marché le samedi.	I go to the market on Saturdays.
+lx-marcher-verb	Il marche au milieu de la rue.	He is walking in the middle of the street.
+lx-marcher-verb	On a marché pendant deux heures.	We walked for two hours.
+lx-mariage-noun	On est invités à un mariage.	We're invited to a wedding.
+lx-mariage-noun	Ils fêtent vingt ans de mariage.	They're celebrating twenty years of marriage.
+lx-marier-verb	Ils se marient en juin.	They're getting married in June.
+lx-marier-verb	C'est le maire qui les a mariés.	The mayor married them.
+lx-marquer-verb	Il a marqué deux buts.	He scored two goals.
+lx-marquer-verb	Marquez votre nom ici.	Mark your name here.
+lx-maternel-adj	Quelle est ta langue maternelle ?	What is your mother tongue?
+lx-matin-noun	Je travaille le matin.	I work in the morning.
+lx-matinee-noun	J'ai travaillé toute la matinée.	I worked all morning.
+lx-maudit-adj	Mario est un maudit bon joueur.	Mario is a darn good player.	qc
+lx-media-noun	les médias sociaux	social media
+lx-medicament-noun	Ce médicament se prend avant le repas.	This medicine is taken before meals.
+lx-medieval-adj	le latin médiéval	medieval Latin
+lx-membre-noun	un membre de la famille	a family member
+lx-membre-noun	Elle est membre du club.	She's a member of the club.
+lx-meme-adv	Même les enfants le savent.	Even children know that.
+lx-meme-adv	Il n'a même pas dit bonjour.	He didn't even say hello.
+lx-menage-noun	Je fais le ménage le dimanche.	I do the housework on Sundays.
+lx-mener-verb	Cette route mène au village.	This road leads to the village.
+lx-mener-verb	Louis va mener ce cours.	Louis will lead this lesson.
+lx-mensonge-noun	C'est un mensonge !	That's a lie!
+lx-mensonge-noun	Il raconte des mensonges.	He tells lies.
+lx-mentir-verb	Ne me mens pas.	Don't lie to me.
+lx-mentir-verb	Il ment souvent.	He often lies.
+lx-metaphore-noun	Cette phrase est une métaphore.	This sentence is a metaphor.
+lx-methode-noun	C'est une bonne méthode pour apprendre.	It's a good method for learning.
+lx-methode-noun	une méthode de français	a French textbook
+lx-meurtrier-noun	Le meurtrier est en prison.	The murderer is in prison.
+lx-misere-noun	Beaucoup de gens vivent dans la misère.	Many people live in poverty.
+lx-monde-noun	C'est la plus belle fille du monde.	She is the most beautiful girl in the world.
+lx-monde-noun	Il y a beaucoup de monde ici.	There are a lot of people here.
+lx-monnaie-noun	Vous avez de la monnaie ?	Do you have any change?
+lx-monnaie-noun	Gardez la monnaie.	Keep the change.
+lx-montagne-noun	On va à la montagne en hiver.	We go to the mountains in winter.
+lx-montagne-noun	Cette montagne est très haute.	That mountain is very high.
+lx-moteur-noun	Le moteur ne démarre pas.	The engine won't start.
+lx-moteur-noun	moteur de recherche	search engine
+lx-motif-noun	Quel était le motif du crime ?	What was the motive for the crime?
+lx-moyen-adj	Il est de taille moyenne.	He is of average height.
+lx-moyen-adj	la température moyenne	the average temperature
+lx-muet-adj	un film muet	a silent film
+lx-muet-adj	le « h » muet	the silent “h”
+lx-musee-noun	Tous les dimanches, nous allons au musée.	We go to the museum every Sunday.
+lx-musee-noun	Le musée est fermé le lundi.	The museum is closed on Mondays.
+lx-naif-adj	Tu es trop naïf.	You're too naive.
+lx-natation-noun	La natation est bonne pour la santé.	Swimming is good for health.
+lx-nature-adj	un yaourt nature	a plain yoghurt
+lx-naturel-adj	C'est un produit naturel.	It's a natural product.
+lx-naturel-adj	C'est tout à fait naturel.	It's perfectly natural.
+lx-negatif-noun	les négatifs d'une photo	the negatives of a photo
+lx-neiger-verb	Il neige.	It's snowing.
+lx-neiger-verb	Il va neiger demain.	It's going to snow tomorrow.
+lx-nettoyer-verb	Je nettoie la cuisine le samedi.	I clean the kitchen on Saturdays.
+lx-nid-noun	un nid d'oiseau	a bird's nest
+lx-niveau-noun	Quel est ton niveau en français ?	What's your level in French?
+lx-niveau-noun	Le niveau de l'eau a monté.	The water level has risen.
+lx-nommer-verb	Elle a été nommée directrice.	She was appointed director.
+lx-nommer-verb	Ils ont nommé leur fils Hugo.	They named their son Hugo.
+lx-non-adv	Non, merci.	No, thank you.
+lx-non-adv	Non, c'est à dix minutes à pied.	No, it's ten minutes' walk.
+lx-norme-noun	les normes de sécurité	safety standards
+lx-notice-noun	Tu as lu la notice ?	Have you read the instructions?
+lx-noyer-verb	Il a failli se noyer.	He nearly drowned.
+lx-nu-adj	Le bébé est tout nu.	The baby is completely naked.
+lx-numerique-adj	un appareil photo numérique	a digital camera
+lx-obeir-verb	Le chien obéit à son maître.	The dog obeys its master.
+lx-obliger-verb	Rien ne t'oblige à accepter.	Nothing forces you to accept.
+lx-obliger-verb	La pluie nous a obligés à rentrer.	The rain forced us to go home.
+lx-occuper-verb	Je m'occupe des enfants.	I'm taking care of the children.
+lx-occuper-verb	Le lit occupe toute la chambre.	The bed takes up the whole room.
+lx-odeur-noun	Quelle est cette odeur ?	What's that smell?
+lx-odeur-noun	J'adore l'odeur du café.	I love the smell of coffee.
+lx-officiel-adj	la langue officielle du pays	the country's official language
+lx-offrir-verb	On m'a offert un travail à Lyon.	I was offered a job in Lyon.
+lx-offrir-verb	Chaque Noël je lui offre un livre.	I give him a book every Christmas.
+lx-orange-adj	Il a un pull orange.	He has an orange jumper.
+lx-orange-noun	Je mange une orange.	I'm eating an orange.
+lx-ordonnance-noun	Ce médicament est vendu sur ordonnance.	This medicine is sold on prescription.
+lx-ordre-noun	par ordre alphabétique	in alphabetical order
+lx-ordre-noun	C'est un ordre !	That's an order!
+lx-oreiller-noun	Je dors sans oreiller.	I sleep without a pillow.
+lx-organiser-verb	On organise une fête samedi.	We're organising a party on Saturday.
+lx-orgueil-noun	Il est trop plein d'orgueil pour s'excuser.	He's too full of pride to apologise.
+lx-ortie-noun	Je me suis piqué avec une ortie.	I stung myself on a nettle.
+lx-os-noun	Le chien a enterré un os.	The dog buried a bone.
+lx-otage-noun	Les otages ont été libérés.	The hostages have been released.
+lx-oublier-verb	J'ai oublié ton nom.	I've forgotten your name.
+lx-oublier-verb	Ne m'oublie pas.	Don't forget me.
+lx-ours-noun	un ours brun	a brown bear
+lx-ouvrir-verb	Ouvre la fenêtre, s'il te plaît.	Open the window, please.
+lx-ouvrir-verb	Le musée ouvre à dix heures.	The museum opens at ten.
+lx-panique-noun	Pas de panique !	Don't panic!
+lx-pantalon-noun	Ce pantalon est trop grand.	These trousers are too big.
+lx-pape-noun	Le pape vit au Vatican.	The Pope lives in the Vatican.
+lx-papillon-noun	Il y a un papillon dans le jardin.	There's a butterfly in the garden.
+lx-paraitre-verb	Son livre est paru en mars.	Her book was published in March.
+lx-paraitre-verb	Une photo est parue dans le journal.	A photo appeared in the newspaper.
+lx-parano-adj	Tu deviens parano !	You're getting paranoid!
+lx-parasite-noun	Il y a des parasites à la radio.	There's interference on the radio.
+lx-parent-noun	Mes parents habitent à la campagne.	My parents live in the country.
+lx-parent-noun	Mes parents sont venus me voir.	My parents came to see me.
+lx-parente-noun	J'ai de la parenté en Beauce.	I have relatives in Beauce.	qc
+lx-parer-verb	Le gardien a paré le tir.	The goalkeeper parried the shot.
+lx-parer-verb	On avait paré la salle de fleurs.	They had adorned the hall with flowers.
+lx-parler-verb	Vous parlez français ?	Do you speak French?
+lx-parler-verb	Je peux te parler ?	Can I talk to you?
+lx-part-noun	Tu veux une part de gâteau ?	Would you like a slice of cake?
+lx-part-noun	une grande part	a large share
+lx-partager-verb	On partage le dessert ?	Shall we share the dessert?
+lx-partager-verb	Je partage un appartement avec une amie.	I share a flat with a friend.
+lx-participer-verb	Tu veux participer au concours ?	Do you want to take part in the competition?
+lx-partie-noun	J'ai aimé la première partie du film.	I liked the first part of the film.
+lx-partie-noun	Ça fait partie de mon travail.	It's part of my job.
+lx-partir-verb	On part à quelle heure ?	What time are we leaving?
+lx-partir-verb	Elle est partie ce matin.	She left this morning.
+lx-partout-adv	Je l'ai cherché partout.	I've looked for it everywhere.
+lx-partout-adv	Il y avait des fleurs partout.	There were flowers everywhere.
+lx-parvenir-verb	Je suis parvenu à l'église.	I've reached the church.
+lx-parvenir-verb	Elle est parvenue à le convaincre.	She succeeded in convincing him.
+lx-pas-adv	Je ne sais pas.	I don't know.
+lx-pas-adv	Ma grande sœur n'habite pas avec nous.	My big sister doesn't live with us.
+lx-passe-adj	la semaine passée	last week
+lx-passer-verb	Le bus passe devant l'école.	The bus goes past the school.
+lx-passer-verb	Passe me voir demain.	Drop by and see me tomorrow.
+lx-passionnant-adj	Ce livre est passionnant.	This book is fascinating.
+lx-patience-noun	Il faut de la patience pour apprendre une langue.	It takes patience to learn a language.
+lx-patin-noun	patin à glace	ice skate
+lx-patin-noun	une paire de patins	a pair of skates
+lx-patron-noun	Mon patron est très sympa.	My boss is very nice.
+lx-pauvrete-noun	vivre dans la pauvreté	to live in poverty
+lx-payer-verb	C'est moi qui paie.	I'm paying.
+lx-payer-verb	Vous payez par carte ?	Are you paying by card?
+lx-peche-noun	péché capital	deadly sin
+lx-peindre-verb	On a peint la cuisine en bleu.	We painted the kitchen blue.
+lx-peindre-verb	Elle peint des paysages.	She paints landscapes.
+lx-penetrer-verb	L'eau a pénétré dans la maison.	Water got into the house.
+lx-penser-verb	Qu'est-ce que tu en penses ?	What do you think?
+lx-penser-verb	Je pense souvent à elle.	I often think about her.
+lx-pension-noun	Il touche une petite pension.	He gets a small pension.
+lx-perdre-verb	J'ai perdu mes clés.	I've lost my keys.
+lx-perdre-verb	On a perdu le match.	We lost the match.
+lx-permettre-verb	Mes parents ne me permettent pas de sortir.	My parents don't allow me to go out.
+lx-personnage-noun	C'est le personnage principal du film.	He's the main character of the film.
+lx-personnalite-noun	Elle a une forte personnalité.	She has a strong personality.
+lx-personne-noun	C'est une personne très gentille.	That's a very kind person.
+lx-personne-noun	une table pour deux personnes	a table for two people
+lx-personnel-adj	C'est une question personnelle.	That's a personal question.
+lx-personnel-adj	des affaires personnelles	personal belongings
+lx-personnel-noun	Le personnel de l'hôtel est très aimable.	The hotel staff are very friendly.
+lx-personnellement-adv	Personnellement, je préfère le thé.	Personally, I prefer tea.
+lx-perspective-noun	La perspective de déménager l'inquiète.	The prospect of moving worries her.
+lx-pertinent-adj	une question pertinente	a relevant question
+lx-perturber-verb	La grève perturbe les transports.	The strike is disrupting transport.
+lx-perturber-verb	Le bruit me perturbe quand je travaille.	Noise disturbs me when I'm working.
+lx-peser-verb	Je pèse 80 kilos.	I weigh 80 kilos.
+lx-petard-noun	Les enfants lancent des pétards.	The children are throwing firecrackers.
+lx-petri-adj	Ce type est pétri d'orgueil.	This guy is full of himself.
+lx-petrin-noun	On est dans le pétrin.	We're in a mess.
+lx-peu-noun	Je parle un peu français.	I speak a little French.
+lx-peu-noun	Tu veux un peu de café ?	Would you like a bit of coffee?
+lx-peuple-noun	le peuple français	the French people
+lx-photo-noun	Tu veux voir mes photos ?	Do you want to see my photos?
+lx-photo-noun	On prend une photo ?	Shall we take a photo?
+lx-physique-adj	un effort physique	a physical effort
+lx-physique-noun	Certaines personnes jugent les gens seulement sur leur physique.	Some people judge people solely by their physique.
+lx-piano-noun	Elle joue du piano.	She plays the piano.
+lx-piastre-noun	Ça coûte vingt piastres.	It costs twenty bucks.
+lx-piege-noun	C'est un piège !	It's a trap!
+lx-piege-noun	Il est tombé dans le piège.	He fell into the trap.
+lx-pieger-verb	Il m'a piégé avec cette question.	He tricked me with that question.
+lx-pile-noun	une pile de livres	a stack of books
+lx-pilote-noun	Elle est pilote d'avion.	She's a pilot.
+lx-piste-noun	La police suit une nouvelle piste.	The police are following a new lead.
+lx-piste-noun	Les coureurs arrivent sur la piste.	The runners are coming onto the track.
+lx-plaisir-noun	Avec plaisir !	With pleasure!
+lx-plan-noun	Tu as un plan ?	Do you have a plan?
+lx-plan-noun	un plan du métro	a map of the metro
+lx-plein-adj	Le verre est plein.	The glass is full.
+lx-plein-adj	un sac plein de livres	a bag full of books
+lx-pleuvoir-verb	Il pleut.	It's raining.
+lx-pleuvoir-verb	Il va pleuvoir.	It's going to rain.
+lx-plomb-noun	un tuyau en plomb	a lead pipe
+lx-pluie-noun	J'aime marcher sous la pluie.	I like walking in the rain.
+lx-pluriel-noun	Mettez ce mot au pluriel.	Put this word in the plural.
+lx-pneu-noun	J'ai un pneu crevé.	I have a flat tyre.
+lx-poele-noun	Fais chauffer l'huile dans la poêle.	Heat the oil in the frying pan.
+lx-poignarder-verb	La victime a été poignardée.	The victim was stabbed.
+lx-point-adv	Je ne le connais point.	I do not know him.
+lx-pointer-verb	Il a pointé la lampe vers la porte.	He pointed the torch at the door.
+lx-pointer-verb	Elle pointe à huit heures tous les matins.	She clocks in at eight every morning.
+lx-pointu-adj	un couteau pointu	a sharp knife
+lx-poison-noun	Attention, c'est du poison !	Careful, it's poison!
+lx-poisse-noun	On a raté deux trains, quelle poisse !	We missed two trains, what bad luck!
+lx-poisson-noun	Je n'aime pas le poisson.	I don't like fish.
+lx-poisson-noun	Il y a des poissons dans le lac.	There are fish in the lake.
+lx-poitrine-noun	J'ai mal à la poitrine.	My chest hurts.
+lx-politesse-noun	Il a répondu avec politesse.	He answered politely.
+lx-politique-adj	un parti politique	a political party
+lx-politique-noun	On ne parle pas de politique à table.	We don't talk about politics at the table.
+lx-politique-noun	politique extérieure, politique étrangère	foreign policy
+lx-pomme-noun	Je mange une pomme.	I'm eating an apple.
+lx-pomme-noun	une tarte aux pommes	an apple pie
+lx-pont-noun	On traverse le pont à pied.	We cross the bridge on foot.
+lx-populaire-adj	une chanson très populaire	a very popular song
+lx-portee-noun	Garde ton téléphone à portée de main.	Keep your phone within reach.
+lx-pot-noun	un pot de confiture	a jar of jam
+lx-pourquoi-adv	Pourquoi as-tu fait ça ?	Why did you do that?
+lx-pourquoi-adv	Pourquoi est-ce que tu pleures ?	Why are you crying?
+lx-poussiere-noun	Il y a de la poussière partout.	There's dust everywhere.
+lx-pouvoir-noun	Le roi avait beaucoup de pouvoir.	The king had a lot of power.
+lx-pratique-adj	C'est très pratique.	It's very practical.
+lx-precipiter-verb	Il s'est précipité vers la porte.	He rushed to the door.
+lx-precision-noun	Elle travaille avec précision.	She works with precision.
+lx-precision-noun	Je voudrais une précision.	I'd like one more detail.
+lx-preferer-verb	Je préfère le thé.	I prefer tea.
+lx-preferer-verb	Tu préfères lequel ?	Which one do you prefer?
+lx-premier-adj	C'est mon premier jour ici.	It's my first day here.
+lx-premier-adj	C'est la première rue à droite.	It's the first street on the right.
+lx-prendre-verb	Prends ma main.	Take my hand.
+lx-prendre-verb	Prenez la première rue à gauche.	Take the first street on the left.
+lx-preoccuper-verb	Sa santé me préoccupe.	Her health worries me.
+lx-present-adj	Tout le monde était présent.	Everyone was present.
+lx-present-noun	Il faut vivre dans le présent.	You have to live in the present.
+lx-presentation-noun	une courte présentation	a short presentation
+lx-presse-noun	la liberté de la presse	freedom of the press
+lx-pret-adj	Je ne suis pas prêt.	I am not ready.
+lx-pret-adj	Tu es prête ?	Are you ready?
+lx-preter-verb	Tu peux me prêter un stylo ?	Can you lend me a pen?
+lx-prevenir-verb	Préviens-moi si tu es en retard.	Let me know if you're late.
+lx-prevenir-verb	Il vaut mieux prévenir que guérir.	Prevention is better than cure.
+lx-prevoir-verb	Qu'est-ce que tu as prévu ce week-end ?	What have you planned for this weekend?
+lx-prier-verb	Elle prie tous les soirs.	She prays every evening.
+lx-principal-adj	la rue principale	the main street
+lx-principal-adj	C'est le problème principal.	That's the main problem.
+lx-prix-noun	Quel est le prix de ce sac ?	What's the price of this bag?
+lx-prix-noun	Elle a gagné le premier prix.	She won first prize.
+lx-professeur-noun	Mon professeur de français est très sympa.	My French teacher is very nice.
+lx-professeur-noun	Elle est professeure de musique.	She's a music teacher.
+lx-profond-adj	Attention, l'eau est profonde.	Careful, the water is deep.
+lx-profondeur-noun	Le lac a une profondeur de dix mètres.	The lake has a depth of ten metres.
+lx-promesse-noun	Tu as tenu ta promesse.	You kept your promise.
+lx-propre-adj	C'est ma propre maison.	It's my own house.
+lx-propre-adj	Cette chemise est propre.	This shirt is clean.
+lx-proprietaire-noun	Le propriétaire de l'appartement habite à Lyon.	The owner of the flat lives in Lyon.
+lx-proteger-verb	Mets de la crème pour protéger ta peau.	Put some cream on to protect your skin.
+lx-proteger-verb	Ce manteau me protège du froid.	This coat protects me from the cold.
+lx-public-noun	Le public a beaucoup ri.	The audience laughed a lot.
+lx-public-noun	Le jardin est ouvert au public.	The garden is open to the public.
+lx-puceau-adj	Il est toujours puceau.	He's still a virgin.
+lx-puceau-adj	Elle est toujours pucelle.	She is still a virgin.
+lx-qualifier-verb	Notre équipe s'est qualifiée pour la finale.	Our team qualified for the final.
+lx-qualite-noun	un produit de bonne qualité	a good-quality product
+lx-qualite-noun	La patience est sa plus grande qualité.	Patience is her greatest quality.
+lx-quand-adv	Quand pars-tu ?	When are you leaving?
+lx-quand-adv	Je ne sais pas quand il arrive.	I don't know when he's arriving.
+lx-quebecois-adj	une chanson québécoise	a Québec song
+lx-quitter-verb	Elle a quitté son travail.	She has left her job.
+lx-rab-noun	Je peux avoir du rab ?	Can I get some more (food)?
+lx-rab-noun	Il a faim, file-lui un peu de rab.	He's hungry, give him a little extra food.
+lx-raccompagner-verb	Je te raccompagne à la gare ?	Shall I walk you back to the station?
+lx-racine-noun	les racines de l'arbre	the roots of the tree
+lx-radical-adj	un changement radical	a radical change
+lx-rancune-noun	Sans rancune !	No hard feelings!
+lx-randonnee-noun	On fait une randonnée dimanche ?	Shall we go for a hike on Sunday?
+lx-rangement-noun	On a fait du rangement ce matin.	We did some tidying up this morning.
+lx-ranger-verb	Range ta chambre !	Tidy your room!
+lx-ranger-verb	Tu peux ranger les assiettes ?	Can you put the plates away?
+lx-rapport-noun	Il a écrit un rapport de dix pages.	He wrote a ten-page report.
+lx-rapport-noun	Il n'y a aucun rapport entre les deux.	There's no connection between the two.
+lx-rapporter-verb	Rapportez-moi quelque chose de vos voyages.	Bring me back something from your travels.
+lx-rater-verb	J'ai raté mon bus.	I missed my bus.
+lx-rater-verb	Il a raté son examen.	He failed his exam.
+lx-ravir-verb	Ce cadeau va la ravir.	This present will delight her.
+lx-ravir-verb	Elle lui a ravi la première place.	She snatched first place from him.
+lx-rayer-verb	Raye son nom de la liste.	Cross his name off the list.
+lx-reaction-noun	réaction en chaîne	chain reaction
+lx-reaction-noun	Sa réaction m'a surpris.	His reaction surprised me.
+lx-realite-noun	En réalité, il est très timide.	In reality, he's very shy.
+lx-reconnaissant-adj	Je lui suis très reconnaissant.	I'm very grateful to him.
+lx-reconnaissant-adj	Je vous serais reconnaissant de me rembourser.	I would be grateful if you would refund me.
+lx-record-noun	Elle a battu le record.	She broke the record.
+lx-redemander-verb	Il a redemandé du gâteau.	He asked for more cake.
+lx-redemarrer-verb	Redémarrez l'ordinateur.	Restart the computer.
+lx-redire-verb	Tu peux redire ton nom ?	Can you say your name again?
+lx-redire-verb	C'est parfait, il n'y a rien à redire.	It's perfect, there's nothing to find fault with.
+lx-redoubler-verb	Il a dû redoubler.	He had to repeat a year.
+lx-redouter-verb	Je redoute cet examen.	I'm dreading this exam.
+lx-reduction-noun	J'ai eu une réduction de dix pour cent.	I got a ten per cent discount.
+lx-reduire-verb	Ils ont réduit les prix.	They've reduced the prices.
+lx-reduire-verb	Il faut réduire les dépenses.	We need to cut spending.
+lx-reference-noun	un ouvrage de référence	a reference book
+lx-reflechir-verb	J'ai besoin de réfléchir.	I need to think.
+lx-reflechir-verb	Réfléchis bien avant de répondre.	Think carefully before you answer.
+lx-refus-noun	un refus catégorique	a flat refusal
+lx-regaler-verb	On s'est régalés !	We had a great meal!
+lx-regard-noun	Elle m'a jeté un regard.	She gave me a look.
+lx-regle-noun	C'est la règle.	That's the rule.
+lx-regle-noun	J'ai besoin d'une règle pour tracer un trait.	I need a ruler to draw a line.
+lx-regler-verb	On va régler le problème tout de suite.	We will sort out that problem immediately.
+lx-regler-verb	J'ai réglé le réveil sur huit heures.	I've set the alarm for eight.
+lx-regner-verb	Louis XIV a régné pendant 72 ans.	Louis XIV reigned for 72 years.
+lx-relier-verb	Un pont relie les deux villes.	A bridge connects the two towns.
+lx-remarcher-verb	Mon ordinateur portable remarche.	My laptop is working again.
+lx-rembourser-verb	Je te rembourserai demain.	I'll pay you back tomorrow.
+lx-rembourser-verb	Je voudrais être remboursé.	I'd like a refund.
+lx-remercier-verb	Je vous remercie de votre aide.	Thank you for your help.
+lx-remonter-verb	Je remonte dans ma chambre.	I'm going back up to my room.
+lx-remords-noun	Il n'a aucun remords.	He has no remorse.
+lx-remplir-verb	Remplissez ce formulaire, s'il vous plaît.	Fill in this form, please.
+lx-remplir-verb	Tu peux remplir la bouteille ?	Can you fill the bottle?
+lx-remporter-verb	Elle a remporté la course.	She won the race.
+lx-rencontrer-verb	Je n'ai rencontré personne.	I didn't meet anyone.
+lx-rencontrer-verb	On s'est rencontrés à Paris.	We met in Paris.
+lx-renfort-noun	venir en renfort	to come as backup
+lx-renseignement-noun	Je voudrais un renseignement, s'il vous plaît.	I'd like a piece of information, please.
+lx-rentrer-verb	Je rentre chez moi.	I'm going back home.
+lx-rentrer-verb	Elle rentre tard le soir.	She comes home late in the evening.
+lx-renverser-verb	Il a renversé son verre.	He knocked over his glass.
+lx-reparler-verb	On en reparle demain.	Let's talk about it again tomorrow.
+lx-repassage-noun	Je fais le repassage le dimanche.	I do the ironing on Sundays.
+lx-repeindre-verb	Je dois repeindre le mur.	I have to repaint the wall.
+lx-repondre-verb	Il ne répond pas au téléphone.	He isn't answering the phone.
+lx-repondre-verb	Tu dois répondre aux questions que je te pose.	You must answer the questions I ask you.
+lx-reponse-noun	J'attends sa réponse.	I'm waiting for his answer.
+lx-reprendre-verb	Après la pause, on va reprendre le travail.	After the break, we're going to get back to work.
+lx-reprendre-verb	Tu peux reprendre ton livre.	You can take your book back.
+lx-requerir-verb	Ce travail requiert de la patience.	This work requires patience.
+lx-rescousse-noun	Il vint à la rescousse de la princesse.	He came to the princess's rescue.
+lx-rescousse-noun	appeler quelqu'un à la rescousse	to call someone to the rescue
+lx-resider-verb	Ils résident à l'étranger.	They live abroad.
+lx-resider-verb	C'est là que réside le problème.	That's where the problem lies.
+lx-resolution-noun	de bonnes résolutions	New Year's resolutions
+lx-resoudre-verb	On a résolu le problème.	We've solved the problem.
+lx-responsabilite-noun	C'est votre responsabilité.	It's your responsibility.
+lx-ressembler-verb	Il ressemble à son père.	He looks like his father.
+lx-ressembler-verb	Les deux sœurs se ressemblent beaucoup.	The two sisters look very much alike.
+lx-ressortir-verb	Elle est ressortie de la maison en jupe.	She came back out of the house in a skirt.
+lx-ressortir-verb	Il est ressorti deux minutes plus tard.	He came back out two minutes later.
+lx-reste-noun	le reste du monde	the rest of the world
+lx-reste-noun	Je ferai le reste demain.	I'll do the rest tomorrow.
+lx-rester-verb	Je reste à la maison ce soir.	I'm staying at home this evening.
+lx-rester-verb	Il reste un peu de riz dans le frigo, si tu veux.	There's a bit of rice left in the fridge, if you want.
+lx-resumer-verb	Peux-tu résumer ce chapitre ?	Can you summarise this chapter?
+lx-resumer-verb	Le problème se résume donc à ceci.	The problem therefore comes down to this.
+lx-retarder-verb	La neige a retardé le train.	The snow delayed the train.
+lx-retirer-verb	Retirez votre manteau.	Take off your coat.
+lx-retirer-verb	J'ai retiré 50 euros pour ce soir, j'espère que ça suffira.	I took out 50 euros for tonight, I hope that'll be enough.
+lx-retour-noun	On en parlera à mon retour.	We'll talk about it on my return.
+lx-retourner-verb	Il est retourné en France.	He went back to France.
+lx-retourner-verb	Elle a retourné la carte.	She turned the card over.
+lx-retrouver-verb	J'ai retrouvé mes clés !	I've found my keys!
+lx-retrouver-verb	On se retrouve devant le cinéma ?	Shall we meet in front of the cinema?
+lx-reveil-noun	Le réveil a sonné à six heures.	The alarm clock went off at six.
+lx-reveil-noun	au réveil	on waking
+lx-reveiller-verb	Réveille ton frère, il est tard.	Wake your brother up, it's late.
+lx-reveiller-verb	Je me réveille à sept heures.	I wake up at seven.
+lx-revenir-verb	Je reviens tout de suite.	I'll be right back.
+lx-revenir-verb	Je reviens de vacances.	I'm coming back from holiday.
+lx-revivre-verb	Je revis cette scène chaque nuit.	I relive that scene every night.
+lx-revolution-noun	la Révolution française	the French Revolution
+lx-revolution-noun	Internet a été une vraie révolution.	The internet was a real revolution.
+lx-rez-de-chaussee-noun	J'habite au rez-de-chaussée.	I live on the ground floor.
+lx-rhinoceros-noun	On a vu un rhinocéros au zoo.	We saw a rhinoceros at the zoo.
+lx-rhume-noun	J'ai un rhume.	I have a cold.
+lx-rhume-noun	Mon fils a un gros rhume car il a attrapé froid.	My son has a bad cold because he has caught a chill.
+lx-riche-adj	Ses parents sont très riches.	His parents are very rich.
+lx-riche-adj	Ce pain est riche en fibres.	This bread is rich in fibre.
+lx-ridicule-noun	Tu n'as pas peur du ridicule !	You're not afraid of ridicule!
+lx-rire-verb	Pourquoi est-ce que tu ris ?	Why are you laughing?
+lx-rire-verb	On a beaucoup ri.	We laughed a lot.
+lx-risque-noun	Il n'y a aucun risque.	There's no risk.
+lx-risque-noun	Je n'aime pas trop prendre des risques.	I don't like taking risks that much.
+lx-roi-noun	le roi d'Espagne	the King of Spain
+lx-roman-noun	Je lis un roman policier.	I'm reading a detective novel.
+lx-rompre-verb	La branche s'est rompue.	The branch snapped.
+lx-rompre-verb	Ils ont rompu le mois dernier.	They broke up last month.
+lx-rond-noun	Je n'ai plus un rond.	I'm out of money.
+lx-rond-noun	Asseyez-vous en rond.	Sit in a circle.
+lx-rouge-adj	Elle porte une robe rouge.	She's wearing a red dress.
+lx-sacre-adj	Sa sieste, c'est sacré.	His nap is sacred.
+lx-salade-noun	Je vais prendre une salade verte.	I'll have a green salad.
+lx-salade-noun	Tu veux de la salade ?	Would you like some salad?
+lx-sale-adj	J'ai les mains sales.	My hands are dirty.
+lx-sale-adj	La cuisine est sale.	The kitchen is dirty.
+lx-salve-noun	une salve d'applaudissements	a round of applause
+lx-sanguinaire-adj	un tyran sanguinaire	a bloodthirsty tyrant
+lx-sante-noun	Elle est en bonne santé.	She is in good health.
+lx-sante-noun	À votre santé !	To your health!
+lx-satane-adj	Où est cette satanée clé ?	Where is that darned key?
+lx-satisfaire-verb	Cette réponse ne me satisfait pas.	This answer doesn't satisfy me.
+lx-satisfaire-verb	On ne peut pas satisfaire tout le monde.	You can't satisfy everyone.
+lx-satisfait-adj	Je ne suis pas satisfait de cette réponse.	I'm not satisfied with this answer.
+lx-saucisse-noun	On a mangé des saucisses grillées.	We ate grilled sausages.
+lx-sauvage-adj	un animal sauvage	a wild animal
+lx-sauvegarde-noun	Il s'est placé sous la sauvegarde de la justice.	He placed himself under the safeguard of the courts.
+lx-savoir-verb	Je sais où il habite.	I know where he lives.
+lx-savoir-verb	Tu sais nager ?	Do you know how to swim?
+lx-scandaliser-verb	Votre vie scandalise tout le monde.	Your life scandalises everyone.
+lx-scene-noun	Elle est montée sur scène.	She went up on stage.
+lx-scene-noun	C'est la meilleure scène du film.	It's the best scene in the film.
+lx-scientifique-noun	Elle est scientifique.	She's a scientist.
+lx-sec-adj	Mes vêtements sont secs.	My clothes are dry.
+lx-sec-adj	des abricots secs	dried apricots
+lx-second-adj	une seconde chance	a second chance
+lx-secret-noun	C'est un secret.	It's a secret.
+lx-secret-noun	Tu sais garder un secret ?	Can you keep a secret?
+lx-selection-noun	la sélection naturelle	natural selection
+lx-semaine-noun	Je travaille cinq jours par semaine.	I work five days a week.
+lx-semaine-noun	À la semaine prochaine !	See you next week!
+lx-semblable-adj	Leurs voix sont semblables.	Their voices are similar.
+lx-sembler-verb	Il semble fatigué.	He seems tired.
+lx-sembler-verb	Ça semble facile.	It seems easy.
+lx-semer-verb	semer des graines	to sow seeds
+lx-sens-noun	Quel est le sens de ce mot ?	What is the meaning of this word?
+lx-sens-noun	Ça n'a pas de sens.	That makes no sense.
+lx-sentier-noun	On a suivi le sentier jusqu'au lac.	We followed the path to the lake.
+lx-sentir-verb	Ça sent bon.	It smells good.
+lx-sentir-verb	Je me sens bien.	I feel fine.
+lx-serrer-verb	Serre bien la vis.	Tighten the screw properly.
+lx-serrer-verb	Il m'a serré la main.	He shook my hand.
+lx-service-noun	Le service est très rapide.	The service is very quick.
+lx-service-noun	Tu peux me rendre un service ?	Can you do me a favour?
+lx-serviette-noun	Je prends une serviette pour la plage.	I'm taking a towel for the beach.
+lx-serviette-noun	Essuie ta bouche avec ta serviette !	Wipe your mouth with your napkin!
+lx-servir-verb	Le dîner est servi.	Dinner is served.
+lx-servir-verb	À quoi ça sert ?	What is it used for?
+lx-sexuel-adj	l'orientation sexuelle	sexual orientation
+lx-short-noun	Il fait chaud, je mets un short.	It's hot, I'm putting shorts on.
+lx-si-adv	Si tu veux, on peut y aller demain.	If you want, we can go tomorrow.
+lx-si-adv	Cela n'aurait pas été une si bonne idée.	That wouldn't have been such a good idea.
+lx-siffler-verb	Il siffle en travaillant.	He whistles while he works.
+lx-siffler-verb	L'arbitre a sifflé la mi-temps.	The referee blew the whistle for half-time.
+lx-signaler-verb	Il faut signaler l'accident à la police.	The accident must be reported to the police.
+lx-signe-noun	C'est bon signe.	It's a good sign.
+lx-signe-noun	Il m'a fait un signe de la main.	He made a sign to me with his hand.
+lx-similaire-adj	Nous avons des goûts similaires.	We have similar tastes.
+lx-simple-adj	C'est très simple.	It's very simple.
+lx-simple-adj	un aller simple pour Lyon	a single ticket to Lyon
+lx-sirop-noun	sirop d'érable	maple syrup
+lx-sirop-noun	un sirop pour la toux	a cough mixture
+lx-ski-noun	On fait du ski chaque hiver.	We go skiing every winter.
+lx-social-adj	un réseau social	a social network
+lx-social-adj	la vie sociale	social life
+lx-societe-noun	Il travaille pour une société d'informatique.	He works for an IT company.
+lx-soi-disant-adj	son soi-disant ami	his so-called friend
+lx-soif-noun	J'ai soif.	I'm thirsty.
+lx-soleil-noun	Il y a du soleil aujourd'hui.	The sun is out today.
+lx-soleil-noun	Le soleil se lève à six heures.	The sun rises at six.
+lx-sonner-verb	Le téléphone sonne.	The phone is ringing.
+lx-sonner-verb	On a sonné à la porte.	Someone rang the doorbell.
+lx-sort-noun	Le sort en a décidé autrement.	Fate decided otherwise.
+lx-sortir-verb	Tu sors ce soir ?	Are you going out this evening?
+lx-sortir-verb	Tu peux sortir la poubelle ?	Can you take out the rubbish?
+lx-sou-noun	Tu peux me prêter des sous ?	Can you lend me some cash?
+lx-sou-noun	Ça va être six piastres et vingt-cinq sous, s'il te plaît.	That'll be six dollars and twenty-five cents, please.	qc
+lx-souche-noun	On s'est assis sur une souche.	We sat on a tree stump.
+lx-soucier-verb	Il ne se soucie de rien.	He doesn't worry about anything.
+lx-soudain-adv	Soudain, on a sonné à la porte.	Suddenly, the doorbell rang.
+lx-souffler-verb	Souffle tes bougies !	Blow out your candles!
+lx-souffrir-verb	Il souffre du dos.	He suffers from back pain.
+lx-soulager-verb	Ce médicament soulage la douleur.	This medicine relieves the pain.
+lx-soulier-noun	une paire de souliers	a pair of shoes
+lx-soupcon-noun	Il n'a aucun soupçon.	He has no suspicions.
+lx-souper-noun	Veuillez m'excuser, je serai en retard pour le souper.	Excuse me, I'll be late for dinner.	qc
+lx-souper-verb	J'ai hâte d'aller souper !	I can't wait to have dinner!	qc
+lx-souvenir-verb	Je ne me souviens pas.	I don't remember.
+lx-souvenir-verb	Je me souviens de toi.	I remember you.
+lx-souvent-adv	Tu viens souvent ici ?	Do you come here often?
+lx-souvent-adv	Elle est souvent en retard.	She is often late.
+lx-spatial-adj	une navette spatiale	a space shuttle
+lx-specifique-adj	un besoin spécifique	a specific need
+lx-spectacle-noun	Le spectacle commence à huit heures.	The show starts at eight.
+lx-square-noun	Les enfants jouent au square.	The children are playing in the square.
+lx-squat-noun	Ils vivent dans un squat.	They live in a squat.
+lx-stade-noun	On va au stade dimanche.	We're going to the stadium on Sunday.
+lx-stage-noun	Elle fait un stage dans une banque.	She's doing an internship at a bank.
+lx-stimuler-verb	La lecture stimule l'imagination.	Reading stimulates the imagination.
+lx-succes-noun	Le film a eu beaucoup de succès.	The film was a great success.
+lx-suffire-verb	Ça suffit !	That's enough!
+lx-suffire-verb	Deux heures suffisent.	Two hours is enough.
+lx-suggerer-verb	Je suggère de partir tôt.	I suggest leaving early.
+lx-sujet-adj	Elle est sujette aux migraines.	She is prone to migraines.
+lx-superficiel-adj	une blessure superficielle	a superficial wound
+lx-superieur-noun	Je dois en parler à mon supérieur.	I have to talk to my boss about it.
+lx-supplice-noun	le supplice de la goutte d'eau	Chinese water torture
+lx-surlendemain-noun	Il est reparti le surlendemain.	He left again two days later.
+lx-susceptible-adj	Évite de le critiquer, il est très susceptible.	Avoid criticising him, he's very touchy.
+lx-susceptible-adj	Le programme est susceptible de changer.	The programme is liable to change.
+lx-symptome-noun	Quels sont vos symptômes ?	What are your symptoms?
+lx-systeme-noun	le système scolaire	the school system
+lx-tabac-noun	un paquet de tabac	a packet of tobacco
+lx-tableau-noun	Le professeur écrit au tableau.	The teacher is writing on the board.
+lx-tableau-noun	un tableau de Monet	a painting by Monet
+lx-tacher-verb	Tâche d'être à l'heure.	Try to be on time.
+lx-taekwondo-noun	Je pratique le taekwondo.	I practise taekwondo.
+lx-taire-verb	Tais-toi !	Be quiet!
+lx-taire-verb	Faites taire vos enfants !	Make your children be quiet!
+lx-tampon-noun	un coup de tampon	a stamp
+lx-tantot-adv	On le voit tantôt.	We're seeing him in a little while.	qc
+lx-tantot-adv	Il était tantôt adulé, tantôt critiqué.	He was sometimes adored, sometimes criticised.
+lx-tapette-noun	Passe-moi la tapette à mouches.	Pass me the fly swatter.
+lx-taquiner-verb	Arrête de taquiner ta sœur !	Stop teasing your sister!
+lx-temoigner-verb	Elle a témoigné au procès.	She testified at the trial.
+lx-temperature-noun	La température va baisser.	The temperature is going to drop.
+lx-temps-noun	Je n'ai pas le temps.	I don't have time.
+lx-temps-noun	Il fait quel temps ?	What's the weather like?
+lx-tenir-verb	Il tient son fils par la main.	He's holding his son by the hand.
+lx-tension-noun	Il y a de la tension entre eux.	There's tension between them.
+lx-tension-noun	Le médecin a pris ma tension.	The doctor took my blood pressure.
+lx-tentative-noun	C'est ma troisième tentative.	It's my third attempt.
+lx-tenter-verb	Elle a tenté de m'appeler.	She tried to call me.
+lx-tenter-verb	Ce gâteau me tente.	This cake is tempting me.
+lx-terminer-verb	J'ai terminé mon travail.	I've finished my work.
+lx-terminer-verb	Le cours se termine à midi.	The class ends at noon.
+lx-terrain-noun	un terrain de football	a football pitch
+lx-tete-noun	J'ai mal à la tête.	I have a headache.
+lx-theme-noun	le thème du film	the theme of the film
+lx-tir-noun	Quel beau tir !	What a great shot!
+lx-tomber-verb	Elle est tombée dans l'escalier.	She fell on the stairs.
+lx-tomber-verb	Attention, tu vas tomber !	Careful, you're going to fall!
+lx-ton-noun	Je n'aime pas le ton sur lequel tu me parles !	I don't like the tone you're using with me!
+lx-torse-noun	Il était torse nu.	He was bare-chested.
+lx-toujours-adv	Il est toujours en retard.	He is always late.
+lx-toujours-adv	Tu habites toujours à Lyon ?	Do you still live in Lyon?
+lx-tourmenter-verb	Ne te tourmente pas comme ça.	Don't torment yourself like that.
+lx-tourner-verb	Tournez à gauche.	Turn left.
+lx-tracasser-verb	Qu'est-ce qui te tracasse ?	What's bothering you?
+lx-traduction-noun	une traduction de l'anglais vers le français	a translation from English into French
+lx-trahir-verb	Il a trahi ses amis.	He betrayed his friends.
+lx-trahir-verb	Son sourire l'a trahie.	Her smile gave her away.
+lx-trainer-verb	traîner une chaise	to drag a chair
+lx-trainer-verb	On a traîné en ville tout l'après-midi.	We hung around in town all afternoon.
+lx-traitement-noun	Le traitement dure six mois.	The treatment lasts six months.
+lx-traiter-verb	Elle traite bien ses employés.	She treats her employees well.
+lx-traiter-verb	Cet article traite du climat.	This article deals with the climate.
+lx-transparent-adj	Le verre est transparent.	The glass is transparent.
+lx-transport-noun	Les transports en commun sont gratuits le dimanche.	Public transport is free on Sundays.
+lx-traumatisme-noun	L'accident a été un traumatisme.	The accident was a trauma.
+lx-travail-noun	Mon travail me plaît beaucoup.	I really like my work.
+lx-travail-noun	On se met au travail.	Let's get to work.
+lx-travailler-verb	Je travaille dans un hôpital.	I work in a hospital.
+lx-travailler-verb	Il ne fait que travailler.	All he does is work.
+lx-travailliste-adj	chef du parti travailliste	leader of the Labour Party
+lx-trebucher-verb	J'ai trébuché sur une pierre.	I tripped over a stone.
+lx-triangle-noun	Un triangle a trois côtés.	A triangle has three sides.
+lx-tricher-verb	Il triche toujours aux cartes.	He always cheats at cards.
+lx-tricher-verb	Je l'ai vu tricher pendant le devoir surveillé.	I saw him cheating during the test.
+lx-trier-verb	On trie les déchets.	We sort our rubbish.
+lx-tristesse-noun	Elle a accueilli la nouvelle avec tristesse.	She greeted the news with sadness.
+lx-tronche-noun	Tu fais une drôle de tronche.	You've got a funny look on your face.
+lx-trone-noun	La reine est assise sur le trône.	The queen is sitting on the throne.
+lx-trouble-noun	des troubles du sommeil	sleep disorders
+lx-trouver-verb	Je ne trouve pas mes clés.	I can't find my keys.
+lx-trouver-verb	Je trouve ça très bon.	I think it's very good.
+lx-universel-adj	un remède universel	a universal remedy
+lx-urgence-noun	C'est une urgence !	It's an emergency!
+lx-user-verb	J'ai usé mes chaussures.	I've worn out my shoes.
+lx-user-verb	Ne m'obligez pas à user de la force.	Don't make me use force.
+lx-utilisateur-noun	un nom d'utilisateur	a username
+lx-utiliser-verb	Je peux utiliser ton téléphone ?	Can I use your phone?
+lx-utilite-noun	Ce guide m'a été d'une grande utilité.	This guide was of great use to me.
+lx-vacance-noun	Je pars en vacances demain.	I'm going on holiday tomorrow.
+lx-vacance-noun	Bonnes vacances !	Have a good holiday!
+lx-vaincre-verb	Elle a vaincu sa peur.	She overcame her fear.
+lx-valeur-noun	Ce tableau a beaucoup de valeur.	This painting has great value.
+lx-valoir-verb	Ça vaut combien ?	How much is it worth?
+lx-valoir-verb	Ça vaut la peine.	It's worth it.
+lx-vanter-verb	Arrête de te vanter !	Stop boasting!
+lx-vedette-noun	C'est la vedette du film.	She's the star of the film.
+lx-veille-noun	la veille de Noël	Christmas Eve
+lx-veille-noun	la veille de mon départ	the day before I left
+lx-velo-noun	Je vais au travail à vélo.	I go to work by bike.
+lx-velo-noun	J'adore le vélo.	I love cycling.
+lx-vendre-verb	Ils vendent leur maison.	They are selling their house.
+lx-vendre-verb	Vous vendez des timbres ?	Do you sell stamps?
+lx-venir-verb	Tu viens avec nous ?	Are you coming with us?
+lx-venir-verb	Elle vient de Marseille.	She comes from Marseille.
+lx-vent-noun	Il y a beaucoup de vent aujourd'hui.	There's a lot of wind today.
+lx-vente-noun	Cette maison est en vente.	This house is for sale.
+lx-verre-noun	Je voudrais un verre d'eau.	I'd like a glass of water.
+lx-verre-noun	Attention, c'est du verre !	Careful, it's glass!
+lx-victoire-noun	C'est une belle victoire.	It's a great win.
+lx-vide-noun	Il a sauté dans le vide.	He jumped into the void.
+lx-vie-noun	C'est la vie.	That's life.
+lx-vie-noun	Il a passé toute sa vie ici.	He has spent his whole life here.
+lx-vierge-adj	une page vierge	a blank page
+lx-vieux-noun	Un vieux du village m'a raconté cette histoire.	An old man from the village told me this story.
+lx-vif-adj	C'est un enfant très vif.	He's a very lively child.
+lx-vilain-adj	Quelle vilaine couleur !	What an ugly colour!
+lx-vingtaine-noun	une vingtaine d'élèves	about twenty pupils
+lx-vingtaine-noun	une femme dans la vingtaine	a woman in her twenties
+lx-virgule-noun	Il manque une virgule ici.	There's a comma missing here.
+lx-viser-verb	Il a visé la cible.	He aimed at the target.
+lx-viser-verb	une loi qui vise à améliorer la situation	a law which aims to improve the situation
+lx-visiter-verb	On a visité le château.	We visited the castle.
+lx-visiter-verb	Je voudrais visiter Paris.	I'd like to visit Paris.
+lx-vitre-noun	La vitre est cassée.	The window pane is broken.
+lx-vitre-noun	Remonte ta vitre, il y a trop de vent.	Put your window up; it's too windy.
+lx-vitrine-noun	J'ai vu ces chaussures en vitrine.	I saw these shoes in the shop window.
+lx-vivant-adj	Il est encore vivant.	He is still alive.
+lx-vivre-verb	Elle vit à Montréal.	She lives in Montréal.
+lx-vivre-verb	Ils vivent ensemble depuis deux ans.	They have been living together for two years.
+lx-voir-verb	Je vois ma mère là-bas.	I see my mother over there.
+lx-voir-verb	Je ne vois rien.	I can't see anything.
+lx-voire-adv	C'est difficile, voire impossible.	It is difficult, if not impossible.
+lx-voiture-noun	Ma voiture est en panne.	My car has broken down.
+lx-voiture-noun	On y va en voiture ?	Shall we go by car?
+lx-voix-noun	Elle a une très belle voix.	She has a very beautiful voice.
+lx-voix-noun	Il parle à voix basse.	He is speaking in a low voice.
+lx-voler-verb	L'avion vole très haut.	The plane is flying very high.
+lx-voler-verb	On m'a volé mon sac.	Someone stole my bag.
+lx-volonte-noun	Je l'ai fait contre ma volonté.	I did it against my will.
+lx-volontiers-adv	— Un café ? — Volontiers !	“A coffee?” “With pleasure!”
+lx-vouloir-verb	Tu veux un café ?	Do you want a coffee?
+lx-vouloir-verb	Je veux voir le soleil.	I want to see the sun.
+lx-vrai-adj	C'est vrai ?	Is that true?
+lx-vrai-adj	C'est une histoire vraie.	It's a true story.

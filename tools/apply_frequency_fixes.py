@@ -12,8 +12,8 @@
 
 A full rebuild needs the Lexique and Wiktionary downloads. This applies only the parts kept in the
 repository: the meanings in tools/frequency_fixes.tsv, the builder's register and region exceptions
-(NO_REGISTER, REGISTER_FIXES, NO_REGION, FRANCE_ONLY), the genders in EITHER_GENDER and
-USUAL_GENDER, the capitals in CAPITALISED, the notes on cards spelled like a grammar word, and its
+(NO_REGISTER, REGISTER_FIXES, NO_REGION, FRANCE_ONLY, QUEBEC_ONLY), the genders in EITHER_GENDER and
+USUAL_GENDER, the spellings in SPELLINGS, the notes on cards spelled like a grammar word, and its
 synonym rules. Ids, levels and everything else stay. Run it after every build, once the levels,
 unlisted marks and feminines are in, since the synonym rules read them (MAINTAINING.md lists the
 order).
@@ -24,7 +24,8 @@ synonyms go from cards that have no label: Wiktionary gathers synonyms from ever
 so these cards listed rare slang (« artiche » for « argent ») and misspellings (« incrédible »).
 Typed answers accept synonyms, so a wrong one marks a wrong answer right. Synonyms from a sense
 the card doesn't teach (« falloir » for « prendre ») are dropped by hand in SYNONYM_FIXES, and so
-are wrong opposites (« prêter » for « louer »).
+are wrong opposites (« prêter » for « louer »). A word given there instead of None takes the place of
+the synonym or opposite.
 
 Usage:
   python3 tools/apply_frequency_fixes.py          # rewrite frequency.json
@@ -40,12 +41,13 @@ import build_frequency_deck as builder  # noqa: E402
 
 DECK = builder.DECK_DIR / "frequency.json"
 SLANG = {"populaire", "vulgaire"}
+LEMMAS = {spelling: word for word, spelling in builder.SPELLINGS.items()}
 
 
 def lemma(entry):
     term = entry["term"]
-    if term.lower() in builder.CAPITALISED:
-        return term.lower()
+    if term in LEMMAS:
+        return LEMMAS[term]
     if entry["pos"] == "verbe":
         for prefix in ("se ", "s'"):
             if term.startswith(prefix):
@@ -68,13 +70,30 @@ def listed_cards(frequency):
     return cards
 
 
+def fixed_alternatives(entry, field):
+    """The card's synonyms or antonyms once SYNONYM_FIXES has dropped or replaced some. A replacement takes
+    the place of the word it replaces, unless the card has it already."""
+    fixed, seen = [], {alternative["term"] for alternative in entry[field]} | {entry["term"], lemma(entry)}
+    for alternative in entry[field]:
+        wanted = builder.SYNONYM_FIXES.get((lemma(entry), alternative["term"]), alternative)
+        if wanted is None:
+            continue
+        if wanted["term"] != alternative["term"]:
+            if wanted["term"] in seen:
+                continue
+            seen.add(wanted["term"])
+        fixed.append(dict(wanted))
+    return fixed
+
+
 def keeps(entry, synonym, cards, forms):
-    if builder.SYNONYM_FIXES.get((lemma(entry), synonym["term"]), synonym) is None:
-        return False
     # The card shows its feminine itself (apply_feminines.py).
     if synonym["term"].lower() in {f.lower() for f in entry.get("feminine", ())}:
         return False
     if entry["level"] in ("C1", "C2"):
+        return True
+    # Labelled by hand as one region's word (« sécheuse » on « sèche-linge »), which the card should name.
+    if (builder.SYNONYM_FIXES.get((lemma(entry), synonym["term"])) or {}).get("region"):
         return True
     others = cards.get(synonym["term"].lower(), [])
     if not entry.get("register") and (synonym.get("register") in SLANG or any(o.get("register") in SLANG for o in others)):
@@ -85,6 +104,9 @@ def keeps(entry, synonym, cards, forms):
 # The notes builder.grammar_note_text writes, each ending the card's note.
 HOMOGRAPH_NOTE = re.compile(r"\s*(Also the (grammar word|number) « [^»]+ »: |With a noun or a pronoun after it, « [^»]+ » is the grammar word: ).*?\.$")
 
+# The note build_frequency_deck.other_note writes. A card marked m./f. has both words in its meanings.
+OTHER_GENDER_NOTE = re.compile(r"^Also (feminine|masculine): [^.]*”\.\s*")
+
 
 def differences(entries):
     """(entry, field, wanted value) for every card the fixes would change; None removes the field."""
@@ -94,7 +116,7 @@ def differences(entries):
     meanings = builder.grammar_meanings()
     for entry in entries:
         key = (lemma(entry), entry["pos"])
-        spelling = builder.CAPITALISED.get(key[0], entry["term"])
+        spelling = builder.SPELLINGS.get(key[0], entry["term"])
         if entry["term"] != spelling:
             found.append((entry, "term", spelling))
         fix = builder.FIXES.get(key)
@@ -113,20 +135,24 @@ def differences(entries):
             found.append((entry, "region", None))
         elif key in builder.FRANCE_ONLY and entry.get("region") != "fr":
             found.append((entry, "region", "fr"))
+        elif key in builder.QUEBEC_ONLY and entry.get("region") != "qc":
+            found.append((entry, "region", "qc"))
         note = builder.grammar_note_text({**entry, "en": fix[:4] if fix else entry["en"]}, meanings)
         # A note written for a grammar word that has become a card of its own (« mille », the number) goes.
         current = entry.get("notes", "")
         notes = current if note and note in current else HOMOGRAPH_NOTE.sub("", current).strip()
+        if key[0] in builder.EITHER_GENDER:
+            notes = OTHER_GENDER_NOTE.sub("", notes)
         if note and note not in notes:
             notes = f"{notes} {note}" if notes else note
         if notes != current:
             found.append((entry, "notes", notes or None))
         if "synonyms" in entry:
-            kept = [s for s in entry["synonyms"] if keeps(entry, s, cards, forms)]
+            kept = [s for s in fixed_alternatives(entry, "synonyms") if keeps(entry, s, cards, forms)]
             if kept != entry["synonyms"]:
                 found.append((entry, "synonyms", kept or None))
         if "antonyms" in entry:
-            kept = [a for a in entry["antonyms"] if builder.SYNONYM_FIXES.get((key[0], a["term"]), a) is not None]
+            kept = fixed_alternatives(entry, "antonyms")
             if kept != entry["antonyms"]:
                 found.append((entry, "antonyms", kept or None))
     return found

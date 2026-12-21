@@ -24,15 +24,18 @@ Lexique4.15.txt of its download.
 For each single-word entry of the frequency deck, and each number of the core deck (« vingt »),
 "like" holds up to four other deck words that sound the same, most frequent first, and "forms" the
 other spellings with that sound (inflected forms such as « verts » or « sent »), which dictation
-also accepts. A deck word is named in "like"
-only when its own card is said that way (« sens » the noun isn't « sang », though « je sens » is, so
-it is a spelling), and never when its card is unlisted. An entry whose sound-alike deck words
-can't be named has only "forms" (« vie », for « vis » and « vit »). Forms of the entry itself are
-left out, and so are rare spellings: a form of a deck word under 0.05 occurrences per million words
-with that pronunciation (« ils ardent » beside « hard »), and any other spelling under one per
-million. A deck word said that way as a headword always counts (« tare » beside « tard »), and a
-spelling said that way less than one time in ten never does (« content » beside « compte »). The
-output is CC BY-SA 4.0, like the decks, and lists Lexique as its source.
+also accepts. A deck word is named in "like" only when its own card is said that way (« sens » the
+noun isn't « sang », though « je sens » is, so it is a spelling), and never when its card is
+unlisted. An entry whose sound-alike deck words can't be named has only "forms" (« vie », for
+« vis » and « vit »). For a noun, "bare" repeats those that are never nouns: the card says « un
+marché », which can't be « un marcher », so they count only with the articles turned off. Forms of
+the entry itself are left out, those of its own part of speech: « cours » the noun isn't a form of
+courir, so « court » sounds like it, and « marcher » like « marché ». Rare spellings are left out
+too: a form of a deck word under 0.05 occurrences per million words with that pronunciation (« ils
+ardent » beside « hard »), and any other spelling under one per million. A deck word said that way
+as a headword always counts (« tare » beside « tard »), and a spelling said that way less than one
+time in ten never does (« content » beside « compte »). The output is CC BY-SA 4.0, like the decks,
+and lists Lexique as its source.
 """
 import csv
 import json
@@ -54,17 +57,19 @@ MIN_FREQ = 1.0
 # rare reading that is said another way (« il rhume », from rhumer, beside « rhum »).
 KNOWN_FREQ = 0.05
 LIKE = 4
-# Two words, though the first is spelled like a form of the second: « pieux » (pious) is also the plural
-# of « pieu » (a stake), which would make them one family.
-UNRELATED = {("pieux", "pieu")}
 # A spelling said this way less than one time in ten is first of all another word: « content », far
 # more often the adjective than « ils content », is no spelling of « compte ».
 SHARE = 0.1
 # Spellings that Lexique 4.15 gives a pronunciation they don't have, with the one Wiktionary gives, in
 # Lexique's letters: « comics » keeps its s and « truck » isn't said like « truc », « designer » is the
 # English word, « gaieté » is said like « guetter », « khan » like « camp », the beaker « bécher » ends
-# like « fer », the snare « lacs » is said like « las », and the verb « dealer » like « dealé ». A key with
-# a part of speech corrects only that reading of the spelling.
+# like « fer », the snare « lacs » is said like « las », and the verb « dealer » like « dealé ». The beer
+# « ale » is said like « aile », the board « ais » like « haie » and « il est ». The TLFi gives as
+# homophones « cession » and « session », « hospice » and « auspice », « quantique » and « cantique »,
+# « quadrant » and « cadran », « coke » and « coq », and the OQLF « raisonner » and « résonner ».
+# « coter », « botter », « papoter » and « pommer » have the open o of « cote », so they aren't said like
+# « côté », « beauté », « papauté » and « paumer ». A key with a part of speech corrects only that
+# reading of the spelling.
 SAID = {
     "comics": "komiks",
     "truck": "tROk",
@@ -78,7 +83,49 @@ SAID = {
     "bécher": "beSER",
     "lacs": "la",
     ("dealer", "VER"): "dile",
+    "ale": "El",
+    "ales": "El",
+    "ais": "E",
+    ("est", "VER"): "E",
+    ("est", "AUX"): "E",
+    "cession": "sesj§",
+    "cessions": "sesj§",
+    "auspice": "Ospis",
+    "auspices": "Ospis",
+    "quantique": "k@tik",
+    "quantiques": "k@tik",
+    "quadrant": "kadR@",
+    "quadrants": "kadR@",
+    "coke": "kOk",
+    "cokes": "kOk",
+    "maure": "mOR",
+    "maures": "mOR",
 }
+for start, said in {
+    "cot": "kOt", "bott": "bOt", "papot": "papOt", "pomm": "pOm", "raisonn": "Rezon", "résonn": "Rezon",
+}.items():
+    SAID |= {start + ending: said + "e" for ending in ("er", "ez", "é", "ée", "és", "ées")}
+
+
+# Words of other languages in the film subtitles, which nobody would write for the French word they
+# sound like: « call » for « col », « can » for « canne ».
+FOREIGN = {"call", "can", "hai", "hey", "lei", "let", "to"}
+# The endings one stem says alike: « serrer », « serrez », « serré ».
+PARTICIPLE = re.compile(r"(er|ez|é|ée|és|ées)$")
+
+
+def one_sound(rows, said):
+    """Lexique writes the vowel before « -er » and « -é » in two ways, « serrer » in one and « serré » in
+    the other, though they sound the same. The commonest of a stem's sounds then goes for all of them."""
+    stems = defaultdict(lambda: defaultdict(float))
+    loose = lambda phon: phon.translate(str.maketrans("EO9", "eo2"))  # noqa: E731
+    stem = lambda form, phon: (PARTICIPLE.sub("", form), loose(phon))  # noqa: E731
+    ending = lambda form, phon: PARTICIPLE.search(form) and phon.endswith("e")  # noqa: E731
+    for form, cgram, phon, freq in rows:
+        if ending(form, phon) and (form, cgram) not in said and form not in said:
+            stems[stem(form, phon)][phon] += freq
+    best = {key: max(sorted(phons), key=phons.get) for key, phons in stems.items()}
+    return lambda form, phon: best.get(stem(form, phon), phon) if ending(form, phon) else phon
 
 
 def main(path):
@@ -104,19 +151,25 @@ def main(path):
     islem_col = next(i for i, h in enumerate(header) if h.split("_", 1)[-1].lower() == "islem")
     sounds = defaultdict(lambda: defaultdict(float))  # pronunciation -> spelling -> frequency
     written = defaultdict(float)  # spelling -> frequency, however it is said
+    as_noun = defaultdict(float)  # (pronunciation, spelling) -> frequency as a noun or a number
     reading = defaultdict(set)  # (spelling, Lexique part of speech) -> pronunciations
-    lemma_of = defaultdict(set)  # spelling -> the headwords it is a form of
+    lemma_of = defaultdict(set)  # (spelling, Lexique part of speech) -> the headwords it is a form of
     said_as = defaultdict(set)  # (headword, Lexique part of speech) -> its pronunciations as a headword
+    rows = list(rows)
+    spell = lambda word: word.lower().replace("oe", "œ")  # noqa: E731
+    alike = one_sound([(spell(r[cols["ortho"]]), r[cols["cgram"]], r[phon_col], number(r[cols["films"]])) for r in rows], SAID)
     for row in rows:
         form = row[cols["ortho"]].lower().replace("oe", "œ") if "oe" in row[cols["ortho"]] else row[cols["ortho"]].lower()
-        if not WORD.match(form):
+        if not WORD.match(form) or form in FOREIGN:
             continue
         cgram = row[cols["cgram"]]
-        phon = SAID.get((form, cgram), SAID.get(form, row[phon_col]))
+        phon = SAID.get((form, cgram), SAID.get(form) or alike(form, row[phon_col]))
         sounds[phon][form] += number(row[cols["films"]])
         written[form] += number(row[cols["films"]])
+        if cgram in ("NOM", "ADJ:num"):
+            as_noun[(phon, form)] += number(row[cols["films"]])
         reading[(form, cgram)].add(phon)
-        lemma_of[form].add(row[cols["lemma"]].lower().replace("oe", "œ"))
+        lemma_of[(form, cgram)].add(row[cols["lemma"]].lower().replace("oe", "œ"))
         if row[islem_col] == "1" and form == row[cols["lemma"]].lower().replace("oe", "œ"):
             said_as[(form, cgram)].add(phon)
 
@@ -140,9 +193,10 @@ def main(path):
             continue
         phon = phons.pop()
         mine = own_forms[e["id"]] | {term}
-        # The same word in another part of speech isn't another word: « exposé » and « exposer ».
-        family = lemma_of[term] | {term}
-        related = lambda f: bool(lemma_of[f] & family) and (term, f) not in UNRELATED  # noqa: E731
+        # A form of the same word, in its own part of speech, isn't another word. « exposer » is one for
+        # the noun « exposé »: a learner who writes it heard right.
+        family = set().union({term}, *(lemma_of.get((term, c), ()) for c in cgrams))
+        related = lambda f: any(family & lemma_of.get((f, c), set()) for c in cgrams)  # noqa: E731
         # A word is named only when its card, in its own part of speech, sounds so: « violent »
         # the adjective isn't « viol », though « ils violent » is.
         card = lambda f: any(phon in said_as.get((f, c), ()) for c in terms.get(f, ()))  # noqa: E731
@@ -160,7 +214,14 @@ def main(path):
         if not like and not any(f in deck_terms and f in headwords for f, _ in same):
             continue
         forms = [f for f, _ in same if f not in like]
-        out[e["id"]] = {**({"like": like} if like else {}), **({"forms": forms} if forms else {})}
+        # Only a noun can follow an article: « un marché » isn't « marcher », nor « allez », which Lexique
+        # lists as a noun a few times.
+        noun = lambda f: (any(phon in said_as.get((f, c), ()) for c in terms.get(f, set()) & {"NOM", "ADJ:num"})  # noqa: E731
+                          or as_noun[(phon, f)] >= SHARE * written[f] > 0)
+        bare = [f for f in like + forms if not noun(f)] if e.get("pos") == "nom" else []
+        out[e["id"]] = {
+            **({"like": like} if like else {}), **({"forms": forms} if forms else {}), **({"bare": bare} if bare else {}),
+        }
 
     data = {
         "format": 1,

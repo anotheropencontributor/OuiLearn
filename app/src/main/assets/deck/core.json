@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 36,
+ "version": 37,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1816,7 +1816,7 @@
    "term": "quand bien même + conditionnel",
    "en": [
     "even if",
-    "even though"
+    "even supposing (that)"
    ],
    "pos": "conjonction",
    "register": "soutenu",
@@ -13468,8 +13468,8 @@
    ],
    "examples": [
     {
-     "fr": "Zadig, à genoux, remercia le ciel.",
-     "en": "Zadig, on his knees, thanked heaven."
+     "fr": "Elle cherche ses clés à genoux sous la table.",
+     "en": "She's on her knees under the table, looking for her keys."
     }
    ],
    "tags": [
@@ -15460,7 +15460,8 @@
    "notes": "Also literal: ils sont arrivés en même temps, they arrived at the same time.",
    "uses": [
     "concede",
-    "contrast"
+    "contrast",
+    "sequence"
    ]
   },
   {

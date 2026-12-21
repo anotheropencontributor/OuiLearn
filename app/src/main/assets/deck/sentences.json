@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 13,
+ "version": 14,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -276,6 +276,15 @@
     },
     {
      "term": "Ça fait combien ?"
+    },
+    {
+     "term": "Combien est-ce que ça coûte ?"
+    },
+    {
+     "term": "Combien est-ce ?"
+    },
+    {
+     "term": "Ça vaut combien ?"
     }
    ],
    "tags": [
@@ -1060,6 +1069,15 @@
     },
     {
      "term": "Je prends celle-là."
+    },
+    {
+     "term": "Je le prends."
+    },
+    {
+     "term": "Je la prends."
+    },
+    {
+     "term": "Je vais prendre ça."
     }
    ],
    "tags": [
@@ -1159,6 +1177,12 @@
    "synonyms": [
     {
      "term": "On habite près de la gare."
+    },
+    {
+     "term": "Nous vivons près de la gare."
+    },
+    {
+     "term": "On vit près de la gare."
     }
    ],
    "tags": [
@@ -1614,6 +1638,15 @@
     },
     {
      "term": "Quand le magasin ouvre-t-il ?"
+    },
+    {
+     "term": "À quelle heure ouvre le magasin ?"
+    },
+    {
+     "term": "À quelle heure est-ce que le magasin ouvre ?"
+    },
+    {
+     "term": "Le magasin ouvre à quelle heure ?"
     }
    ],
    "tags": [
@@ -1622,12 +1655,29 @@
    "unlisted": true
   },
   {
-   "id": "ls-a1-questions-combien-coute-ce-livre",
+   "id": "ls-a1-questions-combien-d-enfants-est-ce-que",
    "type": "sentence",
    "level": "A1",
-   "term": "Combien coûte ce livre ?",
+   "term": "Combien d'enfants est-ce que vous avez ?",
    "en": [
-    "How much is this book?"
+    "How many children do you have?"
+   ],
+   "synonyms": [
+    {
+     "term": "Combien d'enfants est-ce que tu as ?"
+    },
+    {
+     "term": "Vous avez combien d'enfants ?"
+    },
+    {
+     "term": "Tu as combien d'enfants ?"
+    },
+    {
+     "term": "Combien d'enfants avez-vous ?"
+    },
+    {
+     "term": "Combien d'enfants as-tu ?"
+    }
    ],
    "tags": [
     "a1-questions"
@@ -2326,6 +2376,9 @@
    "synonyms": [
     {
      "term": "J'ai de la température."
+    },
+    {
+     "term": "Je fais de la fièvre."
     }
    ],
    "tags": [
@@ -2576,6 +2629,12 @@
     },
     {
      "term": "Est-ce que vous avez une chambre pour deux nuits ?"
+    },
+    {
+     "term": "Auriez-vous une chambre pour deux nuits ?"
+    },
+    {
+     "term": "Vous auriez une chambre pour deux nuits ?"
     }
    ],
    "tags": [
@@ -3330,6 +3389,18 @@
     },
     {
      "term": "Quel est le montant du loyer ?"
+    },
+    {
+     "term": "Quel est le loyer ?"
+    },
+    {
+     "term": "À combien est le loyer ?"
+    },
+    {
+     "term": "Le loyer est à combien ?"
+    },
+    {
+     "term": "Il est de combien, le loyer ?"
     }
    ],
    "tags": [
@@ -3529,6 +3600,18 @@
     },
     {
      "term": "Je vous appellerai demain."
+    },
+    {
+     "term": "Je te téléphone demain."
+    },
+    {
+     "term": "Je vous téléphone demain."
+    },
+    {
+     "term": "Je te téléphonerai demain."
+    },
+    {
+     "term": "Je vous téléphonerai demain."
     }
    ],
    "tags": [
@@ -4115,6 +4198,9 @@
    "synonyms": [
     {
      "term": "Il n'y avait pas internet."
+    },
+    {
+     "term": "Internet n'existait pas."
     }
    ],
    "tags": [
@@ -4190,6 +4276,12 @@
    "synonyms": [
     {
      "term": "J'ai rencontré ma femme quand j'avais 20 ans."
+    },
+    {
+     "term": "J'ai rencontré ma femme à vingt ans."
+    },
+    {
+     "term": "J'ai rencontré ma femme à 20 ans."
     }
    ],
    "tags": [
@@ -4414,6 +4506,12 @@
    "synonyms": [
     {
      "term": "Vous devriez vous reposer."
+    },
+    {
+     "term": "Il faudrait que tu te reposes."
+    },
+    {
+     "term": "Il faudrait que vous vous reposiez."
     }
    ],
    "tags": [
@@ -4571,6 +4669,15 @@
    "synonyms": [
     {
      "term": "Nous verrons."
+    },
+    {
+     "term": "On va voir."
+    },
+    {
+     "term": "Nous allons voir."
+    },
+    {
+     "term": "On verra bien."
     }
    ],
    "tags": [
@@ -4781,6 +4888,9 @@
    "synonyms": [
     {
      "term": "Quelles sont vos forces ?"
+    },
+    {
+     "term": "Quels sont vos atouts ?"
     }
    ],
    "tags": [
@@ -5132,6 +5242,11 @@
    "term": "J'y pense souvent.",
    "en": [
     "I often think about it."
+   ],
+   "synonyms": [
+    {
+     "term": "Je pense souvent à ça."
+    }
    ],
    "tags": [
     "b1-y-en"
@@ -5580,6 +5695,12 @@
     },
     {
      "term": "J'aimerais un remboursement."
+    },
+    {
+     "term": "Je voudrais me faire rembourser."
+    },
+    {
+     "term": "J'aimerais me faire rembourser."
     }
    ],
    "notes": "A man says « remboursé ».",
@@ -5705,6 +5826,12 @@
     },
     {
      "term": "Il s'agit de quoi ?"
+    },
+    {
+     "term": "De quoi est-ce que ça parle ?"
+    },
+    {
+     "term": "De quoi s'agit-il ?"
     }
    ],
    "tags": [
@@ -5948,6 +6075,12 @@
     },
     {
      "term": "De rien."
+    },
+    {
+     "term": "Il n'y a pas de quoi."
+    },
+    {
+     "term": "Pas de quoi."
     }
    ],
    "notes": "A fixed polite phrase, also used for please, go ahead.",
@@ -6834,6 +6967,9 @@
     },
     {
      "term": "Vous blaguez ?"
+    },
+    {
+     "term": "C'est une blague ?"
     }
    ],
    "tags": [
@@ -7036,6 +7172,12 @@
    "synonyms": [
     {
      "term": "Qui s'en charge ?"
+    },
+    {
+     "term": "Qui est-ce qui s'en occupe ?"
+    },
+    {
+     "term": "Qui s'occupe de ça ?"
     }
    ],
    "tags": [
@@ -7125,6 +7267,18 @@
     },
     {
      "term": "C'est pas génial."
+    },
+    {
+     "term": "Ce n'est pas super."
+    },
+    {
+     "term": "C'est pas super."
+    },
+    {
+     "term": "Ce n'est pas fameux."
+    },
+    {
+     "term": "C'est pas fameux."
     }
    ],
    "tags": [
@@ -7688,13 +7842,14 @@
    "unlisted": true
   },
   {
-   "id": "ls-b2-formal-letter-madame-monsieur",
+   "id": "ls-b2-formal-letter-madame-la-directrice",
    "type": "sentence",
    "level": "B2",
-   "term": "Madame, Monsieur,",
+   "term": "Madame la Directrice,",
    "en": [
-    "Dear Sir or Madam,"
+    "Dear Director,"
    ],
+   "notes": "When you know the reader's title. Otherwise, open with « Madame, Monsieur, ».",
    "tags": [
     "b2-formal-letter"
    ],
@@ -7765,6 +7920,7 @@
    "en": [
     "Yours faithfully."
    ],
+   "notes": "Goes with the opening « Madame, Monsieur, ». After « Madame la Directrice, », it is « Recevez, Madame la Directrice, … ».",
    "tags": [
     "b2-formal-letter"
    ],
@@ -8909,6 +9065,9 @@
     },
     {
      "term": "Merci pour votre attention."
+    },
+    {
+     "term": "Je vous remercie pour votre attention."
     }
    ],
    "tags": [
@@ -9192,7 +9351,7 @@
    "level": "C1",
    "term": "Fermeture exceptionnelle du musée ce lundi.",
    "en": [
-    "The museum is exceptionally closed this Monday."
+    "The museum is closed this Monday only."
    ],
    "tags": [
     "c1-nominal"
@@ -9532,6 +9691,9 @@
     },
     {
      "term": "Ça me rend dingue."
+    },
+    {
+     "term": "Ça me prend la tête."
     }
    ],
    "notes": "Casual, all ages.",
@@ -10487,6 +10649,9 @@
    "synonyms": [
     {
      "term": "Je m'en souviens."
+    },
+    {
+     "term": "Je me rappelle."
     }
    ],
    "notes": "Québec's motto, on every Québec licence plate.",
@@ -10991,19 +11156,14 @@
    "unlisted": true
   },
   {
-   "id": "mk-avoir-faim-tu-as-raison",
+   "id": "mk-avoir-faim-elle-a-raison",
    "type": "sentence",
    "level": "A1",
-   "term": "Tu as raison.",
+   "term": "Elle a raison.",
    "en": [
-    "You're right."
+    "She's right."
    ],
-   "synonyms": [
-    {
-     "term": "Vous avez raison."
-    }
-   ],
-   "notes": "Many states that English describes with 'to be' use avoir in French. Not « Tu es raison. »",
+   "notes": "Many states that English describes with 'to be' use avoir in French. Not « Elle est raison. »",
    "tags": [
     "mistake:avoir-faim"
    ],
@@ -11360,7 +11520,7 @@
    "en": [
     "Actually, I don't like coffee."
    ],
-   "notes": "Not 'actually'. Not « Actuellement, je n'aime pas le café. »",
+   "notes": "« Actuellement » means at the moment, not actually. Not « Actuellement, je n'aime pas le café. »",
    "tags": [
     "mistake:actuellement"
    ],
@@ -11374,7 +11534,7 @@
    "en": [
     "He eventually found a job."
    ],
-   "notes": "Not 'eventually'. Not « Il a éventuellement trouvé un travail. »",
+   "notes": "« Éventuellement » means possibly, not eventually. Not « Il a éventuellement trouvé un travail. »",
    "tags": [
     "mistake:eventuellement"
    ],
@@ -11870,7 +12030,7 @@
    "en": [
     "I don't have time."
    ],
-   "notes": "After a negative, du, de la and des usually become de. Not « Je n'ai pas du temps. »",
+   "notes": "After a negative, un, une, du, de la, and des usually become de. Not « Je n'ai pas du temps. »",
    "tags": [
     "mistake:pas-de"
    ],
@@ -11884,7 +12044,7 @@
    "en": [
     "There are no tomatoes left."
    ],
-   "notes": "After a negative, du, de la and des usually become de. Not « Il n'y a plus des tomates. »",
+   "notes": "After a negative, un, une, du, de la, and des usually become de. Not « Il n'y a plus des tomates. »",
    "tags": [
     "mistake:pas-de"
    ],
@@ -12514,14 +12674,14 @@
    "unlisted": true
   },
   {
-   "id": "mk-job-no-article-elle-est-avocate",
+   "id": "mk-job-no-article-elle-est-journaliste",
    "type": "sentence",
    "level": "A1",
-   "term": "Elle est avocate.",
+   "term": "Elle est journaliste.",
    "en": [
-    "She's a lawyer."
+    "She's a journalist."
    ],
-   "notes": "After être, a job has no article. Not « Elle est une avocate. »",
+   "notes": "After être, a job has no article. Not « Elle est une journaliste. »",
    "tags": [
     "mistake:job-no-article"
    ],
@@ -12771,14 +12931,14 @@
    "unlisted": true
   },
   {
-   "id": "mk-jouer-a-de-elle-joue-de-la-guitare",
+   "id": "mk-jouer-a-de-il-joue-de-la-batterie",
    "type": "sentence",
    "level": "A2",
-   "term": "Elle joue de la guitare.",
+   "term": "Il joue de la batterie.",
    "en": [
-    "She plays the guitar."
+    "He plays the drums."
    ],
-   "notes": "Jouer à for games and sports, jouer de for instruments. Not « Elle joue à la guitare. »",
+   "notes": "Jouer à for games and sports, jouer de for instruments. Not « Il joue à la batterie. »",
    "tags": [
     "mistake:jouer-a-de"
    ],
@@ -13468,14 +13628,14 @@
    "unlisted": true
   },
   {
-   "id": "mk-rentrer-retourner-je-rentre-chez-moi-a-six",
+   "id": "mk-rentrer-retourner-je-rentre-a-six-heures",
    "type": "sentence",
    "level": "B1",
-   "term": "Je rentre chez moi à six heures.",
+   "term": "Je rentre à six heures.",
    "en": [
-    "I go home at six."
+    "I get home at six."
    ],
-   "notes": "Rentrer is going home, retourner going back somewhere, revenir coming back here. Not « Je retourne chez moi à six heures. »",
+   "notes": "« Rentrer » already means home. « Retourner » needs a place: « retourner au bureau ». Not « Je retourne à six heures. »",
    "tags": [
     "mistake:rentrer-retourner"
    ],
@@ -14329,7 +14489,7 @@
    "en": [
     "The project cost two billion dollars."
    ],
-   "notes": "Not « un billion ». Not « Le projet a coûté deux billions de dollars. »",
+   "notes": "The English billion is « un milliard ». Not « Le projet a coûté deux billions de dollars. »",
    "tags": [
     "mistake:billion"
    ],

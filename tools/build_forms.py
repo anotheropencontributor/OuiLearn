@@ -158,6 +158,19 @@ PLURALS = {
     "grands-mamans": "tp-grand-maman",
 }
 
+# Plurals of the feminines in tools/feminine.tsv that take more than a final s.
+FEMININE_PLURALS = {
+    "adjudante-cheffe": "adjudantes-cheffes",
+    "businesswoman": "businesswomen",
+    "caporale-cheffe": "caporales-cheffes",
+    "experte-comptable": "expertes-comptables",
+    "lieutenante-colonelle": "lieutenantes-colonelles",
+    "maréchale-ferrante": "maréchales-ferrantes",
+    "morte-vivante": "mortes-vivantes",
+    "première-née": "premières-nées",
+    "sourde-muette": "sourdes-muettes",
+}
+
 # Lexique rows filed under a word they are no form of: the infinitive « passer » under prendre,
 # « restent » under ruer, compounds under the verb they start with, the feminine of a pair under the
 # masculine card that doesn't show it. A tap on one of these opened the wrong card.
@@ -253,7 +266,7 @@ def feminine_readings(out, headwords, numbers=()):
         for word in (f.strip().lower() for f in feminine.split(",")):
             if not word or " " in word or word in headwords:
                 continue
-            plural = word if word.endswith(("s", "x", "z")) or entry_id.strip() in numbers else word + "s"
+            plural = word if word.endswith(("s", "x", "z")) or entry_id.strip() in numbers else FEMININE_PLURALS.get(word, word + "s")
             for form in dict.fromkeys((word, plural)):
                 if entry_id not in out.get(form, []):
                     out[form] = out.get(form, []) + [entry_id.strip()]

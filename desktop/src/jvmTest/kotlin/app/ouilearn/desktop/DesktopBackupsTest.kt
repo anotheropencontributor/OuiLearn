@@ -12,9 +12,11 @@
 package app.ouilearn.desktop
 
 import app.ouilearn.core.backup.BackupCodec
+import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -53,6 +55,11 @@ class DesktopBackupsTest {
                 container.activityProgress.recordGenderRight()
                 assertTrue(container.autoBackups.run())
                 assertEquals(1, BackupCodec().decode(today.readBytes(), null).activity?.genderRight)
+
+                // A backup that can't be put in place leaves no half-made file behind.
+                assertTrue(today.delete() && File(today, "blocked").mkdirs())
+                assertFalse(container.autoBackups.run())
+                assertEquals(listOf(today.name), folder.list().orEmpty().toList())
             }
         } finally {
             container.close()

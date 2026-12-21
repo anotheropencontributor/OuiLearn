@@ -58,8 +58,13 @@ class DesktopBackups(private val container: DesktopContainer) {
                 val name = fileName(LocalDate.now())
                 // Written under another name first, so a failed run never costs today's earlier backup.
                 val partial = File(folder, "$name.partial")
-                container.backups.export(partial.absolutePath, null)
-                Files.move(partial.toPath(), File(folder, name).toPath(), StandardCopyOption.REPLACE_EXISTING)
+                try {
+                    container.backups.export(partial.absolutePath, null)
+                    Files.move(partial.toPath(), File(folder, name).toPath(), StandardCopyOption.REPLACE_EXISTING)
+                } finally {
+                    // On a full disk each day's attempt would otherwise leave a file of its own.
+                    partial.delete()
+                }
                 outdated(folder.list()?.toList().orEmpty()).forEach { File(folder, it).delete() }
                 container.settings.update { it.copy(lastAutoBackup = System.currentTimeMillis()) }
                 true

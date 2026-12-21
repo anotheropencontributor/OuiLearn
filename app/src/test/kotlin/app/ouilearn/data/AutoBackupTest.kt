@@ -29,4 +29,15 @@ class AutoBackupTest {
         assertEquals(3, AutoBackup.daysLate(now - 3 * day, now))
         assertEquals(10, AutoBackup.daysLate(now - 10 * day - 1, now))
     }
+
+    /**
+     * WorkManager stores the class name of each scheduled worker, and an update keeps the daily
+     * backup already scheduled and skips a reminder already scheduled for the same time. A renamed
+     * worker would stop both for everyone who updates, with nothing to show it.
+     */
+    @Test
+    fun scheduledWorkersKeepTheirNames() {
+        assertEquals("app.ouilearn.data.AutoBackupWorker", AutoBackupWorker::class.java.name)
+        assertEquals("app.ouilearn.reminders.ReminderWorker", app.ouilearn.reminders.ReminderWorker::class.java.name)
+    }
 }

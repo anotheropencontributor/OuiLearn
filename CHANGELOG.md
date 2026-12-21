@@ -76,6 +76,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Once every card in the levels, card types, and card sets you chose has been started, Today says so and where to add more, instead of saying that new cards come tomorrow.
 - With TalkBack, the rating buttons say in words when the card comes back ("in 3 days", not "3 d"), and which one a typed answer suggests.
 - A routine's **New words** item no longer asks for more new cards than are left, so the routine can still be done once you have started them all.
+- The note beside **Automatic backups** says that Android's device backup can leave OuiLearn out after a year or two of daily study, not years.
 - Large numbers, such as points, minutes studied, and long streaks, are grouped by thousands (12,345 rather than 12345).
 
 ## 1.1.0 (versionCode 24)

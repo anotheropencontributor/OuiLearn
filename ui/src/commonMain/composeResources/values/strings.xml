@@ -944,7 +944,7 @@
     </plurals>
     <string name="auto_backup_failed">Couldn’t save to that folder. Choose it again.</string>
     <string name="auto_backup_kept">Nothing to back up yet. The backups already in this folder were left as they are.</string>
-    <string name="system_backup_note">Android’s own device backup leaves OuiLearn out once the app holds more than 25 MB, which years of daily study can reach. Automatic backups have no such limit.</string>
+    <string name="system_backup_note">Android’s own device backup leaves OuiLearn out once the app holds more than 25 MB, which a year or two of daily study can reach. Automatic backups have no such limit.</string>
     <string name="store_backup_title">Keep a copy of your progress</string>
     <string name="store_backup_body">This copy of OuiLearn comes from the Microsoft Store. When it’s uninstalled, Windows deletes your progress with it, and OuiLearn can’t warn you at that moment.\n\nAutomatic backups save a copy once a day to a folder you choose, such as Documents, which stays when the app is removed. Restore backup in Settings brings everything back.</string>
     <string name="store_backup_choose">Choose a folder</string>

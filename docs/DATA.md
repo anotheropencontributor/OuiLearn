@@ -40,7 +40,7 @@ The bundled entries and topic links are not learner data and are never backed up
 
 Cards that are new, unflagged, and without a priority are left out of backups, since that is how every card starts.
 
-Android's device backup takes the database file whole, with the decks in it as well as the progress. That is about 15 MB after install (about 18 MB with listening cards on), plus about 105 bytes for each review. Android stops backing up an app whose data passes 25 MB, and it doesn't tell the learner. So the "Yes" in the last column holds up to about 100,000 reviews (about 75,000 with listening cards on). On Android, Settings says so beside **Automatic backups**. The app's own backup files have no such limit, because they hold progress only.
+Android's device backup takes the database file whole, with the decks in it as well as the progress. That is about 15 MB after install (about 18 MB with listening cards on), plus about 105 bytes for each review. Android stops backing up an app whose data passes 25 MB, and it doesn't tell the learner. So the "Yes" in the last column holds up to about 100,000 reviews (about 75,000 with listening cards on). At the default 15 new cards a day, that is a little under two years of daily study; at 30 a day, about one. On Android, Settings says so beside **Automatic backups**. The app's own backup files have no such limit, because they hold progress only.
 
 ## Desktop
 

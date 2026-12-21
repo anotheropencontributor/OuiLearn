@@ -102440,10 +102440,6 @@
      "register": "familier"
     },
     {
-     "term": "faux cul",
-     "register": "familier"
-    },
-    {
      "term": "faux jeton",
      "register": "familier"
     }
@@ -102661,7 +102657,7 @@
    "term": "hisser",
    "en": [
     "to hoist, to raise",
-    "(se hisser) to haul oneself up, to climb"
+    "(se hisser) to haul oneself up"
    ],
    "pos": "verbe",
    "rank": 5533,
@@ -107075,6 +107071,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to catch"
    ]
   },
   {
@@ -109111,6 +109110,10 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to watch",
+    "to lie in wait"
    ]
   },
   {
@@ -113510,7 +113513,7 @@
    "level": "C1",
    "term": "nomination",
    "en": [
-    "appointment",
+    "appointment to a post",
     "nomination (for an award)"
    ],
    "pos": "nom",
@@ -113518,6 +113521,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "appointment"
    ]
   },
   {
@@ -113722,6 +113728,12 @@
    ],
    "pos": "verbe",
    "rank": 6161,
+   "synonyms": [
+    {
+     "term": "soûler",
+     "register": "familier"
+    }
+   ],
    "tags": [
     "fréquence"
    ],
@@ -114142,13 +114154,16 @@
    "level": "C1",
    "term": "façade",
    "en": [
-    "façade, front"
+    "façade, frontage"
    ],
    "pos": "nom",
    "rank": 6185,
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "front"
    ]
   },
   {
@@ -149835,6 +149850,9 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "paperclip"
    ]
   },
   {
@@ -165999,7 +166017,7 @@
    "level": "C1",
    "term": "récré",
    "en": [
-    "break (UK), recess (US)"
+    "playtime, break (UK), recess (US)"
    ],
    "pos": "nom",
    "rank": 9218,
@@ -183451,6 +183469,9 @@
    ],
    "feminine": [
     "londonienne"
+   ],
+   "accept": [
+    "from London"
    ]
   },
   {
@@ -188834,6 +188855,11 @@
      "term": "sécheuse",
      "region": "qc"
     }
+   ],
+   "accept": [
+    "tumble dryer",
+    "dryer",
+    "clothes dryer"
    ]
   },
   {
@@ -189712,7 +189738,8 @@
    "level": "C1",
    "term": "hawaïen",
    "en": [
-    "Hawaiian"
+    "Hawaiian",
+    "(l'hawaïen) Hawaiian (language)"
    ],
    "pos": "adjectif",
    "rank": 10650,
@@ -190442,6 +190469,10 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "horse riding",
+    "horseback riding"
    ]
   },
   {
@@ -209605,7 +209636,7 @@
    "level": "C1",
    "term": "scintillant",
    "en": [
-    "sparkling, twinkling, glittering"
+    "twinkling, glittering"
    ],
    "pos": "adjectif",
    "rank": 11854,
@@ -209616,7 +209647,8 @@
     "scintillante"
    ],
    "accept": [
-    "scintillating"
+    "scintillating",
+    "sparkling"
    ]
   },
   {
@@ -212377,13 +212409,16 @@
    "level": "C2",
    "term": "mie",
    "en": [
-    "crumb, soft inside of bread (pain de mie: sandwich loaf)"
+    "soft inside of bread (pain de mie: sandwich loaf)"
    ],
    "pos": "nom",
    "rank": 12020,
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "crumb"
    ]
   },
   {
@@ -215503,6 +215538,10 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "car sharing",
+    "car pooling"
    ]
   },
   {
@@ -223853,7 +223892,7 @@
    "level": "C2",
    "term": "resplendir",
    "en": [
-    "to shine, to gleam, to be radiant"
+    "to gleam, to shine, to be radiant"
    ],
    "pos": "verbe",
    "rank": 12729,
@@ -231869,6 +231908,9 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "kiwifruit"
    ]
   },
   {
@@ -236967,6 +237009,9 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "somnambulism"
    ]
   },
   {
@@ -240255,7 +240300,7 @@
    "level": "C2",
    "term": "surélever",
    "en": [
-    "to raise, to make higher"
+    "to make higher, to raise"
    ],
    "pos": "verbe",
    "rank": 13727,
@@ -245634,7 +245679,8 @@
    "level": "C2",
    "term": "gallois",
    "en": [
-    "Welsh"
+    "Welsh",
+    "(le gallois) Welsh (language)"
    ],
    "pos": "adjectif",
    "rank": 14056,
@@ -252036,6 +252082,9 @@
     {
      "term": "sommeiller"
     }
+   ],
+   "accept": [
+    "to slumber"
    ]
   },
   {
@@ -253415,6 +253464,9 @@
    "synonyms": [
     {
      "term": "environnementaliste"
+    },
+    {
+     "term": "écologue"
     }
    ]
   },
@@ -253669,7 +253721,8 @@
     "fréquence"
    ],
    "accept": [
-    "display case"
+    "display case",
+    "display"
    ]
   },
   {
@@ -256437,7 +256490,8 @@
    "level": "C2",
    "term": "bulgare",
    "en": [
-    "Bulgarian"
+    "Bulgarian",
+    "(le bulgare) Bulgarian (language)"
    ],
    "pos": "adjectif",
    "rank": 14732,
@@ -258452,7 +258506,8 @@
    ],
    "synonyms": [
     {
-     "term": "planche à neige"
+     "term": "planche à neige",
+     "region": "qc"
     },
     {
      "term": "planche de neige"
@@ -259459,7 +259514,7 @@
    "level": "C2",
    "term": "cloud",
    "en": [
-    "cloud (computing)"
+    "the cloud (computing)"
    ],
    "pos": "nom",
    "rank": 14920,
@@ -259643,7 +259698,8 @@
    "level": "C2",
    "term": "islandais",
    "en": [
-    "Icelandic"
+    "Icelandic",
+    "(l'islandais) Icelandic (language)"
    ],
    "pos": "adjectif",
    "rank": 14931,
@@ -266299,8 +266355,8 @@
    "level": "C2",
    "term": "stimulateur",
    "en": [
-    "(stimulateur cardiaque) pacemaker",
-    "stimulator"
+    "stimulator",
+    "(stimulateur cardiaque) pacemaker"
    ],
    "pos": "nom",
    "rank": 15344,
@@ -269808,7 +269864,8 @@
    "level": "C2",
    "term": "persan",
    "en": [
-    "Persian"
+    "Persian",
+    "(le persan) Persian (language)"
    ],
    "pos": "adjectif",
    "rank": 15569,
@@ -330871,7 +330928,7 @@
   {
    "id": "lx-ouvre-boites-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "ouvre-boîtes",
    "en": [
     "tin opener (UK), can opener (US)"
@@ -334727,6 +334784,9 @@
     {
      "term": "tondeuse à gazon"
     }
+   ],
+   "accept": [
+    "lawn mower"
    ]
   },
   {

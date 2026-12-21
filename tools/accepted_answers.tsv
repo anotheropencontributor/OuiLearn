@@ -139,6 +139,7 @@ lx-apparenter-verb	to resemble
 lx-appeler-verb	to summon
 lx-applique-adj	industrious
 lx-appreciable-adj	noticeable
+lx-apprehender-verb	to catch
 lx-approximatif-adj	vague
 lx-aquarelle-noun	aquarelle
 lx-arcade-noun	arcade
@@ -563,6 +564,8 @@ lx-courroucer-verb	to infuriate
 lx-courtisan-noun	sycophant
 lx-couver-verb	to coddle
 lx-couver-verb	to pamper
+lx-covoiturage-noun	car sharing
+lx-covoiturage-noun	car pooling
 lx-crachat-noun	spittle
 lx-crachat-noun	sputum
 lx-crade-adj	grungy
@@ -963,6 +966,8 @@ lx-eprouvant-adj	punishing
 lx-eprouvant-adj	demanding
 lx-eprouvant-adj	challenging
 lx-equilibrer-verb	to counterbalance
+lx-equitation-noun	horse riding
+lx-equitation-noun	horseback riding
 lx-escabeau-noun	step ladder
 lx-escamoter-verb	to make disappear
 lx-escamoter-verb	to evade
@@ -1013,6 +1018,7 @@ lx-extirper-verb	to extirpate
 lx-extirper-verb	to remove
 lx-extirper-verb	to weed out
 lx-extremite-noun	extremity
+lx-facade-noun	front
 lx-facheux-adj	irritating
 lx-faculte-noun	capacity
 lx-faire-part-noun	announcement
@@ -1208,6 +1214,8 @@ lx-grotesque-adj	farcical
 lx-grouiller-verb	to hurry
 lx-gruau-noun	gruel
 lx-gruger-verb	to dupe
+lx-guetter-verb	to watch
+lx-guetter-verb	to lie in wait
 lx-gueuleton-noun	feast
 lx-guidon-noun	handlebar
 lx-guigne-noun	rotten luck
@@ -1386,6 +1394,7 @@ lx-joindre-verb	to connect
 lx-jouvenceau-noun	young man
 lx-juridique-adj	judicial
 lx-justesse-noun	rightness
+lx-kiwi-noun	kiwifruit
 lx-kopeck-noun	kopek
 lx-lacerer-verb	to tear
 lx-lachement-adv	cowardly
@@ -1423,6 +1432,7 @@ lx-littoral-noun	littoral
 lx-loge-noun	loge
 lx-logis-noun	abode
 lx-lointain-adj	remote
+lx-londonien-adj	from London
 lx-look-noun	appearance
 lx-loque-noun	rags
 lx-lorgner-verb	to ogle
@@ -1491,6 +1501,7 @@ lx-meprendre-verb	to make a mistake
 lx-mesange-noun	titmouse
 lx-metrage-noun	footage
 lx-miche-noun	cob loaf
+lx-mie-noun	crumb
 lx-mielleux-adj	sugary
 lx-mielleux-adj	smooth-tongued
 lx-militant-noun	militant
@@ -1556,6 +1567,7 @@ lx-nickel-adj	bang on
 lx-nigaud-noun	nincompoop
 lx-nigaud-noun	goof
 lx-nigaud-noun	nitwit
+lx-nomination-noun	appointment
 lx-non-lieu-noun	dismissal
 lx-notoriete-noun	reputation
 lx-nourrisson-noun	nursling
@@ -1763,6 +1775,7 @@ lx-presager-verb	to foretell
 lx-presager-verb	to portend
 lx-presager-verb	to be an omen of
 lx-presentoir-noun	display case
+lx-presentoir-noun	display
 lx-presider-verb	to preside
 lx-presider-verb	to head
 lx-presomption-noun	supposition
@@ -2040,9 +2053,13 @@ lx-scabreux-adj	scabrous
 lx-scelerat-noun	evildoer
 lx-schema-noun	model
 lx-scintillant-adj	scintillating
+lx-scintillant-adj	sparkling
 lx-scintillement-noun	scintillation
 lx-scission-noun	schism
 lx-scolarite-noun	schooldays
+lx-seche-linge-noun	tumble dryer
+lx-seche-linge-noun	dryer
+lx-seche-linge-noun	clothes dryer
 lx-seconder-verb	to help
 lx-secourir-verb	to help out
 lx-secousse-noun	jerk
@@ -2101,6 +2118,8 @@ lx-sommeiller-verb	to nap
 lx-sommelier-noun	wine steward
 lx-sommite-noun	luminary
 lx-somnambule-noun	somnambulist
+lx-somnambulisme-noun	somnambulism
+lx-somnoler-verb	to slumber
 lx-sondage-noun	poll
 lx-sonder-verb	to sound
 lx-sondeur-noun	depth finder
@@ -2209,6 +2228,7 @@ lx-titi-noun	street urchin
 lx-titulaire-noun	permanent staff member
 lx-titularisation-noun	tenure
 lx-tombeur-noun	seducer
+lx-tondeuse-noun	lawn mower
 lx-toque-noun	toque
 lx-toquer-verb	to tap
 lx-torride-adj	blistering
@@ -2275,6 +2295,7 @@ lx-trique-noun	club
 lx-trivial-adj	mundane
 lx-troc-noun	swop
 lx-troglodyte-noun	troglodyte
+lx-trombone-noun	paperclip
 lx-tronc-noun	poor box
 lx-trottiner-verb	to trot
 lx-trouer-verb	to hole

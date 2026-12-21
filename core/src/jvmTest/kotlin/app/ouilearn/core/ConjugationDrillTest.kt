@@ -506,6 +506,8 @@ class ConjugationDrillTest {
             assertEquals(ConjugationResult.Correct, check(disparaitre, typed), typed)
         }
         assertEquals(ConjugationResult.Wrong, check(question("grandir", "to grow", VerbTense.PasseCompose, 0), "je suis grandi"))
+        // « nous sommes convenus de partir » is "we agreed"; "it suited" is only « il a convenu ».
+        assertEquals(ConjugationResult.Wrong, check(question("convenir", "to suit", VerbTense.PasseCompose, 2), "il est convenu"))
         assertEquals(ConjugationResult.Correct, check(question("vouloir", "to want", VerbTense.Imperatif, 2), "voulez"))
     }
 

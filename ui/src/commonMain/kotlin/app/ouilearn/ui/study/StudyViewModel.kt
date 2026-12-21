@@ -16,6 +16,7 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.AnswerResult
 import app.ouilearn.core.answer.Verdict
+import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.srs.CardState
@@ -71,7 +72,7 @@ data class StudyUiState(
     val easier: Boolean = false,
     /** A free practice session: ratings are kept in memory and show no intervals. Marks and notes still save. */
     val practice: Boolean = false,
-    /** On a listening card, the other words that sound the same, if any. */
+    /** On a listening card, the other words that could be what was heard, article and all, if any. */
     val soundsLike: SoundsLike? = null,
     /** On a listening card, another listed card is spelled the same, so it sounds the same too. */
     val sameSpelling: Boolean = false,
@@ -254,7 +255,10 @@ class StudyViewModel(
                 Direction.Production -> checker.checkFrench(s.typed, entry, s.settings.region, deck.sameMeaning(entry))
                 // Typing a listening card is dictation: what was heard, not another word that means the
                 // same. A word that sounds the same was heard right.
-                Direction.Listening -> checker.checkHeard(s.typed, entry, s.settings.region, s.soundsLike?.all.orEmpty())
+                Direction.Listening -> checker.checkHeard(
+                    s.typed, entry, s.settings.region, s.soundsLike?.all.orEmpty(),
+                    ruledOut = homophones?.of(entry.id)?.bare.orEmpty(),
+                )
                 Direction.Recognition -> checker.checkEnglish(s.typed, entry)
             }
             if (_state.value.card != card || _state.value.revealed) return@launch
@@ -488,7 +492,7 @@ class StudyViewModel(
                 canUndo = canUndo(),
                 cardToken = token,
                 easier = card.entryId in easierIds && card.state == CardState.New,
-                soundsLike = if (card.direction == Direction.Listening) homophones?.of(card.entryId) else null,
+                soundsLike = if (card.direction == Direction.Listening) soundsLike(entry, settings) else null,
                 sameSpelling = card.direction == Direction.Listening && card.entryId in spelledLikeAnother,
             )
         }
@@ -497,6 +501,13 @@ class StudyViewModel(
             speak(entry.headwordFor(settings))
         }
         watch(card)
+    }
+
+    /** The words [entry] could be taken for by ear: with its article, « un marché », only other nouns. */
+    private fun soundsLike(entry: Entry, settings: Settings): SoundsLike? {
+        val sounds = homophones?.of(entry.id) ?: return null
+        val articleHeard = settings.showArticles && Articles.withArticle(entry, settings.region) != null
+        return if (articleHeard) sounds.afterArticle() else sounds
     }
 
     /**

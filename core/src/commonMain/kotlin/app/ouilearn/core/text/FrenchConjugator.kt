@@ -118,12 +118,13 @@ object FrenchConjugator {
 
     /**
      * Verbs that dictionaries conjugate with either auxiliary, some with a shade of meaning: « il est
-     * apparu », « il a apparu »; « elle a disparu », « elle est disparue »; « nous sommes convenus »,
-     * « nous avons convenu ». The table shows the usual one.
+     * apparu », « il a apparu »; « elle a disparu », « elle est disparue »; « elle est demeurée »,
+     * « elle a demeuré ». The table shows the usual one. « convenir » isn't here: it takes être only
+     * for "to agree", and the drill asks it as "to suit".
      */
     private val EITHER_AUXILIARY = setOf(
         "apparaître", "réapparaître", "paraître", "reparaître", "disparaître", "accourir", "demeurer",
-        "éclore", "trépasser", "convenir", "disconvenir", "ressusciter", "déménager",
+        "éclore", "trépasser", "ressusciter", "déménager",
     )
 
     /**

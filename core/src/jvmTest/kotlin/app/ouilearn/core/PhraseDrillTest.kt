@@ -487,6 +487,11 @@ class PhraseDrillTest {
     fun aTypedGapLeavesOutSynonymsThatDoNotFitTheSentence() {
         val examples = (core + topics).flatMap { it.examples }.map { it.fr }.toSet()
         assertEquals(emptySet(), PhraseDrill.SYNONYM_MISFITS.keys - examples, "sentences that are no longer in the decks")
+        // A misfit is compared with the synonyms as the cards write them, « sans parler de + nom ».
+        val synonyms = listOf(Region.France, Region.Quebec).flatMap { region -> PhraseKind.entries.flatMap { items(it, region) } }
+            .flatMap { item -> item.examples.map { it.fr to item.others } }.groupBy({ it.first }, { it.second }).mapValues { it.value.flatten().toSet() }
+        val unmatched = PhraseDrill.SYNONYM_MISFITS.mapValues { (sentence, misfits) -> misfits - synonyms[sentence].orEmpty() }.filterValues { it.isNotEmpty() }
+        assertEquals(emptyMap(), unmatched, "misfits that are no synonym on the sentence's card")
         fun alsoRight(kind: PhraseKind, region: Region, id: String, sentence: String): Set<String> {
             val all = items(kind, region)
             val item = all.first { it.id == id }
@@ -496,6 +501,8 @@ class PhraseDrillTest {
         // « Je suis arrivé il existe deux jours » is not French.
         assertFalse("il existe" in alsoRight(PhraseKind.Constructions, Region.France, "il-y-a", "Je suis arrivé il y a deux jours."))
         assertFalse("bien que" in alsoRight(PhraseKind.LinkingWords, Region.France, "quoique", "C'était bien. Quoique… un peu long."))
+        assertEquals(setOf("en plus"), alsoRight(PhraseKind.LinkingWords, Region.France, "sans-compter-que", "On ne peut pas partir maintenant, sans compter qu'il pleut à verse."))
+        assertFalse("je veux" in alsoRight(PhraseKind.Expressions, Region.France, "je-voudrais", "Je voudrais une baguette, s'il vous plaît."))
         assertEquals(setOf("plein de", "des tonnes de"), alsoRight(PhraseKind.Expressions, Region.France, "en-masse", "T'inquiète, on a un max de temps."))
         assertEquals(emptySet(), alsoRight(PhraseKind.Expressions, Region.Quebec, "en-masse", "Inquiète-toi pas, on a du temps en masse."))
         // Québec's « anyway » is not offered to France as another right answer, and still is to Québec.

@@ -482,15 +482,16 @@ class PhraseDrill(
             "Bonjour madame, comment allez-vous ?" to setOf("salut"),
             // An invitation to come in, not an answer to thanks, and « entrez » is for vous.
             "Je vous en prie, entrez." to setOf("de rien", "il n'y a pas de quoi", "avec plaisir", "bienvenue", "pas de souci", "je t'en prie"),
-            "Je te présente ma copine, Julie." to setOf("mon chum"),
+            // The card teaches the polite way to order, and « je veux » isn't one.
+            "Je voudrais une baguette, s'il vous plaît." to setOf("je veux…"),
             // The words around the gap are already a whole clause, or start with « le ».
             "À mon avis, il ne viendra pas." to setOf("il me semble que", "j'estime que", "je trouve que"),
             "En ce qui concerne le prix, on en reparlera demain." to setOf("quant à", "pour ce qui est de"),
             "Pour en revenir à ta question, je pense que oui." to setOf("revenons à nos moutons", "pour reprendre ce que je disais"),
             "Bon, revenons à nos moutons : qui s'occupe du budget ?" to setOf("pour en revenir à…"),
             "Il a présenté ses excuses. Il n'empêche qu'il a eu tort." to setOf("n'empêche", "quand même"),
-            "On ne peut pas partir maintenant, sans compter qu'il pleut à verse." to setOf("sans parler de"),
-            "Ce travail est mal payé, sans compter que les horaires sont épuisants." to setOf("sans parler de"),
+            "On ne peut pas partir maintenant, sans compter qu'il pleut à verse." to setOf("sans parler de + nom"),
+            "Ce travail est mal payé, sans compter que les horaires sont épuisants." to setOf("sans parler de + nom"),
             "Faute de mieux, on a mangé des pâtes." to setOf("par manque de"),
             "C'est… comment dire… original." to setOf("disons que…", "bon ben…"),
             "Pour l'entretien, il était tiré à quatre épingles." to setOf("être sur son trente-et-un"),

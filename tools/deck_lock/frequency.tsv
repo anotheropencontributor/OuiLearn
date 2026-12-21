@@ -902,7 +902,7 @@ lx-aparte-noun	aparté	nom	C2	m					aside (in the theatre) | private conversatio
 lx-apartheid-noun	apartheid	nom	C2	m					apartheid	ségrégation | ségrégationnisme | séparation		
 lx-apathie-noun	apathie	nom	C2	f					apathy			
 lx-apathique-adj	apathique	adjectif	C2						apathetic, listless			
-lx-apercevoir-verb	apercevoir	verbe	B1						to see, to glimpse, to catch sight of | to realize, to become aware (of), to notice	entrevoir		
+lx-apercevoir-verb	apercevoir	verbe	B1						to see, to glimpse, to catch sight of, to notice | (s'apercevoir) to realize, to become aware (of)	entrevoir		
 lx-apercu-noun	aperçu	nom	C1	m					glimpse, overview, insight | preview			
 lx-aperitif-noun	apéritif	nom	B1	m					apéritif	apéro	digestif	
 lx-apero-noun	apéro	nom	C1	m		familier			(informal) aperitif, pre-dinner drinks		digestif	
@@ -4542,7 +4542,7 @@ lx-couffin-noun	couffin	nom	C2	m					Moses basket (UK), bassinet (US)
 lx-couguar-noun	couguar	nom	C2	m					cougar (Puma concolor)	puma | lion de montagne		
 lx-couille-noun	couille	nom	A2	f		vulgaire		yes	nut, ball, bollock (testicle)			
 lx-couillon-noun	couillon	nom	C1	m				yes	idiot, fool | coward			
-lx-couillonner-verb	couillonner	verbe	C2			familier			(very informal) to con, to do (someone)			
+lx-couillonner-verb	couillonner	verbe	C2			familier			(very informal) to con, to trick			
 lx-couiner-verb	couiner	verbe	C1						to squeak, to squeal | to whine			
 lx-coulant-adj	coulant	adjectif	C1		coulante				flowing, fluid | runny (cheese) | (informal) easy-going, lenient			
 lx-coulee-noun	coulée	nom	C2	f					flow (of lava, of mud) | casting (of metal)			
@@ -4726,7 +4726,7 @@ lx-crescendo-adv	crescendo	adverbe	C2						crescendo
 lx-cresson-noun	cresson	nom	C2	m					watercress			
 lx-crete-noun	crête	nom	C1	f					crest (on a bird), comb (on a rooster) | ridge, crest, top, peak			
 lx-cretin-noun	crétin	nom	B1	mf	crétine				idiot, moron, cretin			
-lx-creuser-verb	creuser	verbe	A2						to dig | to hollow out | to grow hollow			
+lx-creuser-verb	creuser	verbe	A2						to dig | to hollow out | (se creuser) to grow hollow			
 lx-creuset-noun	creuset	nom	C2	m					crucible | melting pot			
 lx-creux-adj	creux	adjectif	C1		creuse				hollow | off-peak			
 lx-crevaison-noun	crevaison	nom	B2	f					puncture, flat (of a tyre / tire)			
@@ -5137,7 +5137,7 @@ lx-deconcentrer-verb	déconcentrer	verbe	C1						to distract, to put off | (se d
 lx-deconcertant-adj	déconcertant	adjectif	C1		déconcertante				disconcerting			
 lx-deconcerter-verb	déconcerter	verbe	C1						to disconcert | to baffle, to confound, to bewilder			
 lx-decongeler-verb	décongeler	verbe	B1						to thaw, unfreeze, defrost			
-lx-deconnecter-verb	déconnecter	verbe	B2						to disconnect, to unplug | to log out			
+lx-deconnecter-verb	déconnecter	verbe	B2						to disconnect, to unplug | (se déconnecter) to log out			
 lx-deconner-verb	déconner	verbe	B2			populaire			to talk nonsense, to joke around | to mess up, to act up (of a machine)			
 lx-deconnexion-noun	déconnexion	nom	C2	f					disconnection | logout, sign-out			
 lx-deconseiller-verb	déconseiller	verbe	B1						to advise against, to not recommend			
@@ -5354,7 +5354,7 @@ lx-deluge-noun	déluge	nom	C1	m					deluge, downpour | (le Déluge) the Flood
 lx-delure-adj	déluré	adjectif	C2		délurée				sharp, resourceful | forward, cheeky			
 lx-demain-adv	demain	adverbe	A1						tomorrow			
 lx-demande-noun	demande	nom	A2	f					request | application | demand			
-lx-demander-verb	demander	verbe	A1						to ask | to request | to wonder			
+lx-demander-verb	demander	verbe	A1						to ask | to request | (se demander) to wonder			
 lx-demandeur-noun	demandeur	nom	C1	mf	demandeuse | demanderesse				applicant, seeker (demandeur d'emploi: job seeker, demandeur d'asile: asylum seeker) | plaintiff, claimant		défendeur	
 lx-demangeaison-noun	démangeaison	nom	C1	f					itch (on one's skin)	prurit		
 lx-demanger-verb	démanger	verbe	C1						to itch | (ça me démange de…) I'm itching to…	gratter		
@@ -6202,7 +6202,7 @@ lx-douleur-noun	douleur	nom	A2	f					pain | distress
 lx-douloureusement-adv	douloureusement	adverbe	C2						painfully			
 lx-douloureux-adj	douloureux	adjectif	B1		douloureuse				painful		indolore	
 lx-doute-noun	doute	nom	A2	m					doubt			
-lx-douter-verb	douter	verbe	A2						to doubt | to suspect, to have an inkling			
+lx-douter-verb	douter	verbe	A2						to doubt | (se douter) to suspect, to have an inkling			
 lx-douteux-adj	douteux	adjectif	B2		douteuse				doubtful, uncertain | dubious, questionable			
 lx-douve-noun	douve	nom	C2	f					moat | stave (of a barrel)			
 lx-doux-adj	doux	adjectif	A2		douce				soft | mild (weather) | gentle | sweet			
@@ -6598,7 +6598,7 @@ lx-emaner-verb	émaner	verbe	C1						(émaner de) to emanate from, to come from
 lx-emasculer-verb	émasculer	verbe	C2						to emasculate	castrer | châtrer | amollir		
 lx-emballage-noun	emballage	nom	B1	m					wrapping | packaging			
 lx-emballe-adj	emballé	adjectif	C1		emballée				wrapped, packed | (informal) excited, keen (emballé par)			
-lx-emballer-verb	emballer	verbe	A2						to pack up; to wrap up; to parcel | to thrill, to turn on | to race			
+lx-emballer-verb	emballer	verbe	A2						to pack up, to wrap up, to parcel | to thrill, to turn on | (s'emballer) to race (of an engine, a heart)			
 lx-embarcadere-noun	embarcadère	nom	C2	m					pier, wharf			
 lx-embarcation-noun	embarcation	nom	C2	f					boat, small craft			
 lx-embardee-noun	embardée	nom	C2	f					swerve			
@@ -6881,7 +6881,7 @@ lx-enlacer-verb	enlacer	verbe	C1						to embrace, to hug | to entwine, to wrap a
 lx-enlaidir-verb	enlaidir	verbe	C2						to make ugly | to become ugly			
 lx-enlevement-noun	enlèvement	nom	B2	m					kidnapping, abduction | removal, collection			
 lx-enlever-verb	enlever	verbe	A2						to remove, to take off | to kidnap		mettre	
-lx-enliser-verb	enliser	verbe	C2						(s'enliser) to get stuck, to sink (in mud, sand) | to get bogged down			
+lx-enliser-verb	enliser	verbe	C2						(s'enliser) to get stuck, to sink (in mud, sand), to get bogged down			
 lx-enneige-adj	enneigé	adjectif	C2		enneigée				snowy, snow-covered			
 lx-enneiger-verb	enneiger	verbe	C2						to cover in snow		déneiger	
 lx-ennemi-noun	ennemi	nom	B1	mf	ennemie				enemy		ami | allié	
@@ -7295,7 +7295,7 @@ lx-etat-noun	état	nom	B1	m					state, condition
 lx-etau-noun	étau	nom	C1	m					vice (UK), vise (US) | (l'étau se resserre) the noose is tightening			
 lx-etayer-verb	étayer	verbe	C1						to prop up, to shore up | to support, to back up (an argument)	soutenir | appuyer		
 lx-ete-noun	été	nom	A1	m					summer			
-lx-eteindre-verb	éteindre	verbe	A2						to turn off (a switch, device, etc.) | to put out, to extinguish (a fire) | to die out, fade		allumer	
+lx-eteindre-verb	éteindre	verbe	A2						to turn off (a switch, device, etc.) | to put out, to extinguish (a fire) | (s'éteindre) to die out, to fade		allumer	
 lx-eteint-adj	éteint	adjectif	C1		éteinte				off, out (light, fire) | extinct (volcano, species) | dull, lifeless			
 lx-etendard-noun	étendard	nom	C2	m					standard (flag used in battle)			
 lx-etendre-verb	étendre	verbe	B1						to spread, to spread out, to lay out | to stretch (the limbs) | to hang out (washing)			
@@ -10295,7 +10295,7 @@ lx-instabilite-noun	instabilité	nom	C1	f					instability		stabilité
 lx-instable-adj	instable	adjectif	B2						unstable			
 lx-installateur-noun	installateur	nom	C2	mf	installatrice				fitter, installer			
 lx-installation-noun	installation	nom	B2	f					installation			
-lx-installer-verb	installer	verbe	A2						to install | to place | to settle			
+lx-installer-verb	installer	verbe	A2						to install | to place | (s'installer) to settle, to settle in			
 lx-instamment-adv	instamment	adverbe	C2			littéraire			insistently, earnestly (prier instamment: to urge)			
 lx-instance-noun	instance	nom	C1	f					authority, body | (en instance) pending | (avec instance) insistently			
 lx-instant-adj	instant	adjectif	C1		instante	littéraire			pressing, insistent	insistant		
@@ -10346,7 +10346,7 @@ lx-integralement-adv	intégralement	adverbe	C2						fully, completely
 lx-integralite-noun	intégralité	nom	C1	f					whole, entirety (l'intégralité de: all of, dans son intégralité: in full)			
 lx-integrant-adj	intégrant	adjectif	C2		intégrante				(faire partie intégrante de) to be an integral part of			
 lx-integre-adj	intègre	adjectif	C1						honest, upright, upstanding			
-lx-integrer-verb	intégrer	verbe	B1						to integrate, to incorporate | to join, to join in (a group, a band) | to fit in	incorporer		
+lx-integrer-verb	intégrer	verbe	B1						to integrate, to incorporate | to join, to join in (a group, a band) | (s'intégrer) to fit in	incorporer		
 lx-integrite-noun	intégrité	nom	B2	f					integrity			
 lx-intellect-noun	intellect	nom	C1	m					intellect			
 lx-intellectuel-adj	intellectuel	adjectif	C1		intellectuelle				intellectual			
@@ -11297,7 +11297,7 @@ lx-louange-noun	louange	nom	C1	f					praise
 lx-loubard-noun	loubard	nom	C2	mf	loubarde	familier			(informal) yob, hooligan	délinquant | voyou | casseur		
 lx-louche-adj	louche	adjectif	B2						shady, dodgy, suspicious			
 lx-loucher-verb	loucher	verbe	C1						to squint, to be cross-eyed | (loucher sur) to eye, to have one's eye on	bigler (register: familier)		
-lx-louer-verb	louer	verbe	A2						to rent | to lease | to praise, to recommend			
+lx-louer-verb	louer	verbe	A2						to rent | to lease | to praise, to commend			
 lx-loueur-noun	loueur	nom	C2	mf	loueuse				hirer, rental company (who rents out) | lessor			
 lx-loufoque-adj	loufoque	adjectif	C2						crazy, zany, wacky			
 lx-loukoum-noun	loukoum	nom	C2	m					Turkish delight, locoum	rahat-loukoum		
@@ -13076,7 +13076,7 @@ lx-operateur-noun	opérateur	nom	B2	mf	opératrice				operator
 lx-operation-noun	opération	nom	B1	f					operation			
 lx-operationnel-adj	opérationnel	adjectif	B2		opérationnelle				operational			
 lx-operatoire-adj	opératoire	adjectif	B2						operative | surgical			
-lx-operer-verb	opérer	verbe	B1						to operate (on) | to take place			
+lx-operer-verb	opérer	verbe	B1						to operate (on) | (s'opérer) to take place			
 lx-operette-noun	opérette	nom	C2	f					operetta, light opera			
 lx-ophtalmo-noun	ophtalmo	nom	C2	mf		familier			(informal) eye doctor, ophthalmologist			
 lx-opiace-noun	opiacé	nom	C2	m					opiate			
@@ -13802,7 +13802,7 @@ lx-percuter-verb	percuter	verbe	B2						to hit, to crash into | (informal) to tw
 lx-percuteur-noun	percuteur	nom	C2	m					firing pin			
 lx-perdant-noun	perdant	nom	B2	mf	perdante				loser			
 lx-perdition-noun	perdition	nom	C2	f					perdition			
-lx-perdre-verb	perdre	verbe	A1						to lose (be unable to find) | to lose (not win) | to get lost	égarer	trouver | gagner	
+lx-perdre-verb	perdre	verbe	A1						to lose (be unable to find) | to lose (not win) | (se perdre) to get lost	égarer	trouver | gagner	
 lx-perdrix-noun	perdrix	nom	C2	f					partridge (bird)			
 lx-perdu-adj	perdu	adjectif	A2		perdue				lost			
 lx-perdurer-verb	perdurer	verbe	C1						to continue to exist, to last, to endure			
@@ -15360,14 +15360,14 @@ lx-rallumer-verb	rallumer	verbe	C1						to relight | to rekindle, to revive
 lx-rallye-noun	rallye	nom	C1	m					rally (motor race) | series of society dances for young people			
 lx-ramadan-noun	ramadan	nom	C2	m					Ramadan			
 lx-ramassage-noun	ramassage	nom	C1	m					collection, picking up, gathering (ramassage scolaire: school bus service)			
-lx-ramasser-verb	ramasser	verbe	A2						to pick up; to collect, gather | to huddle up, to crouch	cueillir | rassembler		
+lx-ramasser-verb	ramasser	verbe	A2						to pick up, to collect, to gather | (se ramasser) to huddle up, to crouch	cueillir | rassembler		
 lx-ramasseur-noun	ramasseur	nom	C2	mf	ramasseuse				gatherer, picker			
 lx-ramassis-noun	ramassis	nom	C1	m					(pejorative) bunch, pack (un ramassis de mensonges: a pack of lies)			
 lx-rambarde-noun	rambarde	nom	C2	f					guardrail, railing			
 lx-ramdam-noun	ramdam	nom	C2	m		familier			(informal) racket, din, fuss	boucan | tapage		
 lx-rame-noun	rame	nom	C1	f					oar | train (of the metro, the tram) | ream (of paper)	train		
 lx-rameau-noun	rameau	nom	C2	m					small branch	branche		
-lx-ramener-verb	ramener	verbe	A2						to take back, bring back, restore | to draw, pull (back) | to come down, be reduced (à to)			
+lx-ramener-verb	ramener	verbe	A2						to take back, to bring back, to restore | to draw, to pull (back) | (se ramener à) to come down to, to be reduced to			
 lx-ramer-verb	ramer	verbe	C1						to row | to have a hard time (be in difficulties)			
 lx-rameur-noun	rameur	nom	C2	mf	rameuse				rower			
 lx-rameuter-verb	rameuter	verbe	C2						to round up			
@@ -15413,7 +15413,7 @@ lx-rapidement-adv	rapidement	adverbe	A2						speedily; quickly
 lx-rapidite-noun	rapidité	nom	C1	f					swiftness, fastness, quickness	promptitude | vitesse	lenteur	
 lx-rapiecer-verb	rapiécer	verbe	C2						to patch			
 lx-rappel-noun	rappel	nom	B2	m					reminder | booster (injection) | encore, curtain call			
-lx-rappeler-verb	rappeler	verbe	A2						to call again; to call back | to remind | to recall, remember			
+lx-rappeler-verb	rappeler	verbe	A2						to call again, to call back | to remind | (se rappeler) to recall, to remember			
 lx-rapper-verb	rapper	verbe	C1						to rap			
 lx-rappeur-noun	rappeur	nom	C1	mf	rappeuse				rapper			
 lx-rappliquer-verb	rappliquer	verbe	C1			familier			to arrive, to turn up | to come back, to return	se ramener		
@@ -16209,7 +16209,7 @@ lx-ressemblance-noun	ressemblance	nom	C1	f					resemblance (state of resembling)
 lx-ressemblant-adj	ressemblant	adjectif	C1		ressemblante				lifelike, true to life, a good likeness			
 lx-ressembler-verb	ressembler	verbe	A2						to look like, to resemble | (se ressembler) to look alike, to be similar	tenir de | avoir l'air de		
 lx-ressentiment-noun	ressentiment	nom	C1	m					resentment			
-lx-ressentir-verb	ressentir	verbe	B1						to feel | to suffer from the effects of	se sentir		
+lx-ressentir-verb	ressentir	verbe	B1						to feel | (se ressentir de) to suffer from the effects of	se sentir		
 lx-resserrer-verb	resserrer	verbe	C1						to tighten | to strengthen (ties) | (se resserrer) to narrow, to tighten			
 lx-resservir-verb	resservir	verbe	C1						to serve again, to give another helping | to be used again			
 lx-ressort-noun	ressort	nom	B2	m					spring (coil) | energy, drive | (être du ressort de) to be the responsibility of			
@@ -16324,7 +16324,7 @@ lx-reveillon-noun	réveillon	nom	B1	m					Christmas Eve dinner, New Year's Eve d
 lx-revelateur-adj	révélateur	adjectif	C1		révélatrice				revealing, telling			
 lx-revelateur-noun	révélateur	nom	C2	m					telltale sign, indicator | (photography) developer			
 lx-revelation-noun	révélation	nom	B2	f					revelation			
-lx-reveler-verb	révéler	verbe	B1						to reveal, to give away | to develop (a photo) | to emerge			
+lx-reveler-verb	révéler	verbe	B1						to reveal, to give away | to develop (a photo) | (se révéler) to emerge, to be revealed			
 lx-revenant-noun	revenant	nom	C1	mf	revenante				ghost | (informal) person who turns up after a long absence			
 lx-revendeur-noun	revendeur	nom	C1	mf	revendeuse				reseller			
 lx-revendication-noun	revendication	nom	C1	f					demand, claim | claiming (of responsibility)			
@@ -17751,7 +17751,7 @@ lx-suave-adj	suave	adjectif	C2						sweet, smooth, mellow (voice, scent, taste)
 lx-subalterne-adj	subalterne	adjectif	C2						subordinate, junior			
 lx-subatomique-adj	subatomique	adjectif	C2						subatomic			
 lx-subconscient-noun	subconscient	nom	C1	m					subconscious			
-lx-subir-verb	subir	verbe	B1						to suffer | to undergo, be subjected to | to have; to take (an exam)			
+lx-subir-verb	subir	verbe	B1						to suffer | to undergo, to be subjected to | to take (an exam)			
 lx-subit-adj	subit	adjectif	C1		subite				sudden			
 lx-subitement-adv	subitement	adverbe	C1						suddenly			
 lx-subjectif-adj	subjectif	adjectif	C1		subjective				subjective; personal		objectif	
@@ -18562,7 +18562,7 @@ lx-torcher-verb	torcher	verbe	C1			familier			(informal) to wipe | (informal) to
 lx-torchon-noun	torchon	nom	B1	m					tea towel			
 lx-tord-boyaux-noun	tord-boyaux	nom	C2	m		familier			rotgut, hooch			
 lx-tordant-adj	tordant	adjectif	C1		tordante	familier			(informal) hilarious, side-splitting	hilarant		
-lx-tordre-verb	tordre	verbe	B1						to twist; to bend | to wring | to writhe			
+lx-tordre-verb	tordre	verbe	B1						to twist, to bend | to wring | (se tordre) to writhe			
 lx-tordu-adj	tordu	adjectif	B2		tordue				bent, crooked | twisted, warped			
 lx-toreador-noun	toréador	nom	C2	m					toreador (bullfighter)			
 lx-torero-noun	torero	nom	C2	mf	torera				bullfighter, torero			

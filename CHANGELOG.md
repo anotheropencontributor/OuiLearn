@@ -44,7 +44,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Conjugation accepts either auxiliary where French uses both, as in « il est apparu » and « il a apparu ». In English it also accepts "it", "himself", "herself", and "that he eat".
 - Conjugation uses the meaning your region gives a verb: « déjeuner » is lunch in France and breakfast in Québec. It also asks verbs it used to skip, such as « rassasier » and « leurrer ».
 - A typed gap in the phrase trainers accepts more of the card's synonyms, such as « lorsque » for « au moment où », and no longer accepts a few that didn't fit the sentence. More pairs that mean nearly the same, such as « se faire du souci » and « se faire des cheveux blancs », are never offered against each other.
-- On a listening card, more words written as they sound count as heard right: « court » for « cours », « marcher » for « marché », « hoquet » for « hockey ». The card also says that another word sounds the same, as it already did for « vert » and « verre ». A few pairs that don't sound the same, such as « côté » and « coter », are gone.
+- On a listening card, more words written as they sound count as heard right: « court » for « cours », « blesser » for « blessé », « session » for « cession ». The card also says that another word sounds the same, as it already did for « vert » and « verre ». When you hear a noun with its article, only another noun counts: « marcher » for « un marché » is now a near miss. A few pairs that don't sound the same, such as « côté » and « coter », are gone.
 
 ### Browse
 

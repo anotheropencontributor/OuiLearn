@@ -14,9 +14,11 @@ package app.ouilearn.ui.study
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
@@ -28,6 +30,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.ui.platform.Sound
@@ -139,6 +142,32 @@ class StudyFlowTest {
         }
         assertNotNull("cards in their steps wait", state.value.waitingUntil)
         assertEquals(NEW_PER_DAY, state.value.remaining)
+    }
+
+    /** « un marché » can't be « un marcher », but « marché » heard alone can. */
+    @Test
+    fun aNounHeardWithItsArticleIsNotTakenForAVerb() = runBlocking {
+        val market = Entry(id = "market", type = EntryType.Word, level = Level.A1, term = "marché", en = listOf("market"), pos = "nom", gender = Gender.Masculine)
+        DeckInstaller(db).install(Deck(id = "core", version = 2, name = "Core", license = "CC BY-SA 4.0", entries = listOf(market)))
+        val assets = object : AssetLoader {
+            override fun read(path: String) = when (path) {
+                ContentRepository.HOMOPHONES_ASSET -> """{"words":{"market":{"like":["marcher"],"bare":["marcher"]}}}"""
+                else -> """{"format":1,"forms":{}}"""
+            }
+        }
+        deck = DeckRepository(db, settings, ContentRepository(assets))
+        for ((articles, verdict) in listOf(true to Verdict.Close, false to Verdict.SameSound)) {
+            settings.update { it.copy(listeningCards = true, showArticles = articles, newPerDay = 0) }
+            db.cards().addListeningCards()
+            val heard = db.cards().forEntry("market").first { it.direction == Direction.Listening }
+            db.cards().upsert(heard.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
+            val vm = open()
+            assertEquals(Direction.Listening, vm.state.value.card?.direction)
+            assertEquals(articles, vm.state.value.soundsLike == null)
+            vm.onTyped("marcher")
+            vm.check()
+            assertEquals(verdict, vm.settled { it.revealed }.answer?.verdict)
+        }
     }
 
     @Test

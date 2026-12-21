@@ -1515,7 +1515,7 @@
    "en": [
     "to ask",
     "to request",
-    "to wonder"
+    "(se demander) to wonder"
    ],
    "pos": "verbe",
    "rank": 61,
@@ -2429,7 +2429,7 @@
    "en": [
     "to lose (be unable to find)",
     "to lose (not win)",
-    "to get lost"
+    "(se perdre) to get lost"
    ],
    "pos": "verbe",
    "rank": 99,
@@ -4852,9 +4852,9 @@
    "level": "A2",
    "term": "rappeler",
    "en": [
-    "to call again; to call back",
+    "to call again, to call back",
     "to remind",
-    "to recall, remember"
+    "(se rappeler) to recall, to remember"
    ],
    "pos": "verbe",
    "rank": 201,
@@ -7306,9 +7306,9 @@
    "level": "A2",
    "term": "ramener",
    "en": [
-    "to take back, bring back, restore",
-    "to draw, pull (back)",
-    "to come down, be reduced (à to)"
+    "to take back, to bring back, to restore",
+    "to draw, to pull (back)",
+    "(se ramener à) to come down to, to be reduced to"
    ],
    "pos": "verbe",
    "rank": 309,
@@ -12417,7 +12417,7 @@
    "term": "ressentir",
    "en": [
     "to feel",
-    "to suffer from the effects of"
+    "(se ressentir de) to suffer from the effects of"
    ],
    "pos": "verbe",
    "rank": 541,
@@ -15399,7 +15399,7 @@
    "term": "douter",
    "en": [
     "to doubt",
-    "to suspect, to have an inkling"
+    "(se douter) to suspect, to have an inkling"
    ],
    "pos": "verbe",
    "rank": 682,
@@ -19432,7 +19432,7 @@
    "en": [
     "to install",
     "to place",
-    "to settle"
+    "(s'installer) to settle, to settle in"
    ],
    "pos": "verbe",
    "rank": 880,
@@ -21144,7 +21144,7 @@
    "en": [
     "to turn off (a switch, device, etc.)",
     "to put out, to extinguish (a fire)",
-    "to die out, fade"
+    "(s'éteindre) to die out, to fade"
    ],
    "pos": "verbe",
    "rank": 967,
@@ -27699,7 +27699,7 @@
    "en": [
     "to reveal, to give away",
     "to develop (a photo)",
-    "to emerge"
+    "(se révéler) to emerge, to be revealed"
    ],
    "pos": "verbe",
    "rank": 1300,
@@ -27977,7 +27977,7 @@
    "en": [
     "to rent",
     "to lease",
-    "to praise, to recommend"
+    "to praise, to commend"
    ],
    "pos": "verbe",
    "rank": 1315,
@@ -29171,8 +29171,8 @@
    "level": "A2",
    "term": "ramasser",
    "en": [
-    "to pick up; to collect, gather",
-    "to huddle up, to crouch"
+    "to pick up, to collect, to gather",
+    "(se ramasser) to huddle up, to crouch"
    ],
    "pos": "verbe",
    "rank": 1377,
@@ -30409,8 +30409,8 @@
    "term": "subir",
    "en": [
     "to suffer",
-    "to undergo, be subjected to",
-    "to have; to take (an exam)"
+    "to undergo, to be subjected to",
+    "to take (an exam)"
    ],
    "pos": "verbe",
    "rank": 1440,
@@ -32810,7 +32810,7 @@
    "en": [
     "to dig",
     "to hollow out",
-    "to grow hollow"
+    "(se creuser) to grow hollow"
    ],
    "pos": "verbe",
    "rank": 1562,
@@ -35096,7 +35096,7 @@
    "term": "opérer",
    "en": [
     "to operate (on)",
-    "to take place"
+    "(s'opérer) to take place"
    ],
    "pos": "verbe",
    "rank": 1685,
@@ -40661,9 +40661,9 @@
    "level": "A2",
    "term": "emballer",
    "en": [
-    "to pack up; to wrap up; to parcel",
+    "to pack up, to wrap up, to parcel",
     "to thrill, to turn on",
-    "to race"
+    "(s'emballer) to race (of an engine, a heart)"
    ],
    "pos": "verbe",
    "rank": 1985,
@@ -42013,8 +42013,8 @@
    "level": "B1",
    "term": "apercevoir",
    "en": [
-    "to see, to glimpse, to catch sight of",
-    "to realize, to become aware (of), to notice"
+    "to see, to glimpse, to catch sight of, to notice",
+    "(s'apercevoir) to realize, to become aware (of)"
    ],
    "pos": "verbe",
    "rank": 2060,
@@ -54572,9 +54572,9 @@
    "level": "B1",
    "term": "tordre",
    "en": [
-    "to twist; to bend",
+    "to twist, to bend",
     "to wring",
-    "to writhe"
+    "(se tordre) to writhe"
    ],
    "pos": "verbe",
    "rank": 2756,
@@ -57635,7 +57635,7 @@
    "en": [
     "to integrate, to incorporate",
     "to join, to join in (a group, a band)",
-    "to fit in"
+    "(s'intégrer) to fit in"
    ],
    "pos": "verbe",
    "rank": 2933,
@@ -94545,7 +94545,7 @@
    "term": "déconnecter",
    "en": [
     "to disconnect, to unplug",
-    "to log out"
+    "(se déconnecter) to log out"
    ],
    "pos": "verbe",
    "rank": 5061,
@@ -224705,8 +224705,7 @@
    "level": "C2",
    "term": "enliser",
    "en": [
-    "(s'enliser) to get stuck, to sink (in mud, sand)",
-    "to get bogged down"
+    "(s'enliser) to get stuck, to sink (in mud, sand), to get bogged down"
    ],
    "pos": "verbe",
    "rank": 12779,
@@ -323128,17 +323127,14 @@
    "level": "C2",
    "term": "couillonner",
    "en": [
-    "(very informal) to con, to do (someone)"
+    "(very informal) to con, to trick"
    ],
    "pos": "verbe",
    "rank": 18858,
    "tags": [
     "fréquence"
    ],
-   "register": "familier",
-   "accept": [
-    "to trick"
-   ]
+   "register": "familier"
   },
   {
    "id": "lx-culturiste-noun",

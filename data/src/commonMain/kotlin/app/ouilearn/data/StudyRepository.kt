@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.withContext
 
-data class Undo(val before: CardEntity, val reviewId: Long)
+data class Undo(val before: CardEntity, val after: CardEntity, val reviewId: Long)
 
 /** Which slice of today's single FSRS queue to study in a session. */
 enum class StudyMode { All, ReviewsOnly, NewOnly }
@@ -397,13 +397,20 @@ class StudyRepository(private val db: OuiDatabase) {
                 )
             }
         }
-        return updated to Undo(card, reviewId)
+        return updated to Undo(before = card, after = updated, reviewId)
     }
 
-    suspend fun undo(undo: Undo) = withContext(NonCancellable) {
+    /**
+     * Takes an answer back. False, with nothing changed, when the card is no longer as the answer
+     * left it: marked, reset, deleted or answered somewhere else since, which this would lose.
+     */
+    suspend fun undo(undo: Undo): Boolean = withContext(NonCancellable) {
         db.writeTransaction {
+            val current = db.cards().forEntry(undo.after.entryId).firstOrNull { it.direction == undo.after.direction }
+            if (current != undo.after) return@writeTransaction false
             db.cards().upsert(undo.before)
             db.reviews().delete(undo.reviewId)
+            true
         }
     }
 

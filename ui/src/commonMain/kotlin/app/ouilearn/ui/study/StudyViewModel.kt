@@ -336,9 +336,17 @@ class StudyViewModel(
     fun undo() {
         if (saving) return
         if (practice) return practiceUndo()
-        val undo = undoStack.removeLastOrNull() ?: return
+        if (undoStack.isEmpty()) return
         busy {
-            repo.undo(undo)
+            // An answer whose word was changed since, on its page say, stays, and the one before it goes back.
+            var undo = undoStack.removeLastOrNull()
+            while (undo != null && !repo.undo(undo)) undo = undoStack.removeLastOrNull()
+            if (undo == null) {
+                _state.update { it.copy(canUndo = canUndo()) }
+                // Nothing went back, so the card on screen stays, or the wait for the next one goes on.
+                _state.value.card?.let(::watch) ?: showNext()
+                return@busy
+            }
             learning.removeAll { it.entryId == undo.before.entryId && it.direction == undo.before.direction }
             _state.value.card?.let { current ->
                 if (current.entryId != undo.before.entryId || current.direction != undo.before.direction) {

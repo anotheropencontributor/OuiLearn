@@ -28,6 +28,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
@@ -195,6 +196,38 @@ class StudyFlowTest {
         assertNull(going.waitingUntil)
         assertEquals(CardState.New, going.card?.state)
         assertEquals(StudyRepository.MORE_NEW + NEW_PER_DAY, going.remaining)
+    }
+
+    @Test
+    fun undoLeavesAWordThatWasMarkedOnItsPageSinceItsAnswer() = runBlocking {
+        val vm = open()
+        val first = vm.state.value.card!!.entryId
+        vm.answer()
+        val second = vm.state.value.card!!.entryId
+        vm.answer()
+        // The second word's page, opened from another word, marks it while the third is on screen.
+        StudyRepository(db).setFlag(second, Flag.Ignored, settings.current())
+
+        vm.undo()
+        assertEquals(first, vm.settled { it.reviewed == 1 }.card?.entryId)
+        assertFalse(vm.state.value.canUndo)
+        assertTrue(db.cards().forEntry(second).all { it.flag == Flag.Ignored })
+        assertEquals(listOf(second), db.reviews().all().map { it.entryId })
+    }
+
+    @Test
+    fun undoWithNothingLeftToTakeBackKeepsTheCardOnScreen() = runBlocking {
+        val vm = open()
+        val first = vm.state.value.card!!.entryId
+        vm.answer()
+        val shown = vm.state.value.card
+        StudyRepository(db).reset(first)
+
+        vm.undo()
+        val state = vm.settled { !it.canUndo }
+        assertEquals(shown, state.card)
+        assertEquals(1, state.reviewed)
+        assertTrue(db.cards().forEntry(first).all { it.state == CardState.New })
     }
 
     /** A second session over the first: a topic's from a word's page, or Study now from the menu or the widget. */

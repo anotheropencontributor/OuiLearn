@@ -349,7 +349,8 @@
    "tp-etre-fauche": "lx-fauche-adj",
    "tp-poser-un-lapin": "poser-un-lapin",
    "tp-repas-quebec": "dejeuner-diner-souper",
-   "tp-tomber-amoureux": "tomber-amoureux"
+   "tp-tomber-amoureux": "tomber-amoureux",
+   "mk-rentrer-retourner-je-rentre-chez-moi-a-six": "mk-rentrer-retourner-je-rentre-a-six-heures"
   },
   "retired": [
    "lx-beau-noun",

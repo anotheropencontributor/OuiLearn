@@ -12016,7 +12016,7 @@
    "en": [
     "I don't have time."
    ],
-   "notes": "After a negative, du, de la and des usually become de. Not « Je n'ai pas du temps. »",
+   "notes": "After a negative, un, une, du, de la, and des usually become de. Not « Je n'ai pas du temps. »",
    "tags": [
     "mistake:pas-de"
    ],
@@ -12030,7 +12030,7 @@
    "en": [
     "There are no tomatoes left."
    ],
-   "notes": "After a negative, du, de la and des usually become de. Not « Il n'y a plus des tomates. »",
+   "notes": "After a negative, un, une, du, de la, and des usually become de. Not « Il n'y a plus des tomates. »",
    "tags": [
     "mistake:pas-de"
    ],
@@ -13614,14 +13614,14 @@
    "unlisted": true
   },
   {
-   "id": "mk-rentrer-retourner-je-rentre-chez-moi-a-six",
+   "id": "mk-rentrer-retourner-je-rentre-a-six-heures",
    "type": "sentence",
    "level": "B1",
-   "term": "Je rentre chez moi à six heures.",
+   "term": "Je rentre à six heures.",
    "en": [
-    "I go home at six."
+    "I get home at six."
    ],
-   "notes": "Rentrer is going home, retourner going back somewhere, revenir coming back here. Not « Je retourne chez moi à six heures. »",
+   "notes": "« Rentrer » already means home. « Retourner » needs a place: « retourner au bureau ». Not « Je retourne à six heures. »",
    "tags": [
     "mistake:rentrer-retourner"
    ],

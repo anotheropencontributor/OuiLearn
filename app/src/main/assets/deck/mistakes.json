@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "categories": [
   {
    "id": "calques",
@@ -57,7 +57,8 @@
      "prompt": "How old are you? (polite)",
      "answer": "Quel âge avez-vous ?",
      "accept": [
-      "Vous avez quel âge ?"
+      "Vous avez quel âge ?",
+      "Quel âge est-ce que vous avez ?"
      ],
      "why": "You ask about age with avoir and âge. « Vous » keeps it polite; « Tu as quel âge ? » is the casual version."
     },
@@ -128,6 +129,9 @@
     {
      "prompt": "She's sleepy.",
      "answer": "Elle a sommeil.",
+     "accept": [
+      "Elle a envie de dormir."
+     ],
      "why": "Sleepiness is something you have: avoir sommeil. « Elle est sommeil » is a direct copy of English."
     }
    ]
@@ -178,7 +182,8 @@
      "answer": "Tu as froid ?",
      "accept": [
       "As-tu froid ?",
-      "T'as froid ?"
+      "T'as froid ?",
+      "Est-ce que tu as froid ?"
      ],
      "why": "Feeling cold is avoir froid. « Tu es froid ? » would ask whether the person is cold-hearted or cold to the touch."
     }
@@ -254,7 +259,9 @@
      "answer": "J'ai hâte !",
      "accept": [
       "Je suis impatient !",
-      "Je suis impatiente !"
+      "Je suis impatiente !",
+      "Je m'en réjouis !",
+      "J'ai très hâte !"
      ],
      "why": "« J'ai hâte ! » is the everyday way to look forward to something. « Je suis impatient » also works and agrees with who is speaking."
     }
@@ -535,7 +542,9 @@
      "accept": [
       "Je vais lui téléphoner demain.",
       "Je l'appelle demain.",
-      "Je vais l'appeler demain."
+      "Je vais l'appeler demain.",
+      "Je lui téléphonerai demain.",
+      "Je l'appellerai demain."
      ],
      "why": "Appeler takes a direct object (je l'appelle); téléphoner takes à (je lui téléphone)."
     },
@@ -588,7 +597,8 @@
      "prompt": "I'm going to see my aunt.",
      "answer": "Je vais voir ma tante.",
      "accept": [
-      "Je vais rendre visite à ma tante."
+      "Je vais rendre visite à ma tante.",
+      "Je vais aller voir ma tante."
      ],
      "why": "« Aller voir » is the everyday way to visit someone. « Rendre visite à » is a little more formal."
     }
@@ -857,7 +867,8 @@
       "Tu as besoin de te reposer.",
       "Vous devez vous reposer.",
       "Il faut que vous vous reposiez.",
-      "Vous avez besoin de vous reposer."
+      "Vous avez besoin de vous reposer.",
+      "Il faut te reposer."
      ],
      "why": "Resting is se reposer, with the reflexive pronoun. « Tu dois rester » would mean you have to stay."
     }
@@ -894,7 +905,7 @@
       "exige"
      ],
      "answer": "exige",
-     "why": "« Demande » would also be correct, but weaker: it's a request, not a demand."
+     "why": "A demand is stronger than a request, so it's exiger. « Demande » would only say that the union is asking for a rise."
     }
    ]
   },
@@ -1010,10 +1021,10 @@
      "choices": [
       "large",
       "grande",
-      "grosse"
+      "longue"
      ],
      "answer": "grande",
-     "why": "Grand covers size in general. Large means wide, and grosse means big in the sense of bulky."
+     "why": "Grand covers size in general. Large means wide, and longue means long."
     },
     {
      "prompt": "« Cette route est large » means…",
@@ -1167,7 +1178,8 @@
      "prompt": "I need money for the rent.",
      "answer": "J'ai besoin d'argent pour le loyer.",
      "accept": [
-      "Il me faut de l'argent pour le loyer."
+      "Il me faut de l'argent pour le loyer.",
+      "J'ai besoin d'argent pour payer le loyer."
      ],
      "why": "Money in general is l'argent: j'ai besoin d'argent. « J'ai besoin de monnaie » would mean you need coins or change."
     }
@@ -1202,7 +1214,9 @@
      "prompt": "I've been waiting for twenty minutes.",
      "answer": "J'attends depuis vingt minutes.",
      "accept": [
-      "Ça fait vingt minutes que j'attends."
+      "Ça fait vingt minutes que j'attends.",
+      "Il y a vingt minutes que j'attends.",
+      "Voilà vingt minutes que j'attends."
      ],
      "why": "Still waiting means the present tense with depuis: j'attends depuis vingt minutes. « Ça fait… que » says the same thing."
     },
@@ -1327,7 +1341,8 @@
      "prompt": "I live in Québec City.",
      "answer": "J'habite à Québec.",
      "accept": [
-      "Je vis à Québec."
+      "Je vis à Québec.",
+      "J'habite Québec."
      ],
      "why": "Québec the city takes à; the province takes au."
     }
@@ -1389,7 +1404,7 @@
    "level": "A2",
    "title": "Je suis allé: verbs that take être",
    "summary": "Most verbs use avoir in the passé composé, but not all.",
-   "explanation": "Verbs of movement and change of state take être: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir, devenir, retourner, and their compounds (revenir, rentrer). All reflexive verbs do too: « je me suis levé ». With être, the past participle agrees with the subject: « elle est partie ».",
+   "explanation": "Verbs of movement and change of state take être: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir, devenir, retourner, and their compounds (revenir, rentrer). All reflexive verbs do too: « je me suis levé ». With être, the past participle agrees with the subject: « elle est partie ». Sortir, entrer, monter, descendre, rentrer, retourner, and passer take avoir when they have an object: « elle est sortie », but « elle a sorti la poubelle » (she took the bin out).",
    "examples": [
     {
      "wrong": "J'ai allé au cinéma.",
@@ -1552,7 +1567,8 @@
      "prompt": "'Have you been to Paris?' 'Yes, I've been there twice.'",
      "answer": "Oui, j'y suis allé deux fois.",
      "accept": [
-      "Oui, j'y suis allée deux fois."
+      "Oui, j'y suis allée deux fois.",
+      "Oui, j'y ai été deux fois."
      ],
      "why": "Y replaces a place already mentioned: y = à Paris. French can't leave it out the way English drops 'there'."
     },
@@ -1573,8 +1589,8 @@
    "category": "grammar",
    "level": "A2",
    "title": "Pas de, not « pas du »",
-   "summary": "After a negative, du, de la and des usually become de.",
-   "explanation": "« J'ai du pain » becomes « je n'ai pas de pain ». « Il y a des problèmes » becomes « il n'y a pas de problèmes ». The exception is être: « ce n'est pas du vin, c'est du jus ».",
+   "summary": "After a negative, un, une, du, de la, and des usually become de.",
+   "explanation": "« J'ai du pain » becomes « je n'ai pas de pain ». « Il y a des problèmes » becomes « il n'y a pas de problèmes », and « j'ai un chien » becomes « je n'ai pas de chien ». The exception is être: « ce n'est pas du vin, c'est du jus ».",
    "examples": [
     {
      "wrong": "Je n'ai pas du temps.",
@@ -1776,7 +1792,11 @@
      "answer": "Si j'avais su, je serais venu.",
      "why": "A condition in the past takes the plus-que-parfait (j'avais su) and the result the past conditional (je serais venu).",
      "accept": [
-      "Si j'avais su, je serais venue."
+      "Si j'avais su, je serais venue.",
+      "Si je l'avais su, je serais venu.",
+      "Si je l'avais su, je serais venue.",
+      "Je serais venu si j'avais su.",
+      "Je serais venue si j'avais su."
      ]
     }
    ],
@@ -2168,7 +2188,11 @@
      "accept": [
       "Je ne me souviens pas.",
       "Je ne me rappelle pas.",
-      "Je ne me le rappelle pas."
+      "Je ne me le rappelle pas.",
+      "Je me souviens pas.",
+      "Je m'en souviens pas.",
+      "Je ne m'en souviens plus.",
+      "Je ne me souviens plus."
      ]
     }
    ]
@@ -2738,7 +2762,9 @@
      "answer": "Le dimanche, je dors tard.",
      "accept": [
       "Le dimanche je dors tard.",
-      "Je dors tard le dimanche."
+      "Je dors tard le dimanche.",
+      "Tous les dimanches, je dors tard.",
+      "Le dimanche, je fais la grasse matinée."
      ],
      "why": "« Le dimanche » means every Sunday."
     }
@@ -2943,7 +2969,7 @@
      "choices": [
       "Introduisez",
       "Présentez",
-      "Entrez"
+      "Montrez"
      ],
      "answer": "Introduisez",
      "why": "Putting a card into a slot is « introduire »."
@@ -2954,7 +2980,9 @@
      "accept": [
       "Vous pouvez vous présenter ?",
       "Peux-tu te présenter ?",
-      "Pouvez-vous vous présenter ?"
+      "Pouvez-vous vous présenter ?",
+      "Est-ce que tu peux te présenter ?",
+      "Est-ce que vous pouvez vous présenter ?"
      ],
      "why": "« Se présenter » is to introduce yourself."
     }
@@ -3010,7 +3038,13 @@
       "Pas besoin de venir.",
       "Tu n'es pas obligée de venir.",
       "Vous n'êtes pas obligés de venir.",
-      "Vous n'êtes pas obligée de venir."
+      "Vous n'êtes pas obligée de venir.",
+      "Tu n'as pas à venir.",
+      "Vous n'avez pas à venir.",
+      "Tu n'es pas forcé de venir.",
+      "Tu n'es pas forcée de venir.",
+      "Vous n'êtes pas forcé de venir.",
+      "Vous n'êtes pas forcée de venir."
      ],
      "why": "« Ne pas être obligé de » means not to have to."
     }
@@ -3164,7 +3198,9 @@
      "answer": "Je reviens dans une heure.",
      "accept": [
       "Je serai de retour dans une heure.",
-      "Je reviendrai dans une heure."
+      "Je reviendrai dans une heure.",
+      "Je vais revenir dans une heure.",
+      "Je suis de retour dans une heure."
      ],
      "why": "« Dans » counts from now."
     }
@@ -3215,7 +3251,8 @@
      "answer": "C'est la meilleure de l'équipe.",
      "accept": [
       "Elle est la meilleure de l'équipe.",
-      "C'est la meilleure joueuse de l'équipe."
+      "C'est la meilleure joueuse de l'équipe.",
+      "C'est elle la meilleure de l'équipe."
      ],
      "why": "After a superlative, « de »."
     }
@@ -3323,7 +3360,8 @@
      "prompt": "She has a car.",
      "answer": "Elle a une voiture.",
      "accept": [
-      "Elle a un char."
+      "Elle a un char.",
+      "Elle a une auto."
      ],
      "why": "The verb avoir, so « a » without an accent."
     }
@@ -3527,6 +3565,9 @@
     {
      "prompt": "After reading the letter, she cried.",
      "answer": "Après avoir lu la lettre, elle a pleuré.",
+     "accept": [
+      "Elle a pleuré après avoir lu la lettre."
+     ],
      "why": "Après + avoir + participle."
     }
    ]
@@ -3626,6 +3667,9 @@
     {
      "prompt": "He left without paying.",
      "answer": "Il est parti sans payer.",
+     "accept": [
+      "Il est parti sans avoir payé."
+     ],
      "why": "Sans + infinitive."
     }
    ]
@@ -3675,7 +3719,8 @@
      "answer": "L'homme à qui j'ai parlé.",
      "accept": [
       "L'homme auquel j'ai parlé.",
-      "Le monsieur à qui j'ai parlé."
+      "Le monsieur à qui j'ai parlé.",
+      "L'homme avec qui j'ai parlé."
      ],
      "why": "« Parler à quelqu'un »: à qui."
     }
@@ -3881,7 +3926,9 @@
      "accept": [
       "Vous pouvez apporter un dessert ?",
       "Peux-tu apporter un dessert ?",
-      "Pouvez-vous apporter un dessert ?"
+      "Pouvez-vous apporter un dessert ?",
+      "Est-ce que tu peux apporter un dessert ?",
+      "Est-ce que vous pouvez apporter un dessert ?"
      ],
      "why": "A thing you bring: « apporter »."
     }
@@ -3946,9 +3993,10 @@
    "explanation": "« Rentrer » is to go or come back home, or to where you live: « je rentre à huit heures ». « Retourner » is to go back to a place: « je suis retourné à Rome ». « Revenir » is to come back to where the speaker is: « reviens vite ! ».",
    "examples": [
     {
-     "wrong": "Je retourne chez moi à six heures.",
-     "right": "Je rentre chez moi à six heures.",
-     "en": "I go home at six."
+     "wrong": "Je retourne à six heures.",
+     "right": "Je rentre à six heures.",
+     "en": "I get home at six.",
+     "note": "« Rentrer » already means home. « Retourner » needs a place: « retourner au bureau »."
     },
     {
      "wrong": "Je veux rentrer en Italie l'an prochain.",
@@ -3968,7 +4016,7 @@
      "why": "Going home: « rentrer »."
     },
     {
-     "prompt": "Attends-moi, je ___ dans cinq minutes.",
+     "prompt": "Wait for me here, I'll be back in five minutes. → Attends-moi ici, je ___ dans cinq minutes.",
      "choices": [
       "reviens",
       "rentre",
@@ -4033,7 +4081,8 @@
      "accept": [
       "J'aime ces souliers.",
       "J'aime bien ces chaussures.",
-      "J'aime bien ces souliers."
+      "J'aime bien ces souliers.",
+      "Ces chaussures me plaisent."
      ],
      "why": "Pointing at them: « ces »."
     }
@@ -4268,11 +4317,11 @@
      "why": "« Je trouve que » takes the indicative."
     },
     {
-     "prompt": "Je ne pense pas qu'elle ___ raison.",
+     "prompt": "Je ne pense pas qu'elle ___ raison. (careful French)",
      "choices": [
       "ait",
       "a",
-      "aura"
+      "aie"
      ],
      "answer": "ait",
      "why": "In the negative, « penser que » takes the subjunctive in careful French."
@@ -4340,7 +4389,10 @@
      "accept": [
       "Le magasin est fermé définitivement.",
       "Le magasin a fermé pour de bon.",
-      "La boutique a fermé définitivement."
+      "La boutique a fermé définitivement.",
+      "Le magasin a définitivement fermé.",
+      "Le magasin est définitivement fermé.",
+      "La boutique a fermé pour de bon."
      ],
      "why": "For good: « définitivement »."
     }
@@ -4389,6 +4441,9 @@
     {
      "prompt": "She's pretending not to see me.",
      "answer": "Elle fait semblant de ne pas me voir.",
+     "accept": [
+      "Elle fait comme si elle ne me voyait pas."
+     ],
      "why": "« Faire semblant de », with « ne pas » before the infinitive."
     }
    ]
@@ -4701,7 +4756,11 @@
       "Quel que soit le temps, nous irons.",
       "Quel que soit le temps, on y va.",
       "Quelle que soit la météo, on ira.",
-      "Quelle que soit la météo, nous irons."
+      "Quelle que soit la météo, nous irons.",
+      "Peu importe le temps, on ira.",
+      "Peu importe le temps, nous irons.",
+      "Peu importe la météo, on ira.",
+      "Peu importe la météo, nous irons."
      ],
      "why": "« Temps » is masculine singular: « quel que »."
     }
@@ -4713,7 +4772,7 @@
    "level": "C1",
    "title": "Elle s'est lavé les mains",
    "summary": "A reflexive verb's participle doesn't agree when the direct object follows.",
-   "explanation": "With a reflexive verb, the participle agrees with « se » only when « se » is the direct object: « elle s'est lavée » (she washed herself). When the direct object comes after the verb, « se » is indirect and there's no agreement: « elle s'est lavé les mains ». Verbs where « se » means to each other with « à » don't agree either: « ils se sont parlé », « elles se sont téléphoné ».",
+   "explanation": "With a reflexive verb, the participle agrees with « se » only when « se » is the direct object: « elle s'est lavée » (she washed herself). When the direct object comes after the verb, « se » is indirect and there's no agreement: « elle s'est lavé les mains ». Verbs where « se » means to each other with « à » don't agree either: « ils se sont parlé », « elles se sont téléphoné ». Verbs that only exist with « se » agree with the subject: « elle s'est évanouie », « elles se sont souvenues ».",
    "examples": [
     {
      "wrong": "Elle s'est lavée les mains.",
@@ -4749,7 +4808,7 @@
      "why": "The direct object is « le doigt », after the verb, so no agreement."
     },
     {
-     "prompt": "They (two women) phoned each other.",
+     "prompt": "They (two women) phoned each other. (téléphoner)",
      "answer": "Elles se sont téléphoné.",
      "why": "« Téléphoner à »: « se » is indirect, so no agreement."
     }
@@ -4854,7 +4913,11 @@
      "accept": [
       "Nous devons parler davantage.",
       "On doit parler davantage.",
-      "Il faut qu'on parle davantage."
+      "Il faut qu'on parle davantage.",
+      "Il faut parler plus.",
+      "Nous devons parler plus.",
+      "On doit parler plus.",
+      "Il faut qu'on parle plus."
      ],
      "why": "More: « davantage »."
     }
@@ -4903,6 +4966,9 @@
     {
      "prompt": "A tiring day.",
      "answer": "Une journée fatigante.",
+     "accept": [
+      "Une journée épuisante."
+     ],
      "why": "The adjective is « fatigant », and it agrees: fatigante."
     }
    ]
@@ -5097,7 +5163,11 @@
      "accept": [
       "Ils perpétuent la mémoire des victimes.",
       "Elles perpétuent le souvenir des victimes.",
-      "Elles perpétuent la mémoire des victimes."
+      "Elles perpétuent la mémoire des victimes.",
+      "Ils entretiennent le souvenir des victimes.",
+      "Elles entretiennent le souvenir des victimes.",
+      "Ils entretiennent la mémoire des victimes.",
+      "Elles entretiennent la mémoire des victimes."
      ],
      "why": "To keep alive: « perpétuer »."
     }
@@ -5245,7 +5315,8 @@
      "accept": [
       "Quelqu'un est entré dans le magasin par effraction.",
       "On est entré par effraction dans le magasin.",
-      "Quelqu'un est entré par effraction dans la boutique."
+      "Quelqu'un est entré par effraction dans la boutique.",
+      "Quelqu'un s'est introduit par effraction dans le magasin."
      ],
      "why": "Breaking in: « entrer par effraction »."
     }
@@ -5338,7 +5409,8 @@
      "prompt": "The two trains collided.",
      "answer": "Les deux trains sont entrés en collision.",
      "accept": [
-      "Les deux trains se sont percutés."
+      "Les deux trains se sont percutés.",
+      "Les deux trains se sont heurtés."
      ],
      "why": "A crash: « entrer en collision »."
     }
@@ -5388,7 +5460,9 @@
      "accept": [
       "On vit à l'ère numérique.",
       "Nous vivons à l'ère du numérique.",
-      "On vit à l'ère du numérique."
+      "On vit à l'ère du numérique.",
+      "Nous vivons à l'âge du numérique.",
+      "On vit à l'âge du numérique."
      ],
      "why": "Digital, for technology, is « numérique »."
     }
@@ -5617,7 +5691,8 @@
       "Le train part à 18h.",
       "Le train part à six heures du soir.",
       "Le train part à 6 heures du soir.",
-      "Le train part à 18:00."
+      "Le train part à 18:00.",
+      "Le train part à 18 heures."
      ],
      "why": "Use the 24-hour clock, or « du soir » with the 12-hour clock."
     }

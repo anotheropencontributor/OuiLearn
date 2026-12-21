@@ -2232,6 +2232,7 @@ dignité
 dignités	lx-dignite-noun
 digèrent	lx-digerer-verb
 dimanche	
+dimanches	lx-dimanche-noun
 diminuer	
 diminuée	lx-diminuer-verb
 dingue	lx-dingue-adj lx-dinguer-verb
@@ -2882,6 +2883,7 @@ entretenaient	lx-entretenir-verb
 entretenait	lx-entretenir-verb
 entretenir	
 entretien	
+entretiennent	lx-entretenir-verb
 entretiens	lx-entretien-noun lx-entretenir-verb
 entretient	lx-entretenir-verb
 entrevue	lx-entrevue-noun lx-entrevoir-verb
@@ -3302,6 +3304,7 @@ foot
 football	
 force	lx-force-noun lx-forcer-verb *
 forces	lx-force-noun lx-forcer-verb
+forcé	lx-forcer-verb lx-force-adj
 forcée	lx-forcer-verb lx-force-adj
 forcés	lx-forcer-verb lx-force-adj
 forestier	
@@ -3583,6 +3586,7 @@ grandit	lx-grandir-verb
 grands	lx-grand-adj lx-grand-noun
 graphique	lx-graphique-noun lx-graphique-adj
 gras	lx-gras-adj lx-gras-noun *
+grasse	lx-gras-adj
 grasses	lx-gras-adj
 gratuit	
 gratuite	lx-gratuit-adj
@@ -3724,6 +3728,7 @@ heureux
 heurte	lx-heurter-verb
 heurter	
 heurté	lx-heurter-verb
+heurtés	lx-heurter-verb
 hibou	
 hier	
 hirondelle	lx-hirondelle-noun lx-hirondeau-noun
@@ -5850,6 +5855,7 @@ potence
 potences	lx-potence-noun
 poteries	lx-poterie-noun
 pots	lx-pot-noun
+poubelle	
 pouce	
 poule	
 poules	lx-poule-noun
@@ -7438,6 +7444,7 @@ soutient	lx-soutenir-verb
 souvenir	lx-souvenir-noun lx-souvenir-verb
 souvenirs	lx-souvenir-noun
 souvent	
+souvenues	lx-souvenir-verb
 souveraineté	
 souviendrai	lx-souvenir-verb
 souvienne	lx-souvenir-verb
@@ -8569,6 +8576,7 @@ zéro
 éprouvait	lx-eprouver-verb
 éprouve	lx-eprouver-verb
 éprouver	
+épuisante	lx-epuisant-adj
 épuisé	lx-epuiser-verb lx-epuise-adj
 épuisée	lx-epuiser-verb lx-epuise-adj
 épée	
@@ -8654,6 +8662,7 @@ zéro
 été	lx-etre-verb lx-ete-noun
 étés	lx-ete-noun
 évacuez	lx-evacuer-verb
+évanouie	lx-evanouir-verb
 évanouissaient	lx-evanouir-verb
 éveilla	lx-eveiller-verb
 éveillait	lx-eveiller-verb

@@ -21564,6 +21564,7 @@ entry mk-quel-que-quel-que-soit-le-prix-je
 entry mk-quel-que-quelle-que-soit-la-solution-il
 entry mk-quoique-quoi-que-quoi-que-tu-dises-je-pars
 entry mk-quoique-quoi-que-quoiqu-il-fasse-froid-on-sort
+entry mk-rentrer-retourner-je-rentre-a-six-heures
 entry mk-rentrer-retourner-je-rentre-chez-moi-a-six
 entry mk-rentrer-retourner-je-veux-retourner-en-italie-l
 entry mk-rester-je-suis-fatigue-je-vais-me

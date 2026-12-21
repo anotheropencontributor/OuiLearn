@@ -36,6 +36,7 @@ import app.ouilearn.core.text.Inflections
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordForms
 import app.ouilearn.core.text.WordMarker
+import app.ouilearn.core.text.composeAccents
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
@@ -438,12 +439,25 @@ class DeckRepository(
     suspend fun isCustom(id: String) = db.entries().get(id)?.custom == true
 
     /** The id of the learner's own card spelled [term], if they made one (from a grammar word, say). */
-    suspend fun customIdForTerm(term: String): String? =
-        db.entries().custom().firstOrNull { it.term.equals(term.trim(), ignoreCase = true) }?.id
+    suspend fun customIdForTerm(term: String): String? {
+        val wanted = composeAccents(term.trim())
+        return db.entries().custom().firstOrNull { composeAccents(it.term).equals(wanted, ignoreCase = true) }?.id
+    }
 
+    /**
+     * Saves one of the learner's own cards. Its text is kept with each accent joined to its letter, as
+     * the decks write it, so it sorts and is found like their words: a word pasted from a PDF on a Mac
+     * can come with its accents apart.
+     */
     suspend fun saveCustom(entry: Entry): String {
         val id = entry.id.ifBlank { CUSTOM_PREFIX + Uuid.random().toString() }
-        val saved = entry.copy(id = id)
+        val saved = entry.copy(
+            id = id,
+            term = composeAccents(entry.term),
+            en = entry.en.map(::composeAccents),
+            examples = entry.examples.map { it.copy(fr = composeAccents(it.fr), en = composeAccents(it.en)) },
+            notes = entry.notes?.let(::composeAccents),
+        )
         val listening = settings.current().listeningCards
         withContext(NonCancellable) {
             db.writeTransaction {

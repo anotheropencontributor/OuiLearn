@@ -16,6 +16,7 @@ import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
@@ -315,5 +316,23 @@ class DeckRepositoryTest {
         val changed = deck.observeBrowseRows().first().first { it.id == id }.searchText
         assertNull(before.of(id, changed))
         assertEquals(DeckRepository.searchText(second, accents = true), deck.accentedSearchTexts().of(id, changed))
+    }
+
+    /** Text pasted from a PDF on a Mac has its accents apart from their letters. */
+    @Test
+    fun anOwnCardIsSavedWithItsAccentsJoined() = runBlocking {
+        val id = deck.saveCustom(
+            Entry(
+                id = "", type = EntryType.Word, level = Level.B1, term = "e\u0301cureuil", en = listOf("squirrel"),
+                examples = listOf(Example("L'e\u0301cureuil grimpe.", "The squirrel climbs.")), notes = "Vu a\u0300 Montre\u0301al",
+            ),
+        )
+        val saved = deck.get(id)!!
+        assertEquals("écureuil", saved.term)
+        assertEquals("L'écureuil grimpe.", saved.examples.single().fr)
+        assertEquals("Vu à Montréal", saved.notes)
+        assertEquals(id, deck.customIdForTerm("écureuil"))
+        assertEquals(id, deck.customIdForTerm("E\u0301cureuil "))
+        assertTrue(deck.wordMarker().lookup("écureuil").entries.any { it.id == id })
     }
 }

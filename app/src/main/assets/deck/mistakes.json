@@ -5437,6 +5437,246 @@
      "why": "« Milliard » is a noun, so it takes « un » and « de », like « un million d'euros »."
     }
    ]
+  },
+  {
+   "id": "il-est-heure",
+   "category": "calques",
+   "level": "A1",
+   "title": "Il est trois heures, not « c'est trois heures »",
+   "summary": "Saying what time it is takes « il est ».",
+   "explanation": "English says it's three o'clock, but French gives the time with « il est »: « il est trois heures », « il est midi ». « C'est » names a day or a date instead: « c'est lundi », « c'est le 21 ». « C'est à quatre heures » is right, though: it says when something happens, not what time it is now.",
+   "examples": [
+    {
+     "wrong": "C'est quatre heures.",
+     "right": "Il est quatre heures.",
+     "en": "It's four o'clock."
+    },
+    {
+     "wrong": "C'est six heures et quart.",
+     "right": "Il est six heures et quart.",
+     "en": "It's a quarter past six."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "___ dix heures et quart.",
+     "choices": [
+      "Il est",
+      "C'est",
+      "Il a"
+     ],
+     "answer": "Il est",
+     "why": "The time takes « il est ». « C'est » is for a day or a date, and « il a » isn't used for time."
+    },
+    {
+     "prompt": "It's half past nine.",
+     "answer": "Il est neuf heures et demie.",
+     "accept": [
+      "Il est neuf heures trente.",
+      "Il est 9 h 30.",
+      "Il est 9h30.",
+      "Il est vingt et une heures trente.",
+      "Il est 21 h 30.",
+      "Il est 21h30."
+     ],
+     "why": "The time is always « il est », whatever English uses."
+    }
+   ]
+  },
+  {
+   "id": "date-numbers",
+   "category": "calques",
+   "level": "A1",
+   "title": "Le 3 mai, not « le troisième mai »",
+   "summary": "Dates use the plain number, apart from the first.",
+   "explanation": "English says the third of May or May 3rd. French puts the day first and uses the plain number: « le 3 mai », said « le trois mai ». Only the first of the month is an ordinal: « le premier mai », written « le 1er mai ».",
+   "examples": [
+    {
+     "wrong": "Je pars le troisième mai.",
+     "right": "Je pars le 3 mai.",
+     "en": "I'm leaving on the third of May."
+    },
+    {
+     "wrong": "Elle est née le un juin.",
+     "right": "Elle est née le 1er juin.",
+     "en": "She was born on the first of June."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "Mon anniversaire, c'est le ___ août.",
+     "choices": [
+      "deux",
+      "deuxième",
+      "second"
+     ],
+     "answer": "deux",
+     "why": "Dates use the plain number, so « le deux août ». Only the first is « premier »."
+    },
+    {
+     "prompt": "Le ___ janvier, c'est le jour de l'An.",
+     "choices": [
+      "premier",
+      "un",
+      "une"
+     ],
+     "answer": "premier",
+     "why": "The first of the month is « le premier », written « le 1er »."
+    },
+    {
+     "prompt": "I'm arriving on the fourth of July.",
+     "answer": "J'arrive le 4 juillet.",
+     "accept": [
+      "J'arrive le quatre juillet.",
+      "Je vais arriver le 4 juillet.",
+      "Je vais arriver le quatre juillet.",
+      "J'arriverai le 4 juillet.",
+      "J'arriverai le quatre juillet."
+     ],
+     "why": "The day comes before the month, as a plain number: « le 4 juillet »."
+    }
+   ]
+  },
+  {
+   "id": "days-months-small",
+   "category": "grammar",
+   "level": "A1",
+   "title": "Lundi and janvier take a small letter",
+   "summary": "Days and months aren't capitalised.",
+   "explanation": "English writes Monday and January with a capital letter. French writes « lundi » and « janvier » in small letters, except at the start of a sentence, and so does the top of a letter: « Paris, le 4 janvier 2027 ».",
+   "examples": [
+    {
+     "wrong": "On se voit Lundi ?",
+     "right": "On se voit lundi ?",
+     "en": "Shall we meet on Monday?"
+    },
+    {
+     "wrong": "Je pars en Août.",
+     "right": "Je pars en août.",
+     "en": "I'm going away in August."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "Mon anniversaire est en ___.",
+     "choices": [
+      "mars",
+      "Mars",
+      "March"
+     ],
+     "answer": "mars",
+     "why": "Months take a small letter in French. « Mars » with a capital is the planet."
+    },
+    {
+     "prompt": "La réunion est le ___ 3 février.",
+     "choices": [
+      "mardi",
+      "Mardi",
+      "mardis"
+     ],
+     "answer": "mardi",
+     "why": "Days take a small letter, and one day is singular: « le mardi 3 février »."
+    }
+   ]
+  },
+  {
+   "id": "no-am-pm",
+   "category": "calques",
+   "level": "A2",
+   "title": "20 h, not « 8 p.m. »",
+   "summary": "French has no a.m. or p.m.",
+   "explanation": "French writes times on the 24-hour clock: 8 p.m. is « 20 h », said « vingt heures ». When people use the 12-hour clock, « du matin » (in Québec also « de l'avant-midi »), « de l'après-midi », or « du soir » does the job of a.m. and p.m.: « huit heures du soir ». In Québec a.m. and p.m. are sometimes seen under English influence, but the OQLF advises the 24-hour clock instead.",
+   "examples": [
+    {
+     "wrong": "Le film commence à 8 p.m.",
+     "right": "Le film commence à 20 h.",
+     "en": "The film starts at 8 p.m."
+    },
+    {
+     "wrong": "Je me lève à 7 a.m.",
+     "right": "Je me lève à sept heures du matin.",
+     "en": "I get up at 7 a.m."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "The shop closes at 7 p.m. → Le magasin ferme à ___.",
+     "choices": [
+      "19 h",
+      "7 p.m.",
+      "7 h"
+     ],
+     "answer": "19 h",
+     "why": "7 p.m. is 19 h on the 24-hour clock. « 7 h » would be seven in the morning."
+    },
+    {
+     "prompt": "The train leaves at 6 p.m.",
+     "answer": "Le train part à 18 h.",
+     "accept": [
+      "Le train part à dix-huit heures.",
+      "Le train part à 18h.",
+      "Le train part à six heures du soir.",
+      "Le train part à 6 heures du soir.",
+      "Le train part à 18:00."
+     ],
+     "why": "Use the 24-hour clock, or « du soir » with the 12-hour clock."
+    }
+   ]
+  },
+  {
+   "id": "demi-heure",
+   "category": "grammar",
+   "level": "A2",
+   "title": "Une demi-heure, but une heure et demie",
+   "summary": "Demi only agrees when it comes after the noun.",
+   "explanation": "Before a noun, « demi » takes a hyphen and never changes: « une demi-heure », « une demi-journée ». After the noun, « et demi » agrees with it: « une heure et demie », but « un an et demi ». After « midi » and « minuit », which are masculine, it's usually « et demi ».",
+   "examples": [
+    {
+     "wrong": "Il est deux heures et demi.",
+     "right": "Il est deux heures et demie.",
+     "en": "It's half past two."
+    },
+    {
+     "wrong": "J'ai attendu une demie-heure.",
+     "right": "J'ai attendu une demi-heure.",
+     "en": "I waited half an hour."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "On part dans une ___.",
+     "choices": [
+      "demi-heure",
+      "demie-heure",
+      "demi heure"
+     ],
+     "answer": "demi-heure",
+     "why": "Before the noun, demi has a hyphen and no e."
+    },
+    {
+     "prompt": "Le film dure deux heures et ___.",
+     "choices": [
+      "demie",
+      "demi",
+      "demies"
+     ],
+     "answer": "demie",
+     "why": "After « heures », demi agrees in gender only: « et demie », never with an s."
+    },
+    {
+     "prompt": "It's half past six.",
+     "answer": "Il est six heures et demie.",
+     "accept": [
+      "Il est six heures trente.",
+      "Il est 6 h 30.",
+      "Il est 6h30.",
+      "Il est dix-huit heures trente.",
+      "Il est 18 h 30.",
+      "Il est 18h30."
+     ],
+     "why": "« Heure » is feminine, so half past is « et demie »."
+    }
+   ]
   }
  ]
 }

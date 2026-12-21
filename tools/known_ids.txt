@@ -404,8 +404,11 @@ entry espece
 entry essayer-de
 entry essence-gaz
 entry est-ce-que
+entry et-demie
+entry et-quart
 entry etant-donne-que
 entry etre-a-bout
+entry etre-a-l-heure
 entry etre-au-courant
 entry etre-aux-anges
 entry etre-aux-oiseaux
@@ -503,6 +506,7 @@ entry gros-sur-la-patate
 entry haut-comme-trois-pommes
 entry hemisphere
 entry hesiter-a
+entry heure-avancee
 entry honteux-et-confus
 entry huile-sur-le-feu
 entry huit
@@ -551,6 +555,7 @@ entry jeter-son-devolu-sur
 entry jeune-fast
 entry joindre-les-deux-bouts
 entry jouer-avec-le-feu
+entry jour-ferie
 entry joyeux-anniversaire
 entry l-addition
 entry l-appetit-vient-en-mangeant
@@ -839,6 +844,12 @@ entry ls-a2-routine-je-me-leve-tout-de-suite
 entry ls-a2-routine-je-me-reveille-a-six-heures
 entry ls-a2-routine-on-se-couche-vers-onze-heures
 entry ls-a2-routine-tu-te-leves-tot-le-week
+entry ls-a2-times-dates-la-pharmacie-est-fermee-le-dimanche
+entry ls-a2-times-dates-le-festival-a-lieu-du-3
+entry ls-a2-times-dates-le-magasin-est-ouvert-de-9
+entry ls-a2-times-dates-le-prochain-bus-passe-dans-un
+entry ls-a2-times-dates-quelle-est-votre-date-de-naissance
+entry ls-a2-times-dates-votre-rendez-vous-est-le-mardi
 entry ls-a2-train-cette-place-est-libre
 entry ls-a2-train-il-part-de-quelle-voie
 entry ls-a2-train-je-dois-changer-a-lyon
@@ -21423,8 +21434,12 @@ entry mk-dans-en-le-film-commence-dans-dix-minutes
 entry mk-dans-le-bus-il-y-a-un-bon-film
 entry mk-dans-le-bus-je-l-ai-entendu-a-la
 entry mk-dans-le-bus-je-l-ai-lu-dans-le
+entry mk-date-numbers-elle-est-nee-le-1er-juin
+entry mk-date-numbers-je-pars-le-3-mai
 entry mk-davantage-il-n-y-a-pas-d
 entry mk-davantage-je-voudrais-en-savoir-davantage
+entry mk-days-months-small-je-pars-en-aout
+entry mk-days-months-small-on-se-voit-lundi
 entry mk-de-adjectif-elle-a-achete-des-petits-pois
 entry mk-de-adjectif-ils-ont-de-grandes-ambitions
 entry mk-de-adjectif-j-ai-de-bons-amis-a
@@ -21433,6 +21448,8 @@ entry mk-decision-j-ai-pris-une-decision
 entry mk-definitivement-c-est-sans-aucun-doute-le
 entry mk-definitivement-je-viendrai-c-est-sur
 entry mk-demander-j-exige-une-explication-immediatement
+entry mk-demi-heure-il-est-deux-heures-et-demie
+entry mk-demi-heure-j-ai-attendu-une-demi-heure
 entry mk-dependre-de-ca-depend-de-toi
 entry mk-dependre-de-ca-depend-du-prix
 entry mk-depuis-j-etudie-le-francais-depuis-deux
@@ -21465,6 +21482,8 @@ entry mk-excite-j-ai-hate-d-etre-en
 entry mk-excite-j-ai-hate-de-te-voir
 entry mk-finir-j-ai-fini-on-peut-partir
 entry mk-finir-tu-as-fini-avec-l-ordinateur
+entry mk-il-est-heure-il-est-quatre-heures
+entry mk-il-est-heure-il-est-six-heures-et-quart
 entry mk-il-y-a-il-y-a-trois-jours-j
 entry mk-il-y-a-je-suis-arrive-il-y-a
 entry mk-infester-infecter-le-grenier-est-infeste-de-souris
@@ -21497,6 +21516,8 @@ entry mk-ne-pas-devoir-vous-n-etes-pas-oblige-de
 entry mk-needs-a-il-n-a-pas-repondu-a
 entry mk-needs-a-je-dois-telephoner-a-ma-mere
 entry mk-needs-a-tu-ressembles-a-ton-pere
+entry mk-no-am-pm-je-me-leve-a-sept-heures
+entry mk-no-am-pm-le-film-commence-a-20-h
 entry mk-no-preposition-elle-ecoute-la-radio
 entry mk-no-preposition-j-attends-le-bus
 entry mk-no-preposition-je-cherche-mes-cles
@@ -21573,6 +21594,7 @@ entry mk-tout-le-monde-les-gens-sont-sympas-ici
 entry mk-tout-le-monde-tout-le-monde-est-arrive
 entry mk-visiter-je-vais-rendre-visite-a-mes
 entry moindre
+entry moins-le-quart
 entry mon-oeil
 entry mon-petit-doigt
 entry monter-sur-ses-grands-chevaux
@@ -21745,6 +21767,7 @@ entry quand-le-chat-n-est-pas-la
 entry quand-les-poules-auront-des-dents
 entry quand-on-parle-du-loup
 entry quarante
+entry quart-d-heure
 entry quatorze
 entry quatre
 entry quatre-cents-coups
@@ -22313,6 +22336,7 @@ lesson a2-possessives
 lesson a2-relatives
 lesson a2-restaurant
 lesson a2-routine
+lesson a2-times-dates
 lesson a2-train
 lesson a2-weekend
 lesson a2-went

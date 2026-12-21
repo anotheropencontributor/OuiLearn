@@ -46,6 +46,16 @@ class PunctuationTest {
     }
 
     @Test
+    fun timesStayWithTheirHourMark() {
+        for (region in Region.entries) {
+            assertEquals("Départ à 19${nb}h${nb}30, retour à 8${nb}h${nb}05.", Punctuation.format("Départ à 19 h 30, retour à 8 h 05.", region))
+            assertEquals("De 9${nb}h à 18${nb}h.", Punctuation.format("De 9 h à 18 h.", region))
+        }
+        assertEquals("Il a 8 heures de retard, 3 hommes", Punctuation.format("Il a 8 heures de retard, 3 hommes", Region.France))
+        assertEquals("19h30", Punctuation.format("19h30", Region.France))
+    }
+
+    @Test
     fun leavesUnspacedTextAlone() {
         assertEquals("It's 10:30, ok?", Punctuation.format("It's 10:30, ok?", Region.France))
         assertEquals("", Punctuation.format("", Region.Quebec))

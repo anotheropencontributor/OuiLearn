@@ -1,0 +1,50 @@
+# The same sentence with its numbers, times, or dates said another way, for sentence cards written
+# with figures or with a time that has another common form: build_sentences.py adds it to the card's
+# other right answers, after tools/sentence_address.tsv and tools/sentence_gender.tsv. Figures are
+# spelled out as they are said (« le 3 mai », « le trois mai »; « 1er », « premier »; « 18 h »,
+# « dix-huit heures »), and a time with « et quart », « et demie », or « moins le quart » also takes
+# the other clock form (« six heures quinze », « 6 h 15 »). A typed « 18h » with no space reads
+# the same as « 18 h », so it needs no row.
+# card id<TAB>other form
+ls-a1-days-mon-anniversaire-c-est-le-12	Mon anniversaire, c'est le douze avril.
+ls-a1-messages-rendez-vous-a-18-h-devant	Rendez-vous à dix-huit heures devant la gare.
+ls-a1-messages-rendez-vous-a-18-h-devant	Rendez-vous à 18 heures devant la gare.
+ls-a1-messages-rendez-vous-a-18-h-devant	Rendez-vous à six heures du soir devant la gare.
+ls-a1-time-il-est-huit-heures-et-demie	Il est huit heures trente.
+ls-a1-time-il-est-huit-heures-et-demie	Il est 8 h 30.
+ls-a1-time-il-est-midi-moins-le-quart	Il est midi moins quart.
+ls-a1-time-il-est-midi-moins-le-quart	Il est onze heures quarante-cinq.
+ls-a1-time-il-est-midi-moins-le-quart	Il est 11 h 45.
+ls-a2-clothes-je-fais-du-40	Je fais du quarante.
+ls-a2-routine-je-me-reveille-a-six-heures	Je me réveille à six heures trente.
+ls-a2-routine-je-me-reveille-a-six-heures	Je me réveille à 6 h 30.
+ls-a2-times-dates-le-festival-a-lieu-du-3	Le festival a lieu du trois au sept juillet.
+ls-a2-times-dates-le-magasin-est-ouvert-de-9	Le magasin est ouvert de neuf heures à dix-neuf heures.
+ls-a2-times-dates-le-magasin-est-ouvert-de-9	Le magasin est ouvert de 9 heures à 19 heures.
+ls-a2-times-dates-votre-rendez-vous-est-le-mardi	Votre rendez-vous est le mardi trois mars à quatorze heures quinze.
+ls-a2-times-dates-votre-rendez-vous-est-le-mardi	Votre rendez-vous est le mardi 3 mars à 14 heures 15.
+ls-a2-work-studies-je-commence-a-9-h-et	Je commence à neuf heures et je finis à dix-sept heures.
+ls-a2-work-studies-je-commence-a-9-h-et	Je commence à 9 heures et je finis à 17 heures.
+ls-a2-work-studies-je-commence-a-9-h-et	Je commence à neuf heures et je finis à cinq heures.
+ls-b1-interview-je-travaille-chez-renault-depuis-2020	Je travaille chez Renault depuis deux mille vingt.
+ls-b1-recommend-ca-se-passe-a-marseille-dans	Ça se passe à Marseille dans les années quatre-vingt.
+ls-b1-recommend-ca-se-passe-a-marseille-dans	Ça se passe à Marseille dans les années 1980.
+ls-b2-formal-letter-je-me-permets-de-vous-ecrire	Je me permets de vous écrire au sujet de l'annonce parue le trois mars.
+ls-c1-official-language-a-compter-du-1er-janvier-le	À compter du premier janvier, le loyer sera augmenté de 2 %.
+ls-c1-official-language-a-compter-du-1er-janvier-le	À compter du premier janvier, le loyer sera augmenté de deux pour cent.
+ls-c1-passe-simple-victor-hugo-naquit-en-1802	Victor Hugo naquit en mille huit cent deux.
+ls-c1-passe-simple-victor-hugo-naquit-en-1802	Victor Hugo naquit en dix-huit cent deux.
+mk-date-numbers-elle-est-nee-le-1er-juin	Elle est née le premier juin.
+mk-date-numbers-je-pars-le-3-mai	Je pars le trois mai.
+mk-demi-heure-il-est-deux-heures-et-demie	Il est deux heures trente.
+mk-demi-heure-il-est-deux-heures-et-demie	Il est 2 h 30.
+mk-etre-avoir-elle-est-nee-en-1990	Elle est née en mille neuf cent quatre-vingt-dix.
+mk-etre-avoir-elle-est-nee-en-1990	Elle est née en dix-neuf cent quatre-vingt-dix.
+mk-il-est-heure-il-est-six-heures-et-quart	Il est six heures quinze.
+mk-il-est-heure-il-est-six-heures-et-quart	Il est 6 h 15.
+mk-no-am-pm-je-me-leve-a-sept-heures	Je me lève à 7 heures du matin.
+mk-no-am-pm-je-me-leve-a-sept-heures	Je me lève à 7 h.
+mk-no-am-pm-le-film-commence-a-20-h	Le film commence à vingt heures.
+mk-no-am-pm-le-film-commence-a-20-h	Le film commence à 20 heures.
+mk-partir-quitter-je-quitte-la-maison-a-8	Je quitte la maison à huit heures.
+mk-partir-quitter-je-quitte-la-maison-a-8	Je quitte la maison à 8 h.

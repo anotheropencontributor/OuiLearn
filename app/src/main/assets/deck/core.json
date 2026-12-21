@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 34,
+ "version": 35,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -24344,6 +24344,150 @@
      "region": "fr"
     }
    ]
+  },
+  {
+   "id": "et-quart",
+   "type": "expression",
+   "level": "A1",
+   "term": "et quart",
+   "en": [
+    "(a) quarter past",
+    "and a quarter"
+   ],
+   "examples": [
+    {
+     "fr": "Il est trois heures et quart.",
+     "en": "It's a quarter past three."
+    }
+   ],
+   "notes": "After the hour: trois heures et quart. Before it, « moins le quart ». It also adds a quarter to an amount: une heure et quart, an hour and a quarter."
+  },
+  {
+   "id": "et-demie",
+   "type": "expression",
+   "level": "A1",
+   "term": "et demie",
+   "en": [
+    "half past",
+    "and a half"
+   ],
+   "examples": [
+    {
+     "fr": "Il est huit heures et demie.",
+     "en": "It's half past eight."
+    }
+   ],
+   "notes": "Demie agrees with « heure », which is feminine: une heure et demie. After a masculine noun it's « et demi »: un an et demi, and usually midi et demi, minuit et demi. Before a noun, demi takes a hyphen and doesn't change: une demi-heure. In Québec, « un quatre et demie » (written « 4 ½ ») is a flat with four rooms and a bathroom."
+  },
+  {
+   "id": "moins-le-quart",
+   "type": "expression",
+   "level": "A1",
+   "term": "moins le quart",
+   "en": [
+    "(a) quarter to"
+   ],
+   "examples": [
+    {
+     "fr": "On se retrouve à sept heures moins le quart.",
+     "en": "Let's meet at a quarter to seven."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "moins quart",
+     "region": "qc"
+    }
+   ],
+   "notes": "Before the hour, French takes the minutes away: moins le quart, moins dix, moins cinq. In Québec, people often say « moins quart » without « le »."
+  },
+  {
+   "id": "quart-d-heure",
+   "type": "word",
+   "level": "A1",
+   "term": "quart d'heure",
+   "en": [
+    "quarter of an hour",
+    "fifteen minutes"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le bus passe dans un quart d'heure.",
+     "en": "The bus comes in a quarter of an hour."
+    }
+   ],
+   "notes": "Three quarters of an hour is « trois quarts d'heure »."
+  },
+  {
+   "id": "etre-a-l-heure",
+   "type": "expression",
+   "level": "A1",
+   "term": "être à l'heure",
+   "en": [
+    "to be on time"
+   ],
+   "examples": [
+    {
+     "fr": "Pour une fois, le bus est à l'heure.",
+     "en": "For once, the bus is on time."
+    }
+   ],
+   "notes": "Early is « en avance », late is « en retard »."
+  },
+  {
+   "id": "jour-ferie",
+   "type": "word",
+   "level": "A2",
+   "term": "jour férié",
+   "en": [
+    "public holiday",
+    "bank holiday"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Le 1er janvier est un jour férié.",
+     "en": "1 January is a public holiday."
+    }
+   ],
+   "notes": "France and Québec have different ones: the national holiday is 14 July in France and 24 June in Québec."
+  },
+  {
+   "id": "heure-avancee",
+   "type": "word",
+   "level": "A2",
+   "term": "heure avancée",
+   "en": [
+    "daylight saving time",
+    "summer time"
+   ],
+   "region": "qc",
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Dimanche, on passe à l'heure avancée.",
+     "en": "On Sunday the clocks go forward.",
+     "region": "qc"
+    },
+    {
+     "fr": "Dimanche, on passe à l'heure d'été.",
+     "en": "On Sunday the clocks go forward.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "heure d'été",
+     "gender": "f",
+     "register": "courant",
+     "region": "fr"
+    }
+   ],
+   "notes": "Québec also says « l'heure d'été », less often. Winter time is « l'heure normale » or « l'heure d'hiver » in Québec, and « l'heure d'hiver » in France. « À une heure avancée de la nuit » means late at night, everywhere."
   }
  ]
 }

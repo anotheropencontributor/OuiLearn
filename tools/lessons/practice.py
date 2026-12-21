@@ -57,6 +57,7 @@ TENSES = {
 GENDER = ["a1-articles", "a1-adjectives"]
 
 PHRASES = {
+    "a1-time": ["et quart", "et demie", "moins le quart", "à quelle heure ?", "être à l'heure"],
     "a1-greetings": ["bonjour", "salut", "bonsoir", "au revoir", "à bientôt", "bonne journée", "à demain"],
     "a1-understand": ["je ne comprends pas", "pouvez-vous répéter, s'il vous plaît ?", "d'accord"],
     "a2-negation": ["ne… jamais", "ne… rien", "ne… personne", "ne… pas encore"],
@@ -101,7 +102,8 @@ TOPICS = {
     "a1-introduce": ["people"],
     "a1-family": ["people"],
     "a1-cafe": ["food"],
-    "a1-days": ["daily"],
+    "a1-time": ["daily"],
+    "a1-days": ["daily", "dates"],
     "a1-directions": ["town"],
     "a1-home": ["housing"],
     "a1-weather": ["weather"],
@@ -112,6 +114,7 @@ TOPICS = {
     "a2-restaurant": ["food"],
     "a2-doctor": ["health"],
     "a2-train": ["travel"],
+    "a2-times-dates": ["daily", "dates"],
     "a2-hotel": ["travel"],
     "a2-clothes": ["shopping"],
     "a2-phone": ["texting"],

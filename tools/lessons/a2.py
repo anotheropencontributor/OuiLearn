@@ -341,6 +341,87 @@ LESSONS = [
         ],
     ),
     lesson(
+        "a2-times-dates", "Read timetables and write dates", "Lire les horaires et écrire la date",
+        "Read times and dates on timetables, signs, and forms, and write them the French way.",
+        "Lire l'heure et la date sur les horaires, les panneaux et les formulaires, et les écrire à la française.",
+        "Written times use the 24-hour clock and h for « heures », with a space on each side: 19 h 30, 8 h 05. A whole hour is just 9 h. "
+        "French has no a.m. or p.m.: 8 p.m. is 20 h. A date in words is « le 21 décembre 2026 » in France and in Québec, with a small "
+        "letter for the month.",
+        "horaire ouvert:adjectif fermer #jour-ferie #quart-d-heure date naissance rendez-vous",
+        [
+            ("Le magasin est ouvert de 9 h à 19 h.", "The shop is open from 9 a.m. to 7 p.m."),
+            ("Le prochain bus passe dans un quart d'heure.", "The next bus comes in a quarter of an hour."),
+            ("La pharmacie est fermée le dimanche et les jours fériés.", "The pharmacy is closed on Sundays and public holidays."),
+            ("Votre rendez-vous est le mardi 3 mars à 14 h 15.", "Your appointment is on Tuesday 3 March at 2.15 p.m."),
+            ("Quelle est votre date de naissance ?", "What's your date of birth?"),
+            ("Le festival a lieu du 3 au 7 juillet.", "The festival runs from 3 to 7 July."),
+        ],
+        [
+            ("Client", "Bonjour, vous êtes ouverts le lundi ?", "Hello, are you open on Mondays?"),
+            ("Coiffeuse", "Non, du mardi au samedi, de 9 h à 18 h 30.", "No, Tuesday to Saturday, from 9 a.m. to 6.30 p.m."),
+            ("Client", "Alors mardi prochain, le 15, vers midi ?", "Then next Tuesday, the 15th, around noon?"),
+            ("Coiffeuse", "Le mardi 15 à midi et demi, ça vous va ?", "Tuesday the 15th at half past twelve, does that suit you?"),
+            ("Client", "Parfait. À mardi !", "Perfect. See you on Tuesday!"),
+        ],
+        [
+            gap("Le magasin est ouvert ___ 9 h à 19 h.", "The shop is open from 9 a.m. to 7 p.m.", ["de", "depuis", "entre"], "de",
+                "Opening hours go « de… à… ». « Depuis » means since, and « entre » goes with « et »."),
+            gap("Le train part à 16 h 52, à seize heures ___.", "The train leaves at 4.52 p.m., at sixteen fifty-two.",
+                ["cinquante-deux", "moins huit", "et demie"], "cinquante-deux",
+                "With the 24-hour clock, the minutes are said as a number. « Seize heures moins huit » would be 15 h 52."),
+            gap("En France, 03/04 veut dire le 3 ___.", "In France, 03/04 means 3 April.", ["avril", "mars", "juin"], "avril",
+                "France puts the day first, then the month: 03/04 is the third day of the fourth month."),
+            reply("Vous êtes ouverts le dimanche ?", "Are you open on Sundays?",
+                  ["Non, du lundi au samedi.", "Non, à 9 h.", "Oui, le 3 mai."], "Non, du lundi au samedi.",
+                  "No, Monday to Saturday.",
+                  "The question is about days, so the answer names days. « Du lundi au samedi » is from Monday to Saturday."),
+            reply("Le prochain bus, c'est quand ?", "When's the next bus?",
+                  ["Dans un quart d'heure.", "Il y a un quart d'heure.", "Pendant un quart d'heure."], "Dans un quart d'heure.",
+                  "In a quarter of an hour.",
+                  "« Dans » counts forward from now. « Il y a » looks back, and « pendant » says how long something lasts."),
+            build("La pharmacie est fermée les jours fériés.", "The pharmacy is closed on public holidays.", extra=["en"]),
+            translate("The meeting is at 2.15 p.m.", "La réunion est à 14 h 15.",
+                      accept=["La réunion est à quatorze heures quinze.", "La réunion est à 14h15.", "La réunion est à 14:15.",
+                              "La réunion est à deux heures et quart.", "La réunion est à deux heures et quart de l'après-midi."],
+                      why="French writes the 24-hour clock with h: 14 h 15. There's no p.m."),
+            translate("My birthday is on the first of May.", "Mon anniversaire, c'est le premier mai.",
+                      accept=["Mon anniversaire est le premier mai.", "Mon anniversaire, c'est le 1er mai.", "Mon anniversaire est le 1er mai."],
+                      why="Only the first of the month takes « premier »; the other days are plain numbers."),
+        ],
+        more=[
+            section("Writing the time", "Écrire l'heure",
+                    "Write the hour, a space, h, a space, and the minutes: 8 h 05, 19 h 30. You'll often see 19h30 without the spaces, and "
+                    "screens and timetables show 19:30. Read a written time with the 24-hour clock: 16 h 52 is « seize heures cinquante-deux ». "
+                    "In conversation, people often switch to the 12-hour clock, so 19 h 30 becomes « sept heures et demie ».",
+                    [
+                        ("Ouvert du lundi au vendredi, de 8 h 30 à 17 h.", "Open Monday to Friday, 8.30 a.m. to 5 p.m."),
+                        ("Départ à 7 h 05.", "Departure at 7.05 a.m.", "Said « sept heures cinq »."),
+                        ("Le vol part à 0 h 15.", "The flight leaves at 12.15 a.m.", "Said « minuit et quart », or « zéro heure quinze » in an announcement."),
+                        ("Rendez-vous à 19 h 30, donc sept heures et demie.", "Meet at 7.30 p.m., so half past seven."),
+                    ]),
+            section("Dates in figures", "La date en chiffres",
+                    "In France a date in figures starts with the day: 21/12/2026, and 03/04 is 3 April. In Québec the OQLF recommends the "
+                    "international order (ISO 8601), year, month, day: 2026-12-21. You'll also see 21/12/2026 there, and the English month-first order "
+                    "on some forms, so check which order is meant. In words, both write « le 21 décembre 2026 », and a letter starts with the "
+                    "place and the date: « Montréal, le 21 décembre 2026 ».",
+                    [
+                        ("Date de naissance : 03/04/1998", "Date of birth: 3 April 1998", "France: day, month, year."),
+                        ("Date : 2026-12-21", "Date: 21 December 2026", "Québec: year, month, day."),
+                        ("Montréal, le 21 décembre 2026", "Montréal, 21 December 2026", "At the top of a letter."),
+                    ]),
+            section("Holidays and the clocks", "Jours fériés et changement d'heure",
+                    "« Un jour férié » is a public holiday, when banks and many shops close. France and Québec keep different ones: the "
+                    "national holiday is 14 July in France and 24 June in Québec. In spring the clocks go forward to summer time, « l'heure "
+                    "d'été » in France and usually « l'heure avancée » in Québec.",
+                    [
+                        ("Le 1er janvier est un jour férié.", "1 January is a public holiday."),
+                        ("Le 24 juin, c'est la fête nationale du Québec.", "24 June is Québec's national holiday."),
+                        ("Dimanche, on passe à l'heure d'été.", "On Sunday the clocks go forward.", "In Québec, usually « l'heure avancée »."),
+                        ("Cette nuit, on retarde les montres d'une heure.", "Tonight we put the clocks back an hour."),
+                    ]),
+        ],
+    ),
+    lesson(
         "a2-hotel", "Check in at a hotel", "Arriver à l'hôtel",
         "Book a room, check in and ask about what's included.",
         "Réserver une chambre, s'enregistrer et demander ce qui est compris.",

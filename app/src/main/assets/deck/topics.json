@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 26,
+ "version": 27,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -6833,6 +6833,11 @@
     "lx-aujourd-hui-adv",
     "lx-demain-adv",
     "lx-hier-adv",
+    "quart-d-heure",
+    "et-quart",
+    "et-demie",
+    "moins-le-quart",
+    "etre-a-l-heure",
     "tp-demi-heure"
    ],
    "title_fr": "Vie quotidienne",
@@ -6942,7 +6947,9 @@
     "lx-premier-adj",
     "lx-deuxieme-adj",
     "lx-tiers-noun",
-    "lx-mille-noun"
+    "lx-mille-noun",
+    "jour-ferie",
+    "heure-avancee"
    ],
    "title_fr": "Dates, nombres et mesures",
    "summary_fr": "Mois, années, nombres, quantités, poids et tailles."

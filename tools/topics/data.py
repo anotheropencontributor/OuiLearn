@@ -80,7 +80,8 @@ TOPICS = [
         "words": """journée matin matinée midi après-midi soir soirée nuit heure minute semaine #fin-de-semaine lundi mardi mercredi jeudi vendredi samedi dimanche
             réveil réveiller lever:verbe laver brosser habiller doucher coucher:verbe dormir endormir douche bain brosse dentifrice savon serviette
             habitude routine quotidien ménage course vaisselle cuisiner préparer rentrer sortir:verbe partir commencer finir
-            parfois rarement tôt tard pressé retard calendrier date aujourd'hui demain hier""",
+            parfois rarement tôt tard pressé retard calendrier date aujourd'hui demain hier
+            #quart-d-heure #et-quart #et-demie #moins-le-quart #etre-a-l-heure""",
         "entries": [
             W("demi-heure", "demi-heure", "A1", ["half an hour"], "f", "nom",
               [X("Le bus passe toutes les demi-heures.", "The bus comes every half hour.")],
@@ -101,7 +102,7 @@ TOPICS = [
             quinzaine vingtaine trentaine quarantaine cinquantaine centaine millier million milliard billion dixième virgule pourcentage kilo
             kilogramme gramme litre mètre centimètre millimètre kilomètre tonne poids longueur largeur hauteur profondeur
             distance vitesse calcul multiplication soustraction calculette compter mesurer peser jour premier:adjectif
-            deuxième tiers mille:nom""",
+            deuxième tiers mille:nom #jour-ferie #heure-avancee""",
         "entries": [],
     },
     {

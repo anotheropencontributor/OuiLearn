@@ -165,16 +165,20 @@ class AnswerChecker(
             return if (slip) AnswerResult(Verdict.CorrectWithAccentSlip, match) else AnswerResult(Verdict.Wrong, match, accentsOnly = true)
         }
         val keep = strictAccents
+        val a = sentenceWords(typed, keep)
+        // One digit off is another time or date, « 9 h 30 » for « 8 h 30 », not a slip.
+        val figures = FIGURES.findAll(a).map { it.value }.toList()
         val near = candidates.firstOrNull { candidate ->
-            val a = sentenceWords(typed, keep)
             val b = sentenceWords(candidate, keep)
             val maxDist = if (b.length < 8) 1 else 2
-            b.length >= 4 && levenshtein(a, b) <= maxDist
+            b.length >= 4 && FIGURES.findAll(b).map { it.value }.toList() == figures && levenshtein(a, b) <= maxDist
         }
         return if (near != null) AnswerResult(Verdict.Close, near) else AnswerResult(Verdict.Wrong, null)
     }
 
-    private fun sentenceWords(text: String, accents: Boolean) = normalize(text.replace(SENTENCE_PUNCT, " "), accents)
+    /** « 19h30 » is typed as often as « 19 h 30 », so both read the same. */
+    private fun sentenceWords(text: String, accents: Boolean) =
+        normalize(text.replace(SENTENCE_PUNCT, " ").replace(GLUED_HOUR, " h "), accents)
 
     /**
      * True when a one-word answer is another French word, not a form of [entry]. In a longer answer one
@@ -498,6 +502,8 @@ class AnswerChecker(
         /** The masculine an adjective takes before a vowel or a mute h: « un bel arbre », « un vieil ami ». */
         private val BEFORE_A_VOWEL = mapOf("beau" to "bel", "nouveau" to "nouvel", "vieux" to "vieil", "fou" to "fol", "mou" to "mol")
         private val SENTENCE_PUNCT = Regex("[,;:!?.«»\"…]")
+        private val GLUED_HOUR = Regex("(?<=\\d)\\s*h\\s*(?![\\p{L}])", RegexOption.IGNORE_CASE)
+        private val FIGURES = Regex("\\d+")
         private val TRAILING_LINK = setOf("de", "à", "que", "qu'")
         private val NON_FEM_PARENS = Regex("\\((?!e\\)).*?\\)")
         /** A slash between two ways to say it, spaced or not: « tu / vous », « stp/svp ». */

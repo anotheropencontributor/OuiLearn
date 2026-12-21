@@ -104,6 +104,9 @@ def keeps(entry, synonym, cards, forms):
 # The notes builder.grammar_note_text writes, each ending the card's note.
 HOMOGRAPH_NOTE = re.compile(r"\s*(Also the (grammar word|number) « [^»]+ »: |With a noun or a pronoun after it, « [^»]+ » is the grammar word: ).*?\.$")
 
+# The note build_frequency_deck.other_note writes. A card marked m./f. has both words in its meanings.
+OTHER_GENDER_NOTE = re.compile(r"^Also (feminine|masculine): [^.]*”\.\s*")
+
 
 def differences(entries):
     """(entry, field, wanted value) for every card the fixes would change; None removes the field."""
@@ -138,6 +141,8 @@ def differences(entries):
         # A note written for a grammar word that has become a card of its own (« mille », the number) goes.
         current = entry.get("notes", "")
         notes = current if note and note in current else HOMOGRAPH_NOTE.sub("", current).strip()
+        if key[0] in builder.EITHER_GENDER:
+            notes = OTHER_GENDER_NOTE.sub("", notes)
         if note and note not in notes:
             notes = f"{notes} {note}" if notes else note
         if notes != current:

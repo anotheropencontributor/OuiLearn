@@ -63218,13 +63218,12 @@
    "level": "B1",
    "term": "physique",
    "en": [
-    "build, physique (le physique)",
-    "physics (la physique)"
+    "(le) build, physique",
+    "(la) physics"
    ],
    "pos": "nom",
    "rank": 3251,
-   "gender": "m",
-   "notes": "Also feminine: la physique means “physics”.",
+   "gender": "mf",
    "examples": [
     {
      "fr": "Certaines personnes jugent les gens seulement sur leur physique.",

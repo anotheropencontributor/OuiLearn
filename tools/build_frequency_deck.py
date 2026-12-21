@@ -64,7 +64,9 @@ EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste"
                  # Said of a person of either sex: « un rabat-joie », « une rabat-joie ».
                  "rabat-joie", "casse-cou", "grippe-sou",
                  # Usito gives both: « la semaine de relâche », and « le » or « la palabre ».
-                 "relâche", "palabre"}
+                 "relâche", "palabre",
+                 # Two words of about the same weight on one card: « le physique » and « la physique ».
+                 "physique"}
 # Wiktionary lists both genders, but one is standard today.
 USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 # The gender Wiktionary or Lexique gives here is not the one the dictionaries give.

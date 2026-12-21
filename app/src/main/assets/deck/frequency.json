@@ -37823,9 +37823,12 @@
    ],
    "pos": "nom",
    "rank": 1822,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "suivante"
    ]
   },
   {
@@ -103672,9 +103675,12 @@
    ],
    "pos": "nom",
    "rank": 5530,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "coursière"
    ]
   },
   {
@@ -105744,9 +105750,13 @@
    ],
    "pos": "nom",
    "rank": 5643,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "défenseure",
+    "défenseuse"
    ]
   },
   {
@@ -107522,9 +107532,13 @@
    ],
    "pos": "nom",
    "rank": 5740,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "superviseure",
+    "superviseuse"
    ]
   },
   {
@@ -108796,9 +108810,12 @@
    ],
    "pos": "nom",
    "rank": 5810,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "chancelière"
    ]
   },
   {
@@ -114296,9 +114313,12 @@
    ],
    "pos": "nom",
    "rank": 6132,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "proviseure"
    ]
   },
   {
@@ -120654,9 +120674,12 @@
    ],
    "pos": "nom",
    "rank": 6489,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "consule"
    ]
   },
   {
@@ -122166,9 +122189,12 @@
    ],
    "pos": "nom",
    "rank": 6573,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "charlatane"
    ]
   },
   {
@@ -129287,9 +129313,13 @@
    ],
    "pos": "nom",
    "rank": 6985,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "successeure",
+    "successeuse"
    ]
   },
   {
@@ -133886,9 +133916,12 @@
    ],
    "pos": "nom",
    "rank": 7245,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "forgeronne"
    ]
   },
   {
@@ -135046,9 +135079,12 @@
    ],
    "pos": "nom",
    "rank": 7311,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "devineresse"
    ]
   },
   {
@@ -135298,7 +135334,7 @@
    ],
    "pos": "nom",
    "rank": 7326,
-   "gender": "m",
+   "gender": "mf",
    "synonyms": [
     {
      "term": "fuyard"
@@ -135309,6 +135345,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "déserteuse"
    ]
   },
   {
@@ -139196,9 +139235,12 @@
    ],
    "pos": "nom",
    "rank": 7554,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "gladiatrice"
    ]
   },
   {
@@ -139317,9 +139359,12 @@
    ],
    "pos": "nom",
    "rank": 7560,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "battante"
    ]
   },
   {
@@ -140556,9 +140601,12 @@
    ],
    "pos": "nom",
    "rank": 7630,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "obsédée"
    ]
   },
   {
@@ -141466,9 +141514,12 @@
    ],
    "pos": "nom",
    "rank": 7682,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "contremaîtresse"
    ]
   },
   {
@@ -141580,10 +141631,13 @@
    ],
    "pos": "nom",
    "rank": 7689,
-   "gender": "m",
+   "gender": "mf",
    "register": "familier",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "rigolote"
    ]
   },
   {
@@ -141705,9 +141759,12 @@
    ],
    "pos": "nom",
    "rank": 7697,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "barbière"
    ]
   },
   {
@@ -142285,9 +142342,12 @@
    ],
    "pos": "nom",
    "rank": 7729,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "envahisseuse"
    ]
   },
   {
@@ -142385,9 +142445,12 @@
    ],
    "pos": "nom",
    "rank": 7734,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "ogresse"
    ]
   },
   {
@@ -143898,9 +143961,12 @@
    ],
    "pos": "nom",
    "rank": 7821,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "instructrice"
    ]
   },
   {
@@ -143930,12 +143996,15 @@
    ],
    "pos": "nom",
    "rank": 7824,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "keeper"
+   ],
+   "feminine": [
+    "conservatrice"
    ]
   },
   {
@@ -144736,9 +144805,12 @@
    ],
    "pos": "nom",
    "rank": 7873,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "brigadière"
    ]
   },
   {
@@ -145275,7 +145347,7 @@
    ],
    "pos": "nom",
    "rank": 7904,
-   "gender": "m",
+   "gender": "mf",
    "antonyms": [
     {
      "term": "successeur"
@@ -145283,6 +145355,10 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "prédécesseure",
+    "prédécesseuse"
    ]
   },
   {
@@ -147353,7 +147429,7 @@
    ],
    "pos": "nom",
    "rank": 8019,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -147361,6 +147437,9 @@
     {
      "term": "bambocheur"
     }
+   ],
+   "feminine": [
+    "fêtarde"
    ]
   },
   {
@@ -148155,9 +148234,12 @@
    ],
    "pos": "nom",
    "rank": 8063,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "videuse"
    ]
   },
   {
@@ -148652,9 +148734,12 @@
    ],
    "pos": "nom",
    "rank": 8092,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "recruteuse"
    ]
   },
   {
@@ -149220,9 +149305,12 @@
    ],
    "pos": "nom",
    "rank": 8124,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "commise"
    ]
   },
   {
@@ -149408,9 +149496,12 @@
    ],
    "pos": "nom",
    "rank": 8135,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "sourcière"
    ]
   },
   {
@@ -149910,13 +150001,16 @@
    ],
    "pos": "nom",
    "rank": 8167,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "fellow",
     "peer"
+   ],
+   "feminine": [
+    "consœur"
    ]
   },
   {
@@ -149944,12 +150038,15 @@
    ],
    "pos": "nom",
    "rank": 8169,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "logger"
+   ],
+   "feminine": [
+    "bûcheronne"
    ]
   },
   {
@@ -152178,9 +152275,12 @@
    ],
    "pos": "nom",
    "rank": 8308,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "éboueuse"
    ]
   },
   {
@@ -152292,9 +152392,12 @@
    ],
    "pos": "nom",
    "rank": 8315,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "charpentière"
    ]
   },
   {
@@ -154257,9 +154360,12 @@
    ],
    "pos": "nom",
    "rank": 8435,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "druidesse"
    ]
   },
   {
@@ -154848,9 +154954,12 @@
    ],
    "pos": "nom",
    "rank": 8470,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "revenante"
    ]
   },
   {
@@ -156815,9 +156924,12 @@
    ],
    "pos": "nom",
    "rank": 8586,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "adjudante"
    ]
   },
   {
@@ -159165,13 +159277,16 @@
    ],
    "pos": "nom",
    "rank": 8734,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "sweetie",
     "honey"
+   ],
+   "feminine": [
+    "louloute"
    ]
   },
   {
@@ -160667,9 +160782,12 @@
    ],
    "pos": "nom",
    "rank": 8831,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "constructrice"
    ]
   },
   {
@@ -161364,7 +161482,7 @@
    ],
    "pos": "nom",
    "rank": 8875,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -161375,6 +161493,9 @@
    ],
    "accept": [
     "undead"
+   ],
+   "feminine": [
+    "morte-vivante"
    ]
   },
   {
@@ -165105,9 +165226,12 @@
    ],
    "pos": "nom",
    "rank": 9102,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "maçonne"
    ]
   },
   {
@@ -166295,9 +166419,12 @@
    ],
    "pos": "nom",
    "rank": 9173,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "sauveteuse"
    ]
   },
   {
@@ -166806,9 +166933,12 @@
    ],
    "pos": "nom",
    "rank": 9202,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "sultane"
    ]
   },
   {
@@ -167629,9 +167759,12 @@
    ],
    "pos": "nom",
    "rank": 9254,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "mafieuse"
    ]
   },
   {
@@ -167848,7 +167981,7 @@
    ],
    "pos": "nom",
    "rank": 9267,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -167862,6 +167995,9 @@
    ],
    "accept": [
     "valet"
+   ],
+   "feminine": [
+    "voiturière"
    ]
   },
   {
@@ -168548,7 +168684,7 @@
    ],
    "pos": "nom",
    "rank": 9312,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -168561,6 +168697,9 @@
      "register": "familier",
      "region": "qc"
     }
+   ],
+   "feminine": [
+    "camionneuse"
    ]
   },
   {
@@ -168717,9 +168856,12 @@
    ],
    "pos": "nom",
    "rank": 9321,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "assaillante"
    ]
   },
   {
@@ -171295,12 +171437,15 @@
    ],
    "pos": "nom",
    "rank": 9474,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "deminer"
+   ],
+   "feminine": [
+    "démineuse"
    ]
   },
   {
@@ -172818,7 +172963,7 @@
    ],
    "pos": "nom",
    "rank": 9564,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -172833,6 +172978,9 @@
    "accept": [
     "malefactor",
     "wrongdoer"
+   ],
+   "feminine": [
+    "malfaitrice"
    ]
   },
   {
@@ -181756,9 +181904,12 @@
    ],
    "pos": "nom",
    "rank": 10103,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "braconnière"
    ]
   },
   {
@@ -182181,9 +182332,12 @@
    ],
    "pos": "nom",
    "rank": 10132,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "serrurière"
    ]
   },
   {
@@ -184836,9 +184990,13 @@
    ],
    "pos": "nom",
    "rank": 10291,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "assureuse",
+    "assureure"
    ]
   },
   {
@@ -187982,9 +188140,12 @@
    ],
    "pos": "nom",
    "rank": 10484,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "créancière"
    ]
   },
   {
@@ -188729,9 +188890,12 @@
    ],
    "pos": "nom",
    "rank": 10531,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "croupière"
    ]
   },
   {
@@ -189590,9 +189754,12 @@
    ],
    "pos": "nom",
    "rank": 10585,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "fossoyeuse"
    ]
   },
   {
@@ -190104,12 +190271,15 @@
    ],
    "pos": "nom",
    "rank": 10613,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "crude": [
     "libertine, fornicator"
+   ],
+   "feminine": [
+    "sauteuse"
    ]
   },
   {
@@ -190895,9 +191065,12 @@
    ],
    "pos": "nom",
    "rank": 10662,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "métisse"
    ]
   },
   {
@@ -192778,9 +192951,12 @@
    ],
    "pos": "nom",
    "rank": 10776,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "exterminatrice"
    ]
   },
   {
@@ -193048,7 +193224,7 @@
    ],
    "pos": "nom",
    "rank": 10793,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -193062,6 +193238,9 @@
    ],
    "accept": [
     "misfit"
+   ],
+   "feminine": [
+    "marginale"
    ]
   },
   {
@@ -195286,9 +195465,12 @@
    ],
    "pos": "nom",
    "rank": 10928,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "subordonnée"
    ]
   },
   {
@@ -197003,9 +197185,12 @@
    ],
    "pos": "nom",
    "rank": 11033,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "dragueuse"
    ]
   },
   {
@@ -200738,9 +200923,12 @@
    ],
    "pos": "nom",
    "rank": 11267,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "speakerine"
    ]
   },
   {
@@ -201315,9 +201503,12 @@
    ],
    "pos": "nom",
    "rank": 11300,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "artilleuse"
    ]
   },
   {
@@ -201768,9 +201959,12 @@
    ],
    "pos": "nom",
    "rank": 11325,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "imprimeuse"
    ]
   },
   {
@@ -202473,9 +202667,12 @@
    ],
    "pos": "nom",
    "rank": 11367,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "milicienne"
    ]
   },
   {
@@ -203173,9 +203370,12 @@
    ],
    "pos": "nom",
    "rank": 11409,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "ailière"
    ]
   },
   {
@@ -203203,9 +203403,12 @@
    ],
    "pos": "nom",
    "rank": 11411,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "businesswoman"
    ]
   },
   {
@@ -203462,9 +203665,12 @@
    ],
    "pos": "nom",
    "rank": 11429,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "fautrice"
    ]
   },
   {
@@ -208400,9 +208606,12 @@
    ],
    "pos": "nom",
    "rank": 11724,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "lieutenante-colonelle"
    ]
   },
   {
@@ -216175,9 +216384,12 @@
    ],
    "pos": "nom",
    "rank": 12199,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "douanière"
    ]
   },
   {
@@ -218935,9 +219147,12 @@
    ],
    "pos": "nom",
    "rank": 12370,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "communicatrice"
    ]
   },
   {
@@ -219506,12 +219721,15 @@
    ],
    "pos": "nom",
    "rank": 12404,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "hitter"
+   ],
+   "feminine": [
+    "frappeuse"
    ]
   },
   {
@@ -221516,9 +221734,12 @@
    ],
    "pos": "nom",
    "rank": 12527,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "chiropractrice"
    ]
   },
   {
@@ -222118,9 +222339,12 @@
    ],
    "pos": "nom",
    "rank": 12566,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "sous-lieutenante"
    ]
   },
   {
@@ -223619,9 +223843,12 @@
    ],
    "pos": "nom",
    "rank": 12657,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "carabinière"
    ]
   },
   {
@@ -224994,9 +225221,12 @@
    ],
    "pos": "nom",
    "rank": 12740,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "guérillera"
    ]
   },
   {
@@ -225024,11 +225254,14 @@
    ],
    "pos": "nom",
    "rank": 12742,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "feminine": [
+    "jeunotte"
+   ]
   },
   {
    "id": "lx-langer-verb",
@@ -225104,7 +225337,7 @@
    ],
    "pos": "nom",
    "rank": 12747,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -225112,6 +225345,9 @@
     {
      "term": "bas-officier"
     }
+   ],
+   "feminine": [
+    "sous-officière"
    ]
   },
   {
@@ -226326,12 +226562,15 @@
    ],
    "pos": "nom",
    "rank": 12822,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "dissenter"
+   ],
+   "feminine": [
+    "dissidente"
    ]
   },
   {
@@ -227411,9 +227650,12 @@
    ],
    "pos": "nom",
    "rank": 12888,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "oppresseuse"
    ]
   },
   {
@@ -228406,9 +228648,12 @@
    ],
    "pos": "nom",
    "rank": 12950,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "prédicatrice"
    ]
   },
   {
@@ -228924,9 +229169,12 @@
    ],
    "pos": "nom",
    "rank": 12982,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "appelante"
    ]
   },
   {
@@ -229665,9 +229913,12 @@
    ],
    "pos": "nom",
    "rank": 13026,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "chapelière"
    ]
   },
   {
@@ -230021,9 +230272,12 @@
    ],
    "pos": "nom",
    "rank": 13047,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "trappeuse"
    ]
   },
   {
@@ -231216,9 +231470,12 @@
    ],
    "pos": "nom",
    "rank": 13118,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "sous-cheffe"
    ]
   },
   {
@@ -231608,14 +231865,17 @@
    ],
    "pos": "nom",
    "rank": 13140,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "caretaker"
    ],
-   "register": "familier"
+   "register": "familier",
+   "feminine": [
+    "pipelette"
+   ]
   },
   {
    "id": "lx-piraterie-noun",
@@ -238043,7 +238303,7 @@
    ],
    "pos": "nom",
    "rank": 13534,
-   "gender": "m",
+   "gender": "mf",
    "synonyms": [
     {
      "term": "cloche"
@@ -238056,7 +238316,10 @@
     "clumsy person",
     "butterfingers"
    ],
-   "register": "familier"
+   "register": "familier",
+   "feminine": [
+    "empotée"
+   ]
   },
   {
    "id": "lx-essuie-glace-noun",
@@ -238703,9 +238966,12 @@
    ],
    "pos": "nom",
    "rank": 13574,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "bossue"
    ]
   },
   {
@@ -241980,9 +242246,12 @@
    ],
    "pos": "nom",
    "rank": 13775,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "quakeresse"
    ]
   },
   {
@@ -242048,9 +242317,12 @@
    ],
    "pos": "nom",
    "rank": 13779,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "rectrice"
    ]
   },
   {
@@ -243049,7 +243321,7 @@
    ],
    "pos": "nom",
    "rank": 13841,
-   "gender": "m",
+   "gender": "mf",
    "antonyms": [
     {
      "term": "croyant"
@@ -243060,6 +243332,9 @@
    ],
    "accept": [
     "non-believer"
+   ],
+   "feminine": [
+    "mécréante"
    ]
   },
   {
@@ -247236,9 +247511,12 @@
    ],
    "pos": "nom",
    "rank": 14100,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "armurière"
    ]
   },
   {
@@ -247272,9 +247550,12 @@
    ],
    "pos": "nom",
    "rank": 14102,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "changeuse"
    ]
   },
   {
@@ -247477,9 +247758,12 @@
    ],
    "pos": "nom",
    "rank": 14116,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "lauréate"
    ]
   },
   {
@@ -248138,9 +248422,12 @@
    ],
    "pos": "nom",
    "rank": 14158,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "codétenue"
    ]
   },
   {
@@ -248330,9 +248617,12 @@
    ],
    "pos": "nom",
    "rank": 14169,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "législatrice"
    ]
   },
   {
@@ -248880,9 +249170,12 @@
    ],
    "pos": "nom",
    "rank": 14204,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "balourde"
    ]
   },
   {
@@ -249978,9 +250271,12 @@
    ],
    "pos": "nom",
    "rank": 14273,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "fusilière"
    ]
   },
   {
@@ -252060,9 +252356,12 @@
    ],
    "pos": "nom",
    "rank": 14406,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "nécessiteuse"
    ]
   },
   {
@@ -252194,9 +252493,12 @@
    ],
    "pos": "nom",
    "rank": 14415,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "cheminote"
    ]
   },
   {
@@ -252511,7 +252813,7 @@
    ],
    "pos": "nom",
    "rank": 14436,
-   "gender": "m",
+   "gender": "mf",
    "antonyms": [
     {
      "term": "aboutissants"
@@ -252519,6 +252821,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "tenante"
    ]
   },
   {
@@ -254985,9 +255290,12 @@
    ],
    "pos": "nom",
    "rank": 14588,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "torera"
    ]
   },
   {
@@ -255319,9 +255627,12 @@
    ],
    "pos": "nom",
    "rank": 14607,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "malotrue"
    ]
   },
   {
@@ -256200,9 +256511,12 @@
    ],
    "pos": "nom",
    "rank": 14660,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "pisteuse"
    ]
   },
   {
@@ -256866,7 +257180,7 @@
    ],
    "pos": "nom",
    "rank": 14702,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -256877,6 +257191,9 @@
     {
      "term": "cireur de chaussures"
     }
+   ],
+   "feminine": [
+    "cireuse"
    ]
   },
   {
@@ -257738,9 +258055,12 @@
    ],
    "pos": "nom",
    "rank": 14758,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "sous-traitante"
    ]
   },
   {
@@ -257925,9 +258245,12 @@
    ],
    "pos": "nom",
    "rank": 14769,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "armatrice"
    ]
   },
   {
@@ -258416,9 +258739,12 @@
    ],
    "pos": "nom",
    "rank": 14800,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "bloqueuse"
    ]
   },
   {
@@ -260666,7 +260992,7 @@
    ],
    "pos": "nom",
    "rank": 14941,
-   "gender": "m",
+   "gender": "mf",
    "examples": [
     {
      "fr": "souffleur à feuilles",
@@ -260675,6 +261001,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "souffleuse"
    ]
   },
   {
@@ -261679,9 +262008,12 @@
    ],
    "pos": "nom",
    "rank": 15003,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "poissonnière"
    ]
   },
   {
@@ -261792,9 +262124,12 @@
    ],
    "pos": "nom",
    "rank": 15009,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "squatteuse"
    ]
   },
   {
@@ -262027,9 +262362,12 @@
    ],
    "pos": "nom",
    "rank": 15024,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "débitrice"
    ]
   },
   {
@@ -265160,9 +265498,12 @@
    ],
    "pos": "nom",
    "rank": 15221,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "votante"
    ]
   },
   {
@@ -265175,9 +265516,12 @@
    ],
    "pos": "nom",
    "rank": 15222,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "accusatrice"
    ]
   },
   {
@@ -265252,9 +265596,12 @@
    ],
    "pos": "nom",
    "rank": 15227,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "brancardière"
    ]
   },
   {
@@ -267453,9 +267800,12 @@
    ],
    "pos": "nom",
    "rank": 15364,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "moissonneuse"
    ]
   },
   {
@@ -271000,9 +271350,12 @@
    ],
    "pos": "nom",
    "rank": 15591,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "couvreuse"
    ]
   },
   {
@@ -272188,7 +272541,7 @@
    ],
    "pos": "nom",
    "rank": 15662,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -272199,6 +272552,9 @@
     {
      "term": "programmeur"
     }
+   ],
+   "feminine": [
+    "développeuse"
    ]
   },
   {
@@ -273187,7 +273543,7 @@
    ],
    "pos": "nom",
    "rank": 15723,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -273195,6 +273551,9 @@
     {
      "term": "aîné"
     }
+   ],
+   "feminine": [
+    "première-née"
    ]
   },
   {
@@ -274127,7 +274486,7 @@
    ],
    "pos": "nom",
    "rank": 15781,
-   "gender": "m",
+   "gender": "mf",
    "synonyms": [
     {
      "term": "colon"
@@ -274135,6 +274494,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "coloniale"
    ]
   },
   {
@@ -275289,9 +275651,12 @@
    ],
    "pos": "nom",
    "rank": 15855,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "détractrice"
    ]
   },
   {
@@ -277529,9 +277894,12 @@
    ],
    "pos": "nom",
    "rank": 15996,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "dealeuse"
    ]
   },
   {
@@ -277921,9 +278289,12 @@
    ],
    "pos": "nom",
    "rank": 16024,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "testeuse"
    ]
   },
   {
@@ -278091,9 +278462,12 @@
    ],
    "pos": "nom",
    "rank": 16035,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "attrapeuse"
    ]
   },
   {
@@ -278575,9 +278949,12 @@
    ],
    "pos": "nom",
    "rank": 16069,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "rameuse"
    ]
   },
   {
@@ -279510,9 +279887,12 @@
    ],
    "pos": "nom",
    "rank": 16126,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "lourdaude"
    ]
   },
   {
@@ -279756,7 +280136,7 @@
    ],
    "pos": "nom",
    "rank": 16140,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -279764,6 +280144,9 @@
     {
      "term": "repartie"
     }
+   ],
+   "feminine": [
+    "répondante"
    ]
   },
   {
@@ -281253,9 +281636,12 @@
    ],
    "pos": "nom",
    "rank": 16231,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "timonière"
    ]
   },
   {
@@ -283121,12 +283507,15 @@
    ],
    "pos": "nom",
    "rank": 16348,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "wine steward"
+   ],
+   "feminine": [
+    "sommelière"
    ]
   },
   {
@@ -283653,9 +284042,12 @@
    ],
    "pos": "nom",
    "rank": 16382,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "ramoneuse"
    ]
   },
   {
@@ -284615,9 +285007,12 @@
    ],
    "pos": "nom",
    "rank": 16437,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "batelière"
    ]
   },
   {
@@ -284686,12 +285081,15 @@
    ],
    "pos": "nom",
    "rank": 16441,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "master corporal"
+   ],
+   "feminine": [
+    "caporale-cheffe"
    ]
   },
   {
@@ -285113,9 +285511,12 @@
    ],
    "pos": "nom",
    "rank": 16466,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "prospectrice"
    ]
   },
   {
@@ -287363,9 +287764,12 @@
    ],
    "pos": "nom",
    "rank": 16605,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "perturbatrice"
    ]
   },
   {
@@ -287559,9 +287963,12 @@
    ],
    "pos": "nom",
    "rank": 16617,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "badaude"
    ]
   },
   {
@@ -287746,9 +288153,12 @@
    ],
    "pos": "nom",
    "rank": 16628,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "décideuse"
    ]
   },
   {
@@ -289411,7 +289821,7 @@
    ],
    "pos": "nom",
    "rank": 16729,
-   "gender": "m",
+   "gender": "mf",
    "synonyms": [
     {
      "term": "bijoutier"
@@ -289419,6 +289829,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "joaillière"
    ]
   },
   {
@@ -289719,9 +290132,12 @@
    ],
    "pos": "nom",
    "rank": 16749,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "soigneuse"
    ]
   },
   {
@@ -290433,7 +290849,7 @@
    ],
    "pos": "nom",
    "rank": 16792,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -290441,6 +290857,9 @@
     {
      "term": "cow-boy"
     }
+   ],
+   "feminine": [
+    "vachère"
    ]
   },
   {
@@ -292428,9 +292847,12 @@
    ],
    "pos": "nom",
    "rank": 16915,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "planteuse"
    ]
   },
   {
@@ -292949,9 +293371,12 @@
    ],
    "pos": "nom",
    "rank": 16948,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "correctrice"
    ]
   },
   {
@@ -293783,12 +294208,15 @@
    ],
    "pos": "nom",
    "rank": 17000,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "scrap dealer"
+   ],
+   "feminine": [
+    "ferrailleuse"
    ]
   },
   {
@@ -294756,9 +295184,12 @@
    ],
    "pos": "nom",
    "rank": 17062,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "importatrice"
    ]
   },
   {
@@ -294866,9 +295297,12 @@
    ],
    "pos": "nom",
    "rank": 17068,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "métayère"
    ]
   },
   {
@@ -295386,9 +295820,12 @@
    ],
    "pos": "nom",
    "rank": 17102,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "contrevenante"
    ]
   },
   {
@@ -296309,12 +296746,15 @@
    ],
    "pos": "nom",
    "rank": 17157,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "pyrotechnist"
+   ],
+   "feminine": [
+    "artificière"
    ]
   },
   {
@@ -297695,7 +298135,7 @@
    ],
    "pos": "nom",
    "rank": 17246,
-   "gender": "m",
+   "gender": "mf",
    "synonyms": [
     {
      "term": "surintendant"
@@ -297703,6 +298143,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "superintendante"
    ]
   },
   {
@@ -298480,12 +298923,15 @@
    ],
    "pos": "nom",
    "rank": 17294,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "skater"
+   ],
+   "feminine": [
+    "skateuse"
    ]
   },
   {
@@ -299378,12 +299824,15 @@
    ],
    "pos": "nom",
    "rank": 17352,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "scorer"
+   ],
+   "feminine": [
+    "buteuse"
    ]
   },
   {
@@ -299519,9 +299968,12 @@
    ],
    "pos": "nom",
    "rank": 17360,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "faillie"
    ]
   },
   {
@@ -300463,7 +300915,7 @@
    ],
    "pos": "nom",
    "rank": 17420,
-   "gender": "m",
+   "gender": "mf",
    "synonyms": [
     {
      "term": "acheteur"
@@ -300471,6 +300923,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "acquéreuse"
    ]
   },
   {
@@ -301312,9 +301767,12 @@
    ],
    "pos": "nom",
    "rank": 17469,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "usagère"
    ]
   },
   {
@@ -301638,9 +302096,12 @@
    ],
    "pos": "nom",
    "rank": 17489,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "entendante"
    ]
   },
   {
@@ -302103,9 +302564,12 @@
    ],
    "pos": "nom",
    "rank": 17518,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "voltigeuse"
    ]
   },
   {
@@ -302814,9 +303278,12 @@
    ],
    "pos": "nom",
    "rank": 17565,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "sous-préfète"
    ]
   },
   {
@@ -304120,9 +304587,12 @@
    ],
    "pos": "nom",
    "rank": 17647,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "goûteuse"
    ]
   },
   {
@@ -304761,9 +305231,12 @@
    ],
    "pos": "nom",
    "rank": 17688,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "dévoreuse"
    ]
   },
   {
@@ -305523,9 +305996,12 @@
    ],
    "pos": "nom",
    "rank": 17739,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "envoyeuse"
    ]
   },
   {
@@ -306036,9 +306512,12 @@
    ],
    "pos": "nom",
    "rank": 17776,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "adjudante-cheffe"
    ]
   },
   {
@@ -306141,7 +306620,7 @@
    ],
    "pos": "nom",
    "rank": 17783,
-   "gender": "m",
+   "gender": "mf",
    "antonyms": [
     {
      "term": "décodeur"
@@ -306149,6 +306628,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "codeuse"
    ]
   },
   {
@@ -307359,7 +307841,7 @@
    ],
    "pos": "nom",
    "rank": 17857,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -307377,7 +307859,10 @@
    "accept": [
     "sycophant"
    ],
-   "register": "familier"
+   "register": "familier",
+   "feminine": [
+    "lécheuse"
+   ]
   },
   {
    "id": "lx-lexique-noun",
@@ -307911,9 +308396,12 @@
    ],
    "pos": "nom",
    "rank": 17891,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "blogueuse"
    ]
   },
   {
@@ -308091,9 +308579,12 @@
    ],
    "pos": "nom",
    "rank": 17902,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "couarde"
    ]
   },
   {
@@ -308254,9 +308745,12 @@
    ],
    "pos": "nom",
    "rank": 17911,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "experte-comptable"
    ]
   },
   {
@@ -310367,7 +310861,7 @@
    ],
    "pos": "nom",
    "rank": 18039,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -310378,6 +310872,9 @@
     {
      "term": "joueuse de hockey"
     }
+   ],
+   "feminine": [
+    "hockeyeuse"
    ]
   },
   {
@@ -311138,9 +311635,12 @@
    ],
    "pos": "nom",
    "rank": 18086,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "apprenante"
    ]
   },
   {
@@ -311169,9 +311669,12 @@
    ],
    "pos": "nom",
    "rank": 18088,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "bailleresse"
    ]
   },
   {
@@ -311694,9 +312197,12 @@
    ],
    "pos": "nom",
    "rank": 18122,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "payeuse"
    ]
   },
   {
@@ -312602,9 +313108,12 @@
    ],
    "pos": "nom",
    "rank": 18176,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "référente"
    ]
   },
   {
@@ -313329,9 +313838,12 @@
    ],
    "pos": "nom",
    "rank": 18220,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "réformatrice"
    ]
   },
   {
@@ -313876,9 +314388,12 @@
    ],
    "pos": "nom",
    "rank": 18256,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "exécutante"
    ]
   },
   {
@@ -314544,9 +315059,12 @@
    ],
    "pos": "nom",
    "rank": 18296,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "vice-chancelière"
    ]
   },
   {
@@ -315277,12 +315795,15 @@
    ],
    "pos": "nom",
    "rank": 18342,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "depth finder"
+   ],
+   "feminine": [
+    "sondeuse"
    ]
   },
   {
@@ -317169,9 +317690,12 @@
    ],
    "pos": "nom",
    "rank": 18460,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "profanatrice"
    ]
   },
   {
@@ -317469,9 +317993,12 @@
    ],
    "pos": "nom",
    "rank": 18479,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "adhérente"
    ]
   },
   {
@@ -317869,9 +318396,12 @@
    ],
    "pos": "nom",
    "rank": 18503,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "exploiteuse"
    ]
   },
   {
@@ -318363,9 +318893,12 @@
    ],
    "pos": "nom",
    "rank": 18531,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "racketteuse"
    ]
   },
   {
@@ -319286,7 +319819,7 @@
    ],
    "pos": "nom",
    "rank": 18587,
-   "gender": "m",
+   "gender": "mf",
    "synonyms": [
     {
      "term": "ouvreur"
@@ -319294,6 +319827,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "placeuse"
    ]
   },
   {
@@ -319475,9 +320011,12 @@
    ],
    "pos": "nom",
    "rank": 18599,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "théologienne"
    ]
   },
   {
@@ -320673,12 +321212,15 @@
    ],
    "pos": "nom",
    "rank": 18671,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "cameraman"
+   ],
+   "feminine": [
+    "cadreuse"
    ]
   },
   {
@@ -320875,11 +321417,14 @@
    ],
    "pos": "nom",
    "rank": 18682,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "feminine": [
+    "flingueuse"
+   ]
   },
   {
    "id": "lx-genouillere-noun",
@@ -321763,9 +322308,12 @@
    ],
    "pos": "nom",
    "rank": 18739,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "détaillante"
    ]
   },
   {
@@ -322401,9 +322949,12 @@
    ],
    "pos": "nom",
    "rank": 18778,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "accordeuse"
    ]
   },
   {
@@ -322780,9 +323331,12 @@
    ],
    "pos": "nom",
    "rank": 18801,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "contributrice"
    ]
   },
   {
@@ -323008,9 +323562,12 @@
    ],
    "pos": "nom",
    "rank": 18815,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "graveuse"
    ]
   },
   {
@@ -323137,11 +323694,14 @@
    ],
    "pos": "nom",
    "rank": 18823,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "feminine": [
+    "magouilleuse"
+   ]
   },
   {
    "id": "lx-maladroitement-adv",
@@ -323425,9 +323985,12 @@
    ],
    "pos": "nom",
    "rank": 18839,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "sourde-muette"
    ]
   },
   {
@@ -324102,9 +324665,12 @@
    ],
    "pos": "nom",
    "rank": 18879,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "maréchale-ferrante"
    ]
   },
   {
@@ -324196,9 +324762,12 @@
    ],
    "pos": "nom",
    "rank": 18885,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "persécutrice"
    ]
   },
   {
@@ -326215,9 +326784,12 @@
    ],
    "pos": "nom",
    "rank": 19013,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "tanneuse"
    ]
   },
   {
@@ -326364,9 +326936,12 @@
    ],
    "pos": "nom",
    "rank": 19022,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "avaleuse"
    ]
   },
   {
@@ -326559,9 +327134,12 @@
    ],
    "pos": "nom",
    "rank": 19034,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "escrimeuse"
    ]
   },
   {
@@ -327398,9 +327976,12 @@
    ],
    "pos": "nom",
    "rank": 19086,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "acupunctrice"
    ]
   },
   {
@@ -328681,9 +329262,12 @@
    ],
    "pos": "nom",
    "rank": 19165,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "expatriée"
    ]
   },
   {
@@ -329026,9 +329610,12 @@
    ],
    "pos": "nom",
    "rank": 19187,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "objectrice"
    ]
   },
   {
@@ -330654,9 +331241,12 @@
    ],
    "pos": "nom",
    "rank": 19290,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "bagnarde"
    ]
   },
   {
@@ -331991,9 +332581,12 @@
    ],
    "pos": "nom",
    "rank": 19375,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "coproductrice"
    ]
   },
   {
@@ -332639,9 +333232,12 @@
    ],
    "pos": "nom",
    "rank": 19415,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "programmatrice"
    ]
   },
   {
@@ -332828,9 +333424,12 @@
    ],
    "pos": "nom",
    "rank": 19427,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "sous-marinière"
    ]
   },
   {
@@ -333347,9 +333946,12 @@
    ],
    "pos": "nom",
    "rank": 19460,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "émeutière"
    ]
   },
   {
@@ -333613,9 +334215,12 @@
    ],
    "pos": "nom",
    "rank": 19476,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "journalière"
    ]
   },
   {
@@ -334181,9 +334786,12 @@
    ],
    "pos": "nom",
    "rank": 19512,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "tavernière"
    ]
   },
   {
@@ -334296,9 +334904,12 @@
    ],
    "pos": "nom",
    "rank": 19520,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "vitrière"
    ]
   },
   {
@@ -335049,9 +335660,12 @@
    ],
    "pos": "nom",
    "rank": 19567,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "plastiqueuse"
    ]
   },
   {
@@ -335131,9 +335745,12 @@
    ],
    "pos": "nom",
    "rank": 19572,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "récupératrice"
    ]
   },
   {
@@ -335950,9 +336567,12 @@
    ],
    "pos": "nom",
    "rank": 19623,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "exposante"
    ]
   },
   {
@@ -336601,9 +337221,12 @@
    ],
    "pos": "nom",
    "rank": 19664,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "sonneuse"
    ]
   },
   {
@@ -337921,9 +338544,12 @@
    ],
    "pos": "nom",
    "rank": 19748,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "tagueuse"
    ]
   },
   {
@@ -339294,9 +339920,12 @@
    ],
    "pos": "nom",
    "rank": 19834,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "tourneuse"
    ]
   },
   {
@@ -339525,9 +340154,12 @@
    ],
    "pos": "nom",
    "rank": 19849,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "académicienne"
    ]
   },
   {
@@ -340702,9 +341334,12 @@
    ],
    "pos": "nom",
    "rank": 19925,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "semeuse"
    ]
   },
   {
@@ -341449,9 +342084,12 @@
    ],
    "pos": "nom",
    "rank": 19972,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "installatrice"
    ]
   },
   {
@@ -341906,12 +342544,15 @@
    ],
    "pos": "nom",
    "rank": 20003,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "resident"
+   ],
+   "feminine": [
+    "riveraine"
    ]
   },
   {
@@ -342473,9 +343114,12 @@
    ],
    "pos": "nom",
    "rank": 20037,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "bonimenteuse"
    ]
   },
   {
@@ -343052,9 +343696,12 @@
    ],
    "pos": "nom",
    "rank": 20075,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "insoumise"
    ]
   },
   {
@@ -343599,9 +344246,12 @@
    ],
    "pos": "nom",
    "rank": 20105,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "répartitrice"
    ]
   },
   {
@@ -343779,9 +344429,12 @@
    ],
    "pos": "nom",
    "rank": 20116,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "terrassière"
    ]
   },
   {
@@ -343884,9 +344537,12 @@
    ],
    "pos": "nom",
    "rank": 20122,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "amuseuse"
    ]
   },
   {
@@ -344243,9 +344899,12 @@
    ],
    "pos": "nom",
    "rank": 20146,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "colistière"
    ]
   },
   {
@@ -344860,12 +345519,15 @@
    ],
    "pos": "nom",
    "rank": 20185,
-   "gender": "m",
+   "gender": "mf",
    "register": "familier",
    "tags": [
     "fréquence"
    ],
-   "region": "fr"
+   "region": "fr",
+   "feminine": [
+    "mouflette"
+   ]
   },
   {
    "id": "lx-narcotrafiquant-noun",
@@ -344877,12 +345539,15 @@
    ],
    "pos": "nom",
    "rank": 20186,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "drug dealer"
+   ],
+   "feminine": [
+    "narcotrafiquante"
    ]
   },
   {
@@ -345543,10 +346208,13 @@
    ],
    "pos": "nom",
    "rank": 20228,
-   "gender": "m",
+   "gender": "mf",
    "register": "populaire",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "baveuse"
    ]
   },
   {
@@ -345625,7 +346293,7 @@
    ],
    "pos": "nom",
    "rank": 20233,
-   "gender": "m",
+   "gender": "mf",
    "synonyms": [
     {
      "term": "bikeur"
@@ -345636,6 +346304,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "bikeuse"
    ]
   },
   {
@@ -345664,9 +346335,12 @@
    ],
    "pos": "nom",
    "rank": 20235,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "brasseuse"
    ]
   },
   {
@@ -347475,9 +348149,12 @@
    ],
    "pos": "nom",
    "rank": 20345,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "laboureuse"
    ]
   },
   {
@@ -347873,11 +348550,14 @@
    ],
    "pos": "nom",
    "rank": 20370,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "feminine": [
+    "pauvrette"
+   ]
   },
   {
    "id": "lx-noceur-noun",

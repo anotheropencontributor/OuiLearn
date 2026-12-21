@@ -225,7 +225,7 @@ patient	nom	patient
 honneur	nom	honour
 cheval	nom	horse; horse riding (faire du cheval)
 lumière	nom	light
-peu	nom	a little, a bit (un peu); few
+peu	nom	a little, a bit (un peu); (le peu de) the little, the small amount of
 suite	nom	rest, continuation; sequel; result, consequence
 gosse	nom	kid (France)
 dollar	nom	dollar (in Québec, the Canadian dollar)
@@ -2592,7 +2592,7 @@ isolation	nom	insulation (against heat, cold, noise); isolation (of a fault, a v
 avancement	nom	promotion (at work); progress
 piquet	nom	stake, post, picket; (piquet de grève) picket (line); (au piquet) in the corner (as a punishment)
 déceler	verbe	to detect, to discover, to spot; to reveal
-dépourvoir	verbe	(dépourvu de) devoid of, lacking; (au dépourvu) unawares, off guard
+dépourvoir	verbe	(literary) to deprive (of)
 débiter	verbe	to debit; to cut up (wood, meat); to reel off (lines, nonsense); to produce, to turn out
 rescousse	nom	(à la rescousse) to the rescue
 rétrograder	verbe	to change down, to downshift (gear); to demote; to go back, to regress
@@ -2665,7 +2665,7 @@ bomber	verbe	to bulge, to swell; (bomber le torse) to stick out one's chest; to 
 rendu	nom	rendering, render, result
 adonner	verbe	(s'adonner à) to devote oneself to, to indulge in, to take up; (Québec, informal) to suit, to be convenient
 sésame	nom	sesame; (figurative) key, passport (to success)
-périmer	verbe	(être périmé) to be out of date, to have expired; to lapse
+périmer	verbe	(se périmer) to expire, to go out of date; to lapse
 remémorer	verbe	(se remémorer) to recall, to remember
 sourdine	nom	mute (on an instrument); (en sourdine) quietly, softly
 inapte	adjectif	unfit (inapte à), unsuitable
@@ -2692,7 +2692,7 @@ drill	nom	drill (repetitive training exercise); drill (style of rap music)
 non-lieu	nom	(law) dismissal of the case (bénéficier d'un non-lieu)
 feuilleter	verbe	to leaf through, to flick through; (pâte feuilletée) puff pastry
 ordonné	adjectif	tidy, orderly, neat (of a person); ordered; ordained (priest)
-sophistiquer	verbe	(sophistiqué) sophisticated; to make more sophisticated
+sophistiquer	verbe	to make more sophisticated; to adulterate, to falsify
 mouvant	adjectif	shifting, moving; (sables mouvants) quicksand
 rayonnement	nom	radiation; influence, reach, prestige
 aubaine	nom	godsend, windfall; (Québec) bargain
@@ -2737,7 +2737,7 @@ friture	nom	frying; fried food, fried fish; (friture sur la ligne) crackle, inte
 rémunérer	verbe	to pay, to remunerate
 surfait	adjectif	overrated
 pâtir	verbe	(pâtir de) to suffer from, to be harmed by
-renommer	verbe	to rename; to reappoint; (renommé) renowned
+renommer	verbe	to rename; to reappoint
 levée	nom	lifting (of a ban, sanctions); collection (of mail); trick (in cards); levee, embankment
 cabanon	nom	shed; (holiday) cottage (in Provence)
 quinte	nom	(quinte de toux) coughing fit; fifth (in music); straight (in poker)
@@ -2779,8 +2779,8 @@ arriérer	verbe	(arriéré) backward, behind the times; to defer (a payment)
 diminution	nom	decrease, reduction, fall
 rabâcher	verbe	to keep repeating, to harp on (about)
 chiche	adjectif	mean, stingy; scanty, meagre; (chiche !) I dare you!, you're on!; (être chiche de) to dare to
-douer	verbe	(doué) gifted, talented; (doué de) endowed with
-tarer	verbe	(informal, taré) crazy, nuts; to tare (weigh)
+douer	verbe	to endow (with a gift, a quality)
+tarer	verbe	to tare (weigh); to damage, to spoil
 trivial	adjectif	coarse, vulgar (of language); commonplace, ordinary; trivial, obvious (in mathematics)
 sellette	nom	(sur la sellette) in the hot seat, under fire; plant stand; harness saddle
 lice	nom	(entrer en lice) to enter the lists, to join the contest; lists, arena
@@ -2844,13 +2844,13 @@ suiveur	nom	follower
 abat	nom	(les abats) offal; giblets
 doser	verbe	to measure out, to dose; to get the balance right
 tabler	verbe	(tabler sur) to count on, to bank on
-imager	verbe	(imagé) colourful, vivid (language); to illustrate with images
+imager	verbe	to illustrate with images
 sourciller	verbe	(sans sourciller) without batting an eyelid; to frown
 pliant	adjectif	folding (chair, bed); pliant
 insonoriser	verbe	to soundproof
 sus	adverbe	(en sus) in addition, on top; (courir sus à) to go after, to attack
 oncologie	nom	oncology
-outrer	verbe	(outré) outraged, indignant; to exaggerate
+outrer	verbe	to exaggerate; to outrage
 encombre	nom	(sans encombre) without a hitch, safely
 saquer	verbe	(informal) to sack, to fire; (informal, ne pas pouvoir saquer) not to be able to stand (someone); (informal) to mark harshly
 engouement	nom	craze, passion (for), infatuation
@@ -2871,7 +2871,7 @@ antipathique	adjectif	unpleasant, unlikeable
 ultérieur	adjectif	later, subsequent
 fraiser	verbe	to mill (with a cutter); to countersink
 bassiner	verbe	(informal) to bore, to go on at (someone); to bathe (a wound)
-désemparer	verbe	(désemparé) distraught, at a loss; (sans désemparer) without stopping
+désemparer	verbe	(sans désemparer) without stopping; to disable (a ship)
 huis	nom	(à huis clos) behind closed doors, in camera; (dated) door
 soc	nom	ploughshare
 buissonnier	adjectif	(faire l'école buissonnière) to play truant
@@ -2879,7 +2879,7 @@ réclame	nom	(dated) advertisement; (en réclame) on special offer
 agréer	verbe	to accept, to approve, to accredit; (veuillez agréer…) please accept (in a formal letter)
 friand	adjectif	(friand de) fond of, keen on
 décalé	adjectif	offbeat, quirky; out of sync, shifted
-baba	nom	baba (cake); (informal, en rester baba) to be flabbergasted
+baba	nom	baba (cake)
 roussi	nom	smell of burning; (ça sent le roussi) there's trouble brewing
 croquet	nom	croquet (game); almond biscuit
 noire	nom	crotchet, quarter note
@@ -2893,7 +2893,7 @@ voyance	nom	clairvoyance, fortune telling
 vaquer	verbe	(vaquer à) to attend to, to go about (one's business)
 gent	nom	(la gent féminine) womankind; (la gent animale) the animal kingdom
 affligeant	adjectif	distressing, saddening; pathetic, lamentable
-bis	adjectif	greyish-brown (pain bis: brown bread); (in numbering) A, bis (12 bis: 12A)
+bis	adjectif	greyish-brown (pain bis: brown bread)
 bot	adjectif	(pied bot) club foot
 fronde	nom	revolt, rebellion (vent de fronde); sling, slingshot; frond
 pilon	nom	pestle; drumstick (of poultry); (mettre au pilon) to pulp (books); wooden leg
@@ -2945,7 +2945,7 @@ butoir	nom	buffer (stop); doorstop; (date butoir) deadline
 dispos	adjectif	fit, refreshed, in good form
 parution	nom	publication, release (of a book, record)
 translation	nom	(maths, physics) translation, shift; transfer
-bénéficiaire	adjectif	profitable, in profit; (n) beneficiary
+bénéficiaire	adjectif	profitable, in profit
 machiner	verbe	to plot, to scheme
 déboire	nom	(usually plural) setbacks, disappointments, troubles
 décoloré	adjectif	bleached, faded, discoloured
@@ -2980,7 +2980,7 @@ crudité	nom	(les crudités) raw vegetables (as a starter); rawness; crudeness
 rapporté	adjectif	added, attached; (pièce rapportée) in-law, outsider
 pointeur	nom	(computing) pointer; (pétanque) pointer, player who rolls close; gun layer
 ricin	nom	castor-oil plant; (huile de ricin) castor oil
-gaga	nom	(informal) old dodderer; (être gaga de) to be crazy about
+gaga	nom	(informal) old dodderer
 griffon	nom	griffin (mythical creature); griffon (dog); griffon vulture
 métrer	verbe	to measure (in metres), to survey
 criser	verbe	(informal) to freak out, to lose it
@@ -3241,7 +3241,7 @@ correct	adjectif	correct, right; passable, okay; (Québec, informal) OK, fine, a
 sou	nom	money, cash (des sous); (Québec) cent
 vitre	nom	pane of glass, window pane; window (of a vehicle); (Québec) glass (the material)
 épais	adjectif	thick; (Québec, informal) stupid, dense
-pareil	adjectif	the same, alike, like; such, like that; (Québec, informal) anyway, all the same
+pareil	adjectif	the same, alike, like; such, like that
 canot	nom	dinghy, small boat; (Québec) canoe
 toutou	nom	doggie, bow-wow; (Québec) soft toy, stuffed animal
 maîtrise	nom	mastery; control; (Québec) master's degree; (France, formerly) fourth-year university degree
@@ -4394,7 +4394,7 @@ beuverie	nom	drinking session, binge
 consolider	verbe	to strengthen, to reinforce, to consolidate
 instruit	adjectif	educated, well-read
 plonge	nom	(informal) washing-up (in a restaurant: faire la plonge)
-puceau	adjectif	(informal) virgin (of a man)
+puceau	adjectif	(informal) virgin
 soulèvement	nom	uprising, revolt; lifting, raising
 truqué	adjectif	rigged, fixed; faked
 chevelure	nom	head of hair, hair; tail (of a comet)
@@ -5018,7 +5018,7 @@ materner	verbe	to mother, to baby
 occase	nom	(informal) bargain; (informal) opportunity; (d'occase) second-hand
 pi	nom	pi
 raccorder	verbe	to connect, to join, to link up
-rapace	nom	bird of prey, raptor; (also an adjective) rapacious, grasping
+rapace	nom	bird of prey, raptor
 utopie	nom	utopia; pipe dream
 agrafer	verbe	to staple; to fasten, to hook up
 cutané	adjectif	skin, cutaneous
@@ -5053,7 +5053,7 @@ maussade	adjectif	sullen, glum; dull, gloomy (weather)
 murer	verbe	to wall up, to brick up; (se murer dans) to shut oneself away in (silence)
 amender	verbe	to amend (a law); to improve (soil); (s'amender) to mend one's ways
 boston	nom	boston (card game, slow waltz)
-calculateur	nom	computer, calculator (machine); (also an adjective) calculating (person)
+calculateur	nom	computer, calculator (machine); schemer, calculating person
 carcéral	adjectif	prison (le milieu carcéral: the prison world)
 caricature	nom	caricature, cartoon
 dresseur	nom	trainer, tamer (of animals)
@@ -5088,7 +5088,7 @@ complémentaire	adjectif	complementary; additional, further (des informations co
 dressing	nom	walk-in wardrobe, dressing room
 finition	nom	finish, finishing (les finitions: the finishing touches)
 hippodrome	nom	racecourse (UK), racetrack (US)
-surgelé	adjectif	frozen, deep-frozen (also a noun: les surgelés: frozen food)
+surgelé	adjectif	frozen, deep-frozen
 gorger	verbe	(gorgé de) saturated with, full of; (se gorger de) to gorge oneself on
 certifié	adjectif	certified; holding the CAPES (qualified secondary teacher)
 chope	nom	tankard, beer mug
@@ -5689,7 +5689,7 @@ spiritisme	nom	spiritualism
 déchoir	verbe	to demean oneself, to fall (in rank, in esteem); (déchoir qqn de) to strip someone of (a right, nationality)
 accompagnateur	nom	guide, courier, group leader; accompanist; accompanying adult
 denier	nom	denier, denarius (old coin); (les deniers publics) public funds; (de ses propres deniers) out of one's own pocket
-économe	adjectif	thrifty, economical (also a noun: bursar, un économe: a vegetable peeler)
+économe	adjectif	thrifty, economical
 garni	adjectif	served with vegetables, garnished; (bien garni) well filled, well stocked
 hachoir	nom	mincer, chopper, cleaver
 jaquette	nom	dust jacket (of a book), sleeve (of a DVD); morning coat
@@ -6644,7 +6644,7 @@ contention	nom	restraint, support (for a limb, of a patient); (bas de contention
 correcteur	nom	proofreader; marker, examiner; corrector, concealer
 enceindre	verbe	to surround, to encircle
 enduit	nom	coating; filler, plaster, render
-enjouer	verbe	(enjoué) cheerful, playful
+enjouer	verbe	to make playful, to liven up
 laiteux	adjectif	milky
 racer	nom	racer (boat, vehicle)
 redevance	nom	fee, licence fee; royalty
@@ -7965,3 +7965,6 @@ là-dessus	adverbe	on that, on top of it; about that, on that subject; thereupon
 supérieur	nom	superior, boss
 retomber	verbe	to fall again; to fall back down; to come down (after a rise)
 remordre	verbe	to bite again; to bite back
+fond	nom	back; bottom; background; content, substance
+dehors	nom	the outside, the exterior; (les dehors) appearances, outward show
+dépourvu	adjectif	without, lacking in, devoid of; (au dépourvu) unawares, off guard

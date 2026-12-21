@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 39,
+ "version": 40,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -404,8 +404,8 @@
    "rank": 16,
    "examples": [
     {
-     "fr": "J’étais si fatigué ces jours-ci que je n’avais pas le courage de vous écrire.",
-     "en": "I was so tired those days that I didn't have the energy to write to you."
+     "fr": "Si tu veux, on peut y aller demain.",
+     "en": "If you want, we can go tomorrow."
     },
     {
      "fr": "Cela n'aurait pas été une si bonne idée.",
@@ -1657,19 +1657,19 @@
    "term": "peu",
    "en": [
     "a little, a bit (un peu)",
-    "few"
+    "(le peu de) the little, the small amount of"
    ],
    "pos": "nom",
    "rank": 67,
    "gender": "m",
    "examples": [
     {
-     "fr": "peu de gens sont d'accord",
-     "en": "few people agree"
+     "fr": "Je parle un peu français.",
+     "en": "I speak a little French."
     },
     {
-     "fr": "Beaucoup sont appelés mais peu sont élus.",
-     "en": "Many are called, but few are chosen."
+     "fr": "Tu veux un peu de café ?",
+     "en": "Would you like a bit of coffee?"
     }
    ],
    "tags": [
@@ -2126,8 +2126,8 @@
      "en": "I'm looking for some work."
     },
     {
-     "fr": "Chercher à expliquer ce phénomène.",
-     "en": "Look to explain this phenomenon."
+     "fr": "Je suis venu chercher mes clés.",
+     "en": "I've come to pick up my keys."
     }
    ],
    "tags": [
@@ -10018,8 +10018,12 @@
    "rank": 432,
    "examples": [
     {
-     "fr": "comptabilité en partie simple",
-     "en": "single-entry bookkeeping"
+     "fr": "C'est très simple.",
+     "en": "It's very simple."
+    },
+    {
+     "fr": "un aller simple pour Lyon",
+     "en": "a single ticket to Lyon"
     }
    ],
    "synonyms": [
@@ -12816,8 +12820,7 @@
    "term": "pareil",
    "en": [
     "the same, alike, like",
-    "such, like that",
-    "(Québec, informal) anyway, all the same"
+    "such, like that"
    ],
    "pos": "adjectif",
    "rank": 563,
@@ -13137,8 +13140,12 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "La règle du Roi Henry",
-     "en": "King Henry's rule."
+     "fr": "C'est la règle.",
+     "en": "That's the rule."
+    },
+    {
+     "fr": "J'ai besoin d'une règle pour tracer un trait.",
+     "en": "I need a ruler to draw a line."
     }
    ],
    "tags": [
@@ -14008,7 +14015,8 @@
    "en": [
     "back",
     "bottom",
-    "fund; funding"
+    "background",
+    "content, substance"
    ],
    "pos": "nom",
    "rank": 618,
@@ -16376,8 +16384,8 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "une membre du gouvernement",
-     "en": "a member of the government"
+     "fr": "un membre de la famille",
+     "en": "a family member"
     },
     {
      "fr": "Cet État était alors membre de la confédération germanique.",
@@ -17023,8 +17031,8 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "une société agréable",
-     "en": "a pleasant company"
+     "fr": "Il travaille pour une société d'informatique.",
+     "en": "He works for an IT company."
     }
    ],
    "synonyms": [
@@ -17461,12 +17469,12 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Je lis au deuxième niveau.",
-     "en": "I read at the second level."
+     "fr": "Quel est ton niveau en français ?",
+     "en": "What's your level in French?"
     },
     {
-     "fr": "Il est au niveau en haut.",
-     "en": "He's at the top level."
+     "fr": "Le niveau de l'eau a monté.",
+     "en": "The water level has risen."
     }
    ],
    "tags": [
@@ -18801,8 +18809,8 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "travailler dans la chaussure",
-     "en": "to work in the shoe industry"
+     "fr": "J'ai perdu une chaussure.",
+     "en": "I've lost a shoe."
     }
    ],
    "synonyms": [
@@ -25278,8 +25286,8 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Je suis tombé amoureux de lui depuis le premier jour où je l'ai vu. C'était le sort.",
-     "en": "I fell in love with him since the first day I laid eyes on him. It was destiny."
+     "fr": "Le sort en a décidé autrement.",
+     "en": "Fate decided otherwise."
     }
    ],
    "tags": [
@@ -26032,8 +26040,8 @@
    "rank": 1214,
    "examples": [
     {
-     "fr": "Ils échouaient criblés de dettes.",
-     "en": "They ended up in mountains of debt."
+     "fr": "Il a échoué à son examen.",
+     "en": "He failed his exam."
     }
    ],
    "tags": [
@@ -27132,8 +27140,8 @@
    "rank": 1269,
    "examples": [
     {
-     "fr": "Marquer le papier.",
-     "en": "To mark [down] the paper."
+     "fr": "Il a marqué deux buts.",
+     "en": "He scored two goals."
     },
     {
      "fr": "Marquer la page dans le livre",
@@ -29737,8 +29745,8 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Le poisson se mange avec du blanc.",
-     "en": "Fish is eaten with white wine."
+     "fr": "Le blanc est ma couleur préférée.",
+     "en": "White is my favourite colour."
     }
    ],
    "tags": [
@@ -31529,7 +31537,7 @@
    "examples": [
     {
      "fr": "Démarre la voiture !",
-     "en": "Get the car started!"
+     "en": "Start the car!"
     },
     {
      "fr": "Fais démarrer la voiture !",
@@ -31829,8 +31837,12 @@
    "rank": 1509,
    "examples": [
     {
-     "fr": "Croisez le chemin.",
-     "en": "Cross the path."
+     "fr": "Il croise les bras.",
+     "en": "He folds his arms."
+    },
+    {
+     "fr": "Je l'ai croisé dans la rue ce matin.",
+     "en": "I bumped into him in the street this morning."
     }
    ],
    "tags": [
@@ -32397,6 +32409,10 @@
    "rank": 1538,
    "examples": [
     {
+     "fr": "J'adore cuisiner pour mes amis.",
+     "en": "I love cooking for my friends."
+    },
+    {
      "fr": "Les policiers m'ont cuisiné tout l'après-midi.",
      "en": "The police grilled me all afternoon."
     }
@@ -32772,7 +32788,8 @@
     },
     {
      "fr": "Cette tarte goûte la cannelle.",
-     "en": "This pie tastes like cinnamon."
+     "en": "This pie tastes like cinnamon.",
+     "region": "qc"
     }
    ],
    "synonyms": [
@@ -33373,16 +33390,12 @@
    "level": "C2",
    "term": "douer",
    "en": [
-    "(doué) gifted, talented",
-    "(doué de) endowed with"
+    "to endow (with a gift, a quality)"
    ],
    "pos": "verbe",
    "rank": 1592,
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "to endow"
    ]
   },
   {
@@ -34695,8 +34708,8 @@
      "en": "chain reaction"
     },
     {
-     "fr": "réaction en chaîne",
-     "en": "chain reaction"
+     "fr": "Sa réaction m'a surpris.",
+     "en": "His reaction surprised me."
     }
    ],
    "tags": [
@@ -35873,7 +35886,8 @@
    "examples": [
     {
      "fr": "Mario est un maudit bon joueur.",
-     "en": "Mario is a darn good player."
+     "en": "Mario is a darn good player.",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -39766,6 +39780,10 @@
    "gender": "m",
    "examples": [
     {
+     "fr": "Faites l'exercice numéro trois.",
+     "en": "Do exercise number three."
+    },
+    {
      "fr": "l'exercice de son autorité",
      "en": "the exercise of his authority"
     }
@@ -41160,7 +41178,8 @@
     },
     {
      "fr": "Ça va être six piastres et vingt-cinq sous, s'il te plaît.",
-     "en": "That'll be six dollars and twenty-five cents, please."
+     "en": "That'll be six dollars and twenty-five cents, please.",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -42471,6 +42490,10 @@
    "rank": 2076,
    "gender": "f",
    "examples": [
+    {
+     "fr": "Je m'intéresse à la culture française.",
+     "en": "I'm interested in French culture."
+    },
     {
      "fr": "bouillon de culture",
      "en": "culture medium"
@@ -43905,6 +43928,10 @@
    "rank": 2156,
    "gender": "f",
    "examples": [
+    {
+     "fr": "Je vais prendre une salade verte.",
+     "en": "I'll have a green salad."
+    },
     {
      "fr": "raconter des salades",
      "en": "to talk nonsense"
@@ -48122,7 +48149,8 @@
    "level": "B1",
    "term": "dehors",
    "en": [
-    "outside"
+    "the outside, the exterior",
+    "(les dehors) appearances, outward show"
    ],
    "pos": "nom",
    "rank": 2385,
@@ -49011,12 +49039,12 @@
    "rank": 2435,
    "examples": [
     {
-     "fr": "arménien classique",
-     "en": "Classical Armenian"
+     "fr": "J'écoute surtout de la musique classique.",
+     "en": "I mostly listen to classical music."
     },
     {
-     "fr": "syriaque classique",
-     "en": "Classical Syriac"
+     "fr": "C'est une erreur classique.",
+     "en": "It's a classic mistake."
     }
    ],
    "tags": [
@@ -50276,8 +50304,8 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "solide de révolution",
-     "en": "solid of revolution"
+     "fr": "la Révolution française",
+     "en": "the French Revolution"
     },
     {
      "fr": "la révolution démographique",
@@ -58045,8 +58073,12 @@
    "rank": 2934,
    "examples": [
     {
-     "fr": "si majeur",
-     "en": "B major"
+     "fr": "C'est un problème majeur.",
+     "en": "It's a major problem."
+    },
+    {
+     "fr": "Elle sera majeure en mai.",
+     "en": "She comes of age in May."
     }
    ],
    "antonyms": [
@@ -60804,12 +60836,12 @@
    "rank": 3090,
    "examples": [
     {
-     "fr": "Son comportement m'a toujours confondu.",
-     "en": "His behavior always confused me."
+     "fr": "Je confonds toujours les deux jumeaux.",
+     "en": "I always confuse the two twins."
     },
     {
-     "fr": "Est-ce que tu essaies de me confondre ?",
-     "en": "Are you trying to confuse me?"
+     "fr": "Vous me confondez avec quelqu'un d'autre.",
+     "en": "You're confusing me with someone else."
     }
    ],
    "tags": [
@@ -69846,8 +69878,8 @@
    "rank": 3597,
    "examples": [
     {
-     "fr": "Je revis avec ma mère.",
-     "en": "I'm living with my mother again."
+     "fr": "Je revis cette scène chaque nuit.",
+     "en": "I relive that scene every night."
     }
    ],
    "tags": [
@@ -69917,8 +69949,8 @@
      "en": "absolute pitch, perfect pitch"
     },
     {
-     "fr": "ablatif absolu",
-     "en": "ablative absolute"
+     "fr": "le pouvoir absolu",
+     "en": "absolute power"
     }
    ],
    "tags": [
@@ -87771,8 +87803,8 @@
    "rank": 4616,
    "examples": [
     {
-     "fr": "fortement stable",
-     "en": "strongly stable"
+     "fr": "Je vous le déconseille fortement.",
+     "en": "I strongly advise against it."
     }
    ],
    "tags": [
@@ -89852,8 +89884,12 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "Les taux d'équipement par ménage dans la Communauté stagnent, dans une fourchette allant de 96 % en Espagne à 77 % en Suède.",
-     "en": "Equipment to household ratios in the Community are becoming stagnant, within a range from 96 % in Spain to 77 % in Sweden."
+     "fr": "Pourriez-vous m'apporter une fourchette ?",
+     "en": "Could you bring me a fork?"
+    },
+    {
+     "fr": "Le prix se situe dans une fourchette de 10 à 15 euros.",
+     "en": "The price is in a range of 10 to 15 euros."
     }
    ],
    "tags": [
@@ -92914,7 +92950,8 @@
    "examples": [
     {
      "fr": "Veuillez m'excuser, je serai en retard pour le souper.",
-     "en": "Excuse me, I'll be late for dinner."
+     "en": "Excuse me, I'll be late for dinner.",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -97278,8 +97315,8 @@
    "level": "C2",
    "term": "tarer",
    "en": [
-    "(informal, taré) crazy, nuts",
-    "to tare (weigh)"
+    "to tare (weigh)",
+    "to damage, to spoil"
    ],
    "pos": "verbe",
    "rank": 5162,
@@ -104260,7 +104297,8 @@
    "examples": [
     {
      "fr": "J'ai hâte d'aller souper !",
-     "en": "I can't wait to have dinner!"
+     "en": "I can't wait to have dinner!",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -124436,7 +124474,8 @@
    "examples": [
     {
      "fr": "On le voit tantôt.",
-     "en": "We're seeing him in a little while."
+     "en": "We're seeing him in a little while.",
+     "region": "qc"
     },
     {
      "fr": "Il était tantôt adulé, tantôt critiqué.",
@@ -163963,7 +164002,8 @@
    "examples": [
     {
      "fr": "J'ai de la parenté en Beauce.",
-     "en": "I have relatives in Beauce."
+     "en": "I have relatives in Beauce.",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -164597,8 +164637,7 @@
    "level": "C1",
    "term": "dépourvoir",
    "en": [
-    "(dépourvu de) devoid of, lacking",
-    "(au dépourvu) unawares, off guard"
+    "(literary) to deprive (of)"
    ],
    "pos": "verbe",
    "rank": 9065,
@@ -171901,7 +171940,8 @@
    "level": "C1",
    "term": "dépourvu",
    "en": [
-    "without, lacking in, devoid of"
+    "without, lacking in, devoid of",
+    "(au dépourvu) unawares, off guard"
    ],
    "pos": "adjectif",
    "rank": 9500,
@@ -176768,12 +176808,13 @@
    "rank": 9793,
    "examples": [
     {
-     "fr": "bar laitier",
-     "en": "dairy bar (an ice cream stand, in Québec)"
-    },
-    {
      "fr": "produit laitier",
      "en": "dairy product"
+    },
+    {
+     "fr": "bar laitier",
+     "en": "dairy bar (an ice cream stand, in Québec)",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -179272,11 +179313,15 @@
    "level": "C1",
    "term": "puceau",
    "en": [
-    "(informal) virgin (of a man)"
+    "(informal) virgin"
    ],
    "pos": "adjectif",
    "rank": 9939,
    "examples": [
+    {
+     "fr": "Il est toujours puceau.",
+     "en": "He's still a virgin."
+    },
     {
      "fr": "Elle est toujours pucelle.",
      "en": "She is still a virgin."
@@ -180571,16 +180616,13 @@
    "level": "C1",
    "term": "périmer",
    "en": [
-    "(être périmé) to be out of date, to have expired",
+    "(se périmer) to expire, to go out of date",
     "to lapse"
    ],
    "pos": "verbe",
    "rank": 10016,
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "to expire"
    ]
   },
   {
@@ -181035,7 +181077,8 @@
    "examples": [
     {
      "fr": "Tu travailles avec les cops de Gatineau ?",
-     "en": "Do you work with the Gatineau cops?"
+     "en": "Do you work with the Gatineau cops?",
+     "region": "qc"
     }
    ],
    "synonyms": [
@@ -187011,8 +187054,8 @@
    "level": "C1",
    "term": "sophistiquer",
    "en": [
-    "(sophistiqué) sophisticated",
-    "to make more sophisticated"
+    "to make more sophisticated",
+    "to adulterate, to falsify"
    ],
    "pos": "verbe",
    "rank": 10414,
@@ -193788,8 +193831,8 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "taper un squat",
-     "en": "to squat somewhere"
+     "fr": "Ils vivent dans un squat.",
+     "en": "They live in a squat."
     }
    ],
    "tags": [
@@ -198272,8 +198315,7 @@
    "term": "renommer",
    "en": [
     "to rename",
-    "to reappoint",
-    "(renommé) renowned"
+    "to reappoint"
    ],
    "pos": "verbe",
    "rank": 11094,
@@ -210136,8 +210178,7 @@
    "level": "C1",
    "term": "rapace",
    "en": [
-    "bird of prey, raptor",
-    "(also an adjective) rapacious, grasping"
+    "bird of prey, raptor"
    ],
    "pos": "nom",
    "rank": 11809,
@@ -211455,7 +211496,7 @@
    "term": "calculateur",
    "en": [
     "computer, calculator (machine)",
-    "(also an adjective) calculating (person)"
+    "schemer, calculating person"
    ],
    "pos": "nom",
    "rank": 11890,
@@ -212979,7 +213020,7 @@
    "level": "C1",
    "term": "surgelé",
    "en": [
-    "frozen, deep-frozen (also a noun: les surgelés: frozen food)"
+    "frozen, deep-frozen"
    ],
    "pos": "adjectif",
    "rank": 11983,
@@ -237079,7 +237120,6 @@
    "level": "C2",
    "term": "imager",
    "en": [
-    "(imagé) colourful, vivid (language)",
     "to illustrate with images"
    ],
    "pos": "verbe",
@@ -238818,16 +238858,13 @@
    "level": "C2",
    "term": "outrer",
    "en": [
-    "(outré) outraged, indignant",
-    "to exaggerate"
+    "to exaggerate",
+    "to outrage"
    ],
    "pos": "verbe",
    "rank": 13558,
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "to outrage"
    ]
   },
   {
@@ -240564,7 +240601,7 @@
    "level": "C2",
    "term": "économe",
    "en": [
-    "thrifty, economical (also a noun: bursar, un économe: a vegetable peeler)"
+    "thrifty, economical"
    ],
    "pos": "adjectif",
    "rank": 13664,
@@ -247768,8 +247805,8 @@
    "level": "C2",
    "term": "désemparer",
    "en": [
-    "(désemparé) distraught, at a loss",
-    "(sans désemparer) without stopping"
+    "(sans désemparer) without stopping",
+    "to disable (a ship)"
    ],
    "pos": "verbe",
    "rank": 14109,
@@ -250182,8 +250219,7 @@
    "level": "C2",
    "term": "baba",
    "en": [
-    "baba (cake)",
-    "(informal, en rester baba) to be flabbergasted"
+    "baba (cake)"
    ],
    "pos": "nom",
    "rank": 14262,
@@ -256866,8 +256902,7 @@
    "level": "C2",
    "term": "bis",
    "en": [
-    "greyish-brown (pain bis: brown bread)",
-    "(in numbering) A, bis (12 bis: 12A)"
+    "greyish-brown (pain bis: brown bread)"
    ],
    "pos": "adjectif",
    "rank": 14674,
@@ -276668,8 +276703,7 @@
    "level": "C2",
    "term": "bénéficiaire",
    "en": [
-    "profitable, in profit",
-    "(n) beneficiary"
+    "profitable, in profit"
    ],
    "pos": "adjectif",
    "rank": 15915,
@@ -285374,8 +285408,7 @@
    "level": "C2",
    "term": "gaga",
    "en": [
-    "(informal) old dodderer",
-    "(être gaga de) to be crazy about"
+    "(informal) old dodderer"
    ],
    "pos": "nom",
    "rank": 16452,
@@ -293606,7 +293639,7 @@
    "level": "C2",
    "term": "enjouer",
    "en": [
-    "(enjoué) cheerful, playful"
+    "to make playful, to liven up"
    ],
    "pos": "verbe",
    "rank": 16954,
@@ -310677,7 +310710,7 @@
    "examples": [
     {
      "fr": "Ils vont au casse-pipe.",
-     "en": "They go to war."
+     "en": "They're heading for certain death."
     }
    ],
    "tags": [

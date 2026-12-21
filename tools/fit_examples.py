@@ -133,6 +133,152 @@ OWN_EXAMPLES = {
         {"fr": "Il a pris mon parapluie et il est parti avec.", "en": "He took my umbrella and went off with it."},
         {"fr": "Ce n'est pas idéal, mais il faudra faire avec.", "en": "It's not ideal, but we'll have to make do."},
     ],
+    "lx-chercher-verb": [
+        {"fr": "Je cherche du boulot.", "en": "I'm looking for some work."},
+        {"fr": "Je suis venu chercher mes clés.", "en": "I've come to pick up my keys."},
+    ],
+    "lx-demarrer-verb": [
+        {"fr": "Démarre la voiture !", "en": "Start the car!"},
+        {"fr": "Fais démarrer la voiture !", "en": "Get the car started!"},
+    ],
+    "lx-reaction-noun": [
+        {"fr": "réaction en chaîne", "en": "chain reaction"},
+        {"fr": "Sa réaction m'a surpris.", "en": "His reaction surprised me."},
+    ],
+    "lx-casse-pipe-noun": [
+        {"fr": "Ils vont au casse-pipe.", "en": "They're heading for certain death."},
+    ],
+    "lx-regle-noun": [
+        {"fr": "C'est la règle.", "en": "That's the rule."},
+        {"fr": "J'ai besoin d'une règle pour tracer un trait.", "en": "I need a ruler to draw a line."},
+    ],
+    "lx-niveau-noun": [
+        {"fr": "Quel est ton niveau en français ?", "en": "What's your level in French?"},
+        {"fr": "Le niveau de l'eau a monté.", "en": "The water level has risen."},
+    ],
+    "lx-societe-noun": [
+        {"fr": "Il travaille pour une société d'informatique.", "en": "He works for an IT company."},
+    ],
+    "lx-chaussure-noun": [
+        {"fr": "J'ai perdu une chaussure.", "en": "I've lost a shoe."},
+    ],
+    "lx-exercice-noun": [
+        {"fr": "Faites l'exercice numéro trois.", "en": "Do exercise number three."},
+        {"fr": "l'exercice de son autorité", "en": "the exercise of his authority"},
+    ],
+    "lx-cuisiner-verb": [
+        {"fr": "J'adore cuisiner pour mes amis.", "en": "I love cooking for my friends."},
+        {"fr": "Les policiers m'ont cuisiné tout l'après-midi.", "en": "The police grilled me all afternoon."},
+    ],
+    "lx-salade-noun": [
+        {"fr": "Je vais prendre une salade verte.", "en": "I'll have a green salad."},
+        {"fr": "raconter des salades", "en": "to talk nonsense"},
+    ],
+    "lx-fourchette-noun": [
+        {"fr": "Pourriez-vous m'apporter une fourchette ?", "en": "Could you bring me a fork?"},
+        {"fr": "Le prix se situe dans une fourchette de 10 à 15 euros.", "en": "The price is in a range of 10 to 15 euros."},
+    ],
+    "lx-culture-noun": [
+        {"fr": "Je m'intéresse à la culture française.", "en": "I'm interested in French culture."},
+        {"fr": "bouillon de culture", "en": "culture medium"},
+    ],
+    "lx-classique-adj": [
+        {"fr": "J'écoute surtout de la musique classique.", "en": "I mostly listen to classical music."},
+        {"fr": "C'est une erreur classique.", "en": "It's a classic mistake."},
+    ],
+    "lx-revolution-noun": [
+        {"fr": "la Révolution française", "en": "the French Revolution"},
+        {"fr": "la révolution démographique", "en": "The demographic revolution"},
+    ],
+    "lx-majeur-adj": [
+        {"fr": "C'est un problème majeur.", "en": "It's a major problem."},
+        {"fr": "Elle sera majeure en mai.", "en": "She comes of age in May."},
+    ],
+    "lx-absolu-adj": [
+        {"fr": "oreille absolue", "en": "absolute pitch, perfect pitch"},
+        {"fr": "le pouvoir absolu", "en": "absolute power"},
+    ],
+    "lx-simple-adj": [
+        {"fr": "C'est très simple.", "en": "It's very simple."},
+        {"fr": "un aller simple pour Lyon", "en": "a single ticket to Lyon"},
+    ],
+    "lx-marquer-verb": [
+        {"fr": "Il a marqué deux buts.", "en": "He scored two goals."},
+        {"fr": "Marquer la page dans le livre", "en": "Mark a page in a book."},
+    ],
+    "lx-fortement-adv": [
+        {"fr": "Je vous le déconseille fortement.", "en": "I strongly advise against it."},
+    ],
+    "lx-echouer-verb": [
+        {"fr": "Il a échoué à son examen.", "en": "He failed his exam."},
+    ],
+    "lx-croiser-verb": [
+        {"fr": "Il croise les bras.", "en": "He folds his arms."},
+        {"fr": "Je l'ai croisé dans la rue ce matin.", "en": "I bumped into him in the street this morning."},
+    ],
+    "lx-sort-noun": [
+        {"fr": "Le sort en a décidé autrement.", "en": "Fate decided otherwise."},
+    ],
+    "lx-revivre-verb": [
+        {"fr": "Je revis cette scène chaque nuit.", "en": "I relive that scene every night."},
+    ],
+    "lx-confondre-verb": [
+        {"fr": "Je confonds toujours les deux jumeaux.", "en": "I always confuse the two twins."},
+        {"fr": "Vous me confondez avec quelqu'un d'autre.", "en": "You're confusing me with someone else."},
+    ],
+    "lx-squat-noun": [
+        {"fr": "Ils vivent dans un squat.", "en": "They live in a squat."},
+    ],
+    "lx-puceau-adj": [
+        {"fr": "Il est toujours puceau.", "en": "He's still a virgin."},
+        {"fr": "Elle est toujours pucelle.", "en": "She is still a virgin."},
+    ],
+    "lx-membre-noun": [
+        {"fr": "un membre de la famille", "en": "a family member"},
+        {"fr": "Cet État était alors membre de la confédération germanique.", "en": "At the time, this state was a member of the German Confederation."},
+    ],
+    "lx-blanc-noun": [
+        {"fr": "Le blanc est ma couleur préférée.", "en": "White is my favourite colour."},
+    ],
+    "lx-peu-noun": [
+        {"fr": "Je parle un peu français.", "en": "I speak a little French."},
+        {"fr": "Tu veux un peu de café ?", "en": "Would you like a bit of coffee?"},
+    ],
+    "lx-si-adv": [
+        {"fr": "Si tu veux, on peut y aller demain.", "en": "If you want, we can go tomorrow."},
+        {"fr": "Cela n'aurait pas été une si bonne idée.", "en": "That wouldn't have been such a good idea."},
+    ],
+    "lx-gouter-verb": [
+        {"fr": "Je goûterai ta tarte demain car j’ai goûté un fameux tiramisu tout à l'heure.", "en": "I will taste your pie tomorrow, since I have just tasted an excellent tiramisu."},
+        {"fr": "Cette tarte goûte la cannelle.", "en": "This pie tastes like cinnamon.", "region": "qc"},
+    ],
+    "lx-souper-noun": [
+        {"fr": "Veuillez m'excuser, je serai en retard pour le souper.", "en": "Excuse me, I'll be late for dinner.", "region": "qc"},
+    ],
+    "lx-souper-verb": [
+        {"fr": "J'ai hâte d'aller souper !", "en": "I can't wait to have dinner!", "region": "qc"},
+    ],
+    "lx-tantot-adv": [
+        {"fr": "On le voit tantôt.", "en": "We're seeing him in a little while.", "region": "qc"},
+        {"fr": "Il était tantôt adulé, tantôt critiqué.", "en": "He was sometimes adored, sometimes criticised."},
+    ],
+    "lx-sou-noun": [
+        {"fr": "Tu peux me prêter des sous ?", "en": "Can you lend me some cash?"},
+        {"fr": "Ça va être six piastres et vingt-cinq sous, s'il te plaît.", "en": "That'll be six dollars and twenty-five cents, please.", "region": "qc"},
+    ],
+    "lx-parente-noun": [
+        {"fr": "J'ai de la parenté en Beauce.", "en": "I have relatives in Beauce.", "region": "qc"},
+    ],
+    "lx-maudit-adj": [
+        {"fr": "Mario est un maudit bon joueur.", "en": "Mario is a darn good player.", "region": "qc"},
+    ],
+    "lx-laitier-adj": [
+        {"fr": "produit laitier", "en": "dairy product"},
+        {"fr": "bar laitier", "en": "dairy bar (an ice cream stand, in Québec)", "region": "qc"},
+    ],
+    "lx-cop-noun": [
+        {"fr": "Tu travailles avec les cops de Gatineau ?", "en": "Do you work with the Gatineau cops?", "region": "qc"},
+    ],
 }
 STOP = set("to a an the of one's oneself someone something sb sth or and in on at for "
            "with from by as up out off into over etc that this it its not no".split())

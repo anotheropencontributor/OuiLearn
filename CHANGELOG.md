@@ -16,6 +16,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Fixed some example sentences on word cards that showed another word of the same spelling, such as the adjective on a verb's card. A check now keeps such examples out.
 - In lessons, situations, and texts, a tap on a participle used as an adjective opens the adjective's card: « je suis partant », « un homme battu », « soyez résolus ». The same goes after « rester » and « sembler », and after a negation (« je ne suis pas surprise »).
 - The B2 card for « avec » is the casual use with nothing after it (« il est parti avec », « faire avec »), and its meaning and examples now say so. It and the cards for « avant », « depuis », and « devant » note that with a noun after them they are the everyday grammar words.
+- Fixed some inaccuracies in word card examples and meanings. Examples that only fit one region now show for that region.
 
 ## 1.1.0 (versionCode 24)
 

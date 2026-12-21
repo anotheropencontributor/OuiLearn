@@ -827,6 +827,20 @@ class AnswerCheckerTest {
     }
 
     @Test
+    fun aProverbIsAnsweredWhole() {
+        val proverb = oasis.copy(
+            id = "any", type = EntryType.Expression, gender = null, tags = listOf(AnswerChecker.PROVERBS),
+            en = listOf("like father, like son"),
+        )
+        assertEquals(Verdict.Correct, checker.checkEnglish("like father, like son", proverb).verdict)
+        assertEquals(Verdict.Correct, checker.checkEnglish("like father like son", proverb).verdict)
+        assertEquals(Verdict.Wrong, checker.checkEnglish("like son", proverb).verdict)
+        assertEquals(Verdict.Wrong, checker.checkEnglish("like father", proverb).verdict)
+        // Another expression still takes each way to say it on its own.
+        assertEquals(Verdict.Correct, checker.checkEnglish("like son", proverb.copy(tags = emptyList())).verdict)
+    }
+
+    @Test
     fun anEnglishGapNeedsNoDots() {
         assertEquals(Verdict.Correct, english("either or", "either… or…", type = EntryType.Connector))
         assertEquals(Verdict.Correct, english("either... or...", "either… or…", type = EntryType.Connector))

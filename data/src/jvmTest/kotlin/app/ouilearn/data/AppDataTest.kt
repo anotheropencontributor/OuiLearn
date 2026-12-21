@@ -40,10 +40,10 @@ class AppDataTest {
     private val errors = mutableListOf<String>()
     private val data = open()
 
-    private fun open(beforeLoad: suspend () -> Unit = {}) = AppData(
+    private fun open(assets: AssetLoader = SourceAssets(), beforeLoad: suspend () -> Unit = {}) = AppData(
         database = memoryDatabase(),
         settingsStore = testSettingsStore(),
-        assets = SourceAssets(),
+        assets = assets,
         files = PathFiles,
         versionName = "test",
         store = { name -> FileKeyValueStore(File(folder, "$name.json").path) },
@@ -77,6 +77,48 @@ class AppDataTest {
         assertTrue(data.deckReady.value)
         assertEquals(before, data.database.entries().get("ls-a1-greetings-bonjour-madame"))
         assertEquals(emptyList<String>(), errors)
+    }
+
+    /** As when the disk is full after an update: the words already there can still be studied. */
+    @Test
+    fun aDeckUpdateThatFailsLeavesTheCardsAlreadyThereInUse() = runBlocking {
+        var broken = false
+        val source = SourceAssets()
+        val app = open(assets = { path -> if (broken) error("No space left on device") else source.read(path) })
+        try {
+            app.start().join()
+            val cards = app.database.cards().count()
+            val versions = app.settings.current().deckVersions
+            app.settings.update { it.copy(deckVersions = emptyMap()) }
+            app.deckReady.value = false
+            broken = true
+            app.start().join()
+            assertTrue(app.deckReady.value)
+            assertEquals(cards, app.database.cards().count())
+            assertEquals(listOf("Could not install the decks"), errors)
+            // The next start brings the decks up to date.
+            broken = false
+            app.start().join()
+            assertEquals(versions, app.settings.current().deckVersions)
+        } finally {
+            app.close()
+        }
+    }
+
+    @Test
+    fun aFirstInstallThatFailsIsTriedAgainOnTheNextStart() = runBlocking {
+        var broken = true
+        val source = SourceAssets()
+        val app = open(assets = { path -> if (broken) error("No space left on device") else source.read(path) })
+        try {
+            app.start().join()
+            assertFalse(app.deckReady.value)
+            broken = false
+            app.start().join()
+            assertTrue(app.deckReady.value)
+        } finally {
+            app.close()
+        }
     }
 
     @Test

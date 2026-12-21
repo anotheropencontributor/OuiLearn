@@ -13,7 +13,6 @@ package app.ouilearn.data
 
 import app.ouilearn.core.progress.IdTable
 
-/** How a word was sorted on the easier-words screen. */
 /**
  * The last words sorted on the easier-words screen, kept on disk so Undo still works after the
  * screen is closed and opened again. Only the entry and the choice are stored: every sorted word

@@ -92,7 +92,8 @@ class AppData(
     /**
      * Moves progress to renamed IDs, then installs or updates the bundled decks. Either can fail
      * without keeping the app from opening; both run again on the next start. Progress moves first,
-     * so a deck update finds it where the new content is.
+     * so a deck update finds it where the new content is. After a deck update that failed, on a full
+     * disk say, the learner studies the cards already there.
      */
     fun start(): Job = scope.launch {
         try {
@@ -101,7 +102,14 @@ class AppData(
             if (e is CancellationException) throw e
             log("Could not move progress to renamed IDs", e)
         }
-        val installed = deck.installBundledDecks()
+        val installed = try {
+            deck.installBundledDecks()
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            log("Could not install the decks", e)
+            if (!hasCards()) return@launch
+            emptyList()
+        }
         deckReady.value = true
         try {
             deck.refreshCustomSearchTexts()
@@ -119,6 +127,13 @@ class AppData(
                 log("Could not add the sentences of passed lessons", e)
             }
         }
+    }
+
+    private suspend fun hasCards(): Boolean = try {
+        database.cards().count() > 0
+    } catch (e: Exception) {
+        if (e is CancellationException) throw e
+        false
     }
 
     /**

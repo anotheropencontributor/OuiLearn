@@ -150,6 +150,7 @@ import app.ouilearn.ui.res.streak_days
 import app.ouilearn.ui.res.streak_none
 import app.ouilearn.ui.res.today_all_caught_up
 import app.ouilearn.ui.res.today_all_done_short
+import app.ouilearn.ui.res.today_new_none_left
 import app.ouilearn.ui.res.today_continue_where_left_off
 import app.ouilearn.ui.res.today_done_more
 import app.ouilearn.ui.res.today_due
@@ -663,6 +664,7 @@ private fun StudyPanel(
             val note = when {
                 today.newPaused -> Res.string.today_new_paused
                 keepGoing -> Res.string.today_done_more
+                total == 0 && today.newNoneLeft -> Res.string.today_new_none_left
                 total == 0 -> Res.string.today_all_caught_up
                 else -> null
             }

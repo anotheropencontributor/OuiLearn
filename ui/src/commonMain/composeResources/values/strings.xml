@@ -33,6 +33,7 @@
     <string name="today_all_done_short">All caught up</string>
     <string name="today_section_explore">Practice and explore</string>
     <string name="today_all_caught_up">Nothing left for today. New cards unlock tomorrow, or you can raise the daily limit in Settings.</string>
+    <string name="today_new_none_left">Nothing left for today. You’ve started every card in the levels, card types, and card sets you chose. To get new cards, add more in Settings, under What you study.</string>
     <string name="today_new_paused">New cards are paused while more reviews are due than your daily maximum. You can change this in Settings.</string>
     <string name="today_goal_met">Daily goal reached</string>
     <string name="today_keep_going">Keep going</string>

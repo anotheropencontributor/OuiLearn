@@ -51,6 +51,11 @@ data class TodayProgress(
      * ([StudyRepository.MORE_NEW]), so this says whether there are more, not how many.
      */
     val newBeyond: Int = 0,
+    /**
+     * Every card the learner's choices take in (levels, card types, card sets, and topics) has been
+     * started, so no new card comes tomorrow either, until they take in more.
+     */
+    val newNoneLeft: Boolean = false,
 ) {
     /** The cards to review that a session would show at once. */
     val dueReady: Int get() = (dueNow - waiting).coerceAtLeast(0)
@@ -70,6 +75,9 @@ data class TodayProgress(
 
 /** The review side of [TodayProgress], read together. */
 private data class DueToday(val count: Int, val steps: StepsWaiting, val held: Int)
+
+/** The new side of [TodayProgress]: the new cards counted for today, whether any are left at all, and whether they are paused. */
+private data class Fresh(val count: Int, val anyLeft: Boolean, val behind: Boolean)
 
 data class Overview(
     val daily: List<Pair<LocalDate, Int>>,
@@ -105,22 +113,39 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
             combine(study.observeDueCount(s, now), study.observeStepsWaiting(s, now), study.observeReviewsHeld(s, now)) { count, steps, held ->
                 DueToday(count, steps, held)
             },
-            db.cards().observeFreshCount(
-                directions = directions,
-                levels = s.levels.map { it.name },
-                types = s.types.map { it.name },
-                regions = regions,
-                decks = s.decksToStudy,
-                topics = s.topics.toList(),
-                staggered = s.staggerDirections && s.directions == StudyDirections.Both,
-                dayStart = dayStart,
-                sentences = s.lessonCards,
-                // Past the day's allowance and one batch of extra cards, the number changes nothing here.
-                limit = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW,
-            ).combine(study.observeBehind(s, now)) { fresh, behind -> fresh to behind },
+            combine(
+                db.cards().observeFreshCount(
+                    directions = directions,
+                    levels = s.levels.map { it.name },
+                    types = s.types.map { it.name },
+                    regions = regions,
+                    decks = s.decksToStudy,
+                    topics = s.topics.toList(),
+                    staggered = s.staggerDirections && s.directions == StudyDirections.Both,
+                    dayStart = dayStart,
+                    sentences = s.lessonCards,
+                    // Past the day's allowance and one batch of extra cards, the number changes nothing here.
+                    limit = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW,
+                ),
+                // Whether any new card is left at all: the one direction of a word a day, and the
+                // second direction coming a day after the first, only hold cards back until tomorrow.
+                db.cards().observeFreshCount(
+                    directions = directions,
+                    levels = s.levels.map { it.name },
+                    types = s.types.map { it.name },
+                    regions = regions,
+                    decks = s.decksToStudy,
+                    topics = s.topics.toList(),
+                    staggered = false,
+                    dayStart = Long.MAX_VALUE,
+                    sentences = s.lessonCards,
+                    limit = 1,
+                ),
+                study.observeBehind(s, now),
+            ) { fresh, left, behind -> Fresh(fresh, left > 0, behind) },
             db.cards().observeIntroducedSince(dayStart, day.end(now)),
             observeGoalHistory(day),
-        ) { reviewed, due, (fresh, behind), introduced, history ->
+        ) { reviewed, due, (fresh, anyLeft, behind), introduced, history ->
             val available = minOf(fresh, (s.newPerDay - introduced).coerceAtLeast(0))
             TodayProgress(
                 reviewedToday = reviewed,
@@ -133,6 +158,7 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
                 nextStepAt = due.steps.nextAt,
                 reviewsHeld = due.held,
                 newBeyond = if (behind) 0 else fresh - available,
+                newNoneLeft = !anyLeft,
             )
         }
     }

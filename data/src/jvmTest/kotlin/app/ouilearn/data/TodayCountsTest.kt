@@ -77,4 +77,30 @@ class TodayCountsTest {
         assertEquals(57, stats.today().first().newAvailable)
         assertEquals(3, stats.today().first().newBeyond)
     }
+
+    /**
+     * Once every card in the learner's levels has been started, Today says so instead of promising
+     * new cards tomorrow. A card held back only for today, as a word's second direction is, still
+     * counts as left.
+     */
+    @Test
+    fun aLearnerWhoStartedEveryCardInTheirLevelsHasNoneLeft() = runBlocking {
+        assertEquals(false, stats.today().first().newNoneLeft)
+
+        // Every word's first direction started today: the second ones wait for tomorrow, but are left.
+        introduce(60)
+        val waiting = stats.today().first()
+        assertEquals(0, waiting.newAvailable)
+        assertEquals(false, waiting.newNoneLeft)
+
+        // A level with no words at all in it.
+        settings.update { it.copy(levels = setOf(Level.A1)) }
+        assertEquals(true, stats.today().first().newNoneLeft)
+
+        // Back to the words' level, with both directions of every one started.
+        settings.update { it.copy(levels = setOf(Level.A2)) }
+        val now = nowMillis()
+        db.cards().upsertAll(db.cards().all().map { it.copy(introducedAt = now, state = app.ouilearn.core.srs.CardState.Learning, lastReview = now, due = now + 600_000) })
+        assertEquals(true, stats.today().first().newNoneLeft)
+    }
 }

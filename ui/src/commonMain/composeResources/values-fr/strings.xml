@@ -31,6 +31,7 @@
     <string name="today_all_done_short">À jour</string>
     <string name="today_section_explore">Pratiquer et explorer</string>
     <string name="today_all_caught_up">C’est tout pour aujourd’hui. De nouvelles cartes arrivent demain, ou vous pouvez augmenter la limite quotidienne dans les réglages.</string>
+    <string name="today_new_none_left">C’est tout pour aujourd’hui. Vous avez commencé toutes les cartes des niveaux, types de cartes et jeux de cartes choisis. Pour en avoir de nouvelles, ajoutez-en dans les réglages, sous « Ce que vous étudiez ».</string>
     <string name="today_new_paused">Les nouvelles cartes sont en pause tant qu’il y a plus de révisions à faire que votre maximum quotidien. Vous pouvez changer cela dans les réglages.</string>
     <string name="today_goal_met">Objectif du jour atteint</string>
     <string name="today_keep_going">Continuer</string>

@@ -350,7 +350,12 @@
    "tp-poser-un-lapin": "poser-un-lapin",
    "tp-repas-quebec": "dejeuner-diner-souper",
    "tp-tomber-amoureux": "tomber-amoureux",
-   "mk-rentrer-retourner-je-rentre-chez-moi-a-six": "mk-rentrer-retourner-je-rentre-a-six-heures"
+   "mk-rentrer-retourner-je-rentre-chez-moi-a-six": "mk-rentrer-retourner-je-rentre-a-six-heures",
+   "ls-a1-questions-combien-coute-ce-livre": "ls-a1-numbers-combien-coute-ce-livre",
+   "ls-b2-formal-letter-madame-monsieur": "ls-b1-email-madame-monsieur",
+   "mk-jouer-a-de-elle-joue-de-la-guitare": "ls-a1-free-time-elle-joue-de-la-guitare",
+   "mk-avoir-faim-tu-as-raison": "ls-b1-agree-tu-as-raison",
+   "mk-job-no-article-elle-est-avocate": "mk-cest-il-est-elle-est-avocate"
   },
   "retired": [
    "lx-beau-noun",

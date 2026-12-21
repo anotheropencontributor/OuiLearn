@@ -92,7 +92,7 @@ A1 = [
             ("Vous habitez où ?", "Where do you live?", "Casual: the question word at the end, with no est-ce que."),
             ("Comment tu t'appelles ?", "What's your name?", "Casual. More formally: « Comment vous appelez-vous ? »"),
             ("Quand est-ce que le magasin ouvre ?", "When does the shop open?"),
-            ("Combien coûte ce livre ?", "How much is this book?"),
+            ("Combien d'enfants est-ce que vous avez ?", "How many children do you have?"),
             ("Pourquoi est-ce que tu ris ?", "Why are you laughing?"),
         ],
         [

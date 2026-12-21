@@ -22,6 +22,11 @@ ls-a1-free-time-qu-est-ce-que-tu-fais	Qu'est-ce que vous faites le week-end ?
 ls-a1-messages-tu-es-ou	Vous êtes où ?
 ls-a1-articles-tu-veux-du-pain	Vous voulez du pain ?
 ls-a1-questions-vous-habitez-ou	Tu habites où ?
+ls-a1-questions-combien-d-enfants-est-ce-que	Combien d'enfants est-ce que tu as ?
+ls-a1-questions-combien-d-enfants-est-ce-que	Vous avez combien d'enfants ?
+ls-a1-questions-combien-d-enfants-est-ce-que	Tu as combien d'enfants ?
+ls-a1-questions-combien-d-enfants-est-ce-que	Combien d'enfants avez-vous ?
+ls-a1-questions-combien-d-enfants-est-ce-que	Combien d'enfants as-tu ?
 ls-a1-questions-comment-tu-t-appelles	Comment vous vous appelez ?
 ls-a1-questions-comment-tu-t-appelles	Comment vous appelez-vous ?
 ls-a1-questions-pourquoi-est-ce-que-tu-ris	Pourquoi est-ce que vous riez ?
@@ -126,7 +131,6 @@ ls-c2-figures-je-te-l-ai-dit-mille	Je vous l'ai dit mille fois.
 ls-c2-literary-subjunctive-restez-ne-fut-ce-qu-une	Reste, ne fût-ce qu'une heure.
 ls-c2-literary-ne-je-ne-saurais-vous-dire	Je ne saurais te dire.
 ls-c2-literary-ne-partez-avant-qu-il-ne-soit	Pars avant qu'il ne soit trop tard.
-mk-avoir-faim-tu-as-raison	Vous avez raison.
 mk-chaud-froid-j-ai-froid-tu-peux-fermer	J'ai froid, vous pouvez fermer la fenêtre ?
 mk-excite-j-ai-hate-de-te-voir	J'ai hâte de vous voir.
 mk-sens-ton-explication-a-du-sens	Votre explication a du sens.

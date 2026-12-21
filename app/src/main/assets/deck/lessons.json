@@ -3988,8 +3988,8 @@
      "en": "When does the shop open?"
     },
     {
-     "fr": "Combien coûte ce livre ?",
-     "en": "How much is this book?"
+     "fr": "Combien d'enfants est-ce que vous avez ?",
+     "en": "How many children do you have?"
     },
     {
      "fr": "Pourquoi est-ce que tu ris ?",
@@ -18056,8 +18056,9 @@
    ],
    "phrases": [
     {
-     "fr": "Madame, Monsieur,",
-     "en": "Dear Sir or Madam,"
+     "fr": "Madame la Directrice,",
+     "en": "Dear Director,",
+     "note": "When you know the reader's title, use it, with « Madame » or « Monsieur »."
     },
     {
      "fr": "Objet : candidature au poste d'assistant commercial",

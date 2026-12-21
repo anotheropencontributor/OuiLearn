@@ -707,6 +707,7 @@ entry ls-a1-numbers-combien-coute-ce-livre
 entry ls-a1-numbers-soixante-quinze-euros-s-il-vous
 entry ls-a1-numbers-vous-acceptez-la-carte
 entry ls-a1-questions-combien-coute-ce-livre
+entry ls-a1-questions-combien-d-enfants-est-ce-que
 entry ls-a1-questions-comment-tu-t-appelles
 entry ls-a1-questions-est-ce-que-tu-parles-anglais
 entry ls-a1-questions-pourquoi-est-ce-que-tu-ris
@@ -1080,6 +1081,7 @@ entry ls-b2-faire-faire-ne-me-fais-pas-attendre
 entry ls-b2-faire-faire-tu-me-fais-rire
 entry ls-b2-formal-letter-je-me-permets-de-vous-ecrire
 entry ls-b2-formal-letter-je-me-tiens-a-votre-disposition
+entry ls-b2-formal-letter-madame-la-directrice
 entry ls-b2-formal-letter-madame-monsieur
 entry ls-b2-formal-letter-objet-candidature-au-poste-d-assistant
 entry ls-b2-formal-letter-recevez-madame-monsieur-mes-salutations-distinguees
@@ -21399,6 +21401,7 @@ entry mk-au-du-je-vais-au-cinema
 entry mk-avant-de-ferme-la-porte-avant-de-partir
 entry mk-avant-de-je-lis-avant-de-dormir
 entry mk-avoir-faim-elle-a-peur-du-noir
+entry mk-avoir-faim-elle-a-raison
 entry mk-avoir-faim-j-ai-faim
 entry mk-avoir-faim-tu-as-raison
 entry mk-bien-que-bien-qu-elle-soit-fatiguee-elle
@@ -21493,10 +21496,12 @@ entry mk-initier-nous-allons-engager-les-demarches
 entry mk-irruption-eruption-le-volcan-est-entre-en-eruption
 entry mk-irruption-eruption-les-manifestants-ont-fait-irruption-dans
 entry mk-job-no-article-elle-est-avocate
+entry mk-job-no-article-elle-est-journaliste
 entry mk-job-no-article-je-suis-etudiant
 entry mk-job-no-article-mon-pere-est-medecin
 entry mk-jouer-a-de-elle-joue-de-la-guitare
 entry mk-jouer-a-de-il-joue-au-foot-le-samedi
+entry mk-jouer-a-de-il-joue-de-la-batterie
 entry mk-jouer-a-de-je-joue-du-piano
 entry mk-large-ils-ont-une-tres-grande-maison
 entry mk-large-je-voudrais-une-grande-pizza

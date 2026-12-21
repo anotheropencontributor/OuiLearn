@@ -1655,12 +1655,29 @@
    "unlisted": true
   },
   {
-   "id": "ls-a1-questions-combien-coute-ce-livre",
+   "id": "ls-a1-questions-combien-d-enfants-est-ce-que",
    "type": "sentence",
    "level": "A1",
-   "term": "Combien coûte ce livre ?",
+   "term": "Combien d'enfants est-ce que vous avez ?",
    "en": [
-    "How much is this book?"
+    "How many children do you have?"
+   ],
+   "synonyms": [
+    {
+     "term": "Combien d'enfants est-ce que tu as ?"
+    },
+    {
+     "term": "Vous avez combien d'enfants ?"
+    },
+    {
+     "term": "Tu as combien d'enfants ?"
+    },
+    {
+     "term": "Combien d'enfants avez-vous ?"
+    },
+    {
+     "term": "Combien d'enfants as-tu ?"
+    }
    ],
    "tags": [
     "a1-questions"
@@ -7825,13 +7842,14 @@
    "unlisted": true
   },
   {
-   "id": "ls-b2-formal-letter-madame-monsieur",
+   "id": "ls-b2-formal-letter-madame-la-directrice",
    "type": "sentence",
    "level": "B2",
-   "term": "Madame, Monsieur,",
+   "term": "Madame la Directrice,",
    "en": [
-    "Dear Sir or Madam,"
+    "Dear Director,"
    ],
+   "notes": "When you know the reader's title, use it, with « Madame » or « Monsieur ».",
    "tags": [
     "b2-formal-letter"
    ],
@@ -11137,19 +11155,14 @@
    "unlisted": true
   },
   {
-   "id": "mk-avoir-faim-tu-as-raison",
+   "id": "mk-avoir-faim-elle-a-raison",
    "type": "sentence",
    "level": "A1",
-   "term": "Tu as raison.",
+   "term": "Elle a raison.",
    "en": [
-    "You're right."
+    "She's right."
    ],
-   "synonyms": [
-    {
-     "term": "Vous avez raison."
-    }
-   ],
-   "notes": "Many states that English describes with 'to be' use avoir in French. Not « Tu es raison. »",
+   "notes": "Many states that English describes with 'to be' use avoir in French. Not « Elle est raison. »",
    "tags": [
     "mistake:avoir-faim"
    ],
@@ -11506,7 +11519,7 @@
    "en": [
     "Actually, I don't like coffee."
    ],
-   "notes": "Not 'actually'. Not « Actuellement, je n'aime pas le café. »",
+   "notes": "« Actuellement » means at the moment, not actually. Not « Actuellement, je n'aime pas le café. »",
    "tags": [
     "mistake:actuellement"
    ],
@@ -11520,7 +11533,7 @@
    "en": [
     "He eventually found a job."
    ],
-   "notes": "Not 'eventually'. Not « Il a éventuellement trouvé un travail. »",
+   "notes": "« Éventuellement » means possibly, not eventually. Not « Il a éventuellement trouvé un travail. »",
    "tags": [
     "mistake:eventuellement"
    ],
@@ -12660,14 +12673,14 @@
    "unlisted": true
   },
   {
-   "id": "mk-job-no-article-elle-est-avocate",
+   "id": "mk-job-no-article-elle-est-journaliste",
    "type": "sentence",
    "level": "A1",
-   "term": "Elle est avocate.",
+   "term": "Elle est journaliste.",
    "en": [
-    "She's a lawyer."
+    "She's a journalist."
    ],
-   "notes": "After être, a job has no article. Not « Elle est une avocate. »",
+   "notes": "After être, a job has no article. Not « Elle est une journaliste. »",
    "tags": [
     "mistake:job-no-article"
    ],
@@ -12917,14 +12930,14 @@
    "unlisted": true
   },
   {
-   "id": "mk-jouer-a-de-elle-joue-de-la-guitare",
+   "id": "mk-jouer-a-de-il-joue-de-la-batterie",
    "type": "sentence",
    "level": "A2",
-   "term": "Elle joue de la guitare.",
+   "term": "Il joue de la batterie.",
    "en": [
-    "She plays the guitar."
+    "He plays the drums."
    ],
-   "notes": "Jouer à for games and sports, jouer de for instruments. Not « Elle joue à la guitare. »",
+   "notes": "Jouer à for games and sports, jouer de for instruments. Not « Il joue à la batterie. »",
    "tags": [
     "mistake:jouer-a-de"
    ],
@@ -14475,7 +14488,7 @@
    "en": [
     "The project cost two billion dollars."
    ],
-   "notes": "Not « un billion ». Not « Le projet a coûté deux billions de dollars. »",
+   "notes": "The English billion is « un milliard ». Not « Le projet a coûté deux billions de dollars. »",
    "tags": [
     "mistake:billion"
    ],

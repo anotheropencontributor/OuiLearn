@@ -88,9 +88,9 @@
      "en": "I'm hungry."
     },
     {
-     "wrong": "Tu es raison.",
-     "right": "Tu as raison.",
-     "en": "You're right."
+     "wrong": "Elle est raison.",
+     "right": "Elle a raison.",
+     "en": "She's right."
     },
     {
      "wrong": "Elle est peur du noir.",
@@ -658,7 +658,7 @@
    "category": "false-friends",
    "level": "B1",
    "title": "Actuellement = currently",
-   "summary": "Not 'actually'.",
+   "summary": "« Actuellement » means at the moment, not actually.",
    "explanation": "« Actuellement » means 'at the moment, currently'. For 'actually', use « en fait », « en réalité » or « à vrai dire ». The adjective « actuel » means 'current' too: « la situation actuelle ».",
    "examples": [
     {
@@ -698,7 +698,7 @@
    "category": "false-friends",
    "level": "B1",
    "title": "Éventuellement = possibly",
-   "summary": "Not 'eventually'.",
+   "summary": "« Éventuellement » means possibly, not eventually.",
    "explanation": "« Éventuellement » means 'possibly, if need be'. For 'eventually', say « finalement », « au bout du compte » or « tôt ou tard ».",
    "examples": [
     {
@@ -2507,9 +2507,9 @@
      "en": "I'm a student."
     },
     {
-     "wrong": "Elle est une avocate.",
-     "right": "Elle est avocate.",
-     "en": "She's a lawyer."
+     "wrong": "Elle est une journaliste.",
+     "right": "Elle est journaliste.",
+     "en": "She's a journalist."
     },
     {
      "wrong": "Mon père est un médecin.",
@@ -2845,9 +2845,9 @@
      "en": "He plays football on Saturdays."
     },
     {
-     "wrong": "Elle joue à la guitare.",
-     "right": "Elle joue de la guitare.",
-     "en": "She plays the guitar."
+     "wrong": "Il joue à la batterie.",
+     "right": "Il joue de la batterie.",
+     "en": "He plays the drums."
     }
    ],
    "drills": [
@@ -5473,7 +5473,7 @@
    "category": "false-friends",
    "level": "B1",
    "title": "Un milliard = a billion",
-   "summary": "Not « un billion ».",
+   "summary": "The English billion is « un milliard ».",
    "explanation": "The English billion, a thousand million, is « un milliard » in France and in Québec. French « un billion » is the English trillion (a million million). Like « million », « milliard » is a noun: it takes an s in the plural and « de » before what it counts (deux milliards d'euros).",
    "examples": [
     {

@@ -112,7 +112,7 @@ QUESTIONS = {
         ("Pourquoi est-ce que l'agneau ne peut pas salir l'eau du loup ?", "Why can't the lamb be muddying the wolf's water?",
          ["Il boit plus bas que le loup.", "Il ne boit pas.", "L'eau est trop profonde."],
          "Il boit plus bas que le loup.",
-         "« Je bois plus bas que vous » : the water flows from the wolf to the lamb, not the other way."),
+         "« Je bois plus bas que vous »: the water flows from the wolf to the lamb, not the other way."),
         ("Que montre la fin de la fable ?", "What does the end of the fable show?",
          ["Le plus fort a toujours raison.", "La vérité finit toujours par gagner.", "Il faut se méfier de l'eau."],
          "Le plus fort a toujours raison.",
@@ -244,7 +244,7 @@ QUESTIONS = {
         ("Que lui semble-t-il pendant son sommeil ?", "What does it seem to him as he sleeps?",
          ["être lui-même ce dont parlait le livre", "parler avec François Ier", "entendre un quatuor"],
          "être lui-même ce dont parlait le livre",
-         "« Il me semblait que j'étais moi-même ce dont parlait l'ouvrage » : a church, a quartet, a royal rivalry."),
+         "« Il me semblait que j'étais moi-même ce dont parlait l'ouvrage »: a church, a quartet, a royal rivalry."),
     ],
     "roseau-pensant": [
         ("Pourquoi l'homme est-il plus noble que l'univers ?", "Why is man nobler than the universe?",

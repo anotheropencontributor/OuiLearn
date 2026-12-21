@@ -31,7 +31,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - C1 and C2 word cards have clearer meanings, fewer synonyms that didn't fit, and informal and literary labels where they were missing.
 - More than 800 common words have new examples: short, everyday sentences at the word's level.
 - Many A1 to B2 word cards have clearer meanings. The most common one comes first, repeated ones are merged, and a meaning that only the reflexive verb has is marked, such as « (se plaindre) to complain ». Their synonyms and opposites no longer include words that mean something else.
-- Fixed some inaccuracies in word cards and their examples, phrase and topic cards, and lessons, including a few lesson exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
+- Typed answers in lessons and Common mistakes accept more ways to say the same thing, such as « À quelle heure ouvre le magasin ? » for « Quand est-ce que le magasin ouvre ? ».
+- Fixed some inaccuracies in word cards and their examples, phrase and topic cards, lessons, Common mistakes, and reading texts, including some exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
 
 ### Typed answers
 

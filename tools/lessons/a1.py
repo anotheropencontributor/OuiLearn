@@ -148,7 +148,9 @@ _LESSONS = [
                   "The question is about how you pay, not how much."),
             build("C'est un peu cher.", "It's a bit expensive.", extra=["très"]),
             build("Combien coûte ce livre ?", "How much does this book cost?", extra=["est"]),
-            translate("How much is it?", "C'est combien ?", accept=["Ça coûte combien ?", "Combien ça coûte ?", "Ça fait combien ?"]),
+            translate("How much is it?", "C'est combien ?",
+                      accept=["Ça coûte combien ?", "Combien ça coûte ?", "Ça fait combien ?", "Combien est-ce que ça coûte ?",
+                              "Combien est-ce ?", "Ça vaut combien ?"]),
         ],
     ),
     lesson(
@@ -293,7 +295,7 @@ _LESSONS = [
                   "You're asked about tomorrow, so you say when you're free."),
             build("Tu es libre jeudi ?", "Are you free on Thursday?", extra=["le"]),
             build("À la semaine prochaine !", "See you next week!", extra=["au"]),
-            translate("See you on Saturday!", "À samedi !"),
+            translate("See you on Saturday!", "À samedi !", accept=["On se voit samedi !"]),
         ],
     ),
     lesson(
@@ -337,8 +339,8 @@ _LESSONS = [
         "a1-home", "Describe your home", "Décrire son logement",
         "Say where you live and what's in your home.",
         "Dire où l'on habite et décrire son logement.",
-        "« Il y a » means both 'there is' and 'there are'. An « appartement » with three rooms is a « trois-pièces » "
-        "in France; in Québec, people count rooms differently and say « un quatre et demie ». Floors start at « le rez-de-chaussée » "
+        "« Il y a » means both 'there is' and 'there are'. An « appartement » with three main rooms, not counting the kitchen and bathroom, "
+        "is a « trois-pièces » in France; in Québec, people count rooms differently and say « un quatre et demie ». Floors start at « le rez-de-chaussée » "
         "(ground floor), so « le premier étage » is one floor up. In Québec, « le premier étage » often means the ground floor itself.",
         "appartement maison chambre cuisine salle étage jardin habiter bain",
         [
@@ -437,7 +439,8 @@ _LESSONS = [
                   "The seller asks if you want something else."),
             build("Une bouteille d'eau, s'il vous plaît.", "A bottle of water, please.", extra=["de la"]),
             build("Je voudrais un kilo de tomates.", "I'd like a kilo of tomatoes.", extra=["des"]),
-            translate("I'll take that.", "Je prends ça.", accept=["Je prends celui-là.", "Je prends celle-là."]),
+            translate("I'll take that.", "Je prends ça.",
+                      accept=["Je prends celui-là.", "Je prends celle-là.", "Je le prends.", "Je la prends.", "Je vais prendre ça."]),
         ],
     ),
     lesson(
@@ -481,7 +484,7 @@ _LESSONS = [
                   "The question asks about tonight's plans."),
             build("Ils vont au travail en métro.", "They go to work by metro.", extra=["font"]),
             translate("We live near the station.", "Nous habitons près de la gare.",
-                      accept=["On habite près de la gare."],
+                      accept=["On habite près de la gare.", "Nous vivons près de la gare.", "On vit près de la gare."],
                       why="Regular -er verbs take -ons with « nous » (nous habitons) and -e with « on » (on habite)."),
         ],
         more=[
@@ -545,7 +548,8 @@ _LESSONS = [
             build("Vous pouvez parler plus lentement ?", "Can you speak more slowly?", extra=["vite"]),
             translate("What does this word mean?", "Ça veut dire quoi, ce mot ?",
                       accept=["Qu'est-ce que ce mot veut dire ?", "Que veut dire ce mot ?", "Ce mot veut dire quoi ?",
-                              "Qu'est-ce que ça veut dire, ce mot ?"],
+                              "Qu'est-ce que ça veut dire, ce mot ?", "Ce mot, ça veut dire quoi ?", "Qu'est-ce que veut dire ce mot ?",
+                              "Que signifie ce mot ?", "Qu'est-ce que ce mot signifie ?"],
                       why="« Vouloir dire » is to mean. « Ça veut dire quoi » is the everyday way; « que veut dire ce mot ? » is more formal."),
             translate("I'm a beginner.", "Je suis débutant.", accept=["Je suis débutante."],
                       why="A woman says « débutante ». No article before it, as with jobs."),
@@ -670,7 +674,7 @@ _LESSONS = [
                   "Someone suggests a plan, so you say yes to it. The other two answer different questions."),
             build("On se retrouve devant la gare ?", "Shall we meet outside the station?", extra=["où"]),
             build("Je t'attends devant le cinéma.", "I'll wait for you outside the cinema.", extra=["te"]),
-            translate("I'm running late.", "Je suis en retard.", accept=["Je vais être en retard."],
+            translate("I'm running late.", "Je suis en retard.", accept=["Je vais être en retard.", "J'ai du retard."],
                       why="« Être en retard »: to be late."),
         ],
         more=[
@@ -789,7 +793,7 @@ LESSONS = extend(_LESSONS, {
     "a1-numbers": (
         [
             section("Counting past sixty", "Compter après soixante",
-                    "70 to 79 are « soixante-dix » to « soixante-dix-neuf », 80 is « quatre-vingts » (with an -s only when nothing follows), "
+                    "70 to 79 are « soixante-dix » to « soixante-dix-neuf », 80 is « quatre-vingts » (with an -s only when no other number follows), "
                     "and 90 to 99 are « quatre-vingt-dix » to « quatre-vingt-dix-neuf ». 71 is « soixante et onze », but 81 is « quatre-vingt-un ».",
                     [
                         ("soixante et onze", "seventy-one"),
@@ -810,8 +814,9 @@ LESSONS = extend(_LESSONS, {
             gap("71, c'est soixante ___ onze.", "71 is seventy-one.", ["et", "-", "plus"], "et",
                 "71 is « soixante et onze », like 21, 31, 41, 51 and 61."),
             gap("Il a ___ ans.", "He's eighty.", ["quatre-vingts", "quatre-vingt", "huitante"], "quatre-vingts",
-                "80 takes an -s when nothing follows. « Huitante » is only used in parts of Switzerland."),
-            translate("What's your number?", "Quel est ton numéro ?", accept=["Quel est votre numéro ?", "C'est quoi ton numéro ?"]),
+                "80 takes an -s when no other number follows. « Huitante » is only used in parts of Switzerland."),
+            translate("What's your number?", "Quel est ton numéro ?",
+                      accept=["Quel est votre numéro ?", "C'est quoi ton numéro ?", "C'est quoi votre numéro ?"]),
         ],
     ),
     "a1-cafe": (
@@ -871,7 +876,7 @@ LESSONS = extend(_LESSONS, {
             reply("Tu aimes cuisiner ?", "Do you like cooking?",
                   ["Oui, j'aime bien.", "Oui, la cuisine.", "Oui, j'ai faim."], "Oui, j'aime bien.",
                   "Yes, I quite like it.", "« J'aime bien » answers the question on its own."),
-            translate("I hate waiting.", "Je déteste attendre."),
+            translate("I hate waiting.", "Je déteste attendre.", accept=["J'ai horreur d'attendre."]),
         ],
     ),
     "a1-time": (
@@ -1079,8 +1084,8 @@ LESSONS = extend(_LESSONS, {
     "a1-market": (
         [
             section("Weights and amounts", "Poids et quantités",
-                    "« Un kilo », « une livre » (half a kilo), « cent grammes », « une tranche » (a slice), « un morceau » (a piece), "
-                    "« une douzaine » (a dozen). All of them are followed by « de ».",
+                    "« Un kilo », « une livre » (half a kilo in France, a pound of 454 g in Québec), « cent grammes », « une tranche » (a slice), "
+                    "« un morceau » (a piece), « une douzaine » (a dozen). All of them are followed by « de ».",
                     [
                         ("Une livre de cerises, s'il vous plaît.", "Half a kilo of cherries, please."),
                         ("Quatre tranches de jambon.", "Four slices of ham."),
@@ -1101,7 +1106,10 @@ LESSONS = extend(_LESSONS, {
             reply("Je vous mets combien de tomates ?", "How many tomatoes shall I give you?",
                   ["Un kilo, s'il vous plaît.", "Oui, merci.", "Elles sont rouges."], "Un kilo, s'il vous plaît.",
                   "A kilo, please.", "The seller asks how many, so you give an amount."),
-            translate("Can I taste it?", "Je peux goûter ?", accept=["Est-ce que je peux goûter ?", "Je peux y goûter ?", "Puis-je goûter ?", "Puis-je y goûter ?"]),
+            translate("Can I taste it?", "Je peux goûter ?",
+                      accept=["Est-ce que je peux goûter ?", "Je peux y goûter ?", "Puis-je goûter ?", "Puis-je y goûter ?",
+                              "Je peux le goûter ?", "Je peux la goûter ?", "Est-ce que je peux le goûter ?",
+                              "Est-ce que je peux la goûter ?", "Je peux en goûter ?"]),
         ],
     ),
 })

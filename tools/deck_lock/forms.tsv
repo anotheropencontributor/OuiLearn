@@ -595,6 +595,7 @@ assurément
 atlantique	
 atome	
 atomes	lx-atome-noun
+atouts	lx-atout-noun
 atrophie	lx-atrophie-noun lx-atrophier-verb
 attacha	lx-attacher-verb
 attache	lx-attacher-verb lx-attache-noun
@@ -2277,6 +2278,7 @@ disparu	lx-disparaitre-verb lx-disparu-adj lx-disparu-noun
 disparue	lx-disparu-adj lx-disparaitre-verb lx-disparu-noun
 dispendieuse	qc-dispendieux
 dispendieux	
+disponibilité	
 disponible	
 disposer	
 disposez	lx-disposer-verb
@@ -2535,6 +2537,7 @@ déluge
 démarche	lx-demarche-noun lx-demarcher-verb
 démarches	lx-demarche-noun
 démenti	lx-dementi-noun lx-dementir-verb
+démission	
 démissionnera	lx-demissionner-verb
 démissionnerait	lx-demissionner-verb
 démissionné	lx-demissionner-verb
@@ -3100,6 +3103,7 @@ fallait	lx-falloir-verb
 falloir	
 fallu	lx-falloir-verb
 fallut	lx-falloir-verb
+fameux	
 familiale	lx-familial-adj
 familiarisé	lx-familiariser-verb
 familier	
@@ -4856,6 +4860,7 @@ mousquetaire
 mousquetaires	lx-mousquetaire-noun
 mousse	lx-mousse-noun lx-mousser-verb
 mousser	
+mouton	
 moutons	lx-mouton-noun
 mouvement	
 mouvements	lx-mouvement-noun
@@ -7050,7 +7055,6 @@ sauf	* lx-sauf-adj
 saugrenu	
 saugrenues	lx-saugrenu-adj
 saules	lx-saule-noun
-saura	lx-savoir-verb
 saurai	lx-savoir-verb
 saurais	lx-savoir-verb
 saurait	lx-savoir-verb
@@ -8001,6 +8005,7 @@ télé
 télégraphe	
 téléphone	lx-telephone-noun lx-telephoner-verb
 téléphoner	
+téléphonerai	lx-telephoner-verb
 téléphonez	lx-telephoner-verb
 téléphoné	lx-telephoner-verb
 téléphonées	lx-telephoner-verb
@@ -8377,6 +8382,7 @@ yoga
 zone	lx-zone-noun lx-zoner-verb
 zéro	
 âge	
+âgé	
 âgées	lx-age-adj
 âme	
 âmes	lx-ame-noun
@@ -8647,6 +8653,7 @@ zéro
 étudié	lx-etudier-verb
 été	lx-etre-verb lx-ete-noun
 étés	lx-ete-noun
+évacuez	lx-evacuer-verb
 évanouissaient	lx-evanouir-verb
 éveilla	lx-eveiller-verb
 éveillait	lx-eveiller-verb

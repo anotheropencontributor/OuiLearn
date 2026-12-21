@@ -740,7 +740,7 @@
     {
      "title": "Counting past sixty",
      "title_fr": "Compter après soixante",
-     "text": "70 to 79 are « soixante-dix » to « soixante-dix-neuf », 80 is « quatre-vingts » (with an -s only when nothing follows), and 90 to 99 are « quatre-vingt-dix » to « quatre-vingt-dix-neuf ». 71 is « soixante et onze », but 81 is « quatre-vingt-un ».",
+     "text": "70 to 79 are « soixante-dix » to « soixante-dix-neuf », 80 is « quatre-vingts » (with an -s only when no other number follows), and 90 to 99 are « quatre-vingt-dix » to « quatre-vingt-dix-neuf ». 71 is « soixante et onze », but 81 is « quatre-vingt-un ».",
      "examples": [
       {
        "fr": "soixante et onze",
@@ -863,7 +863,10 @@
      "accept": [
       "Ça coûte combien ?",
       "Combien ça coûte ?",
-      "Ça fait combien ?"
+      "Ça fait combien ?",
+      "Combien est-ce que ça coûte ?",
+      "Combien est-ce ?",
+      "Ça vaut combien ?"
      ]
     },
     {
@@ -888,7 +891,7 @@
       "huitante"
      ],
      "answer": "quatre-vingts",
-     "why": "80 takes an -s when nothing follows. « Huitante » is only used in parts of Switzerland."
+     "why": "80 takes an -s when no other number follows. « Huitante » is only used in parts of Switzerland."
     },
     {
      "type": "translate",
@@ -896,7 +899,8 @@
      "answer": "Quel est ton numéro ?",
      "accept": [
       "Quel est votre numéro ?",
-      "C'est quoi ton numéro ?"
+      "C'est quoi ton numéro ?",
+      "C'est quoi votre numéro ?"
      ]
     }
    ],
@@ -1329,7 +1333,10 @@
     {
      "type": "translate",
      "en": "I hate waiting.",
-     "answer": "Je déteste attendre."
+     "answer": "Je déteste attendre.",
+     "accept": [
+      "J'ai horreur d'attendre."
+     ]
     }
    ],
    "situations": [
@@ -1880,7 +1887,10 @@
     {
      "type": "translate",
      "en": "See you on Saturday!",
-     "answer": "À samedi !"
+     "answer": "À samedi !",
+     "accept": [
+      "On se voit samedi !"
+     ]
     },
     {
      "type": "gap",
@@ -2199,7 +2209,7 @@
    "title_fr": "Décrire son logement",
    "goal": "Say where you live and what's in your home.",
    "goal_fr": "Dire où l'on habite et décrire son logement.",
-   "tip": "« Il y a » means both 'there is' and 'there are'. An « appartement » with three rooms is a « trois-pièces » in France; in Québec, people count rooms differently and say « un quatre et demie ». Floors start at « le rez-de-chaussée » (ground floor), so « le premier étage » is one floor up. In Québec, « le premier étage » often means the ground floor itself.",
+   "tip": "« Il y a » means both 'there is' and 'there are'. An « appartement » with three main rooms, not counting the kitchen and bathroom, is a « trois-pièces » in France; in Québec, people count rooms differently and say « un quatre et demie ». Floors start at « le rez-de-chaussée » (ground floor), so « le premier étage » is one floor up. In Québec, « le premier étage » often means the ground floor itself.",
    "words": [
     "lx-appartement-noun",
     "lx-maison-noun",
@@ -2667,7 +2677,7 @@
     {
      "title": "Weights and amounts",
      "title_fr": "Poids et quantités",
-     "text": "« Un kilo », « une livre » (half a kilo), « cent grammes », « une tranche » (a slice), « un morceau » (a piece), « une douzaine » (a dozen). All of them are followed by « de ».",
+     "text": "« Un kilo », « une livre » (half a kilo in France, a pound of 454 g in Québec), « cent grammes », « une tranche » (a slice), « un morceau » (a piece), « une douzaine » (a dozen). All of them are followed by « de ».",
      "examples": [
       {
        "fr": "Une livre de cerises, s'il vous plaît.",
@@ -2789,7 +2799,10 @@
      "answer": "Je prends ça.",
      "accept": [
       "Je prends celui-là.",
-      "Je prends celle-là."
+      "Je prends celle-là.",
+      "Je le prends.",
+      "Je la prends.",
+      "Je vais prendre ça."
      ]
     },
     {
@@ -2825,7 +2838,12 @@
       "Est-ce que je peux goûter ?",
       "Je peux y goûter ?",
       "Puis-je goûter ?",
-      "Puis-je y goûter ?"
+      "Puis-je y goûter ?",
+      "Je peux le goûter ?",
+      "Je peux la goûter ?",
+      "Est-ce que je peux le goûter ?",
+      "Est-ce que je peux la goûter ?",
+      "Je peux en goûter ?"
      ]
     }
    ],
@@ -3043,7 +3061,9 @@
      "en": "We live near the station.",
      "answer": "Nous habitons près de la gare.",
      "accept": [
-      "On habite près de la gare."
+      "On habite près de la gare.",
+      "Nous vivons près de la gare.",
+      "On vit près de la gare."
      ],
      "why": "Regular -er verbs take -ons with « nous » (nous habitons) and -e with « on » (on habite)."
     }
@@ -3250,7 +3270,11 @@
       "Qu'est-ce que ce mot veut dire ?",
       "Que veut dire ce mot ?",
       "Ce mot veut dire quoi ?",
-      "Qu'est-ce que ça veut dire, ce mot ?"
+      "Qu'est-ce que ça veut dire, ce mot ?",
+      "Ce mot, ça veut dire quoi ?",
+      "Qu'est-ce que veut dire ce mot ?",
+      "Que signifie ce mot ?",
+      "Qu'est-ce que ce mot signifie ?"
      ],
      "why": "« Vouloir dire » is to mean. « Ça veut dire quoi » is the everyday way; « que veut dire ce mot ? » is more formal."
     },
@@ -3673,7 +3697,8 @@
      "en": "I'm running late.",
      "answer": "Je suis en retard.",
      "accept": [
-      "Je vais être en retard."
+      "Je vais être en retard.",
+      "J'ai du retard."
      ],
      "why": "« Être en retard »: to be late."
     }
@@ -4111,7 +4136,10 @@
      "accept": [
       "Le magasin ouvre quand ?",
       "Quand ouvre le magasin ?",
-      "Quand le magasin ouvre-t-il ?"
+      "Quand le magasin ouvre-t-il ?",
+      "À quelle heure ouvre le magasin ?",
+      "À quelle heure est-ce que le magasin ouvre ?",
+      "Le magasin ouvre à quelle heure ?"
      ]
     },
     {
@@ -4351,7 +4379,8 @@
      "en": "Let's go!",
      "answer": "Allons-y !",
      "accept": [
-      "On y va !"
+      "On y va !",
+      "C'est parti !"
      ]
     },
     {
@@ -4573,6 +4602,10 @@
      "type": "translate",
      "en": "An old man.",
      "answer": "Un vieil homme.",
+     "accept": [
+      "Un vieux monsieur.",
+      "Un homme âgé."
+     ],
      "why": "Before a masculine noun starting with a vowel or a silent h, vieux becomes vieil."
     }
    ],
@@ -5573,7 +5606,7 @@
      "en": "I'll have the fish.",
      "choices": [
       "prendre",
-      "manger",
+      "boire",
       "avoir pris"
      ],
      "answer": "prendre",
@@ -5819,7 +5852,8 @@
      "en": "I have a temperature.",
      "answer": "J'ai de la fièvre.",
      "accept": [
-      "J'ai de la température."
+      "J'ai de la température.",
+      "Je fais de la fièvre."
      ]
     }
    ],
@@ -6476,7 +6510,9 @@
      "answer": "Vous avez une chambre pour deux nuits ?",
      "accept": [
       "Avez-vous une chambre pour deux nuits ?",
-      "Est-ce que vous avez une chambre pour deux nuits ?"
+      "Est-ce que vous avez une chambre pour deux nuits ?",
+      "Auriez-vous une chambre pour deux nuits ?",
+      "Vous auriez une chambre pour deux nuits ?"
      ]
     }
    ],
@@ -6611,7 +6647,7 @@
      "choices": [
       "dit",
       "plaît",
-      "va"
+      "fait"
      ],
      "answer": "dit",
      "why": "« Ça te dit de… ? » means do you fancy…?"
@@ -7481,7 +7517,8 @@
      "answer": "C'est de la part de qui ?",
      "accept": [
       "Qui est à l'appareil ?",
-      "C'est qui ?"
+      "C'est qui ?",
+      "Qui appelle ?"
      ]
     }
    ],
@@ -8087,7 +8124,11 @@
       "C'est combien, le loyer ?",
       "Combien coûte le loyer ?",
       "Le loyer, c'est combien ?",
-      "Quel est le montant du loyer ?"
+      "Quel est le montant du loyer ?",
+      "Quel est le loyer ?",
+      "Combien est le loyer ?",
+      "Le loyer est à combien ?",
+      "Il est de combien, le loyer ?"
      ],
      "why": "« Le loyer » is the rent you pay each month."
     }
@@ -8499,7 +8540,11 @@
       "Je vais t'appeler demain.",
       "Je vais vous appeler demain.",
       "Je t'appellerai demain.",
-      "Je vous appellerai demain."
+      "Je vous appellerai demain.",
+      "Je te téléphone demain.",
+      "Je vous téléphone demain.",
+      "Je te téléphonerai demain.",
+      "Je vous téléphonerai demain."
      ]
     }
    ],
@@ -8722,7 +8767,8 @@
      "accept": [
       "Le film que j'ai vu était super.",
       "Le film que j'ai regardé était génial.",
-      "Le film que j'ai regardé était super."
+      "Le film que j'ai regardé était super.",
+      "Le film que j'ai vu était excellent."
      ]
     }
    ],
@@ -8933,7 +8979,10 @@
     {
      "type": "translate",
      "en": "It's Paul's car.",
-     "answer": "C'est la voiture de Paul."
+     "answer": "C'est la voiture de Paul.",
+     "accept": [
+      "C'est l'auto de Paul."
+     ]
     }
    ],
    "mistakes": [
@@ -9150,7 +9199,8 @@
      "en": "She doesn't live here any more.",
      "answer": "Elle n'habite plus ici.",
      "accept": [
-      "Elle habite plus ici."
+      "Elle habite plus ici.",
+      "Elle ne vit plus ici."
      ]
     }
    ],
@@ -9353,7 +9403,10 @@
      "answer": "Je dois travailler demain.",
      "accept": [
       "Il faut que je travaille demain.",
-      "Demain, je dois travailler."
+      "Demain, je dois travailler.",
+      "Demain, il faut que je travaille.",
+      "Je suis obligé de travailler demain.",
+      "Je suis obligée de travailler demain."
      ],
      "why": "« Devoir » + infinitive: je dois travailler."
     },
@@ -9576,7 +9629,9 @@
      "accept": [
       "Je suis arrivée il y a deux jours.",
       "Il y a deux jours que je suis arrivé.",
-      "Il y a deux jours que je suis arrivée."
+      "Il y a deux jours que je suis arrivée.",
+      "Ça fait deux jours que je suis arrivé.",
+      "Ça fait deux jours que je suis arrivée."
      ],
      "why": "Ago is « il y a », after the passé composé."
     }
@@ -9793,7 +9848,8 @@
      "en": "There was no internet.",
      "answer": "Il n'y avait pas d'internet.",
      "accept": [
-      "Il n'y avait pas internet."
+      "Il n'y avait pas internet.",
+      "Internet n'existait pas."
      ]
     }
    ],
@@ -10009,7 +10065,9 @@
      "en": "I met my wife when I was twenty.",
      "answer": "J'ai rencontré ma femme quand j'avais vingt ans.",
      "accept": [
-      "J'ai rencontré ma femme quand j'avais 20 ans."
+      "J'ai rencontré ma femme quand j'avais 20 ans.",
+      "J'ai rencontré ma femme à vingt ans.",
+      "J'ai rencontré ma femme à 20 ans."
      ]
     }
    ],
@@ -10177,11 +10235,11 @@
      "en": "I don't think he's right.",
      "choices": [
       "ait",
-      "a",
-      "aura"
+      "aies",
+      "avoir"
      ],
      "answer": "ait",
-     "why": "A negative « penser que » usually takes the subjunctive: qu'il ait."
+     "why": "A negative « penser que » usually takes the subjunctive: qu'il ait. In conversation you'll also hear « qu'il a »."
     },
     {
      "type": "reply",
@@ -10219,7 +10277,9 @@
      "accept": [
       "Je crois que tu as raison.",
       "Je pense que vous avez raison.",
-      "Je trouve que tu as raison."
+      "Je trouve que tu as raison.",
+      "Je crois que vous avez raison.",
+      "Je trouve que vous avez raison."
      ]
     }
    ],
@@ -10622,7 +10682,9 @@
      "en": "You should rest.",
      "answer": "Tu devrais te reposer.",
      "accept": [
-      "Vous devriez vous reposer."
+      "Vous devriez vous reposer.",
+      "Il faudrait que tu te reposes.",
+      "Il faudrait que vous vous reposiez."
      ]
     }
    ],
@@ -10823,7 +10885,10 @@
      "en": "We'll see.",
      "answer": "On verra.",
      "accept": [
-      "Nous verrons."
+      "Nous verrons.",
+      "On va voir.",
+      "Nous allons voir.",
+      "On verra bien."
      ]
     }
    ],
@@ -11223,7 +11288,8 @@
      "en": "What are your strengths?",
      "answer": "Quels sont vos points forts ?",
      "accept": [
-      "Quelles sont vos forces ?"
+      "Quelles sont vos forces ?",
+      "Quels sont vos atouts ?"
      ]
     }
    ],
@@ -11456,7 +11522,11 @@
      "accept": [
       "Il faut que nous parlions.",
       "On doit parler.",
-      "Nous devons parler."
+      "Nous devons parler.",
+      "Il faut qu'on se parle.",
+      "On doit se parler.",
+      "On a besoin de parler.",
+      "Nous avons besoin de parler."
      ],
      "why": "« Il faut que » + subjunctive. With « on », the subjunctive of parler is « qu'on parle »."
     }
@@ -12118,7 +12188,10 @@
     {
      "type": "translate",
      "en": "I often think about it.",
-     "answer": "J'y pense souvent."
+     "answer": "J'y pense souvent.",
+     "accept": [
+      "Je pense souvent à ça."
+     ]
     }
    ],
    "mistakes": [
@@ -12340,7 +12413,7 @@
    "title_fr": "Écrire un courriel poli",
    "goal": "Open, structure and close a formal email.",
    "goal_fr": "Commencer, structurer et terminer un courriel formel.",
-   "tip": "Formal French emails open with « Madame, Monsieur, » or « Bonjour Madame Dupont, » and close with a set formula. « Cordialement » is the standard neutral sign-off; « Bien cordialement » is slightly warmer. Letters use longer formulas such as « Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées ». In France, « mail » or « e-mail » is common; Québec uses « courriel ».",
+   "tip": "Formal French emails open with « Madame, Monsieur, » or « Bonjour Madame Dupont, » and close with a set formula. « Cordialement » is the standard neutral sign-off; « Bien cordialement » is slightly warmer. Letters use longer formulas such as « Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées ». In France, « mail » or « e-mail » is common; Québec uses « courriel ».",
    "words": [
     "courriel",
     "lx-message-noun",
@@ -12477,11 +12550,11 @@
      "en": "I remain at your disposal for any questions.",
      "choices": [
       "disposition",
-      "service",
-      "écoute"
+      "disponibilité",
+      "attention"
      ],
      "answer": "disposition",
-     "why": "« Je reste à votre disposition » is the set phrase."
+     "why": "« Je reste à votre disposition » is the set phrase. « À votre écoute » is said too."
     },
     {
      "type": "reply",
@@ -12964,7 +13037,9 @@
       "Je voudrais un remboursement.",
       "J'aimerais être remboursé.",
       "J'aimerais être remboursée.",
-      "J'aimerais un remboursement."
+      "J'aimerais un remboursement.",
+      "Je voudrais me faire rembourser.",
+      "J'aimerais me faire rembourser."
      ],
      "why": "« Être remboursé » is to get your money back. A woman says « remboursée »."
     }
@@ -13103,7 +13178,7 @@
       "commencer"
      ],
      "answer": "ouvrir",
-     "why": "You « ouvrir » an account, as in English. « Faire un compte » isn't said, and « commencer » is to begin."
+     "why": "You « ouvrir » an account, as in English. « Faire un compte » isn't said for a bank account, and « commencer » is to begin."
     },
     {
      "type": "gap",
@@ -13379,7 +13454,9 @@
       "De quoi parle-t-il ?",
       "De quoi parle-t-elle ?",
       "De quoi il s'agit ?",
-      "Il s'agit de quoi ?"
+      "Il s'agit de quoi ?",
+      "De quoi est-ce que ça parle ?",
+      "De quoi s'agit-il ?"
      ],
      "why": "« Parler de » with « ça » is the everyday way to ask."
     }
@@ -13641,7 +13718,7 @@
      ],
      "answer": "Une centaine, à peu près.",
      "en": "About a hundred, roughly.",
-     "why": "« Une centaine » is a rough hundred. « Cent » is a number, not a noun, so « une cent » isn't French, and « le centième » is the hundredth."
+     "why": "« Une centaine » is a rough hundred. « Cent » is a number, not a noun, so « une cent » can't mean about a hundred, and « le centième » is the hundredth."
     },
     {
      "type": "build",
@@ -13880,7 +13957,9 @@
      "answer": "Je vous en prie.",
      "accept": [
       "Je t'en prie.",
-      "De rien."
+      "De rien.",
+      "Il n'y a pas de quoi.",
+      "Pas de quoi."
      ]
     }
    ],
@@ -13969,7 +14048,7 @@
     {
      "title": "Not every -ing",
      "title_fr": "Pas toujours -ing",
-     "text": "English -ing is often not a gérondif in French. After a preposition or as a subject, French uses the infinitive; for something going on right now, the present or « être en train de ».",
+     "text": "English -ing is often not a gérondif in French. After a preposition other than « en », or as a subject, French uses the infinitive; for something going on right now, the present or « être en train de ».",
      "examples": [
       {
        "fr": "Merci de m'avoir aidé.",
@@ -14096,7 +14175,8 @@
      "en": "I learned French by reading.",
      "answer": "J'ai appris le français en lisant.",
      "accept": [
-      "J'ai appris le français en lisant des livres."
+      "J'ai appris le français en lisant des livres.",
+      "C'est en lisant que j'ai appris le français."
      ]
     }
    ],
@@ -14487,7 +14567,8 @@
      "answer": "Je ne sais pas où elle habite.",
      "accept": [
       "Je sais pas où elle habite.",
-      "Je ne sais pas où elle vit."
+      "Je ne sais pas où elle vit.",
+      "J'ignore où elle habite."
      ],
      "why": "No inversion and no « est-ce que » after « je ne sais pas où »."
     }
@@ -15136,7 +15217,10 @@
      "en": "In short, it's a good idea.",
      "answer": "Bref, c'est une bonne idée.",
      "accept": [
-      "En bref, c'est une bonne idée."
+      "En bref, c'est une bonne idée.",
+      "En somme, c'est une bonne idée.",
+      "En résumé, c'est une bonne idée.",
+      "Pour résumer, c'est une bonne idée."
      ]
     }
    ],
@@ -15943,11 +16027,11 @@
      "en": "What good news!",
      "choices": [
       "bonne",
-      "belle",
-      "grande"
+      "bon",
+      "bien"
      ],
      "answer": "bonne",
-     "why": "Good news is « une bonne nouvelle »."
+     "why": "Good news is « une bonne nouvelle ». « Belle » would work too: « quelle belle nouvelle ! »."
     },
     {
      "type": "reply",
@@ -15999,7 +16083,9 @@
       "Tu rigoles ?",
       "Vous plaisantez ?",
       "Tu blagues ?",
-      "Vous rigolez ?"
+      "Vous rigolez ?",
+      "Vous blaguez ?",
+      "C'est une blague ?"
      ]
     }
    ],
@@ -16403,7 +16489,9 @@
      "en": "Who's taking care of it?",
      "answer": "Qui s'en occupe ?",
      "accept": [
-      "Qui s'en charge ?"
+      "Qui s'en charge ?",
+      "Qui est-ce qui s'en occupe ?",
+      "Qui s'occupe de ça ?"
      ]
     }
    ],
@@ -16608,7 +16696,11 @@
      "accept": [
       "C'est pas terrible.",
       "Ce n'est pas génial.",
-      "C'est pas génial."
+      "C'est pas génial.",
+      "Ce n'est pas super.",
+      "C'est pas super.",
+      "Ce n'est pas fameux.",
+      "C'est pas fameux."
      ]
     }
    ],
@@ -17224,7 +17316,9 @@
      "accept": [
       "Racontez !",
       "Raconte-moi !",
-      "Racontez-moi !"
+      "Racontez-moi !",
+      "Dis-moi !",
+      "Dites-moi !"
      ]
     }
    ],
@@ -17368,8 +17462,8 @@
      "en": "Wrap up, it's freezing cold.",
      "choices": [
       "canard",
-      "loup",
-      "chien"
+      "mouton",
+      "poule"
      ],
      "answer": "canard",
      "why": "« Un froid de canard » is bitter cold."
@@ -17609,7 +17703,7 @@
      "choices": [
       "dit",
       "plaît",
-      "va"
+      "fait"
      ],
      "answer": "dit",
      "why": "« Ça te dit ? » is how friends ask if you feel like it."
@@ -17644,8 +17738,8 @@
      "en": "You've come at just the right moment, I needed help.",
      "choices": [
       "pic",
-      "point",
-      "temps"
+      "coup",
+      "moment"
      ],
      "answer": "pic",
      "why": "« Tomber à pic » or « arriver à pic » means at the perfect moment."
@@ -17709,7 +17803,8 @@
      "en": "That rings a bell.",
      "answer": "Ça me dit quelque chose.",
      "accept": [
-      "Ça me dit quelque chose !"
+      "Ça me dit quelque chose !",
+      "Ça me rappelle quelque chose."
      ]
     }
    ],
@@ -17914,7 +18009,9 @@
      "answer": "Le ministre aurait démissionné.",
      "accept": [
       "La ministre aurait démissionné.",
-      "Selon certaines sources, le ministre aurait démissionné."
+      "Selon certaines sources, le ministre aurait démissionné.",
+      "Le ministre aurait donné sa démission.",
+      "La ministre aurait donné sa démission."
      ],
      "why": "The past conditional, « aurait démissionné », says it hasn't been confirmed."
     }
@@ -17943,7 +18040,7 @@
    "title_fr": "Écrire une lettre de motivation et une lettre formelle",
    "goal": "Open, structure and close a formal letter, such as a job application.",
    "goal_fr": "Ouvrir, construire et terminer une lettre formelle, par exemple une candidature.",
-   "tip": "A formal letter opens with « Madame, Monsieur, » when you don't know who will read it, and gives the subject after « Objet : ». A cover letter is « une lettre de motivation » in France and usually « une lettre de présentation » in Québec. French letters end with a set formula that repeats the opening, such as « Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées ». « Recevez, Madame, Monsieur, mes salutations distinguées » is a shorter one used in both places.",
+   "tip": "A formal letter opens with « Madame, Monsieur, » when you don't know who will read it, and gives the subject after « Objet : ». A cover letter is « une lettre de motivation » in France and usually « une lettre de présentation » in Québec. French letters end with a set formula that repeats the opening, such as « Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées ». « Recevez, Madame, Monsieur, mes salutations distinguées » is a shorter one used in both places.",
    "words": [
     "lx-lettre-noun",
     "lx-motivation-noun",
@@ -18009,7 +18106,7 @@
      "text": "The closing repeats the opening exactly (« Madame, » or « Monsieur, » or both). « Salutations distinguées » is neutral and safe. In an email, « Cordialement » is enough in France; in Québec, « Salutations » or « Bonne journée » often end a work email.",
      "examples": [
       {
-       "fr": "Je vous prie d'agréer, Madame, l'expression de mes salutations distinguées.",
+       "fr": "Je vous prie d'agréer, Madame, mes salutations distinguées.",
        "en": "Yours sincerely (to a woman)."
       },
       {
@@ -18075,7 +18172,7 @@
      "en": "I would be happy to attend an interview.",
      "choices": [
       "disposition",
-      "service",
+      "disponibilité",
       "attente"
      ],
      "answer": "disposition",
@@ -18083,7 +18180,7 @@
     },
     {
      "type": "gap",
-     "fr": "Je vous prie ___, Madame, l'expression de mes salutations distinguées.",
+     "fr": "Je vous prie ___, Madame, mes salutations distinguées.",
      "en": "Yours sincerely.",
      "choices": [
       "d'agréer",
@@ -18108,7 +18205,7 @@
     },
     {
      "type": "build",
-     "en": "I am writing to you.",
+     "en": "I am taking the liberty of writing to you.",
      "answer": "Je me permets de vous écrire.",
      "extra": [
       "autorise"
@@ -18550,7 +18647,8 @@
      "answer": "La raison pour laquelle j'appelle est simple.",
      "accept": [
       "La raison pour laquelle je vous appelle est simple.",
-      "La raison pour laquelle je t'appelle est simple."
+      "La raison pour laquelle je t'appelle est simple.",
+      "La raison de mon appel est simple."
      ]
     }
    ],
@@ -20173,8 +20271,8 @@
      "en": "Stop beating about the bush and tell me the truth.",
      "choices": [
       "pot",
-      "sujet",
-      "problème"
+      "bol",
+      "vase"
      ],
      "answer": "pot",
      "why": "« Tourner autour du pot » is the idiom."
@@ -20391,8 +20489,8 @@
      "en": "Provided, of course, the resources follow.",
      "choices": [
       "faut",
-      "faudrait",
-      "fallait"
+      "doit",
+      "peut"
      ],
      "answer": "faut",
      "why": "« Encore faut-il que » + subjunctive adds a condition that may not be met."
@@ -20627,7 +20725,8 @@
      "answer": "Je vous remercie de votre attention.",
      "accept": [
       "Merci de votre attention.",
-      "Merci pour votre attention."
+      "Merci pour votre attention.",
+      "Je vous remercie pour votre attention."
      ]
     }
    ],
@@ -21426,7 +21525,8 @@
      "answer": "En cas d'incendie, quittez le bâtiment.",
      "accept": [
       "En cas d'incendie, sortez du bâtiment.",
-      "En cas d'incendie, quitter le bâtiment."
+      "En cas d'incendie, quitter le bâtiment.",
+      "En cas d'incendie, évacuez le bâtiment."
      ]
     }
    ]
@@ -21993,7 +22093,7 @@
      "en": "We lost the final, I'm gutted.",
      "choices": [
       "seum",
-      "cafard",
+      "relou",
       "moral"
      ],
      "answer": "seum",
@@ -22048,7 +22148,8 @@
      "accept": [
       "Ça me soûle.",
       "Ça me gonfle.",
-      "Ça me rend dingue."
+      "Ça me rend dingue.",
+      "Ça me prend la tête."
      ]
     }
    ],
@@ -22186,11 +22287,11 @@
      "en": "I'm looking for someone who can speak Chinese.",
      "choices": [
       "sache",
-      "sait",
-      "saura"
+      "saches",
+      "savoir"
      ],
      "answer": "sache",
-     "why": "The person may not exist, so the subjunctive."
+     "why": "The person may not exist, so careful French uses the subjunctive. You'll also hear « qui sait »."
     },
     {
      "type": "gap",
@@ -22211,7 +22312,7 @@
      "choices": [
       "sait",
       "sache",
-      "saurait"
+      "savoir"
      ],
      "answer": "sait",
      "why": "This person exists, so the indicative."
@@ -22684,7 +22785,12 @@
       "Veuillez nous répondre dans les meilleurs délais.",
       "Merci de nous répondre dans les meilleurs délais.",
       "Veuillez répondre le plus rapidement possible.",
-      "Veuillez répondre le plus tôt possible."
+      "Veuillez répondre le plus tôt possible.",
+      "Veuillez répondre dès que possible.",
+      "Merci de répondre dès que possible.",
+      "Merci de nous répondre dès que possible.",
+      "Veuillez répondre au plus vite.",
+      "Merci de répondre au plus vite."
      ],
      "why": "« Veuillez » + infinitive and « dans les meilleurs délais » are the official way to say it."
     }
@@ -22807,8 +22913,8 @@
     },
     {
      "speaker": "Sarah",
-     "fr": "L'article écrit « prétend », et il souligne que le chantier a déjà un an de retard.",
-     "en": "The article says 'claims', and it stresses that the works are already a year behind."
+     "fr": "Le journal écrit « prétend », et il souligne que le chantier a déjà un an de retard.",
+     "en": "The paper says 'claims', and it stresses that the works are already a year behind."
     },
     {
      "speaker": "Olivier",
@@ -24430,7 +24536,8 @@
      "en": "I remember.",
      "answer": "Je me souviens.",
      "accept": [
-      "Je m'en souviens."
+      "Je m'en souviens.",
+      "Je me rappelle."
      ],
      "why": "Québec's motto: « Je me souviens »."
     }
@@ -25182,7 +25289,7 @@
      "choices": [
       "sera-t-il",
       "il sera",
-      "qu'il sera"
+      "que sera-t-il"
      ],
      "answer": "sera-t-il",
      "why": "Straight after « peut-être », careful French inverts the subject. Without inversion you need « que »: « peut-être qu'il sera en retard »."

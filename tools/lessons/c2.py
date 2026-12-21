@@ -301,7 +301,8 @@ LESSONS = [
                   "After him, the flood!", "« Après nous, le déluge », turned to « lui », mocks someone who doesn't care what comes next."),
             build("Le cœur a ses raisons que la raison ne connaît point.", "The heart has its reasons that reason knows nothing of.", extra=["sait"]),
             build("Après nous, le déluge.", "After us, the flood.", extra=["pluie"]),
-            translate("I remember.", "Je me souviens.", accept=["Je m'en souviens."], why="Québec's motto: « Je me souviens »."),
+            translate("I remember.", "Je me souviens.", accept=["Je m'en souviens.", "Je me rappelle."],
+                      why="Québec's motto: « Je me souviens »."),
         ],
         more=[
             section("From history and philosophy", "Histoire et philosophie",

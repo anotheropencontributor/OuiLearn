@@ -37,7 +37,7 @@ LESSONS = [
                   "Yes, I used to swim.", "A childhood habit takes the imparfait."),
             build("Quand j'étais petit, j'habitais à la campagne.", "When I was little, I lived in the country.", extra=["ai"]),
             build("J'avais peur du noir.", "I was afraid of the dark.", extra=["étais"]),
-            translate("There was no internet.", "Il n'y avait pas d'internet.", accept=["Il n'y avait pas internet."]),
+            translate("There was no internet.", "Il n'y avait pas d'internet.", accept=["Il n'y avait pas internet.", "Internet n'existait pas."]),
         ],
         more=[
             section("Then and now", "Avant et maintenant",
@@ -95,7 +95,9 @@ LESSONS = [
                   "I was walking and I fell.", "Background in the imparfait, the event in the passé composé."),
             build("Je dormais quand le téléphone a sonné.", "I was asleep when the phone rang.", extra=["sonnait"]),
             build("Tout à coup, la lumière s'est éteinte.", "Suddenly the light went out.", extra=["éteignait"]),
-            translate("I met my wife when I was twenty.", "J'ai rencontré ma femme quand j'avais vingt ans.", accept=["J'ai rencontré ma femme quand j'avais 20 ans."]),
+            translate("I met my wife when I was twenty.", "J'ai rencontré ma femme quand j'avais vingt ans.",
+                      accept=["J'ai rencontré ma femme quand j'avais 20 ans.", "J'ai rencontré ma femme à vingt ans.",
+                              "J'ai rencontré ma femme à 20 ans."]),
         ],
         more=[
             section("Linking a story", "Enchaîner un récit",
@@ -144,14 +146,16 @@ LESSONS = [
                 "The fixed phrase is « à mon avis »."),
             gap("Qu'est-ce que tu ___ penses ?", "What do you think about it?", ["en", "y", "le"], "en",
                 "« Penser de » something becomes « en penser »."),
-            gap("Je ne pense pas qu'il ___ raison.", "I don't think he's right.", ["ait", "a", "aura"], "ait",
-                "A negative « penser que » usually takes the subjunctive: qu'il ait."),
+            gap("Je ne pense pas qu'il ___ raison.", "I don't think he's right.", ["ait", "aies", "avoir"], "ait",
+                "A negative « penser que » usually takes the subjunctive: qu'il ait. In conversation you'll also hear « qu'il a »."),
             reply("Tu aimes ce quartier ?", "Do you like this neighbourhood?",
                   ["Oui, je le trouve très agréable.", "Oui, je le pense.", "Oui, à mon avis de lui."], "Oui, je le trouve très agréable.",
                   "Yes, I find it very pleasant.", "« Trouver » + adjective gives an opinion from experience."),
             build("Je trouve que ce film est trop long.", "I think this film is too long.", extra=["soit"]),
             build("Qu'est-ce que tu en penses ?", "What do you think about it?", extra=["de"]),
-            translate("I think you're right.", "Je pense que tu as raison.", accept=["Je crois que tu as raison.", "Je pense que vous avez raison.", "Je trouve que tu as raison."]),
+            translate("I think you're right.", "Je pense que tu as raison.",
+                      accept=["Je crois que tu as raison.", "Je pense que vous avez raison.", "Je trouve que tu as raison.",
+                              "Je crois que vous avez raison.", "Je trouve que vous avez raison."]),
         ],
         more=[
             section("Strong and weak opinions", "Avis forts et nuancés",
@@ -261,7 +265,8 @@ LESSONS = [
                   "You should take a break.", "Advice takes the conditional « tu devrais »."),
             build("À ta place, je dirais la vérité.", "If I were you, I'd tell the truth.", extra=["dis"]),
             build("Je te conseille de réserver à l'avance.", "I'd advise you to book in advance.", extra=["à"]),
-            translate("You should rest.", "Tu devrais te reposer.", accept=["Vous devriez vous reposer."]),
+            translate("You should rest.", "Tu devrais te reposer.",
+                      accept=["Vous devriez vous reposer.", "Il faudrait que tu te reposes.", "Il faudrait que vous vous reposiez."]),
         ],
         more=[
             section("Warnings", "Mettre en garde",
@@ -315,7 +320,7 @@ LESSONS = [
                   "Yes, I'll come with Léa.", "The question is in the future, so is the answer."),
             build("Quand je serai à Paris, je t'écrirai.", "When I'm in Paris, I'll write to you.", extra=["suis"]),
             build("Je te promets que je viendrai.", "I promise you I'll come.", extra=["viens"]),
-            translate("We'll see.", "On verra.", accept=["Nous verrons."]),
+            translate("We'll see.", "On verra.", accept=["Nous verrons.", "On va voir.", "Nous allons voir.", "On verra bien."]),
         ],
         more=[
             section("Predictions and hypotheses", "Prévisions et hypothèses",
@@ -425,7 +430,7 @@ LESSONS = [
                   "I'm sometimes too much of a perfectionist.", "A classic, honest-sounding answer."),
             build("J'aime travailler en équipe.", "I like working in a team.", extra=["dans"]),
             build("Pourquoi voulez-vous ce poste ?", "Why do you want this job?", extra=["la"]),
-            translate("What are your strengths?", "Quels sont vos points forts ?", accept=["Quelles sont vos forces ?"]),
+            translate("What are your strengths?", "Quels sont vos points forts ?", accept=["Quelles sont vos forces ?", "Quels sont vos atouts ?"]),
         ],
         more=[
             section("Your skills", "Vos compétences",
@@ -601,7 +606,7 @@ LESSONS = [
                   "Yes, I'd like a bit.", "« De la salade » is a quantity, so « en »."),
             build("On en parle demain ?", "Shall we talk about it tomorrow?", extra=["y"]),
             build("Je vais en acheter.", "I'll go and buy some.", extra=["y"]),
-            translate("I often think about it.", "J'y pense souvent."),
+            translate("I often think about it.", "J'y pense souvent.", accept=["Je pense souvent à ça."]),
         ],
         more=[
             section("Fixed expressions", "Les expressions figées",
@@ -691,7 +696,7 @@ LESSONS = [
         "Commencer, structurer et terminer un courriel formel.",
         "Formal French emails open with « Madame, Monsieur, » or « Bonjour Madame Dupont, » and close with a set formula. "
         "« Cordialement » is the standard neutral sign-off; « Bien cordialement » is slightly warmer. Letters use longer formulas such as "
-        "« Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées ». In France, « mail » or « e-mail » is common; "
+        "« Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées ». In France, « mail » or « e-mail » is common; "
         "Québec uses « courriel ».",
         "courriel message répondre envoyer sujet attente salutation",
         [
@@ -713,8 +718,8 @@ LESSONS = [
                 "« Ci-joint » is the fixed term for attached."),
             gap("Je vous écris au ___ de votre annonce.", "I'm writing about your advert.", ["sujet", "propos", "regard"], "sujet",
                 "« Au sujet de » means about, regarding."),
-            gap("Je reste à votre ___ pour toute question.", "I remain at your disposal for any questions.", ["disposition", "service", "écoute"], "disposition",
-                "« Je reste à votre disposition » is the set phrase."),
+            gap("Je reste à votre ___ pour toute question.", "I remain at your disposal for any questions.", ["disposition", "disponibilité", "attention"], "disposition",
+                "« Je reste à votre disposition » is the set phrase. « À votre écoute » is said too."),
             reply("Merci pour votre réponse rapide.", "Thank you for your quick reply.",
                   ["Je vous en prie.", "De rien, mec.", "Bisous."], "Je vous en prie.",
                   "You're welcome.", "In a formal email, « je vous en prie » is the polite answer to a thank-you."),
@@ -843,8 +848,9 @@ LESSONS = [
             build("Est-ce que je peux changer mon billet ?", "Can I change my ticket?", extra=["tourner"]),
             build("Le train a une heure de retard.", "The train is an hour late.", extra=["est"]),
             translate("I'd like a refund.", "Je voudrais être remboursé.",
-                      accept=["Je voudrais être remboursée.", "Je voudrais un remboursement.", "J'aimerais être remboursé.", "J'aimerais être remboursée.",
-                              "J'aimerais un remboursement."],
+                      accept=["Je voudrais être remboursée.", "Je voudrais un remboursement.", "J'aimerais être remboursé.",
+                              "J'aimerais être remboursée.", "J'aimerais un remboursement.", "Je voudrais me faire rembourser.",
+                              "J'aimerais me faire rembourser."],
                       why="« Être remboursé » is to get your money back. A woman says « remboursée »."),
         ],
         more=[
@@ -890,7 +896,7 @@ LESSONS = [
         ],
         [
             gap("Je voudrais ___ un compte.", "I'd like to open an account.", ["ouvrir", "faire", "commencer"], "ouvrir",
-                "You « ouvrir » an account, as in English. « Faire un compte » isn't said, and « commencer » is to begin."),
+                "You « ouvrir » an account, as in English. « Faire un compte » isn't said for a bank account, and « commencer » is to begin."),
             gap("Il faut ___ ce formulaire.", "You have to fill in this form.", ["remplir", "compléter de", "finir"], "remplir",
                 "You « remplir » a form. « Compléter un formulaire » also works, but without « de »."),
             gap("Vous avez une ___ d'identité ?", "Do you have some ID?", ["pièce", "partie", "feuille"], "pièce",
@@ -962,8 +968,9 @@ LESSONS = [
                   "Reading a book in two days says you couldn't put it down. The other two don't make sense as an answer."),
             build("Ça raconte l'histoire d'une femme.", "It tells the story of a woman.", extra=["de"]),
             build("Je te le conseille.", "I recommend it to you.", extra=["moi"]),
-            translate("What's it about?", "Ça parle de quoi ?", accept=["De quoi ça parle ?", "Ça raconte quoi ?", "De quoi parle-t-il ?", "De quoi parle-t-elle ?",
-                                                                      "De quoi il s'agit ?", "Il s'agit de quoi ?"],
+            translate("What's it about?", "Ça parle de quoi ?",
+                      accept=["De quoi ça parle ?", "Ça raconte quoi ?", "De quoi parle-t-il ?", "De quoi parle-t-elle ?",
+                              "De quoi il s'agit ?", "Il s'agit de quoi ?", "De quoi est-ce que ça parle ?", "De quoi s'agit-il ?"],
                       why="« Parler de » with « ça » is the everyday way to ask."),
         ],
         more=[
@@ -1023,7 +1030,7 @@ LESSONS = [
             reply("Il y avait combien de monde ?", "How many people were there?",
                   ["Une centaine, à peu près.", "Une cent, à peu près.", "Le centième."], "Une centaine, à peu près.",
                   "About a hundred, roughly.",
-                  "« Une centaine » is a rough hundred. « Cent » is a number, not a noun, so « une cent » isn't French, and « le centième » is the hundredth."),
+                  "« Une centaine » is a rough hundred. « Cent » is a number, not a noun, so « une cent » can't mean about a hundred, and « le centième » is the hundredth."),
             build("Des milliers de personnes ont manifesté.", "Thousands of people demonstrated.", extra=["mille"]),
             translate("Prices went up by 5%.", "Les prix ont augmenté de cinq pour cent.",
                       accept=["Les prix ont augmenté de 5 %.", "Les prix ont augmenté de 5 pour cent."],

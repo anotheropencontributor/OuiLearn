@@ -101,7 +101,9 @@ LESSONS = [
                   "Mostly for it, with a few reservations.", "The others use connectors with nothing to connect."),
             build("De plus, il faut tenir compte du temps de trajet.", "What's more, we need to take travel time into account.", extra=["en"]),
             build("Bref, les avantages l'emportent sur les inconvénients.", "In short, the advantages outweigh the drawbacks.", extra=["avant"]),
-            translate("In short, it's a good idea.", "Bref, c'est une bonne idée.", accept=["En bref, c'est une bonne idée."]),
+            translate("In short, it's a good idea.", "Bref, c'est une bonne idée.",
+                      accept=["En bref, c'est une bonne idée.", "En somme, c'est une bonne idée.", "En résumé, c'est une bonne idée.",
+                              "Pour résumer, c'est une bonne idée."]),
         ],
         more=[
             section("Giving examples and evidence", "Donner des exemples et des preuves",
@@ -317,8 +319,8 @@ LESSONS = [
                 "The fixed reaction is « Sans blague ! »."),
             gap("Il a encore oublié ? Ça ne m'___ pas.", "He forgot again? That doesn't surprise me.", ["étonne", "inquiète", "dérange"], "étonne",
                 "« Ça ne m'étonne pas » is the natural phrase."),
-            gap("Quelle ___ nouvelle !", "What good news!", ["bonne", "belle", "grande"], "bonne",
-                "Good news is « une bonne nouvelle »."),
+            gap("Quelle ___ nouvelle !", "What good news!", ["bonne", "bon", "bien"], "bonne",
+                "Good news is « une bonne nouvelle ». « Belle » would work too: « quelle belle nouvelle ! »."),
             reply("J'ai raté mon permis.", "I failed my driving test.",
                   ["Oh mince, la prochaine fois ce sera la bonne.", "Génial !", "Ça alors, félicitations !"], "Oh mince, la prochaine fois ce sera la bonne.",
                   "Oh no, you'll get it next time.", "Bad news calls for sympathy, not congratulations."),
@@ -327,7 +329,8 @@ LESSONS = [
                   "Brilliant!", "Good news: an enthusiastic reaction."),
             build("Ça ne m'étonne pas.", "That doesn't surprise me.", extra=["surprend"]),
             build("Oh mince, je suis désolé.", "Oh dear, I'm sorry.", extra=["triste"]),
-            translate("Are you joking?", "Tu plaisantes ?", accept=["Tu rigoles ?", "Vous plaisantez ?", "Tu blagues ?", "Vous rigolez ?"]),
+            translate("Are you joking?", "Tu plaisantes ?",
+                      accept=["Tu rigoles ?", "Vous plaisantez ?", "Tu blagues ?", "Vous rigolez ?", "Vous blaguez ?", "C'est une blague ?"]),
         ],
         more=[
             section("Breaking news", "Annoncer une nouvelle",
@@ -438,7 +441,8 @@ LESSONS = [
                   "Yes, just a clarification on the deadlines.", "You raise your question."),
             build("Si je peux me permettre, j'aimerais ajouter quelque chose.", "If I may, I'd like to add something.", extra=["permis"]),
             build("Passons au point suivant.", "Let's move on to the next item.", extra=["à le"]),
-            translate("Who's taking care of it?", "Qui s'en occupe ?", accept=["Qui s'en charge ?"]),
+            translate("Who's taking care of it?", "Qui s'en occupe ?",
+                      accept=["Qui s'en charge ?", "Qui est-ce qui s'en occupe ?", "Qui s'occupe de ça ?"]),
         ],
         more=[
             section("Video calls", "Les visioconférences",
@@ -492,7 +496,9 @@ LESSONS = [
                   "It's not bad, but we could improve it.", "A softened answer is the natural one; « nulle » is blunt."),
             build("Il me semble que ce n'est pas la bonne date.", "I think that might not be the right date.", extra=["semblez"]),
             build("Ce n'est pas mal du tout.", "It's not bad at all.", extra=["terrible"]),
-            translate("It's not great.", "Ce n'est pas terrible.", accept=["C'est pas terrible.", "Ce n'est pas génial.", "C'est pas génial."]),
+            translate("It's not great.", "Ce n'est pas terrible.",
+                      accept=["C'est pas terrible.", "Ce n'est pas génial.", "C'est pas génial.", "Ce n'est pas super.",
+                              "C'est pas super.", "Ce n'est pas fameux.", "C'est pas fameux."]),
         ],
         more=[
             section("Softening requests", "Adoucir une demande",
@@ -659,7 +665,7 @@ LESSONS = [
                   "Tell me!", "You ask to hear the story."),
             build("Il m'est arrivé un truc incroyable.", "Something incredible happened to me.", extra=["passé"]),
             build("Bref, je suis rentré à pied.", "Anyway, I walked home.", extra=["ai"]),
-            translate("Tell me!", "Raconte !", accept=["Racontez !", "Raconte-moi !", "Racontez-moi !"]),
+            translate("Tell me!", "Raconte !", accept=["Racontez !", "Raconte-moi !", "Racontez-moi !", "Dis-moi !", "Dites-moi !"]),
         ],
         more=[
             section("The narrative present", "Le présent de narration",
@@ -706,7 +712,7 @@ LESSONS = [
         [
             gap("Excusez-moi, j'ai un ___ dans la gorge.", "Excuse me, I've got a frog in my throat.", ["chat", "chien", "crapaud"], "chat",
                 "In French it's a cat, not a frog: « avoir un chat dans la gorge »."),
-            gap("Couvre-toi, il fait un froid de ___.", "Wrap up, it's freezing cold.", ["canard", "loup", "chien"], "canard",
+            gap("Couvre-toi, il fait un froid de ___.", "Wrap up, it's freezing cold.", ["canard", "mouton", "poule"], "canard",
                 "« Un froid de canard » is bitter cold."),
             gap("J'ai une faim de ___ !", "I'm starving!", ["loup", "lion", "cochon"], "loup",
                 "« Avoir une faim de loup » is to be ravenous."),
@@ -768,13 +774,13 @@ LESSONS = [
             ("Nadia", "Non, c'est fini, on a passé l'éponge.", "No, it's over, we've let bygones be bygones."),
         ],
         [
-            gap("On va boire un verre, ça te ___ ?", "We're going for a drink, are you up for it?", ["dit", "plaît", "va"], "dit",
+            gap("On va boire un verre, ça te ___ ?", "We're going for a drink, are you up for it?", ["dit", "plaît", "fait"], "dit",
                 "« Ça te dit ? » is how friends ask if you feel like it."),
             gap("Ce visage me dit quelque ___.", "That face rings a bell.", ["chose", "fois", "part"], "chose",
                 "« Ça me dit quelque chose » means it seems familiar."),
             gap("Le rap, ce n'est pas ma tasse de ___.", "Rap isn't my cup of tea.", ["thé", "café", "lait"], "thé",
                 "The idiom is the same as in English."),
-            gap("Tu arrives à ___, j'avais besoin d'aide.", "You've come at just the right moment, I needed help.", ["pic", "point", "temps"], "pic",
+            gap("Tu arrives à ___, j'avais besoin d'aide.", "You've come at just the right moment, I needed help.", ["pic", "coup", "moment"], "pic",
                 "« Tomber à pic » or « arriver à pic » means at the perfect moment."),
             gap("En allant à la banque, j'ai fait d'une pierre deux ___.", "Going to the bank, I killed two birds with one stone.", ["coups", "oiseaux", "fois"], "coups",
                 "In French you hit twice with one stone, no birds needed."),
@@ -786,7 +792,7 @@ LESSONS = [
                   "Merci, mais ce n'est pas trop ma tasse de thé.", "Thanks, but it's not really my cup of tea.", "A polite, natural way to say no."),
             build("On a parlé de la pluie et du beau temps.", "We made small talk.", extra=["soleil"]),
             build("Allez, on passe l'éponge.", "Come on, let's let bygones be bygones.", extra=["serviette"]),
-            translate("That rings a bell.", "Ça me dit quelque chose.", accept=["Ça me dit quelque chose !"]),
+            translate("That rings a bell.", "Ça me dit quelque chose.", accept=["Ça me dit quelque chose !", "Ça me rappelle quelque chose."]),
         ],
         more=[
             section("Food and colour idioms", "Les expressions gourmandes et colorées",
@@ -846,7 +852,8 @@ LESSONS = [
             build("L'information n'a pas encore été confirmée.", "The report hasn't been confirmed yet.", extra=["confirmé"]),
             build("Selon la police, le suspect aurait fui.", "According to the police, the suspect has reportedly fled.", extra=["a"]),
             translate("The minister has reportedly resigned.", "Le ministre aurait démissionné.",
-                      accept=["La ministre aurait démissionné.", "Selon certaines sources, le ministre aurait démissionné."],
+                      accept=["La ministre aurait démissionné.", "Selon certaines sources, le ministre aurait démissionné.",
+                              "Le ministre aurait donné sa démission.", "La ministre aurait donné sa démission."],
                       why="The past conditional, « aurait démissionné », says it hasn't been confirmed."),
         ],
         more=[
@@ -874,8 +881,8 @@ LESSONS = [
         "Ouvrir, construire et terminer une lettre formelle, par exemple une candidature.",
         "A formal letter opens with « Madame, Monsieur, » when you don't know who will read it, and gives the subject after « Objet : ». "
         "A cover letter is « une lettre de motivation » in France and usually « une lettre de présentation » in Québec. French letters end "
-        "with a set formula that repeats the opening, such as « Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations "
-        "distinguées ». « Recevez, Madame, Monsieur, mes salutations distinguées » is a shorter one used in both places.",
+        "with a set formula that repeats the opening, such as « Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées ». "
+        "« Recevez, Madame, Monsieur, mes salutations distinguées » is a shorter one used in both places.",
         "lettre motivation candidature #le-la-poste expérience salutation joindre objet compétence madame monsieur",
         [
             ("Madame, Monsieur,", "Dear Sir or Madam,"),
@@ -896,15 +903,15 @@ LESSONS = [
         [
             gap("Vous trouverez ___ mon curriculum vitæ.", "Please find my curriculum vitae attached.", ["ci-joint", "joint ici", "en attaché"], "ci-joint",
                 "« Ci-joint » is the set word for something attached. « En attaché » is an English calque, and « joint ici » isn't used."),
-            gap("Je me tiens à votre ___ pour un entretien.", "I would be happy to attend an interview.", ["disposition", "service", "attente"], "disposition",
+            gap("Je me tiens à votre ___ pour un entretien.", "I would be happy to attend an interview.", ["disposition", "disponibilité", "attente"], "disposition",
                 "« Se tenir à la disposition de quelqu'un » is the set phrase for being available."),
-            gap("Je vous prie ___, Madame, l'expression de mes salutations distinguées.", "Yours sincerely.", ["d'agréer", "d'accepter de", "de recevoir de"], "d'agréer",
+            gap("Je vous prie ___, Madame, mes salutations distinguées.", "Yours sincerely.", ["d'agréer", "d'accepter de", "de recevoir de"], "d'agréer",
                 "The formula is « je vous prie d'agréer… ». « Agréer » is a formal word for accept, used almost only here."),
             reply("Je ne connais pas le nom du recruteur. Je commence comment ?", "I don't know the recruiter's name. How do I start?",
                   ["Par « Madame, Monsieur, ».", "Par « Cher ami, ».", "Par « Salut, »."], "Par « Madame, Monsieur, ».",
                   "With 'Madame, Monsieur,'.",
                   "« Madame, Monsieur » is the opening for an unknown reader. « Cher ami » is personal, and « salut » is casual."),
-            build("Je me permets de vous écrire.", "I am writing to you.", extra=["autorise"]),
+            build("Je me permets de vous écrire.", "I am taking the liberty of writing to you.", extra=["autorise"]),
             build("Vous trouverez ci-joint mon curriculum vitæ.", "Please find my curriculum vitae attached.", extra=["attaché"]),
             translate("I look forward to hearing from you.", "Dans l'attente de votre réponse.",
                       accept=["J'attends votre réponse avec intérêt.", "Dans l'attente de vous lire.", "Dans l'attente d'une réponse de votre part."],
@@ -925,7 +932,7 @@ LESSONS = [
                     "and safe. In an email, « Cordialement » is enough in France; in Québec, « Salutations » or « Bonne journée » often "
                     "end a work email.",
                     [
-                        ("Je vous prie d'agréer, Madame, l'expression de mes salutations distinguées.", "Yours sincerely (to a woman)."),
+                        ("Je vous prie d'agréer, Madame, mes salutations distinguées.", "Yours sincerely (to a woman)."),
                         ("Recevez, Monsieur, mes salutations distinguées.", "Yours sincerely (to a man)."),
                         ("Cordialement,", "Kind regards,", "In an email."),
                     ]),

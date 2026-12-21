@@ -115,7 +115,9 @@ A1 = [
             build("Où est-ce que tu travailles ?", "Where do you work?", extra=["quel"]),
             build("Qu'est-ce que vous voulez ?", "What do you want?", extra=["quoi"]),
             translate("When does the shop open?", "Quand est-ce que le magasin ouvre ?",
-                      accept=["Le magasin ouvre quand ?", "Quand ouvre le magasin ?", "Quand le magasin ouvre-t-il ?"]),
+                      accept=["Le magasin ouvre quand ?", "Quand ouvre le magasin ?", "Quand le magasin ouvre-t-il ?",
+                              "À quelle heure ouvre le magasin ?", "À quelle heure est-ce que le magasin ouvre ?",
+                              "Le magasin ouvre à quelle heure ?"]),
             translate("Do you speak English?", "Est-ce que vous parlez anglais ?",
                       accept=["Est-ce que tu parles anglais ?", "Vous parlez anglais ?", "Tu parles anglais ?",
                               "Parlez-vous anglais ?", "Parles-tu anglais ?"]),
@@ -176,7 +178,7 @@ A1 = [
                   "Yes, come in!", "The imperative is the present without the subject: « entrez »."),
             build("Ne parlez pas trop vite.", "Don't speak too fast.", extra=["non"]),
             build("Donne-moi ton numéro.", "Give me your number.", extra=["me"]),
-            translate("Let's go!", "Allons-y !", accept=["On y va !"]),
+            translate("Let's go!", "Allons-y !", accept=["On y va !", "C'est parti !"]),
             translate("Don't forget your keys.", "N'oublie pas tes clés.", accept=["N'oubliez pas vos clés."]),
         ],
         more=[
@@ -244,7 +246,7 @@ A1 = [
                   "« Petite » goes before the noun and colours go after it. « Voiture » is feminine, so it's « une petite »."),
             build("Paris est une belle ville.", "Paris is a beautiful city.", extra=["beau"]),
             build("Il a un chien noir.", "He has a black dog.", extra=["noire"]),
-            translate("An old man.", "Un vieil homme.",
+            translate("An old man.", "Un vieil homme.", accept=["Un vieux monsieur.", "Un homme âgé."],
                       why="Before a masculine noun starting with a vowel or a silent h, vieux becomes vieil."),
         ],
         more=[
@@ -368,7 +370,8 @@ A2 = [
             build("Je vais les inviter.", "I'm going to invite them.", extra=["leur"]),
             translate("I'll call you tomorrow.", "Je t'appelle demain.",
                       accept=["Je vous appelle demain.", "Je vais t'appeler demain.", "Je vais vous appeler demain.",
-                              "Je t'appellerai demain.", "Je vous appellerai demain."]),
+                              "Je t'appellerai demain.", "Je vous appellerai demain.", "Je te téléphone demain.",
+                              "Je vous téléphone demain.", "Je te téléphonerai demain.", "Je vous téléphonerai demain."]),
         ],
         more=[
             section("In the past", "Au passé composé",
@@ -430,7 +433,8 @@ A2 = [
             build("C'est la ville où je suis né.", "It's the town where I was born.", extra=["que"]),
             build("Le livre que je lis est long.", "The book I'm reading is long.", extra=["qui"]),
             translate("The film I saw was great.", "Le film que j'ai vu était génial.",
-                      accept=["Le film que j'ai vu était super.", "Le film que j'ai regardé était génial.", "Le film que j'ai regardé était super."]),
+                      accept=["Le film que j'ai vu était super.", "Le film que j'ai regardé était génial.",
+                              "Le film que j'ai regardé était super.", "Le film que j'ai vu était excellent."]),
         ],
         more=[
             section("Qui or que?", "Qui ou que ?",
@@ -488,7 +492,7 @@ A2 = [
                   "It's mine.", "« À moi » says who it belongs to. « Mon » always needs a noun after it."),
             build("Ces chaussures sont à ma sœur.", "These shoes are my sister's.", extra=["ses"]),
             build("Notre fils habite à Lyon.", "Our son lives in Lyon.", extra=["nos"]),
-            translate("It's Paul's car.", "C'est la voiture de Paul."),
+            translate("It's Paul's car.", "C'est la voiture de Paul.", accept=["C'est l'auto de Paul."]),
         ],
         more=[
             section("Whose is it?", "C'est à qui ?",
@@ -543,7 +547,7 @@ A2 = [
             build("Je n'ai jamais pris l'avion.", "I've never flown.", extra=["pas"]),
             build("Elle ne mange que des légumes.", "She only eats vegetables.", extra=["seulement"]),
             translate("I don't know anyone here.", "Je ne connais personne ici.", accept=["Je connais personne ici."]),
-            translate("She doesn't live here any more.", "Elle n'habite plus ici.", accept=["Elle habite plus ici."]),
+            translate("She doesn't live here any more.", "Elle n'habite plus ici.", accept=["Elle habite plus ici.", "Elle ne vit plus ici."]),
         ],
         more=[
             section("In the past", "Au passé",
@@ -598,7 +602,9 @@ A2 = [
                   "« Pas besoin » says it isn't necessary. « Il ne faut pas l'apporter » would forbid it, and « oui » doesn't go with « tu n'es pas obligé »."),
             build("Tu n'es pas obligé de venir.", "You don't have to come.", extra=["dois"]),
             build("Il ne faut pas fumer ici.", "You mustn't smoke here.", extra=["dois"]),
-            translate("I have to work tomorrow.", "Je dois travailler demain.", accept=["Il faut que je travaille demain.", "Demain, je dois travailler."],
+            translate("I have to work tomorrow.", "Je dois travailler demain.",
+                      accept=["Il faut que je travaille demain.", "Demain, je dois travailler.", "Demain, il faut que je travaille.",
+                              "Je suis obligé de travailler demain.", "Je suis obligée de travailler demain."],
                       why="« Devoir » + infinitive: je dois travailler."),
             translate("You don't have to pay.", "Vous n'êtes pas obligé de payer.",
                       accept=["Tu n'es pas obligé de payer.", "Tu n'as pas besoin de payer.", "Vous n'avez pas besoin de payer.",
@@ -663,7 +669,9 @@ A2 = [
             build("J'apprends le français depuis six mois.", "I've been learning French for six months.", extra=["pendant"]),
             build("Le train part dans dix minutes.", "The train leaves in ten minutes.", extra=["en"]),
             translate("I arrived two days ago.", "Je suis arrivé il y a deux jours.",
-                      accept=["Je suis arrivée il y a deux jours.", "Il y a deux jours que je suis arrivé.", "Il y a deux jours que je suis arrivée."],
+                      accept=["Je suis arrivée il y a deux jours.", "Il y a deux jours que je suis arrivé.",
+                              "Il y a deux jours que je suis arrivée.", "Ça fait deux jours que je suis arrivé.",
+                              "Ça fait deux jours que je suis arrivée."],
                       why="Ago is « il y a », after the passé composé."),
         ],
         more=[
@@ -725,7 +733,7 @@ B1 = [
             build("Je te le promets.", "I promise you.", extra=["lui"]),
             build("Il ne m'en a pas parlé.", "He didn't talk to me about it.", extra=["y"]),
             translate("Give it to me.", "Donne-le-moi.", accept=["Donnez-le-moi.", "Donne-la-moi.", "Donnez-la-moi."]),
-            translate("You're welcome.", "Je vous en prie.", accept=["Je t'en prie.", "De rien."]),
+            translate("You're welcome.", "Je vous en prie.", accept=["Je t'en prie.", "De rien.", "Il n'y a pas de quoi.", "Pas de quoi."]),
         ],
         more=[
             section("In the past", "Au passé composé",
@@ -786,7 +794,7 @@ B1 = [
             build("Il travaille en écoutant de la musique.", "He works while listening to music.", extra=["pendant"]),
             build("En arrivant, appelle-moi.", "Call me when you arrive.", extra=["quand"]),
             translate("I learned French by reading.", "J'ai appris le français en lisant.",
-                      accept=["J'ai appris le français en lisant des livres."]),
+                      accept=["J'ai appris le français en lisant des livres.", "C'est en lisant que j'ai appris le français."]),
         ],
         more=[
             section("Same subject", "Le même sujet",
@@ -798,7 +806,7 @@ B1 = [
                         ("En arrivant, j'ai appelé ma mère.", "When I arrived, I called my mother."),
                     ]),
             section("Not every -ing", "Pas toujours -ing",
-                    "English -ing is often not a gérondif in French. After a preposition or as a subject, French uses the infinitive; "
+                    "English -ing is often not a gérondif in French. After a preposition other than « en », or as a subject, French uses the infinitive; "
                     "for something going on right now, the present or « être en train de ».",
                     [
                         ("Merci de m'avoir aidé.", "Thanks for helping me."),
@@ -904,7 +912,9 @@ B1 = [
                   "Someone is leaving, so you say goodbye. The second makes no sense, and the third talks about you."),
             build("Il faut que tu viennes demain.", "You have to come tomorrow.", extra=["viens"]),
             build("Je veux que tu sois là.", "I want you to be there.", extra=["es"]),
-            translate("We need to talk.", "Il faut qu'on parle.", accept=["Il faut que nous parlions.", "On doit parler.", "Nous devons parler."],
+            translate("We need to talk.", "Il faut qu'on parle.",
+                      accept=["Il faut que nous parlions.", "On doit parler.", "Nous devons parler.", "Il faut qu'on se parle.",
+                              "On doit se parler.", "On a besoin de parler.", "Nous avons besoin de parler."],
                       why="« Il faut que » + subjunctive. With « on », the subjunctive of parler is « qu'on parle »."),
         ],
         more=[
@@ -975,7 +985,8 @@ B1 = [
                   "You say what you know, or that you'll find out. « Si » as an answer only contradicts a negative question, and the third is unfinished."),
             build("Je me demande si elle viendra.", "I wonder if she'll come.", extra=["est-ce"]),
             build("Dis-moi ce que tu veux.", "Tell me what you want.", extra=["qu'est-ce"]),
-            translate("I don't know where she lives.", "Je ne sais pas où elle habite.", accept=["Je sais pas où elle habite.", "Je ne sais pas où elle vit."],
+            translate("I don't know where she lives.", "Je ne sais pas où elle habite.",
+                      accept=["Je sais pas où elle habite.", "Je ne sais pas où elle vit.", "J'ignore où elle habite."],
                       why="No inversion and no « est-ce que » after « je ne sais pas où »."),
         ],
         more=[
@@ -1099,7 +1110,8 @@ B2 = [
             build("Voici l'entreprise pour laquelle je travaille.", "This is the company I work for.", extra=["dont"]),
             build("C'est la personne dont je me souviens.", "That's the person I remember.", extra=["que"]),
             translate("The reason I'm calling is simple.", "La raison pour laquelle j'appelle est simple.",
-                      accept=["La raison pour laquelle je vous appelle est simple.", "La raison pour laquelle je t'appelle est simple."]),
+                      accept=["La raison pour laquelle je vous appelle est simple.", "La raison pour laquelle je t'appelle est simple.",
+                              "La raison de mon appel est simple."]),
         ],
         more=[
             section("Dont in detail", "Dont en détail",
@@ -1704,7 +1716,7 @@ C2 = [
             ("Agathe", "Alors ça veut dire « lui aussi », ou « en plus ». Ce n'est plus la même idée.", "Then it means 'he did too', or 'as well'. It's not the same idea any more."),
         ],
         [
-            gap("Peut-être ___ en retard.", "Perhaps he'll be late.", ["sera-t-il", "il sera", "qu'il sera"], "sera-t-il",
+            gap("Peut-être ___ en retard.", "Perhaps he'll be late.", ["sera-t-il", "il sera", "que sera-t-il"], "sera-t-il",
                 "Straight after « peut-être », careful French inverts the subject. Without inversion you need « que »: « peut-être qu'il sera en retard »."),
             gap("À peine ___ arrivé que le téléphone a sonné.", "He had hardly arrived when the phone rang.", ["était-il", "il était", "a-t-il"], "était-il",
                 "At the start of the sentence, « à peine » brings inversion, and the pluperfect shows it happened just before. « Arriver » takes être, never avoir."),

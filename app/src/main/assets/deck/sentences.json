@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 13,
+ "version": 14,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -276,6 +276,15 @@
     },
     {
      "term": "Ça fait combien ?"
+    },
+    {
+     "term": "Combien est-ce que ça coûte ?"
+    },
+    {
+     "term": "Combien est-ce ?"
+    },
+    {
+     "term": "Ça vaut combien ?"
     }
    ],
    "tags": [
@@ -1060,6 +1069,15 @@
     },
     {
      "term": "Je prends celle-là."
+    },
+    {
+     "term": "Je le prends."
+    },
+    {
+     "term": "Je la prends."
+    },
+    {
+     "term": "Je vais prendre ça."
     }
    ],
    "tags": [
@@ -1159,6 +1177,12 @@
    "synonyms": [
     {
      "term": "On habite près de la gare."
+    },
+    {
+     "term": "Nous vivons près de la gare."
+    },
+    {
+     "term": "On vit près de la gare."
     }
    ],
    "tags": [
@@ -1614,6 +1638,15 @@
     },
     {
      "term": "Quand le magasin ouvre-t-il ?"
+    },
+    {
+     "term": "À quelle heure ouvre le magasin ?"
+    },
+    {
+     "term": "À quelle heure est-ce que le magasin ouvre ?"
+    },
+    {
+     "term": "Le magasin ouvre à quelle heure ?"
     }
    ],
    "tags": [
@@ -2326,6 +2359,9 @@
    "synonyms": [
     {
      "term": "J'ai de la température."
+    },
+    {
+     "term": "Je fais de la fièvre."
     }
    ],
    "tags": [
@@ -2576,6 +2612,12 @@
     },
     {
      "term": "Est-ce que vous avez une chambre pour deux nuits ?"
+    },
+    {
+     "term": "Auriez-vous une chambre pour deux nuits ?"
+    },
+    {
+     "term": "Vous auriez une chambre pour deux nuits ?"
     }
    ],
    "tags": [
@@ -3330,6 +3372,18 @@
     },
     {
      "term": "Quel est le montant du loyer ?"
+    },
+    {
+     "term": "Quel est le loyer ?"
+    },
+    {
+     "term": "Combien est le loyer ?"
+    },
+    {
+     "term": "Le loyer est à combien ?"
+    },
+    {
+     "term": "Il est de combien, le loyer ?"
     }
    ],
    "tags": [
@@ -3529,6 +3583,18 @@
     },
     {
      "term": "Je vous appellerai demain."
+    },
+    {
+     "term": "Je te téléphone demain."
+    },
+    {
+     "term": "Je vous téléphone demain."
+    },
+    {
+     "term": "Je te téléphonerai demain."
+    },
+    {
+     "term": "Je vous téléphonerai demain."
     }
    ],
    "tags": [
@@ -4115,6 +4181,9 @@
    "synonyms": [
     {
      "term": "Il n'y avait pas internet."
+    },
+    {
+     "term": "Internet n'existait pas."
     }
    ],
    "tags": [
@@ -4190,6 +4259,12 @@
    "synonyms": [
     {
      "term": "J'ai rencontré ma femme quand j'avais 20 ans."
+    },
+    {
+     "term": "J'ai rencontré ma femme à vingt ans."
+    },
+    {
+     "term": "J'ai rencontré ma femme à 20 ans."
     }
    ],
    "tags": [
@@ -4414,6 +4489,12 @@
    "synonyms": [
     {
      "term": "Vous devriez vous reposer."
+    },
+    {
+     "term": "Il faudrait que tu te reposes."
+    },
+    {
+     "term": "Il faudrait que vous vous reposiez."
     }
    ],
    "tags": [
@@ -4571,6 +4652,15 @@
    "synonyms": [
     {
      "term": "Nous verrons."
+    },
+    {
+     "term": "On va voir."
+    },
+    {
+     "term": "Nous allons voir."
+    },
+    {
+     "term": "On verra bien."
     }
    ],
    "tags": [
@@ -4781,6 +4871,9 @@
    "synonyms": [
     {
      "term": "Quelles sont vos forces ?"
+    },
+    {
+     "term": "Quels sont vos atouts ?"
     }
    ],
    "tags": [
@@ -5132,6 +5225,11 @@
    "term": "J'y pense souvent.",
    "en": [
     "I often think about it."
+   ],
+   "synonyms": [
+    {
+     "term": "Je pense souvent à ça."
+    }
    ],
    "tags": [
     "b1-y-en"
@@ -5580,6 +5678,12 @@
     },
     {
      "term": "J'aimerais un remboursement."
+    },
+    {
+     "term": "Je voudrais me faire rembourser."
+    },
+    {
+     "term": "J'aimerais me faire rembourser."
     }
    ],
    "notes": "A man says « remboursé ».",
@@ -5705,6 +5809,12 @@
     },
     {
      "term": "Il s'agit de quoi ?"
+    },
+    {
+     "term": "De quoi est-ce que ça parle ?"
+    },
+    {
+     "term": "De quoi s'agit-il ?"
     }
    ],
    "tags": [
@@ -5948,6 +6058,12 @@
     },
     {
      "term": "De rien."
+    },
+    {
+     "term": "Il n'y a pas de quoi."
+    },
+    {
+     "term": "Pas de quoi."
     }
    ],
    "notes": "A fixed polite phrase, also used for please, go ahead.",
@@ -6834,6 +6950,9 @@
     },
     {
      "term": "Vous blaguez ?"
+    },
+    {
+     "term": "C'est une blague ?"
     }
    ],
    "tags": [
@@ -7036,6 +7155,12 @@
    "synonyms": [
     {
      "term": "Qui s'en charge ?"
+    },
+    {
+     "term": "Qui est-ce qui s'en occupe ?"
+    },
+    {
+     "term": "Qui s'occupe de ça ?"
     }
    ],
    "tags": [
@@ -7125,6 +7250,18 @@
     },
     {
      "term": "C'est pas génial."
+    },
+    {
+     "term": "Ce n'est pas super."
+    },
+    {
+     "term": "C'est pas super."
+    },
+    {
+     "term": "Ce n'est pas fameux."
+    },
+    {
+     "term": "C'est pas fameux."
     }
    ],
    "tags": [
@@ -8909,6 +9046,9 @@
     },
     {
      "term": "Merci pour votre attention."
+    },
+    {
+     "term": "Je vous remercie pour votre attention."
     }
    ],
    "tags": [
@@ -9532,6 +9672,9 @@
     },
     {
      "term": "Ça me rend dingue."
+    },
+    {
+     "term": "Ça me prend la tête."
     }
    ],
    "notes": "Casual, all ages.",
@@ -10487,6 +10630,9 @@
    "synonyms": [
     {
      "term": "Je m'en souviens."
+    },
+    {
+     "term": "Je me rappelle."
     }
    ],
    "notes": "Québec's motto, on every Québec licence plate.",

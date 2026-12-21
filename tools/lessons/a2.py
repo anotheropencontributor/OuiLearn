@@ -200,7 +200,7 @@ LESSONS = [
                 "You book a table: « réserver »."),
             gap("Comme ___, je prends la tarte aux pommes.", "For dessert, I'll have the apple tart.", ["dessert", "entrée", "plat"], "dessert",
                 "Tarte aux pommes is a dessert."),
-            gap("Je vais ___ le poisson.", "I'll have the fish.", ["prendre", "manger", "avoir pris"], "prendre",
+            gap("Je vais ___ le poisson.", "I'll have the fish.", ["prendre", "boire", "avoir pris"], "prendre",
                 "To order, French says « je vais prendre » or « je prends »."),
             reply("Et pour la cuisson ?", "And how would you like it cooked?",
                   ["Saignant, s'il vous plaît.", "Avec des frites.", "C'est délicieux."], "Saignant, s'il vous plaît.",
@@ -263,7 +263,7 @@ LESSONS = [
                   "I have earache.", "The doctor asks what the problem is."),
             build("J'ai mal au ventre depuis hier.", "I've had a stomach ache since yesterday.", extra=["à le"]),
             build("Je voudrais prendre rendez-vous.", "I'd like to make an appointment.", extra=["faire"]),
-            translate("I have a temperature.", "J'ai de la fièvre.", accept=["J'ai de la température."]),
+            translate("I have a temperature.", "J'ai de la fièvre.", accept=["J'ai de la température.", "Je fais de la fièvre."]),
         ],
         more=[
             section("At the pharmacy", "À la pharmacie",
@@ -456,7 +456,9 @@ LESSONS = [
                   "Yes, here's my passport.", "A « pièce d'identité » is an identity document."),
             build("Je peux laisser mes bagages ici ?", "Can I leave my luggage here?", extra=["mettre"]),
             build("Le wifi ne marche pas dans ma chambre.", "The wifi doesn't work in my room.", extra=["non"]),
-            translate("Do you have a room for two nights?", "Vous avez une chambre pour deux nuits ?", accept=["Avez-vous une chambre pour deux nuits ?", "Est-ce que vous avez une chambre pour deux nuits ?"]),
+            translate("Do you have a room for two nights?", "Vous avez une chambre pour deux nuits ?",
+                      accept=["Avez-vous une chambre pour deux nuits ?", "Est-ce que vous avez une chambre pour deux nuits ?",
+                              "Auriez-vous une chambre pour deux nuits ?", "Vous auriez une chambre pour deux nuits ?"]),
         ],
         more=[
             section("Problems with the room", "Un problème dans la chambre",
@@ -498,7 +500,7 @@ LESSONS = [
             ("Adam", "Oui, avec plaisir !", "Yes, with pleasure!"),
         ],
         [
-            gap("Ça te ___ d'aller boire un verre ?", "Do you fancy going for a drink?", ["dit", "plaît", "va"], "dit",
+            gap("Ça te ___ d'aller boire un verre ?", "Do you fancy going for a drink?", ["dit", "plaît", "fait"], "dit",
                 "« Ça te dit de… ? » means do you fancy…?"),
             gap("Désolé, je ne ___ pas, je suis malade.", "Sorry, I can't, I'm ill.", ["peux", "veux", "sais"], "peux",
                 "« Je ne peux pas » means I can't. « Je ne veux pas » would sound rude."),
@@ -729,7 +731,7 @@ LESSONS = [
                   "Yes, tell him Marc called.", "You leave a message by saying what to pass on."),
             build("Je voudrais parler à Madame Leroy.", "I'd like to speak to Mrs Leroy.", extra=["avec"]),
             build("Je vous entends mal.", "I can barely hear you.", extra=["écoute"]),
-            translate("Who's calling?", "C'est de la part de qui ?", accept=["Qui est à l'appareil ?", "C'est qui ?"]),
+            translate("Who's calling?", "C'est de la part de qui ?", accept=["Qui est à l'appareil ?", "C'est qui ?", "Qui appelle ?"]),
         ],
         more=[
             section("Pronouns: lui and leur", "Les pronoms lui et leur",
@@ -906,7 +908,9 @@ LESSONS = [
             build("Les charges sont comprises ?", "Are the service charges included?", extra=["inclus"]),
             build("Je cherche un appartement à louer.", "I'm looking for a flat to rent.", extra=["pour"]),
             translate("How much is the rent?", "Le loyer est de combien ?",
-                      accept=["C'est combien, le loyer ?", "Combien coûte le loyer ?", "Le loyer, c'est combien ?", "Quel est le montant du loyer ?"],
+                      accept=["C'est combien, le loyer ?", "Combien coûte le loyer ?", "Le loyer, c'est combien ?",
+                              "Quel est le montant du loyer ?", "Quel est le loyer ?", "Combien est le loyer ?",
+                              "Le loyer est à combien ?", "Il est de combien, le loyer ?"],
                       why="« Le loyer » is the rent you pay each month."),
         ],
         more=[

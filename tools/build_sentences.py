@@ -19,7 +19,8 @@ lesson id, or "mistake:" and the mistake id.
 
 A key phrase that is also the answer of one of its lesson's translate exercises takes that
 exercise's accepted answers as synonyms, so a typed card counts them too, and so do the forms in
-tools/sentence_address.tsv (the other "you") and tools/sentence_gender.tsv (said by or to a woman).
+tools/sentence_address.tsv (the other "you"), tools/sentence_gender.tsv (said by or to a woman), and
+tools/sentence_numbers.tsv (figures and times said another way).
 A mistake's card has the wrong version in its note, after the example's own note, if it has one,
 or else the mistake's summary.
 
@@ -40,8 +41,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 OUT = DECK_DIR / "sentences.json"
 # The same sentence with the other "you" (tu or vous), where the English doesn't say which is meant,
-# and said by or to a woman, where it doesn't say who speaks or is spoken to.
-OTHER_FORMS = (ROOT / "tools/sentence_address.tsv", ROOT / "tools/sentence_gender.tsv")
+# said by or to a woman, where it doesn't say who speaks or is spoken to, and with its figures or
+# time said another way.
+OTHER_FORMS = (ROOT / "tools/sentence_address.tsv", ROOT / "tools/sentence_gender.tsv", ROOT / "tools/sentence_numbers.tsv")
 SLUG_WORDS = 6
 # The lessons whose phrases belong to one region or register, so the card says so.
 REGION = {"b1-quebec": "qc", "b2-quebec-speech": "qc", "c1-slang": "fr"}
@@ -63,7 +65,7 @@ def unique(base, seen):
 
 
 def other_forms():
-    """Card id to the card's other forms: the other "you", then the other gender (OTHER_FORMS)."""
+    """Card id to the card's other forms: the other "you", the other gender, then figures said another way (OTHER_FORMS)."""
     out = {}
     for path in OTHER_FORMS:
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -134,7 +136,7 @@ def entries():
             }, forms))
     unknown = set(forms) - {e["id"] for e in out}
     if unknown:
-        sys.exit(f"tools/sentence_address.tsv or sentence_gender.tsv names cards that don't exist: {', '.join(sorted(unknown))}")
+        sys.exit(f"tools/sentence_address.tsv, sentence_gender.tsv, or sentence_numbers.tsv names cards that don't exist: {', '.join(sorted(unknown))}")
     return out
 
 

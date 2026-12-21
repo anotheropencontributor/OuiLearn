@@ -231,7 +231,7 @@ _LESSONS = [
         "« Quelle heure est-il ? » is the standard question; « Il est quelle heure ? » is more relaxed. Timetables use the 24-hour clock "
         "(le train part à 17 h 30), while people chatting often use 12 hours with « et quart », « et demie » and « moins le quart ». "
         "Midday is « midi » and midnight « minuit ».",
-        "heure minute midi minuit quart demi commencer",
+        "heure minute midi minuit quart demi commencer #et-quart #et-demie #moins-le-quart #quart-d-heure #etre-a-l-heure",
         [
             ("Quelle heure est-il ?", "What time is it?"),
             ("Il est trois heures.", "It's three o'clock."),
@@ -266,7 +266,7 @@ _LESSONS = [
         "Nommer les jours et fixer un rendez-vous.",
         "Days and months start with a small letter: lundi, mardi, janvier. « Lundi » on its own means the nearest Monday, coming or just gone: « je pars lundi », « je l'ai vu lundi »; "
         "« le lundi » means every Monday. Dates use the plain number, except the first: « le 3 mai » but « le 1er mai » (le premier).",
-        "lundi mardi mercredi jeudi vendredi samedi dimanche demain semaine",
+        "lundi mardi mercredi jeudi vendredi samedi dimanche demain semaine date mois année",
         [
             ("On est quel jour aujourd'hui ?", "What day is it today?"),
             ("Aujourd'hui, c'est mardi.", "Today is Tuesday."),
@@ -893,6 +893,28 @@ LESSONS = extend(_LESSONS, {
                         ("Le train est à l'heure.", "The train is on time."),
                         ("Il est tard, je rentre.", "It's late, I'm going home."),
                     ]),
+            section("Minutes past and to", "Les minutes avant et après",
+                    "Minutes after the hour come straight after « heures »: « trois heures dix ». Before the hour, French takes them away "
+                    "with « moins »: « quatre heures moins dix » is ten to four. A quarter is « et quart » after the hour and « moins le quart » "
+                    "before it, and half past is « et demie ». « Midi » and « minuit » are masculine, so half past twelve is usually written "
+                    "« midi et demi ».",
+                    [
+                        ("Il est trois heures dix.", "It's ten past three."),
+                        ("Il est quatre heures moins dix.", "It's ten to four."),
+                        ("Il est sept heures moins le quart.", "It's a quarter to seven.", "In Québec, often « sept heures moins quart »."),
+                        ("On mange à midi et demi.", "We eat at half past twelve."),
+                    ]),
+            section("The 24-hour clock", "L'heure sur 24 heures",
+                    "Timetables, the radio, and work use the 24-hour clock. The minutes are then usually said as a number: « dix-neuf heures "
+                    "trente », « seize heures quarante-cinq ». Among friends, people often use the 12-hour clock instead. French has no a.m. or "
+                    "p.m., so add « du matin », « de l'après-midi », or « du soir » when the time could be either. In Québec, the morning is "
+                    "also « de l'avant-midi ».",
+                    [
+                        ("Le train part à dix-neuf heures trente.", "The train leaves at 7.30 p.m."),
+                        ("La réunion est à seize heures quarante-cinq.", "The meeting is at 4.45 p.m."),
+                        ("Le magasin ouvre à neuf heures du matin.", "The shop opens at nine in the morning."),
+                        ("On se voit à sept heures du soir ?", "Shall we meet at seven in the evening?"),
+                    ]),
         ],
         [
             gap("Désolée, je suis en ___.", "Sorry, I'm late.", ["retard", "tard", "avance"], "retard",
@@ -900,6 +922,18 @@ LESSONS = extend(_LESSONS, {
             gap("Il est quatre heures de l'___.", "It's four in the afternoon.", ["après-midi", "soir", "matin"], "après-midi",
                 "Four o'clock in the afternoon is « quatre heures de l'après-midi »."),
             translate("The train is on time.", "Le train est à l'heure."),
+            gap("Il est quatre heures ___ le quart.", "It's a quarter to four.", ["moins", "et", "avant"], "moins",
+                "Before the hour, French takes the minutes away: « moins le quart », « moins dix ». « Et » adds them after the hour."),
+            gap("On mange à midi et ___.", "We eat at half past twelve.", ["demi", "moitié", "milieu"], "demi",
+                "Half past is « et demie » after « heures ». « Midi » is masculine, so it's usually « midi et demi »."),
+            reply("Le train part à quelle heure ?", "What time does the train leave?",
+                  ["À dix-neuf heures trente.", "Dans dix-neuf heures.", "Il est dix-neuf heures."], "À dix-neuf heures trente.",
+                  "At 7.30 p.m.",
+                  "When something happens takes « à ». « Il est » gives the time now, and « dans dix-neuf heures » is nineteen hours from now."),
+            translate("It's ten to four.", "Il est quatre heures moins dix.",
+                      accept=["Il est trois heures cinquante.", "Il est quinze heures cinquante.", "Il est 3 h 50.", "Il est 3h50.",
+                              "Il est 15 h 50.", "Il est 15h50."],
+                      why="Before the hour, take the minutes away from the next hour: « quatre heures moins dix »."),
         ],
     ),
     "a1-days": (
@@ -920,6 +954,25 @@ LESSONS = extend(_LESSONS, {
                         ("Je l'ai vu la semaine dernière.", "I saw him last week."),
                         ("L'année prochaine, on va au Japon.", "Next year we're going to Japan."),
                     ]),
+            section("Saying the date", "Dire la date",
+                    "A date is « le », the number and the month: « le 21 décembre ». Only the first of the month takes « premier », written "
+                    "« 1er ». With the day of the week, « le » comes first: « le lundi 21 décembre ». To ask the date, say « On est le combien ? »; "
+                    "the answer is « On est le 21 », or more formally « Nous sommes le 21 décembre ».",
+                    [
+                        ("On est le combien aujourd'hui ?", "What's the date today?", "Also: « Quelle est la date d'aujourd'hui ? »"),
+                        ("On est le lundi 21 décembre.", "It's Monday 21 December."),
+                        ("Le cours commence le premier septembre.", "The course starts on the first of September."),
+                        ("Nous sommes le 3 mars.", "It's the third of March."),
+                    ]),
+            section("Years", "Les années",
+                    "A year is read as one number: 2026 is « deux mille vingt-six ». Before 2000, both « mille neuf cent quatre-vingt-dix-huit » "
+                    "and « dix-neuf cent quatre-vingt-dix-huit » are correct. « En » gives the year: « en 2026 ».",
+                    [
+                        ("On est en 2026.", "It's 2026."),
+                        ("Elle est née en 1998.", "She was born in 1998.",
+                         "Said « mille neuf cent quatre-vingt-dix-huit » or « dix-neuf cent quatre-vingt-dix-huit »."),
+                        ("Ils ont vécu au Québec de 2010 à 2015.", "They lived in Québec from 2010 to 2015."),
+                    ]),
         ],
         [
             gap("Il y a beaucoup de fleurs ___ printemps.", "There are lots of flowers in spring.", ["au", "en", "le"], "au",
@@ -927,6 +980,16 @@ LESSONS = extend(_LESSONS, {
             gap("On part ___ août.", "We're leaving in August.", ["en", "au", "le"], "en",
                 "Months take « en »."),
             build("Lundi prochain, je commence un nouveau travail.", "Next Monday I start a new job.", extra=["dernier"]),
+            gap("Aujourd'hui, on est ___ lundi 21 décembre.", "Today is Monday 21 December.", ["le", "un", "en"], "le",
+                "A full date starts with « le », and it goes before the day of the week: « le lundi 21 décembre »."),
+            reply("On est le combien aujourd'hui ?", "What's the date today?",
+                  ["On est le 21.", "On est lundi.", "Il est dix heures."], "On est le 21.",
+                  "It's the 21st.",
+                  "« Le combien » asks for the day of the month, so the answer is « le » and a number. « On est lundi » gives the day of the week."),
+            build("On est le lundi 21 décembre.", "It's Monday 21 December.", extra=["en"]),
+            translate("She was born in 1998.", "Elle est née en 1998.",
+                      accept=["Elle est née en mille neuf cent quatre-vingt-dix-huit.", "Elle est née en dix-neuf cent quatre-vingt-dix-huit."],
+                      why="A year takes « en »: « en 1998 »."),
         ],
     ),
     "a1-directions": (

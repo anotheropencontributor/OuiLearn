@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 11,
+ "version": 12,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -560,6 +560,14 @@
    "en": [
     "It's half past eight."
    ],
+   "synonyms": [
+    {
+     "term": "Il est huit heures trente."
+    },
+    {
+     "term": "Il est 8 h 30."
+    }
+   ],
    "tags": [
     "a1-time"
    ],
@@ -572,6 +580,17 @@
    "term": "Il est midi moins le quart.",
    "en": [
     "It's a quarter to twelve."
+   ],
+   "synonyms": [
+    {
+     "term": "Il est midi moins quart."
+    },
+    {
+     "term": "Il est onze heures quarante-cinq."
+    },
+    {
+     "term": "Il est 11 h 45."
+    }
    ],
    "tags": [
     "a1-time"
@@ -671,6 +690,11 @@
    "term": "Mon anniversaire, c'est le 12 avril.",
    "en": [
     "My birthday is on 12 April."
+   ],
+   "synonyms": [
+    {
+     "term": "Mon anniversaire, c'est le douze avril."
+    }
    ],
    "tags": [
     "a1-days"
@@ -1351,6 +1375,17 @@
    "term": "Rendez-vous à 18 h devant la gare.",
    "en": [
     "Let's meet at 6 p.m. outside the station."
+   ],
+   "synonyms": [
+    {
+     "term": "Rendez-vous à dix-huit heures devant la gare."
+    },
+    {
+     "term": "Rendez-vous à 18 heures devant la gare."
+    },
+    {
+     "term": "Rendez-vous à six heures du soir devant la gare."
+    }
    ],
    "tags": [
     "a1-messages"
@@ -2064,6 +2099,14 @@
    "en": [
     "I wake up at half past six."
    ],
+   "synonyms": [
+    {
+     "term": "Je me réveille à six heures trente."
+    },
+    {
+     "term": "Je me réveille à 6 h 30."
+    }
+   ],
    "tags": [
     "a2-routine"
    ],
@@ -2393,6 +2436,105 @@
    "unlisted": true
   },
   {
+   "id": "ls-a2-times-dates-le-magasin-est-ouvert-de-9",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Le magasin est ouvert de 9 h à 19 h.",
+   "en": [
+    "The shop is open from 9 a.m. to 7 p.m."
+   ],
+   "synonyms": [
+    {
+     "term": "Le magasin est ouvert de neuf heures à dix-neuf heures."
+    },
+    {
+     "term": "Le magasin est ouvert de 9 heures à 19 heures."
+    }
+   ],
+   "tags": [
+    "a2-times-dates"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-times-dates-le-prochain-bus-passe-dans-un",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Le prochain bus passe dans un quart d'heure.",
+   "en": [
+    "The next bus comes in a quarter of an hour."
+   ],
+   "tags": [
+    "a2-times-dates"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-times-dates-la-pharmacie-est-fermee-le-dimanche",
+   "type": "sentence",
+   "level": "A2",
+   "term": "La pharmacie est fermée le dimanche et les jours fériés.",
+   "en": [
+    "The pharmacy is closed on Sundays and public holidays."
+   ],
+   "tags": [
+    "a2-times-dates"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-times-dates-votre-rendez-vous-est-le-mardi",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Votre rendez-vous est le mardi 3 mars à 14 h 15.",
+   "en": [
+    "Your appointment is on Tuesday 3 March at 2.15 p.m."
+   ],
+   "synonyms": [
+    {
+     "term": "Votre rendez-vous est le mardi trois mars à quatorze heures quinze."
+    },
+    {
+     "term": "Votre rendez-vous est le mardi 3 mars à 14 heures 15."
+    }
+   ],
+   "tags": [
+    "a2-times-dates"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-times-dates-quelle-est-votre-date-de-naissance",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Quelle est votre date de naissance ?",
+   "en": [
+    "What's your date of birth?"
+   ],
+   "tags": [
+    "a2-times-dates"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-times-dates-le-festival-a-lieu-du-3",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Le festival a lieu du 3 au 7 juillet.",
+   "en": [
+    "The festival runs from 3 to 7 July."
+   ],
+   "synonyms": [
+    {
+     "term": "Le festival a lieu du trois au sept juillet."
+    }
+   ],
+   "tags": [
+    "a2-times-dates"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-a2-hotel-j-ai-une-reservation-au-nom",
    "type": "sentence",
    "level": "A2",
@@ -2614,6 +2756,11 @@
    "term": "Je fais du 40.",
    "en": [
     "I'm a size 40."
+   ],
+   "synonyms": [
+    {
+     "term": "Je fais du quarante."
+    }
    ],
    "tags": [
     "a2-clothes"
@@ -3118,6 +3265,17 @@
    "term": "Je commence à 9 h et je finis à 17 h.",
    "en": [
     "I start at 9 and finish at 5."
+   ],
+   "synonyms": [
+    {
+     "term": "Je commence à neuf heures et je finis à dix-sept heures."
+    },
+    {
+     "term": "Je commence à 9 heures et je finis à 17 heures."
+    },
+    {
+     "term": "Je commence à neuf heures et je finis à cinq heures."
+    }
    ],
    "tags": [
     "a2-work-studies"
@@ -4548,6 +4706,11 @@
    "en": [
     "I've worked at Renault since 2020."
    ],
+   "synonyms": [
+    {
+     "term": "Je travaille chez Renault depuis deux mille vingt."
+    }
+   ],
    "tags": [
     "b1-interview"
    ],
@@ -5554,6 +5717,14 @@
    "term": "Ça se passe à Marseille dans les années 80.",
    "en": [
     "It's set in Marseille in the eighties."
+   ],
+   "synonyms": [
+    {
+     "term": "Ça se passe à Marseille dans les années quatre-vingt."
+    },
+    {
+     "term": "Ça se passe à Marseille dans les années 1980."
+    }
    ],
    "tags": [
     "b1-recommend"
@@ -7535,6 +7706,11 @@
    "en": [
     "I am writing regarding the advertisement published on 3 March."
    ],
+   "synonyms": [
+    {
+     "term": "Je me permets de vous écrire au sujet de l'annonce parue le trois mars."
+    }
+   ],
    "tags": [
     "b2-formal-letter"
    ],
@@ -8956,6 +9132,14 @@
    "en": [
     "Victor Hugo was born in 1802."
    ],
+   "synonyms": [
+    {
+     "term": "Victor Hugo naquit en mille huit cent deux."
+    },
+    {
+     "term": "Victor Hugo naquit en dix-huit cent deux."
+    }
+   ],
    "tags": [
     "c1-passe-simple"
    ],
@@ -9540,6 +9724,14 @@
    "term": "À compter du 1er janvier, le loyer sera augmenté de 2 %.",
    "en": [
     "From 1 January, the rent will go up by 2%."
+   ],
+   "synonyms": [
+    {
+     "term": "À compter du premier janvier, le loyer sera augmenté de 2 %."
+    },
+    {
+     "term": "À compter du premier janvier, le loyer sera augmenté de deux pour cent."
+    }
    ],
    "tags": [
     "c1-official-language"
@@ -11532,6 +11724,14 @@
    "en": [
     "She was born in 1990."
    ],
+   "synonyms": [
+    {
+     "term": "Elle est née en mille neuf cent quatre-vingt-dix."
+    },
+    {
+     "term": "Elle est née en dix-neuf cent quatre-vingt-dix."
+    }
+   ],
    "notes": "Most verbs use avoir in the passé composé, but not all. Not « Elle a né en 1990. »",
    "tags": [
     "mistake:etre-avoir"
@@ -11814,6 +12014,14 @@
    "term": "Je quitte la maison à 8 heures.",
    "en": [
     "I leave the house at 8."
+   ],
+   "synonyms": [
+    {
+     "term": "Je quitte la maison à huit heures."
+    },
+    {
+     "term": "Je quitte la maison à 8 h."
+    }
    ],
    "notes": "Three verbs for to leave, and they are not interchangeable. Not « Je pars la maison à 8 heures. »",
    "tags": [
@@ -14109,6 +14317,188 @@
    "notes": "Not « un billion ». Not « Le projet a coûté deux billions de dollars. »",
    "tags": [
     "mistake:billion"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "mk-il-est-heure-il-est-quatre-heures",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Il est quatre heures.",
+   "en": [
+    "It's four o'clock."
+   ],
+   "notes": "Saying what time it is takes « il est ». Not « C'est quatre heures. »",
+   "tags": [
+    "mistake:il-est-heure"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "mk-il-est-heure-il-est-six-heures-et-quart",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Il est six heures et quart.",
+   "en": [
+    "It's a quarter past six."
+   ],
+   "synonyms": [
+    {
+     "term": "Il est six heures quinze."
+    },
+    {
+     "term": "Il est 6 h 15."
+    }
+   ],
+   "notes": "Saying what time it is takes « il est ». Not « C'est six heures et quart. »",
+   "tags": [
+    "mistake:il-est-heure"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "mk-date-numbers-je-pars-le-3-mai",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je pars le 3 mai.",
+   "en": [
+    "I'm leaving on the third of May."
+   ],
+   "synonyms": [
+    {
+     "term": "Je pars le trois mai."
+    }
+   ],
+   "notes": "Dates use the plain number, apart from the first. Not « Je pars le troisième mai. »",
+   "tags": [
+    "mistake:date-numbers"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "mk-date-numbers-elle-est-nee-le-1er-juin",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Elle est née le 1er juin.",
+   "en": [
+    "She was born on the first of June."
+   ],
+   "synonyms": [
+    {
+     "term": "Elle est née le premier juin."
+    }
+   ],
+   "notes": "Dates use the plain number, apart from the first. Not « Elle est née le un juin. »",
+   "tags": [
+    "mistake:date-numbers"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "mk-days-months-small-on-se-voit-lundi",
+   "type": "sentence",
+   "level": "A1",
+   "term": "On se voit lundi ?",
+   "en": [
+    "Shall we meet on Monday?"
+   ],
+   "notes": "Days and months aren't capitalised. Not « On se voit Lundi ? »",
+   "tags": [
+    "mistake:days-months-small"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "mk-days-months-small-je-pars-en-aout",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je pars en août.",
+   "en": [
+    "I'm going away in August."
+   ],
+   "notes": "Days and months aren't capitalised. Not « Je pars en Août. »",
+   "tags": [
+    "mistake:days-months-small"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "mk-no-am-pm-le-film-commence-a-20-h",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Le film commence à 20 h.",
+   "en": [
+    "The film starts at 8 p.m."
+   ],
+   "synonyms": [
+    {
+     "term": "Le film commence à vingt heures."
+    },
+    {
+     "term": "Le film commence à 20 heures."
+    }
+   ],
+   "notes": "French has no a.m. or p.m. Not « Le film commence à 8 p.m. »",
+   "tags": [
+    "mistake:no-am-pm"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "mk-no-am-pm-je-me-leve-a-sept-heures",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Je me lève à sept heures du matin.",
+   "en": [
+    "I get up at 7 a.m."
+   ],
+   "synonyms": [
+    {
+     "term": "Je me lève à 7 heures du matin."
+    },
+    {
+     "term": "Je me lève à 7 h."
+    }
+   ],
+   "notes": "French has no a.m. or p.m. Not « Je me lève à 7 a.m. »",
+   "tags": [
+    "mistake:no-am-pm"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "mk-demi-heure-il-est-deux-heures-et-demie",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Il est deux heures et demie.",
+   "en": [
+    "It's half past two."
+   ],
+   "synonyms": [
+    {
+     "term": "Il est deux heures trente."
+    },
+    {
+     "term": "Il est 2 h 30."
+    }
+   ],
+   "notes": "Demi only agrees when it comes after the noun. Not « Il est deux heures et demi. »",
+   "tags": [
+    "mistake:demi-heure"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "mk-demi-heure-j-ai-attendu-une-demi-heure",
+   "type": "sentence",
+   "level": "A2",
+   "term": "J'ai attendu une demi-heure.",
+   "en": [
+    "I waited half an hour."
+   ],
+   "notes": "Demi only agrees when it comes after the noun. Not « J'ai attendu une demie-heure. »",
+   "tags": [
+    "mistake:demi-heure"
    ],
    "unlisted": true
   }

@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 42,
+ "version": 43,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -6650,6 +6650,12 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "La pharmacie est fermée le dimanche et les jours fériés.",
+     "en": "The pharmacy is closed on Sundays and public holidays."
+    }
    ]
   },
   {
@@ -25901,6 +25907,16 @@
    ],
    "feminine": [
     "ouverte"
+   ],
+   "examples": [
+    {
+     "fr": "Le magasin est ouvert de 9 h à 19 h.",
+     "en": "The shop is open from 9 a.m. to 7 p.m."
+    },
+    {
+     "fr": "Bonjour, vous êtes ouverts le lundi ?",
+     "en": "Hello, are you open on Mondays?"
+    }
    ]
   },
   {
@@ -30950,6 +30966,12 @@
    ],
    "feminine": [
     "nationale"
+   ],
+   "examples": [
+    {
+     "fr": "Le 24 juin, c'est la fête nationale du Québec.",
+     "en": "24 June is Québec's national holiday."
+    }
    ]
   },
   {

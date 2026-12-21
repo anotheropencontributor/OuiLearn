@@ -1355,7 +1355,12 @@
     "lx-minuit-noun",
     "lx-quart-noun",
     "lx-demi-adj",
-    "lx-commencer-verb"
+    "lx-commencer-verb",
+    "et-quart",
+    "et-demie",
+    "moins-le-quart",
+    "quart-d-heure",
+    "etre-a-l-heure"
    ],
    "phrases": [
     {
@@ -1423,6 +1428,53 @@
       {
        "fr": "Il est tard, je rentre.",
        "en": "It's late, I'm going home."
+      }
+     ]
+    },
+    {
+     "title": "Minutes past and to",
+     "title_fr": "Les minutes avant et après",
+     "text": "Minutes after the hour come straight after « heures »: « trois heures dix ». Before the hour, French takes them away with « moins »: « quatre heures moins dix » is ten to four. A quarter is « et quart » after the hour and « moins le quart » before it, and half past is « et demie ». « Midi » and « minuit » are masculine, so half past twelve is usually written « midi et demi ».",
+     "examples": [
+      {
+       "fr": "Il est trois heures dix.",
+       "en": "It's ten past three."
+      },
+      {
+       "fr": "Il est quatre heures moins dix.",
+       "en": "It's ten to four."
+      },
+      {
+       "fr": "Il est sept heures moins le quart.",
+       "en": "It's a quarter to seven.",
+       "note": "In Québec, often « sept heures moins quart »."
+      },
+      {
+       "fr": "On mange à midi et demi.",
+       "en": "We eat at half past twelve."
+      }
+     ]
+    },
+    {
+     "title": "The 24-hour clock",
+     "title_fr": "L'heure sur 24 heures",
+     "text": "Timetables, the radio, and work use the 24-hour clock. The minutes are then usually said as a number: « dix-neuf heures trente », « seize heures quarante-cinq ». Among friends, people often use the 12-hour clock instead. French has no a.m. or p.m., so add « du matin », « de l'après-midi », or « du soir » when the time could be either. In Québec, the morning is also « de l'avant-midi ».",
+     "examples": [
+      {
+       "fr": "Le train part à dix-neuf heures trente.",
+       "en": "The train leaves at 7.30 p.m."
+      },
+      {
+       "fr": "La réunion est à seize heures quarante-cinq.",
+       "en": "The meeting is at 4.45 p.m."
+      },
+      {
+       "fr": "Le magasin ouvre à neuf heures du matin.",
+       "en": "The shop opens at nine in the morning."
+      },
+      {
+       "fr": "On se voit à sept heures du soir ?",
+       "en": "Shall we meet at seven in the evening?"
       }
      ]
     }
@@ -1540,8 +1592,75 @@
      "type": "translate",
      "en": "The train is on time.",
      "answer": "Le train est à l'heure."
+    },
+    {
+     "type": "gap",
+     "fr": "Il est quatre heures ___ le quart.",
+     "en": "It's a quarter to four.",
+     "choices": [
+      "moins",
+      "et",
+      "avant"
+     ],
+     "answer": "moins",
+     "why": "Before the hour, French takes the minutes away: « moins le quart », « moins dix ». « Et » adds them after the hour."
+    },
+    {
+     "type": "gap",
+     "fr": "On mange à midi et ___.",
+     "en": "We eat at half past twelve.",
+     "choices": [
+      "demi",
+      "moitié",
+      "milieu"
+     ],
+     "answer": "demi",
+     "why": "Half past is « et demie » after « heures ». « Midi » is masculine, so it's usually « midi et demi »."
+    },
+    {
+     "type": "reply",
+     "line": "Le train part à quelle heure ?",
+     "line_en": "What time does the train leave?",
+     "choices": [
+      "À dix-neuf heures trente.",
+      "Dans dix-neuf heures.",
+      "Il est dix-neuf heures."
+     ],
+     "answer": "À dix-neuf heures trente.",
+     "en": "At 7.30 p.m.",
+     "why": "When something happens takes « à ». « Il est » gives the time now, and « dans dix-neuf heures » is nineteen hours from now."
+    },
+    {
+     "type": "translate",
+     "en": "It's ten to four.",
+     "answer": "Il est quatre heures moins dix.",
+     "accept": [
+      "Il est trois heures cinquante.",
+      "Il est quinze heures cinquante.",
+      "Il est 3 h 50.",
+      "Il est 3h50.",
+      "Il est 15 h 50.",
+      "Il est 15h50."
+     ],
+     "why": "Before the hour, take the minutes away from the next hour: « quatre heures moins dix »."
     }
-   ]
+   ],
+   "mistakes": [
+    "il-est-heure",
+    "demi-heure"
+   ],
+   "practice": {
+    "expressions": [
+     "et-quart",
+     "et-demie",
+     "moins-le-quart",
+     "a-quelle-heure",
+     "etre-a-l-heure"
+    ],
+    "topics": [
+     "daily"
+    ]
+   }
   },
   {
    "id": "a1-days",
@@ -1560,7 +1679,10 @@
     "lx-samedi-noun",
     "lx-dimanche-noun",
     "lx-demain-adv",
-    "lx-semaine-noun"
+    "lx-semaine-noun",
+    "lx-date-noun",
+    "lx-mois-noun",
+    "lx-annee-noun"
    ],
    "phrases": [
     {
@@ -1628,6 +1750,50 @@
       {
        "fr": "L'année prochaine, on va au Japon.",
        "en": "Next year we're going to Japan."
+      }
+     ]
+    },
+    {
+     "title": "Saying the date",
+     "title_fr": "Dire la date",
+     "text": "A date is « le », the number and the month: « le 21 décembre ». Only the first of the month takes « premier », written « 1er ». With the day of the week, « le » comes first: « le lundi 21 décembre ». To ask the date, say « On est le combien ? »; the answer is « On est le 21 », or more formally « Nous sommes le 21 décembre ».",
+     "examples": [
+      {
+       "fr": "On est le combien aujourd'hui ?",
+       "en": "What's the date today?",
+       "note": "Also: « Quelle est la date d'aujourd'hui ? »"
+      },
+      {
+       "fr": "On est le lundi 21 décembre.",
+       "en": "It's Monday 21 December."
+      },
+      {
+       "fr": "Le cours commence le premier septembre.",
+       "en": "The course starts on the first of September."
+      },
+      {
+       "fr": "Nous sommes le 3 mars.",
+       "en": "It's the third of March."
+      }
+     ]
+    },
+    {
+     "title": "Years",
+     "title_fr": "Les années",
+     "text": "A year is read as one number: 2026 is « deux mille vingt-six ». Before 2000, both « mille neuf cent quatre-vingt-dix-huit » and « dix-neuf cent quatre-vingt-dix-huit » are correct. « En » gives the year: « en 2026 ».",
+     "examples": [
+      {
+       "fr": "On est en 2026.",
+       "en": "It's 2026."
+      },
+      {
+       "fr": "Elle est née en 1998.",
+       "en": "She was born in 1998.",
+       "note": "Said « mille neuf cent quatre-vingt-dix-huit » or « dix-neuf cent quatre-vingt-dix-huit »."
+      },
+      {
+       "fr": "Ils ont vécu au Québec de 2010 à 2015.",
+       "en": "They lived in Québec from 2010 to 2015."
       }
      ]
     }
@@ -1744,6 +1910,49 @@
      "extra": [
       "dernier"
      ]
+    },
+    {
+     "type": "gap",
+     "fr": "Aujourd'hui, on est ___ lundi 21 décembre.",
+     "en": "Today is Monday 21 December.",
+     "choices": [
+      "le",
+      "un",
+      "en"
+     ],
+     "answer": "le",
+     "why": "A full date starts with « le », and it goes before the day of the week: « le lundi 21 décembre »."
+    },
+    {
+     "type": "reply",
+     "line": "On est le combien aujourd'hui ?",
+     "line_en": "What's the date today?",
+     "choices": [
+      "On est le 21.",
+      "On est lundi.",
+      "Il est dix heures."
+     ],
+     "answer": "On est le 21.",
+     "en": "It's the 21st.",
+     "why": "« Le combien » asks for the day of the month, so the answer is « le » and a number. « On est lundi » gives the day of the week."
+    },
+    {
+     "type": "build",
+     "en": "It's Monday 21 December.",
+     "answer": "On est le lundi 21 décembre.",
+     "extra": [
+      "en"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "She was born in 1998.",
+     "answer": "Elle est née en 1998.",
+     "accept": [
+      "Elle est née en mille neuf cent quatre-vingt-dix-huit.",
+      "Elle est née en dix-neuf cent quatre-vingt-dix-huit."
+     ],
+     "why": "A year takes « en »: « en 1998 »."
     }
    ],
    "situations": [
@@ -1752,11 +1961,14 @@
    "mistakes": [
     "pendant-pour",
     "an-annee",
-    "lundi-le-lundi"
+    "lundi-le-lundi",
+    "date-numbers",
+    "days-months-small"
    ],
    "practice": {
     "topics": [
-     "daily"
+     "daily",
+     "dates"
     ]
    }
   },
@@ -5815,6 +6027,263 @@
    "practice": {
     "topics": [
      "travel"
+    ]
+   }
+  },
+  {
+   "id": "a2-times-dates",
+   "level": "A2",
+   "title": "Read timetables and write dates",
+   "title_fr": "Lire les horaires et écrire la date",
+   "goal": "Read times and dates on timetables, signs, and forms, and write them the French way.",
+   "goal_fr": "Lire l'heure et la date sur les horaires, les panneaux et les formulaires, et les écrire à la française.",
+   "tip": "Written times use the 24-hour clock and h for « heures », with a space on each side: 19 h 30, 8 h 05. A whole hour is just 9 h. French has no a.m. or p.m.: 8 p.m. is 20 h. A date in words is « le 21 décembre 2026 » in France and in Québec, with a small letter for the month.",
+   "words": [
+    "lx-horaire-noun",
+    "lx-ouvert-adj",
+    "lx-fermer-verb",
+    "jour-ferie",
+    "quart-d-heure",
+    "lx-date-noun",
+    "lx-naissance-noun",
+    "lx-rendez-vous-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "Le magasin est ouvert de 9 h à 19 h.",
+     "en": "The shop is open from 9 a.m. to 7 p.m."
+    },
+    {
+     "fr": "Le prochain bus passe dans un quart d'heure.",
+     "en": "The next bus comes in a quarter of an hour."
+    },
+    {
+     "fr": "La pharmacie est fermée le dimanche et les jours fériés.",
+     "en": "The pharmacy is closed on Sundays and public holidays."
+    },
+    {
+     "fr": "Votre rendez-vous est le mardi 3 mars à 14 h 15.",
+     "en": "Your appointment is on Tuesday 3 March at 2.15 p.m."
+    },
+    {
+     "fr": "Quelle est votre date de naissance ?",
+     "en": "What's your date of birth?"
+    },
+    {
+     "fr": "Le festival a lieu du 3 au 7 juillet.",
+     "en": "The festival runs from 3 to 7 July."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Writing the time",
+     "title_fr": "Écrire l'heure",
+     "text": "Write the hour, a space, h, a space, and the minutes: 8 h 05, 19 h 30. You'll often see 19h30 without the spaces, and screens and timetables show 19:30. Read a written time with the 24-hour clock: 16 h 52 is « seize heures cinquante-deux ». In conversation, people often switch to the 12-hour clock, so 19 h 30 becomes « sept heures et demie ».",
+     "examples": [
+      {
+       "fr": "Ouvert du lundi au vendredi, de 8 h 30 à 17 h.",
+       "en": "Open Monday to Friday, 8.30 a.m. to 5 p.m."
+      },
+      {
+       "fr": "Départ à 7 h 05.",
+       "en": "Departure at 7.05 a.m.",
+       "note": "Said « sept heures cinq »."
+      },
+      {
+       "fr": "Le vol part à 0 h 15.",
+       "en": "The flight leaves at 12.15 a.m.",
+       "note": "Said « minuit et quart », or « zéro heure quinze » in an announcement."
+      },
+      {
+       "fr": "Rendez-vous à 19 h 30, donc sept heures et demie.",
+       "en": "Meet at 7.30 p.m., so half past seven."
+      }
+     ]
+    },
+    {
+     "title": "Dates in figures",
+     "title_fr": "La date en chiffres",
+     "text": "In France a date in figures starts with the day: 21/12/2026, and 03/04 is 3 April. In Québec the OQLF recommends the international order (ISO 8601), year, month, day: 2026-12-21. You'll also see 21/12/2026 there, and the English month-first order on some forms, so check which order is meant. In words, both write « le 21 décembre 2026 », and a letter starts with the place and the date: « Montréal, le 21 décembre 2026 ».",
+     "examples": [
+      {
+       "fr": "Date de naissance : 03/04/1998",
+       "en": "Date of birth: 3 April 1998",
+       "note": "France: day, month, year."
+      },
+      {
+       "fr": "Date : 2026-12-21",
+       "en": "Date: 21 December 2026",
+       "note": "Québec: year, month, day."
+      },
+      {
+       "fr": "Montréal, le 21 décembre 2026",
+       "en": "Montréal, 21 December 2026",
+       "note": "At the top of a letter."
+      }
+     ]
+    },
+    {
+     "title": "Holidays and the clocks",
+     "title_fr": "Jours fériés et changement d'heure",
+     "text": "« Un jour férié » is a public holiday, when banks and many shops close. France and Québec keep different ones: the national holiday is 14 July in France and 24 June in Québec. In spring the clocks go forward to summer time, « l'heure d'été » in France and usually « l'heure avancée » in Québec.",
+     "examples": [
+      {
+       "fr": "Le 1er janvier est un jour férié.",
+       "en": "1 January is a public holiday."
+      },
+      {
+       "fr": "Le 24 juin, c'est la fête nationale du Québec.",
+       "en": "24 June is Québec's national holiday."
+      },
+      {
+       "fr": "Dimanche, on passe à l'heure d'été.",
+       "en": "On Sunday the clocks go forward.",
+       "note": "In Québec, usually « l'heure avancée »."
+      },
+      {
+       "fr": "Cette nuit, on retarde les montres d'une heure.",
+       "en": "Tonight we put the clocks back an hour."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Client",
+     "fr": "Bonjour, vous êtes ouverts le lundi ?",
+     "en": "Hello, are you open on Mondays?"
+    },
+    {
+     "speaker": "Coiffeuse",
+     "fr": "Non, du mardi au samedi, de 9 h à 18 h 30.",
+     "en": "No, Tuesday to Saturday, from 9 a.m. to 6.30 p.m."
+    },
+    {
+     "speaker": "Client",
+     "fr": "Alors mardi prochain, le 15, vers midi ?",
+     "en": "Then next Tuesday, the 15th, around noon?"
+    },
+    {
+     "speaker": "Coiffeuse",
+     "fr": "Le mardi 15 à midi et demi, ça vous va ?",
+     "en": "Tuesday the 15th at half past twelve, does that suit you?"
+    },
+    {
+     "speaker": "Client",
+     "fr": "Parfait. À mardi !",
+     "en": "Perfect. See you on Tuesday!"
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Le magasin est ouvert ___ 9 h à 19 h.",
+     "en": "The shop is open from 9 a.m. to 7 p.m.",
+     "choices": [
+      "de",
+      "depuis",
+      "entre"
+     ],
+     "answer": "de",
+     "why": "Opening hours go « de… à… ». « Depuis » means since, and « entre » goes with « et »."
+    },
+    {
+     "type": "gap",
+     "fr": "Le train part à 16 h 52, à seize heures ___.",
+     "en": "The train leaves at 4.52 p.m., at sixteen fifty-two.",
+     "choices": [
+      "cinquante-deux",
+      "moins huit",
+      "et demie"
+     ],
+     "answer": "cinquante-deux",
+     "why": "With the 24-hour clock, the minutes are said as a number. « Seize heures moins huit » would be 15 h 52."
+    },
+    {
+     "type": "gap",
+     "fr": "En France, 03/04 veut dire le 3 ___.",
+     "en": "In France, 03/04 means 3 April.",
+     "choices": [
+      "avril",
+      "mars",
+      "juin"
+     ],
+     "answer": "avril",
+     "why": "France puts the day first, then the month: 03/04 is the third day of the fourth month."
+    },
+    {
+     "type": "reply",
+     "line": "Vous êtes ouverts le dimanche ?",
+     "line_en": "Are you open on Sundays?",
+     "choices": [
+      "Non, du lundi au samedi.",
+      "Non, à 9 h.",
+      "Oui, le 3 mai."
+     ],
+     "answer": "Non, du lundi au samedi.",
+     "en": "No, Monday to Saturday.",
+     "why": "The question is about days, so the answer names days. « Du lundi au samedi » is from Monday to Saturday."
+    },
+    {
+     "type": "reply",
+     "line": "Le prochain bus, c'est quand ?",
+     "line_en": "When's the next bus?",
+     "choices": [
+      "Dans un quart d'heure.",
+      "Il y a un quart d'heure.",
+      "Pendant un quart d'heure."
+     ],
+     "answer": "Dans un quart d'heure.",
+     "en": "In a quarter of an hour.",
+     "why": "« Dans » counts forward from now. « Il y a » looks back, and « pendant » says how long something lasts."
+    },
+    {
+     "type": "build",
+     "en": "The pharmacy is closed on public holidays.",
+     "answer": "La pharmacie est fermée les jours fériés.",
+     "extra": [
+      "en"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "The meeting is at 2.15 p.m.",
+     "answer": "La réunion est à 14 h 15.",
+     "accept": [
+      "La réunion est à quatorze heures quinze.",
+      "La réunion est à 14h15.",
+      "La réunion est à 14:15.",
+      "La réunion est à deux heures et quart.",
+      "La réunion est à deux heures et quart de l'après-midi."
+     ],
+     "why": "French writes the 24-hour clock with h: 14 h 15. There's no p.m."
+    },
+    {
+     "type": "translate",
+     "en": "My birthday is on the first of May.",
+     "answer": "Mon anniversaire, c'est le premier mai.",
+     "accept": [
+      "Mon anniversaire est le premier mai.",
+      "Mon anniversaire, c'est le 1er mai.",
+      "Mon anniversaire est le 1er mai."
+     ],
+     "why": "Only the first of the month takes « premier »; the other days are plain numbers."
+    }
+   ],
+   "mistakes": [
+    "no-am-pm",
+    "date-numbers",
+    "demi-heure",
+    "dans-en"
+   ],
+   "after": [
+    "a1-time",
+    "a1-days"
+   ],
+   "practice": {
+    "topics": [
+     "daily",
+     "dates"
     ]
    }
   },

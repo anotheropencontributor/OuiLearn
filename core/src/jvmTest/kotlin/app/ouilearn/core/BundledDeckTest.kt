@@ -49,11 +49,12 @@ class BundledDeckTest {
     private val situations = DeckParser.parseSituations(File(dir, "situations.json").readText())
 
     /**
-     * Sentence cards' other forms: with the other "you" (tools/sentence_address.tsv) and said by or
-     * to a woman (tools/sentence_gender.tsv).
+     * Sentence cards' other forms: with the other "you" (tools/sentence_address.tsv), said by or
+     * to a woman (tools/sentence_gender.tsv), and with figures or times said another way
+     * (tools/sentence_numbers.tsv).
      */
     private val otherForms: Map<String, List<String>> =
-        listOf("tools/sentence_address.tsv", "tools/sentence_gender.tsv")
+        listOf("tools/sentence_address.tsv", "tools/sentence_gender.tsv", "tools/sentence_numbers.tsv")
             .flatMap { File(dir.parentFile.parentFile.parentFile.parentFile.parentFile, it).readLines() }
             .filter { it.isNotBlank() && !it.startsWith("#") }
             .map { it.split('\t') }
@@ -378,7 +379,36 @@ class BundledDeckTest {
         val cafe = all.first { it.id == "ls-a1-cafe-vous-avez-des-croissants" }
         assertEquals(Verdict.Wrong, checker.checkFrench("Tu as des croissants ?", cafe, Region.France).verdict)
         val cards = all.map { it.id }.toSet()
-        assertTrue(otherForms.keys.all { it in cards }, "tools/sentence_address.tsv or sentence_gender.tsv names cards that don't exist")
+        assertTrue(otherForms.keys.all { it in cards }, "tools/sentence_address.tsv, sentence_gender.tsv, or sentence_numbers.tsv names cards that don't exist")
+    }
+
+    @Test
+    fun typedSentenceCardsTakeFiguresAndTimesSaidAnotherWay() {
+        val checker = AnswerChecker()
+        val leaving = all.first { it.id == "mk-date-numbers-je-pars-le-3-mai" }
+        assertEquals(Verdict.Correct, checker.checkFrench("Je pars le trois mai.", leaving, Region.France).verdict)
+        val quarter = all.first { it.id == "mk-il-est-heure-il-est-six-heures-et-quart" }
+        assertEquals(Verdict.Correct, checker.checkFrench("Il est six heures quinze.", quarter, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("Il est 6 h 15.", quarter, Region.France).verdict)
+        val noon = all.first { it.id == "ls-a1-time-il-est-midi-moins-le-quart" }
+        assertEquals(Verdict.Correct, checker.checkFrench("Il est midi moins quart.", noon, Region.Quebec).verdict)
+        // Typed without spaces, the time reads the same.
+        assertEquals(Verdict.Correct, checker.checkFrench("Il est 6h15", quarter, Region.France).verdict)
+        // Another time is still wrong, even one digit away from a right answer.
+        assertEquals(Verdict.Wrong, checker.checkFrench("Il est sept heures quinze.", quarter, Region.France).verdict)
+        assertEquals(Verdict.Wrong, checker.checkFrench("Il est 6 h 45.", quarter, Region.France).verdict)
+        assertEquals(Verdict.Wrong, checker.checkFrench("Il est 7 h 15.", quarter, Region.France).verdict)
+        assertEquals(Verdict.Wrong, checker.checkFrench("Je pars le 4 mai.", leaving, Region.France).verdict)
+        val halfPast = all.first { it.id == "ls-a1-time-il-est-huit-heures-et-demie" }
+        assertEquals(Verdict.Wrong, checker.checkFrench("Il est 9 h 30.", halfPast, Region.France).verdict)
+        // A slip in the words around the right figures is still close.
+        assertEquals(Verdict.Close, checker.checkFrench("Je pars le 3 mia.", leaving, Region.France).verdict)
+    }
+
+    @Test
+    fun quebecMoinsQuartCountsOnTheMoinsLeQuartCard() {
+        val card = all.first { it.id == "moins-le-quart" }
+        assertEquals(Verdict.Alternative, AnswerChecker().checkFrench("moins quart", card, Region.Quebec).verdict)
     }
 
     @Test

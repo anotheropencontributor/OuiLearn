@@ -701,6 +701,7 @@ avalé	lx-avaler-verb
 avance	lx-avance-noun lx-avancer-verb
 avancer	
 avancé	lx-avancer-verb lx-avance-adj
+avancée	lx-avance-adj lx-avancee-noun lx-avancer-verb
 avancés	lx-avance-adj lx-avancer-verb
 avant	* lx-avant-adv lx-avant-noun
 avant-bras	
@@ -1495,6 +1496,7 @@ coder
 coffre	lx-coffre-noun lx-coffrer-verb
 coffret	
 coiffeur	
+coiffeuse	lx-coiffeur-noun
 coin	
 coins	lx-coin-noun
 colis	
@@ -2126,8 +2128,10 @@ demeurerai	lx-demeurer-verb
 demeuré	lx-demeurer-verb
 demi	lx-demi-adj lx-demi-noun *
 demi-heure	
+demi-journée	
 demi-siècle	
 demie	lx-demi-adj lx-demi-noun
+demies	lx-demi-adj lx-demi-noun
 denrées	lx-denree-noun
 dense	
 dent	
@@ -3310,6 +3314,7 @@ formes	lx-forme-noun lx-former-verb
 formidable	
 formula	lx-formuler-verb
 formulaire	
+formulaires	lx-formulaire-noun
 formulas	lx-formuler-verb
 formule	lx-formule-noun lx-formuler-verb
 formuler	
@@ -3440,6 +3445,8 @@ félicite	lx-feliciter-verb
 félicité	lx-feliciter-verb lx-felicite-noun
 féminin	
 féminins	lx-feminin-adj
+férié	jour-ferie
+fériés	jour-ferie
 février	
 fête	lx-fete-noun lx-feter-verb
 fêtes	lx-fete-noun lx-feter-verb
@@ -4797,6 +4804,7 @@ montrait	lx-montrer-verb
 montre	lx-montrer-verb lx-montre-noun
 montrent	lx-montrer-verb
 montrer	
+montres	lx-montre-noun lx-montrer-verb
 montrez	lx-montrer-verb
 montré	lx-montrer-verb
 montrées	lx-montrer-verb
@@ -5239,6 +5247,7 @@ outre	* lx-outre-noun lx-outrer-verb
 ouvert	lx-ouvrir-verb lx-ouvert-adj
 ouverte	lx-ouvert-adj lx-ouvrir-verb
 ouvertes	lx-ouvert-adj lx-ouvrir-verb
+ouverts	lx-ouvert-adj lx-ouvrir-verb
 ouverture	
 ouvrage	
 ouvraient	lx-ouvrir-verb
@@ -6659,6 +6668,7 @@ restée	lx-rester-verb
 restées	lx-rester-verb
 restés	lx-rester-verb
 retard	
+retarde	lx-retarder-verb
 retarder	
 retards	lx-retard-noun
 retardé	lx-retarder-verb

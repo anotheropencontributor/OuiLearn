@@ -18,6 +18,7 @@ for a point the level's own lessons use before the end.
 # lesson id: lessons it builds on
 AFTER = {
     "a2-weekend": ["a1-verbs"],
+    "a2-times-dates": ["a1-time", "a1-days"],
     "a2-went": ["a2-weekend"],
     "a2-routine": ["a2-weekend"],
     "a2-plans": ["a1-verbs"],

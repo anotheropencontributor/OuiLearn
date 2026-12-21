@@ -44,6 +44,8 @@ object Punctuation {
     private val digitGroup = Regex("(?<=\\d) (?=\\d{3}(?!\\d))")
     /** « 3,5 % », « 12,50 $ », « 85 M$ »: a sign or unit stays with its number. */
     private val beforeSign = Regex("(?<=\\d) (?=%|€|\\$|[kMG]\\$)")
+    /** « 19 h 30 », « 18 h »: an hour stays with its h and its minutes. */
+    private val hourMark = Regex("(?<=\\d) h(?![\\p{L}\\d])( (?=\\d{2}(?!\\d)))?")
 
     fun format(text: String, region: Region): String {
         if (text.isEmpty() || text.none { it == '?' || it == '!' || it == ';' || it == ':' || it == '«' || it == '»' || it.isDigit() }) return text
@@ -51,6 +53,7 @@ object Punctuation {
         if (s.any { it.isDigit() }) {
             s = digitGroup.replace(s, NARROW_NBSP.toString())
             s = beforeSign.replace(s, NBSP.toString())
+            s = hourMark.replace(s) { if (it.groupValues[1].isEmpty()) "${NBSP}h" else "${NBSP}h$NBSP" }
         }
         s = when (region) {
             Region.Quebec -> beforeTight.replace(s) { it.groupValues[1] }

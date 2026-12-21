@@ -84,6 +84,13 @@ class ReadingLibraryTest {
     }
 
     @Test
+    fun aSearchTypedOrPastedAnyWayFindsTheText() {
+        for (query in listOf("l‘étranger", "lʼétranger", "l’e\u0301tranger", "l'\u00A0étranger", "\uFEFFl'étranger")) {
+            assertEquals(listOf("poeme"), ids(ReadingFilter(query = query)), "for « $query »")
+        }
+    }
+
+    @Test
     fun sortsByLengthAuthorAndYear() {
         assertEquals(listOf("poeme", "charte", "essai", "roman"), ids(ReadingFilter(level = Level.B2, sort = ReadingSort.Shortest)))
         assertEquals(listOf("poeme", "charte", "essai", "roman"), ids(ReadingFilter(level = Level.B2, sort = ReadingSort.Author)))

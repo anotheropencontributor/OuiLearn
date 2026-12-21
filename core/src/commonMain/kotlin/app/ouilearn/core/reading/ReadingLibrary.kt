@@ -13,6 +13,7 @@ package app.ouilearn.core.reading
 
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.text.plainCharacters
 import app.ouilearn.core.text.stripAccents
 
 /** How the library orders a level's texts. */
@@ -84,9 +85,12 @@ object ReadingLibrary {
     fun next(texts: List<ReadingText>, level: Level, read: Set<String>): ReadingText? =
         texts.firstOrNull { it.level == level && it.id !in read }
 
-    /** Lower case, no accents, apostrophes and dashes as spaces, so « l’Étranger » finds « letranger » too. */
+    /**
+     * Lower case, no accents, apostrophes and dashes as spaces, so « l’Étranger » finds « letranger » too.
+     * Any apostrophe or space a keyboard types counts ([plainCharacters]).
+     */
     fun normalise(text: String): String =
-        stripAccents(text.lowercase()).replace(JOINS, " ").replace(SPACES, " ").trim()
+        stripAccents(plainCharacters(text).lowercase()).replace(JOINS, " ").replace(SPACES, " ").trim()
 
     private fun searchable(t: ReadingText): String {
         val plain = normalise("${t.title} ${t.titleEn} ${t.author}")

@@ -6,6 +6,17 @@
 # Québec, the meaning of a look-alike word (inclination for inclinaison), crude slang, and anything the
 # card's own meanings already take when typed (BundledDeckTest fails on those). Keep the rows sorted by
 # id. Apply with tools/apply_accepted_answers.py.
+cent-hundred	100
+cent-hundred	one hundred
+cinq	5
+cinquante	50
+deux	2
+dix	10
+dix-huit	18
+dix-neuf	19
+dix-sept	17
+douze	12
+huit	8
 lx-abaisser-verb	to humble oneself
 lx-abaisser-verb	to stoop
 lx-abasourdir-verb	to astonish
@@ -2188,5 +2199,26 @@ lx-zipper-verb	to compress
 lx-zoner-verb	to wander around
 lx-zoner-verb	to wander about
 lx-zozo-noun	prat
+mille-thousand	1000
+mille-thousand	1 000
+mille-thousand	one thousand
+neuf-nine	9
+onze	11
+quarante	40
+quatorze	14
+quatre	4
+quatre-vingt-dix	90
+quatre-vingts	80
+quinze	15
 s-averer	it turns out
+seize	16
+sept	7
+six	6
+soixante	60
+soixante-dix	70
+treize	13
+trente	30
+trois	3
+un-one	1
 valoir-le-coup	it's worth it
+vingt	20

@@ -180,9 +180,11 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
 
     # Check grammar.json does not duplicate core.json terms (unless it adds elided forms not in forms.json, e.g. puisqu').
     grammar = json.loads((DECK_DIR / "grammar.json").read_text(encoding="utf-8"))
+    # « un » is the article, and the number one has a card of its own.
+    also_a_card = {"un"}
     for g in grammar.get("words", []):
         norm = g["term"].strip().lower().replace("’", "'")
-        if norm in core_terms and not g.get("forms"):
+        if norm in core_terms and not g.get("forms") and norm not in also_a_card:
             errors.append(("Grammar duplicate", f"grammar.json duplicates core.json entry « {g['term']} »"))
 
     # Check reading.json English text has no em dashes.

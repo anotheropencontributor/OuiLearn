@@ -449,7 +449,9 @@ approprier
 approuve	lx-approuver-verb
 approvisionnait	lx-approvisionner-verb
 approvisionner	
+approximatifs	lx-approximatif-adj
 approximation	
+approximatives	lx-approximatif-adj
 apprécier	
 appréciées	lx-apprecier-verb
 appréhender	
@@ -633,6 +635,7 @@ attira	lx-attirer-verb
 attirait	lx-attirer-verb
 attire	lx-attirer-verb
 attirer	
+attiré	lx-attirer-verb
 attitude	
 attraction	
 attractive	lx-attractif-adj
@@ -863,6 +866,8 @@ bilan
 bill	
 billet	
 billets	lx-billet-noun
+billion	
+billions	billion
 billot	
 biques	lx-bique-noun
 birmane	lx-birman-adj
@@ -1209,7 +1214,8 @@ cendres	lx-cendre-noun
 censeur	
 censeurs	lx-censeur-noun
 censé	
-cent	* lx-cent-noun
+cent	cent-hundred lx-cent-noun
+centaine	
 centaines	lx-centaine-noun *
 centimes	lx-centime-noun
 centième	
@@ -1217,6 +1223,7 @@ central	lx-central-adj *
 centre	lx-centre-noun lx-centrer-verb *
 centre-ville	
 centres	lx-centre-noun
+cents	cent-hundred lx-cent-noun
 cependant	lx-cependant-adv *
 cercle	lx-cercle-noun lx-cercler-verb
 cercueil	
@@ -1418,6 +1425,10 @@ cierge
 cierges	lx-cierge-noun
 cigale	
 cigogne	
+cinq	
+cinquantaine	
+cinquante	
+cinquième	
 ciné	
 cinéma	
 circonstances	lx-circonstance-noun
@@ -1942,6 +1953,7 @@ coûte	lx-couter-verb
 coûtent	lx-couter-verb
 coûter	
 coûterait	lx-couter-verb
+coûté	lx-couter-verb
 crack	
 craie	
 craignais	lx-craindre-verb
@@ -2156,6 +2168,7 @@ destinés	lx-destiner-verb
 dette	
 dettes	lx-dette-noun
 deuil	
+deux	
 deuxième	
 devaient	lx-devoir-verb
 devait	lx-devoir-verb
@@ -2301,7 +2314,12 @@ diverses	lx-divers-adj *
 diversité	
 divine	lx-divin-adj
 divisé	lx-diviser-verb
+dix	
+dix-huit	
+dix-neuf	
 dixième	
+dixièmes	lx-dixieme-noun
+dizaine	
 do	
 docile	
 docteur	
@@ -2314,6 +2332,7 @@ dois	lx-devoir-verb
 doit	lx-devoir-verb
 doivent	lx-devoir-verb
 dollar	
+dollars	lx-dollar-noun
 domaine	
 domestique	lx-domestique-noun lx-domestique-adj lx-domestiquer-verb
 domestiques	lx-domestique-noun lx-domestique-adj
@@ -2365,6 +2384,7 @@ douter
 doutes	lx-doute-noun lx-douter-verb
 doux	lx-doux-adj lx-doux-adv
 douzaine	
+douze	
 doué	lx-douer-verb lx-doue-adj
 drag	
 dragon	
@@ -3321,6 +3341,8 @@ fourrures	lx-fourrure-noun
 fourré	lx-fourrer-verb lx-fourre-noun
 foyer	
 foyers	lx-foyer-noun
+fraction	
+fractions	lx-fraction-noun
 fragile	
 fragments	lx-fragment-noun
 frais	lx-frais-adj lx-frais-noun *
@@ -3728,6 +3750,7 @@ hot
 house	
 houx	
 huis	
+huit	
 humain	
 humaine	lx-humain-adj
 humaines	lx-humain-adj
@@ -4509,7 +4532,9 @@ mangés	lx-manger-verb
 manifestants	lx-manifestant-noun
 manifestation	
 manifestations	lx-manifestation-noun
+manifeste	lx-manifeste-noun lx-manifester-verb
 manifester	
+manifesté	lx-manifester-verb
 manifestée	lx-manifester-verb
 manière	
 manqua	lx-manquer-verb
@@ -4680,9 +4705,14 @@ mignon	lx-mignon-adj lx-mignon-noun
 milieu	lx-milieu-noun *
 militaire	
 militaires	lx-militaire-adj
-mille	* lx-mille-noun
+mille	mille-thousand lx-mille-noun
+milles	lx-mille-noun
+milliard	
+milliards	milliard
+millier	
 milliers	lx-millier-noun
 million	
+millions	million
 mime	lx-mime-noun lx-mimer-verb
 mimer	
 mina	lx-miner-verb
@@ -4947,7 +4977,7 @@ nerveux
 net	lx-net-adj *
 nets	lx-net-adj
 nette	lx-net-adj
-neuf	* lx-neuf-adj
+neuf	neuf-nine lx-neuf-adj
 neuve	lx-neuf-adj
 neuvième	
 news	
@@ -5130,6 +5160,7 @@ once
 onde	
 ongles	lx-ongle-noun
 ont	lx-avoir-verb
+onze	
 open	
 opens	lx-open-noun
 opinion	
@@ -5810,6 +5841,8 @@ poules	lx-poule-noun
 poulet	
 poulets	lx-poulet-noun
 poupée	
+pourcentage	
+pourcentages	lx-pourcentage-noun
 pourpre	
 pourquoi	lx-pourquoi-adv *
 pourra	lx-pouvoir-verb
@@ -6189,9 +6222,17 @@ qualités	lx-qualite-noun
 quand	* lx-quand-adv
 quantité	
 quantités	lx-quantite-noun
+quarantaine	
+quarante	
 quart	
 quartet	
 quartier	
+quarts	lx-quart-noun
+quatorze	
+quatre	
+quatre-vingt	quatre-vingts
+quatre-vingt-dix	
+quatre-vingts	
 quatrième	
 quatuor	
 quelconque	
@@ -6201,6 +6242,8 @@ questions	lx-question-noun
 queue	
 quick	
 quint	
+quinzaine	
+quinze	
 quitta	lx-quitter-verb
 quittaient	lx-quitter-verb
 quittait	lx-quitter-verb
@@ -7057,6 +7100,7 @@ seiche
 seigneur	
 seigneurs	lx-seigneur-noun
 sein	
+seize	
 seizième	
 sel	
 self	
@@ -7092,6 +7136,7 @@ sentiment
 sentiments	lx-sentiment-noun
 sentir	
 sentit	lx-sentir-verb
+sept	
 septembre	
 septième	
 sera	lx-etre-verb
@@ -7194,6 +7239,7 @@ situation
 situations	lx-situation-noun
 située	lx-situer-verb
 sitôt	
+six	
 siècle	
 siècles	lx-siecle-noun
 sièges	lx-siege-noun lx-sieger-verb
@@ -7229,6 +7275,8 @@ soirs	lx-soir-noun
 soirée	
 sois	lx-etre-verb
 soit	lx-etre-verb *
+soixante	
+soixante-dix	
 sol	
 soldat	
 solde	lx-solde-noun lx-solder-verb
@@ -7842,6 +7890,8 @@ tremblant	lx-tremblant-adj lx-trembler-verb
 tremble	lx-trembler-verb lx-tremble-noun
 tremper	
 trempé	lx-tremper-verb lx-trempe-adj
+trentaine	
+trente	
 tressaillir	
 tressaillis	lx-tressaillir-verb
 tressaillit	lx-tressaillir-verb
@@ -7859,6 +7909,7 @@ tristement
 tristes	lx-triste-adj
 tristesse	
 triton	
+trois	
 trois-pièces	
 troisième	
 trompais	lx-tromper-verb
@@ -7959,8 +8010,10 @@ tête
 têtes	lx-tete-noun
 têtu	
 tôt	
+un	* un-one
 unanime	
 underground	
+une	* un-one
 union	
 unions	lx-union-noun
 unique	
@@ -8152,7 +8205,10 @@ villages	lx-village-noun
 ville	
 villes	lx-ville-noun
 vin	
+vingt	
 vingtaine	
+vingtième	
+vingts	vingt
 vinrent	lx-venir-verb
 vint	lx-venir-verb
 violemment	

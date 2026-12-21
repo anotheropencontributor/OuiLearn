@@ -281,6 +281,7 @@
     <string name="pos_verb_hint" translatable="false">verb</string>
     <string name="pos_pronominal_verb_hint" translatable="false">reflexive verb</string>
     <string name="pos_adverb_hint" translatable="false">adverb</string>
+    <string name="pos_numeral_hint" translatable="false">number</string>
     <string name="pos_preposition_hint" translatable="false">preposition</string>
     <string name="pos_conjunction_hint" translatable="false">conjunction</string>
     <string name="pos_abbreviation_hint" translatable="false">abbreviation</string>

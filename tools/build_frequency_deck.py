@@ -1703,11 +1703,16 @@ WARNING_NOTES = {
 
 
 def grammar_meanings():
-    """The first meaning of each word in grammar.json: « neuf » is nine before it is brand new."""
+    """The first meaning of each word in grammar.json (« avant » is before), and of each number card
+    in core.json, marked "number" (« mille » is a thousand before it is a mile)."""
     words = json.loads((DECK_DIR / "grammar.json").read_text(encoding="utf-8")).get("words", [])
     # A bracket naming a region stays: « pis » for « puis » is Québec speech only.
-    return {w["term"].lower(): re.sub(r"\s*\((?![^)]*Québec)[^)]*\)", "", w["en"]).split(";")[0].strip()
-            for w in words if w.get("term") and w.get("en")}
+    found = {w["term"].lower(): re.sub(r"\s*\((?![^)]*Québec)[^)]*\)", "", w["en"]).split(";")[0].strip()
+             for w in words if w.get("term") and w.get("en")}
+    for e in json.loads((DECK_DIR / "core.json").read_text(encoding="utf-8"))["entries"]:
+        if e.get("pos") == "numéral" and e["term"].lower() not in found:
+            found[e["term"].lower()] = ("number", e["en"][0])
+    return found
 
 
 # Cards for a rarer word spelled like a grammar word: the card says so, or a learner who looks up
@@ -1726,8 +1731,11 @@ def grammar_note_text(entry, meanings):
     meaning = meanings.get(entry["term"].lower())
     if not meaning or entry.get("pos") not in GRAMMAR_HOMOGRAPH_POS:
         return None
+    kind, meaning = meaning if isinstance(meaning, tuple) else ("grammar word", meaning)
     if _meaning_parts(meaning) & set().union(*(_meaning_parts(g) for g in entry["en"])):
         return None
+    if kind == "number":
+        return f"Also the number « {entry['term']} »: {meaning}."
     if entry["pos"] == "adverbe":
         return f"With a noun or a pronoun after it, « {entry['term']} » is the grammar word: {meaning}."
     return f"Also the grammar word « {entry['term']} »: {meaning}."
@@ -1821,7 +1829,8 @@ def main():
 
     ranked, genders = read_lexique(args.lexique)
     core = json.loads((DECK_DIR / "core.json").read_text(encoding="utf-8"))
-    core_terms = {e["term"] for e in core["entries"]}
+    # A number card doesn't keep out a word spelled like it: « neuf » is also new, « mille » a mile.
+    core_terms = {e["term"] for e in core["entries"] if e.get("pos") != "numéral"}
 
     out = DECK_DIR / "frequency.json"
     shipped = json.loads(out.read_text(encoding="utf-8"))["entries"] if args.extend else []

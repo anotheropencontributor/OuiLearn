@@ -153,6 +153,7 @@ entry bien-que
 entry bien-sur
 entry bienvenue-chez-nous
 entry bienvenue-qc
+entry billion
 entry blonde
 entry boire-un-coup
 entry bon-appetit
@@ -205,6 +206,7 @@ entry ce-n-est-que
 entry ce-qui-ce-que
 entry cela-dit
 entry cellulaire
+entry cent-hundred
 entry cerne
 entry certes
 entry chair-de-poule
@@ -222,6 +224,8 @@ entry chien-dans-un-jeu-de-quilles
 entry chien-et-chat
 entry chiens-de-faience
 entry chum
+entry cinq
+entry cinquante
 entry coeur-d-artichaut
 entry cogner-des-clous
 entry combien-ca-coute
@@ -318,17 +322,23 @@ entry des-croutes-a-manger
 entry des-gouts-et-des-couleurs
 entry des-l-aube
 entry des-lors
+entry deux
 entry deux-pieds-dans-la-meme-bottine
 entry deux-temps-trois-mouvements
 entry diapo-slide
 entry dindon-de-la-farce
 entry dire-du-mal-de
 entry disons-que
+entry dix
+entry dix-huit
+entry dix-neuf
+entry dix-sept
 entry donner-carte-blanche
 entry donner-sa-langue-au-chat
 entry dormir-comme-un-loir
 entry dormir-sur-ses-deux-oreilles
 entry doux-comme-un-agneau
+entry douze
 entry du-bout-des-levres
 entry du-coq-a-l-ane
 entry du-coup
@@ -495,6 +505,7 @@ entry hemisphere
 entry hesiter-a
 entry honteux-et-confus
 entry huile-sur-le-feu
+entry huit
 entry icone
 entry il-est-adj-de
 entry il-est-temps-de
@@ -936,6 +947,12 @@ entry ls-b1-interview-je-suis-a-l-aise-avec
 entry ls-b1-interview-je-travaille-chez-renault-depuis-2020
 entry ls-b1-interview-pourquoi-voulez-vous-ce-poste
 entry ls-b1-interview-quels-sont-vos-points-forts
+entry ls-b1-numbers-des-milliers-de-personnes-ont-manifeste
+entry ls-b1-numbers-il-y-avait-une-vingtaine-d
+entry ls-b1-numbers-j-ai-lu-la-moitie-du
+entry ls-b1-numbers-la-ville-compte-deux-millions-d
+entry ls-b1-numbers-le-projet-a-coute-trois-milliards
+entry ls-b1-numbers-les-prix-ont-augmente-de-cinq
 entry ls-b1-opinion-a-mon-avis-c-est-une
 entry ls-b1-opinion-je-ne-pense-pas-que-ce
 entry ls-b1-opinion-je-pense-que-tu-as-raison
@@ -21326,6 +21343,7 @@ entry mettre-son-grain-de-sel
 entry mieux-vaut
 entry mieux-vaut-prevenir
 entry mieux-vaut-tard-que-jamais
+entry mille-thousand
 entry milliard
 entry million
 entry mine-de-rien
@@ -21375,6 +21393,7 @@ entry mk-avoir-faim-tu-as-raison
 entry mk-bien-que-bien-qu-elle-soit-fatiguee-elle
 entry mk-bien-que-bien-qu-il-pleuve-on-sort
 entry mk-bien-que-malgre-sa-maladie-il-est-venu
+entry mk-billion-le-projet-a-coute-deux-milliards
 entry mk-bon-bien-c-est-un-bon-restaurant
 entry mk-bon-bien-elle-parle-tres-bien
 entry mk-c-est-s-est-c-est-tres-bon
@@ -21585,6 +21604,7 @@ entry ne-t-en-fais-pas
 entry ne-tient-pas-debout
 entry neanmoins
 entry nerfs-a-fleur-de-peau
+entry neuf-nine
 entry ni-chaud-ni-froid
 entry ni-une-ni-deux
 entry niaiser
@@ -21598,6 +21618,7 @@ entry nuit-et-jour
 entry oasis
 entry occupe-toi-de-tes-oignons
 entry omelette-sans-casser-des-oeufs
+entry onze
 entry or
 entry or-metal
 entry orbite
@@ -21723,13 +21744,19 @@ entry quand-bien-meme
 entry quand-le-chat-n-est-pas-la
 entry quand-les-poules-auront-des-dents
 entry quand-on-parle-du-loup
+entry quarante
+entry quatorze
+entry quatre
 entry quatre-cents-coups
+entry quatre-vingt-dix
+entry quatre-vingts
 entry que-ce-soit
 entry quel-que-soit
 entry qui-ne-risque-rien
 entry qui-plus-est
 entry qui-se-ressemble-s-assemble
 entry qui-vivra-verra
+entry quinze
 entry quitte-a
 entry quoi-de-neuf
 entry quoi-que-subjonctif
@@ -21796,7 +21823,9 @@ entry se-serrer-les-coudes
 entry se-tirer-une-buche
 entry se-tourner-les-pouces
 entry se-vendre-comme-des-petits-pains
+entry seize
 entry sensible
+entry sept
 entry sept-fois-sa-langue
 entry servir-de
 entry si-adj-que
@@ -21806,8 +21835,11 @@ entry si-jamais
 entry si-je-ne-m-abuse
 entry si-tant-est-que
 entry sinon
+entry six
 entry soit-dit-en-passant
 entry soit-soit
+entry soixante
+entry soixante-dix
 entry son-mal-en-patience
 entry sous-pretexte-que
 entry stationnement
@@ -22193,6 +22225,7 @@ entry tp-tramway
 entry tp-transition-ecologique
 entry tp-transition-energetique
 entry tp-travaux
+entry tp-trente-sous
 entry tp-tricot
 entry tp-trier-ses-dechets
 entry tp-trois-pieces
@@ -22208,8 +22241,11 @@ entry tp-wesh
 entry tp-wifi
 entry trace-route
 entry traite-trade
+entry treize
+entry trente
 entry trente-six-chandelles
 entry trente-six-du-mois
+entry trois
 entry trois-pattes-a-un-canard
 entry trop-pour
 entry trop-tard
@@ -22218,6 +22254,7 @@ entry tu-devrais
 entry tu-ou-vous
 entry tuque
 entry un-mal-de-chien
+entry un-one
 entry un-travail-de-fourmi
 entry une-autre-paire-de-manches
 entry une-bonne-pate
@@ -22230,6 +22267,7 @@ entry vaille-que-vaille
 entry valoir-la-peine
 entry valoir-le-coup
 entry vessies-pour-des-lanternes
+entry vingt
 entry voir-la-vie-en-rose
 entry vouloir-c-est-pouvoir
 entry vous-n-avez-pas-tort
@@ -22293,6 +22331,7 @@ lesson b1-gerund
 lesson b1-if
 lesson b1-indirect-questions
 lesson b1-interview
+lesson b1-numbers
 lesson b1-opinion
 lesson b1-plus-que-parfait
 lesson b1-pronoun-order

@@ -50,7 +50,7 @@ FEMININE_LIST = Path(__file__).resolve().parent / "feminine.tsv"
 KEPT_LIST = Path(__file__).resolve().parent / "forms_kept.tsv"
 
 # Lexique's parts of speech for each kind of word-list entry.
-DECK_POS = {"nom": {"NOM"}, "verbe": {"VER", "AUX"}, "adjectif": {"ADJ"}, "adverbe": {"ADV"}}
+DECK_POS = {"nom": {"NOM"}, "verbe": {"VER", "AUX"}, "adjectif": {"ADJ"}, "adverbe": {"ADV"}, "numéral": {"ADJ:num"}}
 # Readings that belong to the grammar words: articles, prepositions, conjunctions, pronouns, and
 # determiners. An adverb counts too when the word list doesn't have it (« ne », « comment »).
 GRAMMAR_POS = re.compile(r"^(ART|PRE|CON|PRO|ADJ:(dem|ind|int|num|pos)|ADV)")
@@ -221,8 +221,8 @@ USUAL_FIRST = {
 
 
 # Spellings read as the grammar word of deck/grammar.json first: « hélas » (alas) is Lexique's passé simple
-# of « héler » (to hail) as well.
-GRAMMAR_FIRST = {"hélas"}
+# of « héler » (to hail) as well, and « un » and « une » are the article far more often than the number.
+GRAMMAR_FIRST = {"hélas", "un", "une"}
 # Spellings Lexique 4.15 also files as a number or under « ne », and that are never a grammar word.
 NOT_GRAMMAR = {"centres", "civil", "né"}
 
@@ -233,14 +233,19 @@ OWN_LEMMA_FORMS = {
     "bel": ["lx-beau-adj"],
     "nouvel": ["lx-nouveau-adj"],
     "vieil": ["lx-vieux-adj"],
+    # The same goes for the numbers that take an s, and for « quatre-vingt » before another number:
+    # « deux cents », « quatre-vingts », « quatre-vingt-trois ».
+    "cents": ["cent-hundred", "lx-cent-noun"],
+    "vingts": ["vingt"],
+    "quatre-vingt": ["quatre-vingts"],
 }
 
 
-def feminine_readings(out, headwords):
+def feminine_readings(out, headwords, numbers=()):
     """The feminines tools/feminine.tsv gives a card where Lexique files them under no card of the decks
     (« autrice », « élue », « piétonne »), and their plurals, so that a tap on them in a text opens the card
     that shows them (« auteur/autrice »). A feminine with a card of its own keeps it, and a reading that
-    is already listed keeps its place."""
+    is already listed keeps its place. A number has no plural: « les unes » is no form of « un »."""
     for line in FEMININE_LIST.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
@@ -248,7 +253,8 @@ def feminine_readings(out, headwords):
         for word in (f.strip().lower() for f in feminine.split(",")):
             if not word or " " in word or word in headwords:
                 continue
-            for form in (word, word if word.endswith(("s", "x", "z")) else word + "s"):
+            plural = word if word.endswith(("s", "x", "z")) or entry_id.strip() in numbers else word + "s"
+            for form in dict.fromkeys((word, plural)):
                 if entry_id not in out.get(form, []):
                     out[form] = out.get(form, []) + [entry_id.strip()]
 
@@ -455,7 +461,7 @@ def main():
             out[form] = left
         else:
             out.pop(form, None)
-    feminine_readings(out, headwords)
+    feminine_readings(out, headwords, {e["id"] for e in deck["entries"] if e.get("pos") == "numéral"})
     for form in GRAMMAR_FIRST:
         out[form] = ["*"] + [i for i in out.get(form, []) if i != "*"]
     # Lexique misses some forms of rare topic words (polyvalentes); the app makes no forms of its own

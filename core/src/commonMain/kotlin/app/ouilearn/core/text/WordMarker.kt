@@ -14,6 +14,7 @@ package app.ouilearn.core.text
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.PartOfSpeech
 import kotlin.concurrent.Volatile
 
 /** A deck entry, or a grammar word, that can be found in running text. */
@@ -790,6 +791,12 @@ class WordMarker(
                 grammar["tout"]?.let { return it }
             }
         }
+        // « vingt et un ans », « mille et une nuits »: after a number and « et », the number one, not the article.
+        if (tokens[i].text in UN_UNE && i >= 2 && tokens[i - 1].text == "et" && tokens[i - 2].text in TAKES_ET_UN &&
+            joinable(text, tokens, i - 2, 3)
+        ) {
+            candidates(tokens[i].text).firstOrNull { it.isNumber() }?.let { return it }
+        }
         return single(tokens[i].text, around(text, tokens, i))
     }
 
@@ -964,6 +971,14 @@ class WordMarker(
         // « plus calme », « aussi présente », « trop fatigué »: after a word of degree, the adjective.
         // « très bien », « trop fort » stay adverbs.
         if (around.before in DEGREE && (chosen.isNoun() || (chosen.isVerb() && !chosen.isInfinitive(text)))) {
+            candidates.firstOrNull { it.isAdjective() }?.let { return it }
+        }
+        // « un vélo neuf »: right after a noun, the adjective spelled like a number; « le chapitre neuf » keeps the number.
+        if (chosen.isNumber() && around.afterNoun && !around.determiner && !around.nextIsNoun && around.before !in NUMBERED) {
+            candidates.firstOrNull { it.isAdjective() }?.let { return it }
+        }
+        // « tout neuf », « flambant neuf », « rien de neuf », but « en tout neuf personnes ».
+        if (chosen.isNumber() && !around.nextIsNoun && (around.before in BRAND_NEW || (around.before == "de" && around.twoBefore in NOTHING_NEW))) {
             candidates.firstOrNull { it.isAdjective() }?.let { return it }
         }
         if (chosen.isNoun() && around.afterNoun && !around.determiner) {
@@ -1375,6 +1390,13 @@ class WordMarker(
         )
         /** What a glossary puts around a verb's dictionary form: « se faner », « s'aviser de », « consister en ». */
         private val DICTIONARY_FRAME = Regex("""^(se |s['’])|( (de|à|en|sur))$""")
+        private val UN_UNE = setOf("un", "une")
+        /** Nouns a number follows to name one of a series: « le chapitre neuf », « la page neuf ». */
+        private val NUMBERED = setOf("page", "chapitre", "numéro", "article", "acte", "scène", "tome", "volume", "chambre", "salle", "quai", "ligne", "bus")
+        /** The numbers that join « un » with « et »: « vingt et un », « soixante et une », « mille et une ». */
+        private val TAKES_ET_UN = setOf("vingt", "trente", "quarante", "cinquante", "soixante", "cent", "mille")
+        private val BRAND_NEW = setOf("tout", "flambant")
+        private val NOTHING_NEW = setOf("rien", "quoi")
         /** Words a noun follows, never a conjugated verb: « de bois », « trois livres ». */
         private val NOUN_FOLLOWS = setOf(
             "de", "d", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "vingt", "cent", "mille",
@@ -1584,6 +1606,7 @@ class WordMarker(
 
         private fun MarkWord.isVerb(): Boolean = pos.orEmpty().lowercase().startsWith("verb")
 
+        private fun MarkWord.isNumber(): Boolean = !grammar && pos == PartOfSpeech.Numeral.french
         private fun MarkWord.isAdverb(): Boolean = !grammar && pos.orEmpty().lowercase().startsWith("adverb")
         private fun MarkWord.isAdjective(): Boolean = !grammar && pos.orEmpty().lowercase().startsWith("adj")
         private fun MarkWord.isNoun(): Boolean = !grammar && pos.orEmpty().lowercase().let { it.startsWith("nom") || it.startsWith("noun") }

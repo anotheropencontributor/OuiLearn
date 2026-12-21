@@ -199,6 +199,35 @@ class WordMarkerTest {
     }
 
     @Test
+    fun numbersOpenTheirCardsAndUnStaysTheArticle() {
+        val marker = bundledMarker()
+        fun id(text: String, word: String): String? {
+            val found = marker.tappable(text).filter { text.substring(it.start, it.end).equals(word, ignoreCase = true) }
+            return found.lastOrNull()?.word?.id
+        }
+        assertEquals("deux", id("Deux cafés, s'il vous plaît.", "Deux"))
+        assertEquals("neuf-nine", id("Ma fille a neuf ans.", "neuf"))
+        assertEquals("lx-neuf-adj", id("Il a un vélo neuf.", "neuf"))
+        assertEquals("neuf-nine", id("Lisez le chapitre neuf.", "neuf"))
+        assertEquals("lx-neuf-adj", id("Sa voiture est toute neuve, son vélo tout neuf.", "neuf"))
+        assertEquals("lx-neuf-adj", id("Un appartement flambant neuf.", "neuf"))
+        assertEquals("lx-neuf-adj", id("Rien de neuf ici.", "neuf"))
+        assertEquals("neuf-nine", id("Rendez-vous à neuf heures.", "neuf"))
+        assertEquals("neuf-nine", id("En tout neuf personnes sont venues.", "neuf"))
+        assertEquals("cent-hundred", id("Deux cents personnes sont venues.", "cents"))
+        assertEquals("vingt", id("Elle a quatre-vingts ans, pas vingt.", "vingt"))
+        assertEquals("mille-thousand", id("Deux mille personnes ont signé.", "mille"))
+        // « un » and « une » are the article, except after a number and « et ».
+        assertEquals("grammar:un", id("Il a un frère.", "un"))
+        assertEquals("grammar:une", id("Il est une heure.", "une"))
+        assertEquals("un-one", id("Elle a vingt et un ans.", "un"))
+        assertEquals("un-one", id("Il y a trente et une pages.", "une"))
+        assertEquals("un-one", id("Les Mille et Une Nuits.", "Une"))
+        assertEquals("un-one", id("Les Cent et Une Nuits.", "Une"))
+        assertEquals("grammar:un", id("Lui et un ami.", "un"))
+    }
+
+    @Test
     fun bundledFormsAndGrammarGiveTheRightMeaning() {
         val marker = bundledMarker()
         fun id(text: String, word: String): String? {
@@ -1267,7 +1296,8 @@ class WordMarkerTest {
         assertTrue("envoyer" in marker.lookup("envoie").entries.map { it.term })
         assertTrue(marker.allGrammarWords().any { it.term == "à" })
 
-        // A card spelled like a grammar word keeps the grammar meaning beside it: « neuf » is nine too.
-        assertTrue(marker.lookup("neuf").grammar.any { "nine" in it.gloss })
+        // A number spelled like another card is found beside it: « neuf » is nine and new.
+        assertEquals(listOf("neuf-nine", "lx-neuf-adj"), marker.lookup("neuf").entries.map { it.id }.filter { "neuf" in it })
+        assertTrue(marker.lookup("neuf").grammar.isEmpty())
     }
 }

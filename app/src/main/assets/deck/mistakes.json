@@ -5393,6 +5393,50 @@
      "why": "Digital, for technology, is « numérique »."
     }
    ]
+  },
+  {
+   "id": "billion",
+   "category": "false-friends",
+   "level": "B1",
+   "title": "Un milliard = a billion",
+   "summary": "Not « un billion ».",
+   "explanation": "The English billion, a thousand million, is « un milliard » in France and in Québec. French « un billion » is the English trillion (a million million). Like « million », « milliard » is a noun: it takes an s in the plural and « de » before what it counts (deux milliards d'euros).",
+   "examples": [
+    {
+     "wrong": "Le projet a coûté deux billions de dollars.",
+     "right": "Le projet a coûté deux milliards de dollars.",
+     "en": "The project cost two billion dollars."
+    }
+   ],
+   "drills": [
+    {
+     "prompt": "eight billion people",
+     "choices": [
+      "huit billions de personnes",
+      "huit milliards de personnes",
+      "huit milliard personnes"
+     ],
+     "answer": "huit milliards de personnes",
+     "why": "The English billion is « un milliard ». It takes an s after huit and « de » before personnes. « Huit billions » would be eight trillion."
+    },
+    {
+     "prompt": "« Un billion » means…",
+     "choices": [
+      "a billion",
+      "a trillion (a million million)"
+     ],
+     "answer": "a trillion (a million million)",
+     "why": "In French, « un billion » is a trillion (a million million). The English billion is « un milliard »."
+    },
+    {
+     "prompt": "a billion euros",
+     "answer": "un milliard d'euros",
+     "accept": [
+      "1 milliard d'euros"
+     ],
+     "why": "« Milliard » is a noun, so it takes « un » and « de », like « un million d'euros »."
+    }
+   ]
   }
  ]
 }

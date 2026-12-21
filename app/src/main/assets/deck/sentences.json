@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 10,
+ "version": 11,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -5607,6 +5607,100 @@
    "notes": "Québec also says « divulgâcher ».",
    "tags": [
     "b1-recommend"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-numbers-la-ville-compte-deux-millions-d",
+   "type": "sentence",
+   "level": "B1",
+   "term": "La ville compte deux millions d'habitants.",
+   "en": [
+    "The city has two million inhabitants."
+   ],
+   "tags": [
+    "b1-numbers"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-numbers-le-projet-a-coute-trois-milliards",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Le projet a coûté trois milliards d'euros.",
+   "en": [
+    "The project cost three billion euros."
+   ],
+   "synonyms": [
+    {
+     "term": "Le projet a coûté 3 milliards d'euros."
+    },
+    {
+     "term": "Ce projet a coûté trois milliards d'euros."
+    }
+   ],
+   "tags": [
+    "b1-numbers"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-numbers-des-milliers-de-personnes-ont-manifeste",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Des milliers de personnes ont manifesté.",
+   "en": [
+    "Thousands of people demonstrated."
+   ],
+   "tags": [
+    "b1-numbers"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-numbers-il-y-avait-une-vingtaine-d",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Il y avait une vingtaine d'invités.",
+   "en": [
+    "There were about twenty guests."
+   ],
+   "tags": [
+    "b1-numbers"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-numbers-les-prix-ont-augmente-de-cinq",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Les prix ont augmenté de cinq pour cent.",
+   "en": [
+    "Prices went up by 5%."
+   ],
+   "synonyms": [
+    {
+     "term": "Les prix ont augmenté de 5 %."
+    },
+    {
+     "term": "Les prix ont augmenté de 5 pour cent."
+    }
+   ],
+   "tags": [
+    "b1-numbers"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-numbers-j-ai-lu-la-moitie-du",
+   "type": "sentence",
+   "level": "B1",
+   "term": "J'ai lu la moitié du livre.",
+   "en": [
+    "I've read half the book."
+   ],
+   "tags": [
+    "b1-numbers"
    ],
    "unlisted": true
   },
@@ -14001,6 +14095,20 @@
    "notes": "For digital technology, say numérique. Not « La transformation digitale de l'entreprise prendra deux ans. »",
    "tags": [
     "mistake:digital-numerique"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "mk-billion-le-projet-a-coute-deux-milliards",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Le projet a coûté deux milliards de dollars.",
+   "en": [
+    "The project cost two billion dollars."
+   ],
+   "notes": "Not « un billion ». Not « Le projet a coûté deux billions de dollars. »",
+   "tags": [
+    "mistake:billion"
    ],
    "unlisted": true
   }

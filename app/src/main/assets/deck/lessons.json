@@ -701,7 +701,14 @@
    "words": [
     "lx-combien-adv",
     "lx-couter-verb",
-    "lx-euro-noun"
+    "lx-euro-noun",
+    "trois",
+    "dix-huit",
+    "cinquante",
+    "soixante-dix",
+    "quatre-vingts",
+    "quatre-vingt-dix",
+    "cent-hundred"
    ],
    "phrases": [
     {
@@ -12915,6 +12922,294 @@
    "practice": {
     "topics": [
      "culture"
+    ]
+   }
+  },
+  {
+   "id": "b1-numbers",
+   "level": "B1",
+   "title": "Talk about amounts and figures",
+   "title_fr": "Parler de quantités et de chiffres",
+   "goal": "Say big numbers, rough amounts, fractions, and percentages, and write them the French way.",
+   "goal_fr": "Dire les grands nombres, les quantités approximatives, les fractions et les pourcentages, et les écrire à la française.",
+   "tip": "« Million » and « milliard » are nouns: they take an s in the plural and « de » before what they count, as in « deux millions d'habitants ». « Cent » and « mille » are numbers, so they take no « un » and no « de »: « mille euros », but « un million d'euros ». The English billion is « un milliard », in France and in Québec. A French « billion » is a trillion (a million million).",
+   "words": [
+    "million",
+    "milliard",
+    "lx-millier-noun",
+    "lx-centaine-noun",
+    "lx-dizaine-noun",
+    "lx-vingtaine-noun",
+    "lx-moitie-noun",
+    "lx-quart-noun",
+    "lx-tiers-noun",
+    "lx-virgule-noun",
+    "lx-pourcentage-noun",
+    "billion"
+   ],
+   "phrases": [
+    {
+     "fr": "La ville compte deux millions d'habitants.",
+     "en": "The city has two million inhabitants."
+    },
+    {
+     "fr": "Le projet a coûté trois milliards d'euros.",
+     "en": "The project cost three billion euros."
+    },
+    {
+     "fr": "Des milliers de personnes ont manifesté.",
+     "en": "Thousands of people demonstrated."
+    },
+    {
+     "fr": "Il y avait une vingtaine d'invités.",
+     "en": "There were about twenty guests."
+    },
+    {
+     "fr": "Les prix ont augmenté de cinq pour cent.",
+     "en": "Prices went up by 5%."
+    },
+    {
+     "fr": "J'ai lu la moitié du livre.",
+     "en": "I've read half the book."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Rough numbers",
+     "title_fr": "Les nombres approximatifs",
+     "text": "Add -aine to a number to make it rough: « une dizaine » (about ten), « une vingtaine », « une trentaine », « une centaine ». These are feminine nouns and take « de ». For about a thousand, say « un millier ». « Une douzaine » can be exact, as in « une douzaine d'œufs », and « une quinzaine de jours » is two weeks. With age, « la quarantaine » means your forties.",
+     "examples": [
+      {
+       "fr": "J'ai attendu une dizaine de minutes.",
+       "en": "I waited about ten minutes."
+      },
+      {
+       "fr": "On part une quinzaine de jours.",
+       "en": "We're going away for two weeks."
+      },
+      {
+       "fr": "Elle a la cinquantaine.",
+       "en": "She's in her fifties."
+      },
+      {
+       "fr": "Une douzaine d'œufs, s'il vous plaît.",
+       "en": "A dozen eggs, please."
+      }
+     ]
+    },
+    {
+     "title": "Writing numbers the French way",
+     "title_fr": "Écrire les nombres à la française",
+     "text": "French puts a space between groups of three digits and a comma before decimals: 2 500 000 and 3,5. The comma is said: « trois virgule cinq ». A percentage has a space before the sign: 20 %. Prices are said with the currency in the middle, so 12,50 € is « douze euros cinquante ». In Québec the dollar sign also goes after the number (12,50 $), and the news often writes millions and billions of dollars as M$ and G$ (85 M$). France has no settled short form for these.",
+     "examples": [
+      {
+       "fr": "Le taux est de 3,5 %.",
+       "en": "The rate is 3.5%.",
+       "note": "Said « trois virgule cinq pour cent »."
+      },
+      {
+       "fr": "Ça fait 12,50 $.",
+       "en": "That's $12.50.",
+       "note": "Said « douze dollars cinquante »."
+      },
+      {
+       "fr": "Le budget est de 85 M$.",
+       "en": "The budget is $85 million.",
+       "note": "Québec. Said « quatre-vingt-cinq millions de dollars »."
+      },
+      {
+       "fr": "La ville compte 2 500 000 habitants.",
+       "en": "The city has 2,500,000 inhabitants."
+      }
+     ]
+    },
+    {
+     "title": "Fractions",
+     "title_fr": "Les fractions",
+     "text": "« La moitié » is half, « un tiers » a third, and « un quart » a quarter. From a fifth on, a fraction is the ordinal: « un cinquième », « trois dixièmes ». « Demi » before a noun takes a hyphen and never changes: « une demi-heure ». After the noun it agrees: « une heure et demie ».",
+     "examples": [
+      {
+       "fr": "Un tiers des habitants ont plus de soixante ans.",
+       "en": "A third of the inhabitants are over sixty."
+      },
+      {
+       "fr": "Il est trois heures et quart.",
+       "en": "It's quarter past three."
+      },
+      {
+       "fr": "Rendez-vous dans une demi-heure.",
+       "en": "See you in half an hour."
+      },
+      {
+       "fr": "J'ai fait les trois quarts du travail.",
+       "en": "I've done three quarters of the work."
+      }
+     ]
+    },
+    {
+     "title": "First, second, third",
+     "title_fr": "Premier, deuxième, troisième",
+     "text": "Add -ième to the number: « deuxième », « troisième », « vingtième ». A final e drops (« quatre », « quatrième »), cinq takes a u (« cinquième »), and the f of neuf becomes a v (« neuvième »). One is « premier » or « première », but 21st is « vingt et unième ». Dates use the ordinal only for the first: « le premier mai », but « le deux mai ». Kings and centuries are written in Roman numerals: « Louis XIV » is said « Louis quatorze », and « le XXIe siècle » is « le vingt et unième siècle ».",
+     "examples": [
+      {
+       "fr": "C'est la première fois que je viens ici.",
+       "en": "It's the first time I've come here."
+      },
+      {
+       "fr": "Il est arrivé neuvième de la course.",
+       "en": "He came ninth in the race."
+      },
+      {
+       "fr": "La fête est le premier juillet.",
+       "en": "The party is on the first of July."
+      },
+      {
+       "fr": "Ce château date du XVIe siècle.",
+       "en": "This castle dates from the sixteenth century."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Inès",
+     "fr": "Tu as vu ? Le concert a attiré cent mille personnes.",
+     "en": "Did you see? The concert drew a hundred thousand people."
+    },
+    {
+     "speaker": "Hugo",
+     "fr": "Cent mille ? Je croyais qu'il y en avait une dizaine de milliers.",
+     "en": "A hundred thousand? I thought there were about ten thousand."
+    },
+    {
+     "speaker": "Inès",
+     "fr": "Non, et les billets ont rapporté plus de deux millions d'euros.",
+     "en": "No, and the tickets brought in more than two million euros."
+    },
+    {
+     "speaker": "Hugo",
+     "fr": "Deux millions ! Et l'artiste touche quel pourcentage ?",
+     "en": "Two million! And what percentage does the artist get?"
+    },
+    {
+     "speaker": "Inès",
+     "fr": "Aucune idée. Peut-être un tiers ?",
+     "en": "No idea. A third, maybe?"
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "La ville compte deux ___ d'habitants.",
+     "en": "The city has two million inhabitants.",
+     "choices": [
+      "millions",
+      "million",
+      "mille"
+     ],
+     "answer": "millions",
+     "why": "« Million » is a noun, so it takes an s after « deux », and « de » before « habitants »."
+    },
+    {
+     "type": "gap",
+     "fr": "Le pont a coûté un ___ de dollars.",
+     "en": "The bridge cost a billion dollars.",
+     "choices": [
+      "milliard",
+      "billion",
+      "million"
+     ],
+     "answer": "milliard",
+     "why": "The English billion is « un milliard ». A French « billion » is a trillion (a million million), in France and Québec alike."
+    },
+    {
+     "type": "gap",
+     "fr": "Ce vélo coûte ___ euros.",
+     "en": "This bike costs a thousand euros.",
+     "choices": [
+      "mille",
+      "un mille",
+      "milles"
+     ],
+     "answer": "mille",
+     "why": "« Mille » takes no « un » and never an s."
+    },
+    {
+     "type": "gap",
+     "fr": "Il y avait une ___ de personnes.",
+     "en": "There were about twenty people.",
+     "choices": [
+      "vingtaine",
+      "vingt",
+      "vingtième"
+     ],
+     "answer": "vingtaine",
+     "why": "The -aine ending makes a rough number: une dizaine, une vingtaine, une centaine. « Vingt » takes no « une » and no « de », and « vingtième » is twentieth."
+    },
+    {
+     "type": "gap",
+     "fr": "Les prix ont augmenté de trois ___.",
+     "en": "Prices went up by 3%.",
+     "choices": [
+      "pour cent",
+      "par cent",
+      "pourcentage"
+     ],
+     "answer": "pour cent",
+     "why": "« Pour cent » is written 3 % with a space before the sign. « Pourcentage » is the noun: un pourcentage."
+    },
+    {
+     "type": "reply",
+     "line": "Il y avait combien de monde ?",
+     "line_en": "How many people were there?",
+     "choices": [
+      "Une centaine, à peu près.",
+      "Une cent, à peu près.",
+      "Le centième."
+     ],
+     "answer": "Une centaine, à peu près.",
+     "en": "About a hundred, roughly.",
+     "why": "« Une centaine » is a rough hundred. « Cent » is a number, not a noun, so « une cent » isn't French, and « le centième » is the hundredth."
+    },
+    {
+     "type": "build",
+     "en": "Thousands of people demonstrated.",
+     "answer": "Des milliers de personnes ont manifesté.",
+     "extra": [
+      "mille"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "Prices went up by 5%.",
+     "answer": "Les prix ont augmenté de cinq pour cent.",
+     "accept": [
+      "Les prix ont augmenté de 5 %.",
+      "Les prix ont augmenté de 5 pour cent."
+     ],
+     "why": "Per cent is « pour cent ». Written in figures, it takes a space before the sign: 5 %."
+    },
+    {
+     "type": "translate",
+     "en": "The project cost three billion euros.",
+     "answer": "Le projet a coûté trois milliards d'euros.",
+     "accept": [
+      "Le projet a coûté 3 milliards d'euros.",
+      "Ce projet a coûté trois milliards d'euros."
+     ],
+     "why": "The English billion is « un milliard ». Like « million », it takes an s and « de »."
+    }
+   ],
+   "mistakes": [
+    "billion"
+   ],
+   "after": [
+    "a1-numbers"
+   ],
+   "practice": {
+    "topics": [
+     "dates",
+     "money"
     ]
    }
   },

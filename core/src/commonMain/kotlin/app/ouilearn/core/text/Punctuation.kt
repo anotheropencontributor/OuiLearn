@@ -40,10 +40,18 @@ object Punctuation {
     private val beforeColon = Regex("[   ]+:")
     private val afterOpen = Regex("«[   ]*")
     private val beforeClose = Regex("[   ]*»")
+    /** « 2 500 000 »: groups of three digits stay together. */
+    private val digitGroup = Regex("(?<=\\d) (?=\\d{3}(?!\\d))")
+    /** « 3,5 % », « 12,50 $ », « 85 M$ »: a sign or unit stays with its number. */
+    private val beforeSign = Regex("(?<=\\d) (?=%|€|\\$|[kMG]\\$)")
 
     fun format(text: String, region: Region): String {
-        if (text.isEmpty() || text.none { it == '?' || it == '!' || it == ';' || it == ':' || it == '«' || it == '»' }) return text
+        if (text.isEmpty() || text.none { it == '?' || it == '!' || it == ';' || it == ':' || it == '«' || it == '»' || it.isDigit() }) return text
         var s = text
+        if (s.any { it.isDigit() }) {
+            s = digitGroup.replace(s, NARROW_NBSP.toString())
+            s = beforeSign.replace(s, NBSP.toString())
+        }
         s = when (region) {
             Region.Quebec -> beforeTight.replace(s) { it.groupValues[1] }
             else -> beforeTight.replace(s) { "$NARROW_NBSP${it.groupValues[1]}" }

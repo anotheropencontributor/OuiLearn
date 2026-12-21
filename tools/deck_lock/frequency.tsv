@@ -3101,7 +3101,7 @@ lx-cense-adj	censé	adjectif	B1		censée				supposed to, meant to
 lx-censeur-noun	censeur	nom	C2	m					censor | critic | (formerly) deputy head (of a lycée)			
 lx-censure-noun	censure	nom	C1	f					censorship			
 lx-censurer-verb	censurer	verbe	C1						to censor | to censure			
-lx-cent-noun	cent	nom	A2	m					cent	centime | cenne (region: qc; register: familier)		Also the grammar word « cent »: a hundred.
+lx-cent-noun	cent	nom	A2	m					cent (a hundredth of a dollar or a euro)	centime | cenne (region: qc; register: familier)		Also the number « cent »: a hundred.
 lx-centaine-noun	centaine	nom	A2	f					a hundred or so, about a hundred | hundreds (in arithmetic)			
 lx-centaure-noun	centaure	nom	C2	m					centaur			
 lx-centenaire-adj	centenaire	adjectif	C2						100-year-old	séculaire		
@@ -6099,7 +6099,7 @@ lx-divorcer-verb	divorcer	verbe	A2						to divorce | to get divorced, to divorce
 lx-divulgation-noun	divulgation	nom	C2	f					disclosure, divulging			
 lx-divulguer-verb	divulguer	verbe	B2						to divulge			
 lx-dixieme-noun	dixième	nom	A2	m					tenth			
-lx-dizaine-noun	dizaine	nom	B1	f					a set of ten | about ten | tens (in arithmetic)			
+lx-dizaine-noun	dizaine	nom	A2	f					a set of ten | about ten | tens (in arithmetic)			
 lx-djihad-noun	djihad	nom	C2	m					jihad			
 lx-djinn-noun	djinn	nom	C2	m					jinn, genie			
 lx-do-noun	do	nom	C1	m					do, the note 'C'	ut		
@@ -6182,7 +6182,7 @@ lx-douane-noun	douane	nom	B1	f					customs | customs office
 lx-douanier-adj	douanier	adjectif	C2		douanière				customs			
 lx-douanier-noun	douanier	nom	C2	m					customs officer			
 lx-doublage-noun	doublage	nom	C2	m					dubbing			
-lx-double-adj	double	adjectif	A2						double | two | duplicate			
+lx-double-adj	double	adjectif	A2						double | twofold | duplicate			
 lx-doublement-adv	doublement	adverbe	C1						doubly			
 lx-doubler-verb	doubler	verbe	B1						to double, duplicate | to double-cross | to overtake, pass			
 lx-doublon-noun	doublon	nom	C2	m					duplicate | doubloon			
@@ -12105,7 +12105,7 @@ lx-militairement-adv	militairement	adverbe	C2						militarily
 lx-militant-noun	militant	nom	C1	mf	militante				activist, campaigner	partisan | supporter | supporteur		
 lx-militer-verb	militer	verbe	C2						to campaign, to be an activist (militer pour, contre) | (militer en faveur de) to argue for			
 lx-milkshake-noun	milkshake	nom	C1	m					milkshake	lait frappé		
-lx-mille-noun	mille	nom	B2	m					mile | bullseye (dans le mille: right on target)			Also the grammar word « mille »: a thousand.
+lx-mille-noun	mille	nom	B2	m					mile | bullseye (dans le mille: right on target)			Also the number « mille »: a thousand.
 lx-mille-pattes-noun	mille-pattes	nom	C2	m					millipede (elongated arthropods)	diplopode		
 lx-millenaire-noun	millénaire	nom	C1	m					millennium (thousand years)			
 lx-millenium-noun	millénium	nom	C2	m					millennium			
@@ -12113,7 +12113,7 @@ lx-millesime-noun	millésime	nom	C2	m					vintage, year (of a wine, a coin)
 lx-millet-noun	millet	nom	C2	m					millet (grain)			
 lx-milliardaire-noun	milliardaire	nom	C1	mf					billionaire			
 lx-millieme-adj	millième	adjectif	B1						thousandth			
-lx-millier-noun	millier	nom	A2	m					thousand; a number of about a thousand			
+lx-millier-noun	millier	nom	A2	m					a thousand or so, about a thousand | (des milliers) thousands			
 lx-milligramme-noun	milligramme	nom	C1	m					milligram			
 lx-millilitre-noun	millilitre	nom	C2	m					millilitre, milliliter (0.001 litre)			
 lx-millimetre-noun	millimètre	nom	A2	m					millimetre			
@@ -12711,7 +12711,7 @@ lx-nettoyage-noun	nettoyage	nom	B2	m					cleaning
 lx-nettoyant-noun	nettoyant	nom	C2	m					cleaner (product) | cleaning			
 lx-nettoyer-verb	nettoyer	verbe	A1						to clean | to wipe clean			
 lx-nettoyeur-noun	nettoyeur	nom	C1	mf	nettoyeuse				cleaner | (Québec) dry cleaner's			
-lx-neuf-adj	neuf	adjectif	A2		neuve				new, brand new			Also the grammar word « neuf »: nine.
+lx-neuf-adj	neuf	adjectif	A2		neuve				new, brand new			Also the number « neuf »: nine.
 lx-neuneu-adj	neuneu	adjectif	C2			familier			(informal) daft, dim			
 lx-neural-adj	neural	adjectif	C1		neurale				neural			
 lx-neurochirurgie-noun	neurochirurgie	nom	C2	f					neurosurgery			
@@ -14579,7 +14579,7 @@ lx-poupon-noun	poupon	nom	C2	m					little baby | baby doll
 lx-pouponner-verb	pouponner	verbe	C2						to play mother, to look after a baby lovingly			
 lx-pourboire-noun	pourboire	nom	A2	m					tip			
 lx-pourcent-noun	pourcent	nom	C2	m					per cent (UK), percent (US)			
-lx-pourcentage-noun	pourcentage	nom	C1	m					percentage | commission, fee			
+lx-pourcentage-noun	pourcentage	nom	B1	m					percentage | commission, fee			
 lx-pourchasser-verb	pourchasser	verbe	B2						to chase without relent; pursue			
 lx-pourfendre-verb	pourfendre	verbe	C2			littéraire			to lay into, to attack (in words) | (old) to cleave in two			
 lx-pourparlers-noun	pourparlers	nom	C1	mpl					parley, talks	négociation | tractation		
@@ -17314,7 +17314,7 @@ lx-soigneux-adj	soigneux	adjectif	C2		soigneuse				careful; meticulous
 lx-soin-noun	soin	nom	A2	m					care			
 lx-soir-noun	soir	nom	A1	m					evening	soirée		
 lx-soiree-noun	soirée	nom	A1	f					evening | evening activity, party			
-lx-soixantaine-noun	soixantaine	nom	C2	f					about sixty | one's sixties			
+lx-soixantaine-noun	soixantaine	nom	B1	f					about sixty | one's sixties			
 lx-soja-noun	soja	nom	C1	m					soya, soy			
 lx-sol-noun	sol	nom	A2	m					soil, earth | ground | floor			
 lx-solaire-adj	solaire	adjectif	B1						solar, sun			
@@ -18443,7 +18443,7 @@ lx-tic-tac-noun	tic-tac	nom	C1	m					tick-tock (sound of a clock)
 lx-ticket-noun	ticket	nom	A1	m					ticket (admission, pass) | receipt | ticket (traffic citation)			
 lx-tiede-adj	tiède	adjectif	B1						tepid, lukewarm			
 lx-tiers-monde-noun	tiers-monde	nom	C1	m					Third World (developing countries)	pays en voie de développement		
-lx-tiers-noun	tiers	nom	B2	m					third (one of three equal parts) | third party, outsider			
+lx-tiers-noun	tiers	nom	B1	m					third (one of three equal parts) | third party, outsider			
 lx-tif-noun	tif	nom	C2	m		familier			(informal) hair (usually plural)	cheveu | poil		
 lx-tige-noun	tige	nom	C1	f					stem, stalk | rod, shaft			
 lx-tigre-noun	tigre	nom	A2	mf	tigresse				tiger			
@@ -18812,7 +18812,7 @@ lx-tremper-verb	tremper	verbe	B1						to soak, to drench, to wet | to dip, to du
 lx-trempette-noun	trempette	nom	C2	f					dip (sauce) | quick dip (in the water)			
 lx-tremplin-noun	tremplin	nom	C1	m					springboard | ski jump | stepping stone, launch pad (for a career)			
 lx-trench-noun	trench	nom	C2	m					trench coat			
-lx-trentaine-noun	trentaine	nom	C1	f					about thirty | one's thirties			
+lx-trentaine-noun	trentaine	nom	B1	f					about thirty | one's thirties			
 lx-trentenaire-adj	trentenaire	adjectif	C2						thirty years old			
 lx-trepas-noun	trépas	nom	C2	m		littéraire			death, demise (of a person)	décès | mort		
 lx-trepasser-verb	trépasser	verbe	C2						to pass away			
@@ -19410,7 +19410,7 @@ lx-vin-noun	vin	nom	A1	m					wine
 lx-vinaigre-noun	vinaigre	nom	A2	m					vinegar			
 lx-vinaigrette-noun	vinaigrette	nom	A2	f					vinaigrette, French dressing			
 lx-vindicatif-adj	vindicatif	adjectif	C1		vindicative				vindictive, vengeful	revanchard		
-lx-vingtaine-noun	vingtaine	nom	B2	f					about twenty | one's twenties			
+lx-vingtaine-noun	vingtaine	nom	A2	f					about twenty | one's twenties			
 lx-vingtieme-adj	vingtième	adjectif	A2						twentieth			
 lx-vinyle-noun	vinyle	nom	C1	m					vinyl			
 lx-viol-noun	viol	nom	B2	m					rape			
@@ -19436,7 +19436,7 @@ lx-virer-verb	virer	verbe	B1						to fire (someone) | to transfer (money) | to t
 lx-virevolter-verb	virevolter	verbe	C2						to twirl, spin around, loop around			
 lx-virginal-adj	virginal	adjectif	C2		virginale				virginal			
 lx-virginite-noun	virginité	nom	C1	f					virginity (state of being a virgin) | moral purity	pucelage		
-lx-virgule-noun	virgule	nom	C1	f					comma (punctuation mark) | decimal point (written as a comma in French)			
+lx-virgule-noun	virgule	nom	B1	f					comma (punctuation mark) | decimal point (written as a comma in French)			
 lx-viril-adj	viril	adjectif	B2		virile				virile | manly, masculine	masculin	féminin	
 lx-virilite-noun	virilité	nom	C1	f					virility			
 lx-virtuel-adj	virtuel	adjectif	C1		virtuelle				virtual		réel	

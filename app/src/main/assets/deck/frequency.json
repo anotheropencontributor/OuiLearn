@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 41,
+ "version": 42,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -15801,6 +15801,12 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai lu la moitié du livre.",
+     "en": "I've read half the book."
+    }
    ]
   },
   {
@@ -16264,6 +16270,12 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Il est arrivé neuvième de la course.",
+     "en": "He came ninth in the race."
+    }
    ]
   },
   {
@@ -24704,6 +24716,12 @@
    ],
    "feminine": [
     "invitée"
+   ],
+   "examples": [
+    {
+     "fr": "Il y avait une vingtaine d'invités.",
+     "en": "There were about twenty guests."
+    }
    ]
   },
   {
@@ -27769,13 +27787,24 @@
    "level": "A2",
    "term": "millier",
    "en": [
-    "thousand; a number of about a thousand"
+    "a thousand or so, about a thousand",
+    "(des milliers) thousands"
    ],
    "pos": "nom",
    "rank": 1303,
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Des milliers de personnes ont manifesté.",
+     "en": "Thousands of people demonstrated."
+    },
+    {
+     "fr": "Cent mille ? Je croyais qu'il y en avait une dizaine de milliers.",
+     "en": "A hundred thousand? I thought there were about ten thousand."
+    }
    ]
   },
   {
@@ -29382,6 +29411,12 @@
    ],
    "accept": [
     "to augment"
+   ],
+   "examples": [
+    {
+     "fr": "Les prix ont augmenté de cinq pour cent.",
+     "en": "Prices went up by 5%."
+    }
    ]
   },
   {
@@ -31234,7 +31269,7 @@
    "term": "double",
    "en": [
     "double",
-    "two",
+    "twofold",
     "duplicate"
    ],
    "pos": "adjectif",
@@ -43529,7 +43564,7 @@
    "tags": [
     "fréquence"
    ],
-   "notes": "Also the grammar word « neuf »: nine.",
+   "notes": "Also the number « neuf »: nine.",
    "feminine": [
     "neuve"
    ]
@@ -48181,7 +48216,7 @@
    "tags": [
     "fréquence"
    ],
-   "notes": "Also the grammar word « mille »: a thousand."
+   "notes": "Also the number « mille »: a thousand."
   },
   {
    "id": "lx-divin-adj",
@@ -48875,6 +48910,16 @@
    ],
    "feminine": [
     "habitante"
+   ],
+   "examples": [
+    {
+     "fr": "La ville compte deux millions d'habitants.",
+     "en": "The city has two million inhabitants."
+    },
+    {
+     "fr": "Un tiers des habitants ont plus de soixante ans.",
+     "en": "A third of the inhabitants are over sixty."
+    }
    ]
   },
   {
@@ -66547,7 +66592,7 @@
   {
    "id": "lx-dizaine-noun",
    "type": "word",
-   "level": "B1",
+   "level": "A2",
    "term": "dizaine",
    "en": [
     "a set of ten",
@@ -68701,7 +68746,7 @@
    "level": "A2",
    "term": "cent",
    "en": [
-    "cent"
+    "cent (a hundredth of a dollar or a euro)"
    ],
    "pos": "nom",
    "rank": 3528,
@@ -68719,7 +68764,7 @@
    "tags": [
     "fréquence"
    ],
-   "notes": "Also the grammar word « cent »: a hundred."
+   "notes": "Also the number « cent »: a hundred."
   },
   {
    "id": "lx-replique-noun",
@@ -85215,7 +85260,7 @@
   {
    "id": "lx-tiers-noun",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "tiers",
    "en": [
     "third (one of three equal parts)",
@@ -100610,7 +100655,7 @@
   {
    "id": "lx-vingtaine-noun",
    "type": "word",
-   "level": "B2",
+   "level": "A2",
    "term": "vingtaine",
    "en": [
     "about twenty",
@@ -105718,7 +105763,7 @@
   {
    "id": "lx-pourcentage-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "pourcentage",
    "en": [
     "percentage",
@@ -113374,7 +113419,7 @@
   {
    "id": "lx-trentaine-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "trentaine",
    "en": [
     "about thirty",
@@ -162560,7 +162605,7 @@
   {
    "id": "lx-virgule-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "virgule",
    "en": [
     "comma (punctuation mark)",
@@ -249276,7 +249321,7 @@
   {
    "id": "lx-soixantaine-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "soixantaine",
    "en": [
     "about sixty",

@@ -61,6 +61,7 @@ RELATED = {
     "b1-travel-trouble": (["difficulty", "apologise", "annoyance"], ["dans-le-bus"]),
     "b1-errands": (["help", "politeness"], []),
     "b1-recommend": (["opinion", "advise"], ["librairie"]),
+    "b1-numbers": ([], ["billion"]),
     "b2-doubt": (["hesitate"], ["subjonctif", "esperer-indicatif", "penser-negatif"]),
     "b2-debate": (["opinion", "add", "contrast", "consequence", "conclude"], []),
     "b2-regrets": (["apologise", "reproach"], ["si-imparfait"]),

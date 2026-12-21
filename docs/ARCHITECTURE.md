@@ -540,6 +540,8 @@ The layout check's reports and small screenshots are printed into the log, so re
 
 [IOS.md](IOS.md#ci-and-releases) has the details.
 
+`.github/workflows/codeql.yml` runs CodeQL, GitHub's code scanner, on each pull request, on each push to `main`, and once a week. It reads the workflows and the actions in `.github/actions` without building anything, and its findings show under the repository's Security tab. It leaves out the Kotlin code, because CodeQL reads Kotlin up to 2.4 and the app is built with 2.5. It also leaves out the Swift in `ios`, which it could only read during a build on a Mac, and the Python tools, which only read the repository's own files.
+
 `.github/actions/android` sets up the JDK, Gradle, and the Android SDK for the workflows. Setting up Gradle also validates the wrapper. `.github/actions/ios` adds Xcode, the Kotlin/Native cache, and the Xcode project for the iOS workflows.
 
 `.github/workflows/release.yml` is run by hand from the Actions tab (Release, Run workflow) with the version to release. Pushing a tag `v<version>` starts it too. First it checks that:

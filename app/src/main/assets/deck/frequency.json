@@ -109794,7 +109794,7 @@
    "level": "C1",
    "term": "cadet",
    "en": [
-    "younger brother or sister, youngest child",
+    "younger brother, younger sister, youngest child",
     "junior (age group in sport)",
     "cadet"
    ],
@@ -113869,7 +113869,7 @@
    "level": "C2",
    "term": "fa",
    "en": [
-    "fa, the fourth diatonic (or sixth chromatic) note 'F'"
+    "F (musical note), fa"
    ],
    "pos": "nom",
    "rank": 6107,
@@ -125397,7 +125397,7 @@
    "term": "remplacement",
    "en": [
     "replacement",
-    "(faire des remplacements) to do supply or temporary work"
+    "(faire des remplacements) to do supply work, to do temporary work"
    ],
    "pos": "nom",
    "rank": 6758,
@@ -198583,7 +198583,7 @@
    "level": "C1",
    "term": "bibine",
    "en": [
-    "(informal) dishwater, weak or bad drink (especially beer)"
+    "(informal) dishwater, bad drink, bad beer"
    ],
    "pos": "nom",
    "rank": 11110,
@@ -201071,7 +201071,7 @@
    "term": "appareiller",
    "en": [
     "to cast off, to get under way",
-    "to fit with a prosthesis or hearing aid",
+    "to fit with a prosthesis, to fit with a hearing aid",
     "to match up"
    ],
    "pos": "verbe",
@@ -222859,7 +222859,7 @@
    "term": "remontrer",
    "en": [
     "to show again",
-    "(en remontrer à) to teach a thing or two to"
+    "(en remontrer à) to teach (someone) a thing or two"
    ],
    "pos": "verbe",
    "rank": 12588,
@@ -223413,7 +223413,8 @@
    "level": "C2",
    "term": "châtelain",
    "en": [
-    "owner of a château, lord or lady of the manor"
+    "owner of a château",
+    "lord of the manor, lady of the manor"
    ],
    "pos": "nom",
    "rank": 12621,
@@ -223601,7 +223602,7 @@
    "level": "C2",
    "term": "huiler",
    "en": [
-    "to oil, oil up (cover or coat with oil)"
+    "to oil, to oil up"
    ],
    "pos": "verbe",
    "rank": 12631,
@@ -224421,8 +224422,9 @@
    "level": "C2",
    "term": "pâlir",
    "en": [
-    "to pale; to fade (lose color)",
-    "to fade (lose glory or power)"
+    "to turn pale, to go pale, to pale",
+    "to fade (of a colour, a light)",
+    "to fade, to wane (of fame, power)"
    ],
    "pos": "verbe",
    "rank": 12682,
@@ -226684,7 +226686,7 @@
    "level": "C2",
    "term": "désintoxiquer",
    "en": [
-    "to detoxify (for drugs or alcohol)"
+    "to detoxify, to detox (from drugs, alcohol)"
    ],
    "pos": "verbe",
    "rank": 12820,
@@ -249107,8 +249109,7 @@
    "level": "C2",
    "term": "lubrifier",
    "en": [
-    "to lubricate (make slippery or smooth)",
-    "to be lubricated"
+    "to lubricate, to grease"
    ],
    "pos": "verbe",
    "rank": 14191,
@@ -256230,7 +256231,7 @@
    "term": "mocheté",
    "en": [
     "(informal) ugliness",
-    "ugly person or thing"
+    "ugly person, ugly thing, eyesore"
    ],
    "pos": "nom",
    "rank": 14633,
@@ -259035,7 +259036,7 @@
    "level": "C2",
    "term": "émir",
    "en": [
-    "emir (islamic prince or leader)"
+    "emir (Muslim prince, ruler)"
    ],
    "pos": "nom",
    "rank": 14810,
@@ -263464,7 +263465,7 @@
    "level": "C2",
    "term": "polaroïd",
    "en": [
-    "Polaroid (camera or picture)"
+    "Polaroid (instant camera, instant photo)"
    ],
    "pos": "nom",
    "rank": 15084,
@@ -267163,7 +267164,7 @@
    "level": "C2",
    "term": "additionnel",
    "en": [
-    "additional (supplemental or added to)"
+    "additional, extra, supplementary"
    ],
    "pos": "adjectif",
    "rank": 15317,
@@ -274621,7 +274622,8 @@
    "level": "C2",
    "term": "colonial",
    "en": [
-    "colonial (settler or soldier in a colony)"
+    "colonist, settler (in a colony)",
+    "colonial soldier"
    ],
    "pos": "nom",
    "rank": 15781,
@@ -276559,7 +276561,7 @@
    "level": "C2",
    "term": "quiproquo",
    "en": [
-    "misunderstanding, mix-up (one person or thing taken for another)"
+    "misunderstanding, mix-up, case of mistaken identity"
    ],
    "pos": "nom",
    "rank": 15906,
@@ -283566,7 +283568,7 @@
    "level": "C2",
    "term": "promulguer",
    "en": [
-    "to promulgate (to make known or public)"
+    "to promulgate (a law), to proclaim officially"
    ],
    "pos": "verbe",
    "rank": 16342,
@@ -295073,7 +295075,7 @@
    "level": "C2",
    "term": "débander",
    "en": [
-    "to remove the bandage or blindfold from",
+    "to remove the bandage from, to remove the blindfold from",
     "to slacken"
    ],
    "pos": "verbe",
@@ -296796,7 +296798,7 @@
    "term": "réorienter",
    "en": [
     "to redirect, to reorient",
-    "(se réorienter) to change course or career"
+    "(se réorienter) to change course, to change careers"
    ],
    "pos": "verbe",
    "rank": 17149,
@@ -303147,7 +303149,7 @@
    "level": "C2",
    "term": "pimbêche",
    "en": [
-    "stuck-up girl or woman"
+    "stuck-up woman, stuck-up girl"
    ],
    "pos": "nom",
    "rank": 17546,
@@ -304629,7 +304631,7 @@
    "level": "C2",
    "term": "entre-deux",
    "en": [
-    "space or time in between",
+    "space in between, time in between, interval",
     "in-between state",
     "jump ball"
    ],
@@ -309844,7 +309846,8 @@
    "level": "C2",
    "term": "élaguer",
    "en": [
-    "to prune (trim a tree or shrub)"
+    "to prune, to trim (a tree, a bush)",
+    "to cut down, to trim (a text)"
    ],
    "pos": "verbe",
    "rank": 17970,
@@ -311182,7 +311185,8 @@
    "level": "C2",
    "term": "miraculé",
    "en": [
-    "person cured or saved by a miracle, miraculous survivor"
+    "miraculous survivor",
+    "person saved by a miracle, person cured by a miracle"
    ],
    "pos": "nom",
    "rank": 18051,
@@ -311890,8 +311894,8 @@
    "level": "C2",
    "term": "butiner",
    "en": [
-    "to gather nectar or pollen (from)",
-    "to pick up (ideas)"
+    "to gather nectar, to gather pollen (from flowers)",
+    "to pick up (ideas here and there)"
    ],
    "pos": "verbe",
    "rank": 18094,
@@ -315325,7 +315329,7 @@
    "level": "C2",
    "term": "décrépit",
    "en": [
-    "decrepit (weakened or worn out)"
+    "decrepit, worn out, broken-down"
    ],
    "pos": "adjectif",
    "rank": 18305,
@@ -316682,7 +316686,7 @@
    "level": "C2",
    "term": "hebdomadaire",
    "en": [
-    "weekly (magazine or newspaper)"
+    "weekly (magazine, newspaper)"
    ],
    "pos": "nom",
    "rank": 18391,
@@ -316694,9 +316698,6 @@
     {
      "term": "hebdo"
     }
-   ],
-   "accept": [
-    "weekly magazine"
    ]
   },
   {
@@ -319209,7 +319210,7 @@
    "en": [
     "rush",
     "cane, rattan",
-    "plain ring or bangle"
+    "plain ring, plain bangle"
    ],
    "pos": "nom",
    "rank": 18545,
@@ -321454,16 +321455,13 @@
    "level": "C2",
    "term": "dégraisser",
    "en": [
-    "to remove the fat or grease from",
+    "to remove the fat from, to degrease",
     "(informal) to slim down (staff)"
    ],
    "pos": "verbe",
    "rank": 18678,
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "to degrease"
    ]
   },
   {
@@ -325994,7 +325992,7 @@
    "level": "C2",
    "term": "gominer",
    "en": [
-    "to slick down (hair) with gel or pomade"
+    "to slick down (hair), to gel (hair)"
    ],
    "pos": "verbe",
    "rank": 18957,
@@ -334446,7 +334444,7 @@
    "level": "C2",
    "term": "mijaurée",
    "en": [
-    "stuck-up, affected girl or woman"
+    "affected woman, stuck-up woman, stuck-up girl"
    ],
    "pos": "nom",
    "rank": 19484,
@@ -334907,7 +334905,7 @@
    "level": "C2",
    "term": "téflon",
    "en": [
-    "teflon (or similar material)"
+    "Teflon (non-stick coating)"
    ],
    "pos": "nom",
    "rank": 19513,
@@ -335387,7 +335385,7 @@
    "level": "C2",
    "term": "extrémisme",
    "en": [
-    "extremism (extreme ideas or actions)"
+    "extremism"
    ],
    "pos": "nom",
    "rank": 19544,
@@ -341211,7 +341209,7 @@
    "level": "C2",
    "term": "odonate",
    "en": [
-    "odonate (dragonfly or damselfly)"
+    "odonate (dragonfly, damselfly)"
    ],
    "pos": "nom",
    "rank": 19912,
@@ -344572,7 +344570,8 @@
    "level": "C2",
    "term": "valorisant",
    "en": [
-    "rewarding, good for one's image or self-esteem"
+    "rewarding, gratifying",
+    "good for one's self-esteem"
    ],
    "pos": "adjectif",
    "rank": 20120,
@@ -345310,7 +345309,7 @@
    "level": "C2",
    "term": "étrenner",
    "en": [
-    "to use or wear for the first time"
+    "to use for the first time, to wear for the first time"
    ],
    "pos": "verbe",
    "rank": 20167,

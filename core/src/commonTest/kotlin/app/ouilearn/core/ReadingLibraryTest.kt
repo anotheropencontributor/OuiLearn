@@ -110,8 +110,24 @@ class ReadingLibraryTest {
 
     @Test
     fun theNextTextIsTheFirstUnread() {
-        assertEquals("charte", ReadingLibrary.next(texts, Level.B2, setOf("poeme"))?.id)
-        assertNull(ReadingLibrary.next(texts, Level.A1, setOf("fable")))
+        assertEquals("charte", ReadingLibrary.next(texts, Level.B2, setOf("poeme"), Region.Quebec)?.id)
+        assertNull(ReadingLibrary.next(texts, Level.A1, setOf("fable"), Region.France))
+    }
+
+    @Test
+    fun anEverydayTextFromTheOtherRegionWaits() {
+        val a1 = listOf(
+            text("texto", Level.A1, ReadingKind.Written, region = Region.Quebec),
+            text("frigo", Level.A1, ReadingKind.Written, region = Region.France),
+            text("fable", Level.A1, ReadingKind.Retold),
+        )
+        assertEquals("frigo", ReadingLibrary.next(a1, Level.A1, emptySet(), Region.France)?.id)
+        assertEquals("fable", ReadingLibrary.next(a1, Level.A1, setOf("frigo"), Region.France)?.id)
+        assertEquals("texto", ReadingLibrary.next(a1, Level.A1, setOf("frigo", "fable"), Region.France)?.id)
+        assertEquals("texto", ReadingLibrary.next(a1, Level.A1, emptySet(), Region.Quebec)?.id)
+        assertEquals("fable", ReadingLibrary.next(a1, Level.A1, setOf("texto"), Region.Quebec)?.id)
+        // An original is no harder for where it comes from.
+        assertEquals("charte", ReadingLibrary.next(texts, Level.B2, setOf("poeme"), Region.France)?.id)
     }
 
     @Test

@@ -39,6 +39,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Best match lists a word whose meaning is what you typed before words that only start with it: "pasta" lists « pâte » first, not « pastis ». A word typed with its accents comes before words spelled the same without them, so a search for « pâté » lists « pâté » before « pâte ».
 - **Strict accents in search**, at the top of Browse's filters and in Settings, finds words only with the accents you type: « pâte » no longer finds « pâté ». It is off by default.
 - The sort menu in Browse and Reading, and the list of a text's pages, are rounded panels like the rest of the app, with the choice in use filled and ticked.
+- **Next at your level** in Reading leaves everyday texts from the other region, such as a Montréal text message for a learner of French from France, until the rest are read.
 - The filters in Browse and Reading no longer jump when the first filter is picked or the last one cleared. In Reading, **Clear all** now sits beside the title, and the texts slide into place when a filter, a level, or a search changes the list, as words do in Browse.
 
 ### Times and reminders

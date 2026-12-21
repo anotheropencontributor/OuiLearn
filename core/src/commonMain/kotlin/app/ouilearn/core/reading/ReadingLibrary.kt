@@ -81,9 +81,15 @@ object ReadingLibrary {
         }
     }
 
-    /** The first text at [level] not yet read, in the suggested order. */
-    fun next(texts: List<ReadingText>, level: Level, read: Set<String>): ReadingText? =
-        texts.firstOrNull { it.level == level && it.id !in read }
+    /**
+     * The first text at [level] not yet read, in the suggested order. An everyday text from the
+     * other region is there for words the learner's [region] doesn't say, so it waits until the
+     * rest have been read.
+     */
+    fun next(texts: List<ReadingText>, level: Level, read: Set<String>, region: Region): ReadingText? {
+        val unread = texts.filter { it.level == level && it.id !in read }
+        return unread.firstOrNull { it.kind != ReadingKind.Written || it.region == null || it.region == region } ?: unread.firstOrNull()
+    }
 
     /**
      * Lower case, no accents, apostrophes and dashes as spaces, so « l’Étranger » finds « letranger » too.

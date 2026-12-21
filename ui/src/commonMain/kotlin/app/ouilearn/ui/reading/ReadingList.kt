@@ -170,7 +170,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-data class ReadingListUi(val texts: List<ReadingText> = emptyList(), val level: Level = Level.A1)
+data class ReadingListUi(val texts: List<ReadingText> = emptyList(), val level: Level = Level.A1, val region: Region = Region.France)
 
 class ReadingListViewModel(
     private val content: ContentRepository,
@@ -182,8 +182,8 @@ class ReadingListViewModel(
     init {
         viewModelScope.launch {
             val texts = content.reading().texts
-            settingsRepo.settings.map { it.startLevel }.distinctUntilChanged().collect { level ->
-                _state.value = ReadingListUi(texts, level)
+            settingsRepo.settings.map { it.startLevel to it.region }.distinctUntilChanged().collect { (level, region) ->
+                _state.value = ReadingListUi(texts, level, region)
             }
         }
     }
@@ -216,7 +216,7 @@ fun ReadingList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
     val shown = remember(ui.texts, filter, read) { ReadingLibrary.apply(ui.texts, filter, read) }
     val atLevel = remember(ui.texts, shownLevel) { ui.texts.filter { it.level.name == shownLevel } }
     val inProgress = ui.texts.filter { it.id in positions && it.id !in read }
-    val next = ReadingLibrary.next(ui.texts.filter { it.id !in positions }, ui.level, read)
+    val next = ReadingLibrary.next(ui.texts.filter { it.id !in positions }, ui.level, read, ui.region)
     val browsing = query.isBlank() && filter.count == 0
     var filtersOpen by rememberSaveable { mutableStateOf(false) }
 

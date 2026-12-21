@@ -147,7 +147,7 @@ On a wide layout every page's top bar runs the whole width of the page. Back, Cl
 
 The tabs' names follow **App text size**, and the sidebar widens for them rather than cutting them short. A switch lets the tabs keep their size instead, as a browser's own bars do when a page is zoomed. A zoom or a pinch on a page shows the setting's name and value in a small card at the top for a moment. With bigger text, the page takes more of the window. First the text's column grows with its letters, so a line keeps its count of words, and then the panel takes the room that is left. The rail slides away under a screen opened from a tab and comes back with the tab, as the screen itself does.
 
-With a keyboard attached, the common actions have keys: search, the five tabs, showing the answer, the four grades, and undo. Buttons only show their key then, so a touch screen without a keyboard stays uncluttered.
+With a keyboard attached, the common actions have keys: search, the five tabs, showing the answer, the four grades, and undo. Page Up, Page Down, Home, and End scroll a page as they would in a browser. Buttons only show their key then, so a touch screen without a keyboard stays uncluttered.
 
 ### Moving between screens, vibration and sound
 

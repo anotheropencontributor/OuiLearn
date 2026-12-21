@@ -1583,6 +1583,13 @@
     <string name="shortcuts_window">Window and text</string>
     <string name="shortcuts_next_word">Next word</string>
     <string name="shortcuts_previous_word">Previous word</string>
+    <string name="shortcuts_scrolling">On any page that scrolls</string>
+    <string name="shortcuts_screen_down">Down a screen</string>
+    <string name="shortcuts_screen_up">Up a screen</string>
+    <string name="shortcuts_to_top">To the top</string>
+    <string name="shortcuts_to_end">To the end</string>
+    <string name="shortcuts_read_on">Down a screen, then on to the next page</string>
+    <string name="shortcuts_read_back">Up a screen, then back to the page before</string>
     <string name="shortcuts_either">%1$s or %2$s</string>
     <string name="key_alt" translatable="false">Alt %1$s</string>
     <string name="key_ctrl_cmd" translatable="false">⌃⌘%1$s</string>
@@ -1590,6 +1597,8 @@
     <string name="key_esc">Esc</string>
     <string name="key_page_down">Page Down</string>
     <string name="key_page_up">Page Up</string>
+    <string name="key_home">Home</string>
+    <string name="key_end">End</string>
     <string name="window_title" translatable="false">%1$s – OuiLearn</string>
     <string name="word_copy_french">Copy the French</string>
     <string name="word_show_again">Show it again</string>

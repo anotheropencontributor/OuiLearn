@@ -6,6 +6,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Desktop
 
+- Page Down and Page Up scroll a page by a screen, and Home and End go to its top and its end (also Ctrl Home and Ctrl End, or ⌘↑ and ⌘↓ on a Mac or an iPad). As in a web browser, they move the list you last clicked, or the page's main list, so a page with a panel beside it scrolls its text until you click the panel. The same keys work with a keyboard on an Android tablet or an iPad. In a text with pages in Reading, Page Down reads to the end of a page before it turns to the next one, and Page Up turns back to the end of the page before. The left and right arrows still turn the page at once. The list of keyboard shortcuts (Ctrl /) has them all.
+
 - On Fedora and other systems that install the `.rpm`, each update took OuiLearn out of the applications menu, so it no longer showed in the launcher or in KRunner. The `.rpm` now keeps it there, also when updating from 1.1.0. Where it is already missing, a command in the install guide puts it back.
 
 ## 1.1.0 (versionCode 24)

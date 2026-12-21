@@ -36,8 +36,10 @@ import app.ouilearn.ui.res.key_alt
 import app.ouilearn.ui.res.key_cmd
 import app.ouilearn.ui.res.key_ctrl
 import app.ouilearn.ui.res.key_ctrl_cmd
+import app.ouilearn.ui.res.key_end
 import app.ouilearn.ui.res.key_enter
 import app.ouilearn.ui.res.key_esc
+import app.ouilearn.ui.res.key_home
 import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.res.nav_browse
 import app.ouilearn.ui.res.nav_phrasebook
@@ -55,13 +57,20 @@ import app.ouilearn.ui.res.shortcuts_next_word
 import app.ouilearn.ui.res.shortcuts_pick_answer
 import app.ouilearn.ui.res.shortcuts_practice
 import app.ouilearn.ui.res.shortcuts_previous_word
+import app.ouilearn.ui.res.shortcuts_read_back
+import app.ouilearn.ui.res.shortcuts_read_on
 import app.ouilearn.ui.res.shortcuts_reading
+import app.ouilearn.ui.res.shortcuts_screen_down
+import app.ouilearn.ui.res.shortcuts_screen_up
+import app.ouilearn.ui.res.shortcuts_scrolling
 import app.ouilearn.ui.res.key_page_down
 import app.ouilearn.ui.res.key_page_up
 import app.ouilearn.ui.res.reading_page_next
 import app.ouilearn.ui.res.reading_page_previous
 import app.ouilearn.ui.res.shortcuts_study
 import app.ouilearn.ui.res.shortcuts_title
+import app.ouilearn.ui.res.shortcuts_to_end
+import app.ouilearn.ui.res.shortcuts_to_top
 import app.ouilearn.ui.res.shortcuts_window
 import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.res.study_show_answer
@@ -73,7 +82,7 @@ enum class ShortcutAction {
     StudyNow, Search, Today, Learn, Browse, Progress, Settings, Back, Shortcuts,
     TextBigger, TextSmaller, TextDefault, FullScreen, CloseWindow, Quit,
     ShowAnswer, Again, Hard, Good, Easy, Undo, PickAnswer, NextQuestion, NextWord, PreviousWord,
-    NextPage, PreviousPage,
+    NextPage, PreviousPage, ReadOn, ReadBack, ScreenDown, ScreenUp, ToTop, ToEnd,
 }
 
 /**
@@ -133,6 +142,7 @@ class ShortcutGroup(val title: StringResource, val shortcuts: List<Shortcut>)
 object AppShortcuts {
     private fun cmd(key: Key, name: String) = KeyCombo(key, name, command = true)
     private fun plain(key: Key, name: String) = KeyCombo(key, name)
+    private fun KeyCombo.macOnly() = KeyCombo(key, name, nameRes, command, control, alt, mac = true)
 
     val groups: List<ShortcutGroup> = listOf(
         ShortcutGroup(
@@ -188,13 +198,27 @@ object AppShortcuts {
                 Shortcut(ShortcutAction.PreviousWord, Res.string.shortcuts_previous_word, listOf(plain(Key.DirectionUp, "↑"))),
             ),
         ),
-        // Left and right turn the pages, as in an e-book; Page Down and Page Up as on a keyboard
-        // without arrows close by.
+        // Home and End go to the top and the end of the page, as in a web browser, and so do
+        // Ctrl Home and Ctrl End away from a Mac. A Mac laptop has no such keys: Fn with the arrows
+        // sends them, and Cmd ↑ and Cmd ↓ do the same in Safari.
+        ShortcutGroup(
+            Res.string.shortcuts_scrolling,
+            listOf(
+                Shortcut(ShortcutAction.ScreenDown, Res.string.shortcuts_screen_down, listOf(KeyCombo(Key.PageDown, nameRes = Res.string.key_page_down))),
+                Shortcut(ShortcutAction.ScreenUp, Res.string.shortcuts_screen_up, listOf(KeyCombo(Key.PageUp, nameRes = Res.string.key_page_up))),
+                Shortcut(ShortcutAction.ToTop, Res.string.shortcuts_to_top, listOf(KeyCombo(Key.MoveHome, nameRes = Res.string.key_home), cmd(Key.DirectionUp, "↑").macOnly(), KeyCombo(Key.MoveHome, nameRes = Res.string.key_home, command = true, mac = false))),
+                Shortcut(ShortcutAction.ToEnd, Res.string.shortcuts_to_end, listOf(KeyCombo(Key.MoveEnd, nameRes = Res.string.key_end), cmd(Key.DirectionDown, "↓").macOnly(), KeyCombo(Key.MoveEnd, nameRes = Res.string.key_end, command = true, mac = false))),
+            ),
+        ),
+        // Left and right turn the pages, as in an e-book. Page Down and Page Up read on through the
+        // pages, so a page taller than the window is never skipped.
         ShortcutGroup(
             Res.string.shortcuts_reading,
             listOf(
-                Shortcut(ShortcutAction.NextPage, Res.string.reading_page_next, listOf(plain(Key.DirectionRight, "→"), KeyCombo(Key.PageDown, nameRes = Res.string.key_page_down))),
-                Shortcut(ShortcutAction.PreviousPage, Res.string.reading_page_previous, listOf(plain(Key.DirectionLeft, "←"), KeyCombo(Key.PageUp, nameRes = Res.string.key_page_up))),
+                Shortcut(ShortcutAction.NextPage, Res.string.reading_page_next, listOf(plain(Key.DirectionRight, "→"))),
+                Shortcut(ShortcutAction.PreviousPage, Res.string.reading_page_previous, listOf(plain(Key.DirectionLeft, "←"))),
+                Shortcut(ShortcutAction.ReadOn, Res.string.shortcuts_read_on, listOf(KeyCombo(Key.PageDown, nameRes = Res.string.key_page_down))),
+                Shortcut(ShortcutAction.ReadBack, Res.string.shortcuts_read_back, listOf(KeyCombo(Key.PageUp, nameRes = Res.string.key_page_up))),
             ),
         ),
         ShortcutGroup(

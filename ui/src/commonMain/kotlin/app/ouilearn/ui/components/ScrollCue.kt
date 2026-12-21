@@ -161,7 +161,8 @@ fun ScrollCueBox(
     reportTabScrollRoom(bottomInset > 0.dp) { state.maxValue.takeIf { it != Int.MAX_VALUE }?.let { (it - state.value).toFloat() } }
     val kept = remember { KeptClear() }
     val onPage = rememberPageList(state) { Scrollbar(state) }
-    Box(modifier = boxMod.pageList(onPage)) {
+    val keys = rememberPageKeyArea(state)
+    Box(modifier = boxMod.pageList(onPage).pageKeyArea(keys)) {
         CompositionLocalProvider(LocalKeptClear provides kept) { content() }
         TopScrollFade(scrolled, fadeColor)
         if (mouse && onPage?.showsOwnBar != false) Scrollbar(state)
@@ -218,7 +219,8 @@ fun LazyScrollCueBox(
     reportTabScrollRoom(bottomInset > 0.dp) { state.roomToEnd() }
     val kept = remember { KeptClear() }
     val onPage = rememberPageList(state) { Scrollbar(state) }
-    Box(modifier = modifier.pageList(onPage)) {
+    val keys = rememberPageKeyArea(state)
+    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys)) {
         CompositionLocalProvider(LocalKeptClear provides kept) { content() }
         TopScrollFade(scrolled, fadeColor)
         if (pointsWithMouse() && onPage?.showsOwnBar != false) Scrollbar(state)
@@ -241,6 +243,13 @@ fun LazyListState.roomToEnd(): Float? {
     val info = layoutInfo
     val last = info.visibleItemsInfo.lastOrNull()
     return roomLeft(info.totalItemsCount, last?.index, last?.let { it.offset + it.size }, info.afterContentPadding, info.viewportEndOffset)
+}
+
+/** How far a lazy grid can still scroll towards its end, in pixels; see [roomLeft]. */
+fun LazyGridState.roomToEnd(): Float? {
+    val info = layoutInfo
+    val last = info.visibleItemsInfo.lastOrNull()
+    return roomLeft(info.totalItemsCount, last?.index, last?.let { it.offset.y + it.size.height }, info.afterContentPadding, info.viewportEndOffset)
 }
 
 /**
@@ -282,14 +291,11 @@ fun LazyGridScrollCueBox(
     val scrolled by remember(state) {
         derivedStateOf { state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > 0 }
     }
-    reportTabScrollRoom(bottomInset > 0.dp) {
-        val info = state.layoutInfo
-        val last = info.visibleItemsInfo.lastOrNull()
-        roomLeft(info.totalItemsCount, last?.index, last?.let { it.offset.y + it.size.height }, info.afterContentPadding, info.viewportEndOffset)
-    }
+    reportTabScrollRoom(bottomInset > 0.dp) { state.roomToEnd() }
     val kept = remember { KeptClear() }
     val onPage = rememberPageList(state) { Scrollbar(state) }
-    Box(modifier = modifier.pageList(onPage)) {
+    val keys = rememberPageKeyArea(state)
+    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys)) {
         CompositionLocalProvider(LocalKeptClear provides kept) { content() }
         TopScrollFade(scrolled, fadeColor)
         if (pointsWithMouse() && onPage?.showsOwnBar != false) Scrollbar(state)

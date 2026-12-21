@@ -125,6 +125,8 @@ import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.ShortcutSheet
 import app.ouilearn.ui.components.KeyHandlers
 import app.ouilearn.ui.components.LocalKeyHandlers
+import app.ouilearn.ui.components.LocalPageKeys
+import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.components.LocalShowShortcuts
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.TabBarScroll
@@ -396,6 +398,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val sidebar = wide && windowWidthDp() >= SIDEBAR_SCREEN_DP
     val haptics = rememberHaptics(hapticsOn)
     val keyHandlers = remember { KeyHandlers() }
+    // Page Up, Page Down, Home and End, for whatever a screen leaves them to.
+    val pageKeys = remember { PageKeys() }
+    val pageScope = androidx.compose.runtime.rememberCoroutineScope()
+    SideEffect { pageKeys.dispatch = { keyHandlers.handle(it) || pageKeys.handle(it, pageScope, animate) } }
     val rootFocus = remember { FocusRequester() }
     var rootHasFocus by remember { mutableStateOf(false) }
     // How often search was asked for from the sidebar or with Ctrl K; Browse puts the cursor in its field.
@@ -557,6 +563,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         LocalSidebarPadding provides sidebarPadding,
         app.ouilearn.ui.components.LocalSidebar provides sidebar,
         LocalKeyHandlers provides keyHandlers,
+        LocalPageKeys provides pageKeys,
         LocalShowShortcuts provides (hasHardwareKeyboard() && layoutSettings?.keyHints != false),
     ) {
         // On a phone turned on its side, the front camera sits at the left or right edge, often halfway
@@ -568,7 +575,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 .then(pinch.modifier)
                 .then(swipeTabs)
                 .then(commandKeys)
-                .onKeyEvent { keyHandlers.handle(it) }
+                .then(pageKeys.modifier)
+                .onKeyEvent { pageKeys.dispatch(it) }
                 .onFocusChanged { rootHasFocus = it.hasFocus }
                 .focusRequester(rootFocus)
                 .focusTarget(),

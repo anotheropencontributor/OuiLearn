@@ -20,14 +20,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.key_enter
 import org.jetbrains.compose.resources.stringResource
@@ -73,6 +77,21 @@ fun AnswerKeys(count: Int, choosing: Boolean, onChoose: (Int) -> Unit, onNext: (
             false
         }
     }
+}
+
+/**
+ * Puts the cursor in the answer field of the question named by [key] while it is [open], so with a
+ * keyboard attached each answer can be typed without clicking the field first. Without one the field
+ * waits for a tap: the on-screen keyboard would cover part of the question.
+ */
+@Composable
+fun Modifier.answerField(key: Any?, open: Boolean): Modifier {
+    val focus = remember { FocusRequester() }
+    val keyboard = hasHardwareKeyboard()
+    LaunchedEffect(key, open, keyboard) {
+        if (open && keyboard) { val _ = runCatching { focus.requestFocus() } }
+    }
+    return focusRequester(focus)
 }
 
 /**

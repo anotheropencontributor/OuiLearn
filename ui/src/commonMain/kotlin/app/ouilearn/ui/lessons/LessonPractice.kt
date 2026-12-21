@@ -72,6 +72,7 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.answerColors
+import app.ouilearn.ui.components.answerField
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
@@ -389,7 +390,7 @@ private fun TypedAnswer(key: String, typed: String, onTyped: (String) -> Unit, o
                 onCheck()
             }
         }),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().answerField(key, open),
     )
     if (open) {
         app.ouilearn.ui.components.FrenchAccentBar(

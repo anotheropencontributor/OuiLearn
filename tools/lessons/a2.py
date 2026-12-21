@@ -909,7 +909,7 @@ LESSONS = [
             build("Je cherche un appartement à louer.", "I'm looking for a flat to rent.", extra=["pour"]),
             translate("How much is the rent?", "Le loyer est de combien ?",
                       accept=["C'est combien, le loyer ?", "Combien coûte le loyer ?", "Le loyer, c'est combien ?",
-                              "Quel est le montant du loyer ?", "Quel est le loyer ?", "Combien est le loyer ?",
+                              "Quel est le montant du loyer ?", "Quel est le loyer ?", "À combien est le loyer ?",
                               "Le loyer est à combien ?", "Il est de combien, le loyer ?"],
                       why="« Le loyer » is the rent you pay each month."),
         ],

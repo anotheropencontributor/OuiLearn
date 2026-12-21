@@ -4016,7 +4016,7 @@
      "why": "Going home: « rentrer »."
     },
     {
-     "prompt": "Wait for me here, I'll be back in five minutes. → Attends-moi ici, je ___ dans cinq minutes.",
+     "prompt": "Wait for me outside the cinema, I'll be back in five minutes. → Attends-moi devant le cinéma, je ___ dans cinq minutes.",
      "choices": [
       "reviens",
       "rentre",

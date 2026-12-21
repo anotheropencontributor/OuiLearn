@@ -8126,7 +8126,7 @@
       "Le loyer, c'est combien ?",
       "Quel est le montant du loyer ?",
       "Quel est le loyer ?",
-      "Combien est le loyer ?",
+      "À combien est le loyer ?",
       "Le loyer est à combien ?",
       "Il est de combien, le loyer ?"
      ],
@@ -13718,7 +13718,7 @@
      ],
      "answer": "Une centaine, à peu près.",
      "en": "About a hundred, roughly.",
-     "why": "« Une centaine » is a rough hundred. « Cent » is a number, not a noun, so « une cent » can't mean about a hundred, and « le centième » is the hundredth."
+     "why": "« Une centaine » is a rough hundred. « Cent » on its own is exactly a hundred, so « une cent » can't mean about a hundred, and « le centième » is the hundredth."
     },
     {
      "type": "build",
@@ -18058,7 +18058,7 @@
     {
      "fr": "Madame la Directrice,",
      "en": "Dear Director,",
-     "note": "When you know the reader's title, use it, with « Madame » or « Monsieur »."
+     "note": "When you know the reader's title. Otherwise, open with « Madame, Monsieur, »."
     },
     {
      "fr": "Objet : candidature au poste d'assistant commercial",
@@ -18078,7 +18078,8 @@
     },
     {
      "fr": "Recevez, Madame, Monsieur, mes salutations distinguées.",
-     "en": "Yours faithfully."
+     "en": "Yours faithfully.",
+     "note": "Goes with the opening « Madame, Monsieur, ». After « Madame la Directrice, », it is « Recevez, Madame la Directrice, … »."
     }
    ],
    "sections": [

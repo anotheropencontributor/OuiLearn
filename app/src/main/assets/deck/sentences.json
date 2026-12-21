@@ -3394,7 +3394,7 @@
      "term": "Quel est le loyer ?"
     },
     {
-     "term": "Combien est le loyer ?"
+     "term": "À combien est le loyer ?"
     },
     {
      "term": "Le loyer est à combien ?"
@@ -7849,7 +7849,7 @@
    "en": [
     "Dear Director,"
    ],
-   "notes": "When you know the reader's title, use it, with « Madame » or « Monsieur ».",
+   "notes": "When you know the reader's title. Otherwise, open with « Madame, Monsieur, ».",
    "tags": [
     "b2-formal-letter"
    ],
@@ -7920,6 +7920,7 @@
    "en": [
     "Yours faithfully."
    ],
+   "notes": "Goes with the opening « Madame, Monsieur, ». After « Madame la Directrice, », it is « Recevez, Madame la Directrice, … ».",
    "tags": [
     "b2-formal-letter"
    ],

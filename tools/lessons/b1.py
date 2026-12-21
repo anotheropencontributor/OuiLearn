@@ -1030,7 +1030,7 @@ LESSONS = [
             reply("Il y avait combien de monde ?", "How many people were there?",
                   ["Une centaine, à peu près.", "Une cent, à peu près.", "Le centième."], "Une centaine, à peu près.",
                   "About a hundred, roughly.",
-                  "« Une centaine » is a rough hundred. « Cent » is a number, not a noun, so « une cent » can't mean about a hundred, and « le centième » is the hundredth."),
+                  "« Une centaine » is a rough hundred. « Cent » on its own is exactly a hundred, so « une cent » can't mean about a hundred, and « le centième » is the hundredth."),
             build("Des milliers de personnes ont manifesté.", "Thousands of people demonstrated.", extra=["mille"]),
             translate("Prices went up by 5%.", "Les prix ont augmenté de cinq pour cent.",
                       accept=["Les prix ont augmenté de 5 %.", "Les prix ont augmenté de 5 pour cent."],

@@ -885,12 +885,13 @@ LESSONS = [
         "« Recevez, Madame, Monsieur, mes salutations distinguées » is a shorter one used in both places.",
         "lettre motivation candidature #le-la-poste expérience salutation joindre objet compétence madame monsieur",
         [
-            ("Madame la Directrice,", "Dear Director,", "When you know the reader's title, use it, with « Madame » or « Monsieur »."),
+            ("Madame la Directrice,", "Dear Director,", "When you know the reader's title. Otherwise, open with « Madame, Monsieur, »."),
             ("Objet : candidature au poste d'assistant commercial", "Re: application for the post of sales assistant"),
             ("Je me permets de vous écrire au sujet de l'annonce parue le 3 mars.", "I am writing regarding the advertisement published on 3 March."),
             ("Vous trouverez ci-joint mon curriculum vitæ.", "Please find my curriculum vitae attached."),
             ("Je me tiens à votre disposition pour un entretien.", "I would be happy to attend an interview."),
-            ("Recevez, Madame, Monsieur, mes salutations distinguées.", "Yours faithfully."),
+            ("Recevez, Madame, Monsieur, mes salutations distinguées.", "Yours faithfully.",
+             "Goes with the opening « Madame, Monsieur, ». After « Madame la Directrice, », it is « Recevez, Madame la Directrice, … »."),
         ],
         [
             ("Léa", "Tu peux relire ma lettre de motivation ?", "Can you read over my cover letter?"),

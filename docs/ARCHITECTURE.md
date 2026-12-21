@@ -508,7 +508,13 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - Every flag hides while **Report buttons** is off (`Settings.reportButtons`, key `report_buttons`).
 - Browse (`ui/browse`, `core/text/BrowseSearch.kt`):
   - A to Z sorts on `BrowseSearch.sortKey`, which ignores case, accents, brackets, and dots, so *(ne…) pas pour autant* sorts under N.
-  - With nothing picked (`BrowseFilter.sort` is null), the list is A to Z, or Best match while something is typed. Best match lists the words a typed form belongs to, in frequency order, then the word itself, then closer matches before looser ones (`BrowseSearch.rank`). Equal matches go by level and frequency.
+  - With nothing picked (`BrowseFilter.sort` is null), the list is A to Z, or Best match while something is typed. Best match goes from closer matches to looser ones (`BrowseSearch.rank`, `BrowseViewModel.bestMatchPlace`). Equal matches go by level and frequency.
+    1. The word itself. When several words differ only by accents, the one typed with its accents comes first (*pâté* before *pâte*).
+    2. The words the search is a form of, in frequency order (*suis*: *être*, then *suivre*).
+    3. Words whose first meaning is the search, then those where it is the first meaning once "to", "a", or "the" is left out (*cough*: *toux*, then *tousser*). A meaning that lists several, such as "(les pâtes) pasta, noodles", counts each one, with brackets left out.
+    4. Words with the search as another meaning, a variant, a synonym, or a tag. Here "a" stays on: without accents a French synonym such as *à sec* reads "a sec", and is no meaning "sec".
+    5. A word found in a phrase typed (*aller* in *elle est allée*), then words that start with the search, then words with a form that starts with it (*fire*, the start of *firent*, finds *faire*).
+    6. Words with another field that starts with the search, then with a word inside that starts with it, then the rest.
   - An order the learner picks (A to Z, Level, or Progress) holds while they search. Picking the order the list already has keeps no choice, and Clear all goes back to none. Level and Progress sort A to Z within a level or a status. Progress puts grammar words last, as they have no progress.
   - The search field turns off autocorrection on Android and iOS, so a French word isn't corrected into an English one.
   - The filter sheet allows several statuses, levels, kinds, and regions at once. Each is a set in `BrowseFilter`, and an empty set means all.

@@ -27,6 +27,9 @@ class BrowseSearch(query: String) {
     private val full = AnswerChecker.normalize(query, accents = false)
     private val bare = ARTICLE.replaceFirst(full, "").ifBlank { full }
 
+    private val accented = AnswerChecker.normalize(query, accents = true)
+    private val accentedBare = ARTICLE.replaceFirst(accented, "").ifBlank { accented }
+
     private val fulls = spellings(full)
     private val bares = if (bare == full) emptyList() else spellings(bare)
 
@@ -39,24 +42,93 @@ class BrowseSearch(query: String) {
 
     /**
      * Whether the query is the whole word or one whole field of it (an English meaning, a variant, a
-     * tag): someone looking for this word, not a few letters that happen to be in it.
+     * tag): someone looking for this word, not a few letters that happen to be in it. Stricter than a
+     * [rank] of 1: "noodles" isn't the whole of "(les pâtes) pasta, noodles", so a word that is listed
+     * only when searched for in full isn't listed for one of the words its meaning lists.
      */
-    fun isWhole(searchText: String) = !isEmpty && rank(searchText) <= 1
-
-    /** 0 for the entry itself, rising to 5 for a match somewhere inside a word. */
-    fun rank(searchText: String): Int {
+    fun isWhole(searchText: String): Boolean {
+        if (isEmpty) return false
         val fields = searchText.split(" | ")
-        val withArticle = fulls.minOf { rank(fields, it) }
-        return if (bares.isEmpty()) withArticle else minOf(withArticle, bares.minOf { rank(fields, it) } + 1)
+        return fulls.any { it in fields } || bares.any { it == fields.first() }
     }
 
-    private fun rank(fields: List<String>, q: String): Int = when {
-        fields.first() == q -> 0
-        fields.any { it == q } -> 1
-        fields.first().startsWith(q) -> 2
-        fields.any { it.startsWith(q) } -> 3
-        fields.any { field -> field.split(' ', '\'', '-').any { it.startsWith(q) } } -> 4
-        else -> 5
+    /**
+     * How closely the entry matches, from 0 to 5:
+     * 0. the entry itself (« pâte »);
+     * 1. one of its meanings, variants, synonyms or tags, or one of the meanings a field lists, with
+     *    brackets, "to" and "a" or "the" left out: "pasta" in "(les pâtes) pasta, noodles", "run" in "to run";
+     * 2. the start of the entry (« pastis » for « past »);
+     * 3. the start of another field or of one of its meanings (« pastaga », a synonym of « pastis », for "pasta");
+     * 4. the start of a word inside a field;
+     * 5. anywhere else.
+     * A query that needed its article taken off ranks one lower. With [leadA] off, "a" stays on a
+     * meaning, since without accents a French « à sec » reads "a sec".
+     */
+    fun rank(searchText: String, leadA: Boolean = true): Int {
+        val fields = searchText.split(" | ")
+        val leads = if (leadA) ENGLISH_LEADS else LEADS_BUT_A
+        val withArticle = fulls.minOf { rank(fields, it, leads) }
+        return if (bares.isEmpty()) withArticle else minOf(withArticle, bares.minOf { rank(fields, it, leads) } + 1)
+    }
+
+    /**
+     * How the query matches [meaning], an English meaning of a word: 0 when it is the meaning or one
+     * of the meanings it lists as written ("pasta" in "(les pâtes) pasta, noodles"), 1 when only once
+     * "to", "a" or "the" is left out ("cough" in "to cough"), 2 otherwise. Tells a word whose first
+     * meaning is the query from one with the query further down its list, and the noun from the verb.
+     */
+    fun meaningMatch(meaning: String): Int {
+        if (isEmpty) return 2
+        val text = AnswerChecker.normalize(meaning, accents = false)
+        if (fulls.any { it == text }) return 0
+        var best = 2
+        for (part in meanings(text, head = false, leads = emptyList())) {
+            if (fulls.any { it == part }) return 0
+            if (best == 2 && fulls.any { it == withoutLead(part) }) best = 1
+        }
+        return best
+    }
+
+    /**
+     * Whether [term] is the query with its accents as typed: « pâté » is, and « pâte » isn't. A term
+     * with brackets or a slash is the query when one of its forms is (« je vous en prie / je t'en prie »).
+     */
+    fun isExactly(term: String): Boolean {
+        if (isEmpty) return false
+        val text = AnswerChecker.normalize(term, accents = true)
+        return text == accented || text == accentedBare || meanings(text, head = true).any { it == accented || it == accentedBare }
+    }
+
+    private fun rank(fields: List<String>, q: String, leads: List<String>): Int {
+        var best = 5
+        for ((i, field) in fields.withIndex()) {
+            // Most fields hold the query only inside a word, if at all, which ranks 5 whatever else is
+            // true, so their meanings aren't worth working out.
+            if (best == 0 || !startsAWord(field, q)) continue
+            val head = i == 0
+            val fieldRank = if (field == q) {
+                if (head) 0 else 1
+            } else {
+                val parts = meanings(field, head, leads)
+                when {
+                    parts.any { it == q } -> if (head) 0 else 1
+                    field.startsWith(q) || parts.any { it.startsWith(q) } -> if (head) 2 else 3
+                    else -> 4
+                }
+            }
+            if (fieldRank < best) best = fieldRank
+        }
+        return best
+    }
+
+    /** Whether [q] is somewhere in [field] at the start of a word. */
+    private fun startsAWord(field: String, q: String): Boolean {
+        var at = field.indexOf(q)
+        while (at >= 0) {
+            if (at == 0 || !field[at - 1].isLetterOrDigit()) return true
+            at = field.indexOf(q, at + 1)
+        }
+        return false
     }
 
     companion object {
@@ -64,9 +136,53 @@ class BrowseSearch(query: String) {
         private fun spellings(q: String): List<String> =
             (listOf(q) + EnglishVariant.entries.map { EnglishSpelling.convert(q, it) } + ReformSpelling.searchSpellings(q)).distinct()
 
+        /**
+         * The meanings a field lists, each without its notes in brackets: "(les pâtes) pasta, noodles"
+         * gives "pasta" and "noodles", and "to run" gives "run" as well. The entry's own term, the
+         * [head], is French and may hold a comma (« l'addition, s'il vous plaît »): it is only split
+         * at a slash and freed of its brackets, « avoir la flemme (de + infinitif) ».
+         */
+        private fun meanings(field: String, head: Boolean, leads: List<String> = ENGLISH_LEADS): List<String> {
+            val bracketed = '(' in field || '[' in field
+            val text = if (bracketed) field.replace(BRACKETED, " ") else field
+            val out = ArrayList<String>(4)
+            if (head) {
+                if (!bracketed && '/' !in field) return out
+                for (part in text.split('/')) part.tidy()?.let { out += it }
+                return out
+            }
+            if (!bracketed && ',' !in field && ';' !in field && '/' !in field && ' ' !in field) return out
+            for (part in text.split(',', ';', '/')) {
+                val meaning = part.tidy() ?: continue
+                out += meaning
+                withoutLead(meaning, leads)?.let { out += it }
+            }
+            return out
+        }
+
+        /** [meaning] without the "to", "a" or "the" it starts with, or null if it has none. */
+        private fun withoutLead(meaning: String, leads: List<String> = ENGLISH_LEADS): String? =
+            leads.firstOrNull { meaning.startsWith(it) && meaning.length > it.length }?.let { meaning.substring(it.length).trimStart() }
+
+        /** The text without the spaces a bracket left behind, or null if nothing is left. */
+        private fun String.tidy(): String? {
+            val text = if ("  " in this) replace(SPACES, " ").trim() else trim()
+            return text.ifEmpty { null }
+        }
+
         private val ARTICLE = Regex("^(?:le|la|les|un|une|des) +|^l'")
         private val SPACES = Regex(" +")
         private val NOT_A_LETTER = Regex("[()\\[\\]….,;:!?«»\"“”*/]+")
+        private val BRACKETED = Regex("\\([^)]*\\)|\\[[^]]*]")
+
+        /** What an English meaning starts with that a search leaves out: "to" before a verb, "a" or "the" before a noun. */
+        private val ENGLISH_LEADS = listOf("to ", "a ", "an ", "the ")
+
+        /**
+         * Without accents « à » reads "a", so « à sec » would be "sec": a field that isn't the card's
+         * first meaning may be French, and is read with these leads only.
+         */
+        private val LEADS_BUT_A = listOf("to ", "an ", "the ")
 
         /**
          * Where [term] goes in A to Z: lower case, no accents, and brackets and dots ignored, so

@@ -387,43 +387,52 @@ class BrowseViewModel(
                 (row.id in formRank && row.id !in lookup.partial && !ordinaryForm)
         }
 
-        /** A row that is shown, with what its place in the list depends on, worked out once. */
-        class Hit(val row: EntryRow, val sortKey: String, val textRank: Int)
+        /**
+         * A row that is shown, with what its place in the list depends on, worked out once: for Best
+         * match, its [place] (see [bestMatchPlace]) and then [tieBreak], lower first.
+         */
+        class Hit(val row: EntryRow, val sortKey: String, val place: Int, val tieBreak: Int)
 
         val order = f.shownSort
         val found = ArrayList<Hit>()
         rows.forEachIndexed { i, row ->
             if (i % 1024 == 0) context.ensureActive()
             val textMatch = search.matches(row.searchText)
-            if ((textMatch || row.id in formRank) && matchesFilters(row) && listed(row)) {
+            val form = formRank[row.id]?.first
+            if ((textMatch || form != null) && matchesFilters(row) && listed(row)) {
                 val regional = terms[row.id]
                 val shown = row.shownAs(regional)
                 val key = if (regional != null) BrowseSearch.sortKey(regional.term) else idx.sortKeys[row.id] ?: BrowseSearch.sortKey(row.term)
-                val textRank = if (order != BrowseSort.BestMatch) 0 else if (textMatch) search.rank(row.searchText) else Int.MAX_VALUE
-                found += Hit(shown, key, textRank)
+                found += if (order != BrowseSort.BestMatch) {
+                    Hit(shown, key, 0, 0)
+                } else {
+                    val byText = if (textMatch) bestMatchPlace(row.searchText, search, row) else Int.MAX_VALUE
+                    val byForm = when {
+                        form == null -> Int.MAX_VALUE
+                        row.id in lookup.partial -> PLACE_FORM_START
+                        lookup.singleWord -> PLACE_FORM
+                        else -> PLACE_WORD_IN_PHRASE
+                    }
+                    when {
+                        // The words the query is a form of go by how common that reading is.
+                        form != null && byForm < byText -> Hit(shown, key, byForm, form)
+                        // « pâté » before « pâte » for someone who typed the accent, and a word before
+                        // a lesson's sentence that says the same (« Je vous en prie. »).
+                        byText == PLACE_WORD -> {
+                            val accents = if (search.isExactly(row.term)) 0 else 2
+                            Hit(shown, key, byText, accents + if (row.type == EntryType.Sentence.name) 1 else 0)
+                        }
+                        else -> Hit(shown, key, byText, 0)
+                    }
+                }
             }
         }
         context.ensureActive()
 
-        // Best match: the words a typed form belongs to (most common first), then the word itself, then
-        // closer matches before looser ones. Rows that match equally stay in the database's order, by
-        // level and then frequency. The other orders are applied to the whole list below.
+        // Best match goes by place (see bestMatchPlace). Rows that match equally stay in the database's
+        // order, by level and then frequency. The other orders are applied to the whole list below.
         val sorted: List<Hit> = when (order) {
-            BrowseSort.BestMatch -> found.sortedWith(
-                compareBy<Hit>(
-                    { hit ->
-                        val formIdx = formRank[hit.row.id]?.first
-                        when {
-                            formIdx != null -> 0
-                            hit.textRank == 0 -> 1
-                            hit.textRank == 1 -> 2
-                            else -> 3 + hit.textRank
-                        }
-                    },
-                    { hit -> formRank[hit.row.id]?.first ?: Int.MAX_VALUE },
-                    { hit -> hit.textRank },
-                ),
-            )
+            BrowseSort.BestMatch -> found.sortedWith(compareBy<Hit>({ it.place }, { it.tieBreak }))
             else -> found
         }
         context.ensureActive()
@@ -493,6 +502,41 @@ class BrowseViewModel(
     private companion object {
         const val FREQUENCY_PREFIX = "lx-"
         const val TOPIC_PREFIX = "tp-"
+
+        /** The places in Best match, first to last. */
+        const val PLACE_WORD = 0
+        const val PLACE_FORM = 1
+        const val PLACE_FIRST_MEANING = 2
+        const val PLACE_FIRST_MEANING_LEAD = 3
+        const val PLACE_OTHER_MEANING = 4
+        const val PLACE_WORD_IN_PHRASE = 5
+        const val PLACE_WORD_START = 6
+        const val PLACE_FORM_START = 7
+
+        /**
+         * Where a row goes in Best match from its search [text] ([BrowseSearch.rank]), first to last: the word itself;
+         * a word the query is a form of; a word whose first meaning is the query ("cough", « toux »),
+         * then the same once "to" or "a" is left out ("to cough", « tousser »); another meaning, a
+         * variant or a tag; a word of a phrase typed (« aller » in « elle est allée »); the start of
+         * the word; the start of a form (« firent » for "fire"); the start of another field; the
+         * start of a word inside one; anywhere else. The form places come from the word finder.
+         */
+        fun bestMatchPlace(text: String, search: BrowseSearch, row: EntryRow): Int = when (val rank = search.rank(text)) {
+            1 -> when (search.meaningMatch(row.gloss)) {
+                0 -> PLACE_FIRST_MEANING
+                1 -> PLACE_FIRST_MEANING_LEAD
+                // Another field may be French, where "a" was « à »: « à sec » is no meaning "sec".
+                else -> search.rank(text, leadA = false).let { if (it == 1) PLACE_OTHER_MEANING else place(it) }
+            }
+            else -> place(rank)
+        }
+
+        private fun place(rank: Int): Int = when (rank) {
+            0 -> PLACE_WORD
+            1 -> PLACE_OTHER_MEANING
+            2 -> PLACE_WORD_START
+            else -> PLACE_FORM_START + rank - 2
+        }
     }
 
     fun query(q: String) = filter.update { it.copy(query = q) }

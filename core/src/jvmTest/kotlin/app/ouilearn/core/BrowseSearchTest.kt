@@ -42,4 +42,91 @@ class BrowseSearchTest {
         val sorted = listOf("(ne…) pas pour autant", "nager", "abeille", "neige").sortedBy { BrowseSearch.sortKey(it) }
         assertEquals(listOf("abeille", "nager", "(ne…) pas pour autant", "neige"), sorted)
     }
+
+    // Search texts as DeckRepository.searchText writes them: term, feminine, meanings, variants,
+    // synonyms and tags, each without accents or capitals.
+    private val pate = "pate | (les pates) pasta, noodles | dough, pastry, batter | paste"
+    private val pastis = "pastis | pastis (aniseed drink) | (regional, informal) mess | jaune | pastaga | imbroglio"
+    private val nouille = "nouille | noodle (string or strip of pasta)"
+
+    @Test
+    fun aMeaningAmongOthersInAFieldIsAWholeMatch() {
+        val search = BrowseSearch("pasta")
+        assertEquals(1, search.rank(pate))
+        assertEquals(3, search.rank(pastis))
+        assertEquals(4, search.rank(nouille))
+        assertEquals(listOf(pate, pastis, nouille), listOf(nouille, pastis, pate).sortedBy { search.rank(it) })
+        assertEquals(1, BrowseSearch("Noodles").rank(pate))
+        assertEquals(1, BrowseSearch("cat").rank("chat | cat (feline) | cat, tom, tomcat"))
+        assertEquals(1, BrowseSearch("book").rank("livre | (le) book"))
+    }
+
+    @Test
+    fun aVerbIsFoundWithoutTo() {
+        val courir = "courir | to run | to hurry; to rush"
+        assertEquals(1, BrowseSearch("run").rank(courir))
+        assertEquals(1, BrowseSearch("to run").rank(courir))
+        assertEquals(1, BrowseSearch("ocean").rank("mer | sea | the ocean"))
+        assertEquals(3, BrowseSearch("runn").rank("courir | to runner"))
+    }
+
+    /** Without accents « à sec » reads "a sec": read without "a", it is no meaning "sec". */
+    @Test
+    fun aFrenchPhraseWithAIsNotAnEnglishMeaningWithA() {
+        val fauche = "fauche | broke, skint | a sec | sans le sou"
+        assertEquals(1, BrowseSearch("sec").rank(fauche))
+        assertEquals(4, BrowseSearch("sec").rank(fauche, leadA = false))
+        assertEquals(1, BrowseSearch("cat").rank("chat | a cat"))
+        assertEquals(1, BrowseSearch("ocean").rank("mer | sea | the ocean", leadA = false))
+    }
+
+    @Test
+    fun aWordStartingWithTheQueryComesAfterAWholeMeaning() {
+        val seance = "seance | session"
+        val mer = "mer | sea (large body of water) | the ocean"
+        assertEquals(2, BrowseSearch("sea").rank("seance | session"))
+        assertEquals(listOf(mer, seance), listOf(seance, mer).sortedBy { BrowseSearch("sea").rank(it) })
+    }
+
+    @Test
+    fun theTermIsNotSplitAtACommaButIsFreedOfItsBrackets() {
+        assertEquals(2, BrowseSearch("l'addition").rank("l'addition, s'il vous plait | the bill, please"))
+        assertEquals(0, BrowseSearch("avoir la flemme").rank("avoir la flemme (de + infinitif) | can't be bothered"))
+        assertEquals(0, BrowseSearch("je t'en prie").rank("je vous en prie / je t'en prie | you're welcome"))
+    }
+
+    @Test
+    fun aMatchInsideAWordComesLast() {
+        assertEquals(4, BrowseSearch("pasta").rank("penne | penne (pasta)"))
+        assertEquals(5, BrowseSearch("asta").rank(pate))
+    }
+
+    @Test
+    fun theFirstMeaningAsWrittenComesBeforeTheVerb() {
+        assertEquals(0, BrowseSearch("cough").meaningMatch("cough"))
+        assertEquals(1, BrowseSearch("cough").meaningMatch("to cough"))
+        assertEquals(0, BrowseSearch("pasta").meaningMatch("(les pâtes) pasta, noodles"))
+        assertEquals(0, BrowseSearch("color").meaningMatch("colour"))
+        assertEquals(2, BrowseSearch("paste").meaningMatch("(les pâtes) pasta, noodles"))
+    }
+
+    @Test
+    fun accentsAsTypedPickTheWordAmongThoseSpelledAlike() {
+        assertTrue(BrowseSearch("pâté").isExactly("pâté"))
+        assertFalse(BrowseSearch("pâté").isExactly("pâte"))
+        assertTrue(BrowseSearch("PÂTE").isExactly("pâte"))
+        assertTrue(BrowseSearch("la côte").isExactly("côte"))
+        assertTrue(BrowseSearch("je vous en prie").isExactly("je vous en prie / je t’en prie"))
+        assertFalse(BrowseSearch("pate").isExactly("pâte"))
+        // Without accents, every spelling still matches and ranks the same.
+        assertEquals(0, BrowseSearch("pate").rank("pate | paste"))
+    }
+
+    @Test
+    fun aWordListedOnlyWhenSearchedInFullIsNotFoundByOneOfItsListedMeanings() {
+        assertTrue(BrowseSearch("pate").isWhole(pate))
+        assertTrue(BrowseSearch("paste").isWhole(pate))
+        assertFalse(BrowseSearch("pasta").isWhole(pate))
+        assertFalse(BrowseSearch("past").isWhole(pate))
+    }
 }

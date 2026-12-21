@@ -1526,7 +1526,7 @@ lx-avoir-verb	avoir	verbe	A1						to have | to own | to be (an age)	posséder
 lx-avoisinant-adj	avoisinant	adjectif	C2		avoisinante				neighbouring, bordering			
 lx-avoisiner-verb	avoisiner	verbe	C2						to border on, to be close to	approcher		
 lx-avortement-noun	avortement	nom	B2	m					abortion, termination			
-lx-avorter-verb	avorter	verbe	B2						to fail, to come to an end | to have an abortion | to abort, to terminate			
+lx-avorter-verb	avorter	verbe	B2						to have an abortion | to abort | to fail, to come to nothing			
 lx-avoue-noun	avoué	nom	C2	m					(formerly) solicitor (at a court of appeal)			
 lx-avouer-verb	avouer	verbe	B1						to admit, to confess			
 lx-avril-noun	avril	nom	A1	m					April			
@@ -5000,7 +5000,7 @@ lx-debarquer-verb	débarquer	verbe	B1						to unload (merchandise), land (troops
 lx-debarras-noun	débarras	nom	C1	m					storeroom, junk room | (bon débarras !) good riddance!	réserve | bric-à-brac		
 lx-debarrasser-verb	débarrasser	verbe	B1						to clear (a table, a desk) | (se débarrasser de) to get rid of | to rid, to relieve	dégager | desservir		
 lx-debat-noun	débat	nom	B1	m					debate			
-lx-debattre-verb	débattre	verbe	B2						to negotiate | to discuss, debate | to struggle			
+lx-debattre-verb	débattre	verbe	B2						to debate, to discuss | to negotiate (a price) | (se débattre) to struggle			
 lx-debauche-noun	débauche	nom	C1	f					debauchery | (une débauche de) a profusion of, a riot of			
 lx-debaucher-verb	débaucher	verbe	C1						to poach, to lure away (an employee) | to lay off | to lead astray		embaucher	
 lx-debecter-verb	débecter	verbe	C2			familier			(informal) to disgust, to make (someone) sick	dégoûter		
@@ -5568,7 +5568,7 @@ lx-derme-noun	derme	nom	C2	m					dermis
 lx-dernier-adj	dernier	adjectif	A1		dernière				last | latest | (ce dernier) the latter		premier	
 lx-dernierement-adv	dernièrement	adverbe	B1						lately, of late (in the recent past) | lastly (in last place)	ces derniers temps | récemment		
 lx-derobe-adj	dérobé	adjectif	C2		dérobée				hidden, secret (porte dérobée: secret door, à la dérobée: furtively) | stolen			
-lx-derober-verb	dérober	verbe	B2						to conceal, screen, shield (à from) | to steal (à from) | to turn away (one's head, gaze etc.)			
+lx-derober-verb	dérober	verbe	B2						to steal | to hide, to conceal | (se dérober) to back away, to slip away			
 lx-derogation-noun	dérogation	nom	C2	f					exemption, dispensation, special permission			
 lx-deroger-verb	déroger	verbe	C2						(déroger à) to depart from, to break (a rule) | (déroger à) to be an exception to			
 lx-derouillee-noun	dérouillée	nom	C2	f		familier			thrashing, beating	correction | raclée | tripotée | dégelée		
@@ -6218,7 +6218,7 @@ lx-dragee-noun	dragée	nom	C2	f					sugared almond | sugar-coated pill
 lx-dragon-noun	dragon	nom	B1	m					dragon			
 lx-dragonnier-noun	dragonnier	nom	C2	m					dragon tree			
 lx-drague-noun	drague	nom	C1	f					(informal) chatting up, flirting | dredge | dragnet			
-lx-draguer-verb	draguer	verbe	B1						to dredge | to chat up, to flirt (with)			
+lx-draguer-verb	draguer	verbe	B1						(informal) to chat up, to flirt with | to dredge (a river)			
 lx-dragueur-noun	dragueur	nom	C1	mf	dragueuse				(informal) flirt, womaniser | (le) dredger (dragueur de mines: minesweeper)			
 lx-drain-noun	drain	nom	C1	m					drain			
 lx-drainage-noun	drainage	nom	C2	m					drainage			
@@ -6877,7 +6877,7 @@ lx-enjoliver-verb	enjoliver	verbe	C2						to embellish, to prettify
 lx-enjoliveur-noun	enjoliveur	nom	C2	m					hubcap			
 lx-enjoue-adj	enjoué	adjectif	C1		enjouée				cheerful, playful			
 lx-enjouer-verb	enjouer	verbe	C2						to make playful, to liven up			
-lx-enlacer-verb	enlacer	verbe	C1						to wrap around, to embrace | to wrap around each other, to intertwine			
+lx-enlacer-verb	enlacer	verbe	C1						to embrace, to hug | to entwine, to wrap around | (s'enlacer) to embrace, to intertwine			
 lx-enlaidir-verb	enlaidir	verbe	C2						to make ugly | to become ugly			
 lx-enlevement-noun	enlèvement	nom	B2	m					kidnapping, abduction | removal, collection			
 lx-enlever-verb	enlever	verbe	A2						to remove, to take off | to kidnap		mettre	
@@ -7388,7 +7388,7 @@ lx-evangile-noun	évangile	nom	C2	m					gospel (l'Évangile: the Gospel)
 lx-evanouir-verb	s'évanouir	verbe	B1						to faint, to lose consciousness, to pass out | to vanish, to disappear			
 lx-evanouissement-noun	évanouissement	nom	C1	m					fainting	syncope		
 lx-evaporation-noun	évaporation	nom	C2	f					evaporation			
-lx-evaporer-verb	évaporer	verbe	C1						(s'évaporer) to evaporate | to vanish into thin air	disparaître		
+lx-evaporer-verb	évaporer	verbe	C1						(s'évaporer) to evaporate, to vanish into thin air	disparaître		
 lx-evasif-adj	évasif	adjectif	C1		évasive				evasive, slippery, noncommittal			
 lx-evasion-noun	évasion	nom	B1	f					escape | escapism			
 lx-eveil-noun	éveil	nom	C1	m					awakening | (en éveil) alert, on the alert | wakefulness			
@@ -12645,7 +12645,7 @@ lx-naviguer-verb	naviguer	verbe	B2						to sail | to browse (the web) | to navig
 lx-navire-noun	navire	nom	B1	m					ship	bateau | vaisseau		
 lx-navrant-adj	navrant	adjectif	C2		navrante				distressing, upsetting | pathetic, lamentable			
 lx-navre-adj	navré	adjectif	B1		navrée				sorry, deeply sorry | upset, distressed			
-lx-navrer-verb	navrer	verbe	B2						to be sorry (être navré)			
+lx-navrer-verb	navrer	verbe	B2						to distress, to sadden | (être navré) to be sorry			
 lx-naze-adj	naze	adjectif	C1			familier			worthless; useless; lame | knackered; beat; exhausted	nul | pourri | nul de chez nul		
 lx-naze-noun	naze	nom	C1	mf		familier			loser, moron	nul		
 lx-nazi-noun	nazi	nom	B2	mf	nazie				Nazi			
@@ -13307,7 +13307,7 @@ lx-paitre-verb	paître	verbe	C1						to graze
 lx-paix-noun	paix	nom	A2	f					peace			
 lx-pakistanais-adj	pakistanais	adjectif	C1		pakistanaise				Pakistani			
 lx-pal-noun	pal	nom	C2	m					stake | pale (in heraldry)			
-lx-palabre-noun	palabre	nom	C2	m					palaver, endless discussion (usually plural)			
+lx-palabre-noun	palabre	nom	C2	mf					palaver, endless discussion (usually plural)			
 lx-palabrer-verb	palabrer	verbe	C2						to talk at length, to palaver			
 lx-palace-noun	palace	nom	C1	m					luxury hotel			
 lx-paladin-noun	paladin	nom	C2	m					paladin			
@@ -14018,7 +14018,7 @@ lx-physiologique-adj	physiologique	adjectif	C1						physiological
 lx-physionomie-noun	physionomie	nom	C2	f					face, facial features | look, appearance (of a thing)			
 lx-physiotherapie-noun	physiothérapie	nom	C2	f					physiotherapy			
 lx-physique-adj	physique	adjectif	A2						physical			
-lx-physique-noun	physique	nom	B1	m					physics (la physique) | build, physique (le physique)			Also feminine: la physique means “physics”.
+lx-physique-noun	physique	nom	B1	m					build, physique (le physique) | physics (la physique)			Also feminine: la physique means “physics”.
 lx-physiquement-adv	physiquement	adverbe	B2						physically			
 lx-pi-noun	pi	nom	C1	m					pi			
 lx-piaf-noun	piaf	nom	C2	m		familier			(informal) sparrow, bird	moineau		
@@ -15860,7 +15860,7 @@ lx-reintegration-noun	réintégration	nom	C2	f					reintegration
 lx-reintegrer-verb	réintégrer	verbe	C1						to return to, to go back to | to reinstate (an employee)			
 lx-reinterroger-verb	réinterroger	verbe	C2						to question again, to re-interrogate			
 lx-reintroduire-verb	réintroduire	verbe	C2						to reintroduce			
-lx-reinventer-verb	réinventer	verbe	C1						to reinvent | to reinvent oneself	se renouveler		
+lx-reinventer-verb	réinventer	verbe	C1						to reinvent | (se réinventer) to reinvent oneself	se renouveler		
 lx-reinvestir-verb	réinvestir	verbe	C2						to reinvest			
 lx-reinviter-verb	réinviter	verbe	C2						to reinvite			
 lx-reiterer-verb	réitérer	verbe	C2						to reiterate			
@@ -15875,7 +15875,7 @@ lx-rejouissance-noun	réjouissance	nom	C2	f					rejoicing | festivities
 lx-rejouissant-adj	réjouissant	adjectif	C2		réjouissante				cheering, heartening, delightful			
 lx-rejuger-verb	rejuger	verbe	C2						to retry (a case)			
 lx-relache-adj	relâché	adjectif	C2		relâchée				lax, loose, slack			
-lx-relache-noun	relâche	nom	C1	m					respite, break | (sans relâche) relentlessly, without a break | (faire relâche) to be closed (of a theatre) | (Québec, semaine de relâche) March break, spring break			
+lx-relache-noun	relâche	nom	C1	mf					respite, break | (sans relâche) relentlessly, without a break | (faire relâche) to be closed (of a theatre) | (Québec, semaine de relâche) March break, spring break			
 lx-relachement-noun	relâchement	nom	C2	m					slackening, loosening | laxity			
 lx-relacher-verb	relâcher	verbe	B1						to release			
 lx-relais-noun	relais	nom	B1	m					relay, relay race | (prendre le relais) to take over | coaching inn			
@@ -18144,7 +18144,7 @@ lx-tapageur-adj	tapageur	adjectif	C2		tapageuse				rowdy, noisy | flashy, showy	
 lx-tapant-adj	tapant	adjectif	C2		tapante	familier			(à midi tapant, informal) at twelve o'clock sharp	pétant		
 lx-tape-a-l-oeil-adj	tape-à-l'œil	adjectif	C2			familier			loud, garish, in-your-face	bling-bling | clinquant | kitsch		
 lx-tape-noun	tape	nom	C1	f					pat, slap, tap			
-lx-taper-verb	taper	verbe	A2						to slap, knock, beat | to type | to ask (someone) for money, to ask to borrow some money from			
+lx-taper-verb	taper	verbe	A2						to hit, to knock, to bang | to type | (informal) to scrounge money from			
 lx-tapette-noun	tapette	nom	B2	f					swatter, flyswatter | mousetrap			Said of a person, « tapette » is a homophobic slur, and a strong one in Québec. For the tool, « une tapette à mouches » is always safe.
 lx-tapin-noun	tapin	nom	C2	m		familier		yes	daily grind; job | touting; soliciting (for sex work)			
 lx-tapioca-noun	tapioca	nom	C2	m					tapioca			
@@ -18475,7 +18475,7 @@ lx-tire-au-flanc-noun	tire-au-flanc	nom	C2	m		familier			shirker, skiver, slacke
 lx-tire-bouchon-noun	tire-bouchon	nom	B2	m					corkscrew			
 lx-tire-noun	tire	nom	B2	f					(Québec) maple taffy (tire d'érable)			
 lx-tirelire-noun	tirelire	nom	C1	f					piggy bank			
-lx-tirer-verb	tirer	verbe	A2						to draw, drag, pull | to shoot | to draw (conclusions), to consider (consequences)			
+lx-tirer-verb	tirer	verbe	A2						to pull, to draw, to drag | to shoot, to fire | to draw (a line, a card, conclusions)			
 lx-tiret-noun	tiret	nom	B1	m					dash (punctuation)			
 lx-tireur-noun	tireur	nom	B2	mf	tireuse				gunman, shooter | marksman			
 lx-tiroir-caisse-noun	tiroir-caisse	nom	C2	m					till, cash drawer			

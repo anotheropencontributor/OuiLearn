@@ -4073,9 +4073,9 @@
    "level": "A2",
    "term": "tirer",
    "en": [
-    "to draw, drag, pull",
-    "to shoot",
-    "to draw (conclusions), to consider (consequences)"
+    "to pull, to draw, to drag",
+    "to shoot, to fire",
+    "to draw (a line, a card, conclusions)"
    ],
    "pos": "verbe",
    "rank": 167,
@@ -20954,9 +20954,9 @@
    "level": "A2",
    "term": "taper",
    "en": [
-    "to slap, knock, beat",
+    "to hit, to knock, to bang",
     "to type",
-    "to ask (someone) for money, to ask to borrow some money from"
+    "(informal) to scrounge money from"
    ],
    "pos": "verbe",
    "rank": 957,
@@ -40139,7 +40139,8 @@
    "level": "B2",
    "term": "navrer",
    "en": [
-    "to be sorry (être navré)"
+    "to distress, to sadden",
+    "(être navré) to be sorry"
    ],
    "pos": "verbe",
    "rank": 1956,
@@ -48158,8 +48159,8 @@
    "level": "B1",
    "term": "draguer",
    "en": [
-    "to dredge",
-    "to chat up, to flirt (with)"
+    "(informal) to chat up, to flirt with",
+    "to dredge (a river)"
    ],
    "pos": "verbe",
    "rank": 2401,
@@ -63217,8 +63218,8 @@
    "level": "B1",
    "term": "physique",
    "en": [
-    "physics (la physique)",
-    "build, physique (le physique)"
+    "build, physique (le physique)",
+    "physics (la physique)"
    ],
    "pos": "nom",
    "rank": 3251,
@@ -69583,9 +69584,9 @@
    "level": "B2",
    "term": "débattre",
    "en": [
-    "to negotiate",
-    "to discuss, debate",
-    "to struggle"
+    "to debate, to discuss",
+    "to negotiate (a price)",
+    "(se débattre) to struggle"
    ],
    "pos": "verbe",
    "rank": 3614,
@@ -93589,9 +93590,9 @@
    "level": "B2",
    "term": "avorter",
    "en": [
-    "to fail, to come to an end",
     "to have an abortion",
-    "to abort, to terminate"
+    "to abort",
+    "to fail, to come to nothing"
    ],
    "pos": "verbe",
    "rank": 5005,
@@ -101040,9 +101041,9 @@
    "level": "B2",
    "term": "dérober",
    "en": [
-    "to conceal, screen, shield (à from)",
-    "to steal (à from)",
-    "to turn away (one's head, gaze etc.)"
+    "to steal",
+    "to hide, to conceal",
+    "(se dérober) to back away, to slip away"
    ],
    "pos": "verbe",
    "rank": 5440,
@@ -110573,8 +110574,9 @@
    "level": "C1",
    "term": "enlacer",
    "en": [
-    "to wrap around, to embrace",
-    "to wrap around each other, to intertwine"
+    "to embrace, to hug",
+    "to entwine, to wrap around",
+    "(s'enlacer) to embrace, to intertwine"
    ],
    "pos": "verbe",
    "rank": 5974,
@@ -123708,7 +123710,7 @@
    ],
    "pos": "nom",
    "rank": 6726,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ]
@@ -140922,8 +140924,7 @@
    "level": "C1",
    "term": "évaporer",
    "en": [
-    "(s'évaporer) to evaporate",
-    "to vanish into thin air"
+    "(s'évaporer) to evaporate, to vanish into thin air"
    ],
    "pos": "verbe",
    "rank": 7715,
@@ -187610,7 +187611,7 @@
    "term": "réinventer",
    "en": [
     "to reinvent",
-    "to reinvent oneself"
+    "(se réinventer) to reinvent oneself"
    ],
    "pos": "verbe",
    "rank": 10526,
@@ -333236,7 +333237,7 @@
    ],
    "pos": "nom",
    "rank": 19490,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ]

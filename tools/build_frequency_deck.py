@@ -62,7 +62,9 @@ EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste"
                  # The person deceives, whoever it is: « un fourbe », « une fourbe ».
                  "fourbe",
                  # Said of a person of either sex: « un rabat-joie », « une rabat-joie ».
-                 "rabat-joie", "casse-cou", "grippe-sou"}
+                 "rabat-joie", "casse-cou", "grippe-sou",
+                 # Usito gives both: « la semaine de relâche », and « le » or « la palabre ».
+                 "relâche", "palabre"}
 # Wiktionary lists both genders, but one is standard today.
 USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 # The gender Wiktionary or Lexique gives here is not the one the dictionaries give.

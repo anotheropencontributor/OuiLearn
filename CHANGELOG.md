@@ -26,7 +26,6 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A few cards that taught the same thing twice are now one card, and what you had learned on either card stays.
 - Some advanced word meanings are reworded so that each answer they list is accepted when typed, and part of a set phrase such as "more or less" no longer counts as a right answer on its own.
 - A typed English answer to a proverb needs the whole saying: "like son" is no answer for « tel père, tel fils ».
-- Some of the most common words have simpler examples.
 - Everyday words that came as late as C1 or C2, such as « courgette », « dictée », « lave-linge », and « covoiturage », are now at B1 or B2. A few rare ones moved up.
 - About 220 more nouns for people at C1 and C2 show their feminine, such as « développeuse », « votante », and « charpentière », and a tap on it in a text opens the card.
 - C1 and C2 word cards have clearer meanings, fewer synonyms that didn't fit, and informal and literary labels where they were missing.
@@ -86,6 +85,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - About 250 nouns that were never asked now are, such as « le café », « la vache », « le plan », and « le feu ». They were left out because a word spelled the same is an adjective or a verb.
 - A noun with two genders, such as « le tour » and « la tour », opens and adds the card for the gender shown. A card you add from the lists keeps its English meaning when the interface is in French.
 - A round of endings finishes with its sound and says so when every answer was right, as the other rounds do.
+- Nouns that dictionaries give both genders, such as « relâche », are no longer asked.
 
 ### Topics
 

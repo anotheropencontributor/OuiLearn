@@ -31,6 +31,7 @@ Usage:
   python3 tools/apply_frequency_fixes.py --check  # list cards that differ, exit 1 if any
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -81,6 +82,10 @@ def keeps(entry, synonym, cards, forms):
     return bool(others) or " " in synonym["term"] or entry["id"] in forms.get(synonym["term"].lower(), ())
 
 
+# The notes builder.grammar_note_text writes, each ending the card's note.
+HOMOGRAPH_NOTE = re.compile(r"\s*(Also the (grammar word|number) « [^»]+ »: |With a noun or a pronoun after it, « [^»]+ » is the grammar word: ).*?\.$")
+
+
 def differences(entries):
     """(entry, field, wanted value) for every card the fixes would change; None removes the field."""
     found = []
@@ -109,8 +114,13 @@ def differences(entries):
         elif key in builder.FRANCE_ONLY and entry.get("region") != "fr":
             found.append((entry, "region", "fr"))
         note = builder.grammar_note_text({**entry, "en": fix[:4] if fix else entry["en"]}, meanings)
-        if note and note not in entry.get("notes", ""):
-            found.append((entry, "notes", f"{entry['notes']} {note}" if entry.get("notes") else note))
+        # A note written for a grammar word that has become a card of its own (« mille », the number) goes.
+        current = entry.get("notes", "")
+        notes = current if note and note in current else HOMOGRAPH_NOTE.sub("", current).strip()
+        if note and note not in notes:
+            notes = f"{notes} {note}" if notes else note
+        if notes != current:
+            found.append((entry, "notes", notes or None))
         if "synonyms" in entry:
             kept = [s for s in entry["synonyms"] if keeps(entry, s, cards, forms)]
             if kept != entry["synonyms"]:

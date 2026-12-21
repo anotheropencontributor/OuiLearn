@@ -121,7 +121,7 @@ _LESSONS = [
         "French counts in twenties after sixty: 70 is « soixante-dix » (sixty-ten), 80 « quatre-vingts » (four twenties) and 90 "
         "« quatre-vingt-dix ». Belgium and Switzerland say « septante » and « nonante ». Prices are read with the currency in the middle: "
         "3,50 € is « trois euros cinquante ».",
-        "combien coûter euro",
+        "combien coûter euro trois dix-huit cinquante soixante-dix quatre-vingts quatre-vingt-dix #cent-hundred",
         [
             ("C'est combien ?", "How much is it?"),
             ("Ça coûte trois euros cinquante.", "It costs three euros fifty."),

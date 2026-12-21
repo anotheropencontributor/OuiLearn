@@ -93,6 +93,8 @@ Use **Report a problem with this card** in the app, or the *Card correction* iss
 
 Hand-written: expressions, constructions, idioms, regional pairs, beginner essentials, and the entries behind **Situations**. Edit it directly, except for the idiom families below.
 
+The numbers are word cards here too: *un* to *vingt*, the tens up to *quatre-vingt-dix*, *cent*, and *mille* (*million* and *milliard* are nouns). Their part of speech is `numéral`, so they have no gender and no article, and Le or la never asks them. Each takes its digits as an English answer (*2* for *deux*, in `tools/accepted_answers.tsv`), but never as the French one. The card *un* shows *un/une*; a tap reads *un* and *une* as the article, except after a number and *et* (*vingt et un*, *mille et une nuits*). Other compounds (*vingt-deux*, *deux cents*) have no card: a tap opens each part, and the notes on *vingt*, *quatre-vingts*, and *cent* say how they are made. Each number has a `rank`, from its frequency in Lexique, so it comes before the unranked core cards of its level among new cards, and typed English takes no near miss for a number (*100* for *mille*, *eighty* for *huit*).
+
 The idiom families (*coup de…*, animal, food, body, weather and colour, everyday idioms, adverb phrases such as *peu à peu*, proverbs, and formal phrases for advanced learners) are written in `tools/idioms/data.py`, one row per card. `python3 tools/build_idioms.py` merges them into `core.json`. It replaces rows by id, drops family cards that are no longer in the file, and raises the deck version in `core.json` and `index.json`. The family name becomes a tag, so a search for « coup de » or « animal idioms » in Browse lists the family.
 
 Write each term the way it can be found in a sentence. Words that depend on the sentence go in brackets (*donner un coup de main (à qqn)*), because a card with *qqn* or *qqch* outside brackets is never matched in a text. A shorter card can claim the start of a longer one, as *d'un coup* would in *d'un coup de baguette*. In that case, write the longer one from that start, or leave the shorter one out, because a text is matched left to right, longest expression first. Don't add a card that repeats a grammar word (*être en train de* is in `grammar.json`).
@@ -137,7 +139,7 @@ python3 tools/build_forms.py Lexique4.15.txt
 - Crude new words are left out, not unlisted. A word labelled vulgar or listed in `tools/profanity_terms.txt` is skipped, and so is a meaning whose English gloss is crude (*astiquer* keeps *to polish* only).
 - `--keep` in `build_forms.py` leaves every form already in `forms.json` read as before. It adds the forms of the new words, each before the first reading that Lexique counts as rarer.
 - The deck's ids leave accents out, so of two words that differ only by an accent, the rarer one is skipped (*marche* beside *marché*, *côte* beside *côté*). Those worth having are written by hand in `core.json` under ids of their own (`marche-walk`, `cote-coast`).
-- A rebuild without `--extend` leaves out every word whose spelling is a term in `core.json`, whatever its part of speech. The noun *bête* (`lx-bete-noun`) would go because of the hand-written adjective. `IdRegistryTest` fails when a shipped id disappears, and `--extend` never removes a word.
+- A rebuild without `--extend` leaves out every word whose spelling is a term in `core.json`, whatever its part of speech, apart from the numbers (*neuf* is also new, *mille* a mile). The noun *bête* (`lx-bete-noun`) would go because of the hand-written adjective. `IdRegistryTest` fails when a shipped id disappears, and `--extend` never removes a word.
 
 What the builder takes from Wiktionary:
 
@@ -160,7 +162,7 @@ Lexique's ranks come from film subtitles. Subtitles make crime and fantasy words
 
 Wiktionary files examples by sense, and a card shows only its first meanings, so an example can belong to a meaning the card doesn't show (*la mise en bière* under beer). `python3 tools/fit_examples.py` keeps an example only if its English uses one of the card's first two meanings. It also leaves out an example whose French has the card's word only as another word of the same spelling: the adjective *désolée* on the verb *désoler*, *ma commande* on *commander*. It reads each word with `forms.json` and the words around it, much as a tap does: after a determiner a word is no verb, after a pronoun it is no noun, and a participle that has an adjective card of its own is the verb only in a compound tense or a passive with *été* or *par*. It gives A1 to B1 cards that are left without an example a sentence from the lessons, read the same way. `OWN_EXAMPLES` in the script holds examples written for cards whose own examples showed another word or had a slip, and `KEEP` and `DROP` hold the few the reading gets wrong. The frequency builder applies the meaning check. Run the script after changing glosses, examples, or forms. `check_repo.py` fails when it would change `frequency.json`, and when an example of a core or topic card has the card's word only as another word.
 
-A card spelled like a word of `grammar.json` says so in a note when its meanings don't include the grammar word's, so a learner who looks up *mille* doesn't meet only "mile". A noun or adjective card's note reads "Also the grammar word « mille »: a thousand." An adverb card is the use with nothing after it (*il est parti avec*, *je l'avais fait avant*), and its note says that with a noun or a pronoun after it the word is the grammar word. The builder writes these notes, and `apply_frequency_fixes.py` writes them without a rebuild.
+A card spelled like a word of `grammar.json` or a number of `core.json` says so in a note when its meanings don't include that word's, so a learner who looks up *mille* doesn't meet only "mile". A noun or adjective card's note reads "Also the grammar word « personne »: nobody, anybody." or "Also the number « mille »: a thousand." An adverb card is the use with nothing after it (*il est parti avec*, *je l'avais fait avant*), and its note says that with a noun or a pronoun after it the word is the grammar word. The builder writes these notes, and `apply_frequency_fixes.py` writes them without a rebuild. It also takes out a note whose grammar word has left `grammar.json`.
 
 Hand-kept tables to check when the sources change, in the script's folder and in the script itself:
 
@@ -328,7 +330,7 @@ The `note` gives a text's significance and context in a few plain sentences: whe
 
 ### grammar.json
 
-The small words that are taught in lessons rather than as cards: articles, pronouns, possessives, relatives, conjunctions, negation, quantifiers, prepositions (and phrases such as *à cause de*), numbers, and a few interjections. Each has a `term`, its meaning in `en` (with a short French example where the word has several uses), optional other spellings in `forms` (*d'* for *de*), and an optional `note` on how it is used. Tapping one of these words in a lesson, a situation, or a story shows this meaning instead of a card. The file is written by hand. Keep meanings short and write examples in France style.
+The small words that are taught in lessons rather than as cards: articles, pronouns, possessives, relatives, conjunctions, negation, quantifiers, prepositions (and phrases such as *à cause de*), and a few interjections. The numbers are cards of `core.json`, apart from *un* and *une*, which are here as the article. Each has a `term`, its meaning in `en` (with a short French example where the word has several uses), optional other spellings in `forms` (*d'* for *de*), and an optional `note` on how it is used. Tapping one of these words in a lesson, a situation, or a story shows this meaning instead of a card. The file is written by hand. Keep meanings short and write examples in France style.
 
 ### forms.json
 
@@ -357,7 +359,8 @@ Each form points to the entries it can belong to, with the most frequent reading
 - Lexique files some feminine nouns under the masculine one (*princesse* under *prince*). Where the decks have the feminine noun as a word of its own, it comes before the other noun.
 - Lexique counts some readings wrong, so a rare word would come first (it files *vous saurez* under *saurer*, to smoke fish, alone). `USUAL_FIRST` in the script puts the everyday word first.
 - The feminines that `tools/feminine.tsv` gives a card, where Lexique files them under none (*autrice*, *élue*), point to the card that shows them, and so do their plurals.
-- `GRAMMAR_FIRST` reads a few spellings as the grammar word first (*hélas*, not the passé simple of *héler*).
+- `GRAMMAR_FIRST` reads a few spellings as the grammar word first (*hélas*, not the passé simple of *héler*; *un* and *une*, the article before the number).
+- `OWN_LEMMA_FORMS` gives a card the forms Lexique files under a lemma of their own: *bel*, *nouvel*, and *vieil*, and the numbers *cents*, *vingts*, and *quatre-vingt* (before another number).
 - `NOT_FORMS` takes out the readings Lexique files under a word they are no form of (the infinitive *passer* under *prendre*, *porte-bonheurs* under the verb *porter*, *belle-sœur* under *beau-frère*). `check_repo.py` fails if an infinitive is listed as a form of another verb.
 
 The app then reads each word in its sentence, with these rules:
@@ -389,7 +392,7 @@ Where a general rule would break other sentences, the phrase goes in the excepti
 
 ### homophones.json
 
-Words that sound like another deck word, for listening cards. A learner who types *verre* on hearing *vert* is told it sounds the same and is not marked wrong. Generated from Lexique's phonetic column after the decks change:
+Words that sound like another deck word, for listening cards. A learner who types *verre* on hearing *vert* is told it sounds the same and is not marked wrong. The words are those of the frequency deck and the numbers of `core.json` (*vingt* and *vin*, *sept* and *cette*). Generated from Lexique's phonetic column after the decks change:
 
 ```sh
 python3 tools/build_homophones.py Lexique4.15.txt

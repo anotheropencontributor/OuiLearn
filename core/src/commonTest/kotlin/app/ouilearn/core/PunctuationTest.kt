@@ -35,6 +35,17 @@ class PunctuationTest {
     }
 
     @Test
+    fun numbersStayWithTheirGroupsAndSigns() {
+        for (region in Region.entries) {
+            assertEquals("2${thin}500${thin}000 habitants", Punctuation.format("2 500 000 habitants", region))
+            assertEquals("Le taux est de 3,5$nb%.", Punctuation.format("Le taux est de 3,5 %.", region))
+            assertEquals("12,50$nb€, 12,50$nb$ et 85${nb}M$", Punctuation.format("12,50 €, 12,50 $ et 85 M$", region))
+        }
+        assertEquals("En 2026, 150 personnes", Punctuation.format("En 2026, 150 personnes", Region.France))
+        assertEquals("06 12 45 78 90", Punctuation.format("06 12 45 78 90", Region.France))
+    }
+
+    @Test
     fun leavesUnspacedTextAlone() {
         assertEquals("It's 10:30, ok?", Punctuation.format("It's 10:30, ok?", Region.France))
         assertEquals("", Punctuation.format("", Region.Quebec))

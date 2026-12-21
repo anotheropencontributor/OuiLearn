@@ -340,7 +340,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - Stars, points, and the streak badge show while **Stars and points** is on (`Settings.lessonRewards`, on by default).
   - A lesson can also be marked done or not done by hand, from its card or its page. `LessonProgress.marks` keeps only the marks that differ from the runs, and a new run drops the lesson's mark. `LessonProgress.done` is the runs not marked not done, plus the lessons marked done. That is what the list, the level bars, Stats, `Lessons.suggest`, and `Lessons.next` count. Scores and stars still come from runs alone.
 - Punctuation (`core/text/Punctuation.kt`, `ui/components/French.kt`): deck text is written in France style.
-  - When it is shown, `fr(text)` re-spaces ? ! : ; and « » for the learner's region. France has a narrow no-break space before ? ! ;, and Québec has none.
+  - When it is shown, `fr(text)` re-spaces ? ! : ; and « » for the learner's region. France has a narrow no-break space before ? ! ;, and Québec has none. In both, a number keeps its groups of three digits (« 2 500 000 ») and the sign after it (« 3,5 % », « 12,50 $ », « 85 M$ ») on one line.
   - It also shows the apostrophes and quotation marks the decks type as ' and " as the typographic ones. *l'école* is drawn as *l’école*, and 'like this' as ‘like this’.
   - French, and text that mixes the two languages (lessons, texts, notes, and titles), go through `fr`. English alone (meanings and translations) goes through `en(text)`, which changes the marks only.
   - Speech, the Copy action, search, reports, and answer checks read the deck's own text, and so does the editor of a card.

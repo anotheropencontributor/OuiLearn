@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 33,
+ "version": 34,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -5758,6 +5758,628 @@
    "notes": "Feminine only. The noun « une enceinte » is a loudspeaker, or the wall round a place."
   },
   {
+   "id": "un-one",
+   "type": "word",
+   "level": "A1",
+   "rank": 1212,
+   "term": "un",
+   "en": [
+    "one"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Il est une heure du matin.",
+     "en": "It's one in the morning."
+    },
+    {
+     "fr": "Elle a vingt et un ans.",
+     "en": "She's twenty-one."
+    }
+   ],
+   "notes": "Une before a feminine noun: une heure, vingt et une pages. The first of the month is « le premier »: le premier mai, but le deux mai.",
+   "accept": [
+    "1"
+   ],
+   "feminine": [
+    "une"
+   ]
+  },
+  {
+   "id": "deux",
+   "type": "word",
+   "level": "A1",
+   "rank": 55,
+   "term": "deux",
+   "en": [
+    "two"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Deux cafés, s'il vous plaît.",
+     "en": "Two coffees, please."
+    }
+   ],
+   "notes": "The x is silent, but links as a z before a vowel: deux ans.",
+   "accept": [
+    "2"
+   ]
+  },
+  {
+   "id": "trois",
+   "type": "word",
+   "level": "A1",
+   "rank": 169,
+   "term": "trois",
+   "en": [
+    "three"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Il a trois enfants.",
+     "en": "He has three children."
+    }
+   ],
+   "notes": "The s is silent, but links as a z before a vowel: trois amis.",
+   "accept": [
+    "3"
+   ]
+  },
+  {
+   "id": "quatre",
+   "type": "word",
+   "level": "A1",
+   "rank": 435,
+   "term": "quatre",
+   "en": [
+    "four"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "On est quatre à table.",
+     "en": "There are four of us at the table."
+    }
+   ],
+   "accept": [
+    "4"
+   ]
+  },
+  {
+   "id": "cinq",
+   "type": "word",
+   "level": "A1",
+   "rank": 404,
+   "term": "cinq",
+   "en": [
+    "five"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Le magasin ferme à cinq heures.",
+     "en": "The shop closes at five."
+    }
+   ],
+   "notes": "The q is said as a k (j'en ai cinq, cinq livres), but it's often dropped in cinq cents, cinq mille, and cinq minutes.",
+   "accept": [
+    "5"
+   ]
+  },
+  {
+   "id": "six",
+   "type": "word",
+   "level": "A1",
+   "rank": 497,
+   "term": "six",
+   "en": [
+    "six"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Le cours commence à six heures.",
+     "en": "The class starts at six."
+    }
+   ],
+   "notes": "The x is said like an s on its own (j'en ai six), is silent before a consonant (six jours), and sounds like a z before a vowel (six ans).",
+   "accept": [
+    "6"
+   ]
+  },
+  {
+   "id": "sept",
+   "type": "word",
+   "level": "A1",
+   "rank": 1015,
+   "term": "sept",
+   "en": [
+    "seven"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Il y a sept jours dans une semaine.",
+     "en": "There are seven days in a week."
+    }
+   ],
+   "notes": "The p is silent: it sounds like « cette ».",
+   "accept": [
+    "7"
+   ]
+  },
+  {
+   "id": "huit",
+   "type": "word",
+   "level": "A1",
+   "rank": 1061,
+   "term": "huit",
+   "en": [
+    "eight"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Je me lève à huit heures.",
+     "en": "I get up at eight."
+    }
+   ],
+   "notes": "No elision before it: le huit mai. The t is said on its own and before a vowel, and usually dropped before a consonant (huit jours).",
+   "accept": [
+    "8"
+   ]
+  },
+  {
+   "id": "neuf-nine",
+   "type": "word",
+   "level": "A1",
+   "rank": 1614,
+   "term": "neuf",
+   "en": [
+    "nine"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Ma fille a neuf ans.",
+     "en": "My daughter is nine."
+    }
+   ],
+   "notes": "The f sounds like a v in neuf ans and neuf heures. « Neuf » is also an adjective, new: un vélo neuf.",
+   "accept": [
+    "9"
+   ]
+  },
+  {
+   "id": "dix",
+   "type": "word",
+   "level": "A1",
+   "rank": 623,
+   "term": "dix",
+   "en": [
+    "ten"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "J'ai dix minutes de retard.",
+     "en": "I'm ten minutes late."
+    }
+   ],
+   "notes": "The x is said like an s on its own (j'en ai dix), is silent before a consonant (dix jours), and sounds like a z before a vowel (dix ans).",
+   "accept": [
+    "10"
+   ]
+  },
+  {
+   "id": "onze",
+   "type": "word",
+   "level": "A1",
+   "rank": 4417,
+   "term": "onze",
+   "en": [
+    "eleven"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "On se voit le onze ?",
+     "en": "Shall we meet on the eleventh?"
+    }
+   ],
+   "notes": "No elision before it: le onze novembre.",
+   "accept": [
+    "11"
+   ]
+  },
+  {
+   "id": "douze",
+   "type": "word",
+   "level": "A1",
+   "rank": 3047,
+   "term": "douze",
+   "en": [
+    "twelve"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Une boîte de douze œufs.",
+     "en": "A box of twelve eggs."
+    }
+   ],
+   "notes": "A dozen is « une douzaine ».",
+   "accept": [
+    "12"
+   ]
+  },
+  {
+   "id": "treize",
+   "type": "word",
+   "level": "A1",
+   "rank": 6627,
+   "term": "treize",
+   "en": [
+    "thirteen"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Le bus numéro treize passe ici.",
+     "en": "The number thirteen bus stops here."
+    }
+   ],
+   "accept": [
+    "13"
+   ]
+  },
+  {
+   "id": "quatorze",
+   "type": "word",
+   "level": "A1",
+   "rank": 6769,
+   "term": "quatorze",
+   "en": [
+    "fourteen"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Il y a quatorze élèves dans la classe.",
+     "en": "There are fourteen pupils in the class."
+    }
+   ],
+   "accept": [
+    "14"
+   ]
+  },
+  {
+   "id": "quinze",
+   "type": "word",
+   "level": "A1",
+   "rank": 3215,
+   "term": "quinze",
+   "en": [
+    "fifteen"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Le train part dans quinze minutes.",
+     "en": "The train leaves in fifteen minutes."
+    }
+   ],
+   "notes": "« Quinze jours » means two weeks, a fortnight: à dans quinze jours !",
+   "accept": [
+    "15"
+   ]
+  },
+  {
+   "id": "seize",
+   "type": "word",
+   "level": "A1",
+   "rank": 6115,
+   "term": "seize",
+   "en": [
+    "sixteen"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Elle a seize ans.",
+     "en": "She's sixteen."
+    }
+   ],
+   "notes": "From seventeen, French adds the units to dix: dix-sept, dix-huit, dix-neuf.",
+   "accept": [
+    "16"
+   ]
+  },
+  {
+   "id": "dix-sept",
+   "type": "word",
+   "level": "A1",
+   "rank": 8615,
+   "term": "dix-sept",
+   "en": [
+    "seventeen"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Il est dix-sept heures.",
+     "en": "It's 5 p.m."
+    }
+   ],
+   "notes": "The x sounds like an s, and the p is silent.",
+   "accept": [
+    "17"
+   ]
+  },
+  {
+   "id": "dix-huit",
+   "type": "word",
+   "level": "A1",
+   "rank": 7869,
+   "term": "dix-huit",
+   "en": [
+    "eighteen"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "On est majeur à dix-huit ans.",
+     "en": "You come of age at eighteen."
+    }
+   ],
+   "notes": "The x sounds like a z.",
+   "accept": [
+    "18"
+   ]
+  },
+  {
+   "id": "dix-neuf",
+   "type": "word",
+   "level": "A1",
+   "rank": 11391,
+   "term": "dix-neuf",
+   "en": [
+    "nineteen"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Mon cousin a dix-neuf ans.",
+     "en": "My cousin is nineteen."
+    }
+   ],
+   "notes": "The x sounds like a z.",
+   "accept": [
+    "19"
+   ]
+  },
+  {
+   "id": "vingt",
+   "type": "word",
+   "level": "A1",
+   "rank": 2316,
+   "term": "vingt",
+   "en": [
+    "twenty"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "J'ai vingt ans.",
+     "en": "I'm twenty."
+    }
+   ],
+   "notes": "The t is silent on its own, and said before a vowel and from vingt et un to vingt-neuf. 21, 31, 41, 51, 61, and 71 take « et » (vingt et un, soixante et onze), and the other numbers up to 99 a hyphen (vingt-deux). Since the 1990 spelling reform, hyphens throughout are correct too (vingt-et-un).",
+   "accept": [
+    "20"
+   ]
+  },
+  {
+   "id": "trente",
+   "type": "word",
+   "level": "A1",
+   "rank": 3434,
+   "term": "trente",
+   "en": [
+    "thirty"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Le mois de juin a trente jours.",
+     "en": "June has thirty days."
+    }
+   ],
+   "notes": "Thirty-one is « trente et un », thirty-two « trente-deux ».",
+   "accept": [
+    "30"
+   ]
+  },
+  {
+   "id": "quarante",
+   "type": "word",
+   "level": "A1",
+   "rank": 5729,
+   "term": "quarante",
+   "en": [
+    "forty"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Il travaille quarante heures par semaine.",
+     "en": "He works forty hours a week."
+    }
+   ],
+   "accept": [
+    "40"
+   ]
+  },
+  {
+   "id": "cinquante",
+   "type": "word",
+   "level": "A1",
+   "rank": 4529,
+   "term": "cinquante",
+   "en": [
+    "fifty"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Les États-Unis comptent cinquante États.",
+     "en": "The United States has fifty states."
+    }
+   ],
+   "accept": [
+    "50"
+   ]
+  },
+  {
+   "id": "soixante",
+   "type": "word",
+   "level": "A1",
+   "rank": 8076,
+   "term": "soixante",
+   "en": [
+    "sixty"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Une heure, c'est soixante minutes.",
+     "en": "An hour is sixty minutes."
+    }
+   ],
+   "notes": "The x sounds like an s.",
+   "accept": [
+    "60"
+   ]
+  },
+  {
+   "id": "soixante-dix",
+   "type": "word",
+   "level": "A1",
+   "rank": 14887,
+   "term": "soixante-dix",
+   "en": [
+    "seventy"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Mon grand-père a soixante-dix ans.",
+     "en": "My grandfather is seventy."
+    }
+   ],
+   "notes": "Sixty plus ten. Seventy-one is « soixante et onze », seventy-two « soixante-douze ». Belgium and Switzerland say « septante ».",
+   "accept": [
+    "70"
+   ]
+  },
+  {
+   "id": "quatre-vingts",
+   "type": "word",
+   "level": "A1",
+   "rank": 17625,
+   "term": "quatre-vingts",
+   "en": [
+    "eighty"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Elle a quatre-vingts ans.",
+     "en": "She's eighty."
+    }
+   ],
+   "notes": "Four twenties. The s goes when another number follows: quatre-vingt-un, quatre-vingt-cinq, with no « et ».",
+   "accept": [
+    "80"
+   ]
+  },
+  {
+   "id": "quatre-vingt-dix",
+   "type": "word",
+   "level": "A1",
+   "rank": 20309,
+   "term": "quatre-vingt-dix",
+   "en": [
+    "ninety"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Il a vécu jusqu'à quatre-vingt-dix ans.",
+     "en": "He lived to ninety."
+    }
+   ],
+   "notes": "Four twenties plus ten. Ninety-one is « quatre-vingt-onze ». Belgium and Switzerland say « nonante ».",
+   "accept": [
+    "90"
+   ]
+  },
+  {
+   "id": "cent-hundred",
+   "type": "word",
+   "level": "A1",
+   "rank": 1794,
+   "term": "cent",
+   "en": [
+    "a hundred"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Ce bâtiment a cent ans.",
+     "en": "This building is a hundred years old."
+    },
+    {
+     "fr": "Deux cents personnes sont venues.",
+     "en": "Two hundred people came."
+    }
+   ],
+   "notes": "No « un » before it: cent euros. It takes an s when multiplied, unless another number follows: deux cents, deux cents euros, but deux cent dix.",
+   "accept": [
+    "100",
+    "one hundred"
+   ]
+  },
+  {
+   "id": "mille-thousand",
+   "type": "word",
+   "level": "A1",
+   "rank": 1535,
+   "term": "mille",
+   "en": [
+    "a thousand"
+   ],
+   "pos": "numéral",
+   "examples": [
+    {
+     "fr": "Le village a mille habitants.",
+     "en": "The village has a thousand inhabitants."
+    },
+    {
+     "fr": "Deux mille personnes ont signé.",
+     "en": "Two thousand people signed."
+    }
+   ],
+   "notes": "No « un » before it, and never an s: deux mille. Years are said with it: deux mille vingt-six. « Un millier » is about a thousand.",
+   "accept": [
+    "1000",
+    "1 000",
+    "one thousand"
+   ]
+  },
+  {
    "id": "million",
    "type": "word",
    "level": "A2",
@@ -5773,7 +6395,7 @@
      "en": "Paris has more than two million inhabitants."
     }
    ],
-   "notes": "A noun: it takes an s in the plural and de before another noun (trois millions d'euros)."
+   "notes": "A noun: it takes an s in the plural and de before another noun (trois millions d'euros). Unlike cent and mille, it needs « un »: un million. Québec news writes 3 M$ for trois millions de dollars."
   },
   {
    "id": "passe-pass",
@@ -5934,7 +6556,25 @@
      "en": "Eight billion people live on Earth."
     }
    ],
-   "notes": "A noun, like million: deux milliards d'euros. « Un billion » is a million million."
+   "notes": "A noun, like million: deux milliards d'euros. It's the English billion in France and Québec alike, and « un billion » is a million million. Québec news writes 2 G$ for deux milliards de dollars."
+  },
+  {
+   "id": "billion",
+   "type": "word",
+   "level": "B2",
+   "term": "billion",
+   "en": [
+    "trillion (a million million)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Un billion, c'est mille milliards.",
+     "en": "A trillion is a thousand billion."
+    }
+   ],
+   "notes": "A false friend in France and Québec alike: the English billion is « un milliard ». Like million, it takes de: un billion d'euros. « Mille milliards » is more often heard."
   },
   {
    "id": "flic",

@@ -57,6 +57,7 @@ import app.ouilearn.ui.res.pos_correlation_hint
 import app.ouilearn.ui.res.pos_impersonal_phrase_hint
 import app.ouilearn.ui.res.pos_negation_hint
 import app.ouilearn.ui.res.pos_noun_hint
+import app.ouilearn.ui.res.pos_numeral_hint
 import app.ouilearn.ui.res.pos_phrase_hint
 import app.ouilearn.ui.res.pos_preposition_hint
 import app.ouilearn.ui.res.pos_preposition_phrase_hint
@@ -112,6 +113,7 @@ private fun posHint(pos: String): String? {
         PartOfSpeech.Verb -> Res.string.pos_verb_hint
         PartOfSpeech.PronominalVerb -> Res.string.pos_pronominal_verb_hint
         PartOfSpeech.Adverb -> Res.string.pos_adverb_hint
+        PartOfSpeech.Numeral -> Res.string.pos_numeral_hint
         PartOfSpeech.Preposition -> Res.string.pos_preposition_hint
         PartOfSpeech.Conjunction -> Res.string.pos_conjunction_hint
         // The same word in English.

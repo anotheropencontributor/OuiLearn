@@ -123,6 +123,7 @@ TOPICS = {
     "b1-travel-trouble": ["travel"],
     "b1-errands": ["shopping", "money"],
     "b1-recommend": ["culture"],
+    "b1-numbers": ["dates", "money"],
     "b2-meetings": ["work"],
     "b2-negotiate": ["work", "money"],
     "b2-news": ["news"],

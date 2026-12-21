@@ -240,6 +240,40 @@ class BundledDeckTest {
     }
 
     @Test
+    fun aNumberTakesItsDigitsInEnglishOnly() {
+        val checker = AnswerChecker(requireArticle = true)
+        val numbers = all.filter { it.pos == PartOfSpeech.Numeral.french }
+        assertEquals(29, numbers.size)
+        for (number in numbers) {
+            assertTrue(number.gender == null && !Articles.hasGender(number, Region.France), "${number.id} is shown with no article")
+            val digits = number.accept.firstOrNull { it.all(Char::isDigit) }
+            assertTrue(digits != null, "${number.id}: add its digits to tools/accepted_answers.tsv")
+            assertEquals(Verdict.Correct, checker.checkEnglish(digits, number).verdict, number.id)
+            assertEquals(Verdict.Wrong, checker.checkFrench(digits, number, Region.France).verdict, number.id)
+            assertEquals(Verdict.Wrong, checker.checkHeard(digits, number, Region.France, emptyList()).verdict, number.id)
+        }
+        val un = numbers.single { it.term == "un" }
+        assertEquals(Verdict.Correct, checker.checkFrench("une", un, Region.Quebec).verdict)
+        val mille = numbers.single { it.term == "mille" }
+        assertEquals(Verdict.Correct, checker.checkEnglish("1,000", mille).verdict)
+        assertEquals(Verdict.Correct, checker.checkEnglish("one thousand", mille).verdict)
+        // Another number is wrong, however close it is written; a misspelt one is a typo.
+        for (typed in listOf("100", "10000", "1001", "1.000", "a hundred")) {
+            assertEquals(Verdict.Wrong, checker.checkEnglish(typed, mille).verdict, typed)
+        }
+        assertEquals(Verdict.Wrong, checker.checkEnglish("eighty", numbers.single { it.term == "huit" }).verdict)
+        assertEquals(Verdict.Wrong, checker.checkEnglish("eight", numbers.single { it.term == "quatre-vingts" }).verdict)
+        assertEquals(Verdict.Close, checker.checkEnglish("fourty", numbers.single { it.term == "quarante" }).verdict)
+        assertEquals(Verdict.Close, checker.checkEnglish("a thousnd", mille).verdict)
+        // The false friend is no typo either.
+        val big = all.filter { it.id in setOf("million", "milliard", "billion") }.associateBy { it.id }
+        for ((id, typed) in listOf("billion" to "billion", "billion" to "million", "milliard" to "million", "million" to "billion")) {
+            assertEquals(Verdict.Wrong, checker.checkEnglish(typed, big.getValue(id)).verdict, "$typed for $id")
+        }
+        assertEquals(Verdict.Close, checker.checkEnglish("trillon", big.getValue("billion")).verdict)
+    }
+
+    @Test
     fun nounsShownWithTheDefiniteArticleExist() {
         val definite = all.filter { e -> Region.entries.any { Articles.takesDefinite(e, it) } }
         // Each in its own region: in France, the Chambre des communes card shows the Assemblée nationale.

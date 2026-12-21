@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.text.Punctuation
@@ -216,9 +217,20 @@ class AnswerChecker(
             }
         }?.let { return AnswerResult(Verdict.Correct, onCard(it)) }
         val spelled = EnglishSpelling.canonical(typed)
-        options.firstOrNull { isClose(spelled, EnglishSpelling.canonical(english(it)), french = false) }
-            ?.let { return AnswerResult(Verdict.Close, onCard(it)) }
+        val number = entry.pos == PartOfSpeech.Numeral.french
+        options.firstOrNull { option ->
+            val accepted = english(option)
+            // 100 for « mille », eighty for « huit », or million for « milliard » is another number, not a typo.
+            !anotherNumber(typed, accepted, number) && isClose(spelled, EnglishSpelling.canonical(accepted), french = false)
+        }?.let { return AnswerResult(Verdict.Close, onCard(it)) }
         return AnswerResult(Verdict.Wrong, null)
+    }
+
+    private fun anotherNumber(typed: String, option: String, numberCard: Boolean): Boolean {
+        if (numberCard && (typed.any(Char::isDigit) || option.any(Char::isDigit))) return true
+        fun numbers(s: String) = s.split(' ', '-').filter { it in NUMBER_WORDS }
+        val wanted = numbers(option)
+        return (numberCard || wanted.isNotEmpty()) && numbers(typed).any { it !in wanted }
     }
 
     private class Match(val verdict: Verdict, val article: String?)
@@ -348,7 +360,7 @@ class AnswerChecker(
         }.flatMap { option ->
             val tidy = option.replace(MULTI_SPACE, " ").trim()
             listOf(tidy, tidy.replace(LEADING_TO, ""))
-        }.filter { it.any(Char::isLetter) }.distinct()
+        }.filter { it.any(Char::isLetterOrDigit) }.distinct()
 
     private fun withoutEnglishPlaceholders(text: String): String =
         text.replace(ENGLISH_PLACEHOLDER, " ").replace(MULTI_SPACE, " ").trim()
@@ -526,6 +538,11 @@ class AnswerChecker(
         private val ENGLISH_PLACEHOLDER = Regex("\\b(?:someone|somebody|something)(?: or (?:someone|somebody|something))?\\b(?!')", RegexOption.IGNORE_CASE)
         private val SOMEBODY = Regex("\\bsomebody")
         private val ONES = Regex("\\bone's\\b|\\boneself\\b")
+        private val NUMBER_WORDS = setOf(
+            "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
+            "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty",
+            "ninety", "hundred", "thousand", "million", "billion", "trillion",
+        )
         private val POSSESSIVE = Regex("\\b(?:my|your|his|her|its|our|their)\\b")
         private val REFLEXIVE = Regex("\\b(?:myself|yourself|himself|herself|itself|ourselves|yourselves|themselves)\\b")
         private val MULTI_SPACE = Regex("\\s+")

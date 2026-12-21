@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -132,18 +132,18 @@
    "level": "A2"
   },
   {
-   "id": "lx-marque-noun",
-   "term": "marque",
+   "id": "lx-coller-verb",
+   "term": "coller",
    "level": "A2"
   },
   {
-   "id": "lx-hasard-noun",
-   "term": "hasard",
+   "id": "lx-millier-noun",
+   "term": "millier",
    "level": "A2"
   },
   {
-   "id": "lx-metier-noun",
-   "term": "métier",
+   "id": "lx-levre-noun",
+   "term": "lèvre",
    "level": "A2"
   },
   {
@@ -152,8 +152,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-exprimer-verb",
-   "term": "exprimer",
+   "id": "lx-etape-noun",
+   "term": "étape",
    "level": "A2"
   },
   {
@@ -172,8 +172,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-araignee-noun",
-   "term": "araignée",
+   "id": "lx-oreiller-noun",
+   "term": "oreiller",
    "level": "A2"
   },
   {
@@ -217,8 +217,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-epreuve-noun",
-   "term": "épreuve",
+   "id": "lx-hurler-verb",
+   "term": "hurler",
    "level": "B1"
   },
   {
@@ -237,8 +237,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-harceler-verb",
-   "term": "harceler",
+   "id": "lx-guerrier-noun",
+   "term": "guerrier",
    "level": "B1"
   },
   {
@@ -262,8 +262,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-situer-verb",
-   "term": "situer",
+   "id": "lx-emettre-verb",
+   "term": "émettre",
    "level": "B1"
   },
   {
@@ -272,18 +272,18 @@
    "level": "B1"
   },
   {
-   "id": "lx-volontiers-adv",
-   "term": "volontiers",
+   "id": "lx-habille-adj",
+   "term": "habillé",
    "level": "B1"
   },
   {
-   "id": "lx-bouillir-verb",
-   "term": "bouillir",
+   "id": "lx-demission-noun",
+   "term": "démission",
    "level": "B1"
   },
   {
-   "id": "lx-congeler-verb",
-   "term": "congeler",
+   "id": "lx-comique-noun",
+   "term": "comique",
    "level": "B1"
   },
   {
@@ -297,8 +297,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-sparadrap-noun",
-   "term": "sparadrap",
+   "id": "lx-vantard-noun",
+   "term": "vantard",
    "level": "B1"
   },
   {
@@ -312,8 +312,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-appat-noun",
-   "term": "appât",
+   "id": "lx-retomber-verb",
+   "term": "retomber",
    "level": "B2"
   },
   {
@@ -327,8 +327,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-recueillir-verb",
-   "term": "recueillir",
+   "id": "lx-balade-noun",
+   "term": "balade",
    "level": "B2"
   },
   {
@@ -382,8 +382,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-divertir-verb",
-   "term": "divertir",
+   "id": "lx-briquet-noun",
+   "term": "briquet",
    "level": "B2"
   },
   {
@@ -417,8 +417,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-topo-noun",
-   "term": "topo",
+   "id": "lx-tablier-noun",
+   "term": "tablier",
    "level": "C1"
   },
   {
@@ -427,8 +427,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-valse-noun",
-   "term": "valse",
+   "id": "lx-manifestant-noun",
+   "term": "manifestant",
    "level": "C1"
   },
   {
@@ -457,13 +457,13 @@
    "level": "C1"
   },
   {
-   "id": "lx-taillader-verb",
-   "term": "taillader",
+   "id": "lx-broyeur-noun",
+   "term": "broyeur",
    "level": "C1"
   },
   {
-   "id": "lx-rondelle-noun",
-   "term": "rondelle",
+   "id": "lx-arrosage-noun",
+   "term": "arrosage",
    "level": "C1"
   },
   {
@@ -482,8 +482,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-lessiver-verb",
-   "term": "lessiver",
+   "id": "lx-brouilleur-noun",
+   "term": "brouilleur",
    "level": "C1"
   },
   {
@@ -557,13 +557,13 @@
    "level": "C2"
   },
   {
-   "id": "lx-interpellation-noun",
-   "term": "interpellation",
+   "id": "lx-marelle-noun",
+   "term": "marelle",
    "level": "C2"
   },
   {
-   "id": "lx-krach-noun",
-   "term": "krach",
+   "id": "lx-lamelle-noun",
+   "term": "lamelle",
    "level": "C2"
   },
   {

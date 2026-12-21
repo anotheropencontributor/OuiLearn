@@ -21,6 +21,7 @@ enum class PartOfSpeech(val french: String) {
     Verb("verbe"),
     PronominalVerb("verbe pronominal"),
     Adverb("adverbe"),
+    Numeral("numéral"),
     Preposition("préposition"),
     Conjunction("conjonction"),
     Interjection("interjection"),

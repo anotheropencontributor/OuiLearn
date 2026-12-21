@@ -28,6 +28,7 @@ AFTER = {
     "b1-if": ["b1-future"],
     "b1-y-en": ["a2-phone"],
     "b1-coup": ["a1-verbs"],
+    "b1-numbers": ["a1-numbers"],
     "b2-doubt": ["b1-advice", "b1-subjunctive"],
     "b2-regrets": ["b1-if"],
     "b2-reported": ["b1-story"],

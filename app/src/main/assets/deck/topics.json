@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 25,
+ "version": 26,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2440,6 +2440,33 @@
    "pos": "nom",
    "region": "fr",
    "notes": "Relevé d'identité bancaire. In Québec you'd give « un spécimen de chèque » or your « numéro de compte »."
+  },
+  {
+   "id": "tp-trente-sous",
+   "type": "word",
+   "level": "B1",
+   "term": "trente-sous",
+   "en": [
+    "quarter (25-cent coin)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "As-tu un trente-sous pour le parcomètre ?",
+     "en": "Have you got a quarter for the parking meter?",
+     "region": "qc"
+    }
+   ],
+   "region": "qc",
+   "variants": [
+    {
+     "term": "pièce de vingt-cinq cents",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "notes": "Also written « trente sous ». It doesn't change in the plural: deux trente-sous. The name dates from when 25 English cents were worth 30 French sous."
   },
   {
    "id": "tp-justificatif",
@@ -6842,6 +6869,35 @@
     "lx-numero-noun",
     "lx-chiffre-noun",
     "lx-zero-noun",
+    "un-one",
+    "deux",
+    "trois",
+    "quatre",
+    "cinq",
+    "six",
+    "sept",
+    "huit",
+    "neuf-nine",
+    "dix",
+    "onze",
+    "douze",
+    "treize",
+    "quatorze",
+    "quinze",
+    "seize",
+    "dix-sept",
+    "dix-huit",
+    "dix-neuf",
+    "vingt",
+    "trente",
+    "quarante",
+    "cinquante",
+    "soixante",
+    "soixante-dix",
+    "quatre-vingts",
+    "quatre-vingt-dix",
+    "cent-hundred",
+    "mille-thousand",
     "lx-quart-noun",
     "lx-moitie-noun",
     "lx-douzaine-noun",
@@ -6855,7 +6911,10 @@
     "lx-millier-noun",
     "million",
     "milliard",
+    "billion",
     "lx-dixieme-noun",
+    "lx-virgule-noun",
+    "lx-pourcentage-noun",
     "lx-kilo-noun",
     "lx-kilogramme-noun",
     "lx-gramme-noun",
@@ -8249,6 +8308,8 @@
     "lx-investissement-noun",
     "lx-bourse-noun",
     "lx-economie-noun",
+    "piasse",
+    "lx-cenne-noun",
     "tp-carte-bancaire",
     "tp-especes",
     "tp-virement",
@@ -8256,7 +8317,8 @@
     "tp-faire-des-economies",
     "tp-pret-immobilier",
     "tp-decouvert",
-    "tp-rib"
+    "tp-rib",
+    "tp-trente-sous"
    ],
    "title_fr": "Argent et banque",
    "summary_fr": "Comptes, paiements, prêts, budget et impôts."

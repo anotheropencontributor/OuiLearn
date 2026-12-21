@@ -95,8 +95,10 @@ TOPICS = [
         "title_fr": "Dates, nombres et mesures",
         "summary_fr": "Mois, années, nombres, quantités, poids et tailles.",
         "words": """mois janvier février mars avril mai juin juillet août septembre octobre novembre décembre année an siècle
-            lendemain veille surlendemain minuit seconde:nom date nombre numéro chiffre zéro quart moitié douzaine dizaine
-            quinzaine vingtaine trentaine quarantaine cinquantaine centaine millier million milliard dixième kilo
+            lendemain veille surlendemain minuit seconde:nom date nombre numéro chiffre zéro #un-one deux trois quatre cinq six
+            sept huit #neuf-nine dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf vingt trente quarante
+            cinquante soixante soixante-dix quatre-vingts quatre-vingt-dix #cent-hundred #mille-thousand quart moitié douzaine dizaine
+            quinzaine vingtaine trentaine quarantaine cinquantaine centaine millier million milliard billion dixième virgule pourcentage kilo
             kilogramme gramme litre mètre centimètre millimètre kilomètre tonne poids longueur largeur hauteur profondeur
             distance vitesse calcul multiplication soustraction calculette compter mesurer peser jour premier:adjectif
             deuxième tiers mille:nom""",
@@ -591,7 +593,7 @@ TOPICS = [
         "words": """argent banque compte monnaie payer dépenser économiser prêt:nom emprunt intérêt dette facture impôt
             budget retrait épargne rembourser #couter-les-yeux
             billet pièce euro dollar centime crédit taux chèque distributeur guichet coûter acheter vendre emprunter prêter prix
-            tarif réduction solde promotion revenu taxe frais:nom cher riche:adjectif pauvre:adjectif fauché:adjectif gratuit investir investissement bourse économie""",
+            tarif réduction solde promotion revenu taxe frais:nom cher riche:adjectif pauvre:adjectif fauché:adjectif gratuit investir investissement bourse économie piasse cenne""",
         "entries": [
             W("carte-bancaire", "carte bancaire", "A2", ["bank card", "debit card"], "f", "nom",
               [X("Je peux payer par carte bancaire ?", "Can I pay by card?")],
@@ -618,6 +620,11 @@ TOPICS = [
               [X("Envoyez-moi votre RIB pour le remboursement.", "Send me your bank details for the refund.")],
               type="word", gender="m", pos="nom", region="fr",
               notes="Relevé d'identité bancaire. In Québec you'd give « un spécimen de chèque » or your « numéro de compte »."),
+            W("trente-sous", "trente-sous", "B1", ["quarter (25-cent coin)"], "m", "nom",
+              [X("As-tu un trente-sous pour le parcomètre ?", "Have you got a quarter for the parking meter?", "qc")], region="qc",
+              variants=[A("pièce de vingt-cinq cents", region="fr", gender="f")],
+              notes="Also written « trente sous ». It doesn't change in the plural: deux trente-sous. The name dates from when 25 English "
+                    "cents were worth 30 French sous."),
         ],
     },
     {

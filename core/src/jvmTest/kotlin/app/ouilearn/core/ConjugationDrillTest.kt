@@ -452,4 +452,20 @@ class ConjugationDrillTest {
         assertEquals(ConjugationResult.Correct, check(question("aimer", "to love", VerbTense.Present, 3), "nous\u00A0aimons"))
         assertEquals(ConjugationResult.Correct, check(question("aimer", "to love", VerbTense.Present, 3), "nous\u2009aimons"))
     }
+
+    @Test
+    fun oeForTheLigatureIsNotAMissingAccent() {
+        // As for typed answers in study: most keyboards have no « œ », so strict accents let « oe » pass with a note.
+        val q = question("manœuvrer", "to manoeuvre", VerbTense.Present, 0)
+        assertEquals(ConjugationResult.AccentSlip, check(q, "je manoeuvre"))
+        assertEquals(ConjugationResult.AccentSlip, ConjugationDrill.check(q, "je manoeuvre", strictAccents = true))
+        assertEquals(ConjugationResult.Wrong, ConjugationDrill.check(question("aimer", "to love", VerbTense.PasseCompose, 0), "j'ai aime", strictAccents = true))
+    }
+
+    @Test
+    fun anAccentThatMakesAnotherWordIsWrong() {
+        val must = question("devoir", "to have to", VerbTense.PasseCompose, 0)
+        assertEquals(ConjugationResult.Wrong, check(must, "j'ai du"))
+        assertEquals(ConjugationResult.Correct, check(must, "j'ai dû"))
+    }
 }

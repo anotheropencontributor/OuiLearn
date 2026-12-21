@@ -253,18 +253,7 @@ class AnswerChecker(
         return Match(verdict(strict, plain(form, accents = true)), article)
     }
 
-    /** The verdict on [typed] when it is [expected] but for its accents; both keep theirs. */
-    private fun verdict(typed: String, expected: String): Verdict = when {
-        ReformSpelling.same(typed, expected) -> Verdict.Correct
-        // Oe for œ is how most keyboards type it, not a missing accent, so strict accents let it pass.
-        unligature(typed) == unligature(expected) -> Verdict.CorrectWithAccentSlip
-        strictAccents || changesMeaning(typed, expected) -> Verdict.Wrong
-        else -> Verdict.CorrectWithAccentSlip
-    }
-
-    /** True when a missing or extra accent turns one word into another, such as ou for où. */
-    private fun changesMeaning(typed: String, expected: String): Boolean =
-        typed.split(' ').zip(expected.split(' ')).any { (a, b) -> a != b && a in ACCENT_PAIRS && b in ACCENT_PAIRS }
+    private fun verdict(typed: String, expected: String): Verdict = accentVerdict(typed, expected, strictAccents)
 
     private fun isClose(typed: String, candidate: String, french: Boolean = true, keepArticle: Boolean = false): Boolean {
         val keepAccents = french && strictAccents
@@ -569,6 +558,22 @@ class AnswerChecker(
         )
 
         private fun unligature(text: String) = text.replace("œ", "oe").replace("æ", "ae")
+
+        /**
+         * The verdict on [typed] when it is [expected] but for its accents, both normalised with theirs.
+         * The trainers, lessons, and Common mistakes go by it too, so an accent counts the same everywhere.
+         */
+        fun accentVerdict(typed: String, expected: String, strictAccents: Boolean): Verdict = when {
+            ReformSpelling.same(typed, expected) -> Verdict.Correct
+            // Oe for œ is how most keyboards type it, not a missing accent, so strict accents let it pass.
+            unligature(typed) == unligature(expected) -> Verdict.CorrectWithAccentSlip
+            strictAccents || changesMeaning(typed, expected) -> Verdict.Wrong
+            else -> Verdict.CorrectWithAccentSlip
+        }
+
+        /** True when a missing or extra accent turns one word into another, such as ou for où. */
+        private fun changesMeaning(typed: String, expected: String): Boolean =
+            typed.split(' ').zip(expected.split(' ')).any { (a, b) -> a != b && a in ACCENT_PAIRS && b in ACCENT_PAIRS }
 
         fun normalize(text: String, accents: Boolean): String {
             // Most of what Browse and the word finder normalise is a plain word already; tens of

@@ -13,6 +13,7 @@ package app.ouilearn.core.phrases
 
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
+import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import kotlin.math.abs
@@ -404,20 +405,23 @@ class PhraseDrill(
             fun forms(written: Set<String>, term: (String) -> String) = written.flatMap { listOfNotNull(it, unelided(it, term(it))) }
             val right = forms(question.right) { question.item.term }
             val alsoRight = forms(question.alsoRight) { it }
-            if (right.any { ReformSpelling.same(clean(answer, true), clean(it, true)) }) return PhraseResult.Correct
-            if (right.any { clean(it, false) == clean(answer, false) }) {
-                return if (strictAccents) PhraseResult.Wrong else PhraseResult.AccentSlip
+            // Accents count as in study: « oe » for « œ » passes even with strict accents, « ou » for « où » never does.
+            fun verdict(forms: List<String>): Verdict? {
+                if (forms.any { ReformSpelling.same(clean(answer, true), clean(it, true)) }) return Verdict.Correct
+                val verdicts = forms.filter { clean(it, false) == clean(answer, false) }
+                    .map { AnswerChecker.accentVerdict(clean(answer, true), clean(it, true), strictAccents) }
+                return verdicts.minByOrNull { it.ordinal }
             }
+            fun result(verdict: Verdict) = when (verdict) {
+                Verdict.Correct -> PhraseResult.Correct
+                Verdict.CorrectWithAccentSlip -> PhraseResult.AccentSlip
+                else -> PhraseResult.Wrong
+            }
+            verdict(right)?.let { return result(it) }
             // « vaut le coup » for the gap « vaut vraiment le coup »: the adverb is the sentence's, not the phrase's.
-            val shorter = right.flatMap { withoutAddedAdverb(it, question.item.term) }
-            if (shorter.any { ReformSpelling.same(clean(answer, true), clean(it, true)) }) return PhraseResult.Correct
-            if (shorter.any { clean(it, false) == clean(answer, false) }) {
-                return if (strictAccents) PhraseResult.Wrong else PhraseResult.AccentSlip
-            }
-            if (alsoRight.any { ReformSpelling.same(clean(answer, true), clean(it, true)) || (!strictAccents && clean(it, false) == clean(answer, false)) }) {
-                return PhraseResult.AlsoRight
-            }
-            return PhraseResult.Wrong
+            verdict(right.flatMap { withoutAddedAdverb(it, question.item.term) })?.let { return result(it) }
+            val other = verdict(alsoRight.toList())
+            return if (other == Verdict.Correct || other == Verdict.CorrectWithAccentSlip) PhraseResult.AlsoRight else PhraseResult.Wrong
         }
 
         /** [gap] without each adverb in it that [term] doesn't have: « ai le cafard » for « ai souvent le cafard ». */

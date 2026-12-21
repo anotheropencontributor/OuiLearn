@@ -13,6 +13,7 @@ package app.ouilearn.core.conjugation
 
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
+import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
@@ -252,10 +253,14 @@ class ConjugationDrill(
             val strict = AnswerChecker.normalize(typed, accents = true)
             if (accepted.any { ReformSpelling.same(strict, AnswerChecker.normalize(it, accents = true), question.infinitive) }) return ConjugationResult.Correct
             val loose = AnswerChecker.normalize(typed, accents = false)
-            if (accepted.any { AnswerChecker.normalize(it, accents = false) == loose }) {
-                return if (strictAccents) ConjugationResult.Wrong else ConjugationResult.AccentSlip
+            // As in study: « oe » for « œ » passes even with strict accents, « j'ai du » for « j'ai dû » never does.
+            val verdicts = accepted.filter { AnswerChecker.normalize(it, accents = false) == loose }
+                .map { AnswerChecker.accentVerdict(strict, AnswerChecker.normalize(it, accents = true), strictAccents) }
+            return when {
+                Verdict.Correct in verdicts -> ConjugationResult.Correct
+                Verdict.CorrectWithAccentSlip in verdicts -> ConjugationResult.AccentSlip
+                else -> ConjugationResult.Wrong
             }
-            return ConjugationResult.Wrong
         }
 
         /**

@@ -375,8 +375,10 @@ class PhraseDrillTest {
         assertEquals("Pour peu qu'", example.missing)
         assertEquals(PhraseResult.Correct, PhraseDrill.check(q, "pour peu qu'"))
         assertEquals(PhraseResult.AlsoRight, PhraseDrill.check(q, "pour autant qu'"))
-        assertEquals(PhraseResult.AlsoRight, PhraseDrill.check(q, "a condition qu'"))
-        assertEquals(PhraseResult.Wrong, PhraseDrill.check(q, "a condition qu'", strictAccents = true))
+        assertEquals(PhraseResult.AlsoRight, PhraseDrill.check(q, "à condition qu'"))
+        // « a » is another word, the verb: wrong, as it is when studying.
+        assertEquals(PhraseResult.Wrong, PhraseDrill.check(q, "a condition qu'"))
+        assertEquals(PhraseResult.AlsoRight, PhraseDrill.check(q, "pour autant qu’"))
         assertEquals(PhraseResult.Wrong, PhraseDrill.check(q, "bien qu'"))
         // « si jamais » takes the indicative, so it can't replace « pour peu que » here.
         assertEquals(PhraseResult.Wrong, PhraseDrill.check(q, "si jamais"))
@@ -497,11 +499,12 @@ class PhraseDrillTest {
     }
 
     @Test
-    fun aTypedGapTakesAnyApostropheAndSpace() {
+    fun aTypedGapTakesOeForTheLigatureAndAnyApostrophe() {
         val item = PhraseItem("oeil", "se mettre le doigt dans l'œil", listOf("to be kidding oneself"), Level.B2)
         val example = PhraseExample.at("Tu te mets le doigt dans l'œil.", "You're kidding yourself.", 6, 30)
         val q = PhraseQuestion(item, PhraseExercise.Gap, example, emptyList(), setOf(example.missing))
         assertEquals("mets le doigt dans l'œil", example.missing)
+        assertEquals(PhraseResult.AccentSlip, PhraseDrill.check(q, "mets le doigt dans l'oeil", strictAccents = true))
         for (typed in listOf("mets le doigt dans l‘œil", "mets le doigt dans lʼœil", "mets le doigt dans l' œil", "mets le doigt dans l'\u0153il", "mets\u00A0le\u2009doigt dans l'œil")) {
             assertEquals(PhraseResult.Correct, PhraseDrill.check(q, typed), "for « $typed »")
         }

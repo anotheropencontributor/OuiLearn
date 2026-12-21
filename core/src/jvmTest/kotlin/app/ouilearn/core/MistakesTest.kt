@@ -76,4 +76,26 @@ class MistakesTest {
         }
         assertEquals(DrillResult.Correct, Mistakes.check(Drill(prompt = "", answer = "Écoute-moi !"), "E\u0301coute\u2011moi"))
     }
+
+    @Test
+    fun anAccentThatMakesAnotherWordIsWrong() {
+        // The Common mistake « ou / où » is about that accent, as « a » for « à » is in study.
+        val where = Drill(prompt = "Where are you going?", answer = "Où est-ce que tu vas ?")
+        assertEquals(DrillResult.Wrong, Mistakes.check(where, "Ou est-ce que tu vas ?"))
+        assertEquals(DrillResult.Correct, Mistakes.check(where, "où est-ce que tu vas"))
+        val station = Drill(prompt = "", answer = "Je vais à la gare.")
+        assertEquals(DrillResult.Wrong, Mistakes.check(station, "Je vais a la gare."))
+    }
+
+    @Test
+    fun strictAccentsCountAMissingAccentAsWrong() {
+        val drill = Drill(prompt = "How old are you?", answer = "Quel âge avez-vous ?")
+        assertEquals(DrillResult.Wrong, Mistakes.check(drill, "quel age avez-vous", strictAccents = true))
+        assertEquals(DrillResult.Correct, Mistakes.check(drill, "quel âge avez-vous", strictAccents = true))
+        // « oe » for « œ » isn't a missing accent: most keyboards have no « œ ».
+        val sisters = Drill(prompt = "", answer = "J'ai deux sœurs.")
+        assertEquals(DrillResult.AccentSlip, Mistakes.check(sisters, "j'ai deux soeurs", strictAccents = true))
+        // A spelling of the 1990 reform is right either way.
+        assertEquals(DrillResult.Correct, Mistakes.check(Drill(prompt = "", answer = "Je connais la boîte."), "je connais la boite", strictAccents = true))
+    }
 }

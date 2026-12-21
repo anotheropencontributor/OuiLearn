@@ -260,7 +260,7 @@ private fun ExerciseCard(
             when (exercise.type) {
                 ExerciseType.Gap, ExerciseType.Reply -> if (typedGap) {
                     TypedAnswer(key, typed, { typed = it }, open = result == null, sentence = false) {
-                        answer(typed, Lessons.checkTyped(exercise, typed))
+                        answer(typed, Lessons.checkTyped(exercise, typed, settings.strictAccents))
                     }
                 } else {
                     choices.forEachIndexed { index, choice ->
@@ -330,7 +330,7 @@ private fun ExerciseCard(
                     }
                 }
                 ExerciseType.Translate -> TypedAnswer(key, typed, { typed = it }, open = result == null, sentence = true) {
-                    answer(typed, Lessons.check(exercise, typed))
+                    answer(typed, Lessons.check(exercise, typed, settings.strictAccents))
                 }
             }
 

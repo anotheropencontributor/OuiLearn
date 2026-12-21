@@ -166,6 +166,21 @@ class LessonsTest {
     }
 
     @Test
+    fun typedAnswersFollowStrictAccents() {
+        val e = Exercise(ExerciseType.Translate, en = "How old are you?", answer = "Quel âge avez-vous ?")
+        assertEquals(DrillResult.AccentSlip, Lessons.check(e, "quel age avez-vous"))
+        assertEquals(DrillResult.Wrong, Lessons.check(e, "quel age avez-vous", strictAccents = true))
+        assertEquals(DrillResult.Wrong, Lessons.check(Exercise(ExerciseType.Translate, en = "See you tomorrow!", answer = "À demain !"), "a demain"))
+        val where = Exercise(ExerciseType.Translate, en = "Where are the toilets?", answer = "Où sont les toilettes ?")
+        assertEquals(DrillResult.Wrong, Lessons.check(where, "ou sont les toilettes"))
+        val gap = Exercise(ExerciseType.Gap, en = "", answer = "là", fr = "Il était ___.", choices = listOf("là", "puis"))
+        assertEquals(DrillResult.Wrong, Lessons.checkTyped(gap, "la"))
+        val cause = Exercise(ExerciseType.Gap, en = "", answer = "grâce à", fr = "___ toi, j'ai eu le poste.", choices = listOf("grâce à", "à cause de"))
+        assertEquals(DrillResult.AccentSlip, Lessons.checkTyped(cause, "grace à"))
+        assertEquals(DrillResult.Wrong, Lessons.checkTyped(cause, "grace à", strictAccents = true))
+    }
+
+    @Test
     fun starsAndPoints() {
         assertEquals(3, LessonScore(9, 9).stars)
         assertEquals(2, LessonScore(8, 10).stars)
@@ -227,7 +242,8 @@ class LessonsTest {
         assertTrue(Lessons.typesGap(gap, Level.B2, typedGaps = true))
         assertFalse(Lessons.typesGap(gap.copy(type = ExerciseType.Reply), Level.B2, typedGaps = true))
         assertEquals(DrillResult.Correct, Lessons.checkTyped(gap, " À "))
-        assertEquals(DrillResult.AccentSlip, Lessons.checkTyped(gap, "a"))
+        // « a » is another word, the verb: wrong, as it is when studying.
+        assertEquals(DrillResult.Wrong, Lessons.checkTyped(gap, "a"))
         assertEquals(DrillResult.Wrong, Lessons.checkTyped(gap, "de"))
     }
 

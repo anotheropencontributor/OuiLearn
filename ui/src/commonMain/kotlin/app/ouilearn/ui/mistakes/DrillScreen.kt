@@ -163,6 +163,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit) {
                     drill = drills[currentIndex].second,
                     key = "$seed-$round-$currentIndex",
                     haptics = settings?.haptics == true,
+                    strictAccents = settings?.strictAccents == true,
                     onAnswered = { correct ->
                         if (correct) {
                             score++
@@ -200,6 +201,7 @@ private fun DrillCard(
     drill: Drill,
     key: String,
     haptics: Boolean,
+    strictAccents: Boolean,
     onAnswered: (Boolean) -> Unit,
     onOverruled: () -> Unit,
     onNext: () -> Unit,
@@ -217,7 +219,7 @@ private fun DrillCard(
     fun answer(given: String) {
         if (result != null) return
         keyboard?.hide()
-        val r = if (drill.isChoice) (if (given == drill.answer) DrillResult.Correct else DrillResult.Wrong) else Mistakes.check(drill, given)
+        val r = if (drill.isChoice) (if (given == drill.answer) DrillResult.Correct else DrillResult.Wrong) else Mistakes.check(drill, given, strictAccents)
         picked = given
         result = r
         onAnswered(r != DrillResult.Wrong)

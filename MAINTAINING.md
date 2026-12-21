@@ -167,6 +167,8 @@ For each difference after a rebuild, decide which value is right. If the old val
 - `NO_REGISTER`, `REGISTER_FIXES`, `NO_REGION`, and `FRANCE_ONLY` for labels
 - `SYNONYM_FIXES` for synonyms
 
+Examples aren't in the lock. A card's own ones are rows of `tools/own_examples.tsv`, applied by `fit_examples.py`.
+
 Then run the steps again. If the new value is right, leave it. Once every remaining difference is wanted, run `python3 tools/lock_deck.py --update` and commit the lock with the decks. The lock's diff in the pull request is the list of reviewed values that changed.
 
 The same goes for any deliberate change to a card, such as a new row in `frequency_fixes.tsv` or `cefr_overrides.tsv`. Apply it, run `lock_deck.py --update`, and commit the lock with it. New reading texts and lessons need no update, but running it locks what a tap on their words opens.

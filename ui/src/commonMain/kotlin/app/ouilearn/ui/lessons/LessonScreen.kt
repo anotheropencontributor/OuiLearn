@@ -114,6 +114,7 @@ import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.pointerWording
@@ -608,7 +609,7 @@ private fun FinishedPage(
                 Text(stringResource(Res.string.mistakes_score, score.correct, total), style = MaterialTheme.typography.headlineSmall)
                 if (rewards) {
                     Text(
-                        "+" + pluralStringResource(Res.plurals.lessons_points, score.points, score.points),
+                        "+" + pluralStringResource(Res.plurals.lessons_points, score.points, grouped(score.points)),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary,
                     )

@@ -287,8 +287,8 @@ fun StatsScreen(
                 Modifier.height(IntrinsicSize.Min).entrance(rememberEntrance(0)),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Figure(stringResource(Res.string.stats_streak), "${o.streak.current}", Modifier.weight(1f).fillMaxHeight())
-                Figure(stringResource(Res.string.stats_best_streak), "${o.streak.best}", Modifier.weight(1f).fillMaxHeight())
+                Figure(stringResource(Res.string.stats_streak), grouped(o.streak.current), Modifier.weight(1f).fillMaxHeight())
+                Figure(stringResource(Res.string.stats_best_streak), grouped(o.streak.best), Modifier.weight(1f).fillMaxHeight())
                 Figure(
                     stringResource(Res.string.stats_retention),
                     o.retention?.let { percent(it) } ?: "–",
@@ -300,7 +300,7 @@ fun StatsScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Figure(stringResource(Res.string.stats_reviews), grouped(o.totalReviews), Modifier.weight(1f).fillMaxHeight())
-                Figure(stringResource(Res.string.stats_minutes), "${o.minutesStudied.toInt()}", Modifier.weight(1f).fillMaxHeight())
+                Figure(stringResource(Res.string.stats_minutes), grouped(o.minutesStudied.toInt()), Modifier.weight(1f).fillMaxHeight())
             }
             // Lessons done and texts read, out of all there are.
             if (lessonsDone.second > 0 || readingsTotal > 0) {
@@ -349,8 +349,8 @@ fun StatsScreen(
                                 color = MaterialTheme.colorScheme.primary,
                             )
                             Text(
-                                pluralStringResource(Res.plurals.lessons_points, totalPoints, totalPoints) + " · " +
-                                    pluralStringResource(Res.plurals.lessons_stars_total, totalStars, totalStars),
+                                pluralStringResource(Res.plurals.lessons_points, totalPoints, grouped(totalPoints)) + " · " +
+                                    pluralStringResource(Res.plurals.lessons_stars_total, totalStars, grouped(totalStars)),
                                 style = MaterialTheme.typography.titleMedium,
                             )
                             Text(

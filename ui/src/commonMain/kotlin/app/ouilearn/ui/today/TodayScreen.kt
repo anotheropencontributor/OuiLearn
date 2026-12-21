@@ -119,6 +119,7 @@ import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.tabletScreen
 import app.ouilearn.ui.frenchUi
@@ -798,9 +799,9 @@ private fun GoalMeter(settings: Settings, today: TodayProgress, routine: String?
                 modifier = Modifier.size(16.dp),
             )
             Spacer(Modifier.width(Spacing.xs))
-            val streak = if (today.streak.current > 0) pluralStringResource(Res.plurals.streak_days, today.streak.current, today.streak.current)
+            val streak = if (today.streak.current > 0) pluralStringResource(Res.plurals.streak_days, today.streak.current, grouped(today.streak.current))
             else stringResource(Res.string.streak_none)
-            val best = if (today.streak.best > today.streak.current) " · " + pluralStringResource(Res.plurals.streak_best, today.streak.best, today.streak.best) else ""
+            val best = if (today.streak.best > today.streak.current) " · " + pluralStringResource(Res.plurals.streak_best, today.streak.best, grouped(today.streak.best)) else ""
             Text(streak + best, style = TypeScale.Small, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

@@ -139,6 +139,7 @@ import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.commandKey
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.sideStepIn
 import app.ouilearn.ui.components.sideStepOut
@@ -956,7 +957,7 @@ private fun Sidebar(
                     )
                     if (t.streak.current > 0) {
                         Text(
-                            pluralStringResource(Res.plurals.streak_days, t.streak.current, t.streak.current),
+                            pluralStringResource(Res.plurals.streak_days, t.streak.current, grouped(t.streak.current)),
                             style = TypeScale.Small,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

@@ -18,6 +18,7 @@ import app.ouilearn.ui.platform.Speaker
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -38,48 +39,75 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
     private var process: Process? = null
 
+    /** The text asked for last, from when it is asked for until it has been read or stopped. */
+    private var asked: Request? = null
+
+    /** The command silencing the speech stopped last, which the next text waits for. */
+    private var silencing: Process? = null
+
+    private class Request(val text: String)
+
     @Synchronized
     override fun speak(text: String, settings: Settings) {
         val spoken = Speaker.speakable(text)
         if (spoken.isBlank()) return
-        if (_speaking.value == spoken) return stop()
+        if (asked?.text == spoken) return stop()
         stop()
         val voice = engine ?: return
-        val started = try {
-            ProcessBuilder(voice.command(spoken, accent(settings), settings.speechRate))
-                .redirectErrorStream(true)
-                .start()
-        } catch (_: Exception) {
-            return
-        }
-        voice.input(spoken)?.let { input -> started.outputStream.use { it.write(input.toByteArray()) } } ?: started.outputStream.close()
-        process = started
-        _speaking.value = spoken
-        scope.launch {
-            // Stopping closes the process's output, which can land in the middle of this read.
+        val request = Request(spoken)
+        asked = request
+        val command = voice.command(spoken, accent(settings), settings.speechRate)
+        // Off the screen's thread: starting a command and handing it a long paragraph can take a moment.
+        scope.launch { read(request, command, voice.input(spoken)) }
+    }
+
+    private fun read(request: Request, command: List<String>, input: String?) {
+        // Speech Dispatcher's cancel silences whatever it is reading when it arrives, so the next
+        // text starts once the cancel is through, or the cancel could take that one instead.
+        val before = synchronized(this) { silencing }
+        val _ = before?.waitFor(SILENCE_WAIT_MS, TimeUnit.MILLISECONDS)
+        val started = synchronized(this) {
+            if (asked !== request) return
             try {
-                started.inputStream.use { it.transferTo(OutputStream.nullOutputStream()) }
-            } catch (_: IOException) {
+                ProcessBuilder(command).redirectErrorStream(true).start()
+            } catch (_: Exception) {
+                asked = null
+                return
+            }.also {
+                process = it
+                _speaking.value = request.text
             }
-            started.waitFor()
-            finished(started)
         }
+        // The command can stop on its own before it reads its input, and stopping it closes its
+        // output, which can land in the middle of this read.
+        try {
+            started.outputStream.use { out -> input?.let { out.write(it.toByteArray()) } }
+        } catch (_: IOException) {
+        }
+        try {
+            started.inputStream.use { it.transferTo(OutputStream.nullOutputStream()) }
+        } catch (_: IOException) {
+        }
+        started.waitFor()
+        finished(request)
     }
 
     @Synchronized
     override fun stop() {
+        asked = null
         val running = process ?: return
         process = null
         _speaking.value = null
         running.destroy()
         engine?.stopCommand()?.let { command ->
-            val _ = runCatching { ProcessBuilder(command).start() }
+            silencing = runCatching { ProcessBuilder(command).start() }.getOrNull()
         }
     }
 
     @Synchronized
-    private fun finished(done: Process) {
-        if (process !== done) return
+    private fun finished(request: Request) {
+        if (asked !== request) return
+        asked = null
         process = null
         _speaking.value = null
     }
@@ -87,6 +115,10 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
     private fun accent(settings: Settings): VoiceAccent = when (settings.voiceAccent) {
         VoiceAccent.FollowRegion -> if (settings.region == Region.Quebec) VoiceAccent.Quebec else VoiceAccent.France
         else -> settings.voiceAccent
+    }
+
+    private companion object {
+        const val SILENCE_WAIT_MS = 1_000L
     }
 }
 

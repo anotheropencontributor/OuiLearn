@@ -188,12 +188,9 @@ fun GenderDrillScreen(
         container.deckReady.first { it }
         value = container.deck.genderWords(current)
     }
-    val allNouns by produceState<List<GenderQuestion>>(emptyList(), settings?.region) {
-        val current = settings ?: return@produceState
-        container.deckReady.first { it }
-        value = container.deck.allGenderWords(current)
-    }
-    val byTerm = remember(allNouns) { allNouns.associateBy { it.term.trim().lowercase() } }
+    val nounCards = lessonNounCards(bundled, settings?.region, inQueue)
+    // The screen can be in French; a card made from a question keeps its meaning in English.
+    val englishMeanings = remember(file) { file?.let { GenderTrainer.specials(it, english = true) }.orEmpty().associate { it.id to it.meaning } }
 
     DisposableEffect(Unit) {
         onDispose { container.speaker.stop() }
@@ -268,6 +265,7 @@ fun GenderDrillScreen(
                 }
             }
             if (done) {
+                androidx.compose.runtime.SideEffect { shown = null }
                 Finished(score, questions.size, missed.mapNotNull { byId[it] }, onAgain = { round++ }, onDone = onBack)
             } else {
                 val safeIndex = index.coerceIn(0, (ids.size - 1).coerceAtLeast(0))
@@ -275,7 +273,7 @@ fun GenderDrillScreen(
                 androidx.compose.runtime.SideEffect { shown = question }
                 val deckEntryId = when (question.kind) {
                     GenderQuestion.Kind.Word -> question.id
-                    else -> byTerm[question.term.trim().lowercase()]?.id
+                    else -> nounCards[question.term to question.gender]
                 }
                 var addedHere by rememberSaveable("$round-$safeIndex") { mutableStateOf(false) }
                 val isQueued = addedHere || (deckEntryId != null && deckEntryId in inQueue)
@@ -292,7 +290,7 @@ fun GenderDrillScreen(
                             addedHere = true
                             container.scope.launch {
                                 if (deckEntryId != null) container.study.prioritise(deckEntryId)
-                                else addExceptionToFsrs(container, question.term, question.gender, question.meaning)
+                                else addExceptionToFsrs(container, question.term, question.gender, englishMeanings[question.id].orEmpty())
                             }
                         }
                     },
@@ -397,6 +395,9 @@ private fun EndingsFlashcardScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(stringResource(Res.string.mistakes_score, correctCount, answered), style = MaterialTheme.typography.headlineSmall)
+                    if (correctCount == answered) {
+                        Text(stringResource(Res.string.mistakes_score_perfect), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                    }
                     Button(onClick = { round++; index = 0; answered = 0; correctCount = 0 }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                         Text(stringResource(Res.string.mistakes_again))
                     }
@@ -426,7 +427,13 @@ private fun EndingsFlashcardScreen(
                 }
 
                 fun next() {
-                    if (infinite && safeIndex + 1 >= rules.size) { round++; index = 0 } else index++
+                    if (infinite && safeIndex + 1 >= rules.size) {
+                        round++
+                        index = 0
+                    } else {
+                        index++
+                        if (!infinite && index >= rules.size) container.sounds.play(Sound.Done, s)
+                    }
                 }
                 AnswerKeys(count = 2, choosing = picked == null, onChoose = { answer(NounGender.entries[it]) }, onNext = ::next)
                 val cueScroll = rememberScrollState()
@@ -763,13 +770,14 @@ private fun Finished(score: Int, total: Int, missed: List<GenderQuestion>, onAga
         ) {
             Text(stringResource(Res.string.mistakes_score, score, total), style = MaterialTheme.typography.headlineSmall)
             if (missed.isEmpty()) {
-                Text(stringResource(Res.string.mistakes_score_perfect), style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(Res.string.mistakes_score_perfect), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
             } else {
                 Text(stringResource(Res.string.gender_to_review), style = MaterialTheme.typography.titleMedium)
                 missed.forEach { q ->
                     Text(
                         GenderTrainer.withArticle(q.term, q.gender) + if (q.meaning.isNotBlank()) " · ${en(q.meaning)}" else "",
                         style = MaterialTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center,
                     )
                 }
             }

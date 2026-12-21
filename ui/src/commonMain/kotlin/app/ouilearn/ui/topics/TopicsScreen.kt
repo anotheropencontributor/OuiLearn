@@ -30,6 +30,8 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.ui.graphics.Color
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.LazyGridScrollCueBox
 import app.ouilearn.ui.components.LocalWideLayout
@@ -89,6 +91,7 @@ import app.ouilearn.ui.browse.statusLabel
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.FeatureInfo
@@ -378,7 +381,7 @@ private fun TopicCard(
                     drawStopIndicator = {},
                 )
                 Text(
-                    pluralStringResource(Res.plurals.topics_progress, count.started, count.started, count.total),
+                    pluralStringResource(Res.plurals.topics_progress, count.started, grouped(count.started), grouped(count.total)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -464,7 +467,7 @@ private fun TopicBrowseSheet(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Text(
-                        pluralStringResource(Res.plurals.topics_word_count, entries.size, entries.size),
+                        pluralStringResource(Res.plurals.topics_word_count, entries.size, grouped(entries.size)),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -559,6 +562,7 @@ private fun TopicBrowseSheet(
                                 }
                             }
                         },
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         modifier = Modifier.clickable { onOpenEntry(row.id) },
                     )
                 }

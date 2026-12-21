@@ -38,6 +38,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -50,6 +51,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -62,6 +64,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.gender.EndingRule
 import app.ouilearn.core.gender.GenderFile
 import app.ouilearn.core.gender.GenderQuestion
@@ -80,6 +83,7 @@ import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.frenchUi
@@ -158,6 +162,21 @@ internal suspend fun addEndingRuleToFsrs(container: AppServices, rule: EndingRul
     return id
 }
 
+/** The cards for the lesson's own words: the exceptions, and the words that change meaning with their gender. */
+@Composable
+internal fun lessonNounCards(file: GenderFile?, region: Region?, inQueue: Set<String>): Map<Pair<String, NounGender>, String> {
+    val container = appContainer()
+    // Read again as cards join the queue: a word added from here has a card from then on.
+    val cards by produceState(emptyMap<Pair<String, NounGender>, String>(), file, region, inQueue) {
+        if (file == null || region == null) return@produceState
+        container.deckReady.first { it }
+        val terms = file.endings.flatMap { rule -> rule.exceptions.map { it.term } } + file.doubles.map { it.term }
+        value = container.deck.nounCards(terms, region)
+    }
+    return cards
+}
+
+/** Makes a card of the learner's own for a noun the decks don't have. [meaning] is in English, like every card's. */
 internal suspend fun addExceptionToFsrs(container: AppServices, term: String, gender: NounGender, meaning: String): String {
     val entry = Entry(
         id = "",
@@ -193,6 +212,7 @@ fun GenderScreen(
         container.deckReady.first { it }
         value = container.deck.allGenderWords(s)
     }
+    val nounCards = lessonNounCards(bundled, settings?.region, inQueue)
     var mode by rememberSaveable { mutableStateOf(GenderPracticeMode.Infinite) }
     var browsingEnding by rememberSaveable { mutableStateOf<String?>(null) }
     var addedRules by rememberSaveable { mutableStateOf("") }
@@ -289,8 +309,8 @@ fun GenderScreen(
                 Text(stringResource(Res.string.gender_doubles_body), style = MaterialTheme.typography.bodyMedium)
                 file.doubles.forEach { d ->
                     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("le ${d.term} · ${if (french) d.masculine.fr else d.masculine.en}", style = MaterialTheme.typography.bodyLarge)
-                        Text("la ${d.term} · ${if (french) d.feminine.fr else d.feminine.en}", style = MaterialTheme.typography.bodyLarge)
+                        Text("le ${d.term} · ${if (french) fr(d.masculine.fr) else en(d.masculine.en)}", style = MaterialTheme.typography.bodyLarge)
+                        Text("la ${d.term} · ${if (french) fr(d.feminine.fr) else en(d.feminine.en)}", style = MaterialTheme.typography.bodyLarge)
                     }
                     HorizontalDivider()
                 }
@@ -311,7 +331,6 @@ fun GenderScreen(
 
     val selectedRule = file?.endings?.firstOrNull { it.ending == browsingEnding }
     if (selectedRule != null) {
-        val byTerm = remember(allNouns) { allNouns.associateBy { it.term.trim().lowercase() } }
         // The C1 and C2 nouns come with the rarer exceptions, so the sheet matches the lesson.
         val matchingWords = remember(selectedRule, file, allNouns, advanced) {
             allNouns.filter { q ->
@@ -325,7 +344,7 @@ fun GenderScreen(
             EndingBrowseSheet(
                 rule = selectedRule,
                 words = matchingWords,
-                byTerm = byTerm,
+                cards = nounCards,
                 inQueue = inQueue,
                 french = french,
                 ruleAdded = ruleAdded,
@@ -342,8 +361,8 @@ fun GenderScreen(
                 },
                 onAddException = { term, gender, meaning ->
                     container.scope.launch {
-                        val existing = byTerm[term.trim().lowercase()]
-                        if (existing != null) container.study.prioritise(existing.id)
+                        val existing = nounCards[term to gender]
+                        if (existing != null) container.study.prioritise(existing)
                         else addExceptionToFsrs(container, term, gender, meaning)
                     }
                 },
@@ -426,7 +445,7 @@ private fun RuleRow(rule: EndingRule, onClick: () -> Unit) {
 private fun EndingBrowseSheet(
     rule: EndingRule,
     words: List<GenderQuestion>,
-    byTerm: Map<String, GenderQuestion>,
+    cards: Map<Pair<String, NounGender>, String>,
     inQueue: Set<String>,
     french: Boolean,
     ruleAdded: Boolean,
@@ -484,12 +503,12 @@ private fun EndingBrowseSheet(
                         stringResource(Res.string.gender_sheet_exceptions),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier.padding(top = 8.dp),
+                        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
                     )
                 }
                 items(rule.exceptions, key = { "ex-${it.term}" }) { ex ->
-                    val deckEntry = byTerm[ex.term.trim().lowercase()]
-                    val queued = (deckEntry != null && deckEntry.id in inQueue) || ex.term in addedExceptions
+                    val cardId = cards[ex.term to ex.gender]
+                    val queued = (cardId != null && cardId in inQueue) || ex.term in addedExceptions
                     val meaning = if (french) ex.fr else ex.en
                     ListItem(
                         content = { Text(fr(GenderTrainer.withArticle(ex.term, ex.gender))) },
@@ -497,20 +516,21 @@ private fun EndingBrowseSheet(
                         trailingContent = {
                             QueueButton(queued = queued) {
                                 addedExceptionsRaw = (addedExceptions + ex.term).joinToString("\n")
-                                onAddException(ex.term, ex.gender, meaning)
+                                onAddException(ex.term, ex.gender, ex.en)
                             }
                         },
-                        modifier = if (deckEntry != null) Modifier.clickable { onOpenEntry(deckEntry.id) } else Modifier,
+                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                        modifier = if (cardId != null) Modifier.clickable { onOpenEntry(cardId) } else Modifier,
                     )
                     HorizontalDivider()
                 }
             }
             item {
                 Text(
-                    pluralStringResource(Res.plurals.gender_sheet_words, words.size, words.size, rule.ending),
+                    pluralStringResource(Res.plurals.gender_sheet_words, words.size, grouped(words.size), rule.ending),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(top = 8.dp),
+                    modifier = Modifier.padding(top = 8.dp).semantics { heading() },
                 )
             }
             items(words, key = { it.id }) { word ->
@@ -525,6 +545,7 @@ private fun EndingBrowseSheet(
                     trailingContent = {
                         QueueButton(queued = queued) { onAddWord(word.id) }
                     },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier.clickable { onOpenEntry(word.id) },
                 )
                 HorizontalDivider()

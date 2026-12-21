@@ -16,6 +16,7 @@ import app.ouilearn.core.answer.WordKind
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
@@ -338,6 +339,38 @@ class DeckRepository(
     /** All masculine and feminine nouns across every level, for browsing words under an ending rule. */
     suspend fun allGenderWords(settings: Settings): List<GenderQuestion> =
         genderWords(settings.copy(levels = Level.entries.toSet()))
+
+    /**
+     * The card for each of [terms] as a noun of one gender, for a learner in [region]. « Le moule »
+     * and « la moule » are two words, and the decks may teach only one. A card that teaches both, like
+     * tour (a turn, a tower), stands for either. The learner's own cards count after the decks' ones.
+     */
+    suspend fun nounCards(terms: Collection<String>, region: Region): Map<Pair<String, NounGender>, String> =
+        withContext(Dispatchers.Default) {
+            val cards = terms.distinct().chunked(QUERY_CHUNK)
+                .flatMap { db.entries().withTerms(it) }
+                .sortedBy { it.custom }
+                .map { decode(it.json) }
+                .filter { it.type == EntryType.Word && !it.unlisted }
+            buildMap {
+                for (card in cards) {
+                    val gender = when (card.genderFor(region)) {
+                        Gender.Masculine -> NounGender.Masculine
+                        Gender.Feminine -> NounGender.Feminine
+                        else -> continue
+                    }
+                    val noun = card.term to gender
+                    if (noun !in this) put(noun, card.id)
+                }
+                for (card in cards) {
+                    if (card.genderFor(region) != Gender.Both) continue
+                    for (gender in NounGender.entries) {
+                        val noun = card.term to gender
+                        if (noun !in this) put(noun, card.id)
+                    }
+                }
+            }
+        }
 
     /** Decoding thousands of entries takes a moment, so the last list is kept until the decks change. */
     @Volatile

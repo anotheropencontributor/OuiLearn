@@ -110,7 +110,7 @@ Then set the same version in `index.json`. Words already in `core.json` are skip
 Meanings and labels:
 
 - A sense that Wiktionary lists first but learners rarely need is moved back by a row in `tools/frequency_fixes.tsv`, as for *cependant* (however, before meanwhile).
-- The register and region labels still come from Wiktionary's first senses, so a card can carry a label its meanings don't deserve (*chef* was literary, *gérant* a Québec word). Such cards are listed in `NO_REGISTER` and `NO_REGION` at the top of the script.
+- The register and region labels still come from Wiktionary's first senses, so a card can carry a label its meanings don't deserve (*chef* was literary, *gérant* a Québec word). Such cards are listed in `NO_REGISTER` and `NO_REGION` at the top of the script. Wiktionary gives no region to familiar words said only in France (*mec*, *pote*), so `FRANCE_ONLY` marks the ones Usito labels as French and European usage.
 - A word with no label, or with a weaker one than it deserves today, gets its label from `REGISTER_FIXES` (*meuf*, *clope*).
 - `python3 tools/apply_frequency_fixes.py` writes these meanings and labels into `frequency.json` without the downloads, together with the genders in `EITHER_GENDER` below. So a new row reaches the app without a rebuild. Run it after every build too, and `check_repo.py` fails if the deck and the rows differ.
 - The same script prunes synonyms. On A1 to B2 cards, a one-word synonym stays only if it is a listed card of its own, and slang synonyms go from cards without a label. Wiktionary gathers synonyms from every sense of a word, and typed answers accept them.

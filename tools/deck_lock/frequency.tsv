@@ -2245,7 +2245,7 @@ lx-bosniaque-adj	bosniaque	adjectif	C2						Bosnian	bosnien
 lx-bosquet-noun	bosquet	nom	C2	m					a clump of trees; a grove			
 lx-boss-noun	boss	nom	A2	mf					boss (leader) | boss			
 lx-bosse-noun	bosse	nom	B2	f					bump (small elevated level) | hump (of e.g. a camel or zebu) | dent (in e.g. a car panel)			
-lx-bosser-verb	bosser	verbe	B1			familier			to work | to study hard, to work on	travailler | potasser | réviser		
+lx-bosser-verb	bosser	verbe	B1			familier	fr		to work | to study hard, to work on	travailler | potasser | réviser		
 lx-bosseur-adj	bosseur	adjectif	C2		bosseuse	familier			hard-working			
 lx-bosseur-noun	bosseur	nom	C2	mf	bosseuse	familier			hard worker			
 lx-bossu-noun	bossu	nom	C2	m					hunchback			
@@ -3657,7 +3657,7 @@ lx-cloitrer-verb	cloîtrer	verbe	C2						to shut away | (se cloîtrer) to shut o
 lx-clonage-noun	clonage	nom	C1	m					cloning			
 lx-clone-noun	clone	nom	B2	m					clone			
 lx-cloner-verb	cloner	verbe	C1						to clone			
-lx-clope-noun	clope	nom	B2	f		familier			cigarette | cigarette butt			
+lx-clope-noun	clope	nom	B2	f		familier	fr		cigarette | cigarette butt			
 lx-cloporte-noun	cloporte	nom	C2	m					woodlouse | (pejorative) creep, louse			
 lx-cloque-noun	cloque	nom	C1	f					blister	ampoule		
 lx-clore-verb	clore	verbe	B2						to close, to end			
@@ -8329,7 +8329,7 @@ lx-franchir-verb	franchir	verbe	B1						to clear, to cross (a line), to pass (an
 lx-franchise-noun	franchise	nom	B2	f					frankness, honesty | excess (UK), deductible (US) | franchise	honnêteté		
 lx-franchiser-verb	franchiser	verbe	C2						to franchise			
 lx-frange-noun	frange	nom	B1	f					fringe (of hair, on fabric) | edge			
-lx-frangin-noun	frangin	nom	B1	mf	frangine	familier			brother, bro (informal) | (frangine) sister, sis	frérot | camarade | copain		
+lx-frangin-noun	frangin	nom	B1	mf	frangine	familier	fr		brother, bro (informal) | (frangine) sister, sis	frérot | camarade | copain		
 lx-frappant-adj	frappant	adjectif	C1		frappante				striking; noticeable; remarkable			
 lx-frappe-adj	frappé	adjectif	C1		frappée				struck, hit | iced, chilled (drink) | (informal) crazy			
 lx-frappe-noun	frappe	nom	B1	f					strike, shot | typing | punch			
@@ -11817,7 +11817,7 @@ lx-maximum-noun	maximum	nom	B1	m					maximum
 lx-mayonnaise-noun	mayonnaise	nom	A2	f					mayonnaise			
 lx-mazout-noun	mazout	nom	C2	m					heating oil, fuel oil	fioul | huile de chauffage		
 lx-meandre-noun	méandre	nom	C2	m					meander			
-lx-mec-noun	mec	nom	B1	m		populaire			guy, bloke | boyfriend	gars | type		
+lx-mec-noun	mec	nom	B1	m		populaire	fr		guy, bloke | boyfriend	gars | type		
 lx-mecanicien-noun	mécanicien	nom	A2	mf	mécanicienne				mechanic | train driver			
 lx-mecanique-adj	mécanique	adjectif	C1						mechanical			
 lx-mecanique-noun	mécanique	nom	C1	f					mechanics			
@@ -12285,7 +12285,7 @@ lx-mollet-noun	mollet	nom	B1	m					calf
 lx-mollo-adv	mollo	adverbe	C1			familier			easy, gently (vas-y mollo: take it easy)	doucement		
 lx-mollusque-noun	mollusque	nom	C2	m					mollusc			
 lx-molosse-noun	molosse	nom	C2	m					huge dog, big guard dog			
-lx-mome-noun	môme	nom	B1	mf		familier			kid, brat | chick, bird (girl)			
+lx-mome-noun	môme	nom	B1	mf		familier	fr		kid, brat | chick, bird (girl)			
 lx-moment-noun	moment	nom	A1	m					moment (point in time) | moment (short period of time) | a while			
 lx-momentane-adj	momentané	adjectif	C2		momentanée				momentary			
 lx-momentanement-adv	momentanément	adverbe	C2						momentarily			
@@ -12432,7 +12432,7 @@ lx-moue-noun	moue	nom	C1	f					pout (faire la moue: to pout, to pull a face)
 lx-mouette-noun	mouette	nom	B1	f					gull; seagull			
 lx-mouffette-noun	mouffette	nom	C2	f					skunk	skunks | bête-puante		
 lx-moufle-noun	moufle	nom	C2	f					mitten | block and tackle			
-lx-mouflet-noun	mouflet	nom	C2	m		familier			kid (child)			
+lx-mouflet-noun	mouflet	nom	C2	m		familier	fr		kid (child)			
 lx-moufter-verb	moufter	verbe	C2			familier			(informal, ne pas moufter) not to say a word, not to protest			
 lx-mouille-adj	mouillé	adjectif	A2		mouillée				wet, moist (covered with liquid) | wet, moist			
 lx-mouiller-verb	mouiller	verbe	B1						to make wet, to get wet | (Québec) to rain | to water (down)			
@@ -12587,7 +12587,7 @@ lx-naissant-adj	naissant	adjectif	C2		naissante				nascent, incipient | budding,
 lx-naitre-verb	naître	verbe	A1						to be born			
 lx-naivement-adv	naïvement	adverbe	C2						naively			
 lx-naivete-noun	naïveté	nom	C2	f					naivety, innocence			
-lx-nana-noun	nana	nom	B1	f		populaire			girl, woman (informal) | girlfriend (informal)	meuf		
+lx-nana-noun	nana	nom	B1	f		populaire	fr		girl, woman (informal) | girlfriend (informal)	meuf		
 lx-nanoseconde-noun	nanoseconde	nom	C2	f					nanosecond			
 lx-nanotechnologie-noun	nanotechnologie	nom	C2	f					nanotechnology			
 lx-nanti-noun	nanti	nom	C2	mf	nantie				affluent person | (les nantis) the well-off			
@@ -14541,7 +14541,7 @@ lx-potage-noun	potage	nom	C1	m					soup (dish)	soupe
 lx-potager-noun	potager	nom	B1	m					vegetable garden, kitchen garden			
 lx-potasser-verb	potasser	verbe	C2						to swot up (on) (UK), to cram			
 lx-potassium-noun	potassium	nom	C1	m					potassium			
-lx-pote-noun	pote	nom	B1	mf		familier			mate (UK), buddy (US)			
+lx-pote-noun	pote	nom	B1	mf		familier	fr		mate (UK), buddy (US)			
 lx-poteau-noun	poteau	nom	B2	m					post, pole | goalpost | (informal) friend, buddy	pieu		
 lx-potele-adj	potelé	adjectif	C2		potelée				plump, chubby			
 lx-potence-noun	potence	nom	C1	f					gallows | stem (of a bicycle) | bracket	gibet		
@@ -18594,7 +18594,7 @@ lx-totaliser-verb	totaliser	verbe	C2						to total, to add up | to have a total 
 lx-totalitaire-adj	totalitaire	adjectif	C2						totalitarian			
 lx-totalite-noun	totalité	nom	C1	f					totality, entirety			
 lx-totem-noun	totem	nom	C1	m					totem			
-lx-toubib-noun	toubib	nom	B2	m		familier			medic, doc	médecin		
+lx-toubib-noun	toubib	nom	B2	m		familier	fr		medic, doc	médecin		
 lx-touchant-adj	touchant	adjectif	B2		touchante				touching, moving (of the emotions)	émouvant		
 lx-touche-noun	touche	nom	B1	f					key (on a keyboard or piano), button | touch			
 lx-toucher-noun	toucher	nom	B2	m					touch, sense of touch | feel			

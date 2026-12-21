@@ -11,11 +11,12 @@
 """Apply the hand-kept corrections of build_frequency_deck.py to frequency.json without a rebuild.
 
 A full rebuild needs the Lexique and Wiktionary downloads. This applies only the parts kept in the
-repository: the meanings in tools/frequency_fixes.tsv, the builder's register and region
-exceptions (NO_REGISTER, REGISTER_FIXES, NO_REGION), the genders in EITHER_GENDER and USUAL_GENDER,
-the capitals in CAPITALISED, the notes on cards spelled like a grammar word, and its synonym rules. Ids, levels and
-everything else stay. Run it after every build, once the levels, unlisted marks and feminines are
-in, since the synonym rules read them (MAINTAINING.md lists the order).
+repository: the meanings in tools/frequency_fixes.tsv, the builder's register and region exceptions
+(NO_REGISTER, REGISTER_FIXES, NO_REGION, FRANCE_ONLY), the genders in EITHER_GENDER and
+USUAL_GENDER, the capitals in CAPITALISED, the notes on cards spelled like a grammar word, and its
+synonym rules. Ids, levels and everything else stay. Run it after every build, once the levels,
+unlisted marks and feminines are in, since the synonym rules read them (MAINTAINING.md lists the
+order).
 
 On A1 to B2 cards a one-word synonym stays only when it is a listed card of its own or a form of
 this card (« amie » on « ami », which has no card of its own), and slang
@@ -105,6 +106,8 @@ def differences(entries):
             found.append((entry, "gender", builder.USUAL_GENDER[key[0]]))
         if key in builder.NO_REGION and "region" in entry:
             found.append((entry, "region", None))
+        elif key in builder.FRANCE_ONLY and entry.get("region") != "fr":
+            found.append((entry, "region", "fr"))
         note = builder.grammar_note_text({**entry, "en": fix[:4] if fix else entry["en"]}, meanings)
         if note and note not in entry.get("notes", ""):
             found.append((entry, "notes", f"{entry['notes']} {note}" if entry.get("notes") else note))

@@ -3189,7 +3189,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-peur-noun",
@@ -11466,7 +11467,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-maitre-noun",
@@ -16500,7 +16502,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-secret-adj",
@@ -35940,7 +35943,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-midi-noun",
@@ -58543,7 +58547,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-torture-noun",
@@ -67281,7 +67286,8 @@
    ],
    "feminine": [
     "frangine"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-honorable-adj",
@@ -84887,7 +84893,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-gifler-verb",
@@ -96574,7 +96581,8 @@
     {
      "term": "médecin"
     }
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-elu-noun",
@@ -345604,7 +345612,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-narcotrafiquant-noun",

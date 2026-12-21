@@ -13,6 +13,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - New word cards for « meilleur » (better), « info », and « diapo ».
 - About 180 new expression cards, with examples: everyday idioms from France and Québec, proverbs, and formal phrases for advanced learners, such as « avoir voix au chapitre ». Browse finds each group by its name, such as « proverbs ».
 - New Québec word cards, such as « cégep », « dispendieux », « maringouin », and « tourtière », each with what France says instead. Some word cards also show their Québec meaning: « linge » is clothes there, and « il mouille » means it's raining.
+- Familiar words said only in France, such as « mec », « pote », and « bosser », are marked France, like the France slang in the Slang topic.
 - A few cards that taught the same thing twice are now one card, and what you had learned on either card stays.
 - Some advanced word meanings are reworded so that each answer they list is accepted when typed, and part of a set phrase such as "more or less" no longer counts as a right answer on its own.
 - A typed English answer to a proverb needs the whole saying: "like son" is no answer for « tel père, tel fils ».

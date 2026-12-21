@@ -190,6 +190,8 @@ lx-attribution-noun	allotment
 lx-aubaine-noun	boon
 lx-aubaine-noun	steal
 lx-audimat-noun	ratings
+lx-augmentation-noun	raise
+lx-augmentation-noun	pay raise
 lx-augmenter-verb	to augment
 lx-augure-noun	augury
 lx-aurore-noun	aurora
@@ -248,6 +250,7 @@ lx-bastonner-verb	to pummel
 lx-batiment-noun	edifice
 lx-batiment-noun	building industry
 lx-batiment-noun	construction
+lx-batir-verb	to construct
 lx-battue-noun	battue
 lx-baume-noun	balsam
 lx-bavure-noun	smear
@@ -324,6 +327,7 @@ lx-branlant-adj	unstable
 lx-branlee-noun	beating
 lx-branlee-noun	hiding
 lx-branlee-noun	drubbing
+lx-braquage-noun	robbery
 lx-brasser-verb	to intermingle
 lx-brassiere-noun	brassiere
 lx-braver-verb	to flout
@@ -528,6 +532,7 @@ lx-contrecoup-noun	aftereffect
 lx-contrecoup-noun	repercussion
 lx-contrefaire-verb	to mimic
 lx-controleur-noun	conductor
+lx-controleur-noun	inspector
 lx-convenable-adj	correct
 lx-convenablement-adv	appropriately
 lx-convenance-noun	propriety
@@ -680,6 +685,7 @@ lx-depannage-noun	repairing
 lx-depassement-noun	passing
 lx-depecer-verb	to dismember
 lx-depecer-verb	to divide up
+lx-depense-noun	expenditure
 lx-deperir-verb	to fade away
 lx-deperir-verb	to wither away
 lx-deperir-verb	to go downhill
@@ -789,6 +795,7 @@ lx-dissiper-verb	to dissipate
 lx-divagation-noun	rambling
 lx-divagation-noun	raving
 lx-domaine-noun	domain
+lx-domestique-noun	maid
 lx-dommageable-adj	damaging
 lx-donjon-noun	donjon
 lx-doublure-noun	body double
@@ -1111,11 +1118,13 @@ lx-froisser-verb	to hurt someone's feelings
 lx-froler-verb	to graze
 lx-froler-verb	to skirt
 lx-froncer-verb	to scowl
+lx-fuir-verb	to escape
 lx-fuiter-verb	to get leaked
 lx-funerarium-noun	funeral parlour
 lx-funeste-adj	baneful
 lx-funeste-adj	deadly
 lx-fureur-noun	wrath
+lx-fute-adj	cunning
 lx-gaffer-verb	to make a gaffe
 lx-gaiement-adv	gaily
 lx-gaine-noun	scabbard
@@ -1143,6 +1152,7 @@ lx-gaver-verb	to exasperate
 lx-gazouillis-noun	tweeting
 lx-gazouillis-noun	tweet
 lx-geant-adj	enormous
+lx-gener-verb	to annoy
 lx-genievre-noun	jenever
 lx-geole-noun	prison
 lx-gestion-noun	administration
@@ -1194,6 +1204,7 @@ lx-grisonner-verb	to grey
 lx-grossierement-adv	grossly
 lx-grossierete-noun	profanity
 lx-grossierete-noun	obscenity
+lx-grossir-verb	to gain weight
 lx-grotesque-adj	farcical
 lx-grouiller-verb	to hurry
 lx-gruau-noun	gruel
@@ -1362,6 +1373,7 @@ lx-irrealisable-adj	impracticable
 lx-irrecuperable-adj	unsalvageable
 lx-irrecuperable-adj	beyond help
 lx-isoloir-noun	voting booth
+lx-jadis-adv	formerly
 lx-jaillir-verb	to gush forth
 lx-jaillir-verb	to spring out
 lx-jalon-noun	ranging rod
@@ -1371,6 +1383,7 @@ lx-jaquette-noun	jacket
 lx-jaunir-verb	to go yellow
 lx-jazzman-noun	jazzman
 lx-jeremiade-noun	jeremiad
+lx-joindre-verb	to connect
 lx-jouvenceau-noun	young man
 lx-juridique-adj	judicial
 lx-justesse-noun	rightness
@@ -1500,6 +1513,7 @@ lx-monnaie-noun	cash
 lx-monnayer-verb	to monetise
 lx-mono-noun	leader
 lx-monte-charge-noun	service lift
+lx-morceau-noun	slice
 lx-mordant-adj	mordant
 lx-mordicus-adv	tenaciously
 lx-mordicus-adv	obstinately
@@ -1552,6 +1566,7 @@ lx-nuee-noun	host
 lx-nuisette-noun	nightie
 lx-nuisible-adj	damaging
 lx-nuisible-adj	injurious
+lx-oblige-adj	obligated
 lx-obligeant-adj	accommodating
 lx-obscurcir-verb	to obfuscate
 lx-obsolete-adj	deprecated
@@ -1729,10 +1744,12 @@ lx-potence-noun	gibbet
 lx-potiche-noun	porcelain vase
 lx-potin-noun	tittle-tattle
 lx-potiron-noun	winter squash
+lx-poubelle-noun	trash
 lx-pouffer-verb	to crack up
 lx-pouilleux-adj	louse-infested
 lx-poulailler-noun	coop
 lx-poulailler-noun	gallery
+lx-pourchasser-verb	to pursue
 lx-pourrir-verb	to putrefy
 lx-pourvoir-verb	to provide
 lx-pourvoir-verb	to equip
@@ -1867,6 +1884,7 @@ lx-recourir-verb	to resort
 lx-recroiser-verb	to recross
 lx-recroqueviller-verb	to shrivel
 lx-recueil-noun	compendium
+lx-reculer-verb	to go backwards
 lx-recuperation-noun	recuperation
 lx-recuser-verb	to recuse
 lx-redite-noun	repetition
@@ -1879,6 +1897,8 @@ lx-refouler-verb	to suppress
 lx-refouler-verb	to repulse
 lx-refourguer-verb	to foist
 lx-refroidir-verb	to cool off
+lx-regagner-verb	to recover
+lx-regagner-verb	to get back
 lx-regain-noun	second crop
 lx-regal-noun	culinary delight
 lx-regardant-adj	stingy
@@ -2052,6 +2072,7 @@ lx-siderer-verb	to flummox
 lx-sieger-verb	to be located
 lx-sieur-noun	sir
 lx-signalement-noun	physical description
+lx-signaler-verb	to notify
 lx-signataire-noun	signer
 lx-significatif-adj	important
 lx-silencieux-noun	suppressor
@@ -2081,6 +2102,7 @@ lx-sommeiller-verb	to nap
 lx-sommelier-noun	wine steward
 lx-sommite-noun	luminary
 lx-somnambule-noun	somnambulist
+lx-sondage-noun	poll
 lx-sonder-verb	to sound
 lx-sondeur-noun	depth finder
 lx-sonne-adj	stunned
@@ -2096,6 +2118,7 @@ lx-souiller-verb	to profane
 lx-souiller-verb	to blacken
 lx-souk-noun	souq
 lx-souk-noun	chaos
+lx-soulever-verb	to pick up
 lx-souper-verb	to dine
 lx-soupeser-verb	to heft
 lx-soupirant-noun	wooer

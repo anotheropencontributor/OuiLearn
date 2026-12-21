@@ -9480,7 +9480,7 @@
    "en": [
     "to raise, to lift",
     "(se lever) to get up, to stand up",
-    "(of the sun) to rise"
+    "(se lever) to rise (of the sun)"
    ],
    "pos": "verbe",
    "rank": 402,
@@ -9501,7 +9501,7 @@
    "examples": [
     {
      "fr": "Je me lève tout de suite.",
-     "en": "I get up straight away."
+     "en": "I'm getting up right away."
     },
     {
      "fr": "Tu te lèves à quelle heure ?",
@@ -13293,8 +13293,8 @@
    "gender": "mf",
    "examples": [
     {
-     "fr": "Une vieille m'a demandé son chemin.",
-     "en": "An old woman asked me the way."
+     "fr": "Un vieux du village m'a raconté cette histoire.",
+     "en": "An old man from the village told me this story."
     }
    ],
    "tags": [
@@ -14716,6 +14716,11 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "synonyms": [
+    {
+     "term": "supporter"
+    }
    ]
   },
   {
@@ -15702,7 +15707,7 @@
     },
     {
      "fr": "dans le monde entier",
-     "en": "all over the whole world"
+     "en": "throughout the entire world"
     }
    ],
    "antonyms": [
@@ -17439,6 +17444,9 @@
    "tags": [
     "fréquence"
    ],
+   "accept": [
+    "to escape"
+   ],
    "examples": [
     {
      "fr": "Le robinet de la cuisine fuit.",
@@ -18546,6 +18554,9 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "slice"
    ]
   },
   {
@@ -19864,6 +19875,9 @@
    "rank": 902,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to go backwards"
    ]
   },
   {
@@ -20234,7 +20248,7 @@
    "level": "A2",
    "term": "dommage",
    "en": [
-    "(c'est dommage) shame, pity",
+    "(c'est dommage) a pity, a shame",
     "damage"
    ],
    "pos": "nom",
@@ -22798,6 +22812,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to connect"
    ]
   },
   {
@@ -25106,7 +25123,7 @@
     },
     {
      "fr": "Le contraire de « grand », c'est « petit ».",
-     "en": "The opposite of « grand » is « petit »."
+     "en": "The opposite of “big” is “small”."
     }
    ],
    "tags": [
@@ -26394,6 +26411,9 @@
    "rank": 1233,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to annoy"
    ]
   },
   {
@@ -30667,6 +30687,16 @@
    ],
    "pos": "verbe",
    "rank": 1452,
+   "examples": [
+    {
+     "fr": "Il a pointé la lampe vers la porte.",
+     "en": "He pointed the torch at the door."
+    },
+    {
+     "fr": "Elle pointe à huit heures tous les matins.",
+     "en": "She clocks in at eight every morning."
+    }
+   ],
    "tags": [
     "fréquence"
    ],
@@ -33717,6 +33747,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to notify"
    ]
   },
   {
@@ -35574,8 +35607,8 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "Quelle chaleur !",
-     "en": "What heat!"
+     "fr": "La chaleur est insupportable.",
+     "en": "The heat is unbearable."
     },
     {
      "fr": "Il craint la chaleur.",
@@ -36160,8 +36193,8 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Il est parti le lendemain matin.",
-     "en": "He left the next day, in the morning."
+     "fr": "Il est revenu le lendemain.",
+     "en": "He came back the next day."
     }
    ],
    "antonyms": [
@@ -37105,6 +37138,9 @@
     {
      "term": "boite à ordures"
     }
+   ],
+   "accept": [
+    "trash"
    ]
   },
   {
@@ -38150,7 +38186,8 @@
    "level": "A2",
    "term": "russe",
    "en": [
-    "Russian"
+    "Russian",
+    "(le russe) Russian (language)"
    ],
    "pos": "adjectif",
    "rank": 1849,
@@ -38963,7 +39000,8 @@
    "level": "A2",
    "term": "chinois",
    "en": [
-    "Chinese"
+    "Chinese",
+    "(le chinois) Chinese (language)"
    ],
    "pos": "adjectif",
    "rank": 1893,
@@ -42004,7 +42042,8 @@
    "level": "A1",
    "term": "allemand",
    "en": [
-    "German"
+    "German",
+    "(l'allemand) German (language)"
    ],
    "pos": "adjectif",
    "rank": 2061,
@@ -43246,6 +43285,9 @@
    "rank": 2130,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to pick up"
    ]
   },
   {
@@ -46373,6 +46415,12 @@
    ],
    "pos": "verbe",
    "rank": 2303,
+   "examples": [
+    {
+     "fr": "Elle botte le ballon très loin.",
+     "en": "She kicks the ball a long way."
+    }
+   ],
    "synonyms": [
     {
      "term": "plaire"
@@ -52154,7 +52202,8 @@
    "level": "A1",
    "term": "italien",
    "en": [
-    "Italian"
+    "Italian",
+    "(l'italien) Italian (language)"
    ],
    "pos": "adjectif",
    "rank": 2625,
@@ -52728,7 +52777,8 @@
    "level": "A2",
    "term": "japonais",
    "en": [
-    "Japanese"
+    "Japanese",
+    "(le japonais) Japanese (language)"
    ],
    "pos": "adjectif",
    "rank": 2657,
@@ -54042,9 +54092,9 @@
    "level": "B1",
    "term": "vif",
    "en": [
-    "alive",
     "lively, brisk",
-    "vivid, bright"
+    "vivid, bright",
+    "alive"
    ],
    "pos": "adjectif",
    "rank": 2732,
@@ -54057,9 +54107,6 @@
    "synonyms": [
     {
      "term": "vivant"
-    },
-    {
-     "term": "en vie"
     }
    ],
    "tags": [
@@ -58451,6 +58498,9 @@
    "rank": 2980,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to construct"
    ]
   },
   {
@@ -62632,6 +62682,9 @@
    ],
    "feminine": [
     "obligée"
+   ],
+   "accept": [
+    "obligated"
    ]
   },
   {
@@ -65444,6 +65497,11 @@
    "rank": 3378,
    "tags": [
     "fréquence"
+   ],
+   "synonyms": [
+    {
+     "term": "fatigant"
+    }
    ]
   },
   {
@@ -66207,8 +66265,7 @@
    "level": "B1",
    "term": "jouir",
    "en": [
-    "(jouir de) to enjoy, to have",
-    "(informal) to have an orgasm"
+    "(jouir de) to enjoy, to have"
    ],
    "pos": "verbe",
    "rank": 3423,
@@ -66546,6 +66603,12 @@
    "pos": "nom",
    "rank": 3441,
    "gender": "m",
+   "synonyms": [
+    {
+     "term": "fève",
+     "region": "qc"
+    }
+   ],
    "tags": [
     "fréquence"
    ]
@@ -66752,7 +66815,7 @@
    "examples": [
     {
      "fr": "— Un café ? — Volontiers !",
-     "en": "'A coffee?' 'With pleasure!'"
+     "en": "“A coffee?” “With pleasure!”"
     }
    ],
    "tags": [
@@ -68884,6 +68947,10 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "raise",
+    "pay raise"
    ]
   },
   {
@@ -69161,7 +69228,7 @@
    "en": [
     "to sell off, to shift",
     "(s'écouler) to pass, to go by (of time)",
-    "to flow out"
+    "(s'écouler) to flow out"
    ],
    "pos": "verbe",
    "rank": 3593,
@@ -69851,6 +69918,9 @@
    "synonyms": [
     {
      "term": "pesanteur"
+    },
+    {
+     "term": "gravitation"
     }
    ],
    "tags": [
@@ -70845,6 +70915,11 @@
    ],
    "pos": "verbe",
    "rank": 3694,
+   "synonyms": [
+    {
+     "term": "baisser"
+    }
+   ],
    "tags": [
     "fréquence"
    ]
@@ -71708,6 +71783,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "robbery"
    ]
   },
   {
@@ -72700,6 +72778,9 @@
     {
      "term": "employé de maison"
     }
+   ],
+   "accept": [
+    "maid"
    ]
   },
   {
@@ -72862,6 +72943,9 @@
    "rank": 3809,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to pursue"
    ]
   },
   {
@@ -74244,6 +74328,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "expenditure"
    ]
   },
   {
@@ -74558,6 +74645,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to gain weight"
    ]
   },
   {
@@ -77156,6 +77246,11 @@
    "tags": [
     "fréquence"
    ],
+   "synonyms": [
+    {
+     "term": "faire le tour"
+    }
+   ],
    "accept": [
     "to circumvent"
    ]
@@ -77713,7 +77808,7 @@
     },
     {
      "fr": "le « h » muet",
-     "en": "the silent \"h\""
+     "en": "the silent “h”"
     }
    ],
    "tags": [
@@ -78088,6 +78183,9 @@
    ],
    "feminine": [
     "futée"
+   ],
+   "accept": [
+    "cunning"
    ]
   },
   {
@@ -78096,7 +78194,8 @@
    "level": "A2",
    "term": "grec",
    "en": [
-    "Greek"
+    "Greek",
+    "(le grec) Greek (language)"
    ],
    "pos": "adjectif",
    "rank": 4112,
@@ -78323,7 +78422,7 @@
    "en": [
     "to spoil",
     "(se gâter) to go off, to go bad",
-    "to take a turn for the worse"
+    "(se gâter) to take a turn for the worse"
    ],
    "pos": "verbe",
    "rank": 4124,
@@ -80051,6 +80150,10 @@
    "rank": 4223,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to recover",
+    "to get back"
    ]
   },
   {
@@ -81003,7 +81106,7 @@
    "examples": [
     {
      "fr": "Tu fais une drôle de tronche.",
-     "en": "You're pulling a funny face."
+     "en": "You've got a funny look on your face."
     }
    ],
    "synonyms": [
@@ -82247,7 +82350,8 @@
    "level": "A2",
    "term": "irlandais",
    "en": [
-    "Irish"
+    "Irish",
+    "(l'irlandais) Irish (language)"
    ],
    "pos": "adjectif",
    "rank": 4344,
@@ -83979,9 +84083,7 @@
    "level": "B2",
    "term": "diversion",
    "en": [
-    "diversion",
-    "pastime",
-    "entertainment"
+    "diversion, distraction"
    ],
    "pos": "nom",
    "rank": 4447,
@@ -85929,7 +86031,7 @@
    "level": "B2",
    "term": "réglo",
    "en": [
-    "straight, on the level"
+    "on the level, straight"
    ],
    "pos": "adjectif",
    "rank": 4561,
@@ -86822,6 +86924,9 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "poll"
    ]
   },
   {
@@ -88526,7 +88631,7 @@
    "examples": [
     {
      "fr": "Allez, au dodo !",
-     "en": "Come on, off to sleep!"
+     "en": "Come on, time to sleep!"
     }
    ],
    "tags": [
@@ -88675,7 +88780,8 @@
    "term": "saouler",
    "en": [
     "(informal) to get on (someone's) nerves",
-    "to get drunk"
+    "to get (someone) drunk",
+    "(se saouler) to get drunk"
    ],
    "pos": "verbe",
    "rank": 4725,
@@ -89815,6 +89921,11 @@
    ],
    "pos": "verbe",
    "rank": 4790,
+   "synonyms": [
+    {
+     "term": "entreposer"
+    }
+   ],
    "tags": [
     "fréquence"
    ]
@@ -89854,8 +89965,7 @@
    "level": "B2",
    "term": "boum",
    "en": [
-    "party (for teenagers)",
-    "bang"
+    "party (for teenagers)"
    ],
    "pos": "nom",
    "rank": 4793,
@@ -91245,6 +91355,11 @@
     {
      "fr": "un coup de tampon",
      "en": "a stamp"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "cachet"
     }
    ],
    "tags": [
@@ -93885,7 +94000,8 @@
    "term": "soûler",
    "en": [
     "(informal) to get on (someone's) nerves",
-    "to get drunk"
+    "to get (someone) drunk",
+    "(se soûler) to get drunk"
    ],
    "pos": "verbe",
    "rank": 5031,
@@ -94785,6 +94901,9 @@
     },
     {
      "term": "énerver"
+    },
+    {
+     "term": "ennuyer"
     }
    ]
   },
@@ -96585,8 +96704,8 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "Il a fait une allusion à son âge.",
-     "en": "He made an allusion to her age."
+     "fr": "Il a fait allusion à son âge.",
+     "en": "He made an allusion to his age."
     }
    ],
    "tags": [
@@ -97603,7 +97722,8 @@
    "level": "A2",
    "term": "coréen",
    "en": [
-    "Korean"
+    "Korean",
+    "(le coréen) Korean (language)"
    ],
    "pos": "adjectif",
    "rank": 5242,
@@ -98190,6 +98310,11 @@
    "pos": "nom",
    "rank": 5277,
    "gender": "m",
+   "synonyms": [
+    {
+     "term": "rang"
+    }
+   ],
    "tags": [
     "fréquence"
    ]
@@ -99480,6 +99605,9 @@
    "rank": 5355,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "formerly"
    ]
   },
   {
@@ -100460,6 +100588,11 @@
    "pos": "nom",
    "rank": 5413,
    "gender": "mf",
+   "synonyms": [
+    {
+     "term": "croyant"
+    }
+   ],
    "tags": [
     "fréquence"
    ]
@@ -100775,6 +100908,11 @@
    "pos": "nom",
    "rank": 5432,
    "gender": "m",
+   "synonyms": [
+    {
+     "term": "crotte"
+    }
+   ],
    "tags": [
     "fréquence"
    ]
@@ -101447,6 +101585,11 @@
    "pos": "nom",
    "rank": 5471,
    "gender": "f",
+   "synonyms": [
+    {
+     "term": "rédaction"
+    }
+   ],
    "tags": [
     "fréquence"
    ],
@@ -101880,7 +102023,8 @@
     "contrôleuse"
    ],
    "accept": [
-    "conductor"
+    "conductor",
+    "inspector"
    ]
   },
   {
@@ -117174,7 +117318,8 @@
    "level": "A2",
    "term": "polonais",
    "en": [
-    "Polish"
+    "Polish",
+    "(le polonais) Polish (language)"
    ],
    "pos": "adjectif",
    "rank": 6364,
@@ -120032,7 +120177,8 @@
    "level": "A2",
    "term": "suédois",
    "en": [
-    "Swedish"
+    "Swedish",
+    "(le suédois) Swedish (language)"
    ],
    "pos": "adjectif",
    "rank": 6523,
@@ -120958,7 +121104,8 @@
    "level": "A2",
    "term": "turc",
    "en": [
-    "Turkish"
+    "Turkish",
+    "(le turc) Turkish (language)"
    ],
    "pos": "adjectif",
    "rank": 6577,

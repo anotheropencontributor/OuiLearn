@@ -307,9 +307,9 @@ saut	nom	jump; vault (in gymnastics)
 baseball	nom	baseball
 stand	nom	stand (at a fair or show); pit (in motor racing)
 noël	nom	Christmas; Christmas carol
-saouler	verbe	(informal) to get on (someone's) nerves; to get drunk
+saouler	verbe	(informal) to get on (someone's) nerves; to get (someone) drunk; (se saouler) to get drunk
 chaleureux	adjectif	warm, friendly
-soûler	verbe	(informal) to get on (someone's) nerves; to get drunk
+soûler	verbe	(informal) to get on (someone's) nerves; to get (someone) drunk; (se soûler) to get drunk
 clin	nom	(clin d'œil) wink
 attache	nom	fastener, tie; ties, connections (in the plural)
 mention	nom	mention; distinction, honours (on an exam or degree)
@@ -560,7 +560,7 @@ saluer	verbe	to greet, to say hello to
 parer	verbe	to ward off, to parry; to adorn
 salade	nom	salad; nonsense, tall story
 pompier	nom	fireman, firefighter
-jouir	verbe	(jouir de) to enjoy, to have; (informal) to have an orgasm
+jouir	verbe	(jouir de) to enjoy, to have
 baratin	nom	smooth talk, patter, spiel
 épée	nom	sword
 pomme	nom	apple
@@ -779,20 +779,20 @@ grognasse	nom	a grouchy, unpleasant woman (insult)
 riche	adjectif	rich, wealthy; rich (food, in vitamins)
 anglais	nom	English (language)
 français	adjectif	French
-russe	adjectif	Russian
+russe	adjectif	Russian; (le russe) Russian (language)
 célibataire	adjectif	single, unmarried
 blessé	adjectif	injured, wounded; injured (person), wounded (person)
-italien	adjectif	Italian
-japonais	adjectif	Japanese
+italien	adjectif	Italian; (l'italien) Italian (language)
+japonais	adjectif	Japanese; (le japonais) Japanese (language)
 espagnol	nom	Spanish (language)
 religieux	adjectif	religious
 amiral	nom	admiral
 violet	adjectif	purple
 arabe	nom	Arabic (language)
-irlandais	adjectif	Irish
+irlandais	adjectif	Irish; (l'irlandais) Irish (language)
 hétéro	adjectif	(informal) straight, heterosexual
-polonais	adjectif	Polish
-suédois	adjectif	Swedish
+polonais	adjectif	Polish; (le polonais) Polish (language)
+suédois	adjectif	Swedish; (le suédois) Swedish (language)
 dégénéré	nom	degenerate
 danois	adjectif	Danish; (le danois) Danish (language)
 portugais	nom	Portuguese (language)
@@ -831,7 +831,7 @@ idiot	nom	idiot; idiotic; stupid
 américain	adjectif	American
 suspect	nom	suspect; suspicious, suspect (as an adjective)
 contraire	nom	opposite, contrary
-allemand	adjectif	German
+allemand	adjectif	German; (l'allemand) German (language)
 noble	adjectif	noble, aristocratic; noble, worthy
 mourant	adjectif	dying
 mâle	nom	male
@@ -839,7 +839,7 @@ alcoolique	nom	alcoholic
 chauve	adjectif	bald
 costaud	adjectif	strong, sturdy, strapping
 bien-aimé	nom	beloved; well-loved
-coréen	adjectif	Korean
+coréen	adjectif	Korean; (le coréen) Korean (language)
 hypocrite	nom	hypocrite; hypocritical
 démocrate	nom	democrat
 cannibale	nom	cannibal; cannibalistic
@@ -888,7 +888,7 @@ accro	adjectif	hooked, addicted
 rebelle	nom	rebel
 orphelin	nom	orphan
 communiste	adjectif	communist
-grec	adjectif	Greek
+grec	adjectif	Greek; (le grec) Greek (language)
 aîné	nom	eldest, older one; older brother, older child; (les aînés) elders
 obsédé	nom	obsessive, fanatic; sex maniac
 militant	nom	activist, campaigner
@@ -950,7 +950,7 @@ jeunot	nom	(informal) youngster, young lad
 pratiquant	adjectif	practising (catholique pratiquant: practising Catholic)
 croyant	adjectif	believing, religious (être croyant: to be a believer)
 millionnaire	adjectif	millionaire, worth millions
-chinois	adjectif	Chinese
+chinois	adjectif	Chinese; (le chinois) Chinese (language)
 dingue	adjectif	mad, crazy, nuts; incredible, unbelievable; madman, maniac
 inconnu	nom	stranger; (l'inconnu) the unknown
 mortel	adjectif	deadly, fatal; mortal; (informal) wicked, awesome
@@ -1324,7 +1324,7 @@ bétail	nom	livestock; cattle
 jalousie	nom	jealousy; slatted blind
 appât	nom	bait; lure
 plein	nom	(faire le plein) to fill up (with petrol); (en plein) right in the middle of
-écouler	verbe	to sell off, to shift; (s'écouler) to pass, to go by (of time); to flow out
+écouler	verbe	to sell off, to shift; (s'écouler) to pass, to go by (of time); (s'écouler) to flow out
 terreur	nom	terror
 louche	adjectif	shady, dodgy, suspicious
 mont	nom	mountain, mount
@@ -7998,7 +7998,7 @@ fantastique	adjectif	fantastic, great; (of a story) fantasy, supernatural
 informer	verbe	to inform; (s'informer) to find out, to ask
 égal	adjectif	equal; even, steady; (ça m'est égal) I don't mind, I don't care
 promener	verbe	to walk (a dog), to take for a walk; (se promener) to go for a walk, to stroll
-lever	verbe	to raise, to lift; (se lever) to get up, to stand up; (of the sun) to rise
+lever	verbe	to raise, to lift; (se lever) to get up, to stand up; (se lever) to rise (of the sun)
 réveiller	verbe	to wake up, to wake, to awaken; (se réveiller) to wake up
 amuser	verbe	to amuse, to entertain; (s'amuser) to have fun, to enjoy oneself
 calmer	verbe	to calm, to soothe; (se calmer) to calm down
@@ -8035,7 +8035,7 @@ brûler	verbe	to burn; (se brûler) to burn oneself; to go through (a red light)
 blesser	verbe	to injure, to wound; to hurt (someone's feelings); (se blesser) to injure oneself, to hurt oneself
 endormir	verbe	to put to sleep, to send to sleep; (s'endormir) to fall asleep
 décider	verbe	to decide; to persuade, to convince; (se décider) to make up one's mind
-dommage	nom	(c'est dommage) shame, pity; damage
+dommage	nom	(c'est dommage) a pity, a shame; damage
 proche	adjectif	close, near, nearby
 adieu	nom	farewell, goodbye
 abandonner	verbe	to give up; to abandon
@@ -8044,7 +8044,7 @@ divorcer	verbe	to divorce, to get divorced
 plonger	verbe	to dive; to plunge; (se plonger dans) to immerse oneself in
 égyptien	adjectif	Egyptian
 africain	adjectif	African
-turc	adjectif	Turkish
+turc	adjectif	Turkish; (le turc) Turkish (language)
 brésilien	adjectif	Brazilian
 australien	adjectif	Australian
 tunisien	adjectif	Tunisian
@@ -8451,7 +8451,7 @@ vainqueur	nom	winner, victor
 confusion	nom	confusion; mix-up; embarrassment
 éclaircir	verbe	to lighten, to thin; to clear up, to clarify; (s'éclaircir) to brighten up
 bannir	verbe	to banish, to ban
-gâter	verbe	to spoil; (se gâter) to go off, to go bad; to take a turn for the worse
+gâter	verbe	to spoil; (se gâter) to go off, to go bad; (se gâter) to take a turn for the worse
 ficelle	nom	string, twine; thin baguette
 constituer	verbe	to constitute, to make up; to put together, to form
 prescrire	verbe	to prescribe
@@ -8553,7 +8553,7 @@ suture	nom	suture; (point de suture) stitch
 expédier	verbe	to send, to dispatch, to ship; to deal with quickly
 arbitre	nom	referee, umpire; arbitrator
 capital	adjectif	crucial, major; (peine capitale) capital punishment
-réglo	adjectif	straight, on the level
+réglo	adjectif	on the level, straight
 rayer	verbe	to cross out, to cross off; to scratch
 médium	nom	psychic, medium; (of a voice) middle register
 marée	nom	tide; fresh fish and seafood
@@ -8618,7 +8618,7 @@ consultation	nom	consultation
 immatriculation	nom	registration; (plaque d'immatriculation) number plate
 abriter	verbe	to shelter; to house; (s'abriter) to take shelter
 stocker	verbe	to store, to stock
-boum	nom	party (for teenagers); bang
+boum	nom	party (for teenagers)
 satisfaction	nom	satisfaction
 caleçon	nom	boxer shorts; leggings
 relancer	verbe	to relaunch, to revive, to boost; to remind, to chase up; to throw again
@@ -9112,6 +9112,8 @@ kid	nom	kid
 cerise	nom	cherry
 cornichon	nom	gherkin, pickle; (informal) nitwit, idiot
 pointure	nom	shoe size; (informal) big name, expert
+vif	adjectif	lively, brisk; vivid, bright; alive
+diversion	nom	diversion, distraction
 adverse	adjectif	opposing (l'équipe adverse: the opposing team); adverse, hostile
 adipeux	adjectif	fatty, flabby; adipose
 aigu	adjectif	high-pitched, shrill; acute (pain, illness); sharp, pointed; keen

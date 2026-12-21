@@ -48,7 +48,7 @@ lx-allemand-adj	Elle est allemande.	She is German.
 lx-aller-noun	un aller simple pour Nice	a single ticket to Nice
 lx-allumer-verb	Tu peux allumer la lumière ?	Can you turn on the light?
 lx-allumer-verb	Elle a allumé une bougie.	She lit a candle.
-lx-allusion-noun	Il a fait une allusion à son âge.	He made an allusion to her age.
+lx-allusion-noun	Il a fait allusion à son âge.	He made an allusion to his age.
 lx-ami-noun	C'est mon meilleur ami.	He's my best friend.
 lx-ami-noun	Elle est partie avec des amis.	She went away with friends.
 lx-amoureux-adj	Je suis amoureuse de lui.	I'm in love with him.
@@ -126,6 +126,7 @@ lx-borgne-adj	Au royaume des aveugles, les borgnes sont rois.	In the land of the
 lx-bosser-verb	Elle bosse dans un garage.	She works in a garage.
 lx-bosser-verb	Je dois bosser ce week-end.	I have to work this weekend.
 lx-botte-noun	des bottes en cuir	leather boots
+lx-botter-verb	Elle botte le ballon très loin.	She kicks the ball a long way.
 lx-bouffer-verb	On bouffe où ce soir ?	Where are we eating tonight?
 lx-bouffer-verb	J'ai la dalle, j'ai pas encore bouffé.	I'm famished, I haven't eaten yet.
 lx-bouteille-noun	une bouteille d'eau	a bottle of water
@@ -163,7 +164,7 @@ lx-certain-adj	J'en suis certain.	I'm certain of it.
 lx-certain-adj	un certain temps	a certain amount of time
 lx-chaine-noun	Pouvez-vous changer de chaîne, s'il vous plaît ?	Can you change the channel, please?
 lx-chaine-noun	une chaîne en or	a gold chain
-lx-chaleur-noun	Quelle chaleur !	What heat!
+lx-chaleur-noun	La chaleur est insupportable.	The heat is unbearable.
 lx-chaleur-noun	Il craint la chaleur.	He can't stand the heat.
 lx-champignon-noun	une omelette aux champignons	a mushroom omelette
 lx-chance-noun	Bonne chance !	Good luck!
@@ -255,7 +256,7 @@ lx-contenir-verb	Cette boîte contient de vieilles photos.	This box contains old
 lx-contenir-verb	Cette salle peut contenir deux cents personnes.	This room can hold two hundred people.
 lx-contenter-verb	Il se contente de peu.	He is content with little.
 lx-contraire-noun	C'est le contraire.	It's the opposite.
-lx-contraire-noun	Le contraire de « grand », c'est « petit ».	The opposite of « grand » is « petit ».
+lx-contraire-noun	Le contraire de « grand », c'est « petit ».	The opposite of “big” is “small”.
 lx-contrevenir-verb	contrevenir à un règlement	to contravene a rule
 lx-contribuer-verb	Chacun a contribué au projet.	Everyone contributed to the project.
 lx-convaincre-verb	Ses arguments ont convaincu le jury.	Her arguments convinced the jury.
@@ -374,7 +375,7 @@ lx-disputer-verb	Ils se disputent tout le temps.	They argue all the time.
 lx-distance-noun	Quelle est la distance entre Paris et Lyon ?	What's the distance between Paris and Lyon?
 lx-distinguer-verb	Je n'arrive pas à les distinguer.	I can't distinguish between them.
 lx-distinguer-verb	On distingue la côte au loin.	You can make out the coast in the distance.
-lx-dodo-noun	Allez, au dodo !	Come on, off to sleep!
+lx-dodo-noun	Allez, au dodo !	Come on, time to sleep!
 lx-doigt-noun	Elle s'est coupé le doigt.	She cut her finger.
 lx-doigt-noun	Elle a mis un doigt de pied dans l'eau.	She put a toe in the water.
 lx-dommage-noun	C'est dommage !	That's a pity!
@@ -436,7 +437,7 @@ lx-entamer-verb	Le pain est déjà entamé.	The loaf has already been cut into.
 lx-entendre-verb	Je vous entends mal.	I can't hear you very well.
 lx-entendre-verb	Tu entends ce bruit ?	Can you hear that noise?
 lx-entier-adj	Il a mangé un gâteau entier.	He ate a whole cake.
-lx-entier-adj	dans le monde entier	all over the whole world
+lx-entier-adj	dans le monde entier	throughout the entire world
 lx-entrainer-verb	Il entraîne une équipe de football.	He coaches a football team.
 lx-entreprise-noun	Elle travaille dans une grande entreprise.	She works for a big company.
 lx-entrer-verb	Entrez, la porte est ouverte.	Come in, the door is open.
@@ -669,7 +670,9 @@ lx-langue-noun	Elle parle trois langues.	She speaks three languages.
 lx-langue-noun	le français, ma langue maternelle	French, my native language
 lx-lecture-noun	Ma sœur adore la lecture.	My sister loves reading.
 lx-legume-noun	Il faut manger des légumes.	You should eat vegetables.
-lx-lendemain-noun	Il est parti le lendemain matin.	He left the next day, in the morning.
+lx-lendemain-noun	Il est revenu le lendemain.	He came back the next day.
+lx-lever-verb	Je me lève tout de suite.	I'm getting up right away.
+lx-lever-verb	Tu te lèves à quelle heure ?	What time do you get up?
 lx-liberation-noun	la libération des otages	the release of the hostages
 lx-libre-adj	Cette place est libre ?	Is this seat free?
 lx-libre-adj	Tu es libre samedi ?	Are you free on Saturday?
@@ -750,7 +753,7 @@ lx-motif-noun	Quel était le motif du crime ?	What was the motive for the crime?
 lx-moyen-adj	Il est de taille moyenne.	He is of average height.
 lx-moyen-adj	la température moyenne	the average temperature
 lx-muet-adj	un film muet	a silent film
-lx-muet-adj	le « h » muet	the silent "h"
+lx-muet-adj	le « h » muet	the silent “h”
 lx-musee-noun	Tous les dimanches, nous allons au musée.	We go to the museum every Sunday.
 lx-musee-noun	Le musée est fermé le lundi.	The museum is closed on Mondays.
 lx-naif-adj	Tu es trop naïf.	You're too naive.
@@ -897,6 +900,8 @@ lx-pneu-noun	J'ai un pneu crevé.	I have a flat tyre.
 lx-poele-noun	Fais chauffer l'huile dans la poêle.	Heat the oil in the frying pan.
 lx-poignarder-verb	La victime a été poignardée.	The victim was stabbed.
 lx-point-adv	Je ne le connais point.	I do not know him.
+lx-pointer-verb	Il a pointé la lampe vers la porte.	He pointed the torch at the door.
+lx-pointer-verb	Elle pointe à huit heures tous les matins.	She clocks in at eight every morning.
 lx-pointu-adj	un couteau pointu	a sharp knife
 lx-poison-noun	Attention, c'est du poison !	Careful, it's poison!
 lx-poisse-noun	On a raté deux trains, quelle poisse !	We missed two trains, what bad luck!
@@ -1256,7 +1261,7 @@ lx-tricher-verb	Il triche toujours aux cartes.	He always cheats at cards.
 lx-tricher-verb	Je l'ai vu tricher pendant le devoir surveillé.	I saw him cheating during the test.
 lx-trier-verb	On trie les déchets.	We sort our rubbish.
 lx-tristesse-noun	Elle a accueilli la nouvelle avec tristesse.	She greeted the news with sadness.
-lx-tronche-noun	Tu fais une drôle de tronche.	You're pulling a funny face.
+lx-tronche-noun	Tu fais une drôle de tronche.	You've got a funny look on your face.
 lx-trone-noun	La reine est assise sur le trône.	The queen is sitting on the throne.
 lx-trouble-noun	des troubles du sommeil	sleep disorders
 lx-trouver-verb	Je ne trouve pas mes clés.	I can't find my keys.
@@ -1293,7 +1298,7 @@ lx-vide-noun	Il a sauté dans le vide.	He jumped into the void.
 lx-vie-noun	C'est la vie.	That's life.
 lx-vie-noun	Il a passé toute sa vie ici.	He has spent his whole life here.
 lx-vierge-adj	une page vierge	a blank page
-lx-vieux-noun	Une vieille m'a demandé son chemin.	An old woman asked me the way.
+lx-vieux-noun	Un vieux du village m'a raconté cette histoire.	An old man from the village told me this story.
 lx-vif-adj	C'est un enfant très vif.	He's a very lively child.
 lx-vilain-adj	Quelle vilaine couleur !	What an ugly colour!
 lx-vingtaine-noun	une vingtaine d'élèves	about twenty pupils
@@ -1319,7 +1324,7 @@ lx-voix-noun	Il parle à voix basse.	He is speaking in a low voice.
 lx-voler-verb	L'avion vole très haut.	The plane is flying very high.
 lx-voler-verb	On m'a volé mon sac.	Someone stole my bag.
 lx-volonte-noun	Je l'ai fait contre ma volonté.	I did it against my will.
-lx-volontiers-adv	— Un café ? — Volontiers !	'A coffee?' 'With pleasure!'
+lx-volontiers-adv	— Un café ? — Volontiers !	“A coffee?” “With pleasure!”
 lx-vouloir-verb	Tu veux un café ?	Do you want a coffee?
 lx-vouloir-verb	Je veux voir le soleil.	I want to see the sun.
 lx-vrai-adj	C'est vrai ?	Is that true?

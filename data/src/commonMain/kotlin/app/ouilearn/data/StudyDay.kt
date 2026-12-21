@@ -24,6 +24,7 @@ import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 
 private const val QUARTER_MS = 900_000L
+private const val DAY_MS = 86_400_000L
 
 /**
  * The learner's study day, which starts at [dayStartHour] o'clock rather than at midnight, so a
@@ -43,6 +44,17 @@ class StudyDay(dayStartHour: Int, private val zone: TimeZone = TimeZone.currentS
     fun start(time: Long): Long = startOf(date(time))
 
     fun end(time: Long): Long = startOf(date(time).plus(1, DateTimeUnit.DAY))
+
+    /**
+     * [days] days of 24 hours after [time], kept inside the study day [days] after [time]'s. A day of
+     * 23 or 25 hours, when the clocks change, would otherwise put a card reviewed in the hour after the
+     * day starts back in the day it was reviewed, or one reviewed just before a day later.
+     */
+    fun after(time: Long, days: Int): Long {
+        val target = date(time).plus(days, DateTimeUnit.DAY)
+        val start = startOf(target)
+        return (time + days * DAY_MS).coerceIn(start, startOf(target.plus(1, DateTimeUnit.DAY)) - 1)
+    }
 
     /** When [date]'s study day starts. An hour the clocks skip starts it at the first moment after. */
     fun startOf(date: LocalDate): Long = LocalDateTime(date, LocalTime(hour, 0)).toInstant(zone).toEpochMilliseconds()

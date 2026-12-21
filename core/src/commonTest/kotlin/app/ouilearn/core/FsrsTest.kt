@@ -126,6 +126,22 @@ class FsrsTest {
     }
 
     @Test
+    fun theAppSaysWhenACardGivenSomeDaysIsDue() {
+        val asked = mutableListOf<Pair<Long, Int>>()
+        val scheduler = Fsrs(enableFuzz = false, dueAfter = { now, days -> asked += now to days; now + days * 1_000L })
+        val now = 1_700_000_000_000L
+        // Learning steps are minutes and keep their own time.
+        val step = scheduler.review(Memory(), Rating.Good, now)
+        assertEquals(now + 10 * 60_000L, step.memory.due)
+        assertTrue(asked.isEmpty())
+        val graduated = scheduler.review(step.memory, Rating.Good, now + 600_000L)
+        val days = graduated.interval.inWholeDays.toInt()
+        assertEquals(listOf(now + 600_000L to days), asked)
+        assertEquals(now + 600_000L + days * 1_000L, graduated.memory.due)
+        assertEquals(now + 5_000L, scheduler.dueIn(5, now))
+    }
+
+    @Test
     fun studyDaysCountAReviewNextMorningAsADayLater() {
         val dayStart = 4 * 3_600_000L
         fun studyDay(t: Long) = (t - dayStart).floorDiv(86_400_000L)

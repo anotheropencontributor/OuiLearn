@@ -61,6 +61,35 @@ class StudyDayTest {
     }
 
     @Test
+    fun aCardGivenSomeDaysComesBackOnTheStudyDayTheyName() {
+        // Plain days of 24 hours, away from a change of the clocks.
+        assertEquals(at("2026-03-13T12:00"), day.after(at("2026-03-10T12:00"), 3))
+        // The night of 1 November has 25 hours: 24 after 4:30 on 31 October is 3:30, still 31 October's study day.
+        assertEquals(at("2026-11-01T04:00"), day.after(at("2026-10-31T04:30"), 1))
+        // The night of 8 March has 23 hours: 24 after 3:30 on 7 March (6 March's study day) is 4:30 on 8 March.
+        assertEquals(at("2026-03-08T04:00") - 1, day.after(at("2026-03-07T03:30"), 1))
+    }
+
+    @Test
+    fun everyIntervalEndsOnTheStudyDayItNames() {
+        for (name in listOf("America/Toronto", "Europe/Paris", "Australia/Lord_Howe")) {
+            val tz = TimeZone.of(name)
+            for (hour in listOf(0, 2, 4)) {
+                val study = StudyDay(hour, tz)
+                var time = LocalDateTime.parse("2026-01-01T00:10").toInstant(tz).toEpochMilliseconds()
+                val end = LocalDateTime.parse("2027-01-01T00:00").toInstant(tz).toEpochMilliseconds()
+                while (time < end) {
+                    for (days in listOf(1, 2, 30)) {
+                        val due = study.after(time, days)
+                        assertEquals("$name $hour $time $days", study.dayNumber(time) + days, study.dayNumber(due))
+                    }
+                    time += 1_800_000L
+                }
+            }
+        }
+    }
+
+    @Test
     fun everyStudyDayFollowsTheOneBefore() {
         for (name in listOf("America/Toronto", "Europe/Paris", "America/St_Johns", "Australia/Lord_Howe", "America/Santiago")) {
             for (hour in 0..23) {

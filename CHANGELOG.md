@@ -38,6 +38,11 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A noun that starts with a verb, such as « le porte-monnaie », is masculine, and the lesson now says so. Practice no longer calls it an exception to its ending. Other hyphenated nouns go by the noun that decides, so « la demi-heure » goes by « heure ». Nouns with mi- or semi- get no hint, since « la mi-temps » and « le semi-remorque » don't follow their second word.
 - About 250 nouns that were never asked now are, such as « le café », « la vache », « le plan », and « le feu ». They were left out because a word spelled the same is an adjective or a verb.
 
+### Topics
+
+- Three new topics: **Animals**, **Dates, numbers and measures**, and **Colours and shapes**.
+- Most topics have more words, over 500 in all, such as clothes in **Shopping and services** and parts of the body in **Health and medicine**. A topic you had finished with **This topic first** has new cards again.
+
 ## 1.1.0 (versionCode 24)
 
 On a tablet or a wide window, texts, lessons, and word pages show an overview beside them, and studying and the trainers use the whole page. A pinch, or Ctrl and scrolling (⌘ on a Mac), changes the text size from any page. Verb pages show three tenses of old and formal writing, and Conjugation can ask them. The app keeps up faster after each answer, Browse searches sooner, long texts scroll more smoothly, and the downloads are smaller. Backups without a password are compressed. Typed answers are fairer, and many word meanings, lessons, and texts are corrected.

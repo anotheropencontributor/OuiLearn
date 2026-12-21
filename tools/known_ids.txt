@@ -22487,8 +22487,11 @@ reading vaisseau-d-or
 reading vingt-mille-lieues
 reading voitures-centre-ville
 reading zadig-destinee
+topic animals
+topic colours
 topic culture
 topic daily
+topic dates
 topic education
 topic emotions
 topic environment

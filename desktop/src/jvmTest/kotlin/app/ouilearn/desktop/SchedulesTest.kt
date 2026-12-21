@@ -20,6 +20,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runTest
@@ -69,6 +70,26 @@ class SchedulesTest {
         clock = LocalDateTime.of(2026, 3, 8, 8, 0)
         advanceTimeBy(DesktopReminders.CHECK_MS + 1)
         assertTrue(waiting.isCompleted)
+    }
+
+    @Test
+    fun aClockSetAheadAndBackDoesNotLeaveTheReminderADayTheClockOnceShowed() = runTest {
+        var clock = LocalDateTime.of(2027, 12, 16, 12, 0)
+        val waiting = async { DesktopReminders.waitUntil(LocalDateTime.of(2027, 12, 16, 19, 0)) { clock } }
+        advanceTimeBy(DesktopReminders.CHECK_MS / 2)
+        clock = LocalDateTime.of(2026, 12, 16, 12, 0)
+        advanceTimeBy(DesktopReminders.CHECK_MS)
+        assertTrue(waiting.isCompleted)
+        assertFalse(waiting.await())
+    }
+
+    /** With one reminder a day, the next is 24 hours away, or 25 across the night the clocks go back. */
+    @Test
+    fun aWholeDayIsNotTooLongToWait() = runTest {
+        val waiting = async { DesktopReminders.waitUntil(LocalDateTime.of(2026, 11, 2, 1, 0)) { LocalDateTime.of(2026, 11, 1, 0, 0) } }
+        advanceTimeBy(DesktopReminders.CHECK_MS * 3)
+        assertFalse(waiting.isCompleted)
+        waiting.cancel()
     }
 
     @Test

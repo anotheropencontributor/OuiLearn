@@ -45,9 +45,7 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withTimeoutOrNull
 
 object Reminders {
     private const val LEGACY_WORK_NAME = "daily-reminder"
@@ -217,8 +215,7 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val routine = settings.routine
         if (routine.enabled) {
             // With a routine, the reminder says what is left of it, and stays quiet on rest days if asked.
-            val today = withTimeoutOrNull(15_000) { container.routine.today.filterNotNull().first() }
-                ?: return Result.success()
+            val today = container.routine.now() ?: return Result.success()
             if (!today.status.routineDay && routine.remindOnRoutineDaysOnly) return Result.success()
             if (today.status.routineDay) {
                 Reminders.showRoutine(applicationContext, today.status.remaining.map { it.item.kind to it.left })

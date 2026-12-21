@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
@@ -71,6 +72,7 @@ class RoutineTracker(
     private val activity: ActivityProgress,
     scope: CoroutineScope,
     private val log: (message: String, error: Throwable) -> Unit = { _, _ -> },
+    private val clock: () -> Long = ::nowMillis,
 ) {
     private val study = StudyRepository(db)
     private val _completed = MutableSharedFlow<Long>(extraBufferCapacity = 1)
@@ -79,31 +81,47 @@ class RoutineTracker(
     val completed: SharedFlow<Long> = _completed.asSharedFlow()
 
     val today: StateFlow<RoutineToday?> = settings.settings.flatMapLatest { s ->
-        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) ->
-            // Up to the end of the day: reviews dated later, from a clock that was ahead, aren't today's.
-            val end = StudyDay(s.dayStartHour).end(start)
-            // A routine that asks for new words asks for no more than a session can start today, so a
-            // learner who has started every card at their levels can still finish it.
-            val fresh = if (s.routine.items.none { it.kind == RoutineKind.NewWords }) flowOf(Int.MAX_VALUE)
-            else study.observeFreshCount(s, start, s.newPerDay.coerceAtLeast(0))
-            combine(
-                db.reviews().observeCountSince(start, end),
-                db.cards().observeIntroducedSince(start, end),
-                activity.daily,
-                activity.routineDays,
-                fresh,
-            ) { reviewed, introduced, daily, doneDays, left ->
-                val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay, newLeft = (introduced.toLong() + left).coerceAtMost(Int.MAX_VALUE.toLong()).toInt())
-                val iso = Routine.isoDayOf(day)
-                val counts = daily.on(day) + mapOf(RoutineKind.Reviews to reviewed, RoutineKind.NewWords to introduced)
-                RoutineToday(
-                    routine, routine.status(counts, iso), day, iso, doneDays, routineStreak(doneDays, day, routine.days),
-                    reviewed = reviewed,
-                    goal = s.dailyGoal.coerceAtLeast(1),
-                )
-            }
-        }
+        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
     }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    /**
+     * Where the routine stands by the clock as it is now, or null before setup is done. A reminder
+     * asks here rather than [today], which looks at the clock by a timer that stops while the device
+     * sleeps: woken in the morning, it can still say for a minute that yesterday's routine is done.
+     */
+    suspend fun now(): RoutineToday? {
+        val s = settings.current()
+        if (!s.onboarded) return null
+        val day = StudyDay(s.dayStartHour)
+        val now = clock()
+        return standing(s, day.dayNumber(now), day.start(now)).first()
+    }
+
+    /** Where the routine stands on the study day [day], which began at [start]. */
+    private fun standing(s: Settings, day: Long, start: Long): Flow<RoutineToday> {
+        // Up to the end of the day: reviews dated later, from a clock that was ahead, aren't today's.
+        val end = StudyDay(s.dayStartHour).end(start)
+        // A routine that asks for new words asks for no more than a session can start today, so a
+        // learner who has started every card at their levels can still finish it.
+        val fresh = if (s.routine.items.none { it.kind == RoutineKind.NewWords }) flowOf(Int.MAX_VALUE)
+        else study.observeFreshCount(s, start, s.newPerDay.coerceAtLeast(0))
+        return combine(
+            db.reviews().observeCountSince(start, end),
+            db.cards().observeIntroducedSince(start, end),
+            activity.daily,
+            activity.routineDays,
+            fresh,
+        ) { reviewed, introduced, daily, doneDays, left ->
+            val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay, newLeft = (introduced.toLong() + left).coerceAtMost(Int.MAX_VALUE.toLong()).toInt())
+            val iso = Routine.isoDayOf(day)
+            val counts = daily.on(day) + mapOf(RoutineKind.Reviews to reviewed, RoutineKind.NewWords to introduced)
+            RoutineToday(
+                routine, routine.status(counts, iso), day, iso, doneDays, routineStreak(doneDays, day, routine.days),
+                reviewed = reviewed,
+                goal = s.dailyGoal.coerceAtLeast(1),
+            )
+        }
+    }
 
     /** The day this run saw the goal met, and the goal it was met at. A restore forgets it. */
     @Volatile
@@ -138,7 +156,7 @@ class RoutineTracker(
     suspend fun catchUpGoalDays() {
         metAt = null
         val s = settings.current()
-        if (s.onboarded) catchUpGoalDays(StudyDay(s.dayStartHour).dayNumber(nowMillis()), s)
+        if (s.onboarded) catchUpGoalDays(StudyDay(s.dayStartHour).dayNumber(clock()), s)
     }
 
     /** [catchUpGoalDays] for the routine's own flow, which a failure mustn't stop: it is tried again the next study day. */
@@ -168,7 +186,7 @@ class RoutineTracker(
         var last = Long.MIN_VALUE
         while (true) {
             val day = StudyDay(dayStartHour)
-            val now = nowMillis()
+            val now = clock()
             val start = day.start(now)
             if (start != last) {
                 last = start

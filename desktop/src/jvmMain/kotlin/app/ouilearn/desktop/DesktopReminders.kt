@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import app.ouilearn.data.AutoBackupSchedule
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.reminder_due
@@ -26,11 +27,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 
@@ -51,7 +50,7 @@ class DesktopReminders(private val container: DesktopContainer, private val noti
                     if (times.isEmpty()) return@collectLatest
                     while (true) {
                         val target = next(LocalDateTime.now(), times)
-                        waitUntil(target)
+                        if (!waitUntil(target)) continue
                         try {
                             if (sameStudyDay(target, LocalDateTime.now(), container.settings.current().dayStartHour)) remind()
                         } catch (e: Exception) {
@@ -68,7 +67,7 @@ class DesktopReminders(private val container: DesktopContainer, private val noti
         if (!settings.remindersEnabled) return
         val routine = settings.routine
         if (routine.enabled) {
-            val today = withTimeoutOrNull(15_000) { container.routine.today.filterNotNull().first() } ?: return
+            val today = container.routine.now() ?: return
             if (!today.status.routineDay && routine.remindOnRoutineDaysOnly) return
             if (today.status.routineDay) {
                 val left = today.status.remaining
@@ -105,11 +104,15 @@ class DesktopReminders(private val container: DesktopContainer, private val noti
          * Waits until the clock reads [target], looking at it every minute. A coroutine's delay stops
          * counting while the computer sleeps and knows nothing of the clocks changing, so one delay
          * for the whole wait would come an hour late after an hour asleep, or across a change of time.
+         *
+         * False when [target] was worked out while the clock was set ahead and the clock has since
+         * been put right: the wait would last until the date it once showed.
          */
-        suspend fun waitUntil(target: LocalDateTime, now: () -> LocalDateTime = LocalDateTime::now) {
+        suspend fun waitUntil(target: LocalDateTime, now: () -> LocalDateTime = LocalDateTime::now): Boolean {
             while (true) {
                 val left = Duration.between(now(), target).toMillis()
-                if (left <= 0) return
+                if (left <= 0) return true
+                if (AutoBackupSchedule.isStranded(left, 0)) return false
                 delay(left.coerceAtMost(CHECK_MS))
             }
         }

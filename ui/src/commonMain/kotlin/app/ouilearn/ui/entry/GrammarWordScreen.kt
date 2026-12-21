@@ -35,12 +35,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -81,11 +84,14 @@ import app.ouilearn.ui.res.report_title_word
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.res.word_grammar
 import app.ouilearn.ui.theme.LocalCardFont
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 
 data class GrammarWordUi(
@@ -130,15 +136,34 @@ class GrammarWordViewModel(
             val inTexts = reading.filter { it.id in usedInTexts }
             val links = inLessons.take(6).map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) } +
                 inTexts.take(6).map { EntryLink(LinkKind.Reading, it.id, it.title, it.title) }
-            _state.value = _state.value?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, links = links)
+            _state.update { ui -> ui?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, links = links) }
         }
     }
 
+    /** Read again each time the page shows: its card can be deleted on the card's own page. */
+    fun refreshOwnCard() = viewModelScope.launch {
+        if (_state.value == null) return@launch
+        val id = deck.customIdForTerm(term)
+        _state.update { it?.copy(ownCardId = id) }
+    }
+
+    private var adding = false
+
     /** Makes the grammar word one of the learner's own cards, at the front of the new cards. */
-    fun learn() = viewModelScope.launch {
-        val current = _state.value ?: return@launch
-        if (current.ownCardId != null) return@launch
-        val w = current.word
+    fun learn() {
+        val current = _state.value ?: return
+        if (adding || current.ownCardId != null) return
+        adding = true
+        viewModelScope.launch {
+            try {
+                add(current.word)
+            } finally {
+                adding = false
+            }
+        }
+    }
+
+    private suspend fun add(w: MarkWord) {
         val entry = Entry(
             id = "",
             type = if (' ' in w.term.trim()) EntryType.Expression else EntryType.Word,
@@ -148,9 +173,11 @@ class GrammarWordViewModel(
             level = Level.A1,
             notes = w.note,
         )
-        val id = deck.saveCustom(entry)
-        study.prioritise(id)
-        _state.value = current.copy(ownCardId = id)
+        // The card and its place in the new cards are saved together, even if the page closes meanwhile.
+        val id = withContext(NonCancellable) {
+            deck.saveCustom(entry).also { study.prioritise(it) }
+        }
+        _state.update { it?.copy(ownCardId = id) }
     }
 
     fun speak(text: String) = viewModelScope.launch {
@@ -172,6 +199,7 @@ fun GrammarWordScreen(
 ) {
     val vm = appViewModel(key = "grammar:$term") { GrammarWordViewModel(it.content, it.deck, it.deckReady, it.settings, it.speaker, it.study, term) }
     val ui by vm.state.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.refreshOwnCard() }
     val french = frenchUi()
     val feedback = rememberFeedback()
     var reportOpen by rememberSaveable { mutableStateOf(false) }
@@ -219,7 +247,7 @@ fun GrammarWordScreen(
                     Text(
                         fr(word.term),
                         style = MaterialTheme.typography.displaySmall.copy(fontFamily = LocalCardFont.current),
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).semantics { heading() },
                     )
                     Tip(stringResource(Res.string.action_listen)) {
                         IconButton(onClick = { vm.speak(word.term) }) {
@@ -235,9 +263,9 @@ fun GrammarWordScreen(
                 if (word.gloss.isNotBlank()) Text(en(word.gloss), style = MaterialTheme.typography.titleMedium)
                 // A note is English with French in it, so it is spaced as French is.
                 word.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant) }
-                Text(stringResource(Res.string.word_grammar), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 val own = state.ownCardId
                 if (own == null) {
+                    Text(stringResource(Res.string.word_grammar), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     Button(onClick = { vm.learn() }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Text(stringResource(Res.string.word_add))
                     }

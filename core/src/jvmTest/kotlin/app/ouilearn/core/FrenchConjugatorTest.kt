@@ -16,6 +16,7 @@ import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.core.text.EnglishVerbGloss
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.VerbAuxiliary
+import app.ouilearn.core.text.VerbForm
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.text.WordForms
 import java.io.File
@@ -85,8 +86,8 @@ class FrenchConjugatorTest {
         }
         assertEquals("se hèle", FrenchConjugator.conjugate("se héler")!!.tenses[VerbTense.Present]!![2].form)
 
-        // Like bouillir, débouillir isn't guessed rather than conjugated like finir.
-        assertNull(FrenchConjugator.conjugate("débouillir"))
+        // Like bouillir, débouillir isn't conjugated like finir.
+        assertEquals(listOf("débous", "débous", "débout", "débouillons", "débouillez", "débouillent"), forms("débouillir", VerbTense.Present))
     }
 
     @Test
@@ -157,7 +158,7 @@ class FrenchConjugatorTest {
 
         assertNull(FrenchConjugator.conjugate("maison", pos = "nom"))
         assertNull(FrenchConjugator.conjugate("boulanger", pos = null))
-        assertNull(FrenchConjugator.conjugate("haïr"))
+        assertNull(FrenchConjugator.conjugate("gésir"))
         assertNull(FrenchConjugator.conjugate("pouvoir")!!.tenses[VerbTense.Imperatif])
         assertNull(FrenchConjugator.conjugate("falloir")!!.tenses[VerbTense.Imperatif])
         assertEquals(1, FrenchConjugator.conjugate("neiger")!!.tenses[VerbTense.Present]!!.size)
@@ -217,6 +218,113 @@ class FrenchConjugatorTest {
     }
 
     @Test
+    fun irregularVerbsOfTheDecks() {
+        fun forms(verb: String, tense: VerbTense) = FrenchConjugator.conjugate(verb)!!.tenses[tense]!!.map { it.form }
+        fun participle(verb: String) = FrenchConjugator.conjugate(verb)!!.pastParticiple
+
+        assertEquals(listOf("hais", "hais", "hait", "haïssons", "haïssez", "haïssent"), forms("haïr", VerbTense.Present))
+        assertEquals("je hais", FrenchConjugator.conjugate("haïr")!!.tenses[VerbTense.Present]!![0].spoken)
+        assertEquals(listOf("haïs", "haïs", "haït", "haïmes", "haïtes", "haïrent"), forms("haïr", VerbTense.PasseSimple))
+        assertEquals("haït", forms("haïr", VerbTense.SubjonctifImparfait)[2])
+        assertEquals(listOf("bous", "bous", "bout", "bouillons", "bouillez", "bouillent"), forms("bouillir", VerbTense.Present))
+        assertEquals(listOf("croîs", "croîs", "croît", "croissons", "croissez", "croissent"), forms("croître", VerbTense.Present))
+        assertEquals(listOf("crûs", "crûs", "crût", "crûmes", "crûtes", "crûrent"), forms("croître", VerbTense.PasseSimple))
+        assertEquals(listOf("accrus", "accrus", "accrut", "accrûmes", "accrûtes", "accrurent"), forms("accroître", VerbTense.PasseSimple))
+        assertEquals("décroît", forms("décroître", VerbTense.Present)[2])
+        assertEquals(listOf("émeus", "émeus", "émeut", "émouvons", "émouvez", "émeuvent"), forms("émouvoir", VerbTense.Present))
+        assertEquals(listOf("émus", "émus", "émut", "émûmes", "émûtes", "émurent"), forms("émouvoir", VerbTense.PasseSimple))
+        assertEquals(listOf("ému", "promu", "mû"), listOf("émouvoir", "promouvoir", "mouvoir").map(::participle))
+        assertEquals(listOf("luis", "luis", "luit", "luisons", "luisez", "luisent"), forms("luire", VerbTense.Present))
+        assertEquals(listOf("lui", "relui", "nui", "conduit"), listOf("luire", "reluire", "nuire", "conduire").map(::participle))
+        assertEquals(listOf("maudis", "maudis", "maudit", "maudissons", "maudissez", "maudissent"), forms("maudire", VerbTense.Present))
+        assertEquals(listOf("distrais", "distrais", "distrait", "distrayons", "distrayez", "distraient"), forms("distraire", VerbTense.Present))
+        assertEquals(listOf("extraie", "extraies", "extraie", "extrayions", "extrayiez", "extraient"), forms("extraire", VerbTense.Subjonctif))
+        assertEquals(listOf("dissous", "dissous", "dissout", "dissolvons", "dissolvez", "dissolvent"), forms("dissoudre", VerbTense.Present))
+        assertEquals("rassieds-toi", forms("se rasseoir", VerbTense.Imperatif)[0])
+        assertEquals("reveuille", forms("revouloir", VerbTense.Subjonctif)[0])
+        assertEquals("revaudrai", forms("revaloir", VerbTense.FuturSimple)[0])
+        assertEquals(listOf("circoncis", "circoncis", "circoncit", "circoncîmes", "circoncîtes", "circoncirent"), forms("circoncire", VerbTense.PasseSimple))
+        assertEquals("défaillirai", forms("défaillir", VerbTense.FuturSimple)[0])
+        assertEquals("asservissons", forms("asservir", VerbTense.Present)[3])
+
+        // No passé simple, so no imparfait du subjonctif either.
+        for (verb in listOf("traire", "distraire", "extraire", "soustraire", "foutre", "dissoudre", "absoudre", "clore", "frire", "paître")) {
+            val tenses = FrenchConjugator.conjugate(verb)!!.tenses
+            assertNull(tenses[VerbTense.PasseSimple], verb)
+            assertNull(tenses[VerbTense.SubjonctifImparfait], verb)
+        }
+        // The agreements a text can use: « absoute », « crue », « mue ».
+        assertTrue(FrenchConjugator.wordForms("absoudre").containsAll(listOf("absous", "absoute", "absoutes")))
+        assertFalse("absouse" in FrenchConjugator.wordForms("absoudre"))
+        assertTrue(FrenchConjugator.wordForms("croître").containsAll(listOf("crû", "crue", "crus", "crues")))
+        assertTrue(FrenchConjugator.wordForms("mouvoir").containsAll(listOf("mû", "mue", "mus")))
+    }
+
+    @Test
+    fun defectiveVerbsShowOnlyWhatIsUsed() {
+        val faillir = FrenchConjugator.conjugate("faillir")!!
+        assertEquals(
+            listOf(
+                VerbTense.PasseCompose, VerbTense.FuturSimple, VerbTense.PlusQueParfait, VerbTense.Conditionnel,
+                VerbTense.ConditionnelPasse, VerbTense.FuturAnterieur, VerbTense.SubjonctifPasse, VerbTense.PasseSimple,
+                VerbTense.PasseAnterieur, VerbTense.SubjonctifImparfait, VerbTense.SubjonctifPlusQueParfait,
+            ),
+            faillir.tenses.keys.toList(),
+        )
+        assertEquals("j’ai failli", faillir.tenses[VerbTense.PasseCompose]!![0].spoken)
+
+        // « il frit », but no nous, vous or ils: a blank line, which the table leaves out.
+        val frire = FrenchConjugator.conjugate("frire")!!.tenses
+        assertEquals(listOf("fris", "fris", "frit", "", "", ""), frire.getValue(VerbTense.Present).map { it.form })
+        assertEquals(listOf("fris", "", ""), frire.getValue(VerbTense.Imperatif).map { it.form })
+        assertNull(frire[VerbTense.Imparfait])
+        assertEquals("", FrenchConjugator.conjugate("frire")!!.tenses.getValue(VerbTense.Present)[3].spoken)
+
+        val clore = FrenchConjugator.conjugate("clore")!!.tenses
+        assertEquals("clôt", clore.getValue(VerbTense.Present)[2].form)
+        assertNull(clore[VerbTense.Imparfait])
+        assertTrue("clot" in FrenchConjugator.wordForms("clore"))
+
+        // No past participle in use, so no compound tenses: « paître », and « seoir » in its sense of « convenir ».
+        for (verb in listOf("paître", "seoir")) {
+            val table = FrenchConjugator.conjugate(verb)!!
+            assertEquals("", table.pastParticiple, verb)
+            assertNull(table.tenses[VerbTense.PasseCompose], verb)
+            assertFalse(VerbForm.InfinitifPasse in table.otherForms, verb)
+        }
+        assertEquals("ils paissent", FrenchConjugator.conjugate("paître")!!.tenses.getValue(VerbTense.Present)[5].spoken)
+        // Only the infinitive and the compound tenses.
+        val depourvoir = FrenchConjugator.conjugate("dépourvoir")!!
+        assertNull(depourvoir.tenses[VerbTense.Present])
+        assertNull(depourvoir.tenses[VerbTense.FuturProche])
+        assertEquals("il a dépourvu", depourvoir.tenses.getValue(VerbTense.PasseCompose)[2].spoken)
+
+        // Third person only: the other persons are blank and there is no imperative.
+        for (verb in listOf("échoir", "éclore", "seoir", "ensuivre", "résulter")) {
+            val table = FrenchConjugator.conjugate(verb)!!
+            assertTrue(FrenchConjugator.thirdPersonOnly(verb), verb)
+            assertNull(table.tenses[VerbTense.Imperatif], verb)
+            val present = table.tenses.getValue(VerbTense.Present)
+            assertEquals(listOf(2, 5), present.indices.filter { present[it].form.isNotBlank() }, verb)
+        }
+        assertEquals("il sied", FrenchConjugator.conjugate("seoir")!!.tenses.getValue(VerbTense.Present)[2].spoken)
+        assertEquals("qu’il siée", FrenchConjugator.conjugate("seoir")!!.tenses.getValue(VerbTense.Subjonctif)[2].spoken)
+        assertNull(FrenchConjugator.conjugate("seoir")!!.tenses[VerbTense.FuturProche])
+        assertEquals("il est échu", FrenchConjugator.conjugate("échoir")!!.tenses.getValue(VerbTense.PasseCompose)[2].spoken)
+        assertEquals("ils sont éclos", FrenchConjugator.conjugate("éclore")!!.tenses.getValue(VerbTense.PasseCompose)[5].spoken)
+        // « s'ensuivre » takes se whatever the card writes.
+        val ensuivre = FrenchConjugator.conjugate("ensuivre")!!
+        assertTrue(ensuivre.reflexive)
+        assertEquals("il s’ensuit", ensuivre.tenses.getValue(VerbTense.Present)[2].spoken)
+        assertEquals("il s’est ensuivi", ensuivre.tenses.getValue(VerbTense.PasseCompose)[2].spoken)
+
+        // Every form of every person stays in the word forms, for texts that use them.
+        assertTrue(FrenchConjugator.wordForms("échoir").containsAll(listOf("échoit", "échut", "échût", "échoirait")))
+        assertTrue(FrenchConjugator.wordForms("rasseoir").containsAll(listOf("rasseyaient", "rassirent", "rassoient", "rassoyait")))
+        assertTrue(FrenchConjugator.wordForms("ensuivre").contains("ensuivies"))
+    }
+
+    @Test
     fun bundledDeckVerbsMatchLexiqueForms() {
         val deckDir = generateSequence(File("").canonicalFile) { it.parentFile }
             .map { File(it, "app/src/main/assets/deck") }
@@ -227,11 +335,13 @@ class FrenchConjugatorTest {
         }.filter { it.pos.orEmpty().lowercase().startsWith("verb") }
 
         // Spellings Lexique has that the conjugator doesn't make: older ones with a hyphen, « eussé-je »,
-        // the plural of « pleuvoir » (« les coups pleuvent »), and three slips of its own.
+        // the plural of « pleuvoir » (« les coups pleuvent »), three slips of its own, the passé simple of
+        // « dépourvoir », which is only used in the infinitive and the compound tenses, and « sis », the
+        // participle of « seoir » in its legal sense of « situé », not its sense of « convenir ».
         val onlyInLexique = setOf(
             "eussé", "co-signons", "dépucèle", "dépucèles", "empaquète", "neigeasse", "pleuvaient", "pleuvent", "pleuvront",
             "re-contacte", "re-contactent", "re-contacter", "re-contacterai", "re-diffuses", "re-penser", "re-programmée",
-            "re-vérifier", "sousestimer",
+            "re-vérifier", "re-veux", "sousestimer", "dépourvut", "sis", "sise",
         )
         var supported = 0
         var checked = 0
@@ -274,7 +384,7 @@ class FrenchConjugatorTest {
         assertTrue(forms("devoir").containsAll(listOf("dû", "due", "dus", "dues")))
         assertTrue("dûe" !in forms("devoir"))
         // A verb the conjugator doesn't know, and a card that isn't one verb.
-        assertEquals(emptySet(), forms("haïr"))
+        assertEquals(emptySet(), forms("gésir"))
         assertEquals(emptySet(), forms("faillir + infinitif"))
     }
 

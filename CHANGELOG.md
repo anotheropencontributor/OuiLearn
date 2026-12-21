@@ -22,6 +22,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - On a verb's page, the English under each form is a meaning of the verb as it is written: « j’assieds » reads "I seat", not "I sit down". A verb known only by its participle, such as « doué », shows no English instead of "I gifted". "One's" in a meaning becomes "my", "your", or "their", and a few English past forms are spelled right.
 - Conjugation can ask reflexive verbs whose meaning names the verb itself, such as « se cabrer » and « se targuer ».
 - Fixed some inaccuracies in the lessons, including a few exercises that marked a correct answer wrong.
+- Verb pages and Conjugation now know the irregular verbs that were missing, such as « croître », « maudire », « émouvoir », « distraire », and « rasseoir », and a tap on their forms in a text opens the verb. Verbs that lack some forms, such as « faillir », « frire », and « clore », show only the tenses and persons French uses, and Conjugation asks only those.
 
 ## 1.1.0 (versionCode 24)
 

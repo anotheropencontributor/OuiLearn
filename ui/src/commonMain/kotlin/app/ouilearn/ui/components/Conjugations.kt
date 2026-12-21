@@ -51,6 +51,7 @@ import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.conjugation_hide
+import app.ouilearn.ui.res.conjugation_no_compound_tenses
 import app.ouilearn.ui.res.conjugation_other_forms
 import app.ouilearn.ui.res.conjugation_show
 import app.ouilearn.ui.res.conjugation_summary
@@ -115,7 +116,9 @@ fun ConjugationSection(
     englishGloss: String? = null,
 ) {
     var expanded by rememberSaveable(conjugation.infinitive) { mutableStateOf(false) }
-    var selectedTense by rememberSaveable(conjugation.infinitive) { mutableStateOf(VerbTense.Present) }
+    var chosenTense by rememberSaveable(conjugation.infinitive) { mutableStateOf(VerbTense.Present) }
+    // « faillir » and « dépourvoir » have no present: their first tense shows instead.
+    val selectedTense = chosenTense.takeIf { it in conjugation.tenses } ?: conjugation.tenses.keys.first()
     val auxWord = if (conjugation.auxiliary == VerbAuxiliary.Etre) "être" else "avoir"
 
     Panel(modifier.fillMaxWidth()) {
@@ -138,7 +141,11 @@ fun ConjugationSection(
                         color = MaterialTheme.colorScheme.primary,
                     )
                     Text(
-                        stringResource(Res.string.conjugation_summary, auxWord, conjugation.pastParticiple),
+                        if (conjugation.pastParticiple.isEmpty()) {
+                            stringResource(Res.string.conjugation_no_compound_tenses)
+                        } else {
+                            stringResource(Res.string.conjugation_summary, auxWord, conjugation.pastParticiple)
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -164,7 +171,7 @@ fun ConjugationSection(
                         conjugation.tenses.keys.forEach { tense ->
                             FilterChip(
                                 selected = selectedTense == tense,
-                                onClick = { selectedTense = tense },
+                                onClick = { chosenTense = tense },
                                 label = { Text(tenseLabel(tense)) },
                             )
                         }
@@ -178,14 +185,16 @@ fun ConjugationSection(
                     }
                     val lines = conjugation.tenses[selectedTense].orEmpty()
                     val impersonal = lines.size == 1 && selectedTense != VerbTense.Imperatif
+                    // A person the verb doesn't have (« nous » of « frire ») isn't shown.
+                    val shown = lines.withIndex().filter { it.value.form.isNotBlank() }
                     val cardFont = LocalCardFont.current
                     val formStyle = ExampleStyle.copy(
                         fontFamily = cardFont,
                         fontSize = ExampleStyle.fontSize * settings.cardTextScale,
                         lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
                     )
-                    lines.forEachIndexed { idx, line ->
-                        if (idx > 0) HorizontalDivider()
+                    shown.forEachIndexed { row, (idx, line) ->
+                        if (row > 0) HorizontalDivider()
                         val translation = app.ouilearn.core.text.EnglishVerbGloss.translate(
                             gloss = englishGloss,
                             tense = selectedTense,

@@ -148,6 +148,8 @@ class ConjugationDrill(
             val tense = available[random.nextInt(available.size)]
             val lines = table.tenses.getValue(tense)
             val person = if (thirdOnly && lines.size == 6) THIRD_PERSONS[random.nextInt(THIRD_PERSONS.size)] else random.nextInt(lines.size)
+            // A person the verb doesn't have, such as « nous » of « frire ».
+            if (lines[person].form.isBlank()) return@repeat
             val english = englishFor(verb, tense, person, table) ?: return@repeat
             val inEnglish = mode == ConjugationMode.Translate && when (direction) {
                 TranslationDirection.ToEnglish -> true

@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import app.ouilearn.data.AutoBackupSchedule
 import app.ouilearn.data.Settings
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -78,5 +79,16 @@ class SchedulesTest {
             listOf("ouilearn-auto-2026-12-01.ouilearn", "ouilearn-auto-2026-12-02.ouilearn"),
             DesktopBackups.outdated(names.shuffled()),
         )
+    }
+
+    /** Seven backups dated a year ahead must not push out each new one as soon as it is written. */
+    @Test
+    fun backupsMadeWithTheClockSetAheadGoFirst() {
+        val today = kotlinx.datetime.LocalDate(2026, 12, 21)
+        val ahead = (1..7).map { DesktopBackups.fileName(LocalDate.of(2027, 12, it)) }
+        assertEquals(ahead.take(1), AutoBackupSchedule.outdated(ahead + DesktopBackups.fileName(LocalDate.of(2026, 12, 21)), today))
+        // Tomorrow's date is no mistake: it comes from a time zone further east.
+        val days = (15..22).map { DesktopBackups.fileName(LocalDate.of(2026, 12, it)) }
+        assertEquals(days.take(1), AutoBackupSchedule.outdated(days, today))
     }
 }

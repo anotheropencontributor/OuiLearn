@@ -408,7 +408,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - `BackupFile` in core reads and writes the JSON and defines the encrypted layout. `BackupCodec` (one for the JVM, one for iOS) does the compression and the encryption. `data/BackupRecords.kt` converts between database rows and backup records.
   - The format is in [DATA.md](DATA.md#the-backup-file), and `BackupFormatTest` reads a backup from every version that changed it.
   - Restoring replaces progress after a confirmation.
-  - **Automatic backups** (`data/AutoBackup.kt`) are a daily WorkManager job. It writes an unencrypted backup into a folder picked with the system folder picker and keeps the newest seven. An app with no progress yet writes none into a folder that already has backups (see [DATA.md](DATA.md#the-backup-file)).
+  - **Automatic backups** (`data/AutoBackup.kt`) are a daily WorkManager job. It writes an unencrypted backup into a folder picked with the system folder picker and keeps the newest seven. A file dated after tomorrow was made with the clock set ahead and counts as the oldest. An app with no progress yet writes none into a folder that already has backups (see [DATA.md](DATA.md#the-backup-file)).
   - **Reset** (`BackupManager.reset`) erases progress, notes, own cards, and settings after a tick-box confirmation, then restarts setup. The screen puts the interface language and the English spelling back to following the device.
 - Anki export (`core/export/AnkiExporter.kt`): a tab-separated file with Anki's header lines, one note per entry.
 - Interface language (`ui/AppLanguage.kt`): English, France French, or Québec French.

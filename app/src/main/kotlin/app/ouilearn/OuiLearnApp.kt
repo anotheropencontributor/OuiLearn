@@ -47,7 +47,7 @@ open class OuiLearnApp : Application() {
                 .distinctUntilChangedBy { it.remindersEnabled to it.reminderTimes }
                 .collect { Reminders.apply(this@OuiLearnApp, it) }
         }
-        scope.launch {
+        scope.launch(Dispatchers.IO) {
             container.settings.settings
                 .distinctUntilChangedBy { it.autoBackup to it.autoBackupFolder }
                 .collect { AutoBackup.apply(this@OuiLearnApp, it) }

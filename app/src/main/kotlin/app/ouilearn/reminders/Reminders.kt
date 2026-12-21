@@ -35,6 +35,8 @@ import app.ouilearn.OuiLearnActivity
 import app.ouilearn.OuiLearnApp
 import app.ouilearn.R
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.data.AutoBackup
+import app.ouilearn.data.AutoBackupSchedule
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.wrap
@@ -114,11 +116,13 @@ object Reminders {
     /**
      * Whether a job in [state], due at [scheduled], can stay for the reminder time [nextAt]. One that
      * is running, or already due and held back by Android to save battery, stays: scheduling it again
-     * would move today's reminder to tomorrow. The realign after it runs sets its time right.
+     * would move today's reminder to tomorrow. The realign after it runs sets its time right. One
+     * left days ahead by a clock that was set ahead and back goes, though its hour is right.
      */
     internal fun keep(state: WorkInfo.State, scheduled: Long, nextAt: Long, now: Long): Boolean = when {
         state == WorkInfo.State.RUNNING -> true
         state == WorkInfo.State.ENQUEUED && scheduled <= now -> true
+        AutoBackupSchedule.isStranded(scheduled, now) -> false
         else -> onTime(scheduled, nextAt)
     }
 
@@ -230,11 +234,13 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 }
 
-/** Schedules the reminders again for the clock as it is now, once the reminder that ran is due again. */
+/** Schedules the reminders, and the daily backup, again for the clock as it is now. */
 class RealignWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val container = (applicationContext as OuiLearnApp).container
-        Reminders.apply(applicationContext, container.settings.current())
+        val settings = container.settings.current()
+        Reminders.apply(applicationContext, settings)
+        AutoBackup.apply(applicationContext, settings)
         return Result.success()
     }
 }

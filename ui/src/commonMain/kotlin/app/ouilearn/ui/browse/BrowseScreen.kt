@@ -723,8 +723,9 @@ private fun BrowseFilterSheet(
                 modifier = Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(horizontal = 20.dp).padding(bottom = 28.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
+                // One height with Clear all or without it, so the sheet doesn't jump at the first filter.
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 40,
+ "version": 39,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -3341,7 +3341,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "notes": "After a stressed pronoun it means -self: « moi-même » (myself), « eux-mêmes » (themselves)."
   },
   {
    "id": "lx-voiture-noun",
@@ -22795,8 +22796,8 @@
      "en": "I'm attaching the contract to this message."
     },
     {
-     "fr": "Les deux routes se joignent ici.",
-     "en": "The two roads join up here."
+     "fr": "L'Yonne se joint à la Seine à Montereau.",
+     "en": "The Yonne joins the Seine at Montereau."
     }
    ],
    "tags": [
@@ -81343,8 +81344,8 @@
    "level": "A2",
    "term": "pareil",
    "en": [
-    "the same; alike",
-    "anyway; just the same"
+    "the same, alike",
+    "(Québec) anyway, just the same"
    ],
    "pos": "adverbe",
    "rank": 4251,
@@ -81360,7 +81361,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-guerison-noun",
@@ -82130,7 +82132,8 @@
    "term": "principal",
    "en": [
     "the main thing",
-    "principal (head of a school)"
+    "principal (head of a school)",
+    "(of a loan) the principal, the capital"
    ],
    "pos": "nom",
    "rank": 4293,
@@ -125760,8 +125763,7 @@
      "region": "qc"
     },
     {
-     "term": "sans le sou",
-     "register": "soutenu"
+     "term": "sans le sou"
     },
     {
      "term": "dans la dèche",
@@ -125770,6 +125772,9 @@
    ],
    "feminine": [
     "fauchée"
+   ],
+   "accept": [
+    "to be broke"
    ]
   },
   {

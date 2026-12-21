@@ -318,6 +318,11 @@ class FrenchConjugatorTest {
         assertTrue(ensuivre.reflexive)
         assertEquals("il s’ensuit", ensuivre.tenses.getValue(VerbTense.Present)[2].spoken)
         assertEquals("il s’est ensuivi", ensuivre.tenses.getValue(VerbTense.PasseCompose)[2].spoken)
+        // « choir »: « nous choyons » is out of use and spelled like « choyer », but « qu'il chût » is still written.
+        val choir = FrenchConjugator.conjugate("choir")!!
+        assertEquals(listOf(0, 1, 2, 5), choir.tenses.getValue(VerbTense.Present).let { p -> p.indices.filter { p[it].form.isNotBlank() } })
+        assertEquals("qu’il chût", choir.tenses.getValue(VerbTense.SubjonctifImparfait)[2].spoken)
+        assertFalse(FrenchConjugator.wordForms("choir").contains("choyons"))
 
         // Every form of every person stays in the word forms, for texts that use them.
         assertTrue(FrenchConjugator.wordForms("échoir").containsAll(listOf("échoit", "échut", "échût", "échoirait")))

@@ -328,4 +328,12 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "été [pris] d", "lx-prendre-verb", "Les deux voyageurs ont été pris d'un fou rire.",
         "« pris » is read as the adjective « taken, occupied ». « Être pris d'un fou rire » is the verb « prendre »: seized by a fit of laughter.",
     ),
+    TapException(
+        "intérêt et [principal]", "lx-principal-noun", "Je vous paierai, lui dit-elle, Avant l'oût, foi d'animal, Intérêt et principal.",
+        "« principal » is read as the adjective « main ». Beside « intérêt » it is the noun: the capital of a loan.",
+    ),
+    TapException(
+        "voie [souper]", "lx-souper-verb", "La Belle, lui dit ce monstre, voulez-vous bien que je vous voie souper ?",
+        "« souper » is read as the noun « supper ». After « voir » it is the verb: to see someone have supper.",
+    ),
 )

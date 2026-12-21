@@ -136,9 +136,6 @@ object FrenchConjugator {
     /** Verbs only used with se, whatever the card writes: « il s'ensuit que ». */
     private val ALWAYS_REFLEXIVE = setOf("ensuivre")
 
-    /** « qu'il chût » is the one form of the imparfait du subjonctif of « choir » in use. */
-    private val NO_SUBJONCTIF_IMPARFAIT = setOf("choir")
-
     private val NO_COMPOUND_TENSES = setOf("renaître")
 
     /**
@@ -357,7 +354,7 @@ object FrenchConjugator {
         if (periphrastic) tenses[VerbTense.PasseRecent] = formatPeriphrastic(VENIR_PRES, prep = "de", base, reflexive, raw.impersonal)
         simple(VerbTense.PasseSimple, raw.passeSimple)
         compound(VerbTense.PasseAnterieur, AUX_AVOIR_PS, AUX_ETRE_PS)
-        if (base !in NO_SUBJONCTIF_IMPARFAIT) simple(VerbTense.SubjonctifImparfait, imparfaitDuSubjonctif(raw.passeSimple), subjunctive = true)
+        simple(VerbTense.SubjonctifImparfait, imparfaitDuSubjonctif(raw.passeSimple), subjunctive = true)
         compound(VerbTense.SubjonctifPlusQueParfait, AUX_AVOIR_SUBJ_IMP, AUX_ETRE_SUBJ_IMP, subjunctive = true)
         if (base in THIRD_PERSON_ONLY) {
             tenses.remove(VerbTense.Imperatif)
@@ -791,7 +788,8 @@ object FrenchConjugator {
             presentParticiple = "",
         )
         "choir" -> RawForms(
-            present = listOf("chois", "chois", "choit", "choyons", "choyez", "choient"),
+            // « nous choyons, vous choyez » are out of use, and spelled like « choyer ».
+            present = listOf("chois", "chois", "choit", "", "", "choient"),
             imparfait = emptyList(),
             futur = listOf("ai", "as", "a", "ons", "ez", "ont").map { "choir$it" },
             conditionnel = listOf("ais", "ais", "ait", "ions", "iez", "aient").map { "choir$it" },

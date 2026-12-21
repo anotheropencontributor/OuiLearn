@@ -90,7 +90,7 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                ("glisse", "nom"), ("rechigner", "verbe"), ("bouché", "adjectif"), ("volley", "nom"), ("milord", "nom"),
                ("nuée", "nom"), ("nonne", "nom"), ("mère-grand", "nom"), ("mobylette", "nom")}
 # Wiktionary has no label, or a stronger one than the word carries today.
-REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier",
+REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier", ("pareil", "adverbe"): "familier",
                   # Familiar in the dictionaries; Wiktionary has no label, or calls it slang.
                   ("rogne", "nom"): "familier", ("cuistot", "nom"): "familier", ("dingo", "adjectif"): "familier",
                   ("ripou", "adjectif"): "familier", ("beauf", "nom"): "familier", ("bicoque", "nom"): "familier",

@@ -110,7 +110,7 @@ OWN_EXAMPLES = {
     ],
     "lx-joindre-verb": [
         {"fr": "Je joins le contrat à ce message.", "en": "I'm attaching the contract to this message."},
-        {"fr": "Les deux routes se joignent ici.", "en": "The two roads join up here."},
+        {"fr": "L'Yonne se joint à la Seine à Montereau.", "en": "The Yonne joins the Seine at Montereau."},
     ],
     "lx-assortir-verb": [
         {"fr": "Elle assortit toujours son sac à ses chaussures.", "en": "She always matches her bag to her shoes."},

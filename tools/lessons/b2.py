@@ -536,8 +536,8 @@ LESSONS = [
             ("Malik", "Il y avait une grève, du coup il n'y en avait aucun.", "There was a strike, so there weren't any."),
         ],
         [
-            gap("___ il faisait beau, nous avons mangé dehors.", "As the weather was nice, we ate outside.", ["Comme", "Parce que", "Car"], "Comme",
-                "At the start of a sentence, « comme » is the usual way to give the cause first. « Car » only adds a cause after the main idea, and « parce que » would need to be « parce qu'il » here."),
+            gap("___ il faisait beau, nous avons mangé dehors.", "As the weather was nice, we ate outside.", ["Comme", "Pourtant", "Car"], "Comme",
+                "At the start of a sentence, « comme » is the usual way to give the cause first. « Car » only adds a cause after the main idea, and « pourtant » means yet, which is no cause."),
             gap("J'ai réussi ___ tes conseils.", "I passed thanks to your advice.", ["grâce à", "à cause de", "parce que"], "grâce à",
                 "A good cause takes « grâce à »."),
             gap("Le match est annulé ___ la pluie.", "The match is cancelled because of the rain.", ["à cause de", "grâce à", "parce que"], "à cause de",

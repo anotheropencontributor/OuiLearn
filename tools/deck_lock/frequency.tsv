@@ -7773,7 +7773,7 @@ lx-fatiguer-verb	fatiguer	verbe	A2						to tire | to wear out, to drain | to mak
 lx-fatras-noun	fatras	nom	C2	m					jumble, hodgepodge			
 lx-fatwa-noun	fatwa	nom	C2	f					fatwa			
 lx-faubourg-noun	faubourg	nom	C2	m					suburb, (historic) district outside the town centre			
-lx-fauche-adj	fauché	adjectif	B1		fauchée	familier			broke, skint, penniless	à sec (register: familier) | cassé (region: qc; register: familier) | sans le sou (register: soutenu) | dans la dèche (register: familier)		
+lx-fauche-adj	fauché	adjectif	B1		fauchée	familier			broke, skint, penniless	à sec (register: familier) | cassé (region: qc; register: familier) | sans le sou | dans la dèche (register: familier)		
 lx-faucher-verb	faucher	verbe	B2						to mow, to reap | to run over, to knock down | to steal			
 lx-faucheur-noun	faucheur	nom	C1	m					reaper, mower | harvestman (arachnid)	faucheux		
 lx-faucille-noun	faucille	nom	C2	f					a sickle (agricultural implement)			
@@ -11891,7 +11891,7 @@ lx-melodrame-noun	mélodrame	nom	C1	m					melodrama
 lx-melon-noun	melon	nom	A2	m					melon (fruit)			
 lx-membrane-noun	membrane	nom	C1	f					membrane			
 lx-membre-noun	membre	nom	A2	m					member | limb			
-lx-meme-adj	même	adjectif	A1						same | very			
+lx-meme-adj	même	adjectif	A1						same | very			After a stressed pronoun it means -self: « moi-même » (myself), « eux-mêmes » (themselves).
 lx-meme-adv	même	adverbe	A2						even			
 lx-meme-noun	mémé	nom	A2	f		familier			grandma, granny, nana			
 lx-memere-noun	mémère	nom	C2	f					(informal) granny | (informal) old dear | (Québec, informal) gossip			
@@ -13464,7 +13464,7 @@ lx-pare-brise-noun	pare-brise	nom	C1	m					windscreen (UK), windshield (US)
 lx-pare-chocs-noun	pare-chocs	nom	C1	m					bumper (UK), fender (US)			
 lx-pare-feu-noun	pare-feu	nom	C1	m					firewall | firebreak | fireguard			
 lx-pareil-adj	pareil	adjectif	A2		pareille				the same, alike, like | such, like that			
-lx-pareil-adv	pareil	adverbe	A2						the same; alike | anyway; just the same			
+lx-pareil-adv	pareil	adverbe	A2			familier			the same, alike | (Québec) anyway, just the same			
 lx-pareillement-adv	pareillement	adverbe	C1						likewise, the same (to you) | in the same way, equally			
 lx-parent-adj	parent	adjectif	C1		parente				related | similar			
 lx-parent-noun	parent	nom	A1	mf	parente				parent | relative			
@@ -14811,7 +14811,7 @@ lx-prince-noun	prince	nom	A2	m					prince
 lx-princesse-noun	princesse	nom	A2	f					princess			
 lx-princier-adj	princier	adjectif	C2		princière				princely			
 lx-principal-adj	principal	adjectif	A2		principale				main, key, principal			
-lx-principal-noun	principal	nom	B2	m					the main thing | principal (head of a school)	directeur		
+lx-principal-noun	principal	nom	B2	m					the main thing | principal (head of a school) | (of a loan) the principal, the capital	directeur		
 lx-principalement-adv	principalement	adverbe	B2						mainly, principally			
 lx-principaute-noun	principauté	nom	C2	f					principality			
 lx-principe-noun	principe	nom	B1	m					principle | (en principe) in principle, as a rule			

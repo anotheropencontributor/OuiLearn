@@ -27,7 +27,7 @@ internal object Interchangeable {
         listOf("pas de problème", "d'accord", "d'acc", "ça marche", "bien sûr"),
         listOf("tout à fait", "bien sûr", "je suis d'accord (avec toi)", "j'avoue"),
         listOf("merci", "merci infiniment"),
-        listOf("je suis désolé(e)", "je suis désolé(e) / excuse-moi", "je suis désolé(e) pour toi"),
+        listOf("je suis désolé(e)", "je suis désolé(e) pour toi"),
         // Comfort and reactions
         listOf("ce n'est pas grave", "ne t'en fais pas", "ça va bien aller"),
         listOf("tant pis", "ce n'est pas grave"),

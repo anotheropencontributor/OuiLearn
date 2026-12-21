@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 33,
+ "version": 32,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1195,7 +1195,10 @@
      "register": "courant"
     }
    ],
-   "notes": "« S'avérer vrai » is a pleonasm according to purists, since avérer comes from vrai."
+   "notes": "« S'avérer vrai » is a pleonasm according to purists, since avérer comes from vrai.",
+   "accept": [
+    "it turns out"
+   ]
   },
   {
    "id": "se-rendre-compte",
@@ -2260,7 +2263,6 @@
    "variants": [
     {
      "term": "ne pas avoir le goût de + infinitif",
-     "register": "familier",
      "region": "qc"
     }
    ],
@@ -2457,7 +2459,7 @@
      "region": "qc"
     },
     {
-     "term": "il pleut des clous",
+     "term": "il tombe des clous",
      "register": "familier",
      "region": "qc"
     }
@@ -5599,6 +5601,79 @@
    "notes": "Not « côté » (side) or « cote » (rating). Côte à côte: side by side."
   },
   {
+   "id": "meilleur-better",
+   "type": "word",
+   "level": "A1",
+   "term": "meilleur",
+   "en": [
+    "better",
+    "(le meilleur, la meilleure) the best"
+   ],
+   "pos": "adjectif",
+   "feminine": [
+    "meilleure"
+   ],
+   "examples": [
+    {
+     "fr": "Ce gâteau est meilleur que l'autre.",
+     "en": "This cake is better than the other one."
+    },
+    {
+     "fr": "C'est ma meilleure amie.",
+     "en": "She's my best friend."
+    }
+   ],
+   "notes": "The comparative of « bon »: « meilleur », not « plus bon » (« ce n'est plus bon » means it's no longer good). With « le », « la » or « les » before it, it means the best. To say how something is done, use the adverb « mieux »: « elle chante mieux »."
+  },
+  {
+   "id": "info-news",
+   "type": "word",
+   "level": "A2",
+   "term": "info",
+   "en": [
+    "information, info, piece of news",
+    "(les infos) the news"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Merci pour l'info !",
+     "en": "Thanks for the info!"
+    },
+    {
+     "fr": "Tu as vu les infos ce matin ?",
+     "en": "Did you see the news this morning?",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for « information ». In France the TV or radio news is « les infos »; Québec usually says « les nouvelles »."
+  },
+  {
+   "id": "diapo-slide",
+   "type": "word",
+   "level": "B1",
+   "term": "diapo",
+   "en": [
+    "slide (in a presentation)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Passe à la diapo suivante.",
+     "en": "Go on to the next slide."
+    },
+    {
+     "fr": "Il y a trop de texte sur cette diapo.",
+     "en": "There's too much text on this slide."
+    }
+   ],
+   "notes": "Short for « diapositive », which is also an old photographic slide. A slideshow is « un diaporama »."
+  },
+  {
    "id": "tache-stain",
    "type": "word",
    "level": "A2",
@@ -7384,51 +7459,6 @@
    ]
   },
   {
-   "id": "excuse-moi",
-   "type": "expression",
-   "level": "A2",
-   "term": "je suis désolé(e) / excuse-moi",
-   "en": [
-    "I'm sorry",
-    "excuse me"
-   ],
-   "examples": [
-    {
-     "fr": "Je suis désolé, je ne voulais pas te vexer.",
-     "en": "I'm sorry, I didn't mean to upset you."
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "pardon"
-    },
-    {
-     "term": "je te demande pardon"
-    },
-    {
-     "term": "veuillez m'excuser",
-     "register": "soutenu"
-    },
-    {
-     "term": "toutes mes excuses",
-     "register": "soutenu"
-    },
-    {
-     "term": "mea culpa",
-     "register": "courant",
-     "note": "Admitting it was your fault, often with a smile."
-    },
-    {
-     "term": "je m'excuse",
-     "register": "courant",
-     "note": "Very common, though purists prefer « excusez-moi »."
-    }
-   ],
-   "uses": [
-    "apologise"
-   ]
-  },
-  {
    "id": "c-est-pas-grave",
    "type": "expression",
    "level": "A2",
@@ -8879,6 +8909,10 @@
     {
      "fr": "Je suis désolé, je suis en retard.",
      "en": "I'm sorry, I'm late."
+    },
+    {
+     "fr": "Je suis désolé, je ne voulais pas te vexer.",
+     "en": "I'm sorry, I didn't mean to upset you."
     }
    ],
    "synonyms": [
@@ -8891,6 +8925,31 @@
     {
      "term": "désolé !",
      "register": "familier"
+    },
+    {
+     "term": "excuse-moi",
+     "note": "With someone you call tu."
+    },
+    {
+     "term": "je te demande pardon"
+    },
+    {
+     "term": "veuillez m'excuser",
+     "register": "soutenu"
+    },
+    {
+     "term": "toutes mes excuses",
+     "register": "soutenu"
+    },
+    {
+     "term": "mea culpa",
+     "register": "courant",
+     "note": "Admitting it was your fault, often with a smile."
+    },
+    {
+     "term": "je m'excuse",
+     "register": "courant",
+     "note": "Very common, though purists prefer « excusez-moi »."
     }
    ],
    "uses": [
@@ -9843,7 +9902,8 @@
    "register": "familier",
    "region": "qc",
    "en": [
-    "amazing, awesome (positive in Québec); or disgusting (depending on tone)"
+    "amazing, awesome (positive in Québec)",
+    "disgusting (depending on tone)"
    ],
    "variants": [
     {
@@ -10830,6 +10890,9 @@
    ],
    "uses": [
     "opinion"
+   ],
+   "accept": [
+    "it's worth it"
    ]
   },
   {

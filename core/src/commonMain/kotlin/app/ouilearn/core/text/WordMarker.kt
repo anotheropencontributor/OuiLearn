@@ -1329,7 +1329,7 @@ class WordMarker(
         /** Letters French only writes before an apostrophe as words (« m' », « l' », « s' »). */
         private val LONE_LETTERS = setOf("m", "l", "s", "t", "d", "n", "j", "c")
         /** Adjectives whose meaning is not the passive's: « vendu » (corrupt), « recherché » (prized), « étendu » (extensive), « résolu » (resolute, where « le problème est résolu » is solved). */
-        private val OTHER_SENSE_ADJECTIVES = setOf("vendu", "arrêté", "recherché", "étendu", "suspendu", "paré", "éloigné", "résolu")
+        private val OTHER_SENSE_ADJECTIVES = setOf("vendu", "arrêté", "recherché", "étendu", "suspendu", "paré", "éloigné", "résolu", "rompu")
         private val AUXILIARY_OTHER = setOf("avoir", "être", "ayant", "étant", "eu", "été")
         /** After a participle, words that start what it governs, so it is the verb: « le temps passé sur », « fondées sur la race ». */
         private val AFTER_VERBAL_PARTICIPLE = setOf(
@@ -1337,7 +1337,7 @@ class WordMarker(
             "depuis", "pendant", "le", "la", "l", "les", "un", "une",
         )
         /** The words after one of [OTHER_SENSE_ADJECTIVES] that show its own sense: « résolu à partir » is resolute, « éloigné d'ici » far. */
-        private val OTHER_SENSE_BEFORE = mapOf("résolu" to setOf("à", "de", "d"), "éloigné" to setOf("de", "d"))
+        private val OTHER_SENSE_BEFORE = mapOf("résolu" to setOf("à", "de", "d"), "éloigné" to setOf("de", "d"), "rompu" to setOf("à", "aux", "de", "d"))
         /** Forms of the verbs other than « être » that an adjective follows: « il resta étonné », « elle semble fatiguée ». */
         private val COPULAS = setOf(
             "reste", "restes", "restent", "restait", "restaient", "resta", "restèrent", "restera", "resteront", "resterait", "rester", "resté",

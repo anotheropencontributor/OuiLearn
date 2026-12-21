@@ -6627,7 +6627,7 @@
     "lx-plus-adv",
     "lx-moins-adv",
     "lx-aussi-adv",
-    "lx-meilleur-noun",
+    "meilleur-better",
     "lx-mieux-adv",
     "lx-grand-adj",
     "lx-chanter-verb"
@@ -15971,11 +15971,11 @@
      "en": "As the weather was nice, we ate outside.",
      "choices": [
       "Comme",
-      "Parce que",
+      "Pourtant",
       "Car"
      ],
      "answer": "Comme",
-     "why": "At the start of a sentence, « comme » is the usual way to give the cause first. « Car » only adds a cause after the main idea, and « parce que » would need to be « parce qu'il » here."
+     "why": "At the start of a sentence, « comme » is the usual way to give the cause first. « Car » only adds a cause after the main idea, and « pourtant » means yet, which is no cause."
     },
     {
      "type": "gap",
@@ -21406,11 +21406,11 @@
      "en": "It's the most beautiful landscape I've seen.",
      "choices": [
       "aie",
-      "ai",
+      "aies",
       "aurais"
      ],
      "answer": "aie",
-     "why": "After a superlative, the relative clause usually takes the subjunctive: que j'aie vu."
+     "why": "After a superlative, the relative clause usually takes the subjunctive: que j'aie vu. « aies » is the form for « tu »."
     },
     {
      "type": "gap",

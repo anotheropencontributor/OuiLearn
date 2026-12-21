@@ -98,9 +98,10 @@ class DeckRepository(
      */
     suspend fun sameMeaning(entry: Entry): List<String> {
         val index = meanings ?: withContext(Dispatchers.IO) {
+            val gen = cacheGeneration.load()
             db.entries().glosses().groupBy({ meaningKey(it.gloss) }) {
                 Meaning(it.term, if (it.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(it.gloss, noun = it.gender != null))
-            }.also { meanings = it }
+            }.also { if (cacheGeneration.load() == gen) meanings = it }
         }
         val kind = if (entry.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(entry)
         return meaningKeys(entry)

@@ -11,6 +11,11 @@
 
 package app.ouilearn.data
 
+import androidx.room.Room
+import androidx.sqlite.SQLiteConnection
+import androidx.sqlite.SQLiteDriver
+import androidx.sqlite.SQLiteStatement
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Alternative
@@ -27,6 +32,9 @@ import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
+import java.io.File
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -34,6 +42,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame
@@ -453,5 +462,52 @@ class DeckRepositoryTest {
         assertEquals(id, deck.customIdForTerm("écureuil"))
         assertEquals(id, deck.customIdForTerm("E\u0301cureuil "))
         assertTrue(deck.wordMarker().lookup("écureuil").entries.any { it.id == id })
+    }
+
+    /**
+     * The words that mean the same are read once and kept. A card saved while they are being read must
+     * not leave the old list behind, or its French stays a wrong answer until another card is saved.
+     */
+    @Test
+    fun aCardSavedWhileMeaningsAreReadStillCounts() = runBlocking {
+        val read = CountDownLatch(1)
+        val saved = CountDownLatch(1)
+        val file = File(tempDir(), OuiDatabase.NAME)
+        val slow = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(file.absolutePath))
+            .setDriver(PausingDriver("SELECT id, term, gloss, gender FROM entries") { read.countDown(); saved.await(10, TimeUnit.SECONDS) })
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        val decks = DeckRepository(slow, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+        val finish = Entry(id = "finir", type = EntryType.Word, level = Level.A2, term = "finir", en = listOf("to finish"), pos = "verbe")
+        DeckInstaller(slow).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(finish)))
+
+        val card = async(Dispatchers.IO) { decks.sameMeaning(finish) }
+        assertTrue(withContext(Dispatchers.IO) { read.await(10, TimeUnit.SECONDS) })
+        decks.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorgler", en = listOf("to finish")))
+        saved.countDown()
+        card.await()
+
+        assertEquals(listOf("zorgler"), decks.sameMeaning(finish))
+        slow.close()
+    }
+
+    /** Calls [atEnd] once the first query that starts with [sql] has read its last row. */
+    private class PausingDriver(
+        private val sql: String,
+        private val driver: SQLiteDriver = BundledSQLiteDriver(),
+        private val atEnd: () -> Unit,
+    ) : SQLiteDriver by driver {
+        override fun open(fileName: String): SQLiteConnection {
+            val connection = driver.open(fileName)
+            return object : SQLiteConnection by connection {
+                override fun prepare(sql: String): SQLiteStatement {
+                    val statement = connection.prepare(sql)
+                    if (!sql.startsWith(this@PausingDriver.sql)) return statement
+                    return object : SQLiteStatement by statement {
+                        override fun step(): Boolean = statement.step().also { if (!it) atEnd() }
+                    }
+                }
+            }
+        }
     }
 }

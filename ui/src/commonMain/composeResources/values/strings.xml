@@ -185,8 +185,9 @@
         <item quantity="one">%1$d month</item>
         <item quantity="other">%1$d months</item>
     </plurals>
+    <!-- The years always come with a decimal (1.0, 1.5), which English counts as plural; the whole years pick the form for French. -->
     <plurals name="interval_spoken_years">
-        <item quantity="one">%1$s year</item>
+        <item quantity="one">%1$s years</item>
         <item quantity="other">%1$s years</item>
     </plurals>
     <string name="rate_spoken">%1$s, comes back in %2$s</string>

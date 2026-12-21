@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 1,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -5422,7 +5422,7 @@
    "tip": "« J'ai mal à » + the body part says where it hurts: « à la tête », « au ventre » (à + le), « aux dents » (à + les). « Je suis malade » means I'm ill. In France you'll be given « une ordonnance » (prescription) to take to « la pharmacie ».",
    "words": [
     "lx-malade-adj",
-    "lx-mal-adv",
+    "lx-mal-noun",
     "lx-tete-noun",
     "lx-ventre-noun",
     "lx-medecin-noun",
@@ -6029,7 +6029,7 @@
     "lx-pouvoir-verb",
     "lx-libre-adj",
     "lx-soir-noun",
-    "lx-diner-noun",
+    "lx-diner-verb",
     "lx-desole-adj"
    ],
    "phrases": [
@@ -7757,7 +7757,7 @@
      "en": "Happy New Year and best wishes!",
      "choices": [
       "vœux",
-      "souhaits",
+      "désirs",
       "fêtes"
      ],
      "answer": "vœux",
@@ -10380,7 +10380,7 @@
     "lx-marcher-verb",
     "lx-reclamation-noun",
     "lx-commander-verb",
-    "lx-responsable-adj"
+    "lx-responsable-noun"
    ],
    "phrases": [
     {
@@ -10774,7 +10774,7 @@
     "il-faut-que",
     "lx-vouloir-verb",
     "afin-de",
-    "lx-avant-adv",
+    "avant-de-infinitif",
     "lx-falloir-verb"
    ],
    "phrases": [
@@ -11667,8 +11667,8 @@
     "chum",
     "blonde",
     "char",
-    "lx-souper-noun",
-    "lx-plat-noun",
+    "lx-souper-verb",
+    "c-est-plate",
     "lx-facher-verb"
    ],
    "phrases": [
@@ -14369,8 +14369,7 @@
      "en": "In short, it's a good idea.",
      "answer": "Bref, c'est une bonne idée.",
      "accept": [
-      "En bref, c'est une bonne idée.",
-      "Bref, c'est une bonne idée."
+      "En bref, c'est une bonne idée."
      ]
     }
    ],
@@ -15597,11 +15596,11 @@
      "en": "I'll take care of it tomorrow.",
      "choices": [
       "occupe",
-      "charge",
+      "prends",
       "fais"
      ],
      "answer": "occupe",
-     "why": "« S'occuper de » becomes « s'en occuper »."
+     "why": "« S'occuper de » becomes « s'en occuper ». « Je m'en charge » says the same. « S'en prendre à » means to blame or attack someone."
     },
     {
      "type": "reply",
@@ -15976,7 +15975,7 @@
       "Car"
      ],
      "answer": "Comme",
-     "why": "At the start of a sentence, « comme » introduces the cause; « parce que » and « car » don't open a sentence like this."
+     "why": "At the start of a sentence, « comme » is the usual way to give the cause first. « Car » only adds a cause after the main idea, and « parce que » would need to be « parce qu'il » here."
     },
     {
      "type": "gap",
@@ -16195,11 +16194,11 @@
      "en": "I dunno where he is.",
      "choices": [
       "sais",
-      "ne sais",
+      "connais",
       "savais pas"
      ],
      "answer": "sais",
-     "why": "In casual speech, the « ne » disappears: « je sais pas »."
+     "why": "In casual speech, the « ne » disappears: « je sais pas ». « Connaître » is for people and places, never before « où »."
     },
     {
      "type": "gap",
@@ -17929,11 +17928,11 @@
      "en": "He is loved by everyone.",
      "choices": [
       "de",
-      "par",
+      "à",
       "pour"
      ],
      "answer": "de",
-     "why": "With verbs of feeling such as aimer, respecter and détester, the doer usually takes « de »."
+     "why": "With verbs of feeling such as aimer, respecter and détester, the doer usually takes « de ». « Par » is heard too, but « de » is the classic choice."
     },
     {
      "type": "gap",
@@ -21411,7 +21410,7 @@
       "aurais"
      ],
      "answer": "aie",
-     "why": "After a superlative, the relative clause takes the subjunctive: que j'aie vu."
+     "why": "After a superlative, the relative clause usually takes the subjunctive: que j'aie vu."
     },
     {
      "type": "gap",
@@ -24721,8 +24720,7 @@
      "accept": [
       "Si je ne me trompe pas, il est parti hier.",
       "Si je ne me trompe, il est parti hier.",
-      "Sauf erreur de ma part, il est parti hier.",
-      "Si je ne m'abuse, il est parti hier."
+      "Sauf erreur de ma part, il est parti hier."
      ]
     }
    ],

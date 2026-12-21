@@ -19,6 +19,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - The B2 card for « avec » is the casual use with nothing after it (« il est parti avec », « faire avec »), and its meaning and examples now say so. It and the cards for « avant », « depuis », and « devant » note that with a noun after them they are the everyday grammar words.
 - Fixed some inaccuracies in word card examples and meanings. Examples that only fit one region now show for that region.
 - A few pairs of cards that taught the same thing are now one card each, and what you had learned on either card stays. Fixed some inaccuracies in the phrase and topic cards.
+- Fixed some inaccuracies in the lessons, including a few exercises that marked a correct answer wrong.
 
 ## 1.1.0 (versionCode 24)
 

@@ -9,16 +9,22 @@ lx-absolu-adj	le pouvoir absolu	absolute power
 lx-assortir-verb	Elle assortit toujours son sac à ses chaussures.	She always matches her bag to her shoes.
 lx-avec-adv	Il a pris mon parapluie et il est parti avec.	He took my umbrella and went off with it.
 lx-avec-adv	Ce n'est pas idéal, mais il faudra faire avec.	It's not ideal, but we'll have to make do.
+lx-bla-bla-noun	Son discours, c'est un blabla prétentieux pour présenter des banalités.	His speech is just pretentious waffle, dressing up platitudes.
 lx-blanc-noun	Le blanc est ma couleur préférée.	White is my favourite colour.
+lx-borgne-adj	changer son cheval borgne pour un cheval aveugle	to change a one-eyed horse for a blind one
+lx-borgne-adj	Au royaume des aveugles, les borgnes sont rois.	In the land of the blind, the one-eyed man is king.
 lx-casse-pipe-noun	Ils vont au casse-pipe.	They're heading for certain death.
 lx-chaussure-noun	J'ai perdu une chaussure.	I've lost a shoe.
 lx-chercher-verb	Je cherche du boulot.	I'm looking for some work.
 lx-chercher-verb	Je suis venu chercher mes clés.	I've come to pick up my keys.
+lx-chronique-adj	Elle souffre d'une maladie chronique.	She suffers from a chronic illness.
 lx-classique-adj	J'écoute surtout de la musique classique.	I mostly listen to classical music.
 lx-classique-adj	C'est une erreur classique.	It's a classic mistake.
 lx-clore-verb	Elle a clos la réunion par un discours.	She closed the meeting with a speech.
+lx-commuer-verb	commuer la peine de quelqu'un	to commute someone's sentence
 lx-confondre-verb	Je confonds toujours les deux jumeaux.	I always confuse the two twins.
 lx-confondre-verb	Vous me confondez avec quelqu'un d'autre.	You're confusing me with someone else.
+lx-contrevenir-verb	contrevenir à un règlement	to contravene a rule
 lx-convaincre-verb	Ses arguments ont convaincu le jury.	Her arguments convinced the jury.
 lx-convaincre-verb	J'ai essayé de la convaincre de venir.	I tried to persuade her to come.
 lx-cop-noun	Tu travailles avec les cops de Gatineau ?	Do you work with the Gatineau cops?	qc
@@ -29,24 +35,31 @@ lx-cuisiner-verb	J'adore cuisiner pour mes amis.	I love cooking for my friends.
 lx-cuisiner-verb	Les policiers m'ont cuisiné tout l'après-midi.	The police grilled me all afternoon.
 lx-culture-noun	Je m'intéresse à la culture française.	I'm interested in French culture.
 lx-culture-noun	bouillon de culture	culture medium
+lx-degenerer-verb	La discussion a vite dégénéré.	The discussion quickly got out of hand.
 lx-demarrer-verb	Démarre la voiture !	Start the car!
 lx-demarrer-verb	Fais démarrer la voiture !	Get the car started!
 lx-demi-noun	Le demi de mêlée a marqué un essai.	The scrum half scored a try.
 lx-demi-noun	Un demi, s'il vous plaît !	A glass of beer, please!	fr
+lx-deroger-verb	Il a dérogé à son habitude de se retirer à huit heures.	He broke his habit of retiring at eight o'clock.
 lx-desoler-verb	Cette nouvelle me désole.	This news upsets me.
 lx-desoler-verb	Ne te désole pas pour si peu.	Don't get upset over so little.
 lx-dire-verb	Elle dit toujours la vérité.	She always tells the truth.
 lx-dire-verb	Il lui a dit de partir.	He told him to go away.
 lx-echouer-verb	Il a échoué à son examen.	He failed his exam.
+lx-enfantin-adj	un jeu enfantin	a children's game
 lx-etre-verb	Elle est française.	She is French.
 lx-etre-verb	Nous sommes à la maison.	We are at home.
 lx-exercice-noun	Faites l'exercice numéro trois.	Do exercise number three.
 lx-exercice-noun	l'exercice de son autorité	the exercise of his authority
+lx-fantoche-noun	gouvernement fantoche	puppet government
+lx-fantoche-noun	un État fantoche	a puppet state
+lx-feu-adj	Elle était la sœur de feu Jean Dupont.	She was the sister of the late Jean Dupont.
 lx-fortement-adv	Je vous le déconseille fortement.	I strongly advise against it.
 lx-fourchette-noun	Pourriez-vous m'apporter une fourchette ?	Could you bring me a fork?
 lx-fourchette-noun	Le prix se situe dans une fourchette de 10 à 15 euros.	The price is in a range of 10 to 15 euros.
 lx-gouter-verb	Je goûterai ta tarte demain car j’ai goûté un fameux tiramisu tout à l'heure.	I will taste your pie tomorrow, since I have just tasted an excellent tiramisu.
 lx-gouter-verb	Cette tarte goûte la cannelle.	This pie tastes like cinnamon.	qc
+lx-involontairement-adv	Il a renversé le vase involontairement.	He knocked the vase over unintentionally.
 lx-joindre-verb	Je joins le contrat à ce message.	I'm attaching the contract to this message.
 lx-joindre-verb	L'Yonne se joint à la Seine à Montereau.	The Yonne joins the Seine at Montereau.
 lx-justifier-verb	Rien ne justifie une telle violence.	Nothing justifies such violence.
@@ -58,9 +71,11 @@ lx-limiter-verb	Il faut limiter les dépenses.	We need to limit spending.
 lx-limiter-verb	Essaie de limiter le temps passé sur ton téléphone.	Try to limit the time you spend on your phone.
 lx-majeur-adj	C'est un problème majeur.	It's a major problem.
 lx-majeur-adj	Elle sera majeure en mai.	She comes of age in May.
+lx-manger-noun	Le manger est bon dans cette boulangerie.	The food is good in this bakery.
 lx-marquer-verb	Il a marqué deux buts.	He scored two goals.
 lx-marquer-verb	Marquer la page dans le livre	Mark a page in a book.
 lx-maudit-adj	Mario est un maudit bon joueur.	Mario is a darn good player.	qc
+lx-medieval-adj	le latin médiéval	medieval Latin
 lx-membre-noun	un membre de la famille	a family member
 lx-membre-noun	Cet État était alors membre de la confédération germanique.	At the time, this state was a member of the German Confederation.
 lx-niveau-noun	Quel est ton niveau en français ?	What's your level in French?
@@ -76,25 +91,36 @@ lx-penser-verb	Qu'est-ce que tu en penses ?	What do you think?
 lx-penser-verb	Je pense souvent à elle.	I often think about her.
 lx-perturber-verb	La grève perturbe les transports.	The strike is disrupting transport.
 lx-perturber-verb	Le bruit me perturbe quand je travaille.	Noise disturbs me when I'm working.
+lx-petri-adj	Ce type est pétri d'orgueil.	This guy is full of himself.
 lx-peu-noun	Je parle un peu français.	I speak a little French.
 lx-peu-noun	Tu veux un peu de café ?	Would you like a bit of coffee?
 lx-puceau-adj	Il est toujours puceau.	He's still a virgin.
 lx-puceau-adj	Elle est toujours pucelle.	She is still a virgin.
 lx-quand-adv	Quand pars-tu ?	When are you leaving?
 lx-quand-adv	Je ne sais pas quand il arrive.	I don't know when he's arriving.
+lx-rab-noun	Je peux avoir du rab ?	Can I get some more (food)?
+lx-rab-noun	Il a faim, file-lui un peu de rab.	He's hungry, give him a little extra food.
 lx-ravir-verb	Ce cadeau va la ravir.	This present will delight her.
 lx-ravir-verb	Elle lui a ravi la première place.	She snatched first place from him.
 lx-reaction-noun	réaction en chaîne	chain reaction
 lx-reaction-noun	Sa réaction m'a surpris.	His reaction surprised me.
 lx-regle-noun	C'est la règle.	That's the rule.
 lx-regle-noun	J'ai besoin d'une règle pour tracer un trait.	I need a ruler to draw a line.
+lx-remarcher-verb	Mon ordinateur portable remarche.	My laptop is working again.
+lx-repeindre-verb	Je dois repeindre le mur.	I have to repaint the wall.
+lx-rescousse-noun	Il vint à la rescousse de la princesse.	He came to the princess's rescue.
+lx-rescousse-noun	appeler quelqu'un à la rescousse	to call someone to the rescue
 lx-revivre-verb	Je revis cette scène chaque nuit.	I relive that scene every night.
 lx-revolution-noun	la Révolution française	the French Revolution
 lx-revolution-noun	la révolution démographique	The demographic revolution
 lx-salade-noun	Je vais prendre une salade verte.	I'll have a green salad.
 lx-salade-noun	raconter des salades	to talk nonsense
+lx-salve-noun	une salve d'applaudissements	a round of applause
+lx-sanguinaire-adj	un tyran sanguinaire	a bloodthirsty tyrant
 lx-satisfaire-verb	Cette réponse ne me satisfait pas.	This answer doesn't satisfy me.
 lx-satisfaire-verb	On ne peut pas satisfaire tout le monde.	You can't satisfy everyone.
+lx-sauvegarde-noun	Il s'est placé sous la sauvegarde de la justice.	He placed himself under the safeguard of the courts.
+lx-scandaliser-verb	Votre vie scandalise tout le monde.	Your life scandalises everyone.
 lx-serrer-verb	Doucement ! Ça ne sert à rien de trop serrer cette vis.	Gently! It's no use to tighten this screw too much.
 lx-serrer-verb	Il m'a serré la main.	He shook my hand.
 lx-si-adv	Si tu veux, on peut y aller demain.	If you want, we can go tomorrow.
@@ -108,7 +134,10 @@ lx-sou-noun	Ça va être six piastres et vingt-cinq sous, s'il te plaît.	That'l
 lx-souper-noun	Veuillez m'excuser, je serai en retard pour le souper.	Excuse me, I'll be late for dinner.	qc
 lx-souper-verb	J'ai hâte d'aller souper !	I can't wait to have dinner!	qc
 lx-squat-noun	Ils vivent dans un squat.	They live in a squat.
+lx-supplice-noun	le supplice de la goutte d'eau	Chinese water torture
+lx-taekwondo-noun	Je pratique le taekwondo.	I practise taekwondo.
 lx-tantot-adv	On le voit tantôt.	We're seeing him in a little while.	qc
 lx-tantot-adv	Il était tantôt adulé, tantôt critiqué.	He was sometimes adored, sometimes criticised.
+lx-travailliste-adj	chef du parti travailliste	leader of the Labour Party
 lx-vouloir-verb	Tu veux un café ?	Do you want a coffee?
 lx-vouloir-verb	Je veux voir le soleil.	I want to see the sun.

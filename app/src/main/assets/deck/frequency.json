@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 44,
+ "version": 45,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -49378,8 +49378,8 @@
    "rank": 2449,
    "examples": [
     {
-     "fr": "Elle était la sœur de feu Jean Dupont",
-     "en": "She was the sister of the late Jean Dupont"
+     "fr": "Elle était la sœur de feu Jean Dupont.",
+     "en": "She was the sister of the late Jean Dupont."
     }
    ],
    "tags": [
@@ -49731,7 +49731,8 @@
    ],
    "accept": [
     "table soccer"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-espionner-verb",
@@ -55283,7 +55284,7 @@
    "level": "C1",
    "term": "do",
    "en": [
-    "do, the note 'C'"
+    "C (musical note), do"
    ],
    "pos": "nom",
    "rank": 2774,
@@ -58294,14 +58295,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "boiter"
-    },
-    {
-     "term": "claudiquer"
-    }
    ]
   },
   {
@@ -59044,7 +59037,7 @@
    "level": "C1",
    "term": "beau",
    "en": [
-    "in vain"
+    "(avoir beau) in vain, no matter how much"
    ],
    "pos": "adverbe",
    "rank": 2984,
@@ -65545,9 +65538,9 @@
    "level": "C1",
    "term": "pourvoir",
    "en": [
-    "to equip, provide, endow someone",
-    "to fill (a seat, job vacancy)",
-    "to provide"
+    "(pourvoir de) to provide with, to equip with, to endow with",
+    "to fill (a post, a vacancy)",
+    "(pourvoir à) to provide for"
    ],
    "pos": "verbe",
    "rank": 3347,
@@ -65558,6 +65551,11 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to provide",
+    "to equip",
+    "to endow"
    ]
   },
   {
@@ -66131,9 +66129,9 @@
    "level": "C1",
    "term": "coter",
    "en": [
-    "to quote, list",
-    "to quote the market price of; to put odds on",
-    "to mark (UK), grade (US)"
+    "to quote, to list (a price, shares)",
+    "to mark (UK), to grade (US)",
+    "to number (a document)"
    ],
    "pos": "verbe",
    "rank": 3380,
@@ -66432,7 +66430,7 @@
    "level": "C2",
    "term": "are",
    "en": [
-    "an are"
+    "are (100 square metres)"
    ],
    "pos": "nom",
    "rank": 3398,
@@ -88403,7 +88401,7 @@
    "level": "C2",
    "term": "mi",
    "en": [
-    "mi, the note 'E'"
+    "E (musical note), mi"
    ],
    "pos": "nom",
    "rank": 4645,
@@ -103449,9 +103447,8 @@
    "level": "C1",
    "term": "survenir",
    "en": [
-    "to occur",
-    "to happen unexpectedly",
-    "to appear, arrive (unexpectedly)"
+    "to occur, to happen unexpectedly",
+    "to appear, to arrive (unexpectedly)"
    ],
    "pos": "verbe",
    "rank": 5517,
@@ -103520,10 +103517,12 @@
      "register": "familier"
     },
     {
-     "term": "faux cul"
+     "term": "faux cul",
+     "register": "familier"
     },
     {
-     "term": "faux jeton"
+     "term": "faux jeton",
+     "register": "familier"
     }
    ]
   },
@@ -103533,8 +103532,8 @@
    "level": "C1",
    "term": "coriace",
    "en": [
-    "tough, leathery",
-    "tough, rugged"
+    "tough, leathery (meat)",
+    "tough, rugged (person)"
    ],
    "pos": "adjectif",
    "rank": 5521,
@@ -103669,7 +103668,7 @@
    "term": "coursier",
    "en": [
     "courier, messenger",
-    "(literary) steed"
+    "(le, literary) steed"
    ],
    "pos": "nom",
    "rank": 5530,
@@ -103736,7 +103735,7 @@
    "term": "hisser",
    "en": [
     "to hoist, to raise",
-    "to rise through the ranks"
+    "(se hisser) to haul oneself up, to climb"
    ],
    "pos": "verbe",
    "rank": 5533,
@@ -103877,18 +103876,16 @@
    "examples": [
     {
      "fr": "Le manger est bon dans cette boulangerie.",
-     "en": "Food is good in this bakery"
+     "en": "The food is good in this bakery."
     }
    ],
    "synonyms": [
     {
-     "term": "mange"
-    },
-    {
      "term": "nourriture"
     },
     {
-     "term": "bouffe"
+     "term": "bouffe",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -104052,7 +104049,7 @@
    "level": "C1",
    "term": "rebondir",
    "en": [
-    "to bounce, rebound",
+    "to bounce, to rebound",
     "to pick oneself up, to get back on one's feet"
    ],
    "pos": "verbe",
@@ -104233,9 +104230,10 @@
    "level": "C1",
    "term": "aigu",
    "en": [
-    "sharp, pointy",
-    "acute, keen, discerning",
-    "sharp, loud and high-pitched"
+    "high-pitched, shrill",
+    "acute (pain, illness)",
+    "sharp, pointed",
+    "keen"
    ],
    "pos": "adjectif",
    "rank": 5560,
@@ -104314,7 +104312,7 @@
    "level": "C1",
    "term": "masquer",
    "en": [
-    "to mask; to hide"
+    "to mask, to hide"
    ],
    "pos": "verbe",
    "rank": 5565,
@@ -104503,8 +104501,7 @@
    "level": "C1",
    "term": "occidental",
    "en": [
-    "of the West; Western",
-    "western"
+    "Western"
    ],
    "pos": "adjectif",
    "rank": 5576,
@@ -104528,9 +104525,6 @@
    "synonyms": [
     {
      "term": "velu"
-    },
-    {
-     "term": "courageux"
     }
    ],
    "antonyms": [
@@ -104585,8 +104579,8 @@
    "level": "C1",
    "term": "inconvénient",
    "en": [
-    "inconvenience",
-    "drawback, disadvantage"
+    "drawback, disadvantage",
+    "inconvenience"
    ],
    "pos": "nom",
    "rank": 5580,
@@ -104621,9 +104615,6 @@
     },
     {
      "term": "nul de chez nul"
-    },
-    {
-     "term": "nul à chier"
     }
    ],
    "tags": [
@@ -104740,7 +104731,8 @@
    "level": "C1",
    "term": "sieur",
    "en": [
-    "sir, Mr., lord; title of respect for a man"
+    "(dated, in law) Mr (le sieur Dupont)",
+    "lord"
    ],
    "pos": "nom",
    "rank": 5587,
@@ -104748,10 +104740,8 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "sʳ"
-    }
+   "accept": [
+    "sir"
    ]
   },
   {
@@ -104813,11 +104803,6 @@
    "pos": "nom",
    "rank": 5591,
    "gender": "m",
-   "antonyms": [
-    {
-     "term": "démarketing"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -104911,8 +104896,8 @@
    "level": "C1",
    "term": "antique",
    "en": [
-    "ancient",
-    "of the Antiquity"
+    "ancient, antique",
+    "of antiquity"
    ],
    "pos": "adjectif",
    "rank": 5597,
@@ -104977,8 +104962,7 @@
    "level": "C1",
    "term": "rationnel",
    "en": [
-    "rational; reasonable",
-    "rational"
+    "rational, reasonable"
    ],
    "pos": "adjectif",
    "rank": 5601,
@@ -105047,8 +105031,7 @@
    "level": "C1",
    "term": "elfe",
    "en": [
-    "elf",
-    "elve"
+    "elf"
    ],
    "pos": "nom",
    "rank": 5605,
@@ -105171,8 +105154,8 @@
    "level": "C1",
    "term": "bouffon",
    "en": [
-    "fool",
-    "buffoon, fool (someone foolish)"
+    "jester",
+    "buffoon, fool"
    ],
    "pos": "nom",
    "rank": 5612,
@@ -105300,18 +105283,8 @@
      "en": "The initials of his name are PQ."
     }
    ],
-   "antonyms": [
-    {
-     "term": "finale"
-    }
-   ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "attaque"
-    }
    ]
   },
   {
@@ -105541,7 +105514,8 @@
    "level": "C1",
    "term": "oubli",
    "en": [
-    "oversight (omission)",
+    "oversight, omission",
+    "forgetting",
     "oblivion"
    ],
    "pos": "nom",
@@ -105580,14 +105554,18 @@
    "level": "C1",
    "term": "malaise",
    "en": [
-    "malaise, uneasiness, cringe",
-    "episode of being taken ill, especially suddenly"
+    "unease, awkwardness",
+    "dizzy spell, faintness (faire un malaise: to feel faint)"
    ],
    "pos": "nom",
    "rank": 5634,
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "malaise",
+    "uneasiness"
    ]
   },
   {
@@ -105684,9 +105662,6 @@
    "gender": "m",
    "antonyms": [
     {
-     "term": "débarras"
-    },
-    {
      "term": "aisance"
     },
     {
@@ -105765,7 +105740,7 @@
    "term": "défenseur",
    "en": [
     "defender",
-    "defenseman (US), defenceman (Canada)"
+    "(in hockey) defenceman"
    ],
    "pos": "nom",
    "rank": 5643,
@@ -106076,7 +106051,8 @@
    "level": "C1",
    "term": "avoir",
    "en": [
-    "asset, possession"
+    "asset, possession",
+    "credit note"
    ],
    "pos": "nom",
    "rank": 5661,
@@ -106169,7 +106145,8 @@
    ],
    "synonyms": [
     {
-     "term": "pucelage"
+     "term": "pucelage",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -106430,7 +106407,7 @@
    "term": "capture",
    "en": [
     "capture",
-    "a catch, a take"
+    "catch, take"
    ],
    "pos": "nom",
    "rank": 5679,
@@ -106490,7 +106467,7 @@
    "level": "C1",
    "term": "méditer",
    "en": [
-    "to think over, ponder, reflect on",
+    "to think over, to ponder, to reflect on",
     "to meditate"
    ],
    "pos": "verbe",
@@ -106704,8 +106681,8 @@
    "level": "C1",
    "term": "ragoût",
    "en": [
-    "ragout",
-    "stew"
+    "stew",
+    "ragout"
    ],
    "pos": "nom",
    "rank": 5693,
@@ -106767,23 +106744,18 @@
    "term": "dégénérer",
    "en": [
     "to degenerate",
-    "to take a turn for the worse, to go south"
+    "to get out of hand, to take a turn for the worse"
    ],
    "pos": "verbe",
    "rank": 5697,
    "examples": [
     {
-     "fr": "La situation va dégénérer si ça continue comme ça.",
-     "en": "The situation's gonna go downhill if it continues like this."
+     "fr": "La discussion a vite dégénéré.",
+     "en": "The discussion quickly got out of hand."
     }
    ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "partir en couille"
-    }
    ]
   },
   {
@@ -106827,7 +106799,7 @@
    "term": "forcé",
    "en": [
     "forced",
-    "forced, strained, artificial, unnatural"
+    "strained, artificial, unnatural"
    ],
    "pos": "adjectif",
    "rank": 5700,
@@ -107038,7 +107010,7 @@
    "level": "C1",
    "term": "égorger",
    "en": [
-    "to slit the throat of; to rip out the throat of"
+    "to slit the throat of"
    ],
    "pos": "verbe",
    "rank": 5710,
@@ -107171,8 +107143,7 @@
    "level": "C1",
    "term": "chandelle",
    "en": [
-    "a (tallow) candle",
-    "any candle",
+    "(tallow) candle, candle",
     "candlelight"
    ],
    "pos": "nom",
@@ -107721,7 +107692,7 @@
    "level": "C1",
    "term": "dévaliser",
    "en": [
-    "to burgle; to rob"
+    "to burgle, to rob"
    ],
    "pos": "verbe",
    "rank": 5749,
@@ -108011,8 +107982,7 @@
    "level": "C1",
    "term": "pister",
    "en": [
-    "to track (an animal)",
-    "to track (a person)"
+    "to track"
    ],
    "pos": "verbe",
    "rank": 5765,
@@ -108172,8 +108142,8 @@
    "level": "C1",
    "term": "appréhender",
    "en": [
-    "to dread, apprehend",
-    "to catch, apprehend"
+    "to dread",
+    "to apprehend, to arrest"
    ],
    "pos": "verbe",
    "rank": 5774,
@@ -108197,7 +108167,6 @@
    "level": "C1",
    "term": "éclaireur",
    "en": [
-    "scout",
     "scout, boy scout"
    ],
    "pos": "nom",
@@ -108216,7 +108185,7 @@
    "level": "C1",
    "term": "implanter",
    "en": [
-    "to build (an installation); to install (machinery)",
+    "to build (an installation), to install (machinery)",
     "to establish",
     "to instill (an idea)"
    ],
@@ -108384,11 +108353,6 @@
    "rank": 5784,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "emballer"
-    }
    ]
   },
   {
@@ -108490,7 +108454,6 @@
    "level": "C1",
    "term": "croûte",
    "en": [
-    "crust (of e.g. bread)",
     "crust",
     "scab"
    ],
@@ -108529,7 +108492,7 @@
    "level": "C1",
    "term": "compréhensif",
    "en": [
-    "emotionally understanding; compassionate"
+    "understanding, sympathetic"
    ],
    "pos": "adjectif",
    "rank": 5792,
@@ -108538,6 +108501,9 @@
    ],
    "feminine": [
     "compréhensive"
+   ],
+   "accept": [
+    "compassionate"
    ]
   },
   {
@@ -108742,7 +108708,7 @@
    "level": "C1",
    "term": "seuil",
    "en": [
-    "threshold (of a doorway); doorstep",
+    "threshold, doorstep",
     "threshold, level",
     "weir"
    ],
@@ -108872,8 +108838,7 @@
    "level": "C1",
    "term": "vocation",
    "en": [
-    "vocation, calling",
-    "vocation (employment; career; work)"
+    "vocation, calling"
    ],
    "pos": "nom",
    "rank": 5813,
@@ -109004,11 +108969,6 @@
    ],
    "pos": "verbe",
    "rank": 5821,
-   "synonyms": [
-    {
-     "term": "consommer"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -109063,7 +109023,7 @@
    "level": "C1",
    "term": "déformer",
    "en": [
-    "to distort, to twist out of shape, to contort",
+    "to distort, to twist out of shape",
     "to distort, to pervert"
    ],
    "pos": "verbe",
@@ -109076,6 +109036,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to contort"
    ]
   },
   {
@@ -109305,9 +109268,6 @@
    "synonyms": [
     {
      "term": "robe de chambre"
-    },
-    {
-     "term": "robe de nuit"
     }
    ]
   },
@@ -109361,9 +109321,9 @@
    "level": "C1",
    "term": "peiner",
    "en": [
-    "to struggle, toil",
+    "to struggle, to toil",
     "to have trouble (doing something)",
-    "to cause pain to, afflict"
+    "to sadden, to upset"
    ],
    "pos": "verbe",
    "rank": 5842,
@@ -109403,8 +109363,8 @@
    "level": "C1",
    "term": "dérailler",
    "en": [
-    "to derail, be derailed",
-    "to be off one's rocker"
+    "to derail, to be derailed",
+    "(informal) to be off one's rocker"
    ],
    "pos": "verbe",
    "rank": 5844,
@@ -109556,11 +109516,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "émisseur"
-    }
    ]
   },
   {
@@ -109606,9 +109561,6 @@
     },
     {
      "term": "hypothétique"
-    },
-    {
-     "term": "probable"
     }
    ],
    "accept": [
@@ -109758,7 +109710,7 @@
    "level": "C1",
    "term": "inhumain",
    "en": [
-    "inhumane"
+    "inhuman, inhumane"
    ],
    "pos": "adjectif",
    "rank": 5863,
@@ -110047,11 +109999,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "perdre espoir"
-    }
    ]
   },
   {
@@ -110075,7 +110022,7 @@
    "level": "C1",
    "term": "ligoter",
    "en": [
-    "to bind, tie up"
+    "to bind, to tie up"
    ],
    "pos": "verbe",
    "rank": 5881,
@@ -110189,8 +110136,7 @@
    "level": "C1",
    "term": "spontané",
    "en": [
-    "spontaneous, self-generated",
-    "spontaneous, natural, unforced"
+    "spontaneous"
    ],
    "pos": "adjectif",
    "rank": 5888,
@@ -110228,9 +110174,8 @@
    "level": "C1",
    "term": "guetter",
    "en": [
-    "to watch (intently), to watch for, to lie in wait",
-    "to await in order to seize",
-    "to menace, to loom"
+    "to watch for, to look out for, to lie in wait for",
+    "to threaten, to loom over"
    ],
    "pos": "verbe",
    "rank": 5890,
@@ -110398,9 +110343,9 @@
    "level": "C1",
    "term": "indication",
    "en": [
-    "direction, instruction",
+    "instruction, direction",
     "indication, sign",
-    "indication, information"
+    "piece of information"
    ],
    "pos": "nom",
    "rank": 5899,
@@ -110421,6 +110366,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "information"
    ]
   },
   {
@@ -110430,7 +110378,7 @@
    "term": "marbre",
    "en": [
     "marble (type of stone)",
-    "home plate"
+    "(Québec, in baseball) home plate"
    ],
    "pos": "nom",
    "rank": 5900,
@@ -110445,7 +110393,7 @@
    "level": "C1",
    "term": "tsar",
    "en": [
-    "czar (Russian nobility)"
+    "tsar, czar"
    ],
    "pos": "nom",
    "rank": 5901,
@@ -110479,8 +110427,8 @@
    "term": "dépouiller",
    "en": [
     "to skin (an animal)",
-    "to rob, despoil, rip off",
-    "to count (votes); to go through (mail); to peruse"
+    "to rob, to strip",
+    "to count (votes), to go through (mail)"
    ],
    "pos": "verbe",
    "rank": 5903,
@@ -110491,6 +110439,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to rip off"
    ]
   },
   {
@@ -110506,10 +110457,12 @@
    "rank": 5904,
    "synonyms": [
     {
-     "term": "dégueuler"
+     "term": "dégueuler",
+     "register": "populaire"
     },
     {
-     "term": "dégobiller"
+     "term": "dégobiller",
+     "register": "familier"
     },
     {
      "term": "vomir"
@@ -110558,8 +110511,7 @@
    "level": "C1",
    "term": "étirer",
    "en": [
-    "to stretch",
-    "to stretch (stretch one's muscles)"
+    "to stretch"
    ],
    "pos": "verbe",
    "rank": 5907,
@@ -110797,7 +110749,8 @@
    "rank": 5923,
    "synonyms": [
     {
-     "term": "dégoter"
+     "term": "dégoter",
+     "register": "familier"
     },
     {
      "term": "mettre la main sur"
@@ -110938,11 +110891,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "crapeau"
-    }
    ]
   },
   {
@@ -111031,7 +110979,7 @@
    "level": "C1",
    "term": "berner",
    "en": [
-    "to trick, to fool, to take in, to run circles around"
+    "to trick, to fool, to take in"
    ],
    "pos": "verbe",
    "rank": 5936,
@@ -111604,7 +111552,7 @@
    "en": [
     "entrails, bowels, guts",
     "womb",
-    "bowels, depths"
+    "depths"
    ],
    "pos": "nom",
    "rank": 5969,
@@ -111880,7 +111828,7 @@
    "level": "C1",
    "term": "boxer",
    "en": [
-    "to box (to fight against (a person) in a boxing match)"
+    "to box"
    ],
    "pos": "verbe",
    "rank": 5987,
@@ -111936,17 +111884,12 @@
    "level": "C1",
    "term": "s'attarder",
    "en": [
-    "to linger; stay late"
+    "to linger, to stay late"
    ],
    "pos": "verbe",
    "rank": 5990,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "retarder"
-    }
    ]
   },
   {
@@ -112139,8 +112082,7 @@
    "level": "C1",
    "term": "déserter",
    "en": [
-    "to desert (a place), abandon",
-    "to desert"
+    "to desert, to abandon"
    ],
    "pos": "verbe",
    "rank": 6003,
@@ -112168,7 +112110,8 @@
      "term": "foncer"
     },
     {
-     "term": "mettre les gaz"
+     "term": "mettre les gaz",
+     "register": "familier"
     }
    ]
   },
@@ -112304,7 +112247,7 @@
    "level": "C1",
    "term": "préjugé",
    "en": [
-    "a prejudice, a bias"
+    "prejudice, bias"
    ],
    "pos": "nom",
    "rank": 6012,
@@ -112357,7 +112300,7 @@
    "level": "C1",
    "term": "encouragement",
    "en": [
-    "an encouragement"
+    "encouragement"
    ],
    "pos": "nom",
    "rank": 6015,
@@ -113013,7 +112956,7 @@
    "level": "C1",
    "term": "saccager",
    "en": [
-    "to sack, pillage",
+    "to sack, to pillage",
     "to ransack"
    ],
    "pos": "verbe",
@@ -113104,11 +113047,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "caniculaire"
-    }
-   ],
    "feminine": [
     "tropicale"
    ]
@@ -113163,9 +113101,6 @@
    "synonyms": [
     {
      "term": "habiller"
-    },
-    {
-     "term": "fringuer"
     }
    ],
    "tags": [
@@ -113486,9 +113421,6 @@
    "synonyms": [
     {
      "term": "bru"
-    },
-    {
-     "term": "fillâtre"
     }
    ]
   },
@@ -113819,6 +113751,7 @@
    "level": "C1",
    "term": "brouhaha",
    "en": [
+    "hubbub, din (of voices)",
     "brouhaha"
    ],
    "pos": "nom",
@@ -114090,12 +114023,15 @@
    "level": "C1",
    "term": "compatir",
    "en": [
-    "to sympathise, empathise, feel for"
+    "to sympathise, to feel for"
    ],
    "pos": "verbe",
    "rank": 6115,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to empathise"
    ]
   },
   {
@@ -114177,7 +114113,7 @@
    "level": "C1",
    "term": "remédier",
    "en": [
-    "to remedy, to cure; to fix"
+    "to remedy, to cure, to fix"
    ],
    "pos": "verbe",
    "rank": 6120,
@@ -114266,7 +114202,7 @@
    "level": "C1",
    "term": "feindre",
    "en": [
-    "to fake; to feign"
+    "to fake, to feign"
    ],
    "pos": "verbe",
    "rank": 6126,
@@ -114517,8 +114453,8 @@
    "level": "C1",
    "term": "asperger",
    "en": [
-    "to spray, sprinkle",
-    "to splash, splatter"
+    "to spray, to sprinkle",
+    "to splash, to splatter"
    ],
    "pos": "verbe",
    "rank": 6141,
@@ -114539,10 +114475,8 @@
    "rank": 6142,
    "synonyms": [
     {
-     "term": "râler"
-    },
-    {
-     "term": "faire la tête"
+     "term": "faire la tête",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -114661,7 +114595,8 @@
    "level": "C1",
    "term": "nomination",
    "en": [
-    "nomination"
+    "appointment",
+    "nomination (for an award)"
    ],
    "pos": "nom",
    "rank": 6149,
@@ -114875,11 +114810,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "souler"
-    }
-   ],
    "accept": [
     "to gorge oneself",
     "to overeat",
@@ -114940,17 +114870,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "branque"
-    },
-    {
-     "term": "brêle"
-    },
-    {
-     "term": "clampin"
-    }
    ],
    "accept": [
     "fool"
@@ -115170,9 +115089,6 @@
    "gender": "m",
    "synonyms": [
     {
-     "term": "mac"
-    },
-    {
      "term": "proxénète"
     }
    ],
@@ -115189,7 +115105,7 @@
    "level": "C1",
    "term": "fleurir",
    "en": [
-    "to flower; to produce flowers",
+    "to flower, to produce flowers",
     "to bloom",
     "to flourish"
    ],
@@ -115311,8 +115227,7 @@
    "level": "C1",
    "term": "façade",
    "en": [
-    "façade (of a building)",
-    "façade"
+    "façade, front"
    ],
    "pos": "nom",
    "rank": 6185,
@@ -115532,11 +115447,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "campanule"
-    }
    ]
   },
   {
@@ -115646,8 +115556,8 @@
    "level": "C1",
    "term": "glacial",
    "en": [
-    "freezing, ice-cold, very cold",
-    "icy, very cold"
+    "freezing, ice-cold",
+    "icy, frosty (tone, welcome)"
    ],
    "pos": "adjectif",
    "rank": 6204,
@@ -115656,6 +115566,9 @@
    ],
    "feminine": [
     "glaciale"
+   ],
+   "accept": [
+    "very cold"
    ]
   },
   {
@@ -115726,8 +115639,7 @@
    "term": "infidèle",
    "en": [
     "unfaithful",
-    "adulterous",
-    "unfaithful, inaccurate"
+    "inaccurate"
    ],
    "pos": "adjectif",
    "rank": 6209,
@@ -115738,6 +115650,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "adulterous"
    ]
   },
   {
@@ -115761,8 +115676,8 @@
    "level": "C1",
    "term": "interprète",
    "en": [
-    "interpreter (as opposed to translator)",
-    "interpreter; spokesperson",
+    "interpreter",
+    "spokesperson",
     "performer"
    ],
    "pos": "nom",
@@ -115863,7 +115778,7 @@
    "term": "alléger",
    "en": [
     "to lighten",
-    "to alleviate, relieve",
+    "to alleviate, to relieve",
     "to reduce"
    ],
    "pos": "verbe",
@@ -115906,9 +115821,6 @@
    "synonyms": [
     {
      "term": "grâce"
-    },
-    {
-     "term": "merci"
     }
    ],
    "tags": [
@@ -116372,7 +116284,7 @@
    "level": "C1",
    "term": "focaliser",
    "en": [
-    "to focus; to focalize"
+    "to focus, to focalize"
    ],
    "pos": "verbe",
    "rank": 6246,
@@ -116607,12 +116519,6 @@
      "term": "coucher de soleil"
     },
     {
-     "term": "entre chien et loup"
-    },
-    {
-     "term": "heure du mystère"
-    },
-    {
      "term": "tombée de la nuit"
     }
    ],
@@ -116658,8 +116564,8 @@
    "rank": 6263,
    "examples": [
     {
-     "fr": "je dois repeindre le mur",
-     "en": "I have to repaint the wall"
+     "fr": "Je dois repeindre le mur.",
+     "en": "I have to repaint the wall."
     }
    ],
    "tags": [
@@ -116835,7 +116741,8 @@
      "term": "truc"
     },
     {
-     "term": "machin"
+     "term": "machin",
+     "register": "familier"
     }
    ]
   },
@@ -116927,11 +116834,6 @@
    "pos": "nom",
    "rank": 6277,
    "gender": "m",
-   "antonyms": [
-    {
-     "term": "lent"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -117464,7 +117366,7 @@
    "level": "C1",
    "term": "descendant",
    "en": [
-    "a descendant"
+    "descendant"
    ],
    "pos": "nom",
    "rank": 6309,
@@ -117515,12 +117417,6 @@
    "synonyms": [
     {
      "term": "appât"
-    },
-    {
-     "term": "esche"
-    },
-    {
-     "term": "esque"
     }
    ],
    "tags": [
@@ -117550,7 +117446,7 @@
    "term": "rallumer",
    "en": [
     "to relight",
-    "to rekindle, revive"
+    "to rekindle, to revive"
    ],
    "pos": "verbe",
    "rank": 6313,
@@ -118115,10 +118011,8 @@
    "rank": 6342,
    "synonyms": [
     {
-     "term": "impur"
-    },
-    {
-     "term": "dégueulasse"
+     "term": "dégueulasse",
+     "register": "populaire"
     }
    ],
    "tags": [
@@ -118609,11 +118503,6 @@
    "rank": 6370,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "dommage"
-    }
    ]
   },
   {
@@ -118798,7 +118687,8 @@
    ],
    "synonyms": [
     {
-     "term": "compta"
+     "term": "compta",
+     "register": "familier"
     }
    ]
   },
@@ -118976,10 +118866,8 @@
      "term": "éternité"
     },
     {
-     "term": "perp"
-    },
-    {
-     "term": "perpette"
+     "term": "perpette",
+     "register": "familier"
     }
    ]
   },
@@ -119137,9 +119025,6 @@
    "synonyms": [
     {
      "term": "nul"
-    },
-    {
-     "term": "looseur"
     }
    ]
   },
@@ -119239,7 +119124,8 @@
      "term": "limogeage"
     },
     {
-     "term": "rot"
+     "term": "rot",
+     "register": "familier"
     },
     {
      "term": "éructation"
@@ -119413,8 +119299,7 @@
    "level": "C1",
    "term": "significatif",
    "en": [
-    "significant, important",
-    "meaningful, significant"
+    "significant, meaningful"
    ],
    "pos": "adjectif",
    "rank": 6415,
@@ -119441,6 +119326,9 @@
    ],
    "feminine": [
     "significative"
+   ],
+   "accept": [
+    "important"
    ]
   },
   {
@@ -119576,7 +119464,7 @@
    "level": "C1",
    "term": "facturer",
    "en": [
-    "to charge, invoice, bill"
+    "to charge, to invoice, to bill"
    ],
    "pos": "verbe",
    "rank": 6423,
@@ -119640,14 +119528,6 @@
    "rank": 6426,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "faire le tapin"
-    },
-    {
-     "term": "tapiner"
-    }
    ]
   },
   {
@@ -119722,7 +119602,8 @@
     {
      "term": "bâcler"
     }
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-apprentissage-noun",
@@ -119825,11 +119706,6 @@
    "rank": 6436,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "chébran"
-    }
    ],
    "feminine": [
     "branchée"
@@ -120221,10 +120097,12 @@
      "term": "agacer"
     },
     {
-     "term": "casser les pieds"
+     "term": "casser les pieds",
+     "register": "familier"
     },
     {
-     "term": "embêter"
+     "term": "embêter",
+     "register": "familier"
     },
     {
      "term": "énerver"
@@ -120344,9 +120222,6 @@
    "synonyms": [
     {
      "term": "représentant"
-    },
-    {
-     "term": "truchement"
     }
    ]
   },
@@ -121265,7 +121140,7 @@
    "level": "C1",
    "term": "enrôler",
    "en": [
-    "to enroll, enlist"
+    "to enroll, to enlist"
    ],
    "pos": "verbe",
    "rank": 6515,
@@ -121877,9 +121752,8 @@
    "level": "C1",
    "term": "s'épanouir",
    "en": [
-    "to blossom; to bloom; to flower",
-    "to reveal its qualities",
-    "to thrive, flourish"
+    "to blossom, to bloom, to flower",
+    "to thrive, to flourish"
    ],
    "pos": "verbe",
    "rank": 6550,
@@ -121895,7 +121769,8 @@
    "en": [
     "butt (of a rifle)",
     "stick (hockey, lacrosse), golf club",
-    "crosier"
+    "crosier",
+    "(Québec) lacrosse"
    ],
    "pos": "nom",
    "rank": 6551,
@@ -122440,11 +122315,6 @@
    "pos": "nom",
    "rank": 6583,
    "gender": "mf",
-   "synonyms": [
-    {
-     "term": "démocratique"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -122853,7 +122723,7 @@
    "level": "C1",
    "term": "différencier",
    "en": [
-    "to differentiate, distinguish"
+    "to differentiate, to distinguish"
    ],
    "pos": "verbe",
    "rank": 6609,
@@ -123118,8 +122988,8 @@
    "level": "C1",
    "term": "libéré",
    "en": [
-    "freed, liberated, released",
-    "discharged, freed, released"
+    "freed, released",
+    "liberated"
    ],
    "pos": "adjectif",
    "rank": 6626,
@@ -123255,8 +123125,8 @@
    "level": "C1",
    "term": "absurdité",
    "en": [
-    "absurdity; meaninglessness",
-    "a thing that is absurd"
+    "absurdity, meaninglessness",
+    "nonsense, absurd thing"
    ],
    "pos": "nom",
    "rank": 6634,
@@ -123343,7 +123213,7 @@
    "level": "C1",
    "term": "proclamer",
    "en": [
-    "to proclaim; to declare"
+    "to proclaim, to declare"
    ],
    "pos": "verbe",
    "rank": 6639,
@@ -123467,20 +123337,6 @@
    "pos": "nom",
    "rank": 6647,
    "gender": "f",
-   "synonyms": [
-    {
-     "term": "canardeau"
-    },
-    {
-     "term": "canet"
-    },
-    {
-     "term": "caneton"
-    },
-    {
-     "term": "canetonne"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -123581,9 +123437,6 @@
    "rank": 6653,
    "gender": "f",
    "synonyms": [
-    {
-     "term": "bonace"
-    },
     {
      "term": "calme"
     },
@@ -123901,7 +123754,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-mutiler-verb",
@@ -124602,9 +124456,6 @@
    "rank": 6708,
    "synonyms": [
     {
-     "term": "urbain"
-    },
-    {
      "term": "sophistiqué"
     }
    ],
@@ -124827,8 +124678,8 @@
    "level": "C1",
    "term": "hâter",
    "en": [
-    "to speed up, hasten",
-    "to hurry"
+    "to speed up, to hasten",
+    "(se hâter) to hurry"
    ],
    "pos": "verbe",
    "rank": 6719,
@@ -125471,9 +125322,6 @@
     },
     {
      "term": "ignoble"
-    },
-    {
-     "term": "sacrilège"
     }
    ]
   },
@@ -126067,13 +125915,17 @@
    "level": "C1",
    "term": "frôler",
    "en": [
-    "to brush against, touch, skim, graze, skirt",
-    "to verge on"
+    "to brush against, to skim",
+    "to come close to, to verge on"
    ],
    "pos": "verbe",
    "rank": 6792,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to graze",
+    "to skirt"
    ]
   },
   {
@@ -126542,7 +126394,8 @@
      "term": "décontracté"
     },
     {
-     "term": "relax"
+     "term": "relax",
+     "register": "familier"
     },
     {
      "term": "serein"
@@ -126550,7 +126403,7 @@
    ],
    "antonyms": [
     {
-     "term": "enervé"
+     "term": "énervé"
     },
     {
      "term": "stressé"
@@ -126696,7 +126549,7 @@
    "level": "C1",
    "term": "jumelle",
    "en": [
-    "a female twin",
+    "female twin",
     "(les jumelles) binoculars"
    ],
    "pos": "nom",
@@ -127536,11 +127389,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "aguet"
-    }
    ]
   },
   {
@@ -127679,7 +127527,7 @@
    "level": "C1",
    "term": "papoter",
    "en": [
-    "to chat, chatter"
+    "to chat, to chatter"
    ],
    "pos": "verbe",
    "rank": 6886,
@@ -128402,7 +128250,7 @@
    "level": "C1",
    "term": "coder",
    "en": [
-    "to code; to encode"
+    "to code, to encode"
    ],
    "pos": "verbe",
    "rank": 6927,
@@ -128943,11 +128791,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "déter"
-    }
-   ],
    "feminine": [
     "déterminée"
    ]
@@ -128958,8 +128801,7 @@
    "level": "C1",
    "term": "conservateur",
    "en": [
-    "conservative",
-    "Conservative"
+    "conservative"
    ],
    "pos": "adjectif",
    "rank": 6959,
@@ -129699,8 +129541,7 @@
    ],
    "synonyms": [
     {
-     "term": "travail",
-     "register": "littéraire"
+     "term": "travail"
     }
    ]
   },
@@ -129880,7 +129721,7 @@
    "term": "teindre",
    "en": [
     "to dye",
-    "to tint, tinge"
+    "to tint, to tinge"
    ],
    "pos": "verbe",
    "rank": 7013,
@@ -129894,7 +129735,7 @@
    "level": "C1",
    "term": "courtiser",
    "en": [
-    "to court; to woo"
+    "to court, to woo"
    ],
    "pos": "verbe",
    "rank": 7014,
@@ -130561,17 +130402,6 @@
    ],
    "pos": "adjectif",
    "rank": 7049,
-   "synonyms": [
-    {
-     "term": "cool"
-    },
-    {
-     "term": "bien"
-    },
-    {
-     "term": "classe"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -131148,7 +130978,6 @@
    "level": "C1",
    "term": "fanatique",
    "en": [
-    "fanatic",
     "fanatic, zealot"
    ],
    "pos": "nom",
@@ -131187,7 +131016,7 @@
    "level": "C1",
    "term": "bourgeois",
    "en": [
-    "a member of the middle class",
+    "member of the middle class",
     "bourgeois"
    ],
    "pos": "nom",
@@ -131195,12 +131024,6 @@
    "gender": "mf",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "bourge",
-     "register": "populaire"
-    }
    ],
    "feminine": [
     "bourgeoise"
@@ -131340,11 +131163,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "méchanterie"
-    }
    ]
   },
   {
@@ -131871,7 +131689,7 @@
    "rank": 7122,
    "examples": [
     {
-     "fr": "Elle souffre d'une maladie chronique",
+     "fr": "Elle souffre d'une maladie chronique.",
      "en": "She suffers from a chronic illness."
     }
    ],
@@ -132284,13 +132102,15 @@
    "level": "C1",
    "term": "empocher",
    "en": [
-    "to pocket",
-    "to pocket, to rake in, to earn"
+    "to pocket, to rake in"
    ],
    "pos": "verbe",
    "rank": 7145,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to earn"
    ]
   },
   {
@@ -132356,8 +132176,8 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "Il s'est placé sous la sauvegarde de la justice",
-     "en": "He placed himself under the safeguard of justice."
+     "fr": "Il s'est placé sous la sauvegarde de la justice.",
+     "en": "He placed himself under the safeguard of the courts."
     }
    ],
    "tags": [
@@ -132934,17 +132754,14 @@
    "level": "C1",
    "term": "adultère",
    "en": [
-    "adultery",
-    "adulterer"
+    "(le) adultery",
+    "adulterer, adulteress (dated)"
    ],
    "pos": "nom",
    "rank": 7183,
    "gender": "mf",
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "adulteress"
    ]
   },
   {
@@ -133219,7 +133036,8 @@
      "term": "farce"
     },
     {
-     "term": "intox"
+     "term": "intox",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -133581,13 +133399,14 @@
    ],
    "pos": "nom",
    "rank": 7218,
-   "gender": "m",
+   "gender": "mpl",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "sit-up"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-hamster-noun",
@@ -133890,7 +133709,8 @@
    "level": "C1",
    "term": "valide",
    "en": [
-    "valid"
+    "valid",
+    "fit, able-bodied"
    ],
    "pos": "adjectif",
    "rank": 7235,
@@ -134685,7 +134505,7 @@
    "level": "C1",
    "term": "sceptique",
    "en": [
-    "sceptical (British), skeptical (American)"
+    "sceptical"
    ],
    "pos": "adjectif",
    "rank": 7282,
@@ -134782,11 +134602,6 @@
    "rank": 7288,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "rudoyer"
-    }
    ],
    "accept": [
     "to butcher"
@@ -134964,11 +134779,6 @@
    "rank": 7297,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "excentré"
-    }
    ]
   },
   {
@@ -135017,12 +134827,15 @@
    "level": "C1",
    "term": "agripper",
    "en": [
-    "to grip, grab, cling on to, grab hold of"
+    "to grip, to grab, to cling on to"
    ],
    "pos": "verbe",
    "rank": 7300,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to grab hold of"
    ]
   },
   {
@@ -135517,10 +135330,8 @@
      "term": "claque"
     },
     {
-     "term": "talmouse"
-    },
-    {
-     "term": "torgnole"
+     "term": "torgnole",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -135533,7 +135344,7 @@
    "level": "C1",
    "term": "accourir",
    "en": [
-    "to rush up, run up, hurry"
+    "to rush up, to run up, to hurry over"
    ],
    "pos": "verbe",
    "rank": 7328,
@@ -135973,7 +135784,7 @@
    "level": "C1",
    "term": "prospérer",
    "en": [
-    "to thrive, prosper"
+    "to thrive, to prosper"
    ],
    "pos": "verbe",
    "rank": 7355,
@@ -136164,7 +135975,7 @@
    "level": "C1",
    "term": "déboucher",
    "en": [
-    "to unblock; to clear",
+    "to unblock, to clear",
     "to uncork (a bottle)",
     "to lead (somewhere), to come out (somewhere)"
    ],
@@ -136202,7 +136013,7 @@
    "level": "C1",
    "term": "déverrouiller",
    "en": [
-    "to unlock, unbolt, unfasten"
+    "to unlock, to unbolt, to unfasten"
    ],
    "pos": "verbe",
    "rank": 7369,
@@ -136246,7 +136057,7 @@
    "level": "C1",
    "term": "marmonner",
    "en": [
-    "to murmur, mumble"
+    "to murmur, to mumble"
    ],
    "pos": "verbe",
    "rank": 7372,
@@ -136467,11 +136278,6 @@
    "register": "populaire",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "fabriquer"
-    }
    ]
   },
   {
@@ -136792,7 +136598,7 @@
    "level": "C1",
    "term": "stipuler",
    "en": [
-    "to specify, stipulate"
+    "to stipulate, to specify"
    ],
    "pos": "verbe",
    "rank": 7403,
@@ -136882,12 +136688,15 @@
    "level": "C1",
    "term": "acclamer",
    "en": [
-    "to acclaim, applaud (to shout applause)"
+    "to cheer, to acclaim"
    ],
    "pos": "verbe",
    "rank": 7409,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to applaud"
    ]
   },
   {
@@ -137195,7 +137004,8 @@
    "register": "familier",
    "synonyms": [
     {
-     "term": "culotté"
+     "term": "culotté",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -137676,7 +137486,7 @@
    "level": "C1",
    "term": "horde",
    "en": [
-    "a horde"
+    "horde"
    ],
    "pos": "nom",
    "rank": 7455,
@@ -138381,7 +138191,7 @@
    "level": "C1",
    "term": "bercer",
    "en": [
-    "to cradle; to rock"
+    "to cradle, to rock"
    ],
    "pos": "verbe",
    "rank": 7495,
@@ -138457,7 +138267,7 @@
    "level": "C1",
    "term": "amasser",
    "en": [
-    "to amass; to gather up",
+    "to amass, to gather up",
     "to accumulate, to build up"
    ],
    "pos": "verbe",
@@ -139389,11 +139199,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "belluaire"
-    }
    ]
   },
   {
@@ -139507,8 +139312,8 @@
    "term": "battant",
    "en": [
     "fighter, go-getter",
-    "leaf (of a door, a window)",
-    "clapper (of a bell)"
+    "(le) leaf (of a door, a window)",
+    "(le) clapper (of a bell)"
    ],
    "pos": "nom",
    "rank": 7560,
@@ -139989,7 +139794,8 @@
    "rank": 7586,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-frayer-verb",
@@ -140421,7 +140227,7 @@
    "term": "formuler",
    "en": [
     "to formulate",
-    "to express; to word, to put into words"
+    "to express, to word, to put into words"
    ],
    "pos": "verbe",
    "rank": 7612,
@@ -141241,7 +141047,7 @@
    "level": "C1",
    "term": "diva",
    "en": [
-    "a diva"
+    "diva"
    ],
    "pos": "nom",
    "rank": 7658,
@@ -141461,7 +141267,7 @@
    "level": "C1",
    "term": "narcotique",
    "en": [
-    "a narcotic"
+    "narcotic"
    ],
    "pos": "nom",
    "rank": 7671,
@@ -141550,7 +141356,8 @@
      "term": "répugnant"
     },
     {
-     "term": "dégueulasse"
+     "term": "dégueulasse",
+     "register": "populaire"
     },
     {
      "term": "immonde"
@@ -141746,8 +141553,7 @@
    "level": "C1",
    "term": "raccourcir",
    "en": [
-    "to shorten (to make shorter)",
-    "to shorten (to get shorter)"
+    "to shorten, to get shorter"
    ],
    "pos": "verbe",
    "rank": 7688,
@@ -141973,8 +141779,7 @@
    ],
    "synonyms": [
     {
-     "term": "auto",
-     "register": "familier"
+     "term": "auto"
     },
     {
      "term": "bagnole",
@@ -141988,6 +141793,7 @@
     },
     {
      "term": "char",
+     "register": "familier",
      "region": "qc"
     }
    ]
@@ -142227,7 +142033,7 @@
    ],
    "synonyms": [
     {
-     "term": "disparaitre"
+     "term": "disparaître"
     }
    ],
    "accept": [
@@ -142388,7 +142194,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-forage-noun",
@@ -143741,7 +143548,8 @@
     {
      "term": "zigouiller"
     }
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-stone-adj",
@@ -143789,7 +143597,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-vanne-noun",
@@ -144117,7 +143926,7 @@
    "en": [
     "curator (of a museum)",
     "conservative",
-    "preservative (in food)"
+    "(le) preservative (in food)"
    ],
    "pos": "nom",
    "rank": 7824,
@@ -144165,10 +143974,10 @@
    "id": "lx-traine-noun",
    "type": "word",
    "level": "C1",
-   "term": "traine",
+   "term": "traîne",
    "en": [
     "train (of a dress)",
-    "(à la traine) lagging behind"
+    "(à la traîne) lagging behind"
    ],
    "pos": "nom",
    "rank": 7827,
@@ -144810,7 +144619,7 @@
    "level": "C1",
    "term": "décréter",
    "en": [
-    "to order, decree",
+    "to order, to decree",
     "to declare (a state of emergency)"
    ],
    "pos": "verbe",
@@ -144975,7 +144784,7 @@
    "level": "C1",
    "term": "joujou",
    "en": [
-    "a toy; a plaything"
+    "toy, plaything"
    ],
    "pos": "nom",
    "rank": 7876,
@@ -145003,7 +144812,8 @@
      "term": "bête à feu"
     },
     {
-     "term": "mouche à feu"
+     "term": "mouche à feu",
+     "region": "qc"
     }
    ]
   },
@@ -145547,11 +145357,6 @@
    ],
    "pos": "adjectif",
    "rank": 7909,
-   "synonyms": [
-    {
-     "term": "sauvage"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -146025,11 +145830,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "trou de balle"
-    }
    ]
   },
   {
@@ -146038,7 +145838,7 @@
    "level": "C1",
    "term": "capituler",
    "en": [
-    "to surrender; to capitulate"
+    "to surrender, to capitulate"
    ],
    "pos": "verbe",
    "rank": 7940,
@@ -146095,7 +145895,8 @@
      "term": "détoxification"
     },
     {
-     "term": "désintox"
+     "term": "désintox",
+     "register": "familier"
     }
    ],
    "antonyms": [
@@ -146231,7 +146032,8 @@
    ],
    "accept": [
     "hitch"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-infime-adj",
@@ -147391,7 +147193,7 @@
    "level": "C1",
    "term": "manœuvrer",
    "en": [
-    "to maneuver"
+    "to manoeuvre"
    ],
    "pos": "verbe",
    "rank": 7868,
@@ -147631,8 +147433,8 @@
    "rank": 8023,
    "examples": [
     {
-     "fr": "Un jeu enfantin",
-     "en": "A game for children."
+     "fr": "un jeu enfantin",
+     "en": "a children's game"
     }
    ],
    "tags": [
@@ -148122,7 +147924,8 @@
    ],
    "synonyms": [
     {
-     "term": "réa"
+     "term": "réa",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -149005,9 +148808,9 @@
    "level": "C1",
    "term": "ranimer",
    "en": [
-    "to revive",
-    "to animate",
-    "to motivate, to rally (troops)"
+    "to revive, to bring round",
+    "to rekindle (a fire, a feeling)",
+    "to rally (troops)"
    ],
    "pos": "verbe",
    "rank": 8100,
@@ -149766,11 +149569,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "zonzonnement"
-    }
    ]
   },
   {
@@ -150089,7 +149887,7 @@
    "level": "C1",
    "term": "castrer",
    "en": [
-    "to castrate, neuter"
+    "to castrate, to neuter"
    ],
    "pos": "verbe",
    "rank": 8166,
@@ -150253,7 +150051,8 @@
    "gender": "f",
    "synonyms": [
     {
-     "term": "fixette"
+     "term": "fixette",
+     "register": "familier"
     },
     {
      "term": "obsession"
@@ -150499,8 +150298,7 @@
    "level": "C1",
    "term": "maréchal",
    "en": [
-    "marshal",
-    "military rank, usually ranking above general"
+    "marshal"
    ],
    "pos": "nom",
    "rank": 8190,
@@ -150579,11 +150377,6 @@
    "rank": 8197,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "id."
-    }
    ]
   },
   {
@@ -150825,11 +150618,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "brayette"
-    }
    ]
   },
   {
@@ -151505,7 +151293,7 @@
    "level": "C1",
    "term": "crypte",
    "en": [
-    "a crypt"
+    "crypt"
    ],
    "pos": "nom",
    "rank": 8254,
@@ -152124,8 +151912,8 @@
    "level": "C1",
    "term": "déluge",
    "en": [
-    "the Deluge, the Flood",
-    "deluge"
+    "deluge, downpour",
+    "(le Déluge) the Flood"
    ],
    "pos": "nom",
    "rank": 8293,
@@ -152401,7 +152189,7 @@
    "level": "C1",
    "term": "s'éprendre",
    "en": [
-    "to become enamoured with, fall in love with"
+    "to become enamoured with, to fall in love with"
    ],
    "pos": "verbe",
    "rank": 8309,
@@ -152658,15 +152446,13 @@
    "level": "C1",
    "term": "brailler",
    "en": [
-    "to bawl, to yell, to holler"
+    "to bawl, to yell, to holler",
+    "(Québec, informal) to cry, to weep"
    ],
    "pos": "verbe",
    "rank": 8325,
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "to weep"
    ]
   },
   {
@@ -152759,7 +152545,7 @@
    "level": "C1",
    "term": "piercing",
    "en": [
-    "a piercing"
+    "piercing"
    ],
    "pos": "nom",
    "rank": 8331,
@@ -153026,7 +152812,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "littéraire"
   },
   {
    "id": "lx-popcorn-noun",
@@ -154052,7 +153839,7 @@
    "level": "C1",
    "term": "clavicule",
    "en": [
-    "clavicle"
+    "collarbone, clavicle"
    ],
    "pos": "nom",
    "rank": 8412,
@@ -154181,7 +153968,7 @@
    "level": "C1",
    "term": "appâter",
    "en": [
-    "to bait, lure"
+    "to bait, to lure"
    ],
    "pos": "verbe",
    "rank": 8419,
@@ -154324,7 +154111,8 @@
    "rank": 8428,
    "synonyms": [
     {
-     "term": "déboussoler"
+     "term": "déboussoler",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -154523,7 +154311,7 @@
    "examples": [
     {
      "fr": "un tyran sanguinaire",
-     "en": "A bloodthirsty tyrant"
+     "en": "a bloodthirsty tyrant"
     }
    ],
    "tags": [
@@ -154681,13 +154469,14 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Son discours, c’est un blabla prétentieux pour présenter des banalités.",
-     "en": "His speech is a pretentious blah to present banalities."
+     "fr": "Son discours, c'est un blabla prétentieux pour présenter des banalités.",
+     "en": "His speech is just pretentious waffle, dressing up platitudes."
     }
    ],
    "synonyms": [
     {
-     "term": "baratin"
+     "term": "baratin",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -154748,7 +154537,7 @@
    ],
    "synonyms": [
     {
-     "term": "boite de nuit"
+     "term": "boîte de nuit"
     },
     {
      "term": "discothèque"
@@ -154851,7 +154640,8 @@
    ],
    "accept": [
     "tittle-tattle"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-endurcir-verb",
@@ -155248,7 +155038,7 @@
    "level": "C1",
    "term": "instaurer",
    "en": [
-    "to set up; to establish"
+    "to set up, to establish"
    ],
    "pos": "verbe",
    "rank": 8482,
@@ -155486,8 +155276,8 @@
    "rank": 8495,
    "examples": [
     {
-     "fr": "Mon ordinateur portable remarche",
-     "en": "my laptop computer is working again"
+     "fr": "Mon ordinateur portable remarche.",
+     "en": "My laptop is working again."
     }
    ],
    "tags": [
@@ -155713,9 +155503,6 @@
     },
     {
      "term": "téton"
-    },
-    {
-     "term": "tette"
     }
    ],
    "tags": [
@@ -155896,14 +155683,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "anonymie"
-    },
-    {
-     "term": "anonymité"
-    }
    ]
   },
   {
@@ -155979,7 +155758,8 @@
    "level": "C1",
    "term": "adverse",
    "en": [
-    "adverse"
+    "opposing (l'équipe adverse: the opposing team)",
+    "adverse, hostile"
    ],
    "pos": "adjectif",
    "rank": 8522,
@@ -156024,15 +155804,11 @@
    "term": "orthodoxe",
    "en": [
     "orthodox",
-    "Orthodox",
-    "orthodox (person)"
+    "Orthodox (Church)"
    ],
    "pos": "adjectif",
    "rank": 8525,
    "antonyms": [
-    {
-     "term": "déviationniste"
-    },
     {
      "term": "hétérodoxe"
     }
@@ -156058,10 +155834,12 @@
    ],
    "synonyms": [
     {
-     "term": "crâneur"
+     "term": "crâneur",
+     "register": "familier"
     },
     {
-     "term": "frimeur"
+     "term": "frimeur",
+     "register": "familier"
     }
    ],
    "feminine": [
@@ -156219,7 +155997,8 @@
    ],
    "synonyms": [
     {
-     "term": "pisse-froid"
+     "term": "pisse-froid",
+     "register": "familier"
     }
    ]
   },
@@ -156390,10 +156169,6 @@
    ],
    "synonyms": [
     {
-     "term": "silencieux",
-     "region": "qc"
-    },
-    {
      "term": "pot d'échappement"
     }
    ],
@@ -156453,8 +156228,8 @@
    "rank": 8552,
    "examples": [
     {
-     "fr": "latin médiéval",
-     "en": "Medieval Latin"
+     "fr": "le latin médiéval",
+     "en": "medieval Latin"
     }
    ],
    "tags": [
@@ -156709,7 +156484,7 @@
    "level": "C1",
    "term": "récapituler",
    "en": [
-    "to recapitulate, sum up"
+    "to recapitulate, to sum up"
    ],
    "pos": "verbe",
    "rank": 8566,
@@ -157191,7 +156966,7 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "supplice de la goutte d'eau",
+     "fr": "le supplice de la goutte d'eau",
      "en": "Chinese water torture"
     }
    ],
@@ -157479,7 +157254,7 @@
    "level": "C1",
    "term": "se lamenter",
    "en": [
-    "to lament; to bewail; to bemoan"
+    "to lament, to bewail, to bemoan"
    ],
    "pos": "verbe",
    "rank": 8612,
@@ -157717,7 +157492,8 @@
    ],
    "synonyms": [
     {
-     "term": "prono"
+     "term": "prono",
+     "register": "familier"
     }
    ]
   },
@@ -157858,7 +157634,7 @@
    "level": "C1",
    "term": "spécialisé",
    "en": [
-    "specialized, specialised"
+    "specialised"
    ],
    "pos": "adjectif",
    "rank": 8636,
@@ -158415,12 +158191,6 @@
    ],
    "synonyms": [
     {
-     "term": "hallucinogène"
-    },
-    {
-     "term": "hallucinatoire"
-    },
-    {
      "term": "ahurissant"
     }
    ],
@@ -158565,11 +158335,6 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "gore"
-    }
    ],
    "accept": [
     "grungy",
@@ -158780,7 +158545,7 @@
    "level": "C2",
    "term": "klingon",
    "en": [
-    "the Klingon language"
+    "Klingon (language)"
    ],
    "pos": "nom",
    "rank": 8694,
@@ -158975,11 +158740,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "serrant"
-    }
-   ],
    "feminine": [
     "moulante"
    ]
@@ -158997,12 +158757,6 @@
    "rank": 8709,
    "gender": "m",
    "synonyms": [
-    {
-     "term": "fillâtre"
-    },
-    {
-     "term": "filsâtre"
-    },
     {
      "term": "gendre"
     }
@@ -159069,8 +158823,7 @@
    "level": "C1",
    "term": "imbattable",
    "en": [
-    "unbeatable, invincible",
-    "unbeatable"
+    "unbeatable, invincible"
    ],
    "pos": "adjectif",
    "rank": 8714,
@@ -159328,7 +159081,7 @@
    "level": "C1",
    "term": "rouble",
    "en": [
-    "ruble"
+    "rouble"
    ],
    "pos": "nom",
    "rank": 8728,
@@ -159377,7 +159130,7 @@
    "level": "C1",
    "term": "daigner",
    "en": [
-    "to deign, condescend"
+    "to deign, to condescend"
    ],
    "pos": "verbe",
    "rank": 8731,
@@ -159408,7 +159161,7 @@
    "en": [
     "(informal) kiddo, darling",
     "(informal) young thug",
-    "spitz, Pomeranian (dog)"
+    "(le) spitz, Pomeranian (dog)"
    ],
    "pos": "nom",
    "rank": 8734,
@@ -160190,7 +159943,7 @@
    "level": "C1",
    "term": "assécher",
    "en": [
-    "to dry out; to dry"
+    "to dry out, to dry"
    ],
    "pos": "verbe",
    "rank": 8780,
@@ -160226,7 +159979,7 @@
    "level": "C1",
    "term": "brutaliser",
    "en": [
-    "to ill-treat, brutalise"
+    "to ill-treat, to brutalise"
    ],
    "pos": "verbe",
    "rank": 8782,
@@ -160252,11 +160005,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "inculpé"
-    }
    ],
    "feminine": [
     "défenderesse"
@@ -160290,7 +160038,7 @@
    "level": "C1",
    "term": "expier",
    "en": [
-    "to expiate, to make amends for, atone for"
+    "to expiate, to make amends for, to atone for"
    ],
    "pos": "verbe",
    "rank": 8786,
@@ -160304,7 +160052,7 @@
    "level": "C1",
    "term": "forer",
    "en": [
-    "to bore; to drill (to make a hole)"
+    "to bore, to drill (to make a hole)"
    ],
    "pos": "verbe",
    "rank": 8787,
@@ -162752,9 +162500,6 @@
      "term": "maquereau"
     },
     {
-     "term": "mac"
-    },
-    {
      "term": "proxénète"
     }
    ],
@@ -162932,7 +162677,7 @@
    "level": "C1",
    "term": "longer",
    "en": [
-    "to walk along, run along"
+    "to walk along, to run along"
    ],
    "pos": "verbe",
    "rank": 8957,
@@ -163065,7 +162810,8 @@
    ],
    "synonyms": [
     {
-     "term": "charlot"
+     "term": "charlot",
+     "register": "familier"
     }
    ],
    "accept": [
@@ -163339,7 +163085,8 @@
    ],
    "accept": [
     "scheme"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-peigner-verb",
@@ -163741,9 +163488,6 @@
    ],
    "antonyms": [
     {
-     "term": "aléthonyme"
-    },
-    {
      "term": "orthonyme"
     }
    ],
@@ -163815,11 +163559,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "pondaison"
-    }
    ]
   },
   {
@@ -163907,7 +163646,8 @@
      "term": "salement"
     },
     {
-     "term": "vachement"
+     "term": "vachement",
+     "register": "familier"
     }
    ],
    "accept": [
@@ -164149,8 +163889,8 @@
    "level": "C1",
    "term": "ternir",
    "en": [
-    "to tarnish (metal), fade (material)",
-    "to tarnish (reputation etc.)"
+    "to tarnish",
+    "to fade (material)"
    ],
    "pos": "verbe",
    "rank": 9032,
@@ -164728,7 +164468,8 @@
    "rank": 9065,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "littéraire"
   },
   {
    "id": "lx-engraisser-verb",
@@ -165078,8 +164819,8 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "Il vint à la rescousse de la princesse",
-     "en": "He came to the princess' rescue"
+     "fr": "Il vint à la rescousse de la princesse.",
+     "en": "He came to the princess's rescue."
     },
     {
      "fr": "appeler quelqu'un à la rescousse",
@@ -165261,12 +165002,15 @@
    "level": "C1",
    "term": "se réincarner",
    "en": [
-    "to reincarnate (to be reincarnated)"
+    "to be reincarnated"
    ],
    "pos": "verbe",
    "rank": 9097,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to reincarnate"
    ]
   },
   {
@@ -165854,7 +165598,7 @@
    "level": "C1",
    "term": "rapatrier",
    "en": [
-    "to repatriate; to send home"
+    "to repatriate, to send home"
    ],
    "pos": "verbe",
    "rank": 9132,
@@ -165883,7 +165627,7 @@
    "level": "C1",
    "term": "boomer",
    "en": [
-    "a baby boomer"
+    "baby boomer"
    ],
    "pos": "nom",
    "rank": 9134,
@@ -166313,11 +166057,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "smaragdin"
-    }
    ]
   },
   {
@@ -166716,10 +166455,10 @@
    "rank": 9182,
    "synonyms": [
     {
-     "term": "planter"
+     "term": "se planter"
     },
     {
-     "term": "tromper"
+     "term": "se tromper"
     }
    ],
    "tags": [
@@ -166737,7 +166476,7 @@
    "level": "C1",
    "term": "pancréas",
    "en": [
-    "the pancreas"
+    "pancreas"
    ],
    "pos": "nom",
    "rank": 9183,
@@ -166977,9 +166716,6 @@
      "term": "se noircir"
     },
     {
-     "term": "se bourrer la gueule"
-    },
-    {
      "term": "se souler"
     }
    ]
@@ -167126,7 +166862,7 @@
    "level": "C1",
    "term": "œdème",
    "en": [
-    "edema, oedema"
+    "oedema"
    ],
    "pos": "nom",
    "rank": 9206,
@@ -167306,7 +167042,7 @@
    "level": "C1",
    "term": "récré",
    "en": [
-    "(US) recess, (UK) break"
+    "break (UK), recess (US)"
    ],
    "pos": "nom",
    "rank": 9218,
@@ -167541,7 +167277,7 @@
    "level": "C1",
    "term": "écrabouiller",
    "en": [
-    "to squash, crush"
+    "to squash, to crush"
    ],
    "pos": "verbe",
    "rank": 9233,
@@ -167632,7 +167368,8 @@
    ],
    "synonyms": [
     {
-     "term": "indic"
+     "term": "indic",
+     "register": "familier"
     }
    ],
    "accept": [
@@ -167813,7 +167550,7 @@
    "level": "C1",
    "term": "défigurer",
    "en": [
-    "to disfigure; to deform"
+    "to disfigure, to deform"
    ],
    "pos": "verbe",
    "rank": 9249,
@@ -167943,7 +167680,7 @@
    "level": "C1",
    "term": "surplus",
    "en": [
-    "a surplus"
+    "surplus"
    ],
    "pos": "nom",
    "rank": 9257,
@@ -168077,7 +167814,7 @@
    "level": "C1",
    "term": "ré",
    "en": [
-    "re, the note 'D'"
+    "D (musical note), re"
    ],
    "pos": "nom",
    "rank": 9265,
@@ -168160,9 +167897,6 @@
    ],
    "synonyms": [
     {
-     "term": "spermer"
-    },
-    {
      "term": "gicler"
     }
    ]
@@ -168212,9 +167946,6 @@
    "synonyms": [
     {
      "term": "pâture"
-    },
-    {
-     "term": "savanne"
     }
    ],
    "tags": [
@@ -168346,11 +168077,6 @@
    "gender": "mf",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "cmdre"
-    }
    ]
   },
   {
@@ -168753,7 +168479,7 @@
    "level": "C1",
    "term": "senior",
    "en": [
-    "senior, older person (over 50 or 60)",
+    "senior, older person",
     "senior (in sport)"
    ],
    "pos": "nom",
@@ -168831,7 +168557,9 @@
      "term": "routier"
     },
     {
-     "term": "truckeur"
+     "term": "truckeur",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -168846,7 +168574,6 @@
    ],
    "pos": "adjectif",
    "rank": 9313,
-   "register": "familier",
    "synonyms": [
     {
      "term": "adorable"
@@ -169162,12 +168889,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "morbaque",
-     "register": "populaire"
-    }
-   ],
    "accept": [
     "crabs",
     "pubic lice"
@@ -169434,7 +169155,7 @@
    "level": "C1",
    "term": "sermonner",
    "en": [
-    "to lecture, sermonise"
+    "to lecture, to sermonise"
    ],
    "pos": "verbe",
    "rank": 9345,
@@ -170135,10 +169856,8 @@
    ],
    "synonyms": [
     {
-     "term": "toxico"
-    },
-    {
-     "term": "tox"
+     "term": "toxico",
+     "register": "familier"
     }
    ]
   },
@@ -170188,7 +169907,8 @@
    "rank": 9389,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "littéraire"
   },
   {
    "id": "lx-conformer-verb",
@@ -170452,8 +170172,8 @@
    "level": "C1",
    "term": "dompter",
    "en": [
-    "to tame (a wild animal), break in (a horse)",
-    "to tame, to subdue, to suppress"
+    "to tame (a wild animal), to break in (a horse)",
+    "to subdue, to suppress"
    ],
    "pos": "verbe",
    "rank": 9406,
@@ -170575,7 +170295,7 @@
    "level": "C1",
    "term": "resplendissant",
    "en": [
-    "glimmering, gleaming, beaming, sparkling"
+    "radiant, resplendent"
    ],
    "pos": "adjectif",
    "rank": 9412,
@@ -170584,6 +170304,11 @@
    ],
    "feminine": [
     "resplendissante"
+   ],
+   "accept": [
+    "gleaming",
+    "sparkling",
+    "beaming"
    ]
   },
   {
@@ -171243,14 +170968,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "phrase d'accroche"
-    },
-    {
-     "term": "phrase d'approche"
-    }
    ]
   },
   {
@@ -171550,7 +171267,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-bafouer-verb",
@@ -171657,7 +171375,7 @@
    "level": "C1",
    "term": "agoniser",
    "en": [
-    "to be dying (slowly); to be at death's door",
+    "to be dying (slowly), to be at death's door",
     "to be in one's death throes"
    ],
    "pos": "verbe",
@@ -171823,7 +171541,7 @@
    "level": "C1",
    "term": "assaillir",
    "en": [
-    "to assail; to assault; to attack"
+    "to assail, to assault, to attack"
    ],
    "pos": "verbe",
    "rank": 9488,
@@ -171989,7 +171707,7 @@
    "level": "C1",
    "term": "réexaminer",
    "en": [
-    "to reexamine"
+    "to re-examine"
    ],
    "pos": "verbe",
    "rank": 9498,
@@ -172338,7 +172056,7 @@
    "level": "C1",
    "term": "scintiller",
    "en": [
-    "to sparkle, twinkle"
+    "to sparkle, to twinkle"
    ],
    "pos": "verbe",
    "rank": 9517,
@@ -172543,7 +172261,8 @@
    ],
    "accept": [
     "savings"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-persecution-noun",
@@ -173369,7 +173088,7 @@
    "level": "C1",
    "term": "alchimiste",
    "en": [
-    "an alchemist; one who practices alchemy"
+    "alchemist"
    ],
    "pos": "nom",
    "rank": 9580,
@@ -173483,7 +173202,7 @@
    "level": "C1",
    "term": "assombrir",
    "en": [
-    "to darken, make gloomy"
+    "to darken, to make gloomy"
    ],
    "pos": "verbe",
    "rank": 9586,
@@ -174219,7 +173938,7 @@
    "level": "C1",
    "term": "pare-chocs",
    "en": [
-    "bumper (UK), fender (US)"
+    "bumper"
    ],
    "pos": "nom",
    "rank": 9631,
@@ -174390,7 +174109,7 @@
    "level": "C1",
    "term": "dorloter",
    "en": [
-    "to pamper, cosset"
+    "to pamper, to cosset"
    ],
    "pos": "verbe",
    "rank": 9641,
@@ -174652,7 +174371,6 @@
    "pos": "nom",
    "rank": 9657,
    "gender": "f",
-   "register": "familier",
    "tags": [
     "fréquence"
    ],
@@ -175021,7 +174739,7 @@
    "level": "C1",
    "term": "torrent",
    "en": [
-    "a torrent"
+    "torrent"
    ],
    "pos": "nom",
    "rank": 9678,
@@ -175154,14 +174872,6 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "essentiel"
-    },
-    {
-     "term": "impératif"
-    }
    ]
   },
   {
@@ -175748,9 +175458,6 @@
    "synonyms": [
     {
      "term": "carpette"
-    },
-    {
-     "term": "mou"
     }
    ],
    "tags": [
@@ -175865,11 +175572,6 @@
    "rank": 9727,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "monter à la tête"
-    }
    ],
    "accept": [
     "to persist in"
@@ -176026,9 +175728,6 @@
     },
     {
      "term": "gerber"
-    },
-    {
-     "term": "débequeter"
     }
    ],
    "tags": [
@@ -176617,7 +176316,7 @@
    "level": "C1",
    "term": "transgresser",
    "en": [
-    "to transgress, infringe (a rule)"
+    "to transgress, to infringe (a rule)"
    ],
    "pos": "verbe",
    "rank": 9778,
@@ -177169,7 +176868,8 @@
    "gender": "m",
    "synonyms": [
     {
-     "term": "rétro"
+     "term": "rétro",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -177221,7 +176921,7 @@
    "level": "C1",
    "term": "assouvir",
    "en": [
-    "to satisfy, assuage (hunger, passion, etc.)"
+    "to satisfy, to assuage (hunger, passion, etc.)"
    ],
    "pos": "verbe",
    "rank": 9813,
@@ -178699,7 +178399,7 @@
    "level": "C1",
    "term": "assiéger",
    "en": [
-    "to besiege; to lay siege to"
+    "to besiege, to lay siege to"
    ],
    "pos": "verbe",
    "rank": 9896,
@@ -178913,8 +178613,7 @@
    "level": "C1",
    "term": "frisbee",
    "en": [
-    "Frisbee",
-    "Frisbee (sport)"
+    "Frisbee"
    ],
    "pos": "nom",
    "rank": 9910,
@@ -178924,7 +178623,7 @@
    ],
    "synonyms": [
     {
-     "term": "disque-volant"
+     "term": "disque volant"
     }
    ]
   },
@@ -179774,11 +179473,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "balestrille"
-    }
    ]
   },
   {
@@ -179846,7 +179540,8 @@
    "level": "C1",
    "term": "maki",
    "en": [
-    "maki"
+    "maki (sushi)",
+    "lemur (maki catta: ring-tailed lemur)"
    ],
    "pos": "nom",
    "rank": 9965,
@@ -180089,7 +179784,8 @@
    ],
    "synonyms": [
     {
-     "term": "bigler"
+     "term": "bigler",
+     "register": "familier"
     }
    ]
   },
@@ -180613,15 +180309,6 @@
    "synonyms": [
     {
      "term": "mini-fourgon"
-    },
-    {
-     "term": "minifourgon"
-    },
-    {
-     "term": "mini-fourgonnette"
-    },
-    {
-     "term": "minifourgonnette"
     }
    ],
    "accept": [
@@ -181326,7 +181013,7 @@
    "level": "C1",
    "term": "outrepasser",
    "en": [
-    "to go beyond, exceed, overstep"
+    "to go beyond, to exceed, to overstep"
    ],
    "pos": "verbe",
    "rank": 10058,
@@ -181384,11 +181071,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "débaucheur"
-    }
-   ],
    "feminine": [
     "séductrice"
    ]
@@ -181441,7 +181123,7 @@
    "level": "C1",
    "term": "teinter",
    "en": [
-    "to tint; to color"
+    "to tint, to color"
    ],
    "pos": "verbe",
    "rank": 10064,
@@ -181464,7 +181146,8 @@
    "gender": "f",
    "synonyms": [
     {
-     "term": "raclée"
+     "term": "raclée",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -182140,11 +181823,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "azotate"
-    }
    ]
   },
   {
@@ -182227,7 +181905,7 @@
    "level": "C1",
    "term": "extrémiste",
    "en": [
-    "an extremist"
+    "extremist"
    ],
    "pos": "nom",
    "rank": 10114,
@@ -182291,7 +181969,7 @@
    "level": "C1",
    "term": "perpétrer",
    "en": [
-    "to commit, perpetrate (a crime)"
+    "to commit, to perpetrate (a crime)"
    ],
    "pos": "verbe",
    "rank": 10119,
@@ -182314,12 +181992,12 @@
    "register": "familier",
    "examples": [
     {
-     "fr": "je peux avoir du rab ?",
+     "fr": "Je peux avoir du rab ?",
      "en": "Can I get some more (food)?"
     },
     {
-     "fr": "il a faim, file lui un peu de rab",
-     "en": "he's hungry, give him a little extra food"
+     "fr": "Il a faim, file-lui un peu de rab.",
+     "en": "He's hungry, give him a little extra food."
     }
    ],
    "tags": [
@@ -182485,7 +182163,7 @@
    "term": "sautiller",
    "en": [
     "to hop (make small jumps)",
-    "to skip; to bound"
+    "to skip, to bound"
    ],
    "pos": "verbe",
    "rank": 10131,
@@ -182815,7 +182493,8 @@
      "term": "impressionnant"
     },
     {
-     "term": "épatant"
+     "term": "épatant",
+     "register": "familier"
     },
     {
      "term": "sidérant"
@@ -183628,7 +183307,7 @@
    "term": "ruminer",
    "en": [
     "to ruminate (to chew the cud)",
-    "to ponder, turn over, chew over (in one's mind)"
+    "to ponder, to turn over, to chew over (in one's mind)"
    ],
    "pos": "verbe",
    "rank": 10197,
@@ -183819,18 +183498,13 @@
    "level": "C1",
    "term": "porte-avions",
    "en": [
-    "aircraft carrier, a type of warship"
+    "aircraft carrier"
    ],
    "pos": "nom",
    "rank": 10209,
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "PA"
-    }
    ]
   },
   {
@@ -183848,7 +183522,8 @@
    ],
    "accept": [
     "bananas"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-report-noun",
@@ -184365,7 +184040,7 @@
    "level": "C1",
    "term": "transparence",
    "en": [
-    "transparence, transparency"
+    "transparency"
    ],
    "pos": "nom",
    "rank": 10243,
@@ -184788,7 +184463,7 @@
    "level": "C1",
    "term": "londonien",
    "en": [
-    "of/from London"
+    "London, of London"
    ],
    "pos": "adjectif",
    "rank": 10268,
@@ -184811,11 +184486,6 @@
    "pos": "nom",
    "rank": 10269,
    "gender": "m",
-   "synonyms": [
-    {
-     "term": "pingouin"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -184861,7 +184531,7 @@
    "level": "C1",
    "term": "pénitentiaire",
    "en": [
-    "penitentiary"
+    "prison, penitentiary"
    ],
    "pos": "adjectif",
    "rank": 10272,
@@ -184994,7 +184664,8 @@
    ],
    "synonyms": [
     {
-     "term": "caté"
+     "term": "caté",
+     "register": "familier"
     }
    ]
   },
@@ -185019,7 +184690,7 @@
    "level": "C1",
    "term": "entreposer",
    "en": [
-    "to store goods in a warehouse"
+    "to store, to put into storage"
    ],
    "pos": "verbe",
    "rank": 10283,
@@ -185176,7 +184847,7 @@
    "level": "C1",
    "term": "commanditer",
    "en": [
-    "to commission, finance, sponsor"
+    "to commission, to finance, to sponsor"
    ],
    "pos": "verbe",
    "rank": 10293,
@@ -186195,7 +185866,7 @@
    "level": "C1",
    "term": "diversifier",
    "en": [
-    "to diversify, broaden"
+    "to diversify, to broaden"
    ],
    "pos": "verbe",
    "rank": 10356,
@@ -186434,7 +186105,6 @@
    "level": "C1",
    "term": "occasionnellement",
    "en": [
-    "occasionally (from time to time)",
     "occasionally"
    ],
    "pos": "adverbe",
@@ -186666,7 +186336,7 @@
    "level": "C1",
    "term": "incomparable",
    "en": [
-    "incomparable; uncomparable"
+    "incomparable, matchless"
    ],
    "pos": "adjectif",
    "rank": 10385,
@@ -186862,7 +186532,7 @@
    "level": "C1",
    "term": "coopérative",
    "en": [
-    "a cooperative"
+    "cooperative"
    ],
    "pos": "nom",
    "rank": 10397,
@@ -187571,8 +187241,7 @@
    "level": "C1",
    "term": "biceps",
    "en": [
-    "biceps (any two-headed muscle)",
-    "the biceps brachii"
+    "biceps"
    ],
    "pos": "nom",
    "rank": 10441,
@@ -188076,7 +187745,8 @@
    "accept": [
     "rascal",
     "trickster"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-flip-noun",
@@ -188990,7 +188660,7 @@
    "examples": [
     {
      "fr": "une salve d'applaudissements",
-     "en": "A round of applause"
+     "en": "a round of applause"
     }
    ],
    "tags": [
@@ -189191,13 +188861,18 @@
    "level": "C1",
    "term": "portrait-robot",
    "en": [
-    "identikit, composite sketch, police sketch, facial composite"
+    "identikit picture, composite sketch"
    ],
    "pos": "nom",
    "rank": 10539,
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "police sketch",
+    "identikit",
+    "facial composite"
    ]
   },
   {
@@ -189516,10 +189191,8 @@
    ],
    "synonyms": [
     {
-     "term": "agent de bord"
-    },
-    {
-     "term": "hôtesse de l'air"
+     "term": "agent de bord",
+     "region": "qc"
     }
    ]
   },
@@ -189674,8 +189347,7 @@
    "level": "C1",
    "term": "pétrifier",
    "en": [
-    "to petrify (to turn to stone)",
-    "to petrify, to paralyze (to freeze with fear)"
+    "to petrify"
    ],
    "pos": "verbe",
    "rank": 10569,
@@ -189708,17 +189380,12 @@
    "level": "C1",
    "term": "bourdonner",
    "en": [
-    "to buzz, drone"
+    "to buzz, to drone"
    ],
    "pos": "verbe",
    "rank": 10571,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "zonzonner"
-    }
    ]
   },
   {
@@ -190014,7 +189681,8 @@
    ],
    "synonyms": [
     {
-     "term": "plouc"
+     "term": "plouc",
+     "register": "familier"
     }
    ],
    "accept": [
@@ -190096,7 +189764,7 @@
    "level": "C1",
    "term": "jeûner",
    "en": [
-    "to fast; to go without food"
+    "to fast, to go without food"
    ],
    "pos": "verbe",
    "rank": 10595,
@@ -190170,7 +189838,8 @@
    ],
    "synonyms": [
     {
-     "term": "sécheuse"
+     "term": "sécheuse",
+     "region": "qc"
     }
    ]
   },
@@ -190244,11 +189913,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "cléricaille"
-    }
    ]
   },
   {
@@ -190358,9 +190022,6 @@
     "fréquence"
    ],
    "synonyms": [
-    {
-     "term": "chinois"
-    },
     {
      "term": "hébraïque"
     }
@@ -190613,8 +190274,7 @@
    "level": "C1",
    "term": "taser",
    "en": [
-    "taser, a Taser",
-    "taser, by generalization, any electroshock stun gun"
+    "Taser, stun gun"
    ],
    "pos": "nom",
    "rank": 10623,
@@ -190625,12 +190285,6 @@
    "synonyms": [
     {
      "term": "pistolet à impulsion électrique"
-    },
-    {
-     "term": "PIE"
-    },
-    {
-     "term": "PIÉ"
     }
    ]
   },
@@ -191000,7 +190654,7 @@
    "level": "C1",
    "term": "suturer",
    "en": [
-    "to sew up, stitch up, suture"
+    "to sew up, to stitch up, to suture"
    ],
    "pos": "verbe",
    "rank": 10646,
@@ -191062,8 +190716,7 @@
    "level": "C1",
    "term": "hawaïen",
    "en": [
-    "Hawaiian",
-    "Hawaiian, the Hawaiian language"
+    "Hawaiian"
    ],
    "pos": "adjectif",
    "rank": 10650,
@@ -191345,7 +190998,7 @@
    "level": "C1",
    "term": "vandaliser",
    "en": [
-    "to vandalise, to vandalize"
+    "to vandalise"
    ],
    "pos": "verbe",
    "rank": 10669,
@@ -191666,7 +191319,7 @@
    "level": "C1",
    "term": "lynx",
    "en": [
-    "a lynx"
+    "lynx"
    ],
    "pos": "nom",
    "rank": 10687,
@@ -191826,10 +191479,12 @@
    ],
    "synonyms": [
     {
-     "term": "cam"
+     "term": "cam",
+     "register": "familier"
     },
     {
-     "term": "webcaméra"
+     "term": "webcaméra",
+     "region": "qc"
     },
     {
      "term": "cybercaméra",
@@ -192671,7 +192326,7 @@
    "level": "C1",
    "term": "imbiber",
    "en": [
-    "to soak, saturate"
+    "to soak, to saturate"
    ],
    "pos": "verbe",
    "rank": 10749,
@@ -193110,7 +192765,8 @@
    ],
    "accept": [
     "to denigrate"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-exterminateur-noun",
@@ -193140,11 +192796,6 @@
    "rank": 10777,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "indét."
-    }
    ],
    "feminine": [
     "indéterminée"
@@ -193255,7 +192906,7 @@
    "level": "C1",
    "term": "calomnier",
    "en": [
-    "to slander, libel, besmirch, calumniate"
+    "to slander, to libel"
    ],
    "pos": "verbe",
    "rank": 10783,
@@ -193857,11 +193508,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "pommeau"
-    }
    ]
   },
   {
@@ -194254,8 +193900,7 @@
    "level": "C1",
    "term": "prématurément",
    "en": [
-    "prematurely",
-    "untimely"
+    "prematurely, too early"
    ],
    "pos": "adverbe",
    "rank": 10846,
@@ -194589,7 +194234,8 @@
      "term": "médecin urgentiste"
     },
     {
-     "term": "urgentologue"
+     "term": "urgentologue",
+     "region": "qc"
     }
    ]
   },
@@ -194865,7 +194511,7 @@
    "level": "C1",
    "term": "récurer",
    "en": [
-    "to scrub; to scour"
+    "to scrub, to scour"
    ],
    "pos": "verbe",
    "rank": 10881,
@@ -195872,7 +195518,7 @@
    "level": "C1",
    "term": "contrecarrer",
    "en": [
-    "to thwart; to stymie"
+    "to thwart, to stymie"
    ],
    "pos": "verbe",
    "rank": 10943,
@@ -195964,22 +195610,11 @@
    "level": "C1",
    "term": "laxatif",
    "en": [
-    "a laxative"
+    "laxative"
    ],
    "pos": "nom",
    "rank": 10949,
    "gender": "m",
-   "antonyms": [
-    {
-     "term": "styptique"
-    },
-    {
-     "term": "astrictif"
-    },
-    {
-     "term": "astringent"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -196002,11 +195637,6 @@
    "gender": "mf",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "nigaudinos"
-    }
    ],
    "feminine": [
     "nigaude"
@@ -197188,7 +196818,7 @@
    "level": "C1",
    "term": "typhon",
    "en": [
-    "tropical cyclone, typhoon (hurricane in the Pacific)"
+    "typhoon"
    ],
    "pos": "nom",
    "rank": 11023,
@@ -197369,7 +196999,7 @@
    "term": "dragueur",
    "en": [
     "(informal) flirt, womaniser",
-    "dredger (dragueur de mines: minesweeper)"
+    "(le) dredger (dragueur de mines: minesweeper)"
    ],
    "pos": "nom",
    "rank": 11033,
@@ -197554,7 +197184,7 @@
    "level": "C1",
    "term": "affûter",
    "en": [
-    "to sharpen; to whet (e.g. a tool)",
+    "to sharpen, to whet (e.g. a tool)",
     "to hone (a skill)"
    ],
    "pos": "verbe",
@@ -197618,11 +197248,6 @@
    "pos": "nom",
    "rank": 11049,
    "gender": "m",
-   "synonyms": [
-    {
-     "term": "paille"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -197884,7 +197509,7 @@
    "gender": "m",
    "antonyms": [
     {
-     "term": "digeo"
+     "term": "digestif"
     }
    ],
    "tags": [
@@ -198028,7 +197653,8 @@
    "accept": [
     "busybody",
     "nosy person"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-irregularite-noun",
@@ -198431,7 +198057,7 @@
    "level": "C1",
    "term": "tresser",
    "en": [
-    "to plait, braid"
+    "to plait, to braid"
    ],
    "pos": "verbe",
    "rank": 11096,
@@ -198469,7 +198095,8 @@
    ],
    "accept": [
     "to cogitate"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-empoigner-verb",
@@ -198574,11 +198201,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "éteuf"
-    }
    ]
   },
   {
@@ -198680,7 +198302,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-enchainement-noun",
@@ -199541,7 +199164,7 @@
    "term": "déconcerter",
    "en": [
     "to disconcert",
-    "to baffle, confound, bewilder"
+    "to baffle, to confound, to bewilder"
    ],
    "pos": "verbe",
    "rank": 11170,
@@ -199989,7 +199612,7 @@
    "level": "C1",
    "term": "entremêler",
    "en": [
-    "to interlock; to interweave"
+    "to interlock, to interweave"
    ],
    "pos": "verbe",
    "rank": 11199,
@@ -200267,7 +199890,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-garant-noun",
@@ -200355,7 +199979,8 @@
    ],
    "synonyms": [
     {
-     "term": "lait frappé"
+     "term": "lait frappé",
+     "region": "qc"
     }
    ]
   },
@@ -200399,7 +200024,7 @@
    "level": "C1",
    "term": "poulpe",
    "en": [
-    "an octopus"
+    "octopus"
    ],
    "pos": "nom",
    "rank": 11225,
@@ -200539,7 +200164,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-carrelage-noun",
@@ -200584,7 +200210,8 @@
    "term": "châssis",
    "en": [
     "chassis, frame",
-    "(window) frame"
+    "(window) frame",
+    "(Québec, informal) window"
    ],
    "pos": "nom",
    "rank": 11236,
@@ -200596,9 +200223,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "window"
    ]
   },
   {
@@ -201060,7 +200684,8 @@
      "term": "dragée"
     },
     {
-     "term": "bastos"
+     "term": "bastos",
+     "register": "familier"
     }
    ]
   },
@@ -201215,17 +200840,12 @@
    "level": "C1",
    "term": "dépeindre",
    "en": [
-    "to depict, portray"
+    "to depict, to portray"
    ],
    "pos": "verbe",
    "rank": 11273,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "portraire"
-    }
    ]
   },
   {
@@ -201403,11 +201023,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "twit"
-    }
    ]
   },
   {
@@ -201453,15 +201068,13 @@
    "gender": "f",
    "synonyms": [
     {
-     "term": "fournée"
-    },
-    {
      "term": "biture"
     }
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-dorsal-adj",
@@ -202856,7 +202469,7 @@
    "level": "C1",
    "term": "milicien",
    "en": [
-    "militiaman"
+    "member of a militia, militiaman"
    ],
    "pos": "nom",
    "rank": 11367,
@@ -203063,7 +202676,7 @@
    "level": "C1",
    "term": "érafler",
    "en": [
-    "to scratch, graze"
+    "to scratch, to graze"
    ],
    "pos": "verbe",
    "rank": 11379,
@@ -203092,7 +202705,7 @@
    "level": "C1",
    "term": "pincée",
    "en": [
-    "a pinch, a tiny amount"
+    "pinch, tiny amount"
    ],
    "pos": "nom",
    "rank": 11381,
@@ -203710,7 +203323,7 @@
    "level": "C1",
    "term": "réévaluer",
    "en": [
-    "to reassess; to reevaluate"
+    "to reassess, to re-evaluate"
    ],
    "pos": "verbe",
    "rank": 11420,
@@ -204033,7 +203646,8 @@
    "accept": [
     "PA system",
     "public address system"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-substitution-noun",
@@ -204218,7 +203832,7 @@
    "level": "C1",
    "term": "jalouser",
    "en": [
-    "to be jealous of; to envy"
+    "to be jealous of, to envy"
    ],
    "pos": "verbe",
    "rank": 11452,
@@ -204243,7 +203857,7 @@
    "level": "C1",
    "term": "se liguer",
    "en": [
-    "to gang up; to be in league"
+    "to gang up, to be in league"
    ],
    "pos": "verbe",
    "rank": 11453,
@@ -204327,7 +203941,7 @@
    "level": "C1",
    "term": "rationner",
    "en": [
-    "to ration; ration out"
+    "to ration"
    ],
    "pos": "verbe",
    "rank": 11457,
@@ -204466,11 +204080,6 @@
    "pos": "nom",
    "rank": 11465,
    "gender": "m",
-   "synonyms": [
-    {
-     "term": "mastodonte"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -204915,7 +204524,8 @@
    "level": "C1",
    "term": "chevreuil",
    "en": [
-    "roe deer, roebuck"
+    "roe deer, roebuck",
+    "(Québec) deer, white-tailed deer"
    ],
    "pos": "nom",
    "rank": 11492,
@@ -205248,7 +204858,7 @@
    "level": "C1",
    "term": "inciser",
    "en": [
-    "to incise, make an incision"
+    "to incise, to cut into"
    ],
    "pos": "verbe",
    "rank": 11512,
@@ -205365,7 +204975,8 @@
    ],
    "accept": [
     "to beat"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-sarcophage-noun",
@@ -205456,7 +205067,7 @@
    "level": "C1",
    "term": "se biler",
    "en": [
-    "to worry (pour) about"
+    "to worry (about)"
    ],
    "pos": "verbe",
    "rank": 11525,
@@ -205808,7 +205419,7 @@
    "level": "C1",
    "term": "turban",
    "en": [
-    "turban (male headdress)"
+    "turban"
    ],
    "pos": "nom",
    "rank": 11546,
@@ -206300,7 +205911,8 @@
    "rank": 11576,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-gourmet-noun",
@@ -206361,9 +205973,9 @@
    "term": "autochtone",
    "en": [
     "Indigenous person (in Canada: First Nations, Inuit, Métis)",
-    "a local, a native (of a place)",
-    "Indigenous (in Canada: of First Nations, Inuit and Métis)",
-    "native, indigenous (to a place)"
+    "local, native (of a place)",
+    "(as an adjective) Indigenous",
+    "(as an adjective) native, indigenous (to a place)"
    ],
    "pos": "nom",
    "rank": 11580,
@@ -206465,11 +206077,6 @@
    "pos": "nom",
    "rank": 11585,
    "gender": "m",
-   "synonyms": [
-    {
-     "term": "crématorium"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -206966,10 +206573,12 @@
    "rank": 11616,
    "synonyms": [
     {
-     "term": "taré"
+     "term": "taré",
+     "register": "familier"
     },
     {
-     "term": "cinglé"
+     "term": "cinglé",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -207439,7 +207048,7 @@
    "level": "C1",
    "term": "idolâtrer",
    "en": [
-    "to idolize; to worship (treat as an idol)"
+    "to idolize, to worship (treat as an idol)"
    ],
    "pos": "verbe",
    "rank": 11643,
@@ -207907,8 +207516,7 @@
    "level": "C1",
    "term": "accumulation",
    "en": [
-    "accumulation (action of accumulating)",
-    "accumulation (result of accumulating)"
+    "accumulation, build-up"
    ],
    "pos": "nom",
    "rank": 11672,
@@ -208075,7 +207683,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-inexact-adj",
@@ -208516,9 +208125,6 @@
    "synonyms": [
     {
      "term": "excursionniste"
-    },
-    {
-     "term": "routard"
     }
    ],
    "feminine": [
@@ -208657,11 +208263,6 @@
    "rank": 11713,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "matriculer"
-    }
    ]
   },
   {
@@ -209331,12 +208932,6 @@
    "rank": 11757,
    "synonyms": [
     {
-     "term": "inexpérimenté"
-    },
-    {
-     "term": "novice"
-    },
-    {
      "term": "sot"
     },
     {
@@ -210005,9 +209600,6 @@
     {
      "term": "atoca",
      "region": "qc"
-    },
-    {
-     "term": "pomme de pré"
     }
    ]
   },
@@ -210086,13 +209678,16 @@
    "rank": 11799,
    "synonyms": [
     {
-     "term": "déjanté"
+     "term": "déjanté",
+     "register": "familier"
     },
     {
-     "term": "cinglé"
+     "term": "cinglé",
+     "register": "familier"
     },
     {
-     "term": "taré"
+     "term": "taré",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -210153,7 +209748,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-marionnettiste-noun",
@@ -210564,7 +210160,8 @@
      "term": "deuxièmement"
     },
     {
-     "term": "deuxio"
+     "term": "deuxio",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -210984,7 +210581,7 @@
    "level": "C1",
    "term": "scintillant",
    "en": [
-    "scintillating"
+    "sparkling, twinkling, glittering"
    ],
    "pos": "adjectif",
    "rank": 11854,
@@ -210993,6 +210590,9 @@
    ],
    "feminine": [
     "scintillante"
+   ],
+   "accept": [
+    "scintillating"
    ]
   },
   {
@@ -211635,11 +211235,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "air climatiseur"
-    }
    ]
   },
   {
@@ -212056,7 +211651,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-bourbier-noun",
@@ -212335,7 +211931,8 @@
      "term": "mesquin"
     },
     {
-     "term": "radin"
+     "term": "radin",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -212508,7 +212105,8 @@
    ],
    "synonyms": [
     {
-     "term": "frimousse"
+     "term": "frimousse",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -212993,14 +212591,6 @@
    "pos": "nom",
    "rank": 11976,
    "gender": "m",
-   "synonyms": [
-    {
-     "term": "grivois"
-    },
-    {
-     "term": "licencieux"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -213499,7 +213089,8 @@
      "term": "énorme"
     },
     {
-     "term": "mirobolant"
+     "term": "mirobolant",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -213762,16 +213353,13 @@
    "level": "C2",
    "term": "mie",
    "en": [
-    "the soft inside of bread (pain de mie: sandwich loaf)"
+    "crumb, soft inside of bread (pain de mie: sandwich loaf)"
    ],
    "pos": "nom",
    "rank": 12020,
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "crumb"
    ]
   },
   {
@@ -213974,8 +213562,7 @@
     "fréquence"
    ],
    "accept": [
-    "to infuse",
-    "to instill"
+    "to infuse"
    ]
   },
   {
@@ -214157,11 +213744,6 @@
    "rank": 12044,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "déprépucer"
-    }
    ]
   },
   {
@@ -214307,7 +213889,7 @@
    "level": "C2",
    "term": "mortifier",
    "en": [
-    "to mortify, humiliate"
+    "to mortify, to humiliate"
    ],
    "pos": "verbe",
    "rank": 12055,
@@ -214495,7 +214077,7 @@
    "level": "C2",
    "term": "dégeler",
    "en": [
-    "to defrost; to thaw"
+    "to defrost, to thaw"
    ],
    "pos": "verbe",
    "rank": 12066,
@@ -214573,8 +214155,7 @@
    "level": "C2",
    "term": "gangrène",
    "en": [
-    "gangrene",
-    "gangrene (corrupting influence)"
+    "gangrene"
    ],
    "pos": "nom",
    "rank": 12071,
@@ -214972,11 +214553,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "bistrotier"
-    }
    ]
   },
   {
@@ -215332,7 +214908,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-telegraphier-verb",
@@ -215363,11 +214940,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "os trapèze"
-    }
    ]
   },
   {
@@ -215712,8 +215284,7 @@
    "level": "C2",
    "term": "incompris",
    "en": [
-    "misunderstood",
-    "a misunderstood person"
+    "misunderstood"
    ],
    "pos": "adjectif",
    "rank": 12144,
@@ -215929,7 +215500,7 @@
    "level": "C2",
    "term": "réaffecter",
    "en": [
-    "to reallocate, reassign"
+    "to reallocate, to reassign"
    ],
    "pos": "verbe",
    "rank": 12157,
@@ -215986,11 +215557,6 @@
    "pos": "nom",
    "rank": 12160,
    "gender": "f",
-   "synonyms": [
-    {
-     "term": "compréhension"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -216171,8 +215737,7 @@
    "level": "C2",
    "term": "pepperoni",
    "en": [
-    "pepperoni (sausage)",
-    "pepperoni (pizza)"
+    "pepperoni"
    ],
    "pos": "nom",
    "rank": 12170,
@@ -216560,7 +216125,7 @@
    "level": "C2",
    "term": "précipice",
    "en": [
-    "precipice, deep and steep escarpment"
+    "precipice"
    ],
    "pos": "nom",
    "rank": 12196,
@@ -216592,7 +216157,7 @@
    "level": "C2",
    "term": "rembarrer",
    "en": [
-    "to rebuff, snub"
+    "to rebuff, to snub"
    ],
    "pos": "verbe",
    "rank": 12198,
@@ -217045,7 +216610,7 @@
    "level": "C2",
    "term": "maquilleur",
    "en": [
-    "makeup artist / technician"
+    "make-up artist"
    ],
    "pos": "nom",
    "rank": 12225,
@@ -217132,7 +216697,6 @@
    "level": "C2",
    "term": "compiler",
    "en": [
-    "to compile, gather documents",
     "to compile"
    ],
    "pos": "verbe",
@@ -217158,7 +216722,7 @@
    "term": "compresser",
    "en": [
     "to compress",
-    "to zip, compress"
+    "to zip (a file)"
    ],
    "pos": "verbe",
    "rank": 12231,
@@ -217253,11 +216817,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "hornette"
-    }
    ]
   },
   {
@@ -217421,11 +216980,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "albanien"
-    }
    ]
   },
   {
@@ -217496,7 +217050,7 @@
    "level": "C2",
    "term": "festoyer",
    "en": [
-    "to feast, banquet"
+    "to feast, to banquet"
    ],
    "pos": "verbe",
    "rank": 12252,
@@ -217612,11 +217166,6 @@
    ],
    "pos": "verbe",
    "rank": 12258,
-   "antonyms": [
-    {
-     "term": "illégaliser"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -217692,7 +217241,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-mauve-adj",
@@ -218249,7 +217799,8 @@
    "rank": 12299,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-carnivore-adj",
@@ -218408,9 +217959,6 @@
    "pos": "adjectif",
    "rank": 12309,
    "synonyms": [
-    {
-     "term": "debout"
-    },
     {
      "term": "érigé"
     }
@@ -219314,7 +218862,7 @@
     },
     {
      "fr": "Au royaume des aveugles, les borgnes sont rois.",
-     "en": "In the land of the blind, the one-eyed man is king"
+     "en": "In the land of the blind, the one-eyed man is king."
     }
    ],
    "tags": [
@@ -219560,7 +219108,8 @@
    ],
    "synonyms": [
     {
-     "term": "dessous de bras"
+     "term": "dessous de bras",
+     "register": "familier"
     },
     {
      "term": "creux axillaire"
@@ -219617,7 +219166,8 @@
    ],
    "accept": [
     "wallop"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-collimateur-noun",
@@ -219854,7 +219404,8 @@
    "accept": [
     "to lug",
     "to get stuck with"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-concepteur-noun",
@@ -220026,7 +219577,8 @@
    ],
    "synonyms": [
     {
-     "term": "barbue"
+     "term": "barbue",
+     "region": "qc"
     }
    ]
   },
@@ -220684,7 +220236,8 @@
    "accept": [
     "to stump up",
     "to shell out"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-charcuterie-noun",
@@ -220762,7 +220315,7 @@
    "level": "C2",
    "term": "épaissir",
    "en": [
-    "to thicken, get/make thicker"
+    "to thicken, to get thicker"
    ],
    "pos": "verbe",
    "rank": 12454,
@@ -221321,11 +220874,6 @@
    "pos": "nom",
    "rank": 12489,
    "gender": "m",
-   "synonyms": [
-    {
-     "term": "potin"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -221486,7 +221034,7 @@
    "level": "C2",
    "term": "se raviser",
    "en": [
-    "to change one's mind, reconsider"
+    "to change one's mind, to reconsider"
    ],
    "pos": "verbe",
    "rank": 12499,
@@ -221516,9 +221064,6 @@
    "synonyms": [
     {
      "term": "sauge officinale"
-    },
-    {
-     "term": "sauge écarlate"
     }
    ]
   },
@@ -221700,7 +221245,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-hermetique-adj",
@@ -222147,11 +221693,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "prétérition"
-    }
    ]
   },
   {
@@ -222294,11 +221835,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "astromancie"
-    }
    ]
   },
   {
@@ -222307,7 +221843,7 @@
    "level": "C2",
    "term": "bouillonner",
    "en": [
-    "to bubble; to froth"
+    "to bubble, to froth"
    ],
    "pos": "verbe",
    "rank": 12549,
@@ -222326,11 +221862,6 @@
    "pos": "nom",
    "rank": 12551,
    "gender": "m",
-   "antonyms": [
-    {
-     "term": "four"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -222339,10 +221870,8 @@
      "term": "réfrigérateur"
     },
     {
-     "term": "frigo"
-    },
-    {
-     "term": "glacière"
+     "term": "frigo",
+     "register": "familier"
     }
    ]
   },
@@ -222524,12 +222053,15 @@
    "level": "C2",
    "term": "ressurgir",
    "en": [
-    "to resurge, reemerge, resurface, reappear"
+    "to resurface, to re-emerge, to reappear"
    ],
    "pos": "verbe",
    "rank": 12562,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to resurge"
    ]
   },
   {
@@ -222746,7 +222278,7 @@
    "gender": "m",
    "synonyms": [
     {
-     "term": "bloc-note"
+     "term": "bloc-notes"
     },
     {
      "term": "cahier"
@@ -222933,7 +222465,7 @@
    "level": "C2",
    "term": "réélection",
    "en": [
-    "reelection"
+    "re-election"
    ],
    "pos": "nom",
    "rank": 12587,
@@ -223012,7 +222544,7 @@
    "level": "C2",
    "term": "la",
    "en": [
-    "la, the note 'A'"
+    "A (musical note), la"
    ],
    "pos": "nom",
    "rank": 12592,
@@ -223080,9 +222612,6 @@
    "synonyms": [
     {
      "term": "bactériel"
-    },
-    {
-     "term": "bactérique"
     }
    ],
    "feminine": [
@@ -223657,7 +223186,8 @@
      "term": "canne à pêche"
     },
     {
-     "term": "trique"
+     "term": "trique",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -223885,8 +223415,8 @@
    "level": "C2",
    "term": "défaillir",
    "en": [
-    "to faint, feel faint",
-    "to weaken, falter, fail"
+    "to faint, to feel faint",
+    "to weaken, to falter, to fail"
    ],
    "pos": "verbe",
    "rank": 12644,
@@ -223959,8 +223489,7 @@
    "level": "C2",
    "term": "obstination",
    "en": [
-    "obstinacy; stubbornness; obstination",
-    "an obstinate act"
+    "obstinacy, stubbornness"
    ],
    "pos": "nom",
    "rank": 12650,
@@ -224153,7 +223682,7 @@
    "level": "C2",
    "term": "ensanglanter",
    "en": [
-    "to cover with shed blood"
+    "to cover with blood, to stain with blood"
    ],
    "pos": "verbe",
    "rank": 12661,
@@ -224260,15 +223789,7 @@
      "term": "inévitable"
     },
     {
-     "term": "inempêchable"
-    },
-    {
      "term": "inexorable"
-    }
-   ],
-   "antonyms": [
-    {
-     "term": "éluctable"
     }
    ],
    "tags": [
@@ -224616,7 +224137,8 @@
    "gender": "m",
    "antonyms": [
     {
-     "term": "tue-l'amour"
+     "term": "tue-l'amour",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -224968,15 +224490,6 @@
    "synonyms": [
     {
      "term": "errer"
-    },
-    {
-     "term": "pieuter"
-    },
-    {
-     "term": "pioncer"
-    },
-    {
-     "term": "se pieuter"
     }
    ],
    "tags": [
@@ -225299,12 +224812,16 @@
    "level": "C2",
    "term": "resplendir",
    "en": [
-    "to glimmer, gleam, beam, sparkle"
+    "to shine, to gleam, to be radiant"
    ],
    "pos": "verbe",
    "rank": 12729,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to sparkle",
+    "to beam"
    ]
   },
   {
@@ -225384,18 +224901,13 @@
    "level": "C2",
    "term": "chihuahua",
    "en": [
-    "Chihuahua / chihuahua"
+    "chihuahua (dog)"
    ],
    "pos": "nom",
    "rank": 12734,
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "terrier mexicain"
-    }
    ]
   },
   {
@@ -225515,7 +225027,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-langer-verb",
@@ -225803,7 +225316,7 @@
    "level": "C2",
    "term": "énumérer",
    "en": [
-    "to enumerate; count out; go through one by one"
+    "to enumerate, to list"
    ],
    "pos": "verbe",
    "rank": 12759,
@@ -226624,7 +226137,7 @@
    "level": "C2",
    "term": "corrida",
    "en": [
-    "a bullfight"
+    "bullfight"
    ],
    "pos": "nom",
    "rank": 12811,
@@ -226682,7 +226195,7 @@
    "level": "C2",
    "term": "allouer",
    "en": [
-    "to allot, allocate"
+    "to allocate, to allot"
    ],
    "pos": "verbe",
    "rank": 12814,
@@ -227251,7 +226764,7 @@
    "level": "C2",
    "term": "liquéfier",
    "en": [
-    "to liquefy/liquify"
+    "to liquefy"
    ],
    "pos": "verbe",
    "rank": 12848,
@@ -227295,7 +226808,7 @@
    "level": "C2",
    "term": "occasionner",
    "en": [
-    "to provoke, to cause"
+    "to cause, to bring about"
    ],
    "pos": "verbe",
    "rank": 12851,
@@ -227865,7 +227378,7 @@
    "level": "C2",
    "term": "miauler",
    "en": [
-    "to meow, meowl, mew"
+    "to meow, to mew"
    ],
    "pos": "verbe",
    "rank": 12886,
@@ -228002,12 +227515,15 @@
    "level": "C2",
    "term": "superposer",
    "en": [
-    "to superimpose, overlay"
+    "to superimpose, to stack"
    ],
    "pos": "verbe",
    "rank": 12894,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to overlay"
    ]
   },
   {
@@ -228508,7 +228024,8 @@
    "rank": 12926,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-pivot-noun",
@@ -228638,7 +228155,6 @@
    "level": "C2",
    "term": "cerceau",
    "en": [
-    "hoop (circular-shaped ring)",
     "hoop"
    ],
    "pos": "nom",
@@ -228680,14 +228196,6 @@
     {
      "fr": "Il faut en découdre.",
      "en": "We must do battle."
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "battre"
-    },
-    {
-     "term": "lutte"
     }
    ],
    "tags": [
@@ -228744,7 +228252,7 @@
    "level": "C2",
    "term": "humanoïde",
    "en": [
-    "a humanoid"
+    "humanoid"
    ],
    "pos": "nom",
    "rank": 12941,
@@ -229329,11 +228837,6 @@
    "rank": 12975,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "subsidier"
-    }
    ]
   },
   {
@@ -229417,7 +228920,7 @@
    "en": [
     "appellant (in law)",
     "caller",
-    "decoy (bird)"
+    "(le) decoy (bird)"
    ],
    "pos": "nom",
    "rank": 12982,
@@ -229475,7 +228978,8 @@
    ],
    "accept": [
     "booze-up"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-detraque-adj",
@@ -230253,7 +229757,7 @@
    "level": "C2",
    "term": "étinceler",
    "en": [
-    "to sparkle, twinkle"
+    "to sparkle, to twinkle"
    ],
    "pos": "verbe",
    "rank": 13032,
@@ -230282,7 +229786,7 @@
    "level": "C2",
    "term": "griffonner",
    "en": [
-    "to scribble, scrawl"
+    "to scribble, to scrawl"
    ],
    "pos": "verbe",
    "rank": 13034,
@@ -231530,7 +231034,8 @@
    ],
    "accept": [
     "gambler"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-fourmilier-noun",
@@ -231562,7 +231067,8 @@
    ],
    "feminine": [
     "frisquette"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-gigot-noun",
@@ -231783,7 +231289,7 @@
    "level": "C2",
    "term": "bosquet",
    "en": [
-    "a clump of trees; a grove"
+    "clump of trees, grove"
    ],
    "pos": "nom",
    "rank": 13123,
@@ -232108,7 +231614,8 @@
    ],
    "accept": [
     "caretaker"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-piraterie-noun",
@@ -232930,7 +232437,7 @@
    "level": "C2",
    "term": "gambader",
    "en": [
-    "to frolic, gambol, caper"
+    "to frolic, to gambol, to caper"
    ],
    "pos": "verbe",
    "rank": 13191,
@@ -232950,8 +232457,8 @@
    "rank": 13192,
    "examples": [
     {
-     "fr": "Il a renversé le vase involontairement",
-     "en": "he knocked the vase over unintentionally"
+     "fr": "Il a renversé le vase involontairement.",
+     "en": "He knocked the vase over unintentionally."
     }
    ],
    "antonyms": [
@@ -233282,18 +232789,14 @@
    "level": "C2",
    "term": "kiwi",
    "en": [
-    "kiwi; kiwifruit"
+    "kiwi, kiwi fruit",
+    "kiwi (bird)"
    ],
    "pos": "nom",
    "rank": 13213,
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "groseille de Chine"
-    }
    ]
   },
   {
@@ -233772,14 +233275,14 @@
    "level": "C2",
    "term": "scandaliser",
    "en": [
-    "to scandalise (UK), to scandalize (US), to shock, to outrage"
+    "to scandalise, to shock, to outrage"
    ],
    "pos": "verbe",
    "rank": 13241,
    "examples": [
     {
      "fr": "Votre vie scandalise tout le monde.",
-     "en": "Your life scandalizes everyone."
+     "en": "Your life scandalises everyone."
     }
    ],
    "tags": [
@@ -234469,9 +233972,6 @@
      "region": "qc"
     },
     {
-     "term": "binne"
-    },
-    {
      "term": "lèche-bottes"
     }
    ],
@@ -235116,7 +234616,7 @@
    "level": "C2",
    "term": "courgette",
    "en": [
-    "courgette (UK), zucchini (Australia, Canada, US)"
+    "courgette (UK), zucchini (US)"
    ],
    "pos": "nom",
    "rank": 13320,
@@ -235729,8 +235229,7 @@
    "level": "C2",
    "term": "virulent",
    "en": [
-    "virulent",
-    "virulent (hostile)"
+    "virulent"
    ],
    "pos": "adjectif",
    "rank": 13357,
@@ -236129,11 +235628,7 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "zizi"
-    }
-   ]
+   "register": "familier"
   },
   {
    "id": "lx-verse-adj",
@@ -236233,7 +235728,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-furoncle-noun",
@@ -237020,9 +236516,6 @@
    "synonyms": [
     {
      "term": "hollandais"
-    },
-    {
-     "term": "langue de Vondel"
     }
    ],
    "tags": [
@@ -237151,17 +236644,6 @@
    "pos": "nom",
    "rank": 13448,
    "gender": "f",
-   "antonyms": [
-    {
-     "term": "aphérèse"
-    },
-    {
-     "term": "apocope"
-    },
-    {
-     "term": "procope"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -237199,7 +236681,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-imager-verb",
@@ -237604,7 +237087,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-soviet-noun",
@@ -238099,7 +237583,7 @@
    "term": "dissocier",
    "en": [
     "to dissociate",
-    "to break up, separate"
+    "to break up, to separate"
    ],
    "pos": "verbe",
    "rank": 13506,
@@ -238404,7 +237888,7 @@
    "level": "C2",
    "term": "somnambulisme",
    "en": [
-    "somnambulism, sleepwalking"
+    "sleepwalking"
    ],
    "pos": "nom",
    "rank": 13525,
@@ -238571,7 +238055,8 @@
    "accept": [
     "clumsy person",
     "butterfingers"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-essuie-glace-noun",
@@ -238820,7 +238305,7 @@
    "level": "C2",
    "term": "essieu",
    "en": [
-    "axel, axle (of a car)"
+    "axle (of a car)"
    ],
    "pos": "nom",
    "rank": 13550,
@@ -239061,13 +238546,16 @@
    "level": "C2",
    "term": "somnambule",
    "en": [
-    "somnambulist"
+    "sleepwalker"
    ],
    "pos": "nom",
    "rank": 13564,
    "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "somnambulist"
    ]
   },
   {
@@ -239806,7 +239294,7 @@
    "level": "C2",
    "term": "réélire",
    "en": [
-    "to reelect"
+    "to re-elect"
    ],
    "pos": "verbe",
    "rank": 13611,
@@ -239842,7 +239330,8 @@
    "rank": 13613,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-tachyon-noun",
@@ -240652,7 +240141,7 @@
    "term": "délimiter",
    "en": [
     "to delimit",
-    "to outline; delineate"
+    "to outline, to delineate"
    ],
    "pos": "verbe",
    "rank": 13662,
@@ -240673,11 +240162,6 @@
    "pos": "nom",
    "rank": 13663,
    "gender": "m",
-   "synonyms": [
-    {
-     "term": "argent"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -241118,7 +240602,9 @@
    "rank": 13689,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier",
+   "region": "qc"
   },
   {
    "id": "lx-chouchouter-verb",
@@ -241126,7 +240612,7 @@
    "level": "C2",
    "term": "chouchouter",
    "en": [
-    "to spoil, pamper"
+    "to spoil, to pamper"
    ],
    "pos": "verbe",
    "rank": 13690,
@@ -241691,7 +241177,7 @@
    "level": "C2",
    "term": "surélever",
    "en": [
-    "to increase the height of, raise"
+    "to raise, to make higher"
    ],
    "pos": "verbe",
    "rank": 13727,
@@ -241710,7 +241196,7 @@
    "level": "C2",
    "term": "télékinésie",
    "en": [
-    "psychokinesis"
+    "telekinesis, psychokinesis"
    ],
    "pos": "nom",
    "rank": 13729,
@@ -242390,13 +241876,16 @@
    "term": "magma",
    "en": [
     "magma",
-    "melange, hodgepodge, farrago"
+    "hotchpotch, jumble"
    ],
    "pos": "nom",
    "rank": 13768,
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "hodgepodge"
    ]
   },
   {
@@ -244252,11 +243741,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "banal"
-    }
-   ],
    "feminine": [
     "communale"
    ]
@@ -244494,7 +243978,6 @@
    "level": "C2",
    "term": "sauvagerie",
    "en": [
-    "savagery",
     "savagery, barbarity"
    ],
    "pos": "nom",
@@ -244723,12 +244206,15 @@
    "level": "C2",
    "term": "diffamer",
    "en": [
-    "to defame; smear; ruin the name of"
+    "to defame, to slander"
    ],
    "pos": "verbe",
    "rank": 13911,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to smear"
    ]
   },
   {
@@ -244832,12 +244318,15 @@
    "level": "C2",
    "term": "invalider",
    "en": [
-    "to invalidate, void"
+    "to invalidate"
    ],
    "pos": "verbe",
    "rank": 13918,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to void"
    ]
   },
   {
@@ -244862,8 +244351,7 @@
    "level": "C2",
    "term": "misogyne",
    "en": [
-    "misogynistic, misogynist, misogynic, misogynous",
-    "misogynist"
+    "misogynistic, misogynist"
    ],
    "pos": "adjectif",
    "rank": 13920,
@@ -245284,8 +244772,8 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "je pratique le taekwondo",
-     "en": "I practice taekwondo"
+     "fr": "Je pratique le taekwondo.",
+     "en": "I practise taekwondo."
     }
    ],
    "tags": [
@@ -245947,11 +245435,6 @@
    "rank": 13986,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "dénominer"
-    }
    ]
   },
   {
@@ -246024,11 +245507,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "embarquement"
-    }
-   ],
    "accept": [
     "craft"
    ]
@@ -246063,7 +245541,7 @@
      "term": "gémir"
     },
     {
-     "term": "lamenter"
+     "term": "se lamenter"
     }
    ],
    "tags": [
@@ -246121,9 +245599,6 @@
    "synonyms": [
     {
      "term": "hallucinatoire"
-    },
-    {
-     "term": "hallucinant"
     }
    ]
   },
@@ -246344,8 +245819,8 @@
    "level": "C2",
    "term": "créditer",
    "en": [
-    "to credit (to) (add credit)",
-    "to credit"
+    "to credit (an account)",
+    "(créditer de) to credit with"
    ],
    "pos": "verbe",
    "rank": 14009,
@@ -246391,7 +245866,7 @@
    "level": "C2",
    "term": "fureter",
    "en": [
-    "to ferret (around, about); to rummage",
+    "to ferret (around, about), to rummage",
     "to browse (a website)"
    ],
    "pos": "verbe",
@@ -247072,8 +246547,7 @@
    "level": "C2",
    "term": "gallois",
    "en": [
-    "Welsh",
-    "Welsh, the Welsh language"
+    "Welsh"
    ],
    "pos": "adjectif",
    "rank": 14056,
@@ -247220,7 +246694,8 @@
    ],
    "synonyms": [
     {
-     "term": "chambard"
+     "term": "chambard",
+     "register": "familier"
     },
     {
      "term": "bazar"
@@ -247697,9 +247172,6 @@
    "antonyms": [
     {
      "term": "antérieur"
-    },
-    {
-     "term": "citérieur"
     }
    ],
    "tags": [
@@ -247796,7 +247268,7 @@
    "term": "changeur",
    "en": [
     "money changer",
-    "changer (machine)"
+    "(le) changer (machine)"
    ],
    "pos": "nom",
    "rank": 14102,
@@ -248143,7 +247615,7 @@
    "level": "C2",
    "term": "bavasser",
    "en": [
-    "to waffle, natter"
+    "to natter, to gossip"
    ],
    "pos": "verbe",
    "rank": 14127,
@@ -248662,7 +248134,7 @@
    "level": "C2",
    "term": "codétenu",
    "en": [
-    "a fellow prisoner"
+    "fellow prisoner"
    ],
    "pos": "nom",
    "rank": 14158,
@@ -248869,7 +248341,7 @@
    "level": "C2",
    "term": "mâchouiller",
    "en": [
-    "to chew, chomp"
+    "to chew, to chomp"
    ],
    "pos": "verbe",
    "rank": 14170,
@@ -248961,8 +248433,8 @@
    "level": "C2",
    "term": "anémique",
    "en": [
-    "anemic (suffering from anemia)",
-    "anemic, weak, listless"
+    "anaemic",
+    "weak, listless"
    ],
    "pos": "adjectif",
    "rank": 14175,
@@ -249020,8 +248492,7 @@
    "level": "C2",
    "term": "brûleur",
    "en": [
-    "burner",
-    "burner (equipment for burning)"
+    "burner"
    ],
    "pos": "nom",
    "rank": 14179,
@@ -249161,9 +248632,7 @@
    "level": "C2",
    "term": "fétichisme",
    "en": [
-    "fetishism",
-    "adoration of a false god",
-    "fetishism; fetish"
+    "fetishism"
    ],
    "pos": "nom",
    "rank": 14188,
@@ -249256,8 +248725,7 @@
    "level": "C2",
    "term": "nem",
    "en": [
-    "a type of Vietnamese spring roll",
-    "more generally, any spring roll"
+    "spring roll (Vietnamese)"
    ],
    "pos": "nom",
    "rank": 14195,
@@ -249344,7 +248812,8 @@
    ],
    "synonyms": [
     {
-     "term": "pub"
+     "term": "pub",
+     "register": "familier"
     }
    ]
   },
@@ -249407,7 +248876,7 @@
    "term": "balourd",
    "en": [
     "oaf, clumsy person",
-    "imbalance (in a rotating part)"
+    "(le) imbalance (in a rotating part)"
    ],
    "pos": "nom",
    "rank": 14204,
@@ -249471,12 +248940,15 @@
    "level": "C2",
    "term": "dialoguer",
    "en": [
-    "to dialogue, discuss, negotiate"
+    "to have a dialogue, to talk"
    ],
    "pos": "verbe",
    "rank": 14209,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to discuss"
    ]
   },
   {
@@ -249599,7 +249071,8 @@
    ],
    "accept": [
     "to revise"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-pouilleux-noun",
@@ -249863,8 +249336,7 @@
    "level": "C2",
    "term": "effriter",
    "en": [
-    "to break up, crumble",
-    "to crumble"
+    "to crumble, to break up"
    ],
    "pos": "verbe",
    "rank": 14234,
@@ -250157,7 +249629,7 @@
      "term": "clinquant"
     },
     {
-     "term": "kitch"
+     "term": "kitsch"
     }
    ]
   },
@@ -250174,11 +249646,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "cachicame"
-    }
    ]
   },
   {
@@ -250193,8 +249660,8 @@
    "rank": 14254,
    "examples": [
     {
-     "fr": "Chef du parti travailliste.",
-     "en": "Leader of the Labour Party"
+     "fr": "chef du parti travailliste",
+     "en": "leader of the Labour Party"
     }
    ],
    "tags": [
@@ -250478,8 +249945,7 @@
    "level": "C2",
    "term": "excentricité",
    "en": [
-    "eccentricity",
-    "eccentricity (eccentric behaviour)"
+    "eccentricity"
    ],
    "pos": "nom",
    "rank": 14271,
@@ -250783,7 +250249,7 @@
    "level": "C2",
    "term": "tourbillonner",
    "en": [
-    "to swirl, whirl",
+    "to swirl, to whirl",
     "to twirl"
    ],
    "pos": "verbe",
@@ -250852,7 +250318,7 @@
    "level": "C2",
    "term": "sous-secrétaire",
    "en": [
-    "subsecretary"
+    "undersecretary"
    ],
    "pos": "nom",
    "rank": 14294,
@@ -251024,8 +250490,7 @@
    "level": "C2",
    "term": "déraciner",
    "en": [
-    "to uproot, to deracinate (a tree)",
-    "to deracinate (a person)"
+    "to uproot"
    ],
    "pos": "verbe",
    "rank": 14304,
@@ -251091,8 +250556,7 @@
    "level": "C2",
    "term": "encastrer",
    "en": [
-    "to embed",
-    "to fit in, slot in etc."
+    "to embed, to fit in"
    ],
    "pos": "verbe",
    "rank": 14308,
@@ -251500,7 +250964,7 @@
    "level": "C2",
    "term": "chamaillerie",
    "en": [
-    "bicker; quarrel"
+    "squabble, bickering"
    ],
    "pos": "nom",
    "rank": 14335,
@@ -251515,6 +250979,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "quarrel"
    ]
   },
   {
@@ -251597,8 +251064,7 @@
    "level": "C2",
    "term": "émousser",
    "en": [
-    "to dull, blunt",
-    "to dull (a feeling)"
+    "to dull, to blunt"
    ],
    "pos": "verbe",
    "rank": 14340,
@@ -251856,7 +251322,7 @@
    "level": "C2",
    "term": "siffloter",
    "en": [
-    "to whistle (carelessly)"
+    "to whistle (softly, to oneself)"
    ],
    "pos": "verbe",
    "rank": 14358,
@@ -251950,9 +251416,9 @@
    "level": "C2",
    "term": "chanceler",
    "en": [
-    "to stagger, totter, reel",
+    "to stagger, to totter, to reel",
     "to wobble",
-    "to falter, waver (of resolve etc.)"
+    "to falter, to waver (in one's resolve)"
    ],
    "pos": "verbe",
    "rank": 14364,
@@ -252017,7 +251483,7 @@
    "level": "C2",
    "term": "enfourcher",
    "en": [
-    "to get on, mount"
+    "to get on, to mount"
    ],
    "pos": "verbe",
    "rank": 14370,
@@ -252080,7 +251546,6 @@
    "level": "C2",
    "term": "hyperactif",
    "en": [
-    "hyperactive (excessively active)",
     "hyperactive"
    ],
    "pos": "adjectif",
@@ -252246,13 +251711,16 @@
    "level": "C2",
    "term": "restructuration",
    "en": [
-    "restructuring, downsizing, rightsizing"
+    "restructuring"
    ],
    "pos": "nom",
    "rank": 14385,
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "downsizing"
    ]
   },
   {
@@ -252516,14 +251984,6 @@
    "pos": "nom",
    "rank": 14401,
    "gender": "mf",
-   "synonyms": [
-    {
-     "term": "fourberie"
-    },
-    {
-     "term": "perfidie"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -252701,7 +252161,7 @@
    "level": "C2",
    "term": "cartographier",
    "en": [
-    "to map, chart"
+    "to map, to chart"
    ],
    "pos": "verbe",
    "rank": 14412,
@@ -252730,7 +252190,7 @@
    "level": "C2",
    "term": "cheminot",
    "en": [
-    "a railway worker"
+    "railway worker"
    ],
    "pos": "nom",
    "rank": 14415,
@@ -252832,11 +252292,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "header"
-    }
    ]
   },
   {
@@ -253158,9 +252613,6 @@
    ],
    "synonyms": [
     {
-     "term": "alunage"
-    },
-    {
      "term": "atterrissage sur la lune"
     }
    ]
@@ -253285,9 +252737,6 @@
      "term": "châtrer"
     },
     {
-     "term": "abâtardir"
-    },
-    {
      "term": "amollir"
     }
    ]
@@ -253312,7 +252761,7 @@
    "level": "C2",
    "term": "entrouvrir",
    "en": [
-    "to half-open; to leave ajar"
+    "to half-open, to leave ajar"
    ],
    "pos": "verbe",
    "rank": 14451,
@@ -253459,7 +252908,7 @@
    "level": "C2",
    "term": "somnoler",
    "en": [
-    "to slumber"
+    "to doze, to be drowsy"
    ],
    "pos": "verbe",
    "rank": 14460,
@@ -253654,7 +253103,6 @@
    "level": "C2",
    "term": "érosion",
    "en": [
-    "erosion, weathering",
     "erosion"
    ],
    "pos": "nom",
@@ -253776,8 +253224,8 @@
    "level": "C2",
    "term": "dérider",
    "en": [
-    "to smooth, remove the wrinkles from",
-    "to brighten up, cheer up"
+    "to smooth, to remove the wrinkles from",
+    "to brighten up, to cheer up"
    ],
    "pos": "verbe",
    "rank": 14480,
@@ -253865,11 +253313,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "encadrage"
-    }
    ]
   },
   {
@@ -254606,12 +254049,15 @@
    "level": "C2",
    "term": "parlementer",
    "en": [
-    "to negotiate, discuss, parley, argue things over"
+    "to parley, to negotiate, to discuss at length"
    ],
    "pos": "verbe",
    "rank": 14529,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to discuss"
    ]
   },
   {
@@ -254637,12 +254083,15 @@
    "level": "C2",
    "term": "recomposer",
    "en": [
-    "to reconstruct, reconstitute"
+    "to reconstruct, to put back together"
    ],
    "pos": "verbe",
    "rank": 14531,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to reconstitute"
    ]
   },
   {
@@ -254783,7 +254232,8 @@
    ],
    "feminine": [
     "camée"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-detroner-verb",
@@ -254848,9 +254298,6 @@
    "synonyms": [
     {
      "term": "environnementaliste"
-    },
-    {
-     "term": "écologue"
     }
    ]
   },
@@ -254920,13 +254367,16 @@
    "level": "C2",
    "term": "extérioriser",
    "en": [
-    "to exteriorize",
-    "to show, express, display"
+    "to express, to show (feelings)",
+    "to externalise"
    ],
    "pos": "verbe",
    "rank": 14549,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to display"
    ]
   },
   {
@@ -255000,7 +254450,6 @@
    "level": "C2",
    "term": "lumen",
    "en": [
-    "lumen (SI unit of measurement)",
     "lumen"
    ],
    "pos": "nom",
@@ -255094,13 +254543,16 @@
    "level": "C2",
    "term": "présentoir",
    "en": [
-    "display, cardboard display, display stand, display case"
+    "display stand, display unit"
    ],
    "pos": "nom",
    "rank": 14559,
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "display case"
    ]
   },
   {
@@ -255259,7 +254711,7 @@
    "level": "C2",
    "term": "concurrencer",
    "en": [
-    "to compete with, be in competition with"
+    "to compete with"
    ],
    "pos": "verbe",
    "rank": 14570,
@@ -255302,7 +254754,7 @@
    "level": "C2",
    "term": "enquiquiner",
    "en": [
-    "to annoy; to pester"
+    "to annoy, to pester"
    ],
    "pos": "verbe",
    "rank": 14573,
@@ -255715,7 +255167,8 @@
    ],
    "accept": [
     "dirty"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-decolorer-verb",
@@ -255723,7 +255176,7 @@
    "level": "C2",
    "term": "décolorer",
    "en": [
-    "to discolour, fade",
+    "to discolour, to fade",
     "to bleach"
    ],
    "pos": "verbe",
@@ -256147,7 +255600,7 @@
    "level": "C2",
    "term": "inhumer",
    "en": [
-    "to bury; to inter"
+    "to bury, to inter"
    ],
    "pos": "verbe",
    "rank": 14624,
@@ -256254,7 +255707,8 @@
      "term": "machine à laver"
     },
     {
-     "term": "laveuse"
+     "term": "laveuse",
+     "region": "qc"
     }
    ],
    "accept": [
@@ -256267,7 +255721,9 @@
    "level": "C2",
    "term": "marmelade",
    "en": [
-    "marmalade"
+    "marmalade",
+    "stewed fruit, compote",
+    "(en marmelade) reduced to a pulp"
    ],
    "pos": "nom",
    "rank": 14630,
@@ -256303,9 +255759,6 @@
    "rank": 14632,
    "gender": "f",
    "synonyms": [
-    {
-     "term": "médecine"
-    },
     {
      "term": "médicament"
     }
@@ -256623,7 +256076,7 @@
    "level": "C2",
    "term": "enjoliver",
    "en": [
-    "to embellish, prettify"
+    "to embellish, to prettify"
    ],
    "pos": "verbe",
    "rank": 14652,
@@ -257169,7 +256622,7 @@
    "level": "C2",
    "term": "lobotomiser",
    "en": [
-    "to lobotomize (North America), to lobotomise (UK, Australia)"
+    "to lobotomise"
    ],
    "pos": "verbe",
    "rank": 14685,
@@ -257855,18 +257308,12 @@
    "level": "C2",
    "term": "bulgare",
    "en": [
-    "Bulgarian",
-    "Bulgarian, the Bulgarian language"
+    "Bulgarian"
    ],
    "pos": "adjectif",
    "rank": 14732,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "langue de Botev"
-    }
    ]
   },
   {
@@ -258095,11 +257542,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "critique"
-    }
    ]
   },
   {
@@ -258847,7 +258289,7 @@
    "level": "C2",
    "term": "réajuster",
    "en": [
-    "to adjust, readjust"
+    "to adjust, to readjust"
    ],
    "pos": "verbe",
    "rank": 14792,
@@ -259171,7 +258613,6 @@
    "level": "C2",
    "term": "grimpeur",
    "en": [
-    "climber (someone who climbs)",
     "climber",
     "social climber"
    ],
@@ -259877,9 +259318,6 @@
     },
     {
      "term": "planche de neige"
-    },
-    {
-     "term": "snowboarding"
     },
     {
      "term": "surf des neiges"
@@ -260689,7 +260127,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "littéraire"
   },
   {
    "id": "lx-profileur-noun",
@@ -260730,7 +260169,7 @@
    "level": "C2",
    "term": "serf",
    "en": [
-    "a serf"
+    "serf"
    ],
    "pos": "nom",
    "rank": 14910,
@@ -260882,7 +260321,7 @@
    "level": "C2",
    "term": "cloud",
    "en": [
-    "the cloud"
+    "cloud (computing)"
    ],
    "pos": "nom",
    "rank": 14920,
@@ -260892,7 +260331,7 @@
    ],
    "synonyms": [
     {
-     "term": "le nuage"
+     "term": "nuage"
     }
    ]
   },
@@ -260935,7 +260374,7 @@
    "level": "C2",
    "term": "se déhancher",
    "en": [
-    "to wiggle one's hips, sway one's hips"
+    "to wiggle one's hips, to sway one's hips"
    ],
    "pos": "verbe",
    "rank": 14923,
@@ -261066,8 +260505,7 @@
    "level": "C2",
    "term": "islandais",
    "en": [
-    "Icelandic",
-    "Icelandic, the Icelandic language"
+    "Icelandic"
    ],
    "pos": "adjectif",
    "rank": 14931,
@@ -261223,7 +260661,7 @@
    "term": "souffleur",
    "en": [
     "prompter (in the theatre)",
-    "blower",
+    "(le) blower (souffleur à feuilles: leaf blower)",
     "glassblower"
    ],
    "pos": "nom",
@@ -261641,7 +261079,7 @@
    "level": "C2",
    "term": "pigment",
    "en": [
-    "pigment, coloring substance"
+    "pigment"
    ],
    "pos": "nom",
    "rank": 14966,
@@ -261813,11 +261251,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "mahogani"
-    }
    ]
   },
   {
@@ -262355,7 +261788,7 @@
    "level": "C2",
    "term": "squatteur",
    "en": [
-    "a squatter"
+    "squatter"
    ],
    "pos": "nom",
    "rank": 15009,
@@ -262538,11 +261971,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "anacardier"
-    }
    ]
   },
   {
@@ -262610,12 +262038,15 @@
    "level": "C2",
    "term": "désavantager",
    "en": [
-    "to disadvantage; hinder"
+    "to disadvantage, to put at a disadvantage"
    ],
    "pos": "verbe",
    "rank": 15025,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to hinder"
    ]
   },
   {
@@ -262740,7 +262171,8 @@
    ],
    "accept": [
     "grandmother"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-minoritaire-adj",
@@ -263177,7 +262609,8 @@
    ],
    "synonyms": [
     {
-     "term": "styromousse"
+     "term": "styromousse",
+     "region": "qc"
     }
    ]
   },
@@ -263816,7 +263249,8 @@
    ],
    "accept": [
     "crackpot"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-bureaucratique-adj",
@@ -263959,7 +263393,7 @@
    "level": "C2",
    "term": "fragmenter",
    "en": [
-    "to split up, divide, fragment"
+    "to split up, to divide, to fragment"
    ],
    "pos": "verbe",
    "rank": 15109,
@@ -264172,8 +263606,7 @@
    "level": "C2",
    "term": "scrupuleux",
    "en": [
-    "scrupulous, meticulous, painstaking",
-    "scrupulous"
+    "scrupulous, meticulous, painstaking"
    ],
    "pos": "adjectif",
    "rank": 15124,
@@ -264372,7 +263805,7 @@
    "level": "C2",
    "term": "désengager",
    "en": [
-    "to disengage, withdraw"
+    "to disengage, to withdraw"
    ],
    "pos": "verbe",
    "rank": 15138,
@@ -264809,14 +264242,6 @@
    ],
    "pos": "adjectif",
    "rank": 15164,
-   "synonyms": [
-    {
-     "term": "poussif"
-    },
-    {
-     "term": "faiblard"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -265196,13 +264621,15 @@
    "level": "C2",
    "term": "savonner",
    "en": [
-    "to soap, wash with soap",
-    "to lather"
+    "to soap, to wash with soap"
    ],
    "pos": "verbe",
    "rank": 15187,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to lather"
    ]
   },
   {
@@ -265349,10 +264776,8 @@
      "term": "football de table"
     },
     {
-     "term": "kicker"
-    },
-    {
-     "term": "soccer de table"
+     "term": "soccer de table",
+     "region": "qc"
     }
    ]
   },
@@ -266152,8 +265577,8 @@
    "level": "C2",
    "term": "relativiser",
    "en": [
-    "to relativize",
-    "to put into perspective; to put things into perspective"
+    "to put into perspective, to put things into perspective",
+    "to relativize"
    ],
    "pos": "verbe",
    "rank": 15250,
@@ -266658,10 +266083,10 @@
    "rank": 15280,
    "synonyms": [
     {
-     "term": "enamourer"
+     "term": "s'enamourer"
     },
     {
-     "term": "enticher"
+     "term": "s'enticher"
     }
    ],
    "tags": [
@@ -266826,7 +266251,7 @@
    "level": "C2",
    "term": "endiguer",
    "en": [
-    "to curb, contain"
+    "to curb, to contain"
    ],
    "pos": "verbe",
    "rank": 15290,
@@ -266978,7 +266403,7 @@
    "level": "C2",
    "term": "luth",
    "en": [
-    "lute, a stringed instrument"
+    "lute"
    ],
    "pos": "nom",
    "rank": 15299,
@@ -267176,12 +266601,16 @@
    "level": "C2",
    "term": "tâtonner",
    "en": [
-    "to feel one's way, grope around, fumble"
+    "to feel one's way, to grope around",
+    "to proceed by trial and error"
    ],
    "pos": "verbe",
    "rank": 15312,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to fumble"
    ]
   },
   {
@@ -267286,7 +266715,7 @@
    "level": "C2",
    "term": "avilir",
    "en": [
-    "to demean, debase, degrade"
+    "to demean, to debase, to degrade"
    ],
    "pos": "verbe",
    "rank": 15319,
@@ -267447,9 +266876,6 @@
    "synonyms": [
     {
      "term": "affiche"
-    },
-    {
-     "term": "affichette"
     }
    ]
   },
@@ -267714,7 +267140,8 @@
    "level": "C2",
    "term": "stimulateur",
    "en": [
-    "stimulator; pacemaker"
+    "(stimulateur cardiaque) pacemaker",
+    "stimulator"
    ],
    "pos": "nom",
    "rank": 15344,
@@ -267929,7 +267356,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-embouchure-noun",
@@ -267976,7 +267404,7 @@
    "term": "girouette",
    "en": [
     "weathercock, weather vane",
-    "a fickle person"
+    "fickle person"
    ],
    "pos": "nom",
    "rank": 15361,
@@ -268341,11 +267769,6 @@
    "pos": "nom",
    "rank": 15383,
    "gender": "m",
-   "synonyms": [
-    {
-     "term": "écrevisse"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -269218,11 +268641,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "pâte à papier"
-    }
    ]
   },
   {
@@ -269978,7 +269396,8 @@
      "term": "coléreux"
     },
     {
-     "term": "soupe au lait"
+     "term": "soupe au lait",
+     "register": "familier"
     },
     {
      "term": "irritable"
@@ -270562,7 +269981,7 @@
    "level": "C2",
    "term": "flouer",
    "en": [
-    "to swindle, con"
+    "to swindle, to con"
    ],
    "pos": "verbe",
    "rank": 15528,
@@ -271234,11 +270653,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "farsi"
-    }
-   ],
    "feminine": [
     "persane"
    ]
@@ -271383,7 +270797,7 @@
    "level": "C2",
    "term": "vexé",
    "en": [
-    "vexed, annoyed"
+    "hurt, offended, upset"
    ],
    "pos": "adjectif",
    "rank": 15578,
@@ -271392,6 +270806,10 @@
    ],
    "feminine": [
     "vexée"
+   ],
+   "accept": [
+    "annoyed",
+    "vexed"
    ]
   },
   {
@@ -271646,7 +271064,7 @@
    "rank": 15595,
    "examples": [
     {
-     "fr": "Il a dérogé à son habitude de se retirer à huit heures",
+     "fr": "Il a dérogé à son habitude de se retirer à huit heures.",
      "en": "He broke his habit of retiring at eight o'clock."
     }
    ],
@@ -271953,14 +271371,6 @@
    "pos": "nom",
    "rank": 15614,
    "gender": "f",
-   "synonyms": [
-    {
-     "term": "signification"
-    },
-    {
-     "term": "sens"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -272585,8 +271995,7 @@
    "term": "sévérité",
    "en": [
     "severity, strictness",
-    "severity, austerity, rigidity",
-    "severity, seriousness"
+    "seriousness"
    ],
    "pos": "nom",
    "rank": 15651,
@@ -272604,6 +272013,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "austerity"
    ]
   },
   {
@@ -272761,7 +272173,8 @@
    ],
    "synonyms": [
     {
-     "term": "croustade"
+     "term": "croustade",
+     "region": "qc"
     }
    ]
   },
@@ -272780,9 +272193,6 @@
     "fréquence"
    ],
    "synonyms": [
-    {
-     "term": "dev"
-    },
     {
      "term": "codeur"
     },
@@ -273086,7 +272496,7 @@
    "level": "C2",
    "term": "ouvre-boîte",
    "en": [
-    "can opener"
+    "tin opener (UK), can opener (US)"
    ],
    "pos": "nom",
    "rank": 15680,
@@ -273133,9 +272543,9 @@
    "level": "C2",
    "term": "plot",
    "en": [
-    "(traffic) cone",
-    "block",
-    "(Switzerland) chopping block"
+    "(traffic) cone, bollard",
+    "(electrical) contact, stud",
+    "starting block (in swimming)"
    ],
    "pos": "nom",
    "rank": 15683,
@@ -273268,7 +272678,7 @@
    "level": "C2",
    "term": "virevolter",
    "en": [
-    "to twirl, spin around, loop around"
+    "to twirl, to spin around"
    ],
    "pos": "verbe",
    "rank": 15690,
@@ -274951,14 +274361,6 @@
    "rank": 15797,
    "gender": "f",
    "notes": "Also masculine: le mauve means “mauve”.",
-   "synonyms": [
-    {
-     "term": "mouette"
-    },
-    {
-     "term": "goéland"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -275582,7 +274984,8 @@
    ],
    "accept": [
     "petting"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-pilori-noun",
@@ -275661,11 +275064,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "macaquerie"
-    }
-   ],
    "accept": [
     "monkey business"
    ]
@@ -275698,11 +275096,6 @@
    "gender": "mf",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "syndical"
-    }
    ]
   },
   {
@@ -275730,7 +275123,7 @@
    "level": "C2",
    "term": "tire-au-flanc",
    "en": [
-    "a shirker, a skiver, a slacker"
+    "shirker, skiver, slacker"
    ],
    "pos": "nom",
    "rank": 15846,
@@ -276057,11 +275450,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "meistersinger"
-    }
    ]
   },
   {
@@ -276132,7 +275520,8 @@
    ],
    "feminine": [
     "recrue"
-   ]
+   ],
+   "register": "littéraire"
   },
   {
    "id": "lx-transpirant-adj",
@@ -276481,7 +275870,7 @@
    "level": "C2",
    "term": "fanfaronner",
    "en": [
-    "to boast, swagger"
+    "to boast, to swagger"
    ],
    "pos": "verbe",
    "rank": 15892,
@@ -276865,7 +276254,7 @@
    "level": "C2",
    "term": "disséminer",
    "en": [
-    "to disseminate, scatter, disperse"
+    "to disseminate, to scatter, to disperse"
    ],
    "pos": "verbe",
    "rank": 15921,
@@ -277138,16 +276527,8 @@
    ],
    "synonyms": [
     {
-     "term": "Skidoo"
-    },
-    {
-     "term": "Ski-doo"
-    },
-    {
-     "term": "SkiDoo"
-    },
-    {
-     "term": "Ski-Doo"
+     "term": "Ski-Doo",
+     "region": "qc"
     }
    ]
   },
@@ -277325,11 +276706,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "sous-sol"
-    }
-   ],
    "accept": [
     "depths"
    ]
@@ -277424,11 +276800,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "signet"
-    }
    ]
   },
   {
@@ -277494,6 +276865,7 @@
    "level": "C2",
    "term": "contre-courant",
    "en": [
+    "(à contre-courant) against the current, against the tide",
     "countercurrent"
    ],
    "pos": "nom",
@@ -277843,7 +277215,8 @@
    ],
    "synonyms": [
     {
-     "term": "merle d'Amérique"
+     "term": "merle d'Amérique",
+     "region": "qc"
     }
    ]
   },
@@ -277992,7 +277365,7 @@
    "level": "C2",
    "term": "réinterroger",
    "en": [
-    "to requestion, reinterrogate"
+    "to question again, to re-interrogate"
    ],
    "pos": "verbe",
    "rank": 15987,
@@ -278202,8 +277575,8 @@
    "level": "C2",
    "term": "déprécier",
    "en": [
-    "to depreciate (lower the value of)",
-    "to depreciate (lower in value)"
+    "to depreciate",
+    "to belittle, to disparage"
    ],
    "pos": "verbe",
    "rank": 15999,
@@ -278325,7 +277698,7 @@
    "level": "C2",
    "term": "grelotter",
    "en": [
-    "to shiver, tremble"
+    "to shiver, to tremble"
    ],
    "pos": "verbe",
    "rank": 16007,
@@ -280002,11 +279375,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "elbot"
-    }
    ]
   },
   {
@@ -280355,7 +279723,7 @@
    "level": "C2",
    "term": "régenter",
    "en": [
-    "to dictate, (seek to) dominate"
+    "to dictate to, to dominate"
    ],
    "pos": "verbe",
    "rank": 16138,
@@ -280897,7 +280265,8 @@
    ],
    "feminine": [
     "loubarde"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-moissonner-verb",
@@ -281171,7 +280540,7 @@
    "level": "C2",
    "term": "asticoter",
    "en": [
-    "to annoy, needle"
+    "to annoy, to needle"
    ],
    "pos": "verbe",
    "rank": 16187,
@@ -281221,11 +280590,6 @@
    "rank": 16190,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "précolombien"
-    }
    ],
    "feminine": [
     "amérindienne"
@@ -281315,11 +280679,6 @@
    "notes": "Also masculine: le barde means “bard (poet and singer)”.",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "bardelle"
-    }
    ]
   },
   {
@@ -281711,7 +281070,7 @@
    "level": "C2",
    "term": "more",
    "en": [
-    "Moor"
+    "mora (unit of syllable weight, in linguistics)"
    ],
    "pos": "nom",
    "rank": 16220,
@@ -281860,7 +281219,7 @@
    "level": "C2",
    "term": "ruisseler",
    "en": [
-    "to stream, drip, pour"
+    "to stream, to drip, to pour"
    ],
    "pos": "verbe",
    "rank": 16229,
@@ -281969,7 +281328,9 @@
      "term": "détecteur d'alcool"
     },
     {
-     "term": "balloune"
+     "term": "balloune",
+     "register": "familier",
+     "region": "qc"
     },
     {
      "term": "éthylotest"
@@ -282032,7 +281393,7 @@
    "level": "C2",
    "term": "compartimenter",
    "en": [
-    "to put into compartments, compartmentalize, to section off"
+    "to compartmentalise, to divide up"
    ],
    "pos": "verbe",
    "rank": 16240,
@@ -282484,10 +281845,12 @@
    ],
    "synonyms": [
     {
-     "term": "jaune"
+     "term": "jaune",
+     "register": "familier"
     },
     {
-     "term": "pastaga"
+     "term": "pastaga",
+     "register": "familier"
     },
     {
      "term": "imbroglio"
@@ -282655,7 +282018,8 @@
    "accept": [
     "to gad about",
     "to wander around"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-virginal-adj",
@@ -282724,7 +282088,7 @@
    "level": "C2",
    "term": "avant-guerre",
    "en": [
-    "the pre-war period"
+    "pre-war period"
    ],
    "pos": "nom",
    "rank": 16284,
@@ -282834,12 +282198,15 @@
    "level": "C2",
    "term": "discourir",
    "en": [
-    "to talk, discourse, hold forth"
+    "to hold forth, to discourse"
    ],
    "pos": "verbe",
    "rank": 16292,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to talk"
    ]
   },
   {
@@ -283793,7 +283160,8 @@
    ],
    "synonyms": [
     {
-     "term": "pourriel"
+     "term": "pourriel",
+     "region": "qc"
     },
     {
      "term": "courriel indésirable"
@@ -284553,9 +283921,6 @@
    "synonyms": [
     {
      "term": "bavoir"
-    },
-    {
-     "term": "bavette de bas de surlonge"
     }
    ],
    "tags": [
@@ -285189,7 +284554,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "littéraire"
   },
   {
    "id": "lx-agrume-noun",
@@ -285414,7 +284780,7 @@
    "level": "C2",
    "term": "dépraver",
    "en": [
-    "to corrupt, pervert, deprave"
+    "to corrupt, to pervert, to deprave"
    ],
    "pos": "verbe",
    "rank": 16447,
@@ -285457,7 +284823,7 @@
    "level": "C2",
    "term": "épouvanter",
    "en": [
-    "to terrify, horrify"
+    "to terrify, to horrify"
    ],
    "pos": "verbe",
    "rank": 16450,
@@ -285504,14 +284870,6 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "Stéphanois"
-    },
-    {
-     "term": "parler gaga"
-    }
    ]
   },
   {
@@ -285901,7 +285259,7 @@
    "level": "C2",
    "term": "aplanir",
    "en": [
-    "to level, even out"
+    "to level, to even out"
    ],
    "pos": "verbe",
    "rank": 16476,
@@ -286239,7 +285597,7 @@
    "level": "C2",
    "term": "exulter",
    "en": [
-    "to exult, rejoice"
+    "to exult, to rejoice"
    ],
    "pos": "verbe",
    "rank": 16495,
@@ -286297,11 +285655,6 @@
    "rank": 16498,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "champignonneux"
-    }
    ]
   },
   {
@@ -286772,11 +286125,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "basilica"
-    }
    ]
   },
   {
@@ -286971,7 +286319,7 @@
    "level": "C2",
    "term": "enjoindre",
    "en": [
-    "to order; to enjoin"
+    "to order, to enjoin"
    ],
    "pos": "verbe",
    "rank": 16540,
@@ -287531,7 +286879,8 @@
    ],
    "accept": [
     "prison"
-   ]
+   ],
+   "register": "littéraire"
   },
   {
    "id": "lx-surintendant-noun",
@@ -288227,11 +287576,6 @@
    "pos": "nom",
    "rank": 16618,
    "gender": "m",
-   "synonyms": [
-    {
-     "term": "blocage"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -288304,8 +287648,8 @@
    "rank": 16622,
    "examples": [
     {
-     "fr": "Commuer la peine de quelqu'un.",
-     "en": "to commute someone's sentence."
+     "fr": "commuer la peine de quelqu'un",
+     "en": "to commute someone's sentence"
     }
    ],
    "tags": [
@@ -288862,9 +288206,6 @@
      "term": "dentier"
     },
     {
-     "term": "dentition"
-    },
-    {
      "term": "denture"
     }
    ],
@@ -289092,7 +288433,8 @@
    ],
    "synonyms": [
     {
-     "term": "lambin"
+     "term": "lambin",
+     "register": "familier"
     }
    ],
    "feminine": [
@@ -289118,7 +288460,8 @@
    ],
    "synonyms": [
     {
-     "term": "trigo"
+     "term": "trigo",
+     "register": "familier"
     }
    ]
   },
@@ -289262,7 +288605,7 @@
    "level": "C2",
    "term": "centriste",
    "en": [
-    "a centrist"
+    "centrist"
    ],
    "pos": "nom",
    "rank": 16679,
@@ -290241,9 +289584,6 @@
    "synonyms": [
     {
      "term": "piauler"
-    },
-    {
-     "term": "piotter"
     }
    ]
   },
@@ -290572,7 +289912,7 @@
    "level": "C2",
    "term": "s'assagir",
    "en": [
-    "to settle down, quieten down"
+    "to settle down, to quieten down"
    ],
    "pos": "verbe",
    "rank": 16761,
@@ -290719,14 +290059,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "plus-moins"
-    },
-    {
-     "term": "différentiel plus-moins"
-    }
    ]
   },
   {
@@ -291363,7 +290695,7 @@
    "level": "C2",
    "term": "faucille",
    "en": [
-    "a sickle (agricultural implement)"
+    "sickle"
    ],
    "pos": "nom",
    "rank": 16809,
@@ -292107,7 +291439,7 @@
    "level": "C2",
    "term": "entrelacer",
    "en": [
-    "to interlock; to interweave"
+    "to interlock, to interweave"
    ],
    "pos": "verbe",
    "rank": 16855,
@@ -292724,7 +292056,8 @@
     {
      "term": "se mettre en quatre"
     }
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-defricher-verb",
@@ -293412,7 +292745,7 @@
    ],
    "pos": "nom",
    "rank": 16935,
-   "gender": "f",
+   "gender": "fpl",
    "tags": [
     "fréquence"
    ],
@@ -293602,14 +292935,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "débat"
-    },
-    {
-     "term": "dispute"
-    }
    ]
   },
   {
@@ -293620,7 +292945,7 @@
    "en": [
     "proofreader",
     "marker, examiner",
-    "corrector, concealer"
+    "(le) corrector, concealer"
    ],
    "pos": "nom",
    "rank": 16948,
@@ -293650,7 +292975,7 @@
    "level": "C2",
    "term": "défenestrer",
    "en": [
-    "to throw out of the window; to defenestrate"
+    "to throw out of the window, to defenestrate"
    ],
    "pos": "verbe",
    "rank": 16950,
@@ -294039,7 +293364,8 @@
    "region": "qc",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-tord-boyaux-noun",
@@ -294232,11 +293558,6 @@
    "rank": 16987,
    "gender": "m",
    "register": "familier",
-   "synonyms": [
-    {
-     "term": "tombeur"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -294404,9 +293725,6 @@
    "rank": 16997,
    "synonyms": [
     {
-     "term": "difforme"
-    },
-    {
      "term": "excessif"
     },
     {
@@ -294488,9 +293806,6 @@
     "fréquence"
    ],
    "synonyms": [
-    {
-     "term": "ficus"
-    },
     {
      "term": "figuier commun"
     }
@@ -294639,11 +293954,6 @@
    ],
    "pos": "adjectif",
    "rank": 17010,
-   "antonyms": [
-    {
-     "term": "adepte"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -295134,7 +294444,8 @@
    "level": "C2",
    "term": "conga",
    "en": [
-    "conga (dance)"
+    "conga (dance)",
+    "conga drum"
    ],
    "pos": "nom",
    "rank": 17043,
@@ -295244,11 +294555,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "accordoir"
-    }
    ]
   },
   {
@@ -295397,7 +294703,7 @@
    "level": "C2",
    "term": "homophobie",
    "en": [
-    "homophobia, antipathy towards homosexuals"
+    "homophobia"
    ],
    "pos": "nom",
    "rank": 17059,
@@ -295563,11 +294869,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "méger"
-    }
    ]
   },
   {
@@ -295663,8 +294964,7 @@
    "level": "C2",
    "term": "patchouli",
    "en": [
-    "patchouli (plant)",
-    "patchouli (oil)"
+    "patchouli"
    ],
    "pos": "nom",
    "rank": 17074,
@@ -295789,12 +295089,6 @@
     },
     {
      "term": "hardiesse"
-    },
-    {
-     "term": "bravoure"
-    },
-    {
-     "term": "courage"
     }
    ]
   },
@@ -295924,9 +295218,6 @@
     "fréquence"
    ],
    "synonyms": [
-    {
-     "term": "bar"
-    },
     {
      "term": "bard"
     }
@@ -296320,11 +295611,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "acroatique"
-    }
    ]
   },
   {
@@ -296647,7 +295933,8 @@
    ],
    "accept": [
     "grandfather"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-psychotherapeute-noun",
@@ -296912,7 +296199,8 @@
    "rank": 17150,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-kumquat-noun",
@@ -296960,7 +296248,8 @@
    ],
    "synonyms": [
     {
-     "term": "visionnement"
+     "term": "visionnement",
+     "region": "qc"
     }
    ]
   },
@@ -297138,9 +296427,6 @@
    "gender": "f",
    "synonyms": [
     {
-     "term": "chaude-pisse"
-    },
-    {
      "term": "gonorrhée"
     }
    ],
@@ -297160,7 +296446,8 @@
    "rank": 17165,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-breloque-noun",
@@ -297349,7 +296636,7 @@
    "level": "C2",
    "term": "ébrécher",
    "en": [
-    "to chip; to dent"
+    "to chip, to dent"
    ],
    "pos": "verbe",
    "rank": 17176,
@@ -297432,11 +296719,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "giroflier"
-    }
    ]
   },
   {
@@ -297773,7 +297055,8 @@
    "rank": 17203,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-trepigner-verb",
@@ -297844,11 +297127,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "lit pliant"
-    }
    ]
   },
   {
@@ -298504,7 +297782,8 @@
    ],
    "accept": [
     "prat"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-reamenager-verb",
@@ -298613,7 +297892,8 @@
    "accept": [
     "bizarre",
     "strange"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-bogue-noun",
@@ -298819,9 +298099,6 @@
    ],
    "synonyms": [
     {
-     "term": "fredaine"
-    },
-    {
      "term": "frasque"
     }
    ]
@@ -298983,8 +298260,7 @@
    "level": "C2",
    "term": "modulation",
    "en": [
-    "modulation",
-    "modulation (change in key)"
+    "modulation"
    ],
    "pos": "nom",
    "rank": 17280,
@@ -299107,7 +298383,8 @@
    ],
    "synonyms": [
     {
-     "term": "épinglette"
+     "term": "épinglette",
+     "region": "qc"
     }
    ]
   },
@@ -299630,7 +298907,7 @@
    "level": "C2",
    "term": "frictionner",
    "en": [
-    "to rub, rub down, massage"
+    "to rub, to rub down, to massage"
    ],
    "pos": "verbe",
    "rank": 17321,
@@ -299748,7 +299025,7 @@
    "level": "C2",
    "term": "informatiser",
    "en": [
-    "to computerize; to digitize"
+    "to computerize, to digitize"
    ],
    "pos": "verbe",
    "rank": 17329,
@@ -299843,7 +299120,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-ombrage-noun",
@@ -299910,7 +299188,7 @@
    "level": "C2",
    "term": "ronchonner",
    "en": [
-    "to grumble, grouse"
+    "to grumble, to grouse"
    ],
    "pos": "verbe",
    "rank": 17340,
@@ -300258,7 +299536,8 @@
    "rank": 17361,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-generaliste-noun",
@@ -301524,7 +300803,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-emincer-verb",
@@ -301938,7 +301218,8 @@
    ],
    "feminine": [
     "raseuse"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-refrigeration-noun",
@@ -302289,7 +301570,7 @@
    "level": "C2",
    "term": "dénombrer",
    "en": [
-    "to count, enumerate"
+    "to count, to enumerate"
    ],
    "pos": "verbe",
    "rank": 17485,
@@ -302428,9 +301709,6 @@
    "antonyms": [
     {
      "term": "buvable"
-    },
-    {
-     "term": "endurable"
     },
     {
      "term": "supportable"
@@ -302800,14 +302078,17 @@
    "level": "C2",
    "term": "volière",
    "en": [
-    "aviary, birdhouse",
-    "birdcage"
+    "aviary",
+    "large birdcage"
    ],
    "pos": "nom",
    "rank": 17517,
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "birdcage"
    ]
   },
   {
@@ -302989,8 +302270,7 @@
    "level": "C2",
    "term": "croasser",
    "en": [
-    "to caw",
-    "to croak"
+    "to caw, to croak (of a crow or raven)"
    ],
    "pos": "verbe",
    "rank": 17529,
@@ -303247,7 +302527,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-plumeau-noun",
@@ -304040,7 +303321,7 @@
    "level": "C2",
    "term": "expertiser",
    "en": [
-    "to appraise, value"
+    "to appraise, to value"
    ],
    "pos": "verbe",
    "rank": 17598,
@@ -304054,7 +303335,7 @@
    "level": "C2",
    "term": "fagot",
    "en": [
-    "fagot (bundle of sticks)"
+    "bundle of firewood, bundle of sticks"
    ],
    "pos": "nom",
    "rank": 17599,
@@ -304290,7 +303571,7 @@
    "gender": "f",
    "antonyms": [
     {
-     "term": "irréguilarité"
+     "term": "irrégularité"
     }
    ],
    "tags": [
@@ -305193,7 +304474,7 @@
    "term": "trinité",
    "en": [
     "trinity",
-    "Trinity"
+    "(la Trinité) the Trinity"
    ],
    "pos": "nom",
    "rank": 17669,
@@ -305461,7 +304742,7 @@
    "term": "déconnexion",
    "en": [
     "disconnection",
-    "logout, sign-out (signout)"
+    "logout, sign-out"
    ],
    "pos": "nom",
    "rank": 17687,
@@ -305583,7 +304864,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-gripper-verb",
@@ -305697,7 +304979,7 @@
    "level": "C2",
    "term": "kalachnikov",
    "en": [
-    "a Kalashnikov AK-47 assault rifle"
+    "Kalashnikov, AK-47 (assault rifle)"
    ],
    "pos": "nom",
    "rank": 17701,
@@ -306875,7 +306157,7 @@
    "level": "C2",
    "term": "corpus",
    "en": [
-    "a corpus, a body of texts"
+    "corpus, body of texts"
    ],
    "pos": "nom",
    "rank": 17784,
@@ -307103,9 +306385,6 @@
     },
     {
      "term": "logiciel nuisible"
-    },
-    {
-     "term": "pourriciel"
     }
    ]
   },
@@ -307125,7 +306404,8 @@
    ],
    "synonyms": [
     {
-     "term": "mammo"
+     "term": "mammo",
+     "register": "familier"
     }
    ]
   },
@@ -307257,12 +306537,6 @@
    "synonyms": [
     {
      "term": "tout petit"
-    },
-    {
-     "term": "menu"
-    },
-    {
-     "term": "miniature"
     }
    ],
    "feminine": [
@@ -307463,7 +306737,8 @@
     {
      "term": "discuter"
     }
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-tempere-adj",
@@ -308096,12 +307371,13 @@
      "term": "flagorneur"
     },
     {
-     "term": "lèche-botte"
+     "term": "lèche-bottes"
     }
    ],
    "accept": [
     "sycophant"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-lexique-noun",
@@ -308926,7 +308202,8 @@
    ],
    "accept": [
     "to demolish"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-diese-noun",
@@ -309169,7 +308446,7 @@
    "level": "C2",
    "term": "millilitre",
    "en": [
-    "millilitre, milliliter (0.001 litre)"
+    "millilitre"
    ],
    "pos": "nom",
    "rank": 17923,
@@ -309792,9 +309069,7 @@
    "level": "C2",
    "term": "chinchilla",
    "en": [
-    "chinchilla (rodent)",
-    "chinchilla fur",
-    "chinchilla (cat)"
+    "chinchilla"
    ],
    "pos": "nom",
    "rank": 17961,
@@ -310230,10 +309505,6 @@
     },
     {
      "term": "palu",
-     "register": "familier"
-    },
-    {
-     "term": "palud",
      "register": "familier"
     }
    ],
@@ -310804,7 +310075,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-censeur-noun",
@@ -311580,7 +310852,7 @@
    "level": "C2",
    "term": "sandwicherie",
    "en": [
-    "a sandwich bar, sandwich shop"
+    "sandwich bar, sandwich shop"
    ],
    "pos": "nom",
    "rank": 18070,
@@ -311733,7 +311005,7 @@
    "level": "C2",
    "term": "remanger",
    "en": [
-    "to eat again; to resume eating"
+    "to eat again, to resume eating"
    ],
    "pos": "verbe",
    "rank": 18079,
@@ -312003,8 +311275,8 @@
    "level": "C2",
    "term": "se cabrer",
    "en": [
-    "(se cabrer) to rear up",
-    "(se cabrer) to balk, to rebel"
+    "to rear up",
+    "to rebel, to balk"
    ],
    "pos": "verbe",
    "rank": 18095,
@@ -312533,7 +311805,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-vide-ordures-noun",
@@ -313030,9 +312303,6 @@
    "rank": 18158,
    "synonyms": [
     {
-     "term": "inodorant"
-    },
-    {
      "term": "insipide"
     },
     {
@@ -313146,11 +312416,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "libyque"
-    }
-   ],
    "feminine": [
     "libyenne"
    ]
@@ -313215,7 +312480,7 @@
    "examples": [
     {
      "fr": "Ce type est pétri d'orgueil.",
-     "en": "This guy is full of himself"
+     "en": "This guy is full of himself."
     }
    ],
    "tags": [
@@ -313699,7 +312964,7 @@
    "examples": [
     {
      "fr": "contrevenir à un règlement",
-     "en": "contravene a rule"
+     "en": "to contravene a rule"
     }
    ],
    "tags": [
@@ -313790,7 +313055,7 @@
    "level": "C2",
    "term": "duché",
    "en": [
-    "a duchy"
+    "duchy"
    ],
    "pos": "nom",
    "rank": 18203,
@@ -314542,7 +313807,7 @@
    "level": "C2",
    "term": "ensemencer",
    "en": [
-    "to sow, seed"
+    "to sow, to seed"
    ],
    "pos": "verbe",
    "rank": 18252,
@@ -315152,7 +314417,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-repentance-noun",
@@ -315464,7 +314730,7 @@
    "level": "C2",
    "term": "diurétique",
    "en": [
-    "a diuretic"
+    "diuretic"
    ],
    "pos": "nom",
    "rank": 18307,
@@ -315531,7 +314797,7 @@
    "level": "C2",
    "term": "s'entrecroiser",
    "en": [
-    "to criss-cross, intersect"
+    "to criss-cross, to intersect"
    ],
    "pos": "verbe",
    "rank": 18311,
@@ -315722,7 +314988,7 @@
    "level": "C2",
    "term": "maçonnique",
    "en": [
-    "masonic, Masonic"
+    "Masonic"
    ],
    "pos": "adjectif",
    "rank": 18322,
@@ -316007,7 +315273,7 @@
    "term": "sondeur",
    "en": [
     "pollster",
-    "depth sounder"
+    "(le) depth sounder"
    ],
    "pos": "nom",
    "rank": 18342,
@@ -316787,7 +316053,8 @@
    ],
    "synonyms": [
     {
-     "term": "hebdo"
+     "term": "hebdo",
+     "register": "familier"
     }
    ]
   },
@@ -316960,11 +316227,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "surjeu"
-    }
    ],
    "accept": [
     "lip-synching"
@@ -317142,11 +316404,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "bête de somme"
-    }
    ]
   },
   {
@@ -317314,7 +316571,8 @@
    ],
    "feminine": [
     "planante"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-reeduquer-verb",
@@ -317507,7 +316765,8 @@
    "rank": 18435,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-croassement-noun",
@@ -317522,11 +316781,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "coassement"
-    }
    ]
   },
   {
@@ -317926,7 +317180,7 @@
    "level": "C2",
    "term": "prophétiser",
    "en": [
-    "to prophetize"
+    "to prophesy"
    ],
    "pos": "verbe",
    "rank": 18461,
@@ -318441,7 +317695,8 @@
    "accept": [
     "to enrage",
     "to infuriate"
-   ]
+   ],
+   "register": "littéraire"
   },
   {
    "id": "lx-cravacher-verb",
@@ -320446,7 +319701,8 @@
    ],
    "feminine": [
     "bêcheuse"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-beler-verb",
@@ -320505,7 +319761,8 @@
      "term": "cancrelat"
     },
     {
-     "term": "coquerelle"
+     "term": "coquerelle",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -320560,7 +319817,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "qc"
   },
   {
    "id": "lx-cardiovasculaire-adj",
@@ -321620,7 +320878,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-genouillere-noun",
@@ -321686,11 +320945,6 @@
    ],
    "pos": "adjectif",
    "rank": 18686,
-   "antonyms": [
-    {
-     "term": "hyposensible"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -322145,11 +321399,6 @@
    "rank": 18716,
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "écerveler"
-    }
    ]
   },
   {
@@ -322296,7 +321545,8 @@
    ],
    "accept": [
     "to fork out"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-baudruche-noun",
@@ -322765,7 +322015,7 @@
    "level": "C2",
    "term": "monogramme",
    "en": [
-    "a monogram"
+    "monogram"
    ],
    "pos": "nom",
    "rank": 18755,
@@ -323058,8 +322308,8 @@
      "en": "puppet government"
     },
     {
-     "fr": "État fantoche",
-     "en": "puppet state"
+     "fr": "un État fantoche",
+     "en": "a puppet state"
     }
    ],
    "tags": [
@@ -323337,7 +322587,7 @@
    "level": "C2",
    "term": "balbutier",
    "en": [
-    "to stammer; to stutter"
+    "to stammer, to stutter"
    ],
    "pos": "verbe",
    "rank": 18789,
@@ -323754,7 +323004,7 @@
    "term": "graveur",
    "en": [
     "engraver",
-    "(CD or DVD) burner"
+    "(le) burner (CD or DVD)"
    ],
    "pos": "nom",
    "rank": 18815,
@@ -323890,7 +323140,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-maladroitement-adv",
@@ -325278,7 +324529,7 @@
    "id": "lx-boitier-noun",
    "type": "word",
    "level": "C2",
-   "term": "boitier",
+   "term": "boîtier",
    "en": [
     "case, housing",
     "body (of a camera)"
@@ -325311,7 +324562,7 @@
    "level": "C2",
    "term": "déraisonner",
    "en": [
-    "to talk nonsense, rave"
+    "to talk nonsense, to rave"
    ],
    "pos": "verbe",
    "rank": 18910,
@@ -326315,7 +325566,7 @@
    "level": "C2",
    "term": "dégobiller",
    "en": [
-    "to throw up, puke"
+    "to throw up, to puke"
    ],
    "pos": "verbe",
    "rank": 18972,
@@ -327304,7 +326555,7 @@
    "level": "C2",
    "term": "escrimeur",
    "en": [
-    "a fencer; someone who participates in the sport of fencing"
+    "fencer"
    ],
    "pos": "nom",
    "rank": 19034,
@@ -327529,7 +326780,8 @@
    "rank": 19048,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "littéraire"
   },
   {
    "id": "lx-lave-auto-noun",
@@ -327665,10 +326917,8 @@
    ],
    "synonyms": [
     {
-     "term": "skunks"
-    },
-    {
-     "term": "bête-puante"
+     "term": "bête puante",
+     "region": "qc"
     }
    ]
   },
@@ -329427,7 +328677,7 @@
    "level": "C2",
    "term": "expatrié",
    "en": [
-    "an expatriate, an expat"
+    "expatriate, expat"
    ],
    "pos": "nom",
    "rank": 19165,
@@ -329468,7 +328718,8 @@
    ],
    "feminine": [
     "fagotée"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-fistule-noun",
@@ -329969,14 +329220,6 @@
    "tags": [
     "fréquence"
    ],
-   "synonyms": [
-    {
-     "term": "signer"
-    },
-    {
-     "term": "signatory"
-    }
-   ],
    "accept": [
     "signer"
    ]
@@ -330414,11 +329657,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "n-butane"
-    }
    ]
   },
   {
@@ -330693,7 +329931,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-hyperbole-noun",
@@ -331525,9 +330764,6 @@
     },
     {
      "term": "balance"
-    },
-    {
-     "term": "poucave"
     }
    ],
    "tags": [
@@ -331644,11 +330880,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "coquetisme"
-    }
    ]
   },
   {
@@ -331662,14 +330893,6 @@
    "pos": "nom",
    "rank": 19306,
    "gender": "f",
-   "synonyms": [
-    {
-     "term": "coupure"
-    },
-    {
-     "term": "entaille"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -331922,11 +331145,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "goïdélique"
-    }
    ]
   },
   {
@@ -332014,11 +331232,6 @@
    ],
    "pos": "adverbe",
    "rank": 19328,
-   "antonyms": [
-    {
-     "term": "discutablement"
-    }
-   ],
    "tags": [
     "fréquence"
    ]
@@ -332093,11 +331306,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "antispiritualisme"
-    }
    ]
   },
   {
@@ -332270,7 +331478,7 @@
    "level": "C2",
    "term": "ouvre-boîtes",
    "en": [
-    "tin-opener (UK), can-opener (US)"
+    "tin opener (UK), can opener (US)"
    ],
    "pos": "nom",
    "rank": 19344,
@@ -332428,7 +331636,7 @@
    "level": "C2",
    "term": "réunifier",
    "en": [
-    "to reunite, reunify"
+    "to reunite, to reunify"
    ],
    "pos": "verbe",
    "rank": 19355,
@@ -332470,7 +331678,8 @@
      "term": "travailler"
     },
     {
-     "term": "turlupiner"
+     "term": "turlupiner",
+     "register": "familier"
     }
    ]
   },
@@ -332769,7 +331978,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-coproducteur-noun",
@@ -332944,15 +332154,6 @@
     "fréquence"
    ],
    "synonyms": [
-    {
-     "term": "espade"
-    },
-    {
-     "term": "spardègne"
-    },
-    {
-     "term": "spartille"
-    },
     {
      "term": "basket"
     }
@@ -333133,9 +332334,6 @@
     },
     {
      "term": "lunette d'observation"
-    },
-    {
-     "term": "lunette de pointage"
     }
    ]
   },
@@ -333436,7 +332634,7 @@
    "level": "C2",
    "term": "programmateur",
    "en": [
-    "timer (on a device)",
+    "(le) timer (on a device)",
     "programmer, scheduler (of a festival, a station)"
    ],
    "pos": "nom",
@@ -333539,7 +332737,8 @@
    "accept": [
     "to queue-jump",
     "to gatecrash"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-retroactif-adj",
@@ -333811,7 +333010,7 @@
    "level": "C2",
    "term": "antidopage",
    "en": [
-    "antidoping"
+    "anti-doping"
    ],
    "pos": "adjectif",
    "rank": 19439,
@@ -333896,7 +333095,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-centre-adj",
@@ -333908,11 +333108,6 @@
    ],
    "pos": "adjectif",
    "rank": 19445,
-   "antonyms": [
-    {
-     "term": "acentré"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -334024,7 +333219,7 @@
    "term": "déphaser",
    "en": [
     "to put out of phase",
-    "(être déphasé) to be out of touch, disoriented"
+    "(être déphasé) to be out of touch, to be disoriented"
    ],
    "pos": "verbe",
    "rank": 19452,
@@ -334973,7 +334168,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-tavernier-noun",
@@ -335022,7 +334218,8 @@
    ],
    "accept": [
     "thingamajig"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-ultramoderne-adj",
@@ -335791,9 +334988,6 @@
    "synonyms": [
     {
      "term": "évident"
-    },
-    {
-     "term": "patenté"
     }
    ],
    "tags": [
@@ -335933,7 +335127,7 @@
    "term": "récupérateur",
    "en": [
     "salvage dealer",
-    "recovery device, collector (of rainwater, heat)"
+    "(le) recovery device, collector (of rainwater, heat)"
    ],
    "pos": "nom",
    "rank": 19572,
@@ -336071,7 +335265,8 @@
    ],
    "synonyms": [
     {
-     "term": "aiguise-crayon"
+     "term": "aiguise-crayon",
+     "region": "qc"
     }
    ]
   },
@@ -336307,7 +335502,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-besace-noun",
@@ -336750,7 +335946,7 @@
    "term": "exposant",
    "en": [
     "exhibitor",
-    "exponent, superscript"
+    "(le) exponent, superscript"
    ],
    "pos": "nom",
    "rank": 19623,
@@ -336814,7 +336010,7 @@
    "level": "C2",
    "term": "folâtrer",
    "en": [
-    "to frolic, gambol"
+    "to frolic, to gambol"
    ],
    "pos": "verbe",
    "rank": 19626,
@@ -337169,7 +336365,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-main-forte-noun",
@@ -337452,7 +336649,8 @@
    "rank": 19668,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-vitriol-noun",
@@ -337704,9 +336902,6 @@
     }
    ],
    "synonyms": [
-    {
-     "term": "schmouter"
-    },
     {
      "term": "puer"
     }
@@ -338784,7 +337979,7 @@
    "term": "tripotée",
    "en": [
     "(informal) hiding, thrashing",
-    "a whole load (of)"
+    "whole load (of)"
    ],
    "pos": "nom",
    "rank": 19752,
@@ -338863,7 +338058,7 @@
    "level": "C2",
    "term": "antichar",
    "en": [
-    "antitank"
+    "anti-tank"
    ],
    "pos": "adjectif",
    "rank": 19757,
@@ -339025,11 +338220,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "BZD"
-    }
    ]
   },
   {
@@ -340823,7 +340013,7 @@
    "level": "C2",
    "term": "ébouriffer",
    "en": [
-    "to ruffle, mess up (someone's hair)"
+    "to ruffle, to mess up (someone's hair)"
    ],
    "pos": "verbe",
    "rank": 19882,
@@ -340926,7 +340116,7 @@
    "level": "C2",
    "term": "flamboyer",
    "en": [
-    "to blaze, flame"
+    "to blaze, to flame"
    ],
    "pos": "verbe",
    "rank": 19888,
@@ -341045,7 +340235,7 @@
    "level": "C2",
    "term": "horripiler",
    "en": [
-    "to exasperate, infuriate"
+    "to exasperate, to infuriate"
    ],
    "pos": "verbe",
    "rank": 19896,
@@ -342262,11 +341452,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "programme d’installation"
-    }
    ]
   },
   {
@@ -342560,7 +341745,7 @@
    "level": "C2",
    "term": "préexistant",
    "en": [
-    "preexisting"
+    "pre-existing"
    ],
    "pos": "adjectif",
    "rank": 19992,
@@ -342815,7 +342000,7 @@
    "level": "C2",
    "term": "submersible",
    "en": [
-    "a submersible"
+    "submersible"
    ],
    "pos": "nom",
    "rank": 20009,
@@ -343948,9 +343133,6 @@
    ],
    "synonyms": [
     {
-     "term": "ray-grass"
-    },
-    {
      "term": "ivraie enivrante"
     }
    ]
@@ -344106,7 +343288,8 @@
    "accept": [
     "tenaciously",
     "obstinately"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-navajo-noun",
@@ -344202,14 +343385,6 @@
    ],
    "pos": "adjectif",
    "rank": 20093,
-   "synonyms": [
-    {
-     "term": "patent"
-    },
-    {
-     "term": "évident"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -344591,7 +343766,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-terrassier-noun",
@@ -345822,7 +344998,7 @@
    "level": "C2",
    "term": "préférentiel",
    "en": [
-    "preferential (related to preference)"
+    "preferential"
    ],
    "pos": "adjectif",
    "rank": 20193,
@@ -346239,6 +345415,7 @@
    "level": "C2",
    "term": "adipeux",
    "en": [
+    "fatty, flabby",
     "adipose"
    ],
    "pos": "adjectif",
@@ -346539,16 +345716,7 @@
    "rank": 20238,
    "synonyms": [
     {
-     "term": "joncer"
-    },
-    {
-     "term": "rempailler"
-    },
-    {
      "term": "mettre en conserve"
-    },
-    {
-     "term": "mourir"
     }
    ],
    "tags": [
@@ -346781,7 +345949,8 @@
    "rank": 20252,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-echographe-noun",
@@ -346891,7 +346060,8 @@
    "rank": 20259,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "littéraire"
   },
   {
    "id": "lx-foison-noun",
@@ -347202,11 +346372,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "kava"
-    }
    ],
    "register": "familier"
   },
@@ -347681,7 +346846,7 @@
    "level": "C2",
    "term": "vitrer",
    "en": [
-    "to glaze, fit with glass, install a glass pane in"
+    "to glaze, to fit with glass"
    ],
    "pos": "verbe",
    "rank": 20307,
@@ -347689,10 +346854,6 @@
     {
      "fr": "vitrer une fenêtre",
      "en": "to glaze a window"
-    },
-    {
-     "fr": "vitrer une porte",
-     "en": "to install a window in a door"
     }
    ],
    "tags": [
@@ -348342,7 +347503,7 @@
    "level": "C2",
    "term": "margrave",
    "en": [
-    "a margrave"
+    "margrave"
    ],
    "pos": "nom",
    "rank": 20347,
@@ -348480,20 +347641,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "synonyms": [
-    {
-     "term": "ombrique"
-    },
-    {
-     "term": "ombro-"
-    },
-    {
-     "term": "pluvaire"
-    },
-    {
-     "term": "pluvio-"
-    }
    ],
    "feminine": [
     "pluviale"
@@ -348708,7 +347855,7 @@
    "level": "C2",
    "term": "vociférer",
    "en": [
-    "to shout, scream, vociferate"
+    "to shout, to scream, to vociferate"
    ],
    "pos": "verbe",
    "rank": 20369,
@@ -348757,7 +347904,7 @@
    "level": "C2",
    "term": "réenregistrer",
    "en": [
-    "to rerecord"
+    "to re-record"
    ],
    "pos": "verbe",
    "rank": 20372,

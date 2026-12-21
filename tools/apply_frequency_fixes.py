@@ -12,8 +12,8 @@
 
 A full rebuild needs the Lexique and Wiktionary downloads. This applies only the parts kept in the
 repository: the meanings in tools/frequency_fixes.tsv, the builder's register and region exceptions
-(NO_REGISTER, REGISTER_FIXES, NO_REGION, FRANCE_ONLY), the genders in EITHER_GENDER and
-USUAL_GENDER, the capitals in CAPITALISED, the notes on cards spelled like a grammar word, and its
+(NO_REGISTER, REGISTER_FIXES, NO_REGION, FRANCE_ONLY, QUEBEC_ONLY), the genders in EITHER_GENDER and
+USUAL_GENDER, the spellings in SPELLINGS, the notes on cards spelled like a grammar word, and its
 synonym rules. Ids, levels and everything else stay. Run it after every build, once the levels,
 unlisted marks and feminines are in, since the synonym rules read them (MAINTAINING.md lists the
 order).
@@ -41,12 +41,13 @@ import build_frequency_deck as builder  # noqa: E402
 
 DECK = builder.DECK_DIR / "frequency.json"
 SLANG = {"populaire", "vulgaire"}
+LEMMAS = {spelling: word for word, spelling in builder.SPELLINGS.items()}
 
 
 def lemma(entry):
     term = entry["term"]
-    if term.lower() in builder.CAPITALISED:
-        return term.lower()
+    if term in LEMMAS:
+        return LEMMAS[term]
     if entry["pos"] == "verbe":
         for prefix in ("se ", "s'"):
             if term.startswith(prefix):
@@ -91,6 +92,9 @@ def keeps(entry, synonym, cards, forms):
         return False
     if entry["level"] in ("C1", "C2"):
         return True
+    # Labelled by hand as one region's word (« sécheuse » on « sèche-linge »), which the card should name.
+    if (builder.SYNONYM_FIXES.get((lemma(entry), synonym["term"])) or {}).get("region"):
+        return True
     others = cards.get(synonym["term"].lower(), [])
     if not entry.get("register") and (synonym.get("register") in SLANG or any(o.get("register") in SLANG for o in others)):
         return False
@@ -109,7 +113,7 @@ def differences(entries):
     meanings = builder.grammar_meanings()
     for entry in entries:
         key = (lemma(entry), entry["pos"])
-        spelling = builder.CAPITALISED.get(key[0], entry["term"])
+        spelling = builder.SPELLINGS.get(key[0], entry["term"])
         if entry["term"] != spelling:
             found.append((entry, "term", spelling))
         fix = builder.FIXES.get(key)
@@ -128,6 +132,8 @@ def differences(entries):
             found.append((entry, "region", None))
         elif key in builder.FRANCE_ONLY and entry.get("region") != "fr":
             found.append((entry, "region", "fr"))
+        elif key in builder.QUEBEC_ONLY and entry.get("region") != "qc":
+            found.append((entry, "region", "qc"))
         note = builder.grammar_note_text({**entry, "en": fix[:4] if fix else entry["en"]}, meanings)
         # A note written for a grammar word that has become a card of its own (« mille », the number) goes.
         current = entry.get("notes", "")

@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 36,
+ "version": 37,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1816,7 +1816,7 @@
    "term": "quand bien même + conditionnel",
    "en": [
     "even if",
-    "even though"
+    "even supposing (that)"
    ],
    "pos": "conjonction",
    "register": "soutenu",

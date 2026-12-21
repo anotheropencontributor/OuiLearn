@@ -1,5 +1,5 @@
 {
- "version": 11,
+ "version": 12,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -407,13 +407,13 @@
    "level": "C1"
   },
   {
-   "id": "lx-mendiant-noun",
-   "term": "mendiant",
+   "id": "lx-sournois-adj",
+   "term": "sournois",
    "level": "C1"
   },
   {
-   "id": "lx-esperance-noun",
-   "term": "espérance",
+   "id": "lx-broyer-verb",
+   "term": "broyer",
    "level": "C1"
   },
   {
@@ -427,8 +427,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-manifestant-noun",
-   "term": "manifestant",
+   "id": "lx-ardoise-noun",
+   "term": "ardoise",
    "level": "C1"
   },
   {
@@ -437,58 +437,58 @@
    "level": "C1"
   },
   {
-   "id": "lx-sangloter-verb",
-   "term": "sangloter",
+   "id": "lx-palourde-noun",
+   "term": "palourde",
    "level": "C1"
   },
   {
-   "id": "lx-rodeur-noun",
-   "term": "rôdeur",
+   "id": "lx-couronnement-noun",
+   "term": "couronnement",
    "level": "C1"
   },
   {
-   "id": "lx-voute-noun",
-   "term": "voûte",
+   "id": "lx-hallucinant-adj",
+   "term": "hallucinant",
    "level": "C1"
   },
   {
-   "id": "lx-pacificateur-noun",
-   "term": "pacificateur",
+   "id": "lx-engourdir-verb",
+   "term": "engourdir",
    "level": "C1"
   },
   {
-   "id": "lx-broyeur-noun",
-   "term": "broyeur",
+   "id": "lx-pendu-noun",
+   "term": "pendu",
    "level": "C1"
   },
   {
-   "id": "lx-arrosage-noun",
-   "term": "arrosage",
+   "id": "lx-pensionnaire-noun",
+   "term": "pensionnaire",
    "level": "C1"
   },
   {
-   "id": "lx-chuchotement-noun",
-   "term": "chuchotement",
+   "id": "lx-hoquet-noun",
+   "term": "hoquet",
    "level": "C1"
   },
   {
-   "id": "lx-entreposer-verb",
-   "term": "entreposer",
+   "id": "lx-traque-noun",
+   "term": "traque",
    "level": "C1"
   },
   {
-   "id": "lx-jeuner-verb",
-   "term": "jeûner",
+   "id": "lx-joue-adj",
+   "term": "joué",
    "level": "C1"
   },
   {
-   "id": "lx-brouilleur-noun",
-   "term": "brouilleur",
+   "id": "lx-chenil-noun",
+   "term": "chenil",
    "level": "C1"
   },
   {
-   "id": "lx-ebauche-noun",
-   "term": "ébauche",
+   "id": "lx-couiner-verb",
+   "term": "couiner",
    "level": "C1"
   },
   {
@@ -512,23 +512,23 @@
    "level": "C2"
   },
   {
-   "id": "lx-disponibilite-noun",
-   "term": "disponibilité",
+   "id": "lx-etinceler-verb",
+   "term": "étinceler",
    "level": "C2"
   },
   {
-   "id": "lx-syncope-noun",
-   "term": "syncope",
+   "id": "lx-amicalement-adv",
+   "term": "amicalement",
    "level": "C2"
   },
   {
-   "id": "lx-gateux-adj",
-   "term": "gâteux",
+   "id": "lx-ratatiner-verb",
+   "term": "ratatiner",
    "level": "C2"
   },
   {
-   "id": "lx-talonner-verb",
-   "term": "talonner",
+   "id": "lx-tourbillonner-verb",
+   "term": "tourbillonner",
    "level": "C2"
   },
   {
@@ -542,38 +542,38 @@
    "level": "C2"
   },
   {
-   "id": "lx-vigie-noun",
-   "term": "vigie",
+   "id": "lx-rarete-noun",
+   "term": "rareté",
    "level": "C2"
   },
   {
-   "id": "lx-palefrenier-noun",
-   "term": "palefrenier",
+   "id": "lx-mastiquer-verb",
+   "term": "mastiquer",
    "level": "C2"
   },
   {
-   "id": "lx-contrepoids-noun",
-   "term": "contrepoids",
+   "id": "lx-revouloir-verb",
+   "term": "revouloir",
    "level": "C2"
   },
   {
-   "id": "lx-marelle-noun",
-   "term": "marelle",
+   "id": "lx-faucille-noun",
+   "term": "faucille",
    "level": "C2"
   },
   {
-   "id": "lx-lamelle-noun",
-   "term": "lamelle",
+   "id": "lx-enrhume-adj",
+   "term": "enrhumé",
    "level": "C2"
   },
   {
-   "id": "lx-pestilence-noun",
-   "term": "pestilence",
+   "id": "lx-lente-noun",
+   "term": "lente",
    "level": "C2"
   },
   {
-   "id": "lx-verdatre-adj",
-   "term": "verdâtre",
+   "id": "lx-transi-adj",
+   "term": "transi",
    "level": "C2"
   },
   {
@@ -587,13 +587,13 @@
    "level": "C2"
   },
   {
-   "id": "lx-onirique-adj",
-   "term": "onirique",
+   "id": "lx-nordiste-adj",
+   "term": "nordiste",
    "level": "C2"
   },
   {
-   "id": "lx-bellatre-noun",
-   "term": "bellâtre",
+   "id": "lx-cabillaud-noun",
+   "term": "cabillaud",
    "level": "C2"
   },
   {

@@ -16,6 +16,8 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.VoiceAccent
 import app.ouilearn.ui.platform.Speaker
 import java.io.File
+import java.io.IOException
+import java.io.OutputStream
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -54,7 +56,11 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
         process = started
         _speaking.value = spoken
         scope.launch {
-            started.inputStream.use { it.readAllBytes() }
+            // Stopping closes the process's output, which can land in the middle of this read.
+            try {
+                started.inputStream.use { it.transferTo(OutputStream.nullOutputStream()) }
+            } catch (_: IOException) {
+            }
             started.waitFor()
             finished(started)
         }

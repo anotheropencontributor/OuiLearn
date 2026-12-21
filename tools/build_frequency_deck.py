@@ -160,6 +160,10 @@ REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier", ("p
 NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
              # Said in France: « le running », « un drugstore ».
              ("drugstore", "nom"), ("running", "nom")}
+# Said in France, not in Québec: Usito marks them as French and European usage (F/E). Wiktionary's
+# labels give no region, so without this they would be listed for both.
+FRANCE_ONLY = {("mec", "nom"), ("pote", "nom"), ("frangin", "nom"), ("clope", "nom"), ("toubib", "nom"),
+               ("nana", "nom"), ("bosser", "verbe"), ("môme", "nom"), ("mouflet", "nom")}
 # Lexique writes every lemma in lower case. These cards show their capital; ids and fixes keep the
 # lower-case lemma.
 CAPITALISED = {"noël": "Noël"}
@@ -1780,6 +1784,8 @@ def build_entry(lemma, cgram, rank, kaikki, genders):
     regions = {region_for(set(s.get("tags", []))) for s in senses[:3]}
     if regions == {"qc"} and (lemma, POS[cgram][1]) not in NO_REGION:
         entry["region"] = "qc"
+    elif (lemma, POS[cgram][1]) in FRANCE_ONLY:
+        entry["region"] = "fr"
 
     # Examples for the meanings on the card come first.
     shown = [s for s in senses if clean_gloss(s["glosses"][-1].strip()) in glosses]

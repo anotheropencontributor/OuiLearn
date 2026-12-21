@@ -39,7 +39,7 @@
 
   After the first *+*, a part after a slash is grammar (*faute de + nom / infinitif*). If it has a *+* of its own, it is a second phrase instead (*afin de + infinitif / afin que + subjonctif*), or the link word that changes (*il est temps de + infinitif / que + subjonctif*). A bracket with a comma or guillemets names the sense and need not be typed (*planter (ordinateur, appli)*). A term typed exactly as the card writes it, notation and all, is right. So is what the voice reads for it (`Punctuation.spoken`: *quelqu'un* for *qqn*, a comma for the slash), since a dictation is typed from that. A noun phrase that starts with its article (*un coup de soleil*) has that article's gender. In a linking word or a construction, the first article is part of the phrase (*une fois que*, *le plus*). `AnswerCheckerTest` has each case, and `BundledDeckTest.aWordCardTypedAsItIsShownOrReadIsRight` types every word card each of these ways.
 - The English meanings (`en`) have a notation too, read by `AnswerChecker.checkEnglish`:
-  - a comma or a semicolon between two answers, unless it is inside a bracket
+  - a comma or a semicolon between two answers, unless it is inside a bracket, or the card is tagged `proverbs`: a proverb's comma is part of the saying (*like father, like son*)
   - a bracket around words that may be typed or left out, one item of its list at a time. *to clear (a table, a desk etc.)* is right as "to clear" and as "to clear a table", never as "a table".
   - *a / b* for two words or phrases, where a single word on one side also takes the place of its counterpart on the other (*gas stove / cooker* is also "gas cooker")
   - an unspaced slash for a choice of one word (*to point to/at*)
@@ -93,7 +93,7 @@ Use **Report a problem with this card** in the app, or the *Card correction* iss
 
 Hand-written: expressions, constructions, idioms, regional pairs, beginner essentials, and the entries behind **Situations**. Edit it directly, except for the idiom families below.
 
-The idiom families (*coup de…*, animal, food, body, weather and colour, everyday idioms, and adverb phrases such as *peu à peu*) are written in `tools/idioms/data.py`, one row per card. `python3 tools/build_idioms.py` merges them into `core.json`. It replaces rows by id, drops family cards that are no longer in the file, and raises the deck version in `core.json` and `index.json`. The family name becomes a tag, so a search for « coup de » or « animal idioms » in Browse lists the family.
+The idiom families (*coup de…*, animal, food, body, weather and colour, everyday idioms, adverb phrases such as *peu à peu*, proverbs, and formal phrases for advanced learners) are written in `tools/idioms/data.py`, one row per card. `python3 tools/build_idioms.py` merges them into `core.json`. It replaces rows by id, drops family cards that are no longer in the file, and raises the deck version in `core.json` and `index.json`. The family name becomes a tag, so a search for « coup de » or « animal idioms » in Browse lists the family.
 
 Write each term the way it can be found in a sentence. Words that depend on the sentence go in brackets (*donner un coup de main (à qqn)*), because a card with *qqn* or *qqch* outside brackets is never matched in a text. A shorter card can claim the start of a longer one, as *d'un coup* would in *d'un coup de baguette*. In that case, write the longer one from that start, or leave the shorter one out, because a text is matched left to right, longest expression first. Don't add a card that repeats a grammar word (*être en train de* is in `grammar.json`).
 
@@ -110,7 +110,7 @@ Then set the same version in `index.json`. Words already in `core.json` are skip
 Meanings and labels:
 
 - A sense that Wiktionary lists first but learners rarely need is moved back by a row in `tools/frequency_fixes.tsv`, as for *cependant* (however, before meanwhile).
-- The register and region labels still come from Wiktionary's first senses, so a card can carry a label its meanings don't deserve (*chef* was literary, *gérant* a Québec word). Such cards are listed in `NO_REGISTER` and `NO_REGION` at the top of the script.
+- The register and region labels still come from Wiktionary's first senses, so a card can carry a label its meanings don't deserve (*chef* was literary, *gérant* a Québec word). Such cards are listed in `NO_REGISTER` and `NO_REGION` at the top of the script. Wiktionary gives no region to familiar words said only in France (*mec*, *pote*), so `FRANCE_ONLY` marks the ones Usito labels as French and European usage.
 - A word with no label, or with a weaker one than it deserves today, gets its label from `REGISTER_FIXES` (*meuf*, *clope*).
 - `python3 tools/apply_frequency_fixes.py` writes these meanings and labels into `frequency.json` without the downloads, together with the genders in `EITHER_GENDER` below. So a new row reaches the app without a rebuild. Run it after every build too, and `check_repo.py` fails if the deck and the rows differ.
 - The same script prunes synonyms. On A1 to B2 cards, a one-word synonym stays only if it is a listed card of its own, and slang synonyms go from cards without a label. Wiktionary gathers synonyms from every sense of a word, and typed answers accept them.

@@ -67,7 +67,7 @@ LESSONS = [
         "Understand and use idioms that native speakers use daily.",
         "Comprendre et employer les expressions imagées du quotidien.",
         "Idioms are where French stops being translatable word for word. The ones in this lesson are in everyday use. Learn them in a sentence, with their register: most are « courant » or « familier ».",
-        "expression coûter lapin pied main tête",
+        "#couter-les-yeux #poser-un-lapin #se-lever-du-pied-gauche #avoir-le-cafard #ne-pas-etre-sorti-de-l-auberge #tourner-autour-du-pot #pas-la-mer-a-boire",
         [
             ("Ça coûte les yeux de la tête.", "It costs an arm and a leg."),
             ("Il m'a posé un lapin.", "He stood me up."),

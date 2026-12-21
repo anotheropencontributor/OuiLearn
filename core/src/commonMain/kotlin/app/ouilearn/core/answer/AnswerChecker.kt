@@ -199,8 +199,10 @@ class AnswerChecker(
         val typed = english(input)
         if (typed.isEmpty()) return AnswerResult(Verdict.Wrong, null)
         val word = entry.type == EntryType.Word
-        val shown = entry.en.flatMap { englishOptions(it, word) }.distinct()
-        val options = shown + entry.accept.flatMap { englishOptions(it, word) }.distinct().filter { it !in shown }
+        // A proverb's comma is part of the saying: "like son" is no answer for "like father, like son".
+        val whole = PROVERBS in entry.tags
+        val shown = entry.en.flatMap { englishOptions(it, word, whole) }.distinct()
+        val options = shown + entry.accept.flatMap { englishOptions(it, word, whole) }.distinct().filter { it !in shown }
         fun onCard(option: String) = if (option in shown) option else entry.en.firstOrNull()
         // Someone and something stand for what the verb acts on, typed or not, whichever the card writes.
         val answers = listOf(typed, withoutEnglishPlaceholders(typed)).distinct()
@@ -328,10 +330,11 @@ class AnswerChecker(
      * own: commas and semicolons between ways to say it, a slash between two words or phrases,
      * brackets around words that can be left out or that say which sense is meant, "someone" and
      * "something" for what the verb acts on. A word card's "glutton or wolverine" is two answers;
-     * an expression's "like it or not" is one.
+     * an expression's "like it or not" is one. With [whole], the meaning is not cut at its commas
+     * and semicolons.
      */
-    private fun englishOptions(meaning: String, word: Boolean): List<String> =
-        (listOf(meaning) + topLevelParts(meaning)).flatMap { part ->
+    private fun englishOptions(meaning: String, word: Boolean, whole: Boolean = false): List<String> =
+        (listOf(meaning) + if (whole) emptyList() else topLevelParts(meaning)).flatMap { part ->
             val spelled = withLettersInWord(part)
             listOf(part) + spelled.map { it.replace(ANY_BRACKET, " ") } + spelled.flatMap { withBracketWords(it) }
         }.flatMap { if (ANY_BRACKET.containsMatchIn(it)) listOf(it) else listOf(it) + slashed(it) }.flatMap { option ->
@@ -477,6 +480,8 @@ class AnswerChecker(
         private val PARTITIVES = listOf("du ", "de la ", "de l'")
         private val GENDERED_ARTICLES = setOf("le", "la", "un", "une", "du", "de la")
         private const val ADJECTIVE = "adjectif"
+        /** The tag of the proverbs family in tools/idioms/data.py. */
+        const val PROVERBS = "proverbs"
 
         /** The masculine an adjective takes before a vowel or a mute h: « un bel arbre », « un vieil ami ». */
         private val BEFORE_A_VOWEL = mapOf("beau" to "bel", "nouveau" to "nouvel", "vieux" to "vieil", "fou" to "fol", "mou" to "mol")

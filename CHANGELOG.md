@@ -11,8 +11,12 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - More taps in lessons, situations, and texts open the right card. A participle used as an adjective opens the adjective (« je suis partant », « Désolée, je suis en retard »), and expressions with a comma, such as « l'addition, s'il vous plaît », open as one card.
 - On a verb's page, the English under each form is a meaning of the verb as it is written: « j'assieds » reads "I seat", not "I sit down". Conjugation can now ask reflexive verbs such as « se cabrer ».
 - New word cards for « meilleur » (better), « info », and « diapo ».
+- About 180 new expression cards, with examples: everyday idioms from France and Québec, proverbs, and formal phrases for advanced learners, such as « avoir voix au chapitre ». Browse finds each group by its name, such as « proverbs ».
+- New Québec word cards, such as « cégep », « dispendieux », « maringouin », and « tourtière », each with what France says instead. Some word cards also show their Québec meaning: « linge » is clothes there, and « il mouille » means it's raining.
+- Familiar words said only in France, such as « mec », « pote », and « bosser », are marked France, like the France slang in the Slang topic.
 - A few cards that taught the same thing twice are now one card, and what you had learned on either card stays.
 - Some advanced word meanings are reworded so that each answer they list is accepted when typed, and part of a set phrase such as "more or less" no longer counts as a right answer on its own.
+- A typed English answer to a proverb needs the whole saying: "like son" is no answer for « tel père, tel fils ».
 - Fixed some inaccuracies in word cards and their examples, phrase and topic cards, and lessons, including a few lesson exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
 
 ### Desktop

@@ -2056,6 +2056,7 @@ cyclistes	lx-cycliste-noun
 câble	lx-cable-noun lx-cabler-verb
 cède	lx-ceder-verb
 céder	
+cégep	
 célèbre	lx-celebre-adj lx-celebrer-verb
 célèbres	lx-celebre-adj lx-celebrer-verb
 célébrer	
@@ -2257,6 +2258,8 @@ disparaît	lx-disparaitre-verb
 disparaître	
 disparu	lx-disparaitre-verb lx-disparu-adj lx-disparu-noun
 disparue	lx-disparu-adj lx-disparaitre-verb lx-disparu-noun
+dispendieuse	qc-dispendieux
+dispendieux	
 disponible	
 disposer	
 disposez	lx-disposer-verb

@@ -163,6 +163,14 @@ class BundledDeckTest {
     }
 
     @Test
+    fun theProverbsKeepTheTagTypedAnswersReadWhole() {
+        // AnswerChecker takes a proverb's English whole; a renamed family would split it at its commas again.
+        val proverbs = written.filter { AnswerChecker.PROVERBS in it.tags }
+        assertTrue(proverbs.size > 20, "only ${proverbs.size} cards are tagged ${AnswerChecker.PROVERBS}")
+        assertTrue(proverbs.all { it.type == EntryType.Expression })
+    }
+
+    @Test
     fun regionalEntriesOfferTheOtherRegion() {
         written.filter { it.region == Region.Quebec }
             .forEach { e ->

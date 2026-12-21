@@ -299,13 +299,13 @@ class PhraseDrill(
             .map { bare(it) }
             .filter { it.isNotEmpty() && it.none { c -> c in "…/+" } && SLOTS.none { slot -> slot in it.split(' ') } }
             .filter { key(it).let { k -> k in sameSides || (k != key(bare(side)) && k !in otherSides) } }
-            .map { if (elides(it, next)) it.dropLast(1) + "'" else it }
+            .map { if (elides(it, next, elided)) it.dropLast(1) + "'" else it }
             .toSet()
     }
 
-    /** « je te conseille de » before « aller », « même si » before « il ». */
-    private fun elides(phrase: String, next: String): Boolean = when (phrase.substringAfterLast(' ')) {
-        in ELIDABLE -> next.firstOrNull()?.let { it in "aeiouyàâéèêîïôûœ" } == true
+    /** « je te conseille de » before « aller », « même si » before « il ». [elided] is the sentence's own phrase, which knows a silent h. */
+    private fun elides(phrase: String, next: String, elided: Boolean): Boolean = when (phrase.substringAfterLast(' ')) {
+        in ELIDABLE -> elided || next.firstOrNull()?.let { it in "aeiouyàâéèêîïôûœ" } == true
         "si" -> next.startsWith("il ") || next.startsWith("ils ")
         else -> false
     }

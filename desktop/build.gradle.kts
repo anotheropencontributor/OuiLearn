@@ -13,7 +13,11 @@ import org.apache.tools.ant.filters.ReplaceTokens
 import org.gradle.process.CommandLineArgumentProvider
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.compose.desktop.application.tasks.AbstractJLinkTask
+import org.jetbrains.compose.desktop.application.tasks.AbstractJPackageTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.net.URI
+import java.nio.file.FileSystems
+import java.nio.file.Files
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -168,6 +172,48 @@ val licenceFiles = tasks.register<Sync>("licenceFiles") {
     into(layout.buildDirectory.dir("app-resources/common"))
 }
 tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(licenceFiles) }
+
+// jpackage's .rpm adds OuiLearn to the applications menu once installed and takes it out before
+// uninstalling. An update runs the new package's install scripts first and the old one's uninstall
+// scripts after, so every update took OuiLearn out of the menu. (A .deb runs them the other way
+// round and keeps it.) This writes the .rpm's spec from jpackage's own template, read from the JDK
+// Gradle runs on, which is the one that packages it, with two changes. The menu entry goes in at
+// the end of the whole transaction, after the old package's scripts, including those of 1.1.0 and
+// earlier. It comes out only when the package is erased, not when it is replaced. The build stops
+// if a JDK's template no longer has the lines this changes.
+val rpmResources = layout.buildDirectory.dir("rpm-resources")
+val rpmSpec = tasks.register("rpmSpec") {
+    group = "compose desktop"
+    description = "Writes the .rpm's spec: jpackage's template with the menu entry kept through updates."
+    val javaHome = providers.systemProperty("java.home")
+    inputs.property("javaHome", javaHome)
+    inputs.property("javaVersion", providers.systemProperty("java.runtime.version"))
+    val spec = rpmResources.map { it.file("ouilearn.spec") }
+    outputs.file(spec)
+    doLast {
+        val template = FileSystems.newFileSystem(URI.create("jrt:/"), mapOf("java.home" to javaHome.get())).use {
+            Files.readString(it.getPath("modules/jdk.jpackage/jdk/jpackage/internal/resources/template.spec"))
+        }
+        var text = template
+        fun change(old: String, new: String) {
+            check(text.split(old).size == 2) {
+                "jpackage's RPM spec template (JDK ${System.getProperty("java.runtime.version")}) doesn't have this once:\n$old"
+            }
+            text = text.replace(old, new)
+        }
+        change("\nDESKTOP_COMMANDS_INSTALL\n", "\n")
+        change("\n%pre\n", "\n%posttrans\npackage_type=rpm\nDESKTOP_COMMANDS_INSTALL\n\n%pre\n")
+        change("\nDESKTOP_COMMANDS_UNINSTALL\n", "\nif [ \"$1\" = 0 ]; then\n  true; DESKTOP_COMMANDS_UNINSTALL\nfi\n")
+        spec.get().asFile.writeText(text)
+    }
+}
+// jpackage takes a file named after the package in its resource folder in place of its template.
+// The Compose plugin only passes a resource folder when it makes the app image, not to the
+// installers, so the .rpm tasks get this one.
+tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetFormat.Rpm }.configureEach {
+    inputs.files(rpmSpec)
+    freeArgs.addAll(rpmResources.map { listOf("--resource-dir", it.asFile.path) })
+}
 
 compose.desktop {
     application {

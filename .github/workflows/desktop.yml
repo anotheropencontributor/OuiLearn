@@ -62,7 +62,7 @@ jobs:
 
       - name: Install the RPM tools
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y rpm
+        run: sudo apt-get update && sudo apt-get install -y rpm xdg-utils
 
       # The desktop tests on a Java runtime with only the modules the installers bundle, on each system.
       - name: Test on the bundled runtime
@@ -83,6 +83,23 @@ jobs:
               grep -q "/opt/ouilearn/lib/app/resources/$file$" "$list" || { echo "::error::$file is missing from the package ($list)"; exit 1; }
             done
           done
+
+      # An update runs the new package's install scripts before the old one's uninstall scripts.
+      # Installing the .rpm over itself runs them in that order, so the menu entry must still be
+      # there afterwards, and gone once the package is erased. Ubuntu's rpm has no Fedora packages
+      # in its database, hence --nodeps.
+      - name: Check the .rpm keeps its menu entry through an update
+        if: runner.os == 'Linux'
+        run: |
+          sudo mkdir -p /usr/share/applications /usr/share/desktop-directories
+          rpm=$(ls desktop/build/compose/binaries/main/rpm/*.rpm)
+          entry() { [ -e /usr/share/applications/ouilearn-OuiLearn.desktop ] || [ -e /usr/local/share/applications/ouilearn-OuiLearn.desktop ]; }
+          sudo rpm -i --nodeps "$rpm"
+          entry || { echo "::error::Installing the .rpm added no menu entry"; exit 1; }
+          sudo rpm -U --replacepkgs --nodeps "$rpm"
+          entry || { echo "::error::Updating the .rpm took OuiLearn out of the applications menu"; exit 1; }
+          sudo rpm -e --nodeps ouilearn
+          ! entry || { echo "::error::Uninstalling the .rpm left its menu entry"; exit 1; }
 
       - name: Show the packaging tool's messages
         if: failure()

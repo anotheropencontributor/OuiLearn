@@ -76,6 +76,8 @@ It runs on every pull request that changes the desktop app or the Gradle build f
 
 Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `NOTICE.md`) in the `resources` folder of its app folder. The Flatpak also has them under `/app/share/licenses`.
 
+The `.rpm` keeps OuiLearn in the applications menu through an update. As jpackage writes it, the package adds the menu entry after installing and removes it before uninstalling. An update runs the old version's removal last, so the entry was lost each time. `rpmSpec` in `desktop/build.gradle.kts` writes the spec from jpackage's own template with two changes: the entry is added once the whole update is done (`%posttrans`), and removed only when the package is uninstalled. The Desktop packages workflow installs the `.rpm`, installs it again over itself, and checks that the entry is still there. The `.deb` runs its scripts the other way round and needs no change.
+
 Each package carries its own Java runtime, with only the modules listed in `runtimeModules` in `desktop/build.gradle.kts`, not the whole JDK.
 
 - `./gradlew :desktop:suggestRuntimeModules` lists the modules jdeps finds in the app and its libraries. The list adds the ones reached only at run time, such as French locale data and the bridge screen readers use on Windows.

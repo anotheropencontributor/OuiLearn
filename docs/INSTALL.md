@@ -147,6 +147,8 @@ sudo dnf install ./OuiLearn-Linux-*-x86_64.rpm    # Fedora
 
 Updating: there is no apt or dnf repository, so install the newer file with the same command. Your progress is kept.
 
+Updating the `.rpm` to 1.1.0 or an earlier version took OuiLearn out of the applications menu. This command puts it back: `sudo xdg-desktop-menu install /opt/ouilearn/lib/ouilearn-OuiLearn.desktop`. On KDE Plasma, `kbuildsycoca6` then shows it straight away.
+
 Your progress is in `~/.local/share/ouilearn`.
 
 Uninstalling: `sudo apt remove ouilearn` or `sudo dnf remove ouilearn`. Your progress stays until you delete the folder above.

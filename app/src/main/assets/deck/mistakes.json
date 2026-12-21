@@ -5400,7 +5400,7 @@
    "level": "B1",
    "title": "Un milliard = a billion",
    "summary": "Not « un billion ».",
-   "explanation": "The English billion, a thousand million, is « un milliard » in France and in Québec. French « un billion » is a million million, the English trillion. Like « million », « milliard » is a noun: it takes an s in the plural and « de » before what it counts (deux milliards d'euros).",
+   "explanation": "The English billion, a thousand million, is « un milliard » in France and in Québec. French « un billion » is the English trillion (a million million). Like « million », « milliard » is a noun: it takes an s in the plural and « de » before what it counts (deux milliards d'euros).",
    "examples": [
     {
      "wrong": "Le projet a coûté deux billions de dollars.",
@@ -5417,7 +5417,7 @@
       "huit milliard personnes"
      ],
      "answer": "huit milliards de personnes",
-     "why": "The English billion is « un milliard ». It takes an s after huit and « de » before personnes. « Huit billions » would be eight million million."
+     "why": "The English billion is « un milliard ». It takes an s after huit and « de » before personnes. « Huit billions » would be eight trillion."
     },
     {
      "prompt": "« Un billion » means…",
@@ -5426,7 +5426,7 @@
       "a trillion (a million million)"
      ],
      "answer": "a trillion (a million million)",
-     "why": "In French, « un billion » is a million million. The English billion is « un milliard »."
+     "why": "In French, « un billion » is a trillion (a million million). The English billion is « un milliard »."
     },
     {
      "prompt": "a billion euros",

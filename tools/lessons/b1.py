@@ -991,7 +991,7 @@ LESSONS = [
         "Dire les grands nombres, les quantités approximatives, les fractions et les pourcentages, et les écrire à la française.",
         "« Million » and « milliard » are nouns: they take an s in the plural and « de » before what they count, as in « deux millions "
         "d'habitants ». « Cent » and « mille » are numbers, so they take no « un » and no « de »: « mille euros », but « un million d'euros ». "
-        "The English billion is « un milliard », in France and in Québec. A French « billion » is a million million.",
+        "The English billion is « un milliard », in France and in Québec. A French « billion » is a trillion (a million million).",
         "million milliard millier centaine dizaine vingtaine moitié quart tiers virgule pourcentage billion",
         [
             ("La ville compte deux millions d'habitants.", "The city has two million inhabitants."),
@@ -1012,7 +1012,7 @@ LESSONS = [
             gap("La ville compte deux ___ d'habitants.", "The city has two million inhabitants.", ["millions", "million", "mille"], "millions",
                 "« Million » is a noun, so it takes an s after « deux », and « de » before « habitants »."),
             gap("Le pont a coûté un ___ de dollars.", "The bridge cost a billion dollars.", ["milliard", "billion", "million"], "milliard",
-                "The English billion is « un milliard ». A French « billion » is a million million, in France and Québec alike."),
+                "The English billion is « un milliard ». A French « billion » is a trillion (a million million), in France and Québec alike."),
             gap("Ce vélo coûte ___ euros.", "This bike costs a thousand euros.", ["mille", "un mille", "milles"], "mille",
                 "« Mille » takes no « un » and never an s."),
             gap("Il y avait une ___ de personnes.", "There were about twenty people.", ["vingtaine", "vingt", "vingtième"], "vingtaine",

@@ -12932,7 +12932,7 @@
    "title_fr": "Parler de quantités et de chiffres",
    "goal": "Say big numbers, rough amounts, fractions, and percentages, and write them the French way.",
    "goal_fr": "Dire les grands nombres, les quantités approximatives, les fractions et les pourcentages, et les écrire à la française.",
-   "tip": "« Million » and « milliard » are nouns: they take an s in the plural and « de » before what they count, as in « deux millions d'habitants ». « Cent » and « mille » are numbers, so they take no « un » and no « de »: « mille euros », but « un million d'euros ». The English billion is « un milliard », in France and in Québec. A French « billion » is a million million.",
+   "tip": "« Million » and « milliard » are nouns: they take an s in the plural and « de » before what they count, as in « deux millions d'habitants ». « Cent » and « mille » are numbers, so they take no « un » and no « de »: « mille euros », but « un million d'euros ». The English billion is « un milliard », in France and in Québec. A French « billion » is a trillion (a million million).",
    "words": [
     "million",
     "milliard",
@@ -13120,7 +13120,7 @@
       "million"
      ],
      "answer": "milliard",
-     "why": "The English billion is « un milliard ». A French « billion » is a million million, in France and Québec alike."
+     "why": "The English billion is « un milliard ». A French « billion » is a trillion (a million million), in France and Québec alike."
     },
     {
      "type": "gap",

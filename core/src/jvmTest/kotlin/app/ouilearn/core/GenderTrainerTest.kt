@@ -208,8 +208,8 @@ class GenderTrainerTest {
         }
         fun exceptions(advanced: Boolean) = GenderTrainer.specials(file.withExceptions(advanced), english = true)
             .filter { it.kind == GenderQuestion.Kind.Exception }.map { it.term }
-        assertTrue("karaté" in exceptions(advanced = true))
-        assertFalse("karaté" in exceptions(advanced = false))
+        assertTrue("trampoline" in exceptions(advanced = true))
+        assertFalse("trampoline" in exceptions(advanced = false))
         assertTrue("plage" in exceptions(advanced = false))
     }
 

@@ -37,7 +37,7 @@ enum class NounGender {
 
 /**
  * A word that breaks its ending's rule, such as la plage for -age. [level] is set only for the C1 and
- * C2 words (le karaté, la brebis), which [GenderFile.withExceptions] leaves out unless asked for.
+ * C2 words (le trampoline, la brebis), which [GenderFile.withExceptions] leaves out unless asked for.
  */
 @Serializable
 data class RuleBreaker(

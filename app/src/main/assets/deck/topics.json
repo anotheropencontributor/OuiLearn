@@ -7,7 +7,7 @@
   {
    "id": "tp-marraine",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "marraine",
    "en": [
     "godmother"
@@ -45,7 +45,7 @@
   {
    "id": "tp-divorce-adj",
    "type": "word",
-   "level": "A2",
+   "level": "A1",
    "term": "divorcé",
    "en": [
     "divorced"
@@ -1392,7 +1392,7 @@
   {
    "id": "tp-kinesitherapeute",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "kinésithérapeute",
    "en": [
     "physiotherapist, physical therapist"
@@ -1411,7 +1411,7 @@
   {
    "id": "tp-ophtalmologue",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "ophtalmologue",
    "en": [
     "eye doctor, ophthalmologist"
@@ -6452,7 +6452,7 @@
   {
    "id": "tp-romancier",
    "type": "word",
-   "level": "B2",
+   "level": "B1",
    "term": "romancier",
    "en": [
     "novelist"

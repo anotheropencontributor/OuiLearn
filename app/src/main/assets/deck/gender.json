@@ -256,6 +256,12 @@
      "fr": "division d’un territoire"
     },
     {
+     "term": "karaté",
+     "gender": "m",
+     "en": "karate",
+     "fr": "art martial japonais"
+    },
+    {
      "term": "aparté",
      "gender": "m",
      "en": "aside; private conversation",
@@ -295,13 +301,6 @@
      "gender": "m",
      "en": "throw (jeté de lit); jeté (ballet)",
      "fr": "couverture posée sur un lit, ou saut de danse",
-     "level": "C1"
-    },
-    {
-     "term": "karaté",
-     "gender": "m",
-     "en": "karate",
-     "fr": "art martial japonais",
      "level": "C1"
     },
     {
@@ -2308,17 +2307,16 @@
      "fr": "dimension de bas en haut"
     },
     {
+     "term": "lenteur",
+     "gender": "f",
+     "en": "slowness",
+     "fr": "fait d’être lent"
+    },
+    {
      "term": "apesanteur",
      "gender": "f",
      "en": "weightlessness",
      "fr": "état de ce qui ne pèse plus rien",
-     "level": "C2"
-    },
-    {
-     "term": "lenteur",
-     "gender": "f",
-     "en": "slowness",
-     "fr": "fait d’être lent",
      "level": "C2"
     },
     {
@@ -2489,6 +2487,18 @@
      "gender": "f",
      "en": "steam",
      "fr": "eau devenue gaz"
+    },
+    {
+     "term": "saveur",
+     "gender": "f",
+     "en": "taste, flavour",
+     "fr": "goût d’un aliment"
+    },
+    {
+     "term": "épaisseur",
+     "gender": "f",
+     "en": "thickness",
+     "fr": "fait d’être épais"
     },
     {
      "term": "aigreur",
@@ -2666,13 +2676,6 @@
      "level": "C1"
     },
     {
-     "term": "saveur",
-     "gender": "f",
-     "en": "taste, flavour",
-     "fr": "goût d’un aliment",
-     "level": "C1"
-    },
-    {
      "term": "splendeur",
      "gender": "f",
      "en": "splendour",
@@ -2705,13 +2708,6 @@
      "gender": "f",
      "en": "vigour",
      "fr": "force, énergie",
-     "level": "C1"
-    },
-    {
-     "term": "épaisseur",
-     "gender": "f",
-     "en": "thickness",
-     "fr": "fait d’être épais",
      "level": "C1"
     }
    ]

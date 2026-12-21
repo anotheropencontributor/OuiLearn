@@ -42,13 +42,15 @@ POS = {"nom", "verbe", "adjectif", "adverbe"}
 # French endings and the English ones they match, so « exactement » is read as exactly.
 ENDINGS = (("iquement", "ically"), ("ement", "ly"), ("ment", "ly"), ("ique", "ic"), ("eux", "ous"), ("ite", "ity"))
 # Words an English speaker reads at sight that the spelling tests above don't catch, and false
-# friends they would wrongly say they know.
+# friends they would wrongly say they know. « sucer » is out for its crude sense.
 LOOKALIKES = {
-    "agriculteur", "atelier", "bale", "bipeur", "blocage", "boxe", "convenable", "embarquement", "fusionner",
-    "gogo", "générique", "impressionnant", "intenter", "intègre", "lacs", "laquais", "magnifier",
-    "maltraitance", "monte", "narcotrafiquant", "perturbation", "potage", "poésie", "progéniture",
-    "promiscuité", "purificateur", "rapprochement", "rimer", "réfléchissant", "réfrigérer", "silencieux",
-    "stressant", "sympathique", "séculaire", "ultérieurement",
+    "agriculteur", "atelier", "bale", "bipeur", "blocage", "boxe", "came", "cavalier", "champ", "convenable",
+    "disloquer", "embarquement", "français", "fusionner", "gogo", "générique", "imbécillité", "impressionnant",
+    "infraction", "intenter", "intègre", "japonais", "lacs", "laquais", "mademoiselle", "magnifier",
+    "maltraitance", "monte", "narcotrafiquant", "paternité", "perturbation", "potage", "poésie", "progéniture",
+    "promiscuité", "purificateur", "radiophonique", "rapprochement", "rimer", "réfléchissant", "réfrigérer",
+    "silencieux", "somnolent", "stressant", "subvention", "sucer", "surcharge", "susceptible", "sympathique",
+    "séculaire", "ultérieurement", "vagabonder", "éduquer",
 }
 
 

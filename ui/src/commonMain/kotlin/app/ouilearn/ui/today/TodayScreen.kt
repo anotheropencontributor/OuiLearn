@@ -186,7 +186,6 @@ import app.ouilearn.ui.res.today_triage_title
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.theme.TypeScale
 import app.ouilearn.ui.theme.animMs
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -429,7 +428,7 @@ fun TodayScreen(
                     RowDivider()
                     TodayRow(
                         icon = Icons.Outlined.FilterList,
-                        title = "${stringResource(Res.string.today_triage_title)} (${pluralStringResource(Res.plurals.today_triage_count, untriaged, untriaged)})",
+                        title = "${stringResource(Res.string.today_triage_title)} (${pluralStringResource(Res.plurals.today_triage_count, untriaged, grouped(untriaged))})",
                         body = stringResource(Res.string.today_triage_body),
                         onClick = onTriage,
                     )
@@ -498,7 +497,7 @@ fun TodayScreen(
                     Modifier
                         .fillMaxSize()
                         .verticalScroll(scroll)
-                        .padding(horizontal = if (wide) Spacing.xl else Spacing.l)
+                        .padding(horizontal = Spacing.l)
                         .padding(top = Spacing.xs, bottom = tabPageBottom(Spacing.xxl)),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -596,7 +595,7 @@ private fun StudyPanel(
                         label = stringResource(Res.string.today_due),
                         action = when {
                             today.dueNow > 0 -> stringResource(Res.string.today_review_only)
-                            moreReviews > 0 -> pluralStringResource(Res.plurals.today_tile_more, moreReviews, moreReviews)
+                            moreReviews > 0 -> pluralStringResource(Res.plurals.today_tile_more, moreReviews, grouped(moreReviews))
                             else -> null
                         },
                         icon = Icons.Outlined.Replay,
@@ -608,7 +607,7 @@ private fun StudyPanel(
                         label = stringResource(Res.string.today_new),
                         action = when {
                             fresh > 0 -> stringResource(Res.string.today_new_only)
-                            moreNew > 0 -> pluralStringResource(Res.plurals.today_tile_more, moreNew, moreNew)
+                            moreNew > 0 -> pluralStringResource(Res.plurals.today_tile_more, moreNew, grouped(moreNew))
                             else -> null
                         },
                         icon = Icons.Outlined.AutoAwesome,
@@ -641,22 +640,22 @@ private fun StudyPanel(
                 Column(Modifier.weight(1f)) {
                     Text(
                         when {
-                            total > 0 -> pluralStringResource(Res.plurals.today_study, total, total)
+                            total > 0 -> pluralStringResource(Res.plurals.today_study, total, grouped(total))
                             keepGoing -> stringResource(Res.string.today_keep_going)
                             else -> stringResource(Res.string.today_all_done_short)
                         },
-                        style = TypeScale.Strong,
+                        style = MaterialTheme.typography.titleSmall,
                     )
                     if (total > 0 || keepGoing) {
                         Text(
                             when {
-                                due > 0 && fresh > 0 -> pluralStringResource(Res.plurals.today_study_split, fresh, due, fresh)
-                                due > 0 -> pluralStringResource(Res.plurals.today_study_reviews, due, due)
-                                fresh > 0 -> pluralStringResource(Res.plurals.today_study_new, fresh, fresh)
-                                more.reviews > 0 -> pluralStringResource(Res.plurals.today_more_reviews, more.reviews, more.reviews)
-                                else -> pluralStringResource(Res.plurals.today_more_new, more.fresh, more.fresh)
+                                due > 0 && fresh > 0 -> pluralStringResource(Res.plurals.today_study_split, fresh, grouped(due), grouped(fresh))
+                                due > 0 -> pluralStringResource(Res.plurals.today_study_reviews, due, grouped(due))
+                                fresh > 0 -> pluralStringResource(Res.plurals.today_study_new, fresh, grouped(fresh))
+                                more.reviews > 0 -> pluralStringResource(Res.plurals.today_more_reviews, more.reviews, grouped(more.reviews))
+                                else -> pluralStringResource(Res.plurals.today_more_new, more.fresh, grouped(more.fresh))
                             },
-                            style = TypeScale.Small,
+                            style = MaterialTheme.typography.labelMedium,
                             color = LocalContentColor.current.copy(alpha = 0.85f),
                         )
                     }
@@ -689,8 +688,8 @@ private fun StudyPanel(
                     Icon(Icons.Outlined.History, contentDescription = null)
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(stringResource(Res.string.today_continue_where_left_off), style = TypeScale.Small)
-                        Text(label, style = TypeScale.Strong)
+                        Text(stringResource(Res.string.today_continue_where_left_off), style = MaterialTheme.typography.labelMedium)
+                        Text(label, style = MaterialTheme.typography.titleSmall)
                     }
                 }
             }
@@ -731,8 +730,8 @@ private fun CountSquare(value: Int, label: String, action: String?, icon: ImageV
                 )
             }
             Spacer(Modifier.height(6.dp))
-            Text("$value", style = MaterialTheme.typography.headlineMedium)
-            Text(label, style = TypeScale.Small, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(grouped(value), style = MaterialTheme.typography.headlineMedium)
+            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
                 action ?: stringResource(Res.string.today_all_done_short),
                 style = MaterialTheme.typography.labelMedium,
@@ -762,10 +761,10 @@ private fun GoalMeter(settings: Settings, today: TodayProgress, routine: String?
     }
     val met = today.streak.goalMetToday
     val goalText = if (met) stringResource(Res.string.today_goal_met)
-    else (goal - today.reviewedToday).coerceAtLeast(1).let { left -> pluralStringResource(Res.plurals.today_goal_left, left, left) }
-    val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, today.reviewedToday, goal)
+    else (goal - today.reviewedToday).coerceAtLeast(1).let { left -> pluralStringResource(Res.plurals.today_goal_left, left, grouped(left)) }
+    val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(today.reviewedToday), grouped(goal))
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(goalText, style = TypeScale.Strong)
+        Text(goalText, style = MaterialTheme.typography.titleSmall)
         LinearProgressIndicator(
             progress = { progress.value },
             modifier = Modifier
@@ -788,7 +787,7 @@ private fun GoalMeter(settings: Settings, today: TodayProgress, routine: String?
             ) {
                 Icon(Icons.Outlined.TaskAlt, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(Spacing.xs))
-                Text("${stringResource(Res.string.routine_title)} · $routine", style = TypeScale.Small, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("${stringResource(Res.string.routine_title)} · $routine", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (showStreak) Row(verticalAlignment = Alignment.CenterVertically) {
@@ -802,7 +801,7 @@ private fun GoalMeter(settings: Settings, today: TodayProgress, routine: String?
             val streak = if (today.streak.current > 0) pluralStringResource(Res.plurals.streak_days, today.streak.current, grouped(today.streak.current))
             else stringResource(Res.string.streak_none)
             val best = if (today.streak.best > today.streak.current) " · " + pluralStringResource(Res.plurals.streak_best, today.streak.best, grouped(today.streak.best)) else ""
-            Text(streak + best, style = TypeScale.Small, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(streak + best, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -815,7 +814,7 @@ private fun SectionHeading(text: String, link: String? = null, onLink: () -> Uni
     Row(Modifier.fillMaxWidth().then(height), verticalAlignment = Alignment.CenterVertically) {
         Text(
             text,
-            style = TypeScale.Strong,
+            style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f).semantics { heading() },
         )
@@ -846,9 +845,9 @@ private fun TodayRow(
     ) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 1.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(title, style = TypeScale.Strong)
-            Text(body, style = TypeScale.Body, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (note != null) Text(note, style = TypeScale.Small, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (note != null) Text(note, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

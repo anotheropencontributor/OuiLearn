@@ -351,16 +351,16 @@ private fun ItemRow(status: ItemStatus, muted: Boolean, onOpen: () -> Unit) {
                 modifier = Modifier.weight(1f),
             )
             if (status.complete) {
-                Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(20.dp))
+                Icon(Icons.Outlined.CheckCircle, contentDescription = stringResource(Res.string.routine_goal_reached), tint = scheme.primary, modifier = Modifier.size(20.dp))
                 Text(
-                    "${status.done}",
+                    grouped(status.done),
                     style = MaterialTheme.typography.labelLarge,
                     color = scheme.primary,
                     modifier = Modifier.padding(start = 4.dp),
                 )
             } else {
                 Text(
-                    stringResource(Res.string.routine_item_progress, status.done, status.item.target),
+                    stringResource(Res.string.routine_item_progress, grouped(status.done), grouped(status.item.target)),
                     style = MaterialTheme.typography.labelLarge,
                     color = scheme.onSurfaceVariant,
                 )

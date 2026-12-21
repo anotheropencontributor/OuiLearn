@@ -632,7 +632,7 @@ fun BrowseScreen(
                                                                 Text(en(EnglishChoice.gloss(row.id, row.gloss)), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                                                 browseRow.matchedForm?.let { form ->
                                                                     Text(
-                                                                        stringResource(Res.string.browse_matched_form, form),
+                                                                        stringResource(Res.string.browse_matched_form, fr(form)),
                                                                         style = MaterialTheme.typography.labelSmall,
                                                                         color = MaterialTheme.colorScheme.primary,
                                                                     )

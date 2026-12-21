@@ -184,7 +184,6 @@ import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.screenSpring
-import app.ouilearn.ui.theme.TypeScale
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.StringResource
@@ -409,7 +408,6 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var searchPending by remember { mutableStateOf(false) }
     fun goToTab(tab: Tab) {
         if (nav.currentDestination?.let(tab.matches) == true) {
-            if (tab.route == SettingsRoute) settingsResetTick++
             val i = tabs.indexOf(tab)
             reselectTicks = reselectTicks.mapIndexed { j, n -> if (j == i) n + 1 else n }
             return
@@ -898,7 +896,7 @@ private fun Sidebar(
                         Spacer(Modifier.width(8.dp))
                         Text(
                             search,
-                            style = TypeScale.Body,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Clip,
@@ -944,8 +942,8 @@ private fun Sidebar(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        pluralStringResource(Res.plurals.today_goal_progress, goal, t.reviewedToday, goal),
-                        style = TypeScale.Small,
+                        pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(t.reviewedToday), grouped(goal)),
+                        style = MaterialTheme.typography.labelMedium,
                     )
                     LinearProgressIndicator(
                         progress = { (t.reviewedToday.toFloat() / goal).coerceIn(0f, 1f) },
@@ -958,7 +956,7 @@ private fun Sidebar(
                     if (t.streak.current > 0) {
                         Text(
                             pluralStringResource(Res.plurals.streak_days, t.streak.current, grouped(t.streak.current)),
-                            style = TypeScale.Small,
+                            style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }

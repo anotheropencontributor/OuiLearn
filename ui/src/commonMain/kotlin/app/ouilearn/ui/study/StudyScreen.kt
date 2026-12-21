@@ -164,6 +164,7 @@ import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.Panel
@@ -297,7 +298,6 @@ import app.ouilearn.ui.res.verdict_wrong_accents
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.theme.TypeScale
 import app.ouilearn.ui.theme.animSpring
 import app.ouilearn.ui.theme.screenSpring
 import kotlinx.coroutines.delay
@@ -378,7 +378,7 @@ private fun StudyPage(
 
     PageScaffold(
         topBar = { Column {
-            val left = pluralStringResource(Res.plurals.cards_left, state.remaining, state.remaining)
+            val left = pluralStringResource(Res.plurals.cards_left, state.remaining, grouped(state.remaining))
             // With the switch below the bar, the mode is already on screen.
             val prefix = if (state.practice) stringResource(Res.string.study_mode_practice) else if (switchShown) null else when (mode) {
                 app.ouilearn.data.StudyMode.ReviewsOnly -> stringResource(Res.string.study_mode_reviews)
@@ -687,7 +687,7 @@ private fun ColumnScope.StudyOverview(
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            pluralStringResource(Res.plurals.cards_left, left, left),
+                            pluralStringResource(Res.plurals.cards_left, left, grouped(left)),
                             style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.weight(1f),
                         )
@@ -725,9 +725,9 @@ private fun ColumnScope.StudyOverview(
         val goal = dailyGoal.coerceAtLeast(1)
         val met = goalDay.streak.goalMetToday
         val streak = goalDay.streak.current
-        val days = if (streak > 0) pluralStringResource(Res.plurals.celebrate_streak, streak, streak) else null
+        val days = if (streak > 0) pluralStringResource(Res.plurals.celebrate_streak, streak, grouped(streak)) else null
         val note = if (met) listOfNotNull(stringResource(Res.string.today_goal_met), days.takeIf { streak > 1 }).joinToString(" · ") else days
-        val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, goalDay.reviewedToday, goal)
+        val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(goalDay.reviewedToday), grouped(goal))
         OverviewProgress(
             goalDay.reviewedToday.toFloat() / goal,
             // Folded, the heading that says what the count is for has gone, so the line says it.
@@ -777,8 +777,8 @@ private fun CelebrationBanner(c: Celebration, left: Int, onDismiss: () -> Unit, 
             Text(stringResource(Res.string.celebrate_goal), style = MaterialTheme.typography.titleMedium)
             if (c.streak > 1) {
                 Text(
-                    if (c.record) stringResource(Res.string.celebrate_record) + " · " + pluralStringResource(Res.plurals.celebrate_streak, c.streak, c.streak)
-                    else pluralStringResource(Res.plurals.celebrate_streak, c.streak, c.streak),
+                    if (c.record) stringResource(Res.string.celebrate_record) + " · " + pluralStringResource(Res.plurals.celebrate_streak, c.streak, grouped(c.streak))
+                    else pluralStringResource(Res.plurals.celebrate_streak, c.streak, grouped(c.streak)),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -831,11 +831,11 @@ private fun GoalPanel(today: TodayProgress, dailyGoal: Int, modifier: Modifier =
     val met = today.streak.goalMetToday
     val streak = today.streak.current
     val text = when {
-        met && streak > 1 -> stringResource(Res.string.today_goal_met) + " · " + pluralStringResource(Res.plurals.celebrate_streak, streak, streak)
+        met && streak > 1 -> stringResource(Res.string.today_goal_met) + " · " + pluralStringResource(Res.plurals.celebrate_streak, streak, grouped(streak))
         met -> stringResource(Res.string.today_goal_met)
-        else -> (goal - today.reviewedToday).coerceAtLeast(1).let { pluralStringResource(Res.plurals.today_goal_left, it, it) }
+        else -> (goal - today.reviewedToday).coerceAtLeast(1).let { pluralStringResource(Res.plurals.today_goal_left, it, grouped(it)) }
     }
-    val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, today.reviewedToday, goal)
+    val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(today.reviewedToday), grouped(goal))
     Panel(modifier.widthIn(max = END_WIDTH).fillMaxWidth()) {
         Column(Modifier.padding(horizontal = Spacing.l, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -847,7 +847,7 @@ private fun GoalPanel(today: TodayProgress, dailyGoal: Int, modifier: Modifier =
                 )
                 Spacer(Modifier.width(Spacing.s))
                 // Announced, as the banner is during a session.
-                Text(text, style = TypeScale.Strong, modifier = if (met) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier)
+                Text(text, style = MaterialTheme.typography.titleSmall, modifier = if (met) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier)
             }
             LinearProgressIndicator(
                 progress = springProgress(today.reviewedToday.toFloat() / goal),
@@ -1021,7 +1021,7 @@ private fun Finished(
                         practice && reviewed == 0 -> stringResource(Res.string.study_practice_empty)
                         practice -> pluralStringResource(Res.plurals.study_practice_done_body, reviewed, reviewed)
                         reviewed == 0 -> stringResource(Res.string.study_nothing_due)
-                        else -> pluralStringResource(Res.plurals.study_done_body, reviewed, reviewed)
+                        else -> pluralStringResource(Res.plurals.study_done_body, reviewed, grouped(reviewed))
                     },
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
@@ -1314,7 +1314,7 @@ private fun ListeningPrompt(
         // Hearing « vert », the learner may have thought of « verre »: the answer names the others.
         if (revealed && soundsLike != null && soundsLike.like.isNotEmpty()) {
             Text(
-                stringResource(Res.string.study_sounds_like, soundsLike.like.joinToString(", ")),
+                stringResource(Res.string.study_sounds_like, soundsLike.like.map { fr(it) }.joinToString(", ")),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

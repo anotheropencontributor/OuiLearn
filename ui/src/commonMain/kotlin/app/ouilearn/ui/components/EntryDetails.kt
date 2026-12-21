@@ -69,7 +69,6 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.HeadwordStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.SentenceStyle
-import app.ouilearn.ui.theme.TypeScale
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -280,7 +279,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             title,
-            style = TypeScale.Strong,
+            style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.semantics { heading() },
         )

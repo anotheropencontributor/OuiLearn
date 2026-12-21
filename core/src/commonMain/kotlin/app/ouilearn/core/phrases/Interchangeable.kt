@@ -47,7 +47,7 @@ internal object Interchangeable {
         listOf("avoir faim / avoir soif", "avoir une faim de loup", "avoir la dalle", "avoir un petit creux"),
         listOf("être à bout", "être en PLS", "être brûlé", "être crevé"),
         listOf("être débordé(e)", "avoir du pain sur la planche"),
-        listOf("être à découvert", "être dans le rouge", "être fauché(e)"),
+        listOf("être à découvert", "être dans le rouge"),
         // Behaviour
         listOf("tourner autour du pot", "noyer le poisson"),
         listOf("raconter des salades", "parler à travers son chapeau"),
@@ -76,7 +76,7 @@ internal object Interchangeable {
         listOf("sans mentir", "à la vérité"),
         listOf("à la longue", "petit à petit", "peu à peu"),
         // Others
-        listOf("valoir le coup", "ça vaut le coup (de + infinitif)", "valoir la peine"),
+        listOf("valoir le coup", "valoir la peine"),
         listOf("tomber amoureux (de qqn)", "avoir le coup de foudre (pour qqn / qqch)", "tomber en amour (avec qqn)"),
         listOf("un temps de chien", "un froid de canard", "un coup de froid"),
         listOf("mon œil !", "quand les poules auront des dents"),

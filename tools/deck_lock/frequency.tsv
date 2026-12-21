@@ -1499,7 +1499,6 @@ lx-aventureux-adj	aventureux	adjectif	C1		aventureuse				adventurous
 lx-aventurier-noun	aventurier	nom	C1	mf	aventurière				adventurer			
 lx-avenu-adj	avenu	adjectif	C2						(nul et non avenu) null and void			
 lx-avenue-noun	avenue	nom	A2	f					avenue			
-lx-averer-verb	avérer	verbe	B2						to turn out (to be) (s'avérer)			
 lx-aversion-noun	aversion	nom	C2	f					aversion			
 lx-avertir-verb	avertir	verbe	B1						to warn | to notify			
 lx-avertissement-noun	avertissement	nom	B1	m					warning | editor's introduction | yellow card, booking, caution			
@@ -7774,7 +7773,7 @@ lx-fatiguer-verb	fatiguer	verbe	A2						to tire | to wear out, to drain | to mak
 lx-fatras-noun	fatras	nom	C2	m					jumble, hodgepodge			
 lx-fatwa-noun	fatwa	nom	C2	f					fatwa			
 lx-faubourg-noun	faubourg	nom	C2	m					suburb, (historic) district outside the town centre			
-lx-fauche-adj	fauché	adjectif	C1		fauchée	familier			broke, skint, penniless	dans la dèche		
+lx-fauche-adj	fauché	adjectif	B1		fauchée	familier			broke, skint, penniless	à sec (register: familier) | cassé (region: qc; register: familier) | sans le sou (register: soutenu) | dans la dèche (register: familier)		
 lx-faucher-verb	faucher	verbe	B2						to mow, to reap | to run over, to knock down | to steal			
 lx-faucheur-noun	faucheur	nom	C1	m					reaper, mower | harvestman (arachnid)	faucheux		
 lx-faucille-noun	faucille	nom	C2	f					a sickle (agricultural implement)			

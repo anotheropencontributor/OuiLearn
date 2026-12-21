@@ -96,8 +96,12 @@ FAMILIES = {
          "L'équipe a perdu trois matchs coup sur coup.", "The team lost three games one after the other.", {"notes": "Stresses that things came fast, one after the other. De suite only counts them in a row: trois fois de suite."}),
         ("tenir-le-coup", "expression", "B1", "tenir le coup", "to hold out, to cope",
          "C'est dur, mais elle tient le coup.", "It's hard, but she's coping.", {}),
-        ("valoir-le-coup", "expression", "B1", "valoir le coup", "to be worth it",
-         "Le musée vaut vraiment le coup.", "The museum is really worth it.", {"register": F}),
+        ("valoir-le-coup", "expression", "B1", "valoir le coup", "to be worth it; to be worth (doing)",
+         "Le musée vaut vraiment le coup.", "The museum is really worth it.", {"register": F, "examples": [
+             {"fr": "Le musée vaut vraiment le coup.", "en": "The museum is really worth it."},
+             {"fr": "C'est cher, mais ça vaut le coup.", "en": "It's expensive, but it's worth it."},
+             {"fr": "Ça vaut le coup de visiter le vieux port.", "en": "The old port is worth a visit."}],
+          "synonyms": [{"term": "valoir la peine"}], "uses": ["opinion"]}),
         ("tenter-le-coup", "expression", "B1", "tenter le coup", "to give it a go",
          "Je ne suis pas sûr de gagner, mais je tente le coup.", "I'm not sure I'll win, but I'll give it a go.", {}),
         ("boire-un-coup", "expression", "B1", "boire un coup", "to have a drink",
@@ -200,10 +204,6 @@ FAMILIES = {
          "Avant mon entrevue, j'avais des papillons dans l'estomac.", "Before my interview, I had butterflies in my stomach.", {"region": "qc", "variants": [{"term": "avoir des papillons dans le ventre", "region": "fr"}], "examples": [
              {"fr": "Avant mon entrevue, j'avais des papillons dans l'estomac.", "en": "Before my interview, I had butterflies in my stomach.", "region": "qc"},
              {"fr": "Avant mon entretien, j'avais des papillons dans le ventre.", "en": "Before my interview, I had butterflies in my stomach.", "region": "fr"}]}),
-        ("niaiser-avec-la-puck", "expression", "C1", "niaiser avec la puck", "to dither; to shilly-shally",
-         "Arrête de niaiser avec la puck et décide-toi !", "Stop dithering and make up your mind!", {"region": "qc", "register": F, "variants": [{"term": "se tâter", "region": "fr", "register": F}], "examples": [
-             {"fr": "Arrête de niaiser avec la puck et décide-toi !", "en": "Stop dithering and make up your mind!", "region": "qc"},
-             {"fr": "Arrête de te tâter et décide-toi !", "en": "Stop dithering and make up your mind!", "region": "fr"}]}),
     ],
     "food idioms": [
         ("avoir-la-peche", "expression", "B1", "avoir la pêche", "to be full of beans, to feel great",
@@ -235,8 +235,6 @@ FAMILIES = {
          "Avec ce retard, on est vraiment dans les choux.", "With this delay, we're really in a mess.", {"register": F}),
         ("faire-chou-blanc", "expression", "C1", "faire chou blanc", "to draw a blank, to fail",
          "La police a cherché partout, mais a fait chou blanc.", "The police searched everywhere but drew a blank.", {}),
-        ("tomber-a-pic", "expression", "B1", "tomber à pic", "to come at just the right moment",
-         "Ton appel tombe à pic, j'allais t'écrire.", "Your call comes at just the right moment, I was about to write to you.", {}),
         ("mettre-son-grain-de-sel", "expression", "B2", "mettre son grain de sel", "to stick one's oar in; to butt in with one's opinion",
          "Il faut toujours qu'il mette son grain de sel.", "He always has to stick his oar in.", {"register": F}),
         ("mettre-la-main-a-la-pate", "expression", "B2", "mettre la main à la pâte", "to lend a hand, to muck in",
@@ -249,8 +247,6 @@ FAMILIES = {
          "Ce discours était long comme un jour sans pain.", "That speech went on forever.", {}),
         ("se-vendre-comme-des-petits-pains", "expression", "B2", "se vendre comme des petits pains", "to sell like hot cakes",
          "Ses livres se vendent comme des petits pains.", "Her books sell like hot cakes.", {}),
-        ("tomber-dans-le-panneau", "expression", "B2", "tomber dans le panneau", "to fall for it",
-         "C'était une blague, et il est tombé dans le panneau.", "It was a joke, and he fell for it.", {"notes": "Falling for a trick or a trap. Se faire avoir is broader: being cheated, fooled or caught out."}),
     ],
     "body idioms": [
         ("avoir-le-bras-long", "expression", "C1", "avoir le bras long", "to have friends in high places",
@@ -391,6 +387,14 @@ FAMILIES = {
          "Elle a préparé le repas en un tour de main.", "She made the meal in no time.", {}),
         ("ne-pas-se-faire-prier", "expression", "B2", "ne pas se faire prier", "not to need to be asked twice",
          "Pour le dessert, les enfants ne se sont pas fait prier.", "For dessert, the children didn't need to be asked twice.", {}),
+        ("niaiser-avec-la-puck", "expression", "C1", "niaiser avec la puck", "to dither; to shilly-shally",
+         "Arrête de niaiser avec la puck et décide-toi !", "Stop dithering and make up your mind!", {"region": "qc", "register": F, "variants": [{"term": "se tâter", "region": "fr", "register": F}], "examples": [
+             {"fr": "Arrête de niaiser avec la puck et décide-toi !", "en": "Stop dithering and make up your mind!", "region": "qc"},
+             {"fr": "Arrête de te tâter et décide-toi !", "en": "Stop dithering and make up your mind!", "region": "fr"}]}),
+        ("tomber-a-pic", "expression", "B1", "tomber à pic", "to come at just the right moment",
+         "Ton appel tombe à pic, j'allais t'écrire.", "Your call comes at just the right moment, I was about to write to you.", {}),
+        ("tomber-dans-le-panneau", "expression", "B2", "tomber dans le panneau", "to fall for it",
+         "C'était une blague, et il est tombé dans le panneau.", "It was a joke, and he fell for it.", {"notes": "Falling for a trick or a trap. Se faire avoir is broader: being cheated, fooled or caught out."}),
     ],
     "adverb phrases": [
         ("peu-a-peu", "expression", "B1", "peu à peu", "little by little, gradually",

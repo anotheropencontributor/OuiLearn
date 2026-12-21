@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 23,
+ "version": 24,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -212,8 +212,8 @@
    ],
    "examples": [
     {
-     "fr": "Vous faites quelle taille ? — Du 38.",
-     "en": "What size are you? A 38."
+     "fr": "— Vous faites quelle taille ? — Du 38.",
+     "en": "'What size are you?' 'A 38.'"
     }
    ],
    "notes": "For shoes, ask about la pointure: vous faites quelle pointure ?"
@@ -1077,7 +1077,8 @@
     }
    ],
    "gender": "fpl",
-   "pos": "nom"
+   "pos": "nom",
+   "notes": "In Québec it is often singular: « aller à l'urgence »."
   },
   {
    "id": "tp-prendre-rendez-vous",
@@ -1256,21 +1257,6 @@
     {
      "fr": "Je me suis fait vacciner contre la grippe.",
      "en": "I got my flu jab."
-    }
-   ]
-  },
-  {
-   "id": "tp-etre-enceinte",
-   "type": "expression",
-   "level": "A2",
-   "term": "être enceinte",
-   "en": [
-    "to be pregnant"
-   ],
-   "examples": [
-    {
-     "fr": "Elle est enceinte de cinq mois.",
-     "en": "She's five months pregnant."
     }
    ]
   },
@@ -1866,8 +1852,14 @@
    ],
    "examples": [
     {
-     "fr": "C'est pour emporter ou sur place ?",
-     "en": "Is it to take away or to eat in?"
+     "fr": "C'est sur place ou à emporter ?",
+     "en": "Is it to eat in or to take away?",
+     "region": "fr"
+    },
+    {
+     "fr": "Pour ici ou pour emporter ?",
+     "en": "For here or to go?",
+     "region": "qc"
     }
    ],
    "antonyms": [
@@ -2382,37 +2374,6 @@
    "synonyms": [
     {
      "term": "mettre de l'argent de côté"
-    }
-   ]
-  },
-  {
-   "id": "tp-etre-fauche",
-   "type": "expression",
-   "level": "B1",
-   "term": "être fauché(e)",
-   "en": [
-    "to be broke"
-   ],
-   "examples": [
-    {
-     "fr": "Je ne peux pas sortir ce soir, je suis fauché.",
-     "en": "I can't go out tonight, I'm broke."
-    }
-   ],
-   "register": "familier",
-   "synonyms": [
-    {
-     "term": "être à sec",
-     "register": "familier"
-    },
-    {
-     "term": "être cassé",
-     "register": "familier",
-     "region": "qc"
-    },
-    {
-     "term": "être sans le sou",
-     "register": "soutenu"
     }
    ]
   },
@@ -7348,6 +7309,7 @@
     "lx-guerison-noun",
     "lx-accouchement-noun",
     "lx-grossesse-noun",
+    "enceinte-pregnant",
     "lx-dentiste-noun",
     "lx-psychologue-noun",
     "lx-psychiatre-noun",
@@ -7366,7 +7328,6 @@
     "tp-carte-vitale",
     "tp-attraper-froid",
     "tp-se-faire-vacciner",
-    "tp-etre-enceinte",
     "tp-prise-de-sang",
     "tp-se-casser",
     "tp-angine",
@@ -7755,6 +7716,7 @@
     "lx-cher-adj",
     "lx-riche-adj",
     "lx-pauvre-adj",
+    "lx-fauche-adj",
     "lx-gratuit-adj",
     "lx-investir-verb",
     "lx-investissement-noun",
@@ -7765,7 +7727,6 @@
     "tp-virement",
     "tp-fin-du-mois",
     "tp-faire-des-economies",
-    "tp-etre-fauche",
     "tp-pret-immobilier",
     "tp-decouvert",
     "tp-rib"

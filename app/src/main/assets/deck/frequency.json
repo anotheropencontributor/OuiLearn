@@ -37661,26 +37661,6 @@
    ]
   },
   {
-   "id": "lx-averer-verb",
-   "type": "word",
-   "level": "B2",
-   "term": "avérer",
-   "en": [
-    "to turn out (to be) (s'avérer)"
-   ],
-   "pos": "verbe",
-   "rank": 1817,
-   "examples": [
-    {
-     "fr": "Il s'avère qu'il s'est suicidé.",
-     "en": "It turns out he committed suicide."
-    }
-   ],
-   "tags": [
-    "fréquence"
-   ]
-  },
-  {
    "id": "lx-mystere-noun",
    "type": "word",
    "level": "A2",
@@ -125751,7 +125731,7 @@
   {
    "id": "lx-fauche-adj",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "fauché",
    "en": [
     "broke, skint, penniless"
@@ -125761,8 +125741,8 @@
    "register": "familier",
    "examples": [
     {
-     "fr": "Je suis fauché.",
-     "en": "I'm skint."
+     "fr": "Je ne peux pas sortir ce soir, je suis fauché.",
+     "en": "I can't go out tonight, I'm broke."
     }
    ],
    "tags": [
@@ -125770,7 +125750,21 @@
    ],
    "synonyms": [
     {
-     "term": "dans la dèche"
+     "term": "à sec",
+     "register": "familier"
+    },
+    {
+     "term": "cassé",
+     "register": "familier",
+     "region": "qc"
+    },
+    {
+     "term": "sans le sou",
+     "register": "soutenu"
+    },
+    {
+     "term": "dans la dèche",
+     "register": "familier"
     }
    ],
    "feminine": [

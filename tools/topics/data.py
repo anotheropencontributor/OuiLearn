@@ -124,7 +124,7 @@ TOPICS = [
             E("ca-fait-combien", "ça fait combien ?", "A1", ["how much is that?", "how much does that come to?"],
               [X("Bonjour, ça fait combien pour les deux ?", "Hello, how much is it for both?")]),
             E("quelle-taille", "vous faites quelle taille ?", "A2", ["what size are you?"],
-              [X("Vous faites quelle taille ? — Du 38.", "What size are you? A 38.")],
+              [X("— Vous faites quelle taille ? — Du 38.", "'What size are you?' 'A 38.'")],
               notes="For shoes, ask about la pointure: vous faites quelle pointure ?"),
 
         ],
@@ -297,12 +297,13 @@ TOPICS = [
             poitrine cœur poumon estomac ventre foie rein intestin vessie peau os muscle sang veine artère nerf dos genou
             jambe cheville pied orteil hanche cuisse pouls respiration souffle sommeil insomnie fatigue stress dépression anxiété
             traiter souffrir tousser saigner vomir respirer avaler enfler opérer examiner prescrire consulter consultation
-            examen analyse échographie remède régime hygiène repos rétablissement guérison accouchement grossesse
+            examen analyse échographie remède régime hygiène repos rétablissement guérison accouchement grossesse #enceinte-pregnant
             dentiste psychologue psychiatre pédiatre spécialiste lunette migraine nausée vertige""",
         "entries": [
             E("urgences", "les urgences", "A2", ["A&E", "the emergency room"],
               [X("On l'a emmené aux urgences cette nuit.", "They took him to A&E last night.")],
-              type="word", gender="fpl", pos="nom"),
+              type="word", gender="fpl", pos="nom",
+              notes="In Québec it is often singular: « aller à l'urgence »."),
             E("prendre-rendez-vous", "prendre rendez-vous", "A2", ["to make an appointment"],
               [X("Je voudrais prendre rendez-vous avec le docteur Leroy.", "I'd like to make an appointment with Dr Leroy.")]),
             E("avoir-mal-a", "avoir mal à…", "A1", ["to have a pain in…", "…hurts"],
@@ -330,8 +331,6 @@ TOPICS = [
               synonyms=[A("prendre froid")]),
             E("se-faire-vacciner", "se faire vacciner", "B1", ["to get vaccinated"],
               [X("Je me suis fait vacciner contre la grippe.", "I got my flu jab.")]),
-            E("etre-enceinte", "être enceinte", "A2", ["to be pregnant"],
-              [X("Elle est enceinte de cinq mois.", "She's five months pregnant.")]),
             E("prise-de-sang", "une prise de sang", "B1", ["a blood test"],
               [X("Il faut faire une prise de sang à jeun.", "The blood test has to be done on an empty stomach.")],
               type="word", gender="f", pos="nom"),
@@ -448,7 +447,8 @@ TOPICS = [
               [X("Faites revenir les oignons dans un peu de beurre.", "Brown the onions in a little butter.")],
               synonyms=[A("faire dorer")]),
             E("a-emporter", "à emporter", "A2", ["to take away", "to go"],
-              [X("C'est pour emporter ou sur place ?", "Is it to take away or to eat in?")],
+              [X("C'est sur place ou à emporter ?", "Is it to eat in or to take away?", "fr"),
+               X("Pour ici ou pour emporter ?", "For here or to go?", "qc")],
               antonyms=[A("sur place")], variants=[A("pour emporter", region="qc")], uses=["order"]),
             E("se-regaler", "se régaler", "B1", ["to really enjoy one's food", "to have a feast"],
               [X("Merci pour le dîner, on s'est régalés !", "Thanks for dinner, it was delicious!")],
@@ -529,7 +529,7 @@ TOPICS = [
         "words": """argent banque compte monnaie payer dépenser économiser prêt:nom emprunt intérêt dette facture impôt
             budget retrait épargne rembourser #couter-les-yeux
             billet pièce euro dollar centime crédit taux chèque distributeur guichet coûter acheter vendre emprunter prêter prix
-            tarif réduction solde promotion revenu taxe frais:nom cher riche:adjectif pauvre:adjectif gratuit investir investissement bourse économie""",
+            tarif réduction solde promotion revenu taxe frais:nom cher riche:adjectif pauvre:adjectif fauché:adjectif gratuit investir investissement bourse économie""",
         "entries": [
             W("carte-bancaire", "carte bancaire", "A2", ["bank card", "debit card"], "f", "nom",
               [X("Je peux payer par carte bancaire ?", "Can I pay by card?")],
@@ -546,10 +546,6 @@ TOPICS = [
             E("faire-des-economies", "faire des économies", "A2", ["to save money"],
               [X("On fait des économies pour partir en vacances.", "We're saving up to go on holiday.")],
               synonyms=[A("mettre de l'argent de côté")]),
-            E("etre-fauche", "être fauché(e)", "B1", ["to be broke"],
-              [X("Je ne peux pas sortir ce soir, je suis fauché.", "I can't go out tonight, I'm broke.")],
-              register="familier",
-              synonyms=[A("être à sec", "familier"), A("être cassé", "familier", "qc"), A("être sans le sou", "soutenu")]),
             E("pret-immobilier", "un prêt immobilier", "B2", ["a mortgage"],
               [X("Ils ont fait un prêt immobilier sur vingt-cinq ans.", "They took out a 25-year mortgage.")],
               type="word", gender="m", pos="nom", variants=[A("une hypothèque", region="qc", gender="f")]),

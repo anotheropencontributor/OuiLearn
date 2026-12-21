@@ -18,6 +18,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - More taps in lessons, situations, and texts open the right card. A participle on its own between commas is the adjective (« Désolée, je suis en retard »), and after « avoir » it is the verb (« elle l'a élevée »). « toi-même » and « le soir même » open the adjective, « très peu » the adverb, « aide-moi » the verb, and « en la prenant » the verb « prendre ». Expressions with a comma, such as « l'addition, s'il vous plaît », open as one card, and so does « quitte à le vexer ».
 - The B2 card for « avec » is the casual use with nothing after it (« il est parti avec », « faire avec »), and its meaning and examples now say so. It and the cards for « avant », « depuis », and « devant » note that with a noun after them they are the everyday grammar words.
 - Fixed some inaccuracies in word card examples and meanings. Examples that only fit one region now show for that region.
+- A few pairs of cards that taught the same thing are now one card each, and what you had learned on either card stays. Fixed some inaccuracies in the phrase and topic cards.
 
 ## 1.1.0 (versionCode 24)
 

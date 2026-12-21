@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -312,13 +312,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-retomber-verb",
-   "term": "retomber",
+   "id": "lx-appat-noun",
+   "term": "appât",
    "level": "B2"
   },
   {
-   "id": "lx-atout-noun",
-   "term": "atout",
+   "id": "lx-grille-noun",
+   "term": "grille",
    "level": "B2"
   },
   {
@@ -332,8 +332,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-cambrioler-verb",
-   "term": "cambrioler",
+   "id": "lx-caillou-noun",
+   "term": "caillou",
    "level": "B2"
   },
   {

@@ -169,8 +169,8 @@ enum class PhraseShape {
         private val NOTES = Regex("""\([^)]*\)""")
         private val NOTATION = Regex("""\s*\+.*$""")
         private val VERB_ENDING = Regex("(er|ir|re|oir)$")
-        private val LEADING = setOf("se", "s", "ne", "n", "en", "y", "pas")
-        private val NOT_VERBS = setOf("hier", "super", "cher", "mer", "fer", "enfer", "hiver", "notre", "votre", "autre", "entre", "contre", "comme", "plutôt", "noir", "soir", "espoir", "plaisir", "désir", "avenir", "loisir", "premier", "dernier", "entier", "bonsoir", "fier", "genre", "arrière", "pire", "guère", "encore")
+        private val LEADING = setOf("se", "s", "ne", "n", "en", "y", "pas", "bien")
+        private val NOT_VERBS = setOf("chair", "pierre", "hier", "super", "cher", "mer", "fer", "enfer", "hiver", "notre", "votre", "autre", "entre", "contre", "comme", "plutôt", "noir", "soir", "espoir", "plaisir", "désir", "avenir", "loisir", "premier", "dernier", "entier", "bonsoir", "fier", "genre", "arrière", "pire", "guère", "encore")
         private val JOINERS = setOf("et", "mais", "ou", "ou bien", "or", "ni", "car", "donc", "puis")
         private val CLAUSE_ENDINGS = setOf("que", "qu'", "si", "où")
         private val CLAUSE_WORDS = setOf("si", "quand", "lorsque", "comme", "puisque", "où", "dès que", "pendant que", "parce que")
@@ -277,26 +277,37 @@ class PhraseDrill(
     /**
      * The card's synonyms and variants a typed gap accepts too. Only where the sentence has the
      * phrase as it is written (« Pour peu qu' », not « en ai marre », since synonyms are listed in the
-     * infinitive), only fixed words (no qqn or …), only those the learner's region uses (not Québec's
-     * « anyway » for France), and only those that take the same mood (« pour autant que +
-     * subjonctif », not « si jamais »). When the sentence elides the phrase, the
-     * synonym is accepted elided too. [SYNONYM_MISFITS] lists the sentences where a synonym or
-     * variant on the card doesn't fit.
+     * infinitive), only fixed words (no qqn or … in the middle), only those the learner's region uses
+     * (not Québec's « anyway » for France), and only those that take the same mood (« pour autant que +
+     * subjonctif », not « si jamais »). Before a vowel the synonym is elided as the sentence needs it.
+     * [SYNONYM_MISFITS] lists the sentences where a synonym or variant on the card doesn't fit.
      */
     private fun typedSynonyms(item: PhraseItem, example: PhraseExample): Set<String> {
-        val elided = example.missing.endsWith("'") || example.missing.endsWith("’")
+        val elided = example.elided
         val written = key(if (elided) example.missing.dropLast(1) else example.missing)
-        val term = key(bare(item.term))
-        if (written != (if (elided) term.dropLast(1) else term)) return emptySet()
-        val needs = notation(item.term)
+        // A card for two phrases, « il fait chaud / il fait froid », has one of them in the sentence.
+        val sides = item.term.split(" / ")
+        val side = sides.firstOrNull { written == key(bare(it)).let { k -> if (elided) k.dropLast(1) else k } } ?: return emptySet()
+        val otherSides = sides.map { key(bare(it)) }.toSet() - key(bare(side))
+        val sameSides = if (item.term in SAME_SIDES) otherSides else emptySet()
+        // « de manière à / de façon à + infinitif »: what follows is written once, at the end.
+        val needs = notation(side) ?: notation(sides.last())
         val misfits = SYNONYM_MISFITS[example.fr].orEmpty()
+        val next = example.fr.substring(example.gapEnd).trimStart().lowercase()
         return item.others.asSequence()
-            .filter { notation(it) == needs && it !in misfits && it !in item.elsewhere }
+            .filter { (notation(it) == needs || key(bare(it)) in sameSides) && it !in misfits && it !in item.elsewhere }
             .map { bare(it) }
             .filter { it.isNotEmpty() && it.none { c -> c in "…/+" } && SLOTS.none { slot -> slot in it.split(' ') } }
-            .filter { key(it) != term }
-            .map { if (elided && it.substringAfterLast(' ') in ELIDABLE) it.dropLast(1) + "'" else it }
+            .filter { key(it).let { k -> k in sameSides || (k != key(bare(side)) && k !in otherSides) } }
+            .map { if (elides(it, next)) it.dropLast(1) + "'" else it }
             .toSet()
+    }
+
+    /** « je te conseille de » before « aller », « même si » before « il ». */
+    private fun elides(phrase: String, next: String): Boolean = when (phrase.substringAfterLast(' ')) {
+        in ELIDABLE -> next.firstOrNull()?.let { it in "aeiouyàâéèêîïôûœ" } == true
+        "si" -> next.startsWith("il ") || next.startsWith("ils ")
+        else -> false
     }
 
     /**
@@ -310,10 +321,17 @@ class PhraseDrill(
             .takeIf { it.isNotEmpty() }
             ?.joinToString(", ") { it.term }
 
-    private fun bare(term: String) = term.replace(BRACKETS, "").substringBefore(" + ").replace(MULTI_SPACE, " ").trim()
+    /** « j'aimerais… » as « j'aimerais »; the … of « ça te dit de… ? » stays, since the phrase goes on after it. */
+    private fun bare(term: String) =
+        term.replace(BRACKETS, "").substringBefore(" + ").replace(MULTI_SPACE, " ").trim().removeSuffix("…").trimEnd(' ', ',')
 
-    /** What a phrase asks for after it, « subjonctif » in « bien que + subjonctif », or null. */
-    private fun notation(term: String) = NOTATION.find(term)?.groupValues?.get(1)?.trim()?.lowercase()
+    /**
+     * What a phrase asks for after it, « subjonctif » in « bien que + subjonctif », or null. The
+     * indicative is what a clause has anyway, and a noun what a preposition has, so « lorsque » and
+     * « au moment où + indicatif » agree, like « à défaut de » and « faute de + nom ».
+     */
+    private fun notation(term: String) =
+        NOTATION.find(term.replace("(ne) ", ""))?.groupValues?.get(1)?.trim()?.lowercase()?.takeIf { it != "indicatif" && it != "nom" }
 
     private fun canAsk(item: PhraseItem, exercise: PhraseExercise): Boolean = when (exercise) {
         PhraseExercise.Function -> item.functions.isNotEmpty() && LinkFunction.entries.size - item.functions.size >= CHOICES - 1
@@ -456,10 +474,42 @@ class PhraseDrill(
             "Inquiète-toi pas, on a du temps en masse." to setOf("beaucoup", "plein de", "des tonnes de"),
             // The sentence is about boredom, not bad luck.
             "Encore une réunion ce soir ? C'est barbant." to setOf("c'est dommage"),
+            // « beaucoup » is already in the thanks.
+            "Merci beaucoup !" to setOf("merci beaucoup", "merci bien", "merci infiniment"),
+            "Merci infiniment pour votre aide." to setOf("c'est super gentil"),
+            "Merci, bonne journée !" to setOf("bonne soirée", "bon après-midi"),
+            // Someone called « madame » isn't greeted with « salut ».
+            "Bonjour madame, comment allez-vous ?" to setOf("salut"),
+            // An invitation to come in, not an answer to thanks, and « entrez » is for vous.
+            "Je vous en prie, entrez." to setOf("de rien", "il n'y a pas de quoi", "avec plaisir", "bienvenue", "pas de souci", "je t'en prie"),
+            "Je te présente ma copine, Julie." to setOf("mon chum"),
+            // The words around the gap are already a whole clause, or start with « le ».
+            "À mon avis, il ne viendra pas." to setOf("il me semble que", "j'estime que", "je trouve que"),
+            "En ce qui concerne le prix, on en reparlera demain." to setOf("quant à", "pour ce qui est de"),
+            "Pour en revenir à ta question, je pense que oui." to setOf("revenons à nos moutons", "pour reprendre ce que je disais"),
+            "Bon, revenons à nos moutons : qui s'occupe du budget ?" to setOf("pour en revenir à…"),
+            "Il a présenté ses excuses. Il n'empêche qu'il a eu tort." to setOf("n'empêche", "quand même"),
+            "On ne peut pas partir maintenant, sans compter qu'il pleut à verse." to setOf("sans parler de"),
+            "Ce travail est mal payé, sans compter que les horaires sont épuisants." to setOf("sans parler de"),
+            "Faute de mieux, on a mangé des pâtes." to setOf("par manque de"),
+            "C'est… comment dire… original." to setOf("disons que…", "bon ben…"),
+            "Pour l'entretien, il était tiré à quatre épingles." to setOf("être sur son trente-et-un"),
+            // Another sense of the phrase.
+            "On a réparé la voiture tant bien que mal." to setOf("comme on peut"),
+            "Il s'agit de ne pas se tromper." to setOf("il est question de", "ça parle de"),
+            "Quitte à y aller, autant y aller ensemble." to setOf("au risque de + infinitif"),
+            "Dès lors, il n'a plus jamais menti." to setOf("par conséquent"),
+        )
+
+        /** Cards for two phrases that mean the same, so either fills the gap. */
+        internal val SAME_SIDES: Set<String> = setOf(
+            "cela dit / ceci dit", "il n'empêche que / n'empêche que", "de manière à / de façon à + infinitif",
+            "de peur que / de crainte que + (ne) subjonctif", "s'il vous plaît / s'il te plaît",
+            "je vous en prie / je t'en prie", "à tes souhaits / à vos souhaits", "à plus / A+",
         )
         private val SLOTS = setOf("qqn", "qqch", "quelqu'un", "quelque", "infinitif", "nom", "subjonctif")
         private val NOTATION = Regex("""\+\s*([^)]*)""")
-        private val ELIDABLE = setOf("que", "de", "ne", "le", "je", "se", "me", "te")
+        private val ELIDABLE = setOf("que", "de", "ne", "le", "je", "se", "me", "te", "lorsque", "puisque", "quoique")
     }
 }
 

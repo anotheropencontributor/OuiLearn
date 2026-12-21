@@ -44,6 +44,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - In Conjugation's Translate, any meaning on the verb's card counts: « il lève » can be "he raises" or "he lifts". From English into French, another verb with the same meaning is right too, such as « j'ai cessé » for "I stopped". The answer then shows the drill's own form as well.
 - Conjugation accepts either auxiliary where French uses both, as in « il est apparu » and « il a apparu ». In English it also accepts "it", "himself", "herself", and "that he eat".
 - Conjugation uses the meaning your region gives a verb: « déjeuner » is lunch in France and breakfast in Québec. It also asks verbs it used to skip, such as « rassasier » and « leurrer ».
+- A typed gap in the phrase trainers accepts more of the card's synonyms, such as « lorsque » for « au moment où », and no longer accepts a few that didn't fit the sentence. More pairs that mean nearly the same, such as « se faire du souci » and « se faire des cheveux blancs », are never offered against each other.
 
 ### Browse
 

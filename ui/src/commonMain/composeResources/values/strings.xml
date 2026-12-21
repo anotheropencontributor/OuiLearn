@@ -169,6 +169,28 @@
         <item quantity="one">%1$s y</item>
         <item quantity="other">%1$s y</item>
     </plurals>
+    <plurals name="interval_spoken_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <plurals name="interval_spoken_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <plurals name="interval_spoken_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="interval_spoken_months">
+        <item quantity="one">%1$d month</item>
+        <item quantity="other">%1$d months</item>
+    </plurals>
+    <plurals name="interval_spoken_years">
+        <item quantity="one">%1$s year</item>
+        <item quantity="other">%1$s years</item>
+    </plurals>
+    <string name="rate_spoken">%1$s, comes back in %2$s</string>
+    <string name="rate_suggested">Suggested</string>
 
     <string name="verdict_correct">Correct</string>
     <string name="verdict_accents">Right word, check the accents: %1$s</string>

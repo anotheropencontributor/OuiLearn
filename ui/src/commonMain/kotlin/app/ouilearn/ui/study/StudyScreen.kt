@@ -114,10 +114,12 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
@@ -190,6 +192,7 @@ import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.rememberEntrance
+import app.ouilearn.ui.components.spokenInterval
 import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.components.tabletScreen
 import app.ouilearn.ui.components.rememberHaptics
@@ -217,6 +220,8 @@ import app.ouilearn.ui.res.celebrate_streak
 import app.ouilearn.ui.res.flag_ignored_action
 import app.ouilearn.ui.res.flag_mastered_action
 import app.ouilearn.ui.res.flag_shaky_action
+import app.ouilearn.ui.res.rate_spoken
+import app.ouilearn.ui.res.rate_suggested
 import app.ouilearn.ui.res.word_copy_french
 import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.res.mistakes_you_answered
@@ -1541,8 +1546,8 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
         Verdict.WrongGender, Verdict.Wrong -> Rating.Again
     }
     val keys = LocalShowShortcuts.current
-    val labels = Rating.entries.map { rating ->
-        val label = stringResource(
+    val names = Rating.entries.map { rating ->
+        stringResource(
             when (rating) {
                 Rating.Again -> Res.string.rate_again
                 Rating.Hard -> Res.string.rate_hard
@@ -1550,8 +1555,14 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                 Rating.Easy -> Res.string.rate_easy
             },
         )
-        if (keys) "${rating.grade}  $label" else label
     }
+    val labels = Rating.entries.map { rating -> if (keys) "${rating.grade}  ${names[rating.ordinal]}" else names[rating.ordinal] }
+    // What a screen reader says for each button: the interval in words, not "3 d", and no key number.
+    val spoken = Rating.entries.map { rating ->
+        val interval = state.intervals[rating]?.takeIf { state.settings.showIntervals }
+        if (interval == null) names[rating.ordinal] else stringResource(Res.string.rate_spoken, names[rating.ordinal], spokenInterval(interval))
+    }
+    val suggestedLabel = stringResource(Res.string.rate_suggested)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         // A long label (French, large text) shrinks rather than clips, and the other three shrink
         // with it. At the largest system text sizes the four don't fit side by side even at their
@@ -1568,7 +1579,9 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
             Rating.entries.chunked(inARow).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(RATING_GAP)) {
                     row.forEach { rating ->
-                        val colors = if (rating == suggested || (suggested == null && rating == Rating.Good)) {
+                        // The colour shows which rating the typed answer suggests; a screen reader is told in words.
+                        val isSuggested = rating == suggested
+                        val colors = if (isSuggested || (suggested == null && rating == Rating.Good)) {
                             ButtonDefaults.buttonColors()
                         } else if (rating == Rating.Again) {
                             ButtonDefaults.filledTonalButtonColors(
@@ -1582,10 +1595,15 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                             onClick = { onRate(rating) },
                             shapes = pressShapes(),
                             colors = colors,
-                            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                            modifier = Modifier.weight(1f).heightIn(min = 56.dp).semantics {
+                                if (isSuggested) stateDescription = suggestedLabel
+                            },
                             contentPadding = padding,
                         ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.clearAndSetSemantics { contentDescription = spoken[rating.ordinal] },
+                            ) {
                                 Text(labels[rating.ordinal], fontSize = labelSize, maxLines = 1)
                                 if (state.settings.showIntervals) {
                                     state.intervals[rating]?.let {

@@ -190,6 +190,33 @@
         <item quantity="many">%1$s ans</item>
         <item quantity="other">%1$s ans</item>
     </plurals>
+    <plurals name="interval_spoken_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="many">%1$d minutes</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <plurals name="interval_spoken_hours">
+        <item quantity="one">%1$d heure</item>
+        <item quantity="many">%1$d heures</item>
+        <item quantity="other">%1$d heures</item>
+    </plurals>
+    <plurals name="interval_spoken_days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="many">%1$d jours</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+    <plurals name="interval_spoken_months">
+        <item quantity="one">%1$d mois</item>
+        <item quantity="many">%1$d mois</item>
+        <item quantity="other">%1$d mois</item>
+    </plurals>
+    <plurals name="interval_spoken_years">
+        <item quantity="one">%1$s an</item>
+        <item quantity="many">%1$s ans</item>
+        <item quantity="other">%1$s ans</item>
+    </plurals>
+    <string name="rate_spoken">%1$s, revient dans %2$s</string>
+    <string name="rate_suggested">Suggéré</string>
 
     <string name="verdict_correct">Juste</string>
     <string name="verdict_accents">Bon mot, vérifiez les accents : %1$s</string>

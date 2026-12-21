@@ -18,6 +18,11 @@ import app.ouilearn.ui.res.interval_days
 import app.ouilearn.ui.res.interval_hours
 import app.ouilearn.ui.res.interval_minutes
 import app.ouilearn.ui.res.interval_months
+import app.ouilearn.ui.res.interval_spoken_days
+import app.ouilearn.ui.res.interval_spoken_hours
+import app.ouilearn.ui.res.interval_spoken_minutes
+import app.ouilearn.ui.res.interval_spoken_months
+import app.ouilearn.ui.res.interval_spoken_years
 import app.ouilearn.ui.res.interval_years
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
@@ -37,6 +42,25 @@ fun formatInterval(interval: Duration): String {
             val years = interval.inWholeDays / 365.0
             // The whole years pick the form: French keeps the singular below two (« 1,5 an », « 2,5 ans »).
             pluralStringResource(Res.plurals.interval_years, ((years * 10).roundToLong() / 10).toInt(), oneDecimal(years))
+        }
+    }
+}
+
+/**
+ * [interval] in words, for a screen reader, which reads [formatInterval]'s "3 d" letter by letter.
+ * It rounds the same way, so the words say what the button shows.
+ */
+@Composable
+fun spokenInterval(interval: Duration): String {
+    val minutes = interval.inWholeMinutes
+    return when {
+        minutes < 60 -> minutes.coerceAtLeast(1).toInt().let { pluralStringResource(Res.plurals.interval_spoken_minutes, it, it) }
+        minutes < 60 * 24 -> (minutes / 60.0).roundToInt().let { pluralStringResource(Res.plurals.interval_spoken_hours, it, it) }
+        interval.inWholeDays < 31 -> interval.inWholeDays.toInt().let { pluralStringResource(Res.plurals.interval_spoken_days, it, it) }
+        interval.inWholeDays < 365 -> (interval.inWholeDays / 30.4).roundToInt().let { pluralStringResource(Res.plurals.interval_spoken_months, it, it) }
+        else -> {
+            val years = interval.inWholeDays / 365.0
+            pluralStringResource(Res.plurals.interval_spoken_years, ((years * 10).roundToLong() / 10).toInt(), oneDecimal(years))
         }
     }
 }

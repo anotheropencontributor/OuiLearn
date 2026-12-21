@@ -949,7 +949,7 @@ LESSONS = [
             ("Dès réception de votre paiement, nous expédierons la commande.", "As soon as we receive your payment, we'll ship the order."),
         ],
         [
-            ("Titre", "Grève des contrôleurs : perturbations attendues demain", "Controllers' strike: disruption expected tomorrow"),
+            ("Titre", "Grève des contrôleurs : perturbations attendues demain", "Ticket inspectors' strike: disruption expected tomorrow"),
             ("Article", "À la suite de l'échec des négociations, les syndicats ont maintenu leur appel.", "Following the failure of the negotiations, the unions maintained their call."),
             ("Article", "La reprise du trafic est prévue jeudi.", "Services are expected to resume on Thursday."),
             ("Article", "La direction a exprimé son regret.", "Management expressed its regret."),

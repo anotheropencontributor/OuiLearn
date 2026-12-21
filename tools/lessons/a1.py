@@ -513,7 +513,7 @@ _LESSONS = [
         "Dire ce qu'on va faire avec le futur proche.",
         "« Aller » + infinitive is the most common way to talk about the future in speech: « je vais partir », « on va voir ». "
         "It works for plans and for things that are about to happen. The negative goes around « aller »: « je ne vais pas venir ».",
-        "aller partir bientôt année prochain",
+        "aller partir projet bientôt année prochain",
         [
             ("Je vais partir en vacances en août.", "I'm going on holiday in August."),
             ("On va acheter une maison.", "We're going to buy a house."),

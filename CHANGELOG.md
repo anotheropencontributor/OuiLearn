@@ -4,6 +4,17 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## Unreleased
 
+### Words, lessons, and verbs
+
+- Verb pages and Conjugation know the irregular verbs that were missing, such as « croître », « maudire », and « émouvoir », and a tap on their forms in a text opens the verb. Verbs that lack some forms, such as « faillir » and « clore », show only the tenses and persons French uses, and Conjugation asks only those.
+- A verb's page names its adjective or noun when it is spelled differently from the present participle, such as « fatigant » for « fatiguer », and the two pages link to each other.
+- More taps in lessons, situations, and texts open the right card. A participle used as an adjective opens the adjective (« je suis partant », « Désolée, je suis en retard »), and expressions with a comma, such as « l'addition, s'il vous plaît », open as one card.
+- On a verb's page, the English under each form is a meaning of the verb as it is written: « j'assieds » reads "I seat", not "I sit down". Conjugation can now ask reflexive verbs such as « se cabrer ».
+- New word cards for « meilleur » (better), « info », and « diapo ».
+- A few cards that taught the same thing twice are now one card, and what you had learned on either card stays.
+- Some advanced word meanings are reworded so that each answer they list is accepted when typed, and part of a set phrase such as "more or less" no longer counts as a right answer on its own.
+- Fixed some inaccuracies in word cards and their examples, phrase and topic cards, and lessons, including a few lesson exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
+
 ### Desktop
 
 - Page Down and Page Up scroll a page by a screen, and Home and End go to its top and its end (also Ctrl Home and Ctrl End, or ⌘↑ and ⌘↓ on a Mac or an iPad). As in a web browser, they move the list you last clicked, or the page's main list, so a page with a panel beside it scrolls its text until you click the panel. The same keys work with a keyboard on an Android tablet or an iPad. In a text with pages in Reading, Page Down reads to the end of a page before it turns to the next one, and Page Up turns back to the end of the page before. The left and right arrows still turn the page at once. The list of keyboard shortcuts (Ctrl /) has them all.
@@ -13,19 +24,6 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 ### Setup
 
 - The first page of setup says Welcome under Bienvenue. Its language choice is now headed **Interface language · Langue de l’interface**, and Settings calls it **Interface language** too, which makes clear that it sets the app's language, not the French you learn.
-- Fixed some example sentences on word cards that showed another word of the same spelling, such as the adjective on a verb's card. A check now keeps such examples out.
-- In lessons, situations, and texts, a tap on a participle used as an adjective opens the adjective's card: « je suis partant », « un homme battu », « soyez résolus ». The same goes after « rester » and « sembler », and after a negation (« je ne suis pas surprise »).
-- More taps in lessons, situations, and texts open the right card. A participle on its own between commas is the adjective (« Désolée, je suis en retard »), and after « avoir » it is the verb (« elle l'a élevée »). « toi-même » and « le soir même » open the adjective, « très peu » the adverb, « aide-moi » the verb, and « en la prenant » the verb « prendre ». Expressions with a comma, such as « l'addition, s'il vous plaît », open as one card, and so does « quitte à le vexer ».
-- The B2 card for « avec » is the casual use with nothing after it (« il est parti avec », « faire avec »), and its meaning and examples now say so. It and the cards for « avant », « depuis », and « devant » note that with a noun after them they are the everyday grammar words.
-- Fixed some inaccuracies in word card examples and meanings. Examples that only fit one region now show for that region.
-- A few pairs of cards that taught the same thing are now one card each, and what you had learned on either card stays. Fixed some inaccuracies in the phrase and topic cards.
-- On a verb's page, the English under each form is a meaning of the verb as it is written: « j’assieds » reads "I seat", not "I sit down". A verb known only by its participle, such as « doué », shows no English instead of "I gifted". "One's" in a meaning becomes "my", "your", or "their", and a few English past forms are spelled right.
-- Conjugation can ask reflexive verbs whose meaning names the verb itself, such as « se cabrer » and « se targuer ».
-- Fixed some inaccuracies in the lessons, including a few exercises that marked a correct answer wrong.
-- Verb pages and Conjugation now know the irregular verbs that were missing, such as « croître », « maudire », « émouvoir », « distraire », and « rasseoir », and a tap on their forms in a text opens the verb. Verbs that lack some forms, such as « faillir », « frire », and « clore », show only the tenses and persons French uses, and Conjugation asks only those.
-- A verb's page names its adjective or noun when it is spelled differently from the present participle, such as « fatigant » for « fatiguer » (present participle « fatiguant »), and opens its card. The adjective's or noun's page links back to the verb.
-- Some advanced word meanings are reworded so that each answer they list is accepted when typed.
-- Typed answers no longer take part of a set phrase such as "more or less" as a right answer on its own.
 
 ## 1.1.0 (versionCode 24)
 

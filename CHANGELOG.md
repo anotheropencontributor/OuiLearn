@@ -73,6 +73,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Nearly 150 rarer exceptions at C1 and C2, such as « le karaté » and « la brebis », can join the lesson and the practice. **Rarer gender exceptions (C1–C2)** turns them on, along with the C1 and C2 nouns listed under each ending. The switch is on the Le or la page, in its info sheet, and in Settings, and it starts on at level C1 and above.
 - A noun that starts with a verb, such as « le porte-monnaie », is masculine, and the lesson now says so. Practice no longer calls it an exception to its ending. Other hyphenated nouns go by the noun that decides, so « la demi-heure » goes by « heure ». Nouns with mi- or semi- get no hint, since « la mi-temps » and « le semi-remorque » don't follow their second word.
 - About 250 nouns that were never asked now are, such as « le café », « la vache », « le plan », and « le feu ». They were left out because a word spelled the same is an adjective or a verb.
+- A noun with two genders, such as « le tour » and « la tour », opens and adds the card for the gender shown. A card you add from the lists keeps its English meaning when the interface is in French.
+- A round of endings finishes with its sound and says so when every answer was right, as the other rounds do.
 
 ### Topics
 
@@ -92,6 +94,22 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A routine's **New words** item no longer asks for more new cards than are left, so the routine can still be done once you have started them all.
 - The note beside **Automatic backups** says that Android's device backup can leave OuiLearn out after a year or two of daily study, not years.
 - Large numbers, such as points, minutes studied, long streaks, and the results in Browse, are grouped by thousands (12,345 rather than 12345).
+- With a keyboard attached, the cursor is in the answer field at each typed question in lessons, Common mistakes, Conjugation, and the phrase trainers. Before, you had to click the field again after every question.
+- **Swipe gestures** also move Conjugation and the phrase trainers on to the next question once you have answered, as its description says. A swipe there used to do nothing, or leave the page.
+- A small word such as « à » or « de », or a word from a text's glossary, was offered for study again right after you had added it, and adding it twice made two cards. Its sheet now shows the card you have.
+- After you deleted your own card for a small word, going back to the word's page offered to open the deleted card, which was an empty page.
+
+### Screens and settings
+
+- Today, a word's page, the sidebar, and the shortcut hints showed some text in the system's font instead of the app's own.
+- In setup, the button that starts the vocabulary check covered the text above it.
+- In **Easier words**, a button's second line could be cut off.
+- Going back from Routine, Topics, or About returns to the part of Settings you left, with your search still there.
+- On Progress, the number beside the middle line of a chart is right on small charts too.
+- **Strict accents** is always listed in Settings, since lessons and the trainers follow it whatever your answer style is.
+- When you protect a backup with a password, the dialog says when the two passwords don't match, and Enter confirms.
+- More buttons show their names under the mouse, and TalkBack finds more headings.
+- With the dark theme, the lists in Topics and under each ending in Le or la no longer stand on darker blocks.
 
 ## 1.1.0 (versionCode 24)
 

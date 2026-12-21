@@ -303,24 +303,18 @@ fun SettingsScreen(
         onFailed = { vm.showMessage(SettingsMessage.AutoBackupFailed) },
     )
 
-    var query by remember { mutableStateOf("") }
-    val trimmedQuery = query.trim()
-    var openName by remember { mutableStateOf<String?>(null) }
-    val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
-    androidx.compose.runtime.DisposableEffect(Unit) {
-        onDispose {
-            query = ""
-            openName = null
-        }
-    }
+    // Kept while a page opened from a folder is on top, so Back from the routine or About returns to
+    // that folder. The tab itself always opens on the list.
+    var query by rememberSaveable { mutableStateOf("") }
+    var openName by rememberSaveable { mutableStateOf<String?>(null) }
     var handledResetTick by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(resetTick) }
-    LaunchedEffect(resetTick) {
-        if (resetTick != handledResetTick) {
-            handledResetTick = resetTick
-            query = ""
-            openName = null
-        }
+    if (resetTick != handledResetTick) {
+        handledResetTick = resetTick
+        query = ""
+        openName = null
     }
+    val trimmedQuery = query.trim()
+    val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
     val animate = LocalAnimations.current

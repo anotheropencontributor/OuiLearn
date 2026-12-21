@@ -408,11 +408,13 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var searchPending by remember { mutableStateOf(false) }
     fun goToTab(tab: Tab) {
         if (nav.currentDestination?.let(tab.matches) == true) {
+            if (tab.route == SettingsRoute) settingsResetTick++
             val i = tabs.indexOf(tab)
             reselectTicks = reselectTicks.mapIndexed { j, n -> if (j == i) n + 1 else n }
             return
         }
         haptics.tick()
+        if (tab.route == SettingsRoute) settingsResetTick++
         nav.navigate(tab.route) {
             popUpTo<TodayRoute> { saveState = true }
             launchSingleTop = true

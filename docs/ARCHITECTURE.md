@@ -568,7 +568,7 @@ The notes have three headed parts:
 2. The version's `CHANGELOG.md` entry, with links made absolute.
 3. GitHub's generated list of merged pull requests.
 
-A person publishes the draft, which makes the tag. Releases are immutable once published, so the files go on a draft first.
+A person publishes the draft, which makes the tag. Releases are immutable once published, so the files go on a draft first. The new tag starts the workflow again. Its first job sees that the release is published and stops there without an error, and the build jobs are skipped.
 
 Some other points:
 

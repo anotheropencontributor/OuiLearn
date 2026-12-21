@@ -697,7 +697,7 @@
     <string name="tour_learn_title">Reading, lessons and situations</string>
     <string name="tour_learn_body">Texts to read at every level, from songs and fables to philosophy and law, lessons from A1 to C2, and expressions for real situations.\n\nTap any word to see what it means and add it to your cards.</string>
     <string name="tour_states_title">Browse and mark cards</string>
-    <string name="tour_states_body">Search any French or English word, or tap + to make your own card.\n\nOn a word’s page, mark what you know:\nMastered: comes back rarely.\nShaky: comes back within three days.\nDon’t show this again: hidden until you bring it back.</string>
+    <string name="tour_states_body">Search any French or English word, or tap + to make your own card.\n\nOn a word’s page, mark what you know:\nMastered: comes back rarely.\nShaky: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_progress_title">Progress and your routine</string>
     <string name="tour_progress_body">Plan a routine for the days you choose, add long-term goals, and see your streaks and hardest words.</string>
     <string name="tour_settings_title">Make it yours</string>
@@ -1078,8 +1078,8 @@
     <string name="browse_filter_type_help">Expressions are set phrases, idioms included (tout de suite, right away; poser un lapin, to stand someone up). Constructions are patterns with a slot to fill (il vaut mieux + infinitive). Linking words join ideas (donc, cependant). Pick several to see them together.</string>
     <string name="browse_filter_region">Region-specific</string>
     <plurals name="browse_result_count">
-        <item quantity="one">%1$d result</item>
-        <item quantity="other">%1$d results</item>
+        <item quantity="one">%1$s result</item>
+        <item quantity="other">%1$s results</item>
     </plurals>
     <string name="shortcut_study">Study</string>
     <string name="shortcut_study_long">Start studying</string>
@@ -1600,7 +1600,7 @@
     <string name="reminder_times_hint_click">Click a time to change it, or add another</string>
     <string name="tour_grading_body_click">Recall the answer, click Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
     <string name="tour_learn_body_click">Texts to read at every level, from songs and fables to philosophy and law, lessons from A1 to C2, and expressions for real situations.\n\nClick any word to see what it means and add it to your cards.</string>
-    <string name="tour_states_body_click">Search any French or English word, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nMastered: comes back rarely.\nShaky: comes back within three days.\nDon’t show this again: hidden until you bring it back.</string>
+    <string name="tour_states_body_click">Search any French or English word, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nMastered: comes back rarely.\nShaky: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_settings_body_click">Change your level, pace, colours, sounds and reminders, back up your progress or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
     <string name="stats_hard_help_click">Forgotten at least twice in the last 30 days. Click one to look at it again.</string>
     <string name="lesson_tap_hint_click">Click any French word to see what it means.</string>

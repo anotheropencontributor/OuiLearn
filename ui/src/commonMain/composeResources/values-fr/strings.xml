@@ -634,7 +634,7 @@
     <string name="tour_learn_title">Lecture, leçons et situations</string>
     <string name="tour_learn_body">Des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit, des leçons de A1 à C2 et des expressions pour des situations réelles.\n\nTouchez un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
     <string name="tour_states_title">Parcourir et marquer</string>
-    <string name="tour_states_body">Cherchez n’importe quel mot en français ou en anglais, ou touchez + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nNe plus afficher : mise de côté jusqu’à ce que vous la repreniez.</string>
+    <string name="tour_states_body">Cherchez n’importe quel mot en français ou en anglais, ou touchez + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_progress_title">Progrès et votre routine</string>
     <string name="tour_progress_body">Prévoyez une routine pour les jours de votre choix, ajoutez des objectifs à long terme, et voyez vos séries et vos mots les plus difficiles.</string>
     <string name="tour_settings_title">À votre façon</string>
@@ -1027,9 +1027,9 @@
     <string name="browse_filter_type_help">Les expressions sont des tournures toutes faites, expressions idiomatiques comprises (tout de suite ; poser un lapin, ne pas venir au rendez-vous). Les constructions sont des structures avec une case à remplir (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant). Choisissez-en plusieurs pour les voir ensemble.</string>
     <string name="browse_filter_region">Propre à une région</string>
     <plurals name="browse_result_count">
-        <item quantity="one">%1$d résultat</item>
-        <item quantity="many">%1$d résultats</item>
-        <item quantity="other">%1$d résultats</item>
+        <item quantity="one">%1$s résultat</item>
+        <item quantity="many">%1$s résultats</item>
+        <item quantity="other">%1$s résultats</item>
     </plurals>
     <string name="shortcut_study">Réviser</string>
     <string name="shortcut_study_long">Commencer à réviser</string>
@@ -1572,7 +1572,7 @@
     <string name="reminder_times_hint_click">Cliquez sur une heure pour la modifier, ou ajoutez-en une autre</string>
     <string name="tour_grading_body_click">Retrouvez la réponse, cliquez sur Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sous chaque bouton indique quand la carte revient.</string>
     <string name="tour_learn_body_click">Des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit, des leçons de A1 à C2 et des expressions pour des situations réelles.\n\nCliquez sur un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
-    <string name="tour_states_body_click">Cherchez n’importe quel mot en français ou en anglais, ou cliquez sur + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nNe plus afficher : mise de côté jusqu’à ce que vous la repreniez.</string>
+    <string name="tour_states_body_click">Cherchez n’importe quel mot en français ou en anglais, ou cliquez sur + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_settings_body_click">Changez votre niveau, votre rythme, les couleurs, les sons et les rappels, sauvegardez votre progression ou revoyez cette visite.\n\nLe menu Aller et ses raccourcis permettent de changer de page.</string>
     <string name="stats_hard_help_click">Oubliés au moins deux fois ces 30 derniers jours. Cliquez sur l’un d’eux pour le revoir.</string>
     <string name="lesson_tap_hint_click">Cliquez sur un mot français pour voir ce qu’il veut dire.</string>

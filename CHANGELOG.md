@@ -60,6 +60,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 ### Setup
 
 - The first page of setup says Welcome under Bienvenue. Its language choice is now headed **Interface language · Langue de l’interface**, and Settings calls it **Interface language** too, which makes clear that it sets the app's language, not the French you learn.
+- On the desktop, setup says that a reminder comes only while OuiLearn is open.
 
 ### Le or la?
 
@@ -83,7 +84,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - With TalkBack, the rating buttons say in words when the card comes back ("in 3 days", not "3 d"), and which one a typed answer suggests.
 - A routine's **New words** item no longer asks for more new cards than are left, so the routine can still be done once you have started them all.
 - The note beside **Automatic backups** says that Android's device backup can leave OuiLearn out after a year or two of daily study, not years.
-- Large numbers, such as points, minutes studied, and long streaks, are grouped by thousands (12,345 rather than 12345).
+- Large numbers, such as points, minutes studied, long streaks, and the results in Browse, are grouped by thousands (12,345 rather than 12345).
 
 ## 1.1.0 (versionCode 24)
 

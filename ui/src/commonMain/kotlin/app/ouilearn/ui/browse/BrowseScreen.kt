@@ -128,6 +128,7 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
@@ -520,7 +521,7 @@ fun BrowseScreen(
                         }
                         if (items != null && items.isNotEmpty()) {
                             Text(
-                                pluralStringResource(Res.plurals.browse_result_count, items.size, items.size),
+                                pluralStringResource(Res.plurals.browse_result_count, items.size, grouped(items.size)),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),

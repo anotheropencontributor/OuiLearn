@@ -96,7 +96,8 @@ class DeckRepository(
             }.also { meanings = it }
         }
         val kind = if (entry.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(entry)
-        return entry.en.flatMap { it.split(',', ';') }.map(::meaningKey).filter { it.length >= 3 }
+        // A label with a comma, "(Québec, informal) window", leaves "(Québec", which would match every card with that label.
+        return entry.en.flatMap { it.split(',', ';') }.map(::meaningKey).filter { it.length >= 3 && !it.startsWith("(") }
             .flatMap { index[it].orEmpty() }.filter { kind == null || it.kind == null || it.kind == kind }
             .map { it.term }.distinct().filter { it != entry.term }
     }

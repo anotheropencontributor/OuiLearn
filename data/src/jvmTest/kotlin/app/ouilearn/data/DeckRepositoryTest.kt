@@ -115,6 +115,8 @@ class DeckRepositoryTest {
             Entry(id = "influence", type = EntryType.Word, level = Level.B1, term = "influence", en = listOf("influence"), pos = "nom", gender = Gender.Feminine),
             Entry(id = "tomber-amoureux", type = EntryType.Expression, level = Level.B1, term = "tomber amoureux", en = listOf("to fall in love")),
             Entry(id = "s-eprendre", type = EntryType.Word, level = Level.C1, term = "s'éprendre", en = listOf("to fall in love"), pos = "verbe pronominal"),
+            Entry(id = "chassis", type = EntryType.Word, level = Level.C1, term = "châssis", en = listOf("chassis, frame", "(Québec, informal) window"), pos = "nom", gender = Gender.Masculine),
+            Entry(id = "piastre", type = EntryType.Word, level = Level.B2, term = "piastre", en = listOf("(Québec, informal) dollar, buck"), pos = "nom", gender = Gender.Feminine),
             Entry(id = "user-1", type = EntryType.Word, level = Level.A1, term = "bibine", en = listOf("drink")),
         )
         val fresh = memoryDatabase()
@@ -136,6 +138,8 @@ class DeckRepositoryTest {
             assertEquals(emptySet<String>(), alsoRight("genre"))
             // An expression that is a verb takes a verb.
             assertEquals(setOf("s'éprendre"), alsoRight("tomber-amoureux"))
+            // Two cards with the same label, "(Québec, informal)", don't mean the same.
+            assertEquals(emptySet<String>(), alsoRight("chassis"))
             // The learner's own card doesn't say what kind of word it is, so it takes and gives any.
             assertEquals(setOf("boisson", "breuvage", "boire"), alsoRight("user-1"))
         } finally {

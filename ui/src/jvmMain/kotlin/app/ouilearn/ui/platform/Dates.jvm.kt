@@ -12,7 +12,10 @@
 package app.ouilearn.ui.platform
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalLocale
 import java.text.NumberFormat
 import java.time.LocalTime
@@ -57,11 +60,20 @@ actual fun rememberDateFormatter(style: DateStyle): (LocalDate) -> String {
 }
 
 /**
- * The clock the computer's own region uses. The app sets Java's default locale to the interface
- * language, so this reads the region Java found at start, which that leaves in the system properties.
+ * The computer's own choice of a 12- or 24-hour clock, which the desktop app reads from the system
+ * (`SystemClockFormat`), and else the clock of its region. The app sets Java's default locale to the
+ * interface language, so the region is the one Java found at start, left in the system properties.
  */
 @Composable
-actual fun is24HourClock(): Boolean = remember { !usesTwelveHourClock(systemFormatLocale()) }
+actual fun is24HourClock(): Boolean {
+    val region = remember { !usesTwelveHourClock(systemFormatLocale()) }
+    return SystemClock.twentyFourHour ?: region
+}
+
+/** The 12- or 24-hour clock the computer is set to, when the desktop app could read it; null goes by the region. */
+object SystemClock {
+    var twentyFourHour: Boolean? by mutableStateOf(null)
+}
 
 @Composable
 actual fun rememberTimeFormatter(is24Hour: Boolean): (minutes: Int) -> String {

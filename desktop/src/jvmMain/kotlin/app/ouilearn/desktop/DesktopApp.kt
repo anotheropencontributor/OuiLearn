@@ -46,9 +46,11 @@ import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.rememberTextSizeStep
 import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.platform.SystemClock
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.OuiLearnTheme
 import java.io.File
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -76,6 +78,13 @@ class DesktopApp(
                 delay(TIME_ZONE_CHECK_MS)
             }
         }
+        container.scope.launch(Dispatchers.IO) {
+            // Times on screen follow the system's 12- or 24-hour switch, also when it changes while the app runs.
+            while (true) {
+                SystemClock.twentyFourHour = SystemClockFormat.read(last = SystemClock.twentyFourHour)
+                delay(CLOCK_FORMAT_CHECK_MS)
+            }
+        }
     }
 
     /** The tray icon, on unless turned off. Minimising the window then hides it there. */
@@ -98,6 +107,7 @@ class DesktopApp(
         const val KEY_CLOSE_TO_TRAY = "close_to_tray"
         const val KEY_TOLD_TRAY = "told_about_tray"
         const val TIME_ZONE_CHECK_MS = 60_000L
+        const val CLOCK_FORMAT_CHECK_MS = 600_000L
     }
 }
 

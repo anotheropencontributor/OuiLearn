@@ -10,6 +10,10 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 - On Fedora and other systems that install the `.rpm`, each update took OuiLearn out of the applications menu, so it no longer showed in the launcher or in KRunner. The `.rpm` now keeps it there, also when updating from 1.1.0. Where it is already missing, a command in the install guide puts it back.
 
+### Setup
+
+- The first page of setup says Welcome under Bienvenue. Its language choice is now headed **Interface language · Langue de l’interface**, and Settings calls it **Interface language** too, which makes clear that it sets the app's language, not the French you learn.
+
 ## 1.1.0 (versionCode 24)
 
 On a tablet or a wide window, texts, lessons, and word pages show an overview beside them, and studying and the trainers use the whole page. A pinch, or Ctrl and scrolling (⌘ on a Mac), changes the text size from any page. Verb pages show three tenses of old and formal writing, and Conjugation can ask them. The app keeps up faster after each answer, Browse searches sooner, long texts scroll more smoothly, and the downloads are smaller. Backups without a password are compressed. Typed answers are fairer, and many word meanings, lessons, and texts are corrected.

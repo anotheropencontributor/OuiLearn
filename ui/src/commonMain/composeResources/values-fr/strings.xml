@@ -428,7 +428,7 @@
     <string name="settings_tts_system">Moteur de synthèse vocale</string>
     <string name="settings_tts_system_help">Installer des voix françaises ou changer de moteur dans les réglages du système</string>
     <string name="settings_appearance">Apparence</string>
-    <string name="settings_language">Langue de l’application</string>
+    <string name="settings_language">Langue de l’interface</string>
     <string name="settings_english">Orthographe anglaise</string>
     <string name="settings_english_help">Pour les sens, les leçons, les textes et l’application quand elle est en anglais. Les réponses tapées sont acceptées dans toutes les orthographes.</string>
     <string name="english_us">Anglais (États-Unis)</string>

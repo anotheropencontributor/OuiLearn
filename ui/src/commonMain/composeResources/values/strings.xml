@@ -1044,7 +1044,7 @@
     <string name="browse_sort_status">Progress</string>
     <string name="browse_sort_best">Best match</string>
     <string name="browse_sort_best_help">Closest matches first, then easier and more common words</string>
-    <string name="browse_sort_status_help">New first, then learning, known, shaky, mastered and ignored</string>
+    <string name="browse_sort_status_help">New first, then learning, known, shaky, mastered, and ignored</string>
     <string name="browse_sort_order">Sort order: %1$s</string>
     <string name="browse_filter_status">Your progress</string>
     <string name="browse_filter_status_help">Where each card is in your study: not started, being learned or known, or marked by you as shaky, mastered or ignored.</string>

@@ -33,7 +33,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -46,13 +45,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
@@ -92,7 +88,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -112,6 +107,7 @@ import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.SearchHint
@@ -390,35 +386,22 @@ fun BrowseScreen(
                                         },
                                         modifier = Modifier.semantics { contentDescription = sortDescription },
                                     )
-                                    DropdownMenu(expanded = showSort, onDismissRequest = { showSort = false }) {
+                                    ChoiceMenu(
+                                        expanded = showSort,
+                                        onDismissRequest = { showSort = false },
                                         // Best match needs something typed to match against.
-                                        BrowseSort.entries.filter { it != BrowseSort.BestMatch || filter.searching }.forEach { s ->
-                                            val help = when (s) {
+                                        options = BrowseSort.entries.filter { it != BrowseSort.BestMatch || filter.searching },
+                                        selected = shown,
+                                        label = { sortLabel(it) },
+                                        onSelect = vm::sort,
+                                        help = { s ->
+                                            when (s) {
                                                 BrowseSort.BestMatch -> stringResource(Res.string.browse_sort_best_help)
                                                 BrowseSort.Status -> stringResource(Res.string.browse_sort_status_help)
                                                 else -> null
                                             }
-                                            DropdownMenuItem(
-                                                text = {
-                                                    Column(Modifier.widthIn(max = 280.dp)) {
-                                                        Text(sortLabel(s))
-                                                        help?.let {
-                                                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                                        }
-                                                    }
-                                                },
-                                                trailingIcon = {
-                                                    if (s == shown) Icon(Icons.Outlined.Check, contentDescription = null)
-                                                },
-                                                onClick = {
-                                                    vm.sort(s)
-                                                    showSort = false
-                                                },
-                                                // this.: a bare selected is the word shown beside the list.
-                                                modifier = Modifier.semantics { this.selected = s == shown },
-                                            )
-                                        }
-                                    }
+                                        },
+                                    )
                                 }
                             }
                             item {

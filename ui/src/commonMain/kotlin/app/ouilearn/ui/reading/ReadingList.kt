@@ -40,8 +40,6 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -82,6 +80,7 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.AppSheet
+import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.LazyGridScrollCueBox
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
@@ -388,18 +387,14 @@ private fun SortChip(sort: ReadingSort, onSort: (ReadingSort) -> Unit) {
             onClick = { open = true },
             label = { Text(stringResource(Res.string.reading_sort, stringResource(sort.label))) },
         )
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            ReadingSort.entries.forEach { s ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(s.label)) },
-                    onClick = {
-                        open = false
-                        onSort(s)
-                    },
-                    leadingIcon = if (s == sort) ({ Icon(Icons.Filled.CheckCircle, contentDescription = null, modifier = Modifier.size(18.dp)) }) else null,
-                )
-            }
-        }
+        ChoiceMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            options = ReadingSort.entries,
+            selected = sort,
+            label = { stringResource(it.label) },
+            onSelect = onSort,
+        )
     }
 }
 

@@ -23,6 +23,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 - Best match lists a word whose meaning is what you typed before words that only start with it: "pasta" lists « pâte » first, not « pastis ». A word typed with its accents comes before words spelled the same without them, so a search for « pâté » lists « pâté » before « pâte ».
 - **Strict accents in search**, at the top of Browse's filters and in Settings, finds words only with the accents you type: « pâte » no longer finds « pâté ». It is off by default.
+- The sort menu in Browse and Reading is a rounded panel like the rest of the app, with the order in use filled and ticked.
 
 ### Desktop
 

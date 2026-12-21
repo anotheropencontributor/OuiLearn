@@ -655,8 +655,8 @@ LESSONS = [
             ("Candidate", "Quoi qu'il en soit, je suis prête à relever le défi.", "In any case, I'm ready to take on the challenge."),
         ],
         [
-            gap("C'est le plus beau paysage que j'___ vu.", "It's the most beautiful landscape I've seen.", ["aie", "ai", "aurais"], "aie",
-                "After a superlative, the relative clause takes the subjunctive: que j'aie vu."),
+            gap("C'est le plus beau paysage que j'___ vu.", "It's the most beautiful landscape I've seen.", ["aie", "aies", "aurais"], "aie",
+                "After a superlative, the relative clause usually takes the subjunctive: que j'aie vu. « aies » is the form for « tu »."),
             gap("Je cherche quelqu'un qui ___ parler chinois.", "I'm looking for someone who can speak Chinese.", ["sache", "sait", "saura"], "sache",
                 "The person may not exist, so the subjunctive."),
             gap("Quoi que tu ___, ne lui dis rien.", "Whatever you do, don't tell him anything.", ["fasses", "fais", "feras"], "fasses",

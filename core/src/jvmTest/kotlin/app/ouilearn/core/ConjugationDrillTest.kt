@@ -314,6 +314,14 @@ class ConjugationDrillTest {
         assertEquals("to untangle", ConjugationVerb.glossFor(listOf("to manage, to get by (s’en sortir)", "to untangle")))
         assertEquals(null, ConjugationVerb.glossFor(listOf("to be sorry (être navré)")))
         assertEquals("to give up (renoncer à)", ConjugationVerb.glossFor(listOf("to give up (renoncer à)")))
+        // The card for a reflexive verb names itself.
+        assertEquals("(se cabrer) to rear up", ConjugationVerb.glossFor(listOf("(se cabrer) to rear up"), "se cabrer"))
+        assertEquals(null, ConjugationVerb.glossFor(listOf("(être navré) to be sorry"), "se navrer"))
+        // What the participle or a set phrase means is not the verb's meaning: « je doue » is not "I gifted".
+        assertEquals(null, ConjugationVerb.glossFor(listOf("(doué) gifted, talented", "(doué de) endowed with"), "douer"))
+        assertEquals("to tare (weigh)", ConjugationVerb.glossFor(listOf("(informal, taré) crazy, nuts", "to tare (weigh)"), "tarer"))
+        assertEquals("can, to be able to", ConjugationVerb.glossFor(listOf("can, to be able to"), "pouvoir"))
+        assertEquals("not to know, to be unaware of", ConjugationVerb.glossFor(listOf("not to know, to be unaware of"), "ignorer"))
     }
 
     @Test
@@ -321,7 +329,7 @@ class ConjugationDrillTest {
         val dir = File("../app/src/main/assets/deck")
         val verbs = listOf("core.json", "frequency.json").flatMap { name ->
             DeckParser.parse(File(dir, name).readText()).entries.filter { it.pos == "verbe" }
-        }.mapNotNull { e -> ConjugationVerb.glossFor(e.en)?.let { ConjugationVerb(e.id, e.term, it) } }
+        }.mapNotNull { e -> ConjugationVerb.glossFor(e.en, e.term)?.let { ConjugationVerb(e.id, e.term, it) } }
         val drill = ConjugationDrill(verbs, VerbTense.entries.toSet(), ConjugationMode.Translate, TranslationDirection.Both)
         val random = Random(4)
         repeat(3000) {

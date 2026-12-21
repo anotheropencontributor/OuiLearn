@@ -13,7 +13,7 @@
 A full rebuild needs the Lexique and Wiktionary downloads. This applies only the parts kept in the
 repository: the meanings in tools/frequency_fixes.tsv, the builder's register and region
 exceptions (NO_REGISTER, REGISTER_FIXES, NO_REGION), the genders in EITHER_GENDER and USUAL_GENDER,
-the capitals in CAPITALISED and its synonym rules. Ids, levels and
+the capitals in CAPITALISED, the notes on cards spelled like a grammar word, and its synonym rules. Ids, levels and
 everything else stay. Run it after every build, once the levels, unlisted marks and feminines are
 in, since the synonym rules read them (MAINTAINING.md lists the order).
 
@@ -85,6 +85,7 @@ def differences(entries):
     found = []
     cards = listed_cards(entries)
     forms = own_forms()
+    meanings = builder.grammar_meanings()
     for entry in entries:
         key = (lemma(entry), entry["pos"])
         spelling = builder.CAPITALISED.get(key[0], entry["term"])
@@ -104,6 +105,9 @@ def differences(entries):
             found.append((entry, "gender", builder.USUAL_GENDER[key[0]]))
         if key in builder.NO_REGION and "region" in entry:
             found.append((entry, "region", None))
+        note = builder.grammar_note_text({**entry, "en": fix[:4] if fix else entry["en"]}, meanings)
+        if note and note not in entry.get("notes", ""):
+            found.append((entry, "notes", f"{entry['notes']} {note}" if entry.get("notes") else note))
         if "synonyms" in entry:
             kept = [s for s in entry["synonyms"] if keeps(entry, s, cards, forms)]
             if kept != entry["synonyms"]:

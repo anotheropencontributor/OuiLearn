@@ -666,13 +666,148 @@ class WordMarkerTest {
         assertEquals(null, id("Ça s'écrit avec deux L.", "l"))
         assertEquals("lx-monsieur-noun", id("M. de Lauzun épouse dimanche.", "m"))
         assertEquals("lx-monsieur-noun", id("M. et Mme Loisel.", "m"))
-        // « résolu » after « être » is solved, the verb; resolute is the adjective's sense.
+        // « résolu » after « être » is solved, the verb; resolute is the adjective's sense, which « à » or « de » after it shows.
         assertEquals("lx-resoudre-verb", id("Le problème est résolu.", "résolu"))
+        assertEquals("lx-resolu-adj", id("Soyez résolus de ne servir plus, et vous voilà libres.", "résolus"))
+        assertEquals("lx-resolu-adj", id("Je suis résolu à partir.", "résolu"))
+        assertEquals("lx-eloigne-adj", id("Il y a un prince, qui n'est pas éloigné d'ici.", "éloigné"))
+        assertEquals("lx-eloigner-verb", id("Il a été éloigné de ses fonctions.", "éloigné"))
+    }
+
+    @Test
+    fun aParticipleUsedAsAnAdjectiveOpensTheAdjective() {
+        val marker = bundledMarker(topics = true)
+        fun id(text: String, word: String): String? =
+            marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(word, ignoreCase = true) }?.word?.id
+        // After « être », also where the participle is first a noun (« surprise », « armées ») or past a negation.
+        assertEquals("lx-surpris-adj", id("Je ne suis pas surprise qu'il y ait une grève.", "surprise"))
+        assertEquals("lx-arme-adj", id("Les pattes de cet animal sont armées de griffes.", "armées"))
+        assertEquals("lx-convaincu-adj", id("Elle n'était point convaincue.", "convaincue"))
+        assertEquals("lx-fini-adj", id("Ce n'est pas bientôt fini ce boucan !", "fini"))
+        assertEquals("lx-peuple-adj", id("La région est très peu peuplée.", "peuplée"))
+        // After « rester », « demeurer », « sembler » too.
+        assertEquals("lx-etonne-adj", id("Il resta étonné devant ce malheur.", "étonné"))
+        assertEquals("lx-fatigue-adj", id("Elle semble fatiguée.", "fatiguée"))
+        // A form in -ant, or one that is no participle, can't be the verb right after « être ».
+        assertEquals("lx-partant-adj", id("Bonne idée, je suis partant.", "partant"))
+        assertEquals("tp-venere", id("Elle était vénère qu'on arrive en retard.", "vénère"))
+        assertEquals("lx-foutu-adj", id("Mon ordi est foutu.", "foutu"))
+        // Right after its noun.
+        assertEquals("lx-battu-adj", id("C'est un homme battu.", "battu"))
+        assertEquals("lx-pensant-adj", id("L'homme n'est qu'un roseau, mais c'est un roseau pensant.", "pensant"))
+        assertEquals("lx-fatigue-adj", id("Tu as l'air fatigué.", "fatigué"))
+        assertEquals("lx-disparu-adj", id("On a retrouvé l'enfant disparu.", "disparu"))
+        // The verb: compound tenses, who does it or what it governs after it, and a present that looks the same.
+        assertEquals("lx-partir-verb", id("Elle est partie hier.", "partie"))
+        assertEquals("lx-ecrire-verb", id("Les livres écrits par des femmes.", "écrits"))
+        assertEquals("lx-passer-verb", id("Essaie de limiter le temps passé sur ton téléphone.", "passé"))
+        assertEquals("lx-aller-verb", id("Les prix, dans une fourchette allant de 96 % à 77 %.", "allant"))
+        assertEquals("lx-oublier-verb", id("Personne n'a sans doute oublié.", "oublié"))
+        assertEquals("lx-faire-verb", id("Le loup fait des signes.", "fait"))
+        assertEquals("lx-cuire-verb", id("Le repas cuit.", "cuit"))
+        assertEquals("lx-faire-verb", id("Il était bien aise d'avoir fait venir son maître.", "fait"))
         assertEquals("grammar:hélas", id("Hélas, il est parti.", "hélas"))
         assertEquals("grammar:la plupart", marker.tappable("La plupart des gens.").firstOrNull()?.word?.id)
         // A feminine that Lexique files under no card opens the card that shows it.
         assertEquals("lx-auteur-noun", id("Une autrice québécoise.", "autrice"))
         assertEquals("lx-mou-adj", id("Une pâte molle.", "molle"))
+    }
+
+    @Test
+    fun aParticipleOnItsOwnOrJoinedToAnAdjectiveOpensTheAdjective() {
+        val marker = bundledMarker(topics = true)
+        fun id(text: String, word: String): String? =
+            marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(word, ignoreCase = true) }?.word?.id
+        // Between commas, before a colon or a question mark, or before « que ».
+        assertEquals("lx-desole-adj", id("Désolée, je suis en retard.", "Désolée"))
+        assertEquals("lx-ravi-adj", id("Il tomba mort, et le corbeau, ravi, vint se percher sur un arbre.", "ravi"))
+        assertEquals("lx-perdu-adj", id("Perdu : petit chien noir et blanc.", "Perdu"))
+        assertEquals("lx-attache-adj", id("« Attaché ? Tu ne vas donc pas où tu veux ?", "Attaché"))
+        assertEquals("lx-ravi-adj", id("Le roi lui-même, ravi qu'on ait humilié le cardinal, les reçoit.", "ravi"))
+        assertEquals("lx-resolu-adj", id("Avenant, tout résolu de mourir, tira son épée.", "résolu"))
+        // A list of verbs after an auxiliary keeps the verb.
+        assertEquals("lx-corrompre-verb", id("Il les a trompés, corrompu, ruinés.", "corrompu"))
+        // Joined by « et » to an adjective, also after « être ».
+        assertEquals("lx-poli-adj", id("La cadette était douce et polie, comme son père.", "polie"))
+        assertEquals("lx-satisfait-adj", id("Ils vécurent longtemps, tous deux heureux et satisfaits.", "satisfaits"))
+        // After « sentir », « fort », « être » or « étant » not conjugated, and past « tous » or « du tout ».
+        assertEquals("lx-perdu-adj", id("Blanquette se sentit perdue.", "perdue"))
+        assertEquals("lx-fait-adj", id("Elle se sentait faite pour cela.", "faite"))
+        assertEquals("lx-etonne-adj", id("Elle s'arrêta fort étonnée.", "étonnée"))
+        assertEquals("lx-fatigue-adj", id("Tout en étant fatiguée, elle a fini son travail.", "fatiguée"))
+        assertEquals("lx-fache-adj", id("Je ne suis pas du tout fâché.", "fâché"))
+        assertEquals("lx-attache-adj", id("Tu es peut-être attachée de trop court.", "attachée"))
+        // Compared to something, a form in -ant is the adjective; after « en » and a pronoun, the verb.
+        assertEquals("lx-ignorant-adj", id("Bête comme un âne, ignorant comme un âne.", "ignorant"))
+        assertEquals("lx-prendre-verb", id("Ses mains tremblaient en la prenant.", "prenant"))
+        // The verb after « avoir », a reflexive « être », « être » not conjugated, or a question with « nous ».
+        assertEquals("lx-elever-verb", id("Agnella l'a élevée avec Ourson.", "élevée"))
+        assertEquals("lx-instruire-verb", id("Elles ne se sont instruites que fort tard.", "instruites"))
+        assertEquals("lx-arriver-verb", id("Après être arrivée, elle a appelé.", "arrivée"))
+        assertEquals("lx-sortir-verb", id("À peine étions-nous sorties qu'il s'est mis à pleuvoir.", "sorties"))
+        assertEquals("lx-aller-verb", id("À la mer s'en sont toutes allées.", "allées"))
+        assertEquals("lx-articuler-verb", id("Vous n'en eussiez pas articulé le quart.", "articulé"))
+        // With an object after it, after « être » too.
+        assertEquals("lx-surnommer-verb", id("Le ministère est surnommé le Quai d'Orsay.", "surnommé"))
+        // « découvert » is not also a present, so after its noun it is the adjective.
+        assertEquals("lx-decouvert-adj", id("Vous êtes devant moi à visage découvert.", "découvert"))
+    }
+
+    @Test
+    fun theWordsAroundAWordPickItsMeaning() {
+        val marker = bundledMarker()
+        fun id(text: String, word: String, nth: Int = 0): String? =
+            marker.tappable(text).filter { text.substring(it.start, it.end).equals(word, ignoreCase = true) }.getOrNull(nth)?.word?.id
+        // « même » after its noun or a stressed pronoun is the adjective; « pas même » and « même les » the adverb.
+        assertEquals("lx-meme-adj", id("Le soir même, il est parti.", "même"))
+        assertEquals("lx-meme-adj", id("La vertu même a besoin de limites.", "même"))
+        assertEquals("lx-meme-adj", id("Tu as coupé tes cheveux toi-même ?", "même"))
+        assertEquals("lx-meme-adj", id("N'apprenons qu'à mourir à nous même.", "même"))
+        assertEquals("lx-meme-adv", id("Il ne m'a pas même regardé.", "même"))
+        assertEquals("lx-meme-adv", id("Il travaille tous les jours, même le dimanche.", "même"))
+        // « peu »: a little after « un » or « petit », otherwise little.
+        assertEquals("lx-peu-noun", id("Je parle un peu français.", "peu"))
+        assertEquals("lx-peu-noun", id("Un tout petit peu trop sucré.", "peu"))
+        assertEquals("lx-peu-adv", id("Il avait très peu d'argent.", "peu"))
+        assertEquals("lx-peu-adv", id("Peu après, la chèvre était dans la montagne.", "Peu"))
+        assertEquals("lx-particulier-adj", id("Un tour un peu particulier.", "particulier"))
+        // Before a pronoun joined by a hyphen, the verb.
+        assertEquals("lx-aider-verb", id("Puisque tu es là, aide-moi.", "aide"))
+        assertEquals("lx-figurer-verb", id("Figure-toi que j'ai gagné au loto !", "Figure"))
+        assertEquals("lx-preter-verb", id("Prête-moi ta plume.", "Prête"))
+        assertEquals("lx-pouvoir-verb", id("Où puis-je prendre une bague ?", "puis"))
+        assertEquals("lx-visiter-verb", marker.tappable("Ce monument, quand le visite-t-on ?").first { it.text.startsWith("visite") }.word?.id)
+        // « entre » before a place, « cesse » before « de », « droit » after « avoir ».
+        assertEquals("lx-entrer-verb", id("Mon fils entre au collège en septembre.", "entre"))
+        assertEquals("grammar:entre", id("Il hésite entre les deux.", "entre"))
+        assertEquals("lx-cesser-verb", id("Faible mortel ! cesse de disputer.", "cesse"))
+        assertEquals("lx-droit-noun", id("Tous les Citoyens ont droit de concourir.", "droit"))
+        // An infinitive after a preposition with no determiner, an order first in a sentence, a verb joined to a verb.
+        assertEquals("lx-souper-verb", id("Il se coucha sans souper.", "souper"))
+        assertEquals("lx-diner-verb", id("Le renard a invité la cigogne à dîner.", "dîner"))
+        assertEquals("lx-diner-noun", id("Le dîner est prêt.", "dîner"))
+        assertEquals("lx-couper-verb", id("Coupe les tomates.", "Coupe"))
+        assertEquals("lx-tonner-verb", id("La calomnie éclate et tonne.", "tonne"))
+        // « mi- » and « lèse- » are prefixes.
+        assertEquals(null, id("Un crime de lèse-humanité.", "lèse"))
+    }
+
+    @Test
+    fun anExpressionWithACommaOrAnObjectBeforeItsInfinitiveOpensAsOne() {
+        val marker = bundledMarker()
+        fun id(text: String, words: String): String? = marker.tappable(text).firstOrNull { it.text == words }?.word?.id
+        assertEquals("l-addition", id("L'addition, s'il vous plaît.", "l addition s il vous plaît"))
+        assertEquals("ca-va-bien", id("Ça va bien, merci. Et vous ?", "ça va bien merci"))
+        assertEquals("quand-le-chat-n-est-pas-la", id("Quand le chat n'est pas là, les souris dansent.", "quand le chat n est pas là les souris dansent"))
+        // Only a card written with the comma crosses one.
+        assertTrue(marker.tappable("Oui, merci.").none { ' ' in it.text })
+        assertEquals("quitte-a", id("Je vais lui dire, quitte à le vexer.", "quitte à"))
+        assertEquals("n-avoir-qu-a", id("Vous n'avez qu'à le vouloir.", "n avez qu à"))
+        assertEquals(null, id("Il est quitte à la fin du mois.", "quitte à"))
+        // « se mettre à genoux » is « à genoux », « de même que » is « just as », « tout-à-fait » the old spelling.
+        assertEquals("a-genoux", id("Il vint se mettre à genoux devant lui.", "à genoux"))
+        assertEquals("de-meme", id("J'étais triste de même qu'aujourd'hui.", "de même"))
+        assertEquals("tout-a-fait", id("Un ordre tout-à-fait religieux.", "tout-à-fait"))
     }
 
     @Test

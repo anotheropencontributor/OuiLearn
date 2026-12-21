@@ -90,7 +90,7 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                ("glisse", "nom"), ("rechigner", "verbe"), ("bouché", "adjectif"), ("volley", "nom"), ("milord", "nom"),
                ("nuée", "nom"), ("nonne", "nom"), ("mère-grand", "nom"), ("mobylette", "nom")}
 # Wiktionary has no label, or a stronger one than the word carries today.
-REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier",
+REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier", ("pareil", "adverbe"): "familier",
                   # Familiar in the dictionaries; Wiktionary has no label, or calls it slang.
                   ("rogne", "nom"): "familier", ("cuistot", "nom"): "familier", ("dingo", "adjectif"): "familier",
                   ("ripou", "adjectif"): "familier", ("beauf", "nom"): "familier", ("bicoque", "nom"): "familier",
@@ -614,7 +614,8 @@ NO_NOTE = {"espace", "part", "période", "liquide", "pipe", "barbe", "marine", "
            "foudre", "tire", "pique", "bouffe"}
 # Wiktionary's synonyms here are archaic negation words, not alternatives.
 NO_SYNONYMS = {"pas"}
-# Wiktionary's examples are for a sense the card doesn't show (« moi avec », me too, is regional).
+# Wiktionary's examples are for a sense the card doesn't show (« moi avec », me too, is regional);
+# fit_examples.py gives the card its own.
 NO_EXAMPLES = {"avec"}
 # A few of Wiktionary's examples have the English where the French should be.
 ENGLISH_WORDS = re.compile(r"\b(the|with|you|is|was|I)\b")
@@ -1702,16 +1703,32 @@ def grammar_meanings():
 
 
 # Cards for a rarer word spelled like a grammar word: the card says so, or a learner who looks up
-# « mille » meets only "mile". Adverbs and prepositions with the same meaning need no note.
-GRAMMAR_HOMOGRAPH_POS = {"nom", "adjectif"}
+# « mille » meets only "mile". An adverb card of a preposition is the use with nothing after it
+# (« il est parti avec », « je l'avais fait avant »); the note sends a learner to the everyday word.
+# A card that already gives the grammar word's meaning needs no note.
+GRAMMAR_HOMOGRAPH_POS = {"nom", "adjectif", "adverbe"}
+
+
+def _meaning_parts(text):
+    return {p.strip().lower() for p in re.split(r"[,;]", re.sub(r"\([^)]*\)", "", text)) if p.strip()}
+
+
+def grammar_note_text(entry, meanings):
+    """The note grammar_note adds to the card, or None."""
+    meaning = meanings.get(entry["term"].lower())
+    if not meaning or entry.get("pos") not in GRAMMAR_HOMOGRAPH_POS:
+        return None
+    if _meaning_parts(meaning) & set().union(*(_meaning_parts(g) for g in entry["en"])):
+        return None
+    if entry["pos"] == "adverbe":
+        return f"With a noun or a pronoun after it, « {entry['term']} » is the grammar word: {meaning}."
+    return f"Also the grammar word « {entry['term']} »: {meaning}."
 
 
 def grammar_note(entry, meanings):
-    meaning = meanings.get(entry["term"].lower())
-    if not meaning or entry.get("pos") not in GRAMMAR_HOMOGRAPH_POS or meaning in entry["en"][0]:
-        return
-    note = f"Also the grammar word « {entry['term']} »: {meaning}."
-    entry["notes"] = f"{entry['notes']} {note}" if entry.get("notes") else note
+    note = grammar_note_text(entry, meanings)
+    if note:
+        entry["notes"] = f"{entry['notes']} {note}" if entry.get("notes") else note
 
 
 def build_entry(lemma, cgram, rank, kaikki, genders):

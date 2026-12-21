@@ -821,6 +821,9 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Wrong, english("tasting", "act of tasting or trying out food"))
         assertEquals(Verdict.Correct, english("a hundred or so", "a hundred or so, about a hundred"))
         assertEquals(Verdict.Wrong, english("so", "a hundred or so, about a hundred"))
+        assertEquals(Verdict.Correct, english("more or less", "approximately, more or less"))
+        assertEquals(Verdict.Wrong, english("less", "approximately, more or less"))
+        assertEquals(Verdict.Wrong, english("other", "somehow or other"))
     }
 
     @Test

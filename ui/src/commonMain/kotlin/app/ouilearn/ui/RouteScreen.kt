@@ -148,6 +148,7 @@ fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
             LinkKind.Expressions -> PhraseRoute(PhraseKind.Expressions.name, link.id)
             LinkKind.Constructions -> PhraseRoute(PhraseKind.Constructions.name, link.id)
             LinkKind.LinkingWords -> PhraseRoute(PhraseKind.LinkingWords.name, link.id)
+            LinkKind.Word -> EntryRoute(link.id)
         },
     )
 }

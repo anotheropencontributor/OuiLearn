@@ -874,7 +874,7 @@ B1 = [
         "parte. A few common verbs are irregular: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir "
         "(que je puisse), savoir (que je sache), vouloir (que je veuille). When both parts have the same subject, use the infinitive: « je "
         "veux partir », never « je veux que je parte ».",
-        "#il-faut-que vouloir #afin-de avant falloir",
+        "#il-faut-que vouloir #afin-de #avant-de-infinitif falloir",
         [
             ("Il faut que tu viennes demain.", "You have to come tomorrow."),
             ("Je veux que tu sois là.", "I want you to be there."),
@@ -1147,8 +1147,8 @@ B2 = [
         [
             gap("La lettre a été ___ par la directrice.", "The letter was signed by the director.", ["signée", "signé", "signer"], "signée",
                 "In the passive, the participle agrees with the subject: la lettre, so signée."),
-            gap("Il est aimé ___ tout le monde.", "He is loved by everyone.", ["de", "par", "pour"], "de",
-                "With verbs of feeling such as aimer, respecter and détester, the doer usually takes « de »."),
+            gap("Il est aimé ___ tout le monde.", "He is loved by everyone.", ["de", "à", "pour"], "de",
+                "With verbs of feeling such as aimer, respecter and détester, the doer usually takes « de ». « Par » is heard too, but « de » is the classic choice."),
             gap("___ m'a dit que le magasin était fermé.", "I was told the shop was closed.", ["On", "Il", "Elle"], "On",
                 "Dire takes à, so the person told can't be the subject of a passive: use « on »."),
             gap("Les travaux ___ terminés l'année prochaine.", "The work will be finished next year.", ["seront", "auront", "sont été"], "seront",
@@ -1785,8 +1785,7 @@ C2 = [
             build("Je n'ose y croire.", "I hardly dare believe it.", extra=["en"]),
             build("Partez avant qu'il ne soit trop tard.", "Leave before it's too late.", extra=["pas"]),
             translate("If I'm not mistaken, he left yesterday.", "Si je ne m'abuse, il est parti hier.",
-                      accept=["Si je ne me trompe pas, il est parti hier.", "Si je ne me trompe, il est parti hier.", "Sauf erreur de ma part, il est parti hier.",
-                              "Si je ne m'abuse, il est parti hier."]),
+                      accept=["Si je ne me trompe pas, il est parti hier.", "Si je ne me trompe, il est parti hier.", "Sauf erreur de ma part, il est parti hier."]),
         ],
         more=[
             section("A real negation without pas", "Une vraie négation sans pas",

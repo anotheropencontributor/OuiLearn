@@ -274,6 +274,7 @@ entry depanneur
 entry depuis-quelque-temps
 entry des-l-aube
 entry des-lors
+entry diapo-slide
 entry dindon-de-la-farce
 entry dire-du-mal-de
 entry disons-que
@@ -441,6 +442,7 @@ entry il-va-de-soi
 entry il-vaut-mieux
 entry il-y-a
 entry independamment-de
+entry info-news
 entry intervalle
 entry interview
 entry j-ai-faim
@@ -21196,6 +21198,7 @@ entry malin-comme-un-singe
 entry manquer-de
 entry marche-walk
 entry mat-mast
+entry meilleur-better
 entry memoire-d-elephant
 entry menager-la-chevre-et-le-chou
 entry merci

@@ -423,19 +423,32 @@ class WordMarker(
                 out += TextWord(token.start, token.end, token.text, word)
             } else {
                 val reflImp = reflexiveImperative(token.text)
+                // « tout-à-fait », as older texts write « tout à fait ».
+                val joined = lookupExpression(token.text.replace('-', ' '))
                 if (reflImp != null) {
                     out += TextWord(token.start, token.end, token.text, reflImp)
+                } else if (joined != null) {
+                    out += TextWord(token.start, token.end, token.text, joined)
                 } else {
                     // « pouvez-vous », « dit-elle », « va-t-on »: the parts. The « t » added for sound has no
                     // meaning of its own, so it is tapped with the verb before it (« a-t » in « a-t-il »).
                     var at = token.start
                     val first = out.size
-                    for (part in token.text.split('-')) {
+                    val parts = token.text.split('-')
+                    for ((p, part) in parts.withIndex()) {
                         if (part == "t" && out.size > first) {
                             out[out.lastIndex] = out.last().copy(end = at + 1)
                         } else if (part.isNotEmpty()) {
-                            // « à mi-chemin », « mi-temps »: the prefix « mi- » (half), not the note E.
-                            val meaning = if (part == "mi" && at == token.start) null else single(part, Around.NONE)
+                            val meaning = when {
+                                // « à mi-chemin », « lèse-majesté »: a prefix (half, an offence against), not the note E or « léser ».
+                                p == 0 && part in HYPHEN_PREFIXES -> null
+                                // « toi-même », « eux-mêmes »: the adjective (-self), not the adverb « even ».
+                                p > 0 && part in MEME -> candidates(part).firstOrNull { it.isAdjective() } ?: single(part, Around.NONE)
+                                // « aide-moi », « prête-moi », « visite-t-on »: before a pronoun, the verb of an order or a question.
+                                p == 0 && parts.getOrNull(1) in HYPHEN_PRONOUNS ->
+                                    candidates(part).firstOrNull { it.isVerb() && !it.isInfinitive(part) } ?: single(part, Around.NONE)
+                                else -> single(part, Around.NONE)
+                            }
                             out += TextWord(at, at + part.length, part, meaning)
                         }
                         at += part.length + 1
@@ -465,10 +478,22 @@ class WordMarker(
     /** The longest expression of two words or more starting at token [i]: a deck one, or else a grammar one. */
     private fun expressionAt(text: String, tokens: List<Token>, i: Int): Pair<Int, MarkWord>? {
         val max = minOf(longest, tokens.size - i)
-        // Past a comma or a full stop no longer slice is joinable either.
+        // Past a comma or a full stop no longer slice is joinable either, except across the commas of a
+        // card that has them: « l'addition, s'il vous plaît », « quand le chat n'est pas là, les souris dansent ».
         var reach = 1
-        while (reach < max && joinable(text, tokens, i + reach - 1, 2)) reach++
+        var plain = 0
+        while (reach < max && (joinable(text, tokens, i + reach - 1, 2) || commaBetween(text, tokens, i + reach - 1))) {
+            if (plain == 0 && !joinable(text, tokens, i + reach - 1, 2)) plain = reach
+            reach++
+        }
+        if (plain == 0) plain = reach
         for (n in reach downTo 2) {
+            if (n > plain) {
+                if (!endsAnExpression(tokens[i + n - 1].text)) continue
+                val key = tokens.subList(i, i + n).joinToString(" ") { it.text }
+                exactExpression(key)?.takeIf { ',' in it.term && fits(text, tokens, i, n, it) }?.let { return n to it }
+                continue
+            }
             // From five words on, every key looked up below ends in the slice's last word as it is
             // written, with an elided « e » or as « de » or « à » for du, des, au, aux. Shorter slices can
             // end in the verb, which is looked up as its infinitive.
@@ -492,13 +517,22 @@ class WordMarker(
         return null
     }
 
+    /** Whether only a comma and spaces separate tokens [i] and [i] + 1. */
+    private fun commaBetween(text: String, tokens: List<Token>, i: Int): Boolean {
+        if (i + 1 >= tokens.size) return false
+        val gap = text.substring(tokens[i].end, tokens[i + 1].start)
+        return gap.trim() == ","
+    }
+
     private fun endsAnExpression(last: String): Boolean =
         last in expressionEnds || "${last}e" in expressionEnds || CONTRACTIONS[last] in expressionEnds
 
     /** Whether the expression [word] found at tokens [i] to [i] + [n] is really used there. */
     private fun fits(text: String, tokens: List<Token>, i: Int, n: Int, word: MarkWord): Boolean {
         // « De plus, … » is « moreover », but « rien de plus » is « nothing more ».
-        if (word.term in CLAUSE_START && i > 0 && joinable(text, tokens, i - 1, 2) && tokens[i - 1].text !in setOf("et", "mais", "ou")) return false
+        // « triste de même qu'aujourd'hui » is « just as » all the same.
+        val sameAs = word.term == "de même" && tokens.getOrNull(i + n)?.text.let { it == "que" || it == "qu" }
+        if (word.term in CLAUSE_START && !sameAs && i > 0 && joinable(text, tokens, i - 1, 2) && tokens[i - 1].text !in setOf("et", "mais", "ou")) return false
         // « je sais bien que », « aussi bien que »: « bien » goes with the word before, so this is not « although ».
         if (word.term.startsWith("bien que") && i > 0 && joinable(text, tokens, i - 1, 2)) {
             val before = tokens[i - 1].text
@@ -510,8 +544,12 @@ class WordMarker(
             if (tokens(rest).none { it.text == "que" || it.text == "qu" }) return false
         }
         val next = tokens.getOrNull(i + n)?.takeIf { joinable(text, tokens, i + n - 1, 2) }?.text ?: return true
-        // « avoir à + infinitif » is not the « avoir à » of « avoir à ma situation ».
-        if (word.term.trim().endsWith("+ infinitif") && next in NOT_AN_INFINITIVE) return false
+        // « avoir à + infinitif » is not the « avoir à » of « avoir à ma situation », but « quitte à le vexer » is.
+        if (word.term.trim().endsWith("+ infinitif") && next in NOT_AN_INFINITIVE) {
+            val after = tokens.getOrNull(i + n + 1)?.takeIf { joinable(text, tokens, i + n, 2) }?.text
+            val pronoun = next in OBJECT_OR_ARTICLE && after != null && candidates(after).any { it.isInfinitive(after) }
+            if (!pronoun) return false
+        }
         return next !in (NOT_BEFORE[word.term] ?: return true)
     }
 
@@ -795,6 +833,21 @@ class WordMarker(
         }
         // « on pourrait reporter la réunion », « il vient souper »: after a verb that takes one, the infinitive.
         if (around.afterInfinitiveVerb) candidates.firstOrNull { it.isInfinitive(text) }?.let { return it }
+        // « le soir même », « la vertu même », « nous même »: after its noun or a stressed pronoun, the adjective
+        // (very, -self), not the adverb « even »; « pas même », « même si » keep the adverb.
+        if (text in MEME && !around.determiner && around.next != "si" && around.before !in NEGATIONS &&
+            (around.before in SELF_PRONOUNS || (around.afterNoun && around.next !in DETERMINERS))
+        ) {
+            candidates.firstOrNull { it.isAdjective() }?.let { return it }
+        }
+        // « il n'a droit qu'à », « ils ont droit de vote »: after « avoir », the right.
+        if (text == "droit" && around.afterAvoir) candidates.firstOrNull { it.isNoun() }?.let { return it }
+        // « mon fils entre au collège », « il entre dans la salle »: the verb, not the preposition « between ».
+        if (text == "entre" && around.next in ENTERS) candidates.firstOrNull { it.isVerb() }?.let { return it }
+        // « sans souper », « invité à dîner »: right after a preposition with no determiner, the infinitive.
+        if (around.before in INFINITIVE_AFTER && candidates.firstOrNull()?.isNounLike() == true) {
+            candidates.firstOrNull { it.isInfinitive(text) }?.let { return it }
+        }
         val chosen = candidates.firstOrNull { c ->
             when {
                 c.grammar -> true
@@ -834,20 +887,63 @@ class WordMarker(
         // in -ant is the verb rather than the adjective or noun spelled like it. « C'est barbant, la chimie »
         // keeps its adjective, and so does « un étudiant brillant les attend », where « les » goes with « attend ».
         if (text.endsWith("ant") && !chosen.grammar && (chosen.isAdjective() || chosen.isNoun()) && !around.determiner &&
-            (around.afterPrepositionEn || (around.nextIsArticle && !around.afterEtre && !around.nextIsPronounBeforeVerb))
+            (around.afterPrepositionEn || around.gerundPronoun || (around.nextIsArticle && !around.afterEtre && !around.nextIsPronounBeforeVerb))
         ) {
             candidates.firstOrNull { it.isVerb() && !it.isInfinitive(text) }?.let { return it }
         }
-        // « elle est partie », « ils ont été faits »: after an auxiliary, the participle rather than the noun.
-        if (chosen.isNoun() && around.afterAuxiliary) candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { return it }
+        // « ignorant comme un âne », « souriant comme un enfant »: compared to something, the adjective.
+        if (text.endsWith("ant") && chosen.isVerb() && around.next == "comme" && !around.gerundPronoun && !around.afterPrepositionEn) {
+            candidates.firstOrNull { it.isAdjective() }?.let { return it }
+        }
+        // « Coupe les tomates », « Prends ton manteau »: first in a sentence and before an object, the verb of an order.
+        if (chosen.isNoun() && around.sentenceStart && around.nextIsArticle) {
+            candidates.firstOrNull { it.isVerb() && !it.isInfinitive(text) && !it.hasParticiple(text) }?.let { return it }
+        }
+        // « Agnella l'a élevée », « ils ne se sont instruits »: after « avoir » or a reflexive « être », the participle
+        // is the verb, not the adjective spelled like it.
+        if (chosen.isAdjective() && (around.afterAvoir || around.reflexiveEtre)) {
+            candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { return it }
+        }
+        // « elle est partie », « ils ont été faits »: after an auxiliary, the participle rather than the noun,
+        // unless it is an adjective after « être » (« je ne suis pas surprise », « ils sont armés »).
+        if (chosen.isNoun() && around.afterAuxiliary) {
+            candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { verb ->
+                return (if (around.afterEte) null else adjectiveAfterEtre(verb, text, candidates, around)) ?: verb
+            }
+        }
         // « il est calme », « je suis anglais »: after « être » with no determiner, the adjective.
         if (chosen.isNoun() && around.afterEtre) candidates.firstOrNull { it.isAdjective() }?.let { return it }
-        // « je suis fatigué », « la porte est fermée », « il a été blessé »: a participle after « être » is the
-        // adjective when it has a card of its own. « Elle est partie », « il est mort » and « il s'est blessé »
-        // are compound tenses, and « battu par » or « la maison a été vendue » (not « corrupt ») passives, so
-        // they keep the verb.
-        if (chosen.isVerb() && around.afterEtre && !around.reflexiveEtre && around.next != "par" && chosen.hasParticiple(text) &&
-            REFLEXIVE.replace(chosen.term.lowercase(), "").trim() !in ETRE_VERBS
+        if (chosen.isVerb()) adjectiveAfterEtre(chosen, text, candidates, around)?.let { return it }
+        if (chosen.isVerb() && !chosen.isInfinitive(text) && chosen.hasParticiple(text) && !around.auxiliaryNear) {
+            // « Désolée, je suis en retard », « le corbeau, ravi, vint », « ravi qu'on ait humilié le cardinal »: a participle
+            // standing on its own between commas, or before what it is about, describes someone, so it is the adjective.
+            if (around !== Around.NONE && around.before == null && (around.next == null || around.next in THAT)) {
+                candidates.firstOrNull { it.isAdjective() && it.term !in OTHER_SENSE_ADJECTIVES }?.let { return it }
+            }
+            // « Avenant, tout résolu de mourir »: the adjective's own sense, with nothing before it but « tout » or a degree.
+            if (around !== Around.NONE && (around.before == null || around.before == "tout" || around.before in DEGREE)) {
+                candidates.firstOrNull { it.isAdjective() && around.next in OTHER_SENSE_BEFORE[it.term].orEmpty() }?.let { return it }
+            }
+        }
+        // « elle était douce et polie », « heureux et satisfaits »: joined to an adjective, the adjective.
+        if (chosen.isVerb() && !chosen.isInfinitive(text) && chosen.hasParticiple(text) && around.before in AND_OR && !around.determiner &&
+            around.twoBefore?.let { candidates(it).firstOrNull()?.isAdjective() } == true
+        ) {
+            candidates.firstOrNull { it.isAdjective() && it.term !in OTHER_SENSE_ADJECTIVES }?.let { return it }
+        }
+        // « l'orage éclate et tonne »: joined to a verb, the verb.
+        if (chosen.isNoun() && around.before in AND_OR && !around.determiner &&
+            around.twoBefore?.let { two -> candidates(two).firstOrNull()?.let { it.isVerb() && !it.isInfinitive(two) && !it.hasParticiple(two) } } == true
+        ) {
+            candidates.firstOrNull { it.isVerb() && !it.isInfinitive(text) && !it.hasParticiple(text) }?.let { return it }
+        }
+        // « un homme battu », « l'enfant disparu », « un roseau pensant »: right after its noun, a participle with
+        // an adjective card of its own is that adjective. It stays the verb with who does it, a place or an object
+        // after it (« des livres écrits par des femmes », « le temps passé sur ton téléphone », « une fourchette
+        // allant de 96 à 77 % »), near an auxiliary (« personne n'a sans doute oublié »), and where it is also the
+        // present (« le loup fait des signes », « le repas cuit »).
+        if (chosen.isVerb() && around.afterNoun && !around.determiner && !around.auxiliaryNear && around.next !in AFTER_VERBAL_PARTICIPLE &&
+            if (text.endsWith("ant")) !around.nextIsWord else chosen.hasParticiple(text) && !chosen.isPresentToo(text)
         ) {
             candidates.firstOrNull { it.isAdjective() && it.term !in OTHER_SENSE_ADJECTIVES }?.let { return it }
         }
@@ -874,6 +970,27 @@ class WordMarker(
         return chosen
     }
 
+    /**
+     * The adjective card for [verb]'s form [text] after « être » or a verb like « rester », or null to keep
+     * the verb. « Je suis fatigué », « la porte est fermée », « il resta étonné », « je suis partant »: a
+     * participle there is the adjective when it has a card of its own. « Elle est partie », « il est mort »
+     * and « il s'est blessé » are compound tenses, and « battu par » or « la maison a été vendue » (not
+     * « corrupt ») passives, so they keep the verb. A form that is no participle can't follow « être » as a
+     * verb: « elle était vénère », « mon ordi est foutu » (a verb the conjugator doesn't know).
+     */
+    private fun adjectiveAfterEtre(verb: MarkWord, text: String, candidates: List<MarkWord>, around: Around): MarkWord? {
+        if (!(around.afterEtre || around.afterCopula) || around.reflexiveEtre || around.next == "par") return null
+        if (REFLEXIVE.replace(verb.term.lowercase(), "").trim() in ETRE_VERBS && !text.endsWith("ant")) return null
+        val participle = verb.hasParticiple(text) || text.endsWith("ant")
+        if (!participle && (verb.isInfinitive(text) || !around.afterEtre)) return null
+        // « il est surnommé le Quai d'Orsay »: with an object after it, the verb. « Ce n'est pas bientôt fini ce boucan ! » keeps the adjective.
+        if (verb.hasParticiple(text) && around.nextIsArticle && around.next in ARTICLES) return null
+        // « soyez résolus de ne servir plus », « il n'est pas éloigné d'ici »: the adjective's own sense.
+        return candidates.firstOrNull {
+            it.isAdjective() && (it.term !in OTHER_SENSE_ADJECTIVES || (!around.afterEte && around.next in OTHER_SENSE_BEFORE[it.term].orEmpty()))
+        }
+    }
+
     /** What is next to a word, for [single]. */
     private class Around(
         val determiner: Boolean,
@@ -884,6 +1001,12 @@ class WordMarker(
         val afterAuxiliary: Boolean = false,
         val afterAvoir: Boolean = false,
         val afterEtre: Boolean = false,
+        /** After a verb like « rester » or « sembler », which an adjective follows: « il resta étonné ». */
+        val afterCopula: Boolean = false,
+        /** After « été »: « il a été éloigné de ses fonctions » is a passive. */
+        val afterEte: Boolean = false,
+        /** An auxiliary among the three words before, with no determiner between: « d'avoir fait venir », « n'a sans doute oublié », but not « c'est un homme battu ». */
+        val auxiliaryNear: Boolean = false,
         val afterInfinitiveVerb: Boolean = false,
         val afterPrepositionEn: Boolean = false,
         val afterNoun: Boolean = false,
@@ -900,6 +1023,12 @@ class WordMarker(
         val stressedBefore: Boolean = false,
         val reflexiveEtre: Boolean = false,
         val next: String? = null,
+        /** The word two before, with nothing but spaces between: « douce et polie ». */
+        val twoBefore: String? = null,
+        /** First word of a sentence: « Coupe les tomates ». */
+        val sentenceStart: Boolean = false,
+        /** After « en » and an object pronoun: « en la prenant ». */
+        val gerundPronoun: Boolean = false,
     ) {
         companion object {
             val NONE = Around(determiner = false)
@@ -914,8 +1043,12 @@ class WordMarker(
         val next = tokens.getOrNull(i + 1)?.takeIf { joinable(text, tokens, i, 2) }?.text
         // The verb before, past the adverbs that sit inside a compound tense (« était déjà arrivée »).
         var k = i - 1
-        while (k >= 0 && joinable(text, tokens, k, 2) && (tokens[k].text in INSIDE_COMPOUND || tokens[k].text.endsWith("ment"))) k--
+        while (k >= 0 && joinable(text, tokens, k, 2) &&
+            (tokens[k].text in INSIDE_COMPOUND || tokens[k].text.endsWith("ment") || (tokens[k].text == "du" && tokens[k + 1].text == "tout"))
+        ) k--
+        // « À peine étions-nous sorties »: the verb of a question is the part before the pronoun.
         val verbBefore = tokens.getOrNull(k)?.takeIf { k < i - 1 || before != null }?.takeIf { joinable(text, tokens, k, 2) }?.text
+            ?.let { if ('-' in it && it.substringAfter('-').removePrefix("t-") in SUBJECT_PRONOUNS) it.substringBefore('-') else it }
         val nextCandidates = next?.let { candidates(it) }.orEmpty()
         val threeBefore = tokens.getOrNull(i - 3)?.takeIf { twoBefore != null && joinable(text, tokens, i - 3, 2) }?.text
         val objectPronoun = before in OBJECT_OR_ARTICLE && twoBefore != null &&
@@ -931,9 +1064,13 @@ class WordMarker(
             objectPronoun = objectPronoun,
             // « quelque chose qui cloche », « le temps qui brise vos épaules »: « qui » is a subject too.
             pronounBefore = before in BEFORE_VERB || before == "qui" || (before in OBJECT_OR_ARTICLE && !determiner),
-            afterAuxiliary = verbBefore != null && (verbBefore in COMPOUND_AUX || verbBefore == "été"),
-            afterAvoir = verbBefore != null && verbBefore in AVOIR_AUX,
+            afterAuxiliary = verbBefore != null && (verbBefore in COMPOUND_AUX || verbBefore == "été" || verbBefore in AUX_NOT_CONJUGATED),
+            afterAvoir = verbBefore != null && (verbBefore in AVOIR_AUX || verbBefore in AVOIR_NOT_CONJUGATED),
             afterEtre = verbBefore != null && (verbBefore in ETRE_AUX || verbBefore in ETRE_OTHER),
+            afterCopula = verbBefore != null && verbBefore in COPULAS,
+            afterEte = verbBefore == "été",
+            auxiliaryNear = (1..3).asSequence().map { tokens.getOrNull(i - it)?.text }.takeWhile { it != null && it !in DETERMINERS }
+                .any { it in COMPOUND_AUX || it in AUXILIARY_OTHER },
             afterInfinitiveVerb = verbBefore != null && verbBefore !in COMPOUND_AUX && takesInfinitive(verbBefore),
             // « il en reste » is the pronoun.
             afterPrepositionEn = before == "en" && twoBefore !in BEFORE_VERB,
@@ -966,8 +1103,12 @@ class WordMarker(
             stressedBefore = before in STRESSED && twoBefore in BEFORE_STRESSED,
             // « il s'est blessé », « nous nous sommes perdus »: the pronoun before « être » makes it a reflexive verb.
             next = next,
-            reflexiveEtre = verbBefore != null && k >= 1 && joinable(text, tokens, k - 1, 2) &&
+            // « elle se sentit perdue » is a verb like « sembler », not « être ».
+            reflexiveEtre = verbBefore != null && (verbBefore in ETRE_AUX || verbBefore in ETRE_OTHER) && k >= 1 && joinable(text, tokens, k - 1, 2) &&
                 (tokens[k - 1].text in REFLEXIVE_BEFORE_ETRE || (tokens[k - 1].text in setOf("nous", "vous") && tokens.getOrNull(k - 2)?.text == tokens[k - 1].text)),
+            twoBefore = twoBefore,
+            sentenceStart = before == null && startsSentence(text, tokens[i].start),
+            gerundPronoun = twoBefore == "en" && before in GERUND_PRONOUNS,
         )
     }
 
@@ -1072,6 +1213,10 @@ class WordMarker(
         if (tokens[i - 1].text in OBJECT_OR_ARTICLE && i >= 2 && tokens[i - 2].text in BEFORE_OBJECT && joinable(text, tokens, i - 2, 2)) {
             return false
         }
+        // « en la prenant »: « la » is the object of the verb in -ant, not an article.
+        if (tokens[i].text.endsWith("ant") && tokens[i - 1].text in OBJECT_OR_ARTICLE && i >= 2 && tokens[i - 2].text == "en" && joinable(text, tokens, i - 2, 2)) {
+            return false
+        }
         // « une bonne idée »: an adjective that goes before its noun is not the noun it is spelled like.
         if (tokens[i].text in ADJECTIVE_BEFORE_NOUN && i + 1 < tokens.size && joinable(text, tokens, i, 2)) {
             if (candidates(tokens[i + 1].text).any { !it.grammar && it.pos?.lowercase()?.let { p -> p.startsWith("nom") || p.startsWith("noun") } == true }) {
@@ -1160,6 +1305,7 @@ class WordMarker(
             "sens", "vers", "porte", "bois", "livre", "pris", "mis", "suit", "tient", "vient", "sent", "pense",
             "moi", "par", "bonne", "nouvelle", "nouvelles", "somme", "ferme", "droit", "présent", "général", "bas", "fins", "ton", "part", "avec", "pas", "personne", "tout", "avant", "pendant", "si",
             "mon", "sa", "ma", "ta", "mes", "tes", "ses", "entre", "sur", "sous", "devant", "derrière",
+            "peu", "cesse",
         )
         /**
          * Adjectives in [NEEDS_DETERMINER] that are only the noun when no noun follows: « la bonne » is the
@@ -1183,7 +1329,25 @@ class WordMarker(
         /** Letters French only writes before an apostrophe as words (« m' », « l' », « s' »). */
         private val LONE_LETTERS = setOf("m", "l", "s", "t", "d", "n", "j", "c")
         /** Adjectives whose meaning is not the passive's: « vendu » (corrupt), « recherché » (prized), « étendu » (extensive), « résolu » (resolute, where « le problème est résolu » is solved). */
-        private val OTHER_SENSE_ADJECTIVES = setOf("vendu", "arrêté", "recherché", "étendu", "suspendu", "paré", "éloigné", "résolu")
+        private val OTHER_SENSE_ADJECTIVES = setOf("vendu", "arrêté", "recherché", "étendu", "suspendu", "paré", "éloigné", "résolu", "rompu")
+        private val AUXILIARY_OTHER = setOf("avoir", "être", "ayant", "étant", "eu", "été")
+        /** After a participle, words that start what it governs, so it is the verb: « le temps passé sur », « fondées sur la race ». */
+        private val AFTER_VERBAL_PARTICIPLE = setOf(
+            "à", "au", "aux", "sur", "dans", "de", "d", "du", "des", "en", "avec", "pour", "chez", "par", "contre", "vers", "sous", "entre",
+            "depuis", "pendant", "le", "la", "l", "les", "un", "une",
+        )
+        /** The words after one of [OTHER_SENSE_ADJECTIVES] that show its own sense: « résolu à partir » is resolute, « éloigné d'ici » far. */
+        private val OTHER_SENSE_BEFORE = mapOf("résolu" to setOf("à", "de", "d"), "éloigné" to setOf("de", "d"), "rompu" to setOf("à", "aux", "de", "d"))
+        /** Forms of the verbs other than « être » that an adjective follows: « il resta étonné », « elle semble fatiguée ». */
+        private val COPULAS = setOf(
+            "reste", "restes", "restent", "restait", "restaient", "resta", "restèrent", "restera", "resteront", "resterait", "rester", "resté",
+            "demeure", "demeurent", "demeurait", "demeuraient", "demeura", "demeurèrent", "demeurer",
+            "semble", "semblent", "semblait", "semblaient", "sembla", "semblèrent", "semblerait", "sembler",
+            "paraît", "paraissent", "paraissait", "paraissaient", "parut", "parurent", "paraître",
+            "devient", "deviennent", "devenait", "devenaient", "devint", "devinrent", "deviendra", "devenir", "devenu", "devenue", "devenus", "devenues",
+            // « elle se sentit perdue », « je me sens fatigué ».
+            "sens", "sent", "sentent", "sentait", "sentaient", "sentit", "sentirent", "sentira", "sentirait", "sentir",
+        )
         private val REFLEXIVE_BEFORE_ETRE = setOf("s", "se", "m", "me", "t", "te")
         /** Verbs whose compound tenses take « être », so « être » + participle is the verb: « elle est partie ». */
         private val ETRE_VERBS = setOf(
@@ -1228,6 +1392,10 @@ class WordMarker(
             "car" to setOf("en"),
             // « cinq sous la page »: coins, not « under ».
             "sous" to setOf("deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "vingt", "cent", "mille", "quelques"),
+            // « sans cesse »: without a pause. « il cesse de parler » is the verb.
+            "cesse" to setOf("sans"),
+            // « un tout petit peu »: a little.
+            "peu" to setOf("petit"),
         )
         private val ADJECTIVE_BEFORE_NOUN = setOf("bonne", "nouvelle", "nouvelles", "seconde")
         /**
@@ -1257,6 +1425,8 @@ class WordMarker(
             "tenir à + infinitif / nom" to setOf("courant"),
             // « J'avoue qu'il… » is the verb « avouer » (I admit), not the slang « j'avoue » (true, fair point).
             "j'avoue" to setOf("que", "qu"),
+            // « se mettre à genoux », « se mettre à table » are « à genoux » and the meal, not « start doing ».
+            "se mettre à" to setOf("genoux", "table"),
         )
         /** Adjectives that are adverbs before a small word: « juste une remarque », « juste à l'heure ». */
         private val ADVERB_BEFORE_GRAMMAR = setOf("juste")
@@ -1286,7 +1456,10 @@ class WordMarker(
             "ne", "n", "me", "m", "te", "t", "se", "s", "lui", "y",
         )
         /** Adverbs that can sit inside a compound tense: « elle était déjà arrivée », « il n'est pas parti ». */
-        private val INSIDE_COMPOUND = setOf("pas", "plus", "jamais", "déjà", "bien", "enfin", "toujours", "encore", "vraiment", "aussi", "tout", "presque")
+        private val INSIDE_COMPOUND = setOf(
+            "pas", "plus", "jamais", "déjà", "bien", "enfin", "toujours", "encore", "vraiment", "aussi", "tout", "presque",
+            "point", "guère", "bientôt", "peu", "très", "tous", "toutes", "toute", "peut-être",
+        )
         /** Words never taken from the decks on their own: « a » is « il a », never the letter. Grammar words still count. */
         private val NEVER_ALONE = setOf("a", "y", "en", "ou", "où", "à", "de", "du", "des", "le", "la", "les", "un", "une")
         /**
@@ -1308,7 +1481,7 @@ class WordMarker(
             "même", "mêmes", "seul", "seule", "seuls", "seules", "propre", "propres", "moindre", "moindres",
         )
         private val AND_OR = setOf("et", "ou")
-        private val DEGREE = setOf("plus", "moins", "aussi", "si", "très", "trop", "assez", "tellement")
+        private val DEGREE = setOf("plus", "moins", "aussi", "si", "très", "trop", "assez", "tellement", "fort", "peu")
         private val PARTICIPLE_ENDING = Regex("""ée?s?$""")
         /** Verbs that follow an adjective used as a noun: « le premier est », « la seule vient ». */
         private val VERB_AFTER_NOMINAL = setOf("est", "a", "fait", "dit", "suit", "tient", "vient", "sent", "pense", "sort", "vit", "était", "avait")
@@ -1354,6 +1527,7 @@ class WordMarker(
             "serai", "seras", "sera", "serons", "serez", "seront",
             "serais", "serait", "serions", "seriez", "seraient",
             "sois", "soit", "soyons", "soyez", "soient",
+            "fusse", "fusses", "fût", "fussions", "fussiez", "fussent",
         )
         private val AVOIR_AUX = setOf(
             "ai", "as", "a", "avons", "avez", "ont",
@@ -1362,9 +1536,32 @@ class WordMarker(
             "aurai", "auras", "aura", "aurons", "aurez", "auront",
             "aurais", "aurait", "aurions", "auriez", "auraient",
             "aie", "aies", "ait", "ayons", "ayez", "aient",
+            "eusse", "eusses", "eût", "eussions", "eussiez", "eussent",
         )
         private val COMPOUND_AUX = ETRE_AUX + AVOIR_AUX
-        private val ETRE_OTHER = setOf("être", "été", "sois", "soit", "soyons", "soyez", "soient", "serais", "serait", "seraient")
+        private val ETRE_OTHER = setOf("être", "été", "étant", "sois", "soit", "soyons", "soyez", "soient", "serais", "serait", "seraient")
+        /** « après être arrivée », « tout en étant fatiguée », « pour avoir dit », « ayant fini »: auxiliaries that aren't conjugated. */
+        private val AVOIR_NOT_CONJUGATED = setOf("avoir", "ayant")
+        private val AUX_NOT_CONJUGATED = AVOIR_NOT_CONJUGATED + setOf("être", "étant")
+        /** Prefixes written with a hyphen that are no word of their own: « mi-temps », « lèse-majesté ». */
+        private val HYPHEN_PREFIXES = setOf("mi", "lèse")
+        private val MEME = setOf("même", "mêmes")
+        /** Pronouns joined to a verb by a hyphen in an order or a question: « aide-moi », « dit-il », « visite-t-on ». */
+        private val HYPHEN_PRONOUNS = setOf(
+            "moi", "toi", "nous", "vous", "le", "la", "les", "lui", "leur", "y", "en", "t",
+            "je", "tu", "il", "elle", "on", "ils", "elles", "ce",
+        )
+        private val SUBJECT_PRONOUNS = setOf("je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "ce")
+        /** Stressed pronouns that « même » follows as « -self »: « lui même », « nous même ». */
+        private val SELF_PRONOUNS = setOf("moi", "toi", "soi", "lui", "elle", "nous", "vous", "eux", "elles")
+        /** What follows « entre » when it is « entrer »: « il entre dans la salle », « entre au collège ». */
+        private val ENTERS = setOf("dans", "au", "aux", "en", "chez")
+        /** Prepositions an infinitive follows with no determiner: « sans souper », « pour dîner », « invité à dîner ». */
+        private val INFINITIVE_AFTER = setOf("sans", "pour", "à")
+        private val THAT = setOf("que", "qu")
+        private val ARTICLES = setOf("le", "la", "l", "les", "un", "une")
+        /** Object pronouns between « en » and a word in -ant: « en la prenant », « en lui parlant ». */
+        private val GERUND_PRONOUNS = setOf("le", "la", "l", "les", "lui", "leur", "me", "m", "te", "t", "se", "s", "nous", "vous", "y", "en")
         private val BARE_PREPOSITIONS = setOf("à", "de", "d", "en", "par", "pour", "sur")
         private val SKIP = ELIDED
 
@@ -1393,6 +1590,13 @@ class WordMarker(
             if (lemma.isEmpty() || ' ' in lemma) return false
             val pp = FrenchConjugator.pastParticiple(lemma) ?: return false
             return matchesParticiple(text, pp)
+        }
+
+        /** Whether [text] is also this verb's present: the participles in -t of « faire », « écrire », « cuire ». */
+        private fun MarkWord.isPresentToo(text: String): Boolean {
+            val lemma = REFLEXIVE.replace(term.lowercase(), "").trim()
+            // « ouvert », « découvert », « offert »: the -rir verbs say « ouvre », « offre ».
+            return text == FrenchConjugator.pastParticiple(lemma) && text.endsWith("t") && !lemma.endsWith("rir")
         }
 
         private fun matchesParticiple(token: String, pp: String): Boolean {

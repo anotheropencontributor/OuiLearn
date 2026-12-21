@@ -343,7 +343,7 @@ LESSONS = [
         "A good complaint has three parts: what's wrong, what you expected, and what you'd like now. The conditional keeps it polite: "
         "« je voudrais », « pourriez-vous ». « Rembourser » (to refund), « échanger » (to exchange) and « un avoir » (a credit note) are the "
         "words you'll need.",
-        "problème rembourser échanger marcher réclamation commander responsable",
+        "problème rembourser échanger marcher réclamation commander responsable:nom",
         [
             ("J'ai acheté cet appareil hier et il ne marche pas.", "I bought this device yesterday and it doesn't work."),
             ("Il y a un problème avec ma commande.", "There's a problem with my order."),
@@ -629,7 +629,7 @@ LESSONS = [
         "Québec French shares its grammar with France but has its own everyday words and a more relaxed use of « tu ». « Jaser » is to chat, "
         "« magasiner » to go shopping, « une blonde » a girlfriend and « un chum » a boyfriend or a mate. « C'est plate » means it's boring or "
         "a drag, and « pantoute » means not at all. Questions often add « -tu »: « Tu viens-tu ? »",
-        "jaser magasiner chum blonde char souper plat fâcher",
+        "jaser magasiner chum blonde char souper:verbe #c-est-plate fâcher",
         [
             ("On va magasiner samedi ?", "Shall we go shopping on Saturday?"),
             ("Mon chum vient souper ce soir.", "My boyfriend is coming for dinner tonight."),

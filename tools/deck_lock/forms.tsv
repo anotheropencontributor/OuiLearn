@@ -2189,6 +2189,7 @@ dialogue	lx-dialogue-noun lx-dialoguer-verb
 dialogues	lx-dialogue-noun lx-dialoguer-verb
 diamant	
 diamants	lx-diamant-noun
+diapos	diapo-slide
 dictée	lx-dictee-noun lx-dicter-verb
 dieu	
 dieux	lx-dieu-noun
@@ -3895,6 +3896,7 @@ infirme	lx-infirme-adj lx-infirmer-verb
 infirmier	
 infirmière	lx-infirmier-noun
 influence	lx-influence-noun lx-influencer-verb
+info	
 information	
 informations	lx-information-noun
 informatique	lx-informatique-adj lx-informatique-noun
@@ -3903,6 +3905,7 @@ informels	lx-informel-adj
 infortune	
 infortunes	lx-infortune-noun
 infortunés	lx-infortune-adj
+infos	info-news
 infraction	
 infusion	
 inférieure	lx-inferieur-adj
@@ -4605,9 +4608,9 @@ maîtriser
 mec	
 meeting	
 meetings	lx-meeting-noun
-meilleur	lx-meilleur-noun *
-meilleure	lx-meilleur-noun
-meilleurs	lx-meilleur-noun
+meilleur	meilleur-better lx-meilleur-noun *
+meilleure	meilleur-better lx-meilleur-noun
+meilleurs	meilleur-better lx-meilleur-noun
 membre	
 membres	lx-membre-noun
 menace	lx-menace-noun lx-menacer-verb

@@ -33,14 +33,24 @@ enum class TranslationDirection { ToEnglish, ToFrench, Both }
 data class ConjugationVerb(val id: String, val infinitive: String, val gloss: String, val level: Level = Level.A1) {
     companion object {
         private val OTHER_VERB = Regex("""\((se |s'|s’|être )""")
+        private val PASSIVE = Regex("""\(être """)
+        private val REFLEXIVE = Regex("""^(se |s'|s’)""")
+        private val BRACKETS = Regex("""\([^()]*\)""")
+        private val VERB_MEANING = Regex("""^(to |can\b|must\b|not to )""", RegexOption.IGNORE_CASE)
 
         /**
          * The first meaning that belongs to the verb as written. « to hurry (se dépêcher) » on the card
          * for dépêcher is the meaning of se dépêcher, and « je dépêche » doesn't mean "I hurry", so
-         * senses marked as another verb are skipped. Null when every sense is one of those.
+         * senses marked as another verb are skipped; on the card for « se cabrer », « (se cabrer) to
+         * rear up » is its own. A sense that isn't a verb in English is skipped too: « (doué) gifted »
+         * is the participle's meaning, and "I gifted" is not « je doue ». Null when no sense is left.
          */
-        fun glossFor(senses: List<String>): String? =
-            senses.map { it.trim() }.firstOrNull { it.isNotEmpty() && !OTHER_VERB.containsMatchIn(it) }
+        fun glossFor(senses: List<String>, infinitive: String = ""): String? {
+            val another = if (REFLEXIVE.containsMatchIn(infinitive.trim())) PASSIVE else OTHER_VERB
+            return senses.map { it.trim() }.firstOrNull {
+                it.isNotEmpty() && !another.containsMatchIn(it) && VERB_MEANING.containsMatchIn(BRACKETS.replace(it, "").trim())
+            }
+        }
     }
 }
 
@@ -138,6 +148,8 @@ class ConjugationDrill(
             val tense = available[random.nextInt(available.size)]
             val lines = table.tenses.getValue(tense)
             val person = if (thirdOnly && lines.size == 6) THIRD_PERSONS[random.nextInt(THIRD_PERSONS.size)] else random.nextInt(lines.size)
+            // A person the verb doesn't have, such as « nous » of « frire ».
+            if (lines[person].form.isBlank()) return@repeat
             val english = englishFor(verb, tense, person, table) ?: return@repeat
             val inEnglish = mode == ConjugationMode.Translate && when (direction) {
                 TranslationDirection.ToEnglish -> true

@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 31,
+ "version": 32,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1168,17 +1168,22 @@
   {
    "id": "s-averer",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "s'avérer",
    "en": [
     "to turn out (to be)",
-    "to prove (to be)"
+    "to prove (to be)",
+    "(il s'avère que) it turns out that"
    ],
    "pos": "verbe pronominal",
    "examples": [
     {
      "fr": "Le projet s'est avéré plus compliqué que prévu.",
      "en": "The project turned out to be more complicated than expected."
+    },
+    {
+     "fr": "Il s'avère qu'il avait raison.",
+     "en": "It turns out he was right."
     }
    ],
    "synonyms": [
@@ -1190,7 +1195,10 @@
      "register": "courant"
     }
    ],
-   "notes": "« S'avérer vrai » is a pleonasm according to purists, since avérer comes from vrai."
+   "notes": "« S'avérer vrai » is a pleonasm according to purists, since avérer comes from vrai.",
+   "accept": [
+    "it turns out"
+   ]
   },
   {
    "id": "se-rendre-compte",
@@ -2255,7 +2263,6 @@
    "variants": [
     {
      "term": "ne pas avoir le goût de + infinitif",
-     "register": "familier",
      "region": "qc"
     }
    ],
@@ -2452,7 +2459,7 @@
      "region": "qc"
     },
     {
-     "term": "il pleut des clous",
+     "term": "il tombe des clous",
      "register": "familier",
      "region": "qc"
     }
@@ -4294,7 +4301,7 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "Je vais au dép chercher du lait.",
+     "fr": "Je vais au dépanneur chercher du lait.",
      "en": "I'm going to the corner store for milk.",
      "region": "qc"
     }
@@ -4393,7 +4400,7 @@
    "pos": "nom",
    "examples": [
     {
-     "fr": "J'ai oublié mon cell à la maison.",
+     "fr": "J'ai oublié mon cellulaire à la maison.",
      "en": "I left my phone at home.",
      "region": "qc"
     }
@@ -4637,7 +4644,7 @@
    ],
    "examples": [
     {
-     "fr": "Le petit-déj est servi jusqu'à dix heures.",
+     "fr": "Le petit-déjeuner est servi jusqu'à dix heures.",
      "en": "Breakfast is served until ten.",
      "region": "fr"
     }
@@ -5594,6 +5601,79 @@
    "notes": "Not « côté » (side) or « cote » (rating). Côte à côte: side by side."
   },
   {
+   "id": "meilleur-better",
+   "type": "word",
+   "level": "A1",
+   "term": "meilleur",
+   "en": [
+    "better",
+    "(le meilleur, la meilleure) the best"
+   ],
+   "pos": "adjectif",
+   "feminine": [
+    "meilleure"
+   ],
+   "examples": [
+    {
+     "fr": "Ce gâteau est meilleur que l'autre.",
+     "en": "This cake is better than the other one."
+    },
+    {
+     "fr": "C'est ma meilleure amie.",
+     "en": "She's my best friend."
+    }
+   ],
+   "notes": "The comparative of « bon »: « meilleur », not « plus bon » (« ce n'est plus bon » means it's no longer good). With « le », « la » or « les » before it, it means the best. To say how something is done, use the adverb « mieux »: « elle chante mieux »."
+  },
+  {
+   "id": "info-news",
+   "type": "word",
+   "level": "A2",
+   "term": "info",
+   "en": [
+    "information, info, piece of news",
+    "(les infos) the news"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Merci pour l'info !",
+     "en": "Thanks for the info!"
+    },
+    {
+     "fr": "Tu as vu les infos ce matin ?",
+     "en": "Did you see the news this morning?",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for « information ». In France the TV or radio news is « les infos »; Québec usually says « les nouvelles »."
+  },
+  {
+   "id": "diapo-slide",
+   "type": "word",
+   "level": "B1",
+   "term": "diapo",
+   "en": [
+    "slide (in a presentation)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Passe à la diapo suivante.",
+     "en": "Go on to the next slide."
+    },
+    {
+     "fr": "Il y a trop de texte sur cette diapo.",
+     "en": "There's too much text on this slide."
+    }
+   ],
+   "notes": "Short for « diapositive », which is also an old photographic slide. A slideshow is « un diaporama »."
+  },
+  {
    "id": "tache-stain",
    "type": "word",
    "level": "A2",
@@ -5669,6 +5749,10 @@
     {
      "fr": "Ma sœur est enceinte de son deuxième enfant.",
      "en": "My sister is pregnant with her second child."
+    },
+    {
+     "fr": "Elle est enceinte de cinq mois.",
+     "en": "She's five months pregnant."
     }
    ],
    "notes": "Feminine only. The noun « une enceinte » is a loudspeaker, or the wall round a place."
@@ -6689,7 +6773,6 @@
     "bad luck!",
     "tough luck"
    ],
-   "register": "familier",
    "examples": [
     {
      "fr": "Tu as raté le bus de deux minutes ? Pas de chance !",
@@ -7373,51 +7456,6 @@
    "uses": [
     "thank",
     "welcome"
-   ]
-  },
-  {
-   "id": "excuse-moi",
-   "type": "expression",
-   "level": "A2",
-   "term": "je suis désolé(e) / excuse-moi",
-   "en": [
-    "I'm sorry",
-    "excuse me"
-   ],
-   "examples": [
-    {
-     "fr": "Je suis désolé, je ne voulais pas te vexer.",
-     "en": "I'm sorry, I didn't mean to upset you."
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "pardon"
-    },
-    {
-     "term": "je te demande pardon"
-    },
-    {
-     "term": "veuillez m'excuser",
-     "register": "soutenu"
-    },
-    {
-     "term": "toutes mes excuses",
-     "register": "soutenu"
-    },
-    {
-     "term": "mea culpa",
-     "register": "courant",
-     "note": "Admitting it was your fault, often with a smile."
-    },
-    {
-     "term": "je m'excuse",
-     "register": "courant",
-     "note": "Very common, though purists prefer « excusez-moi »."
-    }
-   ],
-   "uses": [
-    "apologise"
    ]
   },
   {
@@ -8871,6 +8909,10 @@
     {
      "fr": "Je suis désolé, je suis en retard.",
      "en": "I'm sorry, I'm late."
+    },
+    {
+     "fr": "Je suis désolé, je ne voulais pas te vexer.",
+     "en": "I'm sorry, I didn't mean to upset you."
     }
    ],
    "synonyms": [
@@ -8883,6 +8925,31 @@
     {
      "term": "désolé !",
      "register": "familier"
+    },
+    {
+     "term": "excuse-moi",
+     "note": "With someone you call tu."
+    },
+    {
+     "term": "je te demande pardon"
+    },
+    {
+     "term": "veuillez m'excuser",
+     "register": "soutenu"
+    },
+    {
+     "term": "toutes mes excuses",
+     "register": "soutenu"
+    },
+    {
+     "term": "mea culpa",
+     "register": "courant",
+     "note": "Admitting it was your fault, often with a smile."
+    },
+    {
+     "term": "je m'excuse",
+     "register": "courant",
+     "note": "Very common, though purists prefer « excusez-moi »."
     }
    ],
    "uses": [
@@ -9835,7 +9902,8 @@
    "register": "familier",
    "region": "qc",
    "en": [
-    "amazing, awesome (positive in Québec); or disgusting (depending on tone)"
+    "amazing, awesome (positive in Québec)",
+    "disgusting (depending on tone)"
    ],
    "variants": [
     {
@@ -10794,17 +10862,37 @@
    "level": "B1",
    "term": "valoir le coup",
    "en": [
-    "to be worth it"
+    "to be worth it",
+    "to be worth (doing)"
    ],
    "register": "familier",
    "examples": [
     {
      "fr": "Le musée vaut vraiment le coup.",
      "en": "The museum is really worth it."
+    },
+    {
+     "fr": "C'est cher, mais ça vaut le coup.",
+     "en": "It's expensive, but it's worth it."
+    },
+    {
+     "fr": "Ça vaut le coup de visiter le vieux port.",
+     "en": "The old port is worth a visit."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "valoir la peine"
     }
    ],
    "tags": [
     "coup de"
+   ],
+   "uses": [
+    "opinion"
+   ],
+   "accept": [
+    "it's worth it"
    ]
   },
   {
@@ -11746,7 +11834,7 @@
    ],
    "region": "qc",
    "tags": [
-    "animal idioms"
+    "everyday idioms"
    ]
   },
   {
@@ -12039,7 +12127,7 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "everyday idioms"
    ]
   },
   {
@@ -12170,7 +12258,7 @@
    ],
    "notes": "Falling for a trick or a trap. Se faire avoir is broader: being cheated, fooled or caught out.",
    "tags": [
-    "food idioms"
+    "everyday idioms"
    ]
   },
   {
@@ -18602,35 +18690,6 @@
    ]
   },
   {
-   "id": "ca-vaut-le-coup",
-   "type": "expression",
-   "level": "B1",
-   "term": "ça vaut le coup (de + infinitif)",
-   "register": "familier",
-   "en": [
-    "it's worth it",
-    "it's worth (doing)"
-   ],
-   "examples": [
-    {
-     "fr": "C'est cher, mais ça vaut le coup.",
-     "en": "It's expensive, but it's worth it."
-    },
-    {
-     "fr": "Ça vaut le coup de visiter le vieux port.",
-     "en": "The old port is worth a visit."
-    }
-   ],
-   "synonyms": [
-    {
-     "term": "valoir la peine"
-    }
-   ],
-   "uses": [
-    "opinion"
-   ]
-  },
-  {
    "id": "du-jour-au-lendemain",
    "type": "expression",
    "level": "B1",
@@ -19198,7 +19257,7 @@
    ],
    "examples": [
     {
-     "fr": "Tu as faim ? — Pas du tout.",
+     "fr": "— Tu as faim ? — Pas du tout.",
      "en": "'Are you hungry?' 'Not at all.'"
     },
     {

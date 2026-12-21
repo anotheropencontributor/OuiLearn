@@ -1,5 +1,5 @@
 {
- "version": 20,
+ "version": 21,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -18653,7 +18653,7 @@
     {
      "term": "présumé",
      "en": "assumed (présumer)",
-     "card": "lx-presume-adj"
+     "card": "lx-presumer-verb"
     },
     {
      "term": "fût",

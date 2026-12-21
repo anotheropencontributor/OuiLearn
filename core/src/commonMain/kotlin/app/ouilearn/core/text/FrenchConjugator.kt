@@ -44,6 +44,7 @@ enum class VerbAuxiliary { Avoir, Etre }
 /**
  * One person in a conjugation table.
  * [spoken] is the natural French phrase to read aloud (e.g. « j’ai », « il a », « nous nous sommes levés »).
+ * [form] and [spoken] are blank for a person the verb doesn't have: « nous » of « frire », « je » of « échoir ».
  */
 data class ConjugatedLine(
     val pronoun: String,
@@ -73,8 +74,13 @@ data class VerbConjugation(
  * conditionnel passé, futur antérieur, subjonctif présent, subjonctif passé, impératif, passé
  * récent, and passé simple) and three literary ones (passé antérieur, subjonctif imparfait and
  * subjonctif plus-que-parfait). Covers regular -er (including spelling changes), regular -ir, regular
- * -re, reflexive verbs, and the core irregular verb families plus their prefixed compounds. Returns
- * null for defective or unmodeled irregular verbs rather than guessing.
+ * -re, reflexive verbs, and the core irregular verb families plus their prefixed compounds.
+ *
+ * A defective verb shows only the tenses and persons grammars give it: « faillir » has no present,
+ * « frire » no nous, vous or ils in the present, « paître » no compound tenses. A tense left out is
+ * missing from [VerbConjugation.tenses], and a person left out has a blank [ConjugatedLine.form].
+ * Returns null for verbs too defective to tabulate (« gésir », « ouïr ») and unmodeled irregulars,
+ * rather than guessing.
  */
 object FrenchConjugator {
 
@@ -107,7 +113,7 @@ object FrenchConjugator {
         "partir", "passer", "rentrer", "rester", "retourner", "revenir", "sortir", "tomber",
         "venir", "apparaître", "parvenir", "intervenir", "repartir", "redevenir", "ressortir",
         "retomber", "décéder", "redescendre", "remonter", "survenir", "advenir", "provenir",
-        "renaître",
+        "renaître", "échoir", "éclore",
     )
 
     /**
@@ -120,8 +126,15 @@ object FrenchConjugator {
         "remonter", "redescendre", "ressortir",
     )
 
-    /** Verbs used only for things and events, so only with il, elle, ils and elles: « il en résulte », « il advint que ». */
-    private val THIRD_PERSON_ONLY = setOf("advenir", "résulter", "incomber", "urger")
+    /**
+     * Verbs used only for things and events, so only with il, elle, ils and elles: « il en résulte »,
+     * « il advint que », « la dette échoit », « les fleurs éclosent », « cela vous sied ». Their tables
+     * leave the other persons and the imperative blank.
+     */
+    private val THIRD_PERSON_ONLY = setOf("advenir", "résulter", "incomber", "urger", "échoir", "éclore", "seoir", "ensuivre")
+
+    /** Verbs only used with se, whatever the card writes: « il s'ensuit que ». */
+    private val ALWAYS_REFLEXIVE = setOf("ensuivre")
 
     private val NO_COMPOUND_TENSES = setOf("renaître")
 
@@ -134,12 +147,12 @@ object FrenchConjugator {
         "suffire", "mentir", "parler", "téléphoner",
     )
 
-    /** Defective or archaic irregulars we prefer not to guess. */
+    /**
+     * Verbs too defective to show as a table, or whose forms grammars don't agree on: « gésir » and
+     * « ouïr » live on in a few set phrases, « poindre » in « il point » and « poindra ».
+     */
     private val UNSUPPORTED = setOf(
-        "haïr", "faillir", "défaillir", "clore", "éclore", "choir", "déchoir", "échoir",
-        "gésir", "ouïr", "quérir", "traire", "abstraire", "distraire", "extraire", "soustraire",
-        "braire", "frire", "paître", "repaître", "saillir", "asservir", "bouillir", "débouillir",
-        "absoudre", "dissoudre", "foutre", "maudire", "bruire", "luire", "reluire", "poindre",
+        "gésir", "ouïr", "quérir", "braire", "saillir", "bruire", "poindre",
     )
 
     /** -eler / -eter verbs that double the consonant (appeler -> appelle, jeter -> jette). */
@@ -191,6 +204,7 @@ object FrenchConjugator {
         Regex("asseye(?![a-zé])") to "assoie",
         Regex("assey") to "assoy",
     )
+    private val ASSEOIR = setOf("asseoir", "rasseoir")
     private val ALLER_PRES = listOf("vais", "vas", "va", "allons", "allez", "vont")
     private val VENIR_PRES = listOf("viens", "viens", "vient", "venons", "venez", "viennent")
 
@@ -215,7 +229,7 @@ object FrenchConjugator {
      */
     fun alternatives(infinitive: String, tense: VerbTense, person: Int): List<String> {
         val table = conjugate(infinitive) ?: return emptyList()
-        val form = table.tenses[tense]?.getOrNull(person)?.form ?: return emptyList()
+        val form = table.tenses[tense]?.getOrNull(person)?.form?.takeIf { it.isNotBlank() } ?: return emptyList()
         val base = baseOf(infinitive)
         val out = ArrayList<String>(1)
         if (base.endsWith("ayer")) {
@@ -223,7 +237,7 @@ object FrenchConjugator {
             val stem = base.dropLast(2)
             out += form.replaceFirst(stem.dropLast(1) + "ie", stem + "e")
         }
-        if (base == "asseoir") out += ASSEOIR_IN_OI.fold(form) { text, (pattern, to) -> pattern.replace(text, to) }
+        if (base in ASSEOIR) out += ASSEOIR_IN_OI.fold(form) { text, (pattern, to) -> pattern.replace(text, to) }
         if (base == "pouvoir" && tense == VerbTense.Present && person == 0) out += form.replace("peux", "puis")
         return out.filter { it != form }.distinct()
     }
@@ -239,23 +253,34 @@ object FrenchConjugator {
         if (base.isEmpty() || ' ' in base || base in UNSUPPORTED) return emptySet()
         val raw = conjugateBase(base) ?: return emptySet()
         val forms = LinkedHashSet<String>()
+        // Every person, also of a verb whose table shows only some: a text may still use them.
         listOf(raw.present, raw.imparfait, raw.futur, raw.conditionnel, raw.subjonctif, raw.passeSimple, raw.imperatif.orEmpty())
             .forEach { forms += it }
         forms += imparfaitDuSubjonctif(raw.passeSimple)
         forms += raw.presentParticiple
         forms += raw.pastParticiple
-        // « dû », « crû » and « mû » lose their accent when they agree: « due », « crus ».
-        val agreeing = if (raw.pastParticiple.endsWith("û")) raw.pastParticiple.dropLast(1) + "u" else raw.pastParticiple
-        forms += listOf("${agreeing}e", "${agreeing}es")
-        if (!agreeing.endsWith("s") && !agreeing.endsWith("x")) forms += "${agreeing}s"
+        if (raw.pastParticiple.isNotEmpty()) forms += agreements(raw.pastParticiple)
+        // The 1990 spelling drops the circumflex of « il clôt », as Lexique writes « il éclot ».
+        if (base.endsWith("clore")) forms += raw.present.map { it.replace("ô", "o") }
         if (base.endsWith("ayer")) {
             val stem = base.dropLast(2)
             forms += forms.map { it.replaceFirst(stem.dropLast(1) + "ie", stem + "e") }
         }
-        if (base == "asseoir") forms += forms.map { form -> ASSEOIR_IN_OI.fold(form) { text, (pattern, to) -> pattern.replace(text, to) } }
+        if (base in ASSEOIR) forms += forms.map { form -> ASSEOIR_IN_OI.fold(form) { text, (pattern, to) -> pattern.replace(text, to) } }
         if (base == "pouvoir") forms += "puis"
         forms.remove("")
         return forms
+    }
+
+    /**
+     * The feminine and plurals of a past participle: « finie, finies, finis ». « dû », « crû » and « mû »
+     * lose their accent when they agree (« due », « crus »), and « absous » and « dissous » end in -oute.
+     */
+    private fun agreements(participle: String): List<String> {
+        if (participle.endsWith("ous")) return listOf(participle.dropLast(1) + "te", participle.dropLast(1) + "tes")
+        val agreeing = if (participle.endsWith("û")) participle.dropLast(1) + "u" else participle
+        val plural = if (agreeing.endsWith("s") || agreeing.endsWith("x")) emptyList() else listOf("${agreeing}s")
+        return listOf("${agreeing}e", "${agreeing}es") + plural
     }
 
     /**
@@ -292,55 +317,51 @@ object FrenchConjugator {
         if (pos == null || !pos.lowercase().startsWith("verb")) return null
         val trimmed = term.trim()
         if (trimmed.isEmpty() || "/" in trimmed || "(" in trimmed || "+" in trimmed) return null
-        val reflexive = REFLEXIVE.containsMatchIn(trimmed)
         val base = REFLEXIVE.replace(trimmed, "").trim().lowercase()
         if (base.isEmpty() || ' ' in base || base in UNSUPPORTED) return null
+        val reflexive = REFLEXIVE.containsMatchIn(trimmed) || base in ALWAYS_REFLEXIVE
 
         val raw = conjugateBase(base) ?: return null
         val aux = if (reflexive || base in ETRE_VERBS) VerbAuxiliary.Etre else VerbAuxiliary.Avoir
         val tenses = linkedMapOf<VerbTense, List<ConjugatedLine>>()
-        tenses[VerbTense.Present] = formatSimple(raw.present, reflexive, base, subjunctive = false, raw.impersonal)
-        tenses[VerbTense.PasseCompose] = formatCompound(
-            raw.pastParticiple, aux, if (aux == VerbAuxiliary.Etre) AUX_ETRE_PRES else AUX_AVOIR_PRES,
-            reflexive, base, subjunctive = false, raw.impersonal,
-        )
-        tenses[VerbTense.Imparfait] = formatSimple(raw.imparfait, reflexive, base, subjunctive = false, raw.impersonal)
-        tenses[VerbTense.FuturProche] = formatPeriphrastic(ALLER_PRES, prep = null, base, reflexive, raw.impersonal)
-        tenses[VerbTense.FuturSimple] = formatSimple(raw.futur, reflexive, base, subjunctive = false, raw.impersonal)
-        tenses[VerbTense.PlusQueParfait] = formatCompound(
-            raw.pastParticiple, aux, if (aux == VerbAuxiliary.Etre) AUX_ETRE_IMP else AUX_AVOIR_IMP,
-            reflexive, base, subjunctive = false, raw.impersonal,
-        )
-        tenses[VerbTense.Conditionnel] = formatSimple(raw.conditionnel, reflexive, base, subjunctive = false, raw.impersonal)
-        tenses[VerbTense.ConditionnelPasse] = formatCompound(
-            raw.pastParticiple, aux, if (aux == VerbAuxiliary.Etre) AUX_ETRE_COND else AUX_AVOIR_COND,
-            reflexive, base, subjunctive = false, raw.impersonal,
-        )
-        tenses[VerbTense.FuturAnterieur] = formatCompound(
-            raw.pastParticiple, aux, if (aux == VerbAuxiliary.Etre) AUX_ETRE_FUT else AUX_AVOIR_FUT,
-            reflexive, base, subjunctive = false, raw.impersonal,
-        )
-        tenses[VerbTense.Subjonctif] = formatSimple(raw.subjonctif, reflexive, base, subjunctive = true, raw.impersonal)
-        tenses[VerbTense.SubjonctifPasse] = formatCompound(
-            raw.pastParticiple, aux, if (aux == VerbAuxiliary.Etre) AUX_ETRE_SUBJ else AUX_AVOIR_SUBJ,
-            reflexive, base, subjunctive = true, raw.impersonal,
-        )
+        fun simple(tense: VerbTense, forms: List<String>, subjunctive: Boolean = false) {
+            if (forms.isNotEmpty()) tenses[tense] = formatSimple(forms, reflexive, base, subjunctive, raw.impersonal)
+        }
+        // A verb with no past participle in use (« paître », « seoir ») has no compound tenses.
+        fun compound(tense: VerbTense, avoir: List<String>, etre: List<String>, subjunctive: Boolean = false) {
+            if (raw.pastParticiple.isEmpty()) return
+            tenses[tense] = formatCompound(
+                raw.pastParticiple, aux, if (aux == VerbAuxiliary.Etre) etre else avoir,
+                reflexive, base, subjunctive, raw.impersonal,
+            )
+        }
+        // « je vais faillir » isn't said where the present isn't, nor « il va seoir ».
+        val periphrastic = raw.present.isNotEmpty() && base != "seoir"
+        simple(VerbTense.Present, raw.present)
+        compound(VerbTense.PasseCompose, AUX_AVOIR_PRES, AUX_ETRE_PRES)
+        simple(VerbTense.Imparfait, raw.imparfait)
+        if (periphrastic) tenses[VerbTense.FuturProche] = formatPeriphrastic(ALLER_PRES, prep = null, base, reflexive, raw.impersonal)
+        simple(VerbTense.FuturSimple, raw.futur)
+        compound(VerbTense.PlusQueParfait, AUX_AVOIR_IMP, AUX_ETRE_IMP)
+        simple(VerbTense.Conditionnel, raw.conditionnel)
+        compound(VerbTense.ConditionnelPasse, AUX_AVOIR_COND, AUX_ETRE_COND)
+        compound(VerbTense.FuturAnterieur, AUX_AVOIR_FUT, AUX_ETRE_FUT)
+        simple(VerbTense.Subjonctif, raw.subjonctif, subjunctive = true)
+        compound(VerbTense.SubjonctifPasse, AUX_AVOIR_SUBJ, AUX_ETRE_SUBJ, subjunctive = true)
         if (!raw.impersonal && raw.imperatif != null) {
             tenses[VerbTense.Imperatif] = formatImperatif(raw.imperatif, reflexive)
         }
-        tenses[VerbTense.PasseRecent] = formatPeriphrastic(VENIR_PRES, prep = "de", base, reflexive, raw.impersonal)
-        tenses[VerbTense.PasseSimple] = formatSimple(raw.passeSimple, reflexive, base, subjunctive = false, raw.impersonal)
-        tenses[VerbTense.PasseAnterieur] = formatCompound(
-            raw.pastParticiple, aux, if (aux == VerbAuxiliary.Etre) AUX_ETRE_PS else AUX_AVOIR_PS,
-            reflexive, base, subjunctive = false, raw.impersonal,
-        )
-        imparfaitDuSubjonctif(raw.passeSimple).takeIf { it.isNotEmpty() }?.let {
-            tenses[VerbTense.SubjonctifImparfait] = formatSimple(it, reflexive, base, subjunctive = true, raw.impersonal)
+        if (periphrastic) tenses[VerbTense.PasseRecent] = formatPeriphrastic(VENIR_PRES, prep = "de", base, reflexive, raw.impersonal)
+        simple(VerbTense.PasseSimple, raw.passeSimple)
+        compound(VerbTense.PasseAnterieur, AUX_AVOIR_PS, AUX_ETRE_PS)
+        simple(VerbTense.SubjonctifImparfait, imparfaitDuSubjonctif(raw.passeSimple), subjunctive = true)
+        compound(VerbTense.SubjonctifPlusQueParfait, AUX_AVOIR_SUBJ_IMP, AUX_ETRE_SUBJ_IMP, subjunctive = true)
+        if (base in THIRD_PERSON_ONLY) {
+            tenses.remove(VerbTense.Imperatif)
+            for ((tense, lines) in tenses) {
+                if (lines.size == 6) tenses[tense] = lines.mapIndexed { i, line -> if (i == 2 || i == 5) line else line.copy(form = "", spoken = "") }
+            }
         }
-        tenses[VerbTense.SubjonctifPlusQueParfait] = formatCompound(
-            raw.pastParticiple, aux, if (aux == VerbAuxiliary.Etre) AUX_ETRE_SUBJ_IMP else AUX_AVOIR_SUBJ_IMP,
-            reflexive, base, subjunctive = true, raw.impersonal,
-        )
 
         return VerbConjugation(
             infinitive = trimmed,
@@ -435,6 +456,8 @@ object FrenchConjugator {
         val refl = listOf("me", "te", "se", "nous", "vous", "se")
         return List(6) { i ->
             val verb = forms[i]
+            // A person the verb doesn't have: « nous » of « frire ».
+            if (verb.isBlank()) return@List ConjugatedLine(subjects[i], "", "")
             val displayForm = if (reflexive) {
                 val r = refl[i]
                 if (r.length == 2 && elides(verb, base)) "${r[0]}’$verb" else "$r $verb"
@@ -513,6 +536,7 @@ object FrenchConjugator {
         val labels = listOf("(tu)", "(nous)", "(vous)")
         val suffixes = listOf("-toi", "-nous", "-vous")
         return List(3) { i ->
+            if (forms[i].isBlank()) return@List ConjugatedLine(labels[i], "", "")
             val f = if (reflexive) "${forms[i]}${suffixes[i]}" else forms[i]
             ConjugatedLine(labels[i], f, f)
         }
@@ -616,12 +640,15 @@ object FrenchConjugator {
             subjStem = "puiss", subjPluralStem = "puiss",
             imperatif = null, pp = "pu",
         )
-        "vouloir" -> build(
-            present = listOf("veux", "veux", "veut", "voulons", "voulez", "veulent"),
-            impStem = "voul", futStem = "voudr", passeSimple = psU("voul"),
-            subjStem = "veuill", subjPluralStem = "voul",
-            imperatif = listOf("veuille", "veuillons", "veuillez"), pp = "voulu",
-        )
+        "vouloir", "revouloir" -> {
+            val p = v.removeSuffix("vouloir")
+            build(
+                present = listOf("${p}veux", "${p}veux", "${p}veut", "${p}voulons", "${p}voulez", "${p}veulent"),
+                impStem = "${p}voul", futStem = "${p}voudr", passeSimple = psU("${p}voul"),
+                subjStem = "${p}veuill", subjPluralStem = "${p}voul",
+                imperatif = listOf("${p}veuille", "${p}veuillons", "${p}veuillez"), pp = "${p}voulu",
+            )
+        }
         "savoir" -> build(
             present = listOf("sais", "sais", "sait", "savons", "savez", "savent"),
             impStem = "sav", futStem = "saur", passeSimple = psU("s"),
@@ -670,11 +697,14 @@ object FrenchConjugator {
             presentParticiple = "neigeant",
             impersonal = true,
         )
-        "boire" -> build(
-            present = listOf("bois", "bois", "boit", "buvons", "buvez", "boivent"),
-            impStem = "buv", futStem = "boir", passeSimple = psU("b"),
-            subjStem = "boiv", subjPluralStem = "buv", pp = "bu",
-        )
+        "boire", "reboire" -> {
+            val p = v.removeSuffix("boire")
+            build(
+                present = listOf("${p}bois", "${p}bois", "${p}boit", "${p}buvons", "${p}buvez", "${p}boivent"),
+                impStem = "${p}buv", futStem = "${p}boir", passeSimple = psU("${p}b"),
+                subjStem = "${p}boiv", subjPluralStem = "${p}buv", pp = "${p}bu",
+            )
+        }
         "croire" -> build(
             present = listOf("crois", "crois", "croit", "croyons", "croyez", "croient"),
             impStem = "croy", futStem = "croir", passeSimple = psU("cr"),
@@ -685,11 +715,14 @@ object FrenchConjugator {
             impStem = "mour", futStem = "mourr", passeSimple = psU("mour"),
             subjStem = "meur", subjPluralStem = "mour", pp = "mort",
         )
-        "asseoir" -> build(
-            present = listOf("assieds", "assieds", "assied", "asseyons", "asseyez", "asseyent"),
-            impStem = "assey", futStem = "assiér", passeSimple = psI("ass"),
-            subjStem = "assey", subjPluralStem = "assey", pp = "assis",
-        )
+        "asseoir", "rasseoir" -> {
+            val p = v.removeSuffix("asseoir")
+            build(
+                present = listOf("${p}assieds", "${p}assieds", "${p}assied", "${p}asseyons", "${p}asseyez", "${p}asseyent"),
+                impStem = "${p}assey", futStem = "${p}assiér", passeSimple = psI("${p}ass"),
+                subjStem = "${p}assey", subjPluralStem = "${p}assey", pp = "${p}assis",
+            )
+        }
         "résoudre" -> build(
             present = listOf("résous", "résous", "résout", "résolvons", "résolvez", "résolvent"),
             impStem = "résolv", futStem = "résoudr", passeSimple = psU("résol"),
@@ -707,6 +740,104 @@ object FrenchConjugator {
                 subjStem = "${p}envoi", subjPluralStem = "${p}envoy", pp = "${p}envoyé",
             )
         }
+        "haïr" -> build(
+            present = listOf("hais", "hais", "hait", "haïssons", "haïssez", "haïssent"),
+            impStem = "haïss", futStem = "haïr",
+            passeSimple = listOf("haïs", "haïs", "haït", "haïmes", "haïtes", "haïrent"), pp = "haï",
+        )
+        "maudire" -> build(
+            present = listOf("maudis", "maudis", "maudit", "maudissons", "maudissez", "maudissent"),
+            impStem = "maudiss", futStem = "maudir", passeSimple = psI("maud"), pp = "maudit",
+        )
+        "circoncire" -> build(
+            present = listOf("circoncis", "circoncis", "circoncit", "circoncisons", "circoncisez", "circoncisent"),
+            impStem = "circoncis", futStem = "circoncir", passeSimple = psI("circonc"), pp = "circoncis",
+        )
+        "croître" -> build(
+            present = listOf("croîs", "croîs", "croît", "croissons", "croissez", "croissent"),
+            impStem = "croiss", futStem = "croîtr",
+            // With a circumflex throughout, unlike « accroître », to tell it from « croire »: « il crût ».
+            passeSimple = listOf("crûs", "crûs", "crût", "crûmes", "crûtes", "crûrent"), pp = "crû",
+        )
+        "foutre" -> build(
+            present = listOf("fous", "fous", "fout", "foutons", "foutez", "foutent"),
+            impStem = "fout", futStem = "foutr", passeSimple = emptyList(), pp = "foutu",
+        )
+        // Only in the passé simple, the future, the conditional and the compound tenses: « j'ai failli tomber ».
+        "faillir" -> RawForms(
+            present = emptyList(),
+            imparfait = emptyList(),
+            futur = listOf("ai", "as", "a", "ons", "ez", "ont").map { "faillir$it" },
+            conditionnel = listOf("ais", "ais", "ait", "ions", "iez", "aient").map { "faillir$it" },
+            subjonctif = emptyList(),
+            passeSimple = psI("faill"),
+            imperatif = null,
+            pastParticiple = "failli",
+            presentParticiple = "faillant",
+        )
+        // « il frit », but « nous faisons frire »: no plural in the present, no imparfait or subjunctive.
+        "frire" -> RawForms(
+            present = listOf("fris", "fris", "frit", "", "", ""),
+            imparfait = emptyList(),
+            futur = listOf("ai", "as", "a", "ons", "ez", "ont").map { "frir$it" },
+            conditionnel = listOf("ais", "ais", "ait", "ions", "iez", "aient").map { "frir$it" },
+            subjonctif = emptyList(),
+            passeSimple = emptyList(),
+            imperatif = listOf("fris", "", ""),
+            pastParticiple = "frit",
+            presentParticiple = "",
+        )
+        "choir" -> RawForms(
+            // « nous choyons, vous choyez » are out of use, and spelled like « choyer ».
+            present = listOf("chois", "chois", "choit", "", "", "choient"),
+            imparfait = emptyList(),
+            futur = listOf("ai", "as", "a", "ons", "ez", "ont").map { "choir$it" },
+            conditionnel = listOf("ais", "ais", "ait", "ions", "iez", "aient").map { "choir$it" },
+            subjonctif = emptyList(),
+            passeSimple = psU("ch"),
+            imperatif = null,
+            pastParticiple = "chu",
+            presentParticiple = "",
+        )
+        "déchoir" -> RawForms(
+            present = listOf("déchois", "déchois", "déchoit", "déchoyons", "déchoyez", "déchoient"),
+            imparfait = emptyList(),
+            futur = listOf("ai", "as", "a", "ons", "ez", "ont").map { "déchoir$it" },
+            conditionnel = listOf("ais", "ais", "ait", "ions", "iez", "aient").map { "déchoir$it" },
+            subjonctif = listOf("déchoie", "déchoies", "déchoie", "déchoyions", "déchoyiez", "déchoient"),
+            passeSimple = psU("déch"),
+            imperatif = null,
+            pastParticiple = "déchu",
+            presentParticiple = "",
+        )
+        "échoir" -> build(
+            present = listOf("échois", "échois", "échoit", "échoyons", "échoyez", "échoient"),
+            impStem = "échoy", futStem = "échoir", passeSimple = psU("éch"),
+            subjStem = "échoi", subjPluralStem = "échoy", imperatif = null, pp = "échu", presPart = "échéant",
+        )
+        "seoir" -> build(
+            present = listOf("sieds", "sieds", "sied", "seyons", "seyez", "siéent"),
+            impStem = "sey", futStem = "siér", passeSimple = emptyList(),
+            subjOverride = listOf("siée", "siées", "siée", "seyions", "seyiez", "siéent"),
+            imperatif = null, pp = "",
+        )
+        // No passé simple, and « pu » belongs to falconry: no compound tenses.
+        "paître" -> build(
+            present = listOf("pais", "pais", "paît", "paissons", "paissez", "paissent"),
+            impStem = "paiss", futStem = "paîtr", passeSimple = emptyList(), pp = "",
+        )
+        // Only the infinitive and the compound tenses: « il est dépourvu de tout ».
+        "dépourvoir" -> RawForms(
+            present = emptyList(),
+            imparfait = emptyList(),
+            futur = emptyList(),
+            conditionnel = emptyList(),
+            subjonctif = emptyList(),
+            passeSimple = emptyList(),
+            imperatif = null,
+            pastParticiple = "dépourvu",
+            presentParticiple = "",
+        )
         else -> null
     }
 
@@ -782,7 +913,7 @@ object FrenchConjugator {
                 subjStem = "${p}çoiv", subjPluralStem = "${p}cev", pp = "${p}çu",
             )
         }
-        if (v == "valoir" || v == "équivaloir" || v == "prévaloir") {
+        if (v == "valoir" || v == "équivaloir" || v == "prévaloir" || v == "revaloir") {
             val p = v.removeSuffix("valoir")
             val subj = if (v == "prévaloir") "${p}val" else "${p}vaill"
             return build(
@@ -825,7 +956,7 @@ object FrenchConjugator {
                 impStem = stem, futStem = "${stem}er", passeSimple = psI(stem), pp = "${stem}i",
             )
         }
-        if (v == "assaillir" || v == "tressaillir") {
+        if (v == "assaillir" || v == "tressaillir" || v == "défaillir") {
             val stem = v.removeSuffix("ir")
             return build(
                 present = listOf("${stem}e", "${stem}es", "${stem}e", "${stem}ons", "${stem}ez", "${stem}ent"),
@@ -871,7 +1002,8 @@ object FrenchConjugator {
         }
         if (v.endsWith("uire")) {
             val stem = v.removeSuffix("re")
-            val pp = if (v == "nuire") "nui" else "${stem}t"
+            // « nui », « lui » and « relui » end without a t, unlike « conduit ».
+            val pp = if (v == "nuire" || v == "luire" || v == "reluire") stem else "${stem}t"
             return build(
                 present = listOf("${stem}s", "${stem}s", "${stem}t", "${stem}sons", "${stem}sez", "${stem}sent"),
                 impStem = "${stem}s", futStem = "${stem}r", passeSimple = psI("${stem}s"), pp = pp,
@@ -906,7 +1038,7 @@ object FrenchConjugator {
                 impStem = "${stem}v", futStem = "${stem}r", passeSimple = psI("${stem}v"), pp = "${stem}t",
             )
         }
-        if (v in setOf("lire", "élire", "relire")) {
+        if (v in setOf("lire", "élire", "relire", "réélire")) {
             val p = v.removeSuffix("lire")
             return build(
                 present = listOf("${p}lis", "${p}lis", "${p}lit", "${p}lisons", "${p}lisez", "${p}lisent"),
@@ -920,7 +1052,7 @@ object FrenchConjugator {
                 impStem = "${p}viv", futStem = "${p}vivr", passeSimple = psU("${p}véc"), pp = "${p}vécu",
             )
         }
-        if (v == "suivre" || v == "poursuivre") {
+        if (v == "suivre" || v == "poursuivre" || v == "ensuivre") {
             val p = v.removeSuffix("suivre")
             return build(
                 present = listOf("${p}suis", "${p}suis", "${p}suit", "${p}suivons", "${p}suivez", "${p}suivent"),
@@ -950,6 +1082,62 @@ object FrenchConjugator {
             return build(
                 present = listOf("${stem}s", "${stem}s", "${stem}t", "${stem}ons", "${stem}ez", "${stem}ent"),
                 impStem = stem, futStem = "${stem}r", passeSimple = psU(v.removeSuffix("ure")), pp = pp,
+            )
+        }
+        if (v == "bouillir" || v == "débouillir") {
+            val p = v.removeSuffix("bouillir")
+            return build(
+                present = listOf("${p}bous", "${p}bous", "${p}bout", "${p}bouillons", "${p}bouillez", "${p}bouillent"),
+                impStem = "${p}bouill", futStem = v, passeSimple = psI("${p}bouill"), pp = "${p}bouilli",
+            )
+        }
+        if (v == "mouvoir" || v == "émouvoir" || v == "promouvoir") {
+            val p = v.removeSuffix("mouvoir")
+            // « mû » keeps its circumflex only in the masculine singular; « ému » and « promu » have none.
+            val pp = if (p.isEmpty()) "mû" else "${p}mu"
+            return build(
+                present = listOf("${p}meus", "${p}meus", "${p}meut", "${p}mouvons", "${p}mouvez", "${p}meuvent"),
+                impStem = "${p}mouv", futStem = "${p}mouvr", passeSimple = psU("${p}m"),
+                subjStem = "${p}meuv", subjPluralStem = "${p}mouv", pp = pp,
+            )
+        }
+        if (v == "accroître" || v == "décroître") {
+            val p = v.removeSuffix("croître")
+            return build(
+                present = listOf("${p}crois", "${p}crois", "${p}croît", "${p}croissons", "${p}croissez", "${p}croissent"),
+                impStem = "${p}croiss", futStem = "${p}croîtr", passeSimple = psU("${p}cr"), pp = "${p}cru",
+            )
+        }
+        // The traire family has no passé simple or imparfait du subjonctif.
+        if (v == "traire" || v.endsWith("traire")) {
+            val p = v.removeSuffix("aire")
+            return build(
+                present = listOf("${p}ais", "${p}ais", "${p}ait", "${p}ayons", "${p}ayez", "${p}aient"),
+                impStem = "${p}ay", futStem = "${p}air", passeSimple = emptyList(),
+                subjStem = "${p}ai", subjPluralStem = "${p}ay", pp = "${p}ait",
+            )
+        }
+        // Like résoudre, but with « absous, absoute » and no passé simple in use.
+        if (v == "absoudre" || v == "dissoudre") {
+            val p = v.removeSuffix("oudre")
+            return build(
+                present = listOf("${p}ous", "${p}ous", "${p}out", "${p}olvons", "${p}olvez", "${p}olvent"),
+                impStem = "${p}olv", futStem = "${p}oudr", passeSimple = emptyList(), pp = "${p}ous",
+            )
+        }
+        // « il clôt », with no imparfait or passé simple, and an imperative only for tu.
+        if (v == "clore" || v == "éclore") {
+            val p = v.removeSuffix("clore")
+            return RawForms(
+                present = listOf("${p}clos", "${p}clos", "${p}clôt", "${p}closons", "${p}closez", "${p}closent"),
+                imparfait = emptyList(),
+                futur = listOf("ai", "as", "a", "ons", "ez", "ont").map { "${p}clor$it" },
+                conditionnel = listOf("ais", "ais", "ait", "ions", "iez", "aient").map { "${p}clor$it" },
+                subjonctif = listOf("${p}close", "${p}closes", "${p}close", "${p}closions", "${p}closiez", "${p}closent"),
+                passeSimple = emptyList(),
+                imperatif = listOf("${p}clos", "", ""),
+                pastParticiple = "${p}clos",
+                presentParticiple = "${p}closant",
             )
         }
         if (v == "vaincre" || v == "convaincre") {

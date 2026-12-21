@@ -1,5 +1,6 @@
 # The feminine shown on core and topic cards, which apply_feminines.py takes from forms.json. Written by tools/lock_deck.py --update; don't edit by hand.
 # key	term	feminine
+meilleur-better	meilleur	meilleure
 pecheur-sinner	pécheur	pécheresse
 tp-abonne	abonné	abonnée
 tp-cordonnier	cordonnier	cordonnière

@@ -615,7 +615,6 @@ lx-defouler-verb	to vent
 lx-degagement-noun	emission
 lx-degoupiller-verb	to unpin
 lx-degrafer-verb	to unclasp
-lx-degraisser-verb	to degrease
 lx-degringoler-verb	to tumble
 lx-degringoler-verb	to tank
 lx-deguerpir-verb	to flee
@@ -751,7 +750,6 @@ lx-dommageable-adj	damaging
 lx-donjon-noun	donjon
 lx-doublure-noun	body double
 lx-doublure-noun	stuntman
-lx-douer-verb	to endow
 lx-dresse-adj	erect
 lx-dresseur-noun	handler
 lx-droitier-adj	right-footed
@@ -970,6 +968,7 @@ lx-farouche-adj	unsociable
 lx-faste-adj	auspicious
 lx-fastoche-adj	easy
 lx-fastoche-adj	easy-peasy
+lx-fauche-adj	to be broke
 lx-faucheur-noun	daddy longlegs
 lx-fausser-verb	to falsify
 lx-fautif-adj	wrong
@@ -1149,7 +1148,6 @@ lx-halte-noun	halting place
 lx-happer-verb	to grab
 lx-hasarder-verb	to hazard
 lx-hausser-verb	to shrug
-lx-hebdomadaire-noun	weekly magazine
 lx-herbe-noun	marijuana
 lx-herbe-noun	ganja
 lx-hic-noun	hitch
@@ -1491,7 +1489,6 @@ lx-ouie-noun	sound hole
 lx-outrage-noun	offence
 lx-outrage-noun	contempt
 lx-outre-adj	excessive
-lx-outrer-verb	to outrage
 lx-ovule-noun	ovule
 lx-pactiser-verb	to make a pact
 lx-palet-noun	hockey puck
@@ -1562,7 +1559,6 @@ lx-perche-noun	pole-vaulting
 lx-peremption-noun	expiration
 lx-perfectionner-verb	to refine
 lx-perfectionner-verb	to hone
-lx-perimer-verb	to expire
 lx-periple-noun	journey
 lx-perler-verb	to bead
 lx-perquisitionner-verb	to carry out a search
@@ -2192,3 +2188,5 @@ lx-zipper-verb	to compress
 lx-zoner-verb	to wander around
 lx-zoner-verb	to wander about
 lx-zozo-noun	prat
+s-averer	it turns out
+valoir-le-coup	it's worth it

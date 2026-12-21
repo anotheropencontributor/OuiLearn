@@ -376,8 +376,10 @@ def main():
     # verbs: Lexique has only a few forms of most of them (bachoter: three), and a card listed here no
     # longer gets the regular forms the app makes itself (« elle bachote »).
     topics = json.loads((DECK_DIR / "topics.json").read_text(encoding="utf-8"))
+    # « s'avérer » is written "verbe pronominal" in core.json; its forms are a verb's.
+    hand = [dict(e, pos="verbe") if e.get("pos") == "verbe pronominal" else e for e in core["entries"]]
     deck["entries"] = deck["entries"] + [
-        e for e in core["entries"] + [t for t in topics["entries"] if t.get("pos") != "verbe"]
+        e for e in hand + [t for t in topics["entries"] if t.get("pos") != "verbe"]
         if e["type"] == "word" and e.get("pos") in DECK_POS and "region" not in e and " " not in e["term"]
     ]
     wanted = defaultdict(list)

@@ -513,8 +513,11 @@ class AnswerChecker(
         private val SLASHED_WORD = Regex("[^\\s/]+(?:/[^\\s/]+)+")
         private val ENGLISH_MARKS = Regex("[,;:!?\"“”()\\[\\]/]")
         private val LEADING_TO = Regex("^to ", RegexOption.IGNORE_CASE)
-        /** "A or b" with one word each side. "A hundred or so" is one answer: "so" isn't a meaning. */
-        private val EITHER = Regex("((?:(?:to|a|an|the) )?)(\\S+) or (?:(?:to|a|an|the) )?(?!so$)(\\S+)", RegexOption.IGNORE_CASE)
+        /**
+         * "A or b" with one word each side. "A hundred or so", "more or less" and "somehow or other"
+         * are one answer each: "so", "less" and "other" aren't meanings of the word.
+         */
+        private val EITHER = Regex("((?:(?:to|a|an|the) )?)(\\S+) or (?:(?:to|a|an|the) )?(?!(?:so|less|other)$)(\\S+)", RegexOption.IGNORE_CASE)
         private val ENGLISH_PLACEHOLDER = Regex("\\b(?:someone|somebody|something)(?: or (?:someone|somebody|something))?\\b(?!')", RegexOption.IGNORE_CASE)
         private val SOMEBODY = Regex("\\bsomebody")
         private val ONES = Regex("\\bone's\\b|\\boneself\\b")

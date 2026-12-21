@@ -235,7 +235,7 @@ LESSONS = [
         "Dire où l'on a mal et comprendre des conseils simples.",
         "« J'ai mal à » + the body part says where it hurts: « à la tête », « au ventre » (à + le), « aux dents » (à + les). "
         "« Je suis malade » means I'm ill. In France you'll be given « une ordonnance » (prescription) to take to « la pharmacie ».",
-        "malade mal tête ventre médecin pharmacie fièvre",
+        "malade mal:nom tête ventre médecin pharmacie fièvre",
         [
             ("J'ai mal à la tête.", "I have a headache."),
             ("J'ai mal au ventre depuis hier.", "I've had a stomach ache since yesterday."),
@@ -401,7 +401,7 @@ LESSONS = [
         "Proposer une sortie et répondre à une invitation.",
         "To suggest something casually: « Ça te dit de… ? » (Do you fancy…?), « On va… ? », « Tu veux… ? ». To decline politely, French "
         "people usually give a reason and soften it: « C'est gentil, mais je ne peux pas, je travaille ».",
-        "inviter dire vouloir pouvoir libre soir dîner désolé",
+        "inviter dire vouloir pouvoir libre soir dîner:verbe désolé",
         [
             ("Ça te dit d'aller au cinéma ce soir ?", "Do you fancy going to the cinema tonight?"),
             ("Tu veux venir dîner samedi ?", "Do you want to come for dinner on Saturday?"),
@@ -872,7 +872,7 @@ LESSONS = [
         [
             gap("___ anniversaire !", "Happy birthday!", ["Joyeux", "Bonne", "Joyeuse"], "Joyeux",
                 "« Anniversaire » is masculine, so the adjective is too: « joyeux anniversaire ». « Bon anniversaire » is just as common."),
-            gap("Bonne année et meilleurs ___ !", "Happy New Year and best wishes!", ["vœux", "souhaits", "fêtes"], "vœux",
+            gap("Bonne année et meilleurs ___ !", "Happy New Year and best wishes!", ["vœux", "désirs", "fêtes"], "vœux",
                 "« Meilleurs vœux » is the set phrase for the New Year."),
             gap("___ pour votre mariage !", "Congratulations on your wedding!", ["Félicitations", "Bonne chance", "Santé"], "Félicitations",
                 "« Félicitations » is for good news. « Bonne chance » is for something still to come, and « santé » is a toast."),

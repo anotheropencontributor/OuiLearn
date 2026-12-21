@@ -2,6 +2,8 @@
  "format": 1,
  "entries": {
   "renamed": {
+   "ca-vaut-le-coup": "valoir-le-coup",
+   "excuse-moi": "je-suis-desole",
    "fr-du-coup": "du-coup",
    "fr-poser-un-lapin": "poser-un-lapin",
    "ls-c2-figures-ce-n-est-pas-bete-ton": "ls-c1-irony-ce-n-est-pas-bete-ton",
@@ -42,6 +44,7 @@
    "lx-autochtone-adj": "lx-autochtone-noun",
    "lx-autodidacte-noun": "lx-autodidacte-adj",
    "lx-avare-noun": "lx-avare-adj",
+   "lx-averer-verb": "s-averer",
    "lx-aveugle-noun": "lx-aveugle-adj",
    "lx-barjot-adj": "lx-barjot-noun",
    "lx-base-ball-noun": "lx-baseball-noun",
@@ -342,6 +345,8 @@
    "tp-bon-appetit": "bon-appetit",
    "tp-ceci-dit": "cela-dit",
    "tp-en-avoir-marre": "en-avoir-marre",
+   "tp-etre-enceinte": "enceinte-pregnant",
+   "tp-etre-fauche": "lx-fauche-adj",
    "tp-poser-un-lapin": "poser-un-lapin",
    "tp-repas-quebec": "dejeuner-diner-souper",
    "tp-tomber-amoureux": "tomber-amoureux"

@@ -313,7 +313,7 @@ GLOSSARY_CARDS = {
     },
     "discours-methode": {
         "fort": "lx-fort-adv",
-        "présumé": "lx-presume-adj",
+        "présumé": "lx-presumer-verb",
     },
     "morale-interet": {
         "revers": "lx-revers-noun",

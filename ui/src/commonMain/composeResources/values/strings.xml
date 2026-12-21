@@ -190,6 +190,10 @@
     <string name="section_notes">Usage notes</string>
     <string name="section_conjugations">Conjugations</string>
     <string name="entry_also_verb_form">Also a verb form of %1$s</string>
+    <string name="entry_participle_adjective">Adjective: %1$s. The present participle is %2$s.</string>
+    <string name="entry_participle_noun">Noun: %1$s. The present participle is %2$s.</string>
+    <string name="entry_participle_adjective_noun">Adjective and noun: %1$s. The present participle is %2$s.</string>
+    <string name="entry_participle_from_verb">From the verb %1$s, whose present participle is %2$s.</string>
     <string name="rewards_sheet_intro">Optional points and stars earned across your daily reviews, lessons, and practice. Spaced repetition remains your main study queue.</string>
     <string name="rewards_row_reviews">Card reviews (FSRS)</string>
     <plurals name="rewards_count_reviews">
@@ -223,6 +227,7 @@
     </plurals>
     <string name="rewards_topics_none">Pick topics in Today, and reviews of their words show up here</string>
     <string name="conjugation_summary">Auxiliary: %1$s · Past participle: %2$s</string>
+    <string name="conjugation_no_compound_tenses">No compound tenses: the past participle isn’t used.</string>
     <string name="conjugation_other_forms">Other forms</string>
     <!-- French names of the forms that take no subject, shown as they are in every language, and their short English hints. -->
     <string name="verb_form_infinitif_passe" translatable="false">Infinitif passé</string>

@@ -211,6 +211,10 @@
     <string name="section_notes">Remarques d’usage</string>
     <string name="section_conjugations">Conjugaison</string>
     <string name="entry_also_verb_form">Aussi une forme verbale de %1$s</string>
+    <string name="entry_participle_adjective">Adjectif : %1$s. Le participe présent est %2$s.</string>
+    <string name="entry_participle_noun">Nom : %1$s. Le participe présent est %2$s.</string>
+    <string name="entry_participle_adjective_noun">Adjectif et nom : %1$s. Le participe présent est %2$s.</string>
+    <string name="entry_participle_from_verb">Du verbe %1$s, dont le participe présent est %2$s.</string>
     <string name="rewards_sheet_intro">Points et étoiles facultatifs gagnés au fil de vos révisions, leçons et exercices. La répétition espacée reste votre file principale.</string>
     <string name="rewards_row_reviews">Révisions de cartes (FSRS)</string>
     <plurals name="rewards_count_reviews">
@@ -251,6 +255,7 @@
     </plurals>
     <string name="rewards_topics_none">Choisissez des thèmes dans Aujourd’hui pour voir ici les révisions de leurs mots</string>
     <string name="conjugation_summary">Auxiliaire : %1$s · Participe passé : %2$s</string>
+    <string name="conjugation_no_compound_tenses">Pas de temps composés : le participe passé ne s’emploie pas.</string>
     <string name="conjugation_other_forms">Autres formes</string>
     <string name="conjugation_show">Afficher la conjugaison</string>
     <string name="conjugation_hide">Masquer la conjugaison</string>

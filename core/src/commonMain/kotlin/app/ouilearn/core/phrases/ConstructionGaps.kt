@@ -164,14 +164,14 @@ internal object ConstructionGaps {
         forms += word
         forms += verb.presentParticiple
         val participle = verb.pastParticiple
-        forms += listOf(participle, participle + "e", participle + "s", participle + "es")
-        verb.tenses.values.flatten().forEach { line -> line.form.split(' ').lastOrNull()?.let { forms += it.lowercase().replace('’', '\'') } }
+        if (participle.isNotEmpty()) forms += listOf(participle, participle + "e", participle + "s", participle + "es")
+        verb.tenses.values.flatten().forEach { line -> line.form.split(' ').lastOrNull()?.takeIf { it.isNotBlank() }?.let { forms += it.lowercase().replace('’', '\'') } }
         return forms
     }
 
     /**
-     * The infinitive and the past participle of a verb the conjugator leaves out (« faillir »,
-     * « failli »): enough for the compound tenses these constructions are mostly used in.
+     * The infinitive and the past participle of a verb the conjugator leaves out (« ouïr »,
+     * « ouï »): enough for the compound tenses these constructions are mostly used in.
      */
     private fun participles(word: String): Set<String>? {
         val stem = word.dropLast(2)

@@ -237,12 +237,14 @@ private fun LessonPage(
                 if (lesson != null) {
                     val label = stringResource(if (ui.done) Res.string.lessons_mark_not_done else Res.string.lessons_mark_done)
                     BarButton(label, if (ui.done) "checkmark.circle.fill" else "checkmark.circle", onClick = { vm.mark(!ui.done) }, on = ui.done) {
-                        IconToggleButton(checked = ui.done, onCheckedChange = { vm.mark(it) }) {
-                            Icon(
-                                if (ui.done) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                                contentDescription = label,
-                                tint = if (ui.done) MaterialTheme.colorScheme.primary else LocalContentColor.current,
-                            )
+                        Tip(label) {
+                            IconToggleButton(checked = ui.done, onCheckedChange = { vm.mark(it) }) {
+                                Icon(
+                                    if (ui.done) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                                    contentDescription = label,
+                                    tint = if (ui.done) MaterialTheme.colorScheme.primary else LocalContentColor.current,
+                                )
+                            }
                         }
                     }
                 }
@@ -520,7 +522,7 @@ private fun LessonOverview(
         OverviewSection(stringResource(Res.string.lesson_words)) {
             val known = ui.words.count { it.known }
             OverviewGroup {
-                OverviewProgress(known.toFloat() / ui.words.size, pluralStringResource(Res.plurals.lessons_known_words, ui.words.size, known, ui.words.size))
+                OverviewProgress(known.toFloat() / ui.words.size, pluralStringResource(Res.plurals.lessons_known_words, known, known, ui.words.size))
                 WordsButton(ui, onLearnWords)
             }
         }
@@ -619,6 +621,7 @@ private fun FinishedPage(
                     stringResource(if (score.correct >= total) Res.string.mistakes_score_perfect else Res.string.lesson_finished_body),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
                 )
                 if (score.stars < Lessons.DONE_STARS && !ui.done) {
                     Text(

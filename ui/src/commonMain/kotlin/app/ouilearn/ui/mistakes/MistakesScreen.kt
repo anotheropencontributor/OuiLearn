@@ -222,7 +222,7 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
                     Modifier.fillMaxSize().verticalScroll(cueScroll).padding(horizontal = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Text(m.shownTitle(), style = MaterialTheme.typography.headlineSmall)
+                    Text(m.shownTitle(), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                     val show: @Composable (String) -> String = { if (m.verbatim) it else fr(it) }
                     Text(show(m.explanation), style = MaterialTheme.typography.bodyLarge)
                     if (m.examples.isNotEmpty()) {
@@ -235,7 +235,7 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
                                     en(ex.en),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(start = 28.dp),
+                                    modifier = Modifier.padding(start = 32.dp),
                                 )
                             }
                         }

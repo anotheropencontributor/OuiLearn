@@ -82,12 +82,14 @@ fun RewardsButton() {
     var open by rememberSaveable { mutableStateOf(false) }
     val label = stringResource(Res.string.stats_rewards_title)
     BarButton(label, "trophy", onClick = { open = true }) {
-        IconButton(onClick = { open = true }) {
-            Icon(
-                Icons.Outlined.EmojiEvents,
-                contentDescription = label,
-                tint = MaterialTheme.colorScheme.primary,
-            )
+        Tip(label) {
+            IconButton(onClick = { open = true }) {
+                Icon(
+                    Icons.Outlined.EmojiEvents,
+                    contentDescription = label,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
     }
     if (open) RewardsBreakdownSheet(onDismiss = { open = false })

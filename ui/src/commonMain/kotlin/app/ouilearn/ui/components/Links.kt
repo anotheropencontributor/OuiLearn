@@ -291,12 +291,14 @@ fun InfoButton(info: FeatureInfo, tint: Color = Color.Unspecified) {
     var open by rememberSaveable { mutableStateOf(false) }
     val label = stringResource(Res.string.info_about, stringResource(info.title))
     BarButton(label, "info.circle", onClick = { open = true }) {
-        IconButton(onClick = { open = true }) {
-            Icon(
-                Icons.Outlined.Info,
-                contentDescription = label,
-                tint = if (tint == Color.Unspecified) MaterialTheme.colorScheme.onSurfaceVariant else tint,
-            )
+        Tip(label) {
+            IconButton(onClick = { open = true }) {
+                Icon(
+                    Icons.Outlined.Info,
+                    contentDescription = label,
+                    tint = if (tint == Color.Unspecified) MaterialTheme.colorScheme.onSurfaceVariant else tint,
+                )
+            }
         }
     }
     if (open) InfoSheet(info, onDismiss = { open = false })
@@ -309,12 +311,14 @@ fun TextInfoButton(title: String, body: List<String>) {
     var open by rememberSaveable { mutableStateOf(false) }
     val label = stringResource(Res.string.info_about, title)
     BarButton(label, "info.circle", onClick = { open = true }) {
-        IconButton(onClick = { open = true }) {
-            Icon(
-                Icons.Outlined.Info,
-                contentDescription = label,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        Tip(label) {
+            IconButton(onClick = { open = true }) {
+                Icon(
+                    Icons.Outlined.Info,
+                    contentDescription = label,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
     if (open) {

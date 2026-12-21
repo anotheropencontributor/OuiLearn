@@ -101,12 +101,11 @@ fun ReminderTimesRow(
                         },
                     )
                     if (times.size > 1) {
-                        IconButton(onClick = { onRemove(index) }) {
-                            Icon(
-                                Icons.Outlined.Close,
-                                contentDescription = "${stringResource(Res.string.reminder_remove)} $formatted",
-                                modifier = Modifier.size(18.dp),
-                            )
+                        val remove = "${stringResource(Res.string.reminder_remove)} $formatted"
+                        Tip(remove) {
+                            IconButton(onClick = { onRemove(index) }) {
+                                Icon(Icons.Outlined.Close, contentDescription = remove, modifier = Modifier.size(18.dp))
+                            }
                         }
                     }
                 }
@@ -153,13 +152,11 @@ fun ReminderTimeDialog(
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = { useKeyboard = !useKeyboard }) {
-                    Icon(
-                        if (useKeyboard) Icons.Outlined.Schedule else Icons.Outlined.Keyboard,
-                        contentDescription = stringResource(
-                            if (useKeyboard) Res.string.reminder_use_dial else Res.string.reminder_use_keyboard,
-                        ),
-                    )
+                val switch = stringResource(if (useKeyboard) Res.string.reminder_use_dial else Res.string.reminder_use_keyboard)
+                Tip(switch) {
+                    IconButton(onClick = { useKeyboard = !useKeyboard }) {
+                        Icon(if (useKeyboard) Icons.Outlined.Schedule else Icons.Outlined.Keyboard, contentDescription = switch)
+                    }
                 }
             }
         },

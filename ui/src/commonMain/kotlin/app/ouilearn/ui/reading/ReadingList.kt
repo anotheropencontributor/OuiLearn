@@ -143,6 +143,7 @@ import app.ouilearn.ui.res.reading_next_up
 import app.ouilearn.ui.res.reading_no_match
 import app.ouilearn.ui.res.reading_page_of
 import app.ouilearn.ui.res.reading_pages
+import app.ouilearn.ui.res.reading_read
 import app.ouilearn.ui.res.reading_search
 import app.ouilearn.ui.res.reading_search_every_level
 import app.ouilearn.ui.res.reading_sort
@@ -572,16 +573,18 @@ internal fun ReadingCard(
             }
             val title = fr(text.title)
             val markLabel = stringResource(if (read) Res.string.reading_mark_unread_named else Res.string.reading_mark_read_named, title)
-            IconToggleButton(
-                checked = read,
-                onCheckedChange = onMarkRead,
-                modifier = Modifier.padding(end = 4.dp).semantics { contentDescription = markLabel },
-            ) {
-                Icon(
-                    if (read) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                    contentDescription = null,
-                    tint = if (read) colors.primary else colors.outline,
-                )
+            Tip(stringResource(Res.string.reading_read)) {
+                IconToggleButton(
+                    checked = read,
+                    onCheckedChange = onMarkRead,
+                    modifier = Modifier.padding(end = 4.dp).semantics { contentDescription = markLabel },
+                ) {
+                    Icon(
+                        if (read) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                        contentDescription = null,
+                        tint = if (read) colors.primary else colors.outline,
+                    )
+                }
             }
         }
     }

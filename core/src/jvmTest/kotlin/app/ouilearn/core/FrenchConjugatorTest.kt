@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.core.text.EnglishVerbGloss
 import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.ParticipleWords
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbForm
 import app.ouilearn.core.text.VerbTense
@@ -322,6 +323,32 @@ class FrenchConjugatorTest {
         assertTrue(FrenchConjugator.wordForms("échoir").containsAll(listOf("échoit", "échut", "échût", "échoirait")))
         assertTrue(FrenchConjugator.wordForms("rasseoir").containsAll(listOf("rasseyaient", "rassirent", "rassoient", "rassoyait")))
         assertTrue(FrenchConjugator.wordForms("ensuivre").contains("ensuivies"))
+    }
+
+    @Test
+    fun participleWordsAreCardsSpelledUnlikeTheParticiple() {
+        val deckDir = generateSequence(File("").canonicalFile) { it.parentFile }
+            .map { File(it, "app/src/main/assets/deck") }
+            .first { File(it, "forms.json").isFile }
+        val cards = listOf("core.json", "frequency.json", "topics.json").flatMap { name ->
+            DeckParser.parse(File(deckDir, name).readText()).entries
+        }.associateBy { it.id }
+        for ((verbId, wordIds) in ParticipleWords.all) {
+            val verb = assertNotNull(cards[verbId], verbId)
+            assertTrue(verb.pos.orEmpty().startsWith("verb"), verbId)
+            val participle = assertNotNull(FrenchConjugator.conjugate(verb.term, verb.pos)).presentParticiple
+            assertTrue(participle.isNotEmpty(), verbId)
+            assertEquals(1, wordIds.map { cards.getValue(it).term }.distinct().size, verbId)
+            for (wordId in wordIds) {
+                val word = assertNotNull(cards[wordId], wordId)
+                assertTrue(word.pos in setOf("adjectif", "nom"), wordId)
+                assertTrue(word.term != participle && word.term.endsWith("nt"), "$wordId: ${word.term}, $participle")
+                assertEquals(verbId, ParticipleWords.verbOf(wordId))
+            }
+        }
+        assertEquals(listOf("lx-fatigant-adj"), ParticipleWords.wordsOf("lx-fatiguer-verb"))
+        assertEquals("sachant", FrenchConjugator.conjugate("savoir", "verbe")?.presentParticiple)
+        assertNull(ParticipleWords.verbOf("lx-violent-adj"))
     }
 
     @Test

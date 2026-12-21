@@ -23,6 +23,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Conjugation can ask reflexive verbs whose meaning names the verb itself, such as « se cabrer » and « se targuer ».
 - Fixed some inaccuracies in the lessons, including a few exercises that marked a correct answer wrong.
 - Verb pages and Conjugation now know the irregular verbs that were missing, such as « croître », « maudire », « émouvoir », « distraire », and « rasseoir », and a tap on their forms in a text opens the verb. Verbs that lack some forms, such as « faillir », « frire », and « clore », show only the tenses and persons French uses, and Conjugation asks only those.
+- A verb's page names its adjective or noun when it is spelled differently from the present participle, such as « fatigant » for « fatiguer » (present participle « fatiguant »), and opens its card. The adjective's or noun's page links back to the verb.
 
 ## 1.1.0 (versionCode 24)
 

@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.entry
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -59,7 +60,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -69,6 +72,8 @@ import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.ParticipleWords
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
@@ -82,6 +87,7 @@ import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.LinkKind
@@ -120,6 +126,10 @@ import app.ouilearn.ui.res.entry_excluded_included
 import app.ouilearn.ui.res.entry_excluded_paused
 import app.ouilearn.ui.res.entry_flags_help
 import app.ouilearn.ui.res.entry_include_word
+import app.ouilearn.ui.res.entry_participle_adjective
+import app.ouilearn.ui.res.entry_participle_adjective_noun
+import app.ouilearn.ui.res.entry_participle_from_verb
+import app.ouilearn.ui.res.entry_participle_noun
 import app.ouilearn.ui.res.entry_reset
 import app.ouilearn.ui.res.entry_reset_body
 import app.ouilearn.ui.res.entry_reset_title
@@ -155,6 +165,13 @@ data class EntryLink(val kind: LinkKind, val id: String, val title: String, val 
 
 data class EntryUi(val entry: Entry?, val cards: List<CardEntity>, val settings: Settings, val note: String?)
 
+/**
+ * A card made from a verb's present participle but spelled differently from it, or the verb it is
+ * made from: on « fatiguer », the adjective « fatigant »; on « fatigant », the verb « fatiguer ».
+ * [linkId] is the card the row opens, [term] the word it shows, [participle] the verb's present participle.
+ */
+data class ParticipleLink(val linkId: String, val term: String, val adjective: Boolean, val noun: Boolean, val participle: String, val toVerb: Boolean)
+
 class EntryViewModel(
     private val content: ContentRepository,
     private val deck: DeckRepository,
@@ -183,6 +200,9 @@ class EntryViewModel(
     private val _verbHomographs = MutableStateFlow<List<app.ouilearn.core.text.MarkWord>>(emptyList())
     val verbHomographs: StateFlow<List<app.ouilearn.core.text.MarkWord>> = _verbHomographs.asStateFlow()
 
+    private val _participleLink = MutableStateFlow<ParticipleLink?>(null)
+    val participleLink: StateFlow<ParticipleLink?> = _participleLink.asStateFlow()
+
     private var deleted = false
 
     init {
@@ -205,12 +225,31 @@ class EntryViewModel(
                 emptyList()
             }
             _verbHomographs.value = homographs
+            _participleLink.value = participleLink(entry)
             val used = deck.textUses().of(id).toSet()
             val texts = reading.filter { it.id in used }
             _links.value = lessons.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) } +
                 situations.map { EntryLink(LinkKind.Situation, it.id, it.title, it.titleFr) } +
                 texts.map { EntryLink(LinkKind.Reading, it.id, it.title, it.title) }
         }
+    }
+
+    private suspend fun participleLink(entry: Entry): ParticipleLink? {
+        val words = ParticipleWords.wordsOf(entry.id).mapNotNull { deck.get(it) }
+        if (words.isNotEmpty()) {
+            val participle = FrenchConjugator.conjugate(entry.term, entry.pos)?.presentParticiple ?: return null
+            return ParticipleLink(
+                linkId = words.first().id,
+                term = words.first().term,
+                adjective = words.any { it.pos == "adjectif" },
+                noun = words.any { it.pos == "nom" },
+                participle = participle,
+                toVerb = false,
+            )
+        }
+        val verb = ParticipleWords.verbOf(entry.id)?.let { deck.get(it) } ?: return null
+        val participle = FrenchConjugator.conjugate(verb.term, verb.pos)?.presentParticiple ?: return null
+        return ParticipleLink(verb.id, verb.term, adjective = false, noun = false, participle = participle, toVerb = true)
     }
 
     /** Puts the word at the front of the new cards. */
@@ -277,6 +316,7 @@ private fun EntryPage(
     val ui by vm.state.collectAsStateWithLifecycle()
     val links by vm.links.collectAsStateWithLifecycle()
     val verbHomographs by vm.verbHomographs.collectAsStateWithLifecycle()
+    val participleLink by vm.participleLink.collectAsStateWithLifecycle()
     val french = frenchUi()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
@@ -371,6 +411,7 @@ private fun EntryPage(
                                 }
                             }
                             EntryDetails(entry, state.settings, { vm.speak(it) })
+                            participleLink?.let { link -> ParticipleRow(link) { onOpenLink(AppLink(LinkKind.Word, link.linkId, link.term)) } }
                             val headTerm = entry.termFor(state.settings.region)
                             val conjugation = remember(headTerm, entry.pos) {
                                 app.ouilearn.core.text.FrenchConjugator.conjugate(headTerm, entry.pos)
@@ -619,4 +660,36 @@ private fun SectionTitle(text: String) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(top = 8.dp).semantics { heading() },
     )
+}
+
+/**
+ * « Adjective: fatigant. The present participle is fatiguant. » on a verb's page, or the verb on its
+ * adjective's page. The whole row opens the other card.
+ */
+@Composable
+private fun ParticipleRow(link: ParticipleLink, onOpen: () -> Unit) {
+    val text = when {
+        link.toVerb -> stringResource(Res.string.entry_participle_from_verb, link.term, link.participle)
+        link.adjective && link.noun -> stringResource(Res.string.entry_participle_adjective_noun, link.term, link.participle)
+        link.noun -> stringResource(Res.string.entry_participle_noun, link.term, link.participle)
+        else -> stringResource(Res.string.entry_participle_adjective, link.term, link.participle)
+    }
+    val presses = remember { MutableInteractionSource() }
+    androidx.compose.material3.Surface(
+        onClick = onOpen,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.medium,
+        interactionSource = presses,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { role = Role.Button },
+    ) {
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            Chevron(Modifier.padding(start = 8.dp), presses = presses)
+        }
+    }
 }

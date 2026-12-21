@@ -122,10 +122,11 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Somewhere else in the app that goes with what the learner is looking at. The last five open a
- * trainer: [AppLink.id] holds the tenses (Conjugation) or the cards to ask first (phrase trainers).
+ * Somewhere else in the app that goes with what the learner is looking at. Conjugation to
+ * LinkingWords open a trainer: [AppLink.id] holds the tenses (Conjugation) or the cards to ask first
+ * (phrase trainers). Word opens the card [AppLink.id].
  */
-enum class LinkKind { Lesson, Situation, Mistake, Reading, Topic, Conjugation, Gender, Expressions, Constructions, LinkingWords }
+enum class LinkKind { Lesson, Situation, Mistake, Reading, Topic, Conjugation, Gender, Expressions, Constructions, LinkingWords, Word }
 
 /** [asWritten] keeps the label as the deck has it, for the one title that shows both regions' punctuation. */
 data class AppLink(val kind: LinkKind, val id: String, val label: String, val asWritten: Boolean = false)
@@ -156,6 +157,7 @@ fun RelatedLinks(title: String, links: List<AppLink>, onOpen: (AppLink) -> Unit,
                                 LinkKind.Expressions -> Icons.Outlined.FormatQuote
                                 LinkKind.Constructions -> Icons.Outlined.Extension
                                 LinkKind.LinkingWords -> Icons.Outlined.Link
+                                LinkKind.Word -> Icons.Outlined.Translate
                             },
                             contentDescription = null,
                             modifier = Modifier.size(AssistChipDefaults.IconSize),

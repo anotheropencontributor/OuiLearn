@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 35,
+ "version": 36,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -5761,7 +5761,7 @@
    "id": "un-one",
    "type": "word",
    "level": "A1",
-   "rank": 1212,
+   "rank": 2,
    "term": "un",
    "en": [
     "one"
@@ -5789,7 +5789,7 @@
    "id": "deux",
    "type": "word",
    "level": "A1",
-   "rank": 55,
+   "rank": 4,
    "term": "deux",
    "en": [
     "two"
@@ -5810,7 +5810,7 @@
    "id": "trois",
    "type": "word",
    "level": "A1",
-   "rank": 169,
+   "rank": 6,
    "term": "trois",
    "en": [
     "three"
@@ -5831,7 +5831,7 @@
    "id": "quatre",
    "type": "word",
    "level": "A1",
-   "rank": 435,
+   "rank": 8,
    "term": "quatre",
    "en": [
     "four"
@@ -5851,7 +5851,7 @@
    "id": "cinq",
    "type": "word",
    "level": "A1",
-   "rank": 404,
+   "rank": 10,
    "term": "cinq",
    "en": [
     "five"
@@ -5872,7 +5872,7 @@
    "id": "six",
    "type": "word",
    "level": "A1",
-   "rank": 497,
+   "rank": 12,
    "term": "six",
    "en": [
     "six"
@@ -5893,7 +5893,7 @@
    "id": "sept",
    "type": "word",
    "level": "A1",
-   "rank": 1015,
+   "rank": 14,
    "term": "sept",
    "en": [
     "seven"
@@ -5914,7 +5914,7 @@
    "id": "huit",
    "type": "word",
    "level": "A1",
-   "rank": 1061,
+   "rank": 16,
    "term": "huit",
    "en": [
     "eight"
@@ -5935,7 +5935,7 @@
    "id": "neuf-nine",
    "type": "word",
    "level": "A1",
-   "rank": 1614,
+   "rank": 18,
    "term": "neuf",
    "en": [
     "nine"
@@ -5956,7 +5956,7 @@
    "id": "dix",
    "type": "word",
    "level": "A1",
-   "rank": 623,
+   "rank": 20,
    "term": "dix",
    "en": [
     "ten"
@@ -5977,7 +5977,7 @@
    "id": "onze",
    "type": "word",
    "level": "A1",
-   "rank": 4417,
+   "rank": 22,
    "term": "onze",
    "en": [
     "eleven"
@@ -5998,7 +5998,7 @@
    "id": "douze",
    "type": "word",
    "level": "A1",
-   "rank": 3047,
+   "rank": 24,
    "term": "douze",
    "en": [
     "twelve"
@@ -6019,7 +6019,7 @@
    "id": "treize",
    "type": "word",
    "level": "A1",
-   "rank": 6627,
+   "rank": 26,
    "term": "treize",
    "en": [
     "thirteen"
@@ -6039,7 +6039,7 @@
    "id": "quatorze",
    "type": "word",
    "level": "A1",
-   "rank": 6769,
+   "rank": 28,
    "term": "quatorze",
    "en": [
     "fourteen"
@@ -6059,7 +6059,7 @@
    "id": "quinze",
    "type": "word",
    "level": "A1",
-   "rank": 3215,
+   "rank": 30,
    "term": "quinze",
    "en": [
     "fifteen"
@@ -6080,7 +6080,7 @@
    "id": "seize",
    "type": "word",
    "level": "A1",
-   "rank": 6115,
+   "rank": 32,
    "term": "seize",
    "en": [
     "sixteen"
@@ -6101,7 +6101,7 @@
    "id": "dix-sept",
    "type": "word",
    "level": "A1",
-   "rank": 8615,
+   "rank": 34,
    "term": "dix-sept",
    "en": [
     "seventeen"
@@ -6122,7 +6122,7 @@
    "id": "dix-huit",
    "type": "word",
    "level": "A1",
-   "rank": 7869,
+   "rank": 36,
    "term": "dix-huit",
    "en": [
     "eighteen"
@@ -6143,7 +6143,7 @@
    "id": "dix-neuf",
    "type": "word",
    "level": "A1",
-   "rank": 11391,
+   "rank": 38,
    "term": "dix-neuf",
    "en": [
     "nineteen"
@@ -6164,7 +6164,7 @@
    "id": "vingt",
    "type": "word",
    "level": "A1",
-   "rank": 2316,
+   "rank": 40,
    "term": "vingt",
    "en": [
     "twenty"
@@ -6185,7 +6185,7 @@
    "id": "trente",
    "type": "word",
    "level": "A1",
-   "rank": 3434,
+   "rank": 42,
    "term": "trente",
    "en": [
     "thirty"
@@ -6206,7 +6206,7 @@
    "id": "quarante",
    "type": "word",
    "level": "A1",
-   "rank": 5729,
+   "rank": 44,
    "term": "quarante",
    "en": [
     "forty"
@@ -6226,7 +6226,7 @@
    "id": "cinquante",
    "type": "word",
    "level": "A1",
-   "rank": 4529,
+   "rank": 46,
    "term": "cinquante",
    "en": [
     "fifty"
@@ -6246,7 +6246,7 @@
    "id": "soixante",
    "type": "word",
    "level": "A1",
-   "rank": 8076,
+   "rank": 48,
    "term": "soixante",
    "en": [
     "sixty"
@@ -6267,7 +6267,7 @@
    "id": "soixante-dix",
    "type": "word",
    "level": "A1",
-   "rank": 14887,
+   "rank": 50,
    "term": "soixante-dix",
    "en": [
     "seventy"
@@ -6288,7 +6288,7 @@
    "id": "quatre-vingts",
    "type": "word",
    "level": "A1",
-   "rank": 17625,
+   "rank": 52,
    "term": "quatre-vingts",
    "en": [
     "eighty"
@@ -6309,7 +6309,7 @@
    "id": "quatre-vingt-dix",
    "type": "word",
    "level": "A1",
-   "rank": 20309,
+   "rank": 54,
    "term": "quatre-vingt-dix",
    "en": [
     "ninety"
@@ -6330,7 +6330,7 @@
    "id": "cent-hundred",
    "type": "word",
    "level": "A1",
-   "rank": 1794,
+   "rank": 56,
    "term": "cent",
    "en": [
     "a hundred"
@@ -6356,7 +6356,7 @@
    "id": "mille-thousand",
    "type": "word",
    "level": "A1",
-   "rank": 1535,
+   "rank": 58,
    "term": "mille",
    "en": [
     "a thousand"
@@ -8630,6 +8630,7 @@
    "id": "bonjour",
    "type": "expression",
    "level": "A1",
+   "rank": 1,
    "term": "bonjour",
    "en": [
     "hello",
@@ -8662,6 +8663,7 @@
    "id": "salut",
    "type": "expression",
    "level": "A1",
+   "rank": 9,
    "term": "salut",
    "en": [
     "hi",
@@ -8697,6 +8699,7 @@
    "id": "bonsoir",
    "type": "expression",
    "level": "A1",
+   "rank": 23,
    "term": "bonsoir",
    "en": [
     "good evening"
@@ -8716,6 +8719,7 @@
    "id": "au-revoir",
    "type": "expression",
    "level": "A1",
+   "rank": 7,
    "term": "au revoir",
    "en": [
     "goodbye"
@@ -8758,6 +8762,7 @@
    "id": "a-bientot",
    "type": "expression",
    "level": "A1",
+   "rank": 49,
    "term": "à bientôt",
    "en": [
     "see you soon"
@@ -8797,6 +8802,7 @@
    "id": "bonne-journee",
    "type": "expression",
    "level": "A1",
+   "rank": 51,
    "term": "bonne journée",
    "en": [
     "have a nice day"
@@ -8827,6 +8833,7 @@
    "id": "comment-ca-va",
    "type": "expression",
    "level": "A1",
+   "rank": 13,
    "term": "comment ça va ?",
    "en": [
     "how are you?",
@@ -8869,6 +8876,7 @@
    "id": "ca-va-bien",
    "type": "expression",
    "level": "A1",
+   "rank": 15,
    "term": "ça va bien, merci",
    "en": [
     "I'm fine, thanks"
@@ -8920,6 +8928,7 @@
    "id": "je-m-appelle",
    "type": "expression",
    "level": "A1",
+   "rank": 11,
    "term": "je m'appelle…",
    "en": [
     "my name is…"
@@ -8948,6 +8957,7 @@
    "id": "enchante",
    "type": "expression",
    "level": "A1",
+   "rank": 25,
    "term": "enchanté(e)",
    "en": [
     "nice to meet you"
@@ -8977,6 +8987,7 @@
    "id": "s-il-vous-plait",
    "type": "expression",
    "level": "A1",
+   "rank": 5,
    "term": "s'il vous plaît / s'il te plaît",
    "en": [
     "please"
@@ -8997,6 +9008,7 @@
    "id": "merci",
    "type": "expression",
    "level": "A1",
+   "rank": 3,
    "term": "merci",
    "en": [
     "thank you",
@@ -9034,6 +9046,7 @@
    "id": "de-rien",
    "type": "expression",
    "level": "A1",
+   "rank": 21,
    "term": "de rien",
    "en": [
     "you're welcome"
@@ -9075,6 +9088,7 @@
    "id": "excusez-moi",
    "type": "expression",
    "level": "A1",
+   "rank": 17,
    "term": "excusez-moi",
    "en": [
     "excuse me",
@@ -9109,6 +9123,7 @@
    "id": "tu-ou-vous",
    "type": "expression",
    "level": "A1",
+   "rank": 31,
    "term": "tu / vous",
    "en": [
     "you (informal) / you (formal or plural)"
@@ -9132,6 +9147,7 @@
    "id": "je-ne-comprends-pas",
    "type": "expression",
    "level": "A1",
+   "rank": 19,
    "term": "je ne comprends pas",
    "en": [
     "I don't understand"
@@ -9173,6 +9189,7 @@
    "id": "pouvez-vous-repeter",
    "type": "expression",
    "level": "A1",
+   "rank": 45,
    "term": "pouvez-vous répéter, s'il vous plaît ?",
    "en": [
     "could you repeat that, please?"
@@ -9209,6 +9226,7 @@
    "id": "comment-dit-on",
    "type": "expression",
    "level": "A1",
+   "rank": 47,
    "term": "comment dit-on… en français ?",
    "en": [
     "how do you say… in French?"
@@ -9237,6 +9255,7 @@
    "id": "parlez-vous-anglais",
    "type": "expression",
    "level": "A1",
+   "rank": 39,
    "term": "vous parlez anglais ?",
    "en": [
     "do you speak English?"
@@ -9265,6 +9284,7 @@
    "id": "ou-est",
    "type": "expression",
    "level": "A1",
+   "rank": 29,
    "term": "où est… ? / où sont… ?",
    "en": [
     "where is…? / where are…?"
@@ -9296,6 +9316,7 @@
    "id": "combien-ca-coute",
    "type": "expression",
    "level": "A1",
+   "rank": 33,
    "term": "combien ça coûte ?",
    "en": [
     "how much is it?"
@@ -9330,6 +9351,7 @@
    "id": "je-voudrais",
    "type": "expression",
    "level": "A1",
+   "rank": 27,
    "term": "je voudrais…",
    "en": [
     "I would like…"
@@ -9368,6 +9390,7 @@
    "id": "l-addition",
    "type": "expression",
    "level": "A1",
+   "rank": 53,
    "term": "l'addition, s'il vous plaît",
    "en": [
     "the bill, please",
@@ -9400,6 +9423,7 @@
    "id": "il-y-a",
    "type": "construction",
    "level": "A1",
+   "rank": 41,
    "term": "il y a",
    "en": [
     "there is",
@@ -9461,6 +9485,7 @@
    "id": "est-ce-que",
    "type": "construction",
    "level": "A1",
+   "rank": 35,
    "term": "est-ce que… ?",
    "en": [
     "(turns a sentence into a yes/no question)"
@@ -9498,6 +9523,7 @@
    "id": "d-accord",
    "type": "expression",
    "level": "A1",
+   "rank": 37,
    "term": "d'accord",
    "en": [
     "OK",
@@ -9541,6 +9567,7 @@
    "id": "je-suis-desole",
    "type": "expression",
    "level": "A1",
+   "rank": 43,
    "term": "je suis désolé(e)",
    "en": [
     "I'm sorry"
@@ -14244,6 +14271,7 @@
    "id": "bien-sur",
    "type": "expression",
    "level": "A1",
+   "rank": 55,
    "term": "bien sûr",
    "en": [
     "of course"
@@ -17883,6 +17911,7 @@
    "id": "a-quelle-heure",
    "type": "expression",
    "level": "A1",
+   "rank": 57,
    "term": "à quelle heure ?",
    "en": [
     "(at) what time?"

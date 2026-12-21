@@ -18,6 +18,7 @@ import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.ExerciseType
@@ -239,6 +240,17 @@ class BundledDeckTest {
         val checker = AnswerChecker(requireArticle = true)
         assertEquals(Verdict.Correct, checker.checkFrench("un noël", noel, Region.France).verdict)
         assertEquals(Verdict.MissingArticle, checker.checkFrench("Noël", noel, Region.France).verdict)
+    }
+
+    /** Ranked core cards come first among new ones, so ranks on the numbers alone would hold « bonjour » back for weeks. */
+    @Test
+    fun theNumbersTakeTurnsWithTheFirstPhrases() {
+        val first = all.filter { it.level == Level.A1 && it.rank != null && !it.id.startsWith("lx-") }.sortedBy { it.rank }
+        assertEquals((1..first.size).toList(), first.map { it.rank })
+        val (numbers, phrases) = first.partition { it.pos == PartOfSpeech.Numeral.french }
+        assertEquals(numbers, first.filterIndexed { i, _ -> i % 2 == 1 })
+        assertEquals(listOf("bonjour", "merci"), phrases.take(2).map { it.id })
+        assertEquals((1..20) + (30..100 step 10) + 1000, numbers.map { n -> n.accept.first { it.all(Char::isDigit) }.toInt() })
     }
 
     @Test

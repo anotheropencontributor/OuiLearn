@@ -258,6 +258,23 @@ class StudyRepository(private val db: OuiDatabase) {
     }
 
     /**
+     * How many words a session could start on the study day from [dayStart], by the same rules as
+     * [buildSession], counted up to [limit].
+     */
+    fun observeFreshCount(settings: Settings, dayStart: Long, limit: Int): Flow<Int> = db.cards().observeFreshCount(
+        directions = settings.studyDirections.map { it.name },
+        levels = settings.levels.map { it.name },
+        types = settings.types.map { it.name },
+        regions = settings.regionsToStudy.map { it.name },
+        decks = settings.decksToStudy,
+        topics = settings.topics.toList(),
+        staggered = settings.staggerDirections && settings.directions == StudyDirections.Both,
+        dayStart = dayStart,
+        sentences = settings.lessonCards,
+        limit = limit,
+    )
+
+    /**
      * How many review words are due today beyond what the daily maximum lets through. A learner who
      * has done the day's reviews can ask for them with [Extra.reviews].
      */

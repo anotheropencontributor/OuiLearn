@@ -75,6 +75,15 @@ class RoutineTest {
     }
 
     @Test
+    fun newWordsAskForNoMoreThanTheDayCanGive() {
+        val r = Routine(items = listOf(RoutineItem(RoutineKind.Reviews, 5), RoutineItem(RoutineKind.NewWords, 5)))
+        assertEquals(listOf(50, 3), r.withLinked(dailyGoal = 50, newPerDay = 10, newLeft = 3).items.map { it.target })
+        assertEquals(listOf(50, 10), r.withLinked(dailyGoal = 50, newPerDay = 10, newLeft = 30).items.map { it.target })
+        val runOut = r.withLinked(dailyGoal = 1, newPerDay = 10, newLeft = 0)
+        assertTrue(runOut.status(mapOf(RoutineKind.Reviews to 1), isoDay = 2).complete)
+    }
+
+    @Test
     fun routineIsDoneOnlyOnARoutineDayWithEveryItemMet() {
         val r = Routine(days = setOf(1, 2, 3, 4, 5), items = listOf(RoutineItem(RoutineKind.LeOuLa, 25), RoutineItem(RoutineKind.Lessons, 1)))
         val counts = mapOf(RoutineKind.LeOuLa to 30, RoutineKind.Lessons to 1)

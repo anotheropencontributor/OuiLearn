@@ -75,6 +75,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Backups of a long history need far less memory, so a phone with little of it can still make and restore them. Before, a few years of reviews could close the app while it made a backup.
 - Once every card in the levels, card types, and card sets you chose has been started, Today says so and where to add more, instead of saying that new cards come tomorrow.
 - With TalkBack, the rating buttons say in words when the card comes back ("in 3 days", not "3 d"), and which one a typed answer suggests.
+- A routine's **New words** item no longer asks for more new cards than are left, so the routine can still be done once you have started them all.
 
 ## 1.1.0 (versionCode 24)
 

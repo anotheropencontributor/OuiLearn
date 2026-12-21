@@ -1,0 +1,115 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.reminders
+
+import android.app.Application
+import android.content.Intent
+import androidx.work.Clock
+import androidx.work.Configuration
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
+import androidx.work.testing.SynchronousExecutor
+import androidx.work.testing.WorkManagerTestInitHelper
+import app.ouilearn.data.Settings
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36], application = Application::class)
+class RemindersTest {
+    private val zone = ZoneId.of("Europe/Paris")
+
+    private fun at(text: String) = LocalDateTime.parse(text).atZone(zone)
+
+    private fun ms(text: String) = at(text).toInstant().toEpochMilli()
+
+    @Test
+    fun theNextReminderIsTheNextTimeTheClockReadsIt() {
+        assertEquals(ms("2026-12-21T19:00"), Reminders.nextAt(at("2026-12-21T17:30"), 19 * 60))
+        assertEquals(ms("2026-12-22T19:00"), Reminders.nextAt(at("2026-12-21T19:00"), 19 * 60))
+        // Paris goes to summer time at 2 AM on 29 March 2026: from 7 PM to 7 PM is 23 hours.
+        assertEquals(ms("2026-03-29T19:00"), Reminders.nextAt(at("2026-03-28T19:00"), 19 * 60))
+        assertEquals(23 * 3_600_000L, ms("2026-03-29T19:00") - ms("2026-03-28T19:00"))
+    }
+
+    @Test
+    fun aDailyJobOffByTheClockChangeIsScheduledAgain() {
+        val reminder = ms("2026-03-29T19:00")
+        // 24 hours after the reminder of 28 March comes at 8 PM by the new clock.
+        assertFalse(Reminders.onTime(ms("2026-03-28T19:00") + 24 * 3_600_000L, reminder))
+        // A run a few minutes late, on another day, is left alone.
+        assertTrue(Reminders.onTime(reminder + 5 * 60_000L + 3 * 86_400_000L, reminder))
+        assertTrue(Reminders.onTime(reminder - 10 * 60_000L, reminder))
+    }
+
+    @Test
+    fun aReminderAndroidIsHoldingBackIsKept() {
+        val now = ms("2026-12-21T19:40")
+        val reminder = ms("2026-12-22T19:00")
+        // Due 40 minutes ago and not run yet: scheduling it again would move it to tomorrow.
+        assertTrue(Reminders.keep(WorkInfo.State.ENQUEUED, ms("2026-12-21T19:00"), reminder, now))
+        assertTrue(Reminders.keep(WorkInfo.State.RUNNING, ms("2026-12-21T19:00"), reminder, now))
+        // Still to come, but at the wrong hour.
+        assertFalse(Reminders.keep(WorkInfo.State.ENQUEUED, ms("2026-12-22T20:00"), reminder, now))
+        assertTrue(Reminders.keep(WorkInfo.State.ENQUEUED, ms("2026-12-22T19:05"), reminder, now))
+    }
+
+    @Test
+    fun applyingTheSettingsLeavesAnOverdueReminderInPlace() {
+        val app = RuntimeEnvironment.getApplication()
+        val clock = object : Clock {
+            var now = System.currentTimeMillis()
+
+            override fun currentTimeMillis() = now
+        }
+        val configuration = Configuration.Builder().setClock(clock).setExecutor(SynchronousExecutor()).build()
+        WorkManagerTestInitHelper.initializeTestWorkManager(app, configuration)
+        val work = WorkManager.getInstance(app)
+        val dueAt = ZonedDateTime.now(ZoneId.systemDefault()).minusMinutes(40).withSecond(0).withNano(0)
+        val minutes = dueAt.hour * 60 + dueAt.minute
+        val settings = Settings(remindersEnabled = true, reminderTimes = listOf(minutes))
+        // Scheduled a day ago, due 40 minutes ago, and Android hasn't let it run yet.
+        clock.now = System.currentTimeMillis() - 86_400_000L
+        Reminders.apply(app, settings)
+        val scheduled = work.getWorkInfosForUniqueWork("daily-reminder-$minutes").get().single()
+        clock.now = System.currentTimeMillis()
+        assertTrue(scheduled.nextScheduleTimeMillis < clock.now - 30 * 60_000L)
+        Reminders.apply(app, settings)
+        assertEquals(scheduled.id, work.getWorkInfosForUniqueWork("daily-reminder-$minutes").get().single { !it.state.isFinished }.id)
+    }
+
+    @Test
+    fun aChangeOfTimeZoneHasTheRemindersCheckedAgainAtOnce() {
+        val app = RuntimeEnvironment.getApplication()
+        WorkManagerTestInitHelper.initializeTestWorkManager(app)
+        val work = WorkManager.getInstance(app)
+        ClockChangeReceiver().onReceive(app, Intent(Intent.ACTION_BATTERY_LOW))
+        assertTrue(work.getWorkInfosForUniqueWork(Reminders.REALIGN_WORK_NAME).get().isEmpty())
+        ClockChangeReceiver().onReceive(app, Intent(Intent.ACTION_TIMEZONE_CHANGED))
+        // The test WorkManager runs it at once; here it has no app to read the settings from.
+        val queued = work.getWorkInfosForUniqueWork(Reminders.REALIGN_WORK_NAME).get().single()
+        assertTrue(queued.tags.contains(RealignWorker::class.java.name))
+        // The system sends these; no other app needs to reach the receiver.
+        val receiver = app.packageManager.getPackageInfo(app.packageName, android.content.pm.PackageManager.GET_RECEIVERS)
+            .receivers.orEmpty().single { it.name == ClockChangeReceiver::class.java.name }
+        assertFalse(receiver.exported)
+    }
+}

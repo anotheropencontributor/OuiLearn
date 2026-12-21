@@ -367,6 +367,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - With a routine, a reminder lists what is left of the day's routine, and nothing once that is done. Without one, it notifies only while the daily goal is unmet and cards are waiting.
   - `ReminderSchedule` in `data` holds the same rules for iOS, which sets its reminders ahead of time ([IOS.md](IOS.md)).
   - The app applies the setting on every start. It only schedules a job again when its time changed or it has drifted from it, after a change to or from summer time or of time zone. That way a reminder that Android runs a little late is not dropped.
+  - A daily job repeats 24 hours after its last run, so a change of the clocks, or a run Android held back, would move it until the app next started. So each reminder, once it has run, has the jobs checked against the clock a minute later (`RealignWorker`). A change of the time or the time zone does the same at once (`ClockChangeReceiver`).
 - Ways in from outside the app (`Launch.kt` in the app and in `ui`, `Shortcuts.kt` in the app):
   - `OuiLearnActivity` accepts selected text (`ACTION_PROCESS_TEXT`, the "OuiLearn" entry in Android's text-selection menu) and shared text (`ACTION_SEND`).
   - `Launch.from` turns the intent into a request. The selection is cut to its first line, stripped of quotes and punctuation, and kept under 80 characters. A shared link opens an empty search.

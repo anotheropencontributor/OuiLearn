@@ -176,4 +176,156 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "[dépendant] de beaucoup", "lx-dependre-verb", "car cette idée de propriété, dépendant de beaucoup d'idées antérieures qui n'ont pu naître que successivement, ne se forma pas tout d'un coup dans l'esprit humain",
         "« dépendant de » is read as the adjective (dependent on). Here the idea depends on many earlier ones: the verb.",
     ),
+    TapException(
+        "[arrivée] à la gare", "lx-arriver-verb", "Arrivée à la gare, elle a appelé un taxi.",
+        "First in a sentence, « Arrivée » is read as the noun « arrival ». Here it is the participle of « arriver »: once she had arrived.",
+    ),
+    TapException(
+        "la voilà [partie]", "lx-partir-verb", "Hop ! la voilà partie, la tête en avant, à travers les maquis et les buissières.",
+        "After « la », « partie » is read as the noun « part ». « La voilà partie » is the participle of « partir »: off she goes.",
+    ),
+    TapException(
+        "ivre [mort]", "lx-mort-adj", "Ses camarades disaient qu'on l'avait trouvé dans la neige, ivre mort.",
+        "With no determiner, « mort » is read as the noun « death ». « Ivre mort » is the adjective: dead drunk.",
+    ),
+    TapException(
+        "marché [droit]", "lx-droit-adv", "Il a marché droit vers le narrateur.",
+        "« droit » is read as the adjective « right ». After a verb of movement it is the adverb: straight.",
+    ),
+    TapException(
+        "si [haut] perchée", "lx-haut-adv", "Pauvrette ! de se voir si haut perchée, elle se croyait au moins aussi grande que le monde…",
+        "After « si », « haut » is read as the adjective. It says how high she is perched: the adverb.",
+    ),
+    TapException(
+        "sauté si [haut]", "lx-haut-adv", "Elle avait sauté si haut hors de l'eau, qu'elle s'était élancée sur l'herbe.",
+        "After « si », « haut » is read as the adjective. It says how high the carp jumped: the adverb.",
+    ),
+    TapException(
+        "parlé [bas]", "lx-bas-adv", "Elle a parlé bas de peur qu'on ne l'entende.",
+        "« bas » is read as the adjective « low ». After « parler » it is the adverb: quietly.",
+    ),
+    TapException(
+        "bois plus [bas]", "lx-bas-adv", "Mais je bois plus bas que vous.",
+        "After « plus », « bas » is read as the adjective. It says where the lamb drinks: the adverb, further down.",
+    ),
+    TapException(
+        "[même] sens", "lx-meme-adj", "Même sens, mais plus littéraire.",
+        "First in a sentence, « Même » is read as the adverb « even ». Before a noun it is the adjective: the same meaning.",
+    ),
+    TapException(
+        "même [sens]", "lx-sens-noun", "Même sens, mais plus littéraire.",
+        "« sens » is read as a form of « sentir ». After « même » it is the noun: meaning.",
+    ),
+    TapException(
+        "la [voyant] dans", "lx-voir-verb", "La voyant dans sa seizième année, elle voulut la mener à la cour.",
+        "After « La », « voyant » is read as the noun « seer ». Here « la » is the object of « voir »: seeing her.",
+    ),
+    TapException(
+        "la [brave] chevrette", "lx-brave-adj", "Ah ! la brave chevrette, comme elle y allait de bon cœur !",
+        "After « la », « brave » is read as the noun. It comes before the noun « chevrette »: the adjective.",
+    ),
+    TapException(
+        "comme le [montre]", "lx-montrer-verb", "Comme le montre l'exemple de la Révolution tranquille, une société peut changer vite.",
+        "After « le », « montre » is read as the noun « watch ». Here « le » is the object and « montre » the verb: as the example shows.",
+    ),
+    TapException(
+        "tabac de [rose]", "lx-rose-noun", "On fume du tabac de rose ensemble.",
+        "After « de », « rose » is read as the adjective « pink ». It is the flower: rose tobacco.",
+    ),
+    TapException(
+        "et [demeure] égale", "lx-demeurer-verb", "La Femme naît libre et demeure égale à l'homme en droits.",
+        "After « et », « demeure » is read as the noun « home ». It is the verb « demeurer »: remains.",
+    ),
+    TapException(
+        "[interdit] de stationner", "lx-interdit-adj", "Interdit de stationner.",
+        "First in a sentence, « Interdit » is read as the participle of « interdire ». On a sign it is the adjective: forbidden.",
+    ),
+    TapException(
+        "[vive] la france", "lx-vivre-verb", "« VIVE LA FRANCE ! »",
+        "« vive » is read as the feminine of « vif » (lively). « Vive la France » is the subjunctive of « vivre »: long live France.",
+    ),
+    TapException(
+        "[participe] passé", "lx-participe-noun", "après avoir / être + participe passé",
+        "« participe » is read as a form of « participer ». In grammar it is the noun: the participle.",
+    ),
+    TapException(
+        "[participe] présent", "lx-participe-noun", "en + participe présent (gérondif)",
+        "« participe » is read as a form of « participer ». In grammar it is the noun: the participle.",
+    ),
+    TapException(
+        "point de [présents]", "lx-present-noun", "Elle lui répliqua qu'elle ne voulait point de présents.",
+        "With no determiner, « présents » is read as the adjective « present ». Here it is the noun: gifts.",
+    ),
+    TapException(
+        "beaux [présents]", "lx-present-noun", "Il alla au-devant d'elle et lui fit les plus beaux présents du monde.",
+        "« présents » is read as the adjective « present ». After « beaux » it is the noun: gifts.",
+    ),
+    TapException(
+        "[règne] fraternellement", "lx-regner-verb", "Règne fraternellement avec tes égaux de toutes les classes.",
+        "First in a sentence, « Règne » is read as the noun « reign ». It is the verb of an order: reign.",
+    ),
+    TapException(
+        "[capote] pas", "capoter", "Capote pas, ça va bien aller.",
+        "First in a sentence, « Capote » is read as the noun « greatcoat ». In Québec French « capote pas » is the verb « capoter »: don't freak out.",
+    ),
+    TapException(
+        "suis [comptable]", "lx-comptable-noun", "Je suis comptable, je travaille chez un petit éditeur.",
+        "After « être », « comptable » is read as the adjective « accounting ». A job after « être » is the noun: accountant.",
+    ),
+    TapException(
+        "numéro de [suivi]", "lx-suivi-noun", "Vous avez le numéro de suivi ?",
+        "« suivi » is read as the participle of « suivre ». In « numéro de suivi » it is the noun: tracking number.",
+    ),
+    TapException(
+        "en [recommandé]", "lx-recommande-adj", "C'est combien pour une lettre en recommandé ?",
+        "After « en », « recommandé » is read as the participle of « recommander ». « En recommandé » is registered post, a sense of the adjective card.",
+    ),
+    TapException(
+        "à [vues] étroites", "lx-vue-noun", "Il est temps d'en finir avec ces méthodes absurdes d'enseignement insuffisant, à vues étroites et à connaissances restreintes.",
+        "« vues » is read as the participle of « voir ». Before « étroites » it is the noun: narrow views.",
+    ),
+    TapException(
+        "[tâche] d'avoir", "lx-tacher-verb", "Mais tâche d'avoir une belle robe.",
+        "« tâche » is read as the noun « task ». « Tâche de » is the verb « tâcher »: try to.",
+    ),
+    TapException(
+        "les [vrais] infortunés", "lx-vrai-adj", "Ce n'est presque jamais les vrais infortunés qui sont véritablement secourus dans Paris.",
+        "After « les », « vrais » is read as the noun « truth ». It comes before the noun « infortunés »: the adjective, real.",
+    ),
+    TapException(
+        "ami [éclairé] la console", "lx-eclaire-adj", "La lecture agrandit l'âme, et un ami éclairé la console.",
+        "Before « la », « éclairé » is read as a verb with an object. « la » goes with « console » (consoles her), and « éclairé » is the adjective: enlightened.",
+    ),
+    TapException(
+        "éclairé la [console]", "lx-consoler-verb", "La lecture agrandit l'âme, et un ami éclairé la console.",
+        "After « la », « console » is read as the noun. Here « la » is the object of the verb « consoler »: consoles her.",
+    ),
+    TapException(
+        "bien [bouchée]", "lx-boucher-verb", "Il revint rapporter la bouteille bien bouchée.",
+        "« bouchée » is read as the noun « mouthful ». It is the participle of « boucher »: tightly corked.",
+    ),
+    TapException(
+        "[clique] sur", "lx-cliquer-verb", "Clique sur la petite icône en haut.",
+        "First in a sentence, « Clique » is read as the noun « clique ». Before « sur » it is the verb of an order: click.",
+    ),
+    TapException(
+        "pianissimo [murmure]", "lx-murmurer-verb", "D'abord un bruit léger, rasant le sol comme hirondelle avant l'orage, pianissimo murmure et file.",
+        "« murmure » is read as the noun. The noise murmurs and runs: the verb « murmurer ».",
+    ),
+    TapException(
+        "[plate] en maudit", "c-est-plate", "Le film était plate en maudit.",
+        "« plate » is read as the feminine of « plat » (flat). In Québec French « plate » here means boring, as in « c'est plate ».",
+    ),
+    TapException(
+        "si [plate] que", "c-est-plate", "Ben voyons, c'est pas si plate que ça !",
+        "« plate » is read as the feminine of « plat » (flat). In Québec French « c'est plate » means it's boring.",
+    ),
+    TapException(
+        "[fondées] que sur", "lx-fonder-verb", "Les distinctions sociales ne peuvent être fondées que sur l'utilité commune.",
+        "After « être », « fondées » is read as the adjective « well-founded ». « Fondées sur » is the passive of « fonder »: based on.",
+    ),
+    TapException(
+        "été [pris] d", "lx-prendre-verb", "Les deux voyageurs ont été pris d'un fou rire.",
+        "« pris » is read as the adjective « taken, occupied ». « Être pris d'un fou rire » is the verb « prendre »: seized by a fit of laughter.",
+    ),
 )

@@ -103,6 +103,12 @@ class AppData(
         }
         val installed = deck.installBundledDecks()
         deckReady.value = true
+        try {
+            deck.refreshCustomSearchTexts()
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            log("Could not refresh the search text of the learner's own cards", e)
+        }
         // Only when the sentences arrive or change: on every start it would put back a sentence the
         // learner took out of their new cards.
         if (DeckRepository.SENTENCES_DECK in installed) {

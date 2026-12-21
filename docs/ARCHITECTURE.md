@@ -54,7 +54,7 @@ The format and the build steps are in [CONTENT.md](CONTENT.md).
 
 ### Install and update
 
-On every start, `AppData.start()` first runs `IdUpdater.update()` (see below), then calls `DeckRepository.installBundledDecks()` in the background. `OuiLearnApp` calls it on Android, and `DesktopContainer` and `IosContainer` on the others.
+On every start, `AppData.start()` first runs `IdUpdater.update()` (see below), then calls `DeckRepository.installBundledDecks()`. Once the decks are ready, `DeckRepository.refreshCustomSearchTexts()` rewrites the stored search text of the learner's own cards where an earlier version normalised it another way. All of it runs in the background. `OuiLearnApp` calls it on Android, and `DesktopContainer` and `IosContainer` on the others.
 
 `DeckInstaller` updates each deck whose version in `index.json` is newer than the one recorded in settings:
 

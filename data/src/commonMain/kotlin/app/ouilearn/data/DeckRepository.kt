@@ -37,6 +37,7 @@ import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordForms
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.core.text.composeAccents
+import app.ouilearn.data.db.EntryEntity
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
@@ -469,6 +470,24 @@ class DeckRepository(
         // A card made from a tapped word is found in texts opened from now on.
         invalidateCaches()
         return id
+    }
+
+    /**
+     * Brings the search text stored with each of the learner's own cards up to date. It is written when
+     * the card is saved, so a version that normalises text another way wouldn't find older cards by it.
+     * Bundled cards get theirs again with each deck. Runs on every start, so it only takes the
+     * database's write lock when a card needs it.
+     */
+    suspend fun refreshCustomSearchTexts() = withContext(Dispatchers.IO) {
+        if (staleCustomRows().isEmpty()) return@withContext
+        // Read again inside the transaction, so a card edited meanwhile isn't put back.
+        db.writeTransaction { db.entries().upsert(staleCustomRows()) }
+        invalidateCaches()
+    }
+
+    private suspend fun staleCustomRows(): List<EntryEntity> = db.entries().customByPrefix().mapNotNull { row ->
+        val current = searchText(DeckParser.decodeEntry(row.json))
+        if (current == row.searchText) null else row.copy(searchText = current)
     }
 
     /** Forgets what was worked out from the cards, after a restore or a reset replaced them. */

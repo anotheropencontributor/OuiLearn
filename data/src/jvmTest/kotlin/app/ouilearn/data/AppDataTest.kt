@@ -11,6 +11,9 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.phrases.PhraseKind
 import java.io.File
@@ -82,6 +85,19 @@ class AppDataTest {
         data.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
         data.start().join()
         assertTrue(data.database.cards().forEntry("ls-a1-greetings-bonjour-madame").any { it.priority > 0 })
+    }
+
+    /** A card saved by an earlier version keeps the search text that version wrote. */
+    @Test
+    fun startBringsTheSearchTextOfOwnCardsUpToDate() = runBlocking {
+        val id = data.deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "of\uFB01cine", en = listOf("dispensary")))
+        val saved = data.database.entries().get(id)!!
+        // As 1.1.0 stored it, with the ligature copied from a PDF still in one piece.
+        data.database.entries().upsert(listOf(saved.copy(searchText = "of\uFB01cine | dispensary")))
+        data.start().join()
+        assertEquals("officine | dispensary", saved.searchText)
+        assertEquals(saved, data.database.entries().get(id))
+        assertEquals(emptyList<String>(), errors)
     }
 
     @Test

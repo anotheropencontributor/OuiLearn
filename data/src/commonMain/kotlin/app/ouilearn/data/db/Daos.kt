@@ -106,6 +106,10 @@ interface EntryDao {
     @Query("SELECT * FROM entries WHERE custom = 1")
     suspend fun custom(): List<EntryEntity>
 
+    /** The learner's own cards by the start of their ids, which the index finds without reading every entry as [custom] does. */
+    @Query("SELECT * FROM entries WHERE id GLOB 'user-*' AND custom = 1")
+    suspend fun customByPrefix(): List<EntryEntity>
+
     /** Only the IDs, for work that would otherwise load every entry's JSON just to read its ID. */
     @Query("SELECT id FROM entries")
     suspend fun allIds(): List<String>

@@ -26,6 +26,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A few cards that taught the same thing twice are now one card, and what you had learned on either card stays.
 - Some advanced word meanings are reworded so that each answer they list is accepted when typed, and part of a set phrase such as "more or less" no longer counts as a right answer on its own.
 - A typed English answer to a proverb needs the whole saying: "like son" is no answer for « tel père, tel fils ».
+- Twelve lessons moved to a level that fits them better. Talk about your plans (« je vais partir ») and Say whose it is are now at A1. Describe your childhood, Talk about the future, and C'est or il est? are at A2, before the lessons and texts that use them. Cause and consequence and React to news are at B1. Five C1 lessons, such as Read literary tenses and Everyday idioms, are at B2. Their sentence cards moved with them, and scores and progress stay.
 - Seven reading texts, three common mistakes, and some expression cards also moved a level up or down.
 - Everyday words that came as late as C1 or C2, such as « courgette », « dictée », « lave-linge », and « covoiturage », are now at B1 or B2. A few rare ones moved up.
 - About 220 more nouns for people at C1 and C2 show their feminine, such as « développeuse », « votante », and « charpentière », and a tap on it in a text opens the card.

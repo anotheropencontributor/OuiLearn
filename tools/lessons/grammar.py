@@ -270,6 +270,63 @@ A1 = [
         ],
     ),
     lesson(
+        "a2-possessives", "Say whose it is", "Dire à qui c'est",
+        "Use mon, ma, mes and ce, cette, ces correctly.",
+        "Employer correctement mon, ma, mes et ce, cette, ces.",
+        "Possessives agree with the thing owned, not with the owner: « sa mère » is his mother or her mother. Before a feminine word "
+        "starting with a vowel, use « mon, ton, son » to make it easier to say: « mon amie ». « Ce » becomes « cet » before a masculine "
+        "word starting with a vowel sound: « cet hôtel ». Add « -ci » or « -là » to the noun to say this one or that one: « ce livre-là ».",
+        "frère sœur ami hôtel appartement voiture vélo",
+        [
+            ("C'est mon frère et ma sœur.", "This is my brother and my sister."),
+            ("Paul est avec sa mère.", "Paul is with his mother.", "Sa agrees with mère, not with Paul."),
+            ("Je te présente mon amie Julie.", "This is my friend Julie.", "Mon before a vowel, even for a woman."),
+            ("Ces chaussures sont trop petites.", "These shoes are too small."),
+            ("Cet hôtel est près de la gare.", "This hotel is near the station."),
+            ("Vous avez votre billet ?", "Have you got your ticket?"),
+        ],
+        [
+            ("Hôte", "C'est à qui, cette écharpe ?", "Whose scarf is this?"),
+            ("Lucie", "C'est l'écharpe de ma sœur.", "It's my sister's scarf."),
+            ("Hôte", "Et ces lunettes, ce sont tes lunettes ?", "And these glasses, are they yours?"),
+            ("Lucie", "Non, ce sont les lunettes de Marc. Il les cherche depuis une heure !", "No, they're Marc's. He's been looking for them for an hour!"),
+            ("Hôte", "Et ce parapluie ?", "And this umbrella?"),
+            ("Lucie", "Ah, ça, c'est à moi. Merci !", "Oh, that's mine. Thanks!"),
+        ],
+        [
+            gap("Je te présente ___ amie Sarah.", "This is my friend Sarah.", ["mon", "ma", "mes"], "mon",
+                "Amie starts with a vowel, so « mon » even though it is feminine."),
+            gap("Marc cherche ___ clés.", "Marc is looking for his keys.", ["ses", "sa", "leurs"], "ses",
+                "Several keys, one owner: « ses »."),
+            gap("___ hôtel est très calme.", "This hotel is very quiet.", ["Cet", "Ce", "Cette"], "Cet",
+                "Hôtel is masculine and starts with a silent h, so « cet »."),
+            gap("Les voisins promènent ___ chien.", "The neighbours are walking their dog.", ["leur", "leurs", "son"], "leur",
+                "Several owners, one dog: « leur », with no s."),
+            reply("C'est à qui, ce sac ?", "Whose bag is this?", ["C'est à moi.", "C'est mon.", "C'est le mien sac."], "C'est à moi.",
+                  "It's mine.", "« À moi » says who it belongs to. « Mon » always needs a noun after it."),
+            build("Ces chaussures sont à ma sœur.", "These shoes are my sister's.", extra=["ses"]),
+            build("Notre fils habite à Lyon.", "Our son lives in Lyon.", extra=["nos"]),
+            translate("It's Paul's car.", "C'est la voiture de Paul.", accept=["C'est l'auto de Paul."]),
+        ],
+        more=[
+            section("Whose is it?", "C'est à qui ?",
+                    "To ask who something belongs to, say « c'est à qui ? ». Answer with « à » and a name or a pronoun: à moi, à toi, "
+                    "à lui, à elle, à nous, à vous, à eux. French has no 's: « le vélo de Marc ».",
+                    [
+                        ("Ce stylo est à toi ?", "Is this pen yours?"),
+                        ("Non, il est à elle.", "No, it's hers."),
+                        ("C'est le vélo de mon père.", "It's my father's bike."),
+                    ]),
+            section("Our, your, their", "Notre, votre, leur",
+                    "For one thing: notre, votre, leur. For several: nos, vos, leurs. « Leur » takes an s only when the things are plural.",
+                    [
+                        ("Notre appartement est petit.", "Our flat is small."),
+                        ("Vos enfants sont adorables.", "Your children are lovely."),
+                        ("Ils ont vendu leur voiture et leurs vélos.", "They sold their car and their bikes."),
+                    ]),
+        ],
+    ),
+    lesson(
         "a1-au-du", "Au, du, aux", "Au, du, aux : à et de avec l'article",
         "Join à and de with le and les: au cinéma, du bureau, aux États-Unis.",
         "Contracter à et de avec le et les : au cinéma, du bureau, aux États-Unis.",
@@ -456,63 +513,6 @@ A2 = [
         ],
     ),
     lesson(
-        "a2-possessives", "Say whose it is", "Dire à qui c'est",
-        "Use mon, ma, mes and ce, cette, ces correctly.",
-        "Employer correctement mon, ma, mes et ce, cette, ces.",
-        "Possessives agree with the thing owned, not with the owner: « sa mère » is his mother or her mother. Before a feminine word "
-        "starting with a vowel, use « mon, ton, son » to make it easier to say: « mon amie ». « Ce » becomes « cet » before a masculine "
-        "word starting with a vowel sound: « cet hôtel ». Add « -ci » or « -là » to the noun to say this one or that one: « ce livre-là ».",
-        "frère sœur ami hôtel appartement voiture vélo",
-        [
-            ("C'est mon frère et ma sœur.", "This is my brother and my sister."),
-            ("Paul est avec sa mère.", "Paul is with his mother.", "Sa agrees with mère, not with Paul."),
-            ("Je te présente mon amie Julie.", "This is my friend Julie.", "Mon before a vowel, even for a woman."),
-            ("Ces chaussures sont trop petites.", "These shoes are too small."),
-            ("Cet hôtel est près de la gare.", "This hotel is near the station."),
-            ("Vous avez votre billet ?", "Have you got your ticket?"),
-        ],
-        [
-            ("Hôte", "C'est à qui, cette écharpe ?", "Whose scarf is this?"),
-            ("Lucie", "C'est l'écharpe de ma sœur.", "It's my sister's scarf."),
-            ("Hôte", "Et ces lunettes, ce sont tes lunettes ?", "And these glasses, are they yours?"),
-            ("Lucie", "Non, ce sont les lunettes de Marc. Il les cherche depuis une heure !", "No, they're Marc's. He's been looking for them for an hour!"),
-            ("Hôte", "Et ce parapluie ?", "And this umbrella?"),
-            ("Lucie", "Ah, ça, c'est à moi. Merci !", "Oh, that's mine. Thanks!"),
-        ],
-        [
-            gap("Je te présente ___ amie Sarah.", "This is my friend Sarah.", ["mon", "ma", "mes"], "mon",
-                "Amie starts with a vowel, so « mon » even though it is feminine."),
-            gap("Marc cherche ___ clés.", "Marc is looking for his keys.", ["ses", "sa", "leurs"], "ses",
-                "Several keys, one owner: « ses »."),
-            gap("___ hôtel est très calme.", "This hotel is very quiet.", ["Cet", "Ce", "Cette"], "Cet",
-                "Hôtel is masculine and starts with a silent h, so « cet »."),
-            gap("Les voisins promènent ___ chien.", "The neighbours are walking their dog.", ["leur", "leurs", "son"], "leur",
-                "Several owners, one dog: « leur », with no s."),
-            reply("C'est à qui, ce sac ?", "Whose bag is this?", ["C'est à moi.", "C'est mon.", "C'est le mien sac."], "C'est à moi.",
-                  "It's mine.", "« À moi » says who it belongs to. « Mon » always needs a noun after it."),
-            build("Ces chaussures sont à ma sœur.", "These shoes are my sister's.", extra=["ses"]),
-            build("Notre fils habite à Lyon.", "Our son lives in Lyon.", extra=["nos"]),
-            translate("It's Paul's car.", "C'est la voiture de Paul.", accept=["C'est l'auto de Paul."]),
-        ],
-        more=[
-            section("Whose is it?", "C'est à qui ?",
-                    "To ask who something belongs to, say « c'est à qui ? ». Answer with « à » and a name or a pronoun: à moi, à toi, "
-                    "à lui, à elle, à nous, à vous, à eux. French has no 's: « le vélo de Marc ».",
-                    [
-                        ("Ce stylo est à toi ?", "Is this pen yours?"),
-                        ("Non, il est à elle.", "No, it's hers."),
-                        ("C'est le vélo de mon père.", "It's my father's bike."),
-                    ]),
-            section("Our, your, their", "Notre, votre, leur",
-                    "For one thing: notre, votre, leur. For several: nos, vos, leurs. « Leur » takes an s only when the things are plural.",
-                    [
-                        ("Notre appartement est petit.", "Our flat is small."),
-                        ("Vos enfants sont adorables.", "Your children are lovely."),
-                        ("Ils ont vendu leur voiture et leurs vélos.", "They sold their car and their bikes."),
-                    ]),
-        ],
-    ),
-    lesson(
         "a2-negation", "Say never, nothing, nobody", "Dire jamais, rien, personne",
         "Say never, nothing, nobody, no longer and only.",
         "Dire jamais, rien, personne, plus et ne… que.",
@@ -564,6 +564,64 @@ A2 = [
                         ("Tu as faim ? Pas du tout.", "Are you hungry? Not at all."),
                         ("Qui a appelé ? Personne.", "Who called? Nobody."),
                         ("Je n'aime pas le froid. Moi non plus.", "I don't like the cold. Me neither."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "b1-cest-il-est", "C'est or il est?", "C'est ou il est ?",
+        "Choose between c'est and il est, elle est, ils sont.",
+        "Choisir entre c'est et il est, elle est, ils sont.",
+        "Before a determiner (un, le, mon…) or a name, use « c'est »: « c'est un ami », « c'est Marie ». Before an adjective alone, "
+        "describing a person or thing already named, use « il est » or « elle est »: « il est sympa ». Jobs and nationalities "
+        "work like adjectives after « il est » (« il est médecin ») and like nouns after « c'est » (« c'est un médecin »). For a "
+        "general comment on something, use « c'est » and a masculine adjective: « Paris, c'est beau ».",
+        "professeur facile difficile vrai important intéressant médecin",
+        [
+            ("C'est mon voisin. Il est très gentil.", "That's my neighbour. He's very kind."),
+            ("Elle est infirmière.", "She's a nurse."),
+            ("C'est une infirmière formidable.", "She's a wonderful nurse.", "With an adjective, the job becomes a noun: c'est une…"),
+            ("Tu as vu Venise ? C'est magnifique !", "Have you seen Venice? It's magnificent!"),
+            ("Ce livre ? Il est passionnant.", "This book? It's gripping."),
+            ("Il est important de dormir assez.", "It's important to get enough sleep.",
+             "Il est + adjective + de is the careful pattern; in speech, « c'est important de… » is common."),
+        ],
+        [
+            ("Léo", "C'est qui, la fille avec Marc ?", "Who's the girl with Marc?"),
+            ("Jade", "C'est Camille. Elle est italienne.", "That's Camille. She's Italian."),
+            ("Léo", "Ah bon ? Elle parle très bien français.", "Really? She speaks French very well."),
+            ("Jade", "Oui, c'est une prof de français, en fait !", "Yes, she's a French teacher, actually!"),
+            ("Léo", "Ah, c'est logique.", "Ah, that makes sense."),
+        ],
+        [
+            gap("___ un excellent cuisinier.", "He's an excellent cook.", ["C'est", "Il est", "Elle est"], "C'est",
+                "Before un, use « c'est »."),
+            gap("Mon frère ? ___ avocat.", "My brother? He's a lawyer.", ["Il est", "C'est", "Il est un"], "Il est",
+                "A job with no article works like an adjective, so « il est »."),
+            gap("Le ski, ___ fatigant mais génial.", "Skiing is tiring but great.", ["c'est", "il est", "elle est"], "c'est",
+                "A general comment on an activity: « c'est »."),
+            gap("Cette robe ? ___ trop chère.", "This dress? It's too expensive.", ["Elle est", "C'est", "Il est"], "Elle est",
+                "One particular dress, and chère is feminine: « elle est ». « C'est » would need the masculine, cher."),
+            reply("C'est qui ?", "Who's that?", ["C'est ma cousine.", "Elle est ma cousine.", "Il est ma cousine."], "C'est ma cousine.",
+                  "It's my cousin.", "Before ma, use « c'est »."),
+            build("C'est facile à comprendre.", "It's easy to understand.", extra=["de"]),
+            build("Il est important de voter.", "It's important to vote.", extra=["à"]),
+            translate("She's a doctor.", "Elle est médecin.", accept=["C'est un médecin.", "C'est une médecin."]),
+        ],
+        more=[
+            section("Commenting on things", "Commenter",
+                    "When you comment on an idea, an activity or a place in general, French uses « c'est » and a masculine adjective, "
+                    "even after a feminine or plural noun.",
+                    [
+                        ("Les vacances, c'est génial.", "Holidays are great."),
+                        ("La cuisine thaïe, c'est épicé.", "Thai food is spicy."),
+                        ("Apprendre une langue, c'est long.", "Learning a language takes a long time."),
+                    ]),
+            section("It's easy to…", "Il est facile de…",
+                    "« Il est + adjective + de » introduces what comes next. « C'est + adjective + à » points back to something already mentioned.",
+                    [
+                        ("Il est difficile de trouver un logement.", "It's hard to find somewhere to live."),
+                        ("Ce texte ? C'est difficile à traduire.", "This text? It's hard to translate."),
+                        ("C'est facile à dire.", "That's easy to say."),
                     ]),
         ],
     ),
@@ -812,64 +870,6 @@ B1 = [
                         ("Merci de m'avoir aidé.", "Thanks for helping me."),
                         ("Nager, c'est bon pour le dos.", "Swimming is good for your back."),
                         ("Je suis en train de manger.", "I'm eating right now."),
-                    ]),
-        ],
-    ),
-    lesson(
-        "b1-cest-il-est", "C'est or il est?", "C'est ou il est ?",
-        "Choose between c'est and il est, elle est, ils sont.",
-        "Choisir entre c'est et il est, elle est, ils sont.",
-        "Before a determiner (un, le, mon…) or a name, use « c'est »: « c'est un ami », « c'est Marie ». Before an adjective alone, "
-        "describing a person or thing already named, use « il est » or « elle est »: « il est sympa ». Jobs and nationalities "
-        "work like adjectives after « il est » (« il est médecin ») and like nouns after « c'est » (« c'est un médecin »). For a "
-        "general comment on something, use « c'est » and a masculine adjective: « Paris, c'est beau ».",
-        "professeur facile difficile vrai important intéressant médecin",
-        [
-            ("C'est mon voisin. Il est très gentil.", "That's my neighbour. He's very kind."),
-            ("Elle est infirmière.", "She's a nurse."),
-            ("C'est une infirmière formidable.", "She's a wonderful nurse.", "With an adjective, the job becomes a noun: c'est une…"),
-            ("Tu as vu Venise ? C'est magnifique !", "Have you seen Venice? It's magnificent!"),
-            ("Ce livre ? Il est passionnant.", "This book? It's gripping."),
-            ("Il est important de dormir assez.", "It's important to get enough sleep.",
-             "Il est + adjective + de is the careful pattern; in speech, « c'est important de… » is common."),
-        ],
-        [
-            ("Léo", "C'est qui, la fille avec Marc ?", "Who's the girl with Marc?"),
-            ("Jade", "C'est Camille. Elle est italienne.", "That's Camille. She's Italian."),
-            ("Léo", "Ah bon ? Elle parle très bien français.", "Really? She speaks French very well."),
-            ("Jade", "Oui, c'est une prof de français, en fait !", "Yes, she's a French teacher, actually!"),
-            ("Léo", "Ah, c'est logique.", "Ah, that makes sense."),
-        ],
-        [
-            gap("___ un excellent cuisinier.", "He's an excellent cook.", ["C'est", "Il est", "Elle est"], "C'est",
-                "Before un, use « c'est »."),
-            gap("Mon frère ? ___ avocat.", "My brother? He's a lawyer.", ["Il est", "C'est", "Il est un"], "Il est",
-                "A job with no article works like an adjective, so « il est »."),
-            gap("Le ski, ___ fatigant mais génial.", "Skiing is tiring but great.", ["c'est", "il est", "elle est"], "c'est",
-                "A general comment on an activity: « c'est »."),
-            gap("Cette robe ? ___ trop chère.", "This dress? It's too expensive.", ["Elle est", "C'est", "Il est"], "Elle est",
-                "One particular dress, and chère is feminine: « elle est ». « C'est » would need the masculine, cher."),
-            reply("C'est qui ?", "Who's that?", ["C'est ma cousine.", "Elle est ma cousine.", "Il est ma cousine."], "C'est ma cousine.",
-                  "It's my cousin.", "Before ma, use « c'est »."),
-            build("C'est facile à comprendre.", "It's easy to understand.", extra=["de"]),
-            build("Il est important de voter.", "It's important to vote.", extra=["à"]),
-            translate("She's a doctor.", "Elle est médecin.", accept=["C'est un médecin.", "C'est une médecin."]),
-        ],
-        more=[
-            section("Commenting on things", "Commenter",
-                    "When you comment on an idea, an activity or a place in general, French uses « c'est » and a masculine adjective, "
-                    "even after a feminine or plural noun.",
-                    [
-                        ("Les vacances, c'est génial.", "Holidays are great."),
-                        ("La cuisine thaïe, c'est épicé.", "Thai food is spicy."),
-                        ("Apprendre une langue, c'est long.", "Learning a language takes a long time."),
-                    ]),
-            section("It's easy to…", "Il est facile de…",
-                    "« Il est + adjective + de » introduces what comes next. « C'est + adjective + à » points back to something already mentioned.",
-                    [
-                        ("Il est difficile de trouver un logement.", "It's hard to find somewhere to live."),
-                        ("Ce texte ? C'est difficile à traduire.", "This text? It's hard to translate."),
-                        ("C'est facile à dire.", "That's easy to say."),
                     ]),
         ],
     ),
@@ -1129,6 +1129,68 @@ B2 = [
                         ("Le parc près duquel j'habite est immense.", "The park I live near is huge."),
                         ("La maison à côté de laquelle on s'est garés.", "The house we parked next to."),
                         ("Les arbres au pied desquels on a pique-niqué.", "The trees we had our picnic under."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "c1-possessive-pronouns", "Say mine and yours in a debate", "Les pronoms possessifs",
+        "Compare views and things with le mien, le vôtre and celui de.",
+        "Comparer des points de vue et des choses avec le mien, le vôtre et celui de.",
+        "Possessive pronouns agree with the thing, like possessive adjectives: « le mien, la mienne, les miens, les miennes ». « Le "
+        "nôtre » and « le vôtre » have a circumflex, unlike « notre » and « votre », and their o is closed, as in « eau ». With « à » "
+        "and « de » they merge: « au mien », « du vôtre ». When the owner is a noun, use « celui de, celle de »: « mon avis et celui "
+        "de Marie ». In a discussion they let you set two positions side by side without repeating the noun.",
+        "avis point:nom argument position idée opinion faute",
+        [
+            ("Votre point de vue est intéressant, mais le mien est différent.", "Your point of view is interesting, but mine is different."),
+            ("Nos arguments sont plus solides que les leurs.", "Our arguments are stronger than theirs."),
+            ("Mon idée rejoint la vôtre sur un point.", "My idea agrees with yours on one point."),
+            ("Je préfère ma méthode à celle de mon collègue.", "I prefer my method to my colleague's."),
+            ("À chacun le sien.", "To each their own."),
+            ("Je ne parle pas de votre projet, je parle du nôtre.", "I'm not talking about your project, I'm talking about ours."),
+        ],
+        [
+            ("Mme Roux", "Votre proposition coûte deux fois plus cher que la nôtre.", "Your proposal costs twice as much as ours."),
+            ("M. Blanc", "Certes, mais la nôtre règle le problème pour vingt ans ; la vôtre, pour cinq.",
+             "True, but ours solves the problem for twenty years; yours, for five."),
+            ("Mme Roux", "Vos chiffres ne correspondent pas aux miens.", "Your figures don't match mine."),
+            ("M. Blanc", "Les miens viennent du rapport de l'agence. D'où viennent les vôtres ?", "Mine come from the agency's report. Where do yours come from?"),
+            ("Mme Roux", "De celui du ministère, qui est plus récent.", "From the ministry's, which is more recent."),
+        ],
+        [
+            gap("Ton vélo est plus rapide que ___, mais il est plus lourd.", "Your bike is faster than mine, but it's heavier.",
+                ["le mien", "la mienne", "mon"], "le mien", "Vélo is masculine: « le mien ». « Mon » always needs a noun."),
+            gap("Nos résultats et ___ ne sont pas comparables.", "Our results and theirs aren't comparable.",
+                ["les leurs", "leurs", "les leur"], "les leurs", "Several results belonging to them: « les leurs », with an s."),
+            gap("Ma solution ressemble beaucoup à ___ de Paul.", "My solution is very like Paul's.", ["celle", "la sienne", "celui"], "celle",
+                "When the owner is a noun, use celle de; solution is feminine."),
+            gap("Je m'occupe de mes affaires, occupe-toi ___ tiennes.", "I'll mind my business, you mind yours.", ["des", "de", "les"], "des",
+                "S'occuper de and les tiennes merge into « des tiennes »."),
+            reply("Mes parents viennent dîner dimanche. Et les tiens ?", "My parents are coming to dinner on Sunday. What about yours?",
+                  ["Les miens sont en vacances.", "Mes sont en vacances.", "Les mien sont en vacances."], "Les miens sont en vacances.",
+                  "Mine are on holiday.", "Parents is masculine plural: « les miens »."),
+            build("Votre avis compte autant que le mien.", "Your opinion counts as much as mine.", extra=["mon"]),
+            build("Ce n'est pas ma faute, c'est la tienne.", "It's not my fault, it's yours.", extra=["ta"]),
+            translate("Our project is cheaper than theirs.", "Notre projet coûte moins cher que le leur.",
+                      accept=["Notre projet est moins cher que le leur."]),
+        ],
+        more=[
+            section("Forms and contractions", "Formes et contractions",
+                    "Each pronoun has four forms. With « à » and « de », « le » and « les » merge as usual: au mien, aux tiens, du "
+                    "sien, des leurs. A few set phrases use them too.",
+                    [
+                        ("Je pense à mes enfants et vous aux vôtres.", "I'm thinking of my children and you of yours."),
+                        ("Ce n'est pas ma faute, c'est la tienne.", "It's not my fault, it's yours."),
+                        ("Il a parlé de ses projets, pas des leurs.", "He talked about his plans, not theirs."),
+                        ("Chacun doit y mettre du sien.", "Everyone has to do their bit.", "A set phrase: y mettre du sien, to make an effort."),
+                    ]),
+            section("Celui de, celle de", "Celui de, celle de",
+                    "When the owner is a noun, use celui, celle, ceux or celles and de. Before qui or que, the same words mean the one "
+                    "who, the one that, those who.",
+                    [
+                        ("Mon analyse diffère de celle des experts.", "My analysis differs from the experts'."),
+                        ("Ce rapport est meilleur que celui de l'an dernier.", "This report is better than last year's."),
+                        ("Ceux qui critiquent proposent rarement mieux.", "Those who criticise rarely come up with anything better."),
                     ]),
         ],
     ),
@@ -1500,68 +1562,6 @@ B2 = [
 
 C1 = [
     lesson(
-        "c1-possessive-pronouns", "Say mine and yours in a debate", "Les pronoms possessifs",
-        "Compare views and things with le mien, le vôtre and celui de.",
-        "Comparer des points de vue et des choses avec le mien, le vôtre et celui de.",
-        "Possessive pronouns agree with the thing, like possessive adjectives: « le mien, la mienne, les miens, les miennes ». « Le "
-        "nôtre » and « le vôtre » have a circumflex, unlike « notre » and « votre », and their o is closed, as in « eau ». With « à » "
-        "and « de » they merge: « au mien », « du vôtre ». When the owner is a noun, use « celui de, celle de »: « mon avis et celui "
-        "de Marie ». In a discussion they let you set two positions side by side without repeating the noun.",
-        "avis point:nom argument position idée opinion faute",
-        [
-            ("Votre point de vue est intéressant, mais le mien est différent.", "Your point of view is interesting, but mine is different."),
-            ("Nos arguments sont plus solides que les leurs.", "Our arguments are stronger than theirs."),
-            ("Mon idée rejoint la vôtre sur un point.", "My idea agrees with yours on one point."),
-            ("Je préfère ma méthode à celle de mon collègue.", "I prefer my method to my colleague's."),
-            ("À chacun le sien.", "To each their own."),
-            ("Je ne parle pas de votre projet, je parle du nôtre.", "I'm not talking about your project, I'm talking about ours."),
-        ],
-        [
-            ("Mme Roux", "Votre proposition coûte deux fois plus cher que la nôtre.", "Your proposal costs twice as much as ours."),
-            ("M. Blanc", "Certes, mais la nôtre règle le problème pour vingt ans ; la vôtre, pour cinq.",
-             "True, but ours solves the problem for twenty years; yours, for five."),
-            ("Mme Roux", "Vos chiffres ne correspondent pas aux miens.", "Your figures don't match mine."),
-            ("M. Blanc", "Les miens viennent du rapport de l'agence. D'où viennent les vôtres ?", "Mine come from the agency's report. Where do yours come from?"),
-            ("Mme Roux", "De celui du ministère, qui est plus récent.", "From the ministry's, which is more recent."),
-        ],
-        [
-            gap("Ton vélo est plus rapide que ___, mais il est plus lourd.", "Your bike is faster than mine, but it's heavier.",
-                ["le mien", "la mienne", "mon"], "le mien", "Vélo is masculine: « le mien ». « Mon » always needs a noun."),
-            gap("Nos résultats et ___ ne sont pas comparables.", "Our results and theirs aren't comparable.",
-                ["les leurs", "leurs", "les leur"], "les leurs", "Several results belonging to them: « les leurs », with an s."),
-            gap("Ma solution ressemble beaucoup à ___ de Paul.", "My solution is very like Paul's.", ["celle", "la sienne", "celui"], "celle",
-                "When the owner is a noun, use celle de; solution is feminine."),
-            gap("Je m'occupe de mes affaires, occupe-toi ___ tiennes.", "I'll mind my business, you mind yours.", ["des", "de", "les"], "des",
-                "S'occuper de and les tiennes merge into « des tiennes »."),
-            reply("Mes parents viennent dîner dimanche. Et les tiens ?", "My parents are coming to dinner on Sunday. What about yours?",
-                  ["Les miens sont en vacances.", "Mes sont en vacances.", "Les mien sont en vacances."], "Les miens sont en vacances.",
-                  "Mine are on holiday.", "Parents is masculine plural: « les miens »."),
-            build("Votre avis compte autant que le mien.", "Your opinion counts as much as mine.", extra=["mon"]),
-            build("Ce n'est pas ma faute, c'est la tienne.", "It's not my fault, it's yours.", extra=["ta"]),
-            translate("Our project is cheaper than theirs.", "Notre projet coûte moins cher que le leur.",
-                      accept=["Notre projet est moins cher que le leur."]),
-        ],
-        more=[
-            section("Forms and contractions", "Formes et contractions",
-                    "Each pronoun has four forms. With « à » and « de », « le » and « les » merge as usual: au mien, aux tiens, du "
-                    "sien, des leurs. A few set phrases use them too.",
-                    [
-                        ("Je pense à mes enfants et vous aux vôtres.", "I'm thinking of my children and you of yours."),
-                        ("Ce n'est pas ma faute, c'est la tienne.", "It's not my fault, it's yours."),
-                        ("Il a parlé de ses projets, pas des leurs.", "He talked about his plans, not theirs."),
-                        ("Chacun doit y mettre du sien.", "Everyone has to do their bit.", "A set phrase: y mettre du sien, to make an effort."),
-                    ]),
-            section("Celui de, celle de", "Celui de, celle de",
-                    "When the owner is a noun, use celui, celle, ceux or celles and de. Before qui or que, the same words mean the one "
-                    "who, the one that, those who.",
-                    [
-                        ("Mon analyse diffère de celle des experts.", "My analysis differs from the experts'."),
-                        ("Ce rapport est meilleur que celui de l'an dernier.", "This report is better than last year's."),
-                        ("Ceux qui critiquent proposent rarement mieux.", "Those who criticise rarely come up with anything better."),
-                    ]),
-        ],
-    ),
-    lesson(
         "c1-participles", "Participle clauses", "Les propositions participiales",
         "Write compact sentences with participles: ayant fini, une fois arrivée, le repas terminé.",
         "Écrire des phrases compactes avec des participes : ayant fini, une fois arrivée, le repas terminé.",
@@ -1632,7 +1632,7 @@ C2 = [
         "c2-literary-subjunctive", "The literary subjunctive", "Le subjonctif littéraire",
         "Understand the imperfect and pluperfect subjunctive on their own: eût-il su, fût-ce, dût-il, qui l'eût cru.",
         "Comprendre l'imparfait et le plus-que-parfait du subjonctif employés seuls : eût-il su, fût-ce, dût-il, qui l'eût cru.",
-        "At C1 you met « qu'il fût » after a main verb in the past. At C2 the same forms turn up on their own. With inversion, the "
+        "You have already met « qu'il fût » after a main verb in the past. In literature, the same forms also turn up on their own. With inversion, the "
         "pluperfect subjunctive means 'had…' or 'even if…': « eût-il su la vérité » (had he known the truth). « Fût-ce » means 'even if it "
         "were': « ne fût-ce qu'un instant » (if only for a moment). « Dût-il » means 'even if he had to'. The pluperfect subjunctive can also "
         "stand for the past conditional: « il eût fallu » (it would have been necessary). Speech uses the conditional, so you need these "

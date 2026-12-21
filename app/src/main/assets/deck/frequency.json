@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 45,
+ "version": 46,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -1598,6 +1598,12 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Je jouais au foot tous les jours.",
+     "en": "I used to play football every day."
+    }
    ]
   },
   {
@@ -10447,6 +10453,12 @@
    "rank": 445,
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "À la suite de l'échec des négociations, les syndicats ont maintenu leur appel.",
+     "en": "Following the failure of the negotiations, the unions maintained their call."
+    }
    ]
   },
   {
@@ -10682,6 +10694,12 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "À l'époque, tout le monde écrivait des lettres.",
+     "en": "Back then, everybody wrote letters."
+    }
    ]
   },
   {
@@ -14844,6 +14862,12 @@
    "rank": 653,
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "C'est tout à fait incroyable.",
+     "en": "That's absolutely incredible."
+    }
    ]
   },
   {
@@ -15558,6 +15582,12 @@
    "rank": 689,
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Tu plaisantes ?",
+     "en": "Are you joking?"
+    }
    ]
   },
   {
@@ -15656,6 +15686,16 @@
    "rank": 694,
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Devine quoi : je suis enceinte !",
+     "en": "Guess what: I'm pregnant!"
+    },
+    {
+     "fr": "Tu ne devineras jamais qui j'ai croisé.",
+     "en": "You'll never guess who I ran into."
+    }
    ]
   },
   {
@@ -26525,6 +26565,12 @@
    ],
    "feminine": [
     "infirmière"
+   ],
+   "examples": [
+    {
+     "fr": "C'est une infirmière formidable.",
+     "en": "She's a wonderful nurse."
+    }
    ]
   },
   {
@@ -35957,6 +36003,12 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Mon analyse diffère de celle des experts.",
+     "en": "My analysis differs from the experts'."
+    }
    ]
   },
   {
@@ -39604,6 +39656,12 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "La tempête a provoqué des coupures de courant.",
+     "en": "The storm caused power cuts."
+    }
    ]
   },
   {
@@ -42679,6 +42737,12 @@
    "rank": 2097,
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Nos arguments sont plus solides que les leurs.",
+     "en": "Our arguments are stronger than theirs."
+    }
    ]
   },
   {
@@ -52213,6 +52277,12 @@
    ],
    "feminine": [
     "italienne"
+   ],
+   "examples": [
+    {
+     "fr": "C'est Camille. Elle est italienne.",
+     "en": "That's Camille. She's Italian."
+    }
    ]
   },
   {
@@ -54764,6 +54834,12 @@
    "rank": 2766,
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Après l'annonce du résultat, la foule a applaudi.",
+     "en": "After the result was announced, the crowd applauded."
+    }
    ]
   },
   {
@@ -61317,6 +61393,12 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "À la suite de l'échec des négociations, les syndicats ont maintenu leur appel.",
+     "en": "Following the failure of the negotiations, the unions maintained their call."
+    }
    ]
   },
   {
@@ -63919,6 +64001,12 @@
    "rank": 3289,
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Ceux qui critiquent proposent rarement mieux.",
+     "en": "Those who criticise rarely come up with anything better."
+    }
    ]
   },
   {
@@ -63969,6 +64057,12 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "À la suite de l'échec des négociations, les syndicats ont maintenu leur appel.",
+     "en": "Following the failure of the negotiations, the unions maintained their call."
+    }
    ]
   },
   {
@@ -133534,6 +133628,12 @@
    ],
    "feminine": [
     "consommatrice"
+   ],
+   "examples": [
+    {
+     "fr": "L'augmentation des prix inquiète les consommateurs.",
+     "en": "Rising prices worry consumers."
+    }
    ]
   },
   {

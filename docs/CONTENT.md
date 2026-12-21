@@ -247,7 +247,7 @@ The app shows multiple-choice answers in a shuffled order, different on each try
 
 Idioms are taught in lessons by family (*b1-coup*, *b2-animal-idioms*, *b2-sound-native*, *c1-idioms*), with the cards named by `#id` in `words`.
 
-Write like a person talking: short sentences, real situations, and the French people actually say at that level (*on* rather than *nous* in speech, dropped *ne* in casual lines, and Québec forms where a lesson is about them). Lesson ids are stored with the learner's scores, so don't rename them.
+Write like a person talking: short sentences, real situations, and the French people actually say at that level (*on* rather than *nous* in speech, dropped *ne* in casual lines, and Québec forms where a lesson is about them). Lesson ids are stored with the learner's scores, so don't rename them. A lesson that moves to another level keeps its id, so `b1-childhood` is an A2 lesson. To move one, cut its block from one level's file and paste it into the other's, then check `order.py`, the levels of its key words, and the cards it names in `practice.py`.
 
 ### sentences.json
 

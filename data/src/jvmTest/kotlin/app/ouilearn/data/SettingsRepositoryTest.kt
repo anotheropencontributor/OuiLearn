@@ -12,6 +12,11 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -88,6 +93,128 @@ class SettingsRepositoryTest {
         assertEquals(setOf(EntryType.Word, EntryType.Expression, EntryType.Idiom), settings.current().types)
         settings.import(settings.export() + ("types" to "Word,Connector"))
         assertEquals(setOf(EntryType.Word, EntryType.Connector), settings.current().types)
+        settings.reset()
+    }
+
+    /**
+     * A setting is named in five places, and one left out of the import would go back to its default
+     * on restore without a word. Every field is changed here, so a new setting fails until it is added.
+     */
+    @Test
+    fun everySettingGoesThroughABackup() = runBlocking {
+        val defaults = Settings()
+        val changed = Settings(
+            onboarded = true,
+            tutorialSeen = true,
+            region = Region.Quebec,
+            showOtherRegion = false,
+            studyOtherRegion = false,
+            directions = StudyDirections.entries.first { it != defaults.directions },
+            staggerDirections = false,
+            answerMode = AnswerMode.entries.first { it != defaults.answerMode },
+            strictAccents = true,
+            strictAccentsSearch = true,
+            newPerDay = 7,
+            maxReviewsPerDay = 90,
+            dailyGoal = 40,
+            desiredRetention = 0.85f,
+            levels = setOf(Level.A2, Level.B1),
+            startLevel = Level.B1,
+            types = setOf(EntryType.Word, EntryType.Connector),
+            newCardOrder = NewCardOrder.Random,
+            phraseEvery = 8,
+            reviewMastered = false,
+            mixEasierWords = false,
+            easierPerDay = 9,
+            studyDayIntervals = false,
+            pauseNewWhenBehind = false,
+            topicPracticeCounts = false,
+            genderAdvancedExceptions = true,
+            lessonRewards = false,
+            lessonTranslations = false,
+            lessonTypedGaps = true,
+            lessonCards = false,
+            showArticles = false,
+            genderWhenTyping = false,
+            listeningCards = true,
+            autoMarkReadings = false,
+            reportButtons = false,
+            wideLayout = false,
+            railSide = RailSide.Right,
+            hideTabsOnScroll = false,
+            keyHints = false,
+            tabsFollowTextSize = false,
+            studyOverviewFolded = true,
+            markHardWords = false,
+            firstTopics = setOf("food"),
+            declinedOffers = setOf("B2"),
+            autoplay = Autoplay.entries.first { it != defaults.autoplay },
+            voiceAccent = VoiceAccent.Quebec,
+            speechRate = 0.8f,
+            showExamples = false,
+            showRegister = false,
+            showIntervals = false,
+            cardTextScale = 1.2f,
+            dayStartHour = 2,
+            theme = ThemeMode.Dark,
+            dynamicColor = true,
+            palette = Palette.Maple,
+            pureBlack = true,
+            highContrast = true,
+            uiTextScale = 1.1f,
+            cardFont = CardFont.Sans,
+            animations = false,
+            animationSpeed = AnimationSpeed.Quick,
+            celebrations = false,
+            haptics = false,
+            soundEffects = false,
+            soundVolume = 0.4f,
+            swipeGestures = !defaults.swipeGestures,
+            keepScreenOn = !defaults.keepScreenOn,
+            compressBackups = !defaults.compressBackups,
+            remindersEnabled = !defaults.remindersEnabled,
+            reminderMinutes = 480,
+            reminderTimes = listOf(480, 1200),
+            decks = setOf("core"),
+            topics = setOf("food", "people"),
+            routine = Routine(enabled = true, items = listOf(RoutineItem(RoutineKind.LeOuLa, 15)), days = setOf(1, 3)),
+        )
+        fun fields(s: Settings) = Settings::class.java.declaredFields
+            .filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) }
+            .associate { it.isAccessible = true; it.name to it.get(s) }
+        // These stay with the device, so a backup leaves them out.
+        val device = setOf("deckVersions", "autoBackup", "autoBackupFolder", "lastAutoBackup")
+        val same = fields(defaults).filter { (name, value) -> name !in device && fields(changed)[name] == value }
+        assertEquals("Change these settings above as well", emptySet<String>(), same.keys)
+
+        settings.update { changed }
+        assertEquals(changed, settings.current())
+        val exported = settings.export()
+        settings.reset()
+        settings.import(exported)
+        assertEquals(changed, settings.current())
+        settings.reset()
+    }
+
+    /** What a store on disk gives and what the same values give from a backup are read by separate code. */
+    @Test
+    fun aBackupWithOddValuesIsReadLikeTheStore() = runBlocking {
+        settings.import(
+            mapOf(
+                "region" to "Nowhere", "levels" to "A1,Z9", "new_per_day" to "-4", "daily_goal" to "0",
+                "reminder_times" to "1200,480,480,99999,-5,60,70", "decks" to "", "routine" to "damaged",
+            ),
+        )
+        val read = settings.current()
+        assertEquals(Region.France, read.region)
+        assertEquals(setOf(Level.A1), read.levels)
+        assertEquals(0, read.newPerDay)
+        assertEquals(1, read.dailyGoal)
+        assertEquals(listOf(0, 60, 70, 480, 1200), read.reminderTimes)
+        assertEquals(Settings().decks, read.decks)
+        assertEquals(true, read.onboarded)
+        // A backup from before the setting is from someone who studied without it.
+        assertEquals(false, read.genderWhenTyping)
         settings.reset()
     }
 }

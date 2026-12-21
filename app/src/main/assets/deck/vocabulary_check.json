@@ -212,28 +212,28 @@
    "level": "B1"
   },
   {
-   "id": "lx-piquer-verb",
-   "term": "piquer",
+   "id": "lx-chasse-noun",
+   "term": "chasse",
    "level": "B1"
   },
   {
-   "id": "lx-hurler-verb",
-   "term": "hurler",
+   "id": "lx-demissionner-verb",
+   "term": "démissionner",
    "level": "B1"
   },
   {
-   "id": "lx-puer-verb",
-   "term": "puer",
+   "id": "lx-verser-verb",
+   "term": "verser",
    "level": "B1"
   },
   {
-   "id": "lx-outil-noun",
-   "term": "outil",
+   "id": "lx-suffisamment-adv",
+   "term": "suffisamment",
    "level": "B1"
   },
   {
-   "id": "lx-hauteur-noun",
-   "term": "hauteur",
+   "id": "lx-disparu-adj",
+   "term": "disparu",
    "level": "B1"
   },
   {
@@ -242,63 +242,63 @@
    "level": "B1"
   },
   {
-   "id": "lx-particulier-noun",
-   "term": "particulier",
+   "id": "lx-fierte-noun",
+   "term": "fierté",
    "level": "B1"
   },
   {
-   "id": "lx-verrouiller-verb",
-   "term": "verrouiller",
+   "id": "lx-rempli-adj",
+   "term": "rempli",
    "level": "B1"
   },
   {
-   "id": "lx-salete-noun",
-   "term": "saleté",
+   "id": "lx-planche-noun",
+   "term": "planche",
    "level": "B1"
   },
   {
-   "id": "lx-entretenir-verb",
-   "term": "entretenir",
+   "id": "lx-maquillage-noun",
+   "term": "maquillage",
    "level": "B1"
   },
   {
-   "id": "lx-emettre-verb",
-   "term": "émettre",
+   "id": "lx-escroc-noun",
+   "term": "escroc",
    "level": "B1"
   },
   {
-   "id": "lx-douceur-noun",
-   "term": "douceur",
+   "id": "lx-navre-adj",
+   "term": "navré",
    "level": "B1"
   },
   {
-   "id": "lx-habille-adj",
-   "term": "habillé",
+   "id": "lx-venue-noun",
+   "term": "venue",
    "level": "B1"
   },
   {
-   "id": "lx-demission-noun",
-   "term": "démission",
+   "id": "lx-passionnant-adj",
+   "term": "passionnant",
    "level": "B1"
   },
   {
-   "id": "lx-comique-noun",
-   "term": "comique",
+   "id": "lx-fumeur-noun",
+   "term": "fumeur",
    "level": "B1"
   },
   {
-   "id": "lx-cendrier-noun",
-   "term": "cendrier",
+   "id": "lx-myrtille-noun",
+   "term": "myrtille",
    "level": "B1"
   },
   {
-   "id": "lx-couette-noun",
-   "term": "couette",
+   "id": "lx-essayage-noun",
+   "term": "essayage",
    "level": "B1"
   },
   {
-   "id": "lx-vantard-noun",
-   "term": "vantard",
+   "id": "lx-bricoleur-noun",
+   "term": "bricoleur",
    "level": "B1"
   },
   {
@@ -312,93 +312,93 @@
    "level": "B2"
   },
   {
-   "id": "lx-retomber-verb",
-   "term": "retomber",
+   "id": "lx-ecouler-verb",
+   "term": "écouler",
    "level": "B2"
   },
   {
-   "id": "lx-grille-noun",
-   "term": "grille",
+   "id": "lx-frein-noun",
+   "term": "frein",
    "level": "B2"
   },
   {
-   "id": "lx-endommager-verb",
-   "term": "endommager",
+   "id": "lx-demeurer-verb",
+   "term": "demeurer",
    "level": "B2"
   },
   {
-   "id": "lx-balade-noun",
-   "term": "balade",
+   "id": "lx-mallette-noun",
+   "term": "mallette",
    "level": "B2"
   },
   {
-   "id": "lx-caillou-noun",
-   "term": "caillou",
+   "id": "lx-surgir-verb",
+   "term": "surgir",
    "level": "B2"
   },
   {
-   "id": "lx-egarer-verb",
-   "term": "égarer",
+   "id": "lx-alimentation-noun",
+   "term": "alimentation",
    "level": "B2"
   },
   {
-   "id": "lx-dorenavant-adv",
-   "term": "dorénavant",
+   "id": "lx-fourrure-noun",
+   "term": "fourrure",
    "level": "B2"
   },
   {
-   "id": "lx-deplaire-verb",
-   "term": "déplaire",
+   "id": "lx-paie-noun",
+   "term": "paie",
    "level": "B2"
   },
   {
-   "id": "lx-fosse-noun",
-   "term": "fosse",
+   "id": "lx-eduquer-verb",
+   "term": "éduquer",
    "level": "B2"
   },
   {
-   "id": "lx-equipier-noun",
-   "term": "équipier",
+   "id": "lx-rouleau-noun",
+   "term": "rouleau",
    "level": "B2"
   },
   {
-   "id": "lx-lavage-noun",
-   "term": "lavage",
+   "id": "lx-immatriculation-noun",
+   "term": "immatriculation",
    "level": "B2"
   },
   {
-   "id": "lx-raide-adj",
-   "term": "raide",
+   "id": "lx-escalader-verb",
+   "term": "escalader",
    "level": "B2"
   },
   {
-   "id": "lx-roder-verb",
-   "term": "rôder",
+   "id": "lx-avorter-verb",
+   "term": "avorter",
    "level": "B2"
   },
   {
-   "id": "lx-clin-noun",
-   "term": "clin",
+   "id": "lx-surnommer-verb",
+   "term": "surnommer",
    "level": "B2"
   },
   {
-   "id": "lx-briquet-noun",
-   "term": "briquet",
+   "id": "lx-entrevue-noun",
+   "term": "entrevue",
    "level": "B2"
   },
   {
-   "id": "lx-caser-verb",
-   "term": "caser",
+   "id": "lx-orgueil-noun",
+   "term": "orgueil",
    "level": "B2"
   },
   {
-   "id": "lx-degonfler-verb",
-   "term": "dégonfler",
+   "id": "lx-motard-noun",
+   "term": "motard",
    "level": "B2"
   },
   {
-   "id": "lx-chercheur-noun",
-   "term": "chercheur",
+   "id": "lx-coquillage-noun",
+   "term": "coquillage",
    "level": "B2"
   },
   {
@@ -417,13 +417,13 @@
    "level": "C1"
   },
   {
-   "id": "lx-tablier-noun",
-   "term": "tablier",
+   "id": "lx-angoisser-verb",
+   "term": "angoisser",
    "level": "C1"
   },
   {
-   "id": "lx-ecoeurant-adj",
-   "term": "écœurant",
+   "id": "lx-teindre-verb",
+   "term": "teindre",
    "level": "C1"
   },
   {
@@ -432,13 +432,13 @@
    "level": "C1"
   },
   {
-   "id": "lx-raccourcir-verb",
-   "term": "raccourcir",
+   "id": "lx-embobiner-verb",
+   "term": "embobiner",
    "level": "C1"
   },
   {
-   "id": "lx-palourde-noun",
-   "term": "palourde",
+   "id": "lx-enfantin-adj",
+   "term": "enfantin",
    "level": "C1"
   },
   {
@@ -447,23 +447,23 @@
    "level": "C1"
   },
   {
-   "id": "lx-hallucinant-adj",
-   "term": "hallucinant",
+   "id": "lx-extincteur-noun",
+   "term": "extincteur",
    "level": "C1"
   },
   {
-   "id": "lx-engourdir-verb",
-   "term": "engourdir",
+   "id": "lx-cineaste-noun",
+   "term": "cinéaste",
    "level": "C1"
   },
   {
-   "id": "lx-pendu-noun",
-   "term": "pendu",
+   "id": "lx-matricule-noun",
+   "term": "matricule",
    "level": "C1"
   },
   {
-   "id": "lx-pensionnaire-noun",
-   "term": "pensionnaire",
+   "id": "lx-attendrir-verb",
+   "term": "attendrir",
    "level": "C1"
   },
   {
@@ -477,8 +477,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-joue-adj",
-   "term": "joué",
+   "id": "lx-rustre-noun",
+   "term": "rustre",
    "level": "C1"
   },
   {
@@ -497,13 +497,13 @@
    "level": "C1"
   },
   {
-   "id": "lx-desinteresser-verb",
-   "term": "désintéresser",
+   "id": "lx-enclume-noun",
+   "term": "enclume",
    "level": "C1"
   },
   {
-   "id": "lx-rembarrer-verb",
-   "term": "rembarrer",
+   "id": "lx-delecter-verb",
+   "term": "délecter",
    "level": "C2"
   },
   {
@@ -512,23 +512,23 @@
    "level": "C2"
   },
   {
-   "id": "lx-etinceler-verb",
-   "term": "étinceler",
+   "id": "lx-disponibilite-noun",
+   "term": "disponibilité",
    "level": "C2"
   },
   {
-   "id": "lx-amicalement-adv",
-   "term": "amicalement",
+   "id": "lx-afflux-noun",
+   "term": "afflux",
    "level": "C2"
   },
   {
-   "id": "lx-ratatiner-verb",
-   "term": "ratatiner",
+   "id": "lx-gateux-adj",
+   "term": "gâteux",
    "level": "C2"
   },
   {
-   "id": "lx-tourbillonner-verb",
-   "term": "tourbillonner",
+   "id": "lx-talonner-verb",
+   "term": "talonner",
    "level": "C2"
   },
   {
@@ -537,8 +537,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-roser-verb",
-   "term": "roser",
+   "id": "lx-aere-adj",
+   "term": "aéré",
    "level": "C2"
   },
   {
@@ -562,13 +562,13 @@
    "level": "C2"
   },
   {
-   "id": "lx-enrhume-adj",
-   "term": "enrhumé",
+   "id": "lx-engeance-noun",
+   "term": "engeance",
    "level": "C2"
   },
   {
-   "id": "lx-lente-noun",
-   "term": "lente",
+   "id": "lx-hirondelle-noun",
+   "term": "hirondelle",
    "level": "C2"
   },
   {

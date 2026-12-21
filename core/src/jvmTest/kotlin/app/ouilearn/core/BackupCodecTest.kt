@@ -16,6 +16,7 @@ import app.ouilearn.core.backup.BackupCard
 import app.ouilearn.core.backup.BackupCodec
 import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.backup.BackupFile
+import app.ouilearn.core.backup.BackupReview
 import java.io.ByteArrayOutputStream
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
@@ -55,7 +56,7 @@ class BackupCodecTest {
             "user-1" to "quote \" backslash \\ line\nbreak\ttab \u0001 end",
             "user-2" to "😀 𝄞",
         )
-        val full = backup.copy(notes = notes, reviews = List(3_000) { app.ouilearn.core.backup.BackupReview("x", "fr_en", it.toLong(), 3, "Review", 1440, 5000) })
+        val full = backup.copy(notes = notes, reviews = List(3_000) { BackupReview("x", "fr_en", it.toLong(), 3, "Review", 1440, 5000) })
         assertEquals(BackupFile.encodeJson(full), codec.encode(full).toString(Charsets.UTF_8))
         assertEquals(BackupFile.encodeJson(full), GZIPInputStream(codec.encode(full, compress = true).inputStream()).readBytes().toString(Charsets.UTF_8))
         assertEquals(full, codec.decode(codec.encode(full, "pw".toCharArray(), compress = false), "pw".toCharArray()))
@@ -95,6 +96,19 @@ class BackupCodecTest {
         val spaces = ByteArray(1 shl 20) { ' '.code.toByte() }
         val zipped = ByteArrayOutputStream().also { out -> GZIPOutputStream(out).use { z -> repeat(300) { z.write(spaces) } } }.toByteArray()
         assertEquals("Not an OuiLearn backup", assertFailsWith<BackupException.Unsupported> { codec.decode(zipped) }.message)
+    }
+
+    @Test
+    fun aGzippedBackupIsReadAsItIsUnpackedAndStillCapped() {
+        // 300 MB of a long list that gzips to under 1 MB: refused once the unpacked JSON passes 256 MB.
+        val start = "{\"format\":\"${Backup.FORMAT}\",\"version\":1,\"list\":[".toByteArray()
+        val items = ("\"" + "a".repeat(1_021) + "\",").repeat(1_024).toByteArray()
+        val zipped = ByteArrayOutputStream().also { out -> GZIPOutputStream(out).use { z -> z.write(start); repeat(300) { z.write(items) } } }.toByteArray()
+        assertEquals("Backup is too large", assertFailsWith<BackupException.Unsupported> { codec.decode(zipped) }.message)
+
+        // A gzipped backup cut short, as by an interrupted copy, is damaged rather than not a backup.
+        val whole = codec.encode(backup.copy(reviews = List(3_000) { BackupReview("x", "fr_en", it.toLong(), 3, "Review", 1440, 5000) }), compress = true)
+        assertEquals("Damaged backup", assertFailsWith<BackupException.Unsupported> { codec.decode(whole.copyOf(whole.size / 2)) }.message)
     }
 
     @Test

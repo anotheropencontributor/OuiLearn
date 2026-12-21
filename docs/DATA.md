@@ -162,7 +162,7 @@ Settings go into backups under their DataStore keys (`new_per_day`, `region`, `l
 - Readers from 1.1.0 take the JSON both gzipped and plain. Versions before 1.1.0 refuse a gzipped file, either as not a backup or as one made by a newer version.
 - **Compress backups** (`compress_backups`) is on by default. With it off, exports and automatic backups alike are plain JSON, which any version restores and any text editor opens. Encrypted backups are compressed whatever the setting says.
 - Readers accept up to 256 MB of JSON (`BackupFile.MAX_JSON_BYTES`), as a file or once decompressed. At about 140 bytes a review, that is well over a million reviews.
-- On Android and the desktop, the JSON is written straight into the file and read from its bytes, never held as one string, so a phone with little memory can back up and restore years of reviews. A restore writes the cards and reviews 500 at a time, still in one transaction.
+- On Android and the desktop, the JSON is written straight into the file and read as it is unpacked, never held as one string, so a phone with little memory can back up and restore years of reviews. A restore writes the cards and reviews 500 at a time, still in one transaction.
 - A byte-order mark in front of the JSON, which some text editors add when they save a file again, is skipped.
 - A file is told from a backup by its first bytes (`BackupFile.looksLikeBackup`) before any more of it is read, and anything else is refused as not a backup. A gzipped file passes that test whatever it holds, so it is checked again once its first bytes are unpacked (`BackupFile.looksLikeJson`), before the rest of it is.
 - An export that has been asked for is finished even when the screen that asked closes, so the chosen file is never left empty.

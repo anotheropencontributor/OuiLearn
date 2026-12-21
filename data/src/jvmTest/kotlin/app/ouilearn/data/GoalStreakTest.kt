@@ -21,7 +21,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.minus
@@ -75,8 +77,15 @@ class GoalStreakTest {
 
     private suspend fun streak() = stats.today().first().streak
 
+    // A tracker left running also catches up by itself once its settings load, which a busy machine
+    // can delay until after a test has replaced the days. This one is stopped once it has caught up.
     private suspend fun catchUp() {
-        RoutineTracker(db, settings, progress.activity, scope).catchUpGoalDays()
+        val once = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            RoutineTracker(db, settings, progress.activity, once).catchUpGoalDays()
+        } finally {
+            once.coroutineContext.job.cancelAndJoin()
+        }
         progress.flush()
     }
 

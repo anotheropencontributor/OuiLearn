@@ -39,9 +39,11 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     steps:
+      # The commit the Release workflow names, or else the run's own (what checkout takes by
+      # default). With the fallback spelled out, CodeQL doesn't take the ref for untrusted input.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
 
       - uses: ./.github/actions/ios

@@ -91,7 +91,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.core.deck.EntryType
@@ -185,6 +188,7 @@ import app.ouilearn.ui.res.onboarding_step_customize
 import app.ouilearn.ui.res.onboarding_step_french
 import app.ouilearn.ui.res.onboarding_study_other
 import app.ouilearn.ui.res.onboarding_title
+import app.ouilearn.ui.res.onboarding_title_english
 import app.ouilearn.ui.res.onboarding_topics
 import app.ouilearn.ui.res.onboarding_topics_help
 import app.ouilearn.ui.res.onboarding_topics_how
@@ -368,7 +372,7 @@ fun OnboardingScreen(onDone: () -> Unit, onTriage: () -> Unit = {}) {
                         .padding(horizontal = edge),
                     verticalArrangement = Arrangement.spacedBy(
                         when (page) {
-                            Step.Welcome -> 20.dp
+                            Step.Welcome -> 16.dp
                             Step.French -> 6.dp
                             else -> 12.dp
                         },
@@ -376,7 +380,21 @@ fun OnboardingScreen(onDone: () -> Unit, onTriage: () -> Unit = {}) {
                 ) {
                 when (page) {
                     Step.Welcome -> {
-                        Title(stringResource(Res.string.onboarding_title))
+                        // Setup opens before the language is picked, so the greeting is in both
+                        // languages, the English smaller. A screen reader reads the two as one heading,
+                        // each in its own language's voice.
+                        val french = if (region == Region.Quebec) "fr-CA" else "fr-FR"
+                        Column(Modifier.padding(top = 8.dp).semantics(mergeDescendants = true) { heading() }) {
+                            Text(
+                                AnnotatedString(stringResource(Res.string.onboarding_title), SpanStyle(localeList = LocaleList(french))),
+                                style = MaterialTheme.typography.headlineMedium,
+                            )
+                            Text(
+                                AnnotatedString(stringResource(Res.string.onboarding_title_english), SpanStyle(localeList = LocaleList("en"))),
+                                style = MaterialTheme.typography.titleLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                         Hint(stringResource(Res.string.onboarding_body))
                         Point(stringResource(Res.string.onboarding_how_1_title), stringResource(Res.string.onboarding_how_1))
                         Point(stringResource(Res.string.onboarding_how_2_title), stringResource(Res.string.onboarding_how_2))

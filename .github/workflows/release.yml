@@ -31,6 +31,7 @@ jobs:
       contents: read
       actions: read
     outputs:
+      build: ${{ steps.check.outputs.build }}
       tag: ${{ steps.check.outputs.tag }}
       version: ${{ steps.check.outputs.version }}
       sha: ${{ steps.check.outputs.sha }}
@@ -56,6 +57,18 @@ jobs:
           version="${tag#v}"
           sha="$GITHUB_SHA"
 
+          releases=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100")
+          existing=$(jq -r --arg t "$tag" 'first(.[] | select(.tag_name == $t)) | .draft' <<< "$releases")
+
+          # Publishing a draft creates its tag, and the tag starts this workflow again. That release
+          # is out with its files, so the run has nothing to build. Immutable releases keep a
+          # published release's tag from being pushed again, so a tag push can't land here otherwise.
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$existing" = false ]; then
+            echo "::notice::Release $tag is published, and publishing it created the tag that started this run. Nothing to build."
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           built=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
           if [ "$built" != "$version" ]; then
             echo "::error::$tag doesn't match versionName \"$built\" in app/build.gradle.kts on ${GITHUB_REF_NAME} ($sha)."
@@ -75,8 +88,6 @@ jobs:
             exit 1
           fi
 
-          releases=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100")
-          existing=$(jq -r --arg t "$tag" 'first(.[] | select(.tag_name == $t)) | .draft' <<< "$releases")
           if [ "$existing" = false ]; then
             echo "::error::Release $tag is already published, and published releases can't be changed. Release the next version instead."
             exit 1
@@ -132,6 +143,7 @@ jobs:
           done
 
           {
+            echo "build=true"
             echo "tag=$tag"
             echo "version=$version"
             echo "sha=$sha"
@@ -140,6 +152,7 @@ jobs:
   # The desktop installers and Flatpak, built from the same commit by the Desktop packages workflow.
   desktop:
     needs: check
+    if: needs.check.outputs.build == 'true'
     permissions:
       contents: read
     uses: ./.github/workflows/desktop.yml
@@ -150,6 +163,7 @@ jobs:
   # The unsigned iPhone and iPad app, built on a Mac by the iOS package workflow from the same commit.
   ios:
     needs: check
+    if: needs.check.outputs.build == 'true'
     permissions:
       contents: read
     uses: ./.github/workflows/ios-ipa.yml
@@ -160,6 +174,7 @@ jobs:
   # The signed APK and app bundle, built while the desktop packages build.
   android:
     needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:

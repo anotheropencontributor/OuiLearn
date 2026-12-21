@@ -321,7 +321,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - `ReadingLibrary.apply` does the filtering and sorting. The suggested order is the order `reading.json` ships in, and the sort by author goes by last name (`authorKey`).
   - The choices survive rotation and the app being closed in the background. At desktop widths the filters stay open beside the list.
   - Each level has a header with how many of its texts are read. Each card shows its two titles, and under them, on one line: the form, a Québec tag, the page count of a long read, the author with the year (after the author, for a retelling), and the reading time. Once the text is started, a ring shows the page reached.
-  - A long read (`ReadingText.pages`, from the paragraphs that carry a `page`) is shown a page at a time. `PageBar` floats over the foot of the page with the page before, the page number (which lists the pages to jump to), and the next page. It hides on scroll like the tabs. Each page ends with its own questions and a button naming the next page, and the keyboard turns pages too.
+  - A long read (`ReadingText.pages`, from the paragraphs that carry a `page`) is shown a page at a time. `PageBar` floats over the foot of the page with the page before, the page number (which lists the pages to jump to), and the next page. It hides on scroll like the tabs. Each page ends with its own questions and a button naming the next page. The left and right arrows turn pages, and Page Down and Page Up turn them once a page is read to its end or its top.
   - `ReadingPositions` (in `data`) keeps the page and the first paragraph in view for each long read started, so it opens there again.
   - A text page shows each paragraph as `MarkedText` with a listen button, the English on demand, the note, the glossary, links, and the source line.
   - `WordTools` matches the glossary before the decks, so *ramage* means birdsong, not whatever the deck says.
@@ -489,6 +489,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - The root of `OuiLearnNavHost` holds the keyboard focus whenever nothing else does. It passes each key to the `KeyHandlers` that screens register with `KeyHandler`, newest first. A text field with the focus keeps the keys it types.
   - Ctrl K or Ctrl F, Ctrl 1 to Ctrl 5, and Ctrl comma are caught at the root before any screen. On a Mac they use Cmd: `commandIsMeta` is true and `commandKey` labels them ⌘. On the desktop, Esc goes back through Compose's back handler. Alt Left (Cmd [ on a Mac) and a mouse's back button go back like Esc.
   - Study registers Space and Enter (show the answer), 1 to 4 (grade), and Ctrl Z (undo). Browse registers the up and down arrows beside a word, and also catches them while its search field has the focus.
+  - Page Up, Page Down, Home, and End (`ui/components/PageKeys.kt`) go to the root after the screens. Every `ScrollCueBox`, `LazyScrollCueBox`, and `LazyGridScrollCueBox` registers its list with `PageKeys`. The root moves one of them, as a browser does: the one the keyboard focus went into or the last click or tap landed in, whichever came later, else the largest in view, so a page with an overview panel scrolls its text until the panel is clicked. Lists inside each other go by the innermost. Lists in dialogs and sheets are left out. A list with the focus inside it would take Page Up and Page Down itself and jump a whole screen, so it hands them to the root first (`PageKeys.dispatch`), where Reading can still turn the page. A step is 87.5% of the list's height, so a few lines stay in view, and presses faster than the scroll add up instead of cutting each other short. In a long read, Reading's own handler takes Page Down and Page Up at the end or the top of a page and turns it, opening the page before at its end.
   - `ShortcutHint` shows a key next to its button only while `hasHardwareKeyboard()` is true, which it always is on the desktop.
   - Every shortcut is listed once in `AppShortcuts` (`ui/components/ShortcutTable.kt`). The root's keys, the desktop menu bar, and the shortcut list on Ctrl / or F1 (`ShortcutSheet.kt`) all read that table, so they can't disagree.
   - The screens that ask a question with choices use `AnswerKeys` (`ui/components/AnswerKeys.kt`). While the question is open, 1 to 9 pick a choice. Once it is answered, Enter or Space call Next. `ChoiceKeyHint` and `NextKeyHint` draw the key on the button, only while `LocalShowShortcuts` is true.
@@ -539,6 +540,8 @@ The layout check's reports and small screenshots are printed into the log, so re
 
 [IOS.md](IOS.md#ci-and-releases) has the details.
 
+`.github/workflows/codeql.yml` runs CodeQL, GitHub's code scanner, on each pull request, on each push to `main`, and once a week. It reads the workflows and the actions in `.github/actions` without building anything, and its findings show under the repository's Security tab. It leaves out the Kotlin code, because CodeQL reads Kotlin up to 2.4 and the app is built with 2.5. It also leaves out the Swift in `ios`, which it could only read during a build on a Mac, and the Python tools, which only read the repository's own files.
+
 `.github/actions/android` sets up the JDK, Gradle, and the Android SDK for the workflows. Setting up Gradle also validates the wrapper. `.github/actions/ios` adds Xcode, the Kotlin/Native cache, and the Xcode project for the iOS workflows.
 
 `.github/workflows/release.yml` is run by hand from the Actions tab (Release, Run workflow) with the version to release. Pushing a tag `v<version>` starts it too. First it checks that:
@@ -567,7 +570,7 @@ The notes have three headed parts:
 2. The version's `CHANGELOG.md` entry, with links made absolute.
 3. GitHub's generated list of merged pull requests.
 
-A person publishes the draft, which makes the tag. Releases are immutable once published, so the files go on a draft first.
+A person publishes the draft, which makes the tag. Releases are immutable once published, so the files go on a draft first. The new tag starts the workflow again. Its first job sees that the release is published and stops there without an error, and the build jobs are skipped.
 
 Some other points:
 

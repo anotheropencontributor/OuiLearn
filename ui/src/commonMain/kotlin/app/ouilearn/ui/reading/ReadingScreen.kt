@@ -28,7 +28,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
@@ -114,7 +116,9 @@ import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.MarkedText
+import app.ouilearn.ui.components.PageMove
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.SelectableText
@@ -130,6 +134,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.pageMove
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberArrival
@@ -319,6 +324,8 @@ private fun ReadingPage(
     val saved = remember(id) { positions.of(id) }
     var page by rememberSaveable(id) { mutableStateOf(saved?.page ?: 0) }
     var restore by remember(id) { mutableStateOf(saved) }
+    // The page Page Up turns back to, to open at its end.
+    var openAtEnd by remember(id) { mutableStateOf<Int?>(null) }
 
     // How many of the text's paragraphs have come into view, for the overview's bar.
     var reached by remember(id) { mutableStateOf(0) }
@@ -353,17 +360,29 @@ private fun ReadingPage(
         val pages = text.pages
         val shownPage = page.coerceIn(0, pages.lastIndex)
         val paged = pages.size > 1
-        fun turnTo(to: Int) {
+        fun turnTo(to: Int, atEnd: Boolean = false) {
             if (to !in pages.indices || to == shownPage) return
             restore = null
+            openAtEnd = if (atEnd) to else null
             page = to
             if (paged) positions.save(id, ReadingPosition(to))
         }
+        // The list of the page in view, for Page Down and Page Up.
+        val pageLists = remember(id) { mutableMapOf<Int, LazyListState>() }
+        val pageKeys = LocalPageKeys.current
         KeyHandler(enabled = paged) { event ->
             when (AppShortcuts.match(event, PAGE_KEYS)) {
                 ShortcutAction.NextPage -> (shownPage < pages.lastIndex).also { if (it) turnTo(shownPage + 1) }
                 ShortcutAction.PreviousPage -> (shownPage > 0).also { if (it) turnTo(shownPage - 1) }
-                else -> false
+                // Page Down and Page Up read on through a page taller than the window first, and
+                // turn the page from its end or its top. The next page opens at its top and the one
+                // before at its end, so the text reads on without a jump.
+                // Once the overview is clicked, the keys scroll that instead.
+                else -> when (pageMove(event).takeUnless { pageKeys?.pickedOther(pageLists[shownPage]) == true }) {
+                    PageMove.Down -> (pageLists[shownPage]?.canScrollForward == false && shownPage < pages.lastIndex).also { if (it) turnTo(shownPage + 1) }
+                    PageMove.Up -> (pageLists[shownPage]?.canScrollBackward == false && shownPage > 0).also { if (it) turnTo(shownPage - 1, atEnd = true) }
+                    else -> false
+                }
             }
         }
         // With the overview set aside, the page controls and the glossary are back where a narrow page has them.
@@ -415,6 +434,17 @@ private fun ReadingPage(
                 val cueList = androidx.compose.foundation.lazy.rememberLazyListState(
                     initialFirstVisibleItemIndex = if (startAt > 0) head + startAt.coerceAtMost(onPage.paragraphs.lastIndex) else 0,
                 )
+                androidx.compose.runtime.DisposableEffect(cueList, at) {
+                    pageLists[at] = cueList
+                    onDispose { if (pageLists[at] === cueList) pageLists.remove(at) }
+                }
+                androidx.compose.runtime.LaunchedEffect(cueList) {
+                    if (openAtEnd != at) return@LaunchedEffect
+                    openAtEnd = null
+                    val last = snapshotFlow { cueList.layoutInfo.totalItemsCount }.first { it > 0 } - 1
+                    cueList.scrollToItem(last)
+                    cueList.roomToEnd()?.takeIf { it > 0f && it.isFinite() }?.let { cueList.scrollBy(it) }
+                }
                 androidx.compose.runtime.DisposableEffect(cueList) {
                     val remove = controlsRoom.add { cueList.roomToEnd() }
                     onDispose { remove() }

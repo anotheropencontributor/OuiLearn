@@ -67,6 +67,8 @@ import app.ouilearn.ui.components.BarSearch
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.KeyHandlers
 import app.ouilearn.ui.components.LocalKeyHandlers
+import app.ouilearn.ui.components.LocalPageKeys
+import app.ouilearn.ui.components.PageKeys
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalNativeAlerts
 import app.ouilearn.ui.components.LocalNativeSheets
@@ -101,6 +103,7 @@ import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.nav_settings
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.routine.RoutineCelebration
+import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.OuiLearnTheme
 import app.ouilearn.ui.tutorial.TutorialDialog
 import kotlinx.coroutines.MainScope
@@ -630,6 +633,10 @@ class Pages internal constructor(private val services: IosContainer) {
         CompositionLocalProvider(LocalViewModelStoreOwner provides page.owner) {
             Themed { settings ->
                 val keyHandlers = remember { KeyHandlers() }
+                val pageKeys = remember { PageKeys() }
+                val pageScope = rememberCoroutineScope()
+                val animate = LocalAnimations.current
+                SideEffect { pageKeys.dispatch = { keyHandlers.handle(it) || commandKey(it) || pageKeys.handle(it, pageScope, animate) } }
                 val focus = remember { FocusRequester() }
                 var focused by remember { mutableStateOf(false) }
                 // Keys reach the page's own shortcuts whenever nothing inside it has the focus.
@@ -648,7 +655,8 @@ class Pages internal constructor(private val services: IosContainer) {
                         // screen that pads for them leaves the space twice.
                         .consumeWindowInsets(WindowInsets.systemBars.union(WindowInsets.displayCutout))
                         .then(pinch.modifier)
-                        .onKeyEvent { keyHandlers.handle(it) || commandKey(it) }
+                        .then(pageKeys.modifier)
+                        .onKeyEvent { pageKeys.dispatch(it) }
                         .onFocusChanged { focused = it.hasFocus }
                         .focusRequester(focus)
                         .focusable(),
@@ -661,6 +669,7 @@ class Pages internal constructor(private val services: IosContainer) {
                         LocalTabReselect provides page.reselectTick,
                         LocalWideLayout provides wide,
                         LocalKeyHandlers provides keyHandlers,
+                        LocalPageKeys provides pageKeys,
                         LocalShowShortcuts provides (hasHardwareKeyboard() && settings.keyHints),
                         LocalOpenedBackup provides openedBackup,
                     ) {

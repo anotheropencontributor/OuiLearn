@@ -41,6 +41,10 @@ interface EntryDao {
     @Query("SELECT id, term, gloss, gender FROM entries WHERE type != 'Sentence'")
     suspend fun glosses(): List<TermGloss>
 
+    /** Every entry's id and json, unsorted, for Browse's strict accents. */
+    @Query("SELECT id, json FROM entries")
+    suspend fun allJson(): List<EntryJson>
+
     /**
      * Every entry, the learner's own cards included, light: what the app needs to find words in a text.
      * Le or la ending rules made into cards (« -ence ») aren't words, so they are left out.

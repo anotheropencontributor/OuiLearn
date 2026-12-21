@@ -22,23 +22,26 @@ import app.ouilearn.core.english.EnglishVariant
  * with its article, « la maison » or « l'école », while nouns are stored without one, so the bare
  * noun is searched for too. English is found in any spelling: « color » finds "colour", and a word
  * the 1990 reform spells another way is found either way: « weekend » finds « week-end », « ognon » finds « oignon ».
+ *
+ * Accents are left out on both sides, unless [strictAccents]: then the query keeps them, and the search
+ * text it is matched against must keep them too (`DeckRepository.searchText` with accents).
  */
-class BrowseSearch(query: String) {
-    private val full = AnswerChecker.normalize(query, accents = false)
+class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
+    private val full = normalize(query, strictAccents)
     private val bare = ARTICLE.replaceFirst(full, "").ifBlank { full }
 
-    private val accented = AnswerChecker.normalize(query, accents = true)
+    private val accented = normalize(query, strictAccents = true)
     private val accentedBare = ARTICLE.replaceFirst(accented, "").ifBlank { accented }
 
-    private val fulls = spellings(full)
-    private val bares = if (bare == full) emptyList() else spellings(bare)
+    private val fulls = spellings(full, strictAccents)
+    private val bares = if (bare == full) emptyList() else spellings(bare, strictAccents)
 
     val isEmpty get() = full.isEmpty()
 
     fun matches(searchText: String) = isEmpty || fulls.any { it in searchText } || bares.any { it in searchText }
 
     /** [matches] for text as it is written, such as a verb form or a grammar word and its gloss. */
-    fun matchesText(text: String) = matches(AnswerChecker.normalize(text, accents = false))
+    fun matchesText(text: String) = matches(normalize(text, strictAccents))
 
     /**
      * Whether the query is the whole word or one whole field of it (an English meaning, a variant, a
@@ -79,7 +82,7 @@ class BrowseSearch(query: String) {
      */
     fun meaningMatch(meaning: String): Int {
         if (isEmpty) return 2
-        val text = AnswerChecker.normalize(meaning, accents = false)
+        val text = normalize(meaning, strictAccents)
         if (fulls.any { it == text }) return 0
         var best = 2
         for (part in meanings(text, head = false, leads = emptyList())) {
@@ -95,7 +98,7 @@ class BrowseSearch(query: String) {
      */
     fun isExactly(term: String): Boolean {
         if (isEmpty) return false
-        val text = AnswerChecker.normalize(term, accents = true)
+        val text = normalize(term, strictAccents = true)
         return text == accented || text == accentedBare || meanings(text, head = true).any { it == accented || it == accentedBare }
     }
 
@@ -132,9 +135,31 @@ class BrowseSearch(query: String) {
     }
 
     companion object {
-        /** The query as typed, then in each English spelling where that differs, then in the other spelling of a word the 1990 reform changes. */
-        private fun spellings(q: String): List<String> =
-            (listOf(q) + EnglishVariant.entries.map { EnglishSpelling.convert(q, it) } + ReformSpelling.searchSpellings(q)).distinct()
+        /**
+         * [text] as Browse compares it: lower case, curly apostrophes made straight, and without accents
+         * unless [strictAccents]. « œ » is « oe » either way, as a keyboard may have no « œ ».
+         */
+        fun normalize(text: String, strictAccents: Boolean): String =
+            if (!strictAccents) {
+                AnswerChecker.normalize(text, accents = false)
+            } else {
+                AnswerChecker.normalize(text, accents = true).replace("œ", "oe").replace("æ", "ae")
+            }
+
+        /**
+         * The query as typed, then in each English spelling where that differs, then in the other spelling
+         * of a word the 1990 reform changes. With [strictAccents], also with the accents the reform drops
+         * or moves, word by word: « boite » is « boîte », « connait » is « connaît ».
+         */
+        private fun spellings(q: String, strictAccents: Boolean): List<String> {
+            val out = listOf(q) + EnglishVariant.entries.map { EnglishSpelling.convert(q, it) } + ReformSpelling.searchSpellings(q)
+            if (!strictAccents) return out.distinct()
+            val words = q.split(' ')
+            val accented = words.indices.flatMap { i ->
+                ReformSpelling.spellings(words[i]).map { (words.take(i) + it + words.drop(i + 1)).joinToString(" ") }
+            }
+            return (out + accented).distinct()
+        }
 
         /**
          * The meanings a field lists, each without its notes in brackets: "(les pâtes) pasta, noodles"

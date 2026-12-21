@@ -99,8 +99,8 @@ class BrowseSortTest {
             // Without accents « à zorpa » reads "a zorpa", which is no meaning "zorpa".
             Entry(id = "z5", type = EntryType.Word, level = Level.C1, term = "zorbu", en = listOf("skint"), synonyms = listOf(Alternative("à zorpa"))),
             // « pâte » and « pâté »: the same letters, other accents.
-            Entry(id = "c1", type = EntryType.Word, level = Level.A1, term = "plâte", en = listOf("first plate")),
-            Entry(id = "c2", type = EntryType.Word, level = Level.B1, term = "plâté", en = listOf("second plate")),
+            Entry(id = "c1", type = EntryType.Word, level = Level.A1, term = "plâte", en = listOf("first glimp")),
+            Entry(id = "c2", type = EntryType.Word, level = Level.B1, term = "plâté", en = listOf("second glimp")),
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
         deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
@@ -130,10 +130,15 @@ class BrowseSortTest {
             .filter { "brimbal" in it }
     }
 
-    /** The terms in the order of the list made for the filter now set, of the words for which [keep] is true. */
+    /**
+     * The terms in the order of the list made for the filter and the strict accents now set, of the
+     * words for which [keep] is true.
+     */
     private suspend fun BrowseViewModel.shownTerms(keep: (String) -> Boolean): List<String> = withTimeout(20_000) {
         val now = filter.value
-        results.filterNotNull().first { it.filter == now }.items
+        // A list made before the accented texts were read would be one without strict accents.
+        val strict = this@BrowseSortTest.settings.settings.first().strictAccentsSearch
+        results.filterNotNull().first { it.filter == now && it.strictAccents == strict }.items
             .filterIsInstance<BrowseItem.Entry>()
             .map { it.browseRow.row.term }
             .filter(keep)
@@ -157,6 +162,28 @@ class BrowseSortTest {
         assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
         // Without accents, both are the word typed and keep their usual order, by level.
         query("plate")
+        assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
+    }
+
+    @Test
+    fun strictAccentsFindAWordOnlyWithTheAccentsTyped() = browse {
+        setStrictAccents(true)
+        withTimeout(20_000) { this@BrowseSortTest.settings.settings.first { it.strictAccentsSearch } }
+        query("plâté")
+        assertEquals(listOf("plâté"), shownTerms { it.startsWith("pl") })
+        query("plate")
+        assertEquals(emptyList<String>(), shownTerms { it.startsWith("pl") })
+        query("glimp")
+        assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
+
+        // A setting, not a filter: Clear all leaves it on.
+        clearFilters()
+        query("plate")
+        assertEquals(emptyList<String>(), shownTerms { it.startsWith("pl") })
+
+        setStrictAccents(false)
+        withTimeout(20_000) { this@BrowseSortTest.settings.settings.first { !it.strictAccentsSearch } }
+        query("plat")
         assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
     }
 

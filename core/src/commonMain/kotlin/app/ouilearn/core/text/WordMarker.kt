@@ -244,9 +244,10 @@ class WordMarker(
      * an elided or multi-word phrase like « j'ai », « il a », « elle est allée », « j'ai beau », or a
      * grammar word like « du » or « dont ») to matching deck entries and grammar words in frequency order.
      * Without [suggestions], a single word that is no word by itself finds nothing rather than the words
-     * it starts, and the sorted index that search needs is never built.
+     * it starts, and the sorted index that search needs is never built. With [strictAccents], a word is
+     * found only with the accents typed: « ete » doesn't find « été », nor « etes » « être ».
      */
-    fun lookup(query: String, suggestions: Boolean = true): LookupMatches {
+    fun lookup(query: String, suggestions: Boolean = true, strictAccents: Boolean = false): LookupMatches {
         val tokens = tokens(query)
         if (tokens.isEmpty()) return LookupMatches()
         val entries = LinkedHashMap<String, MarkWord>()
@@ -258,16 +259,21 @@ class WordMarker(
             if (word.id !in hits) hits[word.id] = withSurface
         }
 
+        // With strict accents a form spelled without its accents is not found, but « oeufs » for
+        // « œufs » and the 1990 reform's « boites » for « boîtes » still are: neither leaves an accent out.
+        fun allowed(accented: String, typed: String) =
+            !strictAccents || unligatured(accented) == unligatured(typed) || ReformSpelling.same(typed, accented)
+
         if (tokens.size == 1) {
             val raw = tokens[0].text
             candidates(raw).forEach { addCandidate(it, raw) }
             val folded = AnswerChecker.normalize(raw, accents = false)
             if (folded == raw || (entries.isEmpty() && grammarHits.isEmpty())) {
-                if (folded != raw) {
+                if (folded != raw && allowed(folded, raw)) {
                     candidates(folded).forEach { addCandidate(it, raw) }
                 }
                 foldedKeys.value[folded]?.forEach { accented ->
-                    candidates(accented).forEach { addCandidate(it, raw) }
+                    if (allowed(accented, raw)) candidates(accented).forEach { addCandidate(it, raw) }
                 }
             }
             // Only a query that is no word by itself is the start of one (« aboi » for « aboie », aboyer).
@@ -276,6 +282,7 @@ class WordMarker(
             val partial = HashSet<String>()
             if (suggestions && folded.length >= 3 && entries.isEmpty() && grammarHits.isEmpty()) {
                 prefixFormMatches(folded).forEach { (surface, word) ->
+                    if (strictAccents && !unligatured(surface).startsWith(unligatured(raw))) return@forEach
                     if (word.id !in entries) partial += word.id
                     addCandidate(word, surface)
                 }
@@ -288,7 +295,7 @@ class WordMarker(
                             partHits.forEach { addCandidate(it, part) }
                         } else {
                             val foldedPart = AnswerChecker.normalize(part, accents = false)
-                            val foldedHits = foldedKeys.value[foldedPart].orEmpty().flatMap { candidates(it) }
+                            val foldedHits = foldedKeys.value[foldedPart].orEmpty().filter { allowed(it, part) }.flatMap { candidates(it) }
                             foldedHits.sortedBy { !it.isVerb() }.forEach { addCandidate(it, part) }
                         }
                     }
@@ -308,6 +315,7 @@ class WordMarker(
             } else {
                 val folded = AnswerChecker.normalize(tw.text, accents = false)
                 foldedKeys.value[folded]?.forEach { accented ->
+                    if (!allowed(accented, tw.text)) return@forEach
                     candidates(accented).firstOrNull { !it.grammar }?.let { addCandidate(it, tw.text) }
                 }
             }
@@ -1715,3 +1723,6 @@ class WordMarker(
         }
     }
 }
+
+/** [text] with « œ » and « æ » spelled out, as a keyboard without them types them. */
+private fun unligatured(text: String): String = text.lowercase().replace("œ", "oe").replace("æ", "ae")

@@ -154,6 +154,8 @@ import app.ouilearn.ui.res.browse_filters
 import app.ouilearn.ui.res.browse_filters_count
 import app.ouilearn.ui.res.browse_include_verb_forms
 import app.ouilearn.ui.res.browse_include_verb_forms_chip
+import app.ouilearn.ui.res.browse_strict_accents_chip
+import app.ouilearn.ui.res.browse_strict_accents_off
 import app.ouilearn.ui.res.browse_include_verb_forms_help
 import app.ouilearn.ui.res.browse_loading
 import app.ouilearn.ui.res.browse_matched_form
@@ -174,6 +176,8 @@ import app.ouilearn.ui.res.browse_verb_form_of
 import app.ouilearn.ui.res.lookup_title
 import app.ouilearn.ui.res.nav_browse
 import app.ouilearn.ui.res.settings_search_clear
+import app.ouilearn.ui.res.settings_strict_accents_search
+import app.ouilearn.ui.res.settings_strict_accents_search_help
 import app.ouilearn.ui.res.status_excluded
 import app.ouilearn.ui.res.status_ignored
 import app.ouilearn.ui.res.status_known
@@ -444,6 +448,17 @@ fun BrowseScreen(
                                     }
                                 }
                             }
+                            if (settings?.strictAccentsSearch == true) {
+                                item {
+                                    FilterChip(
+                                        selected = true,
+                                        onClick = { vm.setStrictAccents(false) },
+                                        label = { Text(stringResource(Res.string.browse_strict_accents_chip)) },
+                                        // A setting, not a filter: the cross turns it off.
+                                        trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_strict_accents_off), modifier = Modifier.size(16.dp)) },
+                                    )
+                                }
+                            }
                             if (filter.includeVerbForms) {
                                 item {
                                     FilterChip(
@@ -694,6 +709,8 @@ fun BrowseScreen(
             onRegion = vm::region,
             onToggleCustom = vm::toggleCustom,
             onToggleVerbForms = vm::toggleVerbForms,
+            strictAccents = settings?.strictAccentsSearch == true,
+            onStrictAccents = vm::setStrictAccents,
             onClear = vm::clearFilters,
             onDismiss = { showFilters = false },
         )
@@ -711,6 +728,8 @@ private fun BrowseFilterSheet(
     onRegion: (Region) -> Unit,
     onToggleCustom: () -> Unit,
     onToggleVerbForms: () -> Unit,
+    strictAccents: Boolean,
+    onStrictAccents: (Boolean) -> Unit,
     onClear: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -733,6 +752,16 @@ private fun BrowseFilterSheet(
                         }
                     }
                 }
+
+                // A setting, kept through Clear all, so it stands apart from the filters below.
+                IncludeToggleRow(
+                    title = stringResource(Res.string.settings_strict_accents_search),
+                    summary = stringResource(Res.string.settings_strict_accents_search_help),
+                    checked = strictAccents,
+                    onToggle = { onStrictAccents(!strictAccents) },
+                )
+
+                HorizontalDivider()
 
                 FilterSection(stringResource(Res.string.browse_filter_status), help = stringResource(Res.string.browse_filter_status_help)) {
                     Status.entries.forEach { s ->

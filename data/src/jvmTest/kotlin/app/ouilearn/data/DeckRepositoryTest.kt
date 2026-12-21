@@ -13,6 +13,7 @@ package app.ouilearn.data
 
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Deck
+import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
@@ -32,6 +33,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -275,5 +277,43 @@ class DeckRepositoryTest {
         deck.deleteCustom(id)
         deck.saveNote(id, "from a comic strip")
         assertEquals(listOf("maison"), db.notes().all().map { it.entryId })
+    }
+
+    /**
+     * Strict accents in search decodes only the fields searched: it must give the same text as the
+     * whole entry would, for every entry the app ships.
+     */
+    @Test
+    fun theAccentedSearchTextReadsTheSameFieldsAsTheWholeEntry() {
+        val content = ContentRepository(SourceAssets())
+        var checked = 0
+        for (file in content.bundledDecks()) {
+            for (entry in DeckParser.parse(SourceAssets().read("deck/${file.file}")).entries) {
+                val json = DeckParser.encodeEntry(entry)
+                assertEquals(entry.id, DeckRepository.searchText(entry, accents = true), DeckRepository.accentedSearchText(json))
+                checked++
+            }
+        }
+        assertTrue(checked > 20_000)
+    }
+
+    /**
+     * A search typed while a card was being changed can still hold the texts read before the change:
+     * the learner's own cards are kept only while they still match the card as stored.
+     */
+    @Test
+    fun theAccentedTextOfAChangedCardIsNotKept() = runBlocking {
+        val first = Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglûb", en = listOf("what is it…?"))
+        val id = deck.saveCustom(first)
+        val before = deck.accentedSearchTexts()
+        val stored = deck.observeBrowseRows().first().first { it.id == id }.searchText
+        assertEquals(DeckRepository.searchText(first, accents = true), before.of(id, stored))
+        assertEquals(DeckRepository.searchText(deck.get("maison")!!, accents = true), before.of("maison", "anything"))
+
+        val second = first.copy(id = id, en = listOf("gizmo"))
+        deck.saveCustom(second)
+        val changed = deck.observeBrowseRows().first().first { it.id == id }.searchText
+        assertNull(before.of(id, changed))
+        assertEquals(DeckRepository.searchText(second, accents = true), deck.accentedSearchTexts().of(id, changed))
     }
 }

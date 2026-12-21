@@ -1204,6 +1204,25 @@ class WordMarkerTest {
     }
 
     @Test
+    fun lookupWithStrictAccentsFindsAWordOnlyWithTheAccentsTyped() {
+        val marker = bundledMarker()
+        assertEquals("être", marker.lookup("était", strictAccents = true).entries.firstOrNull()?.term)
+        assertTrue(marker.lookup("etait", strictAccents = true).entries.none { it.term == "être" })
+        assertTrue(marker.lookup("ecrit", strictAccents = true).entries.none { it.term == "écrire" })
+        assertEquals(listOf("être", "suivre"), marker.lookup("suis", strictAccents = true).entries.map { it.term }.take(2))
+        // The start of a form, for a query that is no word by itself, keeps its accents too.
+        assertTrue(marker.lookup("abo", strictAccents = true).entries.any { it.term == "aboyer" })
+        assertTrue(marker.lookup("eclaira", strictAccents = true).entries.none { it.term == "éclairer" })
+        // Spellings of the 1990 reform are still found.
+        assertEquals("connaître", marker.lookup("connait", strictAccents = true).entries.firstOrNull()?.term)
+        assertTrue(marker.lookup("boites", strictAccents = true).entries.any { it.term == "boîte" })
+        // « oe » for « œ » leaves no accent out.
+        assertEquals("œuf", marker.lookup("oeufs", strictAccents = true).entries.firstOrNull()?.term)
+        assertTrue(marker.lookup("mes soeurs", strictAccents = true).entries.any { it.term == "sœur" })
+        assertTrue(marker.lookup("oeu", strictAccents = true).entries.any { it.term == "œuf" })
+    }
+
+    @Test
     fun lookupResolvesConjugatedVerbsPhrasesAndGrammarWords() {
         val marker = bundledMarker()
 

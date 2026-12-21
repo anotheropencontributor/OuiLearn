@@ -283,6 +283,8 @@
     <string name="browse_include_verb_forms">Formes verbales conjuguées</string>
     <string name="browse_include_verb_forms_help">Formes conjuguées comme aboie, irai ou suis avec les verbes de base</string>
     <string name="browse_include_verb_forms_chip">+ Formes verbales</string>
+    <string name="browse_strict_accents_chip">Accents stricts dans la recherche</string>
+    <string name="browse_strict_accents_off">Désactiver</string>
     <string name="browse_also_include">Inclure aussi dans la liste</string>
     <string name="browse_also_include_help">Ajoute des entrées supplémentaires au lieu de filtrer la liste.</string>
     <string name="browse_verb_form">Forme verbale</string>
@@ -385,6 +387,8 @@
     <string name="answer_type">Taper la réponse</string>
     <string name="settings_strict_accents">Accents stricts</string>
     <string name="settings_strict_accents_help">Compter un accent manquant comme une erreur. L’orthographe rectifiée de 1990, comme boite pour boîte, reste juste.</string>
+    <string name="settings_strict_accents_search">Accents stricts dans la recherche</string>
+    <string name="settings_strict_accents_search_help">Ne trouver un mot qu’avec les accents tapés : pâte ne trouve pas pâté, et ete ne trouve pas été. L’orthographe rectifiée de 1990, comme boite pour boîte, est toujours trouvée.</string>
     <string name="settings_gender_typing">Le genre compte à l’écrit</string>
     <string name="settings_gender_typing_help">Un nom tapé en français doit avoir un, une, le ou la. Sans article, la réponse montre le nom avec son article et propose Difficile.</string>
     <string name="settings_show_articles">Noms avec un ou une</string>

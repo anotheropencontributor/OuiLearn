@@ -131,6 +131,8 @@ import app.ouilearn.ui.res.settings_stagger_help
 import app.ouilearn.ui.res.settings_start_level
 import app.ouilearn.ui.res.settings_strict_accents
 import app.ouilearn.ui.res.settings_strict_accents_help
+import app.ouilearn.ui.res.settings_strict_accents_search
+import app.ouilearn.ui.res.settings_strict_accents_search_help
 import app.ouilearn.ui.res.settings_study_days
 import app.ouilearn.ui.res.settings_study_days_help
 import app.ouilearn.ui.res.settings_study_other_region
@@ -205,6 +207,12 @@ internal fun GeneralFolder(
         s.studyOtherRegion,
         { v -> vm.update { it.copy(studyOtherRegion = v) } },
         stringResource(Res.string.settings_study_other_region_help),
+    )
+    SwitchRow(
+        stringResource(Res.string.settings_strict_accents_search),
+        s.strictAccentsSearch,
+        { v -> vm.update { it.copy(strictAccentsSearch = v) } },
+        stringResource(Res.string.settings_strict_accents_search_help),
     )
     SwitchRow(
         stringResource(Res.string.settings_swipe),

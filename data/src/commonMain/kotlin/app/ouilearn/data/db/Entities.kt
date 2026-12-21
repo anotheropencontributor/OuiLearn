@@ -133,6 +133,9 @@ data class TermGloss(val id: String, val term: String, val gloss: String, val ge
 /** An easier word in the list the learner picks from. */
 data class EasyWord(val id: String, val term: String, val gloss: String, val level: String)
 
+/** An entry's id and its full json, for work that reads one field of every entry. */
+data class EntryJson(val id: String, val json: String)
+
 /** A deck entry as the word finder needs it: the full json carries the part of speech. */
 data class MarkRow(val id: String, val term: String, val gloss: String, val level: String, val region: String, val json: String)
 

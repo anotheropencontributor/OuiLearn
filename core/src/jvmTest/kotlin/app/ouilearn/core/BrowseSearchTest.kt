@@ -129,4 +129,27 @@ class BrowseSearchTest {
         assertFalse(BrowseSearch("pasta").isWhole(pate))
         assertFalse(BrowseSearch("past").isWhole(pate))
     }
+
+    @Test
+    fun strictAccentsFindAWordOnlyWithTheAccentsTyped() {
+        val pate = BrowseSearch.normalize("pâte | (les pâtes) pasta, noodles", strictAccents = true)
+        val pateCharcuterie = BrowseSearch.normalize("pâté | pâté", strictAccents = true)
+        assertEquals("pâte | (les pâtes) pasta, noodles", pate)
+        assertTrue(BrowseSearch("Pâte", strictAccents = true).matches(pate))
+        assertFalse(BrowseSearch("pâte", strictAccents = true).matches(pateCharcuterie))
+        assertFalse(BrowseSearch("pate", strictAccents = true).matches(pate))
+        assertTrue(BrowseSearch("pasta", strictAccents = true).matches(pate))
+        assertEquals(1, BrowseSearch("pasta", strictAccents = true).rank(pate))
+        assertTrue(BrowseSearch("été", strictAccents = true).matchesText("Été"))
+        assertFalse(BrowseSearch("ete", strictAccents = true).matchesText("été"))
+        // œ is how « oe » is typed on most keyboards, not an accent.
+        assertTrue(BrowseSearch("oeuf", strictAccents = true).matches(BrowseSearch.normalize("œuf | egg", strictAccents = true)))
+    }
+
+    @Test
+    fun strictAccentsStillFindTheSpellingOfThe1990Reform() {
+        val boite = BrowseSearch.normalize("boîte | box", strictAccents = true)
+        assertTrue(BrowseSearch("boite", strictAccents = true).matches(boite))
+        assertTrue(BrowseSearch("boîte", strictAccents = true).matches(boite))
+    }
 }

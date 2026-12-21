@@ -46,6 +46,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - On the desktop, reminder times and the hour a study day starts follow the computer's 12- or 24-hour clock setting on Windows, macOS, and GNOME, and the region elsewhere, such as 7:30 PM in the US and Canada. OuiLearn follows a new time zone without a restart, except in the Flatpak. A reminder the computer slept through still comes when it wakes, but not once its study day is over.
 - After a device's clock was set ahead by days and then set right, automatic backups could be deleted as soon as they were made, since the ones dated ahead counted as the newest. Those now go first. On Android, reminders and automatic backups also start again at once, instead of waiting for the date the clock had shown.
 - Short dates on Progress follow the interface language: « 21 déc. » in French instead of « déc. 21 », and "21 Dec" in British English.
+- On an Android phone in a language OuiLearn doesn't have, such as Arabic or German, the interface was in English with dates, digits, and page direction in the phone's language. All of it is now in English.
 
 ### Desktop
 

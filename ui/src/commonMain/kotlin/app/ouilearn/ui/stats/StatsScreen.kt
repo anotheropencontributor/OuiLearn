@@ -448,10 +448,11 @@ private fun Figure(label: String, value: String, modifier: Modifier = Modifier, 
     }
 }
 
-private fun niceChartCeiling(rawMax: Int): Int {
+/** The top of the scale, always a value whose half, written beside the middle line, is whole. */
+internal fun niceChartCeiling(rawMax: Int): Int {
     if (rawMax <= 4) return 4
     val step = when {
-        rawMax <= 20 -> 5
+        rawMax <= 20 -> 4
         rawMax <= 50 -> 10
         rawMax <= 100 -> 20
         else -> 50
@@ -476,7 +477,7 @@ private fun ChartCard(
     val ceiling = niceChartCeiling(rawMax)
     val gridColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
     val goalColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.7f)
-    val summary = pluralStringResource(Res.plurals.stats_chart_summary, values.sum(), values.sum())
+    val summary = pluralStringResource(Res.plurals.stats_chart_summary, values.sum(), grouped(values.sum()))
     val growth = rememberGrowth()
     var selected by remember(values.size) { mutableStateOf<Int?>(null) }
 
@@ -487,7 +488,7 @@ private fun ChartCard(
                 val readout = selected?.let { idx ->
                     val label = labels.getOrNull(idx).orEmpty()
                     val count = values.getOrElse(idx) { 0 }
-                    "$label · ${pluralStringResource(Res.plurals.stats_chart_summary, count, count)}"
+                    "$label · ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}"
                 } ?: summary
                 Text(
                     readout,
@@ -502,8 +503,8 @@ private fun ChartCard(
                     verticalArrangement = Arrangement.SpaceBetween,
                     horizontalAlignment = Alignment.End,
                 ) {
-                    Text("$ceiling", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
-                    Text("${ceiling / 2}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
+                    Text(grouped(ceiling), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
+                    Text(grouped(ceiling / 2), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
                     Text("0", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
                 }
                 Canvas(
@@ -516,7 +517,7 @@ private fun ChartCard(
                                 selected = if (selected == idx) null else idx
                             }
                         }
-                        .semantics { contentDescription = "$title: $summary" },
+                        .semantics { contentDescription = "$title, $summary" },
                 ) {
                     // Horizontal gridlines at 0%, 50%, 100%.
                     val gridStroke = 1.dp.toPx()
@@ -687,7 +688,8 @@ private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goal: Int, modifier: 
                                     isToday -> MaterialTheme.colorScheme.primary
                                     else -> Color.Transparent
                                 }
-                                val dayDesc = "${detailFormatter(date)}: ${pluralStringResource(Res.plurals.stats_chart_summary, count, count)}"
+                                val dayDesc = "${detailFormatter(date)}, ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}" +
+                                    if (goalMet) ", " + stringResource(Res.string.stats_calendar_goal_met) else ""
                                 Box(
                                     modifier = Modifier
                                         .weight(1f)
@@ -727,7 +729,7 @@ private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goal: Int, modifier: 
             }
             val detail = selectedDate?.let { date ->
                 val count = countsByDate[date] ?: 0
-                "${detailFormatter(date)} · ${pluralStringResource(Res.plurals.stats_chart_summary, count, count)}"
+                "${detailFormatter(date)} · ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}"
             } ?: stringResource(pointerWording(Res.string.stats_tap_day_hint))
             // The key goes under the line when the two don't fit side by side, as in French at large text sizes.
             FlowRow(
@@ -866,7 +868,6 @@ private fun maturityLabel(m: Maturity) = stringResource(
     },
 )
 
-/** Daily goal progress and inline controls for goals and reminders, without hunting through Settings. */
 /** How many words have been started at each CEFR level. */
 @Composable
 private fun LevelsCard(levels: List<LevelCount>, modifier: Modifier = Modifier) {
@@ -878,7 +879,7 @@ private fun LevelsCard(levels: List<LevelCount>, modifier: Modifier = Modifier) 
             Text(stringResource(Res.string.stats_by_level), style = MaterialTheme.typography.titleMedium)
             levels.forEach { row ->
                 val share = if (row.total > 0) (row.started.toFloat() / row.total).coerceIn(0f, 1f) else 0f
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text(row.level, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
                         Text(
@@ -889,7 +890,7 @@ private fun LevelsCard(levels: List<LevelCount>, modifier: Modifier = Modifier) 
                     }
                     LinearProgressIndicator(
                         progress = { share * growth.value },
-                        modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
+                        modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).clearAndSetSemantics {},
                         color = fill,
                         trackColor = track,
                         drawStopIndicator = {},

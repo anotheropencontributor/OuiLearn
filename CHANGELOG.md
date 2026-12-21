@@ -30,6 +30,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Everyday words that came as late as C1 or C2, such as « courgette », « dictée », « lave-linge », and « covoiturage », are now at B1 or B2. A few rare ones moved up.
 - About 220 more nouns for people at C1 and C2 show their feminine, such as « développeuse », « votante », and « charpentière », and a tap on it in a text opens the card.
 - C1 and C2 word cards have clearer meanings, fewer synonyms that didn't fit, and informal and literary labels where they were missing.
+- More than 800 common words have new examples: short, everyday sentences at the word's level.
+- Many A1 to B2 word cards have clearer meanings. The most common one comes first, repeated ones are merged, and a meaning that only the reflexive verb has is marked, such as « (se plaindre) to complain ». Their synonyms and opposites no longer include words that mean something else.
 - Fixed some inaccuracies in word cards and their examples, phrase and topic cards, and lessons, including a few lesson exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
 
 ### Typed answers

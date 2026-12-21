@@ -147,8 +147,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-humeur-noun",
-   "term": "humeur",
+   "id": "lx-echec-noun",
+   "term": "échec",
    "level": "A2"
   },
   {
@@ -222,8 +222,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-verser-verb",
-   "term": "verser",
+   "id": "lx-repousser-verb",
+   "term": "repousser",
    "level": "B1"
   },
   {
@@ -292,8 +292,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-essayage-noun",
-   "term": "essayage",
+   "id": "lx-dissertation-noun",
+   "term": "dissertation",
    "level": "B1"
   },
   {
@@ -332,8 +332,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-surgir-verb",
-   "term": "surgir",
+   "id": "lx-dirigeant-noun",
+   "term": "dirigeant",
    "level": "B2"
   },
   {
@@ -342,38 +342,38 @@
    "level": "B2"
   },
   {
-   "id": "lx-fourrure-noun",
-   "term": "fourrure",
+   "id": "lx-malefique-adj",
+   "term": "maléfique",
    "level": "B2"
   },
   {
-   "id": "lx-paie-noun",
-   "term": "paie",
+   "id": "lx-embuscade-noun",
+   "term": "embuscade",
    "level": "B2"
   },
   {
-   "id": "lx-eduquer-verb",
-   "term": "éduquer",
+   "id": "lx-expedier-verb",
+   "term": "expédier",
    "level": "B2"
   },
   {
-   "id": "lx-rouleau-noun",
-   "term": "rouleau",
+   "id": "lx-tapette-noun",
+   "term": "tapette",
    "level": "B2"
   },
   {
-   "id": "lx-immatriculation-noun",
-   "term": "immatriculation",
+   "id": "lx-greffe-noun",
+   "term": "greffe",
    "level": "B2"
   },
   {
-   "id": "lx-escalader-verb",
-   "term": "escalader",
+   "id": "lx-piller-verb",
+   "term": "piller",
    "level": "B2"
   },
   {
-   "id": "lx-avorter-verb",
-   "term": "avorter",
+   "id": "lx-appui-noun",
+   "term": "appui",
    "level": "B2"
   },
   {
@@ -402,83 +402,83 @@
    "level": "B2"
   },
   {
-   "id": "lx-galere-noun",
-   "term": "galère",
+   "id": "lx-pleurnicher-verb",
+   "term": "pleurnicher",
    "level": "C1"
   },
   {
-   "id": "lx-sournois-adj",
-   "term": "sournois",
+   "id": "lx-mutuellement-adv",
+   "term": "mutuellement",
    "level": "C1"
   },
   {
-   "id": "lx-broyer-verb",
-   "term": "broyer",
+   "id": "lx-rallumer-verb",
+   "term": "rallumer",
    "level": "C1"
   },
   {
-   "id": "lx-angoisser-verb",
-   "term": "angoisser",
+   "id": "lx-prevision-noun",
+   "term": "prévision",
    "level": "C1"
   },
   {
-   "id": "lx-teindre-verb",
-   "term": "teindre",
+   "id": "lx-gibier-noun",
+   "term": "gibier",
    "level": "C1"
   },
   {
-   "id": "lx-ardoise-noun",
-   "term": "ardoise",
+   "id": "lx-propulseur-noun",
+   "term": "propulseur",
    "level": "C1"
   },
   {
-   "id": "lx-embobiner-verb",
-   "term": "embobiner",
+   "id": "lx-remorquer-verb",
+   "term": "remorquer",
    "level": "C1"
   },
   {
-   "id": "lx-enfantin-adj",
-   "term": "enfantin",
+   "id": "lx-dissequer-verb",
+   "term": "disséquer",
    "level": "C1"
   },
   {
-   "id": "lx-couronnement-noun",
-   "term": "couronnement",
+   "id": "lx-bonder-verb",
+   "term": "bonder",
    "level": "C1"
   },
   {
-   "id": "lx-extincteur-noun",
-   "term": "extincteur",
+   "id": "lx-buche-noun",
+   "term": "bûche",
    "level": "C1"
   },
   {
-   "id": "lx-cineaste-noun",
-   "term": "cinéaste",
+   "id": "lx-ressasser-verb",
+   "term": "ressasser",
    "level": "C1"
   },
   {
-   "id": "lx-matricule-noun",
-   "term": "matricule",
+   "id": "lx-coffret-noun",
+   "term": "coffret",
    "level": "C1"
   },
   {
-   "id": "lx-attendrir-verb",
-   "term": "attendrir",
+   "id": "lx-lepreux-noun",
+   "term": "lépreux",
    "level": "C1"
   },
   {
-   "id": "lx-hoquet-noun",
-   "term": "hoquet",
+   "id": "lx-asservir-verb",
+   "term": "asservir",
    "level": "C1"
   },
   {
-   "id": "lx-traque-noun",
-   "term": "traque",
+   "id": "lx-manchot-noun",
+   "term": "manchot",
    "level": "C1"
   },
   {
-   "id": "lx-rustre-noun",
-   "term": "rustre",
+   "id": "lx-joue-adj",
+   "term": "joué",
    "level": "C1"
   },
   {
@@ -487,8 +487,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-couiner-verb",
-   "term": "couiner",
+   "id": "lx-crachat-noun",
+   "term": "crachat",
    "level": "C1"
   },
   {
@@ -502,23 +502,23 @@
    "level": "C1"
   },
   {
-   "id": "lx-delecter-verb",
-   "term": "délecter",
+   "id": "lx-comptage-noun",
+   "term": "comptage",
    "level": "C2"
   },
   {
-   "id": "lx-volage-adj",
-   "term": "volage",
+   "id": "lx-retrousser-verb",
+   "term": "retrousser",
    "level": "C2"
   },
   {
-   "id": "lx-disponibilite-noun",
-   "term": "disponibilité",
+   "id": "lx-chapelier-noun",
+   "term": "chapelier",
    "level": "C2"
   },
   {
-   "id": "lx-afflux-noun",
-   "term": "afflux",
+   "id": "lx-syncope-noun",
+   "term": "syncope",
    "level": "C2"
   },
   {
@@ -532,8 +532,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-igname-noun",
-   "term": "igname",
+   "id": "lx-grisonnant-adj",
+   "term": "grisonnant",
    "level": "C2"
   },
   {
@@ -542,13 +542,13 @@
    "level": "C2"
   },
   {
-   "id": "lx-rarete-noun",
-   "term": "rareté",
+   "id": "lx-pepiniere-noun",
+   "term": "pépinière",
    "level": "C2"
   },
   {
-   "id": "lx-mastiquer-verb",
-   "term": "mastiquer",
+   "id": "lx-lisiere-noun",
+   "term": "lisière",
    "level": "C2"
   },
   {
@@ -562,8 +562,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-engeance-noun",
-   "term": "engeance",
+   "id": "lx-ciboire-noun",
+   "term": "ciboire",
    "level": "C2"
   },
   {

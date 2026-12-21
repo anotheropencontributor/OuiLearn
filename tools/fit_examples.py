@@ -39,6 +39,14 @@ REGIONAL_LESSONS = {"b1-quebec", "c1-slang", "b2-casual"}
 KEEP = {
     ("essayer", "J'ai essayé d'apprendre le piano."),
     ("aussi", "Mon fils est devenu aussi grand que moi."),
+    ("aussi", "Il est aussi grand que moi."),
+    ("battement", "des battements de cœur"),
+    ("chômage", "Il est au chômage depuis un an."),
+    ("crochet", "On a fait un crochet par Lyon."),
+    ("excès", "une amende pour excès de vitesse"),
+    ("guise", "J'utilise ce pot en guise de vase."),
+    ("maudit", "Mario est un maudit bon joueur."),
+    ("rancune", "Sans rancune !"),
     ("doter", "L'école accueille 170 élèves dans des salles propres, mais pauvrement dotées."),
     ("charrette", "être charrette"),
     ("guignol", "Quel guignol !"),
@@ -80,7 +88,7 @@ def read_own_examples():
 OWN_EXAMPLES = read_own_examples()
 STOP = set("to a an the of one's oneself someone something sb sth or and in on at for "
            "with from by as up out off into over etc that this it its not no".split())
-IRREGULAR = {'go':['went','gone','goes','going'],'take':['took','taken','takes'],'leave':['left','leaves'],'see':['saw','seen','sees'],'make':['made','makes'],'do':['did','done','does'],'have':['had','has','having'],'say':['said','says'],'get':['got','gotten','gets'],'come':['came','comes','coming'],'give':['gave','given','gives'],'know':['knew','known','knows'],'think':['thought'],'find':['found'],'tell':['told'],'become':['became'],'feel':['felt'],'bring':['brought'],'begin':['began','begun'],'keep':['kept'],'hold':['held'],'write':['wrote','written'],'stand':['stood'],'hear':['heard'],'let':['lets'],'mean':['meant'],'meet':['met'],'run':['ran'],'pay':['paid'],'sit':['sat'],'speak':['spoke','spoken'],'lie':['lay','lain','lied'],'lead':['led'],'grow':['grew','grown'],'lose':['lost'],'fall':['fell','fallen'],'send':['sent'],'build':['built'],'understand':['understood'],'draw':['drew','drawn'],'break':['broke','broken'],'spend':['spent'],'rise':['rose','risen'],'drive':['drove','driven'],'buy':['bought'],'wear':['wore','worn'],'choose':['chose','chosen'],'eat':['ate','eaten'],'drink':['drank','drunk'],'sleep':['slept'],'sell':['sold'],'teach':['taught'],'catch':['caught'],'fight':['fought'],'throw':['threw','thrown'],'forget':['forgot','forgotten'],'swim':['swam'],'sing':['sang','sung'],'fly':['flew','flown','flies'],'hide':['hid','hidden'],'shake':['shook'],'steal':['stole','stolen'],'bite':['bit','bitten'],'freeze':['froze','frozen'],'wake':['woke','woken'],'ride':['rode','ridden'],'feed':['fed'],'hang':['hung'],'shoot':['shot'],'dig':['dug'],'bear':['bore','born','borne'],'child':['children'],'man':['men'],'woman':['women'],'person':['people'],'foot':['feet'],'tooth':['teeth'],'mouse':['mice'],'good':['better','best'],'bad':['worse','worst'],'die':['died','dead','death'],'be':['was','were','been','am','is','are']}
+IRREGULAR = {'go':['went','gone','goes','going'],'take':['took','taken','takes'],'leave':['left','leaves'],'see':['saw','seen','sees'],'make':['made','makes'],'do':['did','done','does'],'have':['had','has','having'],'say':['said','says'],'get':['got','gotten','gets'],'come':['came','comes','coming'],'give':['gave','given','gives'],'know':['knew','known','knows'],'think':['thought'],'find':['found'],'tell':['told'],'become':['became'],'feel':['felt'],'bring':['brought'],'begin':['began','begun'],'keep':['kept'],'hold':['held'],'write':['wrote','written'],'stand':['stood'],'hear':['heard'],'let':['lets'],'mean':['meant'],'meet':['met'],'run':['ran'],'pay':['paid'],'sit':['sat'],'speak':['spoke','spoken'],'lie':['lay','lain','lied'],'lead':['led'],'grow':['grew','grown'],'lose':['lost'],'fall':['fell','fallen'],'send':['sent'],'build':['built'],'understand':['understood'],'draw':['drew','drawn'],'break':['broke','broken'],'spend':['spent'],'rise':['rose','risen'],'drive':['drove','driven'],'buy':['bought'],'wear':['wore','worn'],'choose':['chose','chosen'],'eat':['ate','eaten'],'drink':['drank','drunk'],'sleep':['slept'],'sell':['sold'],'teach':['taught'],'catch':['caught'],'fight':['fought'],'throw':['threw','thrown'],'forget':['forgot','forgotten'],'swim':['swam'],'sing':['sang','sung'],'fly':['flew','flown','flies'],'hide':['hid','hidden'],'shake':['shook'],'steal':['stole','stolen'],'bite':['bit','bitten'],'freeze':['froze','frozen'],'wake':['woke','woken'],'ride':['rode','ridden'],'feed':['fed'],'hang':['hung'],'shoot':['shot'],'dig':['dug'],'bear':['bore','born','borne'],'child':['children'],'man':['men'],'woman':['women'],'person':['people'],'foot':['feet'],'tooth':['teeth'],'mouse':['mice'],'good':['better','best'],'bad':['worse','worst'],'overcome':['overcame'],'light':['lit'],'sink':['sank','sunk'],'win':['won'],'ring':['rang','rung'],'die':['died','dead','death'],'be':['was','were','been','am','is','are']}
 
 
 def _stem(word):
@@ -88,8 +96,12 @@ def _stem(word):
     if len(w) > 4 and w[-3:] in ("ies", "ied"):
         w = w[:-3] + "y"
     for suffix in ("ing", "ed", "es", "s", "e"):
-        if len(w) > (3 if suffix == "s" else 4) and w.endswith(suffix):
-            return w[: -len(suffix)]
+        if len(w) > (3 if suffix in ("s", "e") else 4) and w.endswith(suffix) and not (suffix == "s" and w.endswith("ss")):
+            w = w[: -len(suffix)]
+            # « getting » and « stopped » are « get » and « stop ».
+            if suffix in ("ing", "ed") and len(w) > 3 and w[-1] == w[-2] and w[-1] not in "aeioulszf":
+                w = w[:-1]
+            return w
     return w
 
 
@@ -97,7 +109,8 @@ def _keys(gloss):
     words = [w for w in re.findall(r"[a-zA-Z]+", re.sub(r"\([^)]*\)", "", gloss)) if w.lower() not in STOP and len(w) > 1]
     out = set()
     for w in words:
-        out.add(_stem(w))
+        # The whole word too: "live" starts "livestream", and "liv" is too short to count for that.
+        out.update((w.lower(), _stem(w)))
         out.update(_stem(x) for x in IRREGULAR.get(w.lower(), []))
     return out
 

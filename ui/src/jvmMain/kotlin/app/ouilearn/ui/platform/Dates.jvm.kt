@@ -46,17 +46,29 @@ actual fun weekStart(): DayOfWeek = DayOfWeek(WeekFields.of(locale()).firstDayOf
 @Composable
 actual fun rememberDateFormatter(style: DateStyle): (LocalDate) -> String {
     val locale = locale()
-    return remember(style, locale) {
-        val formatter = when (style) {
-            DateStyle.DayMonth -> DateTimeFormatter.ofPattern("MMM d", locale)
-            DateStyle.WeekdayDayMonth -> DateTimeFormatter.ofPattern("EEE, MMM d", locale)
-            DateStyle.MonthYear -> DateTimeFormatter.ofPattern("LLLL yyyy", locale)
-            DateStyle.Medium -> DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
-        }
-        val format: (LocalDate) -> String = { date -> java.time.LocalDate.ofEpochDay(date.toEpochDays()).format(formatter) }
-        val titled: (LocalDate) -> String = { date -> format(date).replaceFirstChar { it.titlecase(locale) } }
-        if (style == DateStyle.MonthYear) titled else format
+    return remember(style, locale) { dateFormatter(style, locale) }
+}
+
+internal fun dateFormatter(style: DateStyle, locale: Locale): (LocalDate) -> String {
+    val formatter = when (style) {
+        DateStyle.DayMonth -> DateTimeFormatter.ofPattern(dayMonthPattern(locale), locale)
+        DateStyle.WeekdayDayMonth ->
+            DateTimeFormatter.ofPattern((if (locale.language == "fr") "EEE " else "EEE, ") + dayMonthPattern(locale), locale)
+        DateStyle.MonthYear -> DateTimeFormatter.ofPattern("LLLL yyyy", locale)
+        DateStyle.Medium -> DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
     }
+    val format: (LocalDate) -> String = { date -> java.time.LocalDate.ofEpochDay(date.toEpochDays()).format(formatter) }
+    val titled: (LocalDate) -> String = { date -> format(date).replaceFirstChar { it.titlecase(locale) } }
+    return if (style == DateStyle.MonthYear) titled else format
+}
+
+/**
+ * The day and month in the locale's own order, "Dec 21" in the US and « 21 déc. » in French, taken
+ * from its full date. `DateTimeFormatter.ofLocalizedPattern` does this from Java 19, and the build takes 17.
+ */
+private fun dayMonthPattern(locale: Locale): String {
+    val full = DateTimeFormatterBuilder.getLocalizedDateTimePattern(FormatStyle.MEDIUM, null, IsoChronology.INSTANCE, locale)
+    return if (full.indexOf('d') < full.indexOf('M')) "d MMM" else "MMM d"
 }
 
 /**

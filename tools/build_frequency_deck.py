@@ -1709,7 +1709,7 @@ SYNONYM_FIXES = {
     ("minois", "frimousse"): {"term": "frimousse", "register": "familier"},
     ("frigidaire", "frigo"): {"term": "frigo", "register": "familier"},
     ("réclame", "pub"): {"term": "pub", "register": "familier"},
-    ("hypocrite", "faux cul"): None,
+    ("hypocrite", "faux cul"): {"term": "faux cul", "register": "familier"},
     ("hypocrite", "faux jeton"): {"term": "faux jeton", "register": "familier"},
     ("gazer", "mettre les gaz"): {"term": "mettre les gaz", "register": "familier"},
     ("bouder", "faire la tête"): {"term": "faire la tête", "register": "familier"},

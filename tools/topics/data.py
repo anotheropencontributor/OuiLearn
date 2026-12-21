@@ -976,7 +976,7 @@ TOPICS = [
             W("geographie", "géographie", "A2", ["geography"], "f", "nom",
               [X("En géographie, on étudie les fleuves.", "In geography we are studying rivers.")]),
             W("recreation", "récréation", "A2", ["break, recess (at school)"], "f", "nom",
-              [X("Les enfants jouent dans la cour pendant la récréation.", "The children play in the yard at break.")], notes="Usually shortened to la récré."),
+              [X("Les enfants jouent dans la cour pendant la récréation.", "The children play in the yard at break.")], synonyms=[A("récré", "familier")], notes="Usually shortened to la récré."),
             W("cartable", "cartable", "A2", ["school bag, satchel"], "m", "nom",
               [X("Il a oublié son cartable dans le bus.", "He left his school bag on the bus.")],
               notes="In Québec, un cartable is a ring binder, and a school bag is un sac d'école."),

@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 32,
+ "version": 33,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2098,8 +2098,7 @@
     },
     {
      "term": "coûter un bras",
-     "register": "familier",
-     "region": "qc"
+     "register": "familier"
     },
     {
      "term": "coûter la peau des fesses",
@@ -3446,34 +3445,35 @@
    "term": "avoir son voyage",
    "en": [
     "to have had it",
-    "to be flabbergasted"
+    "to be fed up (with)"
    ],
    "register": "familier",
    "region": "qc",
    "examples": [
     {
      "fr": "J'ai mon voyage ! Il a encore oublié.",
-     "en": "I can't believe it! He forgot again.",
+     "en": "I've had it! He's forgotten again.",
      "region": "qc"
+    },
+    {
+     "fr": "J'en ai marre ! Il a encore oublié.",
+     "en": "I've had it! He's forgotten again.",
+     "region": "fr"
     }
    ],
    "variants": [
     {
-     "term": "j'en reviens pas",
-     "register": "familier"
+     "term": "en avoir marre",
+     "register": "familier",
+     "region": "fr"
     },
     {
-     "term": "c'est pas vrai !",
-     "register": "familier"
-    },
-    {
-     "term": "je n'en reviens pas",
+     "term": "en avoir assez",
      "register": "courant"
     }
    ],
    "uses": [
-    "annoyance",
-    "surprise"
+    "annoyance"
    ]
   },
   {
@@ -9722,7 +9722,6 @@
    "term": "blé d'Inde",
    "pos": "nom",
    "gender": "m",
-   "register": "familier",
    "region": "qc",
    "en": [
     "corn, sweetcorn (maïs in France)"
@@ -11040,7 +11039,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "proverbs"
    ]
   },
   {
@@ -11058,7 +11058,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "proverbs"
    ]
   },
   {
@@ -11076,7 +11077,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "proverbs"
    ]
   },
   {
@@ -12840,7 +12842,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "proverbs"
    ]
   },
   {
@@ -19296,6 +19299,4411 @@
     }
    ],
    "notes": "Despite « pire » (worse), it's praise: « c'est pas pire » means it's pretty good."
+  },
+  {
+   "id": "coup-de-barre",
+   "type": "expression",
+   "level": "B1",
+   "term": "un coup de barre",
+   "en": [
+    "a sudden slump (of tiredness)",
+    "a sudden wave of tiredness"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Après le déjeuner, j'ai toujours un coup de barre.",
+     "en": "After lunch, I always hit a slump."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "un coup de pompe",
+     "register": "familier"
+    },
+    {
+     "term": "un coup de fatigue"
+    }
+   ],
+   "tags": [
+    "coup de"
+   ]
+  },
+  {
+   "id": "dormir-comme-un-loir",
+   "type": "expression",
+   "level": "B1",
+   "term": "dormir comme un loir",
+   "en": [
+    "to sleep like a log"
+   ],
+   "examples": [
+    {
+     "fr": "Après la randonnée, j'ai dormi comme un loir.",
+     "en": "After the hike, I slept like a log."
+    }
+   ],
+   "notes": "A loir is a dormouse, which sleeps through the winter.",
+   "tags": [
+    "animal idioms"
+   ]
+  },
+  {
+   "id": "chien-et-chat",
+   "type": "expression",
+   "level": "B1",
+   "term": "s'entendre comme chien et chat",
+   "en": [
+    "to fight like cat and dog"
+   ],
+   "examples": [
+    {
+     "fr": "Mes deux frères s'entendent comme chien et chat.",
+     "en": "My two brothers fight like cat and dog."
+    }
+   ],
+   "tags": [
+    "animal idioms"
+   ]
+  },
+  {
+   "id": "malade-comme-un-chien",
+   "type": "expression",
+   "level": "B1",
+   "term": "malade comme un chien",
+   "en": [
+    "as sick as a dog"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Sur le bateau, j'ai été malade comme un chien.",
+     "en": "On the boat, I was as sick as a dog."
+    }
+   ],
+   "tags": [
+    "animal idioms"
+   ]
+  },
+  {
+   "id": "faire-l-autruche",
+   "type": "expression",
+   "level": "B2",
+   "term": "faire l'autruche",
+   "en": [
+    "to bury one's head in the sand"
+   ],
+   "examples": [
+    {
+     "fr": "Arrête de faire l'autruche et ouvre ces factures.",
+     "en": "Stop burying your head in the sand and open those bills."
+    }
+   ],
+   "tags": [
+    "animal idioms"
+   ]
+  },
+  {
+   "id": "un-mal-de-chien",
+   "type": "expression",
+   "level": "B2",
+   "term": "un mal de chien",
+   "en": [
+    "a terrible time (doing something)",
+    "terrible pain"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "J'ai eu un mal de chien à me garer.",
+     "en": "I had a terrible time parking."
+    }
+   ],
+   "tags": [
+    "animal idioms"
+   ]
+  },
+  {
+   "id": "le-mouton-noir",
+   "type": "expression",
+   "level": "B2",
+   "term": "le mouton noir",
+   "en": [
+    "the black sheep"
+   ],
+   "examples": [
+    {
+     "fr": "Dans ma famille, c'est moi le mouton noir.",
+     "en": "In my family, I'm the black sheep."
+    }
+   ],
+   "tags": [
+    "animal idioms"
+   ]
+  },
+  {
+   "id": "un-travail-de-fourmi",
+   "type": "expression",
+   "level": "B2",
+   "term": "un travail de fourmi",
+   "en": [
+    "painstaking work"
+   ],
+   "examples": [
+    {
+     "fr": "Classer toutes ces photos, c'est un travail de fourmi.",
+     "en": "Sorting all these photos is painstaking work."
+    }
+   ],
+   "tags": [
+    "animal idioms"
+   ]
+  },
+  {
+   "id": "une-langue-de-vipere",
+   "type": "expression",
+   "level": "C1",
+   "term": "une langue de vipère",
+   "en": [
+    "a spiteful gossip",
+    "a vicious tongue"
+   ],
+   "examples": [
+    {
+     "fr": "Méfie-toi de lui, c'est une vraie langue de vipère.",
+     "en": "Watch out for him, he's a real spiteful gossip."
+    }
+   ],
+   "tags": [
+    "animal idioms"
+   ]
+  },
+  {
+   "id": "monter-sur-ses-grands-chevaux",
+   "type": "expression",
+   "level": "C1",
+   "term": "monter sur ses grands chevaux",
+   "en": [
+    "to get on one's high horse"
+   ],
+   "examples": [
+    {
+     "fr": "Dès qu'on le critique, il monte sur ses grands chevaux.",
+     "en": "As soon as anyone criticises him, he gets on his high horse."
+    }
+   ],
+   "tags": [
+    "animal idioms"
+   ]
+  },
+  {
+   "id": "confiture-aux-cochons",
+   "type": "expression",
+   "level": "C1",
+   "term": "donner de la confiture aux cochons",
+   "en": [
+    "to cast pearls before swine"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Lui offrir ce grand vin, c'est donner de la confiture aux cochons.",
+     "en": "Giving him this fine wine is casting pearls before swine."
+    }
+   ],
+   "tags": [
+    "animal idioms"
+   ]
+  },
+  {
+   "id": "pas-dans-son-assiette",
+   "type": "expression",
+   "level": "B1",
+   "term": "ne pas être dans son assiette",
+   "en": [
+    "to feel out of sorts",
+    "not to feel quite oneself"
+   ],
+   "examples": [
+    {
+     "fr": "Il n'est pas dans son assiette depuis ce matin.",
+     "en": "He hasn't felt quite himself since this morning."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ],
+   "uses": [
+    "feelings"
+   ]
+  },
+  {
+   "id": "la-cerise-sur-le-gateau",
+   "type": "expression",
+   "level": "B2",
+   "term": "la cerise sur le gâteau",
+   "en": [
+    "the icing on the cake"
+   ],
+   "examples": [
+    {
+     "fr": "Il fait beau, et la cerise sur le gâteau, le musée est gratuit aujourd'hui.",
+     "en": "It's sunny, and the icing on the cake, the museum is free today."
+    }
+   ],
+   "notes": "Often ironic, for one more bad thing on top of the rest.",
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "pour-une-bouchee-de-pain",
+   "type": "expression",
+   "level": "B2",
+   "term": "pour une bouchée de pain",
+   "en": [
+    "for a song",
+    "for next to nothing"
+   ],
+   "examples": [
+    {
+     "fr": "Il a acheté cette vieille maison pour une bouchée de pain.",
+     "en": "He bought this old house for a song."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "une-bonne-pate",
+   "type": "expression",
+   "level": "B2",
+   "term": "une bonne pâte",
+   "en": [
+    "a good sort",
+    "an easy-going person"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ne t'inquiète pas, mon frère est une bonne pâte.",
+     "en": "Don't worry, my brother is a good sort."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "pas-de-la-tarte",
+   "type": "expression",
+   "level": "B2",
+   "term": "ce n'est pas de la tarte",
+   "en": [
+    "it's no picnic",
+    "it's not easy"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Monter ce meuble, ce n'est pas de la tarte.",
+     "en": "Putting this furniture together is no picnic."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "avoir-la-banane",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir la banane",
+   "en": [
+    "to be all smiles",
+    "to be beaming"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Depuis qu'il a eu son permis, il a la banane.",
+     "en": "Since he passed his driving test, he's been all smiles."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "mettre-de-l-eau-dans-son-vin",
+   "type": "expression",
+   "level": "C1",
+   "term": "mettre de l'eau dans son vin",
+   "en": [
+    "to tone it down",
+    "to be willing to compromise"
+   ],
+   "examples": [
+    {
+     "fr": "Pour arriver à un accord, chacun devra mettre de l'eau dans son vin.",
+     "en": "To reach an agreement, everyone will have to compromise."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "tourner-au-vinaigre",
+   "type": "expression",
+   "level": "C1",
+   "term": "tourner au vinaigre",
+   "en": [
+    "to turn sour"
+   ],
+   "examples": [
+    {
+     "fr": "La discussion a vite tourné au vinaigre.",
+     "en": "The discussion quickly turned sour."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "c-est-pain-benit",
+   "type": "expression",
+   "level": "C1",
+   "term": "c'est pain bénit",
+   "en": [
+    "it's a godsend"
+   ],
+   "examples": [
+    {
+     "fr": "Pour les humoristes, ce scandale, c'est pain bénit.",
+     "en": "For comedians, this scandal is a godsend."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "petits-plats-dans-les-grands",
+   "type": "expression",
+   "level": "C1",
+   "term": "mettre les petits plats dans les grands",
+   "en": [
+    "to go all out (for guests)",
+    "to push the boat out"
+   ],
+   "examples": [
+    {
+     "fr": "Pour l'anniversaire de sa mère, il a mis les petits plats dans les grands.",
+     "en": "For his mother's birthday, he pushed the boat out."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "etre-soupe-au-lait",
+   "type": "expression",
+   "level": "C1",
+   "term": "être soupe au lait",
+   "en": [
+    "to be quick-tempered"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Attention, le chef est un peu soupe au lait.",
+     "en": "Careful, the boss is a bit quick-tempered."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "gros-sur-la-patate",
+   "type": "expression",
+   "level": "C1",
+   "term": "en avoir gros sur la patate",
+   "en": [
+    "to be really upset",
+    "to have a heavy heart"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Elle en a gros sur la patate depuis leur dispute.",
+     "en": "She's been really upset since their argument."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en avoir gros sur le cœur"
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ],
+   "uses": [
+    "feelings"
+   ]
+  },
+  {
+   "id": "rouler-dans-la-farine",
+   "type": "expression",
+   "level": "C1",
+   "term": "rouler (qqn) dans la farine",
+   "en": [
+    "to take (someone) for a ride",
+    "to con (someone)"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Le vendeur nous a roulés dans la farine.",
+     "en": "The salesman took us for a ride."
+    }
+   ],
+   "tags": [
+    "food idioms"
+   ]
+  },
+  {
+   "id": "perdre-la-tete",
+   "type": "expression",
+   "level": "B1",
+   "term": "perdre la tête",
+   "en": [
+    "to lose one's head",
+    "to go mad"
+   ],
+   "examples": [
+    {
+     "fr": "Calme-toi, ce n'est pas le moment de perdre la tête.",
+     "en": "Calm down, this isn't the time to lose your head."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "se-casser-la-tete",
+   "type": "expression",
+   "level": "B1",
+   "term": "se casser la tête",
+   "en": [
+    "to rack one's brains",
+    "to go to a lot of trouble"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il se casse la tête pour rien, un simple message suffit.",
+     "en": "He's going to a lot of trouble for nothing, a simple message is enough."
+    }
+   ],
+   "notes": "Se creuser la tête is thinking hard to find something. Se casser la tête is also going to a lot of trouble.",
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "etre-bien-dans-sa-peau",
+   "type": "expression",
+   "level": "B1",
+   "term": "être bien dans sa peau",
+   "en": [
+    "to feel good about oneself",
+    "to be comfortable in one's own skin"
+   ],
+   "examples": [
+    {
+     "fr": "Depuis qu'elle fait du sport, elle est bien dans sa peau.",
+     "en": "Since she took up sport, she feels good about herself."
+    }
+   ],
+   "notes": "The opposite is être mal dans sa peau, to feel unhappy with oneself.",
+   "tags": [
+    "body idioms"
+   ],
+   "uses": [
+    "feelings"
+   ]
+  },
+  {
+   "id": "la-tete-sur-les-epaules",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir la tête sur les épaules",
+   "en": [
+    "to have one's head screwed on",
+    "to be level-headed"
+   ],
+   "examples": [
+    {
+     "fr": "À seize ans, elle a déjà la tête sur les épaules.",
+     "en": "At sixteen, she already has her head screwed on."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "tire-par-les-cheveux",
+   "type": "expression",
+   "level": "B2",
+   "term": "tiré par les cheveux",
+   "en": [
+    "far-fetched"
+   ],
+   "examples": [
+    {
+     "fr": "Son excuse était un peu tirée par les cheveux.",
+     "en": "His excuse was a bit far-fetched."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "s-arracher-les-cheveux",
+   "type": "expression",
+   "level": "B2",
+   "term": "s'arracher les cheveux",
+   "en": [
+    "to tear one's hair out"
+   ],
+   "examples": [
+    {
+     "fr": "Je m'arrache les cheveux avec ce formulaire.",
+     "en": "I'm tearing my hair out over this form."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "cheveux-blancs",
+   "type": "expression",
+   "level": "B2",
+   "term": "se faire des cheveux blancs",
+   "en": [
+    "to worry oneself sick"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Sa mère se fait des cheveux blancs quand il rentre tard.",
+     "en": "His mother worries herself sick when he comes home late."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "sur-le-bout-des-doigts",
+   "type": "expression",
+   "level": "B2",
+   "term": "connaître (qqch) sur le bout des doigts",
+   "en": [
+    "to know (something) inside out"
+   ],
+   "examples": [
+    {
+     "fr": "Elle connaît son texte sur le bout des doigts.",
+     "en": "She knows her lines inside out."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "mon-petit-doigt",
+   "type": "expression",
+   "level": "B2",
+   "term": "mon petit doigt m'a dit",
+   "en": [
+    "a little bird told me"
+   ],
+   "examples": [
+    {
+     "fr": "Mon petit doigt m'a dit que tu avais une bonne nouvelle.",
+     "en": "A little bird told me you had some good news."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "se-serrer-les-coudes",
+   "type": "expression",
+   "level": "B2",
+   "term": "se serrer les coudes",
+   "en": [
+    "to stick together",
+    "to pull together"
+   ],
+   "examples": [
+    {
+     "fr": "Dans les moments difficiles, on se serre les coudes.",
+     "en": "In hard times, we stick together."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "les-pieds-sur-terre",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir les pieds sur terre",
+   "en": [
+    "to have one's feet on the ground",
+    "to be down-to-earth"
+   ],
+   "examples": [
+    {
+     "fr": "Il rêve beaucoup, mais sa sœur a les pieds sur terre.",
+     "en": "He's a dreamer, but his sister has her feet on the ground."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "fermer-les-yeux-sur",
+   "type": "expression",
+   "level": "B2",
+   "term": "fermer les yeux sur (qqch)",
+   "en": [
+    "to turn a blind eye to (something)"
+   ],
+   "examples": [
+    {
+     "fr": "Le directeur ferme les yeux sur leurs retards.",
+     "en": "The manager turns a blind eye to their lateness."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "taper-dans-l-oeil",
+   "type": "expression",
+   "level": "B2",
+   "term": "taper dans l'œil (à qqn)",
+   "en": [
+    "to catch (someone's) eye",
+    "to take (someone's) fancy"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Cette robe m'a tapé dans l'œil.",
+     "en": "That dress caught my eye."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "l-estomac-dans-les-talons",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir l'estomac dans les talons",
+   "en": [
+    "to be starving"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "On mange quand ? J'ai l'estomac dans les talons.",
+     "en": "When are we eating? I'm starving."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "en-chair-et-en-os",
+   "type": "expression",
+   "level": "B2",
+   "term": "en chair et en os",
+   "en": [
+    "in the flesh"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai vu mon acteur préféré en chair et en os !",
+     "en": "I saw my favourite actor in the flesh!"
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "dans-la-peau-de",
+   "type": "expression",
+   "level": "B2",
+   "term": "se mettre dans la peau (de qqn)",
+   "en": [
+    "to put oneself in (someone's) shoes",
+    "to get into (a character's) skin"
+   ],
+   "examples": [
+    {
+     "fr": "Pour jouer ce rôle, il s'est mis dans la peau d'un vieux marin.",
+     "en": "To play this part, he got into the skin of an old sailor."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "dormir-sur-ses-deux-oreilles",
+   "type": "expression",
+   "level": "B2",
+   "term": "dormir sur ses deux oreilles",
+   "en": [
+    "to sleep soundly",
+    "to rest easy"
+   ],
+   "examples": [
+    {
+     "fr": "Avec l'alarme, il peut dormir sur ses deux oreilles.",
+     "en": "With the alarm, he can rest easy."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "faire-la-sourde-oreille",
+   "type": "expression",
+   "level": "B2",
+   "term": "faire la sourde oreille",
+   "en": [
+    "to turn a deaf ear"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai demandé une augmentation, mais mon patron fait la sourde oreille.",
+     "en": "I asked for a pay rise, but my boss is turning a deaf ear."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "la-langue-bien-pendue",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir la langue bien pendue",
+   "en": [
+    "to have the gift of the gab"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ton fils a la langue bien pendue, il parle à tout le monde.",
+     "en": "Your son has the gift of the gab, he talks to everyone."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "tenir-sa-langue",
+   "type": "expression",
+   "level": "B2",
+   "term": "tenir sa langue",
+   "en": [
+    "to hold one's tongue",
+    "to keep a secret"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a promis de tenir sa langue.",
+     "en": "She promised to hold her tongue."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "ne-pas-macher-ses-mots",
+   "type": "expression",
+   "level": "B2",
+   "term": "ne pas mâcher ses mots",
+   "en": [
+    "not to mince one's words"
+   ],
+   "examples": [
+    {
+     "fr": "Elle ne mâche pas ses mots quand elle n'est pas contente.",
+     "en": "She doesn't mince her words when she's unhappy."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "sept-fois-sa-langue",
+   "type": "expression",
+   "level": "B2",
+   "term": "tourner sept fois sa langue dans sa bouche",
+   "en": [
+    "to think before one speaks"
+   ],
+   "examples": [
+    {
+     "fr": "Il faut tourner sept fois sa langue dans sa bouche avant de répondre.",
+     "en": "You should think before you answer."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "courage-a-deux-mains",
+   "type": "expression",
+   "level": "B2",
+   "term": "prendre son courage à deux mains",
+   "en": [
+    "to pluck up one's courage"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a pris son courage à deux mains et l'a appelé.",
+     "en": "She plucked up her courage and called him."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "uses": [
+    "encourage"
+   ]
+  },
+  {
+   "id": "la-gorge-serree",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir la gorge serrée",
+   "en": [
+    "to have a lump in one's throat"
+   ],
+   "examples": [
+    {
+     "fr": "Au moment de lui dire au revoir, j'avais la gorge serrée.",
+     "en": "When it came to saying goodbye, I had a lump in my throat."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "uses": [
+    "feelings"
+   ]
+  },
+  {
+   "id": "avoir-le-coeur-gros",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir le cœur gros",
+   "en": [
+    "to have a heavy heart"
+   ],
+   "examples": [
+    {
+     "fr": "J'avais le cœur gros en quittant mes amis.",
+     "en": "I had a heavy heart leaving my friends."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ],
+   "uses": [
+    "feelings"
+   ]
+  },
+  {
+   "id": "casser-du-sucre",
+   "type": "expression",
+   "level": "C1",
+   "term": "casser du sucre sur le dos (de qqn)",
+   "en": [
+    "to badmouth (someone) behind their back"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Dès qu'il part, ils lui cassent du sucre sur le dos.",
+     "en": "As soon as he leaves, they badmouth him behind his back."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "faire-des-pieds-et-des-mains",
+   "type": "expression",
+   "level": "C1",
+   "term": "faire des pieds et des mains (pour + infinitif)",
+   "en": [
+    "to move heaven and earth (to)"
+   ],
+   "examples": [
+    {
+     "fr": "Il a fait des pieds et des mains pour obtenir ce poste.",
+     "en": "He moved heaven and earth to get that job."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "nerfs-a-fleur-de-peau",
+   "type": "expression",
+   "level": "C1",
+   "term": "avoir les nerfs à fleur de peau",
+   "en": [
+    "to be on edge",
+    "to be very touchy"
+   ],
+   "examples": [
+    {
+     "fr": "Avant les examens, tout le monde a les nerfs à fleur de peau.",
+     "en": "Before the exams, everyone is on edge."
+    }
+   ],
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "faire-la-baboune",
+   "type": "expression",
+   "level": "B2",
+   "term": "faire la baboune",
+   "en": [
+    "to sulk"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Pourquoi tu fais la baboune ? T'as perdu ta partie ?",
+     "en": "Why are you sulking? Did you lose your game?",
+     "region": "qc"
+    },
+    {
+     "fr": "Pourquoi tu fais la tête ? Tu as perdu ta partie ?",
+     "en": "Why are you sulking? Did you lose your game?",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "faire la tête",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "bouder",
+     "register": "courant"
+    }
+   ],
+   "notes": "A baboune is a pout, the face of someone who sulks.",
+   "region": "qc",
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "deux-pieds-dans-la-meme-bottine",
+   "type": "expression",
+   "level": "C1",
+   "term": "avoir les deux pieds dans la même bottine",
+   "en": [
+    "to be clumsy and helpless",
+    "not to be very resourceful"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Demande pas à Luc de monter la tente, il a les deux pieds dans la même bottine.",
+     "en": "Don't ask Luc to put up the tent, he's hopeless.",
+     "region": "qc"
+    },
+    {
+     "fr": "Ne demande pas à Luc de monter la tente, il a les deux pieds dans le même sabot.",
+     "en": "Don't ask Luc to put up the tent, he's hopeless.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "avoir les deux pieds dans le même sabot",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "être maladroit",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "huile-sur-le-feu",
+   "type": "expression",
+   "level": "B2",
+   "term": "jeter de l'huile sur le feu",
+   "en": [
+    "to add fuel to the fire"
+   ],
+   "examples": [
+    {
+     "fr": "Ne réponds pas à ce message, tu vas jeter de l'huile sur le feu.",
+     "en": "Don't answer that message, you'll add fuel to the fire."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "tomber-a-l-eau",
+   "type": "expression",
+   "level": "B2",
+   "term": "tomber à l'eau",
+   "en": [
+    "to fall through (of a plan)",
+    "to fall into the water"
+   ],
+   "examples": [
+    {
+     "fr": "Avec la pluie, notre pique-nique est tombé à l'eau.",
+     "en": "Because of the rain, our picnic fell through."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "jouer-avec-le-feu",
+   "type": "expression",
+   "level": "B2",
+   "term": "jouer avec le feu",
+   "en": [
+    "to play with fire"
+   ],
+   "examples": [
+    {
+     "fr": "Conduire si vite sous la neige, c'est jouer avec le feu.",
+     "en": "Driving that fast in the snow is playing with fire."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "mettre-sa-main-au-feu",
+   "type": "expression",
+   "level": "B2",
+   "term": "mettre sa main au feu (que…)",
+   "en": [
+    "to stake one's life on it (that…)",
+    "to swear to it"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est sûre qu'il dit vrai : elle en mettrait sa main au feu.",
+     "en": "She's sure he's telling the truth: she'd stake her life on it."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "il-n-y-a-pas-le-feu",
+   "type": "expression",
+   "level": "B2",
+   "term": "il n'y a pas le feu",
+   "en": [
+    "there's no rush",
+    "what's the hurry?"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Prends ton temps, il n'y a pas le feu.",
+     "en": "Take your time, there's no rush."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ],
+   "uses": [
+    "reassure"
+   ]
+  },
+  {
+   "id": "tempete-dans-un-verre-d-eau",
+   "type": "expression",
+   "level": "C1",
+   "term": "une tempête dans un verre d'eau",
+   "en": [
+    "a storm in a teacup"
+   ],
+   "examples": [
+    {
+     "fr": "Leur dispute, c'était une tempête dans un verre d'eau.",
+     "en": "Their argument was a storm in a teacup."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "contre-vents-et-marees",
+   "type": "expression",
+   "level": "C1",
+   "term": "contre vents et marées",
+   "en": [
+    "against all odds",
+    "come hell or high water"
+   ],
+   "examples": [
+    {
+     "fr": "Elle a défendu son projet contre vents et marées.",
+     "en": "She defended her project against all odds."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "le-vent-en-poupe",
+   "type": "expression",
+   "level": "C1",
+   "term": "avoir le vent en poupe",
+   "en": [
+    "to be on a roll",
+    "to be riding high"
+   ],
+   "examples": [
+    {
+     "fr": "En ce moment, cette jeune entreprise a le vent en poupe.",
+     "en": "At the moment, this young company is on a roll."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "la-pluie-et-le-beau-temps",
+   "type": "expression",
+   "level": "C1",
+   "term": "faire la pluie et le beau temps",
+   "en": [
+    "to call the shots"
+   ],
+   "examples": [
+    {
+     "fr": "Dans ce club, c'est le président qui fait la pluie et le beau temps.",
+     "en": "In this club, it's the chairman who calls the shots."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "ne-pas-faire-long-feu",
+   "type": "expression",
+   "level": "C1",
+   "term": "ne pas faire long feu",
+   "en": [
+    "not to last long"
+   ],
+   "examples": [
+    {
+     "fr": "Leur association n'a pas fait long feu.",
+     "en": "Their partnership didn't last long."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "couler-de-source",
+   "type": "expression",
+   "level": "C1",
+   "term": "couler de source",
+   "en": [
+    "to be obvious",
+    "it goes without saying"
+   ],
+   "examples": [
+    {
+     "fr": "Pour lui, la réponse coule de source.",
+     "en": "For him, the answer is obvious."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "de-l-eau-dans-le-gaz",
+   "type": "expression",
+   "level": "C1",
+   "term": "il y a de l'eau dans le gaz",
+   "en": [
+    "there's trouble brewing"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ils ne se parlent plus : il y a de l'eau dans le gaz.",
+     "en": "They've stopped talking to each other: there's trouble brewing."
+    }
+   ],
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "il-mouille",
+   "type": "expression",
+   "level": "B1",
+   "term": "il mouille",
+   "en": [
+    "it's raining"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Prends ton parapluie, il mouille.",
+     "en": "Take your umbrella, it's raining.",
+     "region": "qc"
+    },
+    {
+     "fr": "Prends ton parapluie, il pleut.",
+     "en": "Take your umbrella, it's raining.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "il pleut",
+     "register": "courant"
+    }
+   ],
+   "notes": "In France, mouiller only means to make wet.",
+   "region": "qc",
+   "tags": [
+    "weather and colour idioms"
+   ]
+  },
+  {
+   "id": "faire-le-pont",
+   "type": "expression",
+   "level": "B1",
+   "term": "faire le pont",
+   "en": [
+    "to take the extra day off (between a public holiday and the weekend)"
+   ],
+   "examples": [
+    {
+     "fr": "Le 8 mai tombe un jeudi, alors on fait le pont.",
+     "en": "The 8th of May is on a Thursday, so we're taking the Friday off too."
+    }
+   ],
+   "notes": "Common in France, where several public holidays fall in May.",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "fauche-comme-les-bles",
+   "type": "expression",
+   "level": "B1",
+   "term": "fauché comme les blés",
+   "en": [
+    "flat broke"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Après les vacances, je suis fauché comme les blés.",
+     "en": "After the holidays, I'm flat broke."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "cassé comme un clou",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "se-mettre-en-quatre",
+   "type": "expression",
+   "level": "B2",
+   "term": "se mettre en quatre (pour qqn)",
+   "en": [
+    "to bend over backwards (for someone)"
+   ],
+   "examples": [
+    {
+     "fr": "Ses grands-parents se mettent en quatre pour lui.",
+     "en": "His grandparents bend over backwards for him."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "deux-temps-trois-mouvements",
+   "type": "expression",
+   "level": "B2",
+   "term": "en deux temps, trois mouvements",
+   "en": [
+    "in no time, in a flash"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il a réparé le vélo en deux temps, trois mouvements.",
+     "en": "He fixed the bike in no time."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "mener-en-bateau",
+   "type": "expression",
+   "level": "B2",
+   "term": "mener (qqn) en bateau",
+   "en": [
+    "to lead (someone) up the garden path",
+    "to string (someone) along"
+   ],
+   "examples": [
+    {
+     "fr": "Il nous a menés en bateau pendant des mois.",
+     "en": "He strung us along for months."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "la-main-dans-le-sac",
+   "type": "expression",
+   "level": "B2",
+   "term": "prendre (qqn) la main dans le sac",
+   "en": [
+    "to catch (someone) red-handed"
+   ],
+   "examples": [
+    {
+     "fr": "Le voleur a été pris la main dans le sac.",
+     "en": "The thief was caught red-handed."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "une-autre-paire-de-manches",
+   "type": "expression",
+   "level": "B2",
+   "term": "c'est une autre paire de manches",
+   "en": [
+    "that's another kettle of fish",
+    "that's a different matter"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Parler anglais, ça va. L'écrire, c'est une autre paire de manches.",
+     "en": "Speaking English is fine. Writing it is another kettle of fish."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "dans-de-beaux-draps",
+   "type": "expression",
+   "level": "B2",
+   "term": "être dans de beaux draps",
+   "en": [
+    "to be in a fine mess"
+   ],
+   "examples": [
+    {
+     "fr": "On est dans de beaux draps : plus de batterie et plus d'essence.",
+     "en": "We're in a fine mess: no battery and no petrol."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "retrousser-ses-manches",
+   "type": "expression",
+   "level": "B2",
+   "term": "retrousser ses manches",
+   "en": [
+    "to roll up one's sleeves"
+   ],
+   "examples": [
+    {
+     "fr": "Il est temps de retrousser ses manches et de se mettre au travail.",
+     "en": "It's time to roll up our sleeves and get to work."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "encourage"
+   ]
+  },
+  {
+   "id": "l-argent-par-les-fenetres",
+   "type": "expression",
+   "level": "B2",
+   "term": "jeter l'argent par les fenêtres",
+   "en": [
+    "to throw money down the drain"
+   ],
+   "examples": [
+    {
+     "fr": "Acheter un nouveau téléphone chaque année, c'est jeter l'argent par les fenêtres.",
+     "en": "Buying a new phone every year is throwing money down the drain."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "joindre-les-deux-bouts",
+   "type": "expression",
+   "level": "B2",
+   "term": "joindre les deux bouts",
+   "en": [
+    "to make ends meet"
+   ],
+   "examples": [
+    {
+     "fr": "Avec deux emplois, elle arrive à peine à joindre les deux bouts.",
+     "en": "With two jobs, she can barely make ends meet."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "difficulty"
+   ]
+  },
+  {
+   "id": "ne-tient-pas-debout",
+   "type": "expression",
+   "level": "B2",
+   "term": "ne pas tenir debout",
+   "en": [
+    "not to hold water",
+    "to make no sense"
+   ],
+   "examples": [
+    {
+     "fr": "Ton histoire ne tient pas debout.",
+     "en": "Your story doesn't hold water."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "disagree"
+   ]
+  },
+  {
+   "id": "mettre-les-voiles",
+   "type": "expression",
+   "level": "B2",
+   "term": "mettre les voiles",
+   "en": [
+    "to head off",
+    "to clear off"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il est tard, je mets les voiles.",
+     "en": "It's late, I'm heading off."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "peter-les-plombs",
+   "type": "expression",
+   "level": "B2",
+   "term": "péter les plombs",
+   "en": [
+    "to blow a fuse, to lose it"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Avec le bruit des voisins, j'ai fini par péter les plombs.",
+     "en": "With the neighbours' noise, I ended up losing it."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "péter un câble",
+     "register": "familier"
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "se-prendre-la-tete",
+   "type": "expression",
+   "level": "B2",
+   "term": "se prendre la tête",
+   "en": [
+    "to get worked up",
+    "to overthink things"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il se prend la tête pour rien.",
+     "en": "He gets worked up over nothing."
+    }
+   ],
+   "notes": "Se prendre la tête avec qqn is to argue with someone.",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "au-bout-du-rouleau",
+   "type": "expression",
+   "level": "B2",
+   "term": "être au bout du rouleau",
+   "en": [
+    "to be at the end of one's tether",
+    "to be exhausted"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Après trois nuits blanches, je suis au bout du rouleau.",
+     "en": "After three sleepless nights, I'm at the end of my tether."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "difficulty"
+   ]
+  },
+  {
+   "id": "faire-un-bide",
+   "type": "expression",
+   "level": "B2",
+   "term": "faire un bide",
+   "en": [
+    "to flop",
+    "to be a flop"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Son dernier film a fait un bide.",
+     "en": "His last film was a flop."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "le-monde-a-l-envers",
+   "type": "expression",
+   "level": "B2",
+   "term": "c'est le monde à l'envers",
+   "en": [
+    "it's a topsy-turvy world",
+    "that's the wrong way round"
+   ],
+   "examples": [
+    {
+     "fr": "Les enfants qui font la leçon aux parents, c'est le monde à l'envers !",
+     "en": "Children lecturing their parents, it's a topsy-turvy world!"
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "poser-une-colle",
+   "type": "expression",
+   "level": "B2",
+   "term": "poser une colle (à qqn)",
+   "en": [
+    "to stump (someone)"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Là, tu me poses une colle : je n'en ai aucune idée.",
+     "en": "You've got me there: I have no idea."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "avoir-mal-aux-cheveux",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir mal aux cheveux",
+   "en": [
+    "to have a hangover"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il a trop fêté hier et ce matin, il a mal aux cheveux.",
+     "en": "He partied too much yesterday and this morning he has a hangover."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être en lendemain de veille",
+     "register": "familier",
+     "region": "qc"
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "retourner-sa-veste",
+   "type": "expression",
+   "level": "C1",
+   "term": "retourner sa veste",
+   "en": [
+    "to change sides",
+    "to do a U-turn"
+   ],
+   "examples": [
+    {
+     "fr": "Le député a retourné sa veste juste avant les élections.",
+     "en": "The MP changed sides just before the elections."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "porter-le-chapeau",
+   "type": "expression",
+   "level": "C1",
+   "term": "porter le chapeau",
+   "en": [
+    "to take the blame",
+    "to carry the can"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "C'est toujours le stagiaire qui porte le chapeau.",
+     "en": "It's always the intern who takes the blame."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "tire-a-quatre-epingles",
+   "type": "expression",
+   "level": "C1",
+   "term": "tiré à quatre épingles",
+   "en": [
+    "immaculately dressed",
+    "dressed to the nines"
+   ],
+   "examples": [
+    {
+     "fr": "Pour l'entretien, il était tiré à quatre épingles.",
+     "en": "For the interview, he was immaculately dressed."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "être sur son trente-et-un"
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "le-diable-par-la-queue",
+   "type": "expression",
+   "level": "C1",
+   "term": "tirer le diable par la queue",
+   "en": [
+    "to struggle to make ends meet"
+   ],
+   "examples": [
+    {
+     "fr": "Étudiant, il tirait le diable par la queue.",
+     "en": "As a student, he struggled to make ends meet."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "difficulty"
+   ]
+  },
+  {
+   "id": "trente-six-chandelles",
+   "type": "expression",
+   "level": "C1",
+   "term": "voir trente-six chandelles",
+   "en": [
+    "to see stars"
+   ],
+   "examples": [
+    {
+     "fr": "Il s'est cogné la tête et a vu trente-six chandelles.",
+     "en": "He banged his head and saw stars."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "trente-six-du-mois",
+   "type": "expression",
+   "level": "C1",
+   "term": "tous les trente-six du mois",
+   "en": [
+    "once in a blue moon"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il ne m'appelle que tous les trente-six du mois.",
+     "en": "He only calls me once in a blue moon."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "ni-une-ni-deux",
+   "type": "expression",
+   "level": "C1",
+   "term": "ne faire ni une ni deux",
+   "en": [
+    "not to think twice",
+    "without a moment's hesitation"
+   ],
+   "examples": [
+    {
+     "fr": "Elle n'a fait ni une ni deux et a sauté dans le premier train.",
+     "en": "She didn't think twice and jumped on the first train."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "remuer-ciel-et-terre",
+   "type": "expression",
+   "level": "C1",
+   "term": "remuer ciel et terre",
+   "en": [
+    "to move heaven and earth"
+   ],
+   "examples": [
+    {
+     "fr": "Ses parents ont remué ciel et terre pour le retrouver.",
+     "en": "His parents moved heaven and earth to find him."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "son-mal-en-patience",
+   "type": "expression",
+   "level": "C1",
+   "term": "prendre son mal en patience",
+   "en": [
+    "to grin and bear it",
+    "to wait patiently"
+   ],
+   "examples": [
+    {
+     "fr": "Le train a deux heures de retard : il faut prendre son mal en patience.",
+     "en": "The train is two hours late: we'll just have to grin and bear it."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "les-pendules-a-l-heure",
+   "type": "expression",
+   "level": "C1",
+   "term": "remettre les pendules à l'heure",
+   "en": [
+    "to set the record straight"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Après ces rumeurs, la directrice a remis les pendules à l'heure.",
+     "en": "After those rumours, the head set the record straight."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "au-pied-du-mur",
+   "type": "expression",
+   "level": "C1",
+   "term": "être au pied du mur",
+   "en": [
+    "to have one's back to the wall"
+   ],
+   "examples": [
+    {
+     "fr": "Maintenant qu'il est au pied du mur, il doit choisir.",
+     "en": "Now that his back is to the wall, he has to choose."
+    }
+   ],
+   "notes": "Mettre qqn au pied du mur is to force someone to act or decide.",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "en-avoir-le-coeur-net",
+   "type": "expression",
+   "level": "C1",
+   "term": "en avoir le cœur net",
+   "en": [
+    "to find out for sure",
+    "to get to the bottom of it"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai appelé la banque pour en avoir le cœur net.",
+     "en": "I called the bank to find out for sure."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "il-y-a-belle-lurette",
+   "type": "expression",
+   "level": "C1",
+   "term": "il y a belle lurette",
+   "en": [
+    "ages ago",
+    "it's been ages"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a belle lurette que je ne l'ai pas vu.",
+     "en": "I haven't seen him for ages."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "filer-a-l-anglaise",
+   "type": "expression",
+   "level": "C1",
+   "term": "filer à l'anglaise",
+   "en": [
+    "to slip away without saying goodbye"
+   ],
+   "examples": [
+    {
+     "fr": "Il a filé à l'anglaise avant la fin de la fête.",
+     "en": "He slipped away before the end of the party."
+    }
+   ],
+   "notes": "English says to take French leave.",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "tomber-sur-un-os",
+   "type": "expression",
+   "level": "C1",
+   "term": "tomber sur un os",
+   "en": [
+    "to hit a snag"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "On pensait finir ce soir, mais on est tombés sur un os.",
+     "en": "We thought we'd finish tonight, but we hit a snag."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "trois-pattes-a-un-canard",
+   "type": "expression",
+   "level": "C1",
+   "term": "ça ne casse pas trois pattes à un canard",
+   "en": [
+    "nothing to write home about",
+    "nothing special"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Le film ? Ça ne casse pas trois pattes à un canard.",
+     "en": "The film? It's nothing to write home about."
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "opinion"
+   ]
+  },
+  {
+   "id": "c-est-de-valeur",
+   "type": "expression",
+   "level": "B1",
+   "term": "c'est de valeur",
+   "en": [
+    "that's a shame",
+    "that's too bad"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Tu peux pas venir ? C'est de valeur.",
+     "en": "You can't come? That's a shame.",
+     "region": "qc"
+    },
+    {
+     "fr": "Tu ne peux pas venir ? C'est dommage.",
+     "en": "You can't come? That's a shame.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "c'est dommage",
+     "register": "courant"
+    }
+   ],
+   "notes": "With que, the subjunctive follows: c'est de valeur qu'il pleuve.",
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "sympathy"
+   ]
+  },
+  {
+   "id": "ca-a-pas-d-allure",
+   "type": "expression",
+   "level": "B1",
+   "term": "ça a pas d'allure",
+   "en": [
+    "that makes no sense",
+    "that's ridiculous"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Payer vingt piasses pour un café ? Ça a pas d'allure !",
+     "en": "Pay twenty bucks for a coffee? That's ridiculous!",
+     "region": "qc"
+    },
+    {
+     "fr": "Payer vingt euros pour un café ? C'est n'importe quoi !",
+     "en": "Pay twenty euros for a coffee? That's ridiculous!",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "ça n'a pas de sens",
+     "register": "courant"
+    },
+    {
+     "term": "c'est n'importe quoi",
+     "register": "familier"
+    }
+   ],
+   "notes": "Said without ne. Avoir de l'allure is to make sense: ça a de l'allure, that's reasonable.",
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "disagree"
+   ]
+  },
+  {
+   "id": "c-est-correct",
+   "type": "expression",
+   "level": "A2",
+   "term": "c'est correct",
+   "en": [
+    "it's OK",
+    "that's fine"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "T'es en retard ? C'est correct, on commence à peine.",
+     "en": "You're late? That's OK, we're only just starting.",
+     "region": "qc"
+    },
+    {
+     "fr": "Tu es en retard ? C'est bon, on commence à peine.",
+     "en": "You're late? That's OK, we're only just starting.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "c'est bon",
+     "register": "familier"
+    },
+    {
+     "term": "ça va",
+     "register": "courant"
+    }
+   ],
+   "notes": "In France, correct mostly means right or acceptable (un prix correct).",
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "reassure"
+   ]
+  },
+  {
+   "id": "ne-pas-etre-sorti-du-bois",
+   "type": "expression",
+   "level": "B2",
+   "term": "ne pas être sorti du bois",
+   "en": [
+    "not to be out of the woods yet"
+   ],
+   "examples": [
+    {
+     "fr": "Il reste trois examens, on n'est pas sortis du bois.",
+     "en": "There are three exams left, we're not out of the woods yet.",
+     "region": "qc"
+    },
+    {
+     "fr": "Il reste trois examens, on n'est pas sortis de l'auberge.",
+     "en": "There are three exams left, we're not out of the woods yet.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "ne pas être sorti de l'auberge",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "cogner-des-clous",
+   "type": "expression",
+   "level": "B2",
+   "term": "cogner des clous",
+   "en": [
+    "to nod off"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Pendant le film, mon père cognait des clous sur le divan.",
+     "en": "During the film, my father was nodding off on the sofa.",
+     "region": "qc"
+    },
+    {
+     "fr": "Pendant le film, mon père piquait du nez sur le canapé.",
+     "en": "During the film, my father was nodding off on the sofa.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "piquer du nez",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "somnoler",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "avoir-le-motton",
+   "type": "expression",
+   "level": "B2",
+   "term": "avoir le motton",
+   "en": [
+    "to have a lump in one's throat"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "À la fin du spectacle, j'avais le motton.",
+     "en": "At the end of the show, I had a lump in my throat.",
+     "region": "qc"
+    },
+    {
+     "fr": "À la fin du spectacle, j'avais la gorge serrée.",
+     "en": "At the end of the show, I had a lump in my throat.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "avoir la gorge serrée",
+     "register": "courant"
+    }
+   ],
+   "notes": "Avoir le motton can also mean to be rolling in money, and faire le motton is to make a lot of money.",
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "feelings"
+   ]
+  },
+  {
+   "id": "tirer-la-pipe",
+   "type": "expression",
+   "level": "B2",
+   "term": "tirer la pipe (à qqn)",
+   "en": [
+    "to tease (someone)",
+    "to pull (someone's) leg"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Fâche-toi pas, je te tire la pipe !",
+     "en": "Don't get mad, I'm pulling your leg!",
+     "region": "qc"
+    },
+    {
+     "fr": "Ne te fâche pas, je te charrie !",
+     "en": "Don't get mad, I'm pulling your leg!",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "charrier (qqn)",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "taquiner (qqn)",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "etre-sur-le-gros-nerf",
+   "type": "expression",
+   "level": "B2",
+   "term": "être sur le gros nerf",
+   "en": [
+    "to be really on edge",
+    "to be wound up"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Avant son audition, Julie était sur le gros nerf.",
+     "en": "Before her audition, Julie was really on edge.",
+     "region": "qc"
+    },
+    {
+     "fr": "Avant son audition, Julie était sur les nerfs.",
+     "en": "Before her audition, Julie was really on edge.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "être sur les nerfs",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "lacher-son-fou",
+   "type": "expression",
+   "level": "B2",
+   "term": "lâcher son fou",
+   "en": [
+    "to let loose",
+    "to let one's hair down"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Le vendredi soir, il aime lâcher son fou au karaoké.",
+     "en": "On Friday nights, he likes to let loose at karaoke.",
+     "region": "qc"
+    },
+    {
+     "fr": "Le vendredi soir, il aime s'éclater au karaoké.",
+     "en": "On Friday nights, he likes to let loose at karaoke.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "s'éclater",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "se défouler",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "en-avoir-plein-le-casque",
+   "type": "expression",
+   "level": "B2",
+   "term": "en avoir plein le casque",
+   "en": [
+    "to be fed up (with)",
+    "to have had enough"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "J'en ai plein le casque de ses retards.",
+     "en": "I've had enough of his lateness.",
+     "region": "qc"
+    },
+    {
+     "fr": "J'en ai ras le bol de ses retards.",
+     "en": "I've had enough of his lateness.",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en avoir plein son casque",
+     "register": "familier"
+    }
+   ],
+   "variants": [
+    {
+     "term": "en avoir ras le bol",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "en avoir assez",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "peter-une-coche",
+   "type": "expression",
+   "level": "B2",
+   "term": "péter une coche",
+   "en": [
+    "to blow a fuse, to lose it"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Quand il a vu la facture, il a pété une coche.",
+     "en": "When he saw the bill, he blew a fuse.",
+     "region": "qc"
+    },
+    {
+     "fr": "Quand il a vu la facture, il a pété les plombs.",
+     "en": "When he saw the bill, he blew a fuse.",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pogner les nerfs",
+     "register": "familier"
+    }
+   ],
+   "variants": [
+    {
+     "term": "péter les plombs",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "s'emporter",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "prendre-une-brosse",
+   "type": "expression",
+   "level": "B2",
+   "term": "prendre une brosse",
+   "en": [
+    "to get drunk",
+    "to go on a bender"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ils ont pris une brosse le soir de la Saint-Jean.",
+     "en": "They got drunk on Saint-Jean night.",
+     "region": "qc"
+    },
+    {
+     "fr": "Ils ont pris une cuite le soir de la fête de la Musique.",
+     "en": "They got drunk on the night of the Fête de la Musique.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "prendre une cuite",
+     "register": "familier",
+     "region": "fr"
+    }
+   ],
+   "notes": "Also virer une brosse. Être sur la brosse is to be on a bender.",
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "tourner-les-coins-ronds",
+   "type": "expression",
+   "level": "B2",
+   "term": "tourner les coins ronds",
+   "en": [
+    "to cut corners"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "L'entrepreneur a tourné les coins ronds et le toit coule déjà.",
+     "en": "The builder cut corners and the roof is already leaking.",
+     "region": "qc"
+    },
+    {
+     "fr": "L'entrepreneur a bâclé le travail et le toit fuit déjà.",
+     "en": "The builder cut corners and the roof is already leaking.",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "couper les coins ronds",
+     "register": "familier"
+    }
+   ],
+   "variants": [
+    {
+     "term": "bâcler (qqch)",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "faire les choses à moitié",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "etre-vite-sur-ses-patins",
+   "type": "expression",
+   "level": "B2",
+   "term": "être vite sur ses patins",
+   "en": [
+    "to be quick on the uptake",
+    "to be quick off the mark"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ma grand-mère a quatre-vingt-dix ans et elle est vite sur ses patins.",
+     "en": "My grandmother is ninety and she's quick on the uptake.",
+     "region": "qc"
+    },
+    {
+     "fr": "Ma grand-mère a quatre-vingt-dix ans et elle a l'esprit vif.",
+     "en": "My grandmother is ninety and she's quick on the uptake.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "avoir l'esprit vif",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "en-criant-ciseau",
+   "type": "expression",
+   "level": "B2",
+   "term": "en criant ciseau",
+   "en": [
+    "in no time, in a flash"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ma mère a fait le souper en criant ciseau.",
+     "en": "My mother made supper in no time.",
+     "region": "qc"
+    },
+    {
+     "fr": "Ma mère a préparé le dîner en deux temps, trois mouvements.",
+     "en": "My mother made supper in no time.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "en deux temps, trois mouvements",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "en un clin d'œil",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "avoir-du-front",
+   "type": "expression",
+   "level": "C1",
+   "term": "avoir du front tout le tour de la tête",
+   "en": [
+    "to have a lot of nerve"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il m'a demandé de payer son billet ? Il a du front tout le tour de la tête !",
+     "en": "He asked me to pay for his ticket? He's got a nerve!",
+     "region": "qc"
+    },
+    {
+     "fr": "Il m'a demandé de payer son billet ? Il a du culot !",
+     "en": "He asked me to pay for his ticket? He's got a nerve!",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "avoir du culot",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "avoir de l'audace",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "chanter-la-pomme",
+   "type": "expression",
+   "level": "C1",
+   "term": "chanter la pomme (à qqn)",
+   "en": [
+    "to sweet-talk (someone)",
+    "to flirt (with someone)"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Toute la soirée, il lui a chanté la pomme.",
+     "en": "All evening, he was sweet-talking her.",
+     "region": "qc"
+    },
+    {
+     "fr": "Toute la soirée, il l'a draguée.",
+     "en": "All evening, he was sweet-talking her.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "draguer (qqn)",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "faire du charme (à qqn)",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "ne-pour-un-petit-pain",
+   "type": "expression",
+   "level": "C1",
+   "term": "être né pour un petit pain",
+   "en": [
+    "to be resigned to a modest life",
+    "not to aim high"
+   ],
+   "examples": [
+    {
+     "fr": "Mon grand-père disait qu'on était nés pour un petit pain, mais ses enfants sont allés à l'université.",
+     "en": "My grandfather used to say we were born to a modest lot, but his children went to university.",
+     "region": "qc"
+    },
+    {
+     "fr": "Mon grand-père disait qu'il fallait se contenter de peu, mais ses enfants sont allés à l'université.",
+     "en": "My grandfather used to say we were born to a modest lot, but his children went to university.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "se contenter de peu",
+     "register": "courant"
+    }
+   ],
+   "notes": "An old saying about the modest prospects of French Canadians, quoted today mostly to reject that attitude.",
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "de-la-broue-dans-le-toupet",
+   "type": "expression",
+   "level": "C1",
+   "term": "avoir de la broue dans le toupet",
+   "en": [
+    "to be swamped",
+    "to be rushed off one's feet"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Désolée, j'ai de la broue dans le toupet cette semaine.",
+     "en": "Sorry, I'm swamped this week.",
+     "region": "qc"
+    },
+    {
+     "fr": "Désolée, je suis sous l'eau cette semaine.",
+     "en": "Sorry, I'm swamped this week.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "être sous l'eau",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "être débordé",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "avoir-la-falle-basse",
+   "type": "expression",
+   "level": "C1",
+   "term": "avoir la falle basse",
+   "en": [
+    "to be down in the dumps"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Depuis que son chum est parti, elle a la falle basse.",
+     "en": "Since her boyfriend left, she's been down in the dumps.",
+     "region": "qc"
+    },
+    {
+     "fr": "Depuis que son copain est parti, elle a le cafard.",
+     "en": "Since her boyfriend left, she's been down in the dumps.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "avoir le cafard",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "avoir le moral à zéro",
+     "register": "familier"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ],
+   "uses": [
+    "feelings"
+   ]
+  },
+  {
+   "id": "des-croutes-a-manger",
+   "type": "expression",
+   "level": "C1",
+   "term": "avoir des croûtes à manger",
+   "en": [
+    "to still have a lot to learn"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il a du talent, mais il a des croûtes à manger.",
+     "en": "He's talented, but he still has a lot to learn.",
+     "region": "qc"
+    },
+    {
+     "fr": "Il a du talent, mais il a encore beaucoup à apprendre.",
+     "en": "He's talented, but he still has a lot to learn.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "avoir encore beaucoup à apprendre",
+     "register": "courant"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "s-enfarger-dans-les-fleurs-du-tapis",
+   "type": "expression",
+   "level": "C1",
+   "term": "s'enfarger dans les fleurs du tapis",
+   "en": [
+    "to get hung up on details",
+    "to split hairs"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Arrête de t'enfarger dans les fleurs du tapis, ton texte est très bon.",
+     "en": "Stop getting hung up on details, your text is very good.",
+     "region": "qc"
+    },
+    {
+     "fr": "Arrête de couper les cheveux en quatre, ton texte est très bon.",
+     "en": "Stop getting hung up on details, your text is very good.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "couper les cheveux en quatre",
+     "register": "courant",
+     "region": "fr"
+    },
+    {
+     "term": "chercher la petite bête",
+     "register": "familier"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "petit-a-petit-l-oiseau",
+   "type": "expression",
+   "level": "B1",
+   "term": "petit à petit, l'oiseau fait son nid",
+   "en": [
+    "slow and steady does it",
+    "little by little, the bird builds its nest"
+   ],
+   "examples": [
+    {
+     "fr": "Tu progresses chaque jour : petit à petit, l'oiseau fait son nid.",
+     "en": "You're making progress every day: slow and steady does it."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "encourage"
+   ]
+  },
+  {
+   "id": "mieux-vaut-tard-que-jamais",
+   "type": "expression",
+   "level": "B1",
+   "term": "mieux vaut tard que jamais",
+   "en": [
+    "better late than never"
+   ],
+   "examples": [
+    {
+     "fr": "Tu m'envoies enfin la photo ? Mieux vaut tard que jamais !",
+     "en": "You're finally sending me the photo? Better late than never!"
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "qui-ne-risque-rien",
+   "type": "expression",
+   "level": "B1",
+   "term": "qui ne risque rien n'a rien",
+   "en": [
+    "nothing ventured, nothing gained"
+   ],
+   "examples": [
+    {
+     "fr": "Envoie ta candidature : qui ne risque rien n'a rien.",
+     "en": "Send in your application: nothing ventured, nothing gained."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "encourage"
+   ]
+  },
+  {
+   "id": "les-grands-esprits",
+   "type": "expression",
+   "level": "B1",
+   "term": "les grands esprits se rencontrent",
+   "en": [
+    "great minds think alike"
+   ],
+   "examples": [
+    {
+     "fr": "Tu as acheté le même livre que moi ? Les grands esprits se rencontrent !",
+     "en": "You bought the same book as me? Great minds think alike!"
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "agree"
+   ]
+  },
+  {
+   "id": "vouloir-c-est-pouvoir",
+   "type": "expression",
+   "level": "B1",
+   "term": "vouloir, c'est pouvoir",
+   "en": [
+    "where there's a will, there's a way"
+   ],
+   "examples": [
+    {
+     "fr": "Tu vas y arriver : vouloir, c'est pouvoir.",
+     "en": "You'll make it: where there's a will, there's a way."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "encourage"
+   ]
+  },
+  {
+   "id": "l-argent-ne-fait-pas-le-bonheur",
+   "type": "expression",
+   "level": "B1",
+   "term": "l'argent ne fait pas le bonheur",
+   "en": [
+    "money can't buy happiness"
+   ],
+   "examples": [
+    {
+     "fr": "Il est riche mais triste : l'argent ne fait pas le bonheur.",
+     "en": "He's rich but sad: money can't buy happiness."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "tel-pere-tel-fils",
+   "type": "expression",
+   "level": "B1",
+   "term": "tel père, tel fils",
+   "en": [
+    "like father, like son"
+   ],
+   "examples": [
+    {
+     "fr": "Lui aussi adore le foot. Tel père, tel fils !",
+     "en": "He loves football too. Like father, like son!"
+    }
+   ],
+   "notes": "For a mother and daughter: telle mère, telle fille.",
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "mieux-vaut-prevenir",
+   "type": "expression",
+   "level": "B1",
+   "term": "mieux vaut prévenir que guérir",
+   "en": [
+    "better safe than sorry",
+    "prevention is better than cure"
+   ],
+   "examples": [
+    {
+     "fr": "Prends un parapluie : mieux vaut prévenir que guérir.",
+     "en": "Take an umbrella: better safe than sorry."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "advise"
+   ]
+  },
+  {
+   "id": "tout-est-bien-qui-finit-bien",
+   "type": "expression",
+   "level": "B1",
+   "term": "tout est bien qui finit bien",
+   "en": [
+    "all's well that ends well"
+   ],
+   "examples": [
+    {
+     "fr": "On a raté le train, mais on est arrivés à temps. Tout est bien qui finit bien !",
+     "en": "We missed the train, but we got there in time. All's well that ends well!"
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "reassure"
+   ]
+  },
+  {
+   "id": "jamais-deux-sans-trois",
+   "type": "expression",
+   "level": "B1",
+   "term": "jamais deux sans trois",
+   "en": [
+    "things come in threes"
+   ],
+   "examples": [
+    {
+     "fr": "J'ai cassé deux verres ce matin. Jamais deux sans trois…",
+     "en": "I've broken two glasses this morning. Things come in threes…"
+    }
+   ],
+   "notes": "What happens twice will happen a third time, good or bad.",
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "pas-de-nouvelles-bonnes-nouvelles",
+   "type": "expression",
+   "level": "B1",
+   "term": "pas de nouvelles, bonnes nouvelles",
+   "en": [
+    "no news is good news"
+   ],
+   "examples": [
+    {
+     "fr": "Il n'a pas appelé ? Pas de nouvelles, bonnes nouvelles.",
+     "en": "He hasn't called? No news is good news."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "reassure"
+   ]
+  },
+  {
+   "id": "tous-les-chemins-menent-a-rome",
+   "type": "expression",
+   "level": "B1",
+   "term": "tous les chemins mènent à Rome",
+   "en": [
+    "all roads lead to Rome"
+   ],
+   "examples": [
+    {
+     "fr": "Prends le bus ou le métro, tous les chemins mènent à Rome.",
+     "en": "Take the bus or the metro, all roads lead to Rome."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "le-temps-c-est-de-l-argent",
+   "type": "expression",
+   "level": "B1",
+   "term": "le temps, c'est de l'argent",
+   "en": [
+    "time is money"
+   ],
+   "examples": [
+    {
+     "fr": "Dépêche-toi, le temps, c'est de l'argent !",
+     "en": "Hurry up, time is money!"
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "l-union-fait-la-force",
+   "type": "expression",
+   "level": "B1",
+   "term": "l'union fait la force",
+   "en": [
+    "there's strength in numbers",
+    "united we stand"
+   ],
+   "examples": [
+    {
+     "fr": "Si on signe tous la lettre, ils nous écouteront. L'union fait la force.",
+     "en": "If we all sign the letter, they'll listen to us. There's strength in numbers."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "qui-vivra-verra",
+   "type": "expression",
+   "level": "B2",
+   "term": "qui vivra verra",
+   "en": [
+    "time will tell"
+   ],
+   "examples": [
+    {
+     "fr": "Est-ce qu'il va tenir sa promesse ? Qui vivra verra.",
+     "en": "Will he keep his promise? Time will tell."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "l-habit-ne-fait-pas-le-moine",
+   "type": "expression",
+   "level": "B2",
+   "term": "l'habit ne fait pas le moine",
+   "en": [
+    "you can't judge a book by its cover"
+   ],
+   "examples": [
+    {
+     "fr": "Il a l'air sévère, mais l'habit ne fait pas le moine.",
+     "en": "He looks strict, but you can't judge a book by its cover."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "loin-des-yeux",
+   "type": "expression",
+   "level": "B2",
+   "term": "loin des yeux, loin du cœur",
+   "en": [
+    "out of sight, out of mind"
+   ],
+   "examples": [
+    {
+     "fr": "Depuis qu'il vit à Lyon, il ne m'écrit plus. Loin des yeux, loin du cœur.",
+     "en": "Since he moved to Lyon, he doesn't write any more. Out of sight, out of mind."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "pas-de-fumee-sans-feu",
+   "type": "expression",
+   "level": "B2",
+   "term": "il n'y a pas de fumée sans feu",
+   "en": [
+    "there's no smoke without fire"
+   ],
+   "examples": [
+    {
+     "fr": "Tout le monde en parle. Il n'y a pas de fumée sans feu.",
+     "en": "Everyone's talking about it. There's no smoke without fire."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "en-forgeant",
+   "type": "expression",
+   "level": "B2",
+   "term": "c'est en forgeant qu'on devient forgeron",
+   "en": [
+    "practice makes perfect"
+   ],
+   "examples": [
+    {
+     "fr": "Continue à écrire en français : c'est en forgeant qu'on devient forgeron.",
+     "en": "Keep writing in French: practice makes perfect."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "encourage"
+   ]
+  },
+  {
+   "id": "qui-se-ressemble-s-assemble",
+   "type": "expression",
+   "level": "B2",
+   "term": "qui se ressemble s'assemble",
+   "en": [
+    "birds of a feather flock together"
+   ],
+   "examples": [
+    {
+     "fr": "Ils sont aussi bavards l'un que l'autre : qui se ressemble s'assemble.",
+     "en": "They're as chatty as each other: birds of a feather flock together."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "la-nuit-porte-conseil",
+   "type": "expression",
+   "level": "B2",
+   "term": "la nuit porte conseil",
+   "en": [
+    "sleep on it"
+   ],
+   "examples": [
+    {
+     "fr": "Ne décide pas maintenant, la nuit porte conseil.",
+     "en": "Don't decide now, sleep on it."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "advise"
+   ]
+  },
+  {
+   "id": "omelette-sans-casser-des-oeufs",
+   "type": "expression",
+   "level": "B2",
+   "term": "on ne fait pas d'omelette sans casser des œufs",
+   "en": [
+    "you can't make an omelette without breaking eggs"
+   ],
+   "examples": [
+    {
+     "fr": "Il y aura des mécontents, mais on ne fait pas d'omelette sans casser des œufs.",
+     "en": "Some people won't be happy, but you can't make an omelette without breaking eggs."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "l-appetit-vient-en-mangeant",
+   "type": "expression",
+   "level": "B2",
+   "term": "l'appétit vient en mangeant",
+   "en": [
+    "the more you have, the more you want"
+   ],
+   "examples": [
+    {
+     "fr": "Il voulait un vélo, maintenant il veut une moto : l'appétit vient en mangeant.",
+     "en": "He wanted a bike, now he wants a motorbike: the more you have, the more you want."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "rira-bien-qui-rira-le-dernier",
+   "type": "expression",
+   "level": "B2",
+   "term": "rira bien qui rira le dernier",
+   "en": [
+    "he who laughs last laughs longest"
+   ],
+   "examples": [
+    {
+     "fr": "Ils se moquent de nous, mais rira bien qui rira le dernier.",
+     "en": "They're laughing at us, but he who laughs last laughs longest."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "des-gouts-et-des-couleurs",
+   "type": "expression",
+   "level": "B2",
+   "term": "des goûts et des couleurs, on ne discute pas",
+   "en": [
+    "there's no accounting for taste"
+   ],
+   "examples": [
+    {
+     "fr": "Tu aimes cette musique ? Bon, des goûts et des couleurs, on ne discute pas.",
+     "en": "You like this music? Well, there's no accounting for taste."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "opinion"
+   ]
+  },
+  {
+   "id": "ce-n-est-pas-demain-la-veille",
+   "type": "expression",
+   "level": "B2",
+   "term": "ce n'est pas demain la veille",
+   "en": [
+    "that's not going to happen any time soon"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Lui, ranger sa chambre ? Ce n'est pas demain la veille !",
+     "en": "Him, tidy his room? That's not going to happen any time soon!"
+    }
+   ],
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "le-jeu-n-en-vaut-pas-la-chandelle",
+   "type": "expression",
+   "level": "B2",
+   "term": "le jeu n'en vaut pas la chandelle",
+   "en": [
+    "it's not worth it",
+    "the game isn't worth the candle"
+   ],
+   "examples": [
+    {
+     "fr": "Trois heures de route pour un concert de vingt minutes ? Le jeu n'en vaut pas la chandelle.",
+     "en": "A three-hour drive for a twenty-minute concert? It's not worth it."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "battre-le-fer-pendant-qu-il-est-chaud",
+   "type": "expression",
+   "level": "C1",
+   "term": "il faut battre le fer pendant qu'il est chaud",
+   "en": [
+    "strike while the iron is hot"
+   ],
+   "examples": [
+    {
+     "fr": "Ils sont d'accord ? Il faut battre le fer pendant qu'il est chaud : signe le contrat.",
+     "en": "They agree? Strike while the iron is hot: sign the contract."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "advise"
+   ]
+  },
+  {
+   "id": "les-chiens-aboient",
+   "type": "expression",
+   "level": "C1",
+   "term": "les chiens aboient, la caravane passe",
+   "en": [
+    "let them talk, we carry on regardless"
+   ],
+   "examples": [
+    {
+     "fr": "Les critiques ne l'arrêtent pas : les chiens aboient, la caravane passe.",
+     "en": "Criticism doesn't stop him: let them talk, he carries on regardless."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "pierre-qui-roule",
+   "type": "expression",
+   "level": "C1",
+   "term": "pierre qui roule n'amasse pas mousse",
+   "en": [
+    "a rolling stone gathers no moss"
+   ],
+   "examples": [
+    {
+     "fr": "Il change de travail tous les six mois. Pierre qui roule n'amasse pas mousse.",
+     "en": "He changes jobs every six months. A rolling stone gathers no moss."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ]
+  },
+  {
+   "id": "a-chaque-jour-suffit-sa-peine",
+   "type": "expression",
+   "level": "C1",
+   "term": "à chaque jour suffit sa peine",
+   "en": [
+    "one day at a time",
+    "don't worry about tomorrow"
+   ],
+   "examples": [
+    {
+     "fr": "On verra demain. À chaque jour suffit sa peine.",
+     "en": "We'll see tomorrow. One day at a time."
+    }
+   ],
+   "tags": [
+    "proverbs"
+   ],
+   "uses": [
+    "reassure"
+   ]
+  },
+  {
+   "id": "faire-table-rase",
+   "type": "expression",
+   "level": "C1",
+   "term": "faire table rase (de qqch)",
+   "en": [
+    "to make a clean sweep (of something)",
+    "to start again from scratch"
+   ],
+   "examples": [
+    {
+     "fr": "Le nouveau gouvernement veut faire table rase du passé.",
+     "en": "The new government wants to make a clean sweep of the past."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "s-en-laver-les-mains",
+   "type": "expression",
+   "level": "C1",
+   "term": "s'en laver les mains",
+   "en": [
+    "to wash one's hands of it"
+   ],
+   "examples": [
+    {
+     "fr": "Si tu ne m'écoutes pas, je m'en lave les mains.",
+     "en": "If you won't listen to me, I wash my hands of it."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "vessies-pour-des-lanternes",
+   "type": "expression",
+   "level": "C1",
+   "term": "prendre des vessies pour des lanternes",
+   "en": [
+    "to be easily fooled",
+    "to believe anything"
+   ],
+   "examples": [
+    {
+     "fr": "Il croit tout ce qu'on lui dit : il prend des vessies pour des lanternes.",
+     "en": "He believes everything he's told: he'll swallow anything."
+    }
+   ],
+   "notes": "Faire prendre des vessies pour des lanternes à qqn is to fool someone.",
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "maille-a-partir",
+   "type": "expression",
+   "level": "C2",
+   "term": "avoir maille à partir (avec qqn)",
+   "en": [
+    "to be at odds (with someone)",
+    "to have a run-in (with someone)"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Il a eu maille à partir avec la justice.",
+     "en": "He had a brush with the law."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "a-son-corps-defendant",
+   "type": "expression",
+   "level": "C2",
+   "term": "à son corps défendant",
+   "en": [
+    "reluctantly",
+    "against one's will"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Il a accepté le poste à son corps défendant.",
+     "en": "He took the job against his will."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "tirer-les-marrons-du-feu",
+   "type": "expression",
+   "level": "C2",
+   "term": "tirer les marrons du feu",
+   "en": [
+    "to reap the benefits (of someone else's work)"
+   ],
+   "examples": [
+    {
+     "fr": "Ce sont les concurrents qui ont tiré les marrons du feu.",
+     "en": "It was the competitors who reaped the benefits."
+    }
+   ],
+   "notes": "The older meaning is the opposite: to take the risks so that someone else profits. Both are in use.",
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "etre-sur-la-sellette",
+   "type": "expression",
+   "level": "C2",
+   "term": "être sur la sellette",
+   "en": [
+    "to be in the hot seat",
+    "to be under threat"
+   ],
+   "examples": [
+    {
+     "fr": "Après ces mauvais résultats, l'entraîneur est sur la sellette.",
+     "en": "After these poor results, the coach is in the hot seat."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "jeter-son-devolu-sur",
+   "type": "expression",
+   "level": "C2",
+   "term": "jeter son dévolu sur (qqn / qqch)",
+   "en": [
+    "to set one's heart on",
+    "to pick out"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Elle a jeté son dévolu sur une petite maison au bord de la mer.",
+     "en": "She set her heart on a little house by the sea."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "en-etre-pour-ses-frais",
+   "type": "expression",
+   "level": "C2",
+   "term": "en être pour ses frais",
+   "en": [
+    "to have gone to trouble for nothing",
+    "to be wasting one's time"
+   ],
+   "examples": [
+    {
+     "fr": "S'il espère me faire changer d'avis, il en est pour ses frais.",
+     "en": "If he hopes to change my mind, he's wasting his time."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "de-guerre-lasse",
+   "type": "expression",
+   "level": "C2",
+   "term": "de guerre lasse",
+   "en": [
+    "worn down at last",
+    "for the sake of peace"
+   ],
+   "register": "littéraire",
+   "examples": [
+    {
+     "fr": "De guerre lasse, elle a fini par accepter.",
+     "en": "Worn down at last, she ended up agreeing."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "faire-amende-honorable",
+   "type": "expression",
+   "level": "C2",
+   "term": "faire amende honorable",
+   "en": [
+    "to make amends",
+    "to apologise publicly"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Le ministre a fait amende honorable devant les députés.",
+     "en": "The minister made a public apology to the MPs."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "de-charybde-en-scylla",
+   "type": "expression",
+   "level": "C2",
+   "term": "tomber de Charybde en Scylla",
+   "en": [
+    "to jump out of the frying pan into the fire"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Il a quitté un patron tyrannique pour un pire encore : il est tombé de Charybde en Scylla.",
+     "en": "He left a tyrannical boss for an even worse one: out of the frying pan into the fire."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "avoir-voix-au-chapitre",
+   "type": "expression",
+   "level": "C2",
+   "term": "avoir voix au chapitre",
+   "en": [
+    "to have a say (in the matter)"
+   ],
+   "register": "soutenu",
+   "examples": [
+    {
+     "fr": "Les enfants n'ont pas voix au chapitre.",
+     "en": "The children have no say in the matter."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "battre-en-breche",
+   "type": "expression",
+   "level": "C2",
+   "term": "battre en brèche",
+   "en": [
+    "to demolish (an argument or idea)",
+    "to undermine"
+   ],
+   "examples": [
+    {
+     "fr": "Cette étude bat en brèche une idée reçue.",
+     "en": "This study demolishes a common belief."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "a-l-emporte-piece",
+   "type": "expression",
+   "level": "C2",
+   "term": "à l'emporte-pièce",
+   "en": [
+    "sweeping, blunt (of a judgement or remark)"
+   ],
+   "examples": [
+    {
+     "fr": "Il a des jugements à l'emporte-pièce sur tout le monde.",
+     "en": "He makes sweeping judgements about everyone."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "faire-flores",
+   "type": "expression",
+   "level": "C2",
+   "term": "faire florès",
+   "en": [
+    "to be all the rage",
+    "to be a great success"
+   ],
+   "register": "littéraire",
+   "examples": [
+    {
+     "fr": "Ce genre de roman fait florès en ce moment.",
+     "en": "This kind of novel is all the rage at the moment."
+    }
+   ],
+   "tags": [
+    "formal phrases"
+   ]
+  },
+  {
+   "id": "joyeux-anniversaire",
+   "type": "expression",
+   "level": "A1",
+   "term": "joyeux anniversaire !",
+   "en": [
+    "happy birthday!"
+   ],
+   "examples": [
+    {
+     "fr": "Joyeux anniversaire, Léa ! Tu as quel âge maintenant ?",
+     "en": "Happy birthday, Léa! How old are you now?"
+    },
+    {
+     "fr": "Bonne fête, ma belle ! Tu as quel âge maintenant ?",
+     "en": "Happy birthday, sweetheart! How old are you now?",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "bonne fête !",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bon anniversaire !"
+    }
+   ],
+   "notes": "In Québec, bonne fête is the usual way to say happy birthday, though joyeux anniversaire is said too. In France, bonne fête wishes someone a happy name day or a happy festival (bonne fête des mères)."
+  },
+  {
+   "id": "a-tout-a-l-heure",
+   "type": "expression",
+   "level": "A1",
+   "term": "à tout à l'heure",
+   "en": [
+    "see you later (today)",
+    "see you in a bit"
+   ],
+   "examples": [
+    {
+     "fr": "Je descends acheter du pain. À tout à l'heure !",
+     "en": "I'm popping down to buy some bread. See you in a bit!"
+    },
+    {
+     "fr": "Je descends acheter du pain. À tantôt !",
+     "en": "I'm popping down to buy some bread. See you in a bit!",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à tantôt",
+     "region": "qc"
+    }
+   ],
+   "notes": "For later the same day. À plus tard is vaguer.",
+   "uses": [
+    "goodbye"
+   ]
+  },
+  {
+   "id": "laisser-tomber",
+   "type": "expression",
+   "level": "B1",
+   "term": "laisser tomber",
+   "en": [
+    "to drop",
+    "to give up, to drop (an idea or a plan)",
+    "to let (someone) down"
+   ],
+   "examples": [
+    {
+     "fr": "Laisse tomber, ce n'est pas important.",
+     "en": "Forget it, it's not important."
+    },
+    {
+     "fr": "Elle a laissé tomber ses clés dans la neige.",
+     "en": "She dropped her keys in the snow."
+    },
+    {
+     "fr": "Il a laissé tomber le piano après deux ans.",
+     "en": "He gave up the piano after two years."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "abandonner",
+     "register": "courant"
+    }
+   ],
+   "uses": [
+    "indifference"
+   ]
+  },
+  {
+   "id": "ca-y-est",
+   "type": "expression",
+   "level": "A2",
+   "term": "ça y est",
+   "en": [
+    "that's it, there we go",
+    "finally"
+   ],
+   "examples": [
+    {
+     "fr": "Ça y est, j'ai fini !",
+     "en": "There we go, I've finished!"
+    },
+    {
+     "fr": "Ça y est, il recommence à pleuvoir.",
+     "en": "Here we go, it's raining again."
+    }
+   ]
+  },
+  {
+   "id": "c-est-parti",
+   "type": "expression",
+   "level": "A2",
+   "term": "c'est parti !",
+   "en": [
+    "here we go!",
+    "off we go!"
+   ],
+   "examples": [
+    {
+     "fr": "Tout le monde est prêt ? C'est parti !",
+     "en": "Is everyone ready? Here we go!"
+    }
+   ]
+  },
+  {
+   "id": "au-pire",
+   "type": "expression",
+   "level": "B1",
+   "term": "au pire",
+   "en": [
+    "at worst",
+    "if the worst comes to the worst"
+   ],
+   "examples": [
+    {
+     "fr": "Au pire, on prendra un taxi.",
+     "en": "If the worst comes to the worst, we'll take a taxi."
+    }
+   ],
+   "uses": [
+    "reassure"
+   ]
+  },
+  {
+   "id": "a-la-limite",
+   "type": "expression",
+   "level": "B2",
+   "term": "à la limite",
+   "en": [
+    "at a push",
+    "if need be"
+   ],
+   "examples": [
+    {
+     "fr": "À la limite, je peux venir samedi, mais pas avant.",
+     "en": "At a push, I can come on Saturday, but not before."
+    }
+   ]
+  },
+  {
+   "id": "c-est-n-importe-quoi",
+   "type": "expression",
+   "level": "B1",
+   "term": "c'est n'importe quoi",
+   "en": [
+    "that's nonsense",
+    "that's ridiculous"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Payer pour respirer de l'air pur ? C'est n'importe quoi !",
+     "en": "Paying to breathe clean air? That's ridiculous!"
+    }
+   ],
+   "notes": "N'importe quoi on its own is anything at all: tu peux dire n'importe quoi.",
+   "uses": [
+    "disagree",
+    "annoyance"
+   ]
+  },
+  {
+   "id": "chialer",
+   "type": "word",
+   "level": "B2",
+   "term": "chialer",
+   "pos": "verbe",
+   "register": "familier",
+   "en": [
+    "to cry (France)",
+    "to complain, to moan (Québec)"
+   ],
+   "examples": [
+    {
+     "fr": "Arrête de chialer, on part dans cinq minutes.",
+     "en": "Stop moaning, we're leaving in five minutes.",
+     "region": "qc"
+    },
+    {
+     "fr": "Le petit a chialé toute la nuit.",
+     "en": "The little one cried all night.",
+     "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "râler",
+     "register": "familier",
+     "region": "fr"
+    },
+    {
+     "term": "pleurer",
+     "register": "courant"
+    }
+   ]
+  },
+  {
+   "id": "qc-cegep",
+   "type": "word",
+   "level": "B1",
+   "term": "cégep",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "CEGEP (college between secondary school and university, in Québec)"
+   ],
+   "variants": [
+    {
+     "term": "lycée",
+     "gender": "m",
+     "region": "fr",
+     "note": "The nearest French equivalent. A cégep comes after five years of secondary school and gives two years of study before university, or a three-year technical diploma."
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mon frère étudie en musique au cégep.",
+     "en": "My brother studies music at CEGEP.",
+     "region": "qc"
+    },
+    {
+     "fr": "Mon frère étudie la musique au lycée.",
+     "en": "My brother studies music at sixth-form college.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Short for collège d'enseignement général et professionnel."
+  },
+  {
+   "id": "qc-dispendieux",
+   "type": "word",
+   "level": "B1",
+   "term": "dispendieux",
+   "pos": "adjectif",
+   "region": "qc",
+   "en": [
+    "expensive, pricey"
+   ],
+   "variants": [
+    {
+     "term": "cher",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Les restaurants du centre-ville sont dispendieux.",
+     "en": "Restaurants downtown are expensive.",
+     "region": "qc"
+    },
+    {
+     "fr": "Les restaurants du centre-ville sont chers.",
+     "en": "Restaurants in the town centre are expensive.",
+     "region": "fr"
+    }
+   ],
+   "notes": "In France the word sounds old-fashioned or formal, and cher is the everyday word.",
+   "feminine": [
+    "dispendieuse"
+   ]
+  },
+  {
+   "id": "qc-maringouin",
+   "type": "word",
+   "level": "B1",
+   "term": "maringouin",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "mosquito"
+   ],
+   "variants": [
+    {
+     "term": "moustique",
+     "gender": "m",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le soir, au lac, il y a plein de maringouins.",
+     "en": "In the evening, at the lake, there are loads of mosquitoes.",
+     "region": "qc"
+    },
+    {
+     "fr": "Le soir, au lac, il y a plein de moustiques.",
+     "en": "In the evening, at the lake, there are loads of mosquitoes.",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "qc-toune",
+   "type": "word",
+   "level": "B1",
+   "term": "toune",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "song, tune"
+   ],
+   "variants": [
+    {
+     "term": "chanson",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "C'est ma toune préférée, monte le volume !",
+     "en": "It's my favourite song, turn it up!",
+     "region": "qc"
+    },
+    {
+     "fr": "C'est ma chanson préférée, monte le son !",
+     "en": "It's my favourite song, turn it up!",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "qc-bebelle",
+   "type": "word",
+   "level": "B2",
+   "term": "bébelle",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "toy",
+    "knick-knack, trinket"
+   ],
+   "variants": [
+    {
+     "term": "jouet",
+     "gender": "m",
+     "region": "fr"
+    },
+    {
+     "term": "babiole",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Range tes bébelles avant le souper.",
+     "en": "Put your toys away before supper.",
+     "region": "qc"
+    },
+    {
+     "fr": "Range tes jouets avant le dîner.",
+     "en": "Put your toys away before dinner.",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "qc-chocolatine",
+   "type": "word",
+   "level": "A2",
+   "term": "chocolatine",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "pain au chocolat (chocolate pastry)"
+   ],
+   "variants": [
+    {
+     "term": "pain au chocolat",
+     "gender": "m",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Je prendrais un café et une chocolatine, s'il vous plaît.",
+     "en": "I'd like a coffee and a pain au chocolat, please.",
+     "region": "qc"
+    },
+    {
+     "fr": "Je prendrais un café et un pain au chocolat, s'il vous plaît.",
+     "en": "I'd like a coffee and a pain au chocolat, please.",
+     "region": "fr"
+    }
+   ],
+   "notes": "In the south-west of France people say chocolatine too, and which word is right is a running joke."
+  },
+  {
+   "id": "qc-banc-de-neige",
+   "type": "word",
+   "level": "B1",
+   "term": "banc de neige",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "snowbank, snowdrift"
+   ],
+   "variants": [
+    {
+     "term": "congère",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "La déneigeuse a laissé un énorme banc de neige devant l'entrée.",
+     "en": "The snowplough left a huge snowbank in front of the driveway.",
+     "region": "qc"
+    },
+    {
+     "fr": "Le vent a formé une énorme congère devant l'entrée.",
+     "en": "The wind piled up a huge snowdrift in front of the driveway.",
+     "region": "fr"
+    }
+   ],
+   "notes": "A congère is piled up by the wind. In Québec, a banc de neige is also the heap that ploughs leave along the street."
+  },
+  {
+   "id": "qc-sloche",
+   "type": "word",
+   "level": "B2",
+   "term": "sloche",
+   "pos": "nom",
+   "gender": "f",
+   "register": "familier",
+   "region": "qc",
+   "en": [
+    "slush"
+   ],
+   "variants": [
+    {
+     "term": "neige fondue",
+     "gender": "f",
+     "region": "fr"
+    },
+    {
+     "term": "gadoue",
+     "gender": "f",
+     "register": "familier"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mets tes bottes, il y a de la sloche partout.",
+     "en": "Put your boots on, there's slush everywhere.",
+     "region": "qc"
+    },
+    {
+     "fr": "Mets tes bottes, il y a de la neige fondue partout.",
+     "en": "Put your boots on, there's slush everywhere.",
+     "region": "fr"
+    }
+   ],
+   "notes": "Also written slush. In careful writing, Québec style guides prefer gadoue or neige fondue."
+  },
+  {
+   "id": "qc-pate-chinois",
+   "type": "word",
+   "level": "B1",
+   "term": "pâté chinois",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "Québec shepherd's pie (beef, corn and mashed potato)"
+   ],
+   "variants": [
+    {
+     "term": "hachis parmentier",
+     "gender": "m",
+     "region": "fr",
+     "note": "The French dish has no layer of corn."
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le lundi, chez nous, c'est pâté chinois.",
+     "en": "On Mondays, at our place, it's shepherd's pie.",
+     "region": "qc"
+    },
+    {
+     "fr": "Le lundi, chez nous, c'est hachis parmentier.",
+     "en": "On Mondays, at our place, it's shepherd's pie.",
+     "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "qc-tourtiere",
+   "type": "word",
+   "level": "B1",
+   "term": "tourtière",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "tourtière (Québec meat pie)"
+   ],
+   "variants": [
+    {
+     "term": "tourte à la viande",
+     "gender": "f",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "À Noël, ma tante fait toujours une tourtière.",
+     "en": "At Christmas, my aunt always makes a meat pie.",
+     "region": "qc"
+    },
+    {
+     "fr": "À Noël, ma tante fait toujours une tourte à la viande.",
+     "en": "At Christmas, my aunt always makes a meat pie.",
+     "region": "fr"
+    }
+   ],
+   "notes": "In France, a tourtière is the dish a pie is baked in."
+  },
+  {
+   "id": "qc-cretons",
+   "type": "word",
+   "level": "B2",
+   "term": "cretons",
+   "pos": "nom",
+   "gender": "mpl",
+   "region": "qc",
+   "en": [
+    "cretons (spiced pork spread)"
+   ],
+   "variants": [
+    {
+     "term": "rillettes",
+     "gender": "fpl",
+     "region": "fr"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Le matin, il mange des rôties aux cretons.",
+     "en": "In the morning, he eats toast with cretons.",
+     "region": "qc"
+    },
+    {
+     "fr": "Le matin, il mange des tartines de rillettes.",
+     "en": "In the morning, he eats bread with rillettes.",
+     "region": "fr"
+    }
+   ]
   }
  ]
 }

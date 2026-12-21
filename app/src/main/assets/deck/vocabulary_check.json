@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -327,8 +327,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-balade-noun",
-   "term": "balade",
+   "id": "lx-recueillir-verb",
+   "term": "recueillir",
    "level": "B2"
   },
   {
@@ -382,8 +382,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-briquet-noun",
-   "term": "briquet",
+   "id": "lx-divertir-verb",
+   "term": "divertir",
    "level": "B2"
   },
   {
@@ -392,13 +392,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-portant-adj",
-   "term": "portant",
+   "id": "lx-degonfler-verb",
+   "term": "dégonfler",
    "level": "B2"
   },
   {
-   "id": "lx-bavardage-noun",
-   "term": "bavardage",
+   "id": "lx-chercheur-noun",
+   "term": "chercheur",
    "level": "B2"
   },
   {
@@ -452,8 +452,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-engourdir-verb",
-   "term": "engourdir",
+   "id": "lx-pacificateur-noun",
+   "term": "pacificateur",
    "level": "C1"
   },
   {

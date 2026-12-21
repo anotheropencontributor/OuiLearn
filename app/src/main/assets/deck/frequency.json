@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 39,
+ "version": 40,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -55858,9 +55858,9 @@
    "level": "B1",
    "term": "mouiller",
    "en": [
-    "to make wet, get wet, dampen, moisten",
-    "to water (down)",
-    "to cast, drop (anchor)"
+    "to make wet, to get wet",
+    "(Québec) to rain",
+    "to water (down)"
    ],
    "pos": "verbe",
    "rank": 2809,
@@ -62306,7 +62306,8 @@
    "en": [
     "laundry, washing",
     "linen",
-    "cloth"
+    "cloth",
+    "(Québec) clothes"
    ],
    "pos": "nom",
    "rank": 3171,
@@ -110544,7 +110545,7 @@
   {
    "id": "lx-party-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "party",
    "en": [
     "party (social gathering)"
@@ -129499,7 +129500,7 @@
   {
    "id": "lx-garderie-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "garderie",
    "en": [
     "day care, day-care centre, nursery"
@@ -141104,6 +141105,7 @@
    "term": "sacoche",
    "en": [
     "bag, satchel",
+    "(Québec) handbag, purse",
     "pannier, saddlebag"
    ],
    "pos": "nom",
@@ -177377,7 +177379,7 @@
   {
    "id": "lx-truck-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "truck",
    "en": [
     "truck, lorry"
@@ -205240,7 +205242,7 @@
   {
    "id": "lx-piastre-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B2",
    "term": "piastre",
    "en": [
     "(Québec, informal) dollar, buck",
@@ -218218,7 +218220,7 @@
   {
    "id": "lx-condo-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "condo",
    "en": [
     "(Québec, informal) condo, flat that one owns"
@@ -228463,7 +228465,7 @@
   {
    "id": "lx-soccer-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "soccer",
    "en": [
     "soccer (association football)"
@@ -249440,7 +249442,7 @@
   {
    "id": "lx-joke-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "joke",
    "en": [
     "(Québec, informal) joke"
@@ -262101,7 +262103,7 @@
   {
    "id": "lx-orignal-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "orignal",
    "en": [
     "moose"
@@ -269940,7 +269942,7 @@
   {
    "id": "lx-niaiseux-adj",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "niaiseux",
    "en": [
     "silly, stupid, foolish"
@@ -284494,7 +284496,7 @@
   {
    "id": "lx-cenne-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "cenne",
    "en": [
     "cent"
@@ -327448,7 +327450,7 @@
   {
    "id": "lx-lave-auto-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "lave-auto",
    "en": [
     "car wash"
@@ -338988,7 +338990,7 @@
   {
    "id": "lx-blogue-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "blogue",
    "en": [
     "blog"
@@ -339131,7 +339133,7 @@
   {
    "id": "lx-croustille-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B1",
    "term": "croustille",
    "en": [
     "(Québec) crisp (UK), potato chip (US)"
@@ -343382,7 +343384,7 @@
   {
    "id": "lx-craquelin-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "craquelin",
    "en": [
     "cracker (biscuit)"

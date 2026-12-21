@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 43,
+ "version": 44,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -17,12 +17,12 @@
    "rank": 1,
    "examples": [
     {
-     "fr": "Vous devez être plus clairs.",
-     "en": "You guys must be clearer."
+     "fr": "Elle est française.",
+     "en": "She is French."
     },
     {
-     "fr": "Les humains sont des animaux.",
-     "en": "Humans are animals."
+     "fr": "Nous sommes à la maison.",
+     "en": "We are at home."
     }
    ],
    "tags": [
@@ -184,8 +184,8 @@
    "rank": 7,
    "examples": [
     {
-     "fr": "Dire qu'on fait des cookies, c'est bien, mais il faut ensuite les partager.",
-     "en": "Saying you're making cookies is all very well, but then you have to share them."
+     "fr": "Elle dit toujours la vérité.",
+     "en": "She always tells the truth."
     },
     {
      "fr": "Il lui a dit de partir.",
@@ -209,12 +209,12 @@
    "rank": 8,
    "examples": [
     {
-     "fr": "Je veux voir le soleil.",
-     "en": "I want to see the sun."
+     "fr": "Tu veux un café ?",
+     "en": "Do you want a coffee?"
     },
     {
-     "fr": "Hitler voulait la guerre, mais beaucoup n'en étaient pas conscients.",
-     "en": "Hitler wanted war, but many were not aware of it."
+     "fr": "Je veux voir le soleil.",
+     "en": "I want to see the sun."
     }
    ],
    "tags": [
@@ -493,12 +493,12 @@
    "rank": 20,
    "examples": [
     {
-     "fr": "penser tout haut",
-     "en": "to think aloud"
+     "fr": "Qu'est-ce que tu en penses ?",
+     "en": "What do you think?"
     },
     {
-     "fr": "Vous n'en êtes pas où vous pensez.",
-     "en": "You are not where you think you are."
+     "fr": "Je pense souvent à elle.",
+     "en": "I often think about her."
     }
    ],
    "tags": [
@@ -793,8 +793,12 @@
    "rank": 32,
    "examples": [
     {
-     "fr": "Laissez le pistolet sur la table",
-     "en": "Leave the gun on the table"
+     "fr": "Tu peux laisser ton sac ici.",
+     "en": "You can leave your bag here."
+    },
+    {
+     "fr": "Laisse-moi t'aider.",
+     "en": "Let me help you."
     }
    ],
    "tags": [
@@ -226537,12 +226541,12 @@
    "rank": 12804,
    "examples": [
     {
-     "fr": "Quand est-il mort ?",
-     "en": "When did he die?"
+     "fr": "Quand pars-tu ?",
+     "en": "When are you leaving?"
     },
     {
-     "fr": "Je ne sais pas quand il est mort.",
-     "en": "I don't know when he died."
+     "fr": "Je ne sais pas quand il arrive.",
+     "en": "I don't know when he's arriving."
     }
    ],
    "tags": [

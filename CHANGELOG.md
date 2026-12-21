@@ -25,6 +25,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A few cards that taught the same thing twice are now one card, and what you had learned on either card stays.
 - Some advanced word meanings are reworded so that each answer they list is accepted when typed, and part of a set phrase such as "more or less" no longer counts as a right answer on its own.
 - A typed English answer to a proverb needs the whole saying: "like son" is no answer for « tel père, tel fils ».
+- Some of the most common words have simpler examples.
 - Fixed some inaccuracies in word cards and their examples, phrase and topic cards, and lessons, including a few lesson exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
 
 ### Typed answers

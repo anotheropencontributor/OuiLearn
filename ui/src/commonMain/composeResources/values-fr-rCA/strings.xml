@@ -14,7 +14,6 @@
     <string name="onboarding_region">Quel français voulez-vous parler?</string>
     <string name="onboarding_topics">Un domaine qui vous intéresse?</string>
     <string name="onboarding_topics_how">Comment ajouter les mots de ces thèmes à vos nouvelles cartes?</string>
-    <string name="onboarding_practice">Comment voulez-vous pratiquer?</string>
     <string name="onboarding_directions">Dans quel sens?</string>
     <string name="onboarding_answer">Comment voulez-vous répondre?</string>
     <string name="onboarding_level_cefr">Les niveaux vont de A1 à C2, l’échelle utilisée par les écoles de langues et les examens en Europe (CECRL). A signifie débutant, B intermédiaire, C avancé. Les leçons couvrent tous les niveaux; le C2 ajoute les mots rares, le français littéraire et les textes les plus difficiles. Si ces lettres ne vous disent rien, le petit test ci-dessous vous en proposera une.</string>
@@ -26,7 +25,7 @@
     <string name="selfcheck_step_prompt">Niveau %1$s (%2$d sur %3$d) · Pouvez-vous lire et dire ce genre de phrase à l’aise?</string>
     <string name="vocabcheck_progress">Mot %1$d sur %2$d · Savez-vous ce qu’il veut dire?</string>
     <string name="topics_how">Comment ajouter ses mots à vos nouvelles cartes?</string>
-    <string name="settings_gender_advanced_help">Ajoute à la leçon et aux exercices de Le ou la? les exceptions plus rares aux terminaisons, comme le karaté et la brebis, et montre les noms C1 et C2 sous chaque terminaison. Activé à partir du niveau C1, sauf si vous le changez.</string>
+    <string name="settings_gender_advanced_help">Ajoute à la leçon et aux exercices « Le ou la? » les exceptions plus rares aux terminaisons, comme le karaté et la brebis, et montre les noms C1 et C2 sous chaque terminaison. Activé à partir du niveau C1, sauf si vous le changez.</string>
     <string name="practise_question">Que pourriez-vous dire? Cherchez d’abord %1$s, puis pensez aux autres façons de le dire.</string>
     <string name="report_comment">Que faudrait-il changer? (facultatif)</string>
     <string name="feedback_bug">Signaler un bogue</string>

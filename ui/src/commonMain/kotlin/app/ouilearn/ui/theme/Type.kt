@@ -53,7 +53,8 @@ fun interFamily(): FontFamily = FontFamily(
 
 /**
  * The five text styles. Display and Title are set in Literata, the others in Inter, and the
- * Material type roles below all map onto one of them.
+ * Material type roles below all map onto one of them. These carry no font of their own, so screens
+ * use the roles in MaterialTheme.typography: a style from here falls back to the system's font.
  */
 object TypeScale {
     /** Large numbers, the greeting and headwords. */

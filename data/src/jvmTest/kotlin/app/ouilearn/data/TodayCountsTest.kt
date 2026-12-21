@@ -15,12 +15,25 @@ import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.OuiDatabase
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -76,5 +89,64 @@ class TodayCountsTest {
         settings.update { it.copy(newPerDay = 57) }
         assertEquals(57, stats.today().first().newAvailable)
         assertEquals(3, stats.today().first().newBeyond)
+    }
+
+    /**
+     * Once every card in the learner's levels has been started, Today says so instead of promising
+     * new cards tomorrow. A card held back only for today, as a word's second direction is, still
+     * counts as left.
+     */
+    @Test
+    fun aLearnerWhoStartedEveryCardInTheirLevelsHasNoneLeft() = runBlocking {
+        assertEquals(false, stats.today().first().newNoneLeft)
+
+        // Every word's first direction started today: the second ones wait for tomorrow, but are left.
+        introduce(60)
+        val waiting = stats.today().first()
+        assertEquals(0, waiting.newAvailable)
+        assertEquals(false, waiting.newNoneLeft)
+
+        // A level with no words at all in it.
+        settings.update { it.copy(levels = setOf(Level.A1)) }
+        assertEquals(true, stats.today().first().newNoneLeft)
+
+        // Back to the words' level, with both directions of every one started.
+        settings.update { it.copy(levels = setOf(Level.A2)) }
+        val now = nowMillis()
+        db.cards().upsertAll(db.cards().all().map { it.copy(introducedAt = now, state = app.ouilearn.core.srs.CardState.Learning, lastReview = now, due = now + 600_000) })
+        assertEquals(true, stats.today().first().newNoneLeft)
+    }
+
+    @Test
+    fun aRoutineAsksForNoMoreNewWordsThanAreLeft() = runBlocking {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        try {
+            settings.update { it.copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.NewWords)))) }
+            val progress = testProgress(db)
+            val tracker = RoutineTracker(db, settings, progress.activity, scope)
+            fun target(t: RoutineToday?) = t?.status?.items?.single()?.item?.target
+            assertEquals(10, target(withTimeout(5_000) { tracker.today.first { it != null } }))
+
+            // Every word but three started on an earlier day: today can give three.
+            val yesterday = nowMillis() - 86_400_000L
+            db.cards().upsertAll(
+                db.cards().all().filter { it.entryId !in setOf("w58", "w59", "w60") }
+                    .map { it.copy(introducedAt = yesterday, state = CardState.Review, lastReview = yesterday, due = yesterday + 5 * 86_400_000L) },
+            )
+            val three = withTimeout(5_000) { tracker.today.first { target(it) == 3 } }!!
+            assertFalse(three.status.complete)
+
+            // Started: nothing is left today, and the routine is done.
+            val now = nowMillis()
+            db.cards().upsertAll(
+                db.cards().all().filter { it.state == CardState.New && it.direction == Direction.Recognition }
+                    .map { it.copy(introducedAt = now, state = CardState.Learning, lastReview = now, due = now + 600_000) },
+            )
+            assertTrue(withTimeout(5_000) { tracker.today.first { it?.status?.complete == true } }!!.status.complete)
+            progress.flush()
+        } finally {
+            // Before the database closes, so no query of the tracker's is still running.
+            scope.coroutineContext.job.cancelAndJoin()
+        }
     }
 }

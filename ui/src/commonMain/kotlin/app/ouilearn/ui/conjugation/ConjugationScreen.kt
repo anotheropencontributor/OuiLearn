@@ -97,7 +97,9 @@ import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.RewardsButton
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.answerField
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
@@ -116,6 +118,7 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.choiceNumber
 import app.ouilearn.ui.components.cornerOverview
 import app.ouilearn.ui.components.isNextKey
+import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.rememberHaptics
@@ -673,7 +676,14 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
     }
 
     val cueScroll = rememberScrollState()
-    ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+    ScrollCueBox(
+        state = cueScroll,
+        fadeColor = MaterialTheme.colorScheme.background,
+        modifier = Modifier
+            .fillMaxSize()
+            // Once answered, a swipe to the left is the same as Next.
+            .sideSwipe(accepts = { it == Swipe.Next && answer != null }) { vm.next() },
+    ) {
         Column(
             Modifier.fillMaxSize().entrance(rememberArrival(key), rise = 16.dp).verticalScroll(cueScroll).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -694,7 +704,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                         hintLocales = if (q.answerInEnglish) LocaleList("en") else LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"),
                     ),
                     keyboardActions = KeyboardActions(onDone = { submit() }),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().answerField(key, open = answer == null),
                 )
                 if (answer == null) {
                     if (!q.answerInEnglish) FrenchAccentBar(onInsert = { field = insertAccent(field, it) })
@@ -732,7 +742,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val verbQueued = q.verbId in inQueue
                     FilledTonalButton(onClick = { vm.studyVerb(q.verbId) }, shapes = pressShapes(), enabled = !verbQueued, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text(if (verbQueued) stringResource(Res.string.gender_in_fsrs) else stringResource(Res.string.conj_study_verb, q.infinitive))
+                        Text(if (verbQueued) stringResource(Res.string.gender_in_fsrs) else stringResource(Res.string.conj_study_verb, fr(q.infinitive)))
                     }
                     val cardMade = q.french in made
                     FilledTonalButton(onClick = { vm.makeCard(q, note) }, shapes = pressShapes(), enabled = !cardMade, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -775,7 +785,7 @@ private fun Prompt(asked: AskedQuestion, mode: ConjugationMode, onSpeak: (String
                 }
                 else -> {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(q.infinitive, style = cardStyle, modifier = Modifier.weight(1f))
+                        Text(fr(q.infinitive), style = cardStyle, modifier = Modifier.weight(1f))
                         ListenButton { onSpeak(q.infinitive) }
                     }
                     Text(en(q.gloss), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

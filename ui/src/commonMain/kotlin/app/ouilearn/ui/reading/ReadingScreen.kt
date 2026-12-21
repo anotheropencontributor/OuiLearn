@@ -51,6 +51,7 @@ import androidx.compose.material3.Text
 import androidx.compose.foundation.selection.selectableGroup
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.TabScrollRoom
+import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.roomToEnd
 import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewButton
@@ -337,18 +338,22 @@ private fun ReadingPage(
                 OverviewButton()
                 val englishLabel = stringResource(Res.string.reading_show_english)
                 BarButton(englishLabel, "translate", onClick = { english = !english }, on = english) {
-                    IconToggleButton(checked = english, onCheckedChange = { english = it }) {
-                        Icon(Icons.Outlined.Translate, contentDescription = englishLabel)
+                    Tip(englishLabel) {
+                        IconToggleButton(checked = english, onCheckedChange = { english = it }) {
+                            Icon(Icons.Outlined.Translate, contentDescription = englishLabel)
+                        }
                     }
                 }
                 val readLabel = stringResource(Res.string.reading_read)
                 BarButton(readLabel, if (read) "checkmark.circle.fill" else "checkmark.circle", onClick = { markRead(!read) }, on = read) {
-                    IconToggleButton(checked = read, onCheckedChange = { markRead(it) }) {
-                        Icon(
-                            if (read) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                            contentDescription = readLabel,
-                            tint = if (read) MaterialTheme.colorScheme.primary else LocalContentColor.current,
-                        )
+                    Tip(readLabel) {
+                        IconToggleButton(checked = read, onCheckedChange = { markRead(it) }) {
+                            Icon(
+                                if (read) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                                contentDescription = readLabel,
+                                tint = if (read) MaterialTheme.colorScheme.primary else LocalContentColor.current,
+                            )
+                        }
                     }
                 }
                 ui.text?.let { ReportButton("Reading", it.title, it.id, Res.string.report_title_text) }

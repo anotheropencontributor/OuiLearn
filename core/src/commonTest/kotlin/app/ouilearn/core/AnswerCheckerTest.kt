@@ -743,6 +743,21 @@ class AnswerCheckerTest {
         checker.checkEnglish(typed, oasis.copy(id = "any", type = type, en = meanings.toList(), gender = null)).verdict
 
     @Test
+    fun severalMeaningsTypedAtOnceAreRightWhenEachOneIs() {
+        assertEquals(Verdict.Correct, english("house, home", "house", "home"))
+        assertEquals(Verdict.Correct, english("home; a house", "a house", "home"))
+        assertEquals(Verdict.Correct, english("house / home", "house", "home"))
+        assertEquals(Verdict.Correct, english("to clear (a table, a desk), to tidy", "to clear (a table, a desk)", "to tidy"))
+        assertEquals(Verdict.Correct, english("house,", "house", "home"))
+        assertEquals(Verdict.Close, english("house, houme", "house", "home"))
+        assertEquals(Verdict.Wrong, english("house, garden", "house", "home"))
+        assertEquals(Verdict.Wrong, english("1, 2", "one"))
+        assertEquals(Verdict.Wrong, english("house home", "house", "home"))
+        val proverb = oasis.copy(id = "any", type = EntryType.Expression, en = listOf("like father, like son", "blood will tell"), tags = listOf("proverbs"), gender = null)
+        assertEquals(Verdict.Wrong, checker.checkEnglish("like father, blood will tell", proverb).verdict)
+    }
+
+    @Test
     fun aCardTakesItsExtraAnswersAndNamesOnlyItsOwnMeaning() {
         val van = oasis.copy(id = "any", en = listOf("small van"), accept = listOf("van"), gender = null)
         assertEquals(AnswerResult(Verdict.Correct, "small van"), checker.checkEnglish("small van", van))
@@ -888,5 +903,40 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Correct, english("to put off", "to put someone off"))
         assertEquals(Verdict.Correct, english("someone", "someone"))
         assertEquals(Verdict.Wrong, english("to hurt feelings", "to hurt someone's feelings"))
+    }
+
+    @Test
+    fun anAccentTypedAsASeparateMarkIsTheSameLetter() {
+        // « é » as e followed by a combining acute accent, as text copied from a PDF in Preview on a Mac comes.
+        val ecole = Entry(id = "ecole", type = EntryType.Word, level = Level.A1, term = "école", en = listOf("school"), gender = Gender.Feminine)
+        val decomposed = "l'e\u0301cole"
+        assertEquals(Verdict.Correct, checker.checkFrench(decomposed, ecole, Region.France).verdict)
+        assertEquals(Verdict.Correct, AnswerChecker(strictAccents = true).checkFrench(decomposed, ecole, Region.France).verdict)
+        val toilets = Entry(id = "s", type = EntryType.Sentence, level = Level.A1, term = "Où sont les toilettes ?", en = listOf("Where are the toilets?"))
+        assertEquals(Verdict.Correct, AnswerChecker(strictAccents = true).checkFrench("Ou\u0300 sont les toilettes ?", toilets, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkEnglish("cafe\u0301", Entry(id = "c", type = EntryType.Word, level = Level.A1, term = "café", en = listOf("café"))).verdict)
+    }
+
+    @Test
+    fun spacesAndInvisibleCharactersFromPastingDoNotCount() {
+        val toilets = Entry(id = "s", type = EntryType.Sentence, level = Level.A1, term = "Où sont les toilettes ?", en = listOf("Where are the toilets?"))
+        for (typed in listOf("Où\u2009sont\u2009les toilettes ?", "Où sont les toilettes ?\u200B", "\uFEFFOù sont les toilettes", "Où sont les toi\u00ADlettes ?")) {
+            assertEquals(Verdict.Correct, checker.checkFrench(typed, toilets, Region.France).verdict, "for « $typed »")
+        }
+        val potato = Entry(id = "p", type = EntryType.Word, level = Level.A1, term = "pomme de terre", en = listOf("potato"), gender = Gender.Feminine)
+        assertEquals(Verdict.Correct, checker.checkFrench("une pomme\u2009de\u2009terre", potato, Region.France).verdict)
+        val whatever = Entry(id = "w", type = EntryType.Expression, level = Level.B1, term = "peut-être", en = listOf("maybe"))
+        assertEquals(Verdict.Correct, checker.checkFrench("peut\u2011être", whatever, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkEnglish("\u2009maybe\u200B", whatever).verdict)
+        // The fi ligature of a PDF is two letters.
+        val end = Entry(id = "fin", type = EntryType.Word, level = Level.A1, term = "fin", en = listOf("end"), gender = Gender.Feminine)
+        assertEquals(Verdict.Correct, checker.checkFrench("la \uFB01n", end, Region.France).verdict)
+    }
+
+    @Test
+    fun aTurkishKeyboardsIIsAnI() {
+        val il = Entry(id = "il", type = EntryType.Sentence, level = Level.A1, term = "Il pleut.", en = listOf("It's raining."))
+        assertEquals(Verdict.Correct, AnswerChecker(strictAccents = true).checkFrench("İl pleut.", il, Region.France).verdict)
+        assertEquals(Verdict.Correct, AnswerChecker(strictAccents = true).checkFrench("ıl pleut", il, Region.France).verdict)
     }
 }

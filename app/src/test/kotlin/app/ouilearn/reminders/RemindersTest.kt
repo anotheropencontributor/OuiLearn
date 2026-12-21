@@ -19,6 +19,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.WorkManagerTestInitHelper
+import app.ouilearn.data.AutoBackup
 import app.ouilearn.data.Settings
 import java.time.LocalDateTime
 import java.time.ZoneId
@@ -94,6 +95,41 @@ class RemindersTest {
         assertTrue(scheduled.nextScheduleTimeMillis < clock.now - 30 * 60_000L)
         Reminders.apply(app, settings)
         assertEquals(scheduled.id, work.getWorkInfosForUniqueWork("daily-reminder-$minutes").get().single { !it.state.isFinished }.id)
+    }
+
+    @Test
+    fun aClockSetAheadAndBackLeavesNoJobWaitingForThatDate() {
+        val app = RuntimeEnvironment.getApplication()
+        val today = System.currentTimeMillis()
+        val clock = object : Clock {
+            var now = today
+
+            override fun currentTimeMillis() = now
+        }
+        val configuration = Configuration.Builder().setClock(clock).setExecutor(SynchronousExecutor()).build()
+        WorkManagerTestInitHelper.initializeTestWorkManager(app, configuration)
+        val work = WorkManager.getInstance(app)
+        val dueAt = ZonedDateTime.now(ZoneId.systemDefault()).plusHours(2)
+        val minutes = dueAt.hour * 60 + dueAt.minute
+        val settings = Settings(remindersEnabled = true, reminderTimes = listOf(minutes), autoBackup = true, autoBackupFolder = "content://none/tree/backups")
+        val names = listOf("daily-reminder-$minutes", "auto-backup")
+        fun jobs() = names.map { name -> work.getWorkInfosForUniqueWork(name).get().single { !it.state.isFinished } }
+
+        // Both were scheduled while the clock was a year ahead, and it is right again now.
+        clock.now = today + 365 * 86_400_000L
+        Reminders.apply(app, settings)
+        AutoBackup.apply(app, settings)
+        jobs().forEach { assertTrue(it.nextScheduleTimeMillis > today + 300 * 86_400_000L) }
+        clock.now = today
+        Reminders.apply(app, settings)
+        AutoBackup.apply(app, settings)
+        val again = jobs()
+        again.forEach { assertTrue(it.nextScheduleTimeMillis <= today + 25 * 3_600_000L) }
+
+        // Nothing is wrong now, so both stay as they are.
+        Reminders.apply(app, settings)
+        AutoBackup.apply(app, settings)
+        assertEquals(again.map { it.id }, jobs().map { it.id })
     }
 
     @Test

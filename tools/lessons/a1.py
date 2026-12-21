@@ -257,7 +257,7 @@ _LESSONS = [
                   "Time is given with « il est ». « C'est lundi » tells the day, not the time."),
             build("Quelle heure est-il ?", "What time is it?", extra=["est-ce"]),
             build("On se voit à quelle heure ?", "What time shall we meet?", extra=["dans"]),
-            translate("It's three o'clock.", "Il est trois heures.", accept=["Il est 3 heures.", "Il est 3 h."]),
+            translate("It's three o'clock.", "Il est trois heures.", accept=["Il est 3 heures.", "Il est 3 h.", "Il est quinze heures.", "Il est 15 heures.", "Il est 15 h."]),
         ],
     ),
     lesson(

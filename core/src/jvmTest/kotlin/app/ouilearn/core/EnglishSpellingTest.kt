@@ -129,6 +129,25 @@ class EnglishSpellingTest {
     }
 
     @Test
+    fun aTimeIsWrittenAsTheVariantWritesIt() {
+        val british = "Open 8.30 a.m. to 6.30 p.m., 1.81 metres from the door."
+        assertEquals(british, uk(british))
+        assertEquals("Open 8:30 a.m. to 6:30 p.m., 1.81 meters from the door.", us(british))
+        assertEquals("The train leaves at 7:30 p.m.", EnglishSpelling.convert("The train leaves at 7.30 p.m.", EnglishVariant.Canada))
+    }
+
+    @Test
+    fun aTimeCountsHoweverItIsWritten() {
+        val train = Entry("t1", EntryType.Sentence, Level.A2, "Le train part à dix-neuf heures trente.", listOf("The train leaves at 7.30 p.m."))
+        listOf("The train leaves at 7.30 p.m.", "the train leaves at 7:30 pm", "The train leaves at 7:30PM.").forEach {
+            assertEquals(Verdict.Correct, AnswerChecker().checkEnglish(it, train).verdict, it)
+        }
+        val shop = Entry("t2", EntryType.Sentence, Level.A2, "La boutique ferme à dix-huit heures.", listOf("The shop closes at 6 p.m."))
+        assertEquals(Verdict.Correct, AnswerChecker().checkEnglish("The shop closes at 6pm", shop).verdict)
+        assertTrue(AnswerChecker().checkEnglish("The shop closes at 6 a.m.", shop).verdict != Verdict.Correct)
+    }
+
+    @Test
     fun typedAnswersInAnyVariantCount() {
         val entry = Entry("t1", EntryType.Word, Level.A1, "la couleur", listOf("colour"))
         val checker = AnswerChecker()

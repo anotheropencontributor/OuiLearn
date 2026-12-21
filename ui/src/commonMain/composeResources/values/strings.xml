@@ -10,7 +10,6 @@
 
     <string name="action_back">Back</string>
     <string name="action_next">Next</string>
-    <string name="action_skip">Skip</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_close">Close</string>
     <string name="action_continue">Continue</string>
@@ -33,6 +32,7 @@
     <string name="today_all_done_short">All caught up</string>
     <string name="today_section_explore">Practice and explore</string>
     <string name="today_all_caught_up">Nothing left for today. New cards unlock tomorrow, or you can raise the daily limit in Settings.</string>
+    <string name="today_new_none_left">Nothing left for today. You’ve started every card in the levels, card types, and card sets you chose. To get new cards, add more in Settings, under What you study.</string>
     <string name="today_new_paused">New cards are paused while more reviews are due than your daily maximum. You can change this in Settings.</string>
     <string name="today_goal_met">Daily goal reached</string>
     <string name="today_keep_going">Keep going</string>
@@ -124,8 +124,8 @@
     <string name="study_practice_label">Free practice: this won’t change your reviews</string>
     <string name="study_practice_empty">This topic has no words to practise in the regions you study.</string>
     <plurals name="study_practice_done_body">
-        <item quantity="one">You practised %1$d card. It didn’t count as a review, so when it comes up again stays the same.</item>
-        <item quantity="other">You practised %1$d cards. They didn’t count as reviews, so when they come up again stays the same.</item>
+        <item quantity="one">You practised %1$d card. It didn’t count as a review, so its next review date stays the same.</item>
+        <item quantity="other">You practised %1$d cards. They didn’t count as reviews, so their next review dates stay the same.</item>
     </plurals>
     <string name="study_done_title">That’s all for now</string>
     <string name="study_done_reviews">All reviews done!</string>
@@ -168,13 +168,36 @@
         <item quantity="one">%1$s y</item>
         <item quantity="other">%1$s y</item>
     </plurals>
+    <plurals name="interval_spoken_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <plurals name="interval_spoken_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <plurals name="interval_spoken_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="interval_spoken_months">
+        <item quantity="one">%1$d month</item>
+        <item quantity="other">%1$d months</item>
+    </plurals>
+    <!-- The years always come with a decimal (1.0, 1.5), which English counts as plural; the whole years pick the form for French. -->
+    <plurals name="interval_spoken_years">
+        <item quantity="one">%1$s years</item>
+        <item quantity="other">%1$s years</item>
+    </plurals>
+    <string name="rate_spoken">%1$s, comes back in %2$s</string>
+    <string name="rate_suggested">Suggested</string>
 
     <string name="verdict_correct">Correct</string>
     <string name="verdict_accents">Right word, check the accents: %1$s</string>
     <string name="verdict_gender">Right word, wrong gender</string>
     <string name="verdict_article">Right word. Learn it with un or une: %1$s</string>
-    <string name="verdict_alternative">That works too. The card was looking for %1$s</string>
-    <string name="verdict_same_sound">Same sound, another word. This card is %1$s</string>
+    <string name="verdict_alternative">That works too. The card was looking for: %1$s</string>
+    <string name="verdict_same_sound">Same sound, another word. This card is: %1$s</string>
     <string name="verdict_close">Almost: %1$s</string>
     <string name="verdict_wrong">Not quite</string>
     <string name="verdict_wrong_accents">Not quite, because of the accents: %1$s</string>
@@ -205,8 +228,8 @@
         <item quantity="other">%1$d lessons completed</item>
     </plurals>
     <plurals name="rewards_count_readings">
-        <item quantity="one">%1$d passage read</item>
-        <item quantity="other">%1$d passages read</item>
+        <item quantity="one">%1$d text read</item>
+        <item quantity="other">%1$d texts read</item>
     </plurals>
     <plurals name="rewards_count_gender">
         <item quantity="one">%1$d correct answer</item>
@@ -472,7 +495,7 @@
     <string name="settings_cards">Cards and lessons</string>
     <string name="settings_show_examples">Show examples</string>
     <string name="settings_show_register">Show register labels</string>
-    <string name="settings_show_register_help">soutenu, courant, familier and so on</string>
+    <string name="settings_show_register_help">Labels such as soutenu, courant, or familier</string>
     <string name="settings_show_intervals">Show next review time on buttons</string>
     <string name="settings_text_size">Card text size</string>
     <string name="settings_pronunciation">Audio and sound</string>
@@ -481,7 +504,6 @@
     <string name="autoplay_shown">When the French appears</string>
     <string name="autoplay_reveal">After showing the answer</string>
     <string name="settings_voice">Accent</string>
-    <string name="voice_follow">Match my region</string>
     <string name="voice_follow_region">Match my region (%1$s)</string>
     <string name="settings_speech_rate">Speed</string>
     <string name="settings_test_voice">Test the voice</string>
@@ -528,6 +550,7 @@
     <string name="backup_password">Password</string>
     <string name="backup_password_repeat">Repeat password</string>
     <string name="backup_password_short">At least 8 characters</string>
+    <string name="backup_password_mismatch">The passwords don’t match</string>
     <string name="backup_password_title">This backup is encrypted</string>
     <string name="backup_wrong_password">Wrong password</string>
     <string name="backup_choose_file">Choose file</string>
@@ -613,7 +636,6 @@
     <string name="onboarding_select_all">Select all</string>
     <string name="onboarding_clear_all">Clear all</string>
     <string name="onboarding_topics_how">How should topic words come into your new cards?</string>
-    <string name="onboarding_practice">How do you want to practise?</string>
     <string name="onboarding_directions">Which way should cards go?</string>
     <string name="onboarding_both_summary">Recognise words and produce them</string>
     <string name="onboarding_fr_en_summary">Understanding: read French, recall the meaning</string>
@@ -629,7 +651,6 @@
     <string name="onboarding_triage">Check the easier words</string>
     <string name="onboarding_triage_body">Sort words below %1$s</string>
     <string name="onboarding_start_triage">Check</string>
-    <string name="onboarding_skip_triage">Later</string>
     <string name="onboarding_start">Start</string>
     <string name="onboarding_how_1_title">A few minutes a day</string>
     <string name="onboarding_how_1">A short session: a few new cards and the ones due for review.</string>
@@ -641,7 +662,6 @@
     <string name="selfcheck_title">Not sure? Check your level</string>
     <string name="selfcheck_open">Show</string>
     <string name="selfcheck_hide">Hide</string>
-    <string name="selfcheck_intro">Tick everything you can already do in French. The suggested level is the first one you can’t do yet.</string>
     <string name="selfcheck_a1">Introduce myself and ask simple questions, like where something is</string>
     <string name="selfcheck_a2">Shop, ask for directions and have simple everyday conversations</string>
     <string name="selfcheck_b1">Tell someone about my weekend and give my opinion, even if I search for words</string>
@@ -664,7 +684,7 @@
     <string name="vocabcheck_no">I don’t</string>
     <string name="settings_level_check_summary">Compare sample sentences from A1 to C2 to pick or update your level</string>
     <string name="tour_counter">%1$d of %2$d</string>
-    <string name="tour_skip">Skip tutorial</string>
+    <string name="tour_skip">Skip the tour</string>
     <string name="tour_done">Get started</string>
     <string name="tour_today_title">Your daily plan</string>
     <string name="tour_today_body">Study puts your reviews and new cards in one session. Below it is more practice: a lesson, a text and other exercises.</string>
@@ -673,7 +693,7 @@
     <string name="tour_learn_title">Reading, lessons and situations</string>
     <string name="tour_learn_body">Texts to read at every level, from songs and fables to philosophy and law, lessons from A1 to C2, and expressions for real situations.\n\nTap any word to see what it means and add it to your cards.</string>
     <string name="tour_states_title">Browse and mark cards</string>
-    <string name="tour_states_body">Search any French or English word, or tap + to make your own card.\n\nOn a word’s page, mark what you know:\nMastered: comes back rarely.\nShaky: comes back within three days.\nDon’t show this again: hidden until you bring it back.</string>
+    <string name="tour_states_body">Search any French or English word, or tap + to make your own card.\n\nOn a word’s page, mark what you know:\nMastered: comes back rarely.\nShaky: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_progress_title">Progress and your routine</string>
     <string name="tour_progress_body">Plan a routine for the days you choose, add long-term goals, and see your streaks and hardest words.</string>
     <string name="tour_settings_title">Make it yours</string>
@@ -754,7 +774,7 @@
     <string name="mistakes_score_perfect">All correct.</string>
     <string name="mistakes_score_body">Read the explanations again for the ones you missed, then try another round.</string>
     <string name="mistakes_again">Another round</string>
-    <string name="phrasebook_practise_short">Pick the right expression for the moment</string>
+    <string name="phrasebook_practise_short">Find the right expression for the moment</string>
     <string name="topics_title">Topics</string>
     <string name="topics_intro">Focus on a topic to add its words to your new cards, either first or mixed in with everything else. You can also practise any topic on its own, focused or not.</string>
     <string name="topics_focus">Focus</string>
@@ -781,13 +801,13 @@
     <string name="topics_mixed_several">Mix them in</string>
     <string name="topics_mixed_help">Its words join your new cards along with everything else.</string>
     <string name="topics_mixed_help_several">Their words join your new cards along with everything else.</string>
-    <string name="today_topics_none">Pick topics like health, texting, travel, or in the news to focus on</string>
+    <string name="today_topics_none">Pick topics to focus on, such as health, texting, or travel.</string>
     <string name="today_topics_focus">Focus: %1$s</string>
     <string name="settings_topics_summary">Health, texting, travel, in the news and more: choose what to focus on</string>
     <string name="settings_topic_practice_counts">Topic practice counts as reviews</string>
     <string name="settings_topic_practice_counts_help">Turned off, practising a topic is free practice: your answers don’t change when words come back, your daily goal or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
     <string name="settings_gender_advanced">Rarer gender exceptions (C1–C2)</string>
-    <string name="settings_gender_advanced_help">Adds the rarer exceptions to the endings, such as le karaté and la brebis, to the Le or la? lesson and practice, and shows the C1 and C2 nouns under each ending. On from level C1 unless you change it.</string>
+    <string name="settings_gender_advanced_help">Adds the rarer exceptions to the endings, such as le karaté and la brebis, to the “Le or la?” lesson and practice, and shows the C1 and C2 nouns under each ending. On from level C1 unless you change it.</string>
     <string name="today_triage_title">Fill in the gaps</string>
     <string name="today_triage_body">Easier words below your level that you haven’t sorted yet.</string>
 
@@ -921,7 +941,7 @@
     </plurals>
     <string name="auto_backup_failed">Couldn’t save to that folder. Choose it again.</string>
     <string name="auto_backup_kept">Nothing to back up yet. The backups already in this folder were left as they are.</string>
-    <string name="system_backup_note">Android’s own device backup leaves OuiLearn out once the app holds more than 25 MB, which years of daily study can reach. Automatic backups have no such limit.</string>
+    <string name="system_backup_note">Android’s own device backup leaves OuiLearn out once the app holds more than 25 MB, which a year or two of daily study can reach. Automatic backups have no such limit.</string>
     <string name="store_backup_title">Keep a copy of your progress</string>
     <string name="store_backup_body">This copy of OuiLearn comes from the Microsoft Store. When it’s uninstalled, Windows deletes your progress with it, and OuiLearn can’t warn you at that moment.\n\nAutomatic backups save a copy once a day to a folder you choose, such as Documents, which stays when the app is removed. Restore backup in Settings brings everything back.</string>
     <string name="store_backup_choose">Choose a folder</string>
@@ -1029,7 +1049,6 @@
     <string name="gender_comes_back">This one will come back later in the round.</string>
     <string name="gender_to_review">To look at again</string>
     <string name="gender_empty">No nouns match your levels yet. Add levels in Settings.</string>
-    <string name="gender_lesson">Endings and exceptions</string>
     <string name="gender_pick_m" translatable="false">le · un</string>
     <string name="gender_pick_f" translatable="false">la · une</string>
     <!-- Looking up a word selected or shared in another app, launcher shortcuts and the widget -->
@@ -1054,8 +1073,8 @@
     <string name="browse_filter_type_help">Expressions are set phrases, idioms included (tout de suite, right away; poser un lapin, to stand someone up). Constructions are patterns with a slot to fill (il vaut mieux + infinitive). Linking words join ideas (donc, cependant). Pick several to see them together.</string>
     <string name="browse_filter_region">Region-specific</string>
     <plurals name="browse_result_count">
-        <item quantity="one">%1$d result</item>
-        <item quantity="other">%1$d results</item>
+        <item quantity="one">%1$s result</item>
+        <item quantity="other">%1$s results</item>
     </plurals>
     <string name="shortcut_study">Study</string>
     <string name="shortcut_study_long">Start studying</string>
@@ -1078,8 +1097,6 @@
         <item quantity="one">%1$d day studied</item>
         <item quantity="other">%1$d days studied</item>
     </plurals>
-    <string name="stats_less">Less</string>
-    <string name="stats_more">More</string>
     <string name="stats_prev_month">Previous month</string>
     <string name="stats_next_month">Next month</string>
     <string name="stats_calendar_studied">Studied</string>
@@ -1264,7 +1281,7 @@
     <string name="info_lessons_title">Lessons</string>
     <string name="info_lessons_body">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The ones that fit your level and the words you already know are picked for you, but every lesson is open. Tap a word in an example to see what it means and add it to your new cards. “Practise it”, after the examples, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
     <string name="info_situations_title">Situations</string>
-    <string name="info_situations_body">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Tap one to open it, or add it to your new cards. The drill asks you to pick the right one for who you’re talking to.</string>
+    <string name="info_situations_body">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Tap one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
     <string name="info_reading_title">Reading</string>
     <string name="info_reading_body">Stories, poems, speeches, essays and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Tap any word for its meaning, gender and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="info_easier_title">Easier words</string>
@@ -1576,7 +1593,7 @@
     <string name="reminder_times_hint_click">Click a time to change it, or add another</string>
     <string name="tour_grading_body_click">Recall the answer, click Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
     <string name="tour_learn_body_click">Texts to read at every level, from songs and fables to philosophy and law, lessons from A1 to C2, and expressions for real situations.\n\nClick any word to see what it means and add it to your cards.</string>
-    <string name="tour_states_body_click">Search any French or English word, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nMastered: comes back rarely.\nShaky: comes back within three days.\nDon’t show this again: hidden until you bring it back.</string>
+    <string name="tour_states_body_click">Search any French or English word, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nMastered: comes back rarely.\nShaky: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_settings_body_click">Change your level, pace, colours, sounds and reminders, back up your progress or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
     <string name="stats_hard_help_click">Forgotten at least twice in the last 30 days. Click one to look at it again.</string>
     <string name="lesson_tap_hint_click">Click any French word to see what it means.</string>
@@ -1584,7 +1601,7 @@
     <string name="settings_lesson_translations_help_click">When off, the English stays hidden until you click Show English, so you can try to understand the French first.</string>
     <string name="settings_mark_words_summary_click">A dashed line under words at or above your level that you haven’t learned yet, in lessons, situations and reading. Click any word to see what it means.</string>
     <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The ones that fit your level and the words you already know are picked for you, but every lesson is open. Click a word in an example to see what it means and add it to your new cards. “Practise it”, after the examples, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
-    <string name="info_situations_body_click">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Click one to open it, or add it to your new cards. The drill asks you to pick the right one for who you’re talking to.</string>
+    <string name="info_situations_body_click">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Click one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
     <string name="info_reading_body_click">Stories, poems, speeches, essays and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Click any word for its meaning, gender and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="reading_intro_click">Stories, poems, speeches and laws by level, from simple retellings to the originals. Pick a level, search or filter, and click a word to see what it means.</string>
     <string name="reading_tap_hint_click">Click a word for its meaning. Click the speaker to hear a paragraph.</string>

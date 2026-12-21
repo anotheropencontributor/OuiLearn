@@ -16,10 +16,12 @@ import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
+import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
@@ -177,6 +179,29 @@ class DeckRepositoryTest {
         assertEquals(null, deck.regionalTerms(Region.Quebec)["une-job"])
     }
 
+    @Test
+    fun aNounsCardIsTheOneOfItsGender() = runBlocking {
+        val nouns = listOf(
+            Entry(id = "tour", type = EntryType.Word, level = Level.A2, term = "tour", en = listOf("turn; tower"), pos = "nom", gender = Gender.Both),
+            Entry(id = "moule", type = EntryType.Word, level = Level.B1, term = "moule", en = listOf("mould"), pos = "nom", gender = Gender.Masculine),
+            Entry(id = "voile-f", type = EntryType.Word, level = Level.B1, term = "voile", en = listOf("sail"), pos = "nom", gender = Gender.Feminine),
+            Entry(id = "voile-m", type = EntryType.Word, level = Level.B1, term = "voile", en = listOf("veil"), pos = "nom", gender = Gender.Masculine),
+            Entry(id = "foutoir", type = EntryType.Word, level = Level.C1, term = "foutoir", en = listOf("mess"), pos = "nom", gender = Gender.Masculine, unlisted = true),
+        )
+        DeckInstaller(db).install(Deck(id = "extra", version = 1, name = "Extra", license = "CC BY-SA 4.0", entries = nouns))
+        val own = deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "moule", en = listOf("mussel"), pos = "nom", gender = Gender.Feminine))
+        deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "voile", en = listOf("sail"), pos = "nom", gender = Gender.Feminine))
+
+        val cards = deck.nounCards(listOf("tour", "moule", "voile", "foutoir", "maison"), Region.France)
+        assertEquals("tour", cards["tour" to NounGender.Masculine])
+        assertEquals("tour", cards["tour" to NounGender.Feminine])
+        assertEquals("moule", cards["moule" to NounGender.Masculine])
+        assertEquals(own, cards["moule" to NounGender.Feminine])
+        assertEquals("the deck's card comes before the learner's own", "voile-f", cards["voile" to NounGender.Feminine])
+        assertEquals("voile-m", cards["voile" to NounGender.Masculine])
+        assertEquals(emptySet<String>(), cards.keys.map { it.first }.filter { it == "foutoir" || it == "maison" }.toSet())
+    }
+
     /** The app adds the sentences of passed lessons only when this says the sentences deck came in. */
     @Test
     fun bundledDecksSayWhichOnesWereInstalled() = runBlocking {
@@ -315,5 +340,23 @@ class DeckRepositoryTest {
         val changed = deck.observeBrowseRows().first().first { it.id == id }.searchText
         assertNull(before.of(id, changed))
         assertEquals(DeckRepository.searchText(second, accents = true), deck.accentedSearchTexts().of(id, changed))
+    }
+
+    /** Text pasted from a PDF on a Mac has its accents apart from their letters. */
+    @Test
+    fun anOwnCardIsSavedWithItsAccentsJoined() = runBlocking {
+        val id = deck.saveCustom(
+            Entry(
+                id = "", type = EntryType.Word, level = Level.B1, term = "e\u0301cureuil", en = listOf("squirrel"),
+                examples = listOf(Example("L'e\u0301cureuil grimpe.", "The squirrel climbs.")), notes = "Vu a\u0300 Montre\u0301al",
+            ),
+        )
+        val saved = deck.get(id)!!
+        assertEquals("écureuil", saved.term)
+        assertEquals("L'écureuil grimpe.", saved.examples.single().fr)
+        assertEquals("Vu à Montréal", saved.notes)
+        assertEquals(id, deck.customIdForTerm("écureuil"))
+        assertEquals(id, deck.customIdForTerm("E\u0301cureuil "))
+        assertTrue(deck.wordMarker().lookup("écureuil").entries.any { it.id == id })
     }
 }

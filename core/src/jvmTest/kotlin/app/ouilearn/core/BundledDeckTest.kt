@@ -18,6 +18,7 @@ import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.ExerciseType
@@ -25,6 +26,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.Punctuation
+import app.ouilearn.core.text.plainCharacters
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -238,6 +240,17 @@ class BundledDeckTest {
         val checker = AnswerChecker(requireArticle = true)
         assertEquals(Verdict.Correct, checker.checkFrench("un noël", noel, Region.France).verdict)
         assertEquals(Verdict.MissingArticle, checker.checkFrench("Noël", noel, Region.France).verdict)
+    }
+
+    /** Ranked core cards come first among new ones, so ranks on the numbers alone would hold « bonjour » back for weeks. */
+    @Test
+    fun theNumbersTakeTurnsWithTheFirstPhrases() {
+        val first = all.filter { it.level == Level.A1 && it.rank != null && !it.id.startsWith("lx-") }.sortedBy { it.rank }
+        assertEquals((1..first.size).toList(), first.map { it.rank })
+        val (numbers, phrases) = first.partition { it.pos == PartOfSpeech.Numeral.french }
+        assertEquals(numbers, first.filterIndexed { i, _ -> i % 2 == 1 })
+        assertEquals(listOf("bonjour", "merci"), phrases.take(2).map { it.id })
+        assertEquals((1..20) + (30..100 step 10) + 1000, numbers.map { n -> n.accept.first { it.all(Char::isDigit) }.toInt() })
     }
 
     @Test
@@ -550,6 +563,16 @@ class BundledDeckTest {
             }
         }
         assertTrue(wrong.isEmpty(), "${wrong.size} answers typed as shown are not right:\n" + wrong.take(40).joinToString("\n"))
+    }
+
+    @Test
+    fun whatBrowseSearchesIsWrittenWithPlainCharacters() {
+        // Answers and searches go through plainCharacters. Beyond the curly apostrophe and the no-break
+        // spaces, which normalising always made plain, the decks must already be written that way: a
+        // change there would leave the search texts stored on learners' devices out of step.
+        val fields = all.flatMap { e -> listOf(e.term) + e.feminine + e.en + e.variants.map { it.term } + e.synonyms.map { it.term } + e.tags }
+        val changed = fields.filter { plainCharacters(it) != it.replace('’', '\'').replace('\u00A0', ' ').replace('\u202F', ' ') }
+        assertTrue(changed.isEmpty(), "written with characters plainCharacters changes: ${changed.take(10)}")
     }
 }
 

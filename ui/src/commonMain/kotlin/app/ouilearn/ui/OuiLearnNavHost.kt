@@ -139,6 +139,7 @@ import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.commandKey
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.sideStepIn
 import app.ouilearn.ui.components.sideStepOut
@@ -183,7 +184,6 @@ import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.screenSpring
-import app.ouilearn.ui.theme.TypeScale
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.StringResource
@@ -414,6 +414,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             return
         }
         haptics.tick()
+        if (tab.route == SettingsRoute) settingsResetTick++
         nav.navigate(tab.route) {
             popUpTo<TodayRoute> { saveState = true }
             launchSingleTop = true
@@ -897,7 +898,7 @@ private fun Sidebar(
                         Spacer(Modifier.width(8.dp))
                         Text(
                             search,
-                            style = TypeScale.Body,
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Clip,
@@ -943,8 +944,8 @@ private fun Sidebar(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        pluralStringResource(Res.plurals.today_goal_progress, goal, t.reviewedToday, goal),
-                        style = TypeScale.Small,
+                        pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(t.reviewedToday), grouped(goal)),
+                        style = MaterialTheme.typography.labelMedium,
                     )
                     LinearProgressIndicator(
                         progress = { (t.reviewedToday.toFloat() / goal).coerceIn(0f, 1f) },
@@ -956,8 +957,8 @@ private fun Sidebar(
                     )
                     if (t.streak.current > 0) {
                         Text(
-                            pluralStringResource(Res.plurals.streak_days, t.streak.current, t.streak.current),
-                            style = TypeScale.Small,
+                            pluralStringResource(Res.plurals.streak_days, t.streak.current, grouped(t.streak.current)),
+                            style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }

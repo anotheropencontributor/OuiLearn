@@ -824,7 +824,7 @@ LESSONS = [
         ],
         [
             ("Simon", "Bonjour, mon train pour Nantes a été supprimé.", "Hello, my train to Nantes has been cancelled."),
-            ("L'agent", "Oui, je suis désolé. Je peux vous mettre sur celui de 15 h 10.", "Yes, I'm sorry. I can put you on the 3.10 one."),
+            ("L'agent", "Oui, je suis désolé. Je peux vous mettre sur celui de 15 h 10.", "Yes, I'm sorry. I can put you on the 3.10 p.m. one."),
             ("Simon", "Mais je vais rater ma correspondance à Nantes.", "But I'll miss my connection in Nantes."),
             ("L'agent", "Dans ce cas, je vous change les deux billets, sans frais.", "In that case, I'll change both tickets for you, free of charge."),
             ("Simon", "Parfait, merci beaucoup.", "Perfect, thank you very much."),

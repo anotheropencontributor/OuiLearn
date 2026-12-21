@@ -94,6 +94,25 @@ class FsrsTest {
         }
     }
 
+    /** The buttons draw their fuzz from the same seed, and a wider range must not turn that into a shorter wait. */
+    @Test
+    fun fuzzKeepsTheButtonsInOrder() {
+        val fuzzy = Fsrs()
+        val random = Random(7)
+        repeat(20_000) { seed ->
+            val waited = random.nextInt(1, 200)
+            val memory = Memory(
+                state = CardState.Review, stability = random.nextDouble(1.0, 200.0), difficulty = random.nextDouble(1.0, 10.0),
+                lastReview = now, due = now,
+            )
+            val shown = fuzzy.preview(memory, now + waited.days.inWholeMilliseconds, seed.toLong()).mapValues { it.value.interval }
+            assertTrue(
+                shown.getValue(Rating.Hard) <= shown.getValue(Rating.Good) && shown.getValue(Rating.Good) <= shown.getValue(Rating.Easy),
+                "$memory after $waited days: $shown",
+            )
+        }
+    }
+
     @Test
     fun damagedStateDoesNotCrash() {
         val zeroStability = Memory(state = CardState.Review, stability = 0.0, difficulty = 0.0, lastReview = now, due = now)

@@ -14,6 +14,7 @@ package app.ouilearn.core
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.text.WordForms
+import app.ouilearn.core.text.plainCharacters
 import app.ouilearn.core.text.stripAccents
 import java.io.File
 import kotlin.test.Test
@@ -27,9 +28,9 @@ class NormalizeTest {
     private val trailing = Regex("[.!?,;:…]+$")
     private val spaces = Regex("\\s+")
 
-    /** [AnswerChecker.normalize] as it was before the quick paths. */
+    /** [AnswerChecker.normalize] the full way, without the quick paths. */
     private fun reference(text: String, accents: Boolean): String {
-        var s = text.lowercase().replace('’', '\'').replace('\u00A0', ' ').replace('\u202F', ' ').trim().replace(trailing, "")
+        var s = plainCharacters(text).lowercase().trim().replace(trailing, "")
         if (!accents) s = stripAccents(s).replace("œ", "oe").replace("æ", "ae")
         return s.replace(spaces, " ").trim()
     }
@@ -49,6 +50,7 @@ class NormalizeTest {
             }
         }
         texts += listOf("", " ", "  deux  espaces ", "Fin.", "l’école", "a  b", "-", "'", "x ", " x", "À LA UNE !")
+        texts += listOf("l‘e\u0301cole", "a\tb", "\uFEFFoui\u200B", "İl", "\uFB01n", "peut\u2011être", "un\u2009deux\u3000trois", "`", "´")
         for (text in texts) {
             for (accents in listOf(false, true)) {
                 assertEquals(reference(text, accents), AnswerChecker.normalize(text, accents), "for « $text », accents = $accents")

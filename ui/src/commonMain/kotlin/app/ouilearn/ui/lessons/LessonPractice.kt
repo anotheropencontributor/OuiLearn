@@ -72,6 +72,7 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.answerColors
+import app.ouilearn.ui.components.answerField
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
@@ -260,7 +261,7 @@ private fun ExerciseCard(
             when (exercise.type) {
                 ExerciseType.Gap, ExerciseType.Reply -> if (typedGap) {
                     TypedAnswer(key, typed, { typed = it }, open = result == null, sentence = false) {
-                        answer(typed, Lessons.checkTyped(exercise, typed))
+                        answer(typed, Lessons.checkTyped(exercise, typed, settings.strictAccents))
                     }
                 } else {
                     choices.forEachIndexed { index, choice ->
@@ -330,7 +331,7 @@ private fun ExerciseCard(
                     }
                 }
                 ExerciseType.Translate -> TypedAnswer(key, typed, { typed = it }, open = result == null, sentence = true) {
-                    answer(typed, Lessons.check(exercise, typed))
+                    answer(typed, Lessons.check(exercise, typed, settings.strictAccents))
                 }
             }
 
@@ -389,7 +390,7 @@ private fun TypedAnswer(key: String, typed: String, onTyped: (String) -> Unit, o
                 onCheck()
             }
         }),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().answerField(key, open),
     )
     if (open) {
         app.ouilearn.ui.components.FrenchAccentBar(

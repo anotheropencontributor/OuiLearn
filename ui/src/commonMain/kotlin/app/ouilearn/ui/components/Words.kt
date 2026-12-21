@@ -419,8 +419,7 @@ class WordTools(
     }
 
     fun open(word: MarkWord) {
-        sheetJob?.cancel()
-        _sheet.value = when {
+        val sheet = when {
             word.id.startsWith(WordMarks.GLOSSARY_PREFIX) -> WordSheetUi(null, word.term, word.gloss, surface = word.surface)
             word.id.startsWith(WordMarks.UNKNOWN_PREFIX) -> WordSheetUi(null, word.term, "", status = WordStatus.Unknown)
             word.grammar -> WordSheetUi(null, word.term, word.gloss, status = WordStatus.Grammar, note = word.note, surface = word.surface)
@@ -429,28 +428,39 @@ class WordTools(
                 return
             }
         }
+        sheetJob?.cancel()
+        sheetJob = scope.launch {
+            // The words were found as the text opened, so a card made from one since isn't among them.
+            // Offering to add the word again would make a second card of it.
+            when (val own = deck.customIdForTerm(word.term)) {
+                null -> _sheet.value = sheet
+                else -> showEntry(own, word.surface, textNote = word.gloss)
+            }
+        }
     }
 
     /** [textNote] is what a text's glossary says the word means there, shown under the card's meaning. */
     fun openEntry(id: String, surface: String? = null, textNote: String? = null) {
         // A word tapped earlier, still loading, must not replace this one.
         sheetJob?.cancel()
-        sheetJob = scope.launch {
-            val entry = deck.get(id) ?: return@launch
-            val region = settingsRepo.current().region
-            val cards = study.cards(id)
-            _sheet.value = WordSheetUi(
-                id,
-                // With its feminine, as the card shows it: « ami/amie » rather than « ami » marked m./f.
-                entry.shownTerm(region),
-                // A crude slang meaning stays on the card but not here, where a child may tap « broutait » in a story.
-                entry.tapMeanings.joinToString("; "),
-                entry,
-                statusOf(cards),
-                surface = surface,
-                textNote = textNote?.takeIf { it.isNotBlank() && it !in entry.en },
-            )
-        }
+        sheetJob = scope.launch { showEntry(id, surface, textNote) }
+    }
+
+    private suspend fun showEntry(id: String, surface: String?, textNote: String?) {
+        val entry = deck.get(id) ?: return
+        val region = settingsRepo.current().region
+        val cards = study.cards(id)
+        _sheet.value = WordSheetUi(
+            id,
+            // With its feminine, as the card shows it: « ami/amie » rather than « ami » marked m./f.
+            entry.shownTerm(region),
+            // A crude slang meaning stays on the card but not here, where a child may tap « broutait » in a story.
+            entry.tapMeanings.joinToString("; "),
+            entry,
+            statusOf(cards),
+            surface = surface,
+            textNote = textNote?.takeIf { it.isNotBlank() && it !in entry.en },
+        )
     }
 
     fun close() {

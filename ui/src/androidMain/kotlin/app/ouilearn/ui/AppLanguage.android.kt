@@ -84,11 +84,9 @@ fun AppLanguage.Companion.set(activity: Activity, language: AppLanguage) {
  * when the activity starts.
  */
 fun AppLanguage.Companion.applyDefault(context: Context, config: Configuration) {
-    val locales = config.locales
-    if (locales.isEmpty) return
-    val first = locales.get(0)
+    if (config.locales.isEmpty) return
     Locale.setDefault(
-        if (first.language == "en") Locale.forLanguageTag("en-" + EnglishChoice.shown(EnglishChoice.stored(context)).country) else first,
+        frenchLocale(config.locales) ?: Locale.forLanguageTag("en-" + EnglishChoice.shown(EnglishChoice.stored(context)).country),
     )
 }
 
@@ -98,11 +96,20 @@ fun AppLanguage.Companion.applyDefault(context: Context, config: Configuration) 
  */
 fun AppLanguage.Companion.wrap(base: Context): Context = withEnglishSpelling(base, withLanguage(base))
 
+/**
+ * The French the interface is in on a phone with [locales], or null when it is in English. As Android
+ * does for the words, this takes the first language OuiLearn has, and English when it has none. Dates,
+ * digits, and the page's direction are then English too, not Arabic ones around English words.
+ */
+private fun frenchLocale(locales: LocaleList): Locale? =
+    (0 until locales.size()).map(locales::get).firstOrNull { AppLanguage.fromTag(it.toLanguageTag()) != AppLanguage.System }
+        ?.takeIf { it.language == "fr" }
+
 private fun withEnglishSpelling(base: Context, context: Context): Context {
     // The default follows the phone, so the interface spells like the meanings do.
     val country = EnglishChoice.shown(EnglishChoice.stored(base)).country
     val locales = context.resources.configuration.locales
-    if (locales.isEmpty || locales.get(0).language != "en") return context
+    if (locales.isEmpty || frenchLocale(locales) != null) return context
     val locale = Locale.forLanguageTag("en-$country")
     // The shared screens choose their strings by the default locale, so it carries the spelling too.
     Locale.setDefault(locale)

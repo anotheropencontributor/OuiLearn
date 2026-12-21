@@ -58,3 +58,55 @@ private val FOLDED: Map<Char, Char> = buildMap {
 
 /** Characters with nothing to strip: ligatures, quotation marks, dashes, spaces and the like. */
 private val KEPT: Set<Char> = "œŒæÆ«»‹›…–—‘’‚“”„·•€£°§©®×÷\u00A0\u202F\u2009\u2007".toSet()
+
+/**
+ * [text] with each accent joined to its letter (Unicode NFC): « é » typed or pasted as e followed by a
+ * combining acute accent becomes the one letter « é » that the decks and most keyboards use. Text copied
+ * from a PDF in Preview on a Mac comes apart that way. Like [stripAccents], each platform has its own.
+ */
+expect fun composeAccents(text: String): String
+
+/**
+ * [text] with the characters that look the same written one way: accents joined to their letters,
+ * every kind of apostrophe a keyboard types (’ ‘ ʼ and the like) as ', every space (no-break, thin, a
+ * tab) as a plain one, a non-breaking hyphen as a hyphen, and the ﬁ and ﬂ ligatures of a PDF as two
+ * letters. Characters that show nothing, such as a zero-width space, a soft hyphen or a byte-order
+ * mark left by pasting, are left out. The dotted İ and dotless ı a Turkish keyboard types are i.
+ * Answers, searches and the learner's own cards go through it before anything compares them. The
+ * decks are written this way already, which `BundledDeckTest` checks, so the text Browse stores for
+ * them doesn't change.
+ */
+fun plainCharacters(text: String): String {
+    // Nearly all the text it sees, the decks' included, has none of these, and comes back as it is.
+    if (text.none(::isChanged)) return text
+    val composed = if (text.any { it.category == CharCategory.NON_SPACING_MARK }) composeAccents(text) else text
+    val out = StringBuilder(composed.length)
+    for (c in composed) {
+        when {
+            c in APOSTROPHE_LIKE -> out.append('\'')
+            c.isWhitespace() -> out.append(' ')
+            c == '\u2010' || c == '\u2011' -> out.append('-')
+            c == 'İ' -> out.append('I')
+            c == 'ı' -> out.append('i')
+            c in LIGATURES -> out.append(LIGATURES.getValue(c))
+            c.category == CharCategory.FORMAT -> Unit
+            else -> out.append(c)
+        }
+    }
+    return out.toString()
+}
+
+private fun isChanged(c: Char): Boolean = when {
+    c.code < 0x80 -> c == '`' || (c != ' ' && c.isWhitespace())
+    // The accented letters of French are most of what comes here, and are none of these.
+    c in 'À'..'ÿ' -> false
+    else -> when (c) {
+        '’', '‘', 'ʼ', 'ʹ', '′', '´', 'İ', 'ı', '\u2010', '\u2011', in 'ﬀ'..'ﬄ' -> true
+        else -> c.isWhitespace() || c.category == CharCategory.NON_SPACING_MARK || c.category == CharCategory.FORMAT
+    }
+}
+
+/** Marks keyboards type for an apostrophe: the curly one, the left quote, the modifier letter, primes and the accents typed alone. */
+private const val APOSTROPHE_LIKE = "’‘ʼʹ′`´"
+
+private val LIGATURES: Map<Char, String> = mapOf('ﬀ' to "ff", 'ﬁ' to "fi", 'ﬂ' to "fl", 'ﬃ' to "ffi", 'ﬄ' to "ffl")

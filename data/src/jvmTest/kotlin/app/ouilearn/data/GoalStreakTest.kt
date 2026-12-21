@@ -12,6 +12,9 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.backup.BackupActivity
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.OuiDatabase
@@ -25,6 +28,7 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.minus
 import org.junit.After
@@ -87,6 +91,26 @@ class GoalStreakTest {
             once.coroutineContext.job.cancelAndJoin()
         }
         progress.flush()
+    }
+
+    /** The tracker's minute timer stops while a phone sleeps, so a reminder can't go by what it said last. */
+    @Test
+    fun aReminderAsksAboutTheDayItIsNow() = runBlocking {
+        settings.update { it.copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.Reviews)))) }
+        reviews(0, 2)
+        var clock = nowMillis()
+        val tracker = RoutineTracker(db, settings, progress.activity, scope, clock = { clock })
+        val evening = withTimeout(5_000) { tracker.today.first { it?.status?.complete == true } }!!
+        assertEquals(evening.status, tracker.now()!!.status)
+
+        clock += 86_400_000L
+        assertEquals(evening.today, tracker.today.value!!.today)
+        val morning = tracker.now()!!
+        assertEquals(evening.today + 1, morning.today)
+        assertEquals(listOf(2), morning.status.remaining.map { it.left })
+
+        settings.update { it.copy(onboarded = false) }
+        assertNull(tracker.now())
     }
 
     @Test

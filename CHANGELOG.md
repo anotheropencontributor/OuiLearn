@@ -11,26 +11,36 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - More taps in lessons, situations, and texts open the right card. A participle used as an adjective opens the adjective (« je suis partant », « Désolée, je suis en retard »), and expressions with a comma, such as « l'addition, s'il vous plaît », open as one card.
 - On a verb's page, the English under each form is a meaning of the verb as it is written: « j'assieds » reads "I seat", not "I sit down". Conjugation can now ask reflexive verbs such as « se cabrer ».
 - New word cards for « meilleur » (better), « info », and « diapo ».
-- New word cards for the numbers: « un » to « vingt », the tens up to « quatre-vingt-dix », « cent », and « mille », with notes on how they are said and written. They are in the Dates, numbers and measures topic and the Numbers and prices lesson, and a typed English answer can use digits, such as 2 for « deux ». Listening cards say which numbers sound like other words, such as « vingt » and « vin ».
+- New word cards for the numbers: « un » to « vingt », the tens up to « quatre-vingt-dix », « cent », and « mille », with notes on how they are said and written. They are in the Dates, numbers and measures topic and the Numbers and prices lesson, and a typed English answer can use digits, such as 2 for « deux ». Listening cards say which numbers sound like other words, such as « vingt » and « vin ». If you had already added a number as a card of your own, that card and its progress stay, and the new card is separate. You can delete yours, or mark the new one **Mastered**.
+- A new A1 learner meets the first phrases and the numbers in turn: « bonjour », « un », « merci », « deux ». The numbers come in counting order.
 - A new B1 lesson, Talk about amounts and figures, covers big numbers, rough amounts such as « une vingtaine », fractions, percentages, and ordinals, and how France and Québec write them. A new card and a common mistake explain that the English billion is « un milliard », and « trente-sous » (a quarter) joins the Québec money words. Words for rough amounts, « virgule », « tiers », and « pourcentage » now come at more sensible levels.
 - The lessons Ask the time and Days and plans teach more: minutes past and to, « midi et demi », the 24-hour clock in speech, saying the date (« le lundi 21 décembre », « le premier mai »), and years.
 - A new A2 lesson, Read timetables and write dates, covers written times such as « 19 h 30 », opening hours, public holidays, and how France and Québec write dates in figures (21/12/2026 and 2026-12-21).
 - New cards for « et quart », « et demie », « moins le quart », « quart d'heure », « être à l'heure », « jour férié », and « heure avancée » (Québec's word for summer time), and five common mistakes about times and dates, such as « c'est trois heures ».
 - Written times such as « 19 h 30 » stay on one line.
+- In American and Canadian English, times are written with a colon, such as 7:30 p.m. A typed English answer counts with either mark, and with "pm" or "p.m.".
 - Typed sentence cards with a number, a date, or a time accept it written another way: « le trois mai » for « le 3 mai », « six heures quinze » for « six heures et quart », and « 19h30 » without spaces. A typo still counts as close, but another number doesn't.
 - About 180 new expression cards, with examples: everyday idioms from France and Québec, proverbs, and formal phrases for advanced learners, such as « avoir voix au chapitre ». Browse finds each group by its name, such as « proverbs ».
 - New Québec word cards, such as « cégep », « dispendieux », « maringouin », and « tourtière », each with what France says instead. Some word cards also show their Québec meaning: « linge » is clothes there, and « il mouille » means it's raining.
-- Familiar words said only in France, such as « mec », « pote », and « bosser », are marked France, like the France slang in the Slang topic.
+- Familiar words said only in France, such as « mec », « pote », and « bosser », are marked France, like the France slang in the Slang topic. If you learn Québec French with **Study region-specific cards** off, these cards pause. Their progress is kept, and you can bring any of them back from its page.
 - A few cards that taught the same thing twice are now one card, and what you had learned on either card stays.
 - Some advanced word meanings are reworded so that each answer they list is accepted when typed, and part of a set phrase such as "more or less" no longer counts as a right answer on its own.
 - A typed English answer to a proverb needs the whole saying: "like son" is no answer for « tel père, tel fils ».
+- Some of the most common words have simpler examples.
 - Fixed some inaccuracies in word cards and their examples, phrase and topic cards, and lessons, including a few lesson exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
+
+### Typed answers
+
+- An answer or a search copied from a PDF or another app now counts as it reads. An accent that came apart from its letter, a curly or other apostrophe, a space after « j' », a no-break or thin space, or a character that shows nothing no longer makes a right answer wrong or a word hard to find. This holds when studying, in Conjugation, the phrase trainers, lessons, and Common mistakes, and in Browse. A card of your own made from such text is saved with its accents joined to their letters, and search finds the ones you already have.
+- Lessons and Common mistakes now follow **Strict accents**, as their info sheets said. There and in the trainers, an accent counts as it does when studying: « ou » for « où » and « a » for « à » are wrong, since each is another word, and « oe » for « œ » is fine even with strict accents. **Count it as right** is there for an answer you know was right.
+- Two or more of a card's meanings typed at once, such as "house, home", are right when each one is. They were marked wrong when the card lists them as separate meanings.
 
 ### Browse
 
 - Best match lists a word whose meaning is what you typed before words that only start with it: "pasta" lists « pâte » first, not « pastis ». A word typed with its accents comes before words spelled the same without them, so a search for « pâté » lists « pâté » before « pâte ».
 - **Strict accents in search**, at the top of Browse's filters and in Settings, finds words only with the accents you type: « pâte » no longer finds « pâté ». It is off by default.
 - The sort menu in Browse and Reading, and the list of a text's pages, are rounded panels like the rest of the app, with the choice in use filled and ticked.
+- **Next at your level** in Reading leaves everyday texts from the other region, such as a Montréal text message for a learner of French from France, until the rest are read.
 - The filters in Browse and Reading no longer jump when the first filter is picked or the last one cleared. In Reading, **Clear all** now sits beside the title, and the texts slide into place when a filter, a level, or a search changes the list, as words do in Browse.
 
 ### Times and reminders
@@ -39,16 +49,21 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A word's page now gives the day a card comes up for review. For a card due after midnight, it gave the next day's date.
 - On Android, reminders keep their time after the clocks change or in a new time zone, without the app being opened first.
 - On the desktop, reminder times and the hour a study day starts follow the computer's 12- or 24-hour clock setting on Windows, macOS, and GNOME, and the region elsewhere, such as 7:30 PM in the US and Canada. OuiLearn follows a new time zone without a restart, except in the Flatpak. A reminder the computer slept through still comes when it wakes, but not once its study day is over.
+- After a device's clock was set ahead by days and then set right, automatic backups could be deleted as soon as they were made, since the ones dated ahead counted as the newest. Those now go first. On Android, reminders and automatic backups also start again at once, instead of waiting for the date the clock had shown. Desktop reminders do the same.
+- A reminder that came after the device had slept through the night could still go by the day before, and stay quiet because that day's goal was met. It now looks at the day it is.
+- Short dates on Progress follow the interface language: « 21 déc. » in French instead of « déc. 21 », and "21 Dec" in British English.
+- On an Android phone in a language OuiLearn doesn't have, such as Arabic or German, the interface was in English with dates, digits, and page direction in the phone's language. All of it is now in English.
 
 ### Desktop
 
 - Page Down and Page Up scroll a page by a screen, and Home and End go to its top and its end (also Ctrl Home and Ctrl End, or ⌘↑ and ⌘↓ on a Mac or an iPad). As in a web browser, they move the list you last clicked, or the page's main list, so a page with a panel beside it scrolls its text until you click the panel. The same keys work with a keyboard on an Android tablet or an iPad. In a text with pages in Reading, Page Down reads to the end of a page before it turns to the next one, and Page Up turns back to the end of the page before. The left and right arrows still turn the page at once. The list of keyboard shortcuts (Ctrl /) has them all.
-
 - On Fedora and other systems that install the `.rpm`, each update took OuiLearn out of the applications menu, so it no longer showed in the launcher or in KRunner. The `.rpm` now keeps it there, also when updating from 1.1.0. Where it is already missing, a command in the install guide puts it back.
+- On Linux, a word tapped while another was being read could stay silent, and a speech command that stopped early could close the app. Both are fixed.
 
 ### Setup
 
 - The first page of setup says Welcome under Bienvenue. Its language choice is now headed **Interface language · Langue de l’interface**, and Settings calls it **Interface language** too, which makes clear that it sets the app's language, not the French you learn.
+- On the desktop, setup says that a reminder comes only while OuiLearn is open.
 
 ### Le or la?
 
@@ -58,11 +73,43 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Nearly 150 rarer exceptions at C1 and C2, such as « le karaté » and « la brebis », can join the lesson and the practice. **Rarer gender exceptions (C1–C2)** turns them on, along with the C1 and C2 nouns listed under each ending. The switch is on the Le or la page, in its info sheet, and in Settings, and it starts on at level C1 and above.
 - A noun that starts with a verb, such as « le porte-monnaie », is masculine, and the lesson now says so. Practice no longer calls it an exception to its ending. Other hyphenated nouns go by the noun that decides, so « la demi-heure » goes by « heure ». Nouns with mi- or semi- get no hint, since « la mi-temps » and « le semi-remorque » don't follow their second word.
 - About 250 nouns that were never asked now are, such as « le café », « la vache », « le plan », and « le feu ». They were left out because a word spelled the same is an adjective or a verb.
+- A noun with two genders, such as « le tour » and « la tour », opens and adds the card for the gender shown. A card you add from the lists keeps its English meaning when the interface is in French.
+- A round of endings finishes with its sound and says so when every answer was right, as the other rounds do.
 
 ### Topics
 
 - Three new topics: **Animals**, **Dates, numbers and measures**, and **Colours and shapes**.
 - Most topics have more words, over 500 in all, such as clothes in **Shopping and services** and parts of the body in **Health and medicine**. A topic you had finished with **This topic first** has new cards again.
+
+### Study and backups
+
+- Now and then, **Hard** showed a longer interval than **Good**, or **Good** a longer one than **Easy**, because each got its own small random shift. They now share one, so the buttons keep their order.
+- Undo no longer takes back a change you made to a card after answering it, such as marking it as mastered on its page. It goes to the answer before.
+- If an update of the cards can't be saved, for example because the disk is full, OuiLearn opens with the cards it has and tries again at the next start. Before, the app could not open.
+- On Android, the screen could turn off while you read when you went from one text to the next, or while you studied after a change of study mode.
+- Restoring a backup with a long history is much faster. On a computer, a few years of reviews took minutes to restore, and now take seconds.
+- Backups of a long history need far less memory, so a phone with little of it can still make and restore them. Before, a few years of reviews could close the app while it made a backup.
+- Once every card in the levels, card types, and card sets you chose has been started, Today says so and where to add more, instead of saying that new cards come tomorrow.
+- With TalkBack, the rating buttons say in words when the card comes back ("in 3 days", not "3 d"), and which one a typed answer suggests.
+- A routine's **New words** item no longer asks for more new cards than are left, so the routine can still be done once you have started them all.
+- The note beside **Automatic backups** says that Android's device backup can leave OuiLearn out after a year or two of daily study, not years.
+- Large numbers, such as points, minutes studied, long streaks, and the results in Browse, are grouped by thousands (12,345 rather than 12345).
+- With a keyboard attached, the cursor is in the answer field at each typed question in lessons, Common mistakes, Conjugation, and the phrase trainers. Before, you had to click the field again after every question.
+- **Swipe gestures** also move Conjugation and the phrase trainers on to the next question once you have answered, as its description says. A swipe there used to do nothing, or leave the page.
+- A small word such as « à » or « de », or a word from a text's glossary, was offered for study again right after you had added it, and adding it twice made two cards. Its sheet now shows the card you have.
+- After you deleted your own card for a small word, going back to the word's page offered to open the deleted card, which was an empty page.
+
+### Screens and settings
+
+- Today, a word's page, the sidebar, and the shortcut hints showed some text in the system's font instead of the app's own.
+- In setup, the button that starts the vocabulary check covered the text above it.
+- In **Easier words**, a button's second line could be cut off.
+- Going back from Routine, Topics, or About returns to the part of Settings you left, with your search still there.
+- On Progress, the number beside the middle line of a chart is right on small charts too.
+- **Strict accents** is always listed in Settings, since lessons and the trainers follow it whatever your answer style is.
+- When you protect a backup with a password, the dialog says when the two passwords don't match, and Enter confirms.
+- More buttons show their names under the mouse, and TalkBack finds more headings.
+- With the dark theme, the lists in Topics and under each ending in Le or la no longer stand on darker blocks.
 
 ## 1.1.0 (versionCode 24)
 

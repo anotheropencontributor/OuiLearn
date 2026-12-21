@@ -82,12 +82,14 @@ fun RewardsButton() {
     var open by rememberSaveable { mutableStateOf(false) }
     val label = stringResource(Res.string.stats_rewards_title)
     BarButton(label, "trophy", onClick = { open = true }) {
-        IconButton(onClick = { open = true }) {
-            Icon(
-                Icons.Outlined.EmojiEvents,
-                contentDescription = label,
-                tint = MaterialTheme.colorScheme.primary,
-            )
+        Tip(label) {
+            IconButton(onClick = { open = true }) {
+                Icon(
+                    Icons.Outlined.EmojiEvents,
+                    contentDescription = label,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            }
         }
     }
     if (open) RewardsBreakdownSheet(onDismiss = { open = false })
@@ -138,11 +140,11 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                         Spacer(Modifier.width(14.dp))
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(
-                                pluralStringResource(Res.plurals.lessons_points, totalPoints, totalPoints),
+                                pluralStringResource(Res.plurals.lessons_points, totalPoints, grouped(totalPoints)),
                                 style = MaterialTheme.typography.titleLarge,
                             )
                             Text(
-                                pluralStringResource(Res.plurals.lessons_stars_total, totalStars, totalStars),
+                                pluralStringResource(Res.plurals.lessons_stars_total, totalStars, grouped(totalStars)),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                         }
@@ -157,9 +159,9 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                 RewardRow(
                     label = stringResource(Res.string.rewards_row_reviews),
                     detail = if (topics.isEmpty()) {
-                        pluralStringResource(Res.plurals.rewards_count_reviews, otherReviews, otherReviews)
+                        pluralStringResource(Res.plurals.rewards_count_reviews, otherReviews, grouped(otherReviews))
                     } else {
-                        pluralStringResource(Res.plurals.rewards_count_other_reviews, otherReviews, otherReviews)
+                        pluralStringResource(Res.plurals.rewards_count_other_reviews, otherReviews, grouped(otherReviews))
                     },
                     points = otherReviews * 2,
                     stars = 0,
@@ -169,32 +171,32 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                     detail = if (topics.isEmpty()) {
                         stringResource(Res.string.rewards_topics_none)
                     } else {
-                        pluralStringResource(Res.plurals.rewards_count_topic_reviews, fsrsReviews - otherReviews, fsrsReviews - otherReviews)
+                        pluralStringResource(Res.plurals.rewards_count_topic_reviews, fsrsReviews - otherReviews, grouped(fsrsReviews - otherReviews))
                     },
                     points = (fsrsReviews - otherReviews) * 2,
                     stars = 0,
                 )
                 RewardRow(
                     label = stringResource(Res.string.sayit_tab_lessons),
-                    detail = pluralStringResource(Res.plurals.rewards_count_lessons, records.size, records.size),
+                    detail = pluralStringResource(Res.plurals.rewards_count_lessons, records.size, grouped(records.size)),
                     points = lessonPoints,
                     stars = lessonStars,
                 )
                 RewardRow(
                     label = stringResource(Res.string.sayit_tab_reading),
-                    detail = pluralStringResource(Res.plurals.rewards_count_readings, activity.readingsDone.size, activity.readingsDone.size),
+                    detail = pluralStringResource(Res.plurals.rewards_count_readings, activity.readingsDone.size, grouped(activity.readingsDone.size)),
                     points = activity.readingsDone.size * 25,
                     stars = activity.readingsDone.size,
                 )
                 RewardRow(
                     label = stringResource(Res.string.gender_title),
-                    detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.genderRight, activity.genderRight),
+                    detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.genderRight, grouped(activity.genderRight)),
                     points = activity.genderRight * 2,
                     stars = activity.genderRight / 20,
                 )
                 RewardRow(
                     label = stringResource(Res.string.conj_title),
-                    detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.conjugationRight, activity.conjugationRight),
+                    detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.conjugationRight, grouped(activity.conjugationRight)),
                     points = activity.conjugationRight * 2,
                     stars = activity.conjugationRight / 20,
                 )
@@ -202,20 +204,20 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                     val right = activity.right(kind)
                     RewardRow(
                         label = stringResource(kind.title),
-                        detail = pluralStringResource(Res.plurals.rewards_count_gender, right, right),
+                        detail = pluralStringResource(Res.plurals.rewards_count_gender, right, grouped(right)),
                         points = right * 2,
                         stars = right / 20,
                     )
                 }
                 RewardRow(
                     label = stringResource(Res.string.mistakes_title),
-                    detail = pluralStringResource(Res.plurals.rewards_count_rounds, activity.mistakeDrills, activity.mistakeDrills),
+                    detail = pluralStringResource(Res.plurals.rewards_count_rounds, activity.mistakeDrills, grouped(activity.mistakeDrills)),
                     points = activity.mistakeDrills * 20,
                     stars = activity.mistakeDrills,
                 )
                 RewardRow(
                     label = stringResource(Res.string.sayit_tab_situations),
-                    detail = pluralStringResource(Res.plurals.rewards_count_rounds, activity.situationDrills, activity.situationDrills),
+                    detail = pluralStringResource(Res.plurals.rewards_count_rounds, activity.situationDrills, grouped(activity.situationDrills)),
                     points = activity.situationDrills * 20,
                     stars = activity.situationDrills,
                 )
@@ -247,13 +249,13 @@ private fun RewardRow(label: String, detail: String, points: Int, stars: Int) {
         }
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
-                pluralStringResource(Res.plurals.lessons_points, points, points),
+                pluralStringResource(Res.plurals.lessons_points, points, grouped(points)),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
             if (stars > 0) {
                 Text(
-                    pluralStringResource(Res.plurals.lessons_stars_total, stars, stars),
+                    pluralStringResource(Res.plurals.lessons_stars_total, stars, grouped(stars)),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

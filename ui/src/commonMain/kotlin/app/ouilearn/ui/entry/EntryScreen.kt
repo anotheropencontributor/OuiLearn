@@ -100,6 +100,7 @@ import app.ouilearn.ui.components.WordStatus
 import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
@@ -149,7 +150,6 @@ import app.ouilearn.ui.res.status_shaky
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.res.word_status_queued
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.theme.TypeScale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -396,9 +396,9 @@ private fun EntryPage(
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth())
                             if (verbHomographs.isNotEmpty()) {
-                                val summary = verbHomographs.joinToString(", ") { w ->
-                                    if (w.gloss.isNotBlank()) "${w.term} (${en(w.gloss)})" else w.term
-                                }
+                                val summary = verbHomographs.map { w ->
+                                    if (w.gloss.isNotBlank()) "${fr(w.term)} (${en(w.gloss)})" else fr(w.term)
+                                }.joinToString(", ")
                                 androidx.compose.material3.Surface(
                                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                                     shape = MaterialTheme.shapes.medium,
@@ -659,7 +659,7 @@ private fun CardSummary(card: CardEntity, dayStartHour: Int) {
 private fun SectionTitle(text: String) {
     Text(
         text,
-        style = TypeScale.Strong,
+        style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(top = 8.dp).semantics { heading() },
     )

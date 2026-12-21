@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.answer.Choices
@@ -59,6 +60,7 @@ import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.answerColors
+import app.ouilearn.ui.components.answerField
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
@@ -163,6 +165,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit) {
                     drill = drills[currentIndex].second,
                     key = "$seed-$round-$currentIndex",
                     haptics = settings?.haptics == true,
+                    strictAccents = settings?.strictAccents == true,
                     onAnswered = { correct ->
                         if (correct) {
                             score++
@@ -200,6 +203,7 @@ private fun DrillCard(
     drill: Drill,
     key: String,
     haptics: Boolean,
+    strictAccents: Boolean,
     onAnswered: (Boolean) -> Unit,
     onOverruled: () -> Unit,
     onNext: () -> Unit,
@@ -217,7 +221,7 @@ private fun DrillCard(
     fun answer(given: String) {
         if (result != null) return
         keyboard?.hide()
-        val r = if (drill.isChoice) (if (given == drill.answer) DrillResult.Correct else DrillResult.Wrong) else Mistakes.check(drill, given)
+        val r = if (drill.isChoice) (if (given == drill.answer) DrillResult.Correct else DrillResult.Wrong) else Mistakes.check(drill, given, strictAccents)
         picked = given
         result = r
         onAnswered(r != DrillResult.Wrong)
@@ -285,7 +289,7 @@ private fun DrillCard(
                         hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"),
                     ),
                     keyboardActions = KeyboardActions(onDone = { if (typed.isNotBlank()) answer(typed) }),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().answerField(key, open = result == null),
                 )
                 if (result == null) {
                     app.ouilearn.ui.components.FrenchAccentBar(
@@ -375,6 +379,7 @@ private fun Finished(score: Int, total: Int, onAgain: () -> Unit, onDone: () -> 
                 stringResource(if (score == total) Res.string.mistakes_score_perfect else Res.string.mistakes_score_body),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(8.dp))
             Button(onClick = onAgain, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.mistakes_again)) }

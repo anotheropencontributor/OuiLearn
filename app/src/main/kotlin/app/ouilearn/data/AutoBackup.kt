@@ -19,6 +19,7 @@ import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import app.ouilearn.AppContainer
@@ -31,6 +32,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.datetime.toKotlinLocalDate
 
 /**
  * Once a day, saves an unencrypted backup into a folder the learner picked and keeps the newest
@@ -45,6 +47,7 @@ object AutoBackup {
     const val KEEP = AutoBackupSchedule.KEEP
     private val runLock = Mutex()
 
+    /** Schedules the daily backup. It asks WorkManager what is scheduled already, so call it off the main thread. */
     fun apply(context: Context, settings: Settings) {
         val work = WorkManager.getInstance(context)
         if (!settings.autoBackup || settings.autoBackupFolder.isEmpty()) {
@@ -54,7 +57,10 @@ object AutoBackup {
         val request = PeriodicWorkRequestBuilder<AutoBackupWorker>(1, TimeUnit.DAYS)
             .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).build())
             .build()
-        work.enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, request)
+        val stranded = runCatching { work.getWorkInfosForUniqueWork(WORK_NAME).get() }.getOrNull().orEmpty()
+            .any { it.state == WorkInfo.State.ENQUEUED && AutoBackupSchedule.isStranded(it.nextScheduleTimeMillis, System.currentTimeMillis()) }
+        val policy = if (stranded) ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE else ExistingPeriodicWorkPolicy.KEEP
+        work.enqueueUniquePeriodicWork(WORK_NAME, policy, request)
     }
 
     /**
@@ -112,10 +118,7 @@ object AutoBackup {
                         DocumentsContract.deleteDocument(resolver, partial)
                     }
                     earlier.filter { it.first != finalUri }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
-                    children(resolver, tree)
-                        .filter { it.second.startsWith(PREFIX) && it.second.endsWith(EXTENSION) }
-                        .sortedByDescending { it.second }
-                        .drop(KEEP)
+                    AutoBackupSchedule.outdated(children(resolver, tree), LocalDate.now().toKotlinLocalDate()) { it.second }
                         .forEach { DocumentsContract.deleteDocument(resolver, it.first) }
                     container.settings.update { it.copy(lastAutoBackup = System.currentTimeMillis()) }
                     true

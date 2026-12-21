@@ -63,7 +63,8 @@ object BackupFile {
     /** Iteration counts a reader accepts. Anything else is a damaged header, not a slow password. */
     val ITERATIONS = 10_000..10_000_000
 
-    private val json = Json {
+    /** Also writes the JSON straight to a stream on the JVM (`BackupCodec`), so it must stay as it is here. */
+    internal val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
         explicitNulls = false
@@ -73,7 +74,7 @@ object BackupFile {
     const val START_BYTES = 16
 
     /** The mark some text editors put at the start of a UTF-8 file they save: U+FEFF, as bytes and as text. */
-    private val BYTE_ORDER_MARK = byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte())
+    internal val BYTE_ORDER_MARK = byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte())
     private const val BYTE_ORDER_MARK_TEXT = "\uFEFF"
 
     fun isEncrypted(bytes: ByteArray): Boolean = bytes.startsWith(MAGIC)
@@ -105,7 +106,7 @@ object BackupFile {
     fun encodeJson(backup: Backup): String = json.encodeToString(Backup.serializer(), backup)
 
     @Serializable
-    private data class BackupHeader(val format: String = "", val version: Int = 0)
+    internal data class BackupHeader(val format: String = "", val version: Int = 0)
 
     /**
      * Reads a backup's JSON. Fields this version doesn't know are skipped and missing ones take their
@@ -115,8 +116,16 @@ object BackupFile {
     fun decodeJson(file: String): Backup {
         if (file.length > MAX_JSON_BYTES) throw BackupException.Unsupported("Backup file is too large")
         val text = file.removePrefix(BYTE_ORDER_MARK_TEXT)
+        return decodeJson({ json.decodeFromString(BackupHeader.serializer(), text) }, { json.decodeFromString(Backup.serializer(), text) })
+    }
+
+    /**
+     * [decodeJson] with the parsing left to the caller, who reads the JSON without its byte-order mark:
+     * [header] reads only the format and version, and [backup] the whole backup once those are known.
+     */
+    internal fun decodeJson(header: () -> BackupHeader, backup: () -> Backup): Backup {
         val header = try {
-            json.decodeFromString(BackupHeader.serializer(), text)
+            header()
         } catch (e: SerializationException) {
             throw BackupException.Unsupported("Not an OuiLearn backup")
         } catch (e: IllegalArgumentException) {
@@ -125,7 +134,7 @@ object BackupFile {
         if (header.format != Backup.FORMAT || header.version < 1) throw BackupException.Unsupported("Not an OuiLearn backup")
         if (header.version > Backup.VERSION) throw BackupException.Unsupported("Made by a newer version of OuiLearn")
         return try {
-            json.decodeFromString(Backup.serializer(), text)
+            backup()
         } catch (e: SerializationException) {
             throw BackupException.Unsupported("Not an OuiLearn backup")
         } catch (e: IllegalArgumentException) {

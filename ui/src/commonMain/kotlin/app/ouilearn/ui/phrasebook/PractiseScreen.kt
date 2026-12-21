@@ -244,11 +244,13 @@ fun PractiseScreen(onBack: () -> Unit) {
                                 }
                                 Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
-                            IconButton(onClick = { vm.speak(phrase) }) {
-                                Icon(
-                                    Icons.AutoMirrored.Outlined.VolumeUp,
-                                    contentDescription = stringResource(Res.string.action_listen),
-                                )
+                            Tip(stringResource(Res.string.action_listen)) {
+                                IconButton(onClick = { vm.speak(phrase) }) {
+                                    Icon(
+                                        Icons.AutoMirrored.Outlined.VolumeUp,
+                                        contentDescription = stringResource(Res.string.action_listen),
+                                    )
+                                }
                             }
                         }
                     }

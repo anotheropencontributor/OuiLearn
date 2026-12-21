@@ -19,8 +19,9 @@ import app.ouilearn.core.backup.BackupFile.MAGIC
 import app.ouilearn.core.backup.BackupFile.MAX_JSON_BYTES
 import app.ouilearn.core.backup.BackupFile.SALT_BYTES
 import app.ouilearn.core.backup.BackupFile.TAG_BITS
-import java.io.ByteArrayInputStream
-import java.io.ByteArrayOutputStream
+import java.io.BufferedInputStream
+import java.io.InputStream
+import java.io.OutputStream
 import java.nio.ByteBuffer
 import java.security.GeneralSecurityException
 import java.security.SecureRandom
@@ -31,13 +32,22 @@ import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
+import kotlinx.serialization.DeserializationStrategy
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.json.decodeFromStream
+import kotlinx.serialization.json.encodeToStream
 
 /** Backup files on the JVM (Android and desktop), with Java's cryptography and gzip. */
 actual class BackupCodec actual constructor(private val iterations: Int) {
 
     actual fun encode(backup: Backup, password: CharArray?, compress: Boolean): ByteArray {
-        val plain = BackupFile.encodeJson(backup).toByteArray(Charsets.UTF_8)
-        if (password == null || password.isEmpty()) return if (compress) gzip(plain) else plain
+        val encrypt = password != null && password.isNotEmpty()
+        // The JSON goes straight into the file's bytes, compressed as it is written. Made into one
+        // string first, a few years of reviews needed more memory than many phones give an app.
+        val out = Blocks()
+        if (encrypt || compress) GZIPOutputStream(out, BLOCK_BYTES).use { writeJson(backup, it) } else writeJson(backup, out)
+        val written = out.toByteArray()
+        if (!encrypt) return written
 
         val random = SecureRandom()
         val salt = ByteArray(SALT_BYTES).also(random::nextBytes)
@@ -45,7 +55,7 @@ actual class BackupCodec actual constructor(private val iterations: Int) {
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.ENCRYPT_MODE, deriveKey(password, salt, iterations), GCMParameterSpec(TAG_BITS, iv))
         cipher.updateAAD(MAGIC)
-        val sealed = cipher.doFinal(gzip(plain))
+        val sealed = cipher.doFinal(written)
 
         return ByteBuffer.allocate(HEADER_BYTES + sealed.size)
             .put(MAGIC).put(ENCRYPTED_VERSION).putInt(iterations).put(salt).put(iv).put(sealed)
@@ -55,20 +65,76 @@ actual class BackupCodec actual constructor(private val iterations: Int) {
     actual fun isEncrypted(bytes: ByteArray): Boolean = BackupFile.isEncrypted(bytes)
 
     actual fun decode(bytes: ByteArray, password: CharArray?): Backup {
-        val plain = if (isEncrypted(bytes)) {
+        if (isEncrypted(bytes)) {
             if (password == null || password.isEmpty()) throw BackupException.PasswordRequired()
-            decrypt(bytes, password)
-        } else {
-            if (bytes.size > MAX_JSON_BYTES) throw BackupException.Unsupported("Backup is too large")
-            if (BackupFile.isGzipped(bytes)) unzipPlain(bytes) else bytes
+            val zipped = decrypt(bytes, password)
+            return read { GZIPInputStream(zipped.inputStream()) }
         }
-        return BackupFile.decodeJson(plain.toString(Charsets.UTF_8))
+        if (bytes.size > MAX_JSON_BYTES) throw BackupException.Unsupported("Backup is too large")
+        if (!BackupFile.isGzipped(bytes)) return read { bytes.inputStream() }
+        // Any gzipped file passes BackupFile.looksLikeBackup, so its first unpacked bytes are checked
+        // before the rest of it is read.
+        val start = damagedIfIo { GZIPInputStream(bytes.inputStream()).use { it.readUpTo(BackupFile.START_BYTES) } }
+        if (!BackupFile.looksLikeJson(start)) throw BackupException.Unsupported("Not an OuiLearn backup")
+        return read { GZIPInputStream(bytes.inputStream()) }
     }
 
-    private fun unzipPlain(bytes: ByteArray): ByteArray = try {
-        gunzip(bytes, json = true)
+    /**
+     * Reads the JSON as it is unpacked, from [open], once for its header and once whole. A long
+     * history read into one string first, and as bytes before that, took more memory than many
+     * phones give an app.
+     */
+    private fun read(open: () -> InputStream): Backup = damagedIfIo {
+        BackupFile.decodeJson(
+            header = { parse(BackupFile.BackupHeader.serializer(), open) },
+            backup = { parse(Backup.serializer(), open) },
+        )
+    }
+
+    @OptIn(ExperimentalSerializationApi::class)
+    private fun <T> parse(strategy: DeserializationStrategy<T>, open: () -> InputStream): T =
+        Capped(open()).use { BackupFile.json.decodeFromStream(strategy, it.withoutByteOrderMark()) }
+
+    private inline fun <T> damagedIfIo(block: () -> T): T = try {
+        block()
     } catch (e: java.io.IOException) {
         throw BackupException.Unsupported("Damaged backup")
+    }
+
+    /** A stream that refuses to give more than [MAX_JSON_BYTES], so a crafted file can't fill the memory. */
+    private class Capped(private val input: InputStream) : InputStream() {
+        private var count = 0L
+
+        override fun read(): Int = input.read().also { if (it >= 0) counted(1) }
+
+        override fun read(b: ByteArray, off: Int, len: Int): Int = input.read(b, off, len).also { if (it > 0) counted(it) }
+
+        private fun counted(n: Int) {
+            count += n
+            if (count > MAX_JSON_BYTES) throw BackupException.Unsupported("Backup is too large")
+        }
+
+        override fun close() = input.close()
+    }
+
+    /** The stream without the byte-order mark some text editors put in front when they save a file again. */
+    private fun InputStream.withoutByteOrderMark(): InputStream {
+        val buffered = BufferedInputStream(this)
+        buffered.mark(BackupFile.BYTE_ORDER_MARK.size)
+        if (!buffered.readUpTo(BackupFile.BYTE_ORDER_MARK.size).contentEquals(BackupFile.BYTE_ORDER_MARK)) buffered.reset()
+        return buffered
+    }
+
+    // InputStream.readNBytes needs Android 13.
+    private fun InputStream.readUpTo(limit: Int): ByteArray {
+        val out = ByteArray(limit)
+        var n = 0
+        while (n < limit) {
+            val read = read(out, n, limit - n)
+            if (read < 0) break
+            n += read
+        }
+        return if (n == limit) out else out.copyOf(n)
     }
 
     private fun decrypt(bytes: ByteArray, password: CharArray): ByteArray {
@@ -86,11 +152,9 @@ actual class BackupCodec actual constructor(private val iterations: Int) {
             val cipher = Cipher.getInstance(TRANSFORMATION)
             cipher.init(Cipher.DECRYPT_MODE, deriveKey(password, salt, rounds), GCMParameterSpec(TAG_BITS, iv))
             cipher.updateAAD(MAGIC)
-            gunzip(cipher.doFinal(bytes, HEADER_BYTES, bytes.size - HEADER_BYTES))
+            cipher.doFinal(bytes, HEADER_BYTES, bytes.size - HEADER_BYTES)
         } catch (e: GeneralSecurityException) {
             throw BackupException.WrongPassword()
-        } catch (e: java.io.IOException) {
-            throw BackupException.Unsupported("Damaged backup")
         }
     }
 
@@ -105,33 +169,54 @@ actual class BackupCodec actual constructor(private val iterations: Int) {
         }
     }
 
-    private fun gzip(data: ByteArray): ByteArray =
-        ByteArrayOutputStream().also { out -> GZIPOutputStream(out).use { it.write(data) } }.toByteArray()
+    /** The same bytes as [BackupFile.encodeJson] in UTF-8, without the whole text in memory at once. */
+    @OptIn(ExperimentalSerializationApi::class)
+    private fun writeJson(backup: Backup, out: OutputStream) =
+        BackupFile.json.encodeToStream(Backup.serializer(), backup, out)
 
     /**
-     * With [json], a file whose first unpacked bytes can't begin JSON is refused there, rather than
-     * once up to [MAX_JSON_BYTES] of it is unpacked, which a phone may not have the memory for: any
-     * gzipped file passes [BackupFile.looksLikeBackup].
+     * Bytes written in blocks and put together once at the end. A [java.io.ByteArrayOutputStream] doubles its
+     * array as it grows, so a large plain backup briefly needed three times its size.
      */
-    private fun gunzip(data: ByteArray, json: Boolean = false): ByteArray =
-        GZIPInputStream(ByteArrayInputStream(data)).use { input ->
-            val out = ByteArrayOutputStream()
-            val buffer = ByteArray(8192)
-            var checked = !json
-            while (true) {
-                val n = input.read(buffer)
-                if (n < 0) break
-                if (out.size() + n > MAX_JSON_BYTES) throw BackupException.Unsupported("Backup is too large")
-                out.write(buffer, 0, n)
-                if (!checked && out.size() >= BackupFile.START_BYTES) {
-                    checked = true
-                    if (!BackupFile.looksLikeJson(out.toByteArray())) throw BackupException.Unsupported("Not an OuiLearn backup")
-                }
-            }
-            out.toByteArray()
+    private class Blocks : OutputStream() {
+        private val full = ArrayList<ByteArray>()
+        private var block = ByteArray(BLOCK_BYTES)
+        private var used = 0
+
+        override fun write(b: Int) {
+            if (used == block.size) next()
+            block[used++] = b.toByte()
         }
+
+        override fun write(b: ByteArray, off: Int, len: Int) {
+            var from = off
+            var left = len
+            while (left > 0) {
+                if (used == block.size) next()
+                val n = minOf(left, block.size - used)
+                b.copyInto(block, used, from, from + n)
+                used += n
+                from += n
+                left -= n
+            }
+        }
+
+        private fun next() {
+            full += block
+            block = ByteArray(BLOCK_BYTES)
+            used = 0
+        }
+
+        fun toByteArray(): ByteArray {
+            val all = ByteArray(full.size * BLOCK_BYTES + used)
+            full.forEachIndexed { i, b -> b.copyInto(all, i * BLOCK_BYTES) }
+            block.copyInto(all, full.size * BLOCK_BYTES, 0, used)
+            return all
+        }
+    }
 
     private companion object {
         const val TRANSFORMATION = "AES/GCM/NoPadding"
+        const val BLOCK_BYTES = 256 * 1024
     }
 }

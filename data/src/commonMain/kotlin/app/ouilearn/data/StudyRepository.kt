@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.withContext
 
-data class Undo(val before: CardEntity, val reviewId: Long)
+data class Undo(val before: CardEntity, val after: CardEntity, val reviewId: Long)
 
 /** Which slice of today's single FSRS queue to study in a session. */
 enum class StudyMode { All, ReviewsOnly, NewOnly }
@@ -258,6 +258,23 @@ class StudyRepository(private val db: OuiDatabase) {
     }
 
     /**
+     * How many words a session could start on the study day from [dayStart], by the same rules as
+     * [buildSession], counted up to [limit].
+     */
+    fun observeFreshCount(settings: Settings, dayStart: Long, limit: Int): Flow<Int> = db.cards().observeFreshCount(
+        directions = settings.studyDirections.map { it.name },
+        levels = settings.levels.map { it.name },
+        types = settings.types.map { it.name },
+        regions = settings.regionsToStudy.map { it.name },
+        decks = settings.decksToStudy,
+        topics = settings.topics.toList(),
+        staggered = settings.staggerDirections && settings.directions == StudyDirections.Both,
+        dayStart = dayStart,
+        sentences = settings.lessonCards,
+        limit = limit,
+    )
+
+    /**
      * How many review words are due today beyond what the daily maximum lets through. A learner who
      * has done the day's reviews can ask for them with [Extra.reviews].
      */
@@ -380,13 +397,20 @@ class StudyRepository(private val db: OuiDatabase) {
                 )
             }
         }
-        return updated to Undo(card, reviewId)
+        return updated to Undo(before = card, after = updated, reviewId)
     }
 
-    suspend fun undo(undo: Undo) = withContext(NonCancellable) {
+    /**
+     * Takes an answer back. False, with nothing changed, when the card is no longer as the answer
+     * left it: marked, reset, deleted or answered somewhere else since, which this would lose.
+     */
+    suspend fun undo(undo: Undo): Boolean = withContext(NonCancellable) {
         db.writeTransaction {
+            val current = db.cards().forEntry(undo.after.entryId).firstOrNull { it.direction == undo.after.direction }
+            if (current != undo.after) return@writeTransaction false
             db.cards().upsert(undo.before)
             db.reviews().delete(undo.reviewId)
+            true
         }
     }
 

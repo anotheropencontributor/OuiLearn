@@ -45,6 +45,7 @@ enum class EnglishVariant {
  *
  * Only spelling changes in text that is shown. Words that differ between countries (*flat* and
  * *apartment*) stay as written, since many have other meanings, and are only accepted in answers.
+ * A time gets the point or the colon the variant writes ("7.30 p.m." or "7:30 p.m.").
  * French inside « » is left alone, and so is a word right after a French article (*le centre*).
  */
 object EnglishSpelling {
@@ -75,7 +76,7 @@ object EnglishSpelling {
             out.append(if (target == null || afterFrenchWord(text, match.range.first)) token else matchCase(token, target))
         }
         out.append(text, last, text.length)
-        return out.toString()
+        return if (variant == EnglishVariant.UK) out.toString() else CLOCK.replace(out, "$1:$2")
     }
 
     fun convert(entry: Entry, variant: EnglishVariant): Entry = entry.copy(
@@ -151,6 +152,8 @@ object EnglishSpelling {
         else -> replacement
     }
 
+    /** A time as British English writes it, "7.30 p.m."; American and Canadian English write "7:30 p.m.". */
+    private val CLOCK = Regex("""\b(\d{1,2})\.(\d{2})(?=\s[ap]\.m\.)""")
     private val TOKEN = Regex("[A-Za-z]+|«|»")
     private val CONTRACTIONS = listOf(
         "won't" to "will not", "can't" to "cannot", "n't" to " not", "let's" to "let us",

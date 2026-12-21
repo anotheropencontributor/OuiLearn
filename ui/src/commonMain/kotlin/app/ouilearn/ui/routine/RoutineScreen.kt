@@ -75,6 +75,7 @@ import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.platform.DayNameStyle
 import app.ouilearn.ui.platform.dayName
@@ -333,14 +334,14 @@ private fun DayChips(days: Set<Int>, onToggle: (Int) -> Unit) {
 
 @Composable
 private fun StepperRow(label: String, value: Int, steps: Steps, onChange: (Int) -> Unit, onRemove: () -> Unit) {
-    val dec = "${stringResource(Res.string.action_decrease)}: $label"
-    val inc = "${stringResource(Res.string.action_increase)}: $label"
+    val dec = "${stringResource(Res.string.action_decrease)}, $label"
+    val inc = "${stringResource(Res.string.action_increase)}, $label"
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         IconButton(onClick = { onChange((value - steps.step).coerceAtLeast(steps.min)) }, enabled = value > steps.min) {
             Icon(Icons.Outlined.Remove, contentDescription = dec)
         }
-        Text("$value", style = MaterialTheme.typography.titleSmall)
+        Text(grouped(value), style = MaterialTheme.typography.titleSmall)
         IconButton(onClick = { onChange((value + steps.step).coerceAtMost(steps.max)) }, enabled = value < steps.max) {
             Icon(Icons.Outlined.Add, contentDescription = inc)
         }

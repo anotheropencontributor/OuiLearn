@@ -115,7 +115,7 @@ fun LevelCheckCard(onSuggest: (Level) -> Unit) {
                 )
             }
             Unfold(open) {
-                LevelCheckStepper(onResult = onSuggest)
+                LevelCheckStepper(onResult = onSuggest, resultHint = stringResource(Res.string.selfcheck_result_hint))
             }
         }
     }
@@ -155,7 +155,7 @@ fun LevelCheckDialog(current: Level, onDismiss: () -> Unit, onApply: (Level) -> 
 }
 
 @Composable
-private fun LevelCheckStepper(onResult: (Level) -> Unit, onRestart: () -> Unit = {}) {
+private fun LevelCheckStepper(onResult: (Level) -> Unit, onRestart: () -> Unit = {}, resultHint: String? = null) {
     var index by rememberSaveable { mutableIntStateOf(0) }
     var suggested by rememberSaveable { mutableStateOf<Level?>(null) }
 
@@ -168,11 +168,9 @@ private fun LevelCheckStepper(onResult: (Level) -> Unit, onRestart: () -> Unit =
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
-            Text(
-                stringResource(Res.string.selfcheck_result_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (resultHint != null) {
+                Text(resultHint, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             OutlinedButton(
                 onClick = {
                     index = 0

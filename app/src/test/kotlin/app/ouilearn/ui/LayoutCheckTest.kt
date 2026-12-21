@@ -406,8 +406,11 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             compose.waitUntil(20_000) { exists(Res.string.study_show_answer) || stopped() }
             if (stopped()) return
             click(Res.string.study_show_answer)
-            waitFor(rating)
-            click(rating)
+            // The button says more than its name to a screen reader: "Good, comes back in 10 minutes".
+            val button = hasContentDescription(s(rating), substring = true) and hasClickAction()
+            compose.waitUntil(20_000) { compose.onAllNodes(button).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
+            compose.onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            idle()
         }
     }
 

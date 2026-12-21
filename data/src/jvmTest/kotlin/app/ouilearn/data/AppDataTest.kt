@@ -11,6 +11,9 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.phrases.PhraseKind
 import java.io.File
@@ -37,10 +40,10 @@ class AppDataTest {
     private val errors = mutableListOf<String>()
     private val data = open()
 
-    private fun open(beforeLoad: suspend () -> Unit = {}) = AppData(
+    private fun open(assets: AssetLoader = SourceAssets(), beforeLoad: suspend () -> Unit = {}) = AppData(
         database = memoryDatabase(),
         settingsStore = testSettingsStore(),
-        assets = SourceAssets(),
+        assets = assets,
         files = PathFiles,
         versionName = "test",
         store = { name -> FileKeyValueStore(File(folder, "$name.json").path) },
@@ -76,12 +79,67 @@ class AppDataTest {
         assertEquals(emptyList<String>(), errors)
     }
 
+    /** As when the disk is full after an update: the words already there can still be studied. */
+    @Test
+    fun aDeckUpdateThatFailsLeavesTheCardsAlreadyThereInUse() = runBlocking {
+        var broken = false
+        val source = SourceAssets()
+        val app = open(assets = { path -> if (broken) error("No space left on device") else source.read(path) })
+        try {
+            app.start().join()
+            val cards = app.database.cards().count()
+            val versions = app.settings.current().deckVersions
+            app.settings.update { it.copy(deckVersions = emptyMap()) }
+            app.deckReady.value = false
+            broken = true
+            app.start().join()
+            assertTrue(app.deckReady.value)
+            assertEquals(cards, app.database.cards().count())
+            assertEquals(listOf("Could not install the decks"), errors)
+            // The next start brings the decks up to date.
+            broken = false
+            app.start().join()
+            assertEquals(versions, app.settings.current().deckVersions)
+        } finally {
+            app.close()
+        }
+    }
+
+    @Test
+    fun aFirstInstallThatFailsIsTriedAgainOnTheNextStart() = runBlocking {
+        var broken = true
+        val source = SourceAssets()
+        val app = open(assets = { path -> if (broken) error("No space left on device") else source.read(path) })
+        try {
+            app.start().join()
+            assertFalse(app.deckReady.value)
+            broken = false
+            app.start().join()
+            assertTrue(app.deckReady.value)
+        } finally {
+            app.close()
+        }
+    }
+
     @Test
     fun startGivesPassedLessonsTheirSentencesWhenTheSentencesArrive() = runBlocking {
         data.settings.update { it.copy(lessonCards = true) }
         data.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
         data.start().join()
         assertTrue(data.database.cards().forEntry("ls-a1-greetings-bonjour-madame").any { it.priority > 0 })
+    }
+
+    /** A card saved by an earlier version keeps the search text that version wrote. */
+    @Test
+    fun startBringsTheSearchTextOfOwnCardsUpToDate() = runBlocking {
+        val id = data.deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "of\uFB01cine", en = listOf("dispensary")))
+        val saved = data.database.entries().get(id)!!
+        // As 1.1.0 stored it, with the ligature copied from a PDF still in one piece.
+        data.database.entries().upsert(listOf(saved.copy(searchText = "of\uFB01cine | dispensary")))
+        data.start().join()
+        assertEquals("officine | dispensary", saved.searchText)
+        assertEquals(saved, data.database.entries().get(id))
+        assertEquals(emptyList<String>(), errors)
     }
 
     @Test

@@ -20,6 +20,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.foldAccents
+import app.ouilearn.core.text.plainCharacters
 
 enum class Verdict { Correct, CorrectWithAccentSlip, WrongGender, MissingArticle, Alternative, SameSound, Close, Wrong }
 
@@ -227,6 +228,10 @@ class AnswerChecker(
             // 100 for « mille », eighty for « huit », or million for « milliard » is another number, not a typo.
             !anotherNumber(typed, accepted, number) && isClose(spelled, EnglishSpelling.canonical(accepted), french = false)
         }?.let { return AnswerResult(Verdict.Close, onCard(it)) }
+        // Several meanings typed at once, "house, home" or "house / home", are right when each one is.
+        val parts = if (whole) emptyList() else topLevelParts(input).flatMap { if (ANY_BRACKET.containsMatchIn(it)) listOf(it) else it.split(SLASH) }
+            .filter { it.any(Char::isLetterOrDigit) }
+        if (parts.size > 1) return parts.map { checkEnglish(it, entry) }.maxBy { SEVERITY[it.verdict.ordinal] }
         return AnswerResult(Verdict.Wrong, null)
     }
 
@@ -252,18 +257,7 @@ class AnswerChecker(
         return Match(verdict(strict, plain(form, accents = true)), article)
     }
 
-    /** The verdict on [typed] when it is [expected] but for its accents; both keep theirs. */
-    private fun verdict(typed: String, expected: String): Verdict = when {
-        ReformSpelling.same(typed, expected) -> Verdict.Correct
-        // Oe for œ is how most keyboards type it, not a missing accent, so strict accents let it pass.
-        unligature(typed) == unligature(expected) -> Verdict.CorrectWithAccentSlip
-        strictAccents || changesMeaning(typed, expected) -> Verdict.Wrong
-        else -> Verdict.CorrectWithAccentSlip
-    }
-
-    /** True when a missing or extra accent turns one word into another, such as ou for où. */
-    private fun changesMeaning(typed: String, expected: String): Boolean =
-        typed.split(' ').zip(expected.split(' ')).any { (a, b) -> a != b && a in ACCENT_PAIRS && b in ACCENT_PAIRS }
+    private fun verdict(typed: String, expected: String): Verdict = accentVerdict(typed, expected, strictAccents)
 
     private fun isClose(typed: String, candidate: String, french: Boolean = true, keepArticle: Boolean = false): Boolean {
         val keepAccents = french && strictAccents
@@ -434,7 +428,7 @@ class AnswerChecker(
 
     /** A typed or accepted English answer, in lower case, without the marks that don't change it. */
     private fun english(text: String): String =
-        normalize(text.replace(APOSTROPHES, "'").replace(GAP, " ").replace(ENGLISH_MARKS, " "), accents = false)
+        normalize(plainCharacters(text).replace(GAP, " ").replace(ENGLISH_CLOCK, "$1 $2 $3m").replace(ENGLISH_MARKS, " "), accents = false)
 
     /**
      * The spellings under which an English answer is compared once it didn't match as typed:
@@ -535,6 +529,8 @@ class AnswerChecker(
         private val SPACED_SLASH = Regex("\\s+/\\s+")
         private val SLASHED_WORD = Regex("[^\\s/]+(?:/[^\\s/]+)+")
         private val ENGLISH_MARKS = Regex("[,;:!?\"“”()\\[\\]/]")
+        /** A time of day in English, so that "7.30 p.m.", "7:30 pm" and "7:30PM" are the same answer. */
+        private val ENGLISH_CLOCK = Regex("\\b(\\d{1,2})(?:[.:](\\d{2}))?\\s?([ap])\\.?m\\b\\.?", RegexOption.IGNORE_CASE)
         private val LEADING_TO = Regex("^to ", RegexOption.IGNORE_CASE)
         /**
          * "A or b" with one word each side. "A hundred or so", "more or less" and "somehow or other"
@@ -554,14 +550,11 @@ class AnswerChecker(
         private val MULTI_SPACE = Regex("\\s+")
         private val SPACE_AFTER_APOSTROPHE = Regex("(?<=\\p{L})' +(?=\\p{L})")
 
-        /** Marks some keyboards type for an apostrophe. */
-        private val APOSTROPHES = Regex("[’‘ʼʹ′`´]")
-
         /**
-         * An answer as typed, trimmed, with one kind of apostrophe. « l' école » is « l'école » typed
-         * with a space after the apostrophe, as some keyboards add one.
+         * An answer as typed, trimmed, with each character written one way ([plainCharacters]). « l' école »
+         * is « l'école » typed with a space after the apostrophe, as some keyboards add one.
          */
-        private fun tidy(input: String): String = input.trim().replace(APOSTROPHES, "'").replace(SPACE_AFTER_APOSTROPHE, "'")
+        fun tidy(input: String): String = plainCharacters(input).trim().replace(SPACE_AFTER_APOSTROPHE, "'")
 
         /** Words that only an accent tells apart from another word, so dropping it is a real mistake. */
         private val ACCENT_PAIRS = setOf(
@@ -572,13 +565,28 @@ class AnswerChecker(
 
         private fun unligature(text: String) = text.replace("œ", "oe").replace("æ", "ae")
 
+        /**
+         * The verdict on [typed] when it is [expected] but for its accents, both normalised with theirs.
+         * The trainers, lessons, and Common mistakes go by it too, so an accent counts the same everywhere.
+         */
+        fun accentVerdict(typed: String, expected: String, strictAccents: Boolean): Verdict = when {
+            ReformSpelling.same(typed, expected) -> Verdict.Correct
+            // Oe for œ is how most keyboards type it, not a missing accent, so strict accents let it pass.
+            unligature(typed) == unligature(expected) -> Verdict.CorrectWithAccentSlip
+            strictAccents || changesMeaning(typed, expected) -> Verdict.Wrong
+            else -> Verdict.CorrectWithAccentSlip
+        }
+
+        /** True when a missing or extra accent turns one word into another, such as ou for où. */
+        private fun changesMeaning(typed: String, expected: String): Boolean =
+            typed.split(' ').zip(expected.split(' ')).any { (a, b) -> a != b && a in ACCENT_PAIRS && b in ACCENT_PAIRS }
+
         fun normalize(text: String, accents: Boolean): String {
             // Most of what Browse and the word finder normalise is a plain word already; tens of
             // thousands of them pass through here when a search starts.
             if (isNormal(text)) return text
             // Trim first, so a final stop followed by a space ("To fall in love. ") is still ignored.
-            var s = text.lowercase().replace('’', '\'').replace('\u00A0', ' ').replace('\u202F', ' ').trim()
-                .replace(TRAILING_PUNCT, "")
+            var s = plainCharacters(text).lowercase().trim().replace(TRAILING_PUNCT, "")
             if (!accents) {
                 s = foldAccents(s)
                 s = s.replace("œ", "oe").replace("æ", "ae")

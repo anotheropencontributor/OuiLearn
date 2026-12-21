@@ -74,6 +74,7 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.formatReminderTime
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.platform.DayNameStyle
@@ -222,7 +223,7 @@ fun RoutineCard(
             }
             if (t.streak > 0) {
                 Text(
-                    pluralStringResource(Res.plurals.routine_streak, t.streak, t.streak),
+                    pluralStringResource(Res.plurals.routine_streak, t.streak, grouped(t.streak)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -350,16 +351,16 @@ private fun ItemRow(status: ItemStatus, muted: Boolean, onOpen: () -> Unit) {
                 modifier = Modifier.weight(1f),
             )
             if (status.complete) {
-                Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = scheme.primary, modifier = Modifier.size(20.dp))
+                Icon(Icons.Outlined.CheckCircle, contentDescription = stringResource(Res.string.routine_goal_reached), tint = scheme.primary, modifier = Modifier.size(20.dp))
                 Text(
-                    "${status.done}",
+                    grouped(status.done),
                     style = MaterialTheme.typography.labelLarge,
                     color = scheme.primary,
                     modifier = Modifier.padding(start = 4.dp),
                 )
             } else {
                 Text(
-                    stringResource(Res.string.routine_item_progress, status.done, status.item.target),
+                    stringResource(Res.string.routine_item_progress, grouped(status.done), grouped(status.item.target)),
                     style = MaterialTheme.typography.labelLarge,
                     color = scheme.onSurfaceVariant,
                 )
@@ -383,7 +384,7 @@ private fun GoalRow(p: GoalProgress) {
             Text(goalLabel(p.goal.kind), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
             Text(
                 if (p.complete) stringResource(Res.string.routine_goal_reached)
-                else stringResource(Res.string.routine_item_progress, p.value, p.goal.target),
+                else stringResource(Res.string.routine_item_progress, grouped(p.value), grouped(p.goal.target)),
                 style = MaterialTheme.typography.labelLarge,
                 color = if (p.complete) scheme.primary else scheme.onSurfaceVariant,
             )

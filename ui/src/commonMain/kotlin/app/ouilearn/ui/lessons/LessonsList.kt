@@ -77,8 +77,10 @@ import app.ouilearn.data.LessonProgress
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
@@ -90,7 +92,9 @@ import app.ouilearn.ui.res.lessons_known_words
 import app.ouilearn.ui.res.lessons_level_complete
 import app.ouilearn.ui.res.lessons_level_progress
 import app.ouilearn.ui.res.lessons_level_stars
+import app.ouilearn.ui.res.lessons_mark_done
 import app.ouilearn.ui.res.lessons_mark_done_named
+import app.ouilearn.ui.res.lessons_mark_not_done
 import app.ouilearn.ui.res.lessons_mark_not_done_named
 import app.ouilearn.ui.res.lessons_points
 import app.ouilearn.ui.res.lessons_rewards_turn_off
@@ -331,9 +335,9 @@ private fun RewardsSummary(data: LessonsUi) {
             Icon(Icons.Outlined.EmojiEvents, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(pluralStringResource(Res.plurals.lessons_points, points, points), style = MaterialTheme.typography.titleLarge)
+                Text(pluralStringResource(Res.plurals.lessons_points, points, grouped(points)), style = MaterialTheme.typography.titleLarge)
                 Text(
-                    pluralStringResource(Res.plurals.lessons_stars_total, stars, stars) + " · " +
+                    pluralStringResource(Res.plurals.lessons_stars_total, stars, grouped(stars)) + " · " +
                         stringResource(Res.string.lessons_summary, data.lessons.count { it.id in data.done }, data.lessons.size),
                     style = MaterialTheme.typography.bodyMedium,
                 )
@@ -422,16 +426,18 @@ private fun LessonCard(
                 if (done) Res.string.lessons_mark_not_done_named else Res.string.lessons_mark_done_named,
                 fr(lesson.title(french)),
             )
-            IconToggleButton(
-                checked = done,
-                onCheckedChange = onMark,
-                modifier = Modifier.semantics { contentDescription = markLabel },
-            ) {
-                Icon(
-                    if (done) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                    contentDescription = null,
-                    tint = if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                )
+            Tip(stringResource(if (done) Res.string.lessons_mark_not_done else Res.string.lessons_mark_done)) {
+                IconToggleButton(
+                    checked = done,
+                    onCheckedChange = onMark,
+                    modifier = Modifier.semantics { contentDescription = markLabel },
+                ) {
+                    Icon(
+                        if (done) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                        contentDescription = null,
+                        tint = if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                    )
+                }
             }
         }
     }

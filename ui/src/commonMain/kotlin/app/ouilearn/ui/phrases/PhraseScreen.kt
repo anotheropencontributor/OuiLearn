@@ -98,7 +98,11 @@ import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchAccentBar
 import app.ouilearn.ui.components.InfoButton
+import app.ouilearn.ui.components.Swipe
+import app.ouilearn.ui.components.answerField
 import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.Panel
@@ -549,7 +553,7 @@ private fun Setup(vm: PhraseViewModel, kind: PhraseKind) {
             Level.entries.filter { it in byLevel }.forEach { l ->
                 val checked = l in levels
                 val count = byLevel[l] ?: 0
-                CheckRow(l.name, pluralStringResource(Res.plurals.phrase_count, count, count), checked, enabled = !checked || levels.size > 1) { on ->
+                CheckRow(l.name, pluralStringResource(Res.plurals.phrase_count, count, grouped(count)), checked, enabled = !checked || levels.size > 1) { on ->
                     vm.update { it.copy(levels = if (on) levels + l else levels - l, levelsPicked = true) }
                 }
             }
@@ -710,7 +714,14 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpenEntry: (Stri
             if (animate) scroll.animateScrollTo(target, scrollSpec) else scroll.scrollTo(target)
         }
     }
-    ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+    ScrollCueBox(
+        state = scroll,
+        fadeColor = MaterialTheme.colorScheme.background,
+        modifier = Modifier
+            .fillMaxSize()
+            // Once answered, a swipe to the left is the same as Next.
+            .sideSwipe(accepts = { it == Swipe.Next && answer != null }) { vm.next() },
+    ) {
         Column(
             Modifier.fillMaxSize().entrance(rememberArrival(number), rise = 16.dp).verticalScroll(scroll).padding(PAGE_PADDING),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -731,7 +742,7 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpenEntry: (Stri
                         hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"),
                     ),
                     keyboardActions = KeyboardActions(onDone = { submit(field.text) }),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().answerField(number, open = answer == null),
                 )
                 if (answer == null) {
                     FrenchAccentBar(onInsert = { field = insertAccent(field, it) })

@@ -1561,7 +1561,10 @@
      "answer": "Il est trois heures.",
      "accept": [
       "Il est 3 heures.",
-      "Il est 3 h."
+      "Il est 3 h.",
+      "Il est quinze heures.",
+      "Il est 15 heures.",
+      "Il est 15 h."
      ]
     },
     {
@@ -12868,7 +12871,7 @@
     {
      "speaker": "L'agent",
      "fr": "Oui, je suis désolé. Je peux vous mettre sur celui de 15 h 10.",
-     "en": "Yes, I'm sorry. I can put you on the 3.10 one."
+     "en": "Yes, I'm sorry. I can put you on the 3.10 p.m. one."
     },
     {
      "speaker": "Simon",

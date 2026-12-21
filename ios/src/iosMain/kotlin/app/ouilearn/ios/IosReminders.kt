@@ -30,13 +30,11 @@ import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
 import platform.Foundation.NSCalendar
@@ -95,7 +93,7 @@ class IosReminders(private val container: IosContainer) {
 
     internal suspend fun plan(settings: Settings): List<UNNotificationRequest> {
         if (!settings.onboarded || !settings.remindersEnabled || !container.deckReady.value) return emptyList()
-        val today = if (settings.routine.enabled) withTimeoutOrNull(ROUTINE_WAIT_MS) { container.routine.today.filterNotNull().first() } else null
+        val today = if (settings.routine.enabled) container.routine.now() else null
         val progress = container.stats.today().first()
         val title = getString(Res.string.reminder_title)
         val dueByDay = mutableMapOf<Long, Int>()
@@ -139,7 +137,6 @@ class IosReminders(private val container: IosContainer) {
 
         /** A setting dragged or typed changes many times in a row; the reminders are written once it rests. */
         const val SETTLE_MS = 1_000L
-        const val ROUTINE_WAIT_MS = 15_000L
     }
 }
 

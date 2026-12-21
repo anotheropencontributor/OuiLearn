@@ -137,12 +137,15 @@ data class Routine(
 ) {
     fun isRoutineDay(isoDay: Int): Boolean = isoDay in days
 
-    /** The same routine with reviews and new words set to the study settings, the one place they're kept. */
-    fun withLinked(dailyGoal: Int, newPerDay: Int): Routine = copy(
+    /**
+     * The same routine with reviews and new words set to the study settings, the one place they're
+     * kept. New words ask for no more than [newLeft], the words today can still give, when known.
+     */
+    fun withLinked(dailyGoal: Int, newPerDay: Int, newLeft: Int = Int.MAX_VALUE): Routine = copy(
         items = items.map {
             when (it.kind) {
                 RoutineKind.Reviews -> it.copy(target = dailyGoal)
-                RoutineKind.NewWords -> it.copy(target = newPerDay)
+                RoutineKind.NewWords -> it.copy(target = minOf(newPerDay, newLeft.coerceAtLeast(0)))
                 else -> it
             }
         },

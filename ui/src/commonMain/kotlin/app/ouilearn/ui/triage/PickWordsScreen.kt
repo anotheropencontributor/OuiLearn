@@ -18,10 +18,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -73,6 +71,7 @@ import app.ouilearn.data.TriageHistory
 import app.ouilearn.data.db.EasyWord
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FootOfPage
 import app.ouilearn.ui.components.InfoButton
@@ -82,7 +81,9 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_open_entry
@@ -248,13 +249,14 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}) {
         }
     }
 
+    val french = frenchUi()
     fun act(sort: Sort) = scope.launch {
         val batch = vm.apply(sort) ?: return@launch
         val n = batch.ids.size
         val message = when (sort) {
-            Sort.Learn -> getPluralString(Res.plurals.pick_done_learn, n, n)
-            Sort.Familiar -> getPluralString(Res.plurals.pick_done_known, n, n)
-            else -> getPluralString(Res.plurals.pick_done_hide, n, n)
+            Sort.Learn -> getPluralString(Res.plurals.pick_done_learn, n, grouped(n, french))
+            Sort.Familiar -> getPluralString(Res.plurals.pick_done_known, n, grouped(n, french))
+            else -> getPluralString(Res.plurals.pick_done_hide, n, grouped(n, french))
         }
         // A new batch replaces the last one's message instead of waiting behind it.
         snackbar.currentSnackbarData?.dismiss()
@@ -278,22 +280,19 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         val n = ui.selected.size
                         Text(
-                            pluralStringResource(Res.plurals.pick_selected, n, n),
+                            pluralStringResource(Res.plurals.pick_selected, n, grouped(n)),
                             style = MaterialTheme.typography.titleSmall,
                             modifier = Modifier.weight(1f),
                         )
                         TextButton(onClick = vm::clear) { Text(stringResource(Res.string.pick_clear)) }
                     }
-                    Row(
-                        Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
+                    EqualButtons(Modifier.fillMaxWidth()) {
                         val pad = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
                         Button(
                             onClick = { act(Sort.Learn) },
                             shapes = pressShapes(),
                             contentPadding = pad,
-                            modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                            modifier = Modifier.heightIn(min = 48.dp),
                         ) {
                             Text(stringResource(Res.string.pick_learn), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                         }
@@ -301,7 +300,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}) {
                             onClick = { act(Sort.Familiar) },
                             shapes = pressShapes(),
                             contentPadding = pad,
-                            modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                            modifier = Modifier.heightIn(min = 48.dp),
                         ) {
                             Text(stringResource(Res.string.pick_known), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                         }
@@ -309,7 +308,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}) {
                             onClick = { act(Sort.Ignore) },
                             shapes = pressShapes(),
                             contentPadding = pad,
-                            modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp),
+                            modifier = Modifier.heightIn(min = 48.dp),
                         ) {
                             Text(stringResource(Res.string.pick_hide), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                         }

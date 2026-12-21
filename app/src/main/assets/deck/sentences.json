@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 12,
+ "version": 13,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -545,6 +545,15 @@
     },
     {
      "term": "Il est 3 h."
+    },
+    {
+     "term": "Il est quinze heures."
+    },
+    {
+     "term": "Il est 15 heures."
+    },
+    {
+     "term": "Il est 15 h."
     }
    ],
    "tags": [
@@ -566,6 +575,12 @@
     },
     {
      "term": "Il est 8 h 30."
+    },
+    {
+     "term": "Il est vingt heures trente."
+    },
+    {
+     "term": "Il est 20 h 30."
     }
    ],
    "tags": [

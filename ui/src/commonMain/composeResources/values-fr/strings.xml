@@ -8,7 +8,6 @@
 
     <string name="action_back">Retour</string>
     <string name="action_next">Suivant</string>
-    <string name="action_skip">Passer</string>
     <string name="action_cancel">Annuler</string>
     <string name="action_close">Fermer</string>
     <string name="action_continue">Continuer</string>
@@ -31,6 +30,7 @@
     <string name="today_all_done_short">À jour</string>
     <string name="today_section_explore">Pratiquer et explorer</string>
     <string name="today_all_caught_up">C’est tout pour aujourd’hui. De nouvelles cartes arrivent demain, ou vous pouvez augmenter la limite quotidienne dans les réglages.</string>
+    <string name="today_new_none_left">C’est tout pour aujourd’hui. Vous avez commencé toutes les cartes des niveaux, types de cartes et jeux de cartes choisis. Pour en avoir de nouvelles, ajoutez-en dans les réglages, sous « Ce que vous étudiez ».</string>
     <string name="today_new_paused">Les nouvelles cartes sont en pause tant qu’il y a plus de révisions à faire que votre maximum quotidien. Vous pouvez changer cela dans les réglages.</string>
     <string name="today_goal_met">Objectif du jour atteint</string>
     <string name="today_keep_going">Continuer</string>
@@ -96,9 +96,9 @@
         <item quantity="other">%1$d nouvelles</item>
     </plurals>
     <plurals name="today_goal_progress">
-        <item quantity="one">%1$d carte sur %2$d aujourd’hui</item>
-        <item quantity="many">%1$d cartes sur %2$d aujourd’hui</item>
-        <item quantity="other">%1$d cartes sur %2$d aujourd’hui</item>
+        <item quantity="one">Cartes aujourd’hui : %1$d sur %2$d</item>
+        <item quantity="many">Cartes aujourd’hui : %1$d sur %2$d</item>
+        <item quantity="other">Cartes aujourd’hui : %1$d sur %2$d</item>
     </plurals>
     <plurals name="streak_days">
         <item quantity="one">Série de %1$d jour</item>
@@ -138,9 +138,9 @@
     <string name="study_practice_label">Pratique libre : ne change pas vos révisions</string>
     <string name="study_practice_empty">Ce thème n’a aucun mot à pratiquer dans les régions que vous étudiez.</string>
     <plurals name="study_practice_done_body">
-        <item quantity="one">Vous avez pratiqué %1$d carte. Elle ne compte pas comme révision, donc elle revient au même moment.</item>
-        <item quantity="many">Vous avez pratiqué %1$d cartes. Elles ne comptent pas comme révisions, donc elles reviennent au même moment.</item>
-        <item quantity="other">Vous avez pratiqué %1$d cartes. Elles ne comptent pas comme révisions, donc elles reviennent au même moment.</item>
+        <item quantity="one">Vous avez pratiqué %1$d carte. Elle ne compte pas comme révision, donc la date de sa prochaine révision ne change pas.</item>
+        <item quantity="many">Vous avez pratiqué %1$d cartes. Elles ne comptent pas comme révisions, donc les dates de leurs prochaines révisions ne changent pas.</item>
+        <item quantity="other">Vous avez pratiqué %1$d cartes. Elles ne comptent pas comme révisions, donc les dates de leurs prochaines révisions ne changent pas.</item>
     </plurals>
     <string name="study_done_title">C’est tout pour l’instant</string>
     <string name="study_done_reviews">Toutes les révisions sont terminées !</string>
@@ -189,13 +189,40 @@
         <item quantity="many">%1$s ans</item>
         <item quantity="other">%1$s ans</item>
     </plurals>
+    <plurals name="interval_spoken_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="many">%1$d minutes</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <plurals name="interval_spoken_hours">
+        <item quantity="one">%1$d heure</item>
+        <item quantity="many">%1$d heures</item>
+        <item quantity="other">%1$d heures</item>
+    </plurals>
+    <plurals name="interval_spoken_days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="many">%1$d jours</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+    <plurals name="interval_spoken_months">
+        <item quantity="one">%1$d mois</item>
+        <item quantity="many">%1$d mois</item>
+        <item quantity="other">%1$d mois</item>
+    </plurals>
+    <plurals name="interval_spoken_years">
+        <item quantity="one">%1$s an</item>
+        <item quantity="many">%1$s ans</item>
+        <item quantity="other">%1$s ans</item>
+    </plurals>
+    <string name="rate_spoken">%1$s, revient dans %2$s</string>
+    <string name="rate_suggested">Suggéré</string>
 
     <string name="verdict_correct">Juste</string>
     <string name="verdict_accents">Bon mot, vérifiez les accents : %1$s</string>
     <string name="verdict_gender">Bon mot, mauvais genre</string>
     <string name="verdict_article">Bon mot. Retenez-le avec un ou une : %1$s</string>
-    <string name="verdict_alternative">Ça marche aussi. La carte attendait %1$s</string>
-    <string name="verdict_same_sound">Même son, autre mot. Cette carte est %1$s</string>
+    <string name="verdict_alternative">Ça marche aussi. La carte attendait : %1$s</string>
+    <string name="verdict_same_sound">Même son, autre mot. Cette carte est : %1$s</string>
     <string name="verdict_close">Presque : %1$s</string>
     <string name="verdict_wrong">Pas tout à fait</string>
     <string name="verdict_wrong_accents">Pas tout à fait, à cause des accents : %1$s</string>
@@ -420,7 +447,7 @@
     <string name="settings_cards">Cartes et leçons</string>
     <string name="settings_show_examples">Afficher les exemples</string>
     <string name="settings_show_register">Afficher les registres</string>
-    <string name="settings_show_register_help">soutenu, courant, familier, etc.</string>
+    <string name="settings_show_register_help">Des étiquettes comme soutenu, courant ou familier</string>
     <string name="settings_show_intervals">Afficher la prochaine révision sur les boutons</string>
     <string name="settings_text_size">Taille du texte des cartes</string>
     <string name="settings_pronunciation">Audio et son</string>
@@ -429,7 +456,6 @@
     <string name="autoplay_shown">Quand le français s’affiche</string>
     <string name="autoplay_reveal">Après avoir vu la réponse</string>
     <string name="settings_voice">Accent</string>
-    <string name="voice_follow">Selon ma région</string>
     <string name="voice_follow_region">Selon ma région (%1$s)</string>
     <string name="settings_speech_rate">Vitesse</string>
     <string name="settings_test_voice">Tester la voix</string>
@@ -472,6 +498,7 @@
     <string name="backup_password">Mot de passe</string>
     <string name="backup_password_repeat">Répéter le mot de passe</string>
     <string name="backup_password_short">Au moins 8 caractères</string>
+    <string name="backup_password_mismatch">Les mots de passe ne correspondent pas</string>
     <string name="backup_password_title">Cette sauvegarde est chiffrée</string>
     <string name="backup_wrong_password">Mot de passe incorrect</string>
     <string name="backup_choose_file">Choisir un fichier</string>
@@ -546,7 +573,6 @@
     <string name="onboarding_select_all">Tout sélectionner</string>
     <string name="onboarding_clear_all">Tout désélectionner</string>
     <string name="onboarding_topics_how">Comment ajouter les mots de ces thèmes à vos nouvelles cartes ?</string>
-    <string name="onboarding_practice">Comment voulez-vous pratiquer ?</string>
     <string name="onboarding_directions">Dans quel sens ?</string>
     <string name="onboarding_both_summary">Reconnaître les mots et les produire</string>
     <string name="onboarding_fr_en_summary">Comprendre : lire le français, retrouver le sens</string>
@@ -562,7 +588,6 @@
     <string name="onboarding_triage">Vérifier les mots plus faciles</string>
     <string name="onboarding_triage_body">Trier les mots sous %1$s</string>
     <string name="onboarding_start_triage">Vérifier</string>
-    <string name="onboarding_skip_triage">Plus tard</string>
     <string name="onboarding_start">Commencer</string>
     <string name="onboarding_how_1_title">Quelques minutes par jour</string>
     <string name="onboarding_how_1">Une courte séance : quelques nouvelles cartes et celles à revoir.</string>
@@ -574,7 +599,6 @@
     <string name="selfcheck_title">Pas sûr ? Testez votre niveau</string>
     <string name="selfcheck_open">Afficher</string>
     <string name="selfcheck_hide">Masquer</string>
-    <string name="selfcheck_intro">Cochez tout ce que vous savez déjà faire en français. Le niveau proposé est le premier que vous ne pouvez pas encore cocher.</string>
     <string name="selfcheck_a1">Me présenter et poser des questions simples, comme où se trouve quelque chose</string>
     <string name="selfcheck_a2">Faire des courses, demander mon chemin et tenir des conversations simples du quotidien</string>
     <string name="selfcheck_b1">Raconter mon week-end et donner mon avis, même en cherchant mes mots</string>
@@ -595,9 +619,9 @@
     <string name="vocabcheck_progress">Mot %1$d sur %2$d · Savez-vous ce qu’il veut dire ?</string>
     <string name="vocabcheck_yes">Je le connais</string>
     <string name="vocabcheck_no">Non</string>
-    <string name="settings_level_check_summary">Comparer des phrases exemples de A1 à C2 pour choisir ou ajuster votre niveau</string>
+    <string name="settings_level_check_summary">Comparer des phrases d’exemple de A1 à C2 pour choisir ou ajuster votre niveau</string>
     <string name="tour_counter">%1$d sur %2$d</string>
-    <string name="tour_skip">Passer le tutoriel</string>
+    <string name="tour_skip">Passer la visite</string>
     <string name="tour_done">C’est parti</string>
     <string name="tour_today_title">Votre programme du jour</string>
     <string name="tour_today_body">Étudier réunit vos révisions et vos nouvelles cartes en une séance. Plus bas, d’autres exercices : une leçon, un texte et plus encore.</string>
@@ -606,7 +630,7 @@
     <string name="tour_learn_title">Lecture, leçons et situations</string>
     <string name="tour_learn_body">Des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit, des leçons de A1 à C2 et des expressions pour des situations réelles.\n\nTouchez un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
     <string name="tour_states_title">Parcourir et marquer</string>
-    <string name="tour_states_body">Cherchez n’importe quel mot en français ou en anglais, ou touchez + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nNe plus afficher : mise de côté jusqu’à ce que vous la repreniez.</string>
+    <string name="tour_states_body">Cherchez n’importe quel mot en français ou en anglais, ou touchez + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_progress_title">Progrès et votre routine</string>
     <string name="tour_progress_body">Prévoyez une routine pour les jours de votre choix, ajoutez des objectifs à long terme, et voyez vos séries et vos mots les plus difficiles.</string>
     <string name="tour_settings_title">À votre façon</string>
@@ -690,7 +714,7 @@
     <string name="mistakes_score_perfect">Tout est juste.</string>
     <string name="mistakes_score_body">Relisez les explications de celles que vous avez manquées, puis refaites une série.</string>
     <string name="mistakes_again">Une autre série</string>
-    <string name="phrasebook_practise_short">Choisir la bonne expression au bon moment</string>
+    <string name="phrasebook_practise_short">Trouver la bonne expression au bon moment</string>
     <string name="topics_title">Thèmes</string>
     <string name="topics_intro">Choisissez un thème pour ajouter ses mots à vos nouvelles cartes, en premier ou mêlés au reste. Vous pouvez aussi pratiquer n’importe quel thème à part, choisi ou non.</string>
     <string name="topics_focus">Choisir</string>
@@ -718,13 +742,13 @@
     <string name="topics_mixed_several">Les mêler au reste</string>
     <string name="topics_mixed_help">Ses mots s’ajoutent à vos nouvelles cartes, avec tout le reste.</string>
     <string name="topics_mixed_help_several">Leurs mots s’ajoutent à vos nouvelles cartes, avec tout le reste.</string>
-    <string name="today_topics_none">Choisissez des thèmes comme la santé, les textos, le voyage ou l’actualité</string>
+    <string name="today_topics_none">Choisissez des thèmes comme la santé, les textos, le voyage ou l’actualité.</string>
     <string name="today_topics_focus">Thèmes : %1$s</string>
     <string name="settings_topics_summary">Santé, textos, voyage, actualité et plus : choisissez vos priorités</string>
     <string name="settings_topic_practice_counts">La pratique d’un thème compte comme révisions</string>
     <string name="settings_topic_practice_counts_help">Désactivée, la pratique d’un thème est libre : vos réponses ne changent ni le retour des mots, ni votre objectif du jour, ni votre série. Ce que vous marquez depuis le menu ⋮ et vos notes sont bien enregistrés.</string>
     <string name="settings_gender_advanced">Exceptions de genre plus rares (C1–C2)</string>
-    <string name="settings_gender_advanced_help">Ajoute à la leçon et aux exercices de Le ou la ? les exceptions plus rares aux terminaisons, comme le karaté et la brebis, et montre les noms C1 et C2 sous chaque terminaison. Activé à partir du niveau C1, sauf si vous le changez.</string>
+    <string name="settings_gender_advanced_help">Ajoute à la leçon et aux exercices « Le ou la ? » les exceptions plus rares aux terminaisons, comme le karaté et la brebis, et montre les noms C1 et C2 sous chaque terminaison. Activé à partir du niveau C1, sauf si vous le changez.</string>
     <string name="today_triage_title">Combler les lacunes</string>
     <string name="today_triage_body">Des mots plus faciles, sous votre niveau, que vous n’avez pas encore triés.</string>
 
@@ -865,7 +889,7 @@
     </plurals>
     <string name="auto_backup_failed">Impossible d’enregistrer dans ce dossier. Choisissez-le de nouveau.</string>
     <string name="auto_backup_kept">Rien à sauvegarder pour l’instant. Les sauvegardes déjà présentes dans ce dossier n’ont pas été modifiées.</string>
-    <string name="system_backup_note">La sauvegarde de l’appareil faite par Android n’inclut plus OuiLearn dès que l’application contient plus de 25 Mo, ce que des années d’étude quotidienne peuvent atteindre. Les sauvegardes automatiques n’ont pas cette limite.</string>
+    <string name="system_backup_note">La sauvegarde de l’appareil faite par Android n’inclut plus OuiLearn dès que l’application contient plus de 25 Mo, ce qu’une ou deux années d’étude quotidienne peuvent atteindre. Les sauvegardes automatiques n’ont pas cette limite.</string>
     <string name="store_backup_title">Gardez une copie de votre progression</string>
     <string name="store_backup_body">Cette copie de OuiLearn vient du Microsoft Store. Quand elle est désinstallée, Windows supprime votre progression avec elle, et OuiLearn ne peut pas vous prévenir à ce moment-là.\n\nLes sauvegardes automatiques enregistrent une copie chaque jour dans le dossier de votre choix, par exemple Documents, qui reste en place quand l’application est supprimée. « Restaurer une sauvegarde », dans les Réglages, récupère tout.</string>
     <string name="store_backup_choose">Choisir un dossier</string>
@@ -976,7 +1000,6 @@
     <string name="gender_comes_back">Ce nom reviendra plus tard dans la série.</string>
     <string name="gender_to_review">À revoir</string>
     <string name="gender_empty">Aucun nom ne correspond encore à vos niveaux. Ajoutez-en dans les réglages.</string>
-    <string name="gender_lesson">Terminaisons et exceptions</string>
     <!-- Looking up a word selected or shared in another app, launcher shortcuts and the widget -->
     <string name="lookup_title">Rechercher</string>
     <string name="browse_add_own">Créer ma carte pour « %1$s »</string>
@@ -999,9 +1022,9 @@
     <string name="browse_filter_type_help">Les expressions sont des tournures toutes faites, expressions idiomatiques comprises (tout de suite ; poser un lapin, ne pas venir au rendez-vous). Les constructions sont des structures avec une case à remplir (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant). Choisissez-en plusieurs pour les voir ensemble.</string>
     <string name="browse_filter_region">Propre à une région</string>
     <plurals name="browse_result_count">
-        <item quantity="one">%1$d résultat</item>
-        <item quantity="many">%1$d résultats</item>
-        <item quantity="other">%1$d résultats</item>
+        <item quantity="one">%1$s résultat</item>
+        <item quantity="many">%1$s résultats</item>
+        <item quantity="other">%1$s résultats</item>
     </plurals>
     <string name="shortcut_study">Réviser</string>
     <string name="shortcut_study_long">Commencer à réviser</string>
@@ -1025,8 +1048,6 @@
         <item quantity="many">%1$d jours de révision</item>
         <item quantity="other">%1$d jours de révision</item>
     </plurals>
-    <string name="stats_less">Moins</string>
-    <string name="stats_more">Plus</string>
     <string name="stats_prev_month">Mois précédent</string>
     <string name="stats_next_month">Mois suivant</string>
     <string name="stats_calendar_studied">Révisé</string>
@@ -1229,7 +1250,7 @@
     <string name="info_lessons_title">Leçons</string>
     <string name="info_lessons_body">Chaque leçon porte sur quelque chose que vous voudrez savoir dire. Lisez l’idée et les exemples, écoutez-les, puis entraînez-vous. Celles qui correspondent à votre niveau et aux mots que vous connaissez déjà sont choisies pour vous, mais toutes sont ouvertes. Touchez un mot dans un exemple pour voir ce qu’il veut dire et l’ajouter à vos nouvelles cartes. « Pour s’entraîner », après les exemples, ouvre la conjugaison aux temps de la leçon, « Le ou la ? », un entraînement qui commence par les expressions de la leçon ou les mots d’un thème, sans changer vos choix.</string>
     <string name="info_situations_title">Situations</string>
-    <string name="info_situations_body">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Touchez une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice vous demande de choisir celle qui convient à votre interlocuteur.</string>
+    <string name="info_situations_body">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Touchez une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
     <string name="info_reading_title">Lecture</string>
     <string name="info_reading_body">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient la page où vous en êtes. Touchez un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
     <string name="info_easier_title">Mots plus faciles</string>
@@ -1544,7 +1565,7 @@
     <string name="reminder_times_hint_click">Cliquez sur une heure pour la modifier, ou ajoutez-en une autre</string>
     <string name="tour_grading_body_click">Retrouvez la réponse, cliquez sur Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sous chaque bouton indique quand la carte revient.</string>
     <string name="tour_learn_body_click">Des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit, des leçons de A1 à C2 et des expressions pour des situations réelles.\n\nCliquez sur un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
-    <string name="tour_states_body_click">Cherchez n’importe quel mot en français ou en anglais, ou cliquez sur + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nNe plus afficher : mise de côté jusqu’à ce que vous la repreniez.</string>
+    <string name="tour_states_body_click">Cherchez n’importe quel mot en français ou en anglais, ou cliquez sur + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_settings_body_click">Changez votre niveau, votre rythme, les couleurs, les sons et les rappels, sauvegardez votre progression ou revoyez cette visite.\n\nLe menu Aller et ses raccourcis permettent de changer de page.</string>
     <string name="stats_hard_help_click">Oubliés au moins deux fois ces 30 derniers jours. Cliquez sur l’un d’eux pour le revoir.</string>
     <string name="lesson_tap_hint_click">Cliquez sur un mot français pour voir ce qu’il veut dire.</string>
@@ -1552,7 +1573,7 @@
     <string name="settings_lesson_translations_help_click">Désactivée, l’anglais reste caché jusqu’à ce que vous cliquiez sur « Voir l’anglais », pour essayer de comprendre le français d’abord.</string>
     <string name="settings_mark_words_summary_click">Un trait pointillé sous les mots de votre niveau ou au-dessus que vous n’avez pas encore appris, dans les leçons, les situations et les lectures. Cliquez sur un mot pour voir ce qu’il veut dire.</string>
     <string name="info_lessons_body_click">Chaque leçon porte sur quelque chose que vous voudrez savoir dire. Lisez l’idée et les exemples, écoutez-les, puis entraînez-vous. Celles qui correspondent à votre niveau et aux mots que vous connaissez déjà sont choisies pour vous, mais toutes sont ouvertes. Cliquez sur un mot dans un exemple pour voir ce qu’il veut dire et l’ajouter à vos nouvelles cartes. « Pour s’entraîner », après les exemples, ouvre la conjugaison aux temps de la leçon, « Le ou la ? », un entraînement qui commence par les expressions de la leçon ou les mots d’un thème, sans changer vos choix.</string>
-    <string name="info_situations_body_click">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Cliquez sur une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice vous demande de choisir celle qui convient à votre interlocuteur.</string>
+    <string name="info_situations_body_click">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Cliquez sur une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
     <string name="info_reading_body_click">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient la page où vous en êtes. Cliquez sur un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
     <string name="reading_intro_click">Des récits, des poèmes, des discours et des lois par niveau, des adaptations en français simple aux originaux. Choisissez un niveau, cherchez ou filtrez, et cliquez sur un mot pour voir ce qu’il veut dire.</string>
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>

@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import app.ouilearn.data.AutoBackupSchedule
 import app.ouilearn.data.Settings
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -19,6 +20,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runTest
@@ -71,6 +73,26 @@ class SchedulesTest {
     }
 
     @Test
+    fun aClockSetAheadAndBackDoesNotLeaveTheReminderADayTheClockOnceShowed() = runTest {
+        var clock = LocalDateTime.of(2027, 12, 16, 12, 0)
+        val waiting = async { DesktopReminders.waitUntil(LocalDateTime.of(2027, 12, 16, 19, 0)) { clock } }
+        advanceTimeBy(DesktopReminders.CHECK_MS / 2)
+        clock = LocalDateTime.of(2026, 12, 16, 12, 0)
+        advanceTimeBy(DesktopReminders.CHECK_MS)
+        assertTrue(waiting.isCompleted)
+        assertFalse(waiting.await())
+    }
+
+    /** With one reminder a day, the next is 24 hours away, or 25 across the night the clocks go back. */
+    @Test
+    fun aWholeDayIsNotTooLongToWait() = runTest {
+        val waiting = async { DesktopReminders.waitUntil(LocalDateTime.of(2026, 11, 2, 1, 0)) { LocalDateTime.of(2026, 11, 1, 0, 0) } }
+        advanceTimeBy(DesktopReminders.CHECK_MS * 3)
+        assertFalse(waiting.isCompleted)
+        waiting.cancel()
+    }
+
+    @Test
     fun backupsKeepTheNewestSevenAndNothingElseIsTouched() {
         val names = (1..9).map { DesktopBackups.fileName(LocalDate.of(2026, 12, it)) } + listOf("notes.txt", "ouilearn-2026-12-01.ouilearn")
         assertEquals("ouilearn-auto-2026-12-01.ouilearn", names.first())
@@ -78,5 +100,16 @@ class SchedulesTest {
             listOf("ouilearn-auto-2026-12-01.ouilearn", "ouilearn-auto-2026-12-02.ouilearn"),
             DesktopBackups.outdated(names.shuffled()),
         )
+    }
+
+    /** Seven backups dated a year ahead must not push out each new one as soon as it is written. */
+    @Test
+    fun backupsMadeWithTheClockSetAheadGoFirst() {
+        val today = kotlinx.datetime.LocalDate(2026, 12, 21)
+        val ahead = (1..7).map { DesktopBackups.fileName(LocalDate.of(2027, 12, it)) }
+        assertEquals(ahead.take(1), AutoBackupSchedule.outdated(ahead + DesktopBackups.fileName(LocalDate.of(2026, 12, 21)), today))
+        // Tomorrow's date is no mistake: it comes from a time zone further east.
+        val days = (15..22).map { DesktopBackups.fileName(LocalDate.of(2026, 12, it)) }
+        assertEquals(days.take(1), AutoBackupSchedule.outdated(days, today))
     }
 }

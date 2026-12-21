@@ -34,4 +34,12 @@ class SentenceDiffTest {
         assertEquals(emptyList(), marked(SentenceDiff.expected("tu aimes le cinéma", "Tu aimes le cinéma ?")))
         assertEquals(listOf("cinema"), marked(SentenceDiff.typed("tu aimes le cinema", "Tu aimes le cinéma ?")))
     }
+
+    @Test
+    fun wordsAreSplitAtAnySpaceAndCompareHoweverTheirAccentsWereTyped() {
+        // A Mac types a no-break space with Option and space, and the French keyboard puts one before « ? ».
+        assertEquals(listOf("vas"), marked(SentenceDiff.typed("Où\u00A0est-ce\u00A0que\u00A0tu\u00A0vas", "Où est-ce que tu iras ?")))
+        assertEquals(emptyList(), marked(SentenceDiff.typed("Ou\u0300 sont les toilettes\u202F?", "Où sont les toilettes ?")))
+        assertEquals(emptyList(), marked(SentenceDiff.typed("Où sont les toilettes ?\u200B", "Où sont les toilettes ?")))
+    }
 }

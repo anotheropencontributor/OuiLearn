@@ -294,13 +294,14 @@ internal fun StudyFolder(
         AnswerMode.entries,
         { stringResource(if (it == AnswerMode.Flip) Res.string.answer_flip else Res.string.answer_type) },
     ) { m -> vm.update { it.copy(answerMode = m) } }
+    // Shown when cards are flipped too: lessons, mistakes, and the trainers have typed answers of their own.
+    SwitchRow(
+        stringResource(Res.string.settings_strict_accents),
+        s.strictAccents,
+        { v -> vm.update { it.copy(strictAccents = v) } },
+        stringResource(Res.string.settings_strict_accents_help),
+    )
     if (s.answerMode == AnswerMode.Type) {
-        SwitchRow(
-            stringResource(Res.string.settings_strict_accents),
-            s.strictAccents,
-            { v -> vm.update { it.copy(strictAccents = v) } },
-            stringResource(Res.string.settings_strict_accents_help),
-        )
         SwitchRow(
             stringResource(Res.string.settings_gender_typing),
             s.genderWhenTyping,

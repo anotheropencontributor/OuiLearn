@@ -73,6 +73,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.ouilearn.core.text.plainCharacters
 import app.ouilearn.core.text.stripAccents
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
@@ -100,7 +101,7 @@ class SettingsFilter(val query: String, val folder: String, private val match: S
     }
 
     companion object {
-        fun normalize(text: String): String = stripAccents(text.lowercase()).replace('’', '\'')
+        fun normalize(text: String): String = stripAccents(plainCharacters(text).lowercase())
     }
 }
 

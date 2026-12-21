@@ -13,6 +13,7 @@ package app.ouilearn.core.mistakes
 
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
+import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.Practice
 import kotlinx.serialization.Serializable
@@ -64,13 +65,23 @@ object Mistakes {
 
     fun parse(text: String): MistakeFile = json.decodeFromString(MistakeFile.serializer(), text)
 
-    fun check(drill: Drill, given: String): DrillResult {
+    /**
+     * A typed answer, with accents counted as in study: a missing one is a slip unless [strictAccents],
+     * « oe » for « œ » is one even then, and one that makes another word (« ou » for « où ») is wrong.
+     */
+    fun check(drill: Drill, input: String, strictAccents: Boolean = false): DrillResult {
         val options = listOf(drill.answer) + drill.accept
+        val given = AnswerChecker.tidy(input)
         val strict = clean(given, accents = true)
         if (options.any { ReformSpelling.same(strict, clean(it, accents = true)) }) return DrillResult.Correct
         val loose = clean(given, accents = false)
-        if (options.any { clean(it, accents = false) == loose }) return DrillResult.AccentSlip
-        return DrillResult.Wrong
+        val verdicts = options.filter { clean(it, accents = false) == loose }
+            .map { AnswerChecker.accentVerdict(strict, clean(it, accents = true), strictAccents) }
+        return when {
+            Verdict.Correct in verdicts -> DrillResult.Correct
+            Verdict.CorrectWithAccentSlip in verdicts -> DrillResult.AccentSlip
+            else -> DrillResult.Wrong
+        }
     }
 
     private val punctuation = Regex("[«»\"“”.!?,;:—–…-]")

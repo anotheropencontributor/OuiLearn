@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
@@ -161,8 +162,10 @@ fun ReportButton(
     var open by rememberSaveable { mutableStateOf(false) }
     val label = stringResource(dialogTitle)
     BarButton(label, "flag", onClick = { open = true }) {
-        IconButton(onClick = { open = true }) {
-            Icon(Icons.Outlined.Flag, contentDescription = label)
+        Tip(label) {
+            IconButton(onClick = { open = true }) {
+                Icon(Icons.Outlined.Flag, contentDescription = label)
+            }
         }
     }
     if (open) {

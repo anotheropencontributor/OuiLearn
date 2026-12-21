@@ -31,7 +31,6 @@ import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.key_cmd
 import app.ouilearn.ui.res.key_ctrl
-import app.ouilearn.ui.theme.TypeScale
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -93,5 +92,5 @@ fun ShortcutHint(
     color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 ) {
     if (!LocalShowShortcuts.current) return
-    Text(keys, style = TypeScale.Small, color = color, modifier = modifier)
+    Text(keys, style = MaterialTheme.typography.labelMedium, color = color, modifier = modifier)
 }

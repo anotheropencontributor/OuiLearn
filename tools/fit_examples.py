@@ -69,6 +69,31 @@ DROP = {
 # adjective, on « désoler »), had none for the meaning shown, or had a slip in the French. They
 # replace the card's examples and must fit it like any other.
 OWN_EXAMPLES = {
+    # The first cards a new learner meets: a sentence they can read, about nothing grim.
+    "lx-etre-verb": [
+        {"fr": "Elle est française.", "en": "She is French."},
+        {"fr": "Nous sommes à la maison.", "en": "We are at home."},
+    ],
+    "lx-dire-verb": [
+        {"fr": "Elle dit toujours la vérité.", "en": "She always tells the truth."},
+        {"fr": "Il lui a dit de partir.", "en": "He told him to go away."},
+    ],
+    "lx-vouloir-verb": [
+        {"fr": "Tu veux un café ?", "en": "Do you want a coffee?"},
+        {"fr": "Je veux voir le soleil.", "en": "I want to see the sun."},
+    ],
+    "lx-penser-verb": [
+        {"fr": "Qu'est-ce que tu en penses ?", "en": "What do you think?"},
+        {"fr": "Je pense souvent à elle.", "en": "I often think about her."},
+    ],
+    "lx-laisser-verb": [
+        {"fr": "Tu peux laisser ton sac ici.", "en": "You can leave your bag here."},
+        {"fr": "Laisse-moi t'aider.", "en": "Let me help you."},
+    ],
+    "lx-quand-adv": [
+        {"fr": "Quand pars-tu ?", "en": "When are you leaving?"},
+        {"fr": "Je ne sais pas quand il arrive.", "en": "I don't know when he's arriving."},
+    ],
     "lx-desoler-verb": [
         {"fr": "Cette nouvelle me désole.", "en": "This news upsets me."},
         {"fr": "Ne te désole pas pour si peu.", "en": "Don't get upset over so little."},

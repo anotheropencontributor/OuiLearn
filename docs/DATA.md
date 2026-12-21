@@ -40,7 +40,7 @@ The bundled entries and topic links are not learner data and are never backed up
 
 Cards that are new, unflagged, and without a priority are left out of backups, since that is how every card starts.
 
-Android's device backup takes the database file whole, with the decks in it as well as the progress. That is about 15 MB after install (about 18 MB with listening cards on), plus about 105 bytes for each review. Android stops backing up an app whose data passes 25 MB, and it doesn't tell the learner. So the "Yes" in the last column holds up to about 100,000 reviews (about 75,000 with listening cards on). On Android, Settings says so beside **Automatic backups**. The app's own backup files have no such limit, because they hold progress only.
+Android's device backup takes the database file whole, with the decks in it as well as the progress. That is about 15 MB after install (about 18 MB with listening cards on), plus about 105 bytes for each review. Android stops backing up an app whose data passes 25 MB, and it doesn't tell the learner. So the "Yes" in the last column holds up to about 100,000 reviews (about 75,000 with listening cards on). At the default 15 new cards a day, that is a little under two years of daily study; at 30 a day, about one. On Android, Settings says so beside **Automatic backups**. The app's own backup files have no such limit, because they hold progress only.
 
 ## Desktop
 
@@ -162,6 +162,7 @@ Settings go into backups under their DataStore keys (`new_per_day`, `region`, `l
 - Readers from 1.1.0 take the JSON both gzipped and plain. Versions before 1.1.0 refuse a gzipped file, either as not a backup or as one made by a newer version.
 - **Compress backups** (`compress_backups`) is on by default. With it off, exports and automatic backups alike are plain JSON, which any version restores and any text editor opens. Encrypted backups are compressed whatever the setting says.
 - Readers accept up to 256 MB of JSON (`BackupFile.MAX_JSON_BYTES`), as a file or once decompressed. At about 140 bytes a review, that is well over a million reviews.
+- On Android and the desktop, the JSON is written straight into the file and read as it is unpacked, never held as one string, so a phone with little memory can back up and restore years of reviews. A restore writes the cards and reviews 500 at a time, still in one transaction.
 - A byte-order mark in front of the JSON, which some text editors add when they save a file again, is skipped.
 - A file is told from a backup by its first bytes (`BackupFile.looksLikeBackup`) before any more of it is read, and anything else is refused as not a backup. A gzipped file passes that test whatever it holds, so it is checked again once its first bytes are unpacked (`BackupFile.looksLikeJson`), before the rest of it is.
 - An export that has been asked for is finished even when the screen that asked closes, so the chosen file is never left empty.
@@ -256,7 +257,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `IdUpdaterTest` (app) | Progress moves from renamed IDs, chains included, and merges as above |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `BackupFormatTest` (core) | Backups from every version load, also behind a byte-order mark, and so do the encrypted layout and gzipped and compressed backups. Newer fields are skipped, and a newer format is refused |
-| `BackupManagerTest` (data) | A restore brings back everything and wipes the password, even when it fails. An export finishes when its screen closes. Also **Compress backups** on and off, what counts as progress, and the setting names in backups |
+| `BackupManagerTest` (data) | A restore brings back everything and wipes the password, even when it fails. An export finishes when its screen closes, and a long history restores quickly while a screen is open. Also **Compress backups** on and off, what counts as progress, and the setting names in backups |
 | `DesktopBackupsTest` (desktop) | An app with nothing studied leaves the automatic backups in its folder alone |
 | `PathFilesTest` (desktop) | A file is written whole, and a write that fails leaves the older file as it was |
 | `ProgressMoveTest` (app) | Lesson scores, missed genders, and practice counts from the preferences files arrive whole in the database, once |

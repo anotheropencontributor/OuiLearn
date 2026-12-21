@@ -196,11 +196,11 @@ object Lessons {
 
     fun parse(text: String): LessonFile = json.decodeFromString(LessonFile.serializer(), text)
 
-    fun check(exercise: Exercise, given: String): DrillResult =
+    fun check(exercise: Exercise, given: String, strictAccents: Boolean = false): DrillResult =
         if (exercise.isChoice) {
             if (given == exercise.answer) DrillResult.Correct else DrillResult.Wrong
         } else {
-            Mistakes.check(Drill(prompt = exercise.en, answer = exercise.answer, accept = exercise.accept), given)
+            Mistakes.check(Drill(prompt = exercise.en, answer = exercise.answer, accept = exercise.accept), given, strictAccents)
         }
 
     /** From B1, a learner can type the missing word of a gap instead of picking it (setting "Type the gaps"). */
@@ -209,9 +209,9 @@ object Lessons {
     fun typesGap(exercise: Exercise, level: Level, typedGaps: Boolean): Boolean =
         typedGaps && exercise.type == ExerciseType.Gap && level >= TYPED_GAPS_FROM
 
-    /** A typed gap: case, spacing and punctuation don't count; a missing accent is a slip. */
-    fun checkTyped(exercise: Exercise, given: String): DrillResult =
-        Mistakes.check(Drill(prompt = exercise.en, answer = exercise.answer), given)
+    /** A typed gap: case, spacing and punctuation don't count; a missing accent is a slip unless [strictAccents]. */
+    fun checkTyped(exercise: Exercise, given: String, strictAccents: Boolean = false): DrillResult =
+        Mistakes.check(Drill(prompt = exercise.en, answer = exercise.answer), given, strictAccents)
 
     private val closing = Regex("""\s*([?!.…]+)$""")
     private val whitespace = Regex("""\s+""")

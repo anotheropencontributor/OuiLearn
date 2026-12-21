@@ -3,15 +3,14 @@
 <resources>
     <string name="study_practice_empty">This topic has no words to practice in the regions you study.</string>
     <plurals name="study_practice_done_body">
-        <item quantity="one">You practiced %1$d card. It didn’t count as a review, so when it comes up again stays the same.</item>
-        <item quantity="other">You practiced %1$d cards. They didn’t count as reviews, so when they come up again stays the same.</item>
+        <item quantity="one">You practiced %1$d card. It didn’t count as a review, so its next review date stays the same.</item>
+        <item quantity="other">You practiced %1$d cards. They didn’t count as reviews, so their next review dates stay the same.</item>
     </plurals>
     <string name="about_summary">Licenses, sources and credits</string>
     <string name="about_content_body">Cards, lessons and translations are shared under CC BY-SA 4.0. The expressions, idioms, situations and lessons, and the simple retellings and everyday texts in Reading, were written for OuiLearn. The original texts in Reading are in the public domain, copied from the printed edition named under each one as transcribed on French Wikisource. There are two exceptions: the French Constitution, from Légifrance, is reused under the License Ouverte 2.0, and the Canadian Charter of Rights and Freedoms is reproduced in both its official languages under Canada’s Reproduction of Federal Law Order. The frequency word list combines Lexique 4.15 with glosses and examples from Wiktionary, and the word forms that let you tap any word in a sentence come from Lexique 4.15 too. Corrections are very welcome.</string>
     <string name="about_credit_sounds">Sound effects, synthesized for OuiLearn by tools/make_sounds.py</string>
     <string name="onboarding_step_customize">Customize more</string>
     <string name="onboarding_topics_help">Pick the areas you need French for. Their words join your new cards, and you can practice each one on its own. Change this any time under Topics.</string>
-    <string name="onboarding_practice">How do you want to practice?</string>
     <string name="onboarding_both_summary">Recognize words and produce them</string>
     <string name="tour_settings_body">Change your level, pace, colors, sounds and reminders, back up your progress or replay this tour.\n\nSwipe sideways to move between tabs.</string>
     <string name="tour_settings_body_tap">Change your level, pace, colors, sounds and reminders, back up your progress or replay this tour.</string>

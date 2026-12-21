@@ -16,6 +16,7 @@ import app.ouilearn.core.answer.WordKind
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
@@ -36,6 +37,8 @@ import app.ouilearn.core.text.Inflections
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordForms
 import app.ouilearn.core.text.WordMarker
+import app.ouilearn.core.text.composeAccents
+import app.ouilearn.data.db.EntryEntity
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
@@ -337,6 +340,38 @@ class DeckRepository(
     suspend fun allGenderWords(settings: Settings): List<GenderQuestion> =
         genderWords(settings.copy(levels = Level.entries.toSet()))
 
+    /**
+     * The card for each of [terms] as a noun of one gender, for a learner in [region]. « Le moule »
+     * and « la moule » are two words, and the decks may teach only one. A card that teaches both, like
+     * tour (a turn, a tower), stands for either. The learner's own cards count after the decks' ones.
+     */
+    suspend fun nounCards(terms: Collection<String>, region: Region): Map<Pair<String, NounGender>, String> =
+        withContext(Dispatchers.Default) {
+            val cards = terms.distinct().chunked(QUERY_CHUNK)
+                .flatMap { db.entries().withTerms(it) }
+                .sortedBy { it.custom }
+                .map { decode(it.json) }
+                .filter { it.type == EntryType.Word && !it.unlisted }
+            buildMap {
+                for (card in cards) {
+                    val gender = when (card.genderFor(region)) {
+                        Gender.Masculine -> NounGender.Masculine
+                        Gender.Feminine -> NounGender.Feminine
+                        else -> continue
+                    }
+                    val noun = card.term to gender
+                    if (noun !in this) put(noun, card.id)
+                }
+                for (card in cards) {
+                    if (card.genderFor(region) != Gender.Both) continue
+                    for (gender in NounGender.entries) {
+                        val noun = card.term to gender
+                        if (noun !in this) put(noun, card.id)
+                    }
+                }
+            }
+        }
+
     /** Decoding thousands of entries takes a moment, so the last list is kept until the decks change. */
     @Volatile
     private var genderWordsCache: Pair<String, List<GenderQuestion>>? = null
@@ -438,12 +473,25 @@ class DeckRepository(
     suspend fun isCustom(id: String) = db.entries().get(id)?.custom == true
 
     /** The id of the learner's own card spelled [term], if they made one (from a grammar word, say). */
-    suspend fun customIdForTerm(term: String): String? =
-        db.entries().custom().firstOrNull { it.term.equals(term.trim(), ignoreCase = true) }?.id
+    suspend fun customIdForTerm(term: String): String? {
+        val wanted = composeAccents(term.trim())
+        return db.entries().custom().firstOrNull { composeAccents(it.term).equals(wanted, ignoreCase = true) }?.id
+    }
 
+    /**
+     * Saves one of the learner's own cards. Its text is kept with each accent joined to its letter, as
+     * the decks write it, so it sorts and is found like their words: a word pasted from a PDF on a Mac
+     * can come with its accents apart.
+     */
     suspend fun saveCustom(entry: Entry): String {
         val id = entry.id.ifBlank { CUSTOM_PREFIX + Uuid.random().toString() }
-        val saved = entry.copy(id = id)
+        val saved = entry.copy(
+            id = id,
+            term = composeAccents(entry.term),
+            en = entry.en.map(::composeAccents),
+            examples = entry.examples.map { it.copy(fr = composeAccents(it.fr), en = composeAccents(it.en)) },
+            notes = entry.notes?.let(::composeAccents),
+        )
         val listening = settings.current().listeningCards
         withContext(NonCancellable) {
             db.writeTransaction {
@@ -455,6 +503,24 @@ class DeckRepository(
         // A card made from a tapped word is found in texts opened from now on.
         invalidateCaches()
         return id
+    }
+
+    /**
+     * Brings the search text stored with each of the learner's own cards up to date. It is written when
+     * the card is saved, so a version that normalises text another way wouldn't find older cards by it.
+     * Bundled cards get theirs again with each deck. Runs on every start, so it only takes the
+     * database's write lock when a card needs it.
+     */
+    suspend fun refreshCustomSearchTexts() = withContext(Dispatchers.IO) {
+        if (staleCustomRows().isEmpty()) return@withContext
+        // Read again inside the transaction, so a card edited meanwhile isn't put back.
+        db.writeTransaction { db.entries().upsert(staleCustomRows()) }
+        invalidateCaches()
+    }
+
+    private suspend fun staleCustomRows(): List<EntryEntity> = db.entries().customByPrefix().mapNotNull { row ->
+        val current = searchText(DeckParser.decodeEntry(row.json))
+        if (current == row.searchText) null else row.copy(searchText = current)
     }
 
     /** Forgets what was worked out from the cards, after a restore or a reset replaced them. */

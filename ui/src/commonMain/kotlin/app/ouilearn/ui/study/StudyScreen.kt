@@ -114,10 +114,12 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
@@ -162,6 +164,7 @@ import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.Panel
@@ -190,6 +193,7 @@ import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.rememberEntrance
+import app.ouilearn.ui.components.spokenInterval
 import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.components.tabletScreen
 import app.ouilearn.ui.components.rememberHaptics
@@ -217,6 +221,8 @@ import app.ouilearn.ui.res.celebrate_streak
 import app.ouilearn.ui.res.flag_ignored_action
 import app.ouilearn.ui.res.flag_mastered_action
 import app.ouilearn.ui.res.flag_shaky_action
+import app.ouilearn.ui.res.rate_spoken
+import app.ouilearn.ui.res.rate_suggested
 import app.ouilearn.ui.res.word_copy_french
 import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.res.mistakes_you_answered
@@ -292,7 +298,6 @@ import app.ouilearn.ui.res.verdict_wrong_accents
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.theme.TypeScale
 import app.ouilearn.ui.theme.animSpring
 import app.ouilearn.ui.theme.screenSpring
 import kotlinx.coroutines.delay
@@ -373,7 +378,7 @@ private fun StudyPage(
 
     PageScaffold(
         topBar = { Column {
-            val left = pluralStringResource(Res.plurals.cards_left, state.remaining, state.remaining)
+            val left = pluralStringResource(Res.plurals.cards_left, state.remaining, grouped(state.remaining))
             // With the switch below the bar, the mode is already on screen.
             val prefix = if (state.practice) stringResource(Res.string.study_mode_practice) else if (switchShown) null else when (mode) {
                 app.ouilearn.data.StudyMode.ReviewsOnly -> stringResource(Res.string.study_mode_reviews)
@@ -682,7 +687,7 @@ private fun ColumnScope.StudyOverview(
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            pluralStringResource(Res.plurals.cards_left, left, left),
+                            pluralStringResource(Res.plurals.cards_left, left, grouped(left)),
                             style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.weight(1f),
                         )
@@ -720,9 +725,9 @@ private fun ColumnScope.StudyOverview(
         val goal = dailyGoal.coerceAtLeast(1)
         val met = goalDay.streak.goalMetToday
         val streak = goalDay.streak.current
-        val days = if (streak > 0) pluralStringResource(Res.plurals.celebrate_streak, streak, streak) else null
+        val days = if (streak > 0) pluralStringResource(Res.plurals.celebrate_streak, streak, grouped(streak)) else null
         val note = if (met) listOfNotNull(stringResource(Res.string.today_goal_met), days.takeIf { streak > 1 }).joinToString(" · ") else days
-        val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, goalDay.reviewedToday, goal)
+        val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(goalDay.reviewedToday), grouped(goal))
         OverviewProgress(
             goalDay.reviewedToday.toFloat() / goal,
             // Folded, the heading that says what the count is for has gone, so the line says it.
@@ -772,8 +777,8 @@ private fun CelebrationBanner(c: Celebration, left: Int, onDismiss: () -> Unit, 
             Text(stringResource(Res.string.celebrate_goal), style = MaterialTheme.typography.titleMedium)
             if (c.streak > 1) {
                 Text(
-                    if (c.record) stringResource(Res.string.celebrate_record) + " · " + pluralStringResource(Res.plurals.celebrate_streak, c.streak, c.streak)
-                    else pluralStringResource(Res.plurals.celebrate_streak, c.streak, c.streak),
+                    if (c.record) stringResource(Res.string.celebrate_record) + " · " + pluralStringResource(Res.plurals.celebrate_streak, c.streak, grouped(c.streak))
+                    else pluralStringResource(Res.plurals.celebrate_streak, c.streak, grouped(c.streak)),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
@@ -826,11 +831,11 @@ private fun GoalPanel(today: TodayProgress, dailyGoal: Int, modifier: Modifier =
     val met = today.streak.goalMetToday
     val streak = today.streak.current
     val text = when {
-        met && streak > 1 -> stringResource(Res.string.today_goal_met) + " · " + pluralStringResource(Res.plurals.celebrate_streak, streak, streak)
+        met && streak > 1 -> stringResource(Res.string.today_goal_met) + " · " + pluralStringResource(Res.plurals.celebrate_streak, streak, grouped(streak))
         met -> stringResource(Res.string.today_goal_met)
-        else -> (goal - today.reviewedToday).coerceAtLeast(1).let { pluralStringResource(Res.plurals.today_goal_left, it, it) }
+        else -> (goal - today.reviewedToday).coerceAtLeast(1).let { pluralStringResource(Res.plurals.today_goal_left, it, grouped(it)) }
     }
-    val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, today.reviewedToday, goal)
+    val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(today.reviewedToday), grouped(goal))
     Panel(modifier.widthIn(max = END_WIDTH).fillMaxWidth()) {
         Column(Modifier.padding(horizontal = Spacing.l, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -842,7 +847,7 @@ private fun GoalPanel(today: TodayProgress, dailyGoal: Int, modifier: Modifier =
                 )
                 Spacer(Modifier.width(Spacing.s))
                 // Announced, as the banner is during a session.
-                Text(text, style = TypeScale.Strong, modifier = if (met) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier)
+                Text(text, style = MaterialTheme.typography.titleSmall, modifier = if (met) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier)
             }
             LinearProgressIndicator(
                 progress = springProgress(today.reviewedToday.toFloat() / goal),
@@ -1016,7 +1021,7 @@ private fun Finished(
                         practice && reviewed == 0 -> stringResource(Res.string.study_practice_empty)
                         practice -> pluralStringResource(Res.plurals.study_practice_done_body, reviewed, reviewed)
                         reviewed == 0 -> stringResource(Res.string.study_nothing_due)
-                        else -> pluralStringResource(Res.plurals.study_done_body, reviewed, reviewed)
+                        else -> pluralStringResource(Res.plurals.study_done_body, reviewed, grouped(reviewed))
                     },
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
@@ -1309,7 +1314,7 @@ private fun ListeningPrompt(
         // Hearing « vert », the learner may have thought of « verre »: the answer names the others.
         if (revealed && soundsLike != null && soundsLike.like.isNotEmpty()) {
             Text(
-                stringResource(Res.string.study_sounds_like, soundsLike.like.joinToString(", ")),
+                stringResource(Res.string.study_sounds_like, soundsLike.like.map { fr(it) }.joinToString(", ")),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -1541,8 +1546,8 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
         Verdict.WrongGender, Verdict.Wrong -> Rating.Again
     }
     val keys = LocalShowShortcuts.current
-    val labels = Rating.entries.map { rating ->
-        val label = stringResource(
+    val names = Rating.entries.map { rating ->
+        stringResource(
             when (rating) {
                 Rating.Again -> Res.string.rate_again
                 Rating.Hard -> Res.string.rate_hard
@@ -1550,8 +1555,14 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                 Rating.Easy -> Res.string.rate_easy
             },
         )
-        if (keys) "${rating.grade}  $label" else label
     }
+    val labels = Rating.entries.map { rating -> if (keys) "${rating.grade}  ${names[rating.ordinal]}" else names[rating.ordinal] }
+    // What a screen reader says for each button: the interval in words, not "3 d", and no key number.
+    val spoken = Rating.entries.map { rating ->
+        val interval = state.intervals[rating]?.takeIf { state.settings.showIntervals }
+        if (interval == null) names[rating.ordinal] else stringResource(Res.string.rate_spoken, names[rating.ordinal], spokenInterval(interval))
+    }
+    val suggestedLabel = stringResource(Res.string.rate_suggested)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         // A long label (French, large text) shrinks rather than clips, and the other three shrink
         // with it. At the largest system text sizes the four don't fit side by side even at their
@@ -1568,7 +1579,9 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
             Rating.entries.chunked(inARow).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(RATING_GAP)) {
                     row.forEach { rating ->
-                        val colors = if (rating == suggested || (suggested == null && rating == Rating.Good)) {
+                        // The colour shows which rating the typed answer suggests; a screen reader is told in words.
+                        val isSuggested = rating == suggested
+                        val colors = if (isSuggested || (suggested == null && rating == Rating.Good)) {
                             ButtonDefaults.buttonColors()
                         } else if (rating == Rating.Again) {
                             ButtonDefaults.filledTonalButtonColors(
@@ -1582,10 +1595,15 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                             onClick = { onRate(rating) },
                             shapes = pressShapes(),
                             colors = colors,
-                            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
+                            modifier = Modifier.weight(1f).heightIn(min = 56.dp).semantics {
+                                if (isSuggested) stateDescription = suggestedLabel
+                            },
                             contentPadding = padding,
                         ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.clearAndSetSemantics { contentDescription = spoken[rating.ordinal] },
+                            ) {
                                 Text(labels[rating.ordinal], fontSize = labelSize, maxLines = 1)
                                 if (state.settings.showIntervals) {
                                     state.intervals[rating]?.let {

@@ -143,6 +143,7 @@ import app.ouilearn.ui.res.reading_next_up
 import app.ouilearn.ui.res.reading_no_match
 import app.ouilearn.ui.res.reading_page_of
 import app.ouilearn.ui.res.reading_pages
+import app.ouilearn.ui.res.reading_read
 import app.ouilearn.ui.res.reading_search
 import app.ouilearn.ui.res.reading_search_every_level
 import app.ouilearn.ui.res.reading_sort
@@ -170,7 +171,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-data class ReadingListUi(val texts: List<ReadingText> = emptyList(), val level: Level = Level.A1)
+data class ReadingListUi(val texts: List<ReadingText> = emptyList(), val level: Level = Level.A1, val region: Region = Region.France)
 
 class ReadingListViewModel(
     private val content: ContentRepository,
@@ -182,8 +183,8 @@ class ReadingListViewModel(
     init {
         viewModelScope.launch {
             val texts = content.reading().texts
-            settingsRepo.settings.map { it.startLevel }.distinctUntilChanged().collect { level ->
-                _state.value = ReadingListUi(texts, level)
+            settingsRepo.settings.map { it.startLevel to it.region }.distinctUntilChanged().collect { (level, region) ->
+                _state.value = ReadingListUi(texts, level, region)
             }
         }
     }
@@ -216,7 +217,7 @@ fun ReadingList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
     val shown = remember(ui.texts, filter, read) { ReadingLibrary.apply(ui.texts, filter, read) }
     val atLevel = remember(ui.texts, shownLevel) { ui.texts.filter { it.level.name == shownLevel } }
     val inProgress = ui.texts.filter { it.id in positions && it.id !in read }
-    val next = ReadingLibrary.next(ui.texts.filter { it.id !in positions }, ui.level, read)
+    val next = ReadingLibrary.next(ui.texts.filter { it.id !in positions }, ui.level, read, ui.region)
     val browsing = query.isBlank() && filter.count == 0
     var filtersOpen by rememberSaveable { mutableStateOf(false) }
 
@@ -572,16 +573,18 @@ internal fun ReadingCard(
             }
             val title = fr(text.title)
             val markLabel = stringResource(if (read) Res.string.reading_mark_unread_named else Res.string.reading_mark_read_named, title)
-            IconToggleButton(
-                checked = read,
-                onCheckedChange = onMarkRead,
-                modifier = Modifier.padding(end = 4.dp).semantics { contentDescription = markLabel },
-            ) {
-                Icon(
-                    if (read) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                    contentDescription = null,
-                    tint = if (read) colors.primary else colors.outline,
-                )
+            Tip(stringResource(Res.string.reading_read)) {
+                IconToggleButton(
+                    checked = read,
+                    onCheckedChange = onMarkRead,
+                    modifier = Modifier.padding(end = 4.dp).semantics { contentDescription = markLabel },
+                ) {
+                    Icon(
+                        if (read) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                        contentDescription = null,
+                        tint = if (read) colors.primary else colors.outline,
+                    )
+                }
             }
         }
     }

@@ -207,6 +207,7 @@ import app.ouilearn.ui.res.settings_english
 import app.ouilearn.ui.res.settings_folder_appearance
 import app.ouilearn.ui.res.settings_haptics
 import app.ouilearn.ui.res.settings_haptics_help
+import app.ouilearn.ui.res.settings_reminder_help_open
 import app.ouilearn.ui.res.settings_sounds
 import app.ouilearn.ui.res.settings_sounds_help
 import app.ouilearn.ui.res.topics_first
@@ -444,7 +445,11 @@ fun OnboardingScreen(onDone: () -> Unit, onTriage: () -> Unit = {}) {
                         Title(stringResource(Res.string.onboarding_pace))
                         Options(Pace.entries, pace, { pace = it }) { p -> stringResource(p.title) to stringResource(p.summary) }
                         Hint(stringResource(Res.string.onboarding_pace_help))
-                        Toggle(stringResource(Res.string.onboarding_remind), remind) { on ->
+                        Toggle(
+                            stringResource(Res.string.onboarding_remind),
+                            remind,
+                            if (container.remindersNeedApp) stringResource(Res.string.settings_reminder_help_open) else null,
+                        ) { on ->
                             if (on && permission.needsAsking()) {
                                 permission.ask()
                             } else {
@@ -655,7 +660,7 @@ private fun StepList(steps: List<String>, step: Int, nextLabel: String, onStep: 
         if (LocalShowShortcuts.current) {
             Column(Modifier.padding(start = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 KeyLine(stringResource(Res.string.key_enter), nextLabel)
-                KeyLine(stringResource(Res.string.key_esc), stringResource(Res.string.action_back))
+                if (step > 0) KeyLine(stringResource(Res.string.key_esc), stringResource(Res.string.action_back))
             }
         }
     }

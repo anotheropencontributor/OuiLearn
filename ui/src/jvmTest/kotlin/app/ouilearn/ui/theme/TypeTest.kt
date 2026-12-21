@@ -51,6 +51,15 @@ class TypeTest {
         }
     }
 
+    /** The five styles name no font, so a screen that used one directly was set in the system's font. */
+    @Test
+    fun screensTakeTheirStylesFromTheTheme() {
+        val direct = File(root, "ui/src/commonMain/kotlin").walk()
+            .filter { it.extension == "kt" && it.name != "Type.kt" && "TypeScale." in it.readText() }
+            .map { it.name }.toList()
+        assertEquals(emptyList(), direct)
+    }
+
     @Test
     fun eachFontFileIsTheWeightItIsNamedFor() {
         val expected = mapOf(

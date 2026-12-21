@@ -81,7 +81,8 @@ object ReminderSchedule {
             val status = if (slot.today) {
                 (today ?: return null).status
             } else {
-                routine.withLinked(settings.dailyGoal, settings.newPerDay).status(emptyMap(), Routine.isoDayOf(slot.day))
+                routine.withLinked(settings.dailyGoal, settings.newPerDay, newLeft = if (progress.newNoneLeft) 0 else Int.MAX_VALUE)
+                    .status(emptyMap(), Routine.isoDayOf(slot.day))
             }
             if (status.routineDay) return status.remaining.takeIf { it.isNotEmpty() }?.let { Says.RoutineLeft(it) }
             if (routine.remindOnRoutineDaysOnly) return null

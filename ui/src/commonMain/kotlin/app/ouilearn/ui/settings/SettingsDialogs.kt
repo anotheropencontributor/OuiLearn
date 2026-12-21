@@ -43,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.answerField
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -52,6 +53,7 @@ import app.ouilearn.ui.res.backup_encrypt
 import app.ouilearn.ui.res.backup_encrypt_help
 import app.ouilearn.ui.res.backup_export
 import app.ouilearn.ui.res.backup_password
+import app.ouilearn.ui.res.backup_password_mismatch
 import app.ouilearn.ui.res.backup_password_repeat
 import app.ouilearn.ui.res.backup_password_short
 import app.ouilearn.ui.res.backup_password_title
@@ -71,6 +73,9 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
     val repeat = remember { TextFieldState() }
     val tooShort = encrypt && password.text.length < 8
     val mismatch = encrypt && !password.text.contentEquals(repeat.text)
+    fun confirm() {
+        if (!tooShort && !mismatch) onConfirm(if (encrypt) password.chars() else null)
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.backup_export)) },
@@ -82,20 +87,26 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
                     if (encrypt) {
                         OutlinedSecureTextField(
                             password,
+                            modifier = Modifier.fillMaxWidth().answerField(encrypt, open = true),
                             label = { Text(stringResource(Res.string.backup_password)) },
                             supportingText = { if (tooShort) Text(stringResource(Res.string.backup_password_short)) },
                         )
                         OutlinedSecureTextField(
                             repeat,
+                            modifier = Modifier.fillMaxWidth(),
                             label = { Text(stringResource(Res.string.backup_password_repeat)) },
                             isError = mismatch && repeat.text.isNotEmpty(),
+                            supportingText = {
+                                if (mismatch && repeat.text.isNotEmpty()) Text(stringResource(Res.string.backup_password_mismatch))
+                            },
+                            onKeyboardAction = { confirm() },
                         )
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(enabled = !tooShort && !mismatch, onClick = { onConfirm(if (encrypt) password.chars() else null) }) {
+            TextButton(enabled = !tooShort && !mismatch, onClick = ::confirm) {
                 Text(stringResource(Res.string.backup_choose_file))
             }
         },
@@ -152,9 +163,11 @@ internal fun PasswordDialog(wrong: Boolean, onDismiss: () -> Unit, onConfirm: (C
         text = {
             OutlinedSecureTextField(
                 password,
+                modifier = Modifier.fillMaxWidth().answerField(wrong, open = true),
                 label = { Text(stringResource(Res.string.backup_password)) },
                 isError = wrong,
                 supportingText = { if (wrong) Text(stringResource(Res.string.backup_wrong_password)) },
+                onKeyboardAction = { if (password.text.isNotEmpty()) onConfirm(password.chars()) },
             )
         },
         confirmButton = {

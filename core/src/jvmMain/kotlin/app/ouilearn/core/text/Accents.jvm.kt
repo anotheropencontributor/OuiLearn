@@ -17,3 +17,5 @@ private val MARKS = Regex("\\p{Mn}+")
 
 actual fun stripAccents(text: String): String =
     MARKS.replace(Normalizer.normalize(text, Normalizer.Form.NFD), "")
+
+actual fun composeAccents(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFC)

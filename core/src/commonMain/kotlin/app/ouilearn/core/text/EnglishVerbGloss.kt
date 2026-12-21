@@ -140,6 +140,9 @@ object EnglishVerbGloss {
         "grind" to Irr("grinds", "ground", "ground"),
         "kneel" to Irr("kneels", "knelt", "knelt"),
         "lay" to Irr("lays", "laid", "laid"),
+        "inlay" to Irr("inlays", "inlaid", "inlaid"),
+        "tread" to Irr("treads", "trod", "trodden"),
+        "sow" to Irr("sows", "sowed", "sown"),
         "lean" to Irr("leans", "leaned", "leaned"),
         "leap" to Irr("leaps", "leaped", "leaped"),
         "seek" to Irr("seeks", "sought", "sought"),
@@ -194,10 +197,16 @@ object EnglishVerbGloss {
         "fulfil" to "fulfilled", "handicap" to "handicapped", "incur" to "incurred", "propel" to "propelled",
         "squat" to "squatted", "unpin" to "unpinned", "unplug" to "unplugged", "yap" to "yapped",
         "zigzag" to "zigzagged", "bivouac" to "bivouacked", "frolic" to "frolicked",
+        "acquit" to "acquitted", "dispel" to "dispelled", "instil" to "instilled", "overlap" to "overlapped",
+        "retransmit" to "retransmitted", "unjam" to "unjammed",
     )
 
     private val SUBJECTS = listOf("I", "you", "he / she / one", "we", "you", "they")
     private val REFL_OBJ = listOf("myself", "yourself", "themselves", "ourselves", "yourselves", "themselves")
+    private val POSSESSIVES = listOf("my", "your", "their", "our", "your", "their")
+
+    /** "one's" in a meaning becomes the subject's own: "to change one's mind", I change my mind. Not "someone's". */
+    private val ONES = Regex("""(?<![A-Za-z])one['’]s\b""")
 
     /**
      * Returns an English translation for the [personIndex]-th line of [tense] given [gloss],
@@ -230,7 +239,8 @@ object EnglishVerbGloss {
         } else {
             REFL_OBJ[idx]
         }
-        val tail = if (tailRaw.isEmpty()) "" else " " + tailRaw.replace("oneself", reflPronoun)
+        val possessive = if (tense == VerbTense.Imperatif) (if (personIndex == 1) "our" else "your") else POSSESSIVES[idx]
+        val tail = if (tailRaw.isEmpty()) "" else " " + tailRaw.replace("oneself", reflPronoun).replace(ONES, possessive)
 
         // Handle English modals "can" and "must" cleanly across compound/future/conditional tenses.
         if (verb == "can") {
@@ -371,7 +381,7 @@ object EnglishVerbGloss {
         val verb = parts[0].lowercase()
         if (verb.isEmpty() || !verb.all { it.isLetter() || it == '-' } || verb == "can" || verb == "must") return emptyList()
         val idx = if (impersonal) 2 else personIndex.coerceIn(0, 5)
-        val tail = parts.getOrNull(1)?.takeIf { it.isNotEmpty() }?.let { " " + it.replace("oneself", REFL_OBJ[idx]) }.orEmpty()
+        val tail = parts.getOrNull(1)?.takeIf { it.isNotEmpty() }?.let { " " + it.replace("oneself", REFL_OBJ[idx]).replace(ONES, POSSESSIVES[idx]) }.orEmpty()
         val untruth = gloss.orEmpty().contains("untrue", ignoreCase = true)
         val isBe = verb == "be"
         val wasWere = if (idx == 0 || idx == 2) "was" else "were"
@@ -450,6 +460,7 @@ object EnglishVerbGloss {
     private fun thirdPerson(verb: String): String {
         lookupIrregular(verb)?.let { return it.s3 }
         return when {
+            verb.endsWith("oo") -> "${verb}s"
             verb.endsWith("ch") || verb.endsWith("sh") || verb.endsWith("s") || verb.endsWith("x") || verb.endsWith("z") || verb.endsWith("o") -> "${verb}es"
             verb.endsWith("y") && verb.length >= 2 && verb[verb.length - 2] !in "aeiou" -> verb.dropLast(1) + "ies"
             else -> "${verb}s"

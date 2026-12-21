@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.srs.CardState
@@ -379,7 +380,7 @@ private fun EntryPage(
                                     conjugation = conjugation,
                                     settings = state.settings,
                                     onSpeak = { vm.speak(it) },
-                                    englishGloss = entry.en.firstOrNull(),
+                                    englishGloss = ConjugationVerb.glossFor(entry.en, headTerm),
                                 )
                             }
                         }

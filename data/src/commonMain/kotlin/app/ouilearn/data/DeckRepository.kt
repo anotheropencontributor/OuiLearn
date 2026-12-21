@@ -310,8 +310,9 @@ class DeckRepository(
             val entry = decode(row.json)
             if (entry.region != Region.All && entry.region != region && entry.variantFor(region) == null) return@mapNotNull null
             if (entry.registerFor(region) in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
-            val gloss = ConjugationVerb.glossFor(entry.en) ?: return@mapNotNull null
-            ConjugationVerb(entry.id, entry.termFor(region), gloss, entry.level)
+            val infinitive = entry.termFor(region)
+            val gloss = ConjugationVerb.glossFor(entry.en, infinitive) ?: return@mapNotNull null
+            ConjugationVerb(entry.id, infinitive, gloss, entry.level)
         }.also { if (cacheGeneration.load() == gen) verbsCache = region to it }
     }
 

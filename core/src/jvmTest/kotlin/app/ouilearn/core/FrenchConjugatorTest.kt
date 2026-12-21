@@ -410,11 +410,13 @@ class FrenchConjugatorTest {
             Regex("""\b(?:stoped|planed|prefered|droped|sliped|grabed|chated)\b"""),
             Regex("""\b(?:taned|triped|slaped|knited|trimed|swaped|driped|humed)\b"""),
             Regex("""\bnot (?:knows|know)\b"""),
+            Regex("""(?<![A-Za-z])one['’]s\b"""),
         )
         val issues = mutableListOf<String>()
         for (entry in verbs) {
             val conj = FrenchConjugator.conjugate(entry.term, entry.pos) ?: continue
-            val en = entry.en.firstOrNull().orEmpty()
+            // The verb's page shows the meaning the drill asks.
+            val en = app.ouilearn.core.conjugation.ConjugationVerb.glossFor(entry.en, entry.term) ?: continue
             for ((tense, rows) in conj.tenses) {
                 for (i in rows.indices) {
                     val gloss = app.ouilearn.core.text.EnglishVerbGloss.translate(en, tense, i)
@@ -474,6 +476,19 @@ class FrenchConjugatorTest {
         assertEquals("I prepaid / have prepaid", said("to prepay", VerbTense.PasseCompose))
         assertTrue("was frolicking" in EnglishVerbGloss.alsoAccepted("to frolic", VerbTense.Imparfait, 0))
         assertTrue("am incurring" in EnglishVerbGloss.alsoAccepted("to incur", VerbTense.Present, 0))
+        assertEquals("I dispelled / have dispelled", said("to dispel", VerbTense.PasseCompose))
+        assertEquals("I trod / have trodden", said("to tread", VerbTense.PasseCompose))
+        assertEquals("he / she / one boos", EnglishVerbGloss.translate("to boo", VerbTense.Present, 2))
+        assertEquals("he / she / one goes", EnglishVerbGloss.translate("to go", VerbTense.Present, 2))
+    }
+
+    @Test
+    fun onesBecomesTheSubjectsOwn() {
+        assertEquals("I change my mind", EnglishVerbGloss.translate("to change one's mind", VerbTense.Present, 0))
+        assertEquals("they changed their mind / have changed their mind", EnglishVerbGloss.translate("to change one's mind", VerbTense.PasseCompose, 5))
+        assertEquals("let’s change our mind!", EnglishVerbGloss.translate("to change one's mind", VerbTense.Imperatif, 1))
+        assertEquals("I do someone's hair", EnglishVerbGloss.translate("to do someone's hair", VerbTense.Present, 0))
+        assertTrue("was changing my mind" in EnglishVerbGloss.alsoAccepted("to change one's mind", VerbTense.Imparfait, 0))
     }
 
     @Test

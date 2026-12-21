@@ -335,7 +335,7 @@ object EnglishSpelling {
             "travel", "cancel", "label", "model", "fuel", "level", "signal", "total", "quarrel", "marvel", "counsel",
             "jewel", "dial", "duel", "funnel", "tunnel", "channel", "shovel", "snorkel", "pedal", "panel", "rival",
             "refuel", "unravel", "ravel", "grovel", "revel", "yodel", "chisel", "bevel", "spiral", "initial",
-            "barrel", "gravel", "tinsel", "towel", "worship",
+            "barrel", "gravel", "tinsel", "towel", "worship", "equal",
         ).forEach { stem ->
             val double = stem + stem.last()
             listOf("ed", "ing", "er", "ers").forEach { suffix -> same("$stem$suffix", "$double$suffix", "$double$suffix") }

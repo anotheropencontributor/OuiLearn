@@ -18,6 +18,7 @@ import app.ouilearn.core.backup.BackupCodec
 import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.backup.BackupFile
 import app.ouilearn.core.backup.BackupLesson
+import app.ouilearn.core.backup.BackupReview
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -26,9 +27,13 @@ import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
+import androidx.room.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.zip.GZIPOutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -103,6 +108,42 @@ class BackupManagerTest {
         assertEquals(2, lessons.records.value.getValue("a1-cafe").runs)
         assertEquals(setOf("bundled"), gender.missed())
         assertEquals(ActivityTotals(setOf("cigale-fourmi-simple"), 40, 2, 1, 21), activity.totals.value)
+    }
+
+    /**
+     * Years of reviews restore in seconds while a screen watches the tables. In one call, the reviews
+     * all went in under one savepoint, and SQLite slowed with every row such a savepoint held while
+     * an open screen's change triggers were in place: 50,000 reviews took 20 seconds, 250,000 more
+     * than ten minutes. The limit here is far above what a restore in chunks takes.
+     */
+    @Test
+    fun aLongHistoryRestoresQuicklyWhileAScreenIsOpen() = runBlocking {
+        // A database file, in write-ahead log mode as on every platform: one in memory doesn't slow down.
+        val db = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(File(tempDir(), OuiDatabase.NAME).path))
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
+        val progress = testProgress(db)
+        val manager = BackupManager(PlainFiles, db, DeckRepository(db, settings, ContentRepository(SourceAssets())), settings, "test", deckReady, progress)
+        val entry = Entry(id = "bundled", type = EntryType.Word, level = Level.A1, term = "bus", en = listOf("bus"))
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(entry)))
+        deckReady.value = true
+        val count = 80_000
+        val reviews = List(count) { BackupReview("bundled", Direction.Recognition.key, 1_000L + it, 3, CardState.Review.name, 1440, 5000) }
+        db.reviews().insertAll(reviews.map { it.toEntityOrNull()!! })
+        val backup = Backup(createdAt = 1L, appVersion = "test", cards = listOf(card("bundled")), reviews = reviews)
+        val file = File.createTempFile("backup", ".json", tempDir()).apply { writeBytes(BackupCodec().encode(backup)) }
+        // A screen watching the reviews, as Today and Progress do.
+        val watching = launch { db.reviews().observeQuarterHours().collect {} }
+        delay(200)
+        val started = System.nanoTime()
+        manager.import(file, null)
+        val seconds = (System.nanoTime() - started) / 1e9
+        watching.cancel()
+        assertEquals(count, db.reviews().all().size)
+        progress.flush()
+        db.close()
+        assertTrue("restoring $count reviews took $seconds s", seconds < 15)
     }
 
     @Test

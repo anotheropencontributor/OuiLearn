@@ -69,6 +69,10 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Three new topics: **Animals**, **Dates, numbers and measures**, and **Colours and shapes**.
 - Most topics have more words, over 500 in all, such as clothes in **Shopping and services** and parts of the body in **Health and medicine**. A topic you had finished with **This topic first** has new cards again.
 
+### Study and backups
+
+- Restoring a backup with a long history is much faster. On a computer, a few years of reviews took minutes to restore, and now take seconds.
+
 ## 1.1.0 (versionCode 24)
 
 On a tablet or a wide window, texts, lessons, and word pages show an overview beside them, and studying and the trainers use the whole page. A pinch, or Ctrl and scrolling (⌘ on a Mac), changes the text size from any page. Verb pages show three tenses of old and formal writing, and Conjugation can ask them. The app keeps up faster after each answer, Browse searches sooner, long texts scroll more smoothly, and the downloads are smaller. Backups without a password are compressed. Typed answers are fairer, and many word meanings, lessons, and texts are corrected.

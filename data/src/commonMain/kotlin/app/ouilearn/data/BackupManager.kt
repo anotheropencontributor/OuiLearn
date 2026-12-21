@@ -126,10 +126,13 @@ class BackupManager<F>(
                 freshCardsForEveryEntry()
                 // Cards whose entry this version doesn't ship are kept too: they stay out of study until
                 // an update brings the entry back, and they are exported again with the next backup.
-                db.cards().upsertAll(backup.cards.mapNotNull { it.toEntityOrNull() })
-                db.reviews().insertAll(backup.reviews.mapNotNull { it.toEntityOrNull() })
+                // In chunks: each call is a savepoint inside this transaction, and SQLite slows with every
+                // row a savepoint holds while an open screen's change triggers are in place, so one call
+                // for a few years of reviews took minutes.
+                backup.cards.asSequence().mapNotNull { it.toEntityOrNull() }.chunked(INSERT_CHUNK).forEach { db.cards().upsertAll(it) }
+                backup.reviews.asSequence().mapNotNull { it.toEntityOrNull() }.chunked(INSERT_CHUNK).forEach { db.reviews().insertAll(it) }
                 val now = nowMillis()
-                db.notes().upsert(backup.notes.map { (id, text) -> NoteEntity(id, text, now) })
+                backup.notes.map { (id, text) -> NoteEntity(id, text, now) }.chunked(INSERT_CHUNK).forEach { db.notes().upsert(it) }
                 progress.lessons.replace(backup.lessons, backup.lessonMarks)
                 progress.gender.replace(backup.genderMissed)
                 progress.activity.replace(backup.activity)

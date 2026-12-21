@@ -86,12 +86,21 @@ actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit):
     }
 }
 
+// Every screen shares the activity's view, and while one page slides over another both are there: the
+// screen is let go when the last page that keeps it awake has left, not when the first one does.
+private var screenKeepers = 0
+
 @Composable
 actual fun KeepScreenOn(on: Boolean) {
     val view = LocalView.current
     DisposableEffect(view, on) {
-        view.keepScreenOn = on
-        onDispose { view.keepScreenOn = false }
+        if (on) {
+            screenKeepers++
+            view.keepScreenOn = true
+        }
+        onDispose {
+            if (on && --screenKeepers == 0) view.keepScreenOn = false
+        }
     }
 }
 

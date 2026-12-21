@@ -14,7 +14,6 @@ package app.ouilearn.ui.platform
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalLocale
-import app.ouilearn.ui.currentInterfaceTag
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.isoDayNumber
@@ -115,14 +114,6 @@ actual fun percent(fraction: Double): String {
         }
     }
     return formatter.stringFromNumber(NSNumber(double = fraction)) ?: "${(fraction * 100).toInt()}%"
-}
-
-actual fun dueDate(millis: Long): String {
-    val formatter = NSDateFormatter()
-    formatter.locale = NSLocale(localeIdentifier = currentInterfaceTag())
-    formatter.dateStyle = NSDateFormatterMediumStyle
-    formatter.timeStyle = NSDateFormatterNoStyle
-    return formatter.stringFromDate(NSDate.dateWithTimeIntervalSince1970(millis / 1000.0))
 }
 
 private val UTC = NSTimeZone.timeZoneForSecondsFromGMT(0)

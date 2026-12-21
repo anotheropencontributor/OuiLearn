@@ -22,7 +22,6 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.time.temporal.WeekFields
-import java.util.Date
 import java.util.Locale
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
@@ -86,4 +85,3 @@ actual fun rememberTimeFormatter(is24Hour: Boolean): (minutes: Int) -> String {
 @Composable
 actual fun percent(fraction: Double): String = NumberFormat.getPercentInstance().format(fraction)
 
-actual fun dueDate(millis: Long): String = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(Date(millis))

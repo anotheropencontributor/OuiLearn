@@ -118,7 +118,7 @@ Meanings and labels:
 - A word with no label, or with a weaker one than it deserves today, gets its label from `REGISTER_FIXES` (*meuf*, *clope*).
 - `python3 tools/apply_frequency_fixes.py` writes these meanings and labels into `frequency.json` without the downloads, together with the genders in `EITHER_GENDER` below. So a new row reaches the app without a rebuild. Run it after every build too, and `check_repo.py` fails if the deck and the rows differ.
 - The same script prunes synonyms. On A1 to B2 cards, a one-word synonym stays only if it is a listed card of its own, and slang synonyms go from cards without a label. Wiktionary gathers synonyms from every sense of a word, and typed answers accept them.
-- A synonym from a sense the card doesn't teach (*falloir* under *prendre*) is dropped by an entry in `SYNONYM_FIXES`.
+- A synonym from a sense the card doesn't teach (*falloir* under *prendre*) is dropped by an entry in `SYNONYM_FIXES`. An entry can also give the word to put in its place.
 
 Feminines: run `python3 tools/apply_feminines.py` after every build of the frequency or topics deck. It writes each card's `feminine`.
 

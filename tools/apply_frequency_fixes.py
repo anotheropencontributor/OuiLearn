@@ -24,7 +24,8 @@ synonyms go from cards that have no label: Wiktionary gathers synonyms from ever
 so these cards listed rare slang (« artiche » for « argent ») and misspellings (« incrédible »).
 Typed answers accept synonyms, so a wrong one marks a wrong answer right. Synonyms from a sense
 the card doesn't teach (« falloir » for « prendre ») are dropped by hand in SYNONYM_FIXES, and so
-are wrong opposites (« prêter » for « louer »).
+are wrong opposites (« prêter » for « louer »). A word given there instead of None takes the place of
+the synonym or opposite.
 
 Usage:
   python3 tools/apply_frequency_fixes.py          # rewrite frequency.json
@@ -68,9 +69,23 @@ def listed_cards(frequency):
     return cards
 
 
+def fixed_alternatives(entry, field):
+    """The card's synonyms or antonyms once SYNONYM_FIXES has dropped or replaced some. A replacement takes
+    the place of the word it replaces, unless the card has it already."""
+    fixed, seen = [], {alternative["term"] for alternative in entry[field]} | {entry["term"], lemma(entry)}
+    for alternative in entry[field]:
+        wanted = builder.SYNONYM_FIXES.get((lemma(entry), alternative["term"]), alternative)
+        if wanted is None:
+            continue
+        if wanted["term"] != alternative["term"]:
+            if wanted["term"] in seen:
+                continue
+            seen.add(wanted["term"])
+        fixed.append(dict(wanted))
+    return fixed
+
+
 def keeps(entry, synonym, cards, forms):
-    if builder.SYNONYM_FIXES.get((lemma(entry), synonym["term"]), synonym) is None:
-        return False
     # The card shows its feminine itself (apply_feminines.py).
     if synonym["term"].lower() in {f.lower() for f in entry.get("feminine", ())}:
         return False
@@ -122,11 +137,11 @@ def differences(entries):
         if notes != current:
             found.append((entry, "notes", notes or None))
         if "synonyms" in entry:
-            kept = [s for s in entry["synonyms"] if keeps(entry, s, cards, forms)]
+            kept = [s for s in fixed_alternatives(entry, "synonyms") if keeps(entry, s, cards, forms)]
             if kept != entry["synonyms"]:
                 found.append((entry, "synonyms", kept or None))
         if "antonyms" in entry:
-            kept = [a for a in entry["antonyms"] if builder.SYNONYM_FIXES.get((key[0], a["term"]), a) is not None]
+            kept = fixed_alternatives(entry, "antonyms")
             if kept != entry["antonyms"]:
                 found.append((entry, "antonyms", kept or None))
     return found

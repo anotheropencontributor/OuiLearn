@@ -165,7 +165,7 @@ For each difference after a rebuild, decide which value is right. If the old val
 
 - `MAIN_GENDER`, `EITHER_GENDER`, and `USUAL_GENDER` for genders
 - `NO_REGISTER`, `REGISTER_FIXES`, `NO_REGION`, and `FRANCE_ONLY` for labels
-- `SYNONYM_FIXES` for synonyms
+- `SYNONYM_FIXES` for synonyms and antonyms
 
 Examples aren't in the lock. A card's own ones are rows of `tools/own_examples.tsv`, applied by `fit_examples.py`.
 

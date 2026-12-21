@@ -185,6 +185,9 @@ val rpmResources = layout.buildDirectory.dir("rpm-resources")
 val rpmSpec = tasks.register("rpmSpec") {
     group = "compose desktop"
     description = "Writes the .rpm's spec: jpackage's template with the menu entry kept through updates."
+    // Only a Linux JDK has the template. The plugin keeps the .rpm task on other systems, switched
+    // off, and Gradle still runs what it depends on.
+    enabled = System.getProperty("os.name").startsWith("Linux")
     val javaHome = providers.systemProperty("java.home")
     inputs.property("javaHome", javaHome)
     inputs.property("javaVersion", providers.systemProperty("java.runtime.version"))

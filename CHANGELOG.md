@@ -18,6 +18,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A new A2 lesson, Read timetables and write dates, covers written times such as « 19 h 30 », opening hours, public holidays, and how France and Québec write dates in figures (21/12/2026 and 2026-12-21).
 - New cards for « et quart », « et demie », « moins le quart », « quart d'heure », « être à l'heure », « jour férié », and « heure avancée » (Québec's word for summer time), and five common mistakes about times and dates, such as « c'est trois heures ».
 - Written times such as « 19 h 30 » stay on one line.
+- In American and Canadian English, times are written with a colon, such as 7:30 p.m. A typed English answer counts with either mark, and with "pm" or "p.m.".
 - Typed sentence cards with a number, a date, or a time accept it written another way: « le trois mai » for « le 3 mai », « six heures quinze » for « six heures et quart », and « 19h30 » without spaces. A typo still counts as close, but another number doesn't.
 - About 180 new expression cards, with examples: everyday idioms from France and Québec, proverbs, and formal phrases for advanced learners, such as « avoir voix au chapitre ». Browse finds each group by its name, such as « proverbs ».
 - New Québec word cards, such as « cégep », « dispendieux », « maringouin », and « tourtière », each with what France says instead. Some word cards also show their Québec meaning: « linge » is clothes there, and « il mouille » means it's raining.

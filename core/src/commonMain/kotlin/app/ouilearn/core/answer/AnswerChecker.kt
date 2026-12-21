@@ -424,7 +424,7 @@ class AnswerChecker(
 
     /** A typed or accepted English answer, in lower case, without the marks that don't change it. */
     private fun english(text: String): String =
-        normalize(plainCharacters(text).replace(GAP, " ").replace(ENGLISH_MARKS, " "), accents = false)
+        normalize(plainCharacters(text).replace(GAP, " ").replace(ENGLISH_CLOCK, "$1 $2 $3m").replace(ENGLISH_MARKS, " "), accents = false)
 
     /**
      * The spellings under which an English answer is compared once it didn't match as typed:
@@ -525,6 +525,8 @@ class AnswerChecker(
         private val SPACED_SLASH = Regex("\\s+/\\s+")
         private val SLASHED_WORD = Regex("[^\\s/]+(?:/[^\\s/]+)+")
         private val ENGLISH_MARKS = Regex("[,;:!?\"“”()\\[\\]/]")
+        /** A time of day in English, so that "7.30 p.m.", "7:30 pm" and "7:30PM" are the same answer. */
+        private val ENGLISH_CLOCK = Regex("\\b(\\d{1,2})(?:[.:](\\d{2}))?\\s?([ap])\\.?m\\b\\.?", RegexOption.IGNORE_CASE)
         private val LEADING_TO = Regex("^to ", RegexOption.IGNORE_CASE)
         /**
          * "A or b" with one word each side. "A hundred or so", "more or less" and "somehow or other"

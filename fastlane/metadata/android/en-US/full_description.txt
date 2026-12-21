@@ -16,7 +16,7 @@
 <li>Tap any word in a lesson, story, or situation to see its meaning, gender, part of speech, and formality, then add it to your new cards. An optional dashed underline marks the words you haven’t learned yet</li>
 <li>Look up a word from any app by selecting or sharing it, and turn missing words into cards of your own</li>
 <li>About 20,000 words, most common first, plus hand-written expressions and idioms, constructions (<i>avoir beau</i>, <i>quitte à</i>…), and linking words, with examples and synonyms</li>
-<li>22 topics, from shopping and the weather to arts and culture, current slang (<i>avoir le seum</i>), and texting. Learn a topic first or mix it in</li>
+<li>25 topics, from shopping and the weather to arts and culture, current slang (<i>avoir le seum</i>), and texting. Learn a topic first or mix it in</li>
 <li>France and Québec French. Your region’s words and accent come first, and the other region’s words are labelled</li>
 </ul>
 

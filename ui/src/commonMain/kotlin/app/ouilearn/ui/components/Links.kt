@@ -94,6 +94,8 @@ import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
 import app.ouilearn.ui.res.settings_auto_mark_readings
 import app.ouilearn.ui.res.settings_auto_mark_readings_help
+import app.ouilearn.ui.res.settings_gender_advanced
+import app.ouilearn.ui.res.settings_gender_advanced_help
 import app.ouilearn.ui.res.settings_keep_screen_on
 import app.ouilearn.ui.res.settings_keep_screen_on_help
 import app.ouilearn.ui.res.settings_lesson_rewards
@@ -210,6 +212,7 @@ enum class InfoSetting(val title: StringResource, val summary: StringResource, v
     KeepScreenOn(Res.string.settings_keep_screen_on, Res.string.settings_keep_screen_on_help, { it.keepScreenOn }, { s, v -> s.copy(keepScreenOn = v) }),
     AutoMarkReadings(Res.string.settings_auto_mark_readings, Res.string.settings_auto_mark_readings_help, { it.autoMarkReadings }, { s, v -> s.copy(autoMarkReadings = v) }),
     TopicPracticeCounts(Res.string.settings_topic_practice_counts, Res.string.settings_topic_practice_counts_help, { it.topicPracticeCounts }, { s, v -> s.copy(topicPracticeCounts = v) }),
+    GenderAdvancedExceptions(Res.string.settings_gender_advanced, Res.string.settings_gender_advanced_help, { it.genderAdvancedExceptionsOn }, { s, v -> s.copy(genderAdvancedExceptions = v) }),
 }
 
 /** A continuous setting (slider) that can be adjusted right from a feature's info sheet. */
@@ -266,7 +269,7 @@ enum class FeatureInfo(
     ),
     EasierWords(Res.string.info_easier_title, Res.string.info_easier_body, listOf(InfoSetting.MixEasier)),
     Mistakes(Res.string.info_mistakes_title, Res.string.info_mistakes_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
-    Gender(Res.string.info_gender_title, Res.string.info_gender_body, listOf(InfoSetting.SoundEffects, InfoSetting.OtherRegion)),
+    Gender(Res.string.info_gender_title, Res.string.info_gender_body, listOf(InfoSetting.GenderAdvancedExceptions, InfoSetting.SoundEffects, InfoSetting.OtherRegion)),
     Topics(Res.string.info_topics_title, Res.string.info_topics_body, listOf(InfoSetting.TopicPracticeCounts, InfoSetting.OtherRegion)),
     Conjugation(Res.string.info_conj_title, Res.string.info_conj_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
     Expressions(Res.string.phrase_expressions_title, Res.string.info_expressions_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),

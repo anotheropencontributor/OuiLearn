@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 10,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -567,13 +567,13 @@
    "level": "C2"
   },
   {
-   "id": "lx-numerotation-noun",
-   "term": "numérotation",
+   "id": "lx-pestilence-noun",
+   "term": "pestilence",
    "level": "C2"
   },
   {
-   "id": "lx-remanger-verb",
-   "term": "remanger",
+   "id": "lx-verdatre-adj",
+   "term": "verdâtre",
    "level": "C2"
   },
   {

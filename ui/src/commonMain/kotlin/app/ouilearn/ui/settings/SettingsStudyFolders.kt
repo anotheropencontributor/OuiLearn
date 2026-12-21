@@ -68,6 +68,8 @@ import app.ouilearn.ui.res.settings_directions
 import app.ouilearn.ui.res.settings_easier_per_day
 import app.ouilearn.ui.res.settings_english
 import app.ouilearn.ui.res.settings_english_help
+import app.ouilearn.ui.res.settings_gender_advanced
+import app.ouilearn.ui.res.settings_gender_advanced_help
 import app.ouilearn.ui.res.settings_gender_typing
 import app.ouilearn.ui.res.settings_gender_typing_help
 import app.ouilearn.ui.res.settings_keep_screen_on
@@ -372,6 +374,12 @@ internal fun ContentFolder(
         s.topicPracticeCounts,
         { v -> vm.update { it.copy(topicPracticeCounts = v) } },
         stringResource(Res.string.settings_topic_practice_counts_help),
+    )
+    SwitchRow(
+        stringResource(Res.string.settings_gender_advanced),
+        s.genderAdvancedExceptionsOn,
+        { v -> vm.update { it.copy(genderAdvancedExceptions = v) } },
+        stringResource(Res.string.settings_gender_advanced_help),
     )
     if (s.startLevel > Level.A1) {
         ActionRow(stringResource(Res.string.today_triage_title), stringResource(Res.string.settings_triage_summary), onTriage)

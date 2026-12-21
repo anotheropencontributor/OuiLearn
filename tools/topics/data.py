@@ -45,14 +45,17 @@ TOPICS = [
     {
         "id": "people",
         "title": "Introducing yourself and others",
-        "summary": "Names, age, family situation, looks and personality.",
+        "summary": "Names, age, family, looks and personality.",
         "title_fr": "Se présenter et présenter quelqu’un",
-        "summary_fr": "Nom, âge, situation de famille, physique et caractère.",
+        "summary_fr": "Nom, âge, famille, physique et caractère.",
         "words": """nom prénom âge:nom adresse anniversaire naissance célibataire:adjectif marié:adjectif veuf naître
             homme femme garçon fille bébé enfant adolescent ado adulte personne:nom gens voisin
             grand:adjectif petit:adjectif mince gros:adjectif maigre beau:adjectif joli laid jeune:adjectif vieux:adjectif âgé blond:adjectif brun roux:adjectif chauve:adjectif barbe moustache cheveu œil
             gentil sympa sympathique drôle sérieux timide bavard généreux paresseux courageux intelligent poli impoli honnête
-            caractère personnalité ressembler décrire présenter appeler habiter""",
+            caractère personnalité ressembler décrire présenter appeler habiter
+            père mère frère sœur fils oncle tante cousin famille parent:nom mari maman papa neveu nièce petit-fils
+            petite-fille beau-père belle-mère tonton mamie papi mémé aîné jumeau beau-frère demi-frère demi-sœur gendre
+            fiancé:nom surnom""",
         "entries": [
             W("marraine", "marraine", "A2", ["godmother"], "f", "nom",
               [X("Ma marraine m'offre toujours un livre pour mon anniversaire.", "My godmother always gives me a book for my birthday.")],
@@ -86,6 +89,32 @@ TOPICS = [
         ],
     },
     {
+        "id": "dates",
+        "title": "Dates, numbers and measures",
+        "summary": "Months, years, counting, amounts, weights and sizes.",
+        "title_fr": "Dates, nombres et mesures",
+        "summary_fr": "Mois, années, nombres, quantités, poids et tailles.",
+        "words": """mois janvier février mars avril mai juin juillet août septembre octobre novembre décembre année an siècle
+            lendemain veille surlendemain minuit seconde:nom date nombre numéro chiffre zéro quart moitié douzaine dizaine
+            quinzaine vingtaine trentaine quarantaine cinquantaine centaine millier million milliard dixième kilo
+            kilogramme gramme litre mètre centimètre millimètre kilomètre tonne poids longueur largeur hauteur profondeur
+            distance vitesse calcul multiplication soustraction calculette compter mesurer peser jour premier:adjectif
+            deuxième tiers mille:nom""",
+        "entries": [],
+    },
+    {
+        "id": "colours",
+        "title": "Colours and shapes",
+        "summary": "Colours, light and dark shades, shapes and sizes.",
+        "title_fr": "Couleurs et formes",
+        "summary_fr": "Couleurs, teintes claires et foncées, formes et tailles.",
+        "words": """couleur rouge vert:adjectif jaune noir:adjectif blanc:adjectif bleu:adjectif gris rose:adjectif
+            orange:adjectif marron:adjectif violet beige doré argenté foncé pâle forme rond:adjectif carré:nom cercle
+            triangle rectangle ligne angle boule étoile flèche taille:nom long:adjectif large:adjectif épais mince pointu
+            plat:adjectif""",
+        "entries": [],
+    },
+    {
         "id": "town",
         "title": "In town and finding the way",
         "summary": "Places in town, asking the way and following directions.",
@@ -93,7 +122,8 @@ TOPICS = [
         "summary_fr": "Lieux de la ville, demander son chemin et suivre un itinéraire.",
         "words": """ville rue avenue boulevard place quartier centre mairie église cathédrale gare poste:nom banque pharmacie boulangerie musée parc pont
             coin carrefour feu trottoir immeuble bâtiment tour:nom monument statue fontaine marché:nom hôpital école bibliothèque
-            droite gauche tourner traverser continuer suivre monter descendre près loin plan carte chemin direction perdu""",
+            droite gauche tourner traverser continuer suivre monter descendre près loin plan carte chemin direction perdu
+            centre-ville banc kiosque passant arrondissement allée""",
         "entries": [
             W("clocher", "clocher", "B1", ["bell tower, steeple"], "m", "nom",
               [X("On voit le clocher de l'église depuis la route.", "You can see the church steeple from the road.")]),
@@ -109,7 +139,12 @@ TOPICS = [
         "words": """magasin boutique commerce centre vendeur client caisse caissier prix étiquette taille pointure essayer cabine
             acheter payer rembourser remboursement échanger réduction ticket reçu:nom sac panier chariot livraison livrer commander commande
             vêtement chemise pantalon jupe robe chaussure botte manteau pull veste chaussette cravate ceinture chapeau gant écharpe
-            lettre colis timbre enveloppe facteur coiffeur réparation #tp-faire-les-courses""",
+            lettre colis timbre enveloppe facteur coiffeur réparation #tp-faire-les-courses
+            jean tee-shirt costume poche culotte maillot pyjama gilet casquette short soutien-gorge blouson foulard
+            chemisier pantoufle sweat bermuda anorak tong slip sous-vêtement collier bracelet bague bijou montre tenue
+            chandail espadrilles bonnet capuche lacet minijupe survêtement cuir laine coton tissu fringue habit uniforme
+            tuque mitaine gougounes essayage bijouterie librairie poissonnerie pâtisserie quincaillerie parfumerie
+            hypermarché pressing laverie achat vente paquet emballage sachet""",
         "entries": [
             W("soldes", "soldes", "A2", ["the sales"], "mpl", "nom",
               [X("Les soldes commencent mercredi.", "The sales start on Wednesday.")],
@@ -170,7 +205,12 @@ TOPICS = [
         "words": """loisir sport football foot tennis natation nager courir course match équipe joueur entraîneur entraînement stade piscine
             gymnase vélo randonnée marcher promenade ski skier patin patiner hockey basket ballon balle but gagner perdre score
             jeu carte musique instrument guitare piano chanter danser lire lecture dessin dessiner peindre photo photographie
-            cinéma soirée fête invité invitation spectacle concert passe-temps vacance camping chasse""",
+            cinéma soirée fête invité invitation spectacle concert passe-temps vacance camping chasse
+            golf baseball bowling boxe yoga surf jogging marathon skate roller rugby handball kayak cyclisme ping-pong
+            karaoké puzzle cirque pique-nique barbecue hobby violon accordéon clarinette saxophone violoncelle guitariste
+            jazz rock album sieste balançoire cerf-volant poupée jouet tente fan:nom nageur skieur sportif:nom coloriage
+            plongée nage gymnastique athlétisme alpinisme footing fitness raquette patinoire relais tournoi médaille
+            record cycliste footballeur bingo poker dé carnaval ballet pianiste""",
         "entries": [
             W("echecs", "échecs", "A2", ["chess"], "mpl", "nom",
               [X("On joue aux échecs le dimanche.", "We play chess on Sundays.")], notes="Always plural for the game: jouer aux échecs."),
@@ -206,7 +246,11 @@ TOPICS = [
             licenciement mission projet objectif délai rapport présentation conférence formation expérience diplôme qualification
             profil annonce offre:nom prime augmentation paie négociation accord conflit travail agenda courriel signature
             collaborer gérer diriger organiser planifier négocier convaincre superviser former évaluer compétent efficace sérieux
-            ponctuel disponible autonome stagiaire apprenti apprentissage chômeur indemnité mutation hiérarchie supérieur:nom""",
+            ponctuel disponible autonome stagiaire apprenti apprentissage chômeur indemnité mutation hiérarchie supérieur:nom
+            journaliste secrétaire chauffeur ingénieur pompier photographe fermier jardinier mécanicien vétérinaire
+            fleuriste réceptionniste bibliothécaire boulanger épicier programmeur serveuse garagiste menuisier opticien
+            enseignant assistant architecte notaire traducteur artisan pâtissier agriculteur archéologue biologiste
+            dermatologue kiné libraire barman animateur présentateur producteur commerçant marchand:nom""",
         "entries": [
             W("salarie", "salarié", "B1", ["employee", "salaried worker"], "m", "nom",
               [X("L'entreprise compte deux cents salariés.", "The company has two hundred employees.")],
@@ -298,7 +342,9 @@ TOPICS = [
             jambe cheville pied orteil hanche cuisse pouls respiration souffle sommeil insomnie fatigue stress dépression anxiété
             traiter souffrir tousser saigner vomir respirer avaler enfler opérer examiner prescrire consulter consultation
             examen analyse échographie remède régime hygiène repos rétablissement guérison accouchement grossesse #enceinte-pregnant
-            dentiste psychologue psychiatre pédiatre spécialiste lunette migraine nausée vertige""",
+            dentiste psychologue psychiatre pédiatre spécialiste lunette migraine nausée vertige
+            front menton sourcil nombril mollet talon:nom poing crâne fesse lèvre joue pouce aspirine vitamine calorie
+            thermomètre bandage pommade sparadrap paracétamol crampe bronchite acné surpoids massage thérapie coma""",
         "entries": [
             E("urgences", "les urgences", "A2", ["A&E", "the emergency room"],
               [X("On l'a emmené aux urgences cette nuit.", "They took him to A&E last night.")],
@@ -374,7 +420,9 @@ TOPICS = [
             vacance voyager touriste tourisme excursion visite guide destination aller:nom retour ticket réserver visa frontière avion
             décoller atterrir embarquement pilote hôtesse train wagon métro bus autobus arrêt station taxi voiture conducteur
             permis autoroute route essence parking stationner panne bateau ferry port croisière vélo moto trottoir carrefour
-            hôtel auberge camping accueil réception plage montagne mer campagne capitale région départ arrivée direction""",
+            hôtel auberge camping accueil réception plage montagne mer campagne capitale région départ arrivée direction
+            navire pneu clignotant:nom stationnement passager voyageur trajet scooter bicyclette trottinette décapotable
+            automobiliste station-service gasoil""",
         "entries": [
             W("hebergement", "hébergement", "B1", ["accommodation", "lodging"], "m", "nom",
               [X("L'hébergement est compris dans le prix.", "Accommodation is included in the price.")]),
@@ -427,7 +475,17 @@ TOPICS = [
             oignon ail haricot riz farine sucre sel poivre huile vinaigre moutarde sauce soupe gâteau tarte chocolat bonbon
             confiture miel café thé jus vin bière boisson bouillir frire griller rôtir mélanger éplucher verser assiette verre tasse
             bol fourchette couteau frigo réfrigérateur congélateur restaurant serveur boucherie supermarché délicieux sucré amer
-            épicé végétarien bio pâte""",
+            épicé végétarien bio pâte
+            pizza sandwich frite chou champagne whisky vodka crème:nom biscuit cookie noix soda steak saucisse patate
+            champignon maïs hamburger céréale crevette nouille pancake muffin sushi spaghetti menthe crêpe limonade épice
+            omelette olive ketchup citrouille cornichon pop-corn melon gaufre caramel vanille lasagne cake curry sardine
+            pastèque brioche macaroni concombre mayonnaise cappuccino mangue cidre compote laitue tisane fondue
+            pamplemousse sorbet gruyère vinaigrette couscous camembert margarine raclette poutine bleuet #qc-creme-glacee
+            breuvage toast purée piment rôti côtelette amande truite noisette bouillon prune cannelle épinard framboise
+            gingembre betterave poivron asperge galette aubergine abricot artichaut courge pistache choucroute levure
+            parmesan cacahouète basilic escalope groseille thym endive échalote merguez brunch apéritif tartine myrtille
+            cuisson tranche marmite saladier passoire salière nappe couvert:nom bouilloire théière carafe gobelet soucoupe
+            couvercle""",
         "entries": [
             W("chips", "chips", "A2", ["crisps (UK), potato chips (US)"], "fpl", "nom",
               [X("On a acheté des chips et des boissons pour la soirée.", "We bought crisps and drinks for the party.")],
@@ -484,7 +542,11 @@ TOPICS = [
             maison immeuble agence déménagement couloir escalier rez-de-chaussée cave grenier garage jardin balcon terrasse toit mur
             plafond porte fenêtre volet serrure sonnette meuble lit chaise fauteuil canapé armoire placard lampe tapis rideau
             miroir électricité gaz facture réparer plombier banlieue ménage aspirateur balai poubelle nettoyer ranger:verbe
-            repasser lessive linge toilette""",
+            repasser lessive linge toilette
+            table salle clé tiroir drap oreiller couverture baignoire lavabo coussin buffet moquette parquet sofa horloge
+            ampoule bougie gazon arrosoir matelas seau évier robinet interrupteur tabouret store radiateur couette
+            lave-vaisselle grille-pain penderie cintre séchoir lampadaire cheminée torchon tournevis marteau échelle
+            ventilateur clim climatisation interphone sous-sol rangement repassage pelouse potager râteau""",
         "entries": [
             W("micro-ondes", "micro-ondes", "A2", ["microwave (oven)"], "m", "nom",
               [X("Fais réchauffer ton assiette au micro-ondes.", "Heat your plate up in the microwave.")],
@@ -567,7 +629,9 @@ TOPICS = [
         "words": """loi droit:nom avocat juge tribunal procès plainte témoin coupable:adjectif innocent:adjectif amende contravention
             formulaire démarche mairie permis signer
             justice police policier gendarme crime délit vol voleur victime accusé prison peine condamner arrêter enquête preuve contrat
-            demande administration déclaration document certificat citoyen étranger papier""",
+            demande administration déclaration document certificat citoyen étranger papier
+            meurtre tueur suspect:nom arrestation commissariat témoignage accusation criminel:nom prisonnier détective
+            inspecteur escroc complice:nom bandit cambriolage flic""",
         "entries": [
             W("justificatif", "justificatif", "B2", ["supporting document", "proof"], "m", "nom",
               [X("Il faut un justificatif de domicile de moins de trois mois.", "You need proof of address less than three months old.")],
@@ -616,7 +680,9 @@ TOPICS = [
         "words": """ordinateur portable écran clavier logiciel application fichier télécharger réseau imprimante
             batterie recharger sauvegarder pirater dossier #courriel
             téléphone souris internet site message compte connexion connecter installer photo vidéo caméra appareil chargeur câble
-            programme code informatique intelligence robot numérique donnée""",
+            programme code informatique intelligence robot numérique donnée
+            mail e-mail email télécommande mobile:nom cellulaire tableur téléchargement internaute utilisateur messagerie
+            écouteur""",
         "entries": [
             W("mot-de-passe", "mot de passe", "A2", ["password"], "m", "nom",
               [X("J'ai encore oublié mon mot de passe.", "I've forgotten my password again.")]),
@@ -663,7 +729,9 @@ TOPICS = [
         "words": """environnement nature climat réchauffement pollution déchet recycler énergie ressource espèce
             forêt inondation tempête carbone durable gaspiller protéger jetable
             planète terre polluer soleil vent arbre fleur plante herbe animal oiseau insecte océan rivière lac désert glacier île
-            parc sauvegarder""",
+            parc sauvegarder
+            lune étoile colline sable continent côte champ pierre:nom sol univers fleuve vallée grotte rocher racine
+            graine branche chêne pin:nom sapin tulipe ortie verger jungle galaxie foudre arc-en-ciel boue poussière""",
         "entries": [
             W("secheresse", "sécheresse", "B2", ["drought"], "f", "nom",
               [X("La sécheresse menace les récoltes.", "The drought is threatening the harvest.")]),
@@ -700,6 +768,21 @@ TOPICS = [
             W("ecologique", "écologique", "B1", ["ecological", "environmentally friendly"], None, "adjectif",
               [X("Le vélo est un moyen de transport écologique.", "Cycling is an environmentally friendly way to get around.")]),
         ],
+    },
+    {
+        "id": "animals",
+        "title": "Animals",
+        "summary": "Pets, farm animals, wild animals, birds and insects.",
+        "title_fr": "Animaux",
+        "summary_fr": "Animaux de compagnie, de la ferme et sauvages, oiseaux et insectes.",
+        "words": """animal chien chat:nom chaton cheval jument poney lapin cochon:nom mouton vache:nom veau chèvre poule coq
+            canard oie dinde âne souris rat hamster perroquet perruche oiseau pigeon moineau mouette goéland hibou
+            chouette:nom cygne aigle poisson requin baleine dauphin phoque pingouin tortue grenouille serpent crocodile
+            lion tigre léopard panthère éléphant girafe zèbre rhinocéros singe chimpanzé gorille ours ourson panda loup
+            renard écureuil hérisson castor loutre lièvre taupe dromadaire chameau insecte mouche moustique abeille fourmi
+            araignée papillon coccinelle escargot puce chiot taureau cerf ver pou poussin agneau bœuf patte queue aile plume poil nid cage zoo laisse sauvage:adjectif
+            domestique:adjectif aboyer miauler nourrir""",
+        "entries": [],
     },
     {
         "id": "politics",
@@ -855,7 +938,11 @@ TOPICS = [
             réviser apprendre rentrée #lx-fac-noun #lx-bac-noun #lx-matiere-noun #lx-diplome-noun
             collège élève prof maître maîtresse classe leçon devoir:nom exercice contrôle bulletin licence master doctorat histoire
             physique:nom chimie biologie langue cahier stylo crayon gomme règle tableau bibliothèque étudier enseigner redoubler
-            inscrire science""",
+            inscrire science
+            dictionnaire vocabulaire alphabet verbe pronom adverbe adjectif voyelle syllabe phrase traduction trousse
+            écolier lycéen collégien grammaire orthographe pluriel préfixe ponctuation majuscule apostrophe tiret
+            paragraphe dissertation révision baccalauréat craie équerre instituteur réfectoire scolarité trimestre
+            prononciation abréviation argot résumé:nom questionnaire définition brouillon:nom""",
         "entries": [
             W("agrafeuse", "agrafeuse", "B1", ["stapler"], "f", "nom",
               [X("Tu peux me passer l'agrafeuse ?", "Can you pass me the stapler?")]),
@@ -1251,7 +1338,8 @@ TOPICS = [
         "words": """art artiste musée exposition peinture tableau peintre sculpture roman poème poésie poète auteur
             écrivain littérature lecture chapitre personnage conte théâtre scène acteur comédien film cinéma
             réalisateur concert chanson chanteur orchestre opéra danse danseur festival monument vers rime
-            récit intrigue dessin photographie musicien spectacle applaudir galerie musique éditeur publier #avoir-le-trac""",
+            récit intrigue dessin photographie musicien spectacle applaudir galerie musique éditeur publier #avoir-le-trac
+            cirque studio documentaire feuilleton émission série magazine portrait illustration architecture légende""",
         "entries": [
             W("oeuvre", "œuvre", "B1", ["work (of art or literature)"], "f", "nom",
               [X("C'est l'œuvre la plus connue de Victor Hugo.", "It's Victor Hugo's best-known work.")],

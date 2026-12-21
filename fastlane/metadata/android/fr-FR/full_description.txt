@@ -16,7 +16,7 @@
 <ul>
 <li>Touchez un mot d’une leçon, d’un texte ou d’une situation pour voir son sens, son genre, sa nature et son registre, et ajoutez-le à vos cartes. Un soulignement pointillé, en option, signale les mots pas encore appris</li>
 <li>Environ 20 000 mots, et des expressions (idiomatiques comprises), constructions (<i>avoir beau</i>, <i>quitte à</i>…) et mots de liaison écrits pour OuiLearn</li>
-<li>22 thèmes, des courses et de la météo aux arts, à l’argot actuel (<i>avoir le seum</i>) et aux textos. Un thème peut passer en premier</li>
+<li>25 thèmes, des courses et de la météo aux arts, à l’argot actuel (<i>avoir le seum</i>) et aux textos. Un thème peut passer en premier</li>
 <li>Le français de France et du Québec : votre région et son accent d’abord, les mots régionaux toujours visibles</li>
 </ul>
 

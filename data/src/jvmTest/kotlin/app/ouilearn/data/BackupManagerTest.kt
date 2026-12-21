@@ -32,6 +32,7 @@ import java.util.zip.GZIPOutputStream
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -298,6 +299,19 @@ class BackupManagerTest {
         )
         assertEquals(names, settings.export().keys)
         assertTrue(SettingsRepository.RETIRED.none { it in names })
+    }
+
+    /** Le or la's C1 and C2 exceptions follow the level until the learner picks, so only a choice is stored. */
+    @Test
+    fun advancedGenderExceptionsFollowTheLevelUntilChosen() = runBlocking {
+        settings.update { it.copy(startLevel = Level.C1) }
+        assertTrue(settings.settings.first().genderAdvancedExceptionsOn)
+        assertTrue("gender_advanced_exceptions" !in settings.export())
+        settings.update { it.copy(genderAdvancedExceptions = false) }
+        assertEquals("false", settings.export()["gender_advanced_exceptions"])
+        assertFalse(settings.settings.first().genderAdvancedExceptionsOn)
+        settings.import(mapOf("gender_advanced_exceptions" to "true", "start_level" to "A1"))
+        assertTrue(settings.settings.first().genderAdvancedExceptionsOn)
     }
 
     /** A setting that was taken out is skipped when an old backup is restored, so it never comes back. */

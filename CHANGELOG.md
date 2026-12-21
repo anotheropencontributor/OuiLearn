@@ -29,6 +29,20 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 - The first page of setup says Welcome under Bienvenue. Its language choice is now headed **Interface language · Langue de l’interface**, and Settings calls it **Interface language** too, which makes clear that it sets the app's language, not the French you learn.
 
+### Le or la?
+
+- 56 new endings point to a gender, such as -ière, -aine, and -tte for feminine nouns and -ège, -ôme, -teur, and -t for masculine ones. Each lists its common exceptions, such as « la nuit », « le monde », and « la loi ». Hints now cover nearly three quarters of the nouns Le or la asks, up from under half.
+- -tion and -sion become one -ion rule, with « l’avion » and « le camion » among its exceptions. A note on -ière says why other nouns in -ère are no guide (« la mère », but « le mystère »).
+- Some older endings list more exceptions, and six more words change meaning with their gender, such as « le basket » (the sport) and « la basket » (the shoe).
+- Nearly 150 rarer exceptions at C1 and C2, such as « le karaté » and « la brebis », can join the lesson and the practice. **Rarer gender exceptions (C1–C2)** turns them on, along with the C1 and C2 nouns listed under each ending. The switch is on the Le or la page, in its info sheet, and in Settings, and it starts on at level C1 and above.
+- A noun that starts with a verb, such as « le porte-monnaie », is masculine, and the lesson now says so. Practice no longer calls it an exception to its ending. Other hyphenated nouns go by the noun that decides, so « la demi-heure » goes by « heure ». Nouns with mi- or semi- get no hint, since « la mi-temps » and « le semi-remorque » don't follow their second word.
+- About 250 nouns that were never asked now are, such as « le café », « la vache », « le plan », and « le feu ». They were left out because a word spelled the same is an adjective or a verb.
+
+### Topics
+
+- Three new topics: **Animals**, **Dates, numbers and measures**, and **Colours and shapes**.
+- Most topics have more words, over 500 in all, such as clothes in **Shopping and services** and parts of the body in **Health and medicine**. A topic you had finished with **This topic first** has new cards again.
+
 ## 1.1.0 (versionCode 24)
 
 On a tablet or a wide window, texts, lessons, and word pages show an overview beside them, and studying and the trainers use the whole page. A pinch, or Ctrl and scrolling (⌘ on a Mac), changes the text size from any page. Verb pages show three tenses of old and formal writing, and Conjugation can ask them. The app keeps up faster after each answer, Browse searches sooner, long texts scroll more smoothly, and the downloads are smaller. Backups without a password are compressed. Typed answers are fairer, and many word meanings, lessons, and texts are corrected.

@@ -116,6 +116,11 @@ import app.ouilearn.ui.res.gender_start_endings
 import app.ouilearn.ui.res.gender_start_infinite
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.gender_usually
+import app.ouilearn.ui.res.gender_verb_compounds
+import app.ouilearn.ui.res.gender_verb_compounds_body
+import app.ouilearn.ui.res.settings_gender_advanced
+import app.ouilearn.ui.res.settings_gender_advanced_help
+import app.ouilearn.ui.settings.SwitchRow
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -177,9 +182,11 @@ fun GenderScreen(
     onOpenEntry: (String) -> Unit = {},
 ) {
     val container = appContainer()
-    val file = genderFile()
+    val bundled = genderFile()
     val french = frenchUi()
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    val advanced = settings?.genderAdvancedExceptionsOn == true
+    val file = remember(bundled, advanced) { bundled?.withExceptions(advanced) }
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     val allNouns by produceState<List<GenderQuestion>>(emptyList(), settings?.region) {
         val s = settings ?: return@produceState
@@ -246,6 +253,17 @@ fun GenderScreen(
                     }
                 }
 
+                if (settings != null) {
+                    Panel(Modifier.fillMaxWidth()) {
+                        SwitchRow(
+                            stringResource(Res.string.settings_gender_advanced),
+                            advanced,
+                            { on -> container.scope.launch { container.settings.update { it.copy(genderAdvancedExceptions = on) } } },
+                            stringResource(Res.string.settings_gender_advanced_help),
+                        )
+                    }
+                }
+
                 Button(
                     onClick = launchPractice,
                     shapes = pressShapes(),
@@ -263,6 +281,9 @@ fun GenderScreen(
                 file.endings.filter { it.gender == NounGender.Masculine }.forEach { rule ->
                     RuleRow(rule, onClick = { browsingEnding = rule.ending })
                 }
+
+                Section(stringResource(Res.string.gender_verb_compounds))
+                Text(stringResource(Res.string.gender_verb_compounds_body), style = MaterialTheme.typography.bodyMedium)
 
                 Section(stringResource(Res.string.gender_doubles))
                 Text(stringResource(Res.string.gender_doubles_body), style = MaterialTheme.typography.bodyMedium)
@@ -291,8 +312,10 @@ fun GenderScreen(
     val selectedRule = file?.endings?.firstOrNull { it.ending == browsingEnding }
     if (selectedRule != null) {
         val byTerm = remember(allNouns) { allNouns.associateBy { it.term.trim().lowercase() } }
-        val matchingWords = remember(selectedRule, file, allNouns) {
+        // The C1 and C2 nouns come with the rarer exceptions, so the sheet matches the lesson.
+        val matchingWords = remember(selectedRule, file, allNouns, advanced) {
             allNouns.filter { q ->
+                if (!advanced && q.level >= Level.C1) return@filter false
                 val hint = GenderTrainer.hint(file, q.term, q.gender)
                 hint != null && hint.rule.ending == selectedRule.ending && hint.follows
             }

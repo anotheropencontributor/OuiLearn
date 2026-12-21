@@ -59,6 +59,8 @@ data class Settings(
     val staggerDirections: Boolean = true,
     val answerMode: AnswerMode = AnswerMode.Flip,
     val strictAccents: Boolean = false,
+    /** Browse finds a word only with the accents typed: « pâte » doesn't find « pâté », nor « ete » « été ». */
+    val strictAccentsSearch: Boolean = false,
     val newPerDay: Int = 15,
     val maxReviewsPerDay: Int = 200,
     val dailyGoal: Int = 25,

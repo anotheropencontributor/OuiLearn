@@ -11,23 +11,27 @@
 
 package app.ouilearn.ui.reading
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridItemScope
 import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -40,8 +44,6 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -62,6 +64,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -82,6 +86,7 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.AppSheet
+import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.LazyGridScrollCueBox
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
@@ -152,7 +157,9 @@ import app.ouilearn.ui.res.reading_theme_literature
 import app.ouilearn.ui.res.reading_theme_rights
 import app.ouilearn.ui.res.reading_unread_only
 import app.ouilearn.ui.res.settings_search_clear
+import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.animSpring
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -225,13 +232,21 @@ fun ReadingList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
                         Modifier.fillMaxSize().verticalScroll(sideScroll)
                             .padding(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 16.dp),
                     ) {
-                        Text(stringResource(Res.string.reading_filters), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                        FilterGroups(filter, ui.texts, ::change, Modifier.padding(top = 12.dp))
+                        FiltersHeader(filter, MaterialTheme.typography.titleMedium, ::change)
+                        FilterGroups(filter, ui.texts, ::change, Modifier.padding(top = 4.dp))
                     }
                 }
             }
             val listState = rememberLazyGridState()
             ScrollToTopOnReselect(listState)
+            // A filter, a level, or a search moves the texts that stay and fades the rest, as in Browse,
+            // rather than swapping the whole list in one frame.
+            val animate = LocalAnimations.current
+            val fade = animSpring<Float>(stiffness = Spring.StiffnessMediumLow)
+            val move = animSpring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = IntOffset.VisibilityThreshold)
+            @Composable
+            fun LazyGridItemScope.motion(): Modifier =
+                if (animate) Modifier.animateItem(fadeInSpec = fade, placementSpec = move, fadeOutSpec = fade) else Modifier
             LazyGridScrollCueBox(
                 state = listState,
                 fadeColor = MaterialTheme.colorScheme.background,
@@ -256,21 +271,25 @@ fun ReadingList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
                     if (browsing && inProgress.isNotEmpty()) {
                         item(span = FullLine) { SectionTitle(stringResource(Res.string.reading_continue)) }
                         items(inProgress, key = { "continue-${it.id}" }) { text ->
-                            ReadingCard(text, read = false, position = positions[text.id], onMarkRead = { activity.markReading(text.id, it) }) { onOpen(text.id) }
+                            Box(motion()) {
+                                ReadingCard(text, read = false, position = positions[text.id], onMarkRead = { activity.markReading(text.id, it) }) { onOpen(text.id) }
+                            }
                         }
                     }
                     if (browsing && next != null) {
                         item(span = FullLine) { SectionTitle(stringResource(Res.string.reading_next_up)) }
                         item(key = "next-${next.id}") {
-                            ReadingCard(next, read = false, position = null, onMarkRead = { activity.markReading(next.id, it) }) { onOpen(next.id) }
+                            Box(motion()) {
+                                ReadingCard(next, read = false, position = null, onMarkRead = { activity.markReading(next.id, it) }) { onOpen(next.id) }
+                            }
                         }
                     }
                     // Keyed, so the field keeps the keyboard when typing hides the rows above it.
                     item(key = SEARCH_ROW, span = FullLine) {
-                        SearchField(query, onQuery = { query = it }, modifier = Modifier.padding(top = 8.dp))
+                        SearchField(query, onQuery = { query = it }, modifier = motion().padding(top = 8.dp))
                     }
                     item(key = LEVELS_ROW, span = FullLine) {
-                        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(motion().fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Level.entries.forEach { l ->
                                 FilterChip(
                                     selected = !searching && l.name == shownLevel,
@@ -285,7 +304,7 @@ fun ReadingList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
                     }
                     item(key = FILTERS_ROW, span = FullLine) {
                         Row(
-                            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                            motion().fillMaxWidth().horizontalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -315,13 +334,15 @@ fun ReadingList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
                         }
                     }
                     items(shown, key = { it.id }) { text ->
-                        ReadingCard(
-                            text,
-                            read = text.id in read,
-                            position = positions[text.id],
-                            showLevel = searching,
-                            onMarkRead = { activity.markReading(text.id, it) },
-                        ) { onOpen(text.id) }
+                        Box(motion()) {
+                            ReadingCard(
+                                text,
+                                read = text.id in read,
+                                position = positions[text.id],
+                                showLevel = searching,
+                                onMarkRead = { activity.markReading(text.id, it) },
+                            ) { onOpen(text.id) }
+                        }
                     }
                     if (shown.isEmpty()) {
                         item(span = FullLine) {
@@ -388,18 +409,14 @@ private fun SortChip(sort: ReadingSort, onSort: (ReadingSort) -> Unit) {
             onClick = { open = true },
             label = { Text(stringResource(Res.string.reading_sort, stringResource(sort.label))) },
         )
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            ReadingSort.entries.forEach { s ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(s.label)) },
-                    onClick = {
-                        open = false
-                        onSort(s)
-                    },
-                    leadingIcon = if (s == sort) ({ Icon(Icons.Filled.CheckCircle, contentDescription = null, modifier = Modifier.size(18.dp)) }) else null,
-                )
-            }
-        }
+        ChoiceMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            options = ReadingSort.entries,
+            selected = sort,
+            label = { stringResource(it.label) },
+            onSelect = onSort,
+        )
     }
 }
 
@@ -448,8 +465,8 @@ private fun FilterSheet(filter: ReadingFilter, texts: List<ReadingText>, onChang
         val scroll = rememberScrollState()
         ScrollCueBox(scroll, MaterialTheme.colorScheme.surfaceContainerLow, Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp)) {
-                Text(stringResource(Res.string.reading_filters), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-                FilterGroups(filter, texts, onChange, Modifier.padding(top = 16.dp))
+                FiltersHeader(filter, MaterialTheme.typography.titleLarge, onChange)
+                FilterGroups(filter, texts, onChange, Modifier.padding(top = 8.dp))
             }
         }
     }
@@ -471,6 +488,21 @@ private fun FilterGroups(filter: ReadingFilter, texts: List<ReadingText>, onChan
         Group(Res.string.reading_group_theme, ReadingTheme.entries, filter.themes, { it.label }) { onChange(filter.copy(themes = it)) }
         Group(Res.string.reading_group_from, listOf(Region.France, Region.Quebec), filter.regions, { it.fromLabel }) { onChange(filter.copy(regions = it)) }
         Group(Res.string.reading_group_length, ReadingLength.entries, filter.lengths, { it.label }) { onChange(filter.copy(lengths = it)) }
+    }
+}
+
+/**
+ * The filters' title, with Clear all beside it once a filter is on. The row keeps one height either
+ * way: a sheet as tall as its content would otherwise jump when the first filter is picked.
+ */
+@Composable
+private fun FiltersHeader(filter: ReadingFilter, style: TextStyle, onChange: (ReadingFilter) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(Res.string.reading_filters), style = style, modifier = Modifier.weight(1f, fill = false).semantics { heading() })
         if (filter.count > 0) {
             TextButton(onClick = { onChange(filter.cleared()) }) { Text(stringResource(Res.string.reading_filters_clear)) }
         }

@@ -21,6 +21,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.text.LookupMatches
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordMarker
+import app.ouilearn.data.AccentedSearchTexts
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.RegionalWord
 import app.ouilearn.data.Settings
@@ -43,6 +44,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
@@ -53,6 +55,7 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -161,6 +164,8 @@ sealed interface BrowseItem {
         val normalizedForm: String = AnswerChecker.normalize(form, accents = false),
         val searchText: String = AnswerChecker.normalize("$form | ${row.term} | ${row.gloss}", accents = false),
     ) : BrowseItem {
+        /** [searchText] with its accents, for Strict accents in search: worked out only when that is on. */
+        val accentedSearchText: String by lazy { BrowseSearch.normalize("$form | ${row.term} | ${row.gloss}", strictAccents = true) }
         val infinitive: String get() = row.term
         val gloss: String get() = EnglishChoice.gloss(row.id, row.gloss)
         val entryId: String get() = row.id
@@ -176,6 +181,8 @@ data class BrowseResults(
     val items: List<BrowseItem>,
     /** The filter the list was made for, which can lag behind the one on screen while typing. */
     val filter: BrowseFilter,
+    /** Whether the list was made with **Strict accents in search** on. */
+    val strictAccents: Boolean = false,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -320,17 +327,47 @@ class BrowseViewModel(
     @OptIn(FlowPreview::class)
     private val settledFilter = filter.debounce { if (it.query.isEmpty()) 0L else 120L }
 
+    /** Whether **Strict accents in search** is on, and every word's search text with its accents once read. */
+    private class Accents(val strict: Boolean, val texts: AccentedSearchTexts?)
+
+    /**
+     * The accented texts are read when the setting goes on and again when the cards change: the
+     * repository keeps them until then, and lets them go when the setting goes off. Until they are
+     * read, Browse still lists everything; only a search waits for them.
+     */
+    private val accentedTexts: Flow<Accents> = combine(
+        settingsRepo.settings.map { it.strictAccentsSearch }.distinctUntilChanged(),
+        allRows,
+    ) { strict, _ -> strict }
+        .transformLatest { strict ->
+            if (!strict) {
+                deck.dropAccentedSearchTexts()
+                emit(Accents(false, null))
+            } else {
+                deck.cachedAccentedSearchTexts()?.let { emit(Accents(true, it)) } ?: run {
+                    emit(Accents(true, null))
+                    emit(Accents(true, deck.accentedSearchTexts()))
+                }
+            }
+        }
+        .distinctUntilChanged { a, b -> a.strict == b.strict && a.texts === b.texts }
+
     private class Inputs(
         val index: RowsIndex,
         val filter: BrowseFilter,
         val terms: Map<String, RegionalWord>,
         val marker: app.ouilearn.core.text.WordMarker,
         val verbForms: List<BrowseItem.VerbForm>,
+        val accents: Accents,
     )
 
-    val results: StateFlow<BrowseResults?> = combine(index, settledFilter, regionalTerms, wordMarker, allVerbForms) { idx, f, terms, marker, verbForms ->
-        Inputs(idx, f, terms, marker, verbForms)
+    private val searchIndex = combine(index, accentedTexts) { idx, accented -> idx to accented }
+
+    val results: StateFlow<BrowseResults?> = combine(searchIndex, settledFilter, regionalTerms, wordMarker, allVerbForms) { (idx, accented), f, terms, marker, verbForms ->
+        Inputs(idx, f, terms, marker, verbForms, accented)
     }
+        // A search with strict accents waits for the accented texts; the bar shows meanwhile.
+        .filter { !(it.accents.strict && it.accents.texts == null && it.filter.searching) }
         // A newer filter or a change of cards drops the search under way rather than waiting for it.
         .mapLatest { input ->
             search(input).also {
@@ -359,8 +396,19 @@ class BrowseViewModel(
         val f = input.filter
         val terms = input.terms
         val marker = input.marker
-        val search = BrowseSearch(f.query)
-        val lookup = if (!search.isEmpty) marker.lookup(f.query) else LookupMatches()
+        val accented = input.accents.texts
+        val strict = input.accents.strict
+        val search = BrowseSearch(f.query, strictAccents = strict)
+        val lookup = if (!search.isEmpty) marker.lookup(f.query, strictAccents = strict) else LookupMatches()
+
+        // A card saved since the accented texts were read has its term and first meaning until they are
+        // read again. So has a card of the learner's edited since: its old text no longer matches the
+        // stored one. Only those are edited in the app, and a deck update reads every text again. With
+        // nothing typed the text isn't searched, and the accented texts may not be read yet.
+        fun textOf(row: EntryRow): String {
+            if (!strict || search.isEmpty) return row.searchText
+            return accented?.of(row.id, row.searchText) ?: BrowseSearch.normalize("${row.term} | ${row.gloss}", strictAccents = true)
+        }
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
 
@@ -382,48 +430,58 @@ class BrowseViewModel(
         val ordinaryForm = lookup.entries.any { it.id !in lookup.partial && it.id !in idx.unlistedIds }
         fun listed(row: EntryRow) = when {
             // A lesson's or mistake's sentence isn't a word: it is found by searching for it, once started.
-            row.type == EntryType.Sentence.name -> !search.isEmpty && (started(row) || search.isWhole(row.searchText))
-            else -> !row.unlisted || started(row) || search.isWhole(row.searchText) ||
+            row.type == EntryType.Sentence.name -> !search.isEmpty && (started(row) || search.isWhole(textOf(row)))
+            else -> !row.unlisted || started(row) || search.isWhole(textOf(row)) ||
                 (row.id in formRank && row.id !in lookup.partial && !ordinaryForm)
         }
 
-        /** A row that is shown, with what its place in the list depends on, worked out once. */
-        class Hit(val row: EntryRow, val sortKey: String, val textRank: Int)
+        /**
+         * A row that is shown, with what its place in the list depends on, worked out once: for Best
+         * match, its [place] (see [bestMatchPlace]) and then [tieBreak], lower first.
+         */
+        class Hit(val row: EntryRow, val sortKey: String, val place: Int, val tieBreak: Int)
 
         val order = f.shownSort
         val found = ArrayList<Hit>()
         rows.forEachIndexed { i, row ->
             if (i % 1024 == 0) context.ensureActive()
-            val textMatch = search.matches(row.searchText)
-            if ((textMatch || row.id in formRank) && matchesFilters(row) && listed(row)) {
+            val text = textOf(row)
+            val textMatch = search.matches(text)
+            val form = formRank[row.id]?.first
+            if ((textMatch || form != null) && matchesFilters(row) && listed(row)) {
                 val regional = terms[row.id]
                 val shown = row.shownAs(regional)
                 val key = if (regional != null) BrowseSearch.sortKey(regional.term) else idx.sortKeys[row.id] ?: BrowseSearch.sortKey(row.term)
-                val textRank = if (order != BrowseSort.BestMatch) 0 else if (textMatch) search.rank(row.searchText) else Int.MAX_VALUE
-                found += Hit(shown, key, textRank)
+                found += if (order != BrowseSort.BestMatch) {
+                    Hit(shown, key, 0, 0)
+                } else {
+                    val byText = if (textMatch) bestMatchPlace(text, search, row) else Int.MAX_VALUE
+                    val byForm = when {
+                        form == null -> Int.MAX_VALUE
+                        row.id in lookup.partial -> PLACE_FORM_START
+                        lookup.singleWord -> PLACE_FORM
+                        else -> PLACE_WORD_IN_PHRASE
+                    }
+                    when {
+                        // The words the query is a form of go by how common that reading is.
+                        form != null && byForm < byText -> Hit(shown, key, byForm, form)
+                        // « pâté » before « pâte » for someone who typed the accent, and a word before
+                        // a lesson's sentence that says the same (« Je vous en prie. »).
+                        byText == PLACE_WORD -> {
+                            val accents = if (search.isExactly(row.term)) 0 else 2
+                            Hit(shown, key, byText, accents + if (row.type == EntryType.Sentence.name) 1 else 0)
+                        }
+                        else -> Hit(shown, key, byText, 0)
+                    }
+                }
             }
         }
         context.ensureActive()
 
-        // Best match: the words a typed form belongs to (most common first), then the word itself, then
-        // closer matches before looser ones. Rows that match equally stay in the database's order, by
-        // level and then frequency. The other orders are applied to the whole list below.
+        // Best match goes by place (see bestMatchPlace). Rows that match equally stay in the database's
+        // order, by level and then frequency. The other orders are applied to the whole list below.
         val sorted: List<Hit> = when (order) {
-            BrowseSort.BestMatch -> found.sortedWith(
-                compareBy<Hit>(
-                    { hit ->
-                        val formIdx = formRank[hit.row.id]?.first
-                        when {
-                            formIdx != null -> 0
-                            hit.textRank == 0 -> 1
-                            hit.textRank == 1 -> 2
-                            else -> 3 + hit.textRank
-                        }
-                    },
-                    { hit -> formRank[hit.row.id]?.first ?: Int.MAX_VALUE },
-                    { hit -> hit.textRank },
-                ),
-            )
+            BrowseSort.BestMatch -> found.sortedWith(compareBy<Hit>({ it.place }, { it.tieBreak }))
             else -> found
         }
         context.ensureActive()
@@ -459,15 +517,15 @@ class BrowseViewModel(
                 // The forms are made once; the card behind each one is read as it is now.
                 val row = idx.byId[vf.row.id] ?: return@forEachIndexed
                 if (matchesFilters(row) &&
-                    (!row.unlisted || started(row) || (!ordinaryForm && search.isWhole(vf.normalizedForm))) &&
-                    search.matches(vf.searchText)
+                    (!row.unlisted || started(row) || (!ordinaryForm && search.isWhole(if (strict) BrowseSearch.normalize(vf.form, strictAccents = true) else vf.normalizedForm))) &&
+                    search.matches(if (strict) vf.accentedSearchText else vf.searchText)
                 ) {
                     out += if (row === vf.row) vf else vf.copy(row = row)
                 }
             }
             // Closest first, as for the words: the typed form, then the forms of a verb typed whole, then
             // forms that start with what is typed, each group A to Z.
-            if (order == BrowseSort.BestMatch) out.sortedWith(compareBy({ search.rank(it.searchText) }, { it.sortKey })) else out
+            if (order == BrowseSort.BestMatch) out.sortedWith(compareBy({ search.rank(if (strict) it.accentedSearchText else it.searchText) }, { it.sortKey })) else out
         } else {
             emptyList()
         }
@@ -484,7 +542,7 @@ class BrowseViewModel(
             )
         }
 
-        return BrowseResults(combined, f)
+        return BrowseResults(combined, f, strict)
     }
 
     /** The sheet a grammar word opens when tapped, the same as in a lesson or a story. */
@@ -493,6 +551,41 @@ class BrowseViewModel(
     private companion object {
         const val FREQUENCY_PREFIX = "lx-"
         const val TOPIC_PREFIX = "tp-"
+
+        /** The places in Best match, first to last. */
+        const val PLACE_WORD = 0
+        const val PLACE_FORM = 1
+        const val PLACE_FIRST_MEANING = 2
+        const val PLACE_FIRST_MEANING_LEAD = 3
+        const val PLACE_OTHER_MEANING = 4
+        const val PLACE_WORD_IN_PHRASE = 5
+        const val PLACE_WORD_START = 6
+        const val PLACE_FORM_START = 7
+
+        /**
+         * Where a row goes in Best match from its search [text] ([BrowseSearch.rank]), first to last: the word itself;
+         * a word the query is a form of; a word whose first meaning is the query ("cough", « toux »),
+         * then the same once "to" or "a" is left out ("to cough", « tousser »); another meaning, a
+         * variant or a tag; a word of a phrase typed (« aller » in « elle est allée »); the start of
+         * the word; the start of a form (« firent » for "fire"); the start of another field; the
+         * start of a word inside one; anywhere else. The form places come from the word finder.
+         */
+        fun bestMatchPlace(text: String, search: BrowseSearch, row: EntryRow): Int = when (val rank = search.rank(text)) {
+            1 -> when (search.meaningMatch(row.gloss)) {
+                0 -> PLACE_FIRST_MEANING
+                1 -> PLACE_FIRST_MEANING_LEAD
+                // Another field may be French, where "a" was « à »: « à sec » is no meaning "sec".
+                else -> search.rank(text, leadA = false).let { if (it == 1) PLACE_OTHER_MEANING else place(it) }
+            }
+            else -> place(rank)
+        }
+
+        private fun place(rank: Int): Int = when (rank) {
+            0 -> PLACE_WORD
+            1 -> PLACE_OTHER_MEANING
+            2 -> PLACE_WORD_START
+            else -> PLACE_FORM_START + rank - 2
+        }
     }
 
     fun query(q: String) = filter.update { it.copy(query = q) }
@@ -503,6 +596,11 @@ class BrowseViewModel(
     private fun <T> Set<T>.toggle(item: T): Set<T> = if (item in this) this - item else this + item
     fun toggleCustom() = filter.update { it.copy(customOnly = !it.customOnly) }
     fun toggleVerbForms() = filter.update { it.copy(includeVerbForms = !it.includeVerbForms) }
+
+    /** A setting rather than a filter: it stays on through Clear all and the next visit. */
+    fun setStrictAccents(on: Boolean) {
+        viewModelScope.launch { settingsRepo.update { it.copy(strictAccentsSearch = on) } }
+    }
     fun sort(s: BrowseSort) = filter.update { it.sortedBy(s) }
     fun clearFilters() = filter.update {
         it.copy(

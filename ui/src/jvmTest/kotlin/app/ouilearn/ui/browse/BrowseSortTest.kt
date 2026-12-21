@@ -15,6 +15,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -90,6 +91,16 @@ class BrowseSortTest {
             Entry(id = "w3", type = EntryType.Word, level = Level.B2, term = "brimbal", en = listOf("third thing")),
             Entry(id = "v1", type = EntryType.Word, level = Level.A1, term = "glomber", en = listOf("to glomb"), pos = "verbe"),
             Entry(id = "a1", type = EntryType.Word, level = Level.A1, term = "glombier", en = listOf("glombish"), pos = "adjectif"),
+            // « pâte » and « pastis » for a search for "pasta": the synonym « pastaga » starts with it.
+            Entry(id = "z1", type = EntryType.Word, level = Level.C2, term = "zorpis", en = listOf("zorpis (a drink)"), synonyms = listOf(Alternative("zorpaga"))),
+            Entry(id = "z2", type = EntryType.Word, level = Level.A2, term = "zorpe", en = listOf("(les zorpes) zorpa, noodles", "dough")),
+            Entry(id = "z3", type = EntryType.Word, level = Level.A1, term = "zornouille", en = listOf("noodle (string of zorpa)")),
+            Entry(id = "z4", type = EntryType.Word, level = Level.A1, term = "zorpanter", en = listOf("to zorpa"), pos = "verbe"),
+            // Without accents « à zorpa » reads "a zorpa", which is no meaning "zorpa".
+            Entry(id = "z5", type = EntryType.Word, level = Level.C1, term = "zorbu", en = listOf("skint"), synonyms = listOf(Alternative("à zorpa"))),
+            // « pâte » and « pâté »: the same letters, other accents.
+            Entry(id = "c1", type = EntryType.Word, level = Level.A1, term = "plâte", en = listOf("first glimp")),
+            Entry(id = "c2", type = EntryType.Word, level = Level.B1, term = "plâté", en = listOf("second glimp")),
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
         deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
@@ -117,6 +128,63 @@ class BrowseSortTest {
             .filterIsInstance<BrowseItem.Entry>()
             .map { it.browseRow.row.term }
             .filter { "brimbal" in it }
+    }
+
+    /**
+     * The terms in the order of the list made for the filter and the strict accents now set, of the
+     * words for which [keep] is true.
+     */
+    private suspend fun BrowseViewModel.shownTerms(keep: (String) -> Boolean): List<String> = withTimeout(20_000) {
+        val now = filter.value
+        // A list made before the accented texts were read would be one without strict accents.
+        val strict = this@BrowseSortTest.settings.settings.first().strictAccentsSearch
+        results.filterNotNull().first { it.filter == now && it.strictAccents == strict }.items
+            .filterIsInstance<BrowseItem.Entry>()
+            .map { it.browseRow.row.term }
+            .filter(keep)
+    }
+
+    @Test
+    fun aWholeMeaningComesBeforeAWordThatOnlyStartsWithTheQuery() = browse {
+        query("zorpa")
+        assertEquals(listOf("zorpe", "zorpanter", "zorpis", "zornouille", "zorbu"), shownTerms { it.startsWith("zor") })
+        query("Zorpa")
+        assertEquals("zorpe", shownTerms { it.startsWith("zor") }.first())
+        query("to zorpa")
+        assertEquals("zorpanter", shownTerms { it.startsWith("zor") }.first())
+    }
+
+    @Test
+    fun theAccentsTypedPickTheWord() = browse {
+        query("plâté")
+        assertEquals(listOf("plâté", "plâte"), shownTerms { it.startsWith("pl") })
+        query("plâte")
+        assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
+        // Without accents, both are the word typed and keep their usual order, by level.
+        query("plate")
+        assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
+    }
+
+    @Test
+    fun strictAccentsFindAWordOnlyWithTheAccentsTyped() = browse {
+        setStrictAccents(true)
+        withTimeout(20_000) { this@BrowseSortTest.settings.settings.first { it.strictAccentsSearch } }
+        query("plâté")
+        assertEquals(listOf("plâté"), shownTerms { it.startsWith("pl") })
+        query("plate")
+        assertEquals(emptyList<String>(), shownTerms { it.startsWith("pl") })
+        query("glimp")
+        assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
+
+        // A setting, not a filter: Clear all leaves it on.
+        clearFilters()
+        query("plate")
+        assertEquals(emptyList<String>(), shownTerms { it.startsWith("pl") })
+
+        setStrictAccents(false)
+        withTimeout(20_000) { this@BrowseSortTest.settings.settings.first { !it.strictAccentsSearch } }
+        query("plat")
+        assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
     }
 
     @Test

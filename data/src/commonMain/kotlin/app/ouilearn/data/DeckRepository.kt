@@ -28,6 +28,7 @@ import app.ouilearn.core.phrases.LinkingWords
 import app.ouilearn.core.phrases.PhraseItem
 import app.ouilearn.core.phrases.PhraseItems
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.Inflection
@@ -47,10 +48,14 @@ import kotlin.uuid.Uuid
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 /** A word as one region's learners see it where that isn't the headword, with the gender name [EntryRow] keeps. */
 class RegionalWord(val term: String, val gender: String?)
@@ -369,6 +374,49 @@ class DeckRepository(
     }
 
     @Volatile
+    private var accentedSearchTextsCache: AccentedSearchTexts? = null
+
+    /**
+     * Every entry's search text with its accents, by id, for Browse with **Strict accents in search**
+     * on. The texts stored with the entries leave accents out. Read once, off the main thread, and
+     * kept until the cards change. Only the fields searched are decoded, and the 20,000 entries are
+     * split across the cores, since a search waits for this.
+     */
+    suspend fun accentedSearchTexts(): AccentedSearchTexts = accentedSearchTextsCache ?: run {
+        val gen = cacheGeneration.load()
+        withContext(Dispatchers.Default) {
+            val rows = db.entries().allJson()
+            val parts = rows.chunked(rows.size / ACCENTED_TEXT_PARTS + 1).map { part ->
+                async {
+                    val texts = ArrayList<Pair<String, String>>(part.size)
+                    val stored = ArrayList<Pair<String, String>>()
+                    for (row in part) {
+                        // As stored, not in the learner's English spelling: Browse searches every spelling.
+                        val fields = searchFields(row.json)
+                        texts += row.id to fields.joinToString(" | ") { BrowseSearch.normalize(it, strictAccents = true) }
+                        if (row.id.startsWith(CUSTOM_PREFIX)) {
+                            stored += row.id to fields.joinToString(" | ") { BrowseSearch.normalize(it, strictAccents = false) }
+                        }
+                    }
+                    texts to stored
+                }
+            }.awaitAll()
+            AccentedSearchTexts(
+                parts.flatMap { it.first }.toMap(HashMap(rows.size * 4 / 3 + 1)),
+                parts.flatMap { it.second }.toMap(),
+            ).also { if (cacheGeneration.load() == gen) accentedSearchTextsCache = it }
+        }
+    }
+
+    /** [accentedSearchTexts] if they are read already, else null. */
+    fun cachedAccentedSearchTexts(): AccentedSearchTexts? = accentedSearchTextsCache
+
+    /** Lets the accented texts go, a few MB, once **Strict accents in search** is off. */
+    fun dropAccentedSearchTexts() {
+        accentedSearchTextsCache = null
+    }
+
+    @Volatile
     private var situationEntriesCache: List<Entry>? = null
 
     /**
@@ -416,6 +464,7 @@ class DeckRepository(
         genderWordsCache = null
         verbsCache = null
         situationEntriesCache = null
+        accentedSearchTextsCache = null
         markerCache = null
         regionalCache = null
         // They hold the old word finder too, which would stay in memory until the next word's page.
@@ -461,6 +510,11 @@ class DeckRepository(
         const val SENTENCES_DECK = "sentences"
         const val CUSTOM_PREFIX = "user-"
 
+        /** How many pieces [accentedSearchTexts] splits the entries into, to use the cores a phone has. */
+        private const val ACCENTED_TEXT_PARTS = 4
+
+        private val SEARCH_FIELDS_JSON = Json { ignoreUnknownKeys = true }
+
         /** Tag on a card made from a Le or la ending rule (« -ence »): a rule to remember, not a word. */
         const val ENDING_RULE_TAG = "ending-rule"
 
@@ -474,18 +528,64 @@ class DeckRepository(
         private fun meaningKey(gloss: String) =
             EnglishSpelling.canonical(gloss).substringBefore(',').substringBefore(';').replace(BRACKETED, "").trim().lowercase().removePrefix("to ").trim()
 
-        fun searchText(entry: Entry): String = buildList {
+        /** [searchText] with accents, from an entry's json, decoding only the fields it reads. */
+        internal fun accentedSearchText(json: String): String =
+            searchFields(json).joinToString(" | ") { BrowseSearch.normalize(it, strictAccents = true) }
+
+        /** The fields [searchText] reads, in its order, from an entry's json, decoding only those. */
+        private fun searchFields(json: String): List<String> {
+            val e = SEARCH_FIELDS_JSON.decodeFromString(SearchFields.serializer(), json)
+            return buildList {
+                add(e.term)
+                addAll(e.feminine)
+                addAll(e.en)
+                e.variants.forEach { add(it.term) }
+                e.synonyms.forEach { add(it.term) }
+                addAll(e.tags)
+            }
+        }
+
+        /** What Browse searches in an entry; without [accents] unless the learner asked for them (see [accentedSearchTexts]). */
+        fun searchText(entry: Entry, accents: Boolean = false): String = buildList {
             add(entry.term)
             addAll(entry.feminine)
             addAll(entry.en)
             entry.variants.forEach { add(it.term) }
             entry.synonyms.forEach { add(it.term) }
             addAll(entry.tags)
-        }.joinToString(" | ") { AnswerChecker.normalize(it, accents = false) }
+        }.joinToString(" | ") { BrowseSearch.normalize(it, strictAccents = accents) }
     }
+}
+
+/**
+ * Browse's search texts with accents, by entry id ([DeckRepository.accentedSearchTexts]). The
+ * learner's own cards also keep the text stored with them when these were read, so a card edited
+ * since is told apart.
+ */
+class AccentedSearchTexts internal constructor(
+    private val texts: Map<String, String>,
+    private val customStored: Map<String, String>,
+) {
+    /** The text with accents of entry [id], whose stored search text is now [stored]; null if none is current. */
+    fun of(id: String, stored: String): String? =
+        texts[id]?.takeIf { customStored[id].let { then -> then == null || then == stored } }
 }
 
 /** The ids of the reading texts, or of the lessons, whose French uses each word, by word id, in content order. */
 class WordUses(private val byWord: Map<String, List<String>>) {
     fun of(wordId: String): List<String> = byWord[wordId].orEmpty()
 }
+
+/** The fields of an entry's json that Browse searches (see [DeckRepository.searchText]). */
+@Serializable
+private class SearchFields(
+    val term: String,
+    val en: List<String> = emptyList(),
+    val feminine: List<String> = emptyList(),
+    val variants: List<SearchAlternative> = emptyList(),
+    val synonyms: List<SearchAlternative> = emptyList(),
+    val tags: List<String> = emptyList(),
+)
+
+@Serializable
+private class SearchAlternative(val term: String)

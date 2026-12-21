@@ -68,6 +68,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             staggerDirections = values.bool(Keys.staggerDirections.name, defaults.staggerDirections),
             answerMode = values.enum(Keys.answerMode.name, defaults.answerMode),
             strictAccents = values.bool(Keys.strictAccents.name, defaults.strictAccents),
+            strictAccentsSearch = values.bool(Keys.strictAccentsSearch.name, defaults.strictAccentsSearch),
             newPerDay = values.int(Keys.newPerDay.name, defaults.newPerDay),
             maxReviewsPerDay = values.int(Keys.maxReviews.name, defaults.maxReviewsPerDay),
             dailyGoal = values.int(Keys.dailyGoal.name, defaults.dailyGoal),
@@ -165,6 +166,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             staggerDirections = p[Keys.staggerDirections] ?: d.staggerDirections,
             answerMode = p[Keys.answerMode].toEnum(d.answerMode),
             strictAccents = p[Keys.strictAccents] ?: d.strictAccents,
+            strictAccentsSearch = p[Keys.strictAccentsSearch] ?: d.strictAccentsSearch,
             newPerDay = p[Keys.newPerDay] ?: d.newPerDay,
             maxReviewsPerDay = p[Keys.maxReviews] ?: d.maxReviewsPerDay,
             dailyGoal = p[Keys.dailyGoal] ?: d.dailyGoal,
@@ -254,6 +256,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[Keys.staggerDirections] = s.staggerDirections
         p[Keys.answerMode] = s.answerMode.name
         p[Keys.strictAccents] = s.strictAccents
+        p[Keys.strictAccentsSearch] = s.strictAccentsSearch
         p[Keys.newPerDay] = s.newPerDay
         p[Keys.maxReviews] = s.maxReviewsPerDay
         p[Keys.dailyGoal] = s.dailyGoal
@@ -354,6 +357,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val staggerDirections = booleanPreferencesKey("stagger_directions")
         val answerMode = stringPreferencesKey("answer_mode")
         val strictAccents = booleanPreferencesKey("strict_accents")
+        val strictAccentsSearch = booleanPreferencesKey("strict_accents_search")
         val newPerDay = intPreferencesKey("new_per_day")
         val maxReviews = intPreferencesKey("max_reviews")
         val dailyGoal = intPreferencesKey("daily_goal")

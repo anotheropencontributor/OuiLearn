@@ -33,7 +33,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -46,13 +45,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
@@ -92,7 +88,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -112,6 +107,7 @@ import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.SearchHint
@@ -154,6 +150,8 @@ import app.ouilearn.ui.res.browse_filters
 import app.ouilearn.ui.res.browse_filters_count
 import app.ouilearn.ui.res.browse_include_verb_forms
 import app.ouilearn.ui.res.browse_include_verb_forms_chip
+import app.ouilearn.ui.res.browse_strict_accents_chip
+import app.ouilearn.ui.res.browse_strict_accents_off
 import app.ouilearn.ui.res.browse_include_verb_forms_help
 import app.ouilearn.ui.res.browse_loading
 import app.ouilearn.ui.res.browse_matched_form
@@ -174,6 +172,8 @@ import app.ouilearn.ui.res.browse_verb_form_of
 import app.ouilearn.ui.res.lookup_title
 import app.ouilearn.ui.res.nav_browse
 import app.ouilearn.ui.res.settings_search_clear
+import app.ouilearn.ui.res.settings_strict_accents_search
+import app.ouilearn.ui.res.settings_strict_accents_search_help
 import app.ouilearn.ui.res.status_excluded
 import app.ouilearn.ui.res.status_ignored
 import app.ouilearn.ui.res.status_known
@@ -386,35 +386,22 @@ fun BrowseScreen(
                                         },
                                         modifier = Modifier.semantics { contentDescription = sortDescription },
                                     )
-                                    DropdownMenu(expanded = showSort, onDismissRequest = { showSort = false }) {
+                                    ChoiceMenu(
+                                        expanded = showSort,
+                                        onDismissRequest = { showSort = false },
                                         // Best match needs something typed to match against.
-                                        BrowseSort.entries.filter { it != BrowseSort.BestMatch || filter.searching }.forEach { s ->
-                                            val help = when (s) {
+                                        options = BrowseSort.entries.filter { it != BrowseSort.BestMatch || filter.searching },
+                                        selected = shown,
+                                        label = { sortLabel(it) },
+                                        onSelect = vm::sort,
+                                        help = { s ->
+                                            when (s) {
                                                 BrowseSort.BestMatch -> stringResource(Res.string.browse_sort_best_help)
                                                 BrowseSort.Status -> stringResource(Res.string.browse_sort_status_help)
                                                 else -> null
                                             }
-                                            DropdownMenuItem(
-                                                text = {
-                                                    Column(Modifier.widthIn(max = 280.dp)) {
-                                                        Text(sortLabel(s))
-                                                        help?.let {
-                                                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                                        }
-                                                    }
-                                                },
-                                                trailingIcon = {
-                                                    if (s == shown) Icon(Icons.Outlined.Check, contentDescription = null)
-                                                },
-                                                onClick = {
-                                                    vm.sort(s)
-                                                    showSort = false
-                                                },
-                                                // this.: a bare selected is the word shown beside the list.
-                                                modifier = Modifier.semantics { this.selected = s == shown },
-                                            )
-                                        }
-                                    }
+                                        },
+                                    )
                                 }
                             }
                             item {
@@ -442,6 +429,17 @@ fun BrowseScreen(
                                     TextButton(onClick = vm::clearFilters) {
                                         Text(stringResource(Res.string.browse_clear_filters))
                                     }
+                                }
+                            }
+                            if (settings?.strictAccentsSearch == true) {
+                                item {
+                                    FilterChip(
+                                        selected = true,
+                                        onClick = { vm.setStrictAccents(false) },
+                                        label = { Text(stringResource(Res.string.browse_strict_accents_chip)) },
+                                        // A setting, not a filter: the cross turns it off.
+                                        trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_strict_accents_off), modifier = Modifier.size(16.dp)) },
+                                    )
                                 }
                             }
                             if (filter.includeVerbForms) {
@@ -694,6 +692,8 @@ fun BrowseScreen(
             onRegion = vm::region,
             onToggleCustom = vm::toggleCustom,
             onToggleVerbForms = vm::toggleVerbForms,
+            strictAccents = settings?.strictAccentsSearch == true,
+            onStrictAccents = vm::setStrictAccents,
             onClear = vm::clearFilters,
             onDismiss = { showFilters = false },
         )
@@ -711,6 +711,8 @@ private fun BrowseFilterSheet(
     onRegion: (Region) -> Unit,
     onToggleCustom: () -> Unit,
     onToggleVerbForms: () -> Unit,
+    strictAccents: Boolean,
+    onStrictAccents: (Boolean) -> Unit,
     onClear: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -721,8 +723,9 @@ private fun BrowseFilterSheet(
                 modifier = Modifier.fillMaxWidth().verticalScroll(cueScroll).padding(horizontal = 20.dp).padding(bottom = 28.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
+                // One height with Clear all or without it, so the sheet doesn't jump at the first filter.
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -733,6 +736,16 @@ private fun BrowseFilterSheet(
                         }
                     }
                 }
+
+                // A setting, kept through Clear all, so it stands apart from the filters below.
+                IncludeToggleRow(
+                    title = stringResource(Res.string.settings_strict_accents_search),
+                    summary = stringResource(Res.string.settings_strict_accents_search_help),
+                    checked = strictAccents,
+                    onToggle = { onStrictAccents(!strictAccents) },
+                )
+
+                HorizontalDivider()
 
                 FilterSection(stringResource(Res.string.browse_filter_status), help = stringResource(Res.string.browse_filter_status_help)) {
                     Status.entries.forEach { s ->

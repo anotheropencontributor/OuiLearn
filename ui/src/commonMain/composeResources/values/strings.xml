@@ -335,6 +335,8 @@
     <string name="browse_include_verb_forms">Conjugated verb forms</string>
     <string name="browse_include_verb_forms_help">Conjugated forms like aboie, irai, or suis alongside base verbs</string>
     <string name="browse_include_verb_forms_chip">+ Verb forms</string>
+    <string name="browse_strict_accents_chip">Strict accents in search</string>
+    <string name="browse_strict_accents_off">Turn off</string>
     <string name="browse_also_include">Also include in list</string>
     <string name="browse_also_include_help">Adds extra entries to the list instead of narrowing it.</string>
     <string name="browse_verb_form">Verb form</string>
@@ -436,6 +438,8 @@
     <string name="answer_type">Type the answer</string>
     <string name="settings_strict_accents">Strict accents</string>
     <string name="settings_strict_accents_help">Count a missing accent as wrong. Spellings from the 1990 reform, such as boite for boîte, still count as right.</string>
+    <string name="settings_strict_accents_search">Strict accents in search</string>
+    <string name="settings_strict_accents_search_help">Find words only with the accents you type: pâte doesn’t find pâté, and ete doesn’t find été. Spellings from the 1990 reform, such as boite for boîte, are still found.</string>
     <string name="settings_gender_typing">Gender counts when typing</string>
     <string name="settings_gender_typing_help">A noun typed in French needs un, une, le or la. Without one, the answer shows the noun with its article and suggests Hard.</string>
     <string name="settings_show_articles">Nouns with un or une</string>
@@ -1040,7 +1044,7 @@
     <string name="browse_sort_status">Progress</string>
     <string name="browse_sort_best">Best match</string>
     <string name="browse_sort_best_help">Closest matches first, then easier and more common words</string>
-    <string name="browse_sort_status_help">New first, then learning, known, shaky, mastered and ignored</string>
+    <string name="browse_sort_status_help">New first, then learning, known, shaky, mastered, and ignored</string>
     <string name="browse_sort_order">Sort order: %1$s</string>
     <string name="browse_filter_status">Your progress</string>
     <string name="browse_filter_status_help">Where each card is in your study: not started, being learned or known, or marked by you as shaky, mastered or ignored.</string>

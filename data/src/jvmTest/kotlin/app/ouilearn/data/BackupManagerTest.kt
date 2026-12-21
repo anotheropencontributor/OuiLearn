@@ -296,6 +296,8 @@ class BackupManagerTest {
             "tabs_follow_text_size",
             // 1.1.0
             "compress_backups", "study_overview_folded",
+            // 1.2.0
+            "strict_accents_search",
         )
         assertEquals(names, settings.export().keys)
         assertTrue(SettingsRepository.RETIRED.none { it in names })

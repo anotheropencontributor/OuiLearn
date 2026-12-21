@@ -26,10 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -48,13 +45,13 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.reading.ReadingPage
 import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
@@ -145,29 +142,17 @@ private fun Contents(pages: List<ReadingPage>, page: Int, onPage: (Int) -> Unit)
         ) {
             Text("${page + 1} / ${pages.size}", style = MaterialTheme.typography.titleMedium)
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            pages.forEach { p ->
-                val name = p.title?.let { fr(it) } ?: stringResource(Res.string.reading_page_numbered, p.index + 1)
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            if (p.title != null) "${p.index + 1}. $name" else name,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    leadingIcon = {
-                        if (p.index == page) Icon(Icons.Outlined.Check, contentDescription = null) else Box(Modifier.size(24.dp))
-                    },
-                    onClick = {
-                        open = false
-                        onPage(p.index)
-                    },
-                    // The tick is only seen; a screen reader says which page is the open one.
-                    modifier = Modifier.widthIn(max = 320.dp).semantics { selected = p.index == page },
-                )
-            }
-        }
+        ChoiceMenu(
+            expanded = open,
+            onDismissRequest = { open = false },
+            options = pages.indices.toList(),
+            selected = page,
+            label = { i ->
+                val p = pages[i]
+                p.title?.let { "${i + 1}. ${fr(it)}" } ?: stringResource(Res.string.reading_page_numbered, i + 1)
+            },
+            onSelect = onPage,
+        )
     }
 }
 

@@ -245,8 +245,10 @@ class ConjugationDrill(
             return if (question.answerInEnglish) checkEnglish(question, typed) else checkFrench(question, typed, strictAccents)
         }
 
-        private fun checkFrench(question: ConjugationQuestion, typed: String, strictAccents: Boolean): ConjugationResult {
+        private fun checkFrench(question: ConjugationQuestion, input: String, strictAccents: Boolean): ConjugationResult {
             val accepted = frenchAnswers(question)
+            // « j' aime », « j‘aime »: the apostrophe as any keyboard types it.
+            val typed = AnswerChecker.tidy(input)
             val strict = AnswerChecker.normalize(typed, accents = true)
             if (accepted.any { ReformSpelling.same(strict, AnswerChecker.normalize(it, accents = true), question.infinitive) }) return ConjugationResult.Correct
             val loose = AnswerChecker.normalize(typed, accents = false)

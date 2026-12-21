@@ -27,10 +27,10 @@ import app.ouilearn.core.english.EnglishVariant
  * text it is matched against must keep them too (`DeckRepository.searchText` with accents).
  */
 class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
-    private val full = normalize(query, strictAccents)
+    private val full = elided(normalize(query, strictAccents))
     private val bare = ARTICLE.replaceFirst(full, "").ifBlank { full }
 
-    private val accented = normalize(query, strictAccents = true)
+    private val accented = elided(normalize(query, strictAccents = true))
     private val accentedBare = ARTICLE.replaceFirst(accented, "").ifBlank { accented }
 
     private val fulls = spellings(full, strictAccents)
@@ -195,6 +195,10 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
             return text.ifEmpty { null }
         }
 
+        /** « l' école » and « aujourd' hui » as some keyboards type them, with a space after the apostrophe. */
+        private fun elided(query: String): String = if ("' " in query) query.replace(SPACE_AFTER_ELISION, "$1'") else query
+
+        private val SPACE_AFTER_ELISION = Regex("(?<!\\p{L})(c|d|j|l|m|n|s|t|qu|jusqu|lorsqu|puisqu|quoiqu|presqu|quelqu|aujourd)' +(?=\\p{L})")
         private val ARTICLE = Regex("^(?:le|la|les|un|une|des) +|^l'")
         private val SPACES = Regex(" +")
         private val NOT_A_LETTER = Regex("[()\\[\\]….,;:!?«»\"“”*/]+")

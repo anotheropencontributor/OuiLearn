@@ -16,7 +16,10 @@ package app.ouilearn.core.text
 import platform.Foundation.NSString
 import platform.Foundation.create
 import platform.Foundation.decomposedStringWithCanonicalMapping
+import platform.Foundation.precomposedStringWithCanonicalMapping
 
 // Canonical decomposition splits « é » into e and a combining acute accent; the marks then go.
 actual fun stripAccents(text: String): String =
     NSString.create(string = text).decomposedStringWithCanonicalMapping.filterNot { it.category == CharCategory.NON_SPACING_MARK }
+
+actual fun composeAccents(text: String): String = NSString.create(string = text).precomposedStringWithCanonicalMapping

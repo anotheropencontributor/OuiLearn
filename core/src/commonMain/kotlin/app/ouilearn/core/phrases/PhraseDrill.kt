@@ -396,9 +396,10 @@ class PhraseDrill(
          * sentence elides the phrase, the phrase typed in full is right too: the question is which
          * phrase, not how it meets the next word.
          */
-        fun check(question: PhraseQuestion, answer: String, strictAccents: Boolean = false): PhraseResult {
-            if (!question.typed) return if (answer in question.right) PhraseResult.Correct else PhraseResult.Wrong
-            if (answer.isBlank()) return PhraseResult.Wrong
+        fun check(question: PhraseQuestion, input: String, strictAccents: Boolean = false): PhraseResult {
+            if (!question.typed) return if (input in question.right) PhraseResult.Correct else PhraseResult.Wrong
+            if (input.isBlank()) return PhraseResult.Wrong
+            val answer = AnswerChecker.tidy(input)
             fun clean(s: String, accents: Boolean) = AnswerChecker.normalize(s, accents).trimEnd('\'').trim()
             fun forms(written: Set<String>, term: (String) -> String) = written.flatMap { listOfNotNull(it, unelided(it, term(it))) }
             val right = forms(question.right) { question.item.term }

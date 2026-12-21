@@ -152,4 +152,19 @@ class BrowseSearchTest {
         assertTrue(BrowseSearch("boite", strictAccents = true).matches(boite))
         assertTrue(BrowseSearch("boîte", strictAccents = true).matches(boite))
     }
+
+    @Test
+    fun aQueryTypedOrPastedAnyWayFindsTheWord() {
+        val ecole = "ecole | school"
+        for (q in listOf("l'école", "l’école", "lʼécole", "l' école", "l’ école", "e\u0301cole", "école\u200B", "\u00A0école")) {
+            assertTrue(BrowseSearch(q).matches(ecole), "for « $q »")
+            assertTrue(BrowseSearch(q).rank(ecole) <= 1, "rank for « $q »")
+        }
+        // With strict accents the search texts keep theirs (DeckRepository.accentedSearchText).
+        val accented = "école | school"
+        for (q in listOf("e\u0301cole", "l' école", "lʼe\u0301cole")) assertTrue(BrowseSearch(q, strictAccents = true).matches(accented), "strict, for « $q »")
+        assertFalse(BrowseSearch("ecole", strictAccents = true).matches(accented))
+        assertTrue(BrowseSearch("aujourd' hui").matches("aujourd'hui | today"))
+        assertTrue(BrowseSearch("peut\u2011être").matches("peut-etre | maybe, perhaps"))
+    }
 }

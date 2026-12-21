@@ -26,6 +26,10 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A typed English answer to a proverb needs the whole saying: "like son" is no answer for « tel père, tel fils ».
 - Fixed some inaccuracies in word cards and their examples, phrase and topic cards, and lessons, including a few lesson exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
 
+### Typed answers
+
+- An answer or a search copied from a PDF or another app now counts as it reads. An accent that came apart from its letter, a curly or other apostrophe, a space after « j' », a no-break or thin space, or a character that shows nothing no longer makes a right answer wrong or a word hard to find. This holds when studying, in Conjugation, the phrase trainers, lessons, and Common mistakes, and in Browse.
+
 ### Browse
 
 - Best match lists a word whose meaning is what you typed before words that only start with it: "pasta" lists « pâte » first, not « pastis ». A word typed with its accents comes before words spelled the same without them, so a search for « pâté » lists « pâté » before « pâte ».

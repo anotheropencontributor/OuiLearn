@@ -26,7 +26,16 @@ object SentenceDiff {
     /** [expected] word by word, each marked matched when the learner typed it. */
     fun expected(typed: String, expected: String): List<DiffWord> = marks(words(expected), words(typed))
 
-    private fun words(text: String): List<String> = text.trim().split(SPACE).filter { it.isNotEmpty() }
+    /** The words of [text] as written, split at any space: a Mac types a no-break one with Option and space. */
+    private fun words(text: String): List<String> {
+        val out = mutableListOf<String>()
+        val word = StringBuilder()
+        for (c in text) {
+            if (!c.isWhitespace()) word.append(c) else if (word.isNotEmpty()) { out += word.toString(); word.clear() }
+        }
+        if (word.isNotEmpty()) out += word.toString()
+        return out
+    }
 
     private fun key(word: String) = AnswerChecker.normalize(word.replace(PUNCT, ""), accents = true)
 
@@ -52,6 +61,5 @@ object SentenceDiff {
         return these.mapIndexed { k, w -> DiffWord(w, matched[k] || a[k].isEmpty()) }
     }
 
-    private val SPACE = Regex("\\s+")
     private val PUNCT = Regex("[,;:!?.«»\"…]")
 }

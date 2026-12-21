@@ -20,6 +20,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.foldAccents
+import app.ouilearn.core.text.plainCharacters
 
 enum class Verdict { Correct, CorrectWithAccentSlip, WrongGender, MissingArticle, Alternative, SameSound, Close, Wrong }
 
@@ -434,7 +435,7 @@ class AnswerChecker(
 
     /** A typed or accepted English answer, in lower case, without the marks that don't change it. */
     private fun english(text: String): String =
-        normalize(text.replace(APOSTROPHES, "'").replace(GAP, " ").replace(ENGLISH_MARKS, " "), accents = false)
+        normalize(plainCharacters(text).replace(GAP, " ").replace(ENGLISH_MARKS, " "), accents = false)
 
     /**
      * The spellings under which an English answer is compared once it didn't match as typed:
@@ -554,14 +555,11 @@ class AnswerChecker(
         private val MULTI_SPACE = Regex("\\s+")
         private val SPACE_AFTER_APOSTROPHE = Regex("(?<=\\p{L})' +(?=\\p{L})")
 
-        /** Marks some keyboards type for an apostrophe. */
-        private val APOSTROPHES = Regex("[’‘ʼʹ′`´]")
-
         /**
-         * An answer as typed, trimmed, with one kind of apostrophe. « l' école » is « l'école » typed
-         * with a space after the apostrophe, as some keyboards add one.
+         * An answer as typed, trimmed, with each character written one way ([plainCharacters]). « l' école »
+         * is « l'école » typed with a space after the apostrophe, as some keyboards add one.
          */
-        private fun tidy(input: String): String = input.trim().replace(APOSTROPHES, "'").replace(SPACE_AFTER_APOSTROPHE, "'")
+        fun tidy(input: String): String = plainCharacters(input).trim().replace(SPACE_AFTER_APOSTROPHE, "'")
 
         /** Words that only an accent tells apart from another word, so dropping it is a real mistake. */
         private val ACCENT_PAIRS = setOf(
@@ -577,8 +575,7 @@ class AnswerChecker(
             // thousands of them pass through here when a search starts.
             if (isNormal(text)) return text
             // Trim first, so a final stop followed by a space ("To fall in love. ") is still ignored.
-            var s = text.lowercase().replace('’', '\'').replace('\u00A0', ' ').replace('\u202F', ' ').trim()
-                .replace(TRAILING_PUNCT, "")
+            var s = plainCharacters(text).lowercase().trim().replace(TRAILING_PUNCT, "")
             if (!accents) {
                 s = foldAccents(s)
                 s = s.replace("œ", "oe").replace("æ", "ae")

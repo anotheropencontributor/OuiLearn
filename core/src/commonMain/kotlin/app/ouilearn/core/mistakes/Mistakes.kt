@@ -64,8 +64,9 @@ object Mistakes {
 
     fun parse(text: String): MistakeFile = json.decodeFromString(MistakeFile.serializer(), text)
 
-    fun check(drill: Drill, given: String): DrillResult {
+    fun check(drill: Drill, input: String): DrillResult {
         val options = listOf(drill.answer) + drill.accept
+        val given = AnswerChecker.tidy(input)
         val strict = clean(given, accents = true)
         if (options.any { ReformSpelling.same(strict, clean(it, accents = true)) }) return DrillResult.Correct
         val loose = clean(given, accents = false)

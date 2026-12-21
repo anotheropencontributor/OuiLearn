@@ -495,4 +495,15 @@ class PhraseDrillTest {
         assertEquals(PhraseShape.Joiner, linking.first { it.term == "or" }.shape)
         assertEquals(PhraseShape.Adverb, linking.first { it.term == "puis" }.shape)
     }
+
+    @Test
+    fun aTypedGapTakesAnyApostropheAndSpace() {
+        val item = PhraseItem("oeil", "se mettre le doigt dans l'œil", listOf("to be kidding oneself"), Level.B2)
+        val example = PhraseExample.at("Tu te mets le doigt dans l'œil.", "You're kidding yourself.", 6, 30)
+        val q = PhraseQuestion(item, PhraseExercise.Gap, example, emptyList(), setOf(example.missing))
+        assertEquals("mets le doigt dans l'œil", example.missing)
+        for (typed in listOf("mets le doigt dans l‘œil", "mets le doigt dans lʼœil", "mets le doigt dans l' œil", "mets le doigt dans l'\u0153il", "mets\u00A0le\u2009doigt dans l'œil")) {
+            assertEquals(PhraseResult.Correct, PhraseDrill.check(q, typed), "for « $typed »")
+        }
+    }
 }

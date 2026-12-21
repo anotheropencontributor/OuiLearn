@@ -11,7 +11,9 @@
 
 package app.ouilearn.core
 
+import app.ouilearn.core.text.composeAccents
 import app.ouilearn.core.text.foldAccents
+import app.ouilearn.core.text.plainCharacters
 import app.ouilearn.core.text.stripAccents
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -46,5 +48,28 @@ class AccentsTest {
         assertEquals("œuvre, æquo", stripAccents("œuvre, æquo"))
         assertEquals("plain text, 123 ?!", stripAccents("plain text, 123 ?!"))
         assertEquals("", stripAccents(""))
+    }
+
+    @Test
+    fun accentsComposeIntoTheirLetters() {
+        assertEquals("élève à l'école, ça", composeAccents("e\u0301le\u0300ve a\u0300 l'e\u0301cole, c\u0327a"))
+        assertEquals("NOËL œuvre", composeAccents("NOE\u0308L œuvre"))
+        assertEquals("plain", composeAccents("plain"))
+    }
+
+    @Test
+    fun charactersThatLookTheSameAreWrittenOneWay() {
+        assertEquals("l'école", plainCharacters("l’e\u0301cole"))
+        for (apostrophe in "’‘ʼʹ′`´") assertEquals("aujourd'hui", plainCharacters("aujourd${apostrophe}hui"))
+        assertEquals("pomme de terre ?", plainCharacters("pomme\u00A0de\u2009terre\u202F?"))
+        assertEquals("a b", plainCharacters("a\tb"))
+        assertEquals("peut-être", plainCharacters("\uFEFFpeut\u2011être\u200B"))
+        assertEquals("toilettes", plainCharacters("toi\u00ADlettes"))
+        assertEquals("fin, flou", plainCharacters("\uFB01n, \uFB02ou"))
+        assertEquals("Il", plainCharacters("İl"))
+        assertEquals("il", plainCharacters("ıl"))
+        // Letters, ligatures French writes and its punctuation stay as they are.
+        assertEquals("« Œuvre » — ça, cœur…", plainCharacters("« Œuvre » — ça, cœur…"))
+        assertEquals("plain text, 123", plainCharacters("plain text, 123"))
     }
 }

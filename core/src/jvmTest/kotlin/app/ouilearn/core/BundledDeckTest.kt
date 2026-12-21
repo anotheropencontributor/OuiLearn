@@ -25,6 +25,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.Punctuation
+import app.ouilearn.core.text.plainCharacters
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -550,6 +551,16 @@ class BundledDeckTest {
             }
         }
         assertTrue(wrong.isEmpty(), "${wrong.size} answers typed as shown are not right:\n" + wrong.take(40).joinToString("\n"))
+    }
+
+    @Test
+    fun whatBrowseSearchesIsWrittenWithPlainCharacters() {
+        // Answers and searches go through plainCharacters. Beyond the curly apostrophe and the no-break
+        // spaces, which normalising always made plain, the decks must already be written that way: a
+        // change there would leave the search texts stored on learners' devices out of step.
+        val fields = all.flatMap { e -> listOf(e.term) + e.feminine + e.en + e.variants.map { it.term } + e.synonyms.map { it.term } + e.tags }
+        val changed = fields.filter { plainCharacters(it) != it.replace('’', '\'').replace('\u00A0', ' ').replace('\u202F', ' ') }
+        assertTrue(changed.isEmpty(), "written with characters plainCharacters changes: ${changed.take(10)}")
     }
 }
 

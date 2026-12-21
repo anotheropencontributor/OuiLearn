@@ -440,4 +440,16 @@ class ConjugationDrillTest {
             assertTrue(q.tense != VerbTense.Imperatif, "${q.infinitive} has no imperative")
         }
     }
+
+    @Test
+    fun anElisionTypedAnyWayIsRight() {
+        val q = question("aimer", "to love", VerbTense.Present, 0)
+        for (typed in listOf("j'aime", "j’aime", "j‘aime", "jʼaime", "j' aime", "J’ aime", "j\u2019aime\u200B")) {
+            assertEquals(ConjugationResult.Correct, check(q, typed), "for « $typed »")
+        }
+        val past = question("aimer", "to love", VerbTense.PasseCompose, 0)
+        assertEquals(ConjugationResult.Correct, ConjugationDrill.check(past, "j'ai aime\u0301", strictAccents = true))
+        assertEquals(ConjugationResult.Correct, check(question("aimer", "to love", VerbTense.Present, 3), "nous\u00A0aimons"))
+        assertEquals(ConjugationResult.Correct, check(question("aimer", "to love", VerbTense.Present, 3), "nous\u2009aimons"))
+    }
 }

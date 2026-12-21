@@ -92,6 +92,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             tabsFollowTextSize = values.bool(Keys.tabsFollowTextSize.name, defaults.tabsFollowTextSize),
             studyOverviewFolded = values.bool(Keys.studyOverviewFolded.name, defaults.studyOverviewFolded),
             topicPracticeCounts = values.bool(Keys.topicPracticeCounts.name, defaults.topicPracticeCounts),
+            genderAdvancedExceptions = values[Keys.genderAdvancedExceptions.name]?.toBooleanStrictOrNull(),
             lessonTranslations = values.bool(Keys.lessonTranslations.name, defaults.lessonTranslations),
             lessonTypedGaps = values.bool(Keys.lessonTypedGaps.name, defaults.lessonTypedGaps),
             lessonCards = values.bool(Keys.lessonCards.name, defaults.lessonCards),
@@ -188,6 +189,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             tabsFollowTextSize = p[Keys.tabsFollowTextSize] ?: d.tabsFollowTextSize,
             studyOverviewFolded = p[Keys.studyOverviewFolded] ?: d.studyOverviewFolded,
             topicPracticeCounts = p[Keys.topicPracticeCounts] ?: d.topicPracticeCounts,
+            genderAdvancedExceptions = p[Keys.genderAdvancedExceptions],
             lessonTranslations = p[Keys.lessonTranslations] ?: d.lessonTranslations,
             lessonTypedGaps = p[Keys.lessonTypedGaps] ?: d.lessonTypedGaps,
             lessonCards = p[Keys.lessonCards] ?: d.lessonCards,
@@ -276,6 +278,9 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[Keys.tabsFollowTextSize] = s.tabsFollowTextSize
         p[Keys.studyOverviewFolded] = s.studyOverviewFolded
         p[Keys.topicPracticeCounts] = s.topicPracticeCounts
+        // Unset follows the level, so it is only stored once the learner picks.
+        val advanced = s.genderAdvancedExceptions
+        if (advanced == null) p.remove(Keys.genderAdvancedExceptions) else p[Keys.genderAdvancedExceptions] = advanced
         p[Keys.lessonTranslations] = s.lessonTranslations
         p[Keys.lessonTypedGaps] = s.lessonTypedGaps
         p[Keys.lessonCards] = s.lessonCards
@@ -373,6 +378,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val tabsFollowTextSize = booleanPreferencesKey("tabs_follow_text_size")
         val studyOverviewFolded = booleanPreferencesKey("study_overview_folded")
         val topicPracticeCounts = booleanPreferencesKey("topic_practice_counts")
+        val genderAdvancedExceptions = booleanPreferencesKey("gender_advanced_exceptions")
         val lessonTranslations = booleanPreferencesKey("lesson_translations")
         val lessonTypedGaps = booleanPreferencesKey("lesson_typed_gaps")
         val lessonCards = booleanPreferencesKey("lesson_cards")

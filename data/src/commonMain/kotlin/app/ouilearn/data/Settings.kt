@@ -79,6 +79,11 @@ data class Settings(
     val pauseNewWhenBehind: Boolean = true,
     /** Practising a topic grades its cards as usual. Turned off, topic practice is a free run that changes no progress. */
     val topicPracticeCounts: Boolean = true,
+    /**
+     * Le or la also teaches and asks the exceptions met at C1 and C2 (le karaté, la brebis). Unset, it
+     * follows [startLevel]: on from C1. Read it through [genderAdvancedExceptionsOn].
+     */
+    val genderAdvancedExceptions: Boolean? = null,
     /** Stars, points and a celebration in lessons. On by default; can be turned off in Settings or on Lessons. */
     val lessonRewards: Boolean = true,
     /** The English under each line of a lesson. Off, a tap on a line shows it. */
@@ -164,6 +169,10 @@ data class Settings(
     /** The directions studied: the ones chosen in [directions], and [Direction.Listening] when it is on. */
     val studyDirections: List<Direction>
         get() = if (listeningCards) directions.directions + Direction.Listening else directions.directions
+
+    /** Whether Le or la includes the C1 and C2 exceptions: as set, or from C1 when never set. */
+    val genderAdvancedExceptionsOn: Boolean
+        get() = genderAdvancedExceptions ?: (startLevel >= Level.C1)
 
     val regionsToStudy: List<Region>
         get() = if (studyOtherRegion) Region.entries else listOf(Region.All, region)

@@ -11,7 +11,12 @@
 
 package app.ouilearn.core.gender
 
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Register
 import kotlin.random.Random
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -30,9 +35,20 @@ enum class NounGender {
     @SerialName("f") Feminine,
 }
 
-/** A common word that breaks its ending's rule, such as la plage for -age. */
+/**
+ * A word that breaks its ending's rule, such as la plage for -age. [level] is set only for the C1 and
+ * C2 words (le karaté, la brebis), which [GenderFile.withExceptions] leaves out unless asked for.
+ */
 @Serializable
-data class RuleBreaker(val term: String, val gender: NounGender, val en: String, val fr: String)
+data class RuleBreaker(
+    val term: String,
+    val gender: NounGender,
+    val en: String,
+    val fr: String,
+    val level: Level? = null,
+) {
+    val advanced: Boolean get() = level != null && level >= Level.C1
+}
 
 /**
  * An ending that points to one gender, with words that show it and the common words that don't.
@@ -64,6 +80,10 @@ data class GenderFile(
 ) {
     /** Longest first, so -ment wins over -ent and -tion over -ion. */
     val byLength: List<EndingRule> by lazy { endings.sortedByDescending { it.ending.length } }
+
+    /** The lesson as a learner sees it: without the C1 and C2 exceptions unless [advanced]. */
+    fun withExceptions(advanced: Boolean): GenderFile =
+        if (advanced) this else copy(endings = endings.map { rule -> rule.copy(exceptions = rule.exceptions.filterNot { it.advanced }) })
 }
 
 /** One question in a round. [meaning] is shown under the word; for doubles it decides the answer. */
@@ -86,12 +106,97 @@ object GenderTrainer {
 
     fun parse(text: String): GenderFile = json.decodeFromString(GenderFile.serializer(), text)
 
-    /** The ending rule for [term], judged on its first word (pomme de terre goes by pomme). */
+    /**
+     * The ending rule for [term], judged on its first word (pomme de terre goes by pomme). In a
+     * hyphenated word, a prefix or an adjective in front is passed over, so la demi-heure goes by
+     * heure and l'arrière-plan by plan. A verb in front (le porte-monnaie) has no ending rule: see
+     * [isVerbCompound].
+     */
     fun hint(file: GenderFile, term: String, gender: NounGender): Hint? {
-        val head = term.trim().lowercase().substringBefore(' ').substringBefore('-')
+        if (isVerbCompound(term)) return null
+        val parts = compoundParts(term)
+        // mi- and semi- set the gender themselves: la mi-temps, un semi-remorque.
+        if (parts.size > 1 && parts.first() in OWN_GENDER_PREFIXES) return null
+        val head = parts.dropLast(1).dropWhile { it in LEADING_WORDS }.firstOrNull() ?: parts.lastOrNull() ?: return null
         val rule = file.byLength.firstOrNull { head.endsWith(it.ending) } ?: return null
         return Hint(rule, follows = rule.gender == gender)
     }
+
+    /**
+     * True for a noun made of a verb and what it acts on: le porte-monnaie, le lave-vaisselle,
+     * l'essuie-glace. These are masculine, whatever the gender of the noun inside (la monnaie).
+     */
+    fun isVerbCompound(term: String): Boolean {
+        val parts = compoundParts(term)
+        return parts.size > 1 && parts.first() in VERB_STEMS
+    }
+
+    /**
+     * Whether Le or la asks [entry] as one of the everyday nouns, for a learner in [region]. Left
+     * out: slang and vulgar words, nouns whose note accepts the other gender too (interview), and
+     * nouns that change with the person they describe (un ouvrier, une ouvrière), which have no
+     * single answer. Those are the masculine nouns spelled like an adjective with its own feminine,
+     * listed in [variableAdjectives], apart from the ones that name a thing (le plan, le feu). A
+     * feminine noun spelled like an adjective names a thing (la rose, la fin), and so does a noun
+     * spelled like a verb or an adverb (le dîner, le bien), unless it is in [SKIPPED_NOUNS] (le
+     * peu, la reum).
+     */
+    fun asks(entry: Entry, region: Region, variableAdjectives: Set<String>): Boolean {
+        if (entry.type != EntryType.Word) return false
+        if (entry.region != Region.All && entry.region != region && entry.variantFor(region) == null) return false
+        if (entry.registerFor(region) in setOf(Register.Slang, Register.Vulgar)) return false
+        if (entry.notes?.contains("also accepted", ignoreCase = true) == true) return false
+        if (entry.term in SKIPPED_NOUNS) return false
+        return when (entry.genderFor(region)) {
+            Gender.Masculine -> entry.term !in variableAdjectives || entry.term in THING_NOUNS
+            Gender.Feminine -> true
+            else -> false
+        }
+    }
+
+    /** Masculine nouns spelled like an adjective with a feminine that name a thing, never a person. */
+    private val THING_NOUNS = setOf(
+        "aimant", "baladeur", "bas", "blanc", "bleu", "bon", "brouillon", "capital", "carré", "chaud",
+        "clair", "clignotant", "collant", "complet", "consommé", "courant", "court", "couvert", "cuirassé",
+        "découvert", "désert", "digestif", "direct", "droit", "écrit", "explosif", "exposé", "fait", "feu",
+        "final", "fondant", "fort", "franc", "froid", "gras", "haut", "immobilier", "imparfait", "imprévu",
+        "infini", "instant", "interdit", "latin", "local", "long", "mal", "manuel", "matériel", "mobilier",
+        "moisi", "moral", "moteur", "moyen", "négatif", "objectif", "parfait", "parmesan", "parti", "passé",
+        "personnel", "plan", "plat", "plein", "positif", "précédent", "présent", "prêt", "public",
+        "quotidien", "reçu", "réel", "rond", "secret", "silencieux", "sous-marin", "stupéfiant", "sujet",
+        "surgelé", "terminal", "volant", "vrai",
+    )
+
+    /**
+     * Nouns that would teach a gender nobody needs: grammar words whose use as a noun is rare or
+     * fixed (le peu, le tout, le non), a literary sense (la superbe), and verlan (la reum).
+     */
+    private val SKIPPED_NOUNS = setOf(
+        "environ", "mieux", "moi", "moins", "non", "peu", "plus", "reum", "rien", "sortir", "superbe", "tout",
+    )
+
+    private fun compoundParts(term: String): List<String> =
+        term.trim().lowercase().substringBefore(' ').split('-').filter { it.isNotEmpty() }
+
+    /** Words that start a compound without deciding its gender: the noun after them does. */
+    private val LEADING_WORDS = setOf(
+        "anti", "après", "arrière", "auto", "avant", "contre", "demi", "entre", "ex", "hors",
+        "micro", "non", "plus", "sous", "super", "vice",
+        "bas", "basse", "beau", "belle", "court", "faux", "franc", "grand", "grande", "haut", "haute",
+        "libre", "longue", "mort", "nouveau", "petit", "petite", "premier", "pur", "sage",
+    )
+
+    private val OWN_GENDER_PREFIXES = setOf("mi", "semi")
+
+    /** Verbs that start a compound noun (porte-, lave-, ouvre-), as they are written there. */
+    private val VERB_STEMS = setOf(
+        "abat", "amuse", "appuie", "attrape", "brise", "cache", "casse", "chasse", "chauffe",
+        "compte", "coupe", "couvre", "crève", "croche", "croque", "cure", "démonte", "essuie", "fourre",
+        "gagne", "garde", "gratte", "grille", "grippe", "lance", "lave", "lèche", "lève", "marque",
+        "monte", "ouvre", "pare", "passe", "pense", "perce", "pèse", "pique", "porte", "pousse",
+        "presse", "protège", "rabat", "remue", "rentre", "réveille", "sauve", "serre", "sèche",
+        "souffre", "taille", "tire", "tord", "tourne", "traîne", "trompe", "tue", "vide",
+    )
 
     /**
      * True when the word starts with a vowel or h, so le and la would both become l'. A y doesn't

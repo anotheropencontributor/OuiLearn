@@ -22,6 +22,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.gender.GenderQuestion
+import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.phrases.LinkingWords
 import app.ouilearn.core.phrases.PhraseItem
@@ -262,27 +263,18 @@ class DeckRepository(
 
     /**
      * Masculine and feminine nouns at the learner's levels, in the form their region uses, most
-     * frequent first. Left out: slang and vulgar words, and nouns that change with the person
-     * they describe (un petit, une petite; un salarié, une salariée), which have no single answer.
-     * Those are the nouns that are also adjectives in the deck, or whose note gives a feminine form.
+     * frequent first, as far as [GenderTrainer.asks] lets them in.
      */
     suspend fun genderWords(settings: Settings): List<GenderQuestion> = withContext(Dispatchers.IO) {
         val levels = settings.levels.ifEmpty { Level.entries.toSet() }.map { it.name }.sorted()
         val key = levels.joinToString(",") + "/" + settings.region
         genderWordsCache?.takeIf { it.first == key }?.let { return@withContext it.second }
         val gen = cacheGeneration.load()
-        val adjectives = db.entries().ungenderedTerms().toHashSet()
+        val variableAdjectives = db.entries().variableAdjectiveTerms().toHashSet()
         db.entries().gendered(levels).mapNotNull { row ->
-            if (row.term in adjectives) return@mapNotNull null
             val entry = decode(row.json)
-            if (entry.notes?.contains("Feminine", ignoreCase = true) == true) return@mapNotNull null
-            if (entry.region != Region.All && entry.region != settings.region && entry.variantFor(settings.region) == null) return@mapNotNull null
-            if (entry.registerFor(settings.region) in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
-            val gender = when (entry.genderFor(settings.region)) {
-                Gender.Masculine -> NounGender.Masculine
-                Gender.Feminine -> NounGender.Feminine
-                else -> return@mapNotNull null
-            }
+            if (!GenderTrainer.asks(entry, settings.region, variableAdjectives)) return@mapNotNull null
+            val gender = if (entry.genderFor(settings.region) == Gender.Masculine) NounGender.Masculine else NounGender.Feminine
             GenderQuestion(entry.id, entry.termFor(settings.region), gender, entry.en.firstOrNull().orEmpty(), level = entry.level)
         }.also { if (cacheGeneration.load() == gen) genderWordsCache = key to it }
     }

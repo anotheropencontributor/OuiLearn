@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.gender.GenderQuestion
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
@@ -32,8 +33,9 @@ class GenderTrainerTest {
         .map { File(it, "app/src/main/assets/deck") }
         .first { it.isDirectory }
     private val file = GenderTrainer.parse(File(dir, "gender.json").readText())
-    private val nouns = DeckParser.parseIndex(File(dir, "index.json").readText())
+    private val entries = DeckParser.parseIndex(File(dir, "index.json").readText())
         .flatMap { DeckParser.parse(File(dir, it.file).readText()).entries }
+    private val nouns = entries
         // « chanteur » is masculine, though its card also shows « chanteuse ».
         .map { if (it.feminine.isNotEmpty() && it.gender == Gender.Both) it.copy(gender = it.genderOf(it.term)) else it }
         .filter { it.type == EntryType.Word && (it.gender == Gender.Masculine || it.gender == Gender.Feminine) }
@@ -43,11 +45,71 @@ class GenderTrainerTest {
 
     @Test
     fun endingsPointToAGender() {
-        assertEquals("tion", GenderTrainer.hint(file, "information", f)?.rule?.ending)
+        assertEquals("ion", GenderTrainer.hint(file, "information", f)?.rule?.ending)
         assertEquals("ment", GenderTrainer.hint(file, "gouvernement", m)?.rule?.ending)
-        assertEquals("tion", GenderTrainer.hint(file, "station-service", f)?.rule?.ending)
+        assertEquals("ion", GenderTrainer.hint(file, "station-service", f)?.rule?.ending)
         assertNull(GenderTrainer.hint(file, "table", f))
     }
+
+    @Test
+    fun compoundsGoByTheNounThatDecides() {
+        assertEquals("ée", GenderTrainer.hint(file, "arrière-pensée", f)?.rule?.ending)
+        assertEquals("ille", GenderTrainer.hint(file, "belle-famille", f)?.rule?.ending)
+        assertEquals("ence", GenderTrainer.hint(file, "non-violence", f)?.rule?.ending)
+        assertEquals("ure", GenderTrainer.hint(file, "demi-heure", f)?.rule?.ending)
+        assertNull(GenderTrainer.hint(file, "sage-femme", f))
+        assertNull(GenderTrainer.hint(file, "mi-temps", f))
+        assertNull(GenderTrainer.hint(file, "semi-remorque", m))
+        assertEquals("in", GenderTrainer.hint(file, "main-d'œuvre", f)?.rule?.ending)
+        assertTrue(GenderTrainer.isVerbCompound("porte-monnaie"))
+        assertNull(GenderTrainer.hint(file, "lance-pierre", m))
+        assertFalse(GenderTrainer.isVerbCompound("station-service"))
+        assertFalse(GenderTrainer.isVerbCompound("porte"))
+    }
+
+    /** Le or la says a verb and a noun make a masculine noun; la garde-robe is the one it calls an exception. */
+    @Test
+    fun verbCompoundsInTheDecksAreMasculine() {
+        val feminine = nouns.filter { GenderTrainer.isVerbCompound(it.term) && it.gender == Gender.Feminine }.map { it.term }.toSet()
+        assertEquals(setOf("garde-robe"), feminine)
+        assertTrue(nouns.count { GenderTrainer.isVerbCompound(it.term) } >= 50)
+    }
+
+    @Test
+    fun nounsSpelledLikeAnotherWordAreAskedUnlessTheyNameAPerson() {
+        val variable = variableAdjectives()
+        fun asked(id: String) = GenderTrainer.asks(entries.first { it.id == id }, Region.France, variable)
+        // Spelled like an adjective, a verb, or an adverb, but only one gender: la rose, le dîner, le bien.
+        // Le plan and le feu name a thing, though plan and feu are adjectives with a feminine too.
+        for (id in listOf("lx-rose-noun", "lx-vache-noun", "lx-fin-noun", "lx-diner-noun", "lx-bien-noun", "oasis", "icone", "lx-plan-noun", "lx-feu-noun")) {
+            assertTrue(asked(id), "$id should be asked")
+        }
+        // Un ouvrier, une ouvrière: no single answer. Interview takes either gender. Le peu and le tout are grammar words
+        // first, and la reum is verlan.
+        for (id in listOf("lx-ouvrier-noun", "lx-blond-noun", "interview", "lx-peu-noun", "lx-tout-noun", "fr-reum")) {
+            assertFalse(asked(id), "$id should not be asked")
+        }
+    }
+
+    /** Every rule but -eur, whose note says what the meaning decides, holds on the nouns Le or la actually asks. */
+    @Test
+    fun rulesHoldOnTheAskedNouns() {
+        val variable = variableAdjectives()
+        for (region in listOf(Region.France, Region.Quebec)) {
+            val byRule = entries.filter { !it.unlisted && GenderTrainer.asks(it, region, variable) }.mapNotNull { e ->
+                val g = if (e.genderFor(region) == Gender.Masculine) m else f
+                GenderTrainer.hint(file, e.termFor(region), g)?.let { it.rule.ending to it.follows }
+            }.groupBy({ it.first }, { it.second })
+            for (rule in file.endings.filter { it.ending != "eur" }) {
+                val follows = byRule[rule.ending].orEmpty()
+                val share = follows.count { it }.toDouble() / follows.size
+                val floor = if (rule.strength == Strength.Always) 0.97 else 0.85
+                assertTrue(share >= floor, "$region: -${rule.ending} holds for ${"%.2f".format(share)} of ${follows.size} nouns, below $floor")
+            }
+        }
+    }
+
+    private fun variableAdjectives() = entries.filter { it.type == EntryType.Word && it.gender == null && it.feminine.isNotEmpty() }.map { it.term }.toSet()
 
     @Test
     fun exceptionsAreMarked() {
@@ -116,7 +178,8 @@ class GenderTrainerTest {
             assertTrue("l’honneur" in text)
         }
         assertEquals(m, deckGender["honneur"])
-        val listed = eur.exceptions.map { it.term }
+        // la hauteur and the like are listed under -teur, which takes them first.
+        val listed = (eur.exceptions + file.endings.first { it.ending == "teur" }.exceptions).map { it.term }
         val missing = nouns.filter { it.term.endsWith("eur") && it.gender == Gender.Feminine && it.level <= Level.B1 && ' ' !in it.term && !it.unlisted }
             .map { it.term }.distinct() - listed.toSet()
         assertEquals(emptyList(), missing, "everyday feminine nouns in -eur that the lesson doesn't list")
@@ -132,6 +195,22 @@ class GenderTrainerTest {
         for ((term, clue) in clues) {
             assertFalse(giveaway.containsMatchIn(clue), "$term: the clue « $clue » hints at the gender")
         }
+    }
+
+    /** Exceptions at C1 and C2 carry their level, so a beginner's lesson and rounds leave them out. */
+    @Test
+    fun advancedExceptionsCarryTheirLevel() {
+        val levels = nouns.groupBy { it.term }.mapValues { (_, cards) -> cards.minOf { it.level } }
+        for (x in file.endings.flatMap { it.exceptions }) {
+            val level = levels[x.term] ?: continue
+            if (level >= Level.C1) assertEquals(level, x.level, "${x.term} is $level in the deck")
+            else assertNull(x.level, "${x.term} is $level in the deck, so it is a common exception")
+        }
+        fun exceptions(advanced: Boolean) = GenderTrainer.specials(file.withExceptions(advanced), english = true)
+            .filter { it.kind == GenderQuestion.Kind.Exception }.map { it.term }
+        assertTrue("karaté" in exceptions(advanced = true))
+        assertFalse("karaté" in exceptions(advanced = false))
+        assertTrue("plage" in exceptions(advanced = false))
     }
 
     @Test

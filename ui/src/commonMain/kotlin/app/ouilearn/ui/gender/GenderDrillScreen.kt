@@ -133,6 +133,8 @@ import app.ouilearn.ui.res.gender_rule_usually_f
 import app.ouilearn.ui.res.gender_rule_usually_m
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.gender_to_review
+import app.ouilearn.ui.res.gender_verb_compound
+import app.ouilearn.ui.res.gender_verb_compound_exception
 import app.ouilearn.ui.res.mistakes_again
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
@@ -164,7 +166,9 @@ fun GenderDrillScreen(
 ) {
     val container = appContainer()
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
-    val file = genderFile()
+    val bundled = genderFile()
+    val advanced = settings?.genderAdvancedExceptionsOn == true
+    val file = remember(bundled, advanced) { bundled?.withExceptions(advanced) }
     val english = !frenchUi()
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
 
@@ -660,7 +664,8 @@ private fun Question(
 private fun Feedback(file: GenderFile, question: GenderQuestion, right: Boolean, cameBack: Boolean) {
     val french = frenchUi()
     val hint = remember(file, question) { GenderTrainer.hint(file, question.term, question.gender) }
-    val isException = question.kind == GenderQuestion.Kind.Exception || (hint != null && !hint.follows)
+    val isException = question.kind == GenderQuestion.Kind.Exception || (hint != null && !hint.follows) ||
+        (GenderTrainer.isVerbCompound(question.term) && question.gender == NounGender.Feminine)
     // Tagged the same way as an exception: le tour and la tour are different words.
     val isDouble = question.kind == GenderQuestion.Kind.Double || file.doubles.any { it.term == question.term }
     Surface(
@@ -730,6 +735,9 @@ fun boldPart(text: String, lead: String, meaning: String): AnnotatedString {
 
 @Composable
 private fun ruleReason(file: GenderFile, question: GenderQuestion, french: Boolean): String {
+    if (GenderTrainer.isVerbCompound(question.term)) {
+        return stringResource(if (question.gender == NounGender.Masculine) Res.string.gender_verb_compound else Res.string.gender_verb_compound_exception)
+    }
     val hint = GenderTrainer.hint(file, question.term, question.gender) ?: return stringResource(Res.string.gender_no_rule)
     val rule = hint.rule
     val sentence = when {

@@ -1,35 +1,140 @@
 {
- "version": 3,
+ "version": 4,
  "license": "CC BY-SA 4.0",
  "endings": [
   {
-   "ending": "tion",
+   "ending": "ion",
    "gender": "f",
    "strength": "always",
    "examples": [
-    "question",
-    "situation",
-    "information"
+    "information",
+    "télévision",
+    "région"
    ],
    "exceptions": [
+    {
+     "term": "avion",
+     "gender": "m",
+     "en": "plane",
+     "fr": "appareil qui vole"
+    },
+    {
+     "term": "camion",
+     "gender": "m",
+     "en": "lorry, truck",
+     "fr": "gros véhicule qui transporte des marchandises"
+    },
+    {
+     "term": "million",
+     "gender": "m",
+     "en": "million",
+     "fr": "mille fois mille"
+    },
+    {
+     "term": "pion",
+     "gender": "m",
+     "en": "pawn, counter",
+     "fr": "petite pièce d’un jeu de société"
+    },
     {
      "term": "bastion",
      "gender": "m",
      "en": "bastion, stronghold",
-     "fr": "partie avancée d’une fortification"
+     "fr": "partie avancée d’une fortification",
+     "level": "C1"
+    },
+    {
+     "term": "centurion",
+     "gender": "m",
+     "en": "centurion",
+     "fr": "officier romain qui commandait cent soldats",
+     "level": "C1"
+    },
+    {
+     "term": "dominion",
+     "gender": "m",
+     "en": "dominion",
+     "fr": "État autonome de l’Empire britannique",
+     "level": "C1"
+    },
+    {
+     "term": "ganglion",
+     "gender": "m",
+     "en": "lymph node; ganglion",
+     "fr": "petit renflement sur un nerf ou un vaisseau lymphatique",
+     "level": "C1"
+    },
+    {
+     "term": "morpion",
+     "gender": "m",
+     "en": "noughts and crosses; crab louse",
+     "fr": "jeu de croix et de ronds, ou pou du pubis",
+     "level": "C1"
+    },
+    {
+     "term": "prion",
+     "gender": "m",
+     "en": "prion",
+     "fr": "protéine infectieuse, comme dans la maladie de la vache folle",
+     "level": "C1"
+    },
+    {
+     "term": "scorpion",
+     "gender": "m",
+     "en": "scorpion",
+     "fr": "animal à pinces dont la queue porte un dard",
+     "level": "C1"
+    },
+    {
+     "term": "croupion",
+     "gender": "m",
+     "en": "rump (of a bird)",
+     "fr": "arrière du corps d’un oiseau",
+     "level": "C2"
+    },
+    {
+     "term": "fanion",
+     "gender": "m",
+     "en": "pennant",
+     "fr": "petit drapeau",
+     "level": "C2"
+    },
+    {
+     "term": "galion",
+     "gender": "m",
+     "en": "galleon",
+     "fr": "grand navire à voiles d’autrefois",
+     "level": "C2"
+    },
+    {
+     "term": "hydravion",
+     "gender": "m",
+     "en": "seaplane",
+     "fr": "avion qui se pose sur l’eau",
+     "level": "C2"
+    },
+    {
+     "term": "ion",
+     "gender": "m",
+     "en": "ion",
+     "fr": "atome qui porte une charge électrique",
+     "level": "C2"
+    },
+    {
+     "term": "lampion",
+     "gender": "m",
+     "en": "paper lantern",
+     "fr": "lanterne de papier pour les fêtes",
+     "level": "C2"
+    },
+    {
+     "term": "troufion",
+     "gender": "m",
+     "en": "squaddie (informal)",
+     "fr": "simple soldat, en langage familier",
+     "level": "C2"
     }
    ]
-  },
-  {
-   "ending": "sion",
-   "gender": "f",
-   "strength": "always",
-   "examples": [
-    "décision",
-    "télévision",
-    "impression"
-   ],
-   "exceptions": []
   },
   {
    "ending": "ance",
@@ -40,7 +145,15 @@
     "confiance",
     "naissance"
    ],
-   "exceptions": []
+   "exceptions": [
+    {
+     "term": "breakdance",
+     "gender": "m",
+     "en": "breakdancing",
+     "fr": "danse acrobatique née dans la rue",
+     "level": "C2"
+    }
+   ]
   },
   {
    "ending": "ence",
@@ -86,6 +199,13 @@
      "gender": "m",
      "en": "skeleton",
      "fr": "ensemble des os"
+    },
+    {
+     "term": "exosquelette",
+     "gender": "m",
+     "en": "exoskeleton",
+     "fr": "squelette externe d’un insecte, ou appareil qui aide à bouger",
+     "level": "C2"
     }
    ]
   },
@@ -122,8 +242,87 @@
      "gender": "m",
      "en": "pâté",
      "fr": "préparation de viande"
+    },
+    {
+     "term": "traité",
+     "gender": "m",
+     "en": "treaty",
+     "fr": "accord signé entre des pays"
+    },
+    {
+     "term": "comté",
+     "gender": "m",
+     "en": "county",
+     "fr": "division d’un territoire"
+    },
+    {
+     "term": "aparté",
+     "gender": "m",
+     "en": "aside; private conversation",
+     "fr": "paroles dites à part",
+     "level": "C2"
+    },
+    {
+     "term": "bénédicité",
+     "gender": "m",
+     "en": "grace (before a meal)",
+     "fr": "prière dite avant le repas",
+     "level": "C2"
+    },
+    {
+     "term": "doigté",
+     "gender": "m",
+     "en": "tact; fingering (music)",
+     "fr": "habileté et délicatesse",
+     "level": "C2"
+    },
+    {
+     "term": "empoté",
+     "gender": "m",
+     "en": "clumsy oaf (informal)",
+     "fr": "personne maladroite, en langage familier",
+     "level": "C2"
+    },
+    {
+     "term": "feuilleté",
+     "gender": "m",
+     "en": "puff pastry",
+     "fr": "pâtisserie faite de pâte en fines couches",
+     "level": "C2"
+    },
+    {
+     "term": "jeté",
+     "gender": "m",
+     "en": "throw (jeté de lit); jeté (ballet)",
+     "fr": "couverture posée sur un lit, ou saut de danse",
+     "level": "C1"
+    },
+    {
+     "term": "karaté",
+     "gender": "m",
+     "en": "karate",
+     "fr": "art martial japonais",
+     "level": "C1"
+    },
+    {
+     "term": "maté",
+     "gender": "m",
+     "en": "maté",
+     "fr": "infusion sud-américaine",
+     "level": "C2"
+    },
+    {
+     "term": "té",
+     "gender": "m",
+     "en": "T-square; the letter T",
+     "fr": "règle en forme de T",
+     "level": "C2"
     }
-   ]
+   ],
+   "note": {
+    "en": "So are the few nouns in -tié: l’amitié, la moitié, la pitié.",
+    "fr": "Les quelques noms en -tié aussi : l’amitié, la moitié, la pitié."
+   }
   },
   {
    "ending": "ure",
@@ -139,13 +338,91 @@
      "term": "murmure",
      "gender": "m",
      "en": "murmur",
-     "fr": "bruit très léger"
+     "fr": "bruit très léger",
+     "level": "C1"
     },
     {
      "term": "dinosaure",
      "gender": "m",
      "en": "dinosaur",
      "fr": "grand reptile disparu"
+    },
+    {
+     "term": "augure",
+     "gender": "m",
+     "en": "omen",
+     "fr": "présage (de bon augure)",
+     "level": "C1"
+    },
+    {
+     "term": "bromure",
+     "gender": "m",
+     "en": "bromide",
+     "fr": "composé chimique du brome",
+     "level": "C2"
+    },
+    {
+     "term": "carbure",
+     "gender": "m",
+     "en": "carbide",
+     "fr": "composé chimique du carbone",
+     "level": "C2"
+    },
+    {
+     "term": "centaure",
+     "gender": "m",
+     "en": "centaur",
+     "fr": "être mythique mi-homme mi-cheval",
+     "level": "C2"
+    },
+    {
+     "term": "chlorure",
+     "gender": "m",
+     "en": "chloride",
+     "fr": "composé chimique du chlore",
+     "level": "C2"
+    },
+    {
+     "term": "cyanure",
+     "gender": "m",
+     "en": "cyanide",
+     "fr": "poison très violent",
+     "level": "C1"
+    },
+    {
+     "term": "hydrocarbure",
+     "gender": "m",
+     "en": "hydrocarbon",
+     "fr": "composé de carbone et d’hydrogène, comme le pétrole",
+     "level": "C2"
+    },
+    {
+     "term": "mercure",
+     "gender": "m",
+     "en": "mercury",
+     "fr": "métal liquide des thermomètres",
+     "level": "C1"
+    },
+    {
+     "term": "parjure",
+     "gender": "m",
+     "en": "perjury",
+     "fr": "faux serment",
+     "level": "C1"
+    },
+    {
+     "term": "sulfure",
+     "gender": "m",
+     "en": "sulphide",
+     "fr": "composé chimique du soufre",
+     "level": "C2"
+    },
+    {
+     "term": "tyrannosaure",
+     "gender": "m",
+     "en": "tyrannosaur",
+     "fr": "grand dinosaure carnivore",
+     "level": "C2"
     }
    ]
   },
@@ -188,6 +465,75 @@
      "gender": "m",
      "en": "cookie (biscuit)",
      "fr": "biscuit rond aux pépites de chocolat"
+    },
+    {
+     "term": "selfie",
+     "gender": "m",
+     "en": "selfie",
+     "fr": "photo de soi prise avec son téléphone"
+    },
+    {
+     "term": "bogie",
+     "gender": "m",
+     "en": "bogie (of a railway carriage)",
+     "fr": "chariot à roues sous un wagon",
+     "level": "C2"
+    },
+    {
+     "term": "brie",
+     "gender": "m",
+     "en": "brie",
+     "fr": "fromage à pâte molle de l’Île-de-France",
+     "level": "C2"
+    },
+    {
+     "term": "brownie",
+     "gender": "m",
+     "en": "brownie (cake)",
+     "fr": "petit gâteau au chocolat",
+     "level": "C2"
+    },
+    {
+     "term": "caddie",
+     "gender": "m",
+     "en": "shopping trolley; caddie (golf)",
+     "fr": "chariot du supermarché",
+     "level": "C1"
+    },
+    {
+     "term": "messie",
+     "gender": "m",
+     "en": "messiah",
+     "fr": "sauveur attendu",
+     "level": "C1"
+    },
+    {
+     "term": "sosie",
+     "gender": "m",
+     "en": "lookalike",
+     "fr": "personne qui ressemble trait pour trait à une autre",
+     "level": "C1"
+    },
+    {
+     "term": "talkie",
+     "gender": "m",
+     "en": "walkie-talkie",
+     "fr": "poste de radio portatif (talkie-walkie)",
+     "level": "C2"
+    },
+    {
+     "term": "talkie-walkie",
+     "gender": "m",
+     "en": "walkie-talkie",
+     "fr": "poste de radio portatif",
+     "level": "C1"
+    },
+    {
+     "term": "yuppie",
+     "gender": "m",
+     "en": "yuppie",
+     "fr": "jeune cadre ambitieux des années 1980",
+     "level": "C2"
     }
    ]
   },
@@ -218,6 +564,48 @@
      "gender": "m",
      "en": "trophy",
      "fr": "coupe gagnée"
+    },
+    {
+     "term": "apogée",
+     "gender": "m",
+     "en": "peak, height",
+     "fr": "point le plus haut",
+     "level": "C1"
+    },
+    {
+     "term": "camée",
+     "gender": "m",
+     "en": "cameo (stone)",
+     "fr": "pierre sculptée en relief",
+     "level": "C2"
+    },
+    {
+     "term": "macchabée",
+     "gender": "m",
+     "en": "stiff, corpse (informal)",
+     "fr": "cadavre, en langage familier",
+     "level": "C1"
+    },
+    {
+     "term": "mausolée",
+     "gender": "m",
+     "en": "mausoleum",
+     "fr": "grand tombeau monumental",
+     "level": "C1"
+    },
+    {
+     "term": "périnée",
+     "gender": "m",
+     "en": "perineum",
+     "fr": "région du corps entre les jambes",
+     "level": "C2"
+    },
+    {
+     "term": "scarabée",
+     "gender": "m",
+     "en": "beetle, scarab",
+     "fr": "insecte à carapace dure",
+     "level": "C1"
     }
    ]
   },
@@ -235,7 +623,8 @@
      "term": "malaise",
      "gender": "m",
      "en": "uneasiness, faint",
-     "fr": "gêne, ou évanouissement"
+     "fr": "gêne, ou évanouissement",
+     "level": "C1"
     }
    ]
   },
@@ -256,16 +645,44 @@
      "fr": "revue illustrée"
     },
     {
-     "term": "domaine",
-     "gender": "m",
-     "en": "field, estate",
-     "fr": "secteur, ou propriété"
-    },
-    {
      "term": "moine",
      "gender": "m",
      "en": "monk",
      "fr": "religieux qui vit dans un monastère"
+    },
+    {
+     "term": "patrimoine",
+     "gender": "m",
+     "en": "heritage",
+     "fr": "biens reçus d’une famille ou d’un pays"
+    },
+    {
+     "term": "chanoine",
+     "gender": "m",
+     "en": "canon (clergyman)",
+     "fr": "prêtre attaché à une cathédrale",
+     "level": "C2"
+    },
+    {
+     "term": "pipeline",
+     "gender": "m",
+     "en": "pipeline",
+     "fr": "gros tuyau qui transporte du pétrole ou du gaz",
+     "level": "C1"
+    },
+    {
+     "term": "péritoine",
+     "gender": "m",
+     "en": "peritoneum",
+     "fr": "membrane qui tapisse le ventre",
+     "level": "C2"
+    },
+    {
+     "term": "trampoline",
+     "gender": "m",
+     "en": "trampoline",
+     "fr": "toile tendue sur laquelle on rebondit",
+     "level": "C1"
     }
    ]
   },
@@ -284,6 +701,20 @@
      "gender": "m",
      "en": "cello",
      "fr": "grand instrument à cordes"
+    },
+    {
+     "term": "polichinelle",
+     "gender": "m",
+     "en": "Punchinello; buffoon",
+     "fr": "personnage bossu du théâtre de marionnettes",
+     "level": "C2"
+    },
+    {
+     "term": "vermicelle",
+     "gender": "m",
+     "en": "vermicelli",
+     "fr": "pâtes très fines pour la soupe",
+     "level": "C2"
     }
    ]
   },
@@ -302,6 +733,13 @@
      "gender": "m",
      "en": "elbow",
      "fr": "articulation au milieu du bras"
+    },
+    {
+     "term": "prélude",
+     "gender": "m",
+     "en": "prelude",
+     "fr": "morceau de musique qui en introduit un autre",
+     "level": "C2"
     }
    ]
   },
@@ -326,6 +764,427 @@
      "gender": "m",
      "en": "rank",
      "fr": "niveau dans une hiérarchie"
+    },
+    {
+     "term": "jade",
+     "gender": "m",
+     "en": "jade",
+     "fr": "pierre verte très dure",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "ending": "ière",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "lumière",
+    "frontière",
+    "carrière"
+   ],
+   "exceptions": [
+    {
+     "term": "cimetière",
+     "gender": "m",
+     "en": "cemetery, graveyard",
+     "fr": "lieu où l’on enterre les morts"
+    },
+    {
+     "term": "arrière",
+     "gender": "m",
+     "en": "back, rear",
+     "fr": "partie opposée à l’avant"
+    },
+    {
+     "term": "derrière",
+     "gender": "m",
+     "en": "bottom, behind (part of the body)",
+     "fr": "partie du corps sur laquelle on s’assoit"
+    }
+   ],
+   "note": {
+    "en": "Only -ière is a clue. Other nouns in -ère can be either: la mère and la colère, but le mystère and le caractère.",
+    "fr": "Seul -ière est un indice. Les autres noms en -ère sont tantôt féminins, tantôt masculins : la mère, la colère, mais le mystère, le caractère."
+   }
+  },
+  {
+   "ending": "aison",
+   "gender": "f",
+   "strength": "always",
+   "examples": [
+    "maison",
+    "saison",
+    "raison"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ille",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "famille",
+    "fille",
+    "ville"
+   ],
+   "exceptions": [
+    {
+     "term": "portefeuille",
+     "gender": "m",
+     "en": "wallet",
+     "fr": "petit étui pour l’argent et les cartes"
+    },
+    {
+     "term": "gorille",
+     "gender": "m",
+     "en": "gorilla",
+     "fr": "grand singe d’Afrique"
+    },
+    {
+     "term": "mille",
+     "gender": "m",
+     "en": "mile",
+     "fr": "mesure de distance anglaise"
+    },
+    {
+     "term": "bacille",
+     "gender": "m",
+     "en": "bacillus",
+     "fr": "bactérie en forme de bâtonnet",
+     "level": "C2"
+    },
+    {
+     "term": "bidonville",
+     "gender": "m",
+     "en": "shantytown",
+     "fr": "quartier de cabanes faites de matériaux de fortune",
+     "level": "C2"
+    },
+    {
+     "term": "braille",
+     "gender": "m",
+     "en": "braille",
+     "fr": "écriture en points en relief pour les aveugles",
+     "level": "C2"
+    },
+    {
+     "term": "chèvrefeuille",
+     "gender": "m",
+     "en": "honeysuckle",
+     "fr": "arbuste grimpant aux fleurs parfumées",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "ose",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "chose",
+    "rose",
+    "dose"
+   ],
+   "exceptions": [
+    {
+     "term": "glucose",
+     "gender": "m",
+     "en": "glucose",
+     "fr": "sucre présent dans le sang",
+     "level": "C1"
+    },
+    {
+     "term": "fructose",
+     "gender": "m",
+     "en": "fructose",
+     "fr": "sucre des fruits",
+     "level": "C2"
+    },
+    {
+     "term": "lactose",
+     "gender": "m",
+     "en": "lactose",
+     "fr": "sucre du lait",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "eine",
+   "gender": "f",
+   "strength": "always",
+   "examples": [
+    "reine",
+    "peine",
+    "baleine"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "aine",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "semaine",
+    "fontaine",
+    "douzaine"
+   ],
+   "exceptions": [
+    {
+     "term": "domaine",
+     "gender": "m",
+     "en": "field, estate",
+     "fr": "secteur, ou propriété"
+    }
+   ]
+  },
+  {
+   "ending": "tte",
+   "gender": "f",
+   "strength": "always",
+   "examples": [
+    "carotte",
+    "botte",
+    "goutte"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "nte",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "tante",
+    "plante",
+    "attente"
+   ],
+   "exceptions": [
+    {
+     "term": "conte",
+     "gender": "m",
+     "en": "tale",
+     "fr": "histoire imaginaire, souvent pour enfants"
+    },
+    {
+     "term": "amiante",
+     "gender": "m",
+     "en": "asbestos",
+     "fr": "matériau fibreux interdit, qui résiste au feu",
+     "level": "C1"
+    },
+    {
+     "term": "atlante",
+     "gender": "m",
+     "en": "telamon (column carved as a man)",
+     "fr": "statue d’homme qui soutient un édifice",
+     "level": "C2"
+    },
+    {
+     "term": "mastodonte",
+     "gender": "m",
+     "en": "mastodon; giant",
+     "fr": "animal préhistorique proche de l’éléphant, ou chose énorme",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "nde",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "viande",
+    "demande",
+    "légende"
+   ],
+   "exceptions": [
+    {
+     "term": "monde",
+     "gender": "m",
+     "en": "world",
+     "fr": "Terre et tous ses habitants"
+    },
+    {
+     "term": "dividende",
+     "gender": "m",
+     "en": "dividend",
+     "fr": "part des bénéfices versée aux actionnaires",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "asse",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "classe",
+    "tasse",
+    "terrasse"
+   ],
+   "exceptions": [
+    {
+     "term": "bidasse",
+     "gender": "m",
+     "en": "squaddie (ordinary soldier)",
+     "fr": "simple soldat, en langage familier",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "isse",
+   "gender": "f",
+   "strength": "always",
+   "examples": [
+    "caisse",
+    "cuisse",
+    "saucisse"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "use",
+   "gender": "f",
+   "strength": "always",
+   "examples": [
+    "pause",
+    "excuse",
+    "pelouse"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ive",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "lessive",
+    "olive",
+    "initiative"
+   ],
+   "exceptions": [
+    {
+     "term": "glaive",
+     "gender": "m",
+     "en": "sword (two-edged)",
+     "fr": "épée courte à deux tranchants",
+     "level": "C1"
+    },
+    {
+     "term": "live",
+     "gender": "m",
+     "en": "live (show or recording)",
+     "fr": "concert ou diffusion en direct",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "uche",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "bouche",
+    "douche",
+    "mouche"
+   ],
+   "exceptions": [
+    {
+     "term": "bouche-à-bouche",
+     "gender": "m",
+     "en": "mouth-to-mouth",
+     "fr": "respiration artificielle",
+     "level": "C2"
+    },
+    {
+     "term": "trucmuche",
+     "gender": "m",
+     "en": "thingy, whatsit (informal)",
+     "fr": "chose dont on a oublié le nom, en langage familier",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "nne",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "personne",
+    "panne",
+    "antenne"
+   ],
+   "exceptions": [
+    {
+     "term": "renne",
+     "gender": "m",
+     "en": "reindeer",
+     "fr": "cervidé des régions froides",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "ending": "rge",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "gorge",
+    "charge",
+    "auberge"
+   ],
+   "exceptions": [
+    {
+     "term": "large",
+     "gender": "m",
+     "en": "open sea",
+     "fr": "haute mer, loin des côtes"
+    },
+    {
+     "term": "cierge",
+     "gender": "m",
+     "en": "(church) candle",
+     "fr": "longue bougie d’église",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "ending": "rte",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "carte",
+    "porte",
+    "tarte"
+   ],
+   "exceptions": [
+    {
+     "term": "cloporte",
+     "gender": "m",
+     "en": "woodlouse",
+     "fr": "petit crustacé gris des lieux humides",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "upe",
+   "gender": "f",
+   "strength": "usually",
+   "examples": [
+    "jupe",
+    "soupe",
+    "loupe"
+   ],
+   "exceptions": [
+    {
+     "term": "groupe",
+     "gender": "m",
+     "en": "group",
+     "fr": "ensemble de personnes ou de choses"
     }
    ]
   },
@@ -472,6 +1331,13 @@
      "gender": "f",
      "en": "tooth",
      "fr": "on en a trente-deux"
+    },
+    {
+     "term": "gent",
+     "gender": "f",
+     "en": "(la gent féminine) womankind",
+     "fr": "groupe de personnes ou d’animaux de même nature",
+     "level": "C2"
     }
    ]
   },
@@ -568,6 +1434,13 @@
      "gender": "f",
      "en": "end",
      "fr": "contraire du début"
+    },
+    {
+     "term": "pin-up",
+     "gender": "f",
+     "en": "pin-up",
+     "fr": "jolie fille posant pour une photo",
+     "level": "C2"
     }
    ]
   },
@@ -580,7 +1453,14 @@
     "genou",
     "bijou"
    ],
-   "exceptions": []
+   "exceptions": [
+    {
+     "term": "nounou",
+     "gender": "f",
+     "en": "nanny",
+     "fr": "personne qui garde les enfants"
+    }
+   ]
   },
   {
    "ending": "ot",
@@ -591,20 +1471,891 @@
     "boulot",
     "robot"
    ],
+   "exceptions": [
+    {
+     "term": "dot",
+     "gender": "f",
+     "en": "dowry",
+     "fr": "biens apportés au mariage"
+    }
+   ]
+  },
+  {
+   "ending": "er",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "dîner",
+    "danger",
+    "hiver"
+   ],
+   "exceptions": [
+    {
+     "term": "mer",
+     "gender": "f",
+     "en": "sea",
+     "fr": "grande étendue d’eau salée"
+    }
+   ]
+  },
+  {
+   "ending": "ing",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "parking",
+    "camping",
+    "shopping"
+   ],
    "exceptions": []
+  },
+  {
+   "ending": "us",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "bus",
+    "virus",
+    "jus"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "um",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "album",
+    "aquarium",
+    "forum"
+   ],
+   "exceptions": [
+    {
+     "term": "boum",
+     "gender": "f",
+     "en": "party (for young people)",
+     "fr": "fête entre jeunes"
+    }
+   ]
+  },
+  {
+   "ending": "is",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "tapis",
+    "colis",
+    "permis"
+   ],
+   "exceptions": [
+    {
+     "term": "fois",
+     "gender": "f",
+     "en": "time (once, twice)",
+     "fr": "chaque cas où une chose se produit"
+    },
+    {
+     "term": "souris",
+     "gender": "f",
+     "en": "mouse",
+     "fr": "petit rongeur, ou ce qu’on bouge pour guider l’ordinateur"
+    },
+    {
+     "term": "vis",
+     "gender": "f",
+     "en": "screw",
+     "fr": "petite tige qu’on tourne pour fixer"
+    },
+    {
+     "term": "oasis",
+     "gender": "f",
+     "en": "oasis",
+     "fr": "endroit avec de l’eau dans le désert"
+    },
+    {
+     "term": "brebis",
+     "gender": "f",
+     "en": "ewe",
+     "fr": "femelle du mouton",
+     "level": "C1"
+    },
+    {
+     "term": "catharsis",
+     "gender": "f",
+     "en": "catharsis",
+     "fr": "libération d’émotions refoulées",
+     "level": "C2"
+    },
+    {
+     "term": "syphilis",
+     "gender": "f",
+     "en": "syphilis",
+     "fr": "maladie sexuellement transmissible",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "ending": "ème",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "problème",
+    "système",
+    "thème"
+   ],
+   "exceptions": [
+    {
+     "term": "crème",
+     "gender": "f",
+     "en": "cream",
+     "fr": "partie grasse du lait"
+    }
+   ]
+  },
+  {
+   "ending": "on",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "crayon",
+    "savon",
+    "ballon"
+   ],
+   "exceptions": [
+    {
+     "term": "chanson",
+     "gender": "f",
+     "en": "song",
+     "fr": "air qu’on chante"
+    },
+    {
+     "term": "boisson",
+     "gender": "f",
+     "en": "drink",
+     "fr": "ce qu’on boit"
+    },
+    {
+     "term": "leçon",
+     "gender": "f",
+     "en": "lesson",
+     "fr": "ce qu’on apprend en une fois"
+    },
+    {
+     "term": "façon",
+     "gender": "f",
+     "en": "way, manner",
+     "fr": "manière de faire"
+    },
+    {
+     "term": "prison",
+     "gender": "f",
+     "en": "prison",
+     "fr": "lieu où l’on enferme les condamnés"
+    },
+    {
+     "term": "cuisson",
+     "gender": "f",
+     "en": "cooking (time)",
+     "fr": "fait de cuire un aliment"
+    },
+    {
+     "term": "guérison",
+     "gender": "f",
+     "en": "recovery, healing",
+     "fr": "fait de guérir"
+    },
+    {
+     "term": "trahison",
+     "gender": "f",
+     "en": "betrayal",
+     "fr": "fait de trahir"
+    },
+    {
+     "term": "rançon",
+     "gender": "f",
+     "en": "ransom",
+     "fr": "somme exigée pour libérer quelqu’un"
+    },
+    {
+     "term": "baston",
+     "gender": "f",
+     "en": "scrap, fight (informal)",
+     "fr": "bagarre, en langage familier",
+     "level": "C1"
+    },
+    {
+     "term": "cloison",
+     "gender": "f",
+     "en": "partition (wall)",
+     "fr": "mur léger qui sépare deux pièces",
+     "level": "C1"
+    },
+    {
+     "term": "contrefaçon",
+     "gender": "f",
+     "en": "counterfeit, forgery",
+     "fr": "copie illégale d’un produit",
+     "level": "C1"
+    },
+    {
+     "term": "foison",
+     "gender": "f",
+     "en": "(à foison) galore",
+     "fr": "grande abondance (à foison)",
+     "level": "C2"
+    },
+    {
+     "term": "garnison",
+     "gender": "f",
+     "en": "garrison",
+     "fr": "troupes installées dans une ville",
+     "level": "C1"
+    },
+    {
+     "term": "guenon",
+     "gender": "f",
+     "en": "female monkey",
+     "fr": "femelle du singe",
+     "level": "C2"
+    },
+    {
+     "term": "moisson",
+     "gender": "f",
+     "en": "harvest",
+     "fr": "récolte des céréales",
+     "level": "C1"
+    },
+    {
+     "term": "mousson",
+     "gender": "f",
+     "en": "monsoon",
+     "fr": "vent qui apporte de fortes pluies en Asie",
+     "level": "C2"
+    },
+    {
+     "term": "toison",
+     "gender": "f",
+     "en": "fleece",
+     "fr": "laine d’un mouton",
+     "level": "C2"
+    }
+   ],
+   "note": {
+    "en": "Nouns in -ion and -aison are feminine, and so are some in -son and -çon: la chanson, la leçon. But le poisson, le garçon.",
+    "fr": "Les noms en -ion et en -aison sont féminins, comme certains noms en -son et en -çon : la chanson, la leçon. Mais le poisson, le garçon."
+   }
+  },
+  {
+   "ending": "ôme",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "diplôme",
+    "fantôme",
+    "symptôme"
+   ],
+   "exceptions": [],
+   "note": {
+    "en": "Nouns in -aume are masculine too (le royaume, le baume), but la paume (palm of the hand) isn’t.",
+    "fr": "Les noms en -aume sont aussi masculins (le royaume, le baume), sauf la paume (de la main)."
+   }
+  },
+  {
+   "ending": "ome",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "atome",
+    "syndrome",
+    "chromosome"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "cle",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "oncle",
+    "siècle",
+    "cercle"
+   ],
+   "exceptions": [
+    {
+     "term": "boucle",
+     "gender": "f",
+     "en": "loop, buckle, curl",
+     "fr": "forme ronde, ou attache de ceinture"
+    },
+    {
+     "term": "débâcle",
+     "gender": "f",
+     "en": "rout, collapse",
+     "fr": "défaite ou effondrement complet",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "ège",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "collège",
+    "piège",
+    "siège"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "phone",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "téléphone",
+    "microphone",
+    "smartphone"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "scope",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "microscope",
+    "télescope",
+    "horoscope"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "cide",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "suicide",
+    "insecticide",
+    "acide"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "logue",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "dialogue",
+    "catalogue",
+    "monologue"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ètre",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "mètre",
+    "kilomètre",
+    "thermomètre"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ramme",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "programme",
+    "gramme",
+    "kilogramme"
+   ],
+   "exceptions": [
+    {
+     "term": "anagramme",
+     "gender": "f",
+     "en": "anagram",
+     "fr": "mot formé avec les lettres d’un autre",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "ending": "an",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "an",
+    "océan",
+    "écran"
+   ],
+   "exceptions": [
+    {
+     "term": "maman",
+     "gender": "f",
+     "en": "mum",
+     "fr": "mot d’enfant pour dire mère"
+    }
+   ]
+  },
+  {
+   "ending": "en",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "examen",
+    "lien",
+    "entretien"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "or",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "trésor",
+    "décor",
+    "or"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ir",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "plaisir",
+    "avenir",
+    "souvenir"
+   ],
+   "exceptions": [
+    {
+     "term": "chair",
+     "gender": "f",
+     "en": "flesh",
+     "fr": "partie molle du corps sous la peau"
+    }
+   ]
+  },
+  {
+   "ending": "eu",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "jeu",
+    "feu",
+    "lieu"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "ar",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "bar",
+    "cauchemar",
+    "dollar"
+   ],
+   "exceptions": [
+    {
+     "term": "star",
+     "gender": "f",
+     "en": "star (famous person)",
+     "fr": "personne très célèbre"
+    },
+    {
+     "term": "superstar",
+     "gender": "f",
+     "en": "superstar",
+     "fr": "personne extrêmement célèbre",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "ending": "i",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "lundi",
+    "taxi",
+    "midi"
+   ],
+   "exceptions": [
+    {
+     "term": "fourmi",
+     "gender": "f",
+     "en": "ant",
+     "fr": "petit insecte qui vit en colonie"
+    },
+    {
+     "term": "loi",
+     "gender": "f",
+     "en": "law",
+     "fr": "règle votée par le Parlement"
+    },
+    {
+     "term": "foi",
+     "gender": "f",
+     "en": "faith",
+     "fr": "fait de croire en Dieu"
+    },
+    {
+     "term": "appli",
+     "gender": "f",
+     "en": "app",
+     "fr": "programme pour téléphone ou tablette"
+    },
+    {
+     "term": "archi",
+     "gender": "f",
+     "en": "architecture (informal)",
+     "fr": "architecture, en langage familier",
+     "level": "C2"
+    },
+    {
+     "term": "paroi",
+     "gender": "f",
+     "en": "wall (of a cave, tube or organ)",
+     "fr": "surface qui ferme un espace, comme un mur",
+     "level": "C1"
+    }
+   ]
+  },
+  {
+   "ending": "ma",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "cinéma",
+    "pyjama",
+    "schéma"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "if",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "tarif",
+    "motif",
+    "adjectif"
+   ],
+   "exceptions": [
+    {
+     "term": "soif",
+     "gender": "f",
+     "en": "thirst",
+     "fr": "envie de boire"
+    }
+   ]
+  },
+  {
+   "ending": "t",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "lit",
+    "fruit",
+    "sport"
+   ],
+   "exceptions": [
+    {
+     "term": "nuit",
+     "gender": "f",
+     "en": "night",
+     "fr": "moment où il fait noir"
+    },
+    {
+     "term": "forêt",
+     "gender": "f",
+     "en": "forest",
+     "fr": "grand espace couvert d’arbres"
+    },
+    {
+     "term": "mort",
+     "gender": "f",
+     "en": "death",
+     "fr": "fin de la vie"
+    },
+    {
+     "term": "part",
+     "gender": "f",
+     "en": "share, portion",
+     "fr": "morceau qui revient à chacun"
+    },
+    {
+     "term": "playlist",
+     "gender": "f",
+     "en": "playlist",
+     "fr": "liste de morceaux à écouter",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "d",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "pied",
+    "nord",
+    "bord"
+   ],
+   "exceptions": [
+    {
+     "term": "BD",
+     "gender": "f",
+     "en": "comic book",
+     "fr": "bande dessinée, en abrégé"
+    },
+    {
+     "term": "barmaid",
+     "gender": "f",
+     "en": "barmaid",
+     "fr": "serveuse dans un bar",
+     "level": "C1"
+    },
+    {
+     "term": "maid",
+     "gender": "f",
+     "en": "maid",
+     "fr": "domestique, employée de maison",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "s",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "bras",
+    "cours",
+    "succès"
+   ],
+   "exceptions": [
+    {
+     "term": "affres",
+     "gender": "f",
+     "en": "throes, torment",
+     "fr": "tourments, angoisses (les affres)",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "c",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "sac",
+    "lac",
+    "parc"
+   ],
+   "exceptions": [
+    {
+     "term": "fac",
+     "gender": "f",
+     "en": "uni (university)",
+     "fr": "université, en langage familier"
+    }
+   ]
+  },
+  {
+   "ending": "k",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "bifteck",
+    "snack",
+    "rock"
+   ],
+   "exceptions": [
+    {
+     "term": "track",
+     "gender": "f",
+     "en": "railway track (Québec); music track",
+     "fr": "voie ferrée (Québec), ou morceau de musique",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "g",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "sang",
+    "rang",
+    "étang"
+   ],
+   "exceptions": [
+    {
+     "term": "tong",
+     "gender": "f",
+     "en": "flip-flop",
+     "fr": "sandale de plage qui passe entre les orteils"
+    },
+    {
+     "term": "santiag",
+     "gender": "f",
+     "en": "cowboy boot",
+     "fr": "botte de style western",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "l",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "ciel",
+    "bol",
+    "outil"
+   ],
+   "exceptions": [
+    {
+     "term": "javel",
+     "gender": "f",
+     "en": "bleach",
+     "fr": "produit à base de chlore pour désinfecter",
+     "level": "C1"
+    },
+    {
+     "term": "soul",
+     "gender": "f",
+     "en": "soul music",
+     "fr": "musique noire américaine",
+     "level": "C1"
+    },
+    {
+     "term": "call-girl",
+     "gender": "f",
+     "en": "call girl",
+     "fr": "prostituée qu’on appelle par téléphone",
+     "level": "C1"
+    },
+    {
+     "term": "girl",
+     "gender": "f",
+     "en": "chorus girl, showgirl",
+     "fr": "danseuse de revue",
+     "level": "C2"
+    }
+   ]
+  },
+  {
+   "ending": "z",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "riz",
+    "gaz",
+    "nez"
+   ],
+   "exceptions": [
+    {
+     "term": "merguez",
+     "gender": "f",
+     "en": "merguez (spicy sausage)",
+     "fr": "saucisse épicée d’Afrique du Nord"
+    }
+   ]
+  },
+  {
+   "ending": "au",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "tuyau",
+    "noyau",
+    "joyau"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "sme",
+   "gender": "m",
+   "strength": "always",
+   "examples": [
+    "enthousiasme",
+    "sarcasme",
+    "fantasme"
+   ],
+   "exceptions": []
+  },
+  {
+   "ending": "teur",
+   "gender": "m",
+   "strength": "usually",
+   "examples": [
+    "ordinateur",
+    "moteur",
+    "aspirateur"
+   ],
+   "exceptions": [
+    {
+     "term": "hauteur",
+     "gender": "f",
+     "en": "height",
+     "fr": "dimension de bas en haut"
+    },
+    {
+     "term": "apesanteur",
+     "gender": "f",
+     "en": "weightlessness",
+     "fr": "état de ce qui ne pèse plus rien",
+     "level": "C2"
+    },
+    {
+     "term": "lenteur",
+     "gender": "f",
+     "en": "slowness",
+     "fr": "fait d’être lent",
+     "level": "C2"
+    },
+    {
+     "term": "pesanteur",
+     "gender": "f",
+     "en": "gravity; heaviness",
+     "fr": "force qui attire vers le sol",
+     "level": "C2"
+    },
+    {
+     "term": "puanteur",
+     "gender": "f",
+     "en": "stench",
+     "fr": "très mauvaise odeur",
+     "level": "C1"
+    },
+    {
+     "term": "senteur",
+     "gender": "f",
+     "en": "scent",
+     "fr": "odeur agréable",
+     "level": "C2"
+    }
+   ]
   },
   {
    "ending": "eur",
    "gender": "m",
    "strength": "usually",
    "examples": [
-    "docteur",
     "bonheur",
-    "moteur"
+    "ascenseur",
+    "chargeur"
    ],
    "note": {
-    "en": "Jobs and machines in -eur are masculine (le facteur, le moteur). Qualities and feelings are feminine (la hauteur, la peur), except le bonheur, le malheur and l’honneur.",
-    "fr": "Les noms de métiers et de machines en -eur sont masculins (le facteur, le moteur). Les noms de qualités et de sentiments sont féminins (la hauteur, la peur), sauf le bonheur, le malheur et l’honneur."
+    "en": "Jobs and machines in -eur are masculine (le chargeur, l’ascenseur), like the nouns in -teur. Qualities and feelings are feminine (la peur, la douleur), except le bonheur, le malheur and l’honneur.",
+    "fr": "Les noms de métiers et de machines en -eur sont masculins (le chargeur, l’ascenseur), comme les noms en -teur. Les noms de qualités et de sentiments sont féminins (la peur, la douleur), sauf le bonheur, le malheur et l’honneur."
    },
    "exceptions": [
     {
@@ -668,12 +2419,6 @@
      "fr": "état d’esprit du moment"
     },
     {
-     "term": "hauteur",
-     "gender": "f",
-     "en": "height",
-     "fr": "dimension de bas en haut"
-    },
-    {
      "term": "longueur",
      "gender": "f",
      "en": "length",
@@ -708,6 +2453,266 @@
      "gender": "f",
      "en": "favour",
      "fr": "avantage accordé à quelqu’un"
+    },
+    {
+     "term": "grandeur",
+     "gender": "f",
+     "en": "size, greatness",
+     "fr": "fait d’être grand, en taille ou en valeur"
+    },
+    {
+     "term": "terreur",
+     "gender": "f",
+     "en": "terror",
+     "fr": "peur très forte"
+    },
+    {
+     "term": "lueur",
+     "gender": "f",
+     "en": "glimmer, faint light",
+     "fr": "lumière faible"
+    },
+    {
+     "term": "sueur",
+     "gender": "f",
+     "en": "sweat",
+     "fr": "liquide qui coule de la peau quand on a chaud"
+    },
+    {
+     "term": "tumeur",
+     "gender": "f",
+     "en": "tumour",
+     "fr": "masse anormale dans le corps"
+    },
+    {
+     "term": "vapeur",
+     "gender": "f",
+     "en": "steam",
+     "fr": "eau devenue gaz"
+    },
+    {
+     "term": "aigreur",
+     "gender": "f",
+     "en": "sourness, bitterness",
+     "fr": "goût acide, ou rancœur",
+     "level": "C2"
+    },
+    {
+     "term": "ampleur",
+     "gender": "f",
+     "en": "scale, extent",
+     "fr": "importance ou étendue de quelque chose",
+     "level": "C1"
+    },
+    {
+     "term": "ardeur",
+     "gender": "f",
+     "en": "ardour, zeal",
+     "fr": "énergie et enthousiasme",
+     "level": "C1"
+    },
+    {
+     "term": "blancheur",
+     "gender": "f",
+     "en": "whiteness",
+     "fr": "fait d’être blanc",
+     "level": "C2"
+    },
+    {
+     "term": "candeur",
+     "gender": "f",
+     "en": "naivety, innocence",
+     "fr": "naïveté de quelqu’un qui ignore le mal",
+     "level": "C2"
+    },
+    {
+     "term": "clameur",
+     "gender": "f",
+     "en": "clamour, uproar",
+     "fr": "cris d’une foule",
+     "level": "C2"
+    },
+    {
+     "term": "défaveur",
+     "gender": "f",
+     "en": "disfavour",
+     "fr": "perte de la faveur de quelqu’un",
+     "level": "C2"
+    },
+    {
+     "term": "ferveur",
+     "gender": "f",
+     "en": "fervour",
+     "fr": "ardeur d’un sentiment, souvent religieux",
+     "level": "C1"
+    },
+    {
+     "term": "frayeur",
+     "gender": "f",
+     "en": "fright",
+     "fr": "peur soudaine et vive",
+     "level": "C1"
+    },
+    {
+     "term": "fraîcheur",
+     "gender": "f",
+     "en": "freshness, coolness",
+     "fr": "fait d’être frais",
+     "level": "C1"
+    },
+    {
+     "term": "froideur",
+     "gender": "f",
+     "en": "coldness",
+     "fr": "manque de chaleur, au propre ou au figuré",
+     "level": "C2"
+    },
+    {
+     "term": "fureur",
+     "gender": "f",
+     "en": "fury, rage",
+     "fr": "colère violente",
+     "level": "C1"
+    },
+    {
+     "term": "grosseur",
+     "gender": "f",
+     "en": "size, thickness; lump",
+     "fr": "volume de quelque chose, ou boule sous la peau",
+     "level": "C1"
+    },
+    {
+     "term": "laideur",
+     "gender": "f",
+     "en": "ugliness",
+     "fr": "fait d’être laid",
+     "level": "C1"
+    },
+    {
+     "term": "liqueur",
+     "gender": "f",
+     "en": "liqueur; soft drink (Québec)",
+     "fr": "boisson sucrée à l’alcool",
+     "level": "C1"
+    },
+    {
+     "term": "minceur",
+     "gender": "f",
+     "en": "slimness",
+     "fr": "fait d’être mince",
+     "level": "C2"
+    },
+    {
+     "term": "noirceur",
+     "gender": "f",
+     "en": "blackness; wickedness",
+     "fr": "fait d’être noir, ou méchanceté",
+     "level": "C1"
+    },
+    {
+     "term": "primeur",
+     "gender": "f",
+     "en": "(en primeur) first, exclusively",
+     "fr": "fait de découvrir une chose avant les autres",
+     "level": "C2"
+    },
+    {
+     "term": "pudeur",
+     "gender": "f",
+     "en": "modesty",
+     "fr": "gêne à montrer son corps ou ses sentiments",
+     "level": "C1"
+    },
+    {
+     "term": "pâleur",
+     "gender": "f",
+     "en": "pallor",
+     "fr": "fait d’être pâle",
+     "level": "C2"
+    },
+    {
+     "term": "raideur",
+     "gender": "f",
+     "en": "stiffness; steepness",
+     "fr": "fait d’être raide",
+     "level": "C2"
+    },
+    {
+     "term": "rigueur",
+     "gender": "f",
+     "en": "rigour, strictness",
+     "fr": "grande exactitude, ou dureté",
+     "level": "C1"
+    },
+    {
+     "term": "rondeur",
+     "gender": "f",
+     "en": "roundness",
+     "fr": "fait d’être rond",
+     "level": "C2"
+    },
+    {
+     "term": "rougeur",
+     "gender": "f",
+     "en": "redness, flush",
+     "fr": "tache ou teinte rouge sur la peau",
+     "level": "C1"
+    },
+    {
+     "term": "rousseur",
+     "gender": "f",
+     "en": "redness (of hair)",
+     "fr": "couleur rousse (taches de rousseur)",
+     "level": "C1"
+    },
+    {
+     "term": "saveur",
+     "gender": "f",
+     "en": "taste, flavour",
+     "fr": "goût d’un aliment",
+     "level": "C1"
+    },
+    {
+     "term": "splendeur",
+     "gender": "f",
+     "en": "splendour",
+     "fr": "grande beauté, éclat",
+     "level": "C1"
+    },
+    {
+     "term": "stupeur",
+     "gender": "f",
+     "en": "astonishment; stupor",
+     "fr": "étonnement qui laisse sans voix",
+     "level": "C2"
+    },
+    {
+     "term": "teneur",
+     "gender": "f",
+     "en": "content (sugar content); tenor",
+     "fr": "quantité d’une substance dans un tout, ou contenu d’un texte",
+     "level": "C2"
+    },
+    {
+     "term": "torpeur",
+     "gender": "f",
+     "en": "torpor",
+     "fr": "engourdissement du corps ou de l’esprit",
+     "level": "C2"
+    },
+    {
+     "term": "vigueur",
+     "gender": "f",
+     "en": "vigour",
+     "fr": "force, énergie",
+     "level": "C1"
+    },
+    {
+     "term": "épaisseur",
+     "gender": "f",
+     "en": "thickness",
+     "fr": "fait d’être épais",
+     "level": "C1"
     }
    ]
   }
@@ -843,6 +2848,72 @@
    "feminine": {
     "en": "mud, silt",
     "fr": "boue au fond de l’eau"
+   }
+  },
+  {
+   "term": "solde",
+   "masculine": {
+    "en": "balance (of an account); (les soldes) the sales",
+    "fr": "argent qui reste sur un compte"
+   },
+   "feminine": {
+    "en": "soldier’s pay",
+    "fr": "salaire d’un militaire"
+   }
+  },
+  {
+   "term": "pendule",
+   "masculine": {
+    "en": "pendulum",
+    "fr": "poids qui se balance au bout d’un fil"
+   },
+   "feminine": {
+    "en": "clock",
+    "fr": "petite horloge qu’on pose ou accroche"
+   }
+  },
+  {
+   "term": "faux",
+   "masculine": {
+    "en": "fake, forgery",
+    "fr": "copie qui imite un original"
+   },
+   "feminine": {
+    "en": "scythe",
+    "fr": "outil à longue lame pour couper l’herbe"
+   }
+  },
+  {
+   "term": "basket",
+   "masculine": {
+    "en": "basketball",
+    "fr": "sport où l’on lance un ballon dans un panier"
+   },
+   "feminine": {
+    "en": "trainer, sneaker",
+    "fr": "chaussure de sport à semelle souple"
+   }
+  },
+  {
+   "term": "plastique",
+   "masculine": {
+    "en": "plastic",
+    "fr": "matière fabriquée à partir du pétrole"
+   },
+   "feminine": {
+    "en": "physique, figure",
+    "fr": "beauté des formes du corps"
+   }
+  },
+  {
+   "term": "faune",
+   "masculine": {
+    "en": "faun",
+    "fr": "dieu des bois, mi-homme mi-bouc"
+   },
+   "feminine": {
+    "en": "fauna, wildlife",
+    "fr": "ensemble des animaux d’un lieu"
    }
   }
  ]

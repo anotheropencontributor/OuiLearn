@@ -95,9 +95,9 @@ interface EntryDao {
     )
     suspend fun phrases(types: List<String>, terms: List<String>): List<EntryEntity>
 
-    /** Words with no gender: adjectives, verbs and adverbs. */
-    @Query("SELECT DISTINCT term FROM entries WHERE type = 'Word' AND gender IS NULL")
-    suspend fun ungenderedTerms(): List<String>
+    /** Adjectives with a feminine of their own (petit, petite), which a noun spelled the same may share. */
+    @Query("SELECT DISTINCT term FROM entries WHERE type = 'Word' AND gender IS NULL AND json LIKE '%\"feminine\":%'")
+    suspend fun variableAdjectiveTerms(): List<String>
 
     @Query("SELECT * FROM entries WHERE custom = 1")
     suspend fun custom(): List<EntryEntity>

@@ -781,6 +781,8 @@
     <string name="settings_topics_summary">Health, texting, travel, in the news and more: choose what to focus on</string>
     <string name="settings_topic_practice_counts">Topic practice counts as reviews</string>
     <string name="settings_topic_practice_counts_help">Turned off, practising a topic is free practice: your answers don’t change when words come back, your daily goal or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
+    <string name="settings_gender_advanced">Rarer gender exceptions (C1–C2)</string>
+    <string name="settings_gender_advanced_help">Adds the rarer exceptions to the endings, such as le karaté and la brebis, to the Le or la? lesson and practice, and shows the C1 and C2 nouns under each ending. On from level C1 unless you change it.</string>
     <string name="today_triage_title">Fill in the gaps</string>
     <string name="today_triage_body">Easier words below your level that you haven’t sorted yet.</string>
 
@@ -999,6 +1001,8 @@
     <string name="gender_always">almost always</string>
     <string name="gender_usually">usually</string>
     <string name="gender_exceptions">Exceptions: %1$s</string>
+    <string name="gender_verb_compounds">Nouns that start with a verb</string>
+    <string name="gender_verb_compounds_body">They are masculine, whatever the noun after the verb: le porte-monnaie (la monnaie), le lave-vaisselle (la vaisselle). La garde-robe is an exception.</string>
     <string name="gender_doubles">Same word, two genders</string>
     <string name="gender_doubles_body">These words change meaning with their gender.</string>
     <string name="gender_elision">Before a vowel or h</string>
@@ -1012,6 +1016,8 @@
     <string name="gender_exception_m">An exception: most nouns ending in -%1$s are feminine, but this one is masculine.</string>
     <string name="gender_exception_f">An exception: most nouns ending in -%1$s are masculine, but this one is feminine.</string>
     <string name="gender_no_rule">No ending gives this one away, so learn it with its article.</string>
+    <string name="gender_verb_compound">Nouns that start with a verb, like le porte-monnaie and le lave-vaisselle, are masculine.</string>
+    <string name="gender_verb_compound_exception">An exception: nouns that start with a verb, like le porte-monnaie, are masculine, but this one is feminine.</string>
     <string name="gender_double_question">Which gender gives this meaning?</string>
     <string name="gender_double_hint">%1$s changes meaning with its gender. Le %1$s: %2$s. La %1$s: %3$s.</string>
     <string name="gender_elision_hint">Learn it with un or une (%1$s): le or la would become l’ and hide the gender.</string>

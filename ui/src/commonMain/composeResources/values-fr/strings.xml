@@ -719,6 +719,8 @@
     <string name="settings_topics_summary">Santé, textos, voyage, actualité et plus : choisissez vos priorités</string>
     <string name="settings_topic_practice_counts">La pratique d’un thème compte comme révisions</string>
     <string name="settings_topic_practice_counts_help">Désactivée, la pratique d’un thème est libre : vos réponses ne changent ni le retour des mots, ni votre objectif du jour, ni votre série. Ce que vous marquez depuis le menu ⋮ et vos notes sont bien enregistrés.</string>
+    <string name="settings_gender_advanced">Exceptions de genre plus rares (C1–C2)</string>
+    <string name="settings_gender_advanced_help">Ajoute à la leçon et aux exercices de Le ou la ? les exceptions plus rares aux terminaisons, comme le karaté et la brebis, et montre les noms C1 et C2 sous chaque terminaison. Activé à partir du niveau C1, sauf si vous le changez.</string>
     <string name="today_triage_title">Combler les lacunes</string>
     <string name="today_triage_body">Des mots plus faciles, sous votre niveau, que vous n’avez pas encore triés.</string>
 
@@ -947,6 +949,8 @@
     <string name="gender_always">presque toujours</string>
     <string name="gender_usually">en général</string>
     <string name="gender_exceptions">Exceptions : %1$s</string>
+    <string name="gender_verb_compounds">Noms qui commencent par un verbe</string>
+    <string name="gender_verb_compounds_body">Ils sont masculins, quel que soit le nom après le verbe : le porte-monnaie (la monnaie), le lave-vaisselle (la vaisselle). La garde-robe fait exception.</string>
     <string name="gender_doubles">Un mot, deux genres</string>
     <string name="gender_doubles_body">Ces mots changent de sens selon leur genre.</string>
     <string name="gender_elision">Devant une voyelle ou un h</string>
@@ -960,6 +964,8 @@
     <string name="gender_exception_m">Une exception : la plupart des noms en -%1$s sont féminins, mais celui-ci est masculin.</string>
     <string name="gender_exception_f">Une exception : la plupart des noms en -%1$s sont masculins, mais celui-ci est féminin.</string>
     <string name="gender_no_rule">Aucune terminaison ne trahit celui-ci : apprenez-le avec son article.</string>
+    <string name="gender_verb_compound">Les noms qui commencent par un verbe, comme le porte-monnaie et le lave-vaisselle, sont masculins.</string>
+    <string name="gender_verb_compound_exception">Une exception : les noms qui commencent par un verbe, comme le porte-monnaie, sont masculins, mais celui-ci est féminin.</string>
     <string name="gender_double_question">Quel genre donne ce sens ?</string>
     <string name="gender_double_hint">%1$s change de sens selon le genre. Le %1$s : %2$s. La %1$s : %3$s.</string>
     <string name="gender_elision_hint">Retenez-le avec un ou une (%1$s) : le ou la deviendrait l’ et cacherait le genre.</string>

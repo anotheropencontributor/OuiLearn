@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 40,
+ "version": 41,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -156138,7 +156138,7 @@
    ],
    "pos": "nom",
    "rank": 8537,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -252440,7 +252440,7 @@
    ],
    "pos": "nom",
    "rank": 14401,
-   "gender": "f",
+   "gender": "mf",
    "synonyms": [
     {
      "term": "fourberie"
@@ -265767,7 +265767,7 @@
    ],
    "pos": "nom",
    "rank": 15228,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ]
@@ -281222,7 +281222,8 @@
    "notes": "Also feminine: la bamboula means “bamboula”. Said of a person, « bamboula » is a racist slur.",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "unlisted": true
   },
   {
    "id": "lx-barde-noun",
@@ -325409,7 +325410,7 @@
    ],
    "pos": "nom",
    "rank": 18921,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],

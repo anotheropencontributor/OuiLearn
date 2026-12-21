@@ -11,6 +11,7 @@
 
 package app.ouilearn.core.text
 
+import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
 
 /**
@@ -373,7 +374,8 @@ object EnglishVerbGloss {
      * Other English wordings of the same line that a typed answer may use, without the subject: the
      * progressive for the present (« je mange », I am eating), the progressive and the simple past
      * for the imparfait (« je mangeais », I was eating; « je savais », I knew), and "just ate" for
-     * the passé récent. They are accepted, not shown: "I am knowing" is not English.
+     * the passé récent, and the bare verb for the subjonctif. They are accepted, not shown: "I am
+     * knowing" is not English.
      */
     fun alsoAccepted(gloss: String?, tense: VerbTense, personIndex: Int, impersonal: Boolean = false): List<String> {
         val raw = cleanGloss(gloss) ?: return emptyList()
@@ -400,6 +402,8 @@ object EnglishVerbGloss {
             VerbTense.Present -> if (isBe) emptyList() else listOf("$amIsAre $ing")
             VerbTense.Imparfait -> if (isBe) listOf("used to be$tail") else listOf("$wasWere $ing", past)
             VerbTense.PasseRecent -> listOf("just $past")
+            // « qu'il mange »: "that he eat", as after "I suggest", and "that he is eating".
+            VerbTense.Subjonctif -> if (isBe) listOf("be$tail") else listOf(verb + tail, "$amIsAre $ing")
             else -> emptyList()
         }
     }
@@ -416,9 +420,50 @@ object EnglishVerbGloss {
         }
     }
 
-    private fun cleanGloss(gloss: String?): String? {
+    /**
+     * "I don't know" for « j'ignore », whose meaning is said in the negative: "not to know". Null for
+     * any other wording, and in the tenses where English would need more than "not".
+     */
+    fun translateNegative(wording: String, tense: VerbTense, personIndex: Int): String? {
+        val positive = wording.trim().takeIf { it.startsWith("not to ", ignoreCase = true) }?.drop(4) ?: return null
+        val base = cleanGloss(positive) ?: return null
+        val subject = SUBJECTS[personIndex.coerceIn(0, 5)]
+        val does = if (personIndex == 2) "does" else "do"
+        return when (tense) {
+            VerbTense.Present -> "$subject $does not $base"
+            VerbTense.Subjonctif -> "(that) $subject $does not $base"
+            VerbTense.Imparfait, VerbTense.PasseSimple -> "$subject did not $base"
+            VerbTense.SubjonctifImparfait -> "(that) $subject did not $base"
+            VerbTense.Imperatif -> if (personIndex == 1) "let us not $base!" else "do not $base!"
+            VerbTense.PasseCompose -> "$subject did not $base / ${NOT.replaceFirst(perfect(positive, tense, personIndex), "$1 not ")}"
+            else -> translate(positive, tense, personIndex)?.let { NOT.replaceFirst(it, "$1 not ") }
+        }
+    }
+
+    private fun perfect(gloss: String, tense: VerbTense, personIndex: Int): String =
+        translate(gloss, tense, personIndex).orEmpty().substringAfter(" / ")
+
+    /** The auxiliary that "not" follows. */
+    private val NOT = Regex("""\b(will|would|had|has|have|am|is|are) """)
+
+    /**
+     * The part of a gloss that [translate] conjugates, for comparing two cards: "to stop", and "to get
+     * someone used to" with and without its object. Empty for "to be", which says nothing alone.
+     */
+    fun keys(gloss: String): Set<String> {
+        // "To lie (say something untrue)" and "to lie (down)" are two verbs.
+        val untruth = if (gloss.contains("untrue", ignoreCase = true)) " (untrue)" else ""
+        return listOfNotNull(cleanGloss(gloss), cleanGloss(gloss, objects = false))
+            .map { EnglishSpelling.canonical(it.lowercase().replace('’', '\'').replace("somebody", "someone")) + untruth }
+            .filterTo(LinkedHashSet()) { it != "be" }
+    }
+
+    /** [gloss] without the brackets [translate] reads as an object: "to get used to". */
+    fun withoutObjects(gloss: String): String? = cleanGloss(gloss, objects = false)?.let { "to $it" }
+
+    private fun cleanGloss(gloss: String?, objects: Boolean = true): String? {
         if (gloss.isNullOrBlank()) return null
-        val noParens = stripParens(gloss)
+        val noParens = stripParens(if (objects) OBJECT.replace(gloss, ::openObject) else gloss)
         // "not to know, to be unaware of": a sense said in the negative can't be conjugated by rule.
         val first = noParens
             .split(';', ',', '/')
@@ -428,6 +473,17 @@ object EnglishVerbGloss {
         val stripped = if (first.startsWith("to ", ignoreCase = true)) first.drop(3).trim() else first
         // "to get (someone) used to" leaves two spaces where the brackets were.
         return stripped.replace(SPACES, " ").takeIf { it.isNotEmpty() }
+    }
+
+    /** An object in brackets with more of the verb behind it: "to get (someone) used to", "to speak (a language) badly". */
+    private val OBJECT = Regex("""(?<=[a-z] )\(([^()]+)\)(?= [a-z])""")
+
+    /** Words in brackets that may be left out and aren't an object: "to go (back) home". */
+    private val NOT_OBJECTS = setOf("back", "look", "up", "down", "over", "out", "away", "off", "again", "pour")
+
+    private fun openObject(match: MatchResult): String {
+        val first = match.groupValues[1].substringBefore(',').trim()
+        return if (first in NOT_OBJECTS || first.startsWith("to ")) match.value else first
     }
 
     private fun stripParens(s: String): String {

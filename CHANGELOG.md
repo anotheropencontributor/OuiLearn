@@ -41,6 +41,10 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Two or more of a card's meanings typed at once, such as "house, home", are right when each one is. They were marked wrong when the card lists them as separate meanings.
 - **English spelling** covers more British and American pairs, such as oedema and edema, haemoglobin and hemoglobin, tranquillity and tranquility, and defenceman and defenseman. Either spelling counts when typed.
 
+- In Conjugation's Translate, any meaning on the verb's card counts: « il lève » can be "he raises" or "he lifts". From English into French, another verb with the same meaning is right too, such as « j'ai cessé » for "I stopped". The answer then shows the drill's own form as well.
+- Conjugation accepts either auxiliary where French uses both, as in « il est apparu » and « il a apparu ». In English it also accepts "it", "himself", "herself", and "that he eat".
+- Conjugation uses the meaning your region gives a verb: « déjeuner » is lunch in France and breakfast in Québec. It also asks verbs it used to skip, such as « rassasier » and « leurrer ».
+
 ### Browse
 
 - Best match lists a word whose meaning is what you typed before words that only start with it: "pasta" lists « pâte » first, not « pastis ». A word typed with its accents comes before words spelled the same without them, so a search for « pâté » lists « pâté » before « pâte ».

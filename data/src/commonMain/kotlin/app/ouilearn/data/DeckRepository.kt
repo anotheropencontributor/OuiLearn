@@ -14,6 +14,9 @@ package app.ouilearn.data
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.WordKind
 import app.ouilearn.core.conjugation.ConjugationVerb
+import app.ouilearn.core.conjugation.VerbMeanings
+import app.ouilearn.core.conjugation.VerbSenses
+import app.ouilearn.core.conjugation.VerbWording
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -289,7 +292,9 @@ class DeckRepository(
 
     /** Decoding every verb takes a moment, so every level's verbs are kept until the decks or the region change. */
     @Volatile
-    private var verbsCache: Pair<Region, List<ConjugationVerb>>? = null
+    private var verbsCache: Verbs? = null
+
+    private class Verbs(val region: Region, val askable: List<ConjugationVerb>, val meanings: VerbMeanings)
 
     /**
      * Verbs for Conjugation practice at the learner's levels, or at every level with [allLevels], most
@@ -298,22 +303,28 @@ class DeckRepository(
      */
     suspend fun conjugationVerbs(settings: Settings, allLevels: Boolean = false): List<ConjugationVerb> {
         val levels = if (allLevels) Level.entries.toSet() else settings.levels.ifEmpty { Level.entries.toSet() }
-        return everyVerb(settings.region).filter { it.level in levels }.distinctBy { it.infinitive }
+        return everyVerb(settings.region).askable.filter { it.level in levels }.distinctBy { it.infinitive }
     }
+
+    /** What every verb of [conjugationVerbs] means, and those only used with « se », to mark translations by. */
+    suspend fun verbMeanings(settings: Settings): VerbMeanings = everyVerb(settings.region).meanings
 
     suspend fun verbIds(): Set<String> = db.entries().verbIds().toHashSet()
 
-    private suspend fun everyVerb(region: Region): List<ConjugationVerb> = withContext(Dispatchers.IO) {
-        verbsCache?.takeIf { it.first == region }?.let { return@withContext it.second }
+    private suspend fun everyVerb(region: Region): Verbs = withContext(Dispatchers.IO) {
+        verbsCache?.takeIf { it.region == region }?.let { return@withContext it }
         val gen = cacheGeneration.load()
-        db.entries().verbs(Level.entries.map { it.name }).mapNotNull { row ->
+        val wordings = ArrayList<VerbWording>()
+        val askable = db.entries().verbs(Level.entries.map { it.name }).mapNotNull { row ->
             val entry = decode(row.json)
             if (entry.region != Region.All && entry.region != region && entry.variantFor(region) == null) return@mapNotNull null
             if (entry.registerFor(region) in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
             val infinitive = entry.termFor(region)
-            val gloss = ConjugationVerb.glossFor(entry.en, infinitive) ?: return@mapNotNull null
+            wordings += VerbSenses.wordings(entry.en, infinitive, region)
+            val gloss = ConjugationVerb.glossFor(entry.en, infinitive, region) ?: return@mapNotNull null
             ConjugationVerb(entry.id, infinitive, gloss, entry.level)
-        }.also { if (cacheGeneration.load() == gen) verbsCache = region to it }
+        }
+        Verbs(region, askable, VerbMeanings(wordings)).also { if (cacheGeneration.load() == gen) verbsCache = it }
     }
 
     /**

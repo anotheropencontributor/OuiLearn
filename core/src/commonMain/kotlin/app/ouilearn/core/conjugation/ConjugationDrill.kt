@@ -15,6 +15,7 @@ import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.core.text.EnglishVerbGloss
@@ -33,25 +34,9 @@ enum class TranslationDirection { ToEnglish, ToFrench, Both }
 /** A verb the drill can ask about: a card's ID, its infinitive, the first English meaning and its level. */
 data class ConjugationVerb(val id: String, val infinitive: String, val gloss: String, val level: Level = Level.A1) {
     companion object {
-        private val OTHER_VERB = Regex("""\((se |s'|s’|être )""")
-        private val PASSIVE = Regex("""\(être """)
-        private val REFLEXIVE = Regex("""^(se |s'|s’)""")
-        private val BRACKETS = Regex("""\([^()]*\)""")
-        private val VERB_MEANING = Regex("""^(to |can\b|must\b|not to )""", RegexOption.IGNORE_CASE)
-
-        /**
-         * The first meaning that belongs to the verb as written. « to hurry (se dépêcher) » on the card
-         * for dépêcher is the meaning of se dépêcher, and « je dépêche » doesn't mean "I hurry", so
-         * senses marked as another verb are skipped; on the card for « se cabrer », « (se cabrer) to
-         * rear up » is its own. A sense that isn't a verb in English is skipped too: « (doué) gifted »
-         * is the participle's meaning, and "I gifted" is not « je doue ». Null when no sense is left.
-         */
-        fun glossFor(senses: List<String>, infinitive: String = ""): String? {
-            val another = if (REFLEXIVE.containsMatchIn(infinitive.trim())) PASSIVE else OTHER_VERB
-            return senses.map { it.trim() }.firstOrNull {
-                it.isNotEmpty() && !another.containsMatchIn(it) && VERB_MEANING.containsMatchIn(BRACKETS.replace(it, "").trim())
-            }
-        }
+        /** The first of [senses] that is what [infinitive] itself means, see [VerbSenses.gloss]. */
+        fun glossFor(senses: List<String>, infinitive: String = "", region: Region = Region.All): String? =
+            VerbSenses.gloss(senses, infinitive, region)
     }
 }
 
@@ -59,6 +44,9 @@ data class ConjugationVerb(val id: String, val infinitive: String, val gloss: St
  * One question. [person] is the line in the tense's table (0 to 5, 0 to 2 in the imperative, 0 for
  * an impersonal verb). [subject] is the French subject to use, shown with the question; [french] is
  * the whole answer with its subject, and [english] the translation, with " / " between equal choices.
+ *
+ * [otherGlosses] are the verb's other meanings, any of which translates the French, and [sameMeaning]
+ * the other verbs that translate the English. They are right too, and only the first one is shown.
  */
 data class ConjugationQuestion(
     val verbId: String,
@@ -70,6 +58,8 @@ data class ConjugationQuestion(
     val french: String,
     val english: String,
     val answerInEnglish: Boolean,
+    val otherGlosses: List<String> = emptyList(),
+    val sameMeaning: List<String> = emptyList(),
 ) {
     val key: String get() = "$verbId|${tense.name}|$person"
 }
@@ -103,6 +93,7 @@ class ConjugationDrill(
     private val direction: TranslationDirection = TranslationDirection.ToEnglish,
     private val commonVerbsFirst: Boolean = false,
     private val english: EnglishVariant = EnglishVariant.UK,
+    private val meanings: VerbMeanings = VerbMeanings.NONE,
 ) {
     private val tenses = (tenses.ifEmpty { DEFAULT_TENSES }).let { chosen -> VerbTense.entries.filter { it in chosen } }
     private val pool = verbs.distinctBy { it.id }.toMutableList()
@@ -167,9 +158,19 @@ class ConjugationDrill(
                 french = lines[person].spoken,
                 english = english,
                 answerInEnglish = inEnglish,
+                otherGlosses = if (inEnglish) otherGlosses(table.infinitive, tense, person, lines[person].form) else emptyList(),
+                sameMeaning = if (mode == ConjugationMode.Translate && !inEnglish) meanings.sharing(verb.gloss, table.infinitive) else emptyList(),
             )
         }
         return null
+    }
+
+    /** What else [form] can mean: the verb's other senses, and those of a verb with the same form, « je suis ». */
+    private fun otherGlosses(infinitive: String, tense: VerbTense, person: Int, form: String): List<String> {
+        val twin = VerbMeanings.SAME_FORMS[infinitive]?.takeIf {
+            FrenchConjugator.conjugate(it)?.tenses?.get(tense)?.getOrNull(person)?.form == form
+        }
+        return meanings.of(infinitive) + twin?.let { meanings.of(it) }.orEmpty()
     }
 
     private fun englishFor(verb: ConjugationVerb, tense: VerbTense, person: Int, table: VerbConjugation): String? =
@@ -224,11 +225,12 @@ class ConjugationDrill(
             VerbTense.FuturAnterieur, VerbTense.SubjonctifPasse, VerbTense.PasseAnterieur, VerbTense.SubjonctifPlusQueParfait,
         )
         private val ENGLISH_SUBJECTS = listOf(listOf("i"), listOf("you"), listOf("he", "she", "one"), listOf("we"), listOf("you"), listOf("they"))
-        /** Past forms that differ between Englishes, read as one so "I burnt" and "I burned" both count. */
+
+        /** Words that differ between Englishes, read as one so "I burnt" and "I burned" both count. */
         private val PAST_VARIANTS = mapOf(
             "burnt" to "burned", "dreamt" to "dreamed", "smelt" to "smelled", "leant" to "leaned",
             "leapt" to "leaped", "spelt" to "spelled", "learnt" to "learned", "spoilt" to "spoiled",
-            "spilt" to "spilled", "gotten" to "got",
+            "spilt" to "spilled", "gotten" to "got", "somebody" to "someone",
         )
 
         private fun isImpersonal(table: VerbConjugation) = table.tenses[VerbTense.Present]?.size == 1
@@ -272,6 +274,27 @@ class ConjugationDrill(
 
         private fun frenchAnswers(question: ConjugationQuestion, otherForms: Boolean): List<String> {
             val table = FrenchConjugator.conjugate(question.infinitive) ?: return listOf(question.french)
+            if (!otherForms) return frenchAnswers(question, table, otherForms = false)
+            val otherAuxiliary = if (question.tense in COMPOUND) FrenchConjugator.withOtherAuxiliary(question.infinitive) else null
+            return buildList {
+                addAll(frenchAnswers(question, table, otherForms = true))
+                // « il est apparu » and « il a apparu », « elle est disparue » and « elle a disparu ».
+                otherAuxiliary?.let { other ->
+                    val line = other.tenses[question.tense]?.getOrNull(question.person) ?: return@let
+                    addAll(frenchAnswers(question.copy(french = line.spoken), other, otherForms = true))
+                }
+                for (infinitive in question.sameMeaning) {
+                    val other = FrenchConjugator.conjugate(infinitive) ?: continue
+                    val lines = other.tenses[question.tense].orEmpty()
+                    val line = lines.getOrNull(question.person)?.takeIf { it.form.isNotBlank() } ?: continue
+                    // « il faut » has one line, for il, and so has nothing to say for "I".
+                    if (lines.size != table.tenses[question.tense]?.size) continue
+                    addAll(frenchAnswers(question.copy(infinitive = infinitive, french = line.spoken, sameMeaning = emptyList())))
+                }
+            }.distinct()
+        }
+
+        private fun frenchAnswers(question: ConjugationQuestion, table: VerbConjugation, otherForms: Boolean): List<String> {
             val line = table.tenses[question.tense]?.getOrNull(question.person) ?: return listOf(question.french)
             // Also right: « je paye » for « je paie », « j'assois », « je puis » (see FrenchConjugator.alternatives).
             val others = if (otherForms) FrenchConjugator.alternatives(question.infinitive, question.tense, question.person) else emptyList()
@@ -327,7 +350,8 @@ class ConjugationDrill(
         /**
          * What the wrong French answer [typed] got wrong, or null when the drill can't tell: the other
          * auxiliary, a form that goes with other subjects in the tense asked, or the right person of
-         * another tense. Accents are not held against the learner here.
+         * another tense. Accents are not held against the learner here. Only the verb the drill had in
+         * mind is looked at, not the others that share its meaning.
          */
         fun diagnose(question: ConjugationQuestion, typed: String): ConjugationSlip? {
             if (question.answerInEnglish || typed.isBlank()) return null
@@ -337,10 +361,10 @@ class ConjugationDrill(
 
             fun fits(tense: VerbTense, person: Int): Boolean {
                 val line = table.tenses[tense]?.getOrNull(person) ?: return false
-                val other = question.copy(tense = tense, person = person, subject = subjectLabel(line.pronoun), french = line.spoken)
+                val other = question.copy(tense = tense, person = person, subject = subjectLabel(line.pronoun), french = line.spoken, sameMeaning = emptyList())
                 return frenchAnswers(other).any { AnswerChecker.normalize(it, accents = false) == loose }
             }
-            if (fits(question.tense, question.person)) return null
+            if (check(question, typed) != ConjugationResult.Wrong || fits(question.tense, question.person)) return null
 
             val words = loose.split(' ', '\'').filter { it.isNotEmpty() }
             if (question.tense in COMPOUND && words.size >= 2) {
@@ -386,29 +410,48 @@ class ConjugationDrill(
         fun englishAnswers(question: ConjugationQuestion): List<String> = englishAnswers(question, otherForms = true)
 
         private fun englishAnswers(question: ConjugationQuestion, otherForms: Boolean): List<String> {
-            val text = question.english.lowercase().replace('’', '\'')
+            val shown = question.english.lowercase().replace('’', '\'')
+            val impersonal = shown.removePrefix("(that) ").startsWith("it ")
+            val wordings = if (otherForms) listOfNotNull(EnglishVerbGloss.withoutObjects(question.gloss)) + question.otherGlosses else emptyList()
+            return buildList {
+                addAll(readings(shown, question, alsoAccepted(question.gloss, question, impersonal, otherForms)))
+                for (wording in wordings) {
+                    val text = EnglishVerbGloss.translateNegative(wording, question.tense, question.person)
+                        ?: EnglishVerbGloss.translate(wording, question.tense, question.person, impersonal)
+                        ?: continue
+                    addAll(readings(text.lowercase().replace('’', '\''), question, alsoAccepted(wording, question, impersonal, otherForms = true)))
+                }
+            }.distinct()
+        }
+
+        /** « je mange » is also "I am eating", « je savais » also "I knew". */
+        private fun alsoAccepted(gloss: String, question: ConjugationQuestion, impersonal: Boolean, otherForms: Boolean): List<String> =
+            if (otherForms) EnglishVerbGloss.alsoAccepted(gloss, question.tense, question.person, impersonal) else emptyList()
+
+        /** One translation, "he / she / one ate / has eaten", as each answer it stands for. */
+        private fun readings(text: String, question: ConjugationQuestion, others: List<String>): List<String> {
             if (question.tense == VerbTense.Imperatif) return listOf(text)
             val subjunctive = text.startsWith("(that) ")
             val body = text.removePrefix("(that) ")
-            val subjectText = if (body.startsWith("it ")) "it" else ENGLISH_SUBJECTS[question.person.coerceIn(0, 5)].joinToString(" / ")
+            val shown = ENGLISH_SUBJECTS[question.person.coerceIn(0, 5)]
+            val subjectText = if (body.startsWith("it ")) "it" else shown.joinToString(" / ")
             val predicate = body.removePrefix("$subjectText ")
-            val subjects = if (subjectText == "it") listOf("it") else ENGLISH_SUBJECTS[question.person.coerceIn(0, 5)]
-            // « je mange » is also "I am eating", « je savais » also "I knew".
-            val others = if (otherForms) EnglishVerbGloss.alsoAccepted(question.gloss, question.tense, question.person, impersonal = subjectText == "it") else emptyList()
+            // « il mange » is "it eats" when il is the dog.
+            val subjects = if (subjectText == "it") listOf("it") else if (question.person == 2) shown + "it" else shown
             return buildList {
-                (predicate.split(" / ") + others.map { it.lowercase() }).forEach { choice ->
+                (predicate.split(" / ") + others.map { it.lowercase().replace('’', '\'') }).forEach { choice ->
                     add(choice)
                     subjects.forEach { subject ->
                         add("$subject $choice")
                         if (subjunctive) add("that $subject $choice")
                     }
                 }
-            }.distinct()
+            }
         }
 
         private fun checkEnglish(question: ConjugationQuestion, typed: String): ConjugationResult {
-            val accepted = englishAnswers(question).flatMap { englishReadings(it) }.toSet()
-            return if (englishReadings(typed).any { it in accepted }) ConjugationResult.Correct else ConjugationResult.Wrong
+            val accepted = englishAnswers(question).flatMap { englishReadings(it, question) }.toSet()
+            return if (englishReadings(typed, question).any { it in accepted }) ConjugationResult.Correct else ConjugationResult.Wrong
         }
 
         /**
@@ -418,20 +461,30 @@ class ConjugationDrill(
         fun isOtherForm(question: ConjugationQuestion, typed: String): Boolean {
             if (typed.isBlank() || check(question, typed) == ConjugationResult.Wrong) return false
             if (question.answerInEnglish) {
-                val shown = englishAnswers(question, otherForms = false).flatMap { englishReadings(it) }.toSet()
-                return englishReadings(typed).none { it in shown }
+                val shown = englishAnswers(question, otherForms = false).flatMap { englishReadings(it, question) }.toSet()
+                return englishReadings(typed, question).none { it in shown }
             }
             val loose = AnswerChecker.normalize(typed, accents = false)
             return frenchAnswers(question, otherForms = false).none { AnswerChecker.normalize(it, accents = false) == loose }
         }
 
-        /** The ways an English answer can be read: contractions spelled out, and 's or 'd both ways. */
-        private fun englishReadings(text: String): Set<String> {
+        /**
+         * The ways an English answer can be read: contractions spelled out, and 's or 'd both ways.
+         * The words for "oneself" that fit the subject count as one: "he washes himself", "she washes
+         * herself", and "yourself" or "yourselves" for « vous ».
+         */
+        private fun englishReadings(text: String, question: ConjugationQuestion): Set<String> {
             val words = AnswerChecker.normalize(text, accents = false).replace(END_MARKS, "").replace(SPACES, " ").trim()
+            val vous = if (question.tense == VerbTense.Imperatif) 2 else 4
+            val same = if (question.person == vous) YOURSELVES else if (question.person == 2) THEMSELVES else emptyMap()
             return EnglishSpelling.spelledOut(words).mapTo(mutableSetOf()) { reading ->
-                EnglishSpelling.canonical(reading).split(' ').joinToString(" ") { PAST_VARIANTS[it] ?: it }
+                EnglishSpelling.canonical(reading).split(' ').joinToString(" ") { word -> PAST_VARIANTS[word] ?: same[word] ?: word }
             }
         }
+
+        private val YOURSELVES = mapOf("yourself" to "yourselves")
+        private val THEMSELVES = listOf("himself", "herself", "itself", "oneself", "themself").associateWith { "themselves" } +
+            listOf("his", "her", "its", "one's").associateWith { "their" }
     }
 }
 

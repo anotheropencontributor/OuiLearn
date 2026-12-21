@@ -1420,7 +1420,7 @@
     <string name="conj_form_added">Card made</string>
     <string name="conj_none_left">No more questions with these tenses. Try other tenses.</string>
     <string name="info_conj_title">Conjugation</string>
-    <string name="info_conj_body">Endless practice of verb forms in the tenses you pick, with the verbs at your levels, the most common first. Questions you miss come back a few questions later. A wrong typed answer is explained where the trainer can tell why: another tense, another subject or the other auxiliary. Nothing here changes your reviews: add a verb, or one of its forms, to study it with spaced repetition. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_conj_body">Endless practice of verb forms in the tenses you pick, with the verbs at your levels, the most common first. Questions you miss come back a few questions later. A wrong typed answer is explained where the trainer can tell why: another tense, another subject, or the other auxiliary. When you translate, any meaning on the verb’s card counts, and so does another verb that means the same. Nothing here changes your reviews: add a verb, or one of its forms, to study it with spaced repetition. Every 20 right answers on the first try earn a star.</string>
     <string name="tense_present_help">je parle · I speak, I am speaking</string>
     <string name="tense_passe_compose_help">j’ai parlé · I spoke, I have spoken</string>
     <string name="tense_imparfait_help">je parlais · I was speaking, I used to speak</string>

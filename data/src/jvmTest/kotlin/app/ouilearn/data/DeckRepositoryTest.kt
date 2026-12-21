@@ -236,6 +236,20 @@ class DeckRepositoryTest {
     }
 
     @Test
+    fun conjugationVerbsMeanWhatTheLearnersRegionMeans() = runBlocking {
+        val meal = listOf("to have lunch (France), to have breakfast (Québec)")
+        deck.saveCustom(Entry(id = "", type = EntryType.Word, term = "déjeuner", en = meal, level = Level.A1, pos = "verbe"))
+        deck.saveCustom(Entry(id = "", type = EntryType.Word, term = "luncher", en = listOf("to have lunch"), level = Level.A1, pos = "verbe"))
+        val france = settings.copy(region = Region.France)
+        val quebec = settings.copy(region = Region.Quebec)
+        suspend fun gloss(s: Settings) = deck.conjugationVerbs(s).first { it.infinitive == "déjeuner" }.gloss
+        assertEquals("to have lunch (France)", gloss(france))
+        assertEquals("to have breakfast (Québec)", gloss(quebec))
+        assertEquals(listOf("déjeuner"), deck.verbMeanings(france).sharing("to have lunch", "luncher"))
+        assertEquals(emptyList<String>(), deck.verbMeanings(quebec).sharing("to have lunch", "luncher"))
+    }
+
+    @Test
     fun wordFinderIsBuiltOnceForScreensOpenedTogether() = runBlocking {
         val markers = (1..4).map { async(Dispatchers.Default) { deck.wordMarker() } }.awaitAll()
         markers.forEach { assertSame(markers.first(), it) }

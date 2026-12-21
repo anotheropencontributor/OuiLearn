@@ -33,6 +33,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 - An answer or a search copied from a PDF or another app now counts as it reads. An accent that came apart from its letter, a curly or other apostrophe, a space after « j' », a no-break or thin space, or a character that shows nothing no longer makes a right answer wrong or a word hard to find. This holds when studying, in Conjugation, the phrase trainers, lessons, and Common mistakes, and in Browse. A card of your own made from such text is saved with its accents joined to their letters, and search finds the ones you already have.
 - Lessons and Common mistakes now follow **Strict accents**, as their info sheets said. There and in the trainers, an accent counts as it does when studying: « ou » for « où » and « a » for « à » are wrong, since each is another word, and « oe » for « œ » is fine even with strict accents. **Count it as right** is there for an answer you know was right.
+- Two or more of a card's meanings typed at once, such as "house, home", are right when each one is. They were marked wrong when the card lists them as separate meanings.
 
 ### Browse
 

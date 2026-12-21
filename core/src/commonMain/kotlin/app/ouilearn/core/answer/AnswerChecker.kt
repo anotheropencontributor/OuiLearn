@@ -228,6 +228,10 @@ class AnswerChecker(
             // 100 for « mille », eighty for « huit », or million for « milliard » is another number, not a typo.
             !anotherNumber(typed, accepted, number) && isClose(spelled, EnglishSpelling.canonical(accepted), french = false)
         }?.let { return AnswerResult(Verdict.Close, onCard(it)) }
+        // Several meanings typed at once, "house, home" or "house / home", are right when each one is.
+        val parts = if (whole) emptyList() else topLevelParts(input).flatMap { if (ANY_BRACKET.containsMatchIn(it)) listOf(it) else it.split(SLASH) }
+            .filter { it.any(Char::isLetterOrDigit) }
+        if (parts.size > 1) return parts.map { checkEnglish(it, entry) }.maxBy { SEVERITY[it.verdict.ordinal] }
         return AnswerResult(Verdict.Wrong, null)
     }
 

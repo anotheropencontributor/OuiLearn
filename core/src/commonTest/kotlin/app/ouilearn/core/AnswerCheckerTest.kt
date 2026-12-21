@@ -743,6 +743,21 @@ class AnswerCheckerTest {
         checker.checkEnglish(typed, oasis.copy(id = "any", type = type, en = meanings.toList(), gender = null)).verdict
 
     @Test
+    fun severalMeaningsTypedAtOnceAreRightWhenEachOneIs() {
+        assertEquals(Verdict.Correct, english("house, home", "house", "home"))
+        assertEquals(Verdict.Correct, english("home; a house", "a house", "home"))
+        assertEquals(Verdict.Correct, english("house / home", "house", "home"))
+        assertEquals(Verdict.Correct, english("to clear (a table, a desk), to tidy", "to clear (a table, a desk)", "to tidy"))
+        assertEquals(Verdict.Correct, english("house,", "house", "home"))
+        assertEquals(Verdict.Close, english("house, houme", "house", "home"))
+        assertEquals(Verdict.Wrong, english("house, garden", "house", "home"))
+        assertEquals(Verdict.Wrong, english("1, 2", "one"))
+        assertEquals(Verdict.Wrong, english("house home", "house", "home"))
+        val proverb = oasis.copy(id = "any", type = EntryType.Expression, en = listOf("like father, like son", "blood will tell"), tags = listOf("proverbs"), gender = null)
+        assertEquals(Verdict.Wrong, checker.checkEnglish("like father, blood will tell", proverb).verdict)
+    }
+
+    @Test
     fun aCardTakesItsExtraAnswersAndNamesOnlyItsOwnMeaning() {
         val van = oasis.copy(id = "any", en = listOf("small van"), accept = listOf("van"), gender = null)
         assertEquals(AnswerResult(Verdict.Correct, "small van"), checker.checkEnglish("small van", van))

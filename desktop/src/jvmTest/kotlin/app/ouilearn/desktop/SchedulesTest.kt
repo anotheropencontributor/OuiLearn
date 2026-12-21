@@ -48,6 +48,18 @@ class SchedulesTest {
     }
 
     @Test
+    fun aReminderSleptThroughUntilTheNextStudyDayIsLeftOut() {
+        val evening = LocalDateTime.of(2026, 12, 16, 19, 0)
+        assertTrue(DesktopReminders.sameStudyDay(evening, LocalDateTime.of(2026, 12, 16, 23, 30), 4))
+        // After midnight is still the evening's study day, until it ends at 4.
+        assertTrue(DesktopReminders.sameStudyDay(evening, LocalDateTime.of(2026, 12, 17, 3, 59), 4))
+        assertFalse(DesktopReminders.sameStudyDay(evening, LocalDateTime.of(2026, 12, 17, 8, 0), 4))
+        // A reminder at 1 AM belongs to the study day before it.
+        assertTrue(DesktopReminders.sameStudyDay(LocalDateTime.of(2026, 12, 17, 1, 0), LocalDateTime.of(2026, 12, 17, 2, 0), 4))
+        assertFalse(DesktopReminders.sameStudyDay(LocalDateTime.of(2026, 12, 17, 1, 0), LocalDateTime.of(2026, 12, 17, 4, 0), 4))
+    }
+
+    @Test
     fun aReminderWaitsForTheClockNotForAFixedTime() = runTest {
         // From midnight to 8 AM on the night the clocks go forward is seven hours, not eight.
         var clock = LocalDateTime.of(2026, 3, 8, 0, 0)

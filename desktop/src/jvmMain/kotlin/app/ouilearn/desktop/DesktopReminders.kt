@@ -38,7 +38,8 @@ import org.jetbrains.compose.resources.getString
  * Study reminders on the desktop, at the times set in Settings, for as long as OuiLearn is open
  * (in a window or in the tray). They say the same as on Android: what is left of the routine on a
  * routine day, otherwise the cards waiting or what is left of the daily goal, and nothing once the
- * day's study is done.
+ * day's study is done. One the computer slept through comes when it wakes, unless the study day it
+ * was for is over by then.
  */
 class DesktopReminders(private val container: DesktopContainer, private val notifier: Notifier) {
     fun start() {
@@ -49,9 +50,10 @@ class DesktopReminders(private val container: DesktopContainer, private val noti
                 .collectLatest { times ->
                     if (times.isEmpty()) return@collectLatest
                     while (true) {
-                        waitUntil(next(LocalDateTime.now(), times))
+                        val target = next(LocalDateTime.now(), times)
+                        waitUntil(target)
                         try {
-                            remind()
+                            if (sameStudyDay(target, LocalDateTime.now(), container.settings.current().dayStartHour)) remind()
                         } catch (e: Exception) {
                             if (e is CancellationException) throw e
                         }
@@ -110,6 +112,17 @@ class DesktopReminders(private val container: DesktopContainer, private val noti
                 if (left <= 0) return
                 delay(left.coerceAtMost(CHECK_MS))
             }
+        }
+
+        /**
+         * Whether [now] is still in the study day of the reminder at [target]. A computer that slept
+         * through a reminder gives it on waking that day, but not once the next study day has begun:
+         * it would speak of a day that is over.
+         */
+        fun sameStudyDay(target: LocalDateTime, now: LocalDateTime, dayStartHour: Int): Boolean {
+            val hour = dayStartHour.coerceIn(0, 23)
+            fun studyDate(time: LocalDateTime) = if (time.hour < hour) time.toLocalDate().minusDays(1) else time.toLocalDate()
+            return studyDate(now) == studyDate(target)
         }
 
         /** The first of [times] after [now], tomorrow's first when today's have passed. */

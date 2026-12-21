@@ -78,6 +78,7 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.StudyDay
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
@@ -105,7 +106,8 @@ import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.platform.Speaker
-import app.ouilearn.ui.platform.dueDate
+import app.ouilearn.ui.platform.DateStyle
+import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_cancel
@@ -616,7 +618,7 @@ private fun EntryCards(state: EntryUi, onReset: () -> Unit) {
     state.cards
         .filter { it.direction != Direction.Listening || state.settings.listeningCards || it.state != CardState.New }
         .sortedBy { it.direction }
-        .forEach { CardSummary(it) }
+        .forEach { CardSummary(it, state.settings.dayStartHour) }
     if (state.cards.any { it.state != CardState.New || it.flag != Flag.None || it.priority > 0 }) {
         OutlinedButton(onClick = onReset, shapes = pressShapes()) { Text(stringResource(Res.string.entry_reset)) }
     }
@@ -628,7 +630,7 @@ private fun FlagChip(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun CardSummary(card: CardEntity) {
+private fun CardSummary(card: CardEntity, dayStartHour: Int) {
     val direction = stringResource(
         when (card.direction) {
             Direction.Recognition -> Res.string.direction_fr_en
@@ -640,7 +642,8 @@ private fun CardSummary(card: CardEntity) {
         CardState.New -> stringResource(Res.string.card_not_started)
         else -> stringResource(
             Res.string.card_summary,
-            dueDate(card.due),
+            // The study day the card comes up on: one due at 2 a.m. belongs to the evening before.
+            rememberDateFormatter(DateStyle.Medium)(StudyDay(dayStartHour).date(card.due)),
             card.reps,
             card.lapses,
         )

@@ -43,6 +43,10 @@ data class Scheduled(val memory: Memory, val interval: Duration)
  * the app can count study days instead, as Anki does, so a review late one evening and early the
  * next morning counts as one day apart rather than as a same-day review.
  *
+ * [dueAfter] says when a card given an interval of so many days is due. By default it is that many
+ * days of 24 hours later; the app keeps the card in the study day the interval names, which a day
+ * of 23 or 25 hours around a change of the clocks would otherwise move it out of.
+ *
  * A review or preview given a seed draws its fuzz from it, so the intervals shown on the buttons
  * are the ones the card gets. Without one, fuzz is drawn from [random].
  */
@@ -55,6 +59,7 @@ class Fsrs(
     private val enableFuzz: Boolean = true,
     private val random: Random = Random.Default,
     private val elapsedDays: (from: Long, to: Long) -> Double = { from, to -> (to - from) / DAY_MS },
+    private val dueAfter: (now: Long, days: Int) -> Long = { now, days -> now + days * DAY_MS.toLong() },
 ) {
     init {
         require(w.size == 21) { "FSRS-6 needs 21 weights" }
@@ -155,8 +160,11 @@ class Fsrs(
     private fun graduate(memory: Memory, now: Long, fuzz: Boolean, seed: Long?): Scheduled {
         var days = nextIntervalDays(memory.stability)
         if (fuzz) days = fuzzed(days, seed)
-        return schedule(memory.copy(state = CardState.Review, step = 0), days.days, now)
+        return Scheduled(memory.copy(state = CardState.Review, step = 0, due = dueAfter(now, days)), days.days)
     }
+
+    /** When a card given [days] days at [now] is due, as [review] would set it. */
+    fun dueIn(days: Int, now: Long): Long = dueAfter(now, days)
 
     private fun schedule(memory: Memory, interval: Duration, now: Long) =
         Scheduled(memory.copy(due = now + interval.inWholeMilliseconds), interval)

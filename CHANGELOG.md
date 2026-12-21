@@ -28,6 +28,13 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - The sort menu in Browse and Reading, and the list of a text's pages, are rounded panels like the rest of the app, with the choice in use filled and ticked.
 - The filters in Browse and Reading no longer jump when the first filter is picked or the last one cleared. In Reading, **Clear all** now sits beside the title, and the texts slide into place when a filter, a level, or a search changes the list, as words do in Browse.
 
+### Times and reminders
+
+- Around a change to or from summer time, a card could come back a day early, sometimes on the day it was reviewed, or a day late. Each card now comes back on the day its interval names.
+- A word's page now gives the day a card comes up for review. For a card due after midnight, it gave the next day's date.
+- On Android, reminders keep their time after the clocks change or in a new time zone, without the app being opened first.
+- On the desktop, reminder times and the hour a study day starts follow the computer's 12- or 24-hour clock setting on Windows, macOS, and GNOME, and the region elsewhere, such as 7:30 PM in the US and Canada. OuiLearn follows a new time zone without a restart, except in the Flatpak. A reminder the computer slept through still comes when it wakes, but not once its study day is over.
+
 ### Desktop
 
 - Page Down and Page Up scroll a page by a screen, and Home and End go to its top and its end (also Ctrl Home and Ctrl End, or ⌘↑ and ⌘↓ on a Mac or an iPad). As in a web browser, they move the list you last clicked, or the page's main list, so a page with a panel beside it scrolls its text until you click the panel. The same keys work with a keyboard on an Android tablet or an iPad. In a text with pages in Reading, Page Down reads to the end of a page before it turns to the next one, and Page Up turns back to the end of the page before. The left and right arrows still turn the page at once. The list of keyboard shortcuts (Ctrl /) has them all.

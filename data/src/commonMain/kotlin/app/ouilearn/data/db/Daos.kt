@@ -307,7 +307,7 @@ interface CardDao {
     suspend fun setFlag(entryId: String, flag: Flag)
 
     /**
-     * Review cards due by [until], oldest first. Cards in their learning steps come from [learning].
+     * Review cards due before [until], the end of the study day, oldest first. Cards in their learning steps come from [learning].
      *
      * One direction of a word per day: a card waits while the word's other direction is in its
      * learning steps or was already reviewed since [dayStart], since « chat » just before "cat"
@@ -319,7 +319,7 @@ interface CardDao {
         """
         SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state = 'Review' AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
-            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND c.direction IN (:directions) AND c.due < :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
             AND (:topic IS NULL OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic))
             AND NOT EXISTS ($SIBLING_BUSY)
         ORDER BY c.due
@@ -341,21 +341,21 @@ interface CardDao {
         """
         SELECT COUNT(DISTINCT c.entryId) FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state = 'Review' AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
-            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND c.direction IN (:directions) AND c.due < :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
             AND NOT EXISTS ($SIBLING_BUSY)
         """
     )
     fun observeDueWordCount(until: Long, dayStart: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<Int>
 
     /**
-     * Cards in their learning or relearning steps that are due by [until]. Never limited: a card
+     * Cards in their learning or relearning steps that are due before [until]. Never limited: a card
      * left halfway through its steps would otherwise wait until tomorrow.
      */
     @Query(
         """
         SELECT c.* FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
-            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND c.direction IN (:directions) AND c.due < :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
             AND (:topic IS NULL OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic = :topic))
         ORDER BY c.due
         """
@@ -383,7 +383,7 @@ interface CardDao {
         """
         SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
-            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND c.direction IN (:directions) AND c.due < :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
         """
     )
     fun observeLearningCount(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<Int>
@@ -396,7 +396,7 @@ interface CardDao {
         """
         SELECT c.due FROM cards c JOIN entries e ON e.id = c.entryId
         WHERE c.state IN ('Learning', 'Relearning') AND c.flag != 'Ignored' AND (:includeMastered OR c.flag != 'Mastered')
-            AND c.direction IN (:directions) AND c.due <= :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
+            AND c.direction IN (:directions) AND c.due < :until AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR c.priority > 0)
         ORDER BY c.due
         """
     )

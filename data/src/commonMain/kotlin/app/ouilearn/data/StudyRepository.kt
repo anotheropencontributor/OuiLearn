@@ -27,7 +27,6 @@ import app.ouilearn.data.db.PART_WORDS
 import app.ouilearn.data.db.ReviewEntity
 import app.ouilearn.data.db.writeTransaction
 import kotlin.random.Random
-import kotlin.time.Duration.Companion.days
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
@@ -61,9 +60,13 @@ class StudyRepository(private val db: OuiDatabase) {
 
     fun scheduler(settings: Settings): Fsrs {
         val retention = settings.desiredRetention.toDouble().coerceIn(0.7, 0.99)
-        if (!settings.studyDayIntervals) return Fsrs(desiredRetention = retention)
         val day = StudyDay(settings.dayStartHour)
-        return Fsrs(desiredRetention = retention, elapsedDays = { from, to -> (day.dayNumber(to) - day.dayNumber(from)).toDouble() })
+        if (!settings.studyDayIntervals) return Fsrs(desiredRetention = retention, dueAfter = day::after)
+        return Fsrs(
+            desiredRetention = retention,
+            elapsedDays = { from, to -> (day.dayNumber(to) - day.dayNumber(from)).toDouble() },
+            dueAfter = day::after,
+        )
     }
 
     suspend fun buildQueue(
@@ -414,7 +417,7 @@ class StudyRepository(private val db: OuiDatabase) {
                         stability = maxOf(card.stability, MASTERED_STABILITY),
                         difficulty = if (card.state == CardState.New) 2.0 else card.difficulty,
                         // Fuzzed like any interval, so words sorted together don't all come back on one day.
-                        due = now + fsrs.fuzzedIntervalDays(maxOf(card.stability, MASTERED_STABILITY), seed(card)).days.inWholeMilliseconds,
+                        due = fsrs.dueIn(fsrs.fuzzedIntervalDays(maxOf(card.stability, MASTERED_STABILITY), seed(card)), now),
                         lastReview = now,
                         reps = card.reps,
                         lapses = card.lapses,
@@ -427,7 +430,7 @@ class StudyRepository(private val db: OuiDatabase) {
                             stability = SHAKY_STABILITY,
                             difficulty = if (card.state == CardState.New) 6.0 else maxOf(card.difficulty, 6.0),
                             // Spread over the next three days, so a long sorting session doesn't fill one day.
-                            due = now + Random(seed(card)).nextInt(1, SHAKY_SPREAD_DAYS + 1).days.inWholeMilliseconds,
+                            due = fsrs.dueIn(Random(seed(card)).nextInt(1, SHAKY_SPREAD_DAYS + 1), now),
                             lastReview = now,
                             reps = card.reps,
                             lapses = card.lapses,

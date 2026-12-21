@@ -63,6 +63,3 @@ fun timeOfDay(minutes: Int, is24Hour: Boolean = is24HourClock()): String = remem
 /** [fraction] (0.85) as a percentage in the interface language ("85%", "85 %"). */
 @Composable
 expect fun percent(fraction: Double): String
-
-/** The date of [millis] in the device's time zone, in the system's medium style: a card's next review. */
-expect fun dueDate(millis: Long): String

@@ -15,6 +15,7 @@ import androidx.compose.ui.window.application
 
 /** The desktop app: one window on the learner's data folder, the same data the Android app keeps. */
 fun main() {
+    SystemTimeZone.noteStart()
     // macOS shows this name in the menu bar, and the menu bar at the top of the screen.
     System.setProperty("apple.awt.application.name", "OuiLearn")
     System.setProperty("apple.laf.useScreenMenuBar", "true")

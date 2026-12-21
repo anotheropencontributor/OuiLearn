@@ -236,7 +236,7 @@ ORIGINALS = [
     ),
     dict(
         id="les-miserables-preface",
-        level="B2",
+        level="C1",
         title="Les Misérables (préface)",
         title_en="Les Misérables (preface)",
         author="Victor Hugo",
@@ -259,7 +259,7 @@ ORIGINALS = [
     ),
     dict(
         id="roseau-pensant",
-        level="C2",
+        level="C1",
         title="Le roseau pensant",
         title_en="The Thinking Reed",
         author="Blaise Pascal",

@@ -1,5 +1,5 @@
 {
- "version": 11,
+ "version": 12,
  "categories": [
   {
    "id": "calques",
@@ -1351,7 +1351,7 @@
   {
    "id": "cest-il-est",
    "category": "grammar",
-   "level": "B1",
+   "level": "A2",
    "title": "C'est or il est?",
    "summary": "Describing people and things.",
    "explanation": "Use « il/elle est » + a bare noun of profession, nationality or religion, or + an adjective: « il est médecin », « elle est canadienne ». Use « c'est » + a determiner: « c'est un médecin », « c'est une amie », and for a general comment: « c'est difficile ». « Il est un médecin » is the mistake to avoid.",
@@ -2313,7 +2313,7 @@
   {
    "id": "bien-que",
    "category": "grammar",
-   "level": "C1",
+   "level": "B2",
    "title": "Bien que, not « malgré que »",
    "summary": "Malgré goes before a noun; before a verb, use bien que.",
    "explanation": "« Malgré » is a preposition and goes before a noun: « malgré la pluie ». To introduce a verb, use « bien que » or « quoique » with the subjunctive: « bien qu'il pleuve ». « Malgré que » is heard a lot, but careful writing still avoids it. « Même si » is another way, and takes the indicative: « même s'il pleut ».",
@@ -5419,7 +5419,7 @@
   {
    "id": "digital-numerique",
    "category": "false-friends",
-   "level": "C2",
+   "level": "B2",
    "title": "Digital = of the fingers",
    "summary": "For digital technology, say numérique.",
    "explanation": "In French, « digital » first means to do with the fingers: « une empreinte digitale » is a fingerprint. For digital technology, usage guides in France and Québec both recommend « numérique »: « un appareil photo numérique », « l'ère numérique », « la transformation numérique ». « Digital » in that sense is common in marketing jargon in France, but « numérique » is the safe choice in writing.",

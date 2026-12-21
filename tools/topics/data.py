@@ -297,7 +297,7 @@ TOPICS = [
             E("poser-sa-candidature", "poser sa candidature", "B1", ["to apply (for a job)", "to put oneself forward"],
               [X("J'ai posé ma candidature pour le poste de comptable.", "I applied for the accountant job.")],
               notes="Postuler à un poste means the same. Not « appliquer », which is to apply a rule, a method or a cream."),
-            E("entretien-d-embauche", "un entretien d'embauche", "A2", ["a job interview"],
+            E("entretien-d-embauche", "un entretien d'embauche", "B1", ["a job interview"],
               [X("J'ai un entretien d'embauche jeudi matin.", "I have a job interview on Thursday morning.")],
               type="word", gender="m", pos="nom"),
             W("compte-rendu", "compte rendu", "B1", ["report", "minutes (of a meeting)"], "m", "nom",

@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 28,
+ "version": 29,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -811,7 +811,7 @@
   {
    "id": "tp-entretien-d-embauche",
    "type": "word",
-   "level": "A2",
+   "level": "B1",
    "term": "entretien d'embauche",
    "en": [
     "a job interview"

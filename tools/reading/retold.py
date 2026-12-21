@@ -252,7 +252,7 @@ RETOLD = [
     ),
     dict(
         id="chat-botte-simple",
-        level="A2",
+        level="B1",
         title="Le Chat botté",
         title_en="Puss in Boots",
         author="Charles Perrault",
@@ -273,9 +273,9 @@ RETOLD = [
             ("Le chat a demandé à l'ogre s'il pouvait se transformer en souris. Dès que l'ogre l'a fait, le chat l'a mangé. Ainsi, le fils du meunier a reçu le château et a épousé la princesse.",
              "The cat asked the ogre if he could turn into a mouse. As soon as the ogre did, the cat ate him. And so the miller's son got the castle and married the princess."),
         ],
-        note="Retold in simple A2 French after Charles Perrault's 1697 tale of the clever cat who wins his master a fortune through wit alone.",
+        note="Retold in simple B1 French after Charles Perrault's 1697 tale of the clever cat who wins his master a fortune through wit alone.",
         glossary=[("meunier", "miller"), ("botte", "boot"), ("carrosse", "coach, carriage"), ("ogre", "ogre")],
-        lessons=["a2-went", "a2-clothes"],
+        lessons=["b1-plus-que-parfait", "b1-indirect-questions"],
     ),
     dict(
         id="chene-roseau-simple",

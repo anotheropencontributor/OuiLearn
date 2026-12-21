@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 37,
+ "version": 38,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -13969,7 +13969,7 @@
   {
    "id": "ne-pas-etre-sorti-de-l-auberge",
    "type": "expression",
-   "level": "C1",
+   "level": "B2",
    "term": "ne pas être sorti de l'auberge",
    "en": [
     "not to be out of the woods yet"
@@ -14233,13 +14233,17 @@
   {
    "id": "au-fond",
    "type": "expression",
-   "level": "B1",
+   "level": "A2",
    "term": "au fond (de)",
    "en": [
     "at the bottom (of), at the back (of)",
     "deep down"
    ],
    "examples": [
+    {
+     "fr": "Les toilettes sont au fond du couloir.",
+     "en": "The toilets are at the end of the corridor."
+    },
     {
      "fr": "Au fond, il est gentil.",
      "en": "Deep down, he's nice."
@@ -14307,13 +14311,17 @@
   {
    "id": "au-bout-de",
    "type": "expression",
-   "level": "B1",
+   "level": "A2",
    "term": "au bout de",
    "en": [
     "at the end of",
     "after (a length of time)"
    ],
    "examples": [
+    {
+     "fr": "La boulangerie est au bout de la rue.",
+     "en": "The bakery is at the end of the street."
+    },
     {
      "fr": "Au bout d'une heure, il est enfin arrivé.",
      "en": "After an hour, he finally arrived."
@@ -17716,7 +17724,7 @@
   {
    "id": "avoir-droit-a",
    "type": "expression",
-   "level": "B2",
+   "level": "B1",
    "term": "avoir droit à",
    "en": [
     "to be entitled to",
@@ -17959,7 +17967,7 @@
   {
    "id": "etre-en-retard",
    "type": "expression",
-   "level": "A2",
+   "level": "A1",
    "term": "être en retard",
    "en": [
     "to be late"
@@ -18007,7 +18015,7 @@
   {
    "id": "avoir-hate-de",
    "type": "expression",
-   "level": "B1",
+   "level": "A2",
    "term": "avoir hâte (de)",
    "en": [
     "to look forward (to)",
@@ -18069,7 +18077,7 @@
   {
    "id": "avoir-lieu",
    "type": "expression",
-   "level": "B1",
+   "level": "A2",
    "term": "avoir lieu",
    "en": [
     "to take place"
@@ -19745,7 +19753,7 @@
   {
    "id": "force-est-de-constater",
    "type": "connector",
-   "level": "C2",
+   "level": "C1",
    "term": "force est de constater que",
    "en": [
     "one has to admit that",

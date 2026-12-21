@@ -109,7 +109,7 @@ IDEAS = [
     ),
     dict(
         id="loi-1905",
-        level="B2",
+        level="C1",
         title="La loi de séparation des Églises et de l'État",
         title_en="The Law Separating the Churches and the State",
         author="Parlement français",
@@ -472,7 +472,7 @@ IDEAS = [
     ),
     dict(
         id="bergson-rire",
-        level="C2",
+        level="C1",
         title="Le Rire",
         title_en="Laughter",
         author="Henri Bergson",
@@ -586,7 +586,7 @@ IDEAS = [
     ),
     dict(
         id="sous-la-pluie",
-        level="C1",
+        level="B2",
         title="Sous la pluie",
         title_en="In the Rain",
         author="Alain",
@@ -613,7 +613,7 @@ IDEAS = [
                   ("amèrement", "bitterly"), ("à quoi bon", "what's the use of"), ("s'échauffer", "to warm up"), ("prendre un rhume", "to catch a cold")],
         note="Alain was the pen name of Émile Chartier, a philosophy teacher whose short « propos » first ran in a Rouen newspaper; this one is dated 4 November 1907. His book on happiness argues that good humour is something one chooses and practises. He was a committed pacifist.",
         edition="Propos sur le bonheur, Gallimard, 1928",
-        lessons=["c1-persuade", "b1-advice"],
+        lessons=["b1-advice", "b2-debate"],
         topics=["emotions", "weather"],
         questions=[
             ("Que conseille Alain à celui qui se plaint de tout ?", "What does Alain advise someone who complains about everything?",

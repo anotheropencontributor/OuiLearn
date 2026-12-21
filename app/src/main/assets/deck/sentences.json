@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 14,
+ "version": 15,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -11847,7 +11847,7 @@
   {
    "id": "mk-cest-il-est-c-est-un-bon-professeur",
    "type": "sentence",
-   "level": "B1",
+   "level": "A2",
    "term": "C'est un bon professeur.",
    "en": [
     "He's a good teacher."
@@ -11861,7 +11861,7 @@
   {
    "id": "mk-cest-il-est-elle-est-avocate",
    "type": "sentence",
-   "level": "B1",
+   "level": "A2",
    "term": "Elle est avocate.",
    "en": [
     "She's a lawyer."
@@ -12531,7 +12531,7 @@
   {
    "id": "mk-bien-que-bien-qu-il-pleuve-on-sort",
    "type": "sentence",
-   "level": "C1",
+   "level": "B2",
    "term": "Bien qu'il pleuve, on sort.",
    "en": [
     "Although it's raining, we're going out."
@@ -12545,7 +12545,7 @@
   {
    "id": "mk-bien-que-bien-qu-elle-soit-fatiguee-elle",
    "type": "sentence",
-   "level": "C1",
+   "level": "B2",
    "term": "Bien qu'elle soit fatiguée, elle continue.",
    "en": [
     "Although she's tired, she keeps going."
@@ -12559,7 +12559,7 @@
   {
    "id": "mk-bien-que-malgre-sa-maladie-il-est-venu",
    "type": "sentence",
-   "level": "C1",
+   "level": "B2",
    "term": "Malgré sa maladie, il est venu.",
    "en": [
     "Despite his illness, he came."
@@ -14456,7 +14456,7 @@
   {
    "id": "mk-digital-numerique-elle-a-achete-un-appareil-photo",
    "type": "sentence",
-   "level": "C2",
+   "level": "B2",
    "term": "Elle a acheté un appareil photo numérique.",
    "en": [
     "She bought a digital camera."
@@ -14470,7 +14470,7 @@
   {
    "id": "mk-digital-numerique-la-transformation-numerique-de-l-entreprise",
    "type": "sentence",
-   "level": "C2",
+   "level": "B2",
    "term": "La transformation numérique de l'entreprise prendra deux ans.",
    "en": [
     "The company's digital transformation will take two years."

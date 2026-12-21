@@ -41,6 +41,28 @@ class BackupCodecTest {
         assertEquals(backup, codec.decode(bytes))
     }
 
+    /**
+     * The JSON is written straight into the file, not made into one string first. The bytes must be
+     * the string's, with notes that hold accents, ligatures, a no-break space, quotes, a backslash, a
+     * line break, a tab, and characters outside the Basic Multilingual Plane. Half of a surrogate pair
+     * on its own isn't text and can't be written as UTF-8 at all: the string's bytes give « ? » for
+     * it and the stream's give the replacement character. Either way the backup still reads.
+     */
+    @Test
+    fun theWrittenFileIsTheJsonTextInUtf8() {
+        val notes = mapOf(
+            "lx-coeur-noun" to "cœur, « là-bas », l’été, déjà vu",
+            "user-1" to "quote \" backslash \\ line\nbreak\ttab \u0001 end",
+            "user-2" to "😀 𝄞",
+        )
+        val full = backup.copy(notes = notes, reviews = List(3_000) { app.ouilearn.core.backup.BackupReview("x", "fr_en", it.toLong(), 3, "Review", 1440, 5000) })
+        assertEquals(BackupFile.encodeJson(full), codec.encode(full).toString(Charsets.UTF_8))
+        assertEquals(BackupFile.encodeJson(full), GZIPInputStream(codec.encode(full, compress = true).inputStream()).readBytes().toString(Charsets.UTF_8))
+        assertEquals(full, codec.decode(codec.encode(full, "pw".toCharArray(), compress = false), "pw".toCharArray()))
+        val lone = backup.copy(notes = mapOf("user-3" to "a lone \uD83D half"))
+        assertTrue(codec.decode(codec.encode(lone)).notes.getValue("user-3").let { it.startsWith("a lone ") && it.endsWith(" half") })
+    }
+
     @Test
     fun compressedPlainRoundTripReadsWithJavasGzip() {
         val bytes = codec.encode(backup, compress = true)

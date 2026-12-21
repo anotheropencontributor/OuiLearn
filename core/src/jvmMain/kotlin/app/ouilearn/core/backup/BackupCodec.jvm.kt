@@ -21,6 +21,7 @@ import app.ouilearn.core.backup.BackupFile.SALT_BYTES
 import app.ouilearn.core.backup.BackupFile.TAG_BITS
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
+import java.io.OutputStream
 import java.nio.ByteBuffer
 import java.security.GeneralSecurityException
 import java.security.SecureRandom
@@ -31,13 +32,21 @@ import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
+import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.json.decodeFromStream
+import kotlinx.serialization.json.encodeToStream
 
 /** Backup files on the JVM (Android and desktop), with Java's cryptography and gzip. */
 actual class BackupCodec actual constructor(private val iterations: Int) {
 
     actual fun encode(backup: Backup, password: CharArray?, compress: Boolean): ByteArray {
-        val plain = BackupFile.encodeJson(backup).toByteArray(Charsets.UTF_8)
-        if (password == null || password.isEmpty()) return if (compress) gzip(plain) else plain
+        val encrypt = password != null && password.isNotEmpty()
+        // The JSON goes straight into the file's bytes, compressed as it is written. Made into one
+        // string first, a few years of reviews needed more memory than many phones give an app.
+        val out = ByteArrayOutputStream()
+        if (encrypt || compress) GZIPOutputStream(out).use { writeJson(backup, it) } else writeJson(backup, out)
+        val written = out.toByteArray()
+        if (!encrypt) return written
 
         val random = SecureRandom()
         val salt = ByteArray(SALT_BYTES).also(random::nextBytes)
@@ -45,7 +54,7 @@ actual class BackupCodec actual constructor(private val iterations: Int) {
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.ENCRYPT_MODE, deriveKey(password, salt, iterations), GCMParameterSpec(TAG_BITS, iv))
         cipher.updateAAD(MAGIC)
-        val sealed = cipher.doFinal(gzip(plain))
+        val sealed = cipher.doFinal(written)
 
         return ByteBuffer.allocate(HEADER_BYTES + sealed.size)
             .put(MAGIC).put(ENCRYPTED_VERSION).putInt(iterations).put(salt).put(iv).put(sealed)
@@ -62,7 +71,22 @@ actual class BackupCodec actual constructor(private val iterations: Int) {
             if (bytes.size > MAX_JSON_BYTES) throw BackupException.Unsupported("Backup is too large")
             if (BackupFile.isGzipped(bytes)) unzipPlain(bytes) else bytes
         }
-        return BackupFile.decodeJson(plain.toString(Charsets.UTF_8))
+        return decodeJson(plain)
+    }
+
+    /**
+     * Reads the JSON from its bytes as they are, rather than from one string made of them first: for
+     * a few years of reviews, that string took more memory than many phones give an app.
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    private fun decodeJson(bytes: ByteArray): Backup {
+        val bom = BackupFile.BYTE_ORDER_MARK
+        val from = if (bytes.size >= bom.size && bom.indices.all { bytes[it] == bom[it] }) bom.size else 0
+        fun input() = ByteArrayInputStream(bytes, from, bytes.size - from)
+        return BackupFile.decodeJson(
+            header = { BackupFile.json.decodeFromStream(BackupFile.BackupHeader.serializer(), input()) },
+            backup = { BackupFile.json.decodeFromStream(Backup.serializer(), input()) },
+        )
     }
 
     private fun unzipPlain(bytes: ByteArray): ByteArray = try {
@@ -105,8 +129,10 @@ actual class BackupCodec actual constructor(private val iterations: Int) {
         }
     }
 
-    private fun gzip(data: ByteArray): ByteArray =
-        ByteArrayOutputStream().also { out -> GZIPOutputStream(out).use { it.write(data) } }.toByteArray()
+    /** The same bytes as [BackupFile.encodeJson] in UTF-8, without the whole text in memory at once. */
+    @OptIn(ExperimentalSerializationApi::class)
+    private fun writeJson(backup: Backup, out: OutputStream) =
+        BackupFile.json.encodeToStream(Backup.serializer(), backup, out)
 
     /**
      * With [json], a file whose first unpacked bytes can't begin JSON is refused there, rather than

@@ -72,6 +72,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 ### Study and backups
 
 - Restoring a backup with a long history is much faster. On a computer, a few years of reviews took minutes to restore, and now take seconds.
+- Backups of a long history need far less memory, so a phone with little of it can still make and restore them. Before, a few years of reviews could close the app while it made a backup.
 
 ## 1.1.0 (versionCode 24)
 

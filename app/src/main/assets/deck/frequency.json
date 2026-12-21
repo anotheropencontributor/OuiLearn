@@ -92140,7 +92140,7 @@
    ],
    "pos": "nom",
    "rank": 4922,
-   "gender": "m",
+   "gender": "mf",
    "synonyms": [
     {
      "term": "hackeur"
@@ -92148,6 +92148,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "hackeuse"
    ]
   },
   {
@@ -342378,9 +342381,12 @@
    ],
    "pos": "nom",
    "rank": 20066,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "hackeuse"
    ]
   },
   {

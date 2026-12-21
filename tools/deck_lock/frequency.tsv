@@ -9196,8 +9196,8 @@ lx-hachette-noun	hachette	nom	C2	f					hatchet
 lx-hachis-noun	hachis	nom	C2	m					mince, minced meat (hachis parmentier: cottage pie)			
 lx-hachoir-noun	hachoir	nom	C2	m					mincer, chopper, cleaver			
 lx-hacienda-noun	hacienda	nom	C2	f					hacienda			
-lx-hacker-noun	hacker	nom	B2	m					hacker	hackeur		
-lx-hackeur-noun	hackeur	nom	C2	m					hacker			
+lx-hacker-noun	hacker	nom	B2	mf	hackeuse				hacker	hackeur		
+lx-hackeur-noun	hackeur	nom	C2	mf	hackeuse				hacker			
 lx-hadji-noun	hadji	nom	C1	m					hajji			
 lx-hagard-adj	hagard	adjectif	C2		hagarde				wild-eyed, distraught, dazed			
 lx-haggis-noun	haggis	nom	C2	m					haggis			

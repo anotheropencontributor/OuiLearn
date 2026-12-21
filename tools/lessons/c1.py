@@ -410,7 +410,7 @@ LESSONS = [
         "but careful writing prefers « à la suite de ».",
         "décision augmentation développement fermeture consommateur expédier",
         [
-            ("Fermeture exceptionnelle du musée ce lundi.", "The museum is exceptionally closed this Monday."),
+            ("Fermeture exceptionnelle du musée ce lundi.", "The museum is closed this Monday only."),
             ("L'augmentation des prix inquiète les consommateurs.", "Rising prices worry consumers."),
             ("Après l'annonce du résultat, la foule a applaudi.", "After the result was announced, the crowd applauded."),
             ("Le développement du réseau prendra deux ans.", "Developing the network will take two years."),

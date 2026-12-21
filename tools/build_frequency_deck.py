@@ -1835,7 +1835,6 @@ SYNONYM_FIXES = {
     ("bazar", "foire"): None,
     ("bazar", "marché"): None,
     ("appât", "leurre"): None,
-    ("interpréter", "traduire"): None,
     ("partant", "chaud"): None,
     ("requérir", "avoir besoin"): None,
     ("requérir", "demander"): None,

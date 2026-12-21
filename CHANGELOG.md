@@ -79,6 +79,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Study and backups
 
+- Now and then, **Hard** showed a longer interval than **Good**, or **Good** a longer one than **Easy**, because each got its own small random shift. They now share one, so the buttons keep their order.
 - Undo no longer takes back a change you made to a card after answering it, such as marking it as mastered on its page. It goes to the answer before.
 - If an update of the cards can't be saved, for example because the disk is full, OuiLearn opens with the cards it has and tries again at the next start. Before, the app could not open.
 - Restoring a backup with a long history is much faster. On a computer, a few years of reviews took minutes to restore, and now take seconds.

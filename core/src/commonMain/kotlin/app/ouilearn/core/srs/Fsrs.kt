@@ -220,7 +220,10 @@ class Fsrs(
         for ((start, end, f) in FUZZ_RANGES) delta += f * max(min(days.toDouble(), end) - start, 0.0)
         val hi = min((days + delta).roundToInt(), maximumInterval)
         val lo = min(max(2, (days - delta).roundToInt()), hi)
-        return (seed?.let { Random(it) } ?: random).nextInt(lo, hi + 1)
+        // A fraction of the range rather than nextInt, whose remainder can fall at the end of Hard's
+        // range and the start of Good's: from one seed, a longer interval stays the longer one.
+        val at = (seed?.let { Random(it) } ?: random).nextDouble()
+        return lo + (at * (hi - lo + 1)).toInt()
     }
 
     companion object {

@@ -151,11 +151,11 @@ import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.conj_start
 import app.ouilearn.ui.res.grammar_builds_on
 import app.ouilearn.ui.res.lesson_again
-import app.ouilearn.ui.res.lesson_back_to_list
 import app.ouilearn.ui.res.lesson_dialogue
 import app.ouilearn.ui.res.lesson_done_before
 import app.ouilearn.ui.res.lesson_end_words
@@ -708,24 +708,24 @@ private fun FinishedPage(
         EndPage(
             foot = {
                 val again = stringResource(Res.string.lesson_again) to onAgain
-                val back = stringResource(Res.string.lesson_back_to_list) to onDone
+                val done = stringResource(Res.string.action_done) to onDone
                 val nextLesson = stringResource(Res.string.lesson_next_short) to onNext
                 when {
                     !passed || (step == null && next == null) -> {
                         EndButton(stringResource(Res.string.lesson_more), onAgain)
-                        EndLinks(stringResource(Res.string.lesson_review) to onReview, back)
+                        EndLinks(stringResource(Res.string.lesson_review) to onReview, done)
                     }
                     step != null -> {
                         EndButton(stringResource(Res.string.conj_start)) { onOpenLink(step) }
                         when {
-                            next == null -> if (perfect) EndLinks(back) else EndLinks(again, back)
-                            perfect -> EndLinks(nextLesson, back)
+                            next == null -> if (perfect) EndLinks(done) else EndLinks(again, done)
+                            perfect -> EndLinks(nextLesson, done)
                             else -> EndLinks(again, nextLesson)
                         }
                     }
                     else -> {
                         EndButton(stringResource(Res.string.lesson_start_next), onNext)
-                        if (perfect) EndLinks(back) else EndLinks(again, back)
+                        if (perfect) EndLinks(done) else EndLinks(again, done)
                     }
                 }
             },

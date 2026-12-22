@@ -35,6 +35,7 @@ import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
 import app.ouilearn.ui.res.pick_title
+import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.search_words
 import app.ouilearn.ui.res.share_title
@@ -67,7 +68,8 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<ConjugationRoute>() -> Res.string.conj_title
         destination.hasRoute<LessonRoute>() -> Res.string.info_lessons_title
         destination.hasRoute<ReadingRoute>() -> Res.string.info_reading_title
-        destination.hasRoute<SituationsRoute>() || destination.hasRoute<SituationRoute>() || destination.hasRoute<PractiseRoute>() -> Res.string.info_situations_title
+        destination.hasRoute<SituationsRoute>() || destination.hasRoute<SituationRoute>() -> Res.string.info_situations_title
+        destination.hasRoute<PractiseRoute>() -> Res.string.practice_situations
         destination.hasRoute<RoutineRoute>() -> Res.string.routine_screen_title
         destination.hasRoute<ProgressPartRoute>() -> Res.string.nav_progress
         destination.hasRoute<ShareProgressRoute>() -> Res.string.share_title

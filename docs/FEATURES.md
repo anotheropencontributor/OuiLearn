@@ -33,7 +33,7 @@ The endings, and practice of the nouns or of the endings themselves.
 
 Code: `ui/conjugation`, `core/conjugation`.
 
-Practice of verb forms, in rounds or without an end, opened from Today under Topics.
+Practice of verb forms, in rounds or without an end, opened from **Practice** in Learn, from Today, and from the search.
 
 - Verbs: `TrainerWords.conjugationVerbs` lists the listed, non-slang verbs at the learner's levels, most frequent first, from one decoded list per region. With Common verbs first it takes every level.
 - Questions: `ConjugationDrill` asks about a verb, a tense the learner picked, and a person. It uses `FrenchConjugator` for the French and `EnglishVerbGloss` for the English. It favours common verbs by taking the lower of two random positions.
@@ -57,7 +57,7 @@ Practice of verb forms, in rounds or without an end, opened from Today under Top
 
 Code: `ui/phrases`, `core/phrases`.
 
-**Expressions and idioms**, **Constructions**, and **Linking words**, opened from Today under Conjugation.
+**Expressions and idioms**, **Constructions**, and **Linking words**, opened from **Practice** in Learn and from Today.
 
 - Items: `TrainerWords.phraseItems` reads the hand-written cards of the trainer's types (`PhraseKind`). For Linking words it also reads the linking adverbs of the frequency deck (`LinkingWords.words`) and the small linking words of `grammar.json` (`LinkingWords.grammar`). Those have no card in the decks, so **Add to my cards** makes one of the learner's own (`addGrammarWord`), as the word's page in Browse does.
 - `PhraseItems.build` leaves out unlisted cards and slang and vulgar ones. It asks about the other region's card only through its variant marked for the learner's region. When another card stands in with the same words, the card's own phrase wins.

@@ -105,7 +105,7 @@ class LessonRoundsTest : RoundTests() {
             assertEquals(4, texts().count { it == "Right when it came back" })
             assertTrue(shows("Practise again with new sentences"))
             assertTrue(shows("Read the lesson"))
-            assertTrue(shows("Back to lessons"))
+            assertTrue(shows("Done"))
             assertFalse(shows("Next for you"))
             assertEquals(right, container.lessonProgress.records.value.getValue(lesson.id).best.correct)
             // The end page is still there after the system closed the app.
@@ -126,7 +126,7 @@ class LessonRoundsTest : RoundTests() {
             waitUntil(timeoutMillis = 30_000) { shows("Start the next lesson") }
             assertTrue(shows("Next for you"))
             assertTrue(shows("Practise again"))
-            assertTrue(shows("Back to lessons"))
+            assertTrue(shows("Done"))
             waitUntil(timeoutMillis = 30_000) { texts().any { it.endsWith("sentences join your cards") } }
             press("Start the next lesson")
             waitForIdle()
@@ -162,7 +162,7 @@ class LessonRoundsTest : RoundTests() {
             assertTrue(texts().size > shown)
             assertTrue(shows("Start practising"))
             assertTrue(shows("Next lesson"))
-            assertTrue(shows("Back to lessons"))
+            assertTrue(shows("Done"))
             assertFalse(shows("Look at these again"))
         }
     }

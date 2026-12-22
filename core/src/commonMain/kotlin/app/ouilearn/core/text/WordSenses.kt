@@ -1,0 +1,641 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core.text
+
+/**
+ * Which of its meanings a word has in its sentence, going by the words around it: the noun « le
+ * pouvoir » or the verb « il va pouvoir », « il vit » from « vivre » or from « voir ».
+ */
+internal class WordSenses(private val words: WordIndex, exceptions: List<TapException>) {
+    private val exceptions: Map<String, List<TapException>> = exceptions.groupBy { it.word }
+
+    /** Token [i]'s meaning: an entry of [TAP_EXCEPTIONS] if one matches here, otherwise the rules in [single]. */
+    fun pick(text: String, tokens: List<Token>, i: Int): MarkWord? {
+        exceptionAt(text, tokens, i)?.let { return it }
+        // « s'il pleut », « je ne sais pas s'ils viennent »: « s' » before « il » is « si », not « se ».
+        if (tokens[i].text == "s" && tokens.getOrNull(i + 1)?.text in IL_ILS && joinable(text, tokens, i, 2)) {
+            single("si", Around.NONE)?.let { return it }
+        }
+        if (tokens[i].text == "tout" && i >= 1 && joinable(text, tokens, i - 1, 2)) {
+            // « pas du tout », « rien du tout », « Point du tout », « pas mal du tout »: at all, not the whole.
+            if (tokens[i - 1].text == "du" && (2..4).any { k -> i - k >= 0 && tokens[i - k].text in NEGATIONS && joinable(text, tokens, i - k, k + 1) }) {
+                words.byId[PAS_DU_TOUT]?.let { return it }
+            }
+            // « un tout petit peu », « les tout premiers »: « tout » before an adjective is very, even after a determiner.
+            val next = tokens.getOrNull(i + 1)?.takeIf { joinable(text, tokens, i, 2) }?.text
+            if (tokens[i - 1].text in DETERMINERS && next != null && words.candidates(next).firstOrNull()?.isAdjective() == true) {
+                words.grammar["tout"]?.let { return it }
+            }
+        }
+        // « vingt et un ans », « mille et une nuits »: after a number and « et », the number one, not the article.
+        if (tokens[i].text in UN_UNE && i >= 2 && tokens[i - 1].text == "et" && tokens[i - 2].text in TAKES_ET_UN &&
+            joinable(text, tokens, i - 2, 3)
+        ) {
+            words.candidates(tokens[i].text).firstOrNull { it.isNumber() }?.let { return it }
+        }
+        return single(tokens[i].text, around(text, tokens, i))
+    }
+
+    /** What [text] means with nothing known about the words around it. */
+    fun alone(text: String): MarkWord? = single(text, Around.NONE)
+
+    /**
+     * « Douai », « Privas »: inside a sentence, a capital on a word that no list gives is a name, not a
+     * form of « douer » or « priver ».
+     */
+    fun withoutNames(text: String, token: Token, word: MarkWord): MarkWord? {
+        if (!text[token.start].isUpperCase() || startsSentence(text, token.start)) return word
+        val listed = words.listed(token.text)
+        return if (word in listed || word !in words.workedOut(token.text, listed)) word else listed.firstOrNull()
+    }
+
+    private fun exceptionAt(text: String, tokens: List<Token>, i: Int): MarkWord? {
+        for (e in exceptions[tokens[i].text] ?: return null) {
+            val start = i - e.index
+            if (start < 0 || start + e.tokens.size > tokens.size || !joinable(text, tokens, start, e.tokens.size)) continue
+            if (e.tokens.indices.all { tokens[start + it].text == e.tokens[it] }) {
+                return words.byId[e.card] ?: words.grammar.values.firstOrNull { it.id == e.card }
+            }
+        }
+        return null
+    }
+
+    /** What one word means, most likely first: see the notes of [WordMarker] on nouns and determiners. */
+    private fun single(text: String, around: Around): MarkWord? {
+        val candidates = words.candidates(text)
+        if (candidates.isEmpty()) return null
+        val needsDeterminer = text in NEEDS_DETERMINER
+        if (needsDeterminer && (around.determiner || around.before in NOUN_AFTER[text].orEmpty())) candidates.firstOrNull { it.isNounLike() }?.let { return it }
+        // « une église de bois »: no conjugated verb after « de »; « de son lit », « afin de pouvoir », « d'été » stay as they were.
+        if (needsDeterminer && around.before in NOUN_FOLLOWS && !around.nextIsNoun &&
+            candidates.none { it.grammar || it.isInfinitive(text) || it.hasParticiple(text) }
+        ) {
+            candidates.firstOrNull { it.isNounLike() }?.let { return it }
+        }
+        // « il change de ton », « un son »: a possessive needs a noun after it, so with none « son » and « ton » are nouns.
+        if ((text == "son" || text == "ton") && !around.nextIsWord && around.before != null) candidates.firstOrNull { it.isNoun() }?.let { return it }
+        // « j'ai mal à la tête » is pain; « ce n'est pas mal », « j'ai mal dormi » are badly.
+        if (text == "mal" && around.afterAvoir && !around.nextIsParticiple) candidates.firstOrNull { it.isNoun() }?.let { return it }
+        // « un moindre mal », « un grand mal »: after a determiner and its adjective, the noun too.
+        if (text == "mal" && around.determiner && !around.article) candidates.firstOrNull { it.isNoun() }?.let { return it }
+        // « juste une remarque », « juste à l'heure », « au juste »: only, exactly; « la juste cause » is not.
+        if (text in ADVERB_BEFORE_GRAMMAR && ((around.nextIsGrammar && !around.determiner) || around.before == "au")) {
+            candidates.firstOrNull { it.isAdverb() }?.let { return it }
+        }
+        // « n'est-il point là ? », « point de fonctions », « Point du tout »: the old negation, not a dot.
+        if (around.negativePoint) candidates.firstOrNull { it.isAdverb() }?.let { return it }
+        // « il ne peut pas le dire »: after « pas le », the infinitive, not the noun.
+        if (around.infinitiveAfterNegation) candidates.firstOrNull { it.isInfinitive(text) }?.let { return it }
+        // « il vit à Paris », « elle vit simplement »: with a place or a manner after it, « vit » is « vivre »;
+        // « il vit la mer », « elle vit que la porte était ouverte » are « voir », and so are « il le vit en rêve »
+        // and « il vit là une occasion », with what was seen before it or further on.
+        if (text == "vit" && around.next in AFTER_LIVES && !around.seesObject) candidates.firstOrNull { it.term == "vivre" }?.let { return it }
+        // « elle aide », « je ne puis », « il ferme », « sans qu'on le remarque »: after a subject or object pronoun, the verb.
+        // « il s'est moqué d'elle devant tout le monde »: after a pronoun that follows a preposition, a preposition stays one.
+        if (around.pronounBefore && text !in PRONOUNS && !(around.stressedBefore && candidates.any { it.grammar })) {
+            candidates.firstOrNull { it.isVerb() }?.let { return it }
+        }
+        // « on pourrait reporter la réunion », « il vient souper »: after a verb that takes one, the infinitive.
+        if (around.afterInfinitiveVerb) candidates.firstOrNull { it.isInfinitive(text) }?.let { return it }
+        // « le soir même », « la vertu même », « nous même »: after its noun or a stressed pronoun, the adjective
+        // (very, -self), not the adverb « even »; « pas même », « même si » keep the adverb.
+        if (text in MEME && !around.determiner && around.next != "si" && around.before !in NEGATIONS &&
+            (around.before in SELF_PRONOUNS || (around.afterNoun && around.next !in DETERMINERS))
+        ) {
+            candidates.firstOrNull { it.isAdjective() }?.let { return it }
+        }
+        // « il n'a droit qu'à », « ils ont droit de vote »: after « avoir », the right.
+        if (text == "droit" && around.afterAvoir) candidates.firstOrNull { it.isNoun() }?.let { return it }
+        // « mon fils entre au collège », « il entre dans la salle »: the verb, not the preposition « between ».
+        if (text == "entre" && around.next in ENTERS) candidates.firstOrNull { it.isVerb() }?.let { return it }
+        // « sans souper », « invité à dîner »: right after a preposition with no determiner, the infinitive.
+        if (around.before in INFINITIVE_AFTER && candidates.firstOrNull()?.isNounLike() == true) {
+            candidates.firstOrNull { it.isInfinitive(text) }?.let { return it }
+        }
+        val chosen = candidates.firstOrNull { c ->
+            when {
+                c.grammar -> true
+                text in NEVER_ALONE -> c.isVerb()
+                needsDeterminer -> !c.isNounLike()
+                else -> true
+            }
+        } ?: return null
+        val comparative = text in COMPARATIVES || (text == "mieux" && around.nextIsWord)
+        if (around.article && !needsDeterminer && !comparative && !(around.objectPronoun && chosen.isInfinitive(text))) {
+            // « la poste », « le pouvoir », « le mal », « la même »: after a determiner, not the verb or adverb;
+            // « la présente loi »: the adjective when a noun follows.
+            if (chosen.isVerb() || chosen.isAdverb()) {
+                val noun = candidates.firstOrNull { it.isNounLike() && !it.isVerb() }
+                val adjective = candidates.firstOrNull { it.isAdjective() }
+                (if (around.nextIsNoun) adjective ?: noun else noun ?: adjective)?.let { return it }
+            }
+            // « la voisine », « le froid »: an adjective with no noun after it is the noun.
+            if (chosen.isAdjective() && !around.nextMayBeNoun) candidates.firstOrNull { it.isNoun() }?.let { return it }
+        }
+        if (chosen.isVerb() && !chosen.isInfinitive(text) && !needsDeterminer) {
+            // « une belle passe », « la grande marche »: after a determiner and its adjective, the noun.
+            // « une église de bois », « trois livres »: a conjugated verb can't follow « de » or a number.
+            val nounFollows = (around.determiner && !around.article) ||
+                (around.before in NOUN_FOLLOWS && !chosen.hasParticiple(text))
+            if (nounFollows) candidates.firstOrNull { it.isNounLike() && !it.isVerb() }?.let { return it }
+        }
+        // « le premier pouvoir », « un grand savoir »: an infinitive after a determiner and its adjective is the noun.
+        if (chosen.isVerb() && chosen.isInfinitive(text) && around.determiner && !around.article && !needsDeterminer) {
+            candidates.firstOrNull { it.isNounLike() && !it.isVerb() }?.let { return it }
+        }
+        // « en orbite », « en marche »: after the preposition « en », the noun, but « en parlant », « en parler ».
+        if (around.afterPrepositionEn && chosen.isVerb() && !chosen.isInfinitive(text) && !text.endsWith("ant") && !needsDeterminer && text !in COMPOUND_AUX) {
+            candidates.firstOrNull { it.isNounLike() && !it.isVerb() }?.let { return it }
+        }
+        // « en imposant le vin », « étouffant ses soupirs »: after « en », or with its object after it, a word
+        // in -ant is the verb rather than the adjective or noun spelled like it. « C'est barbant, la chimie »
+        // keeps its adjective, and so does « un étudiant brillant les attend », where « les » goes with « attend ».
+        if (text.endsWith("ant") && !chosen.grammar && (chosen.isAdjective() || chosen.isNoun()) && !around.determiner &&
+            (around.afterPrepositionEn || around.gerundPronoun || (around.nextIsArticle && !around.afterEtre && !around.nextIsPronounBeforeVerb))
+        ) {
+            candidates.firstOrNull { it.isVerb() && !it.isInfinitive(text) }?.let { return it }
+        }
+        // « ignorant comme un âne », « souriant comme un enfant »: compared to something, the adjective.
+        if (text.endsWith("ant") && chosen.isVerb() && around.next == "comme" && !around.gerundPronoun && !around.afterPrepositionEn) {
+            candidates.firstOrNull { it.isAdjective() }?.let { return it }
+        }
+        // « Coupe les tomates », « Prends ton manteau »: first in a sentence and before an object, the verb of an order.
+        if (chosen.isNoun() && around.sentenceStart && around.nextIsArticle) {
+            candidates.firstOrNull { it.isVerb() && !it.isInfinitive(text) && !it.hasParticiple(text) }?.let { return it }
+        }
+        // « Agnella l'a élevée », « ils ne se sont instruits »: after « avoir » or a reflexive « être », the participle
+        // is the verb, not the adjective spelled like it.
+        if (chosen.isAdjective() && (around.afterAvoir || around.reflexiveEtre)) {
+            candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { return it }
+        }
+        // « elle est partie », « ils ont été faits »: after an auxiliary, the participle rather than the noun,
+        // unless it is an adjective after « être » (« je ne suis pas surprise », « ils sont armés »).
+        if (chosen.isNoun() && around.afterAuxiliary) {
+            candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { verb ->
+                return (if (around.afterEte) null else adjectiveAfterEtre(verb, text, candidates, around)) ?: verb
+            }
+        }
+        // « il est calme », « je suis anglais »: after « être » with no determiner, the adjective.
+        if (chosen.isNoun() && around.afterEtre) candidates.firstOrNull { it.isAdjective() }?.let { return it }
+        if (chosen.isVerb()) adjectiveAfterEtre(chosen, text, candidates, around)?.let { return it }
+        if (chosen.isVerb() && !chosen.isInfinitive(text) && chosen.hasParticiple(text) && !around.auxiliaryNear) {
+            // « Désolée, je suis en retard », « le corbeau, ravi, vint », « ravi qu'on ait humilié le cardinal »: a participle
+            // standing on its own between commas, or before what it is about, describes someone, so it is the adjective.
+            if (around !== Around.NONE && around.before == null && (around.next == null || around.next in THAT)) {
+                candidates.firstOrNull { it.isAdjective() && it.term !in OTHER_SENSE_ADJECTIVES }?.let { return it }
+            }
+            // « Avenant, tout résolu de mourir »: the adjective's own sense, with nothing before it but « tout » or a degree.
+            if (around !== Around.NONE && (around.before == null || around.before == "tout" || around.before in DEGREE)) {
+                candidates.firstOrNull { it.isAdjective() && around.next in OTHER_SENSE_BEFORE[it.term].orEmpty() }?.let { return it }
+            }
+        }
+        // « elle était douce et polie », « heureux et satisfaits »: joined to an adjective, the adjective.
+        if (chosen.isVerb() && !chosen.isInfinitive(text) && chosen.hasParticiple(text) && around.before in AND_OR && !around.determiner &&
+            around.twoBefore?.let { words.candidates(it).firstOrNull()?.isAdjective() } == true
+        ) {
+            candidates.firstOrNull { it.isAdjective() && it.term !in OTHER_SENSE_ADJECTIVES }?.let { return it }
+        }
+        // « l'orage éclate et tonne »: joined to a verb, the verb.
+        if (chosen.isNoun() && around.before in AND_OR && !around.determiner &&
+            around.twoBefore?.let { two -> words.candidates(two).firstOrNull()?.let { it.isVerb() && !it.isInfinitive(two) && !it.hasParticiple(two) } } == true
+        ) {
+            candidates.firstOrNull { it.isVerb() && !it.isInfinitive(text) && !it.hasParticiple(text) }?.let { return it }
+        }
+        // « un homme battu », « l'enfant disparu », « un roseau pensant »: right after its noun, a participle with
+        // an adjective card of its own is that adjective. It stays the verb with who does it, a place or an object
+        // after it (« des livres écrits par des femmes », « le temps passé sur ton téléphone », « une fourchette
+        // allant de 96 à 77 % »), near an auxiliary (« personne n'a sans doute oublié »), and where it is also the
+        // present (« le loup fait des signes », « le repas cuit »).
+        if (chosen.isVerb() && around.afterNoun && !around.determiner && !around.auxiliaryNear && around.next !in AFTER_VERBAL_PARTICIPLE &&
+            if (text.endsWith("ant")) !around.nextIsWord else chosen.hasParticiple(text) && !chosen.isPresentToo(text)
+        ) {
+            candidates.firstOrNull { it.isAdjective() && it.term !in OTHER_SENSE_ADJECTIVES }?.let { return it }
+        }
+        // « animée par les passions », « éclairées par de hautes torchères »: before « par » and who does it,
+        // a participle is the verb, also where its adjective is the first reading, or its noun with no
+        // determiner before it: « des livres écrits par des femmes », but « ses écrits par ordre de date ».
+        if ((chosen.isAdjective() || (chosen.isNoun() && !around.determiner)) && around.next == "par") {
+            candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { return it }
+        }
+        // « plus calme », « aussi présente », « trop fatigué »: after a word of degree, the adjective.
+        // « très bien », « trop fort » stay adverbs.
+        if (around.before in DEGREE && (chosen.isNoun() || (chosen.isVerb() && !chosen.isInfinitive(text)))) {
+            candidates.firstOrNull { it.isAdjective() }?.let { return it }
+        }
+        // « un vélo neuf »: right after a noun, the adjective spelled like a number; « le chapitre neuf » keeps the number.
+        if (chosen.isNumber() && around.afterNoun && !around.determiner && !around.nextIsNoun && around.before !in NUMBERED) {
+            candidates.firstOrNull { it.isAdjective() }?.let { return it }
+        }
+        // « tout neuf », « flambant neuf », « rien de neuf », but « en tout neuf personnes ».
+        if (chosen.isNumber() && !around.nextIsNoun && (around.before in BRAND_NEW || (around.before == "de" && around.twoBefore in NOTHING_NEW))) {
+            candidates.firstOrNull { it.isAdjective() }?.let { return it }
+        }
+        if (chosen.isNoun() && around.afterNoun && !around.determiner) {
+            // « le journal critique le gouvernement »: with an object after it, the verb.
+            if (around.nextIsArticle) candidates.firstOrNull { it.isVerb() && !it.isInfinitive(text) && !it.hasParticiple(text) }?.let { return it }
+            // « l'esprit public », « une association politique »: right after a noun, the adjective.
+            candidates.firstOrNull { it.isAdjective() }?.let { return it }
+            // « les mots contenus dans ce texte »: a participle with no adjective card is the verb.
+            // « une seconde gorgée » keeps its noun: « seconde » is the adjective there.
+            if (around.before !in ADJECTIVE_BEFORE_NOUN) candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { return it }
+        }
+        return chosen
+    }
+
+    /**
+     * The adjective card for [verb]'s form [text] after « être » or a verb like « rester », or null to keep
+     * the verb. « Je suis fatigué », « la porte est fermée », « il resta étonné », « je suis partant »: a
+     * participle there is the adjective when it has a card of its own. « Elle est partie », « il est mort »
+     * and « il s'est blessé » are compound tenses, and « battu par » or « la maison a été vendue » (not
+     * « corrupt ») passives, so they keep the verb. A form that is no participle can't follow « être » as a
+     * verb: « elle était vénère », « mon ordi est foutu » (a verb the conjugator doesn't know).
+     */
+    private fun adjectiveAfterEtre(verb: MarkWord, text: String, candidates: List<MarkWord>, around: Around): MarkWord? {
+        if (!(around.afterEtre || around.afterCopula) || around.reflexiveEtre || around.next == "par") return null
+        if (REFLEXIVE.replace(verb.term.lowercase(), "").trim() in ETRE_VERBS && !text.endsWith("ant")) return null
+        val participle = verb.hasParticiple(text) || text.endsWith("ant")
+        if (!participle && (verb.isInfinitive(text) || !around.afterEtre)) return null
+        // « il est surnommé le Quai d'Orsay »: with an object after it, the verb. « Ce n'est pas bientôt fini ce boucan ! » keeps the adjective.
+        if (verb.hasParticiple(text) && around.nextIsArticle && around.next in ARTICLES) return null
+        // « soyez résolus de ne servir plus », « il n'est pas éloigné d'ici »: the adjective's own sense.
+        return candidates.firstOrNull {
+            it.isAdjective() && (it.term !in OTHER_SENSE_ADJECTIVES || (!around.afterEte && around.next in OTHER_SENSE_BEFORE[it.term].orEmpty()))
+        }
+    }
+
+    /** What is next to a word, for [single]. */
+    private class Around(
+        val determiner: Boolean,
+        val before: String? = null,
+        val article: Boolean = false,
+        val objectPronoun: Boolean = false,
+        val pronounBefore: Boolean = false,
+        val afterAuxiliary: Boolean = false,
+        val afterAvoir: Boolean = false,
+        val afterEtre: Boolean = false,
+        /** After a verb like « rester » or « sembler », which an adjective follows: « il resta étonné ». */
+        val afterCopula: Boolean = false,
+        /** After « été »: « il a été éloigné de ses fonctions » is a passive. */
+        val afterEte: Boolean = false,
+        /** An auxiliary among the three words before, with no determiner between: « d'avoir fait venir », « n'a sans doute oublié », but not « c'est un homme battu ». */
+        val auxiliaryNear: Boolean = false,
+        val afterInfinitiveVerb: Boolean = false,
+        val afterPrepositionEn: Boolean = false,
+        val afterNoun: Boolean = false,
+        val nextIsWord: Boolean = false,
+        val nextIsNoun: Boolean = false,
+        val nextIsParticiple: Boolean = false,
+        val nextIsArticle: Boolean = false,
+        val nextIsPronounBeforeVerb: Boolean = false,
+        val seesObject: Boolean = false,
+        val nextMayBeNoun: Boolean = false,
+        val nextIsGrammar: Boolean = false,
+        val negativePoint: Boolean = false,
+        val infinitiveAfterNegation: Boolean = false,
+        val stressedBefore: Boolean = false,
+        val reflexiveEtre: Boolean = false,
+        val next: String? = null,
+        /** The word two before, with nothing but spaces between: « douce et polie ». */
+        val twoBefore: String? = null,
+        /** First word of a sentence: « Coupe les tomates ». */
+        val sentenceStart: Boolean = false,
+        /** After « en » and an object pronoun: « en la prenant ». */
+        val gerundPronoun: Boolean = false,
+    ) {
+        companion object {
+            val NONE = Around(determiner = false)
+        }
+    }
+
+    private fun around(text: String, tokens: List<Token>, i: Int): Around {
+        val word = tokens[i].text
+        val determiner = determinerBefore(text, tokens, i)
+        val before = tokens.getOrNull(i - 1)?.takeIf { joinable(text, tokens, i - 1, 2) }?.text
+        val twoBefore = tokens.getOrNull(i - 2)?.takeIf { before != null && joinable(text, tokens, i - 2, 2) }?.text
+        val next = tokens.getOrNull(i + 1)?.takeIf { joinable(text, tokens, i, 2) }?.text
+        // The verb before, past the adverbs that sit inside a compound tense (« était déjà arrivée »).
+        var k = i - 1
+        while (k >= 0 && joinable(text, tokens, k, 2) &&
+            (tokens[k].text in INSIDE_COMPOUND || tokens[k].text.endsWith("ment") || (tokens[k].text == "du" && tokens[k + 1].text == "tout"))
+        ) k--
+        // « À peine étions-nous sorties »: the verb of a question is the part before the pronoun.
+        val verbBefore = tokens.getOrNull(k)?.takeIf { k < i - 1 || before != null }?.takeIf { joinable(text, tokens, k, 2) }?.text
+            ?.let { if ('-' in it && it.substringAfter('-').removePrefix("t-") in SUBJECT_PRONOUNS) it.substringBefore('-') else it }
+        val nextCandidates = next?.let { words.candidates(it) }.orEmpty()
+        val threeBefore = tokens.getOrNull(i - 3)?.takeIf { twoBefore != null && joinable(text, tokens, i - 3, 2) }?.text
+        val objectPronoun = before in OBJECT_OR_ARTICLE && twoBefore != null &&
+            (twoBefore in BEFORE_INFINITIVE || (twoBefore == "après" && word in PERFECT_AUX) || takesInfinitive(twoBefore) ||
+                // « de ne pas l'avoir aidé »: « ne pas » side by side only comes before an infinitive.
+                (twoBefore in AFTER_NE && threeBefore == "ne"))
+        return Around(
+            determiner = determiner,
+            before = before,
+            // « ce poste » is a determiner, « ce sont » is not.
+            // Not across an adjective: « une nouvelle incroyable » keeps its adjective.
+            article = determiner && before in DETERMINERS && (before != "ce" || word !in CE_VERBS),
+            objectPronoun = objectPronoun,
+            // « quelque chose qui cloche », « le temps qui brise vos épaules »: « qui » is a subject too.
+            pronounBefore = before in BEFORE_VERB || before == "qui" || (before in OBJECT_OR_ARTICLE && !determiner),
+            afterAuxiliary = verbBefore != null && (verbBefore in COMPOUND_AUX || verbBefore == "été" || verbBefore in AUX_NOT_CONJUGATED),
+            afterAvoir = verbBefore != null && (verbBefore in AVOIR_AUX || verbBefore in AVOIR_NOT_CONJUGATED),
+            afterEtre = verbBefore != null && (verbBefore in ETRE_AUX || verbBefore in ETRE_OTHER),
+            afterCopula = verbBefore != null && verbBefore in COPULAS,
+            afterEte = verbBefore == "été",
+            auxiliaryNear = (1..3).asSequence().map { tokens.getOrNull(i - it)?.text }.takeWhile { it != null && it !in DETERMINERS }
+                .any { it in COMPOUND_AUX || it in AUXILIARY_OTHER },
+            afterInfinitiveVerb = verbBefore != null && verbBefore !in COMPOUND_AUX && takesInfinitive(verbBefore),
+            // « il en reste » is the pronoun.
+            afterPrepositionEn = before == "en" && twoBefore !in BEFORE_VERB,
+            afterNoun = before != null && before !in NEEDS_DETERMINER && words.candidates(before).firstOrNull()?.isNoun() == true,
+            nextIsWord = next != null,
+            nextIsNoun = nextCandidates.firstOrNull()?.isNoun() == true,
+            nextIsParticiple = word == "mal" && next != null && nextCandidates.any { it.hasParticiple(next) },
+            // « une rue calme la nuit » says when, and keeps its adjective.
+            nextIsArticle = next in OBJECT_AHEAD && tokens.getOrNull(i + 2)?.text !in TIMES,
+            // « un étudiant brillant les attend »: « les » is the object of the verb after it, not an article.
+            nextIsPronounBeforeVerb = next in OBJECT_OR_ARTICLE && tokens.getOrNull(i + 2)?.takeIf { joinable(text, tokens, i + 1, 2) }?.text
+                ?.let { after -> words.candidates(after).firstOrNull()?.let { it.isVerb() && !it.isInfinitive(after) } } == true,
+            seesObject = word == "vit" && seesObject(text, tokens, i, before),
+            // A capitalised word after it is a name (« le petit Frantz »), unless it starts a line of verse (« la rose / Fût »).
+            nextMayBeNoun = when {
+                next == null -> false
+                text[tokens[i + 1].start].isUpperCase() -> nextCandidates.firstOrNull()?.isVerb() != true
+                // « la juste et glorieuse révolution », but « le noir et le blanc ».
+                next in AND_OR -> tokens.getOrNull(i + 2)?.text.let { it != null && it !in DETERMINERS && it !in words.grammar }
+                // « un bon lit »: a determiner counts across « bon » (see determinerBefore).
+                else -> (nextCandidates.any { it.isNoun() } && (next !in NEEDS_DETERMINER || (word in PRENOMINAL && next !in VERB_AFTER_NOMINAL))) ||
+                    word in NOUN_AFTER[next].orEmpty() ||
+                    // « ces vieux coupés »: a noun the decks only know as a participle.
+                    (word in PRENOMINAL && (nextCandidates.isEmpty() || PARTICIPLE_ENDING.containsMatchIn(next)))
+            },
+            nextIsGrammar = next != null && next in words.grammar,
+            negativePoint = word == "point" && !determiner && before !in setOf("à", "au", "sur") &&
+                ((1..3).any { tokens.getOrNull(i - it)?.text in NE } || before == "non" || (before == null && next in setOf("de", "d", "du") && !(i == 0 && text[tokens[i].start].isLowerCase()))),
+            infinitiveAfterNegation = before in OBJECT_OR_ARTICLE && twoBefore in AFTER_NE && threeBefore != null && takesInfinitive(threeBefore),
+            stressedBefore = before in STRESSED && twoBefore in BEFORE_STRESSED,
+            // « il s'est blessé », « nous nous sommes perdus »: the pronoun before « être » makes it a reflexive verb.
+            next = next,
+            // « elle se sentit perdue » is a verb like « sembler », not « être ».
+            reflexiveEtre = verbBefore != null && (verbBefore in ETRE_AUX || verbBefore in ETRE_OTHER) && k >= 1 && joinable(text, tokens, k - 1, 2) &&
+                (tokens[k - 1].text in REFLEXIVE_BEFORE_ETRE || (tokens[k - 1].text in setOf("nous", "vous") && tokens.getOrNull(k - 2)?.text == tokens[k - 1].text)),
+            twoBefore = twoBefore,
+            sentenceStart = before == null && startsSentence(text, tokens[i].start),
+            gerundPronoun = twoBefore == "en" && before in GERUND_PRONOUNS,
+        )
+    }
+
+    /**
+     * Whether « vit » at [i] is « voir » although a place or a manner comes after it: an object pronoun
+     * stands before it (« il le vit en rêve »), or what was seen comes further on in the clause (« il vit
+     * là une occasion », « et vit à ses pieds un chien »). After a preposition the words belong to the
+     * place, and a time word says when: « elle vit à Paris avec une amie », « il vit à Lyon trois mois par an ».
+     */
+    private fun seesObject(text: String, tokens: List<Token>, i: Int, before: String?): Boolean {
+        if (before in OBJECT_BEFORE_VERB) return true
+        var j = i + 2
+        while (j < tokens.size && joinable(text, tokens, j - 1, 2)) {
+            val word = tokens[j].text
+            if (word in CLAUSE_STARTERS) return false
+            val previous = tokens[j - 1].text
+            val starts = word in SEEN_START || (word in DEFINITE_ARTICLES && previous in ADVERBS_AFTER_LIVES)
+            if (starts && previous !in PLACE_PREPOSITIONS && tokens.getOrNull(j + 1)?.text?.let { it in TIMES || it.removeSuffix("s") in TIMES } != true) return true
+            j++
+        }
+        return false
+    }
+
+    /** « il veut le dire », « on pourrait reporter »: a form of a verb that is followed by an infinitive. */
+    private fun takesInfinitive(token: String): Boolean = words.verbLemmas(token, includeSelf = true).any { it in BEFORE_OBJECT_INFINITIVE }
+
+    /** Whether token [i] follows a determiner (« le son », « cet été »), not an object pronoun (« je la porte »). */
+    private fun determinerBefore(text: String, tokens: List<Token>, i: Int): Boolean {
+        // « le meilleur livre », « un bon lit », « par le même droit »: an adjective between them changes nothing.
+        // « le premier est arrivé », « la seule vient » keep the verb.
+        if (i >= 2 && tokens[i - 1].text in PRENOMINAL && tokens[i - 2].text in DETERMINERS && joinable(text, tokens, i - 2, 3)) {
+            return tokens[i].text !in VERB_AFTER_NOMINAL
+        }
+        if (i == 0 || tokens[i - 1].text !in DETERMINERS || !joinable(text, tokens, i - 1, 2)) return false
+        // « l'un passe, l'autre reste », « quelqu'un a une question »: « l'un », « l'une » and « quelqu'un » are pronouns.
+        if (tokens[i - 1].text in ONE && i >= 2 && tokens[i - 2].text in setOf("l", "quelqu") && joinable(text, tokens, i - 2, 2)) return false
+        // « l'est » is the east; « quel est », « l'une est » are the verb.
+        if (tokens[i].text == "est" && tokens[i - 1].text !in setOf("l", "le")) return false
+        // « qui l'a ouverte »: « l' » is the object pronoun and « a » the verb, never the letter.
+        if (tokens[i].text == "a" && tokens[i - 1].text == "l") return false
+        if (tokens[i - 1].text in OBJECT_OR_ARTICLE && i >= 2 && tokens[i - 2].text in BEFORE_OBJECT && joinable(text, tokens, i - 2, 2)) {
+            return false
+        }
+        // « en la prenant »: « la » is the object of the verb in -ant, not an article.
+        if (tokens[i].text.endsWith("ant") && tokens[i - 1].text in OBJECT_OR_ARTICLE && i >= 2 && tokens[i - 2].text == "en" && joinable(text, tokens, i - 2, 2)) {
+            return false
+        }
+        // « une bonne idée »: an adjective that goes before its noun is not the noun it is spelled like.
+        if (tokens[i].text in ADJECTIVE_BEFORE_NOUN && i + 1 < tokens.size && joinable(text, tokens, i, 2)) {
+            if (words.candidates(tokens[i + 1].text).any { !it.grammar && it.pos?.lowercase()?.let { p -> p.startsWith("nom") || p.startsWith("noun") } == true }) {
+                return false
+            }
+        }
+        return true
+    }
+
+    private companion object {
+        /**
+         * Everyday words that are spelled like a rarer noun in the decks: « il est » is not the east,
+         * « son livre » is not a sound, « j'ai été » is not the summer, « je ne sais pas » is not a step.
+         * They only count as the noun right after a determiner (« l'est », « le son », « cet été »,
+         * « un pas »); otherwise the verb form or the grammar word is taken, or nothing.
+         */
+        private val NEEDS_DETERMINER = setOf(
+            "est", "son", "car", "or", "as", "a", "rien", "dit", "vis", "dû", "été", "fait", "sort", "lit",
+            "sens", "vers", "porte", "bois", "livre", "pris", "mis", "suit", "tient", "vient", "sent", "pense",
+            "moi", "par", "bonne", "nouvelle", "nouvelles", "somme", "ferme", "droit", "présent", "général", "bas", "fins", "ton", "part", "avec", "pas", "personne", "tout", "avant", "pendant", "si",
+            "mon", "sa", "ma", "ta", "mes", "tes", "ses", "entre", "sur", "sous", "devant", "derrière",
+            "peu", "cesse",
+        )
+        /**
+         * Adjectives in [NEEDS_DETERMINER] that are only the noun when no noun follows: « la bonne » is the
+         * maid and « une nouvelle » is news, « la bonne date » and « une nouvelle voiture » are not.
+         */
+        /** « la plus belle », « les moins chers »: the comparative, never the noun « le plus ». */
+        private val COMPARATIVES = setOf("plus", "moins")
+        /** Words before which « le », « la », « l' », « les » is an object pronoun: « pour l'avoir fait ». */
+        private val BEFORE_INFINITIVE = setOf("de", "d", "pour", "sans", "à", "par")
+        private val AFTER_NE = setOf("pas", "plus", "jamais", "rien")
+        private val NE = setOf("ne", "n")
+        private val NEGATIONS = setOf("pas", "point", "rien", "plus", "jamais", "personne", "aucun", "aucune", "non", "ni")
+        private const val PAS_DU_TOUT = "pas-du-tout"
+        /** Stressed pronouns, which follow a preposition (« d'elle », « pour nous ») rather than come before a verb. */
+        private val STRESSED = setOf("elle", "elles", "nous", "vous", "moi", "toi", "eux")
+        private val BEFORE_STRESSED = setOf(
+            "de", "d", "à", "pour", "avec", "chez", "sans", "sur", "sous", "par", "contre", "entre", "vers", "devant", "derrière",
+            "selon", "envers", "après", "avant", "comme",
+        )
+        private val IL_ILS = setOf("il", "ils")
+        /** Adjectives whose meaning is not the passive's: « vendu » (corrupt), « recherché » (prized), « étendu » (extensive), « résolu » (resolute, where « le problème est résolu » is solved). */
+        private val OTHER_SENSE_ADJECTIVES = setOf("vendu", "arrêté", "recherché", "étendu", "suspendu", "paré", "éloigné", "résolu", "rompu")
+        private val AUXILIARY_OTHER = setOf("avoir", "être", "ayant", "étant", "eu", "été")
+        /** After a participle, words that start what it governs, so it is the verb: « le temps passé sur », « fondées sur la race ». */
+        private val AFTER_VERBAL_PARTICIPLE = setOf(
+            "à", "au", "aux", "sur", "dans", "de", "d", "du", "des", "en", "avec", "pour", "chez", "par", "contre", "vers", "sous", "entre",
+            "depuis", "pendant", "le", "la", "l", "les", "un", "une",
+        )
+        /** The words after one of [OTHER_SENSE_ADJECTIVES] that show its own sense: « résolu à partir » is resolute, « éloigné d'ici » far. */
+        private val OTHER_SENSE_BEFORE = mapOf("résolu" to setOf("à", "de", "d"), "éloigné" to setOf("de", "d"), "rompu" to setOf("à", "aux", "de", "d"))
+        /** Forms of the verbs other than « être » that an adjective follows: « il resta étonné », « elle semble fatiguée ». */
+        private val COPULAS = setOf(
+            "reste", "restes", "restent", "restait", "restaient", "resta", "restèrent", "restera", "resteront", "resterait", "rester", "resté",
+            "demeure", "demeurent", "demeurait", "demeuraient", "demeura", "demeurèrent", "demeurer",
+            "semble", "semblent", "semblait", "semblaient", "sembla", "semblèrent", "semblerait", "sembler",
+            "paraît", "paraissent", "paraissait", "paraissaient", "parut", "parurent", "paraître",
+            "devient", "deviennent", "devenait", "devenaient", "devint", "devinrent", "deviendra", "devenir", "devenu", "devenue", "devenus", "devenues",
+            // « elle se sentit perdue », « je me sens fatigué ».
+            "sens", "sent", "sentent", "sentait", "sentaient", "sentit", "sentirent", "sentira", "sentirait", "sentir",
+        )
+        private val REFLEXIVE_BEFORE_ETRE = setOf("s", "se", "m", "me", "t", "te")
+        /** Verbs whose compound tenses take « être », so « être » + participle is the verb: « elle est partie ». */
+        private val ETRE_VERBS = setOf(
+            "aller", "venir", "revenir", "devenir", "parvenir", "survenir", "intervenir", "advenir", "arriver", "partir", "repartir",
+            "entrer", "rentrer", "sortir", "ressortir", "monter", "remonter", "descendre", "redescendre", "naître", "renaître",
+            "mourir", "décéder", "tomber", "retomber", "rester", "retourner", "passer", "repasser", "apparaître",
+        )
+        private val ONE = setOf("un", "une")
+        private val TIMES = setOf(
+            "matin", "midi", "soir", "nuit", "jour", "journée", "semaine", "mois", "an", "année", "été", "automne", "hiver", "printemps",
+            "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche",
+        )
+        /** What starts a verb's object: « critique le gouvernement », « relève ses manches ». Not « des », which also is « de les ». */
+        private val OBJECT_AHEAD = setOf(
+            "le", "la", "les", "un", "une", "ce", "cet", "cette", "ces", "mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses",
+            "notre", "nos", "votre", "vos", "leur", "leurs",
+        )
+        private val UN_UNE = setOf("un", "une")
+        /** Nouns a number follows to name one of a series: « le chapitre neuf », « la page neuf ». */
+        private val NUMBERED = setOf("page", "chapitre", "numéro", "article", "acte", "scène", "tome", "volume", "chambre", "salle", "quai", "ligne", "bus")
+        /** The numbers that join « un » with « et »: « vingt et un », « soixante et une », « mille et une ». */
+        private val TAKES_ET_UN = setOf("vingt", "trente", "quarante", "cinquante", "soixante", "cent", "mille")
+        private val BRAND_NEW = setOf("tout", "flambant")
+        private val NOTHING_NEW = setOf("rien", "quoi")
+        /** Words a noun follows, never a conjugated verb: « de bois », « trois livres ». */
+        private val NOUN_FOLLOWS = setOf(
+            "de", "d", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "vingt", "cent", "mille",
+            "plusieurs", "quelques",
+        )
+        /** « après l'avoir trempé », but « après le dîner », « après le lever du jour ». */
+        private val PERFECT_AUX = setOf("avoir", "être")
+        /** Verbs followed by an infinitive (« il veut le dire »), unlike « il a pris le pouvoir ». */
+        private val BEFORE_OBJECT_INFINITIVE = setOf(
+            "vouloir", "pouvoir", "devoir", "savoir", "aller", "venir", "falloir", "faire", "laisser",
+            "aimer", "préférer", "oser", "espérer", "sembler", "croire", "penser",
+        )
+        /** Words in [NEEDS_DETERMINER] that are also the noun after these: « de droit », « d'autre part », « un petit somme ». */
+        private val NOUN_AFTER = mapOf(
+            "droit" to setOf("de", "d", "même"),
+            "part" to setOf("autre"),
+            "bas" to setOf("en"),
+            "somme" to setOf("petit", "bon"),
+            // « des cheveux d'or », « une bague en or »: gold. « Or, … » starting a clause is the linking word.
+            "or" to setOf("de", "d", "en"),
+            // « en été », « en car »: the season and the coach, never « été » the participle or « car » because.
+            "été" to setOf("en"),
+            "car" to setOf("en"),
+            // « cinq sous la page »: coins, not « under ».
+            "sous" to setOf("deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "vingt", "cent", "mille", "quelques"),
+            // « sans cesse »: without a pause. « il cesse de parler » is the verb.
+            "cesse" to setOf("sans"),
+            // « un tout petit peu »: a little.
+            "peu" to setOf("petit"),
+        )
+        private val ADJECTIVE_BEFORE_NOUN = setOf("bonne", "nouvelle", "nouvelles", "seconde")
+        /** Adjectives that are adverbs before a small word: « juste une remarque », « juste à l'heure ». */
+        private val ADVERB_BEFORE_GRAMMAR = setOf("juste")
+        /** What « vit » is followed by when it is « vivre »: « il vit à Paris », « elle vit seule ». */
+        private val AFTER_LIVES = setOf(
+            "à", "au", "aux", "en", "dans", "chez", "ici", "là", "seul", "seule", "simplement", "encore", "toujours", "loin", "près", "depuis",
+        )
+        /** After one of these, a definite article starts what « vit » saw: « il vit encore la mer », « il vit là le danger ». */
+        private val ADVERBS_AFTER_LIVES = setOf("ici", "là", "encore", "toujours")
+        private val DEFINITE_ARTICLES = setOf("le", "la", "l", "les")
+        /** What starts the thing seen further on: « il vit dans ses yeux une grande peur », « vit dans l'ombre deux oreilles ». */
+        private val SEEN_START = setOf(
+            "un", "une", "quelque", "quelques", "plusieurs", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix",
+        )
+        /** After a preposition the words still say where or with whom: « elle vit à Paris avec une amie ». */
+        private val PLACE_PREPOSITIONS = setOf(
+            "à", "au", "aux", "de", "d", "du", "des", "dans", "en", "chez", "avec", "pour", "sur", "sous", "par", "vers", "depuis",
+            "entre", "contre", "sans", "pendant", "parmi", "selon", "après", "avant", "dès", "jusqu", "malgré", "devant", "derrière",
+        )
+        /** Words that end the clause of « vit » or open another one. */
+        private val CLAUSE_STARTERS = setOf("qui", "que", "qu", "et", "mais", "ou", "où", "quand", "si", "comme", "car", "dont", "lorsque", "lorsqu", "puis")
+        /** An object right before « vit »: « il le vit en rêve », « elle nous vit dans le jardin ». */
+        private val OBJECT_BEFORE_VERB = setOf("le", "la", "l", "les", "me", "m", "te", "t", "nous", "vous")
+        /** Pronouns that come right before a verb: « elle aide », « je ne puis », « ça m'inquiète ». */
+        private val BEFORE_VERB = setOf(
+            "je", "j", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles",
+            "ne", "n", "me", "m", "te", "t", "se", "s", "lui", "y",
+        )
+        /** Adverbs that can sit inside a compound tense: « elle était déjà arrivée », « il n'est pas parti ». */
+        private val INSIDE_COMPOUND = setOf(
+            "pas", "plus", "jamais", "déjà", "bien", "enfin", "toujours", "encore", "vraiment", "aussi", "tout", "presque",
+            "point", "guère", "bientôt", "peu", "très", "tous", "toutes", "toute", "peut-être",
+        )
+        /** Words never taken from the decks on their own: « a » is « il a », never the letter. Grammar words still count. */
+        private val NEVER_ALONE = setOf("a", "y", "en", "ou", "où", "à", "de", "du", "des", "le", "la", "les", "un", "une")
+        /**
+         * Words that put a noun after them. « de » is left out: before « son » or « rien » it is the
+         * preposition (« de son livre », « de rien »), and it rarely comes before these nouns otherwise.
+         */
+        private val DETERMINERS = setOf(
+            "le", "la", "l", "les", "un", "une", "des", "du", "ce", "cet", "cette", "ces",
+            "mon", "ton", "son", "ma", "ta", "sa", "mes", "tes", "ses", "notre", "votre", "leur", "nos", "vos", "leurs",
+            "au", "aux", "quel", "quelle", "quels", "quelles", "chaque",
+            "aucun", "aucune", "quelque", "quelques", "plusieurs",
+        )
+        /** Adjectives that go before their noun, so a determiner still counts across them. */
+        private val PRENOMINAL = setOf(
+            "bon", "bonne", "bons", "bonnes", "meilleur", "meilleure", "meilleurs", "meilleures", "petit", "petite", "petits", "petites",
+            "grand", "grande", "grands", "grandes", "beau", "bel", "belle", "beaux", "belles", "nouveau", "nouvel", "nouvelle", "nouveaux",
+            "vieux", "vieil", "vieille", "vieilles", "jeune", "jeunes", "joli", "jolie", "jolis", "jolies", "gros", "grosse", "grosses",
+            "mauvais", "mauvaise", "mauvaises", "premier", "première", "premiers", "premières", "dernier", "dernière", "derniers", "dernières",
+            "même", "mêmes", "seul", "seule", "seuls", "seules", "propre", "propres", "moindre", "moindres",
+        )
+        private val AND_OR = setOf("et", "ou")
+        private val DEGREE = setOf("plus", "moins", "aussi", "si", "très", "trop", "assez", "tellement", "fort", "peu")
+        private val PARTICIPLE_ENDING = Regex("""ée?s?$""")
+        /** Verbs that follow an adjective used as a noun: « le premier est », « la seule vient ». */
+        private val VERB_AFTER_NOMINAL = setOf("est", "a", "fait", "dit", "suit", "tient", "vient", "sent", "pense", "sort", "vit", "était", "avait")
+        /** Verbs after « ce » that make it the pronoun: « ce sont », « ce doit être ». */
+        private val CE_VERBS = setOf(
+            "suis", "es", "est", "sommes", "êtes", "sont", "était", "étaient", "fut", "furent", "sera", "seront", "serait", "seraient",
+            "soit", "soient", "doit", "devait", "devrait", "peut", "pouvait", "pourrait", "semble", "semblait",
+        )
+        /** Pronouns that follow other pronouns (« il s'est », « je le lui ai »): never read as a verb. */
+        private val PRONOUNS = BEFORE_VERB + OBJECT_OR_ARTICLE + setOf("y", "en", "lui", "leur")
+        /** What comes before « le », « la », « l' », « les », or « leur » when it is an object pronoun: « je la porte ». */
+        private val BEFORE_OBJECT = setOf(
+            "je", "j", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "ne", "n", "me", "m", "te", "t", "se", "s",
+        )
+        private val ETRE_OTHER = setOf("être", "été", "étant", "sois", "soit", "soyons", "soyez", "soient", "serais", "serait", "seraient")
+        /** « après être arrivée », « tout en étant fatiguée », « pour avoir dit », « ayant fini »: auxiliaries that aren't conjugated. */
+        private val AVOIR_NOT_CONJUGATED = setOf("avoir", "ayant")
+        private val AUX_NOT_CONJUGATED = AVOIR_NOT_CONJUGATED + setOf("être", "étant")
+        private val SUBJECT_PRONOUNS = setOf("je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "ce")
+        /** Stressed pronouns that « même » follows as « -self »: « lui même », « nous même ». */
+        private val SELF_PRONOUNS = setOf("moi", "toi", "soi", "lui", "elle", "nous", "vous", "eux", "elles")
+        /** What follows « entre » when it is « entrer »: « il entre dans la salle », « entre au collège ». */
+        private val ENTERS = setOf("dans", "au", "aux", "en", "chez")
+        /** Prepositions an infinitive follows with no determiner: « sans souper », « pour dîner », « invité à dîner ». */
+        private val INFINITIVE_AFTER = setOf("sans", "pour", "à")
+        private val THAT = setOf("que", "qu")
+        private val ARTICLES = setOf("le", "la", "l", "les", "un", "une")
+        /** Object pronouns between « en » and a word in -ant: « en la prenant », « en lui parlant ». */
+        private val GERUND_PRONOUNS = setOf("le", "la", "l", "les", "lui", "leur", "me", "m", "te", "t", "se", "s", "nous", "vous", "y", "en")
+    }
+}

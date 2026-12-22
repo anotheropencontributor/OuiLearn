@@ -176,6 +176,10 @@ Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later
 
 `Notes` (data) saves the note on a word and the free notes. Deleting one returns what `undo` needs to put it back, and so does `OwnCards.delete`, which takes a card's note with it.
 
+`NoteDrafts` holds the free notes that are open in an editor, one `NoteDraft` for each however many places show it. Every change is saved at once, one save after the other, and while a save runs or waits only the newest text waits behind it. A draft that a restore or another save has overtaken takes the new text when the learner has changed nothing, and keeps theirs otherwise. `AppData` waits for the drafts before it closes the database.
+
+The ID of a kept sentence or verb is made from its page and the French (`keptNoteId`). It is the same on every device, so keeping one twice makes one note.
+
 ### Two texts of one note
 
 A backup can hold another text of a note than the device it is restored on, and either can be the newer one. `NoteMerge` (core) decides, by the time each text was written (`updatedAt`) and the times of the earlier texts it grew from (`versions`):
@@ -213,7 +217,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Card state (`cards.state`, `reviews.stateBefore`, backups) | `New`, `Learning`, `Review`, `Relearning` |
 | Flag (`cards.flag`, backups) | `None`, `Shaky`, `Mastered`, `Ignored` |
 | Direction | `Recognition`, `Production`, and `Listening` in the database; `fr_en`, `en_fr`, and `audio_fr` in backups |
-| Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written` and `Kept` |
+| Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written`, `Kept`, and `Pasted` |
 | What a free note is linked to (`note_links.kind`, backups) | The names of `NoteLinkKind`: `Lesson`, `Reading`, `Situation`, `Mistake`, `Entry`, and `Tense`. The target of a `Tense` is a name of `VerbTense` |
 | Rating (`reviews.rating`, backups) | 1 Again, 2 Hard, 3 Good, 4 Easy |
 | Level, type, region, and gender (`entries` columns, settings) | The Kotlin names, such as `B2`, `Word`, `Quebec`, `Feminine` |
@@ -289,7 +293,7 @@ A **lesson** has `id`, `correct` and `total` (the best run), `runs`, `lastRun`, 
 A **free note** has these fields:
 
 - `id`, `title`, and `text`
-- `kind`: `Written`, or `Kept` for a sentence or a verb the learner kept, with the French as its title
+- `kind`: `Written`, `Kept` for a sentence or a verb the learner kept, with the French as its title, or `Pasted` for a text shared from another app
 - `createdAt` and `updatedAt`, which are times
 - `versions`: the times of the earlier texts it grew from, as far as they have been in a backup
 - `links`: each with a `kind` and a `targetId`
@@ -352,6 +356,8 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `IdUpdaterTest` (app) | Progress moves from renamed IDs, chains included, and merges as above |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `NoteMergeTest` (core) | Every row of the table for notes, and three devices that write and restore in any order: none loses a text, and none has one twice |
+| `NoteDraftsTest` (data) | What is typed while a save fails, or just before the note closes, is saved, and two editors of one note agree |
+| `MyNotesTest` (desktop) | A note written beside a lesson, on a word, or just before the app closes is there again, and Undo brings back one that was emptied |
 | `NotesTest` (data) | Free notes and notes on words are saved, deleted, and put back, and the notes of a backup are taken and taken back |
 | `DatabaseUpgradeTest` (data) | A database from an earlier version opens on the desktop's driver with its progress, and one that can't be updated on a full disk stays as it was |
 | `BackupFormatTest` (core) | Backups from every version load, also behind a byte-order mark, and so do the encrypted layout and gzipped and compressed backups. Newer fields are skipped, and a newer format is refused |

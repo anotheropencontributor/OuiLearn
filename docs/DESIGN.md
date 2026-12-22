@@ -273,7 +273,13 @@ A card shows the learner's own region first. When a word belongs to the other re
 
 ### Personal notes
 
-Any card, bundled or custom, can hold a note of the learner's own. Notes live in their own table, are shown on the back of the card, and go into backups. Deck updates never touch them.
+Any card, bundled or custom, can hold a note of the learner's own, shown on the back of the card. A learner also writes things that belong to no single word: a rule from a class, a question to ask, a sentence they heard. Those are free notes, and both kinds are in one list, since a learner looks for what they wrote and not for where they wrote it.
+
+The app is often used beside a class or a book, so a note opens next to the page it is about and stays open on the next one. The words in it work as they do everywhere else: put the cursor on one to see what it means and add it to the cards. Nothing opens over the text while it is written, and lines in English are left alone.
+
+A note is the one thing in the app that can't be made again by studying. It is saved with every letter, there is no Save button to forget, and whatever empties or deletes one can be undone. Updates of the decks and lessons never touch notes, and restoring a backup adds to them.
+
+Yellow is the colour of what the learner keeps: notes, the sentences they missed, and a verb or a phrase worth remembering. It is never a button or a warning.
 
 ### Progress and the picture to share
 

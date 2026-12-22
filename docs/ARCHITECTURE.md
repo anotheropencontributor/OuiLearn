@@ -159,6 +159,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Topics](FEATURES.md#topics) | `ui/topics` |
 | [Tapping words](FEATURES.md#tapping-words) | `core/text/WordMarker.kt`, `ui/components/Words.kt` |
 | [Links and info](FEATURES.md#links-and-info) | `ui/components/Links.kt` |
+| [My notes](FEATURES.md#my-notes) | `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt` |
 | [Browse](FEATURES.md#browse) | `ui/browse`, `core/text/BrowseSearch.kt` |
 | [Search](FEATURES.md#search) | `ui/search`, `core/search` |
 | [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `ui/routine` |

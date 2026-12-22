@@ -24,6 +24,11 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - One search finds words, lessons, grammar, practice, situations, and texts. Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts.
 - Topics are tiles, and each topic has a page with its words, a **Practise** button, and the way to put it in focus.
 
+### My notes
+
+- Write notes beside a lesson, a text, a situation, a common mistake, or a word. They save as you type and are all in **My notes**, on Today and in Browse, with the notes you already had on words. Put the cursor on a French word to see what it means and add it to your cards.
+- A pin keeps a sentence you missed, a verb, or a phrase in My notes. On Android, a longer text shared from another app can become a note. Notes from a backup can be added to yours without changing anything else.
+
 ### Words you know and Progress
 
 - The levels on Progress, lessons, and Browse now agree on which words you know: those past their first steps, and those marked **I know it**. A word you have only started, or marked **Not sure**, no longer counts, so some numbers are lower than before. Nothing was removed. A new long-term goal counts words known.

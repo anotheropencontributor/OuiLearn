@@ -9,10 +9,10 @@ Code: `ui/today`, `core/today/TodayTiles.kt`, `core/lessons/NextStep.kt`, `data/
 - `studyState` picks what the study panel says (`StudyState`): the first words, cards ready, goal reached, back from a break ([STUDYING.md](STUDYING.md#after-a-break)), new cards paused, daily maximum reached, cards still in their steps, nothing left to start, or done. While there are cards to study, Enter starts them.
 - A pale button beside **Study** starts today's new cards alone (`StudyMode.NewOnly`), those that wait included (`TodayProgress.newAlone`). Once they are done it has up to five more (`newMore`). It isn't there on the first day, or when there are no reviews and **Study** has the same cards. After a break the panel has three buttons, on one line where they fit.
 - `CardPace` gives the time for the day's cards. It is the median time a card took in a day, for new cards and reviews apart, over the last weeks. The answers of fewer than three days give no time, and ten minutes or more is rounded to five.
-- `todaySteps` picks **Next for you**: the question whether new words should wait after a break, or two weeks later whether they should come back, then an offer to move up, then what the learner picked that day, then a lesson or text left unfinished, then a lesson or text that fits. On the first day back from a break, an unread text of two minutes or less at the learner's level comes before that last one. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`). On a wide window an unfinished lesson or text stands under **Continue** instead. Nothing done or read counts as unfinished, and nothing is named twice. An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks, as with texts (`ReadingPositions`). One opened from a wrong answer in Conjugation, to read its rule, doesn't count. The one left on the later day comes first. Once every short text is read they come round again, apart from those finished that day. On a wide window and an upright tablet, a text shows its first lines there, as many as fit, cut after a whole word.
+- `todaySteps` picks **Next for you**: the question whether new words should wait after a break, or two weeks later whether they should come back, then an offer to move up, then what the learner picked that day, then a lesson or text left unfinished, then a lesson or text that fits. On the first day back from a break, an unread text of two minutes or less at the learner's level comes before that last one. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`). On a wide window an unfinished lesson or text stands under **Continue** instead. Nothing done or read counts as unfinished, and nothing is named twice. An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks, as with texts (`ReadingPositions`). One opened from a wrong answer in Conjugation or from a note, to read its rule again, doesn't count. The one left on the later day comes first. Once every short text is read they come round again, apart from those finished that day. On a wide window and an upright tablet, a text shows its first lines there, as many as fit, cut after a whole word.
 - **Something else** offers a lesson, a text, and a drill, with what is unfinished first. What was picked there is kept in `LastActivityStore` with its study day, on the device only.
 - The page for the first days shows while `Settings.firstDays` is on (key `first_days`), for the first six study days or until ten lessons, texts, and rounds of practice are done. Setup turns it on, so a learner who updates never sees it. On a wide window it also has up to eight of the words learned last (`StatsRepository.learned`).
-- The tiles are in `Settings.todayTiles` (key `today_tiles`), as names of `TodayTile` in order. While that is empty, `TodayTiles.forLevel` picks them: four on a phone, eight on a wide window. A name that this version doesn't know isn't shown, and is kept for a version that does.
+- The tiles are in `Settings.todayTiles` (key `today_tiles`), as names of `TodayTile` in order. While that is empty, `TodayTiles.forLevel` picks them: four on a phone, eight on a wide window. My notes is the fourth. A name that this version doesn't know isn't shown, and is kept for a version that does.
 - `TileBoard` moves the tiles. A drag saves the order when the tile is dropped. Each tile can also be moved one place earlier or later, or taken off, through its actions in a screen reader and a menu for the keyboard and the right mouse button. Back, or a tap beside the tiles, ends it. A swipe doesn't change tabs meanwhile.
 - When a tile's name would need a second line, at a large text size, the tiles become rows.
 
@@ -208,7 +208,26 @@ The page leads with the word, its meaning, and **Add to my cards**, or how its c
 - A sentence shows only when the word finder reads the word there as this card and as nothing else.
 - The sentences are for the page. They never become part of a card. A word of the learner's own that is in no lesson or text has a button to write a sentence for it instead.
 - The learner's note, once there is one, stands above the sentences. Without one, **Add a note** opens the field in place. **Reviews** says when the last one was, and opens each card's figures.
-- A card of the learner's own has the tag **My card**, and is one of their cards from the start.
+- That note saves itself half a second after the last letter, and when the page is left. Under it are the free notes the word was added from, then those written beside its page.
+- A card of the learner's own has the tag **My card**, and is one of their cards from the start. Deleting it can be undone, with its note.
+
+### My notes
+
+Code: `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt`.
+
+Everything the learner wrote is in one list (`NotesScreen`, `NotesRoute`), last changed first: notes on words, sentences and verbs kept with a pin, texts pasted from elsewhere, and free notes. It is reached from Today, Browse, and the search. How notes are saved and joined is in [DATA.md](DATA.md#notes).
+
+- `WriteNoteButton` is in the bar of a lesson, a text, a situation, a mistake, and a word. It opens the note written that study day, or a new one named with the date. The page goes with the note once something is written beside it, and shows the note at its end (`NotesOnPage`).
+- `NoteFrame` decides where the note opens (`notePlace`). On a page of at least 940 dp it stands beside it, on the side away from the tabs, in the overview's place. On a tablet held upright it covers the lower half. Anywhere else, and where large text leaves too little room, it has its own page. `OpenNotes` holds the one that is open, so it stays from page to page.
+- `NoteDraft` saves every letter in the app's scope, through `ProgressWriter`. A note open in two places is one draft. So a page with a note never asks before it is left. While a save fails, the text stays and the line under the title says that it isn't saved yet.
+- A new note is made with the first thing written in it. One left empty goes when it is closed, unless the learner named it, and Undo brings back what it held.
+- `NoteWords` (core) finds the French word at the cursor, or the words selected. In a line that is clearly English it finds nothing until something is selected. A word that isn't in the decks as typed is tried without its accents, and shown with a question mark. The line at the foot of the note is silent for a screen reader until the learner goes to it.
+- A word added from there is recorded in `note_words`. **Practise these** asks those words as free practice.
+- `PinButton` is on the yellow panels: missed sentences, the sentences of a lesson joined at its end, the verb on Conjugation's first page, and the phrases of the day. The note's ID comes from the page and the French (`keptNoteId`), so a second press finds it again and takes it out.
+- Someone whose tiles on Today are their own is offered one for My notes after their first note, once (`Settings.notesTileOffered`, key `notes_tile_offered`).
+- **Take notes from a backup** is in the menu of My notes and in Settings (`TakeNotesViewModel`). It says what would come before anything does, and Undo stays until the page closes.
+- The letters with accents, and « and », show while the cursor is in the note. Tab goes on from the text to the line with the word and then to the letters, and Esc leaves the note for the page beside it.
+- A note holds up to 40,000 characters. More than that isn't put in, and the page says so.
 
 ### Links and info
 
@@ -231,7 +250,7 @@ The chips that join screens, and the info sheets.
 
 Code: `ui/browse`, `core/text/BrowseSearch.kt`.
 
-The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, the words that keep slipping, and the ways to look something up: topics, grammar, situations, level, and all words.
+The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, My notes, the words that keep slipping, and the ways to look something up: topics, grammar, situations, level, and all words.
 
 - The counts come from `StatsRepository.wordCounts`, one query. Each opens the word list on the filter in `WordGroup`, and `BrowseSortTest` checks that the list holds as many words as the count.
 - **Still slipping** shows the first of Progress's hardest words: six as buttons on a phone, or eight with their meanings on a wide page.
@@ -263,6 +282,7 @@ One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the 
 - Words come from the word list's own search (`BrowseViewModel`), so both find the same ones in the same order. The page shows the first five, with a link to the rest in the word list.
 - `ContentSearch` finds what ships with the app: grammar points, lessons, practice, situations, texts, and pages such as Settings. It goes by names in both languages (`NameSearch`), a text by its author too, and a lesson or a common mistake by the names of its grammar point. One or two letters find only words and grammar.
 - `SearchPlace` lists the pages and trainers it can find, with their other names. `PlaceLook` gives each an icon, a title, and what it opens, and `PlaceLookTest` checks that every one has a page.
+- The learner's notes are found by any word in their title or text, with or without accents (`NoteSearch`).
 - A group with no result isn't shown. When nothing is found at all, the page offers to make the text the learner's own card.
 
 ### Routine
@@ -584,6 +604,7 @@ Code: `Launch.kt` in the app and in `ui`, `Shortcuts.kt` in the app.
 
 - `OuiLearnActivity` accepts selected text (`ACTION_PROCESS_TEXT`, the "OuiLearn" entry in Android's text-selection menu) and shared text (`ACTION_SEND`).
 - `Launch.from` turns the intent into a request. The selection is cut to its first line, stripped of quotes and punctuation, and kept under 80 characters. A shared link opens an empty search.
+- A shared text of several lines, or of more than 80 characters, isn't looked up. `KeepTextDialog` offers to make a note of it (`Launch.Keep`), named with its first line if that is short. The address a browser puts under a shared text is left out.
 - The nav host opens the request once setup is done, and drops one that comes during setup. The reminder and the widget's own surface send `Launch.Today`, which opens Today. A look-up opens Browse on its own screen (`LookUpRoute`) with the search filled in. When nothing matches, it offers to make the text the learner's own card.
 - A request is handled once: not again after rotation, nor when Android reopens the app from Recents with the same intent.
 - The launcher opens the activity through one of three activity aliases, one per choice under **App icon** in Settings. `AndroidLauncherIcons` enables one and disables the others. The default keeps the activity's old name, `.MainActivity`, so existing home-screen icons still work.

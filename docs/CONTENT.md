@@ -235,12 +235,12 @@ Built by `python3 tools/build_lessons.py VERSION` from the Python files in `tool
 
 The app shows multiple-choice answers in a shuffled order, different on each try, so the order in the file doesn't matter. Every exercise needs a `why`, shown after each answer, that says why the answer is right and, for multiple choice, what is wrong with the others. The build script checks that the words exist in the decks (hand-written entries are preferred over the frequency list), that choices contain the answer, that a gap has exactly one blank, and the France-style spacing. `LessonsTest` checks the rest: at least ten lessons per level, and in each lesson twelve examples, seven exercises, a four-line dialogue, and every exercise type.
 
-`tools/lessons/related.py` links every lesson to the situations and common mistakes on the same point, and the build fails on a lesson missing from it. `tools/lessons/order.py` lists the lessons each one builds on, which the suggestions wait for. Each of those must come earlier in the library.
+`tools/lessons/related.py` links every lesson to the situations and common mistakes on the same point, and the build fails on a lesson missing from it. `tools/lessons/order.py` lists the lessons each one builds on, which the suggestions wait for, from *a1-greetings* on: counting comes before prices and the time, and « le » and « un » before the family. Each of those must come earlier in the library.
 
 `tools/lessons/practice.py` lists where else a lesson can be practised, written to the lesson's `practice` and `teaches`. The lesson page shows the first as a **Practise it** row of links, all of them practice beside FSRS:
 
 - `TENSES` opens Conjugation with those tenses for that visit, and leaves the learner's own tenses as they were.
-- `GENDER` opens a round of Le or la.
+- `GENDER` opens a round of Le or la, for a lesson whose words follow the noun's gender.
 - `PHRASES` names expression, construction, and linking-word cards by their exact term in `core.json`. The build sorts them by trainer, and that trainer asks them first. A trainer needs at least three (`MIN_PHRASES`), or the build fails.
 - `TOPICS` names topics whose words go with the lesson.
 
@@ -403,6 +403,10 @@ python3 tools/build_homophones.py Lexique4.15.txt
 ```
 
 Only single words with one pronunciation for their part of speech are listed. Only sound-alikes that are deck headwords and common enough to be a fair guess are listed (*vert*, *verre*, *vers*, *ver*). Forms of the word itself, in its own part of speech, are left out. *court* counts for *cours*, though Lexique also lists *cours* as a form of a verb. A deck word is named only when its own card, in its part of speech, is said that way. *sens* the noun isn't said like *sang*, though *je sens* is, so it is only an accepted spelling. An `unlisted` card is never named. Where none can be named (*vis* the screw for *vie*), the entry has only `forms`. The card then names nothing, and dictation still counts *vit* as heard right. A spelling counts as common enough from 0.05 occurrences per million words when it is a form of a deck word, and from 1 per million otherwise. A deck word said that way and a grammar word always count. A spelling said that way less than one time in ten is left out (*content* is no spelling of *compte*, though *ils content* sounds like it). `SAID` in the script corrects the pronunciations Lexique has wrong (*comics*, *truck*, *designer*, *gaieté*, *ale*), or writes in two ways for words that sound the same (*cession* and *session*). `FOREIGN` leaves out English words from its film subtitles (*call*). Each entry has `like`, the deck words, and `forms`, other spellings of the same sound (*verts*). For a noun, `bare` repeats those that are never nouns (*marcher* for *marché*). Listening cards say a noun with its article unless the learner turned articles off, and nothing in `bare` can follow one, so with the article they are a near miss and the card doesn't mention them. The listening card shows that another word sounds the same and its part of speech, so the learner can tell which one is meant.
+
+### differences.json
+
+What tells words with the same English apart, in one or two sentences, for a learner who types one for the other. Edit it by hand. Each line has the ids of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this). Words in a line count as mixed up, so typing one for the other is a near miss, not another right answer. `either` gives the exceptions, for each card the others that say the same in most sentences (*endroit* and *lieu*), spelled as they are typed: those count as right, and the line still shows. Words that need no line, such as *débuter* and *commencer*, don't belong here. Check the difference in a dictionary or on the OQLF's site first.
 
 ## Data sources
 

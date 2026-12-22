@@ -12,9 +12,12 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - On a verb's page, the English under each form is a meaning of the verb as it is written: « j'assieds » reads "I seat", not "I sit down". Conjugation can now ask reflexive verbs such as « se cabrer ».
 - New word cards for « meilleur » (better), « info », and « diapo ».
 - New word cards for the numbers: « un » to « vingt », the tens up to « quatre-vingt-dix », « cent », and « mille », with notes on how they are said and written. They are in the Dates, numbers and measures topic and the Numbers and prices lesson, and a typed English answer can use digits, such as 2 for « deux ». Listening cards say which numbers sound like other words, such as « vingt » and « vin ». If you had already added a number as a card of your own, that card and its progress stay, and the new card is separate. You can delete yours, or mark the new one **I know it**.
-- A new A1 learner meets the first phrases and the numbers in turn: « bonjour », « un », « merci », « deux ». The numbers come in counting order.
+- A new A1 learner meets the first phrases and the numbers in turn: « bonjour », « un », « merci », « deux ». The numbers come in counting order. These first cards now come before the common words such as « être », and new words keep coming even at one new card a day.
 - A new B1 lesson, Talk about amounts and figures, covers big numbers, rough amounts such as « une vingtaine », fractions, percentages, and ordinals, and how France and Québec write them. A new card and a common mistake explain that the English billion is « un milliard », and « trente-sous » (a quarter) joins the Québec money words. Words for rough amounts, « virgule », « tiers », and « pourcentage » now come at more sensible levels.
 - The lessons Ask the time and Days and plans teach more: minutes past and to, « midi et demi », the 24-hour clock in speech, saying the date (« le lundi 21 décembre », « le premier mai »), and years.
+- A new A1 lesson, Count to sixty, comes before prices, ages, and the time.
+- The A1 lessons are suggested in an order where each builds on the ones before: « le » and « un » before the family and the café, « au » and « du » before directions. At the end of a level, the suggestions carry on into the next one.
+- A passed lesson ends with its next step: practice on the same point, then the lesson that suits you best. More lessons have such practice, in Le or la, Conjugation, or a trainer that asks the lesson's phrases.
 - A new A2 lesson, Read timetables and write dates, covers written times such as « 19 h 30 », opening hours, public holidays, and how France and Québec write dates in figures (21/12/2026 and 2026-12-21).
 - New cards for « et quart », « et demie », « moins le quart », « quart d'heure », « être à l'heure », « jour férié », and « heure avancée » (Québec's word for summer time), and five common mistakes about times and dates, such as « c'est trois heures ».
 - Written times such as « 19 h 30 » stay on one line.
@@ -39,7 +42,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 ### Studying and practice
 
 - Every drill, lesson, and trainer now answers in the same place: a panel at the foot of the page with a tick or a cross, the right answer, the reason, and **Next**, which no longer moves. The right choice is ticked and a wrong one crossed, so nothing depends on colour. The line at the top shows how far the round is in the same way everywhere.
-- The end of a lesson, a drill, or a round lists what you missed, with the right answer. Lessons and Common mistakes give the reason too. After a weak lesson, **Practise again** comes first. After a good one, the next lesson does, with the links to go further.
+- The end of a lesson, a drill, or a round lists what you missed, with the right answer. Lessons and Common mistakes give the reason too. After a weak lesson, **Practise again** comes first. After a good one, what to do next does.
 - On a phone, a lesson you haven't practised yet has its **Practise** button at the end, after the explanations and before the links to go further. Once you've practised it, the button is at the top too.
 - A study session ends on the new words you met and the ones that slipped. Tap one to open its page.
 - On a phone, the study card has one line above it: how far you are, Undo, and the ⋮ menu. The menu now holds the choice between all cards, reviews, and new cards, and **Type the answers**. A word you have never studied says **New word**, and what it means is centred under it. A card from English to French no longer repeats the meanings it asked with.
@@ -48,8 +51,18 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Each mark has one name: **I know it** (was Mastered), **Not sure** (was Shaky), and **Ignored**, with **Don't show again** as the action. Sorting easier words uses the same names, and **Fill in the gaps** on Today is now called **Easier words**, like the page it opens. Your marks stay as they were.
 - The sheet for a tapped word starts with what it means in that text.
 
+### Your level
+
+- Once you've started most of the words of your level, Today and the Lessons tab offer to move up. Your progress stays, and words you haven't met yet still come up.
+- If you know the easier words straight away, Today offers to mark the rest of that level as known. You see the list first and can untick any you want to learn.
+- Easier words now start just below your level, with the least common ones, instead of with « être » and « bonjour ».
+- An easier word mixed into a review has a new **I know it** button. One you didn't know comes back in both directions.
+- Today suggests a text from the next level once you've read all of yours.
+
 ### Typed answers
 
+- A French word that only shares its English with the card's is no longer called "That works too". Typing « temps » for « fois » says it is another word and what it means. For about 160 pairs that are easy to mix up, such as « an » and « année » or « savoir » and « connaître », a line says how they differ. The same line is under **Easily mixed up** on the word's card and page.
+- A wrong French answer that is another word in the app now shows what that word means.
 - An answer or a search copied from a PDF or another app now counts as it reads. An accent that came apart from its letter, a curly or other apostrophe, a space after « j' », a no-break or thin space, or a character that shows nothing no longer makes a right answer wrong or a word hard to find. This holds when studying, in Conjugation, the phrase trainers, lessons, and Common mistakes, and in Browse. A card of your own made from such text is saved with its accents joined to their letters, and search finds the ones you already have.
 - Lessons and Common mistakes now follow **Strict accents**, as their info sheets said. There and in the trainers, an accent counts as it does when studying: « ou » for « où » and « a » for « à » are wrong, since each is another word, and « oe » for « œ » is fine even with strict accents. **Count it as right** is there for an answer you know was right.
 - Two or more of a card's meanings typed at once, such as "house, home", are right when each one is. They were marked wrong when the card lists them as separate meanings.

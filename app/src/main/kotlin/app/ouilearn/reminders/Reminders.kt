@@ -37,6 +37,8 @@ import app.ouilearn.R
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.AutoBackup
 import app.ouilearn.data.AutoBackupSchedule
+import app.ouilearn.data.ReminderSchedule
+import app.ouilearn.data.ReminderSchedule.Says
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.wrap
@@ -66,12 +68,7 @@ object Reminders {
             work.cancelAllWorkByTag(SLOT_TAG)
             return
         }
-        val desired = settings.reminderTimes
-            .map { it.coerceIn(0, 24 * 60 - 1) }
-            .distinct()
-            .sorted()
-            .take(5)
-            .ifEmpty { listOf(settings.reminderMinutes.coerceIn(0, 24 * 60 - 1)) }
+        val desired = ReminderSchedule.times(settings)
         val desiredTags = desired.map { "time-$it" }.toSet()
         val existing = runCatching { work.getWorkInfosByTag(SLOT_TAG).get() }.getOrNull().orEmpty()
         existing.filter { !it.state.isFinished && it.tags.none { tag -> tag in desiredTags } }
@@ -153,30 +150,18 @@ object Reminders {
     fun canNotify(context: Context) = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
-    fun show(appContext: Context, due: Int, remainingGoal: Int) {
-        val context = AppLanguage.wrap(appContext)
-        val text = if (due > 0) {
-            context.resources.getQuantityString(R.plurals.reminder_due, due, due)
-        } else {
-            context.resources.getQuantityString(R.plurals.reminder_goal, remainingGoal, remainingGoal)
-        }
-        showText(appContext, text)
-    }
-
-    /** A reminder that lists what is left of today's routine, such as "Le or la: 15, Conjugation: 20". */
-    fun showRoutine(appContext: Context, left: List<Pair<RoutineKind, Int>>) {
-        if (left.isEmpty()) return
-        val context = AppLanguage.wrap(appContext)
-        val items = left.joinToString(", ") { (kind, n) ->
-            context.getString(R.string.routine_reminder_item, context.getString(kindName(kind)), n)
-        }
-        showText(appContext, context.getString(R.string.routine_reminder_left, items))
-    }
-
-    private fun showText(appContext: Context, text: String) {
+    fun show(appContext: Context, says: Says) {
         // The application context keeps the language it started with; read the current choice.
         val context = AppLanguage.wrap(appContext)
         if (!canNotify(context)) return
+        val text = when (says) {
+            is Says.RoutineLeft -> {
+                val items = says.items.joinToString(", ") { context.getString(R.string.routine_reminder_item, context.getString(kindName(it.item.kind)), it.left) }
+                context.getString(R.string.routine_reminder_left, items)
+            }
+            is Says.Due -> context.resources.getQuantityString(R.plurals.reminder_due, says.cards, says.cards)
+            is Says.Goal -> context.resources.getQuantityString(R.plurals.reminder_goal, says.left, says.left)
+        }
         val intent = PendingIntent.getActivity(
             context,
             0,
@@ -212,21 +197,8 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
         TodayWidget.refreshNow(applicationContext)
         val settings = container.settings.current()
         if (!settings.remindersEnabled) return Result.success()
-        val routine = settings.routine
-        if (routine.enabled) {
-            // With a routine, the reminder says what is left of it, and stays quiet on rest days if asked.
-            val today = container.routine.now() ?: return Result.success()
-            if (!today.status.routineDay && routine.remindOnRoutineDaysOnly) return Result.success()
-            if (today.status.routineDay) {
-                Reminders.showRoutine(applicationContext, today.status.remaining.map { it.item.kind to it.left })
-                return Result.success()
-            }
-        }
-        val progress = container.stats.today().first()
-        val remaining = settings.dailyGoal - progress.reviewedToday
-        if (remaining > 0 && (progress.dueNow > 0 || progress.newAvailable > 0)) {
-            Reminders.show(applicationContext, progress.dueNow, remaining)
-        }
+        val today = if (settings.routine.enabled) container.routine.now() else null
+        ReminderSchedule.saysNow(settings, today, container.stats.today().first())?.let { Reminders.show(applicationContext, it) }
         return Result.success()
     }
 }

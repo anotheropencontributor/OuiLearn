@@ -12,6 +12,8 @@
 package app.ouilearn.desktop
 
 import app.ouilearn.data.AutoBackupSchedule
+import app.ouilearn.data.ReminderSchedule
+import app.ouilearn.data.ReminderSchedule.Says
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.reminder_due
@@ -35,16 +37,14 @@ import org.jetbrains.compose.resources.getString
 
 /**
  * Study reminders on the desktop, at the times set in Settings, for as long as OuiLearn is open
- * (in a window or in the tray). They say the same as on Android: what is left of the routine on a
- * routine day, otherwise the cards waiting or what is left of the daily goal, and nothing once the
- * day's study is done. One the computer slept through comes when it wakes, unless the study day it
- * was for is over by then.
+ * (in a window or in the tray). One the computer slept through comes when it wakes, unless the
+ * study day it was for is over by then.
  */
 class DesktopReminders(private val container: DesktopContainer, private val notifier: Notifier) {
     fun start() {
         container.scope.launch {
             container.settings.settings
-                .map { if (it.remindersEnabled) times(it) else emptyList() }
+                .map { if (it.remindersEnabled) ReminderSchedule.times(it) else emptyList() }
                 .distinctUntilChanged()
                 .collectLatest { times ->
                     if (times.isEmpty()) return@collectLatest
@@ -65,38 +65,19 @@ class DesktopReminders(private val container: DesktopContainer, private val noti
         container.deckReady.first { it }
         val settings = container.settings.current()
         if (!settings.remindersEnabled) return
-        val routine = settings.routine
-        if (routine.enabled) {
-            val today = container.routine.now() ?: return
-            if (!today.status.routineDay && routine.remindOnRoutineDaysOnly) return
-            if (today.status.routineDay) {
-                val left = today.status.remaining
-                if (left.isEmpty()) return
-                val items = left.map { getString(Res.string.routine_reminder_item, getString(kindLabelRes(it.item.kind)), it.left) }
-                notifier.show(getString(Res.string.reminder_title), getString(Res.string.routine_reminder_left, items.joinToString(", ")))
-                return
+        val today = if (settings.routine.enabled) container.routine.now() else null
+        val text = when (val says = ReminderSchedule.saysNow(settings, today, container.stats.today().first()) ?: return) {
+            is Says.RoutineLeft -> {
+                val items = says.items.map { getString(Res.string.routine_reminder_item, getString(kindLabelRes(it.item.kind)), it.left) }
+                getString(Res.string.routine_reminder_left, items.joinToString(", "))
             }
-        }
-        val progress = container.stats.today().first()
-        val remaining = settings.dailyGoal - progress.reviewedToday
-        if (remaining <= 0 || (progress.dueNow <= 0 && progress.newAvailable <= 0)) return
-        val text = if (progress.dueNow > 0) {
-            getPluralString(Res.plurals.reminder_due, progress.dueNow, progress.dueNow)
-        } else {
-            getPluralString(Res.plurals.reminder_goal, remaining, remaining)
+            is Says.Due -> getPluralString(Res.plurals.reminder_due, says.cards, says.cards)
+            is Says.Goal -> getPluralString(Res.plurals.reminder_goal, says.left, says.left)
         }
         notifier.show(getString(Res.string.reminder_title), text)
     }
 
     companion object {
-        /** The reminder times in minutes after midnight, as Android schedules them: at most five, in order. */
-        fun times(settings: Settings): List<Int> = settings.reminderTimes
-            .map { it.coerceIn(0, 24 * 60 - 1) }
-            .distinct()
-            .sorted()
-            .take(5)
-            .ifEmpty { listOf(settings.reminderMinutes.coerceIn(0, 24 * 60 - 1)) }
-
         /** How often the clock is read while waiting for a reminder. */
         const val CHECK_MS = 60_000L
 

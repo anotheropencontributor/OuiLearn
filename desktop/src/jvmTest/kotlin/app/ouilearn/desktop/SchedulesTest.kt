@@ -12,6 +12,7 @@
 package app.ouilearn.desktop
 
 import app.ouilearn.data.AutoBackupSchedule
+import app.ouilearn.data.ReminderSchedule
 import app.ouilearn.data.Settings
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -29,7 +30,7 @@ import kotlinx.coroutines.test.runTest
 class SchedulesTest {
     @Test
     fun remindersComeAtTheNextTimeOrTomorrowsFirst() {
-        val times = DesktopReminders.times(Settings(reminderTimes = listOf(19 * 60, 8 * 60, 8 * 60)))
+        val times = ReminderSchedule.times(Settings(reminderTimes = listOf(19 * 60, 8 * 60, 8 * 60)))
         assertEquals(listOf(8 * 60, 19 * 60), times)
         val morning = LocalDateTime.of(2026, 12, 16, 9, 0)
         assertEquals(LocalDateTime.of(2026, 12, 16, 19, 0), DesktopReminders.next(morning, times))

@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -48,6 +49,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -193,6 +195,7 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: (@Composabl
                 }
             }
         },
+        empty = ui?.hasNotes == false,
     ) { beside ->
         val add: () -> Unit = {
             scope.launch {
@@ -328,7 +331,7 @@ private fun NoteCardText(line: NoteLine, search: NoteSearch?, small: Boolean) {
 private fun NoNotes(onAdd: () -> Unit) {
     Box(Modifier.fillMaxSize().padding(Spacing.xl), contentAlignment = Alignment.TopCenter) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-            Text(stringResource(Res.string.notes_empty), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(Res.string.notes_empty), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 560.dp))
             Button(onClick = onAdd, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.notes_new)) }
         }
     }

@@ -131,6 +131,6 @@ fun SearchHint(text: String) {
         maxLines = 1,
         softWrap = false,
         overflow = TextOverflow.Ellipsis,
-        autoSize = TextAutoSize.StepBased(minFontSize = SMALLEST_LABEL, maxFontSize = MaterialTheme.typography.bodyLarge.fontSize),
+        autoSize = TextAutoSize.StepBased(minFontSize = SMALLEST_LABEL * (1f / LocalDensity.current.fontScale).coerceIn(0.8f, 1f), maxFontSize = MaterialTheme.typography.bodyLarge.fontSize),
     )
 }

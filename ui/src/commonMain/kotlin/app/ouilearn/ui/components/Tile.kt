@@ -201,7 +201,10 @@ private fun TileInGrid(tile: Tile, fit: TileFit, bars: Boolean, modifier: Modifi
     }
 }
 
-/** [tile] with its icon at the top and its name at the bottom, however tall it is. The icon's own box adds to the room above it. */
+/**
+ * [tile] with its icon at the top and its name at the bottom, however tall it is, over the room of
+ * [lines] lines. The icon's own box adds to the room above it.
+ */
 @Composable
 internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l, lines: Int = 1) {
     Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
@@ -219,8 +222,9 @@ internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l,
 @Composable
 internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boolean = true) {
     Panel(tile.onClick, modifier.fillMaxWidth().semantics { role = Role.Button }, open = tile.chosen != null) {
+        // Not `weight`: a page that scrolls has no height to share, and the tile would get none.
         Row(
-            Modifier.weight(1f).heightIn(min = 64.dp).padding(horizontal = Spacing.l, vertical = Spacing.m),
+            Modifier.fillMaxHeight().heightIn(min = 64.dp).padding(horizontal = Spacing.l, vertical = Spacing.m),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {

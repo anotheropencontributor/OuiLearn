@@ -347,7 +347,7 @@
     <string name="rate_good">Good</string>
     <string name="rate_easy">Easy</string>
 
-    <string name="interval_minutes">%1$d min</string>
+    <string name="interval_minutes">%1$d min</string>
     <string name="interval_hours">%1$d h</string>
     <string name="interval_days">%1$d d</string>
     <string name="interval_months">%1$d mo</string>
@@ -1786,8 +1786,8 @@
     <string name="info_topics_title">Topics</string>
     <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practise it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Stories in Reading link to Arts and culture.</string>
     <string name="sayit_tab_reading">Reading</string>
-    <string name="reading_card_retold">After %1$s, %2$d · %3$d min</string>
-    <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
+    <string name="reading_card_retold">After %1$s, %2$d · %3$d min</string>
+    <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
     <string name="reading_show_english">Show the English</string>
     <string name="reading_read">Finished reading</string>
     <string name="reading_mark_read">Mark as read</string>
@@ -1802,7 +1802,7 @@
     <string name="reading_source_law">%1$s, %2$s (%3$d). The French and the English are both the law’s own wording, reproduced under Canada’s Reproduction of Federal Law Order. This copy is not an official version.</string>
     <string name="reading_source_original">%1$s, %2$s (%3$d). Public domain. English translation written for OuiLearn: CC BY-SA 4.0.</string>
     <string name="reading_edition">Text as printed in %1$s, transcribed on Wikisource.</string>
-    <string name="reading_card_written">%1$d min</string>
+    <string name="reading_card_written">%1$d min</string>
     <string name="reading_byline_written">Written for OuiLearn</string>
     <string name="reading_source_written">Written for OuiLearn. The text and its English translation: CC BY-SA 4.0.</string>
     <string name="reading_source_open">%1$s, %2$s (%3$d). A French official text, reused under Etalab’s Licence Ouverte 2.0. Source: %4$s. English translation written for OuiLearn: CC BY-SA 4.0.</string>

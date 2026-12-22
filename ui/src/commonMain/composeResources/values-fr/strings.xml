@@ -402,7 +402,7 @@
     <string name="rate_good">Correct</string>
     <string name="rate_easy">Facile</string>
 
-    <string name="interval_minutes">%1$d min</string>
+    <string name="interval_minutes">%1$d min</string>
     <string name="interval_hours">%1$d h</string>
     <string name="interval_days">%1$d j</string>
     <string name="interval_months">%1$d mois</string>
@@ -1825,8 +1825,8 @@
     <string name="info_topics_title">Thèmes</string>
     <string name="info_topics_body">Des listes de mots par thème, avec le nombre de mots déjà commencés. Ouvrez un thème pour voir ses mots, l’étudier à part, ou le choisir pour ajouter ses mots à vos nouvelles cartes, en premier ou mêlés au reste. Les textes de Lecture renvoient à Arts et culture.</string>
     <string name="sayit_tab_reading">Lecture</string>
-    <string name="reading_card_retold">D’après %1$s, %2$d · %3$d min</string>
-    <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
+    <string name="reading_card_retold">D’après %1$s, %2$d · %3$d min</string>
+    <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
     <string name="reading_show_english">Afficher l’anglais</string>
     <string name="reading_read">Lecture terminée</string>
     <string name="reading_mark_read">Marquer comme lu</string>
@@ -1841,7 +1841,7 @@
     <string name="reading_source_law">%1$s, %2$s (%3$d). Le français et l’anglais sont tous deux le texte même de la loi, reproduit en vertu du Décret sur la reproduction de la législation fédérale et des décisions des tribunaux de constitution fédérale (Canada). Cette copie n’est pas une version officielle.</string>
     <string name="reading_source_original">%1$s, %2$s (%3$d). Domaine public. Traduction anglaise écrite pour OuiLearn, sous licence CC BY-SA 4.0.</string>
     <string name="reading_edition">Texte de l’édition %1$s, transcrite sur Wikisource.</string>
-    <string name="reading_card_written">%1$d min</string>
+    <string name="reading_card_written">%1$d min</string>
     <string name="reading_byline_written">Écrit pour OuiLearn</string>
     <string name="reading_source_written">Écrit pour OuiLearn. Le texte et sa traduction anglaise sont sous licence CC BY-SA 4.0.</string>
     <string name="reading_source_open">%1$s, %2$s (%3$d). Texte officiel français, réutilisé sous la Licence Ouverte 2.0 d’Etalab. Source : %4$s. Traduction anglaise écrite pour OuiLearn, sous licence CC BY-SA 4.0.</string>

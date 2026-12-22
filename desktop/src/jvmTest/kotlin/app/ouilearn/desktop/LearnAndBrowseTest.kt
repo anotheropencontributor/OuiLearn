@@ -211,6 +211,21 @@ class LearnAndBrowseTest {
         }
     }
 
+    /** Too large for two columns, each topic takes a line of its own. */
+    @Test
+    fun theTopicsShowAtTheLargestTextToo() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(uiTextScale = 1.4f) } }
+        runDesktopComposeUiTest(width = 360, height = 800) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Topics")
+            waitFor("Open one to see its words")
+            val topics = listOf("Introducing yourself and others", "Daily life and routine").map { onNode(hasText(it, substring = true) and hasClickAction()).fetchSemanticsNode() }
+            assertTrue(topics.all { it.size.height >= 64 }, "too low: ${topics.map { it.size }}")
+            assertTrue(topics[1].boundsInRoot.top >= topics[0].boundsInRoot.bottom)
+        }
+    }
+
     /** Listening is reached from Practice, so the way back goes there and not to the reading list. */
     @Test
     fun listeningGoesBackToPractice() = withApp { app ->

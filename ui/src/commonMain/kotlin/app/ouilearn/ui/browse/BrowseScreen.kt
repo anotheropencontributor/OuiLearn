@@ -12,7 +12,6 @@
 package app.ouilearn.ui.browse
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -47,13 +46,11 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -102,7 +99,6 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_all_words
@@ -314,15 +310,7 @@ private fun Learned(ui: BrowseUi, meanings: Boolean, onOpen: (Any) -> Unit, onOp
 /** The way to My notes. */
 @Composable
 private fun NotesDoor(onClick: () -> Unit) {
-    val presses = remember { MutableInteractionSource() }
-    Surface(
-        onClick = onClick,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.large,
-        border = panelOutline(),
-        interactionSource = presses,
-        modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
-    ) {
+    Panel(onClick, Modifier.fillMaxWidth().semantics { role = Role.Button }) {
         Row(
             Modifier.heightIn(min = 64.dp).padding(horizontal = Spacing.l, vertical = Spacing.m),
             verticalAlignment = Alignment.CenterVertically,
@@ -333,7 +321,7 @@ private fun NotesDoor(onClick: () -> Unit) {
                 Text(stringResource(Res.string.notes_title), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(Res.string.browse_notes_line), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Chevron(presses = presses)
+            Chevron()
         }
     }
 }

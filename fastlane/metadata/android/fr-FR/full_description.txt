@@ -1,6 +1,6 @@
-<p>OuiLearn aide les anglophones à apprendre le français, de débutant à avancé (niveaux A1 à C2 du CECRL), seuls ou en complément d’un cours. Chaque mot appris devient une carte qui revient au moment où vous risqueriez de l’oublier (répétition espacée, avec le même algorithme FSRS qu’Anki). Les cartes sont traduites en anglais. Vous trouverez aussi des textes, des leçons et des exercices à tous les niveaux.</p>
+<p>OuiLearn est un cours de français pour anglophones, de débutant à avancé (niveaux A1 à C2 du CECRL), à suivre en autonomie ou en complément de cours en classe. Chaque mot appris devient une carte qui revient au moment où vous risqueriez de l’oublier (répétition espacée, avec le même algorithme FSRS qu’Anki). Les cartes sont traduites en anglais. S’y ajoutent des textes, des leçons et des exercices à tous les niveaux.</p>
 
-<p>La configuration demande votre niveau et vous apprend un premier mot. Avec des bases, un test de vocabulaire situe votre niveau, puis vous triez les mots plus faciles. Chaque jour, OuiLearn affiche vos cartes, le temps qu’elles prennent et une leçon, un texte ou un exercice à faire ensuite. Après une pause, vous reprenez avec peu de cartes.</p>
+<p>La configuration demande votre niveau et vous apprend un premier mot. Avec des bases, un test de vocabulaire situe votre niveau, puis vous triez les mots plus faciles. Chaque jour, OuiLearn affiche vos cartes, le temps qu’elles prennent et une leçon, un texte ou un exercice à faire. Après une pause, vous reprenez avec peu de cartes.</p>
 
 <p><b>Leçons, lecture et grammaire</b></p>
 <ul>

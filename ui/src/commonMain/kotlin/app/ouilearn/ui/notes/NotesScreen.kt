@@ -103,12 +103,14 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAccents
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -122,7 +124,7 @@ import org.jetbrains.compose.resources.stringResource
 /** A line of My notes: a free note, or with [entryId] the note on that word, whose name is the word. */
 data class NoteLine(val id: String, val title: String, val text: String, val changed: Long, val entryId: String? = null, val french: Boolean = false, val created: Long? = null)
 
-/** The notes of all kinds, the last changed first. */
+/** The notes of all kinds, the last changed first. It reads the card of every word with a note, so it stays off the main thread. */
 fun DataServices.noteLines() = combine(deck.notes.observeFree(), deck.notes.observeOnWords()) { free, onWords ->
     deckReady.first { it }
     val entries = deck.getAll(onWords.map { it.entryId })
@@ -131,7 +133,7 @@ fun DataServices.noteLines() = combine(deck.notes.observeFree(), deck.notes.obse
             entries[note.entryId]?.let { NoteLine(it.id, Articles.withArticle(it) ?: it.shownTerm(), note.text, note.updatedAt, entryId = it.id, french = true) }
         }
     lines.sortedByDescending { it.changed }
-}
+}.flowOn(Dispatchers.Default)
 
 /** What to call a note in few words: its name, or its first line while its name is only the day it was made. */
 @Composable
@@ -163,7 +165,7 @@ class NotesViewModel(data: DataServices) : ViewModel() {
             if (!search.isEmpty) results.mapTo(found) { it.id }
             NotesUi(query, if (search.isEmpty) lines else results, lines.isNotEmpty())
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun search(query: String) {
         typed.value = query

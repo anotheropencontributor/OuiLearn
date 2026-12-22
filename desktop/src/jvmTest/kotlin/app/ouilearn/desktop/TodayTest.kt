@@ -29,6 +29,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
@@ -38,6 +39,8 @@ import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.AppLanguage
 import java.nio.file.Files
 import java.util.Locale
@@ -94,6 +97,31 @@ class TodayTest {
             waitUntil(timeoutMillis = 10_000) { tiles(app).last() == "LinkingWords" }
             click("Done")
             waitFor("Edit")
+        }
+    }
+
+    /** Its page dates the last review by the answers given. Marking the word is no review. */
+    @Test
+    fun aWordStillSlippingOpensItsPage() = withApp({ it.copy(firstDays = false) }) { app ->
+        val term = runBlocking {
+            val d = app.container
+            val settings = d.settings.current()
+            val id = d.study.buildQueue(settings).first { it.direction == Direction.Recognition }.entryId
+            val start = System.currentTimeMillis() - 20 * 86_400_000L
+            for ((i, rating) in listOf(Rating.Easy, Rating.Again, Rating.Easy, Rating.Again, Rating.Easy).withIndex()) {
+                d.study.grade(d.study.cards(id).first { it.direction == Direction.Recognition }, rating, settings, 1_000, start + i * 86_400_000L)
+            }
+            d.study.setFlag(id, Flag.Shaky, settings)
+            d.deck.get(id)!!.let { Articles.withArticle(it) ?: it.term }
+        }
+        for (width in listOf(1280, 800)) runDesktopComposeUiTest(width = width, height = 1400) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Still slipping")
+            assertTrue(onAllNodes(hasText(term) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.height >= 48f)
+            click(term)
+            waitFor("Seen 5 times", substring = true)
+            // A page with room for it shows every card's figures in place of this line.
+            if (width == 800) waitFor("Last review on ", substring = true)
         }
     }
 

@@ -217,10 +217,13 @@ internal fun standing(cards: List<CardEntity>, settings: Settings, paused: Boole
     return if (times == null) comesBack.replaceFirstChar { it.uppercaseChar() } else "$times · $comesBack"
 }
 
-/** « Last review on 21 December », for the row that opens each card's figures. */
+/** « Last review on 21 December », for the row that opens each card's figures. Null for a word that was only marked. */
 @Composable
-internal fun lastReview(cards: List<CardEntity>, dayStartHour: Int): String {
-    val last = cards.mapNotNull { it.lastReview }.maxOrNull() ?: return stringResource(Res.string.card_not_started)
+internal fun lastReview(state: EntryUi): String? {
+    if (state.cards.all { it.state == CardState.New }) return stringResource(Res.string.card_not_started)
+    // Marking a card moves the date it keeps itself, so that one only stands in for a word with no reviews on record.
+    val last = state.lastReview ?: state.cards.filter { it.reps > 0 }.mapNotNull { it.lastReview }.maxOrNull() ?: return null
+    val dayStartHour = state.settings.dayStartHour
     val day = remember(dayStartHour) { StudyDay(dayStartHour) }
     val today = day.date(nowMillis())
     val date = day.date(last)

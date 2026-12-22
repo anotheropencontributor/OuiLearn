@@ -762,6 +762,9 @@ interface ReviewDao {
     @Insert
     suspend fun insertAll(reviews: List<ReviewEntity>)
 
+    @Query("SELECT MAX(reviewedAt) FROM reviews WHERE entryId = :entryId")
+    fun observeLastOf(entryId: String): Flow<Long?>
+
     @Query("DELETE FROM reviews WHERE id = :id")
     suspend fun delete(id: Long)
 

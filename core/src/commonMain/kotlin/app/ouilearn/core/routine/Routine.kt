@@ -14,6 +14,7 @@ package app.ouilearn.core.routine
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.text.VerbTense
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -129,7 +130,8 @@ data class RoutineStep(val kind: RoutineKind, val of: String? = null) {
 /**
  * One step of a routine. [of] is a [VerbTense] for Conjugation and the ID of a topic, lesson, or text
  * for the kinds that need one. [days] are the days it falls on, as in [Routine.days], which it follows
- * when null.
+ * when null. With [again], a lesson or text done before this step was added is to be done once more:
+ * the app takes that off once it has been.
  */
 @Serializable
 data class RoutineItem(
@@ -137,6 +139,7 @@ data class RoutineItem(
     val target: Int = kind.suggested,
     val of: String? = null,
     val days: Set<Int>? = null,
+    val again: Boolean = false,
 ) {
     val step: RoutineStep get() = RoutineStep(kind, of)
 
@@ -152,6 +155,7 @@ data class RoutineItem(
             target.coerceIn(if (kind == RoutineKind.NewWords) 0 else 1, kind.maxTarget),
             narrowed,
             days?.filter { it in 1..7 }?.toSet()?.ifEmpty { null },
+            again && kind.named,
         )
     }
 }
@@ -240,9 +244,36 @@ data class Routine(
     /** Whether this asks for the same as [other] on the same days, whatever its goals, reminders, and name. */
     fun asksTheSameAs(other: Routine): Boolean {
         // The amounts of reviews and new words are study settings, not the routine's.
-        fun steps(r: Routine) = r.items.mapTo(HashSet()) { if (it.kind.linked) it.copy(target = 0) else it }
+        fun steps(r: Routine) = r.items.mapTo(HashSet()) { if (it.kind.linked) it.copy(target = 0) else it.copy(again = false) }
         return enabled == other.enabled && days == other.days && steps(this) == steps(other)
     }
+
+    /** Whether using [other] in this one's place would change nothing: the same name, steps, and days. */
+    fun samePlanAs(other: Routine): Boolean = name == other.name && plan().asksTheSameAs(other.plan())
+
+    /**
+     * What of this can be kept for later or sent to someone: its name, steps, and days. The goals, the
+     * reminders, the confetti, and the switch belong to the learner, whichever routine is in use.
+     */
+    fun plan(): Routine = Routine(days = days, items = items, name = name)
+
+    /** This learner's routine with the name, steps, and days of [plan]. Using one switches the routine on. */
+    fun using(plan: Routine): Routine = copy(enabled = true, days = plan.days, items = plan.items, name = plan.name)
+
+    /**
+     * The same routine with the steps of [plan] that it doesn't have yet, as many as there is room for,
+     * each on the days it has there.
+     */
+    fun plusSteps(plan: Routine): Routine {
+        val new = plan.items.filter { step -> items.none { it.step == step.step } }.take((MAX_ITEMS - items.size).coerceAtLeast(0))
+        return copy(
+            enabled = true,
+            items = items + new.map { if (it.kind.named) it else it.copy(days = (it.days ?: plan.days).takeIf { own -> own != days }) },
+        )
+    }
+
+    /** The lessons and texts this names. */
+    val named: Set<RoutineStep> get() = items.filter { it.kind.named }.mapTo(LinkedHashSet()) { it.step }
 
     /** The same routine with every step under its [current][RoutineStep.current] ID. */
     fun withCurrentIds(ids: IdChanges): Routine {
@@ -276,19 +307,21 @@ data class Routine(
      * The steps of a day and how far each is. [counts] is what was done that day, and [done] the named
      * lessons and texts that are done, whenever that was. One done on the day keeps its place until the
      * day ends, so the list doesn't get shorter while the learner works through it. One done before is
-     * left out.
+     * left out, unless the step asks for it [again][RoutineItem.again].
      */
     fun status(counts: Map<RoutineStep, Int>, isoDay: Int, done: Set<RoutineStep> = emptySet()): RoutineStatus {
         val (named, repeating) = items.partition { it.kind.named }
         // On a rest day the steps without days of their own still show, for whoever wants to do them anyway.
         val today = repeating.filter { isoDay in (it.days ?: days) }.ifEmpty { repeating.filter { it.days == null } }.toSet()
         val routineDay = enabled && isRoutineDay(isoDay)
+        fun isDone(item: RoutineItem) = item.step in done && (!item.again || (counts[item.step] ?: 0) > 0)
+        val namedDone = named.isNotEmpty() && named.all(::isDone)
         return RoutineStatus(
             items = items.mapNotNull {
                 val count = (counts[it.step] ?: 0).coerceAtLeast(0)
                 when {
                     !it.kind.named -> if (it in today) ItemStatus(it, count) else null
-                    it.step !in done -> ItemStatus(it, 0)
+                    !isDone(it) -> ItemStatus(it, 0)
                     count > 0 -> ItemStatus(it, 1)
                     else -> null
                 }
@@ -296,7 +329,8 @@ data class Routine(
             routineDay = routineDay,
             // Named steps have no streak to make a day of, so they go by the days of the routine.
             reminds = routineDay || (enabled && repeating.isEmpty() && isoDay in days),
-            finished = enabled && named.isNotEmpty() && repeating.isEmpty() && named.all { it.step in done },
+            finished = enabled && namedDone && repeating.isEmpty(),
+            namedDone = namedDone,
         )
     }
 
@@ -309,6 +343,9 @@ data class Routine(
         const val MAX_GOALS = 4
         const val MAX_ITEMS = 12
         const val MAX_NAME = 40
+
+        /** How many routines are kept besides the one in use. */
+        const val MAX_SAVED = 20
 
         private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
 
@@ -323,6 +360,21 @@ data class Routine(
                 val clean = read.sanitized()
                 if (clean.items.isEmpty() && read.items.isNotEmpty()) clean.copy(items = DEFAULT_ITEMS) else clean
             } ?: Routine()
+
+        /** Routines kept for later, as one text. */
+        fun encodeAll(routines: List<Routine>): String = json.encodeToString(ListSerializer(serializer()), routines)
+
+        /** What [encodeAll] wrote. A routine with no step that this version knows is left out. */
+        fun decodeAll(text: String?): List<Routine> {
+            if (text.isNullOrBlank()) return emptyList()
+            val saved = runCatching { json.parseToJsonElement(text) as? JsonArray }.getOrNull() ?: return emptyList()
+            return saved.mapNotNull { one ->
+                val kept = ((one as? JsonObject)?.get("items") as? JsonArray)?.filter { it.kind() in ITEM_KINDS }
+                // Without the field it is the usual step, which isn't written.
+                if (kept != null && kept.isEmpty()) return@mapNotNull null
+                runCatching { json.decodeFromJsonElement(serializer(), knownKindsOnly(one)) }.getOrNull()?.sanitized()?.plan()?.takeIf { it.items.isNotEmpty() }
+            }
+        }
 
         private val ITEM_KINDS = RoutineKind.entries.map { it.name }.toSet()
         private val GOAL_KINDS = GoalKind.entries.map { it.name }.toSet()
@@ -342,7 +394,7 @@ data class Routine(
         private fun JsonElement.kind(): String? = ((this as? JsonObject)?.get("kind") as? JsonPrimitive)?.takeIf { it.isString }?.content
 
         /** On one line, without emoji or the invisible characters that can turn or hide text around them. */
-        private fun plainName(name: String): String? = name
+        internal fun plainName(name: String): String? = name
             .map { if (it.isWhitespace()) ' ' else it }
             .filterNot { it.isISOControl() || it.isSurrogate() || it.category == CharCategory.FORMAT }
             .joinToString("")
@@ -369,6 +421,8 @@ data class RoutineStatus(
     val reminds: Boolean = routineDay,
     /** The routine only named lessons and texts, and all of them are done, so it asks for nothing more. */
     val finished: Boolean = false,
+    /** The routine names lessons or texts, and all of them are done, whatever else it asks for. */
+    val namedDone: Boolean = false,
 ) {
     /**
      * Done when it is a routine day and every step that repeats is met. A named lesson or text can take

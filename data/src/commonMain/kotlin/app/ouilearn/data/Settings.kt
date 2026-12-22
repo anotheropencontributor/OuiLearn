@@ -197,6 +197,8 @@ data class Settings(
     val reminderTimes: List<Int> = listOf(reminderMinutes),
     /** Daily items, days of the week and long-term goals shown at the top of Progress. */
     val routine: Routine = Routine(),
+    /** Routines kept besides the one in use, the last one used first: names, steps, and days only. */
+    val savedRoutines: List<Routine> = emptyList(),
     val decks: Set<String> = setOf("core", "frequency"),
     val topics: Set<String> = emptySet(),
     /** How the last round of each trainer went, for its first page. Set by the app; Settings has no row for it. */
@@ -241,6 +243,7 @@ data class Settings(
         firstTopics = firstTopics.mapTo(LinkedHashSet()) { changes.topics.current(it) },
         deckVersions = deckVersions.filterKeys { !changes.decks.isOld(it) },
         routine = routine.withCurrentIds(changes),
+        savedRoutines = savedRoutines.map { it.withCurrentIds(changes) },
     )
 
     /**
@@ -258,6 +261,7 @@ data class Settings(
             maxReviewsPerDay = maxReviewsPerDay.coerceIn(0, 10_000),
             dailyGoal = dailyGoal.coerceIn(1, 10_000),
             routine = routine.sanitized(),
+            savedRoutines = savedRoutines.map { it.sanitized().plan() }.filter { it.items.isNotEmpty() }.take(Routine.MAX_SAVED),
             desiredRetention = desiredRetention.clamp(0.7f, 0.99f, d.desiredRetention),
             easierPerDay = easierPerDay.coerceIn(0, 100),
             phraseEvery = phraseEvery.coerceIn(2, 10),

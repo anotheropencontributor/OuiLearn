@@ -1,0 +1,257 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.backup.BackupActivity
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.progress.IdChanges
+import app.ouilearn.core.progress.IdTable
+import app.ouilearn.core.routine.GoalKind
+import app.ouilearn.core.routine.LongGoal
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.routine.SharedRoutine
+import app.ouilearn.core.routine.routineStreak
+import app.ouilearn.data.db.OuiDatabase
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.random.Random
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+/** Changing from one routine to another must cost the learner nothing: no streak, no settings, no step done. */
+class RoutinesTest {
+    private lateinit var db: OuiDatabase
+    private lateinit var settings: SettingsRepository
+    private lateinit var progress: Progress
+    private lateinit var routines: Routines
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val day = StudyDay(4)
+    private var ahead = 0L
+    private fun now() = nowMillis() + ahead
+    private fun today() = day.dayNumber(now())
+
+    private val text = RoutineStep(RoutineKind.NamedText, "candide")
+    private val lesson = RoutineStep(RoutineKind.NamedLesson, "a1-cafe")
+    private val shared = Routine(
+        name = "Week 3",
+        items = listOf(RoutineItem(RoutineKind.LeOuLa, 1), RoutineItem(RoutineKind.NamedLesson, of = lesson.of), RoutineItem(RoutineKind.NamedText, of = text.of)),
+    )
+
+    @Before
+    fun setUp() = runBlocking {
+        db = memoryDatabase()
+        settings = SettingsRepository(testSettingsStore())
+        settings.update { it.copy(onboarded = true, dayStartHour = 4) }
+        progress = testProgress(db) { today() }
+        routines = Routines(settings, progress.activity)
+    }
+
+    @After
+    fun tearDown() = runBlocking {
+        scope.cancel()
+        progress.flush()
+        db.close()
+    }
+
+    private fun tracker() = RoutineTracker(db, settings, progress.activity, progress.lessons, scope, clock = ::now)
+
+    private suspend fun left(tracker: RoutineTracker) = tracker.now()!!.status.remaining.map { it.item.step }
+
+    @Test
+    fun onlyTheNameStepsAndDaysChange() = runBlocking {
+        val mine = Routine(enabled = false, name = "Mine", days = setOf(1, 3), goals = listOf(LongGoal(GoalKind.Lessons, 40)), remindOnRoutineDaysOnly = false, confetti = false)
+        settings.update {
+            it.copy(routine = mine, dailyGoal = 33, newPerDay = 4, startLevel = Level.B1, remindersEnabled = true, reminderTimes = listOf(480), reminderMinutes = 480)
+        }
+        val before = settings.current()
+        routines.use(shared)
+        val after = settings.current()
+        assertEquals(before.copy(routine = mine.copy(enabled = true, name = "Week 3", days = shared.days, items = shared.items), savedRoutines = listOf(mine.plan())), after)
+    }
+
+    /** A save that failed after it was written runs again, and must not lose the routine before. */
+    @Test
+    fun usingTheSameRoutineTwiceKeepsTheOneBefore() = runBlocking {
+        val mine = Routine(name = "Mine", items = listOf(RoutineItem(RoutineKind.Expressions, 5)))
+        val start = Settings(routine = mine)
+        val once = start.usingRoutine(shared)
+        assertEquals(once, once.usingRoutine(shared))
+        assertEquals(listOf(mine), once.savedRoutines)
+        // And there and back again.
+        val back = once.usingRoutine(once.savedRoutines.single())
+        assertEquals(mine, back.routine)
+        assertEquals(listOf(shared), back.savedRoutines)
+        assertEquals(back, back.usingRoutine(mine))
+    }
+
+    @Test
+    fun aTextReadLongAgoIsAskedForAgainOnlyWhenChosen() = runBlocking {
+        progress.activity.markReading(text.of!!, true)
+        progress.lessons.record(lesson.of!!, LessonScore(8, 8))
+        ahead += 3 * DAY
+        val tracker = tracker()
+        routines.use(shared)
+        assertEquals(listOf(RoutineStep(RoutineKind.LeOuLa)), left(tracker))
+
+        routines.use(shared, again = setOf(text, lesson))
+        assertEquals(listOf(RoutineStep(RoutineKind.LeOuLa), lesson, text), left(tracker))
+        progress.activity.countReading(text.of!!)
+        progress.lessons.record(lesson.of!!, LessonScore(8, 8))
+        assertEquals(listOf(RoutineStep(RoutineKind.LeOuLa)), left(tracker))
+        withTimeout(5_000) { settings.settings.first { s -> s.routine.items.none { it.again } } }
+        ahead += DAY
+        assertEquals(listOf(RoutineStep(RoutineKind.LeOuLa)), left(tracker))
+        assertTrue(tracker.now()!!.status.namedDone)
+        // The dates of what was done first stay.
+        assertEquals(setOf(text.of), progress.activity.totals.value.readingsDone)
+    }
+
+    /** What was done this morning counts for the routine taken this evening, unless it is to be done again. */
+    @Test
+    fun whatWasDoneTodayCountsUnlessItIsToBeDoneAgain() = runBlocking {
+        progress.activity.countReading(text.of!!)
+        progress.activity.markReading(text.of!!, true)
+        progress.activity.recordGenderRight()
+        val tracker = tracker()
+        routines.use(shared)
+        assertEquals(listOf(lesson), left(tracker))
+        assertTrue(tracker.now()!!.status.complete)
+        routines.use(shared, again = setOf(text))
+        assertEquals(listOf(lesson, text), left(tracker))
+        // The same day, though it was opened today already.
+        progress.activity.countReading(text.of!!)
+        assertEquals(listOf(lesson), left(tracker))
+    }
+
+    /** A step that is to be done again after a restart, with the flag still there because it couldn't be saved. */
+    @Test
+    fun aStepDoneAgainWhileTheAppClosedIsNotedAtTheNextStart() = runBlocking {
+        progress.activity.markReading(text.of!!, true)
+        ahead += DAY
+        routines.use(shared, again = setOf(text))
+        progress.activity.countReading(text.of!!)
+        progress.flush()
+        progress.load()
+        assertTrue(settings.current().routine.items.any { it.again })
+        tracker()
+        withTimeout(5_000) { settings.settings.first { s -> s.routine.items.none { it.again } } }
+        Unit
+    }
+
+    @Test
+    fun aRoutineAlreadyDoneIsNoMomentToCelebrate() = runBlocking {
+        val parties = AtomicInteger()
+        progress.activity.recordGenderRight()
+        val tracker = tracker()
+        tracker.completed.onEach { parties.incrementAndGet() }.launchIn(scope)
+        withTimeout(5_000) { tracker.today.first { it != null } }
+        delay(150)
+        routines.use(shared)
+        withTimeout(5_000) { tracker.today.first { it != null && it.status.complete } }
+        delay(150)
+        assertEquals(0, parties.get())
+        assertEquals(setOf(today()), progress.activity.routineDays.value)
+    }
+
+    @Test
+    fun carryingOnLeavesOutWhatIsDone() = runBlocking {
+        progress.activity.markReading(text.of!!, true)
+        routines.use(shared)
+        routines.carryOn(setOf(text))
+        assertEquals(listOf(RoutineKind.LeOuLa, RoutineKind.NamedLesson), settings.current().routine.items.map { it.kind })
+        assertEquals("Week 3", settings.current().routine.name)
+    }
+
+    /**
+     * A year in which the learner does every day's routine and keeps changing routines, by a message, by
+     * going back, or by adding steps, before or after the day's steps are done. The streak never drops.
+     */
+    @Test
+    fun aYearOfChangingRoutinesNeverBreaksAStreak() = runBlocking {
+        val random = Random(12)
+        var today = 20_000L
+        progress.replacing { progress.activity.replace(BackupActivity()) }
+        fun days() = (1..7).filter { random.nextInt(2) == 0 }.toSet().ifEmpty { setOf(3) }
+        fun plan(): Routine {
+            val kinds = listOf(RoutineKind.LeOuLa, RoutineKind.Expressions, RoutineKind.Mistakes).shuffled(random).take(random.nextInt(1, 4))
+            val steps = kinds.map { RoutineItem(it, 1, days = days().takeIf { random.nextInt(3) == 0 }) } + RoutineItem(RoutineKind.NamedText, of = "text-${random.nextInt(5)}")
+            return Routine(name = "R${random.nextInt(9)}", days = days(), items = steps)
+        }
+        var s = Settings(routine = plan())
+        var kept = 0
+        repeat(365) {
+            progress.activity.catchUpRestDays(today, s.routine)
+            fun finish() {
+                if (s.routine.isRoutineDay(Routine.isoDayOf(today)) && today !in progress.activity.routineDays.value) {
+                    progress.activity.recordRoutineDone(today)
+                    kept++
+                }
+            }
+            val early = random.nextBoolean()
+            if (early) finish()
+            if (random.nextInt(4) == 0) {
+                s = when (random.nextInt(3)) {
+                    0 -> s.usingRoutine((RoutineCode.read(RoutineCode.write(plan())) as SharedRoutine.Read).routine)
+                    1 -> s.savedRoutines.firstOrNull()?.let(s::usingRoutine) ?: s
+                    else -> s.copy(routine = s.routine.plusSteps(plan()))
+                }
+                progress.activity.catchUpRestDays(today, s.routine)
+            }
+            finish()
+            val rest = progress.activity.restDays.value
+            assertEquals("day $it", kept, routineStreak(progress.activity.routineDays.value, today) { d -> rest.isRest(d, s.routine) })
+            today++
+        }
+        assertTrue(kept > 100)
+    }
+
+    @Test
+    fun theOtherRoutinesFollowRenamedIdsAndGoThroughABackup() = runBlocking {
+        routines.use(shared)
+        routines.use(Routine(name = "Next"))
+        val ids = IdChanges(readings = IdTable(renamed = mapOf("candide" to "candide-extrait")))
+        settings.record { it.withCurrentIds(ids) }
+        val exported = settings.export()
+        settings.reset()
+        assertTrue(settings.current().savedRoutines.isEmpty())
+        settings.import(exported)
+        val saved = settings.current().savedRoutines.single()
+        assertEquals("Week 3", saved.name)
+        assertEquals("candide-extrait", saved.items.last().of)
+        assertFalse(settings.current().routine.samePlanAs(saved))
+        // A backup from before there were any leaves none.
+        settings.import(exported - "saved_routines")
+        assertTrue(settings.current().savedRoutines.isEmpty())
+    }
+
+    private companion object {
+        const val DAY = 86_400_000L
+    }
+}

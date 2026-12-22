@@ -283,6 +283,9 @@ class ActivityProgress(
         // The list has a day of its own: the routine's day moves on with any activity, and would make
         // yesterday's list look like today's.
         val day = today()
+        // Read before, and again now, for a routine that asks for it once more.
+        val again = RoutineStep(RoutineKind.NamedText, id)
+        if (id in state.totals.readingsDone && again !in state.daily.on(day)) change { doneToday(it, again) }
         val todayIds = if (state.readTodayDay == day) state.readToday else emptySet()
         if (id in todayIds) return@locked
         change { counted(it, RoutineKind.Readings, day).copy(readToday = todayIds + id, readTodayDay = day) }
@@ -302,6 +305,13 @@ class ActivityProgress(
             )
             if (done) doneToday(marked, RoutineStep(RoutineKind.NamedText, id)) else marked
         }
+    }
+
+    /** Forgets that [steps], lessons and texts that a routine names, were done today: it is about to ask for them again. */
+    fun forgetToday(steps: Set<RoutineStep>): Unit = locked(this) {
+        val now = state.daily.on(today())
+        if (steps.none { it in now }) return@locked
+        change { it.copy(daily = it.daily.copy(counts = it.daily.counts - steps)) }
     }
 
     fun recordGenderRight() = locked(this) {

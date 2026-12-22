@@ -296,4 +296,70 @@ class RoutineTest {
         assertTrue(full.addable.isEmpty())
         assertEquals(full, full.plus(RoutineKind.Reviews))
     }
+
+    /** A shared routine can ask for a lesson the learner has done already. */
+    @Test
+    fun aStepToBeDoneAgainWaitsForToday() {
+        val lesson = RoutineStep(RoutineKind.NamedLesson, "a1-cafe")
+        val before = setOf(lesson)
+        val once = Routine(items = listOf(RoutineItem(RoutineKind.NamedLesson, of = "a1-cafe")))
+        val again = once.copy(items = once.items.map { it.copy(again = true) })
+        assertTrue(once.status(emptyMap(), 1, before).finished)
+        assertEquals(1, again.status(emptyMap(), 1, before).remaining.size)
+        assertFalse(again.status(emptyMap(), 1, before).namedDone)
+        assertTrue(again.status(mapOf(lesson to 1), 1, before).finished)
+        assertTrue(once.asksTheSameAs(again))
+        assertEquals(again, Routine.decode(again.encode()))
+        // Only a lesson or a text can be done and over with.
+        assertFalse(RoutineItem(RoutineKind.LeOuLa, 5, again = true).sanitized()!!.again)
+    }
+
+    @Test
+    fun aRoutineThatGoesOnSaysWhenItsLessonsAndTextsAreDone() {
+        val text = RoutineStep(RoutineKind.NamedText, "candide")
+        val r = Routine(items = listOf(RoutineItem(RoutineKind.LeOuLa, 5), RoutineItem(RoutineKind.NamedText, of = "candide")))
+        assertFalse(r.status(emptyMap(), 1).namedDone)
+        val done = r.status(emptyMap(), 1, setOf(text))
+        assertTrue(done.namedDone)
+        assertFalse(done.finished)
+        assertFalse(Routine().status(emptyMap(), 1).namedDone)
+    }
+
+    @Test
+    fun usingAnotherRoutineLeavesWhatBelongsToTheLearner() {
+        val mine = Routine(enabled = false, goals = listOf(LongGoal(GoalKind.Lessons, 30)), remindOnRoutineDaysOnly = false, confetti = false, name = "Mine")
+        val plan = Routine(days = setOf(1, 2), items = listOf(RoutineItem(RoutineKind.LeOuLa, 5)), name = "Theirs", goals = listOf(LongGoal(GoalKind.Reviews)))
+        val now = mine.using(plan)
+        assertEquals(mine.copy(enabled = true, days = plan.days, items = plan.items, name = "Theirs"), now)
+        assertTrue(now.samePlanAs(plan))
+        assertFalse(now.samePlanAs(plan.copy(name = null)))
+        assertEquals(now, now.plan().let(mine::using))
+    }
+
+    @Test
+    fun addingStepsKeepsTheirDaysAndSkipsTheOnesItHas() {
+        val mine = Routine(days = setOf(1, 3), items = listOf(RoutineItem(RoutineKind.LeOuLa, 5)))
+        val plan = Routine(
+            days = setOf(2, 4),
+            items = listOf(RoutineItem(RoutineKind.LeOuLa, 50), RoutineItem(RoutineKind.Expressions, 5), RoutineItem(RoutineKind.Mistakes, 1, days = setOf(1, 3)), RoutineItem(RoutineKind.NamedText, of = "candide")),
+        )
+        val both = mine.plusSteps(plan)
+        assertEquals(
+            listOf(RoutineItem(RoutineKind.LeOuLa, 5), RoutineItem(RoutineKind.Expressions, 5, days = setOf(2, 4)), RoutineItem(RoutineKind.Mistakes, 1), RoutineItem(RoutineKind.NamedText, of = "candide")),
+            both.items,
+        )
+        assertEquals(both, both.plusSteps(plan))
+        val full = Routine(items = List(Routine.MAX_ITEMS - 1) { RoutineItem(RoutineKind.NamedText, of = "text-$it") })
+        assertEquals(Routine.MAX_ITEMS, full.plusSteps(plan).items.size)
+    }
+
+    @Test
+    fun savedRoutinesComeBackWithoutTheOnesThisVersionCannotShow() {
+        val one = Routine(name = "One", days = setOf(1), items = listOf(RoutineItem(RoutineKind.LeOuLa, 5)))
+        val saved = listOf(one, Routine())
+        assertEquals(saved, Routine.decodeAll(Routine.encodeAll(saved)))
+        assertEquals(emptyList(), Routine.decodeAll(null))
+        assertEquals(emptyList(), Routine.decodeAll("not json"))
+        assertEquals(listOf(one), Routine.decodeAll("""[{"items":[{"kind":"New"}]},7,${one.encode()},{"items":"x"}]"""))
+    }
 }

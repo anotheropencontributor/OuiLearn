@@ -188,6 +188,7 @@ class SettingsRepositoryTest {
             decks = setOf("core"),
             topics = setOf("food", "people"),
             routine = Routine(enabled = true, items = listOf(RoutineItem(RoutineKind.LeOuLa, 15)), days = setOf(1, 3)),
+            savedRoutines = listOf(Routine(name = "Before", items = listOf(RoutineItem(RoutineKind.NamedText, of = "candide", again = true)))),
         )
         fun fields(s: Settings) = Settings::class.java.declaredFields
             .filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) }

@@ -197,7 +197,21 @@ class RoutineTracker(
                 if (before == null || before.today != t.today || before.routine.asksTheSameAs(t.routine)) _completed.tryEmit(t.today)
             }
             last = t
+            if (t != null) doneAgain(t)
         }.launchIn(scope)
+    }
+
+    /** Takes [RoutineItem.again] off a lesson or text that has now been done again, so it stays done tomorrow. */
+    private suspend fun doneAgain(t: RoutineToday) {
+        val done = t.status.items.filter { it.item.again && it.complete }.mapTo(HashSet()) { it.item.step }
+        if (done.isEmpty()) return
+        try {
+            settings.record { s -> s.copy(routine = s.routine.copy(items = s.routine.items.map { if (it.step in done) it.copy(again = false) else it })) }
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            // The next answer or start of the app tries again.
+            log("Could not note a step of the routine as done again", e)
+        }
     }
 
     /**

@@ -140,6 +140,10 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     text("today_tiles", { todayTiles.joinToString(",") }) { copy(todayTiles = it.split(',')) },
     flag("first_days", { firstDays }) { copy(firstDays = it) },
     flag("moved_seen", { movedSeen }) { copy(movedSeen = it) },
+    // Unset until someone from before it existed has said what they want.
+    flag("new_wait_after_break", { newWaitAfterBreak }) { copy(newWaitAfterBreak = it) },
+    // In backups too: it belongs to the reviews in them, which a restore puts back.
+    StoredSetting(longPreferencesKey("after_break"), String::toLongOrNull, { afterBreak }) { copy(afterBreak = it) },
 )
 
 /** What belongs to this device rather than to the learner, so a backup leaves it out and a restore keeps it. */

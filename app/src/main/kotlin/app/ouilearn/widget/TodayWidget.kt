@@ -182,7 +182,7 @@ object TodayWidget {
             return views
         }
 
-        val left = today.dueNow + today.newAvailable
+        val left = today.offered.cards
         views.setViewVisibility(R.id.widget_count, if (left > 0) View.VISIBLE else View.GONE)
         views.setTextViewText(R.id.widget_count, left.toString())
         // The narrow layouts have room for a short label only; "today" is in the larger ones.
@@ -207,7 +207,7 @@ object TodayWidget {
             views.setViewVisibility(R.id.widget_streak, if (streakText != null) View.VISIBLE else View.GONE)
             views.setTextViewText(R.id.widget_streak, streakText.orEmpty())
             views.setViewVisibility(R.id.widget_breakdown, if (left > 0) View.VISIBLE else View.GONE)
-            views.setTextViewText(R.id.widget_breakdown, context.getString(R.string.widget_breakdown, today.dueNow, today.newAvailable))
+            views.setTextViewText(R.id.widget_breakdown, context.getString(R.string.widget_breakdown, today.offered.due, today.offered.fresh))
             views.setViewVisibility(R.id.widget_goal_text, View.VISIBLE)
             views.setTextViewText(R.id.widget_goal_text, goalText)
         } else if (fit.hasGoalText) {
@@ -232,7 +232,7 @@ object TodayWidget {
             views.setContentDescription(android.R.id.background, context.getString(R.string.widget_setup))
             return views
         }
-        val left = today.dueNow + today.newAvailable
+        val left = today.offered.cards
         views.setViewVisibility(R.id.widget_count_label, View.GONE)
         views.setViewVisibility(R.id.widget_count, View.VISIBLE)
         views.setTextViewText(R.id.widget_count, if (left > 0) left.toString() else "✓")

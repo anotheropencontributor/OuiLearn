@@ -147,6 +147,8 @@ class SettingsRepositoryTest {
             todayTiles = listOf("Topics", "Gender"),
             firstDays = false,
             movedSeen = false,
+            newWaitAfterBreak = false,
+            afterBreak = 1_766_000_000_000,
             keyHints = false,
             tabsFollowTextSize = false,
             studyOverviewFolded = true,
@@ -222,6 +224,7 @@ class SettingsRepositoryTest {
         assertEquals(false, read.firstDays)
         // And from someone who hasn't been told what moved since.
         assertEquals(false, read.movedSeen)
+        assertEquals("asked, not decided", null, read.newWaitAfterBreak)
         settings.reset()
     }
 

@@ -43,15 +43,20 @@ class SessionCards(private val practice: Boolean = false) {
     /** Cards in their learning steps, in due order. */
     private val learning = mutableListOf<CardEntity>()
     private val answers = mutableListOf<Answered>()
-    private val undos = ArrayDeque<Undo>()
-    private val practiceSteps = ArrayDeque<PracticeStep>()
+    private val steps = ArrayDeque<Step>()
     private var ahead = false
     private var lastShown: CardEntity? = null
 
     /** How many cards are left after the one on screen. */
     val left: Int get() = queue.size + learning.size
 
-    val canUndo: Boolean get() = undos.isNotEmpty() || practiceSteps.isNotEmpty()
+    /**
+     * How many cards were answered. One asked again after its step is still one card, and one whose word
+     * was marked as known since was still answered.
+     */
+    val answered: Int get() = answers.distinctBy { it.id to it.direction }.size
+
+    val canUndo: Boolean get() = steps.isNotEmpty()
 
     /** Whether the session has a card to show at [now] without waiting for a step. */
     fun hasReady(now: Long): Boolean = queue.isNotEmpty() || learning.any { it.due <= now }
@@ -98,8 +103,7 @@ class SessionCards(private val practice: Boolean = false) {
 
     /** The card on screen was graded and saved: [updated] is how it is now. */
     fun answered(updated: CardEntity, rating: Rating, undo: Undo) {
-        undos.addLast(undo)
-        if (undos.size > MAX_UNDO) undos.removeFirst()
+        keep(Step.Answer(undo))
         if (updated.stepping()) wait(updated)
         answers += Answered(undo.before, again = rating == Rating.Again)
     }
@@ -108,35 +112,72 @@ class SessionCards(private val practice: Boolean = false) {
     fun practised(rating: Rating) {
         val card = current ?: return
         val again = rating == Rating.Again
-        practiceSteps.addLast(PracticeStep(card, again))
-        if (practiceSteps.size > MAX_UNDO) practiceSteps.removeFirst()
+        keep(Step.Practised(card, requeued = again))
         answers += Answered(card, again)
         if (again) queue.add(minOf(PRACTICE_AGAIN_GAP, queue.size), card)
     }
 
-    /** The last saved answer that can still be taken back, which is then forgotten; null when there is none. */
-    fun lastAnswer(): Undo? = undos.removeLastOrNull()
-
-    /** Puts back the card of an answer that was taken back in the database. It is on screen again. */
-    fun takeBack(undo: Undo) {
-        learning.removeAll { it.isSameCard(undo.before) }
-        putBack(undo.before)
+    /**
+     * The learner marked the word on screen, and [undo] takes the mark back. Its cards leave, and so do its
+     * answers unless it was marked Not sure.
+     */
+    fun marked(flag: Flag, undo: MarkUndo) {
+        val card = current ?: return
+        val id = card.entryId
+        keep(
+            Step.Mark(
+                undo, card.direction,
+                queued = queue.withIndex().filter { it.value.entryId == id }.map { it.index to it.value.direction },
+                stepping = learning.filter { it.entryId == id }.map { it.direction },
+                forgotten = if (flag == Flag.Shaky) emptyList() else answers.filter { it.id == id && !it.forgotten },
+            ),
+        )
+        remove(id, forget = flag != Flag.Shaky)
     }
 
-    /** Takes back the last answer of free practice, and returns its card, which is on screen again. */
-    fun takeBackPractised(): CardEntity? {
-        val step = practiceSteps.removeLastOrNull() ?: return null
-        if (step.requeued) {
-            val at = queue.indexOfFirst { it.isSameCard(step.card) }
-            if (at >= 0) queue.removeAt(at)
+    private fun keep(step: Step) {
+        steps.addLast(step)
+        if (steps.size > MAX_UNDO) steps.removeFirst()
+    }
+
+    /** The last answer or mark that can still be taken back, which is then forgotten; null when there is none. */
+    fun lastStep(): Step? = steps.removeLastOrNull()
+
+    /** Takes back [step], which [lastStep] gave and the database has undone. Returns its card, which is on screen again. */
+    fun takeBack(step: Step): CardEntity {
+        // Cards added since can hold the card again, as the answer or the mark left it.
+        val card = when (step) {
+            is Step.Answer -> step.undo.before.also { before ->
+                queue.removeAll { it.isSameCard(before) }
+                learning.removeAll { it.isSameCard(before) }
+                forgetAnswer(before)
+            }
+            is Step.Practised -> step.card.also { card ->
+                if (step.requeued) queue.indexOfFirst { it.isSameCard(card) }.let { if (it >= 0) queue.removeAt(it) }
+                forgetAnswer(card)
+            }
+            is Step.Mark -> {
+                remove(step.id, forget = false)
+                if (current?.entryId == step.id) current = null
+                step.card(step.direction) ?: step.undo.before.first()
+            }
         }
-        putBack(step.card)
-        return step.card
+        putBack(card)
+        if (step is Step.Mark) {
+            // In the order they stood, so each place counts the ones before it.
+            step.queued.forEach { (at, direction) -> step.card(direction)?.let { queue.add(at.coerceAtMost(queue.size), it) } }
+            step.stepping.forEach { direction -> step.card(direction)?.let(::wait) }
+            step.forgotten.forEach { it.forgotten = false }
+        }
+        return card
+    }
+
+    private fun forgetAnswer(card: CardEntity) {
+        val answer = answers.indexOfLast { it.id == card.entryId && it.direction == card.direction }
+        if (answer >= 0) answers.removeAt(answer)
     }
 
     private fun putBack(card: CardEntity) {
-        val answer = answers.indexOfLast { it.id == card.entryId && it.direction == card.direction }
-        if (answer >= 0) answers.removeAt(answer)
         current?.let { shown ->
             when {
                 shown.isSameCard(card) -> Unit
@@ -152,13 +193,6 @@ class SessionCards(private val practice: Boolean = false) {
         lastShown = card
     }
 
-    /** The learner marked the word [id] from the session: its cards leave, and nothing before can be undone. */
-    fun marked(id: String, flag: Flag) {
-        undos.clear()
-        practiceSteps.removeAll { it.card.entryId == id }
-        remove(id, forget = flag != Flag.Shaky)
-    }
-
     /**
      * Drops the cards of word [id] that are still to come. Marked as known, put away, or deleted, it isn't a
      * word to look at again at the end either, so its answers go with [forget]. One marked Not sure is.
@@ -166,7 +200,7 @@ class SessionCards(private val practice: Boolean = false) {
     fun remove(id: String, forget: Boolean) {
         queue.removeAll { it.entryId == id }
         learning.removeAll { it.entryId == id }
-        if (forget) answers.removeAll { it.id == id }
+        if (forget) answers.forEach { if (it.id == id) it.forgotten = true }
     }
 
     /** Drops the new cards of the words [ids] that are still to come. */
@@ -174,9 +208,9 @@ class SessionCards(private val practice: Boolean = false) {
         queue.removeAll { it.entryId in ids && it.state == CardState.New }
     }
 
-    /** Forgets the answers to word [id] as ones to undo: it was changed since, and undoing would put the old state back. */
+    /** Forgets the answers to word [id], and marks on it, as ones to undo: it was changed since, and undoing would put the old state back. */
     fun keepAnswersTo(id: String) {
-        undos.removeAll { it.before.entryId == id }
+        steps.removeAll { it.id == id && it !is Step.Practised }
     }
 
     /**
@@ -199,8 +233,9 @@ class SessionCards(private val practice: Boolean = false) {
 
     /** The words answered in this session, in order: those in [new], met for the first time, and the others answered Again. */
     fun words(new: Set<String>): Pair<Set<String>, Set<String>> {
-        val met = answers.map { it.id }.filterTo(LinkedHashSet()) { it in new }
-        return met to answers.filter { it.again }.mapTo(LinkedHashSet()) { it.id } - met
+        val counted = answers.filterNot { it.forgotten }
+        val met = counted.map { it.id }.filterTo(LinkedHashSet()) { it in new }
+        return met to counted.filter { it.again }.mapTo(LinkedHashSet()) { it.id } - met
     }
 
     /** The cards of the words answered Again, without those in [new], for going over them once more. */
@@ -219,13 +254,36 @@ class SessionCards(private val practice: Boolean = false) {
     private fun CardEntity.isSameCard(other: CardEntity) = entryId == other.entryId && direction == other.direction
 
     /** One answer of the session: which card it was for, and whether it was Again. */
-    private class Answered(val card: CardEntity, val again: Boolean) {
+    internal class Answered(val card: CardEntity, val again: Boolean) {
         val id: String = card.entryId
         val direction: Direction = card.direction
+
+        /** Its word was marked as known, put away, or deleted since, so it isn't one to look at again at the end. */
+        var forgotten = false
     }
 
-    /** One answer in free practice: the card, and whether Again put it back in the queue. */
-    private class PracticeStep(val card: CardEntity, val requeued: Boolean)
+    /** Something the learner did to the card on screen that can be taken back. */
+    sealed class Step(val id: String) {
+        /** A saved answer. */
+        class Answer(val undo: Undo) : Step(undo.before.entryId)
+
+        /** One answer in free practice: the card, and whether Again put it back in the queue. */
+        class Practised internal constructor(internal val card: CardEntity, internal val requeued: Boolean) : Step(card.entryId)
+
+        /**
+         * A mark on the word whose card in [direction] was on screen, with what it took out of the session:
+         * cards still to come and their places, cards in their learning steps, and the answers [forgotten] with it.
+         */
+        class Mark internal constructor(
+            val undo: MarkUndo,
+            internal val direction: Direction,
+            internal val queued: List<Pair<Int, Direction>>,
+            internal val stepping: List<Direction>,
+            internal val forgotten: List<Answered>,
+        ) : Step(undo.id) {
+            internal fun card(direction: Direction) = undo.before.firstOrNull { it.direction == direction }
+        }
+    }
 
     private companion object {
         const val MAX_UNDO = 20

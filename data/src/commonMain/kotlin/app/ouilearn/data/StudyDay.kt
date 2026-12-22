@@ -13,6 +13,10 @@ package app.ouilearn.data
 
 import app.ouilearn.data.db.DayCount
 import kotlin.time.Instant
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flow
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -69,3 +73,24 @@ class StudyDay(dayStartHour: Int, private val zone: TimeZone = TimeZone.currentS
     /** The day number (days since 1970-01-01) of the study day [time] falls in. */
     fun dayNumber(time: Long): Long = dayNumber(date(time))
 }
+
+/**
+ * The current study day and when it started, again each time a new one starts. The day is worked
+ * out in the time zone the device is in at each check, so it follows a learner who travels.
+ */
+internal fun studyDays(dayStartHour: Int, clock: () -> Long): Flow<Pair<Long, Long>> = flow {
+    var last = Long.MIN_VALUE
+    while (true) {
+        val day = StudyDay(dayStartHour)
+        val now = clock()
+        val start = day.start(now)
+        if (start != last) {
+            last = start
+            emit(day.dayNumber(now) to start)
+        }
+        // A delay stops counting while the phone sleeps, so look at the clock every minute.
+        delay(CHECK_MS)
+    }
+}.distinctUntilChanged()
+
+private const val CHECK_MS = 60_000L

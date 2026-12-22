@@ -99,7 +99,9 @@ class IosReminders(private val container: IosContainer) {
         val dueByDay = mutableMapOf<Long, Int>()
         val now = Clock.System.now().toEpochMilliseconds()
         return ReminderSchedule.slots(now, ReminderSchedule.times(settings), settings.dayStartHour).mapNotNull { slot ->
-            val due = if (slot.today) 0 else dueByDay.getOrPut(slot.day) { container.study.observeDueCount(settings, slot.at).first() }
+            val due = if (slot.today) 0 else dueByDay.getOrPut(slot.day) {
+                ReminderSchedule.cardsLater(settings, progress, container.study.observeDue(settings, slot.at).first())
+            }
             val says = ReminderSchedule.says(slot, settings, today, progress, due) ?: return@mapNotNull null
             request(slot, title, words(says))
         }

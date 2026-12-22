@@ -58,7 +58,12 @@ data class TodayProgress(
      * started, so no new card comes tomorrow either, until they take in more.
      */
     val newNoneLeft: Boolean = false,
+    /** What the app offers a learner who is back from a break, or null for everyone else. */
+    val back: BackFromBreak? = null,
 ) {
+    /** What the first button, the widget, and the reminder offer: the day's cards, or after a break the first of them. */
+    val offered: Offered get() = back?.offered ?: Offered(dueNow, newAvailable)
+
     /** The cards to review that a session would show at once. */
     val dueReady: Int get() = (dueNow - waiting).coerceAtLeast(0)
 
@@ -75,8 +80,23 @@ data class TodayProgress(
     }
 }
 
-/** The review side of [TodayProgress], read together. */
-private data class DueToday(val cards: Due, val steps: StepsWaiting)
+/** Where a learner stands who is back from a break ([AfterBreak]). */
+data class BackFromBreak(
+    /** The cards to begin with, as many as the daily goal while there are enough. */
+    val offered: Offered,
+    /** No card has been answered since the break. */
+    val away: Boolean,
+    /** The last study day with an answer before today. */
+    val lastStudied: StudiedDay?,
+    /** Whether new words should wait is still to be asked: it changes something today, and has no answer yet. */
+    val askNewWait: Boolean,
+) {
+    /** The first study day after the break. */
+    val firstDay: Boolean get() = lastStudied != null && AfterBreak.away(lastStudied.daysAgo.toLong())
+}
+
+/** The review side of [TodayProgress], read together. [lastStudied] is read only after a break. */
+private data class DueToday(val cards: Due, val steps: StepsWaiting, val lastStudied: StudiedDay?)
 
 /** The new side of [TodayProgress]: the new cards counted for today, and whether any are left at all. */
 private data class Fresh(val count: Int, val anyLeft: Boolean)
@@ -121,7 +141,9 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         val scope = StudyScope(s)
         combine(
             db.reviews().observeCountSince(dayStart, day.end(now)),
-            combine(study.observeDue(s, now), study.observeStepsWaiting(s, now), ::DueToday),
+            combine(study.observeDue(s, now), study.observeStepsWaiting(s, now)) { cards, steps ->
+                DueToday(cards, steps, if (cards.onBreak) study.lastStudied(s, now) else null)
+            },
             combine(
                 // Past the day's allowance and one batch of extra cards, the number changes nothing here.
                 db.cards().observeFreshCount(scope, dayStart, limit = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW),
@@ -144,6 +166,12 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
                 reviewsHeld = due.cards.held,
                 newBeyond = if (behind) 0 else fresh - available,
                 newNoneLeft = !anyLeft,
+                back = if (!due.cards.onBreak) null else BackFromBreak(
+                    offered = due.cards.offered(s.dailyGoal, available),
+                    away = due.cards.away,
+                    lastStudied = due.lastStudied,
+                    askNewWait = s.pauseNewWhenBehind && s.newWaitAfterBreak == null && available > 0 && !behind,
+                ),
             )
         }
     }
@@ -158,14 +186,17 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         flow { emit(CardPace.of(db.reviews().answerTimes(day.startOf(today.minus(PACE_DAYS, DateTimeUnit.DAY)), day.startOf(today)), day)) }
     }.distinctUntilChanged()
 
-    /** The cards of tomorrow as they stand now: those to review, and a day's new ones while any are left ([WidgetDays.later]). */
+    /**
+     * What the app would offer tomorrow as the cards stand now: those to review, and a day's new ones
+     * while any are left ([WidgetDays.later]).
+     */
     fun cardsTomorrow(): Flow<Int> = withDay { s, now ->
         val day = StudyDay(s.dayStartHour)
         val from = day.end(now)
         combine(
             study.observeDue(s, from),
             db.cards().observeFreshCount(StudyScope(s), from, limit = s.newPerDay.coerceAtLeast(0)),
-        ) { due, fresh -> due.count + if (due.behind) 0 else fresh }
+        ) { due, fresh -> due.offered(s.dailyGoal, fresh).cards }
     }.distinctUntilChanged()
 
     /** How many study days before today have a review. */

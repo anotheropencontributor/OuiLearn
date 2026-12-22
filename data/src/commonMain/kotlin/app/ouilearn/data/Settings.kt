@@ -79,6 +79,17 @@ data class Settings(
     val studyDayIntervals: Boolean = true,
     /** No new cards on a day when more reviews are due than the daily review limit leaves room for. */
     val pauseNewWhenBehind: Boolean = true,
+    /**
+     * With [pauseNewWhenBehind], no new cards after a break either, until the reviews waiting are down to
+     * the daily goal ([AfterBreak]). On for new learners. Null for anyone who studied before it existed:
+     * new cards go on as before until they answer the question Today asks at their first break.
+     */
+    val newWaitAfterBreak: Boolean? = true,
+    /**
+     * When the last answer before a break was given, noted by the app from the learner's return until the
+     * break is over ([BreakTracker]).
+     */
+    val afterBreak: Long? = null,
     /** Practising a topic grades its cards as usual. Turned off, topic practice is a free run that changes no progress. */
     val topicPracticeCounts: Boolean = true,
     /**

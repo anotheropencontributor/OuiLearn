@@ -103,7 +103,7 @@ class IosWidget(private val container: IosContainer) {
             if (ahead == 0) {
                 WidgetDays.today(from, settings, progress)
             } else {
-                WidgetDays.later(ahead, from, settings, progress, container.study.observeDueCount(settings, from).first())
+                WidgetDays.later(ahead, from, settings, progress, container.study.observeDue(settings, from).first())
             }
         }
         return mapOf("study" to study, "days" to days.map { words(it) })

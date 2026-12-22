@@ -20,7 +20,6 @@ import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -31,7 +30,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -90,7 +88,7 @@ class RoutineTracker(
     val completed: SharedFlow<Long> = _completed.asSharedFlow()
 
     val today: StateFlow<RoutineToday?> = settings.settings.flatMapLatest { s ->
-        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
+        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour, clock).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /**
@@ -112,8 +110,9 @@ class RoutineTracker(
         val end = StudyDay(s.dayStartHour).end(start)
         // A routine that asks for new words asks for no more than a session can start today, so a
         // learner who has started every card at their levels can still finish it.
+        // Nor does it ask for any while they wait after a break, which would leave it open for days.
         val fresh = if (s.routine.items.none { it.kind == RoutineKind.NewWords }) flowOf(Int.MAX_VALUE)
-        else study.observeFreshCount(s, start, s.newPerDay.coerceAtLeast(0))
+        else study.observeNewWaitAfterBreak(s, start).flatMapLatest { if (it) flowOf(0) else study.observeFreshCount(s, start, s.newPerDay.coerceAtLeast(0)) }
         return combine(
             combine(db.reviews().observeCountSince(start, end), db.cards().observeIntroducedSince(start, end), fresh, ::Cards),
             activity.daily,
@@ -220,28 +219,5 @@ class RoutineTracker(
             val since = if (after == null) 0L else day.startOf(LocalDate.fromEpochDays(after + 1))
             day.byDay(db.reviews().quarterHoursSince(since)).filterValues { it.count >= goal }.keys
         }
-    }
-
-    /**
-     * The current study day and when it started, again each time a new one starts. The day is worked
-     * out in the time zone the device is in at each check, so it follows a learner who travels.
-     */
-    private fun studyDays(dayStartHour: Int): Flow<Pair<Long, Long>> = flow {
-        var last = Long.MIN_VALUE
-        while (true) {
-            val day = StudyDay(dayStartHour)
-            val now = clock()
-            val start = day.start(now)
-            if (start != last) {
-                last = start
-                emit(day.dayNumber(now) to start)
-            }
-            // A delay stops counting while the phone sleeps, so look at the clock every minute.
-            delay(CHECK_MS)
-        }
-    }.distinctUntilChanged()
-
-    private companion object {
-        const val CHECK_MS = 60_000L
     }
 }

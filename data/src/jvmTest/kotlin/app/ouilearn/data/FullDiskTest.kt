@@ -123,6 +123,27 @@ class FullDiskTest {
         assertEquals(0, db.reviews().all().size)
     }
 
+    /** A mark that had to wait goes back to the cards as they were before it, not to the marked ones. */
+    @Test
+    fun aMarkThatWaitedCanBeTakenBack() = runBlocking {
+        val id = word("parler")
+        val before = db.cards().forEntry(id)
+        disk.full = true
+        val mark = stuck { data.study.mark(id, Flag.Shaky, settings) }
+        disk.full = false
+        assertTrue(data.retryUnsaved())
+        val undo = mark.await()
+        assertEquals(before, undo.before)
+        assertEquals(db.cards().forEntry(id), undo.after)
+
+        disk.full = true
+        val back = stuck { data.study.undoMark(undo) }
+        disk.full = false
+        assertTrue(data.retryUnsaved())
+        assertTrue(back.await())
+        assertEquals(before, db.cards().forEntry(id))
+    }
+
     @Test
     fun anAnswerIsSavedAfterItsScreenCloses() = runBlocking {
         val id = word("parler")

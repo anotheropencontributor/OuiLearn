@@ -761,6 +761,17 @@ interface ReviewDao {
     @Query("SELECT COUNT(*) FROM reviews WHERE reviewedAt >= :since AND reviewedAt < :until")
     fun observeCountSince(since: Long, until: Long): Flow<Int>
 
+    @Query("SELECT COUNT(*) FROM reviews WHERE reviewedAt >= :since AND reviewedAt < :until")
+    suspend fun countSince(since: Long, until: Long): Int
+
+    /** When the last answer before [before] was given. One dated later comes from a clock that was ahead. */
+    @Query("SELECT MAX(reviewedAt) FROM reviews WHERE reviewedAt < :before")
+    fun observeLast(before: Long): Flow<Long?>
+
+    /** [observeLast], read once. */
+    @Query("SELECT MAX(reviewedAt) FROM reviews WHERE reviewedAt < :before")
+    suspend fun last(before: Long): Long?
+
     @Query(
         """
         SELECT reviewedAt / 900000 AS day, COUNT(*) AS count, SUM(durationMs) AS millis

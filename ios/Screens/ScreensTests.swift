@@ -135,6 +135,13 @@ final class ScreensTests: XCTestCase {
             }
         }
 
+        // The learner's notes, which Browse lists above the word lists.
+        if tap(labelStartingWith: "My notes") {
+            shoot("notes")
+            app.navigationBars.buttons.firstMatch.tap()
+            sleep(2)
+        }
+
         // Browse is the last tab, and its word list a page of its own. A scroll that starts on a word
         // moves the list and leaves the word's menu shut.
         _ = tap(labelStartingWith: "All words")

@@ -14,6 +14,7 @@ Your study progress, your review history, your notes, your own cards, and your s
 - Android device backup: Android can include OuiLearn's progress, notes, and settings in the device backup it keeps in your Google account, and restore them on a new phone. Android does this, not OuiLearn, and you can turn it off in your device settings.
 - iPhone and iPad backup: iOS includes the app's folder, with your progress, notes, and settings, in the device's iCloud or computer backup, if you use one. An automatic backup folder you pick in iCloud Drive is synced by iOS. The Today widget reads the day's numbers from a file the app writes for it on the device.
 - Anki exports are saved where you choose, when you ask for one.
+- Pictures of your progress: **Share my progress** makes one when you open it, and it goes only where you send, copy, or save it. It has French words, the number of new words, and the lessons and texts you finished. It never has your name, level, or scores. On Android, the last one you shared stays in the app's cache until you share another or the system clears it.
 - Problem reports and suggestions: these buttons open a pre-filled issue on GitHub in your browser. Its address carries what you typed, the name of the card or page you are reporting, the app's version, and the name and version of your system, so GitHub receives those when the page opens. The issue is public once you submit it from your GitHub account. Until then, nothing is posted.
 
 ## Permissions
@@ -24,7 +25,10 @@ Your study progress, your review history, your notes, your own cards, and your s
 
 The Android app's tests fail if the built app asks for any permission that is not listed here.
 
-On an iPhone or iPad the app asks for one permission, to show notifications, when you turn on reminders. iOS schedules them on the device.
+On an iPhone or iPad the app asks for two permissions, each only when you need it:
+
+- Notifications, when you turn on reminders. iOS schedules them on the device.
+- Adding to your photos, when you choose to save the picture of your progress there from the share menu. The app can add that picture but can't see your photos.
 
 ## Contact
 

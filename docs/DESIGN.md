@@ -142,7 +142,7 @@ Sorting easier words one by one works well for a few dozen, but a B2 learner can
 
 The look aims to be quiet and easy to read, closer to a notebook than a dashboard. Two typefaces come with the app, so it looks the same on every phone and on the desktop: Literata for French and headings, and Inter for everything read quickly. There are five text styles (a large heading, a title, a strong line, body text, and small text) and one accent colour. Spacing and corners come from a short shared list in `ui/theme/Tokens.kt`.
 
-Related things sit together in panels on a slightly darker ground, with no outlines or shadows. **Higher contrast** gives every panel and every pale filled button an outline. Lists are rows with a chevron and a thin line between them, except on Today. Today keeps the day's study in one panel at the top. It holds the goal as a bar, one button to study, one to carry on with what was done last, and the routine when it has more in it than the day's cards. The choice between reviews and new cards is made on the study screen, in its ⋮ menu on a phone and as a switch on wider screens. Icons are plain, with no tinted discs, and there are no decorative illustrations or emoji. Charts use colour only to tell stages apart, and say what they show to screen readers.
+Related things sit together in panels on a slightly darker ground, with no outlines or shadows. **Higher contrast** gives every panel and every pale filled button an outline. Lists are rows with a chevron and a thin line between them, except on Today. Today keeps the day's study in one panel at the top. It holds the goal as a bar, one button to study, one to carry on with what was done last, and the routine when it has more in it than the day's cards. The choice between reviews and new cards is made on the study screen, in its ⋮ menu on a phone and as a switch on wider screens. Icons are plain, with no tinted discs, and there are no decorative illustrations or emoji outside the picture of progress to share. Charts use colour only to tell stages apart, and say what they show to screen readers.
 
 Any area that scrolls shows a soft fade at the bottom while there is more below, so nothing is missed on a small phone. On a phone or a tablet a down arrow stands on it. On a computer the scroll bar does that job: it shows for a moment when a page opens, while the page scrolls, and when the mouse comes near it. With **Higher contrast** it stays. The cue stays hidden when the content fits or is only a little too tall. The arrow steps aside while a page's Start button is under it, and the fade stays. Today shows the fade alone, since its page already runs on visibly under the floating tabs. `check_repo.py` fails if a scrolling screen or dialog doesn't use the shared `ScrollCueBox` or `LazyScrollCueBox`, unless a `// scroll-cue:` comment says why it needs none.
 
@@ -235,6 +235,12 @@ A card shows the learner's own region first. When a word belongs to the other re
 ### Personal notes
 
 Any card, bundled or custom, can hold a note of the learner's own. Notes live in their own table, are shown on the back of the card, and go into backups. Deck updates never touch them.
+
+### Progress and the picture to share
+
+Progress answers one question first: how many French words do I know? A word being learned already counts for something, so it shows on the bar in a paler colour. The words that keep slipping come next, with a way to practise them, since that is the one part of the page a learner can act on. Charts and the calendar interest some learners a lot and others not at all, so they have a page of their own.
+
+The app is a supplement to other ways of learning and doesn't assess anyone. So the picture a learner can share says what they did and never how well: new words, lessons, and texts, with no level, score, streak, or comparison. A quiet week shows the words the learner is keeping. The picture is the one decorated thing in the app, since it is meant for other people to look at. Nothing in the app suggests sharing it.
 
 ### No server
 

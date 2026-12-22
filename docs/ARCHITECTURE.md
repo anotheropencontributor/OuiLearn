@@ -148,7 +148,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Study session](STUDYING.md) | `ui/study`, `data/SessionCards.kt`, `data/StudyRepository.kt`, `core/srs`, `core/answer` |
 | [Sorting easier words](STUDYING.md#sorting-easier-words) | `ui/triage`, `data/Triage.kt` |
 | Today | `ui/today`, `ui/components/Offer.kt` |
-| A word's page | `ui/entry`, `ui/components/EntryDetails.kt` |
+| [A word's page](FEATURES.md#a-words-page) | `ui/entry`, `ui/components/EntryDetails.kt`, `data/WordSentences.kt` |
 | [Le or la](FEATURES.md#le-or-la) | `ui/gender`, `core/gender` |
 | [Conjugation](FEATURES.md#conjugation) | `ui/conjugation`, `core/conjugation` |
 | [Phrase trainers](FEATURES.md#phrase-trainers) | `ui/phrases`, `core/phrases` |
@@ -164,6 +164,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `ui/routine` |
 | [Streak](FEATURES.md#streak) | `StatsRepository`, `RoutineTracker`, `ActivityProgress` |
 | [Progress](FEATURES.md#progress) | `ui/stats` |
+| [Sharing progress](FEATURES.md#sharing-progress) | `ui/share`, `data/SharedProgress.kt` |
 | [Interface language](FEATURES.md#interface-language) | `ui/AppLanguage.kt` |
 | [English spelling](FEATURES.md#english-spelling) | `core/english/EnglishSpelling.kt`, `ui/EnglishChoice.kt` |
 | [Punctuation](FEATURES.md#punctuation) | `core/text/Punctuation.kt`, `ui/components/French.kt` |

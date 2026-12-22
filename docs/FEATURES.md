@@ -155,6 +155,19 @@ Finds the words of a text and opens a sheet for the one tapped.
 - `MarkedText` turns each found word into a `LinkAnnotation.Clickable`, so taps and TalkBack work without custom gesture code. It draws the dashed underline itself from the text layout, under the baseline.
 - `FrenchText` is the French of a question. It is plain text until `answered` is true, and has no underlines. The argument has no default, so a new trainer can't forget it.
 
+### A word's page
+
+Code: `ui/entry`, `data/WordSentences.kt`, `core/text/SentencePairs.kt`.
+
+The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them.
+
+- **Where you'll meet it** shows up to three sentences from lessons and texts at the learner's level or below. The nearest level comes first, and lessons and texts take turns. Each has its English and the way to where it comes from.
+- `SentencePairs` cuts a paragraph and its English into sentences, and gives them only when both sides have the same number. So a sentence never stands over the wrong English.
+- A sentence shows only when the word finder reads the word there as this card and as nothing else.
+- The sentences are for the page. They never become part of a card. A word of the learner's own that is in no lesson or text has a button to write a sentence for it instead.
+- The learner's note, once there is one, stands above the sentences. Without one, **Add a note** opens the field in place. **Reviews** says when the last one was, and opens each card's figures.
+- A card of the learner's own has the tag **My card**, and is one of their cards from the start.
+
 ### Links and info
 
 Code: `ui/components/Links.kt`.
@@ -163,7 +176,7 @@ The chips that join screens, and the info sheets.
 
 - `AppLink` and `RelatedLinks` are the chips that join lessons, situations, mistakes, reading, and topics. The nav host turns a link into a route in one place (`openLink`).
 - Lessons list their situations and mistakes (`tools/lessons/related.py`), and reading texts list their lessons and topics. The reverse links are worked out when a screen opens.
-- A word's page lists the texts that use the word, from `WordFinder.textUses()`. A grammar word's page also lists the lessons, from `lessonUses()`. Every text, or every lesson example, is read with the word finder once, on the first page that needs it. The result is kept with that finder, so it is worked out again only when the finder is.
+- A word's page has up to three sentences from lessons and texts under **Where you'll meet it** ([A word's page](#a-words-page)), and a link to every lesson and text that uses the word, from `WordFinder.lessonUses()` and `textUses()`. Every text, or every lesson example, is read with the word finder once, on the first page that needs it. The result is kept with that finder, so it is worked out again only when the finder is.
 - A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). When a lesson is passed, its first trainer is the page's main button instead (`practiceStep`), and `Lessons.follow` gives the lesson after it.
 - A Conjugation link carries its tenses in `ConjugationRoute(tenses)`. It starts one session with them through `ConjugationViewModel.start(tenses)`, without saving them as the learner's choice.
 - A phrase trainer link carries its cards in `PhraseRoute(kind, focus)`. It starts one round with them asked first (`PhraseViewModel.startFocused`, `PhraseDrill.round(first = …)`), and adds them to the selection for that round, even at a level it leaves out.
@@ -214,7 +227,7 @@ One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the 
 
 Code: `core/routine`, `data/RoutineTracker`, `ui/routine`.
 
-The card at the top of Progress.
+On a page of its own, under **Your routine** on Progress.
 
 - `Routine` (kept in `Settings.routine` as JSON) holds the days of the week, the daily items, and up to four long-term goals. The daily items are reviews, new words, Le or la, conjugation, each phrase trainer, lessons, texts, Common mistakes, and Situations, each with a target.
 - A step (`RoutineItem`) can be narrower than its kind, and can have days of its own. In the setting it names a tense for Conjugation, or the topic, lesson, or text (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. A routine holds up to 12 steps, each once, and can have a name. The routine page doesn't offer these yet, and reads them from a backup.
@@ -241,10 +254,30 @@ A day counts for the streak when the reviews of that study day reached the daily
 
 Code: `ui/stats`.
 
-`StatsRepository.overview` adds a study calendar and the hard words, each word opening its page.
+The page leads with the words known. Everything that isn't about the next step is one tap down.
 
+- The first panel (`KnownPanel`) has the words known, the change in seven days, and the words being learned. Below them is a bar for each level the learner has begun. The paler part after the known words is `LevelProgress.learning` and `unsure`. Levels known to the end fold into one line, and the words marked **I know it** are counted apart. **What counts as known?** opens the rule in four lines.
+- **Still slipping** has the words answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words. **Practise these** opens free practice with them (`StudyRoute.words`, `StudyRepository.practiceWords`), so no review is saved and the schedule stays as it is.
+- The week shows the days the goal was met, with the one streak that belongs to it.
+- A wide layout has the room for the calendar and the last 30 days, so they are on the page there as well.
+- `ProgressPartRoute` opens one of three pages (`ProgressPart`): the study calendar with the charts, the lessons and texts with stars and points, and the routine with its own streak.
 - The calendar shows whole weeks for the last 18, starting on the locale's first day of the week. Each day is shaded as studied or as goal met, by the goal it had then (`Overview.goalDays`).
-- The hard words are those answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words.
+
+### Sharing progress
+
+Code: `ui/share`, `data/SharedProgress.kt`, `ui/platform/Pictures.kt`.
+
+The button at the top of Progress makes a picture of what the learner did in a week, a month, a year, or so far. It is a souvenir and never an assessment: it has no level, score, streak, goal, time, or missed word on it, and no name.
+
+- `ShareRepository.history` reads what there is, and `ProgressHistory.periods` gives the times with something in them, which the arrows go through. A week begins on the same day as **This week** on Progress. The page opens on the last week that is over, or on this one if there is none before it.
+- Lessons and texts done before 2.0.0 have no date, so they count only in **So far**.
+- `SharedWords` chooses up to five new words, nouns and verbs mixed. It leaves out expressions, words over 14 characters with their article, slang and crude words, and the learner's own cards. A tap on a word offers others from that time, up to 400 of the deck's (`SharedWords.POOL`) and all of the learner's own. The choice is random but stays the same for as long as the period's words do.
+- Words of the topics Health, Law, Politics, and In the news wait until there are no others. So do words elsewhere whose first meaning is violence, death, drugs, sex, or an insult, such as « tuer » (`HEAVY_MEANING`), and nouns whose first meaning belongs to their plural, such as « lunette » (`SharedWord.spare`).
+- With fewer than five new words, the cards show known words reviewed in that time. The picture leads with the number of all the words known only while that time is under way, since the app doesn't know how many there were at the end of an earlier one.
+- `SharePicture` draws 1080 by 1350 pixels, and the page shows the same drawing scaled down. Its colours come from the learner's colour set, in its light version. The text size and the theme of the app don't change it.
+- `PictureSharing` opens the share sheet on a phone or a tablet, with the words of the picture as the message. A computer copies the picture. Every platform can save it as a PNG, which carries nothing but the picture.
+- **The same in words** has the picture's text to copy. A screen reader reads it for the picture.
+- The app never suggests sharing, and keeps no record of it.
 
 ## Languages and text
 

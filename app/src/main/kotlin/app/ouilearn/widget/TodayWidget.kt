@@ -98,11 +98,13 @@ object TodayWidget {
     }
 
     internal suspend fun update(app: OuiLearnApp, manager: AppWidgetManager, ids: IntArray) {
+        // Without room to open the learner's data the widget keeps its last numbers until the next refresh.
+        val container = app.openAgain() ?: return scheduleNext(app, Settings().dayStartHour)
         // Set before waiting for the words, so a refresh that doesn't finish still has a next one.
-        scheduleNext(app, app.container.settings.current().dayStartHour)
-        app.container.deckReady.first { it }
-        val settings = app.container.settings.current()
-        val today = if (settings.onboarded) app.container.stats.today().first() else null
+        scheduleNext(app, container.settings.current().dayStartHour)
+        container.deckReady.first { it }
+        val settings = container.settings.current()
+        val today = if (settings.onboarded) container.stats.today().first() else null
         // The application context keeps the language it started with; read the current choice.
         val context = AppLanguage.wrap(app)
         val textScale = context.resources.configuration.fontScale.coerceAtLeast(1f)

@@ -192,7 +192,7 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 
     private suspend fun remind(): Result {
-        val container = (applicationContext as OuiLearnApp).container
+        val container = (applicationContext as OuiLearnApp).openAgain() ?: return Result.success()
         container.deckReady.first { it }
         // The reminder time is when the learner is meant to look: bring the widget up to date too.
         TodayWidget.refreshNow(applicationContext)
@@ -207,7 +207,7 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
 /** Schedules the reminders, and the daily backup, again for the clock as it is now. */
 class RealignWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        val container = (applicationContext as OuiLearnApp).container
+        val container = (applicationContext as OuiLearnApp).openAgain() ?: return Result.success()
         val settings = container.settings.current()
         Reminders.apply(applicationContext, settings)
         AutoBackup.apply(applicationContext, settings)

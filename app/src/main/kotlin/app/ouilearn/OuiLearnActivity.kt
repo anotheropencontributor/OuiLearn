@@ -16,6 +16,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.provider.Settings as AndroidSettings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -23,18 +24,25 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.settingsStore
 import app.ouilearn.reminders.Reminders
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.applyDefault
+import app.ouilearn.ui.components.DeviceFullPage
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.OuiLearnNavHost
 import app.ouilearn.ui.components.LocalRegion
@@ -63,40 +71,75 @@ class OuiLearnActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        // After a rotation the request was already handled, and reopening from Recents repeats the
-        // intent that first opened the app; only a fresh start carries a new request.
+        // After a rotation the request was already handled, unless it was still waiting for room, and
+        // reopening from Recents repeats the intent that first opened the app; only a fresh start
+        // carries a new request.
         val fromHistory = (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
-        if (savedInstanceState == null && !fromHistory) launch.value = Launch.from(intent)
+        if (savedInstanceState?.getBoolean(WAITING) != false && !fromHistory) launch.value = Launch.from(intent)
         Shortcuts.publish(this)
         language.value = Locale.getDefault().toLanguageTag()
-        val container = (application as OuiLearnApp).container
         // The phone's language may have changed while the app was in the background with no screen open.
-        EnglishChoice.followPhone(this, container.deck::spellingChanged)
-        val settingsFlow = container.settingsState
+        EnglishChoice.followPhone(this, ::spellingChanged)
         // After a language or spelling change the activity starts again with the settings already
         // read: show the app's own background from the start, not the system's light or dark one.
-        settingsFlow.value?.let { paintWindow(colorScheme(it, isDark(it, systemDark()), this).background) }
+        app.opened.value?.settingsState?.value?.let { paintWindow(colorScheme(it, isDark(it, systemDark()), this).background) }
         setContent {
-            val settings by settingsFlow.collectAsStateWithLifecycle()
-            val s = settings ?: return@setContent
-            OuiLearnTheme(s) {
-                val background = MaterialTheme.colorScheme.background
-                SideEffect { paintWindow(background) }
-                CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides container) {
-                    // Screens fade through this while they change, so it must be the theme's colour.
-                    Box(Modifier.fillMaxSize().background(background)) {
-                        val pending by launch.collectAsStateWithLifecycle()
-                        val tag by language.collectAsStateWithLifecycle()
-                        InterfaceLanguage(tag) {
-                            OuiLearnNavHost(
-                                onboarded = s.onboarded,
-                                hapticsOn = s.haptics,
-                                launch = pending,
-                                onLaunchHandled = { launch.value = null },
-                            )
-                        }
+            val opened by app.opened.collectAsStateWithLifecycle()
+            val container = opened
+            if (container != null) Pages(container) else DeviceFull()
+        }
+    }
+
+    private val app get() = application as OuiLearnApp
+
+    private fun spellingChanged() {
+        app.opened.value?.deck?.spellingChanged()
+    }
+
+    @Composable
+    private fun Pages(container: AppContainer) {
+        val settings by container.settingsState.collectAsStateWithLifecycle()
+        val s = settings ?: return
+        OuiLearnTheme(s) {
+            val background = MaterialTheme.colorScheme.background
+            SideEffect { paintWindow(background) }
+            CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides container) {
+                // Screens fade through this while they change, so it must be the theme's colour.
+                Box(Modifier.fillMaxSize().background(background)) {
+                    val pending by launch.collectAsStateWithLifecycle()
+                    val tag by language.collectAsStateWithLifecycle()
+                    InterfaceLanguage(tag) {
+                        OuiLearnNavHost(
+                            onboarded = s.onboarded,
+                            hapticsOn = s.haptics,
+                            launch = pending,
+                            onLaunchHandled = { launch.value = null },
+                        )
                     }
                 }
+            }
+        }
+    }
+
+    /** What shows instead while there is no room to open the learner's data. A request the app was opened with waits. */
+    @Composable
+    private fun DeviceFull() {
+        val settings by produceState<Settings?>(null) { value = SettingsRepository(settingsStore).currentOrDefaults() }
+        val s = settings ?: return
+        val storage = remember { Intent(AndroidSettings.ACTION_INTERNAL_STORAGE_SETTINGS).takeIf { it.resolveActivity(packageManager) != null } }
+        OuiLearnTheme(s) {
+            val background = MaterialTheme.colorScheme.background
+            SideEffect { paintWindow(background) }
+            val tag by language.collectAsStateWithLifecycle()
+            InterfaceLanguage(tag) {
+                DeviceFullPage(
+                    settings = s,
+                    computer = false,
+                    warnOfUninstalling = true,
+                    retry = { app.openAgain() != null },
+                    // Some phones keep the page to themselves even though they name it.
+                    openStorageSettings = storage?.let { { val _ = runCatching { startActivity(it) } } },
+                )
             }
         }
     }
@@ -110,7 +153,7 @@ class OuiLearnActivity : ComponentActivity() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         AppLanguage.applyDefault(this, newConfig)
-        if (EnglishChoice.followPhone(this, (application as OuiLearnApp).container.deck::spellingChanged)) {
+        if (EnglishChoice.followPhone(this, ::spellingChanged)) {
             EnglishChoice.startAfresh(this)
             return
         }
@@ -147,6 +190,17 @@ class OuiLearnActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
         Launch.from(intent)?.let { launch.value = it }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(WAITING, app.opened.value == null)
+    }
+
+    private companion object {
+        /** Whether the request the activity was opened with still waits for the learner's data. */
+        const val WAITING = "waiting_for_room"
     }
 }

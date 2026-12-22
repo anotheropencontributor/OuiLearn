@@ -82,19 +82,27 @@ fun sharedLabelSize(labels: List<String>, room: Dp, style: TextStyle, min: TextU
 
 /**
  * Whether each of [labels] fits [room] on one line at the smallest size [sharedLabelSize] goes down
- * to. Where they don't, at the largest system text sizes, the row needs another shape.
+ * to. Where they don't, at the largest system text sizes, the row needs another shape. With more
+ * [lines] a label may wrap between its words, but not inside one.
  */
 @Composable
-fun labelsFit(labels: List<String>, room: Dp, style: TextStyle, min: TextUnit = SMALLEST_LABEL): Boolean {
+fun labelsFit(labels: List<String>, room: Dp, style: TextStyle, min: TextUnit = SMALLEST_LABEL, lines: Int = 1): Boolean {
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    return remember(labels, room, style, min, density) {
-        measurer.fit(labels, style.copy(fontSize = min), with(density) { room.toPx() })
+    return remember(labels, room, style, min, lines, density) {
+        val width = with(density) { room.toPx() }
+        if (lines == 1) measurer.fit(labels, style.copy(fontSize = min), width) else measurer.wrap(labels, style.copy(fontSize = min), width, lines)
     }
 }
 
 private fun TextMeasurer.fit(labels: List<String>, style: TextStyle, width: Float): Boolean =
     labels.all { measure(it, style, maxLines = 1, softWrap = false).size.width <= width }
+
+private fun TextMeasurer.wrap(labels: List<String>, style: TextStyle, width: Float, lines: Int): Boolean =
+    labels.all {
+        val layout = measure(it, style, maxLines = lines, constraints = Constraints(maxWidth = width.toInt().coerceAtLeast(0)))
+        !layout.hasVisualOverflow && !layout.splitsWord(it)
+    }
 
 private val SMALLEST_LABEL = 10.sp
 

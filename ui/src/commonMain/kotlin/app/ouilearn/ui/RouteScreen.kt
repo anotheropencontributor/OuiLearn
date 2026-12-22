@@ -71,6 +71,7 @@ import app.ouilearn.ui.stats.ProgressPartScreen
 import app.ouilearn.ui.stats.StatsScreen
 import app.ouilearn.ui.study.StudyScreen
 import app.ouilearn.ui.today.TodayScreen
+import app.ouilearn.ui.topics.TopicScreen
 import app.ouilearn.ui.topics.TopicsScreen
 import app.ouilearn.ui.triage.PickWordsScreen
 import app.ouilearn.ui.triage.TriageScreen
@@ -151,7 +152,7 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
     is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
-    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, is LookUpRoute -> if (wide) null else ReadableWidth
+    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, is LookUpRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
 }
 
@@ -257,6 +258,17 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             onMakeOwn = { nav.open(EditRoute(term = it)) },
         )
     }
+    val topicPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
+        TopicScreen(
+            id,
+            onBack = onBack,
+            onPractise = {
+                container.lastActivity.record(ActivityKind.Topic, id)
+                nav.open(StudyRoute(id))
+            },
+            onOpenEntry = { nav.open(EntryRoute(it)) },
+        )
+    }
     fun openPlace(place: SearchPlace) = when (val to = place.look.opens) {
         is LearnSection -> showLearn(to)
         is Int -> nav.showTab(to)
@@ -354,18 +366,10 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         is DrillRoute -> Tappable(nav) {
             Centred { DrillScreen(route.mistakeId, onBack = { nav.close() }, onOpenMistake = { nav.open(MistakeRoute(it)) }) }
         }
-        TopicsRoute -> {
-            swipe(true) {
-                TopicsScreen(
-                    onBack = { nav.close() },
-                    onStudy = { topicId ->
-                        container.lastActivity.record(ActivityKind.Topic, topicId)
-                        nav.open(StudyRoute(topicId))
-                    },
-                    onOpenEntry = { nav.open(EntryRoute(it)) },
-                )
-            }
+        TopicsRoute -> swipe(true) {
+            TopicsScreen(onBack = { nav.close() }, onOpen = { nav.open(TopicRoute(it)) }, pane = { topicPage(it, null) })
         }
+        is TopicRoute -> swipe(true) { topicPage(route.id) { nav.close() } }
         TriageRoute -> swipe(true) { Centred { TriageScreen(onClose = { nav.close() }, onPickWords = { nav.open(PickWordsRoute()) }) } }
         BrowseRoute, SearchRoute -> {
             val search: @Composable (SearchStart) -> Unit = { start ->

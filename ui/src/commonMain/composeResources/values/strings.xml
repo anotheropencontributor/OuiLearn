@@ -1043,21 +1043,12 @@
     <string name="mistakes_incorrect">Not quite</string>
     <string name="mistakes_also">Also correct: %1$s</string>
     <string name="topics_title">Topics</string>
-    <string name="topics_intro">Focus on a topic to add its words to your new cards, either first or mixed in with everything else. You can also practise any topic on its own, focused or not.</string>
-    <string name="topics_focus">Focus</string>
-    <string name="topics_focused">Focused</string>
+    <string name="topics_intro">Open one to see its words, practise them, or put them first.</string>
+    <string name="topics_focused">In focus</string>
     <string name="topics_study">Practise</string>
-    <string name="topics_practise_free">Practise without counting</string>
     <string name="topics_practice_counts">Count as reviews</string>
     <string name="topics_practice_counts_on">Your answers change when each word comes up for review</string>
-    <string name="topics_practice_counts_off">Free practice: go through a topic’s words just to practise. Your answers don’t count as reviews, so when each word comes back, your daily goal, and your streak stay as they were. What you mark from the ⋮ menu and any notes you write are still saved.</string>
     <string name="topics_free_note">Free practice: this won’t change your reviews</string>
-    <plurals name="topics_progress">
-        <item quantity="one">%1$d of %2$d started</item>
-        <item quantity="other">%1$d of %2$d started</item>
-    </plurals>
-    <string name="topics_mode_first">Comes before your other new cards</string>
-    <string name="topics_mode_mixed">Mixed in with your other new cards</string>
     <string name="topics_how">How should its words come into your new cards?</string>
     <string name="topics_stop">Stop focusing</string>
     <string name="topics_first">This topic first</string>
@@ -1068,6 +1059,22 @@
     <string name="topics_mixed_several">Mix them in</string>
     <string name="topics_mixed_help">Its words join your new cards along with everything else.</string>
     <string name="topics_mixed_help_several">Their words join your new cards along with everything else.</string>
+    <string name="topics_started_of">%1$s of %2$s</string>
+    <plurals name="topics_words_started">
+        <item quantity="one">%1$d of %2$d words started</item>
+        <item quantity="other">%1$d of %2$d words started</item>
+    </plurals>
+    <plurals name="topics_known">
+        <item quantity="one">%1$d known</item>
+        <item quantity="other">%1$d known</item>
+    </plurals>
+    <string name="topics_put_in_focus">Put in focus</string>
+    <string name="topics_in_focus_first">In focus, comes first</string>
+    <string name="topics_in_focus_mixed">In focus, mixed in</string>
+    <string name="topics_add_named">Add %1$s</string>
+    <string name="topics_word_known">Known</string>
+    <string name="topics_word_ignored">Ignored</string>
+    <string name="topics_word_excluded">Excluded</string>
     <string name="settings_topics_summary">Health, texting, travel, in the news, and more: choose what to focus on</string>
     <string name="settings_topic_practice_counts">Topic practice counts as reviews</string>
     <string name="settings_topic_practice_counts_help">Turned off, practising a topic is free practice: your answers don’t change when words come back, your daily goal, or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
@@ -1279,10 +1286,9 @@
         <item quantity="one">%1$d word ending in -%2$s</item>
         <item quantity="other">%1$d words ending in -%2$s</item>
     </plurals>
-    <string name="topics_preview">Preview</string>
     <plurals name="topics_add_next">
-        <item quantity="one">Add %1$d to my cards</item>
-        <item quantity="other">Add %1$d to my cards</item>
+        <item quantity="one">Add the next %1$d</item>
+        <item quantity="other">Add the next %1$d</item>
     </plurals>
     <plurals name="topics_word_count">
         <item quantity="one">%1$d word</item>

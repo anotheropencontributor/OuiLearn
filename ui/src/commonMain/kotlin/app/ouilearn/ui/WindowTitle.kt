@@ -62,7 +62,7 @@ internal fun windowTitle(destination: NavDestination?): String {
         tab != null -> tab.label
         destination.hasRoute<AboutRoute>() -> return stringResource(Res.string.about_title)
         destination.hasRoute<StudyRoute>() -> Res.string.shortcut_study
-        destination.hasRoute<TopicsRoute>() -> Res.string.topics_title
+        destination.hasRoute<TopicsRoute>() || destination.hasRoute<TopicRoute>() -> Res.string.topics_title
         destination.hasRoute<MistakesRoute>() || destination.hasRoute<MistakeRoute>() || destination.hasRoute<DrillRoute>() -> Res.string.mistakes_title
         destination.hasRoute<GenderRoute>() || destination.hasRoute<GenderDrillRoute>() -> Res.string.gender_title
         destination.hasRoute<ConjugationRoute>() -> Res.string.conj_title

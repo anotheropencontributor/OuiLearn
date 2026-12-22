@@ -15,6 +15,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,14 +35,18 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.theme.LocalAccents
@@ -48,29 +54,41 @@ import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 
 /**
- * A place to go: an [icon], its [name], and one [line] about it, such as how far the learner is.
+ * A place to go: an [icon], its [name], and one [line] about it, such as how far the learner is, which
+ * [spoken] says in full to a screen reader. [progress], from 0 to 1, draws that as a bar as well.
+ * [chosen] is a short label for a tile the learner has picked out, which gets the colour of a choice.
  * [notes] puts the icon on the yellow of a [NotePanel], for the tile that opens the learner's notes.
  */
 @Immutable
-data class Tile(val icon: ImageVector, val name: String, val line: String? = null, val notes: Boolean = false, val onClick: () -> Unit)
+data class Tile(
+    val icon: ImageVector,
+    val name: String,
+    val line: String? = null,
+    val notes: Boolean = false,
+    val spoken: String? = line,
+    val progress: Float? = null,
+    val chosen: String? = null,
+    val onClick: () -> Unit,
+)
 
 /**
- * [tiles] in rows of [columns], each row as tall as its tallest and with its names level. When a name
- * would need a second line, at a large text size or on a narrow page, each tile takes the whole width.
- * It measures the room first, so it can't stand in a parent that asks for its natural size ([IntrinsicSize]).
+ * [tiles] in rows of [columns], each row as tall as its tallest, with its names level at the top and
+ * its lines and bars level at the bottom. A name may take [nameLines] lines. Where one would need
+ * more, at a large text size or on a narrow page, there are fewer columns, and in the end each tile
+ * takes the whole width. It measures the room first, so it can't stand in a parent that asks for its
+ * natural size ([IntrinsicSize]).
  */
 @Composable
-fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2) {
+fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2, nameLines: Int = 1) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val style = MaterialTheme.typography.titleSmall
-        val room = (maxWidth - TILE_GAP * (columns - 1)) / columns - Spacing.l * 2
-        val inColumns = labelsFit(tiles.map { it.name }, room, style, min = style.fontSize)
+        val fit = tileFit(tiles, columns, nameLines)
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-            if (inColumns) {
-                tiles.chunked(columns).forEach { row ->
+            if (fit != null) {
+                tiles.chunked(fit.columns).forEach { row ->
                     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-                        row.forEach { TileInColumn(it, Modifier.weight(1f).fillMaxHeight(), lines = 2) }
-                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                        val bars = row.any { it.progress != null }
+                        row.forEach { TileInGrid(it, fit, bars, Modifier.weight(1f).fillMaxHeight()) }
+                        repeat(fit.columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             } else {
@@ -125,8 +143,60 @@ private fun Example(tile: ExampleTile, french: TextStyle, modifier: Modifier) {
 
 private val SMALLEST_EXAMPLE = 18.sp
 
+/** How [TileGrid]'s tiles stand beside each other: the room at their edges and the size of their names. */
+@Immutable
+private class TileFit(val columns: Int, val nameLines: Int, val inset: Dp, val nameSize: TextUnit)
+
+/** As many columns as the names fit, up to [columns], or null where not even two do. Names that may wrap get a little smaller first. */
+@Composable
+private fun BoxWithConstraintsScope.tileFit(tiles: List<Tile>, columns: Int, nameLines: Int): TileFit? {
+    val style = MaterialTheme.typography.titleSmall
+    val small = MaterialTheme.typography.labelMedium
+    val names = tiles.map { it.name }
+    val chosen = tiles.mapNotNull { it.chosen }
+    val inset = if (nameLines == 1) Spacing.l else Spacing.m
+    return tileFits(columns, nameLines, inset, style.fontSize).firstOrNull { fit ->
+        val room = (maxWidth - TILE_GAP * (fit.columns - 1)) / fit.columns - inset * 2
+        labelsFit(names, room, style, min = fit.nameSize, lines = nameLines) &&
+            labelsFit(chosen, room - TILE_ICON - Spacing.s, small, min = small.fontSize)
+    }
+}
+
+private fun tileFits(columns: Int, nameLines: Int, inset: Dp, size: TextUnit): List<TileFit> =
+    (columns downTo minOf(columns, 2)).map { TileFit(it, nameLines, inset, size) } +
+        if (nameLines == 1) emptyList() else listOf(0.95f, 0.9f, 0.83f).map { TileFit(2, nameLines, inset, size * it) }
+
 /** Between two tiles, across and down. */
 internal val TILE_GAP = 10.dp
+private val TILE_ICON = 32.dp
+private val TILE_BAR = 4.dp
+
+/** [bars] keeps the room of a bar in a tile without one, so that its line is level with those beside it. */
+@Composable
+private fun TileInGrid(tile: Tile, fit: TileFit, bars: Boolean, modifier: Modifier) {
+    Panel(tile.onClick, modifier.semantics { role = Role.Button }, open = tile.chosen != null) {
+        Column(Modifier.padding(horizontal = fit.inset, vertical = if (fit.nameLines == 1) Spacing.m else Spacing.l).fillMaxHeight()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TileIcon(tile)
+                tile.chosen?.let {
+                    Spacer(Modifier.weight(1f))
+                    Text(it, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                }
+            }
+            Text(
+                tile.name,
+                style = MaterialTheme.typography.titleSmall,
+                fontSize = fit.nameSize,
+                lineHeight = MaterialTheme.typography.titleSmall.run { lineHeight * (fit.nameSize.value / fontSize.value) },
+                maxLines = fit.nameLines,
+                modifier = Modifier.padding(top = Spacing.s),
+            )
+            Spacer(Modifier.weight(1f).heightIn(min = if (fit.nameLines == 1) 0.dp else 4.dp))
+            tile.line?.let { TileLine(tile, it, maxLines = if (fit.nameLines == 1) 2 else 1) }
+            if (bars) StartedBar(tile.progress, Modifier.padding(top = Spacing.s), chosen = tile.chosen != null)
+        }
+    }
+}
 
 /** [tile] with its icon at the top and its name at the bottom, however tall it is. The icon's own box adds to the room above it. */
 @Composable
@@ -136,9 +206,7 @@ internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l,
             TileIcon(tile)
             Column(Modifier.padding(top = Spacing.s)) {
                 Text(tile.name, style = MaterialTheme.typography.titleSmall, maxLines = 1)
-                tile.line?.let {
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = lines, overflow = TextOverflow.Ellipsis)
-                }
+                tile.line?.let { TileLine(tile, it, maxLines = lines) }
             }
         }
     }
@@ -147,7 +215,7 @@ internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l,
 /** [tile] across the whole width, for large text. */
 @Composable
 internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boolean = true) {
-    Panel(tile.onClick, modifier.fillMaxWidth().semantics { role = Role.Button }) {
+    Panel(tile.onClick, modifier.fillMaxWidth().semantics { role = Role.Button }, open = tile.chosen != null) {
         Row(
             Modifier.weight(1f).heightIn(min = 64.dp).padding(horizontal = Spacing.l, vertical = Spacing.m),
             verticalAlignment = Alignment.CenterVertically,
@@ -155,8 +223,10 @@ internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boole
         ) {
             TileIcon(tile)
             Column(Modifier.weight(1f)) {
+                tile.chosen?.let { Text(it, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold) }
                 Text(tile.name, style = MaterialTheme.typography.titleSmall)
-                tile.line?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                tile.line?.let { TileLine(tile, it, maxLines = Int.MAX_VALUE) }
+                if (tile.progress != null) StartedBar(tile.progress, Modifier.padding(top = Spacing.s), chosen = tile.chosen != null)
             }
             if (chevron) Chevron()
         }
@@ -164,9 +234,41 @@ internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boole
 }
 
 @Composable
+private fun TileLine(tile: Tile, line: String, maxLines: Int) {
+    Text(
+        line,
+        style = MaterialTheme.typography.bodySmall,
+        color = if (tile.chosen != null) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
+        modifier = if (tile.spoken == line) Modifier else Modifier.semantics { contentDescription = tile.spoken.orEmpty() },
+    )
+}
+
+/**
+ * How much of something is done, from 0 to 1, under the numbers that say it, or only the room of the
+ * bar where [progress] is null. [chosen] is for one on the colour of a choice.
+ */
+@Composable
+fun StartedBar(progress: Float?, modifier: Modifier = Modifier, chosen: Boolean = false) {
+    if (progress == null) {
+        Spacer(modifier.height(TILE_BAR))
+        return
+    }
+    LinearProgressIndicator(
+        progress = { progress },
+        modifier = modifier.fillMaxWidth().height(TILE_BAR).clearAndSetSemantics {},
+        trackColor = if (chosen) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainerHighest,
+        strokeCap = StrokeCap.Round,
+        gapSize = 0.dp,
+        drawStopIndicator = {},
+    )
+}
+
+@Composable
 private fun TileIcon(tile: Tile) {
     val ground = if (tile.notes) Modifier.clip(MaterialTheme.shapes.small).background(LocalAccents.current.note) else Modifier
-    Box(ground.size(32.dp), contentAlignment = if (tile.notes) Alignment.Center else Alignment.CenterStart) {
+    Box(ground.size(TILE_ICON), contentAlignment = if (tile.notes) Alignment.Center else Alignment.CenterStart) {
         Icon(
             tile.icon,
             contentDescription = null,

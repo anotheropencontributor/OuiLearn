@@ -432,7 +432,6 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<MistakesRoute> { back -> page(MistakesRoute, back) }
                 screen<MistakeRoute>(fullWidth = true) { back -> page(back.toRoute<MistakeRoute>(), back) }
                 screen<DrillRoute>(fullWidth = true) { back -> page(back.toRoute<DrillRoute>(), back) }
-                screen<TopicsRoute> { back -> page(TopicsRoute, back) }
                 screen<TriageRoute>(fullWidth = true) { back -> page(TriageRoute, back) }
                 // Browse and its pages keep the whole width: with room, what is open stands beside the list.
                 composable<BrowseRoute> { back -> TabBox(tabFrame, reselectTicks[2], readable = false) { page(BrowseRoute, back) } }
@@ -440,6 +439,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 composable<WordsRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(back.toRoute<WordsRoute>(), back) } }
                 composable<GrammarRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(GrammarRoute, back) } }
                 composable<SituationsRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(SituationsRoute, back) } }
+                composable<TopicsRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(TopicsRoute, back) } }
+                screen<TopicRoute> { back -> page(back.toRoute<TopicRoute>(), back) }
                 screen<GrammarPointRoute> { back -> page(back.toRoute<GrammarPointRoute>(), back) }
                 screen<LookUpRoute>(fullWidth = wide) { back -> page(back.toRoute<LookUpRoute>(), back) }
                 composable<PhrasebookRoute> { back -> TabBox(tabFrame, reselectTicks[1]) { page(PhrasebookRoute, back) } }

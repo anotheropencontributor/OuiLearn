@@ -37,6 +37,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class StudyRoute(val topic: String? = null, val mode: String = app.ouilearn.data.StudyMode.All.name, val more: Boolean = false, val words: String? = null)
 
 @Serializable object TopicsRoute
+@Serializable data class TopicRoute(val id: String)
 @Serializable object MistakesRoute
 @Serializable data class MistakeRoute(val id: String)
 @Serializable data class DrillRoute(val mistakeId: String? = null)

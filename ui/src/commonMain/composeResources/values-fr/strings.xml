@@ -697,7 +697,7 @@
     <string name="settings_show_other_region">Afficher les équivalents régionaux</string>
     <string name="settings_show_other_region_help">Voir les équivalents québécois et français côte à côte sur chaque carte</string>
     <string name="settings_study_other_region">Étudier les cartes propres à l’autre région</string>
-    <string name="settings_study_other_region_help">Inclure les mots et expressions propres à l’autre région. Sinon, ils restent dans Parcourir et les thèmes avec l’étiquette Exclue, et vous pouvez inclure chacun depuis sa page.</string>
+    <string name="settings_study_other_region_help">Inclure les mots et expressions propres à l’autre région. Sinon, ils restent dans Parcourir et les thèmes, marqués comme exclus, et vous pouvez inclure chacun depuis sa page.</string>
     <string name="settings_tts_unavailable">Les réglages de synthèse vocale ne sont pas disponibles sur cet appareil</string>
     <string name="settings_study">Étude</string>
     <string name="settings_directions">Sens des cartes</string>
@@ -1020,22 +1020,12 @@
     <string name="mistakes_incorrect">Pas tout à fait</string>
     <string name="mistakes_also">Aussi correct : %1$s</string>
     <string name="topics_title">Thèmes</string>
-    <string name="topics_intro">Choisissez un thème pour ajouter ses mots à vos nouvelles cartes, en premier ou mêlés au reste. Vous pouvez aussi pratiquer n’importe quel thème à part, choisi ou non.</string>
-    <string name="topics_focus">Choisir</string>
+    <string name="topics_intro">Ouvrez un thème pour voir ses mots, vous entraîner ou les faire passer en premier.</string>
     <string name="topics_focused">Choisi</string>
-    <string name="topics_study">Pratiquer</string>
-    <string name="topics_practise_free">Pratiquer sans compter</string>
+    <string name="topics_study">S’entraîner</string>
     <string name="topics_practice_counts">Compter comme révisions</string>
     <string name="topics_practice_counts_on">Vos réponses changent quand chaque mot revient en révision</string>
-    <string name="topics_practice_counts_off">Pratique libre : parcourez les mots d’un thème pour vous exercer. Vos réponses ne comptent pas comme des révisions : le retour de chaque mot, votre objectif du jour et votre série restent inchangés. Ce que vous marquez depuis le menu ⋮ et vos notes sont bien enregistrés.</string>
     <string name="topics_free_note">Pratique libre : ne change pas vos révisions</string>
-    <plurals name="topics_progress">
-        <item quantity="one">%1$d sur %2$d commencée</item>
-        <item quantity="many">%1$d sur %2$d commencées</item>
-        <item quantity="other">%1$d sur %2$d commencées</item>
-    </plurals>
-    <string name="topics_mode_first">Passe avant vos autres nouvelles cartes</string>
-    <string name="topics_mode_mixed">Mêlé à vos autres nouvelles cartes</string>
     <string name="topics_how">Comment ajouter ses mots à vos nouvelles cartes ?</string>
     <string name="topics_stop">Retirer ce thème</string>
     <string name="topics_first">Ce thème d’abord</string>
@@ -1046,6 +1036,24 @@
     <string name="topics_mixed_several">Les mêler au reste</string>
     <string name="topics_mixed_help">Ses mots s’ajoutent à vos nouvelles cartes, avec tout le reste.</string>
     <string name="topics_mixed_help_several">Leurs mots s’ajoutent à vos nouvelles cartes, avec tout le reste.</string>
+    <string name="topics_started_of">%1$s sur %2$s</string>
+    <plurals name="topics_words_started">
+        <item quantity="one">%1$d mot commencé sur %2$d</item>
+        <item quantity="many">%1$d mots commencés sur %2$d</item>
+        <item quantity="other">%1$d mots commencés sur %2$d</item>
+    </plurals>
+    <plurals name="topics_known">
+        <item quantity="one">%1$d connu</item>
+        <item quantity="many">%1$d connus</item>
+        <item quantity="other">%1$d connus</item>
+    </plurals>
+    <string name="topics_put_in_focus">Choisir ce thème</string>
+    <string name="topics_in_focus_first">Choisi, passe en premier</string>
+    <string name="topics_in_focus_mixed">Choisi, mêlé au reste</string>
+    <string name="topics_add_named">Ajouter %1$s</string>
+    <string name="topics_word_known">Connu</string>
+    <string name="topics_word_ignored">Ignoré</string>
+    <string name="topics_word_excluded">Exclu</string>
     <string name="settings_topics_summary">Santé, textos, voyage, actualité et plus : choisissez vos priorités</string>
     <string name="settings_topic_practice_counts">La pratique d’un thème compte comme révisions</string>
     <string name="settings_topic_practice_counts_help">Désactivée, la pratique d’un thème est libre : vos réponses ne changent ni le retour des mots, ni votre objectif du jour, ni votre série. Ce que vous marquez depuis le menu ⋮ et vos notes sont bien enregistrés.</string>
@@ -1266,7 +1274,6 @@
         <item quantity="many">%1$d mots en -%2$s</item>
         <item quantity="other">%1$d mots en -%2$s</item>
     </plurals>
-    <string name="topics_preview">Aperçu</string>
     <plurals name="topics_add_next">
         <item quantity="one">Ajouter %1$d mot</item>
         <item quantity="many">Ajouter %1$d mots</item>

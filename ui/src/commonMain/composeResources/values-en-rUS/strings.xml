@@ -23,10 +23,8 @@
         <item quantity="one">Practice this (%1$d question)</item>
         <item quantity="other">Practice this (%1$d questions)</item>
     </plurals>
-    <string name="topics_intro">Focus on a topic to add its words to your new cards, either first or mixed in with everything else. You can also practice any topic on its own, focused or not.</string>
+    <string name="topics_intro">Open one to see its words, practice them, or put them first.</string>
     <string name="topics_study">Practice</string>
-    <string name="topics_practise_free">Practice without counting</string>
-    <string name="topics_practice_counts_off">Free practice: go through a topic’s words just to practice. Your answers don’t count as reviews, so when each word comes back, your daily goal, and your streak stay as they were. What you mark from the ⋮ menu and any notes you write are still saved.</string>
     <string name="settings_topic_practice_counts_help">Turned off, practicing a topic is free practice: your answers don’t change when words come back, your daily goal, or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
     <plurals name="study_practise_slipped">
         <item quantity="one">Practice this one</item>

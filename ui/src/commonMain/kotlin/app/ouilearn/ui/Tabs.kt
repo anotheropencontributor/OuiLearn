@@ -116,7 +116,8 @@ internal class Tab(
 
 /** Pages that belong to Browse: they keep the tabs in view, with Browse marked. */
 internal fun inBrowse(destination: NavDestination): Boolean =
-    destination.hasRoute<SearchRoute>() || destination.hasRoute<WordsRoute>() || destination.hasRoute<GrammarRoute>() || destination.hasRoute<SituationsRoute>()
+    destination.hasRoute<SearchRoute>() || destination.hasRoute<WordsRoute>() || destination.hasRoute<GrammarRoute>() || destination.hasRoute<SituationsRoute>() ||
+        destination.hasRoute<TopicsRoute>()
 
 internal val tabs = listOf(
     Tab(TodayRoute, Res.string.nav_today, Icons.Outlined.WbSunny, Icons.Filled.WbSunny) { it.hasRoute<TodayRoute>() },

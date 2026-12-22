@@ -118,7 +118,7 @@ import app.ouilearn.ui.res.today_else
 import app.ouilearn.ui.res.today_goal_left
 import app.ouilearn.ui.res.today_goal_met
 import app.ouilearn.ui.res.today_study_button
-import app.ouilearn.ui.res.topics_study
+import app.ouilearn.ui.res.topics_intro
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.trainer_change
 import app.ouilearn.ui.res.trainer_start
@@ -233,7 +233,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             checkConfiguration("app")
             step("today") { compose.waitUntil(20_000) { studyButtonShown() && exists(Res.string.today_else) }; capture("today"); scrollCapture("today", 2) }
             step("tiles on today") { tiles() }
-            step("topics") { click(Res.string.topics_title); waitFor(Res.string.topics_study); capture("topics"); scrollCapture("topics", 3); back() }
+            step("topics") { click(Res.string.topics_title); waitFor(Res.string.topics_intro); capture("topics"); scrollCapture("topics", 3); back() }
             step("le or la") { gender() }
             step("linking words") { phrases() }
             step("study") { study() }

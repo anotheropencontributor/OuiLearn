@@ -376,6 +376,8 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
 @Composable
 private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onOpen: () -> Unit) {
     // The box ticks the word; the rest of the row opens its page, as in Browse.
+    val meaning = en(EnglishChoice.gloss(word.id, word.gloss))
+    val term = fr(word.term)
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -383,7 +385,7 @@ private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onO
         Checkbox(
             checked = selected,
             onCheckedChange = { onToggle() },
-            modifier = Modifier.padding(4.dp).semantics { contentDescription = word.term },
+            modifier = Modifier.padding(4.dp).semantics { contentDescription = "$term, $meaning, ${word.level}" },
         )
         Row(
             Modifier.weight(1f).heightIn(min = 48.dp).clickable(onClickLabel = stringResource(Res.string.action_open_entry), onClick = onOpen),
@@ -391,8 +393,8 @@ private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onO
         ) {
         Spacer(Modifier.width(4.dp))
         Column(Modifier.weight(1f)) {
-            Text(fr(word.term), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
-            Text(en(EnglishChoice.gloss(word.id, word.gloss)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+            Text(term, style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
+            Text(meaning, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
         }
         Spacer(Modifier.width(8.dp))
         Text(word.level, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 8.dp))

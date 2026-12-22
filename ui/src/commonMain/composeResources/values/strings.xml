@@ -1344,9 +1344,9 @@
     <string name="settings_folder_content">Level, topics, card sets, and easier words</string>
     <string name="settings_folder_cards">What cards show, lesson stars, and underlined words</string>
     <string name="settings_folder_pronunciation">Reading aloud, accent, speed, and sound effects</string>
-    <string name="settings_folder_appearance">Theme, colours, text size, and fonts</string>
-    <string name="settings_folder_data">Back up, restore, export to Anki, or start over</string>
-    <string name="settings_folder_about">Feedback, the tour, licences, and credits</string>
+    <string name="settings_folder_appearance">Theme, colours, text size, fonts, and tabs</string>
+    <string name="settings_folder_data">Back up, restore, take notes from a backup, export to Anki, or start over</string>
+    <string name="settings_folder_about">Feedback, the tour, what has moved, licences, and credits</string>
     <plurals name="study_wait_body">
         <item quantity="one">%1$d card is still in its learning steps. It comes back in %2$s.</item>
         <item quantity="other">%1$d cards are still in their learning steps. The next one comes back in %2$s.</item>

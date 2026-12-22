@@ -172,7 +172,11 @@ Features that have settings or need a sentence of explanation get a small (i) ne
 
 ### Picking easier words from a list
 
-Sorting easier words one by one works well for a few dozen, but a B2 learner can have hundreds below their level. **Pick from a list** shows them all at once, with search and level filters, so the learner can tick the ones they know (or want) and act on them together. Today has one row for them, **Easier words**, which opens the one-by-one sorting. The list is a button at the top of that screen, and both share one Undo.
+Sorting easier words one by one works well for a few dozen, but a B2 learner can have hundreds below their level. **Pick from a list** shows them all at once, with search and level filters, so the learner can tick the ones they know (or want) and act on them together. Today has one row for them, **Easier words**, which opens the one-by-one sorting. The list is a button at the top of that screen, and both share one Undo. A screen reader hears a word's meaning and level with its box, so nobody has to open a word to know which one they tick.
+
+### Making a card
+
+A learner who meets a word wants it in their cards before they forget it. So the form asks for the French and the English, and keeps the rest under **More details**. The gender stays in sight for a noun, because without it the app can't ask le or la. Someone who types « une valise » has already given it, and finds it picked.
 
 ### Appearance
 

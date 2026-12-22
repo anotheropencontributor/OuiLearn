@@ -28,8 +28,8 @@
         <item quantity="one">Practice this one</item>
         <item quantity="other">Practice these %1$d</item>
     </plurals>
-    <string name="settings_folder_appearance">Theme, colors, text size, and fonts</string>
-    <string name="settings_folder_about">Feedback, the tour, licenses, and credits</string>
+    <string name="settings_folder_appearance">Theme, colors, text size, fonts, and tabs</string>
+    <string name="settings_folder_about">Feedback, the tour, what has moved, licenses, and credits</string>
     <string name="settings_colours">Colors</string>
     <string name="info_practice_body">Questions on one thing at a time: genders, verb endings, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. When you have finished a lesson with something to practice, that comes first.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
     <string name="shortcut_gender_long">Practice le or la</string>

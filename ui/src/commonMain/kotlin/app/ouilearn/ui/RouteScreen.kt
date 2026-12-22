@@ -526,6 +526,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         SettingsRoute -> SettingsScreen(
             onAbout = { nav.open(AboutRoute) },
             onRoutine = { nav.open(RoutineRoute) },
+            onPasteRoutine = { nav.open(RoutineGetRoute()) },
             onTriage = { nav.open(TriageRoute) },
             onTopics = { nav.open(TopicsRoute) },
             onTutorial = { nav.showTab(TAB_TODAY) },

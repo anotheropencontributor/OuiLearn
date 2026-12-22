@@ -1353,9 +1353,9 @@
     <string name="settings_folder_content">Niveau, thèmes, jeux de cartes et mots plus faciles</string>
     <string name="settings_folder_cards">Ce que montrent les cartes, étoiles des leçons et mots soulignés</string>
     <string name="settings_folder_pronunciation">Lecture à voix haute, accent, vitesse et effets sonores</string>
-    <string name="settings_folder_appearance">Thème, couleurs, taille du texte et polices</string>
-    <string name="settings_folder_data">Sauvegarder, restaurer, exporter vers Anki ou tout recommencer</string>
-    <string name="settings_folder_about">Avis, visite guidée, licences et crédits</string>
+    <string name="settings_folder_appearance">Thème, couleurs, taille du texte, polices et onglets</string>
+    <string name="settings_folder_data">Sauvegarder, restaurer, récupérer des notes, exporter vers Anki ou tout recommencer</string>
+    <string name="settings_folder_about">Avis, visite guidée, ce qui a changé de place, licences et crédits</string>
     <plurals name="study_wait_body">
         <item quantity="one">%1$d carte est encore en apprentissage. Elle revient dans %2$s.</item>
         <item quantity="many">%1$d cartes sont encore en apprentissage. La prochaine revient dans %2$s.</item>

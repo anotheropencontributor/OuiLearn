@@ -569,7 +569,7 @@ Code: `ui/onboarding`, `ui/tutorial`, `ui/today/MovedPage.kt`, `core/placement`.
 
 Code: `ui/settings`.
 
-Rows are grouped into folders (`SettingsFolder`). **Routine** stands among the folders, under **General**, and opens the routine page. A search field filters every row by title, summary, and folder name through `LocalSettingsFilter`. Nothing is hidden behind an advanced mode. A row that only matters with another one on, such as the sound volume or the animation speed, appears when that one is on.
+Rows are grouped into folders (`SettingsFolder`), each with a line that names what people look for in it. **Routine** stands among the folders, under **General**, and opens the routine page. A search field filters every row by title, summary, and folder name through `LocalSettingsFilter`. The search also finds **Paste a routine**, which has no row of its own in the list. Nothing is hidden behind an advanced mode. A row that only matters with another one on, such as the sound volume or the animation speed, appears when that one is on.
 
 ### Backups
 

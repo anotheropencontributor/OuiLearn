@@ -165,6 +165,8 @@ import app.ouilearn.ui.res.palette_tricolore
 import app.ouilearn.ui.res.region_france
 import app.ouilearn.ui.res.region_quebec
 import app.ouilearn.ui.res.reminder_permission_denied
+import app.ouilearn.ui.res.routine_paste
+import app.ouilearn.ui.res.routine_paste_body
 import app.ouilearn.ui.res.settings_about
 import app.ouilearn.ui.res.settings_appearance
 import app.ouilearn.ui.res.settings_appearance_preview
@@ -233,6 +235,7 @@ fun SettingsScreen(
     onTutorial: () -> Unit,
     onMoved: () -> Unit,
     onRoutine: () -> Unit,
+    onPasteRoutine: () -> Unit,
     onResetDone: () -> Unit,
     resetTick: Int = 0,
     /** The folder to open at, by its name, or null for the list. */
@@ -374,6 +377,7 @@ fun SettingsScreen(
         if (nav.query.isNotEmpty()) {
             CompositionLocalProvider(LocalSettingsFilter provides SettingsFilter(nav.query, "", nav.match)) {
                 ActionRow(stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
+                ActionRow(stringResource(Res.string.routine_paste), stringResource(Res.string.routine_paste_body), onPasteRoutine)
             }
         }
         Folder(SettingsFolder.Study, nav) { StudyFolder(s, vm) }

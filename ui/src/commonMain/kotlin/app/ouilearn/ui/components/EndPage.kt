@@ -14,9 +14,9 @@ package app.ouilearn.ui.components
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -24,10 +24,18 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,13 +43,17 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -49,49 +61,171 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Density
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.asked_for_answer
+import app.ouilearn.ui.res.gender_add_to_fsrs
+import app.ouilearn.ui.res.gender_in_fsrs
+import app.ouilearn.ui.res.missed_one
+import app.ouilearn.ui.res.missed_put_right
+import app.ouilearn.ui.res.missed_several
+import app.ouilearn.ui.res.mistakes_you_answered
+import app.ouilearn.ui.res.next_for_you
 import app.ouilearn.ui.res.review_show_more
+import app.ouilearn.ui.res.round_score
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** The first part in the middle of the room it has, the last at the bottom. */
-private object AboveFoot : Arrangement.Vertical {
-    override fun Density.arrange(totalSize: Int, sizes: IntArray, outPositions: IntArray) {
-        val room = totalSize - sizes.last()
-        outPositions[0] = ((room - sizes.first()) / 2).coerceAtLeast(0)
-        outPositions[outPositions.lastIndex] = room
-    }
-}
-
 /**
- * The end of a round or a session: how it went and what to look at again in [content], and what to
- * do next in [foot], at the bottom of the page within reach of a thumb. The page scrolls as one when
- * the two don't fit together.
+ * The end of a round or a session: how it went and what to look at again in [content], which scrolls
+ * over what to do next in [foot]. The foot keeps to the bottom of the page, within reach of a thumb.
+ * In a wide window it follows a short page instead, so the two don't drift apart. A foot that would
+ * take most of the page, as in landscape or at a large text size, scrolls along at the end of [content].
  */
 @Composable
 fun EndPage(foot: @Composable ColumnScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
     val scroll = rememberScrollState()
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val page = maxHeight
-        ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize()) {
-            Column(Modifier.fillMaxWidth().verticalScroll(scroll).heightIn(min = page).padding(20.dp), verticalArrangement = AboveFoot) {
+    var page by remember { mutableIntStateOf(0) }
+    var footHeight by remember { mutableIntStateOf(0) }
+    val scrollsAlong = footHeight > page * MOST_FOOT
+    val end = @Composable {
+        Column(
+            Modifier.fillMaxWidth().onSizeChanged { footHeight = it.height }.padding(start = 20.dp, end = 20.dp, top = Spacing.m, bottom = Spacing.xl),
+            verticalArrangement = Arrangement.spacedBy(Spacing.m),
+            content = foot,
+        )
+    }
+    Column(Modifier.fillMaxSize().onSizeChanged { page = it.height }) {
+        ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f, fill = !LocalWideLayout.current).fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth().verticalScroll(scroll)) {
                 Column(
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = Spacing.s, bottom = Spacing.xl),
                     verticalArrangement = Arrangement.spacedBy(Spacing.m),
-                    horizontalAlignment = Alignment.CenterHorizontally,
                     content = content,
                 )
-                Column(
-                    Modifier.fillMaxWidth().padding(top = Spacing.xl),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.s),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    content = foot,
-                )
+                if (scrollsAlong) end()
             }
+        }
+        if (!scrollsAlong) end()
+    }
+}
+
+/** The part of an [EndPage] its foot may take and still stay on screen. */
+private const val MOST_FOOT = 0.5f
+
+/** What an [EndPage] offers first: the page's one filled button. */
+@Composable
+fun EndButton(label: String, onClick: () -> Unit) {
+    Button(onClick = onClick, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff()) {
+        Text(label, textAlign = TextAlign.Center)
+    }
+}
+
+/** The other ways on from an [EndPage], paler than its [EndButton] and side by side where they fit. */
+@Composable
+fun EndLinks(vararg links: Pair<String, () -> Unit>) {
+    SideBySideOrStacked(Modifier.fillMaxWidth(), spacing = 10.dp, uneven = true) {
+        links.forEach { (label, onClick) ->
+            FilledTonalButton(onClick = onClick, shapes = pressShapes(), border = panelOutline(), contentPadding = PaddingValues(horizontal = Spacing.m), modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff()) {
+                Text(label, textAlign = TextAlign.Center)
+            }
+        }
+    }
+}
+
+/** How a round went: [right] out of [asked], a [line] on what that means, and at the end of the row what it earned. */
+@Composable
+fun EndScore(right: Int, asked: Int, line: String?, earned: (@Composable () -> Unit)? = null) {
+    EndTitle(stringResource(Res.string.round_score, right, asked), line, earned)
+}
+
+/** The same for an end without a score. */
+@Composable
+fun EndTitle(title: String, line: String?, earned: (@Composable () -> Unit)? = null) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 28.sp, lineHeight = 34.sp), modifier = Modifier.semantics { heading() })
+            if (line != null) Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        earned?.invoke()
+    }
+}
+
+/** The heading of a part of an [EndPage], larger than the French under it, with a [line] about it. */
+@Composable
+fun EndHeading(text: String, line: String? = null) {
+    Column(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
+        Text(text, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+        if (line != null) Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** A smaller part of an [EndPage]: its [title] and a [line] under it, with a button at the [end] of the row. */
+@Composable
+fun EndLine(title: String, line: String, end: (@Composable () -> Unit)? = null) {
+    Row(Modifier.fillMaxWidth().padding(top = Spacing.xs), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+            Text(title, style = MaterialTheme.typography.titleSmall)
+            Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        end?.invoke()
+    }
+}
+
+/** The heading over what was missed, which says how many there are when it is one. */
+@Composable
+fun missedHeading(count: Int): String = stringResource(if (count == 1) Res.string.missed_one else Res.string.missed_several)
+
+/**
+ * A sentence answered wrong: the [french] with the right word in colour, the [reason] or its English,
+ * and what was [answered] instead, which is null when the learner asked for the answer. One that was
+ * [putRight] at the end of the round says so.
+ */
+class MissedSentence(
+    val french: AnnotatedString,
+    val spoken: String?,
+    val reason: String?,
+    val answered: String?,
+    val putRight: Boolean = false,
+)
+
+/** [sentences] on a yellow panel each, those put right after the others. */
+@Composable
+fun MissedSentences(sentences: List<MissedSentence>, onListen: (String) -> Unit) {
+    if (sentences.isEmpty()) return
+    EndHeading(missedHeading(sentences.size))
+    sentences.sortedBy { it.putRight }.forEach { missed ->
+        NotePanel(french = { Text(missed.french) }, onListen = missed.spoken?.let { { onListen(it) } }) {
+            missed.reason?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            Text(
+                if (missed.answered == null) stringResource(Res.string.asked_for_answer) else stringResource(Res.string.mistakes_you_answered, missed.answered),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            if (missed.putRight) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Text(stringResource(Res.string.missed_put_right), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+    }
+}
+
+/** What to do next: a small [line] that says what it is, its [title], and what it is [about]. The page's main button starts it. */
+@Composable
+fun NextForYou(line: String, title: String, about: String?) {
+    EndHeading(stringResource(Res.string.next_for_you))
+    Panel(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(title, style = MaterialTheme.typography.headlineSmall)
+            if (about != null) Text(about, style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
@@ -118,7 +252,7 @@ fun ReviewList(title: String, items: List<ReviewItem>, modifier: Modifier = Modi
     // One row more is shorter than the button that would show it.
     val shown = if (all || items.size <= REVIEW_SHOWN + 1) items else items.take(REVIEW_SHOWN)
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+        EndHeading(title)
         Panel(Modifier.fillMaxWidth()) {
             shown.forEachIndexed { i, item ->
                 if (i > 0) HorizontalDivider(Modifier.padding(horizontal = Spacing.l))
@@ -161,15 +295,100 @@ private fun ReviewRow(item: ReviewItem) {
     }
 }
 
-/** [gap] in [text] filled with [answer], which is in bold; [show] writes French the learner's way. */
+/** French words with their English at the end of the row, on one grey panel, each group under its small title. */
+@Composable
+fun WordBlock(vararg groups: Pair<String, List<ReviewItem>>) {
+    val shown = groups.filter { it.second.isNotEmpty() }
+    if (shown.isEmpty()) return
+    Panel(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(vertical = Spacing.s)) {
+            shown.forEach { (title, items) ->
+                var all by rememberSaveable(title) { mutableStateOf(false) }
+                Text(
+                    title,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.s).semantics { heading() },
+                )
+                val some = if (all || items.size <= REVIEW_SHOWN + 1) items else items.take(REVIEW_SHOWN)
+                some.forEachIndexed { i, item ->
+                    if (i > 0) HorizontalDivider(Modifier.padding(horizontal = Spacing.l))
+                    WordRow(item)
+                }
+                if (some.size < items.size) {
+                    TextButton(onClick = { all = true }, modifier = Modifier.padding(horizontal = Spacing.xs).heightIn(min = 48.dp)) {
+                        Text(stringResource(Res.string.review_show_more, items.size - some.size))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WordRow(item: ReviewItem) {
+    val open = item.onOpen
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .then(if (open != null) Modifier.clickable(role = Role.Button, onClick = open) else Modifier)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = Spacing.l, vertical = Spacing.s),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.l),
+    ) {
+        Text(item.french, style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current), modifier = Modifier.weight(1f))
+        item.detail?.let {
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
+        }
+    }
+}
+
+/** Adds something missed to the learner's cards, or says that it is there. */
+@Composable
+fun AddButton(added: Boolean, onAdd: () -> Unit) {
+    FilledTonalButton(
+        onClick = onAdd,
+        shapes = pressShapes(),
+        enabled = !added,
+        // Nothing left to press, so it reads as a note.
+        colors = ButtonDefaults.filledTonalButtonColors(
+            disabledContainerColor = Color.Transparent,
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        ),
+        border = if (added) null else panelOutline(),
+        modifier = Modifier.heightIn(min = 48.dp).widthIn(max = 160.dp),
+    ) {
+        Text(stringResource(if (added) Res.string.gender_in_fsrs else Res.string.gender_add_to_fsrs), textAlign = TextAlign.Center)
+    }
+}
+
+/** The sound of a round that is over, once each time its end comes on screen and not again after a rotation. */
+@Composable
+fun EndSound(settings: Settings) {
+    val sounds = appContainer().sounds
+    var played by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (played) return@LaunchedEffect
+        played = true
+        sounds.play(Sound.Done, settings)
+    }
+}
+
+/** [gap] in [text] filled with [answer], which is bold and in the accent colour; [show] writes French the learner's way. */
 @Composable
 fun filledIn(text: String, gap: String, answer: String, show: @Composable (String) -> String = { fr(it) }): AnnotatedString {
     val whole = show(text.replace(gap, answer))
     val bold = show(answer)
     // Spacing can add a character or two before the gap, never take the answer's own away.
     val at = if (gap in text) whole.indexOf(bold, (text.indexOf(gap) - 2).coerceAtLeast(0)) else -1
+    val style = answerStyle()
     return buildAnnotatedString {
         append(whole)
-        if (at >= 0) addStyle(SpanStyle(fontWeight = FontWeight.Bold), at, at + bold.length)
+        if (at >= 0) addStyle(style, at, at + bold.length)
     }
 }
+
+/** How the right word stands out in a sentence. */
+@Composable
+fun answerStyle() = SpanStyle(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)

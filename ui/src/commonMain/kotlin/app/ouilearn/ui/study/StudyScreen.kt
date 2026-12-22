@@ -23,10 +23,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -94,25 +94,26 @@ import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.FocusWidth
-import app.ouilearn.ui.components.NativeBarButton
-import app.ouilearn.ui.components.ScreenBar
-import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.NativeBarButton
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewPlace
 import app.ouilearn.ui.components.OverviewProgress
 import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.Unfold
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.centredPage
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isCommandPress
-import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.entry.ReportDialog
 import app.ouilearn.ui.entry.reportButtonsOn
 import app.ouilearn.ui.feedback.rememberFeedback
@@ -416,8 +417,8 @@ private fun StudyPage(
             // The page's column, which tells the page where it is so the empty sides scroll the card too.
             Box(Modifier.centredPage()) {
                 // What the end of the day's cards offers: the rest of them in another session, or a few past
-                // the day's limits. Topic sessions and free practice end as they are.
-                val plain = topic == null && !state.practice
+                // the day's limits. Topic sessions and chosen words end as they are.
+                val plain = vm.ofTheDay
                 val onward = if (plain && today != null) onwardFrom(mode, today, state.noMore) else Onward()
                 val onMore: () -> Unit = {
                     val elsewhere = onward.extraIn
@@ -443,6 +444,8 @@ private fun StudyPage(
                             onClose = onClose,
                             onNext = { onStudyMode(it, false) },
                             onMore = onMore,
+                            slipped = state.slippedWords.size,
+                            onPractise = vm::practiseSlipped,
                             words = { SessionWords(state, onOpenEntry) },
                         )
                     }

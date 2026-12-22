@@ -43,18 +43,17 @@ import app.ouilearn.OuiLearnApp
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
+import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.browse_all_words
 import app.ouilearn.ui.res.browse_find_by
 import app.ouilearn.ui.res.browse_home_search
-import app.ouilearn.ui.res.conj_change_setup
 import app.ouilearn.ui.res.conj_show_answer
-import app.ouilearn.ui.res.conj_start
+import app.ouilearn.ui.res.conj_tenses_title
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.gender_feminine_endings
 import app.ouilearn.ui.res.gender_pick_m
-import app.ouilearn.ui.res.gender_start_infinite
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_in_texts
 import app.ouilearn.ui.res.grammar_title
@@ -64,8 +63,6 @@ import app.ouilearn.ui.res.lesson_start
 import app.ouilearn.ui.res.lessons_next
 import app.ouilearn.ui.res.lessons_start_next
 import app.ouilearn.ui.res.links_where_used
-import app.ouilearn.ui.res.mistakes_mix_title
-import app.ouilearn.ui.res.mistakes_practise_mix
 import app.ouilearn.ui.res.mistakes_practise_this
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_browse
@@ -81,7 +78,6 @@ import app.ouilearn.ui.res.onboarding_step_customize
 import app.ouilearn.ui.res.onboarding_topics
 import app.ouilearn.ui.res.phrase_levels_title
 import app.ouilearn.ui.res.phrase_linking_title
-import app.ouilearn.ui.res.phrase_loading
 import app.ouilearn.ui.res.practice_phrases
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practise_reveal
@@ -123,6 +119,8 @@ import app.ouilearn.ui.res.today_steps_waiting
 import app.ouilearn.ui.res.today_study
 import app.ouilearn.ui.res.topics_study
 import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.res.trainer_change
+import app.ouilearn.ui.res.trainer_start
 import java.io.File
 import java.util.Locale
 import kotlinx.coroutines.runBlocking
@@ -336,8 +334,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         waitFor(Res.string.gender_feminine_endings)
         capture("gender-lesson")
         scrollCapture("gender-lesson", 3)
-        // Endless practice is the default mode, so its button is the one on screen.
-        click(Res.string.gender_start_infinite)
+        click(Res.string.trainer_start)
         waitFor(Res.string.gender_pick_m)
         capture("gender-question")
         click(Res.string.gender_pick_m)
@@ -346,19 +343,23 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         back()
     }
 
-    /** The Linking words trainer: its setup, a question, and the answer with its explanation. */
+    /** The Linking words trainer: its first page, every choice behind Change, a question, and the answer with its explanation. */
     private fun phrases() {
         click(Res.string.phrase_linking_title)
-        compose.waitUntil(20_000) { exists(Res.string.phrase_levels_title) && exists(Res.string.conj_start) }
         // The first load builds the word finder that cuts the gaps, which is slow under Robolectric.
-        compose.waitUntil(180_000) { !exists(Res.string.phrase_loading) }
+        compose.waitUntil(180_000) { exists(Res.string.trainer_start) }
+        capture("phrases")
+        scrollCapture("phrases", 2)
+        click(Res.string.trainer_change)
+        waitFor(Res.string.phrase_levels_title)
         capture("phrases-setup")
         scrollCapture("phrases-setup", 2)
-        click(Res.string.conj_start)
-        waitFor(Res.string.conj_change_setup)
+        back()
+        click(Res.string.trainer_start)
+        waitFor(Res.string.action_close)
         capture("phrases-question")
-        // The choices are the buttons with text on them, apart from the one that goes back to the setup.
-        val skip = setOf(s(Res.string.conj_change_setup), s(Res.string.conj_show_answer))
+        // The choices are the buttons with text on them, apart from the one that gives the answer.
+        val skip = setOf(s(Res.string.conj_show_answer))
         val choice = hasClickAction() and SemanticsMatcher("a choice") { node ->
             node.config.getOrNull(SemanticsProperties.Role) == Role.Button &&
                 node.config.getOrNull(SemanticsProperties.Text)?.joinToString("")?.let { it.isNotBlank() && it !in skip } == true
@@ -371,15 +372,20 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         back()
     }
 
-    /** Conjugation: its setup and the first question, which is typed by default. */
+    /** Conjugation: its first page, every choice behind Change, and the first question, which is typed by default. */
     private fun conjugation() {
         click(Res.string.nav_today)
         click(Res.string.conj_title)
-        waitFor(Res.string.conj_start)
+        waitFor(Res.string.trainer_start)
+        capture("conjugation")
+        scrollCapture("conjugation", 3)
+        click(Res.string.trainer_change)
+        waitFor(Res.string.conj_tenses_title)
         capture("conjugation-setup")
         scrollCapture("conjugation-setup", 3)
-        click(Res.string.conj_start)
-        waitFor(Res.string.conj_change_setup)
+        back()
+        click(Res.string.trainer_start)
+        waitFor(Res.string.conj_show_answer)
         capture("conjugation-question")
     }
 
@@ -389,9 +395,9 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         click(Res.string.sayit_tab_practice)
         waitFor(Res.string.mistakes_title)
         click(Res.string.mistakes_title)
-        waitFor(Res.string.mistakes_practise_mix)
-        click(Res.string.mistakes_practise_mix)
-        waitFor(Res.string.mistakes_mix_title)
+        waitFor(Res.string.trainer_start)
+        click(Res.string.trainer_start)
+        waitFor(Res.string.action_close)
         capture("mistake-drill")
         // The mix also has typed questions.
         if (exists(Res.string.study_check)) return
@@ -605,7 +611,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         waitFor(Res.string.practice_phrases)
         capture("practice")
         click(Res.string.mistakes_title)
-        waitFor(Res.string.mistakes_practise_mix)
+        waitFor(Res.string.trainer_start)
         capture("mistakes")
         // One mistake's page: its title is French in both languages.
         val mistake = hasText("20 ans", substring = true) and hasClickAction()

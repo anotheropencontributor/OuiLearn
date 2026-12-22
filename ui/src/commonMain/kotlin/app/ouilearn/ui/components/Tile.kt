@@ -37,9 +37,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.theme.LocalAccents
+import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 
 /**
@@ -75,7 +80,52 @@ fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2)
     }
 }
 
+/** Something to practise at once, by an example of it: the [french], what it [means], and its [name]. */
+@Immutable
+data class ExampleTile(val french: String, val means: String, val name: String, val onClick: () -> Unit)
+
+/**
+ * [tiles] in rows of [columns], as [TileGrid] has them. Where an example or a name needs a second
+ * line, each tile takes the whole width; side by side they are at least [minHeight] tall. [last] is one more place at the end of the grid.
+ */
+@Composable
+fun ExampleTileGrid(tiles: List<ExampleTile>, columns: Int, modifier: Modifier = Modifier, minHeight: Dp = 0.dp, last: (@Composable (Modifier) -> Unit)? = null) {
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val whole = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current, fontWeight = FontWeight.Medium)
+        val name = MaterialTheme.typography.titleSmall
+        val room = (maxWidth - TILE_GAP * (columns - 1)) / columns - Spacing.l * 2
+        val inColumns = labelsFit(tiles.map { it.french }, room, whole, min = SMALLEST_EXAMPLE) && labelsFit(tiles.map { it.name }, room, name, min = name.fontSize)
+        val french = if (inColumns) whole.copy(fontSize = sharedLabelSize(tiles.map { it.french }, room, whole, min = SMALLEST_EXAMPLE)) else whole
+        // On a phone too narrow for the full size, the page has less height to give as well.
+        val least = if (inColumns && french.fontSize == whole.fontSize) minHeight else 0.dp
+        val across = if (inColumns) columns else 1
+        val places: List<@Composable (Modifier) -> Unit> = tiles.map { tile -> @Composable { place: Modifier -> Example(tile, french, place) } } + listOfNotNull(last)
+        Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+            places.chunked(across).forEach { row ->
+                Row(Modifier.heightIn(min = least).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+                    row.forEach { it(Modifier.weight(1f).fillMaxHeight()) }
+                    repeat(across - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Example(tile: ExampleTile, french: TextStyle, modifier: Modifier) {
+    Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
+        // In the middle of a tile that another in its row makes taller.
+        Column(Modifier.weight(1f).padding(Spacing.l), verticalArrangement = Arrangement.Center) {
+            Text(tile.french, style = french, color = MaterialTheme.colorScheme.primary)
+            Text(tile.means, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tile.name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = Spacing.xs))
+        }
+    }
+}
+
 private val TILE_GAP = 10.dp
+
+private val SMALLEST_EXAMPLE = 18.sp
 
 @Composable
 private fun TileInColumn(tile: Tile, modifier: Modifier) {

@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -38,15 +39,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.ui.text.style.TextAlign
-import app.ouilearn.ui.components.Overview
-import app.ouilearn.ui.components.OverviewBox
-import app.ouilearn.ui.components.OverviewButton
-import app.ouilearn.ui.components.OverviewFrame
-import app.ouilearn.ui.components.overviewRoom
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -54,39 +48,54 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.mistakes.MistakeFile
+import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarTitle
-import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.Overview
+import app.ouilearn.ui.components.OverviewBox
+import app.ouilearn.ui.components.OverviewButton
+import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
-import app.ouilearn.ui.components.overviewShown
-import app.ouilearn.ui.components.practiceLinks
+import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.TrainerCard
+import app.ouilearn.ui.components.TrainerChoice
+import app.ouilearn.ui.components.TrainerChoices
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.overviewRoom
+import app.ouilearn.ui.components.overviewShown
+import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.links_lessons
 import app.ouilearn.ui.res.links_practise
+import app.ouilearn.ui.res.mistakes_card
+import app.ouilearn.ui.res.mistakes_card_line
+import app.ouilearn.ui.res.mistakes_gender_line
 import app.ouilearn.ui.res.mistakes_intro
-import app.ouilearn.ui.res.mistakes_practise_mix
 import app.ouilearn.ui.res.mistakes_practise_this
 import app.ouilearn.ui.res.mistakes_right
 import app.ouilearn.ui.res.mistakes_title
@@ -131,6 +140,7 @@ internal fun BackBar(title: String, onBack: (() -> Unit)?, actions: @Composable 
 @Composable
 fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: () -> Unit, onGender: () -> Unit) {
     val file = mistakeFile()
+    val settings by appContainer().settingsState.collectAsStateWithLifecycle()
     PageScaffold(
         topBar = {
             BackBar(stringResource(Res.string.mistakes_title), onBack) {
@@ -154,14 +164,17 @@ fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: 
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         Spacer(Modifier.height(12.dp))
-                        Button(onClick = onPractiseMix, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                            Text(stringResource(Res.string.mistakes_practise_mix))
-                        }
-                        Spacer(Modifier.height(8.dp))
+                        TrainerCard(
+                            pluralStringResource(Res.plurals.mistakes_card, MIX_SIZE, MIX_SIZE),
+                            listOf(stringResource(Res.string.mistakes_card_line)),
+                            choiceLabel(practised = false),
+                            onStart = onPractiseMix,
+                            onChange = null,
+                            result = settings?.trainerResults?.get(Trainer.Mistakes),
+                        )
+                        Spacer(Modifier.height(12.dp))
                         // Gender is the most common mistake of all, so its trainer is one tap away here too.
-                        OutlinedButton(onClick = onGender, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                            Text(stringResource(Res.string.gender_title))
-                        }
+                        TrainerChoices(listOf(TrainerChoice(stringResource(Res.string.gender_title), stringResource(Res.string.mistakes_gender_line), onGender)))
                     }
                 }
                 data.categories.forEach { category ->

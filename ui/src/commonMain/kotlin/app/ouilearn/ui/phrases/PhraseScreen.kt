@@ -14,30 +14,14 @@ package app.ouilearn.ui.phrases
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.VolumeUp
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,12 +31,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -81,53 +62,73 @@ import app.ouilearn.data.PhraseChoices
 import app.ouilearn.data.PhraseSetup
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.Trainer
+import app.ouilearn.ui.components.AddButton
 import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
+import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
+import app.ouilearn.ui.components.CheckRow
+import app.ouilearn.ui.components.EndButton
+import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
+import app.ouilearn.ui.components.EndScore
+import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
+import app.ouilearn.ui.components.KeepRound
+import app.ouilearn.ui.components.NotePanel
+import app.ouilearn.ui.components.OptionRow
 import app.ouilearn.ui.components.PageScaffold
-import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.QuestionPage
+import app.ouilearn.ui.components.QuietAfterwards
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.ReviewList
-import app.ouilearn.ui.components.RoundLine
+import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.RoundOverview
-import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.RoundPlace
+import app.ouilearn.ui.components.SetupPage
+import app.ouilearn.ui.components.SetupTitle
+import app.ouilearn.ui.components.ShowAnswer
 import app.ouilearn.ui.components.Tag
-import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.TrainerCard
+import app.ouilearn.ui.components.TrainerChoice
+import app.ouilearn.ui.components.TrainerChoices
+import app.ouilearn.ui.components.TrainerHeading
+import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.choiceLabel
+import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.infoItem
+import app.ouilearn.ui.components.keepResult
+import app.ouilearn.ui.components.missedHeading
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
-import app.ouilearn.ui.entry.ReportButton
+import app.ouilearn.ui.components.rewardsItem
+import app.ouilearn.ui.components.setupItem
+import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.entry.addGrammarWord
+import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
-import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_change_setup
 import app.ouilearn.ui.res.conj_count_right
-import app.ouilearn.ui.res.conj_show_answer
-import app.ouilearn.ui.res.conj_start
-import app.ouilearn.ui.res.gender_add_to_fsrs
 import app.ouilearn.ui.res.gender_in_fsrs
-import app.ouilearn.ui.res.gender_to_review
 import app.ouilearn.ui.res.link_addition
 import app.ouilearn.ui.res.link_cause
 import app.ouilearn.ui.res.link_choice
@@ -146,13 +147,24 @@ import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_also_right
 import app.ouilearn.ui.res.phrase_another_round
 import app.ouilearn.ui.res.phrase_blank
+import app.ouilearn.ui.res.phrase_card_constructions
+import app.ouilearn.ui.res.phrase_card_every
+import app.ouilearn.ui.res.phrase_card_expressions
+import app.ouilearn.ui.res.phrase_card_linking
+import app.ouilearn.ui.res.phrase_card_typed
 import app.ouilearn.ui.res.phrase_choice_gloss
 import app.ouilearn.ui.res.phrase_comes_back
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_constructions_today
 import app.ouilearn.ui.res.phrase_count
+import app.ouilearn.ui.res.phrase_day_construction
+import app.ouilearn.ui.res.phrase_day_expression
+import app.ouilearn.ui.res.phrase_day_linking
+import app.ouilearn.ui.res.phrase_day_open
+import app.ouilearn.ui.res.phrase_day_others
 import app.ouilearn.ui.res.phrase_ex_function
 import app.ouilearn.ui.res.phrase_ex_function_help
+import app.ouilearn.ui.res.phrase_ex_function_row
 import app.ouilearn.ui.res.phrase_ex_gap
 import app.ouilearn.ui.res.phrase_ex_gap_help
 import app.ouilearn.ui.res.phrase_ex_in_french
@@ -174,6 +186,7 @@ import app.ouilearn.ui.res.phrase_linking_title
 import app.ouilearn.ui.res.phrase_linking_today
 import app.ouilearn.ui.res.phrase_loading
 import app.ouilearn.ui.res.phrase_not_enough
+import app.ouilearn.ui.res.phrase_one_kind
 import app.ouilearn.ui.res.phrase_other_choices
 import app.ouilearn.ui.res.phrase_practise_missed
 import app.ouilearn.ui.res.phrase_q_function
@@ -182,7 +195,6 @@ import app.ouilearn.ui.res.phrase_q_gap_type
 import app.ouilearn.ui.res.phrase_q_in_french
 import app.ouilearn.ui.res.phrase_q_meaning
 import app.ouilearn.ui.res.phrase_results_all_right
-import app.ouilearn.ui.res.phrase_results_score
 import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.phrase_round_title
 import app.ouilearn.ui.res.phrase_see_results
@@ -190,10 +202,12 @@ import app.ouilearn.ui.res.phrase_sentence_used
 import app.ouilearn.ui.res.phrase_study_all
 import app.ouilearn.ui.res.phrase_type_missing
 import app.ouilearn.ui.res.report_title_question
+import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -214,6 +228,51 @@ data class PhraseAnswer(val result: PhraseResult, val right: Boolean, val given:
 /** The end of a round: first-try score and the phrases missed. */
 data class PhraseResults(val right: Int, val total: Int, val missed: List<PhraseItem>)
 
+/**
+ * What a round is made of: the [seed] it is drawn with, the phrases at [levels] and those in [extra]
+ * whatever their level, and the kinds of question. [first] asks [extra] before the rest, and [only]
+ * leaves out every other phrase. [own] is false for a round that isn't what the trainer is set to.
+ */
+private data class RoundPlan(
+    val seed: Int,
+    val levels: Set<Level>,
+    val exercises: Set<PhraseExercise>,
+    val typeGaps: Boolean,
+    val size: Int,
+    val extra: Set<String> = emptySet(),
+    val first: Boolean = false,
+    val only: Set<String>? = null,
+    val own: Boolean = true,
+) {
+    fun saved(): List<String> = listOf(
+        "$seed,$typeGaps,$size,$first,$own",
+        levels.joinToString(",") { it.name },
+        exercises.joinToString(",") { it.name },
+        extra.joinToString("\n"),
+        only?.joinToString("\n").orEmpty(),
+    )
+
+    companion object {
+        const val PARTS = 5
+
+        fun of(saved: List<String>): RoundPlan? {
+            val (numbers, levels, exercises, extra, only) = saved
+            val n = numbers.split(',')
+            return RoundPlan(
+                seed = n.getOrNull(0)?.toIntOrNull() ?: return null,
+                levels = Level.entries.filter { it.name in levels.split(',') }.toSet(),
+                exercises = PhraseExercise.entries.filter { it.name in exercises.split(',') }.toSet(),
+                typeGaps = n.getOrNull(1).toBoolean(),
+                size = n.getOrNull(2)?.toIntOrNull() ?: return null,
+                extra = extra.lines().filter { it.isNotEmpty() }.toSet(),
+                first = n.getOrNull(3).toBoolean(),
+                only = only.lines().filter { it.isNotEmpty() }.toSet().ifEmpty { null },
+                own = n.getOrNull(4).toBoolean(),
+            )
+        }
+    }
+}
+
 class PhraseViewModel(
     val kind: PhraseKind,
     private val activityProgress: ActivityProgress,
@@ -222,6 +281,8 @@ class PhraseViewModel(
     private val setup: PhraseSetup,
     private val appScope: CoroutineScope,
     private val study: StudyRepository,
+    /** Keeps how a round of the trainer's own choices went. */
+    private val keepResult: (right: Int, asked: Int) -> Unit = { _, _ -> },
 ) : ViewModel() {
     val choices: StateFlow<Map<PhraseKind, PhraseChoices>> = setup.choices
 
@@ -239,7 +300,9 @@ class PhraseViewModel(
     private val _level = MutableStateFlow(Level.A1)
     val level: StateFlow<Level> = _level.asStateFlow()
 
-    private var drill: PhraseDrill? = null
+    private var plan: RoundPlan? = null
+    /** A round Android put away with the app, until the phrases it asks about are loaded. */
+    private var kept: List<String>? = null
     private var questions: List<PhraseQuestion> = emptyList()
     private val _round = MutableStateFlow(Round(0))
     /** Where the learner is in the round. */
@@ -250,9 +313,6 @@ class PhraseViewModel(
     private val _number = MutableStateFlow(0)
     /** Counts every question shown, so each one gets fresh input state. */
     val number: StateFlow<Int> = _number.asStateFlow()
-    private val _rounds = MutableStateFlow(0)
-    /** Counts the rounds started, so each round's results are announced once. */
-    val rounds: StateFlow<Int> = _rounds.asStateFlow()
     private val _answer = MutableStateFlow<PhraseAnswer?>(null)
     val answer: StateFlow<PhraseAnswer?> = _answer.asStateFlow()
     private val _results = MutableStateFlow<PhraseResults?>(null)
@@ -271,6 +331,7 @@ class PhraseViewModel(
         viewModelScope.launch {
             deckReady.first { it }
             _items.value = deck.trainers.phraseItems(kind, settings.region)
+            kept?.let(::goOn)
             ownCards.withLock { readOwn() }
         }
     }
@@ -293,53 +354,108 @@ class PhraseViewModel(
         return all.filter { it.level in levels }
     }
 
-    fun start() {
-        val all = _items.value ?: return
+    /** Every kind of question that can be asked of the phrases picked, in the order they are listed. */
+    fun askable(): List<PhraseExercise> {
         val c = choices()
-        val d = PhraseDrill(selected(all, c), c.exercises, c.typeGaps)
-        if (d.isEmpty) return
-        drill = d
-        begin(d.round(c.roundSize, Random.Default))
+        val chosen = selected(_items.value.orEmpty(), c)
+        return PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }.filter { !PhraseDrill(chosen, setOf(it), c.typeGaps).isEmpty }
     }
+
+    /** A round of the trainer's choices, or of one kind of question ([exercise]) with the rest of them, which leaves them as they are. */
+    fun start(exercise: PhraseExercise? = null) = begin(newPlan().let { if (exercise == null) it else it.copy(exercises = setOf(exercise), own = false) })
 
     /**
      * A round with [ids] asked first, for a lesson's "Practise it" link. They join the learner's
      * selection for this round even at a level it leaves out, since the lesson has just taught them;
      * the trainer's choices stay as they were.
      */
-    fun startFocused(ids: Set<String>) {
-        val all = _items.value ?: return
-        val c = choices()
-        val chosen = selected(all, c)
-        val have = chosen.mapTo(HashSet()) { it.id }
-        val pool = chosen + all.filter { it.id in ids && it.id !in have }
-        val d = PhraseDrill(pool, c.exercises, c.typeGaps)
-        if (d.isEmpty) return
-        drill = d
-        begin(d.round(c.roundSize, Random.Default, first = ids))
-    }
+    fun startFocused(ids: Set<String>) = begin(newPlan().copy(extra = ids, first = true, own = false))
 
     /** A round of the phrases just missed, with wrong choices from the whole selection. */
     fun practiseMissed() {
-        val d = drill ?: return
+        val p = plan ?: return
         val missed = _results.value?.missed?.takeIf { it.isNotEmpty() } ?: return
-        begin(d.round(missed.size, Random.Default, only = missed.map { it.id }.toSet()))
+        begin(p.copy(seed = Random.nextInt(), size = missed.size, only = missed.map { it.id }.toSet(), own = false))
     }
 
     fun again() {
-        val d = drill ?: return start()
-        begin(d.round(choices().roundSize, Random.Default))
+        val p = plan ?: return start()
+        val back = whole ?: p
+        begin(back.copy(seed = Random.nextInt(), first = false))
     }
 
-    private fun begin(questions: List<PhraseQuestion>) {
+    private fun newPlan(): RoundPlan {
+        val c = choices()
+        val levels = c.levelsFor(_level.value, _items.value.orEmpty().map { it.level }.toSet())
+        return RoundPlan(Random.nextInt(), levels, c.exercises, c.typeGaps, c.roundSize)
+    }
+
+    /** The round before the learner practised only what they missed, which **Another round** goes back to. */
+    private var whole: RoundPlan? = null
+
+    private fun questions(plan: RoundPlan): List<PhraseQuestion> {
+        val all = _items.value ?: return emptyList()
+        val drill = PhraseDrill(all.filter { it.level in plan.levels || it.id in plan.extra }, plan.exercises, plan.typeGaps)
+        if (drill.isEmpty) return emptyList()
+        return drill.round(plan.size, Random(plan.seed), only = plan.only, first = if (plan.first) plan.extra else emptySet())
+    }
+
+    private fun begin(plan: RoundPlan) {
+        val questions = questions(plan)
         if (questions.isEmpty()) return
+        this.plan = plan
+        if (plan.only == null) whole = plan
         this.questions = questions
         _round.value = Round(questions.size, Round.AT_THE_END)
-        _rounds.value = _rounds.value + 1
         _results.value = null
         _started.value = true
         show()
     }
+
+    /** The round as text, for [restore] once Android has closed the app. Empty without one. */
+    fun saved(): List<String> {
+        kept?.let { return it }
+        val p = plan?.takeIf { _started.value } ?: return emptyList()
+        val r = _round.value
+        return p.saved() + (whole ?: p).saved() + listOf(
+            questions.joinToString("\n") { it.item.id },
+            "${r.index},${r.right},${_results.value != null}",
+            r.order.joinToString(","),
+            r.missed.joinToString(","),
+            r.putRight.joinToString(","),
+            _answer.value?.let { "${it.result.name}|${it.right}|${it.given}" }.orEmpty(),
+        )
+    }
+
+    fun restore(saved: List<String>) {
+        if (_started.value || saved.size != RoundPlan.PARTS * 2 + 6) return
+        if (_items.value == null) kept = saved else goOn(saved)
+    }
+
+    private fun goOn(saved: List<String>) {
+        kept = null
+        val p = RoundPlan.of(saved.take(RoundPlan.PARTS)) ?: return
+        val state = saved.drop(RoundPlan.PARTS * 2)
+        val again = questions(p)
+        // An update may have changed the phrases, and then the round is another one.
+        if (again.isEmpty() || again.joinToString("\n") { it.item.id } != state[0]) return
+        fun numbers(text: String) = text.split(',').mapNotNull { it.toIntOrNull() }
+        val (index, right, over) = state[1].split(',')
+        plan = p
+        whole = RoundPlan.of(saved.subList(RoundPlan.PARTS, RoundPlan.PARTS * 2))
+        questions = again
+        _round.value = Round(again.size, Round.AT_THE_END, numbers(state[2]), index.toIntOrNull() ?: 0, right.toIntOrNull() ?: 0, numbers(state[3]), numbers(state[4]))
+        _started.value = true
+        if (over.toBoolean()) {
+            _results.value = results()
+            return
+        }
+        show()
+        val answer = state[5].split('|', limit = 3)
+        if (answer.size == 3) _answer.value = PhraseAnswer(PhraseResult.valueOf(answer[0]), answer[1].toBoolean(), answer[2])
+    }
+
+    private fun results() = _round.value.let { round -> PhraseResults(round.right, round.size, round.missed.map { questions[it].item }.distinctBy { it.id }) }
 
     fun stop() {
         _started.value = false
@@ -373,7 +489,8 @@ class PhraseViewModel(
         if (round.isLast) {
             _answer.value = null
             _asked.value = null
-            _results.value = PhraseResults(round.right, round.size, round.missed.map { questions[it].item }.distinctBy { it.id })
+            _results.value = results()
+            if (plan?.own == true) keepResult(round.right, round.size)
             return
         }
         _round.value = round.next()
@@ -385,7 +502,7 @@ class PhraseViewModel(
         val question = round.current?.let(questions::get) ?: return
         _answer.value = null
         _number.value = _number.value + 1
-        _asked.value = if (round.isRepeat) question.reshuffled(Random.Default) else question
+        _asked.value = if (round.isRepeat) question.reshuffled(Random((plan?.seed ?: 0) + round.index)) else question
     }
 
     /**
@@ -412,8 +529,9 @@ class PhraseViewModel(
 }
 
 /**
- * One of the three phrase trainers: a setup screen, then rounds of questions, each round ending
- * with the score and the phrases missed. Opened from Today, under Conjugation.
+ * One of the three phrase trainers: a first page with a round to start and a phrase worth keeping,
+ * every choice behind **Change**, then rounds of questions, each ending with the score and the
+ * phrases missed.
  */
 @Composable
 fun PhraseScreen(
@@ -425,12 +543,17 @@ fun PhraseScreen(
 ) {
     val container = appContainer()
     val vm = appViewModel(key = "phrases-${kind.name}") {
-        PhraseViewModel(kind, it.activityProgress, it.deck, it.deckReady, it.phraseSetup, it.scope, it.study)
+        PhraseViewModel(kind, it.activityProgress, it.deck, it.deckReady, it.phraseSetup, it.scope, it.study) { right, asked ->
+            it.keepResult(Trainer.of(kind), right, asked)
+        }
     }
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
     val started by vm.started.collectAsStateWithLifecycle()
     val asked by vm.asked.collectAsStateWithLifecycle()
     val results by vm.results.collectAsStateWithLifecycle()
+    var changing by rememberSaveable { mutableStateOf(false) }
+    QuietAfterwards()
+    KeepRound(vm::saved, vm::restore)
     LaunchedEffect(settings?.region, settings?.startLevel) { settings?.let { vm.load(it) } }
     val open: (PhraseItem) -> Unit = { if (it.card) onOpenEntry(it.id) else onOpenGrammar(it.term) }
     // Opened from a lesson's "Practise it": one round with the lesson's own phrases first, once.
@@ -443,11 +566,27 @@ fun PhraseScreen(
         }
     }
 
+    val leave = {
+        when {
+            started -> {
+                changing = false
+                vm.stop()
+            }
+            changing -> changing = false
+            else -> onBack()
+        }
+    }
+    val change = {
+        vm.stop()
+        changing = true
+    }
+
     PageScaffold(
         topBar = {
-            BackBar(stringResource(kind.title), onBack = { if (started) vm.stop() else onBack() }) {
-                asked?.takeIf { started }?.let { q ->
-                    ReportButton(
+            if (started) {
+                val round by vm.round.collectAsStateWithLifecycle()
+                val report = asked?.let { q ->
+                    reportItem(
                         "Phrases",
                         "${q.item.term} (${q.exercise.name}): ${q.example?.fr ?: q.item.meaning}",
                         "${kind.name}|${q.item.id}|${q.exercise.name}",
@@ -455,21 +594,32 @@ fun PhraseScreen(
                         CardProblem.forQuestions,
                     )
                 }
-                InfoButton(kind.info)
+                RoundBar(
+                    stringResource(kind.title),
+                    onClose = leave,
+                    place = if (results != null) null else RoundPlace.Question(round.index + 1, round.length),
+                    menu = listOfNotNull(setupItem(change), report, rewardsItem(), infoItem(kind.info)),
+                )
+            } else {
+                BackBar(stringResource(kind.title), onBack = leave) { InfoButton(kind.info) }
             }
         },
     ) { padding ->
         val s = settings ?: return@PageScaffold
-        val asking = started && results == null
-        CentredColumn(padding, Modifier.imePadding(), overview = if (asking) { { QuestionStatus(vm) } } else null) {
+        if (!started && !changing) {
+            Start(vm, kind, padding, s, onChange = { changing = true }, open)
+            return@PageScaffold
+        }
+        val done = results
+        CentredColumn(padding, Modifier.imePadding(), overview = if (started && done == null) { { QuestionStatus(vm, change) } } else null) {
             when {
                 !started -> Setup(vm, kind)
-                results != null -> Results(vm, results!!, s, open, onDone = vm::stop)
+                done != null -> Results(vm, done, s, open, onDone = leave)
                 else -> Question(vm, s, open)
             }
         }
     }
-    app.ouilearn.ui.platform.BackHandler(enabled = started) { vm.stop() }
+    app.ouilearn.ui.platform.BackHandler(enabled = started || changing) { leave() }
 }
 
 internal val PhraseKind.title: StringResource
@@ -498,6 +648,128 @@ private fun exerciseLabel(exercise: PhraseExercise): Pair<StringResource, String
     PhraseExercise.InFrench -> Res.string.phrase_ex_in_french to Res.string.phrase_ex_in_french_help
     PhraseExercise.Gap -> Res.string.phrase_ex_gap to Res.string.phrase_ex_gap_help
     PhraseExercise.Function -> Res.string.phrase_ex_function to Res.string.phrase_ex_function_help
+}
+
+/** The first page: what a round will ask, one kind of question to start at once, and a phrase of the learner's level. */
+@Composable
+private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues, settings: Settings, onChange: () -> Unit, onOpen: (PhraseItem) -> Unit) {
+    val items by vm.items.collectAsStateWithLifecycle()
+    val choiceMap by vm.choices.collectAsStateWithLifecycle()
+    val level by vm.level.collectAsStateWithLifecycle()
+    val saved = choiceMap[kind] ?: PhraseChoices.defaults(kind)
+    val choices = saved.forLevel(kind, level)
+    val levels = choices.levelsFor(level, items.orEmpty().map { it.level }.toSet())
+    val ready = remember(items, choices, level) { items?.let { !PhraseDrill(vm.selected(it, choices), choices.exercises, choices.typeGaps).isEmpty } == true }
+    val askable = remember(items, choices, level) { if (items == null) PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal } else vm.askable() }
+    val result = settings.trainerResults[Trainer.of(kind)]
+    val totals by appContainer().activityProgress.totals.collectAsStateWithLifecycle()
+    val today = studyToday()
+    val phrases = remember(items, level, today) { phrasesOfTheDay(items.orEmpty(), level, today) }
+    val every = choices.exercises.size == PhraseChoices.exercisesFor(kind).size
+    TrainerPage(
+        padding,
+        card = {
+            TrainerCard(
+                title = pluralStringResource(
+                    when (kind) {
+                        PhraseKind.Expressions -> Res.plurals.phrase_card_expressions
+                        PhraseKind.Constructions -> Res.plurals.phrase_card_constructions
+                        PhraseKind.LinkingWords -> Res.plurals.phrase_card_linking
+                    },
+                    choices.roundSize, choices.roundSize,
+                ),
+                lines = listOf(detailLine(
+                    levelSpan(levels).ifEmpty { null },
+                    if (every) {
+                        stringResource(Res.string.phrase_card_every)
+                    } else {
+                        choices.exercises.sortedBy { it.ordinal }.map { stringResource(exerciseLabel(it).first).replaceFirstChar(Char::lowercase) }.joinToString(", ")
+                    },
+                    if (choices.typeGaps && PhraseExercise.Gap in choices.exercises) stringResource(Res.string.phrase_card_typed) else null,
+                )),
+                label = choiceLabel(practised = result != null || totals.right(kind) > 0 || saved != PhraseChoices.defaults(kind)),
+                onStart = { vm.start() },
+                onChange = onChange,
+                result = result,
+                ready = ready,
+                loading = items == null,
+                problem = if (items != null && !ready) stringResource(Res.string.phrase_not_enough) else null,
+            )
+        },
+        choices = { columns ->
+            if (askable.isNotEmpty()) {
+                TrainerHeading(stringResource(Res.string.phrase_one_kind), top = if (columns) 0.dp else Spacing.m)
+                TrainerChoices(
+                    askable.map { exercise ->
+                        val (name, help) = exerciseLabel(exercise)
+                        TrainerChoice(stringResource(name), stringResource(if (exercise == PhraseExercise.Function) Res.string.phrase_ex_function_row else help)) { vm.start(exercise) }
+                    },
+                )
+            }
+            val others = phrases.drop(1)
+            if (columns && others.isNotEmpty()) {
+                TrainerHeading(stringResource(Res.string.phrase_day_others))
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) { others.forEach { PhrasePanel(it, settings) } }
+            }
+        },
+        worth = {
+            val item = phrases.firstOrNull()
+            if (item != null) {
+                TrainerHeading(
+                    stringResource(
+                        when (kind) {
+                            PhraseKind.Expressions -> Res.string.phrase_day_expression
+                            PhraseKind.Constructions -> Res.string.phrase_day_construction
+                            PhraseKind.LinkingWords -> Res.string.phrase_day_linking
+                        },
+                    ),
+                    stringResource(Res.string.phrase_day_open),
+                ) { onOpen(item) }
+                PhrasePanel(item, settings)
+            }
+        },
+    )
+}
+
+/** « A2–B1 » for levels next to each other, and « A1, C2 » for others. */
+internal fun levelSpan(levels: Set<Level>): String {
+    val sorted = levels.sorted()
+    val together = sorted.size > 1 && sorted.last().ordinal - sorted.first().ordinal == sorted.size - 1
+    return if (together) "${sorted.first()}–${sorted.last()}" else sorted.joinToString(", ")
+}
+
+/**
+ * Phrases with an example at the learner's [level], or the nearest one that has any, others each [day].
+ * The first is the only one on a phone. Those after it are far from it in the list, so that tomorrow
+ * doesn't bring one of them again.
+ */
+internal fun phrasesOfTheDay(items: List<PhraseItem>, level: Level, day: Long): List<PhraseItem> {
+    val shown = items.filter { item -> item.card && item.examples.any { it.hasGap } }
+    val near = shown.map { it.level }.toSet().minByOrNull { kotlin.math.abs(it.ordinal - level.ordinal) } ?: return emptyList()
+    // In an order of its own, since the deck lists its phrases by subject.
+    val order = shown.filter { it.level == near }.sortedBy { it.id }.shuffled(Random(DAY_SEED))
+    val count = minOf(PHRASES_A_DAY, order.size)
+    return List(count) { order[(day + it * (order.size / count)).mod(order.size)] }
+}
+
+private const val PHRASES_A_DAY = 3
+
+private const val DAY_SEED = 1
+
+/** A phrase with its meaning and one example, on yellow. The speaker reads the phrase, then the example. */
+@Composable
+private fun PhrasePanel(item: PhraseItem, settings: Settings) {
+    val container = appContainer()
+    val example = item.examples.first { it.hasGap }
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    NotePanel(
+        french = { FrenchText(fr(item.term), MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), answered = true) },
+        onListen = { container.speaker.speak("${item.term}. ${example.fr}", settings) },
+    ) {
+        Text(en(item.meaning), color = quiet)
+        FrenchText(highlighted(example), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true, modifier = Modifier.padding(top = Spacing.s))
+        Text(en(example.en), color = quiet)
+    }
 }
 
 @Composable
@@ -530,129 +802,58 @@ private fun Setup(vm: PhraseViewModel, kind: PhraseKind) {
     val byLevel = items.orEmpty().groupingBy { it.level }.eachCount()
     val levels = choices.levelsFor(level, byLevel.keys)
     val ready = remember(items, choices, level) { items != null && !PhraseDrill(vm.selected(items, choices), choices.exercises, choices.typeGaps).isEmpty }
-    val startButton: @Composable () -> Unit = {
-        Button(
-            onClick = vm::start,
-            shapes = pressShapes(),
-            enabled = ready,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
-        ) {
-            Text(stringResource(Res.string.conj_start))
+    SetupPage(ready, onStart = { vm.start() }, problem = if (items != null && !ready) stringResource(Res.string.phrase_not_enough) else null) {
+        SetupTitle(stringResource(Res.string.phrase_exercises_title))
+        PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }.forEach { exercise ->
+            val checked = exercise in choices.exercises
+            val (title, help) = exerciseLabel(exercise)
+            // The last kind of question can't be unticked: a round needs one.
+            val enabled = !checked || choices.exercises.size > 1
+            CheckRow(stringResource(title), stringResource(help), checked, enabled) { on ->
+                vm.update { it.copy(exercises = if (on) choices.exercises + exercise else choices.exercises - exercise, exercisesPicked = true) }
+            }
         }
-    }
-    val scroll = rememberScrollState()
-    ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-        Column(
-            Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            startButton()
-            Spacer(Modifier.height(8.dp))
-            SectionTitle(stringResource(Res.string.phrase_exercises_title))
-            PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }.forEach { exercise ->
-                val checked = exercise in choices.exercises
-                val (title, help) = exerciseLabel(exercise)
-                // The last kind of question can't be unticked: a round needs one.
-                val enabled = !checked || choices.exercises.size > 1
-                CheckRow(stringResource(title), stringResource(help), checked, enabled) { on ->
-                    vm.update { it.copy(exercises = if (on) choices.exercises + exercise else choices.exercises - exercise, exercisesPicked = true) }
-                }
+        if (PhraseExercise.Gap in choices.exercises) {
+            SetupTitle(stringResource(Res.string.phrase_gaps_title))
+            OptionRow(stringResource(Res.string.phrase_gaps_choose), stringResource(Res.string.phrase_gaps_choose_help), !choices.typeGaps) {
+                vm.update { it.copy(typeGaps = false, typeGapsPicked = true) }
             }
-            if (PhraseExercise.Gap in choices.exercises) {
-                SectionTitle(stringResource(Res.string.phrase_gaps_title))
-                OptionRow(stringResource(Res.string.phrase_gaps_choose), stringResource(Res.string.phrase_gaps_choose_help), !choices.typeGaps) {
-                    vm.update { it.copy(typeGaps = false, typeGapsPicked = true) }
-                }
-                OptionRow(stringResource(Res.string.phrase_gaps_type), stringResource(Res.string.phrase_gaps_type_help), choices.typeGaps) {
-                    vm.update { it.copy(typeGaps = true, typeGapsPicked = true) }
-                }
+            OptionRow(stringResource(Res.string.phrase_gaps_type), stringResource(Res.string.phrase_gaps_type_help), choices.typeGaps) {
+                vm.update { it.copy(typeGaps = true, typeGapsPicked = true) }
             }
-            SectionTitle(stringResource(Res.string.phrase_levels_title))
-            Text(stringResource(Res.string.phrase_levels_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (items == null) {
-                Text(stringResource(Res.string.phrase_loading), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Level.entries.filter { it in byLevel }.forEach { l ->
-                val checked = l in levels
-                val count = byLevel[l] ?: 0
-                CheckRow(l.name, pluralStringResource(Res.plurals.phrase_count, count, grouped(count)), checked, enabled = !checked || levels.size > 1) { on ->
-                    vm.update { it.copy(levels = if (on) levels + l else levels - l, levelsPicked = true) }
-                }
-            }
-            if (choices.levelsPicked && levels != PhraseDrill.defaultLevels(level, byLevel.keys)) {
-                TextButton(onClick = { vm.update { it.copy(levelsPicked = false) } }, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text(stringResource(Res.string.phrase_levels_for, level.name))
-                }
-            }
-            SectionTitle(stringResource(Res.string.phrase_round_title))
-            PhraseDrill.ROUND_SIZES.forEach { size ->
-                OptionRow(pluralStringResource(Res.plurals.phrase_round_size, size, size), null, choices.roundSize == size) {
-                    vm.update { it.copy(roundSize = size) }
-                }
-            }
-            Spacer(Modifier.height(12.dp))
-            if (items != null && !ready) {
-                Text(stringResource(Res.string.phrase_not_enough), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
-            }
-            startButton()
-            // Room for the scroll cue, so it never covers the button at the end.
-            Spacer(Modifier.height(56.dp))
         }
-    }
-}
-
-@Composable
-private fun SectionTitle(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = 12.dp, bottom = 2.dp).semantics { heading() },
-    )
-}
-
-@Composable
-private fun CheckRow(title: String, summary: String?, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onChange)
-            .padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Checkbox(checked = checked, onCheckedChange = null, enabled = enabled)
-        Column(Modifier.weight(1f).padding(start = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall)
-            summary?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        SetupTitle(stringResource(Res.string.phrase_levels_title))
+        Text(stringResource(Res.string.phrase_levels_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (items == null) {
+            Text(stringResource(Res.string.phrase_loading), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-    }
-}
-
-@Composable
-private fun OptionRow(title: String, summary: String?, selected: Boolean, onSelect: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
-            .padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(selected = selected, onClick = null)
-        Column(Modifier.weight(1f).padding(start = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall)
-            summary?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        Level.entries.filter { it in byLevel }.forEach { l ->
+            val checked = l in levels
+            val count = byLevel[l] ?: 0
+            CheckRow(l.name, pluralStringResource(Res.plurals.phrase_count, count, grouped(count)), checked, enabled = !checked || levels.size > 1) { on ->
+                vm.update { it.copy(levels = if (on) levels + l else levels - l, levelsPicked = true) }
+            }
+        }
+        if (choices.levelsPicked && levels != PhraseDrill.defaultLevels(level, byLevel.keys)) {
+            TextButton(onClick = { vm.update { it.copy(levelsPicked = false) } }, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(Res.string.phrase_levels_for, level.name))
+            }
+        }
+        SetupTitle(stringResource(Res.string.phrase_round_title))
+        PhraseDrill.ROUND_SIZES.forEach { size ->
+            OptionRow(pluralStringResource(Res.plurals.phrase_round_size, size, size), null, choices.roundSize == size) {
+                vm.update { it.copy(roundSize = size) }
+            }
         }
     }
 }
 
 /** The question's number in the corner panel of a wide page, with the way back to the setup. */
 @Composable
-private fun QuestionStatus(vm: PhraseViewModel) {
+private fun QuestionStatus(vm: PhraseViewModel, onSetup: () -> Unit) {
     val round by vm.round.collectAsStateWithLifecycle()
     RoundOverview(stringResource(Res.string.round_question_of, round.index + 1, round.length), progress = round.index.toFloat() / round.length.coerceAtLeast(1)) {
-        OutlinedButton(onClick = vm::stop, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        OutlinedButton(onClick = onSetup, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text(stringResource(Res.string.conj_change_setup))
         }
     }
@@ -682,8 +883,6 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpen: (PhraseIte
         feedback.answer(a.right)
         if (a.right) container.sounds.play(Sound.Correct, settings)
     }
-
-    RoundLine(round.index + 1, round.length, onSetup = vm::stop)
 
     fun submit(given: String) = vm.answer(given, settings.strictAccents)
 
@@ -718,12 +917,7 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpen: (PhraseIte
 
         if (q.typed) {
             TypedAnswer(number, stringResource(Res.string.phrase_type_missing), open = answer == null, onCheck = ::submit)
-            if (answer == null) {
-                // Not knowing is an answer too: it counts as missed and shows the words.
-                TextButton(onClick = { submit(" ") }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                    Text(stringResource(Res.string.conj_show_answer))
-                }
-            }
+            if (answer == null) ShowAnswer { submit(" ") }
         } else {
             q.choices.forEachIndexed { index, choice ->
                 val right = answer != null && choice in q.right
@@ -742,52 +936,53 @@ private fun choiceText(q: PhraseQuestion, choice: String): String = when (q.exer
 
 @Composable
 private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpeak: (String) -> Unit) {
-    val cardStyle = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current)
-    val exampleStyle = ExampleStyle.copy(fontFamily = LocalCardFont.current)
-    Panel(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Tag(q.item.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
-                if (repeat) {
-                    Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
-                }
-            }
-            Text(
-                stringResource(
-                    when (q.exercise) {
-                        PhraseExercise.Meaning -> Res.string.phrase_q_meaning
-                        PhraseExercise.InFrench -> Res.string.phrase_q_in_french
-                        PhraseExercise.Gap -> if (q.typed) Res.string.phrase_q_gap_type else Res.string.phrase_q_gap
-                        PhraseExercise.Function -> Res.string.phrase_q_function
-                    },
-                ),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+    val example = q.example
+    val gap = q.exercise == PhraseExercise.Gap
+    if (gap && example == null) return
+    val shown = when {
+        gap -> withBlank(example!!, stringResource(Res.string.phrase_blank))
+        q.exercise == PhraseExercise.InFrench -> en(q.item.meaning)
+        else -> fr(q.item.term)
+    }
+    // A word with one job is shown at work; with several, the example might show another job than the
+    // one offered among the choices.
+    val atWork = example?.takeIf { q.exercise == PhraseExercise.Function && q.item.functions.size == 1 && it.hasGap }
+    Ask(
+        line = stringResource(
             when (q.exercise) {
-                PhraseExercise.Meaning, PhraseExercise.Function -> {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        FrenchText(fr(q.item.term), cardStyle, answered, Modifier.weight(1f))
-                        ListenButton { onSpeak(q.item.term) }
-                    }
-                    // A word with one job is shown at work; with several, the example might show
-                    // another job than the one offered among the choices.
-                    val example = q.example
-                    if (q.exercise == PhraseExercise.Function && q.item.functions.size == 1 && example != null && example.hasGap) {
-                        FrenchText(highlighted(example), exampleStyle, answered = answered)
-                    }
-                }
-                PhraseExercise.InFrench -> Text(en(q.item.meaning), style = cardStyle)
-                PhraseExercise.Gap -> {
-                    val example = q.example ?: return@Column
-                    val blank = stringResource(Res.string.phrase_blank)
-                    // Read aloud with a pause for the gap rather than the underscores.
-                    val spoken = withBlank(example, " … ")
-                    if (answered) FrenchText(highlighted(example), exampleStyle, answered = true)
-                    else Text(withBlank(example, blank), style = exampleStyle, modifier = Modifier.semantics { contentDescription = spoken })
-                    Text(en(example.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+                PhraseExercise.Meaning -> Res.string.phrase_q_meaning
+                PhraseExercise.InFrench -> Res.string.phrase_q_in_french
+                PhraseExercise.Gap -> if (q.typed) Res.string.phrase_q_gap_type else Res.string.phrase_q_gap
+                PhraseExercise.Function -> Res.string.phrase_q_function
+            },
+        ),
+        length = shown.length,
+        onListen = if (gap || q.exercise == PhraseExercise.InFrench) null else { { onSpeak(q.item.term) } },
+        tags = {
+            Tag(q.item.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
+            if (repeat) {
+                Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
             }
+        },
+        under = when {
+            gap -> {
+                { Text(en(example!!.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center) }
+            }
+            atWork != null -> {
+                { FrenchText(highlighted(atWork), ExampleStyle.copy(fontFamily = LocalCardFont.current, textAlign = TextAlign.Center), answered = answered) }
+            }
+            else -> null
+        },
+    ) { style ->
+        when {
+            gap && answered -> FrenchText(highlighted(example!!), style, answered = true)
+            gap -> {
+                // Read aloud with a pause for the gap rather than the underscores.
+                val spoken = withBlank(example!!, " … ")
+                Text(shown, style = style, modifier = Modifier.semantics { contentDescription = spoken })
+            }
+            q.exercise == PhraseExercise.InFrench -> Text(shown, style = style)
+            else -> FrenchText(shown, style, answered)
         }
     }
 }
@@ -813,15 +1008,6 @@ private fun highlighted(example: PhraseExample): AnnotatedString {
         append(before)
         withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(missing) }
         append(after)
-    }
-}
-
-@Composable
-private fun ListenButton(onClick: () -> Unit) {
-    Tip(stringResource(Res.string.action_listen)) {
-        IconButton(onClick = onClick) {
-            Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
-        }
     }
 }
 
@@ -910,36 +1096,23 @@ private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Setti
     val container = appContainer()
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     val own by vm.own.collectAsStateWithLifecycle()
-    val round by vm.rounds.collectAsStateWithLifecycle()
-    var announced by rememberSaveable(round) { mutableStateOf(false) }
-    LaunchedEffect(results) {
-        if (announced) return@LaunchedEffect
-        announced = true
-        container.sounds.play(Sound.Done, settings)
-    }
-    val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+    EndSound(settings)
     EndPage(
         foot = {
+            val another = stringResource(Res.string.phrase_another_round)
+            val done = stringResource(Res.string.action_done) to onDone
             if (results.missed.isEmpty()) {
-                Button(onClick = vm::again, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.phrase_another_round)) }
+                EndButton(another, vm::again)
+                EndLinks(done)
             } else {
-                Button(onClick = vm::practiseMissed, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.phrase_practise_missed)) }
-                OutlinedButton(onClick = vm::again, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.phrase_another_round)) }
+                EndButton(stringResource(Res.string.phrase_practise_missed), vm::practiseMissed)
+                EndLinks(another to vm::again, done)
             }
-            TextButton(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.action_done)) }
         },
     ) {
-        Text(
-            stringResource(Res.string.phrase_results_score, results.right, results.total),
-            style = MaterialTheme.typography.headlineSmall,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { heading() },
-        )
-        if (results.missed.isEmpty()) {
-            Text(stringResource(Res.string.phrase_results_all_right), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+        EndScore(results.right, results.total, stringResource(if (results.missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
         ReviewList(
-            stringResource(Res.string.gender_to_review),
+            missedHeading(results.missed.size),
             results.missed.map { item ->
                 val added = item.id in inQueue || item.id in own
                 ReviewItem(
@@ -955,24 +1128,5 @@ private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Setti
                 Text(stringResource(Res.string.phrase_study_all))
             }
         }
-    }
-}
-
-/** Adds a missed phrase to the learner's cards, or says that it is there. */
-@Composable
-private fun AddButton(added: Boolean, onAdd: () -> Unit) {
-    FilledTonalButton(
-        onClick = onAdd,
-        shapes = pressShapes(),
-        enabled = !added,
-        // Nothing left to press, so it reads as a note.
-        colors = ButtonDefaults.filledTonalButtonColors(
-            disabledContainerColor = Color.Transparent,
-            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        ),
-        border = if (added) null else panelOutline(),
-        modifier = Modifier.heightIn(min = 48.dp).widthIn(max = 160.dp),
-    ) {
-        Text(stringResource(if (added) Res.string.gender_in_fsrs else Res.string.gender_add_to_fsrs), textAlign = TextAlign.Center)
     }
 }

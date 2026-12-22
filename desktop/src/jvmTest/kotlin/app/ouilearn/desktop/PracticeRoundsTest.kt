@@ -11,27 +11,15 @@
 
 package app.ouilearn.desktop
 
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
@@ -41,96 +29,22 @@ import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseKind
-import app.ouilearn.core.text.Punctuation
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.data.Trainer
+import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.gender.GenderDrillScreen
 import app.ouilearn.ui.mistakes.DrillScreen
 import app.ouilearn.ui.phrases.PhraseScreen
-import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.reading.ReadingScreen
-import app.ouilearn.ui.theme.OuiLearnTheme
-import java.nio.file.Files
-import java.util.Locale
-import kotlin.test.AfterTest
-import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
 
 /** Whole rounds of Le or la, Common mistakes, and phrases, and the pages of a long text, on their screens, as a learner presses the buttons. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
-class PracticeRoundsTest {
-    private val before = Locale.getDefault()
-    private val container = DesktopContainer(Files.createTempDirectory("ouilearn").toFile(), "test")
-
-    /** False while the page is away, as in a rotation: what it saved is all it comes back with. */
-    private var open by mutableStateOf(true)
-
-    @BeforeTest
-    fun setUp() {
-        Dispatchers.setMain(Dispatchers.Unconfined)
-        Locale.setDefault(Locale.UK)
-        container.start()
-        runBlocking {
-            withTimeout(180_000) { container.deckReady.first { it } }
-            container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false, soundEffects = false) }
-        }
-    }
-
-    @AfterTest
-    fun tearDown() {
-        // The database stays open: an end page can still be reading from it, and closing it then crashes the test process.
-        container.speaker.stop()
-        Locale.setDefault(before)
-        Dispatchers.resetMain()
-    }
-
-    private fun play(page: @Composable () -> Unit, width: Int = 400, test: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = width, height = 1000) {
-        val settings = runBlocking { container.settings.current() }
-        setContent {
-            CompositionLocalProvider(LocalAppServices provides container) {
-                OuiLearnTheme(settings) {
-                    val kept = rememberSaveableStateHolder()
-                    if (open) kept.SaveableStateProvider("page") { page() }
-                }
-            }
-        }
-        test()
-    }
-
-    private fun DesktopComposeUiTest.leaveAndComeBack(meanwhile: suspend () -> Unit = {}) {
-        open = false
-        waitForIdle()
-        runBlocking { meanwhile() }
-        open = true
-        waitForIdle()
-    }
-
-    private fun DesktopComposeUiTest.shows(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
-
-    private fun DesktopComposeUiTest.press(text: String) {
-        val shown = SemanticsMatcher("shows $text") { node ->
-            node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { plain(it.text) == plain(text) }
-        }
-        onAllNodes(shown and hasClickAction()).onFirst().performClick()
-    }
-
-    /** A text from the decks and the same text on a page, in one form: pages have typographic quotes and their own spaces. */
-    private fun plain(text: String) =
-        Punctuation.typographic(text).filter { it.category != CharCategory.FORMAT }.replace(Regex("[\\u00A0\\u202F]"), " ").replace(" / ", "/")
-
-    /** Every text on the page. */
-    private fun DesktopComposeUiTest.texts(): List<String> =
-        onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true).fetchSemanticsNodes()
-            .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { plain(it.text) }
-
+@OptIn(ExperimentalTestApi::class)
+class PracticeRoundsTest : RoundTests() {
     @Test
     fun aMissedNounComesBackAfterThreeOthersAndTheEndPageListsIt() {
         val genders = runBlocking {
@@ -180,7 +94,7 @@ class PracticeRoundsTest {
             assertTrue(shows("$right out of 20"))
             assertEquals(17, right)
             assertEquals(17, container.activityProgress.totals.value.genderRight)
-            assertTrue(shows("To look at again"))
+            assertTrue(shows("Look at these again"))
             press("Another round")
             waitUntil(timeoutMillis = 30_000) { shows("1 of 20") }
         }
@@ -254,11 +168,18 @@ class PracticeRoundsTest {
             var overruled = false
             var choiceMissed = false
             val missed = ArrayList<Drill>()
-            for (place in 1..size) {
-                assertTrue(shows("$place of $size"))
+            var place = 0
+            while (!shows("Another round")) {
+                place++
+                assertTrue(shows("$place of ${size + missed.size}"))
                 val on = texts()
                 val drill = byPrompt.getValue(on.first { it in byPrompt })
-                if (drill.isChoice) {
+                val again = place > size
+                if (again) {
+                    // A miss is asked once more at the end, and what it earns there isn't in the score.
+                    assertEquals(missed[place - size - 1], drill)
+                    press(drill.answer)
+                } else if (drill.isChoice) {
                     val wrong = !choiceMissed
                     choiceMissed = true
                     press(if (wrong) drill.choices.first { it != drill.answer } else drill.answer)
@@ -274,17 +195,19 @@ class PracticeRoundsTest {
                     }
                 }
                 waitForIdle()
-                assertTrue(shows(if (drill in missed) "Not quite" else "Right"))
+                assertTrue(shows(if (drill in missed && !again) "Not quite" else "Right"))
                 if (place == 1) {
-                    leaveAndComeBack()
+                    leaveAndComeBack(closed = true)
                     waitUntil(timeoutMillis = 30_000) { shows("Next") }
-                    assertTrue(shows("1 of $size"))
+                    assertTrue(shows("1 of ${size + missed.size}"))
                 }
                 press("Next")
                 waitForIdle()
             }
             assertTrue(shows("${size - missed.size} out of $size"))
-            assertEquals(missed.isNotEmpty(), shows("To look at again"))
+            assertEquals(size + missed.size, place)
+            assertEquals(missed.isNotEmpty(), shows("One to look at again"))
+            assertEquals(missed.isNotEmpty(), shows("Right when it came back"))
             assertEquals(1, container.activityProgress.totals.value.mistakeDrills)
         }
     }
@@ -297,8 +220,8 @@ class PracticeRoundsTest {
             container.deck.trainers.phraseItems(kind, container.settings.current().region)
         }
         play({ PhraseScreen(kind, onBack = {}) }) {
-            waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start practising") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
-            press("Start practising")
+            waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+            press("Start")
             waitUntil(timeoutMillis = 10_000) { texts().any { it.startsWith("1 of ") } }
             val size = texts().firstNotNullOf { Regex("1 of (\\d+)").matchEntire(it) }.groupValues[1].toInt()
             val asked = ArrayList<String>()
@@ -316,12 +239,20 @@ class PracticeRoundsTest {
                 assertEquals(wrong && !again, shows("This one comes back at the end of the round."), item.term)
                 if (wrong && !again) missed += item.term
                 asked += item.term
+                if (asked.size == 2) {
+                    // The system closing the app keeps the round, with the question as it was answered.
+                    leaveAndComeBack(closed = true)
+                    waitUntil(timeoutMillis = 30_000) { shows("Next") }
+                    assertTrue(shows("2 of ${size + missed.size}"))
+                    assertTrue(shows("Not quite"))
+                    assertTrue(plain(item.term) in texts())
+                }
                 press(if (asked.size == size + missed.size) "See results" else "Next")
                 waitForIdle()
             }
             assertEquals(missed, asked.drop(size))
             assertEquals(size, asked.take(size).toSet().size)
-            assertTrue(shows("${size - 2} of $size right first time"))
+            assertTrue(shows("${size - 2} out of $size"))
             assertTrue(missed.all { plain(it) in texts() })
         }
     }
@@ -354,5 +285,56 @@ class PracticeRoundsTest {
             assertTrue(texts().any { Regex("1 of \\d+").matches(it) }, "${texts()}")
             assertTrue(!shows("Next"), "${texts()}")
         }
+    }
+
+    @Test
+    fun aConjugationRoundSurvivesTheAppBeingClosedAndShowAnswerEarnsNothing() = play({ ConjugationScreen(onBack = {}) }) {
+        waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+        press("Start")
+        waitUntil(timeoutMillis = 10_000) { shows("1 of 10") }
+        press("Show answer")
+        waitForIdle()
+        assertTrue(shows("Not quite"))
+        assertEquals(0, container.activityProgress.totals.value.conjugationRight)
+        val before = texts()
+        leaveAndComeBack(closed = true)
+        waitUntil(timeoutMillis = 30_000) { shows("Next") }
+        assertEquals(before, texts())
+        // Ten new questions, and each one missed once more, are the whole round.
+        var asked = 1
+        while (true) {
+            press("Next")
+            waitForIdle()
+            if (shows("Another round")) break
+            asked++
+            press("Show answer")
+            waitForIdle()
+        }
+        assertEquals(20, asked)
+        assertTrue(shows("0 out of 10"))
+        assertEquals(0, container.activityProgress.totals.value.conjugationRight)
+        assertEquals(10, runBlocking { container.settings.current().trainerResults }.getValue(Trainer.Conjugation).asked)
+    }
+
+    /** A verb opened from the search is the only one asked, also after the app was closed, and leaves the learner's own result alone. */
+    @Test
+    fun aRoundWithOneVerbAsksOnlyThatVerb() = play({ ConjugationScreen(onBack = {}, verb = "finir") }) {
+        waitUntil(timeoutMillis = 60_000) { shows("1 of 10") }
+        assertTrue(shows("finir"), "${texts()}")
+        leaveAndComeBack(closed = true)
+        waitUntil(timeoutMillis = 30_000) { shows("1 of 10") }
+        while (true) {
+            assertTrue(shows("finir"), "${texts()}")
+            press("Show answer")
+            waitForIdle()
+            press("Next")
+            waitForIdle()
+            if (shows("Another round")) break
+        }
+        assertTrue(shows("0 out of 10"))
+        assertEquals(null, runBlocking { container.settings.current().trainerResults }[Trainer.Conjugation])
+        press("Another round")
+        waitForIdle()
+        assertTrue(shows("finir"), "${texts()}")
     }
 }

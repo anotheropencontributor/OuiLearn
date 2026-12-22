@@ -921,7 +921,12 @@
     </plurals>
     <string name="mistakes_title">Common mistakes</string>
     <string name="mistakes_intro">Each one explains the mistake and the fix, with a few quick drills. Start with the ones you recognise in your own French.</string>
-    <string name="mistakes_practise_mix">Practise a mix</string>
+    <plurals name="mistakes_card">
+        <item quantity="one">A mix of %1$d question</item>
+        <item quantity="other">A mix of %1$d questions</item>
+    </plurals>
+    <string name="mistakes_card_line">From every mistake below. What you miss comes back at the end.</string>
+    <string name="mistakes_gender_line">The most common mistake of all</string>
     <string name="mistakes_mix_title">Mixed practice</string>
     <plurals name="mistakes_practise_this">
         <item quantity="one">Practise this (%1$d question)</item>
@@ -934,9 +939,6 @@
     <string name="mistakes_accent">Right, but check the accents</string>
     <string name="mistakes_incorrect">Not quite</string>
     <string name="mistakes_also">Also correct: %1$s</string>
-    <string name="mistakes_score">%1$d out of %2$d</string>
-    <string name="mistakes_score_perfect">All correct.</string>
-    <string name="mistakes_again">Another round</string>
     <string name="topics_title">Topics</string>
     <string name="topics_intro">Focus on a topic to add its words to your new cards, either first or mixed in with everything else. You can also practise any topic on its own, focused or not.</string>
     <string name="topics_focus">Focus</string>
@@ -1048,6 +1050,12 @@
     <string name="study_new_word">New word</string>
     <string name="study_new_other">New</string>
     <string name="study_done_met">New in this session</string>
+    <string name="study_done_slipping">Missed this time</string>
+    <plurals name="study_practise_slipped">
+        <item quantity="one">Practise this one</item>
+        <item quantity="other">Practise these %1$d</item>
+    </plurals>
+    <string name="study_practise_slipped_note">This practice saves no review.</string>
     <string name="study_easier_label">Easier word</string>
     <string name="study_easier_title">An easier word</string>
     <string name="study_easier_body">This word is below your level. A few are mixed into your new cards each day, so you can check you know them. “I know it” marks it as known straight away. You can stop easier words here, from the menu during review, or in Settings.</string>
@@ -1145,14 +1153,20 @@
     <string name="gender_title">Le or la?</string>
     <string name="gender_today_body">Practise noun genders for as long as you like, browse endings, and add words to your cards.</string>
     <string name="gender_mode_title">Practice mode</string>
-    <string name="gender_mode_infinite">Infinite nouns</string>
-    <string name="gender_mode_infinite_help">Keep practising endlessly, with common exceptions mixed in and explained</string>
-    <string name="gender_mode_round">20-word round</string>
-    <string name="gender_mode_round_help">A short 20-noun quiz with a score at the end</string>
-    <string name="gender_mode_endings">Ending rules</string>
-    <string name="gender_mode_endings_help">Flashcard the masculine and feminine endings themselves</string>
-    <string name="gender_start_infinite">Start practising</string>
-    <string name="gender_start_endings">Practise endings</string>
+    <string name="gender_mode_infinite">Keep going</string>
+    <string name="gender_mode_infinite_help">Nouns at your level and the common exceptions, until you stop</string>
+    <string name="gender_mode_round">A round of 20</string>
+    <string name="gender_mode_round_help">20 nouns, with your score at the end</string>
+    <string name="gender_mode_endings">Endings only</string>
+    <string name="gender_mode_endings_help">The endings themselves: is -tion masculine or feminine?</string>
+    <string name="gender_change_nouns">Nouns</string>
+    <string name="gender_ending_today">An ending and its exceptions</string>
+    <string name="gender_ending_words">See its words</string>
+    <string name="gender_ending_always_m">almost always masculine</string>
+    <string name="gender_ending_always_f">almost always feminine</string>
+    <string name="gender_ending_usually_m">usually masculine</string>
+    <string name="gender_ending_usually_f">usually feminine</string>
+    <string name="trainer_or_one">Or start one of these</string>
     <string name="gender_infinite_status">%1$d right · %2$d answered</string>
     <string name="gender_browse_ending">Browse words with this ending</string>
     <string name="gender_ending_prompt">Is this ending masculine or feminine?</string>
@@ -1179,7 +1193,6 @@
     <string name="today_reading_meta">By %1$s · about %2$d min</string>
     <string name="today_reading_meta_retold">In simple French after %1$s · about %2$d min</string>
     <string name="gender_intro">Most French nouns don’t show their gender, but many endings give it away. Learn these, then the common exceptions, and you’ll get le and la right far more often.</string>
-    <string name="gender_start">Practise 20 nouns</string>
     <string name="gender_feminine_endings">Feminine endings</string>
     <string name="gender_masculine_endings">Masculine endings</string>
     <string name="gender_always">almost always</string>
@@ -1206,7 +1219,6 @@
     <string name="gender_double_hint">%1$s changes meaning with its gender. Le %1$s: %2$s. La %1$s: %3$s.</string>
     <string name="gender_elision_hint">Learn it with un or une (%1$s): le or la would become l’ and hide the gender.</string>
     <string name="gender_comes_back">This one will come back later in the round.</string>
-    <string name="gender_to_review">To look at again</string>
     <string name="review_show_more">Show %1$d more</string>
     <string name="gender_empty">No nouns match your levels yet. Add levels in Settings.</string>
     <string name="gender_pick_m" translatable="false">le · un</string>
@@ -1353,15 +1365,41 @@
     <string name="lesson_build_tap">Tap the words below to build the sentence.</string>
     <string name="lesson_build_clear">Start again</string>
     <string name="lesson_new_best">New best</string>
-    <string name="lesson_not_done_yet">The lesson counts as done once you get four answers in five right.</string>
-    <plurals name="lesson_sentences_added">
-        <item quantity="one">%1$d sentence from this lesson joins your new cards and comes back for review like your words.</item>
-        <item quantity="other">%1$d sentences from this lesson join your new cards and come back for review like your words.</item>
-    </plurals>
+    <string name="lesson_not_done_yet">Four in five right finishes the lesson.</string>
     <string name="lesson_next">Next: %1$s</string>
     <string name="lesson_practise_step">Practise: %1$s</string>
+    <string name="lesson_practise_tense">Practise the %1$s</string>
     <string name="lesson_back_to_list">Back to lessons</string>
-    <string name="lesson_review">Read the lesson again</string>
+    <string name="lesson_review">Read the lesson</string>
+    <string name="lesson_again">Practise again</string>
+    <string name="lesson_start_next">Start the next lesson</string>
+    <string name="lesson_next_short">Next lesson</string>
+    <string name="lesson_kind">Lesson</string>
+    <string name="lesson_finished">Lesson finished.</string>
+    <string name="lesson_finished_perfect">Lesson finished, with nothing to look at again.</string>
+    <string name="lesson_done_before">You had already finished this lesson.</string>
+    <plurals name="lesson_joined">
+        <item quantity="one">%1$d sentence joins your cards</item>
+        <item quantity="other">%1$d sentences join your cards</item>
+    </plurals>
+    <plurals name="lesson_end_words">
+        <item quantity="one">The lesson’s %1$d word</item>
+        <item quantity="other">The lesson’s %1$d words</item>
+    </plurals>
+    <plurals name="lesson_end_words_in">
+        <item quantity="one">%1$d is in your cards</item>
+        <item quantity="other">%1$d are in your cards</item>
+    </plurals>
+    <plurals name="lesson_joined_line">
+        <item quantity="one">It comes back for review like your words.</item>
+        <item quantity="other">They come back for review like your words.</item>
+    </plurals>
+    <string name="lesson_joined_all">Show all %1$d</string>
+    <string name="lesson_step_verbs">The same point, with other verbs.</string>
+    <string name="lesson_step_more">The same point, with other examples.</string>
+    <string name="lesson_end_words_all">They are all in your cards</string>
+    <string name="lesson_end_words_none">None are in your cards yet</string>
+    <string name="lesson_end_words_add">Add %1$d</string>
     <string name="settings_lesson_rewards">Stars and points</string>
     <string name="settings_lesson_rewards_summary">Optional stars and points across reviews, lessons, reading, and practice drills. Flashcard scheduling always stays your main focus.</string>
     <string name="settings_lesson_cards">Sentences as cards</string>
@@ -1478,7 +1516,7 @@
     <string name="info_settings">Settings</string>
     <string name="info_settings_elsewhere">These are also in Settings.</string>
     <string name="info_lessons_title">Lessons</string>
-    <string name="info_lessons_body">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you already know, but every lesson is open. Tap a word in an example to see what it means and add it to your new cards. “Practise it”, after the examples, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
+    <string name="info_lessons_body">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you already know, but every lesson is open. Tap a word in an example to see what it means and add it to your new cards. “Practise it”, after the questions, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
     <string name="info_situations_title">Situations</string>
     <string name="info_situations_body">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Tap one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
     <string name="info_reading_title">Reading</string>
@@ -1576,7 +1614,7 @@
         <item quantity="other">%1$d texts</item>
     </plurals>
     <string name="conj_title">Conjugation</string>
-    <string name="conj_today_body">Practise verb endings without end in the tenses you pick, or translate conjugated verbs.</string>
+    <string name="conj_today_body">Practise verb endings in the tenses you pick, or translate conjugated verbs.</string>
     <string name="conj_mode_title">What to practise</string>
     <string name="conj_mode_conjugate">Conjugate</string>
     <string name="conj_mode_conjugate_help">See a verb, a tense, and a subject, and give the French form</string>
@@ -1618,7 +1656,7 @@
     <string name="conj_form_added">Card made</string>
     <string name="conj_none_left">No more questions with these tenses. Try other tenses.</string>
     <string name="info_conj_title">Conjugation</string>
-    <string name="info_conj_body">Endless practice of verb forms in the tenses you pick, with the verbs at your levels, the most common first. Questions you miss come back a few questions later. A wrong typed answer is explained where the trainer can tell why: another tense, another subject, or the other auxiliary. When you translate, any meaning on the verb’s card counts, and so does another verb that means the same. Nothing here changes your reviews: add a verb, or one of its forms, to study it with spaced repetition. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_conj_body">Practice of verb forms in the tenses you pick, with the verbs at your levels, the most common first. A round has 10 or 20 questions, or goes on until you stop. Questions you miss come back a few questions later. A wrong typed answer is explained where the trainer can tell why: another tense, another subject, or the other auxiliary. When you translate, any meaning on the verb’s card counts, and so does another verb that means the same. Nothing here changes your reviews: add a verb, or one of its forms, to study it with spaced repetition. Every 20 right answers on the first try earn a star.</string>
     <string name="tense_present_help">je parle · I speak, I am speaking</string>
     <string name="tense_passe_compose_help">j’ai parlé · I spoke, I have spoken</string>
     <string name="tense_imparfait_help">je parlais · I was speaking, I used to speak</string>
@@ -1636,6 +1674,42 @@
     <string name="tense_passe_anterieur_help">il eut parlé · he had spoken, in written stories</string>
     <string name="tense_subjonctif_imparfait_help">qu’il parlât · the subjunctive after a past tense, in literary writing</string>
     <string name="tense_subjonctif_plus_que_parfait_help">qu’il eût parlé · the subjunctive of an action finished in the past, in literary writing</string>
+    <string name="trainer_first_choice">A good place to start</string>
+    <string name="trainer_last_choice">Your last choice</string>
+    <string name="trainer_at_level">At your level</string>
+    <string name="trainer_start">Start</string>
+    <string name="trainer_change">Change</string>
+    <string name="trainer_last_result">Last time: %1$d out of %2$d, %3$s</string>
+    <string name="trainer_last_result_today">Last time: %1$d out of %2$d, today</string>
+    <string name="round_keep_going">Keep going</string>
+    <string name="round_keep_going_help">Until you stop</string>
+    <string name="round_score">%1$d out of %2$d</string>
+    <string name="round_first_try">Right the first time</string>
+    <string name="missed_one">One to look at again</string>
+    <string name="missed_several">Look at these again</string>
+    <string name="missed_put_right">Right when it came back</string>
+    <string name="asked_for_answer">You asked for the answer</string>
+    <string name="next_for_you">Next for you</string>
+    <string name="conj_card_level">The %1$s tenses</string>
+    <string name="conj_card_two">%1$s and %2$s</string>
+    <string name="conj_card_three">%1$s, %2$s, and %3$s</string>
+    <string name="conj_card_more">%1$s, %2$s, and %3$d more</string>
+    <string name="conj_card_every_tense">Every tense and mood</string>
+    <string name="conj_card_common">common verbs</string>
+    <string name="conj_card_levels">verbs at your levels</string>
+    <string name="conj_card_both_ways">both ways</string>
+    <string name="conj_card_typed">typed</string>
+    <string name="conj_card_flip">flip cards</string>
+    <string name="conj_card_endless">until you stop</string>
+    <string name="conj_one_tense">Or practise one tense</string>
+    <string name="conj_all_tenses">All %1$d</string>
+    <string name="conj_all_tenses_line">tenses and moods</string>
+    <string name="conj_fewer_tenses">Show fewer</string>
+    <string name="conj_verb_own">A verb from your cards</string>
+    <string name="conj_verb_common">A common verb</string>
+    <string name="conj_look_up">Look one up</string>
+    <string name="conj_look_up_field">A verb, in French or English</string>
+    <string name="conj_look_up_none">No verb found</string>
     <!-- Routine (Progress) -->
     <string name="routine_title">Your routine</string>
     <string name="routine_edit">Edit routine</string>
@@ -1743,10 +1817,30 @@
     <string name="phrase_other_choices">Other choices</string>
     <string name="phrase_choice_gloss">%1$s · %2$s</string>
     <string name="phrase_see_results">See results</string>
-    <string name="phrase_results_score">%1$d of %2$d right first time</string>
     <string name="phrase_results_all_right">Every one right first time.</string>
     <string name="phrase_study_all">Add them all</string>
     <string name="phrase_practise_missed">Practise these again</string>
+    <plurals name="phrase_card_expressions">
+        <item quantity="one">%1$d expression</item>
+        <item quantity="other">%1$d expressions</item>
+    </plurals>
+    <plurals name="phrase_card_constructions">
+        <item quantity="one">%1$d construction</item>
+        <item quantity="other">%1$d constructions</item>
+    </plurals>
+    <plurals name="phrase_card_linking">
+        <item quantity="one">%1$d linking word</item>
+        <item quantity="other">%1$d linking words</item>
+    </plurals>
+    <string name="phrase_card_every">every kind of question</string>
+    <string name="phrase_card_typed">gaps typed</string>
+    <string name="phrase_one_kind">Or one kind of question</string>
+    <string name="phrase_ex_function_row">The job it does in a sentence: adding an idea, giving a cause…</string>
+    <string name="phrase_day_expression">An expression at your level</string>
+    <string name="phrase_day_construction">A construction at your level</string>
+    <string name="phrase_day_linking">A linking word at your level</string>
+    <string name="phrase_day_others">Two more</string>
+    <string name="phrase_day_open">See more</string>
     <string name="phrase_another_round">Another round</string>
     <string name="link_addition">Adds an idea</string>
     <string name="link_contrast">Contrasts or concedes</string>
@@ -1797,7 +1891,7 @@
     <string name="lesson_build_tap_click">Click the words below to build the sentence.</string>
     <string name="settings_lesson_translations_help_click">When off, the English stays hidden until you click Show English, so you can try to understand the French first.</string>
     <string name="settings_mark_words_summary_click">A dashed line under words at or above your level that you haven’t learned yet, in lessons, situations, and reading. Click any word to see what it means.</string>
-    <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you already know, but every lesson is open. Click a word in an example to see what it means and add it to your new cards. “Practise it”, after the examples, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
+    <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you already know, but every lesson is open. Click a word in an example to see what it means and add it to your new cards. “Practise it”, after the questions, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
     <string name="info_situations_body_click">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Click one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
     <string name="info_reading_body_click">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Click any word for its meaning, gender, and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="reading_intro_click">Stories, poems, speeches, and laws by level, from simple retellings to the originals. Pick a level, search or filter, and click a word to see what it means.</string>

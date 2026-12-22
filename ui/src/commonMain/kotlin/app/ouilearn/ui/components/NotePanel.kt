@@ -44,7 +44,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * French worth keeping: a missed sentence, a verb from the learner's cards, a note of their own.
  * Yellow is for these alone, never for a button or a warning. The [french] is in the card font, and
- * is announced as a note. Under it goes [content], such as the reason, then the [source]. [onListen]
+ * is announced as a note. Under it goes [content], such as the reason, then the [source]. What needs
+ * the whole width, such as a table, goes [under] the buttons too. [onListen]
  * reads the French aloud. [pin] is the button that keeps it, for a page where it can be kept.
  */
 @Composable
@@ -55,26 +56,34 @@ fun NotePanel(
     onListen: (() -> Unit)? = null,
     pin: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
+    under: (@Composable ColumnScope.() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit = {},
 ) {
     val note = stringResource(Res.string.note_label)
     val buttons = onListen != null || pin != null
     val body: @Composable () -> Unit = {
-        Row(Modifier.padding(start = Spacing.l, end = if (buttons) Spacing.xs else Spacing.l), verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f).padding(vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                Column(Modifier.semantics(mergeDescendants = true) { stateDescription = note }) {
-                    ProvideTextStyle(ExampleStyle.copy(fontFamily = LocalCardFont.current)) { french() }
+        Column {
+            Row(Modifier.padding(start = Spacing.l, end = if (buttons) Spacing.xs else Spacing.l), verticalAlignment = Alignment.Top) {
+                Column(Modifier.weight(1f).padding(top = Spacing.m, bottom = if (under == null) Spacing.m else 0.dp), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Column(Modifier.semantics(mergeDescendants = true) { stateDescription = note }) {
+                        ProvideTextStyle(ExampleStyle.copy(fontFamily = LocalCardFont.current)) { french() }
+                    }
+                    ProvideTextStyle(MaterialTheme.typography.bodyMedium) { content() }
+                    source?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
-                ProvideTextStyle(MaterialTheme.typography.bodyMedium) { content() }
-                source?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                onListen?.let { listen ->
+                    val label = stringResource(Res.string.action_listen)
+                    Tip(label) {
+                        IconButton(onClick = listen) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = label, tint = MaterialTheme.colorScheme.primary) }
+                    }
+                }
+                pin?.invoke()
             }
-            onListen?.let { listen ->
-                val label = stringResource(Res.string.action_listen)
-                Tip(label) {
-                    IconButton(onClick = listen) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = label, tint = MaterialTheme.colorScheme.primary) }
+            if (under != null) {
+                Column(Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = Spacing.m)) {
+                    ProvideTextStyle(MaterialTheme.typography.bodyMedium) { under() }
                 }
             }
-            pin?.invoke()
         }
     }
     val shape = MaterialTheme.shapes.large

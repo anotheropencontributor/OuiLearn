@@ -104,7 +104,7 @@ class OverviewTest {
             onAllNodes(start).onFirst().performClick()
             waitFor("Question 1 of", substring = true)
             assertTrue(onAllNodes(hasContentDescription(panel)).fetchSemanticsNodes().isEmpty())
-            click("Back")
+            click("Close")
             waitFor(panel)
             assertTrue(onAllNodesWithText(outline).fetchSemanticsNodes().isEmpty())
             click(panel)
@@ -139,6 +139,8 @@ class OverviewTest {
             assertPanelSortedWithTheText()
 
             // A situation's panel sits straight in its Scaffold, beside the top bar.
+            // A lesson links to it once it is done.
+            click("Mark as done")
             waitFor("Saying hello", inList = true)
             click("Saying hello")
             waitFor("in your cards", substring = true)
@@ -282,10 +284,10 @@ class OverviewTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             openTrainer()
             waitFor(round)
-            // The top bar runs the whole width of the page, so Back is at its edge and not at the column's.
-            val back = onNode(hasContentDescription("Back")).fetchSemanticsNode().boundsInRoot
+            // The top bar runs the whole width of the page, so Close is at its edge and not at the column's.
+            val back = onNode(hasContentDescription("Close")).fetchSemanticsNode().boundsInRoot
             val choice = onAllNodesWithText("Masculine").onFirst().fetchSemanticsNode().boundsInRoot
-            assertTrue(choice.left - back.left > 200f, "Back is at the page's edge: $back, the column starts at ${choice.left}")
+            assertTrue(choice.left - back.left > 200f, "Close is at the page's edge: $back, the column starts at ${choice.left}")
             // The round's place is in the corner panel, and the bar has no button for the panel.
             val place = bounds(round)
             assertTrue(place.left > 720f && place.top > 405f, "the round is in the bottom right corner: $place")
@@ -299,10 +301,10 @@ class OverviewTest {
         runDesktopComposeUiTest(width = 1440, height = 810) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Le or la", substring = true)
-            waitFor("20-word round")
+            waitFor("Or start one of these")
             // Back is at the page's edge, and the page keeps to a column in the middle.
             val back = onNode(hasContentDescription("Back")).fetchSemanticsNode().boundsInRoot
-            val mode = bounds("20-word round")
+            val mode = bounds("Or start one of these")
             assertTrue(mode.left - back.left > 100f, "Back is at the page's edge: $back, the column starts near ${mode.left}")
             // The wheel scrolls the page from the empty side beside the column, as from the column itself.
             onRoot().performMouseInput {
@@ -310,7 +312,7 @@ class OverviewTest {
                 scroll(3f)
             }
             waitForIdle()
-            val scrolled = bounds("20-word round")
+            val scrolled = bounds("Or start one of these")
             assertTrue(scrolled.top < mode.top, "the page scrolled from its side: ${mode.top} to ${scrolled.top}")
         }
     }
@@ -416,9 +418,8 @@ class OverviewTest {
     /** Le or la? from Today's shortcuts, and a round of twenty nouns. */
     private fun DesktopComposeUiTest.openTrainer() {
         click("Le or la", substring = true)
-        click("20-word round")
-        // "Practise" in British spelling, "Practice" in American, which the test's locale may pick.
-        click("20 nouns", substring = true)
+        waitFor("Or start one of these")
+        click("Start")
     }
 
     private fun DesktopComposeUiTest.openLesson() {

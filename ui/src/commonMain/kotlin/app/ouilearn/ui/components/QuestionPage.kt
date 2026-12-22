@@ -38,14 +38,12 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.HighlightOff
 import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -70,23 +68,22 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_more
 import app.ouilearn.ui.res.action_next
-import app.ouilearn.ui.res.conj_change_setup
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
-import app.ouilearn.ui.res.round_place
-import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.filterNotNull
@@ -386,41 +383,45 @@ private fun MoreLinks(links: List<AnswerLink>) {
     }
 }
 
+/** French up to this many letters is asked about as a headword; longer French, as a sentence. */
+private const val HEADWORD_LETTERS = 20
+
 /**
- * Where a round is, in one line under a narrow page's top bar: a bar and "3 of 10" for a round of
- * [size] questions, or [score] for one without an end. [onSetup] is the way back to the round's
- * choices. On a wide page the corner panel says it instead ([RoundOverview]), and this draws nothing.
+ * What a question asks, in the middle of the page: a small [line] such as "What does it mean?" with
+ * its [tags] over it, and under it the word or sentence, large, which [content] draws in the style it
+ * is given. [length] is how many letters that has. [onListen] reads it aloud.
  */
 @Composable
-fun RoundLine(position: Int = 0, size: Int = 0, score: String? = null, onSetup: (() -> Unit)? = null) {
-    if (cornerOverview()) return
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = QUESTION_PADDING, end = if (onSetup == null) QUESTION_PADDING else 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+fun Ask(
+    line: String?,
+    length: Int,
+    onListen: (() -> Unit)? = null,
+    tags: (@Composable () -> Unit)? = null,
+    under: (@Composable ColumnScope.() -> Unit)? = null,
+    content: @Composable (TextStyle) -> Unit,
+) {
+    val style = (if (length <= HEADWORD_LETTERS) MaterialTheme.typography.displaySmall.copy(fontSize = 34.sp, lineHeight = 40.sp) else MaterialTheme.typography.headlineSmall)
+        .copy(fontFamily = LocalCardFont.current, textAlign = TextAlign.Center)
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = Spacing.m),
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (score == null) {
-            val total = size.coerceAtLeast(1)
-            val place = position.coerceIn(1, total)
-            val spoken = stringResource(Res.string.round_question_of, place, total)
-            LinearProgressIndicator(
-                progress = springProgress((place - 1f) / total),
-                modifier = Modifier.weight(1f).clearAndSetSemantics {},
-                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                drawStopIndicator = {},
-            )
-            Text(
-                stringResource(Res.string.round_place, place, total),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.semantics { contentDescription = spoken },
-            )
-        } else {
-            Text(score, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+        if (tags != null) Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) { tags() }
+        if (line != null) {
+            Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         }
-        if (onSetup != null) {
-            val label = stringResource(Res.string.conj_change_setup)
-            Tip(label) { IconButton(onClick = onSetup) { Icon(Icons.Outlined.Tune, contentDescription = label) } }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            // As wide as the speaker at the other end, so the words stay in the middle.
+            if (onListen != null && length > HEADWORD_LETTERS) Spacer(Modifier.width(LISTEN_WIDTH))
+            Box(Modifier.weight(1f, fill = false), contentAlignment = Alignment.Center) { content(style) }
+            if (onListen != null) {
+                val listen = stringResource(Res.string.action_listen)
+                Tip(listen) { IconButton(onClick = onListen) { Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = listen) } }
+            }
         }
+        under?.invoke(this)
     }
 }
+
+private val LISTEN_WIDTH = 48.dp

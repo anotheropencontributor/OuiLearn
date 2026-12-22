@@ -140,7 +140,7 @@ fun isTaskRoute(route: Any): Boolean = when (route) {
  * or null for a page that lays itself out for the width.
  */
 fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
-    OnboardingRoute, TodayRoute, ProgressRoute, SettingsRoute, is ProgressPartRoute, ShareProgressRoute -> null
+    OnboardingRoute, TodayRoute, ProgressRoute, SettingsRoute, GenderRoute, is ProgressPartRoute, ShareProgressRoute -> null
     // A page that is read frames itself, with its overview beside it when there is room (OverviewFrame).
     // So does a page that asks one thing at a time, such as a card or a trainer's question. Its
     // column keeps to the middle of the page (CentredOverviewFrame).
@@ -291,11 +291,13 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         )
         GenderRoute -> {
             swipe(true) {
-                GenderScreen(
-                    onBack = { nav.close() },
-                    onPractise = { infinite, endingsMode -> nav.open(GenderDrillRoute(infinite, endingsMode)) },
-                    onOpenEntry = { nav.open(EntryRoute(it)) },
-                )
+                Centred {
+                    GenderScreen(
+                        onBack = { nav.close() },
+                        onPractise = { infinite, endingsMode -> nav.open(GenderDrillRoute(infinite, endingsMode)) },
+                        onOpenEntry = { nav.open(EntryRoute(it)) },
+                    )
+                }
             }
         }
         is ConjugationRoute -> {

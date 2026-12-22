@@ -169,6 +169,34 @@ class FreePracticeTest {
         assertTrue(practice.state.value.finished)
         assertEquals(before, db.cards().touched())
         assertEquals(0, practised)
+        // They end there, and don't run on into the day's cards.
+        practice.more()
+        settle()
+        assertTrue(practice.state.value.finished)
+    }
+
+    /** Practising the slipped words again at the end is the same words, so the topic's step stays where it was. */
+    @Test
+    fun goingOverTheSlippedWordsCountsNoneTwice() = runBlocking {
+        // A word met for the first time never slips, so these were studied before.
+        val study = StudyRepository(db)
+        for (card in study.practiceSession(settings.current(), "tp-food")) study.grade(card, Rating.Good, settings.current(), 1_000)
+        val again = session()
+        withTimeout(10_000) { while (again.state.value.card == null) delay(20) }
+        fun answer(rating: Rating) {
+            again.reveal()
+            again.grade(rating)
+        }
+        answer(Rating.Again)
+        while (!again.state.value.finished) answer(Rating.Good)
+        assertEquals(6, practised)
+        again.practiseSlipped()
+        assertFalse(again.state.value.finished)
+        answer(Rating.Good)
+        assertTrue(again.state.value.finished)
+        assertEquals(6, practised)
+        again.undo()
+        assertEquals(6, practised)
     }
 
     @Test

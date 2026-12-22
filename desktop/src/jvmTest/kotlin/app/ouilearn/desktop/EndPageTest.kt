@@ -1,0 +1,78 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.Density
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.EndButton
+import app.ouilearn.ui.components.EndLinks
+import app.ouilearn.ui.components.EndPage
+import app.ouilearn.ui.components.EndTitle
+import app.ouilearn.ui.theme.OuiLearnTheme
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+/** The foot of an end page stays on screen where it fits, and scrolls with the page where it would push the rest out. */
+@OptIn(ExperimentalTestApi::class)
+class EndPageTest {
+    private fun page(width: Int, height: Int, textSize: Float = 1f, test: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = width, height = height) {
+        setContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f, textSize)) {
+                OuiLearnTheme(Settings()) {
+                    EndPage(
+                        foot = {
+                            EndButton("Done") {}
+                            EndLinks("Practise these 3" to {}, "Learn 5 more new words" to {})
+                            Text("The last line of the foot")
+                        },
+                    ) {
+                        EndTitle("Today’s cards are done", "You reviewed 28 cards this session.")
+                        repeat(30) { Text("Word $it") }
+                    }
+                }
+            }
+        }
+        waitForIdle()
+        test()
+    }
+
+    private fun DesktopComposeUiTest.footScrolls(): Boolean =
+        onAllNodes(hasText("Done") and hasAnyAncestor(hasScrollAction())).fetchSemanticsNodes().isNotEmpty()
+
+    @Test
+    fun onAPhoneTheFootStays() = page(400, 800) {
+        assertEquals(false, footScrolls())
+        onNodeWithText("Word 29").performScrollTo().assertIsDisplayed()
+        onNodeWithText("The last line of the foot").assertIsDisplayed()
+    }
+
+    @Test
+    fun inLandscapeAndAtTheLargestTextThePageScrollsAsOne() {
+        for ((width, height, textSize) in listOf(Triple(800, 280, 1f), Triple(360, 480, 2f))) page(width, height, textSize) {
+            assertEquals(true, footScrolls())
+            onNodeWithText("You reviewed 28 cards this session.").assertIsDisplayed()
+            onNodeWithText("The last line of the foot").performScrollTo().assertIsDisplayed()
+        }
+    }
+}

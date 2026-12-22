@@ -20,9 +20,9 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.srs.Rating
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.SoundsLike
-import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.DeckRepository
@@ -42,6 +42,7 @@ import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.nowMillis
 import kotlin.time.Duration
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -143,8 +144,14 @@ class StudyViewModel(
      */
     private var practice = false
 
+    /** Whether the session is the day's cards, and not those of a topic or chosen words. */
+    val ofTheDay: Boolean get() = topic == null && words.isEmpty()
+
     /** The words answered in free practice so far, one for each answer. */
     private val practised = mutableListOf<String>()
+
+    /** False once the session's words are gone over again, which have counted towards the topic already. */
+    private var countsForTopic = true
     private var shownAt = 0L
     private var cardCounter = 0L
     private var saving = false
@@ -215,9 +222,31 @@ class StudyViewModel(
         return session.cards
     }
 
+    /**
+     * Goes over the words that slipped once more, as free practice: no review is saved. The session's
+     * end comes back after them, and [more] goes on with the day from there.
+     */
+    fun practiseSlipped() {
+        if (saving || !_state.value.finished) return
+        val slipped = cards.slipped(newWords)
+        if (slipped.isNotEmpty()) switchTo(practice = true, slipped)
+    }
+
+    /** Starts a new run of cards on the same page. The answers saved so far still count towards the day's goal. */
+    private fun switchTo(practice: Boolean, first: List<CardEntity>) {
+        if (!this.practice) reviewedBefore += _state.value.reviewed
+        this.practice = practice
+        practised.clear()
+        countsForTopic = false
+        cards = SessionCards(practice).apply { add(first) }
+        _state.update { it.copy(practice = practice, reviewed = 0) }
+        showNext()
+    }
+
     /** Adds the next batch to this session, at the learner's request, once the day's cards are done. */
     fun more() {
-        if (practice || topic != null) return
+        if (!ofTheDay) return
+        if (practice) switchTo(practice = false, emptyList())
         busy {
             if (admit(nextBatch()) == 0) _state.update { it.copy(noMore = true) }
             showNext()
@@ -317,7 +346,7 @@ class StudyViewModel(
     private fun practiceGrade(rating: Rating) {
         if (saving) return
         val word = _state.value.card?.entryId
-        if (word != null && topic != null && word !in practised) onPractised(topic, 1)
+        if (word != null && topic != null && countsForTopic && word !in practised) onPractised(topic, 1)
         if (word != null) practised += word
         cards.practised(rating)
         _state.update { it.copy(reviewed = it.reviewed + 1) }
@@ -347,7 +376,7 @@ class StudyViewModel(
         if (practice) {
             val back = cards.takeBackPractised() ?: return
             practised.removeAt(practised.lastIndexOf(back.entryId))
-            if (topic != null && back.entryId !in practised) onPractised(topic, -1)
+            if (topic != null && countsForTopic && back.entryId !in practised) onPractised(topic, -1)
             showAgain(back)
             return
         }

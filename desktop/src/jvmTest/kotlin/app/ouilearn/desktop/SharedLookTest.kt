@@ -82,15 +82,16 @@ class SharedLookTest {
             assertEquals(emptyList(), wordsToTap(), "words to tap before the answer")
 
             answer(app, right = false)
+            // It comes back at the end, so the round is one question longer.
             waitFor("Not quite")
             waitForWords()
             val words = wordsToTap()
 
             click(rule)
-            waitUntil(timeoutMillis = 30_000) { !shows("2 of 3") }
+            waitUntil(timeoutMillis = 30_000) { !shows("2 of 4") }
             assertTrue(texts().any { it.text.startsWith("French uses avoir for age") }, "the mistake’s page")
             click("Back")
-            waitFor("2 of 3")
+            waitFor("2 of 4")
             assertTrue(shows("Not quite"), "the answer is still there")
             waitForWords()
             assertEquals(words, wordsToTap())
@@ -100,9 +101,9 @@ class SharedLookTest {
             waitFor("Open the word")
             onAllNodes(hasContentDescription("Close sheet")).onFirst().performSemanticsAction(SemanticsActions.OnClick)
             waitUntil(timeoutMillis = 10_000) { !shows("Open the word") }
-            assertTrue(shows("2 of 3"))
+            assertTrue(shows("2 of 4"))
             press(Key.Enter)
-            waitFor("3 of 3")
+            waitFor("3 of 4")
             assertEquals(emptyList(), wordsToTap())
         }
     }

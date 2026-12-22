@@ -408,7 +408,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             ) {
                 screen<OnboardingRoute>(fullWidth = true) { back -> page(OnboardingRoute, back) }
                 composable<TodayRoute> { back -> TabBox(tabFrame, reselectTicks[0], readable = false) { page(TodayRoute, back) } }
-                screen<GenderRoute> { back -> page(GenderRoute, back) }
+                screen<GenderRoute>(fullWidth = true) { back -> page(GenderRoute, back) }
                 screen<ConjugationRoute>(fullWidth = true) { back -> page(back.toRoute<ConjugationRoute>(), back) }
                 screen<PhraseRoute>(fullWidth = true) { back -> page(back.toRoute<PhraseRoute>(), back) }
                 screen<GenderDrillRoute>(fullWidth = true) { back -> page(back.toRoute<GenderDrillRoute>(), back) }

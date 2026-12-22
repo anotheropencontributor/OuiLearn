@@ -88,7 +88,7 @@ When OuiLearn opens for the first time it starts setup:
 
 If Windows says the app was blocked and offers no **Run anyway**, Smart App Control is on. It blocks every unsigned app and has no exception for one app ([Microsoft’s FAQ](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). You can turn it off in **Windows Security**, **App & browser control**, **Smart App Control settings**. That setting affects every app, so it is your call.
 
-Without installing: unzip `OuiLearn-Windows-portable-vX.Y.Z.zip` anywhere, such as a USB stick, and open `OuiLearn.exe` in the `OuiLearn` folder. SmartScreen asks once in the same way. This copy keeps its progress in a `data` folder next to `OuiLearn.exe`, separate from an installed copy. To update it, copy that `data` folder into the newer `OuiLearn` folder.
+Without installing: unzip `OuiLearn-Windows-portable-vX.Y.Z.zip` anywhere, such as a USB stick, and open `OuiLearn.exe` in the `OuiLearn` folder. SmartScreen asks once in the same way. This copy keeps its progress in a `data` folder next to `OuiLearn.exe`, separate from an installed copy. To update it, quit OuiLearn and copy the whole `data` folder into the newer `OuiLearn` folder.
 
 Updating: download the newer `.msi` and open it. It replaces the installed version and keeps your progress. SmartScreen may ask again.
 

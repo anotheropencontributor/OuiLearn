@@ -69,6 +69,8 @@ The desktop app (see [DESKTOP.md](DESKTOP.md)) keeps the same data in one folder
 - Windows: `%APPDATA%\OuiLearn`
 - macOS: `~/Library/Application Support/OuiLearn`
 
+To move your progress, export a backup. If you copy it by hand instead, quit the app and copy the whole folder. `ouilearn.db` can still have a log file beside it (`ouilearn.db-wal`) with the latest changes, and sometimes it can't be opened without it.
+
 The `ouilearn.data` system property points it elsewhere. The portable Windows version sets it to a `data` folder beside `OuiLearn.exe`, and the tests set it to a temporary folder. The Microsoft Store copy uses `%APPDATA%\OuiLearn-Store` instead, which Windows keeps inside the package and deletes with it.
 
 | What | File |

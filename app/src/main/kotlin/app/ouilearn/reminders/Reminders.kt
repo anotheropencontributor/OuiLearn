@@ -240,4 +240,7 @@ private fun kindName(kind: RoutineKind): Int = when (kind) {
     RoutineKind.Readings -> R.string.routine_kind_readings
     RoutineKind.Mistakes -> R.string.routine_kind_mistakes
     RoutineKind.Situations -> R.string.routine_kind_situations
+    RoutineKind.Topic -> R.string.routine_kind_topic
+    RoutineKind.NamedLesson -> R.string.routine_kind_named_lesson
+    RoutineKind.NamedText -> R.string.routine_kind_named_text
 }

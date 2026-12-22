@@ -206,8 +206,8 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | The same in deck files and the learner's own cards in backups | The deck format's names, such as `word`, `qc`, `f`, `familier` |
 | Setting choices | The names of the enums in `Settings.kt`, such as `FrenchToEnglish` |
 | Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
-| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_`, and a routine item (`day_LeOuLa`), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); and `rest_checked` (from 2.0.0) |
-| Routine items and goals (the `routine` setting, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa` and `StreakDays` |
+| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); and `rest_checked` (from 2.0.0) |
+| Routine items and goals (the `routine` setting, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa` and `StreakDays`. From 2.0.0 an item can also have `of` (a `VerbTense` or an ID) and `days`, and the routine a `name`. Earlier versions skip those, and leave out items and goals of a kind they don't know |
 | Practice choices kept on the device, and what Today offers to continue | The names of `ConjugationMode`, `TranslationDirection`, `VerbTense`, `PhraseKind`, `PhraseExercise`, and `ActivityKind` |
 
 To rename one anyway, keep reading the old name, and convert stored rows with a database migration.

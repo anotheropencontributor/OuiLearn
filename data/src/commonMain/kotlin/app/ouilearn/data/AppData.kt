@@ -86,7 +86,7 @@ class AppData(
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY))
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val deckReady = MutableStateFlow(false)
-    override val routine = RoutineTracker(database, settings, activityProgress, scope, log)
+    override val routine = RoutineTracker(database, settings, activityProgress, lessonProgress, scope, log)
     override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
 
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */

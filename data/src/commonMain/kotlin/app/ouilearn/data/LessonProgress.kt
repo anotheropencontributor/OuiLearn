@@ -14,6 +14,7 @@ package app.ouilearn.data
 import app.ouilearn.core.backup.BackupLesson
 import app.ouilearn.core.lessons.LessonRecord
 import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.progress.IdTable
 import app.ouilearn.core.progress.ProgressMerge
 import app.ouilearn.data.db.LessonMarkEntity
@@ -29,7 +30,12 @@ import kotlin.concurrent.Volatile
  * hand. Kept in the database (lesson_records, lesson_marks) and in memory for the screens. It goes
  * into backups and is cleared by Reset. Lessons never touch flashcard scheduling.
  */
-class LessonProgress(private val db: OuiDatabase, private val writer: ProgressWriter) {
+class LessonProgress(
+    private val db: OuiDatabase,
+    private val writer: ProgressWriter,
+    /** Told of each lesson passed or marked as done, at that moment. */
+    private val onDone: (id: String) -> Unit = {},
+) {
     private val _records = MutableStateFlow<Map<String, LessonRecord>>(emptyMap())
     val records: StateFlow<Map<String, LessonRecord>> = _records.asStateFlow()
 
@@ -73,6 +79,7 @@ class LessonProgress(private val db: OuiDatabase, private val writer: ProgressWr
             markDates -= id
         }
         save()
+        if (score.stars >= Lessons.DONE_STARS) onDone(id)
         better && old != null
     }
 
@@ -80,16 +87,21 @@ class LessonProgress(private val db: OuiDatabase, private val writer: ProgressWr
      * Marks a lesson as done or not done by hand. Scores are kept either way: a mark only changes
      * whether the lesson counts as done, and is dropped when it agrees with the runs.
      */
-    fun mark(id: String, done: Boolean, now: Long = nowMillis()): Unit = locked(this) {
-        if (!validId(id)) return@locked
-        if (done == (_records.value[id]?.passed == true)) {
-            _marks.value -= id
-            markDates -= id
-        } else if (done != _marks.value[id]) {
-            _marks.value += id to done
-            markDates += id to now
+    fun mark(id: String, done: Boolean, now: Long = nowMillis()) {
+        if (!validId(id)) return
+        val newlyDone = locked(this) {
+            val before = done(_records.value, _marks.value)
+            if (done == (_records.value[id]?.passed == true)) {
+                _marks.value -= id
+                markDates -= id
+            } else if (done != _marks.value[id]) {
+                _marks.value += id to done
+                markDates += id to now
+            }
+            save()
+            done && id !in before
         }
-        save()
+        if (newlyDone) onDone(id)
     }
 
     fun exportMarks(): Map<String, Boolean> = _marks.value

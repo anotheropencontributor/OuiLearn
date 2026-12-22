@@ -73,7 +73,7 @@ class StoredNamesTest {
 
     @Test
     fun routineItems() = assertEquals(
-        listOf("Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Lessons", "Readings", "Mistakes", "Situations"),
+        listOf("Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Lessons", "Readings", "Mistakes", "Situations", "Topic", "NamedLesson", "NamedText"),
         RoutineKind.entries.map { it.name },
     )
 

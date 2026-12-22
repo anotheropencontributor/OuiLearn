@@ -13,9 +13,11 @@ package app.ouilearn.data
 
 import app.ouilearn.core.backup.BackupActivity
 import app.ouilearn.core.phrases.PhraseKind
-import app.ouilearn.core.progress.IdTable
+import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.ProgressMerge
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.ActivityCountEntity
 import app.ouilearn.data.db.GoalDayEntity
 import app.ouilearn.data.db.OuiDatabase
@@ -71,9 +73,9 @@ val PhraseKind.routineKind: RoutineKind
     }
 
 /** What was done on one study day (an epoch day), for the routine. Reviews and new words come from the database. */
-data class DailyActivity(val day: Long = Long.MIN_VALUE, val counts: Map<RoutineKind, Int> = emptyMap()) {
+data class DailyActivity(val day: Long = Long.MIN_VALUE, val counts: Map<RoutineStep, Int> = emptyMap()) {
     /** The counts if they are for [today]; a new study day starts from nothing. */
-    fun on(today: Long): Map<RoutineKind, Int> = if (day == today) counts else emptyMap()
+    fun on(today: Long): Map<RoutineStep, Int> = if (day == today) counts else emptyMap()
 }
 
 /**
@@ -204,7 +206,24 @@ class ActivityProgress(
         locked(this) { show(state.copy(goalDays = state.goalDays + met, goalChecked = maxOf(state.goalChecked, today - 1))) }
     }
 
+    /** A lesson was finished, however it went. Whether it is passed is [recordPassed]. */
     fun recordLesson() = locked(this) { change { counted(it, RoutineKind.Lessons) } }
+
+    /** The lesson [id] was passed, or marked as done, today: a routine that names it keeps its tick until the day ends. */
+    fun recordPassed(id: String): Unit = locked(this) { change { doneToday(it, RoutineStep(RoutineKind.NamedLesson, id)) } }
+
+    /**
+     * A word of [topic] was answered in free practice, which saves no review to count it by. Going
+     * back to it takes that away again.
+     */
+    fun recordTopicPractised(topic: String, words: Int = 1): Unit = locked(this) {
+        val step = RoutineStep(RoutineKind.Topic, topic)
+        val day = today()
+        val now = state.daily.on(day)
+        val next = ((now[step] ?: 0) + words).coerceAtLeast(0)
+        if (next == (now[step] ?: 0)) return@locked
+        change { it.copy(daily = DailyActivity(day, now + (step to next))) }
+    }
 
     fun countReading(id: String): Unit = locked(this) {
         if (id.isBlank()) return@locked
@@ -223,12 +242,13 @@ class ActivityProgress(
         if (id.isBlank() || (id in ids) == done) return@locked
         val dates = state.totals.readingDates
         change {
-            it.copy(
+            val marked = it.copy(
                 totals = it.totals.copy(
                     readingsDone = if (done) ids + id else ids - id,
                     readingDates = if (done) dates + (id to now) else dates - id,
                 ),
             )
+            if (done) doneToday(marked, RoutineStep(RoutineKind.NamedText, id)) else marked
         }
     }
 
@@ -238,9 +258,9 @@ class ActivityProgress(
         }
     }
 
-    fun recordConjugationRight() = locked(this) {
+    fun recordConjugationRight(tense: VerbTense) = locked(this) {
         change {
-            counted(it, RoutineKind.Conjugation).let { s -> s.copy(totals = s.totals.copy(conjugationRight = s.totals.conjugationRight + 1)) }
+            counted(it, RoutineKind.Conjugation, of = tense.name).let { s -> s.copy(totals = s.totals.copy(conjugationRight = s.totals.conjugationRight + 1)) }
         }
     }
 
@@ -325,24 +345,43 @@ class ActivityProgress(
         )
     }
 
-    /** Files finished readings under the current IDs of renamed texts, in the database only; see [replace]. */
-    suspend fun rename(table: IdTable) {
+    /**
+     * Files finished readings and today's counts under the current IDs of renamed texts, lessons, and
+     * topics, in the database only; see [replace].
+     */
+    suspend fun rename(ids: IdChanges) {
         val current = read()
         val done = current.totals.readingsDone
-        if (done.any(table::isOld)) {
-            val dates = done.groupBy(table::current).mapNotNull { (id, texts) ->
-                texts.map { current.totals.readingDates[it] }.reduce(ProgressMerge::firstDone)?.let { id to it }
+        val texts = ids.readings
+        val counts = LinkedHashMap<RoutineStep, Int>()
+        for ((step, n) in current.daily.counts) counts[step.current(ids)] = (counts[step.current(ids)] ?: 0) + n
+        if (done.any(texts::isOld) || counts != current.daily.counts) {
+            val dates = done.groupBy(texts::current).mapNotNull { (id, old) ->
+                old.map { current.totals.readingDates[it] }.reduce(ProgressMerge::firstDone)?.let { id to it }
             }.toMap()
-            save(current.copy(totals = current.totals.copy(readingsDone = done.mapTo(LinkedHashSet(), table::current), readingDates = dates)))
+            save(
+                current.copy(
+                    totals = current.totals.copy(readingsDone = done.mapTo(LinkedHashSet(), texts::current), readingDates = dates),
+                    daily = current.daily.copy(counts = counts),
+                ),
+            )
         }
     }
 
     /** Clears everything, in the database only; see [replace]. */
     suspend fun clear() = save(State())
 
-    private fun counted(s: State, kind: RoutineKind, day: Long = today()): State {
-        val current = s.daily.on(day)
-        return s.copy(daily = DailyActivity(day, current + (kind to (current[kind] ?: 0) + 1)))
+    /** One more of [kind] today, and of the one tense, topic, lesson, or text [of] when given. */
+    private fun counted(s: State, kind: RoutineKind, day: Long = today(), of: String? = null): State {
+        val counts = s.daily.on(day).toMutableMap()
+        for (step in setOf(RoutineStep(kind), RoutineStep(kind, of))) counts[step] = (counts[step] ?: 0) + 1
+        return s.copy(daily = DailyActivity(day, counts))
+    }
+
+    /** Notes that a routine's step [step] was done today, and not only some time before. */
+    private fun doneToday(s: State, step: RoutineStep): State {
+        val day = today()
+        return s.copy(daily = DailyActivity(day, s.daily.on(day) + (step to 1)))
     }
 
     private fun change(next: (State) -> State) {
@@ -415,7 +454,7 @@ class ActivityProgress(
             put(LINKING, s.totals.linkingRight.toLong())
             if (s.daily.day != Long.MIN_VALUE) {
                 put(DAY, s.daily.day)
-                s.daily.counts.forEach { (kind, n) -> if (n > 0) put(DAY_PREFIX + kind.name, n.toLong()) }
+                s.daily.counts.forEach { (step, n) -> if (n > 0) put(DAY_PREFIX + step.key, n.toLong()) }
             }
             if (s.readTodayDay != Long.MIN_VALUE) put(READ_TODAY_DAY, s.readTodayDay)
             if (s.celebratedDay != Long.MIN_VALUE) put(CELEBRATED, s.celebratedDay)
@@ -438,7 +477,9 @@ class ActivityProgress(
                 ),
                 daily = DailyActivity(
                     counts[DAY] ?: Long.MIN_VALUE,
-                    RoutineKind.entries.associateWith { int(DAY_PREFIX + it.name) }.filterValues { it > 0 },
+                    counts.keys.filter { it.startsWith(DAY_PREFIX) }
+                        .mapNotNull { name -> RoutineStep.ofKey(name.removePrefix(DAY_PREFIX))?.let { it to int(name) } }
+                        .filter { it.second > 0 }.toMap(),
                 ),
                 routineDays = routineDays,
                 celebratedDay = counts[CELEBRATED] ?: Long.MIN_VALUE,

@@ -141,6 +141,9 @@ data class MarkRow(val id: String, val term: String, val gloss: String, val leve
 
 data class TopicCount(val topic: String, val total: Int, val started: Int)
 
+/** How many [words] of [topic] were answered. */
+data class TopicWords(val topic: String, val words: Int)
+
 /** Entries started at a CEFR level, counting the core deck's expressions and idioms ([phrase]) apart from other words. */
 data class StartedCount(val level: String, val phrase: Boolean, val count: Int)
 

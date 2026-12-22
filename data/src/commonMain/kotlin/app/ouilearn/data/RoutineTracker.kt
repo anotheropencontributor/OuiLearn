@@ -14,6 +14,7 @@ package app.ouilearn.data
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStatus
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.routineStreak
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.CancellationException
@@ -33,6 +34,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.datetime.LocalDate
@@ -55,6 +57,8 @@ data class RoutineToday(
     val reviewed: Int = 0,
     /** The daily goal, at least 1. */
     val goal: Int = 1,
+    /** The lessons and texts the routine names that are done, today or before. */
+    val done: Set<RoutineStep> = emptySet(),
 ) {
     /** Today's reviews have reached the daily goal. */
     val goalMet: Boolean get() = reviewed >= goal
@@ -70,6 +74,7 @@ class RoutineTracker(
     private val db: OuiDatabase,
     private val settings: SettingsRepository,
     private val activity: ActivityProgress,
+    private val lessons: LessonProgress,
     scope: CoroutineScope,
     private val log: (message: String, error: Throwable) -> Unit = { _, _ -> },
     private val clock: () -> Long = ::nowMillis,
@@ -106,26 +111,55 @@ class RoutineTracker(
         val fresh = if (s.routine.items.none { it.kind == RoutineKind.NewWords }) flowOf(Int.MAX_VALUE)
         else study.observeFreshCount(s, start, s.newPerDay.coerceAtLeast(0))
         return combine(
-            db.reviews().observeCountSince(start, end),
-            db.cards().observeIntroducedSince(start, end),
+            combine(db.reviews().observeCountSince(start, end), db.cards().observeIntroducedSince(start, end), fresh, ::Cards),
             activity.daily,
             activity.routineDays,
-            fresh,
-        ) { reviewed, introduced, daily, doneDays, left ->
-            val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay, newLeft = (introduced.toLong() + left).coerceAtMost(Int.MAX_VALUE.toLong()).toInt())
+            namedDone(s.routine),
+            topicWords(s.routine, start, end),
+        ) { cards, daily, doneDays, done, topics ->
+            val newLeft = (cards.introduced.toLong() + cards.fresh).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+            val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay, newLeft)
             val iso = Routine.isoDayOf(day)
-            val counts = daily.on(day) + mapOf(RoutineKind.Reviews to reviewed, RoutineKind.NewWords to introduced)
+            val counts = daily.on(day).toMutableMap()
+            counts[RoutineStep(RoutineKind.Reviews)] = cards.reviewed
+            counts[RoutineStep(RoutineKind.NewWords)] = cards.introduced
+            for ((step, words) in topics) counts[step] = (counts[step] ?: 0) + words
             RoutineToday(
-                routine, routine.status(counts, iso), day, iso, doneDays, routineStreak(doneDays, day, routine.days),
-                reviewed = reviewed,
+                routine, routine.status(counts, iso, done), day, iso, doneDays, routineStreak(doneDays, day, routine.days),
+                reviewed = cards.reviewed,
                 goal = s.dailyGoal.coerceAtLeast(1),
+                done = done,
             )
         }
+    }
+
+    private data class Cards(val reviewed: Int, val introduced: Int, val fresh: Int)
+
+    /** The lessons and texts [routine] names that are done, whenever that was. */
+    private fun namedDone(routine: Routine): Flow<Set<RoutineStep>> {
+        val named = routine.items.map { it.step }.filter { it.kind.named }
+        if (named.isEmpty()) return flowOf(emptySet())
+        return combine(lessons.records, lessons.marks, activity.totals) { records, marks, totals ->
+            val passed = LessonProgress.done(records, marks)
+            named.filterTo(HashSet()) { it.of in if (it.kind == RoutineKind.NamedLesson) passed else totals.readingsDone }
+        }.distinctUntilChanged()
+    }
+
+    /** The words reviewed today of each topic [routine] asks for. Those of free practice are in the day's own counts. */
+    private fun topicWords(routine: Routine, start: Long, end: Long): Flow<Map<RoutineStep, Int>> {
+        val topics = routine.items.filter { it.kind == RoutineKind.Topic }.mapNotNull { it.of }
+        if (topics.isEmpty()) return flowOf(emptyMap())
+        return db.reviews().observeTopicWords(topics, start, end)
+            .map { rows -> rows.associate { RoutineStep(RoutineKind.Topic, it.topic) to it.words } }
+            .distinctUntilChanged()
     }
 
     /** The day this run saw the goal met, and the goal it was met at. A restore forgets it. */
     @Volatile
     private var metAt: Pair<Long, Int>? = null
+
+    /** What [today] last said, to tell a routine that was just finished from one that was just changed. */
+    private var last: RoutineToday? = null
 
     init {
         today.onEach { t ->
@@ -143,8 +177,12 @@ class RoutineTracker(
             }
             if (t != null && t.status.complete && t.today !in t.doneDays) {
                 activity.recordRoutineDone(t.today)
-                _completed.tryEmit(t.today)
+                // Changing the routine to one whose steps are done already finishes the day, and is no
+                // moment to celebrate.
+                val before = last
+                if (before == null || before.today != t.today || before.routine.asksTheSameAs(t.routine)) _completed.tryEmit(t.today)
             }
+            last = t
         }.launchIn(scope)
     }
 

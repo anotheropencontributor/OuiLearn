@@ -86,7 +86,7 @@ class GoalStreakTest {
     private suspend fun catchUp() {
         val once = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
-            RoutineTracker(db, settings, progress.activity, once).catchUpGoalDays()
+            RoutineTracker(db, settings, progress.activity, progress.lessons, once).catchUpGoalDays()
         } finally {
             once.coroutineContext.job.cancelAndJoin()
         }
@@ -99,7 +99,7 @@ class GoalStreakTest {
         settings.update { it.copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.Reviews)))) }
         reviews(0, 2)
         var clock = nowMillis()
-        val tracker = RoutineTracker(db, settings, progress.activity, scope, clock = { clock })
+        val tracker = RoutineTracker(db, settings, progress.activity, progress.lessons, scope, clock = { clock })
         val evening = withTimeout(5_000) { tracker.today.first { it?.status?.complete == true } }!!
         assertEquals(evening.status, tracker.now()!!.status)
 
@@ -154,7 +154,7 @@ class GoalStreakTest {
         // Caught up by a tracker that then stops: one left running could still see the goal of 2
         // when today's two reviews come in, and record today before the goal of 3 reaches it.
         val once = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-        RoutineTracker(db, settings, progress.activity, once).catchUpGoalDays()
+        RoutineTracker(db, settings, progress.activity, progress.lessons, once).catchUpGoalDays()
         progress.flush()
         once.cancel()
         settings.update { it.copy(dailyGoal = 3) }
@@ -175,7 +175,7 @@ class GoalStreakTest {
         reviews(0, 2)
         assertTrue(streak().goalMetToday)
         // The tracker records the day as soon as the reviews reach the goal.
-        RoutineTracker(db, settings, progress.activity, scope)
+        RoutineTracker(db, settings, progress.activity, progress.lessons, scope)
         assertTrue(recorded(true))
         settings.update { it.copy(dailyGoal = 10) }
         assertTrue(streak().goalMetToday)
@@ -235,7 +235,7 @@ class GoalStreakTest {
                 rating = 3, stateBefore = CardState.Review, intervalMinutes = 1_440, durationMs = 1_000,
             ),
         )
-        RoutineTracker(db, settings, progress.activity, scope)
+        RoutineTracker(db, settings, progress.activity, progress.lessons, scope)
         assertTrue(recorded(true))
         // Undo deletes the review that reached the goal.
         db.reviews().delete(last)

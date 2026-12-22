@@ -163,7 +163,7 @@ fun StudyScreen(
     onStudyMode: (app.ouilearn.data.StudyMode, Boolean) -> Unit = { _, _ -> },
 ) {
     val vm = appViewModel(key = "study-$topic-${mode.name}-$more") {
-        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more)
+        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised)
     }
     val state by vm.state.collectAsStateWithLifecycle()
     // A card has the session's overview beside it. The end of a session and the wait for a

@@ -82,12 +82,14 @@ object ReminderSchedule {
 
     /**
      * What a reminder says when it comes now, or null when there is nothing to remind of: what is left
-     * of the routine on a routine day, otherwise the cards waiting or what is left of the daily goal.
+     * of the routine on its days, otherwise the cards waiting or what is left of the daily goal. A
+     * routine that only named lessons and texts goes on to the cards once those are done.
      */
     fun saysNow(settings: Settings, today: RoutineToday?, progress: TodayProgress): Says? {
         if (settings.routine.enabled) {
             val status = (today ?: return null).status
-            if (status.routineDay || settings.routine.remindOnRoutineDaysOnly) return routineLeft(status)
+            if (quiet(status, settings.routine)) return null
+            if (!status.finished && status.reminds) return routineLeft(status)
         }
         val left = settings.dailyGoal - progress.reviewedToday
         return when {
@@ -107,8 +109,9 @@ object ReminderSchedule {
         val routine = settings.routine
         if (routine.enabled) {
             val status = routine.withLinked(settings.dailyGoal, settings.newPerDay, newLeft = if (progress.newNoneLeft) 0 else Int.MAX_VALUE)
-                .status(emptyMap(), Routine.isoDayOf(slot.day))
-            if (status.routineDay || routine.remindOnRoutineDaysOnly) return routineLeft(status)
+                .status(emptyMap(), Routine.isoDayOf(slot.day), today?.done.orEmpty())
+            if (quiet(status, routine)) return null
+            if (!status.finished && status.reminds) return routineLeft(status)
         }
         val newWait = settings.newPerDay > 0 && (progress.newAvailable + progress.newBeyond > 0 || progress.newPaused)
         return when {
@@ -118,6 +121,8 @@ object ReminderSchedule {
         }
     }
 
-    /** On a rest day nothing is left, so nothing is said. */
-    private fun routineLeft(status: RoutineStatus): Says? = status.remaining.takeIf { status.routineDay && it.isNotEmpty() }?.let { Says.RoutineLeft(it) }
+    /** On a rest day nothing is left, so nothing is said if the learner asked for that. */
+    private fun quiet(status: RoutineStatus, routine: Routine) = !status.reminds && routine.remindOnRoutineDaysOnly
+
+    private fun routineLeft(status: RoutineStatus): Says? = status.remaining.takeIf { it.isNotEmpty() }?.let { Says.RoutineLeft(it) }
 }

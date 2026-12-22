@@ -29,6 +29,7 @@ import app.ouilearn.core.notes.LearnerNotes
 import app.ouilearn.core.notes.NoteKind
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
@@ -173,7 +174,7 @@ class BackupManagerTest {
     fun practiceCountsGoIntoBackups() = runBlocking {
         deckReady.value = true
         activity.markReading("corbeau-renard-simple", true, now = 6)
-        activity.recordConjugationRight()
+        activity.recordConjugationRight(VerbTense.Present)
         activity.recordGenderRight()
         val file = File.createTempFile("export", ".ouilearn", tempDir())
         manager.export(file, null)
@@ -270,7 +271,7 @@ class BackupManagerTest {
     @Test
     fun aBackupWithoutPracticeCountsKeepsTheDevicesCounts() = runBlocking {
         deckReady.value = true
-        activity.recordConjugationRight()
+        activity.recordConjugationRight(VerbTense.Present)
         manager.import(backupFile(activity = null), null)
         assertEquals(1, activity.totals.value.conjugationRight)
     }
@@ -340,7 +341,7 @@ class BackupManagerTest {
         settings.update { it.copy(onboarded = true, newPerDay = 5) }
         assertFalse(manager.hasProgress())
 
-        activity.recordConjugationRight()
+        activity.recordConjugationRight(VerbTense.Present)
         assertTrue(manager.hasProgress())
         manager.reset()
         assertFalse(manager.hasProgress())

@@ -297,7 +297,7 @@ class ConjugationViewModel(
         if (previous.right) return
         session?.overrule(current.asked)
         _answer.value = previous.copy(right = true)
-        if (current.firstTry) activityProgress.recordConjugationRight()
+        if (current.firstTry) activityProgress.recordConjugationRight(current.question.tense)
         _score.value = (_score.value.first + if (current.firstTry) 1 else 0) to _score.value.second
     }
 
@@ -307,7 +307,7 @@ class ConjugationViewModel(
         _answer.value = answer
         // A question that comes back can't add a point, so it isn't counted as another answer either.
         if (!current.firstTry) return
-        if (answer.right) activityProgress.recordConjugationRight()
+        if (answer.right) activityProgress.recordConjugationRight(current.question.tense)
         _score.value = (_score.value.first + if (answer.right) 1 else 0) to (_score.value.second + 1)
     }
 

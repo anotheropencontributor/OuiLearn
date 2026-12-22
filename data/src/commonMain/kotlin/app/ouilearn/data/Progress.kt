@@ -21,9 +21,9 @@ import kotlinx.coroutines.CoroutineScope
 class Progress(db: OuiDatabase, scope: CoroutineScope, today: () -> Long = { todayEpochDay() }) {
     /** Saves every change the learner makes, here and in the repositories. */
     val writer = ProgressWriter(scope)
-    val lessons = LessonProgress(db, writer)
-    val gender = GenderHistory(db, writer)
     val activity = ActivityProgress(db, writer, today)
+    val lessons = LessonProgress(db, writer, onDone = activity::recordPassed)
+    val gender = GenderHistory(db, writer)
 
     /** Reads every store from the database. */
     suspend fun load() {

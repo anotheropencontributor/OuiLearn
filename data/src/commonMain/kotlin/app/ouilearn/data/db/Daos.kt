@@ -763,6 +763,17 @@ interface ReviewDao {
     )
     suspend fun quarterHoursSince(since: Long): List<DayCount>
 
+    /** The words answered from [since] up to, but not at, [until], by each topic they are in, among [topics]. */
+    @Query(
+        """
+        SELECT t.topic AS topic, COUNT(DISTINCT r.entryId) AS words
+        FROM reviews r JOIN entry_topics t ON t.entryId = r.entryId
+        WHERE r.reviewedAt >= :since AND r.reviewedAt < :until AND t.topic IN (:topics)
+        GROUP BY t.topic
+        """
+    )
+    fun observeTopicWords(topics: List<String>, since: Long, until: Long): Flow<List<TopicWords>>
+
     /** Reviews of words in any of [topics], so Stars and points can show topics apart from other reviews. */
     @Query("SELECT COUNT(*) FROM reviews WHERE entryId IN (SELECT entryId FROM entry_topics WHERE topic IN (:topics))")
     fun observeTopicReviews(topics: List<String>): Flow<Int>

@@ -68,6 +68,7 @@ import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.BarTitle
@@ -122,11 +123,11 @@ class RoutineViewModel(private val settingsRepo: SettingsRepository) : ViewModel
     fun routine(transform: (Routine) -> Routine) = update { it.copy(routine = transform(it.routine)) }
 
     /** Reviews and new words are the daily goal and new cards a day; the rest live in the routine. */
-    fun setTarget(kind: RoutineKind, target: Int) = update {
-        when (kind) {
+    fun setTarget(step: RoutineStep, target: Int) = update {
+        when (step.kind) {
             RoutineKind.Reviews -> it.copy(dailyGoal = target)
             RoutineKind.NewWords -> it.copy(newPerDay = target)
-            else -> it.copy(routine = it.routine.copy(items = it.routine.items.map { item -> if (item.kind == kind) item.copy(target = target) else item }))
+            else -> it.copy(routine = it.routine.copy(items = it.routine.items.map { item -> if (item.step == step) item.copy(target = target) else item }))
         }
     }
 }
@@ -139,7 +140,9 @@ private fun steps(kind: RoutineKind) = when (kind) {
     RoutineKind.NewWords -> Steps(0, 60, 5)
     RoutineKind.LeOuLa, RoutineKind.Conjugation -> Steps(5, 200, 5)
     RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Steps(5, 100, 5)
+    RoutineKind.Topic -> Steps(5, 100, 5)
     RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Mistakes, RoutineKind.Situations -> Steps(1, 10, 1)
+    RoutineKind.NamedLesson, RoutineKind.NamedText -> Steps(1, 1, 1)
 }
 
 private fun steps(kind: GoalKind) = when (kind) {
@@ -219,12 +222,12 @@ fun RoutineScreen(onBack: () -> Unit) {
                         label = kindLabel(item.kind),
                         value = item.target,
                         steps = range,
-                        onChange = { vm.setTarget(item.kind, it) },
-                        onRemove = { vm.routine { r -> r.copy(items = r.items.filterNot { it.kind == item.kind }) } },
+                        onChange = { vm.setTarget(item.step, it) },
+                        onRemove = { vm.routine { r -> r.copy(items = r.items.filterNot { it.step == item.step }) } },
                     )
                 }
-                val missing = RoutineKind.entries.filter { kind -> routine.items.none { it.kind == kind } }
-                if (missing.isNotEmpty()) {
+                val missing = RoutineKind.entries.filter { kind -> !kind.needsOf && routine.items.none { it.step == RoutineStep(kind) } }
+                if (missing.isNotEmpty() && routine.items.size < Routine.MAX_ITEMS) {
                     AddMenu(stringResource(Res.string.routine_add_item), missing.map { it to kindLabel(it) }) { kind ->
                         vm.routine { r -> r.copy(items = r.items + RoutineItem(kind)) }
                     }

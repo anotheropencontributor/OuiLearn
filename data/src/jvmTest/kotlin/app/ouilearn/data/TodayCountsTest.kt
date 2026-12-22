@@ -123,7 +123,7 @@ class TodayCountsTest {
         try {
             settings.update { it.copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.NewWords)))) }
             val progress = testProgress(db)
-            val tracker = RoutineTracker(db, settings, progress.activity, scope)
+            val tracker = RoutineTracker(db, settings, progress.activity, progress.lessons, scope)
             fun target(t: RoutineToday?) = t?.status?.items?.single()?.item?.target
             assertEquals(10, target(withTimeout(5_000) { tracker.today.first { it != null } }))
 

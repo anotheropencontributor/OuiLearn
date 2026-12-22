@@ -115,6 +115,8 @@ class StudyViewModel(
     private val practiceChoice: Boolean? = null,
     /** Opened to keep going after the day's cards: when none of those is ready, the next batch starts at once. */
     private val startWithMore: Boolean = false,
+    /** Told of each of the topic's words the first time it is answered in free practice, and of one taken back (-1). */
+    private val onPractised: (topic: String, words: Int) -> Unit = { _, _ -> },
 ) : ViewModel() {
     private val repo = study
     private val _state = MutableStateFlow(StudyUiState())
@@ -138,6 +140,9 @@ class StudyViewModel(
      * same; marks from the menu and notes still save.
      */
     private var practice = false
+
+    /** The words answered in free practice so far, one for each answer. */
+    private val practised = mutableListOf<String>()
     private var shownAt = 0L
     private var cardCounter = 0L
     private var saving = false
@@ -305,6 +310,9 @@ class StudyViewModel(
 
     private fun practiceGrade(rating: Rating) {
         if (saving) return
+        val word = _state.value.card?.entryId
+        if (word != null && topic != null && word !in practised) onPractised(topic, 1)
+        if (word != null) practised += word
         cards.practised(rating)
         _state.update { it.copy(reviewed = it.reviewed + 1) }
         showNext()
@@ -331,7 +339,10 @@ class StudyViewModel(
     fun undo() {
         if (saving) return
         if (practice) {
-            showAgain(cards.takeBackPractised() ?: return)
+            val back = cards.takeBackPractised() ?: return
+            practised.removeAt(practised.lastIndexOf(back.entryId))
+            if (topic != null && back.entryId !in practised) onPractised(topic, -1)
+            showAgain(back)
             return
         }
         if (!cards.canUndo) return

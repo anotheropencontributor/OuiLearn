@@ -37,9 +37,11 @@ class ActivityTest {
     fun everythingButTheCardsHasAnIconAndANameOfItsOwn() {
         val shown = RoutineKind.entries.associateWith { it.activity }
         assertEquals(setOf(RoutineKind.Reviews, RoutineKind.NewWords), shown.filterValues { it.icon == null }.keys)
-        assertEquals(RoutineKind.entries.size, shown.values.map { it.title }.distinct().size)
         assertEquals(RoutineKind.entries.size, shown.values.map { it.counted }.distinct().size)
-        assertEquals(RoutineKind.entries.size, shown.values.map { it.place }.distinct().size)
+        // One lesson or text is found where all of them are.
+        val kinds = shown.filterKeys { !it.named }
+        assertEquals(kinds.size, kinds.values.map { it.title }.distinct().size)
+        assertEquals(kinds.size, kinds.values.map { it.place }.distinct().size)
     }
 
     @Test

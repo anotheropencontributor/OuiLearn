@@ -196,14 +196,15 @@ data class Settings(
     }
 
     /**
-     * The same settings with focused topics and chosen decks under their current IDs, for topics and
-     * decks renamed in `deck/ids.json`. A renamed deck is installed again under its new ID.
+     * The same settings with focused topics, chosen decks, and what the routine names under their
+     * current IDs, for those renamed in `deck/ids.json`. A renamed deck is installed again under its new ID.
      */
     fun withCurrentIds(changes: IdChanges): Settings = copy(
         decks = decks.mapTo(LinkedHashSet()) { changes.decks.current(it) },
         topics = topics.mapTo(LinkedHashSet()) { changes.topics.current(it) },
         firstTopics = firstTopics.mapTo(LinkedHashSet()) { changes.topics.current(it) },
         deckVersions = deckVersions.filterKeys { !changes.decks.isOld(it) },
+        routine = routine.withCurrentIds(changes),
     )
 
     /**

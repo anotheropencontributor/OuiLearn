@@ -118,7 +118,7 @@ Code: `ui/topics`.
 
 Lists topics with progress from `entry_topics`, and starts a study session for one topic.
 
-- `Settings.topicPracticeCounts` (key `topic_practice_counts`) is on by default. While it is off, a topic's session is free practice. `StudyRepository.practiceSession` reads up to 20 of the topic's words in any state, and `SessionCards` grades them in memory without writing cards or reviews, so the goal, streak, and routine are untouched. Again puts the card back three cards later, and undo works on that queue.
+- `Settings.topicPracticeCounts` (key `topic_practice_counts`) is on by default. While it is off, a topic's session is free practice. `StudyRepository.practiceSession` reads up to 20 of the topic's words in any state, and `SessionCards` grades them in memory without writing cards or reviews, so the goal and the streak are untouched. A routine step for that topic still counts the words. Again puts the card back three cards later, and undo works on that queue.
 - Marks from the ⋮ menu (`StudyViewModel.flag`) and notes (`saveNote`) still save, as they do anywhere else, since the learner asks for them.
 - Focusing a topic asks how its words should come in. Mixed in (`Settings.topics`) puts its topic-deck words in the pool, a little earlier within each level. First puts the topic in `Settings.firstTopics` as well.
 - `StudyRepository.buildQueue` fills the day's new cards from the first topics before anything except words the learner added on purpose, one topic after another in turn. Once they run out it tops up from the usual query, so a topic whose words have all been started stops taking places on its own.
@@ -181,10 +181,12 @@ Code: `core/routine`, `data/RoutineTracker`, `ui/routine`.
 The card at the top of Progress.
 
 - `Routine` (kept in `Settings.routine` as JSON) holds the days of the week, the daily items, and up to four long-term goals. The daily items are reviews, new words, Le or la, conjugation, each phrase trainer, lessons, texts, Common mistakes, and Situations, each with a target.
+- A step (`RoutineItem`) can be narrower than its kind, and can have days of its own. In the setting it names a tense for Conjugation, or the topic, lesson, or text (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. A routine holds up to 12 steps, each once, and can have a name. The routine page doesn't offer these yet, and reads them from a backup.
+- A named lesson is done once it is passed or marked as done, and a named text once it is marked as read. It keeps its place in the list until the end of that day, then leaves it. The day and the streak never wait for one, since it can take days. A routine of only named steps has no routine days, so none can be missed, and it is finished when all of them are done (`RoutineStatus.finished`).
 - Reviews and new words are the same numbers as the daily goal and new cards per day, so there is one setting for each.
-- `ActivityProgress` counts each activity per study day (in `activity_counts`). Reviews and new words come from the database.
-- `RoutineTracker` combines them in the app's scope. It records each study day on which the whole routine was done (kept in backups) and announces it once, so `RoutineCelebration` shows confetti over whatever screen is open.
-- Reminders list what is left of the routine. If the learner asks, they stay quiet on rest days.
+- `ActivityProgress` counts each activity per study day (in `activity_counts`), and each tense on its own as well. Reviews and new words come from the database, and so do the words of a topic answered today. Free practice of a topic saves no review, so it adds its words to a count of their own.
+- `RoutineTracker` combines them in the app's scope. It records each study day on which the whole routine was done (kept in backups) and announces it once, so `RoutineCelebration` shows confetti over whatever screen is open. Changing the routine to one whose steps are done already records the day without the confetti.
+- Reminders list what is left of the day's steps. If the learner asks, they stay quiet on rest days. A routine of only named steps reminds on the routine's days until they are done, and then the reminders go by the cards.
 - The routine streak counts routine days in a row. Rest days don't break it.
 
 ### Streak

@@ -98,9 +98,15 @@ class FreePracticeTest {
         withTimeout(10_000) { while (vm.state.value.card == null) delay(20) }
     }
 
+    /** The topic words the routine was told of. */
+    private var practised = 0
+
     private fun session(): StudyViewModel {
         val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
-        return StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), topic = "tp-food")
+        return StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), topic = "tp-food") { topic, words ->
+            assertEquals("tp-food", topic)
+            practised += words
+        }
     }
 
     @After
@@ -121,6 +127,27 @@ class FreePracticeTest {
         vm.grade(Rating.Good)
         settle()
         assertEquals(emptyList<Any>(), db.cards().touched())
+    }
+
+    /** No review says that these words were answered, so the routine's topic step has to be told. */
+    @Test
+    fun theRoutineHearsOfEachWordOnce() = runBlocking {
+        val first = vm.state.value.card!!.entryId
+        fun answer(rating: Rating) {
+            vm.reveal()
+            vm.grade(rating)
+        }
+        answer(Rating.Again)
+        assertEquals(1, practised)
+        while (vm.state.value.card!!.entryId != first) answer(Rating.Good)
+        val before = practised
+        answer(Rating.Good)
+        assertEquals(before, practised)
+        // Undo takes back the second answer to the first word, which still counts by its first.
+        vm.undo()
+        assertEquals(before, practised)
+        vm.undo()
+        assertEquals(before - 1, practised)
     }
 
     @Test

@@ -16,6 +16,7 @@ import android.content.Context
 import app.ouilearn.core.lessons.LessonRecord
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -87,12 +88,12 @@ class ProgressMoveTest {
         assertEquals(mapOf("a1-cafe" to false, "c1-done" to true), progress.lessons.marks.value)
         assertEquals(setOf("chat", "maison"), progress.gender.missed())
         assertEquals(ActivityTotals(setOf("cigale-fourmi-simple"), 40, 2, 1, 21), progress.activity.totals.value)
-        assertEquals(DailyActivity(100L, mapOf(RoutineKind.LeOuLa to 3, RoutineKind.Readings to 1)), progress.activity.daily.value)
+        assertEquals(DailyActivity(100L, mapOf(RoutineStep(RoutineKind.LeOuLa) to 3, RoutineStep(RoutineKind.Readings) to 1)), progress.activity.daily.value)
         assertEquals(setOf(98L, 99L), progress.activity.routineDays.value)
         assertEquals(99L, progress.activity.celebratedDay)
         // Opened today before the update, so it doesn't count again.
         progress.activity.countReading("cigale-fourmi-simple")
-        assertEquals(1, progress.activity.daily.value.on(100L)[RoutineKind.Readings])
+        assertEquals(1, progress.activity.daily.value.on(100L)[RoutineStep(RoutineKind.Readings)])
     }
 
     @Test

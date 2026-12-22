@@ -48,11 +48,11 @@ class IdUpdater(
         val ids = changes()
         moveEntries(ids.entries)
         // Renamed lessons and texts are rare, so this usually skips the reads.
-        if (listOf(ids.entries, ids.lessons, ids.readings).any { it.renamed.isNotEmpty() }) progress.replacing {
+        if (listOf(ids.entries, ids.lessons, ids.readings, ids.topics).any { it.renamed.isNotEmpty() }) progress.replacing {
             db.writeTransaction {
                 progress.gender.rename(ids.entries)
                 progress.lessons.rename(ids.lessons)
-                progress.activity.rename(ids.readings)
+                progress.activity.rename(ids)
                 moveLinks(NoteLinkKind.Entry, ids.entries)
                 moveLinks(NoteLinkKind.Lesson, ids.lessons)
                 moveLinks(NoteLinkKind.Reading, ids.readings)

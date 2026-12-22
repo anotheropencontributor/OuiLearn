@@ -19,7 +19,8 @@ import kotlinx.coroutines.CoroutineScope
  * Each store answers from memory and saves in the background through one [ProgressWriter].
  */
 class Progress(db: OuiDatabase, scope: CoroutineScope, today: () -> Long = { todayEpochDay() }) {
-    private val writer = ProgressWriter(scope)
+    /** Saves every change the learner makes, here and in the repositories. */
+    val writer = ProgressWriter(scope)
     val lessons = LessonProgress(db, writer)
     val gender = GenderHistory(db, writer)
     val activity = ActivityProgress(db, writer, today)
@@ -34,19 +35,16 @@ class Progress(db: OuiDatabase, scope: CoroutineScope, today: () -> Long = { tod
     /**
      * Runs a change that writes the stores' tables itself, such as a restore inside its
      * transaction, once every earlier save is done and with no save in between, then reads the
-     * stores back so the screens show what was written.
+     * stores back so the screens show what was written. [all] says that it replaces everything, as
+     * a restore or a reset does; see [ProgressWriter.exclusive].
      */
-    suspend fun <R> replacing(block: suspend () -> R): R = writer.exclusive {
-        try {
-            block()
-        } finally {
-            load()
-        }
+    suspend fun <R> replacing(all: Boolean = false, block: suspend () -> R): R =
+        // Only after it worked: a change that failed left the tables alone, and the stores can hold
+        // something the tables still miss.
+        writer.exclusive(replacesAll = all) { block().also { load() } }
+
+    /** Waits until every change so far is saved, or has been tried. */
+    suspend fun flush() {
+        writer.retry()
     }
-
-    /** Waits until every change so far is saved. */
-    suspend fun flush() = writer.flush()
-
-    /** True while a change couldn't be saved yet (a full disk, say) and is waiting to be tried again. */
-    val unsaved = writer.unsaved
 }

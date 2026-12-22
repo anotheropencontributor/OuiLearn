@@ -44,7 +44,7 @@ class ProgressWriterTest {
         diskFull = true
         save("lessons") { 1 }
         save("gender") { 2 }
-        writer.flush()
+        writer.retry()
         assertEquals(mapOf("gender" to 2), disk)
         assertTrue(writer.unsaved.value)
     }
@@ -54,25 +54,25 @@ class ProgressWriterTest {
         var lessons = 1
         diskFull = true
         save("lessons") { lessons }
-        writer.flush()
+        writer.retry()
         assertTrue(writer.unsaved.value)
 
         // The store doesn't change again, but another one does: the lessons are saved with it.
         diskFull = false
         lessons = 2
         save("gender") { 5 }
-        writer.flush()
+        writer.retry()
         assertEquals(mapOf("gender" to 5, "lessons" to 2), disk)
         assertFalse(writer.unsaved.value)
     }
 
     @Test
-    fun flushTriesFailedSavesAgain() = runBlocking {
+    fun retryTriesFailedSavesAgain() = runBlocking {
         diskFull = true
         save("lessons") { 3 }
-        writer.flush()
+        writer.retry()
         diskFull = false
-        writer.flush()
+        writer.retry()
         assertEquals(mapOf("lessons" to 3), disk)
         assertFalse(writer.unsaved.value)
     }
@@ -82,10 +82,10 @@ class ProgressWriterTest {
         diskFull = true
         save("lessons") { 1 }
         save("lessons") { 2 }
-        writer.flush()
+        writer.retry()
         diskFull = false
         save("gender") { 0 }
-        writer.flush()
+        writer.retry()
         assertEquals(2, disk["lessons"])
     }
 
@@ -93,7 +93,7 @@ class ProgressWriterTest {
     fun anExclusiveChangeRunsAfterFailedSavesAreTriedAgain() = runBlocking {
         diskFull = true
         save("lessons") { 1 }
-        writer.flush()
+        writer.retry()
         diskFull = false
         // A restore writes the tables itself; the retried save must not land after it.
         val seen = writer.exclusive { disk["lessons"] }

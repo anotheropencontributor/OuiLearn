@@ -64,3 +64,10 @@ object PlainFiles : DocumentFiles<File> {
 
     override fun write(file: File, bytes: ByteArray) = file.writeBytes(bytes)
 }
+
+/** The same by path, as the desktop names them. */
+object PathFiles : DocumentFiles<String> {
+    override fun readStart(file: String, limit: Int): ByteArray = PlainFiles.readStart(File(file), limit)
+
+    override fun write(file: String, bytes: ByteArray) = PlainFiles.write(File(file), bytes)
+}

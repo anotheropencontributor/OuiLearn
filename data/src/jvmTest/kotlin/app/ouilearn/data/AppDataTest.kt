@@ -216,11 +216,4 @@ class AppDataTest {
         assertTrue("the restore ran while the backup held the data", withTimeout(30_000) { restore.await() })
         writer.join()
     }
-
-    /** Backups as plain file paths, as the desktop names them. */
-    private object PathFiles : DocumentFiles<String> {
-        override fun readStart(file: String, limit: Int): ByteArray = File(file).inputStream().use { it.readNBytes(limit) }
-
-        override fun write(file: String, bytes: ByteArray) = File(file).writeBytes(bytes)
-    }
 }

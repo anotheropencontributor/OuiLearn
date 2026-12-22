@@ -35,7 +35,7 @@ import kotlinx.coroutines.withContext
  * The learner's settings, in a DataStore of preferences. The store is handed in, so this class
  * needs nothing from Android: on Android it is [settingsStore], elsewhere a file the platform picks.
  */
-class SettingsRepository(private val store: DataStore<Preferences>) {
+class SettingsRepository(private val store: DataStore<Preferences>, private val saver: Saver = Saver.Once) {
 
     // Every read and write goes through Settings.sanitized, so a value from an older version, a
     // damaged file or a slider bug can't reach the scheduler or the layout out of range.
@@ -43,9 +43,20 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
 
     suspend fun current(): Settings = settings.first()
 
-    /** Finishes even when the screen that asked for it closes, so a change made just before leaving sticks. */
-    suspend fun update(transform: (Settings) -> Settings) {
-        withContext(NonCancellable) { store.edit { prefs -> write(prefs, transform(read(prefs)).sanitized()) } }
+    /**
+     * Saves a choice the learner made. It finishes even when the screen that asked for it closes, so a
+     * change made just before leaving sticks, and one that can't be saved is kept and tried again.
+     */
+    suspend fun update(transform: (Settings) -> Settings) = saver.save { edit(transform) }
+
+    /**
+     * Saves what the app notes for itself, such as the decks it installed. It fails at once when it
+     * can't be saved: the step it belongs to runs again later, and must not keep the app waiting.
+     */
+    suspend fun record(transform: (Settings) -> Settings) = withContext(NonCancellable) { edit(transform) }
+
+    private suspend fun edit(transform: (Settings) -> Settings) {
+        store.edit { prefs -> write(prefs, transform(read(prefs)).sanitized()) }
     }
 
     suspend fun export(): Map<String, String> =

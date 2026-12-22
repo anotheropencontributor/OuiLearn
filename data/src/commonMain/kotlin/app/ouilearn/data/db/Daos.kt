@@ -628,6 +628,9 @@ interface ReviewDao {
     @Insert
     suspend fun insert(review: ReviewEntity): Long
 
+    @Query("SELECT id FROM reviews WHERE entryId = :entryId AND direction = :direction AND reviewedAt = :reviewedAt")
+    suspend fun idOf(entryId: String, direction: Direction, reviewedAt: Long): Long?
+
     @Insert
     suspend fun insertAll(reviews: List<ReviewEntity>)
 

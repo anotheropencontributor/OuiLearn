@@ -48,7 +48,7 @@ class LessonProgressTest {
         testProgress(db).also { it.load() }.lessons
     }
 
-    private fun replacing(block: suspend () -> Unit) = runBlocking { progress.replacing(block) }
+    private fun replacing(block: suspend () -> Unit) = runBlocking { progress.replacing(block = block) }
 
     @Test
     fun aBetterRunReplacesTheBestAndEveryRunCounts() {

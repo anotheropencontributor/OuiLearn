@@ -49,22 +49,25 @@ class AppData(
     private val log: (message: String, error: Throwable) -> Unit,
     beforeLoad: suspend () -> Unit = {},
 ) : DataServices {
-    override val settings = SettingsRepository(settingsStore)
-
     override val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    // Counts for the routine go by study day, which starts at the hour chosen in Settings.
+    val progress = Progress(database, scope) {
+        StudyDay(settingsState.value?.dayStartHour ?: Settings().dayStartHour).dayNumber(nowMillis())
+    }
+    private val writer = progress.writer
+    override val unsaved = writer.unsaved
+
+    override val settings = SettingsRepository(settingsStore, writer)
     override val content = ContentRepository(assets)
-    override val deck = DeckRepository(database, settings, content)
-    override val study = StudyRepository(database)
+    override val deck = DeckRepository(database, settings, content, writer)
+    override val study = StudyRepository(database, writer)
     override val stats = StatsRepository(database, settings)
     override val triageHistory = TriageHistory(store(TRIAGE))
 
     /** Keeps the latest settings warm, so a recreated screen has them from its first frame. */
     override val settingsState: StateFlow<Settings?> = settings.settings.stateIn(scope, SharingStarted.Eagerly, null)
 
-    // Counts for the routine go by study day, which starts at the hour chosen in Settings.
-    val progress = Progress(database, scope) {
-        StudyDay(settingsState.value?.dayStartHour ?: Settings().dayStartHour).dayNumber(nowMillis())
-    }
     override val genderHistory = progress.gender
     override val lessonProgress = progress.lessons
     override val activityProgress = progress.activity
@@ -176,6 +179,8 @@ class AppData(
         conjugationSetup.clear()
         phraseSetup.clear()
     }
+
+    override suspend fun retryUnsaved(): Boolean = writer.retry()
 
     private val replacing = Mutex()
 

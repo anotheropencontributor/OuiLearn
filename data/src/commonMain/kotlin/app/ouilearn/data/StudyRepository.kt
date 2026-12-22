@@ -29,7 +29,6 @@ import app.ouilearn.data.db.ReviewEntity
 import app.ouilearn.data.db.writeTransaction
 import kotlin.random.Random
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -38,7 +37,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
-import kotlinx.coroutines.withContext
 
 data class Undo(val before: CardEntity, val after: CardEntity, val reviewId: Long)
 
@@ -77,7 +75,11 @@ sealed interface Offer {
     }
 }
 
-class StudyRepository(private val db: OuiDatabase) {
+/**
+ * The day's queue and the answers to it. Every change goes through [saver], so one that can't be
+ * saved is kept and tried again rather than lost.
+ */
+class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Saver.Once) {
 
     fun scheduler(settings: Settings): Fsrs {
         val retention = settings.desiredRetention.toDouble().coerceIn(0.7, 0.99)
@@ -454,14 +456,16 @@ class StudyRepository(private val db: OuiDatabase) {
         val gap = rating == Rating.Again && card.state == CardState.New && card.direction == Direction.Recognition && card.priority == 0 &&
             db.entries().levelOf(card.entryId).orEmpty().let { it.isNotEmpty() && it < settings.startLevel.name }
         if (gap) updated = updated.copy(priority = 1)
-        var reviewId = 0L
         // Progress writes finish even when the screen that asked for them closes: grading the last
         // card and leaving at once would otherwise roll the review back.
-        withContext(NonCancellable) {
+        val reviewId = saver.save { again ->
             db.writeTransaction {
+                // A failure can come after the answer went in, and the same answer must not count twice.
+                val saved = if (again) db.reviews().idOf(card.entryId, card.direction, now) else null
+                if (saved != null) return@writeTransaction saved
                 if (gap) db.cards().setPriority(card.entryId, 1)
                 db.cards().upsert(updated)
-                reviewId = db.reviews().insert(
+                db.reviews().insert(
                     ReviewEntity(
                         entryId = card.entryId,
                         direction = card.direction,
@@ -481,9 +485,11 @@ class StudyRepository(private val db: OuiDatabase) {
      * Takes an answer back. False, with nothing changed, when the card is no longer as the answer
      * left it: marked, reset, deleted or answered somewhere else since, which this would lose.
      */
-    suspend fun undo(undo: Undo): Boolean = withContext(NonCancellable) {
+    suspend fun undo(undo: Undo): Boolean = saver.save { again ->
         db.writeTransaction {
             val current = db.cards().forEntry(undo.after.entryId).firstOrNull { it.direction == undo.after.direction }
+            // Taken back already, before the failure: a "no" would take back the answer before it as well.
+            if (again && current == undo.before) return@writeTransaction true
             if (current != undo.after) return@writeTransaction false
             if (undo.after.priority != undo.before.priority) db.cards().setPriority(undo.before.entryId, undo.before.priority)
             db.cards().upsert(undo.before)
@@ -502,7 +508,7 @@ class StudyRepository(private val db: OuiDatabase) {
     suspend fun setFlagAll(entryIds: Collection<String>, flag: Flag, settings: Settings, now: Long = nowMillis()) {
         if (entryIds.isEmpty()) return
         val fsrs = scheduler(settings)
-        withContext(NonCancellable) {
+        saver.save {
             db.writeTransaction {
                 for (entryId in entryIds) flagCards(entryId, flag, fsrs, now)
             }
@@ -551,12 +557,12 @@ class StudyRepository(private val db: OuiDatabase) {
      * The learner asks to study a word: it comes first among new cards. A word they had ignored comes
      * back, since every button that calls this says it adds the word to their cards.
      */
-    suspend fun prioritise(entryId: String) = withContext(NonCancellable) { db.cards().prioritise(entryId) }
+    suspend fun prioritise(entryId: String) = saver.save { db.cards().prioritise(entryId) }
 
     /** [prioritise] for many words in one transaction, so open lists update once. */
     suspend fun prioritiseAll(entryIds: Collection<String>) {
         if (entryIds.isEmpty()) return
-        withContext(NonCancellable) {
+        saver.save {
             db.writeTransaction { for (id in entryIds) db.cards().prioritise(id) }
         }
     }
@@ -572,7 +578,7 @@ class StudyRepository(private val db: OuiDatabase) {
     /** [addLessonSentences] for the right sentences of the Common mistakes the learner got wrong. */
     suspend fun addMistakeSentences(mistakes: Collection<String>): Int = addSentences(mistakes.map { MISTAKE_TAG + it })
 
-    private suspend fun addSentences(sources: Collection<String>): Int = withContext(NonCancellable) {
+    private suspend fun addSentences(sources: Collection<String>): Int = saver.save {
         db.writeTransaction {
             val ids = sources.flatMap { db.entries().sentencesOf(it) }
             val fresh = ids.chunked(QUERY_CHUNK).flatMap { db.cards().untouchedAmong(it) }
@@ -582,10 +588,10 @@ class StudyRepository(private val db: OuiDatabase) {
     }
 
     /** Gives every word a listening card where it has none, for when listening cards are turned on. */
-    suspend fun addListeningCards() = withContext(NonCancellable) { db.cards().addListeningCards() }
+    suspend fun addListeningCards() = saver.save { db.cards().addListeningCards() }
 
     /** Takes back [prioritise]: the word goes back to the usual filters, so a word from the other region is excluded again. */
-    suspend fun unprioritise(entryId: String) = withContext(NonCancellable) { db.cards().setPriority(entryId, 0) }
+    suspend fun unprioritise(entryId: String) = saver.save { db.cards().setPriority(entryId, 0) }
 
     fun observeInQueue(): Flow<Set<String>> = db.cards().observeInQueue().map { it.toSet() }
 
@@ -633,11 +639,11 @@ class StudyRepository(private val db: OuiDatabase) {
      * have started keep coming back in the other direction.
      */
     suspend fun levelChanged(from: Level, to: Level) {
-        if (to > from) withContext(NonCancellable) { db.cards().keepOtherDirections(from.name, to.name) }
+        if (to > from) saver.save { db.cards().keepOtherDirections(from.name, to.name) }
     }
 
     suspend fun reset(entryId: String) {
-        withContext(NonCancellable) {
+        saver.save {
             db.cards().upsertAll(db.cards().forEntry(entryId).map { CardEntity(entryId = it.entryId, direction = it.direction) })
         }
     }
@@ -655,7 +661,7 @@ class StudyRepository(private val db: OuiDatabase) {
      * Puts words sorted as [sort] back to new, in one transaction. A word studied or sorted again
      * since is left alone, as undoing would lose that. Returns the words put back.
      */
-    suspend fun undoSort(entryIds: Collection<String>, sort: Sort): List<String> = withContext(NonCancellable) {
+    suspend fun undoSort(entryIds: Collection<String>, sort: Sort): List<String> = saver.save {
         db.writeTransaction {
             val byEntry = entryIds.distinct().chunked(QUERY_CHUNK).flatMap { db.cards().forEntries(it) }.groupBy { it.entryId }
             val undone = entryIds.distinct().filter { Triage.canUndo(byEntry[it].orEmpty(), sort) }

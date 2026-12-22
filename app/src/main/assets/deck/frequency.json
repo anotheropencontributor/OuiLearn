@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 47,
+ "version": 48,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -1680,6 +1680,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "few"
    ]
   },
   {
@@ -5028,6 +5031,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to rediscover"
    ]
   },
   {
@@ -7026,6 +7032,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to make a decision"
    ]
   },
   {
@@ -10764,6 +10773,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to offend"
    ]
   },
   {
@@ -10854,6 +10866,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to be interested"
    ]
   },
   {
@@ -12389,6 +12404,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to jump over"
    ]
   },
   {
@@ -14510,6 +14528,10 @@
    "rank": 635,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to go forward",
+    "to progress"
    ]
   },
   {
@@ -15291,6 +15313,9 @@
    "rank": 674,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to belong"
    ]
   },
   {
@@ -18528,6 +18553,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to get rid"
    ]
   },
   {
@@ -19705,6 +19733,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to linger"
    ]
   },
   {
@@ -20292,6 +20323,10 @@
    "rank": 921,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to make fun",
+    "to not care"
    ]
   },
   {
@@ -22645,6 +22680,9 @@
    "rank": 1040,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to wash oneself"
    ]
   },
   {
@@ -23563,6 +23601,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "origin"
    ]
   },
   {
@@ -24176,6 +24217,9 @@
    "rank": 1117,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to nourish"
    ]
   },
   {
@@ -26656,6 +26700,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "craziness"
    ]
   },
   {
@@ -26960,6 +27007,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "property owner"
    ]
   },
   {
@@ -27126,6 +27176,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to inquire"
    ]
   },
   {
@@ -27907,6 +27960,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to worry"
    ]
   },
   {
@@ -29199,6 +29255,9 @@
    "rank": 1375,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to catch up"
    ]
   },
   {
@@ -30584,7 +30643,8 @@
     }
    ],
    "accept": [
-    "to make a reservation"
+    "to make a reservation",
+    "to put aside"
    ]
   },
   {
@@ -31441,6 +31501,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to glide"
    ]
   },
   {
@@ -33028,6 +33091,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to be content"
    ]
   },
   {
@@ -34068,6 +34134,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "wall socket"
    ]
   },
   {
@@ -34104,6 +34173,9 @@
    "rank": 1627,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to stretch"
    ]
   },
   {
@@ -39775,6 +39847,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to vanquish"
    ]
   },
   {
@@ -42013,6 +42088,10 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to be concerned",
+    "to care"
    ]
   },
   {
@@ -42888,6 +42967,9 @@
    "rank": 2103,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to thump"
    ]
   },
   {
@@ -43277,6 +43359,9 @@
    "rank": 2125,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to track"
    ]
   },
   {
@@ -45303,6 +45388,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "intoxicated"
    ]
   },
   {
@@ -46464,6 +46552,9 @@
    "rank": 2301,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to originate"
    ]
   },
   {
@@ -48248,6 +48339,9 @@
    "rank": 2401,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to flirt"
    ]
   },
   {
@@ -49489,6 +49583,9 @@
    "rank": 2469,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to spy"
    ]
   },
   {
@@ -49820,7 +49917,8 @@
     "fréquence"
    ],
    "accept": [
-    "to access"
+    "to access",
+    "to reach"
    ]
   },
   {
@@ -51274,6 +51372,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "culpability"
    ]
   },
   {
@@ -54117,6 +54218,9 @@
    "rank": 2728,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to stress"
    ]
   },
   {
@@ -64530,6 +64634,9 @@
    ],
    "feminine": [
     "mouillée"
+   ],
+   "accept": [
+    "moist"
    ]
   },
   {
@@ -68199,6 +68306,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "barely"
    ]
   },
   {
@@ -69356,6 +69466,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to flow"
    ]
   },
   {
@@ -70037,6 +70150,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "severity"
    ]
   },
   {
@@ -70051,6 +70167,10 @@
    "rank": 3635,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to disdain",
+    "to scorn"
    ]
   },
   {
@@ -70938,6 +71058,9 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "lightning bolt"
    ]
   },
   {
@@ -77047,7 +77170,8 @@
     "lointaine"
    ],
    "accept": [
-    "remote"
+    "remote",
+    "far-off"
    ]
   },
   {
@@ -77264,6 +77388,9 @@
    "rank": 4053,
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to burglarise"
    ]
   },
   {
@@ -81432,6 +81559,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "bottle cap"
    ]
   },
   {
@@ -81497,7 +81627,8 @@
     "fréquence"
    ],
    "accept": [
-    "to appease"
+    "to appease",
+    "to pacify"
    ]
   },
   {
@@ -84747,6 +84878,10 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "to attempt",
+    "to try"
    ]
   },
   {

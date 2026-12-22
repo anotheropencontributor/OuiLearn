@@ -73,6 +73,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 private fun shareMessage(routine: Routine): String? {
     val named = rememberNamed(routine) ?: return null
+    val today = routineViewModel().today.collectAsStateWithLifecycle().value?.today ?: return null
     val days = routine.items.filterNot { it.kind.named }.map { it.days ?: routine.days }.distinct()
     val lines = routine.items.map { item ->
         val title = named[item.step]?.title ?: kindLabel(item.kind)
@@ -91,7 +92,7 @@ private fun shareMessage(routine: Routine): String? {
     }
     val name = routine.name ?: stringResource(Res.string.routine_share_unnamed)
     val how = stringResource(Res.string.routine_share_how)
-    val code = remember(routine) { RoutineCode.write(routine) }
+    val code = remember(routine, today) { RoutineCode.write(routine.sentOn(today)) }
     // Days that are the same for every step are said once, under the name.
     val heading = listOfNotNull(name, days.singleOrNull()?.let { stepDays(it) }).joinToString("\n")
     return "$heading\n\n${lines.joinToString("\n")}\n\n$how\n\n$code"

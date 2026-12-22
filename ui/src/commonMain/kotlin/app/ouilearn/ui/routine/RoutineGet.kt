@@ -186,6 +186,7 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
 private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
+    val today by vm.today.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
     val names = rememberNamed(shared.routine)
     // Null until the learner chooses: a saved routine can have steps that were still to be done again.
@@ -208,6 +209,7 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
         val s = settings ?: return@PageScaffold
         val finished = done ?: return@PageScaffold
         val named = names ?: return@PageScaffold
+        val day = today?.today ?: return@PageScaffold
         // A topic, lesson, or text this version doesn't have can't be a step here.
         val plan = shared.routine.copy(items = shared.routine.items.filter { !it.kind.needsOf || it.step in named }).sanitized()
         val leftOut = shared.unknown + shared.routine.items.size - plan.items.size
@@ -216,7 +218,8 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
         val room = Routine.MAX_ITEMS - mine.items.size
         val same = mine.enabled && mine.samePlanAs(plan)
         val saved = s.savedRoutines.firstOrNull { it.samePlanAs(plan) }
-        val again = chosen ?: (saved ?: mine.takeIf { it.samePlanAs(plan) })?.items.orEmpty().filter { it.again }.map { it.step.key }
+        val left = saved ?: mine.takeIf { it.samePlanAs(plan) }
+        val again = chosen ?: left?.items.orEmpty().filter { it.again }.map { it.step.key }
         val repeats = again.mapNotNullTo(HashSet()) { RoutineStep.ofKey(it) }
         val full = !s.hasRoomToUse(plan)
         val scroll = rememberScrollState()
@@ -232,7 +235,8 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
                                 item.kind.stepIcon,
                                 title,
                                 stepDetail(item, named, mine = false, done = item.step in finished),
-                                days = itemDays(item, plan.days),
+                                // As it will be once the routine is used: a day that has passed means at once.
+                                days = itemDays(item.resumedOn(day, left?.items?.firstOrNull { it.step == item.step }), plan.days, day),
                             )
                             if (item.step in finished && !same) {
                                 val on = item.step in repeats

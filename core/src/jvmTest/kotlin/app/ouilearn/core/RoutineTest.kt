@@ -340,14 +340,38 @@ class RoutineTest {
         assertTrue(r.status(emptyMap(), 1, setOf(lesson.step), monday).finished)
         // A date set by a clock that was a year ahead keeps nothing waiting.
         assertEquals(1, Routine(items = listOf(lesson.acceptedOn(monday + 365))).status(emptyMap(), 1, day = monday).remaining.size)
-        // What is sent has the day of the week, not the date.
-        assertEquals(listOf(lesson), (RoutineCode.read(RoutineCode.write(r)) as SharedRoutine.Read).routine.items)
+        // What is sent has the date until it has passed, and then the day of the week alone.
+        fun sent(on: Long) = (RoutineCode.read(RoutineCode.write(r.sentOn(on))) as SharedRoutine.Read).routine.items
+        assertEquals(r.items, sent(monday))
+        assertEquals(r.items, sent(monday + 3))
+        assertEquals(listOf(lesson), sent(monday + 4))
         assertTrue(r.samePlanAs(Routine(items = listOf(lesson))))
         assertEquals(r, Routine.decode(r.encode()))
         // The names it is saved under never change.
         assertEquals("""{"items":[{"kind":"NamedLesson","of":"a2-doctor","days":[4],"from":20811}]}""", r.encode())
         assertEquals(listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = setOf(1))), listOfNotNull(RoutineItem(RoutineKind.LeOuLa, 5, days = setOf(1), from = 9).sanitized()))
         assertEquals(setOf(2), RoutineItem(RoutineKind.NamedText, of = "candide", days = setOf(5, 2)).sanitized()!!.days)
+    }
+
+    /** "From Monday" sent on a Friday is the Monday to come, whichever day the message is opened. */
+    @Test
+    fun aDateFromAMessageIsTheDayTheSenderMeant() {
+        val monday = 20_808L
+        val sent = RoutineItem(RoutineKind.NamedLesson, of = "a2-doctor").startingOn(1, monday - 3)
+        assertEquals(monday, sent.from)
+        // Opened from that Friday to the Wednesday after: it waits for Monday, and then starts at once.
+        assertEquals(listOf(monday, monday, monday, monday, monday + 1, monday + 2), (-3L..2L).map { sent.acceptedOn(monday + it).from })
+        assertEquals(listOf(true, true, true, false, false, false), (-3L..2L).map { sent.acceptedOn(monday + it).waits(monday + it) })
+        // Also on the Sunday after, when a day of the week alone would mean the next Monday.
+        assertFalse(sent.acceptedOn(monday + 6).waits(monday + 6))
+        assertTrue(sent.copy(from = null).acceptedOn(monday + 6).waits(monday + 6))
+        // A date that can't be right goes by the day of the week.
+        for (odd in listOf(monday + 365, monday + 1, Long.MAX_VALUE)) assertEquals(monday, sent.copy(from = odd).acceptedOn(monday - 1).from)
+        // A newer message has the last word over the routine as it was left, and an old one doesn't.
+        val left = sent.copy(from = monday - 7)
+        assertEquals(monday, sent.resumedOn(monday - 3, left).from)
+        assertEquals(monday - 7, sent.resumedOn(monday + 1, left).from)
+        assertEquals(monday - 7, sent.copy(from = null).resumedOn(monday - 3, left).from)
     }
 
     /** The step's page says that the lesson comes on that day, so it does, whatever else the day has. */

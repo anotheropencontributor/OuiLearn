@@ -84,10 +84,10 @@ internal fun stepDaysInFull(days: Set<Int>): String =
 @Composable
 internal fun fromDay(isoDay: Int): String = fr(stringResource(Res.string.routine_from, dayName(DayOfWeek(isoDay), DayNameStyle.Full)))
 
-/** When [item] is to be done, in a routine whose days are [days]. Nothing for a lesson or text asked for at once. */
+/** When [item] is to be done, in a routine whose days are [days]. Nothing for a lesson or text whose day has come by [today]. */
 @Composable
-internal fun itemDays(item: RoutineItem, days: Set<Int>): String? =
-    if (item.kind.named) item.days?.singleOrNull()?.let { fromDay(it) } else stepDays(item.days ?: days)
+internal fun itemDays(item: RoutineItem, days: Set<Int>, today: Long?): String? =
+    if (item.kind.named) item.days?.singleOrNull()?.takeUnless { today != null && (item.from ?: Long.MAX_VALUE) <= today }?.let { fromDay(it) } else stepDays(item.days ?: days)
 
 /**
  * A round button for each day of the week. A day that is on is filled, with a thicker edge and heavier

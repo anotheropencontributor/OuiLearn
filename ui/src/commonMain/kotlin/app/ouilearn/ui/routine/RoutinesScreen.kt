@@ -269,6 +269,7 @@ private fun PlanLine(plan: Routine, titles: Map<RoutineStep, String>, onOpen: ()
 @Composable
 private fun PlanPanel(plan: Routine, titles: Map<RoutineStep, String>, onOpen: () -> Unit, end: @Composable () -> Unit) {
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    val today by routineViewModel().today.collectAsStateWithLifecycle()
     Panel(onOpen, Modifier.fillMaxWidth().semantics { role = Role.Button }) {
         Column(Modifier.padding(start = Spacing.l, top = Spacing.xs, bottom = Spacing.l)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -280,7 +281,7 @@ private fun PlanPanel(plan: Routine, titles: Map<RoutineStep, String>, onOpen: (
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                         Icon(item.kind.stepIcon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                         Text(shortName(item.step, titles), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                        itemDays(item, plan.days)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = quiet) }
+                        itemDays(item, plan.days, today?.today)?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = quiet) }
                     }
                 }
                 val more = plan.items.size - STEPS_SHOWN

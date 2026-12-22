@@ -159,19 +159,31 @@ data class RoutineItem(
     }
 
     /**
-     * This step in a routine that is used from [today] on. A lesson or text whose day has passed this
-     * week is asked for at once. Sunday counts with the week after it, as a routine that arrives then
-     * is for that one.
+     * This step in a routine that is used from [today] on. A lesson or text that came with a date waits
+     * for it, and is asked for at once when it has passed. With a day of the week alone, one that has
+     * passed this week means at once too. Sunday counts with the week after it, as a routine that
+     * arrives then is for that one.
      */
     fun acceptedOn(today: Long): RoutineItem {
         val day = days?.singleOrNull()?.takeIf { kind.named } ?: return copy(from = null)
         val now = Routine.isoDayOf(today)
-        return if (now == 7 || day > now) startingOn(day, today) else copy(from = today)
+        return when {
+            isAhead(today) -> this
+            from != null && from <= today -> copy(from = today)
+            now == 7 || day > now -> startingOn(day, today)
+            else -> copy(from = today)
+        }
     }
 
-    /** This step in a routine that the learner comes back to on [today], still asked for from the day it was in [left]. */
+    /** Whether [from] is a day still to come that can be right: within a week, and the day of the week that [days] says. */
+    private fun isAhead(today: Long): Boolean = from != null && waits(today) && days == setOf(Routine.isoDayOf(from))
+
+    /**
+     * This step in a routine that the learner comes back to on [today], still asked for from the day it
+     * was in [left], unless it comes in a message with a new date.
+     */
     fun resumedOn(today: Long, left: RoutineItem?): RoutineItem =
-        if (left?.from != null && left.from - today <= 7) copy(from = left.from) else acceptedOn(today)
+        if (left?.from != null && left.from - today <= 7 && !isAhead(today)) copy(from = left.from) else acceptedOn(today)
 
     /** In range, or null for a step that asks for nothing this version can count. */
     fun sanitized(): RoutineItem? {
@@ -299,6 +311,14 @@ data class Routine(
      * reminders, the confetti, and the switch belong to the learner, whichever routine is in use.
      */
     fun plan(): Routine = Routine(days = days, items = items, name = name)
+
+    /**
+     * [plan] as it is sent on [today]. The date of a lesson or text goes along while it is still to
+     * come. One that has passed says only when this learner began, so the day of the week goes alone.
+     */
+    fun sentOn(today: Long): Routine = plan().let { plan ->
+        plan.copy(items = plan.items.map { if (it.from != null && (it.from < today || it.days != setOf(isoDayOf(it.from)))) it.copy(from = null) else it })
+    }
 
     /** This learner's routine with the name, steps, and days of [plan]. Using one switches the routine on. */
     fun using(plan: Routine): Routine = copy(enabled = true, days = plan.days, items = plan.items, name = plan.name)

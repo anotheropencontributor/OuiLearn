@@ -29,10 +29,11 @@ sealed interface SharedRoutine {
 /**
  * A routine as a code at the end of a message: `OuiLearn-routine:1:` and letters and digits, up to `:end`.
  *
- * It holds the name, the steps, and the days, and nothing about the learner: no level, daily goal, new
- * words a day, long-term goals, or reminders. Email programs wrap long lines, put quote marks before
- * them, and change dashes and underscores, so the code has only letters, digits, and colons, and
- * everything else is passed over when it is read. Four bytes at its end say whether all of it is there.
+ * It holds the name, the steps with their days, and the date a lesson or text waits for, and nothing about
+ * the learner: no level, daily goal, new words a day, long-term goals, or reminders. Email programs wrap
+ * long lines, put quote marks before them, and change dashes and underscores, so the code has only letters,
+ * digits, and colons, and everything else is passed over when it is read. Four bytes at its end say whether
+ * all of it is there.
  *
  * The codes are in messages people have kept, so this form and the letters of the steps never change.
  */
@@ -71,10 +72,14 @@ object RoutineCode {
         return START + FORM + ":" + toLetters(bytes + checksum(bytes)) + END
     }
 
-    /** `C10|PasseCompose|246`: the kind and the amount, what narrows it, and its days. What is missing at the end is the usual. */
+    /**
+     * `C10|PasseCompose|246`: the kind and the amount, what narrows it, and its days. A lesson or text
+     * can have the date of its day after that, as an epoch day. What is missing at the end is the usual.
+     */
     private fun line(item: RoutineItem): String {
         val amount = if (item.kind.linked || item.kind.named) "" else item.target.toString()
-        return "${LETTERS.getValue(item.kind)}$amount|${item.of.orEmpty()}|${item.days?.let(::daysText).orEmpty()}".trimEnd('|')
+        val date = item.from?.takeIf { item.kind.named && it in DATES } ?: ""
+        return "${LETTERS.getValue(item.kind)}$amount|${item.of.orEmpty()}|${item.days?.let(::daysText).orEmpty()}|$date".trimEnd('|')
     }
 
     private fun daysText(days: Set<Int>) = days.sorted().joinToString("")
@@ -129,7 +134,8 @@ object RoutineCode {
         val parts = line.split('|')
         val kind = KINDS[parts[0].firstOrNull() ?: return null] ?: return null
         val of = parts.getOrNull(1)?.ifEmpty { null }
-        return RoutineItem(kind, parts[0].drop(1).toIntOrNull() ?: kind.suggested, of, parts.getOrNull(2)?.let(::daysOf)).sanitized()
+        val from = parts.getOrNull(3)?.toLongOrNull()?.takeIf { it in DATES }
+        return RoutineItem(kind, parts[0].drop(1).toIntOrNull() ?: kind.suggested, of, parts.getOrNull(2)?.let(::daysOf), from = from).sanitized()
     }
 
     private fun daysOf(text: String): Set<Int>? = text.mapNotNull { it.digitToIntOrNull() }.filter { it in 1..7 }.toSet().ifEmpty { null }
@@ -137,9 +143,12 @@ object RoutineCode {
     /** [text] with only what a code can be made of, so nothing that a program put into it is left. */
     private fun plain(text: String): String = text.filter { it in '0'..'9' || it in 'A'..'Z' || it in 'a'..'z' || it == ':' }
 
+    /** The epoch days that a code can hold, up to the year 2243. */
+    private val DATES = 0L..99_999L
+
     private const val CHECK_BYTES = 4
 
-    /** Twelve steps with the longest IDs come to under 1,200. */
+    /** Twelve steps with the longest IDs come to under 1,300. */
     private const val MAX_LENGTH = 4_000
 
     /** Reading a long code takes a moment, and a text made up to hold thousands mustn't stop the app. */

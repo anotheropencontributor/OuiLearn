@@ -318,6 +318,27 @@ class RoutinePagesTest {
         }
     }
 
+    /** The page of a message says when a lesson will come once the routine is used, and then it does. */
+    @Test
+    fun aLessonInAMessageKeepsItsDate() = withApp { app ->
+        val today = runBlocking { app.container.routine.now()!!.today }
+        val names = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+        val lesson = trip.items.last()
+        fun from(ahead: Int) = trip.copy(items = trip.items.dropLast(1) + lesson.copy(days = setOf(Routine.isoDayOf(today + ahead)), from = today + ahead))
+        for (ahead in listOf(2, -2)) {
+            val name = names[Routine.isoDayOf(today + ahead) - 1]
+            runDesktopComposeUiTest(width = 412, height = 1600) {
+                setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(from(ahead))), onLaunchHandled = {}) }
+                waitFor("Take the train")
+                assertEquals(ahead > 0, shows("From $name"))
+                click("Use this routine")
+                waitUntil { app.routine.items.lastOrNull()?.step == lesson.step }
+                assertEquals(today + maxOf(ahead, 0), app.routine.items.last().from)
+            }
+            runBlocking { app.container.settings.update { it.copy(routine = Routine(), savedRoutines = emptyList()) } }
+        }
+    }
+
     @Test
     fun aWidePageHasTheDaysInTheList() = withApp { app ->
         app.uses(trip)

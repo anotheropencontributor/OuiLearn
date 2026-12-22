@@ -349,6 +349,37 @@ class RoutinesTest {
         assertEquals(Routine.MAX_SAVED, settings.current().savedRoutines.size)
     }
 
+    /** "From Monday" in a message sent on a Friday, for whoever uses it that day, keeps it for later, or opens it late. */
+    @Test
+    fun aMessageSentBeforeTheWeekendIsForTheWeekAfter() = runBlocking {
+        while (Routine.isoDayOf(today()) != 5) ahead += DAY
+        val monday = today() + 3
+        val sent = Routine(name = "Week 4", items = listOf(RoutineItem(RoutineKind.NamedLesson, of = lesson.of, days = setOf(1), from = monday))).sentOn(today())
+        val read = (RoutineCode.read(RoutineCode.write(sent)) as SharedRoutine.Read).routine
+        suspend fun from() = settings.current().routine.items.single().from
+        val tracker = tracker()
+
+        routines.use(read)
+        assertEquals(emptyList<RoutineStep>(), left(tracker))
+        assertEquals(monday, from())
+        // Kept for later on the Friday and used on the Wednesday, it starts at once.
+        settings.update { it.copy(routine = Routine(), savedRoutines = emptyList()) }
+        assertTrue(routines.save(read))
+        ahead += 5 * DAY
+        routines.use(settings.current().savedRoutines.single())
+        assertEquals(listOf(lesson), left(tracker))
+        // So does the message itself, opened as late as the Sunday.
+        settings.update { it.copy(routine = Routine(), savedRoutines = emptyList()) }
+        ahead += 4 * DAY
+        routines.use(read)
+        assertEquals(listOf(lesson), left(tracker))
+        // The same message sent again with a new date waits for that one.
+        val again = read.copy(items = read.items.map { it.startingOn(1, today()) })
+        routines.use(Routine())
+        routines.use(again)
+        assertEquals(monday + 7, from())
+    }
+
     @Test
     fun aLessonWithADayWaitsInTheRoutineUntilThen() = runBlocking {
         // To a Monday, whatever day the test runs.

@@ -34,6 +34,8 @@ class RoutineCodeTest {
         ),
     )
 
+    private val dated = weeks.copy(items = weeks.items.map { if (it.kind == RoutineKind.NamedText) it.copy(from = 20_809) else it })
+
     /** What a code carries: the study settings and what belongs to the learner stay behind. */
     private fun Routine.sent() = plan().copy(items = items.map { if (it.kind.linked) it.copy(target = it.kind.suggested) else it.copy(again = false) }).sanitized()
 
@@ -44,6 +46,18 @@ class RoutineCodeTest {
     fun aCodeFromTheFirstVersionStillReads() {
         assertEquals(FIRST, RoutineCode.write(weeks))
         assertEquals(weeks.sent(), read(FIRST))
+        assertEquals(DATED, RoutineCode.write(dated))
+        assertEquals(dated.sent(), read(DATED))
+    }
+
+    /** Only a lesson or text with a day has a date, and anything else in its place is passed over. */
+    @Test
+    fun aDateThatIsNoneIsLeftOut() {
+        val text = RoutineItem(RoutineKind.NamedText, of = "candide", days = setOf(1))
+        for (odd in listOf("", "x", "-5", "100000", "99999999999999999999", "9223372036854775807")) assertEquals(listOf(text), read(encode("", "1", "x|candide|1|$odd")).items, odd)
+        assertEquals(listOf(text.copy(from = 20_808)), read(encode("", "1", "x|candide|1|20808|later")).items)
+        assertEquals(listOf(text.copy(days = null)), read(encode("", "1", "x|candide||20808")).items)
+        assertEquals(listOf(RoutineItem(RoutineKind.LeOuLa, 10)), read(encode("", "1", "G10|||20808")).items)
     }
 
     @Test
@@ -57,7 +71,7 @@ class RoutineCodeTest {
                     kind == RoutineKind.Conjugation && random.nextBoolean() -> VerbTense.entries.random(random).name
                     else -> null
                 }
-                RoutineItem(kind, random.nextInt(1, kind.maxTarget + 1), of, days(random).takeIf { random.nextBoolean() }, again = random.nextBoolean())
+                RoutineItem(kind, random.nextInt(1, kind.maxTarget + 1), of, days(random).takeIf { random.nextBoolean() }, again = random.nextBoolean(), from = random.nextLong(30_000).takeIf { random.nextBoolean() })
             }
             val routine = Routine(name = listOf(null, "Été", "A b").random(random), days = days(random), items = items).sanitized()
             assertEquals(routine.sent(), read("Hello,\n\n${RoutineCode.write(routine)}\nBye"))
@@ -194,6 +208,7 @@ class RoutineCodeTest {
     }
 
     private companion object {
+        const val DATED = "OuiLearn-routine:1:GIq3sGHRxdYZNLoXuSCOcEN4ORyIa9x7IcyYBPBFedZsg8bDVt4vaJrFEfaEEL6QjcCgBCr4q02tLAeyILyDR6rPorExBhZk08EX19h6wRTNqWcWTtmPuOzAD60RmgSg6MOmDfG9uuk4oaBAFclTUH4Oj5HIyzLdqVgsKp8:end"
         const val FIRST = "OuiLearn-routine:1:Ce6i6Pu80k6N66sY8KUlvSjvJltyVXYqp4AoKdeBddJ4v8z8wzqVYlBC4sh94uohWnM8ac6r9VeRX4JSR9HwGLTXKlSabgv4cQpglFHekwvXR54U6rigT4Hf0NqV9x5KmTimSLmFJkdo7SlRbFcZlaOZpDoHEAB:end"
     }
 }

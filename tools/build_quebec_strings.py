@@ -43,7 +43,7 @@ WORDS = [
     ("des bugs", "des bogues"),
     ("du bug", "du bogue"),
     ("Faire des courses", "Faire des commissions"),
-    ("des infos", "les nouvelles"),
+    ("des infos", "des nouvelles"),
 ]
 
 # A space may also be written as an escape (\u00a0) in the XML.

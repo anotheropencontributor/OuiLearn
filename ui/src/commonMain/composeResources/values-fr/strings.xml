@@ -699,7 +699,7 @@
     <string name="edit_type">Type</string>
     <string name="edit_gender_ask">Si c’est un nom, son genre</string>
     <string name="edit_gender_both">Les deux</string>
-    <string name="edit_gender_help">Avec un genre, la carte montre un ou une, et Le ou la ? peut vous interroger dessus.</string>
+    <string name="edit_gender_help">Si vous indiquez un genre, la carte montre un ou une, et « Le ou la ? » peut vous interroger sur ce nom.</string>
     <string name="edit_gender_shown">Sur la carte : %1$s</string>
     <string name="edit_more">Plus de détails</string>
     <string name="edit_level">Niveau</string>
@@ -708,7 +708,7 @@
     <string name="edit_example_fr">Phrase d’exemple (français)</string>
     <string name="edit_example_en">Traduction de l’exemple</string>
     <string name="edit_notes">Notes</string>
-    <string name="edit_discard_title">Abandonner les modifications ?</string>
+    <string name="edit_discard_title">Abandonner les modifications ?</string>
     <string name="edit_discard_body">Vos modifications de cette carte n’ont pas été enregistrées.</string>
     <string name="action_discard">Abandonner</string>
 
@@ -884,14 +884,14 @@
 
     <string name="settings_region_primary">Votre français</string>
     <string name="settings_show_other_region">Afficher les équivalents régionaux</string>
-    <string name="settings_show_other_region_help">Voir les équivalents québécois et français côte à côte sur chaque carte</string>
+    <string name="settings_show_other_region_help">Voir les équivalents du Québec et de France côte à côte sur chaque carte</string>
     <string name="settings_study_other_region">Étudier les cartes propres à l’autre région</string>
     <string name="settings_study_other_region_help">Inclure les mots et expressions propres à l’autre région. Sinon, ils restent dans Parcourir et les thèmes, marqués comme exclus, et vous pouvez inclure chacun depuis sa page.</string>
     <string name="settings_tts_unavailable">Les réglages de synthèse vocale ne sont pas disponibles sur cet appareil</string>
     <string name="settings_study">Étude</string>
     <string name="settings_directions">Sens des cartes</string>
     <string name="settings_stagger">Voir le français d’abord</string>
-    <string name="settings_stagger_help">La carte anglais → français d’un mot attend le lendemain de votre première rencontre avec le français</string>
+    <string name="settings_stagger_help">La carte anglais → français d’un mot n’arrive que le lendemain du jour où vous avez vu ce mot en français pour la première fois</string>
     <string name="settings_listening_cards">Cartes d’écoute</string>
     <string name="settings_listening_cards_help">Écoutez un mot ou une phrase déjà rencontrés, puis retrouvez leur sens, ou écrivez ce que vous entendez si vous répondez en tapant. La carte d’écoute d’un mot arrive un autre jour que sa première carte. Il faut une voix française sur l’appareil.</string>
     <string name="settings_answer_mode">Façon de répondre</string>
@@ -1217,7 +1217,7 @@
     <string name="topics_focused">Choisi</string>
     <string name="topics_study">S’entraîner</string>
     <string name="topics_practice_counts">Compter comme révisions</string>
-    <string name="topics_practice_counts_on">Vos réponses changent quand chaque mot revient en révision</string>
+    <string name="topics_practice_counts_on">Vos réponses décident du moment où chaque mot revient en révision</string>
     <string name="topics_free_note">Pratique libre : ne change pas vos révisions</string>
     <string name="topics_how">Comment ajouter ses mots à vos nouvelles cartes ?</string>
     <string name="topics_stop">Retirer ce thème</string>
@@ -1477,7 +1477,7 @@
     <string name="gender_verb_compounds_body">Ils sont masculins, quel que soit le nom après le verbe : le porte-monnaie (la monnaie), le lave-vaisselle (la vaisselle). La garde-robe fait exception.</string>
     <string name="gender_doubles">Un mot, deux genres</string>
     <string name="gender_doubles_body">Ces mots changent de sens selon leur genre.</string>
-    <string name="gender_elision">Devant une voyelle ou un h</string>
+    <string name="gender_elision">Devant une voyelle ou un h muet</string>
     <string name="gender_elision_body">Le et la deviennent tous les deux l’ (l’arbre, l’heure), ce qui cache le genre. Apprenez ces noms avec un ou une : un arbre, une heure.</string>
     <string name="gender_masculine">Masculin</string>
     <string name="gender_feminine">Féminin</string>
@@ -1581,7 +1581,7 @@
     <string name="grammar_builds_on">S’appuie sur</string>
     <string name="grammar_in_texts">Dans les textes</string>
     <string name="grammar_also">Aussi dans</string>
-    <string name="info_practice_body">Des questions sur un seul point à la fois : le genre des noms, les terminaisons des verbes, les erreurs fréquentes, les expressions, les mots de liaison et quoi dire dans une situation. Vous pouvez aussi écouter un texte entier. Quand une leçon terminée a de quoi s’entraîner, elle vient en premier.\n\nCes exercices sont en plus. Vos révisions et vos nouvelles cartes sont dans Aujourd’hui.</string>
+    <string name="info_practice_body">Des questions sur un seul point à la fois : le genre des noms, les terminaisons des verbes, les erreurs fréquentes, les expressions, les mots de liaison et quoi dire dans une situation. Vous pouvez aussi écouter un texte entier. Quand une leçon terminée propose un entraînement, il vient en premier.\n\nCes exercices sont en plus. Vos révisions et vos nouvelles cartes sont dans Aujourd’hui.</string>
     <string name="info_grammar_body">Tous les points de grammaire des leçons, à tous les niveaux. Chacun a une page avec ses leçons, celles sur lesquelles elles s’appuient, les erreurs fréquentes, de quoi s’entraîner et des phrases tirées des textes. Ouvrez une phrase pour lire la suite.</string>
     <string name="shortcut_study">Réviser</string>
     <string name="shortcut_study_long">Commencer à réviser</string>
@@ -1648,7 +1648,7 @@
     <string name="lesson_build_tap">Touchez les mots ci-dessous pour construire la phrase.</string>
     <string name="lesson_build_clear">Recommencer</string>
     <string name="lesson_new_best">Nouveau record</string>
-    <string name="lesson_not_done_yet">Quatre bonnes réponses sur cinq terminent la leçon.</string>
+    <string name="lesson_not_done_yet">Il faut quatre bonnes réponses sur cinq pour terminer la leçon.</string>
     <string name="lesson_next">Ensuite : %1$s</string>
     <string name="lesson_practise_step">S’entraîner : %1$s</string>
     <string name="lesson_practise_tense">S’entraîner : %1$s</string>
@@ -2002,7 +2002,7 @@
     </plurals>
     <string name="listen_to_text">Écouter un texte</string>
     <string name="listen_unfinished">Pas encore terminé</string>
-    <string name="listen_tap">Touchez un paragraphe pour l’écouter</string>
+    <string name="listen_tap">Touchez un paragraphe pour écouter à partir de là</string>
     <string name="listen_from_here">Écouter à partir d’ici</string>
     <string name="listen_whole">Écouter tout le texte</string>
     <string name="listen_slow">Lent</string>
@@ -2054,7 +2054,7 @@
     <string name="conj_form_added">Carte créée</string>
     <string name="conj_none_left">Plus de questions avec ces temps. Essayez-en d’autres.</string>
     <string name="info_conj_title">Conjugaison</string>
-    <string name="info_conj_body">Un entraînement aux formes des verbes, dans les temps de votre choix, avec les verbes de vos niveaux, les plus courants d’abord. Une série compte 10 ou 20 questions, ou continue jusqu’à ce que vous arrêtiez. Les questions manquées reviennent quelques questions plus loin. Une réponse tapée fausse est expliquée quand c’est possible : autre temps, autre sujet ou autre auxiliaire. En traduction, tous les sens de la fiche du verbe comptent, tout comme un autre verbe de même sens. Rien ici ne change vos révisions : ajoutez un verbe, ou l’une de ses formes, pour l’étudier en répétition espacée. Toutes les 20 bonnes réponses du premier coup rapportent une étoile.</string>
+    <string name="info_conj_body">Un entraînement aux formes des verbes, dans les temps de votre choix, avec les verbes de vos niveaux, les plus courants d’abord. Une série compte 10 ou 20 questions, ou continue jusqu’à ce que vous arrêtiez. Les questions ratées reviennent quelques questions plus loin. Une réponse tapée fausse est expliquée quand c’est possible : autre temps, autre sujet ou autre auxiliaire. En traduction, tous les sens de la fiche du verbe comptent, tout comme un autre verbe de même sens. Rien ici ne change vos révisions : ajoutez un verbe, ou l’une de ses formes, pour l’étudier en répétition espacée. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="tense_present_help">je parle · maintenant, ou en général</string>
     <string name="tense_passe_compose_help">j’ai parlé · une action passée et terminée</string>
     <string name="tense_imparfait_help">je parlais · une habitude ou un décor dans le passé</string>
@@ -2445,11 +2445,11 @@
     <string name="link_time">Situe dans le temps ou ordonne</string>
     <string name="link_conclusion">Résume ou conclut</string>
     <string name="link_rephrasing">Précise, reformule ou donne un exemple</string>
-    <string name="link_topic">Introduit ou change de sujet</string>
+    <string name="link_topic">Introduit un sujet ou en change</string>
     <string name="link_choice">Propose un choix</string>
-    <string name="info_expressions_body">Un entraînement sur les expressions de vos cartes, aux niveaux de votre choix. Une série demande ce que veut dire une expression, comment dire quelque chose en français, ou quelle expression complète un exemple. Les expressions comprennent les expressions idiomatiques, dont le sens n’est pas dans les mots (poser un lapin, ne pas venir au rendez-vous). Les expressions manquées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Toutes les 20 bonnes réponses du premier coup rapportent une étoile.</string>
-    <string name="info_constructions_body">Les constructions sont des structures de phrase avec une case à remplir, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Taper les trous entraîne les formes qu’elles demandent. Les questions manquées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Toutes les 20 bonnes réponses du premier coup rapportent une étoile.</string>
-    <string name="info_linking_body">Les mots de liaison relient les idées : donc annonce une conséquence, cependant une opposition, d’abord met les faits dans l’ordre. Une série demande ce que veut dire un mot de liaison, lequel convient à une phrase ou quel est son rôle, et les mauvais choix ne conviennent jamais aussi. Elle reprend les mots de liaison de vos cartes, les plus courants de la liste de mots et les petits mots appris dans les leçons. Les questions manquées reviennent à la fin de la série. Rien ici ne change vos révisions. Toutes les 20 bonnes réponses du premier coup rapportent une étoile.</string>
+    <string name="info_expressions_body">Un entraînement sur les expressions de vos cartes, aux niveaux de votre choix. Une série demande ce que veut dire une expression, comment dire quelque chose en français, ou quelle expression complète un exemple. Les expressions comprennent les expressions idiomatiques, dont le sens n’est pas dans les mots (poser un lapin, ne pas venir au rendez-vous). Les expressions que vous avez ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
+    <string name="info_constructions_body">Les constructions sont des structures de phrase avec une case à remplir, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Taper les mots manquants fait travailler les formes qu’elles demandent. Les questions ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
+    <string name="info_linking_body">Les mots de liaison relient les idées : donc annonce une conséquence, cependant une opposition, d’abord met les faits dans l’ordre. Une série demande ce que veut dire un mot de liaison, lequel convient à une phrase ou quel est son rôle, et aucun des mauvais choix ne pourrait convenir. Elle reprend les mots de liaison de vos cartes, les plus courants de la liste de mots et les petits mots appris dans les leçons. Les questions ratées reviennent à la fin de la série. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="settings_types_help">Les expressions comprennent les expressions idiomatiques. Les constructions sont des structures avec une case à remplir (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant).</string>
     <plurals name="phrase_count">
         <item quantity="one">%1$d expression</item>
@@ -2489,7 +2489,7 @@
     <string name="info_situations_body_click">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Cliquez sur une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
     <string name="info_reading_body_click">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient où vous en êtes. Écouter lit un texte à voix haute, un paragraphe à la fois. Cliquez sur un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>
-    <string name="listen_tap_click">Cliquez sur un paragraphe pour l’écouter</string>
+    <string name="listen_tap_click">Cliquez sur un paragraphe pour écouter à partir de là</string>
     <string name="listen_no_voice_help_click">Ajoutez-en une dans les réglages de l’ordinateur, ou installez eSpeak NG sous Linux, puis revenez. Tout le reste fonctionne sans elle.</string>
     <string name="settings_reminder_help_open">Seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="shortcuts_title">Raccourcis clavier</string>

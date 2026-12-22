@@ -13,7 +13,7 @@
     <string name="notes_take_title">Ajouter ces notes?</string>
     <string name="keep_text_title">Garder ce texte dans Mes notes?</string>
     <string name="entry_delete_title">Supprimer cette carte?</string>
-    <string name="edit_gender_help">Avec un genre, la carte montre un ou une, et Le ou la? peut vous interroger dessus.</string>
+    <string name="edit_gender_help">Si vous indiquez un genre, la carte montre un ou une, et « Le ou la? » peut vous interroger sur ce nom.</string>
     <string name="edit_discard_title">Abandonner les modifications?</string>
     <string name="progress_rule">Quand un mot est-il connu?</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil?</string>
@@ -23,7 +23,7 @@
     <string name="selfcheck_title">Pas sûr? Testez votre niveau</string>
     <string name="selfcheck_a2">Faire des commissions, demander mon chemin et tenir des conversations simples du quotidien</string>
     <string name="selfcheck_b1">Raconter ma fin de semaine et donner mon avis, même en cherchant mes mots</string>
-    <string name="selfcheck_b2">Comprendre l’essentiel d’un film ou les nouvelles, et défendre un point de vue face à un francophone</string>
+    <string name="selfcheck_b2">Comprendre l’essentiel d’un film ou des nouvelles, et défendre un point de vue face à un francophone</string>
     <string name="selfcheck_c1">Lire des romans et travailler en français; il me manque surtout des expressions et des nuances</string>
     <string name="selfcheck_step_prompt">Niveau %1$s (%2$d sur %3$d) · Pouvez-vous lire et dire ce genre de phrase à l’aise?</string>
     <string name="setup_level">Quel est votre niveau de français?</string>

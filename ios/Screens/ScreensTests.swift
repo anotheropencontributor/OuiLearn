@@ -71,7 +71,7 @@ final class ScreensTests: XCTestCase {
         shoot("today")
 
         // A page pushed on Today's stack, then back with the bar's back button.
-        if tap(labelStartingWith: "Topics") {
+        if tap(labelStartingWith: "Short text") {
             shoot("pushed")
             app.navigationBars.buttons.firstMatch.tap()
             sleep(2)
@@ -97,10 +97,9 @@ final class ScreensTests: XCTestCase {
             app.navigationBars.buttons.firstMatch.tap()
             sleep(2)
         }
-        // A phrase trainer, which also opens over the tabs.
-        if tap(labelStartingWith: "Expressions and idioms") {
-            sleep(2)
-            shoot("phrases")
+        // A trainer, which also opens over the tabs.
+        if tap(labelStartingWith: "Le or la?") {
+            shoot("trainer")
             app.navigationBars.buttons.firstMatch.tap()
             sleep(2)
         }
@@ -381,8 +380,9 @@ final class ScreensTests: XCTestCase {
         return practice.exists
     }
 
+    /** The button labelled [label], or [label] and its key: the simulator can count a keyboard as attached. */
     private func button(_ label: String) -> XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch
+        app.buttons.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", label, label + ", ")).firstMatch
     }
 
     /** Taps the button labelled [label] and waits for the screen to settle. */

@@ -17,7 +17,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /** Where the learner is in a text: its page, and the first paragraph in view on that page, both from 0. */
-data class ReadingPosition(val page: Int, val paragraph: Int = 0)
+data class ReadingPosition(val page: Int, val paragraph: Int = 0) : Comparable<ReadingPosition> {
+    /** The place further on in the text is the greater one. */
+    override fun compareTo(other: ReadingPosition): Int = compareValuesBy(this, other, { it.page }, { it.paragraph })
+}
 
 /**
  * Where the learner stopped in each text they started and on which day, so it opens there again and
@@ -35,13 +38,29 @@ class ReadingPositions(private val prefs: KeyValueStore, private val today: () -
     /** The texts read since the app started, the last one first, for telling apart those of one day. */
     private var latest = emptyList<String>()
 
+    /** The texts whose place was kept last by a page opened at one of their sentences. */
+    private var besides = emptySet<String>()
+
     fun of(id: String): ReadingPosition? = _current.value[id]
 
-    /** Saves where the learner is; the start of a text is the same as no position. */
-    fun save(id: String, position: ReadingPosition) {
+    /**
+     * Whether the text left at [position] on one page has been read on since on another, to a place
+     * further on or to its end. A page opened at a sentence doesn't count: going back from it returns
+     * to what was being read.
+     */
+    fun readOnSince(id: String, position: ReadingPosition): Boolean =
+        id !in besides && _current.value[id].let { it == null || it > position }
+
+    /**
+     * Saves where the learner is; the start of a text is the same as no position. [beside] is for a
+     * page opened at a sentence.
+     */
+    fun save(id: String, position: ReadingPosition, beside: Boolean = false) {
         if (id.isBlank() || id.any { it.isWhitespace() }) return
         val clean = ReadingPosition(position.page.coerceAtLeast(0), position.paragraph.coerceAtLeast(0))
-        if (clean == ReadingPosition(0, 0)) return forget(id)
+        if (clean == ReadingPosition(0, 0)) forget(id)
+        besides = if (beside) besides + id else besides - id
+        if (clean == ReadingPosition(0, 0)) return
         if (latest.firstOrNull() != id) latest = listOf(id) + (latest - id)
         val day = today()
         // Opening the text at the same place on another day is reading it again.
@@ -51,6 +70,7 @@ class ReadingPositions(private val prefs: KeyValueStore, private val today: () -
 
     /** Drops the position once the text is finished, or when the learner starts it again. */
     fun forget(id: String) {
+        besides = besides - id
         if (id in _current.value) write(_current.value - id, days - id)
     }
 

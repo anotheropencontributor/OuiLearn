@@ -58,7 +58,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -100,6 +99,7 @@ import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.ReadingPosition
+import app.ouilearn.data.ReadingPositions
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.components.AnswerChoice
@@ -202,6 +202,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -345,7 +346,6 @@ private fun ReadingPage(
     val following = heard?.quiet == false || toPlay
     // The page's own title has scrolled away.
     var titleGone by remember(id) { mutableStateOf(false) }
-    val followed by rememberUpdatedState(following)
     var english by rememberSaveable { mutableStateOf(false) }
     // New on each visit, so the answers to Did you understand? aren't in the same places every time.
     val visit by rememberSaveable(id) { mutableStateOf(Random.nextInt()) }
@@ -364,9 +364,18 @@ private fun ReadingPage(
     // Read to its end on this visit, a text is finished, also when the learner looks back up its last
     // page. Turning to another page or listening again reads on.
     var finished by rememberSaveable(id) { mutableStateOf(false) }
+    // The place this page kept last. The same text can be open in Learn and from Today, so the page may
+    // come back into view after the learner has read on in the other.
+    var kept by rememberSaveable(id) { mutableStateOf("") }
     fun keepPlace(at: ReadingPosition) {
-        if (reading && !finished && id !in container.activityProgress.totals.value.readingsDone) positions.save(id, at)
+        if (!reading || finished || id in container.activityProgress.totals.value.readingsDone) return
+        val here = "${at.page}:${at.paragraph}"
+        if (here == kept && positions.readOnSince(id, at)) return
+        kept = here
+        positions.save(id, at, beside = paragraph != null)
     }
+    // The place on the open page to go on from, after the learner has read on in the other.
+    var readOn by remember(id) { mutableStateOf<ReadingPosition?>(null) }
 
     // How many of the text's paragraphs have come into view, for the overview's bar.
     var reached by remember(id) { mutableStateOf(0) }
@@ -383,6 +392,15 @@ private fun ReadingPage(
     }
     val turning = rememberIsRecreated()
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (!turning()) vm.listening.pause() }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        val left = ReadingPositions.parse(kept)
+        val now = positions.of(id)
+        if (left != null && now != null && positions.readOnSince(id, left) && heard == null) {
+            readOn = now
+            restore = now.takeIf { it.page != page }
+            page = now.page
+        }
+    }
     BackHandler(enabled = heard != null) { vm.listening.close() }
 
     WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn)
@@ -437,6 +455,7 @@ private fun ReadingPage(
             page = to
             reading = true
             finished = false
+            kept = ""
             keepPlace(ReadingPosition(to))
         }
         // The list of the page in view, for Page Down and Page Up.
@@ -444,6 +463,7 @@ private fun ReadingPage(
         fun play(from: Int) {
             reading = true
             finished = false
+            kept = ""
             vm.listening.start(text.paragraphs.map { it.fr }, from)
         }
         LaunchedEffect(id) {
@@ -557,6 +577,11 @@ private fun ReadingPage(
                             snapshotFlow { cueList.firstVisibleItemIndex > 0 || cueList.firstVisibleItemScrollOffset > title }.collect { titleGone = it }
                         }
                     }
+                    LaunchedEffect(cueList, readOn) {
+                        val place = readOn?.takeIf { it.page == at } ?: return@LaunchedEffect
+                        cueList.scrollToItem(head + place.paragraph)
+                        readOn = null
+                    }
                     androidx.compose.runtime.LaunchedEffect(cueList) {
                         if (openAtEnd != at) return@LaunchedEffect
                         openAtEnd = null
@@ -569,15 +594,25 @@ private fun ReadingPage(
                         onDispose { remove() }
                     }
                     // The first paragraph in view, kept so the text opens there next time and Today can offer to go on with it.
-                    androidx.compose.runtime.LaunchedEffect(cueList, at) {
+                    // The list counts one as visible while only the gap under it is, and the text would open a paragraph earlier each time.
+                    // Once the voice has been followed, the place is where it stopped until the learner scrolls. Closing
+                    // its panel makes the page taller, which can move another paragraph to the top.
+                    var voiceLed by remember(cueList) { mutableStateOf(false) }
+                    androidx.compose.runtime.LaunchedEffect(cueList, at, following) {
+                        if (following) {
+                            voiceLed = true
+                            return@LaunchedEffect
+                        }
+                        if (voiceLed) repeat(2) { withFrameNanos { } }
                         snapshotFlow {
                             cueList.layoutInfo.visibleItemsInfo
-                                .firstOrNull { (it.key as? String)?.startsWith("p-") == true }
+                                .firstOrNull { (it.key as? String)?.startsWith("p-") == true && it.offset + it.size > 0 }
                                 ?.let { (it.key as String).removePrefix("p-").toInt() - onPage.firstParagraph }
                         }
                             .filterNotNull()
                             .distinctUntilChanged()
-                            .collect { if (!followed) keepPlace(ReadingPosition(at, it)) }
+                            .drop(if (voiceLed) 1 else 0)
+                            .collect { keepPlace(ReadingPosition(at, it)) }
                     }
                     androidx.compose.runtime.LaunchedEffect(cueList, at) {
                         snapshotFlow {

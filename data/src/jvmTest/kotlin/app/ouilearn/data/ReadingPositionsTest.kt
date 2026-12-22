@@ -15,7 +15,9 @@ import app.ouilearn.core.progress.IdTable
 import java.io.File
 import java.nio.file.Files
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ReadingPositionsTest {
@@ -41,6 +43,28 @@ class ReadingPositionsTest {
         positions.save("le-horla", ReadingPosition(3, 2))
         positions.forget("le-horla")
         assertNull(open().of("le-horla"))
+    }
+
+    @Test
+    fun aTextLeftOpenTellsWhetherItWasReadOnElsewhere() {
+        val positions = open()
+        val left = ReadingPosition(1, 4)
+        positions.save("la-parure", left)
+        assertFalse(positions.readOnSince("la-parure", left))
+        positions.save("la-parure", ReadingPosition(1, 2))
+        assertFalse(positions.readOnSince("la-parure", left))
+        positions.save("la-parure", ReadingPosition(2, 0))
+        assertTrue(positions.readOnSince("la-parure", left))
+        positions.forget("la-parure")
+        assertTrue(positions.readOnSince("la-parure", left))
+        // A look at one of its sentences doesn't move the page being read.
+        positions.save("la-parure", ReadingPosition(3, 1), beside = true)
+        assertFalse(positions.readOnSince("la-parure", left))
+        positions.save("la-parure", ReadingPosition(0, 0), beside = true)
+        assertFalse(positions.readOnSince("la-parure", left))
+        // Its end does, wherever it was reached.
+        positions.forget("la-parure")
+        assertTrue(positions.readOnSince("la-parure", left))
     }
 
     @Test

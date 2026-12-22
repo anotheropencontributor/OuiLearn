@@ -1120,7 +1120,7 @@
     <string name="tour_skip">Skip the tour</string>
     <string name="tour_done">Get started</string>
     <string name="tour_today_title">Your daily plan</string>
-    <string name="tour_today_body">Study puts your reviews and new cards in one session.\n\nAfter that come your routine, one lesson, text, or exercise to do next, and tiles for practice and your notes. Edit changes which tiles are there.</string>
+    <string name="tour_today_body">Study puts your reviews and new cards in one session.\n\nAfter that come your routine, one lesson, text, or exercise to do next, and tiles for practice and your notes. After your first days, Edit changes which tiles are there.</string>
     <string name="tour_grading_title">How to answer</string>
     <string name="tour_grading_body">Recall the answer, tap Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
     <string name="tour_learn_title">Lessons, reading, and practice</string>

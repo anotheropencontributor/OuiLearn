@@ -604,6 +604,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
     }
 
     private fun topics() {
+        click(Res.string.nav_browse)
+        waitFor(Res.string.browse_home_search)
         click(Res.string.topics_title)
         // A wide window has the first topic open beside the list, and no line above the list.
         compose.waitUntil(20_000) { exists(Res.string.topics_intro) || exists(Res.string.topics_practice_counts) }
@@ -620,6 +622,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             scrollCapture("topics", 3)
         }
         back()
+        click(Res.string.nav_today)
+        waitFor(Res.string.gender_title)
     }
 
     private fun learn() {

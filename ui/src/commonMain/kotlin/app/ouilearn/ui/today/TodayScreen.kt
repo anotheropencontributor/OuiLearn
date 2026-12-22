@@ -87,6 +87,7 @@ import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.tabPageBottom

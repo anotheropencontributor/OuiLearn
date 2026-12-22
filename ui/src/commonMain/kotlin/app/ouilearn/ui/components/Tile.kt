@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -166,6 +167,13 @@ internal val TILE_GAP = 10.dp
 private val TILE_ICON = 32.dp
 private val TILE_BAR = 4.dp
 
+/** Whether text is well above its usual size, by the app's setting or the device's. */
+@Composable
+internal fun largeText(): Boolean = with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() } > LARGE_LINE
+
+/** A line of a tile's name taller than this means large text. At the usual size it is 20 dp. */
+private val LARGE_LINE = 22.dp
+
 /** [bars] keeps the room of a bar in a tile without one, so that its line is level with those beside it. */
 @Composable
 private fun TileInGrid(tile: Tile, fit: TileFit, bars: Boolean, modifier: Modifier) {
@@ -187,7 +195,7 @@ private fun TileInGrid(tile: Tile, fit: TileFit, bars: Boolean, modifier: Modifi
                 modifier = Modifier.padding(top = Spacing.s),
             )
             Spacer(Modifier.weight(1f).heightIn(min = if (fit.nameLines == 1) 0.dp else 4.dp))
-            tile.line?.let { TileLine(tile, it, maxLines = 1) }
+            tile.line?.let { TileLine(tile, it, maxLines = if (fit.nameLines == 1 && largeText()) 2 else 1) }
             if (bars) StartedBar(tile.progress, Modifier.padding(top = Spacing.s), chosen = tile.chosen != null)
         }
     }

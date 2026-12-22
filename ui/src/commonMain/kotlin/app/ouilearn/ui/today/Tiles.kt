@@ -69,7 +69,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
@@ -97,6 +96,7 @@ import app.ouilearn.ui.components.TileInRow
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.inWords
 import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.tenseLabel
@@ -538,13 +538,6 @@ private fun BoardTile(
 }
 
 private const val PHONE_COLUMNS = 2
-
-/** Whether text is well above its usual size, by the app's setting or the device's. */
-@Composable
-internal fun largeText(): Boolean = with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() } > LARGE_LINE
-
-/** A line of a tile's name taller than this means large text. At the usual size it is 20 dp. */
-private val LARGE_LINE = 22.dp
 
 private const val SHAKES = 2
 private const val SHAKE = 1.2f

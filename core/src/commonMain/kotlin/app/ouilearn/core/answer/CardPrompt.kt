@@ -43,15 +43,26 @@ object CardPrompt {
         val said = meanings.flatMap { m -> tokens(m.replace(BRACKET, " ")).map { it.text } }
         val answers = words.filterNot { it.size == 1 && it.single() in said }
         val single = answers.filter { it.size == 1 }.flatMapTo(mutableSetOf()) { (word) ->
-            val forms = if (entry.pos.orEmpty().startsWith("verbe")) FrenchConjugator.wordForms(word) else inflections(word, "adjectif") + (word + "x")
+            val forms = if (entry.pos.orEmpty().startsWith("verbe")) FrenchConjugator.wordForms(word) else inflections(word, "adjectif") + feminines(word) + (word + "x")
             listOf(word) + forms.filterNot { it in said || it.removeSuffix("s") in said }
         }
         val phrases = answers.filter { it.size > 1 }
-        return meanings.map { m -> BRACKET.replace(m) { without(it.value, single, phrases) } }
+        return meanings.map { m -> BRACKET.replace(m) { without(it.value, single, phrases, said.toSet()) } }
     }
 
-    private fun without(text: String, single: Set<String>, phrases: List<List<String>>): String {
-        fun isAnswer(word: String) = word in single || uninflected(word).any { it.first in single }
+    /** « porteuse », « rondelette » and « franche », which [inflections] doesn't make. */
+    private fun feminines(word: String): List<String> = when {
+        word.endsWith("eur") -> word.dropLast(1) + "se"
+        word.endsWith("et") -> word + "te"
+        word.endsWith("c") -> word + "he"
+        else -> null
+    }?.let { listOf(it, it + "s") }.orEmpty()
+
+    /** [text] without the answer. [said] is what the card says outside its brackets. */
+    private fun without(text: String, single: Set<String>, phrases: List<List<String>>, said: Set<String>): String {
+        // "Native" looks like a form of « natif », but in "locuteur natif: native speaker" it is English.
+        fun isEnglish(word: String, at: Int) = word in said && text.lastIndexOf(':', at) > text.lastIndexOfAny(charArrayOf(',', ';'), at)
+        fun isAnswer(word: String, at: Int) = word in single || !isEnglish(word, at) && uninflected(word).any { it.first in single }
         val all = tokens(text)
         val out = StringBuilder()
         var from = 0
@@ -68,12 +79,12 @@ object CardPrompt {
             }
             when {
                 phrase != null -> leaveOut(token.start, all[i + phrase.size - 1].end)
-                isAnswer(token.text) -> leaveOut(token.start, token.end)
+                isAnswer(token.text, token.start) -> leaveOut(token.start, token.end)
                 // « loup-garou » for « garou ».
                 '-' in token.text -> {
                     var start = token.start
                     for (part in token.text.split('-')) {
-                        if (isAnswer(part)) leaveOut(start, start + part.length)
+                        if (isAnswer(part, start)) leaveOut(start, start + part.length)
                         start += part.length + 1
                     }
                 }

@@ -39,6 +39,19 @@ class CardPromptTest {
     }
 
     @Test
+    fun aFeminineIsLeftOutToo() {
+        assertEquals(listOf("promising, buoyant (of a market)", "(mère …) surrogate mother"), asked("porteur", "adjectif"))
+        assertEquals(listOf("plump, chubby", "(une somme …) a tidy sum"), asked("rondelet", "adjectif"))
+        assertEquals(listOf("frank, honest", "free (zone …)"), asked("franc", "adjectif"))
+    }
+
+    @Test
+    fun englishThatLooksLikeAFormStays() {
+        assertEquals("native (… de: born in, locuteur …: native speaker)", asked("natif", "adjectif").first())
+        assertEquals("working (la population …: the working population)", asked("actif", "adjectif").last())
+    }
+
+    @Test
     fun bracketsWithoutTheWordStay() {
         assertEquals(listOf("dollar (in Québec, the Canadian dollar)"), asked("dollar", "nom"))
         assertEquals(listOf("to undermine, to wear down", "to mine (to lay mines in)"), asked("miner", "verbe"))

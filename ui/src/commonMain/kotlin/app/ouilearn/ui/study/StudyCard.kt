@@ -554,7 +554,7 @@ private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         // The first meanings only: a list that runs to a watering can's nozzle makes a guessing game.
         // The rest are on the back with the answer.
-        val asked = if (revealed) entry.en.take(PROMPT_GLOSSES) else CardPrompt.meanings(entry, PROMPT_GLOSSES)
+        val asked = if (revealed) entry.en.take(PROMPT_GLOSSES) else remember(entry) { CardPrompt.meanings(entry, PROMPT_GLOSSES) }
         Text(
             asked.joinToString("; ") { en(it) },
             style = style.copy(

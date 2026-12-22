@@ -125,7 +125,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 3. New cards, up to what is left of the daily allowance, spread evenly between the reviews.
    - **Pause new cards while reviews are waiting** (`pauseNewWhenBehind`) is on by default. With it on, there are no new cards on a day when more review words are due than the review limit leaves room for (`StudyRepository.observeBehind`). A backlog then shrinks instead of growing. Today's count follows the same rule and says why. A session started from the Topics screen still gets its new cards.
    - A word isn't introduced if its other direction is already in the session, or was introduced or reviewed earlier that day.
-   - When both directions are studied, new cards take turns: a word already met in the other direction, then a word not met yet. A learner with one new card a day still gets on to new words.
+   - When both directions are studied, new cards take turns: a word already met in the other direction, then a word not met yet. Neither waits behind a long list of the other, in either order of new cards. With one new card a day, each gets a day in turn.
    - Only a card seen for the first time counts against the allowance. A word sorted as Not sure or I know it was never introduced, so its later reviews don't use up new cards.
    - If **Mix easier words into new cards** is on, up to `easierPerDay` of those slots go to unsorted easier words. These come from the same pool as the sorting screen, in the same order. One answered Again gets a priority, so its card in the other direction follows (Undo takes that back too).
 

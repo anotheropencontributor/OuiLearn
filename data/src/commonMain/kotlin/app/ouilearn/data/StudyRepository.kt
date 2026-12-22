@@ -176,6 +176,10 @@ class StudyRepository(private val db: OuiDatabase) {
         // Yesterday's words come back in the other direction ahead of every word not met yet, so on
         // their own they would leave some days with hardly a new word. Each direction gets its turn.
         val takesTurns = settings.staggerDirections && settings.directions == StudyDirections.Both
+        // With fewer new cards than directions, a word not met yet opens some of the days instead, or the
+        // hundreds of words that come back after moving up a level would take every one of them.
+        val unmetOpens = freshLeft < directions.size && day.dayNumber(now) % directions.size == 0L
+        val turnsForMet = if (unmetOpens) freshLeft - 1 else (freshLeft * (directions.size - 1) + directions.size - 1) / directions.size
         var started: Map<String, Started>? = null
         suspend fun freshPart(only: String?, part: Int): List<CardEntity> {
             val limit = freshLeft * 2 + easierIds.size * 2 + busy.size
@@ -207,7 +211,11 @@ class StudyRepository(private val db: OuiDatabase) {
             // the query in the same way.
             val allMet = takesTurns && rows.size >= limit && rows.count { it.direction == Direction.Recognition } < freshLeft
             val unmet = if (allMet) read(settings.lessonCards, listOf(Direction.Recognition.name)) else emptyList()
-            return (rows + words + unmet).filter { it.entryId !in easierIds && it.entryId !in busy }.distinctBy { it.entryId }
+            // The other way round, words already met can sit far behind a long list of words asked for, and
+            // anywhere in a random order.
+            val metShort = takesTurns && rows.size >= limit && rows.count { it.direction != Direction.Recognition } < turnsForMet
+            val met = if (metShort) read(sentences = false, directions - Direction.Recognition.name) else emptyList()
+            return (rows + words + unmet + met).filter { it.entryId !in easierIds && it.entryId !in busy }.distinctBy { it.entryId }
         }
         // In random order each level is shuffled as a whole. Otherwise the frequency words and the
         // expressions and idioms are read apart, each in its own order, and mixed level by level.
@@ -235,7 +243,7 @@ class StudyRepository(private val db: OuiDatabase) {
         fun inTurns(cards: List<CardEntity>): List<CardEntity> {
             if (!takesTurns) return cards
             val (unmet, met) = cards.partition { it.direction == Direction.Recognition }
-            return takeTurns(unmet, met, metForEach = directions.size - 1)
+            return takeTurns(unmet, met, metForEach = directions.size - 1, unmetOpens)
         }
         val usual = if (freshLeft == 0) emptyList() else inTurns(freshCards(topic))
         // Words the learner added on purpose come first, as the sheet that adds them says, ahead of
@@ -252,7 +260,6 @@ class StudyRepository(private val db: OuiDatabase) {
         var sentencesTaken = 0
         // A word asked for comes back in its other direction in turn with new ones, like any other. Moving
         // up a level asks for hundreds of these at once, so they get their turns and no more.
-        val turnsForMet = (freshLeft * (directions.size - 1) + directions.size - 1) / directions.size
         var metTaken = 0
         val asked = if (topic != null) emptyList() else usual
             .filter { it.priority > 0 }
@@ -268,7 +275,9 @@ class StudyRepository(private val db: OuiDatabase) {
                 .take(freshLeft - asked.size)
         }
         val held = sentenceIds - askedIds
-        val fresh = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }.take(freshLeft)
+        val chosen = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }.take(freshLeft)
+        // Those that come back go between the others, so a learner who stops halfway meets new words too.
+        val fresh = if (asked.any { it.direction != Direction.Recognition && it.entryId !in sentenceIds }) inTurns(chosen) else chosen
 
         return Session(learning + interleave(reviews, interleave(fresh, easier)), easierIds)
     }
@@ -367,10 +376,11 @@ class StudyRepository(private val db: OuiDatabase) {
 
     /**
      * [metForEach] of [met], then one of [unmet], and so on; when one list runs out, the rest of the
-     * other. Words already met open, so with a single new card a day they still get their other direction.
+     * other. Words already met open, unless [unmetOpens].
      */
-    private fun takeTurns(unmet: List<CardEntity>, met: List<CardEntity>, metForEach: Int): List<CardEntity> {
+    private fun takeTurns(unmet: List<CardEntity>, met: List<CardEntity>, metForEach: Int, unmetOpens: Boolean): List<CardEntity> {
         if (unmet.isEmpty() || met.isEmpty()) return unmet + met
+        if (unmetOpens) return unmet.take(1) + takeTurns(unmet.drop(1), met, metForEach, unmetOpens = false)
         val out = ArrayList<CardEntity>(unmet.size + met.size)
         var m = 0
         for (card in unmet) {

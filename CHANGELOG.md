@@ -46,6 +46,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - On a phone, a lesson you haven't practised yet has its **Practise** button at the end, after the explanations and before the links to go further. Once you've practised it, the button is at the top too.
 - A study session ends on the new words you met and the ones that slipped. Tap one to open its page.
 - On a phone, the study card has one line above it: how far you are, Undo, and the ⋮ menu. The menu now holds the choice between all cards, reviews, and new cards, and **Type the answers**. A word you have never studied says **New word**, and what it means is centred under it. A card from English to French no longer repeats the meanings it asked with.
+- With new cards in random order, a word you've met comes back from English to French within a few days, as in the usual order. Most waited for weeks.
 - A lesson's links to situations, mistakes, and other practice come after its practice button.
 - At the largest text sizes, a long word on a card no longer breaks before its last letter.
 - Each mark has one name: **I know it** (was Mastered), **Not sure** (was Shaky), and **Ignored**, with **Don't show again** as the action. Sorting easier words uses the same names, and **Fill in the gaps** on Today is now called **Easier words**, like the page it opens. Your marks stay as they were.

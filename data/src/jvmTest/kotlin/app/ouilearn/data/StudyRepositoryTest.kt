@@ -393,21 +393,20 @@ class StudyRepositoryTest {
 
     @Test
     fun newWordsAndOtherDirectionsShareTheDay() = runBlocking {
-        suspend fun fresh(perDay: Int) = repo.buildQueue(settings.copy(newPerDay = perDay), now = noon + day)
+        suspend fun fresh(perDay: Int, now: Long = noon + day) = repo.buildQueue(settings.copy(newPerDay = perDay), now = now)
             .filter { it.state == CardState.New }.groupingBy { it.direction }.eachCount()
         (1..8).forEach {
             db.cards().upsert(card("w$it", Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
         }
         assertEquals(mapOf(Direction.Production to 3, Direction.Recognition to 3), fresh(6))
-        assertEquals("yesterday's words aren't left behind", mapOf(Direction.Production to 1), fresh(1))
+        val oneADay = listOf(fresh(1), fresh(1, noon + 2 * day))
+        assertEquals("one a day goes to each in turn", setOf(mapOf(Direction.Production to 1), mapOf(Direction.Recognition to 1)), oneADay.toSet())
         // With few words to come back, the day fills up with new ones.
         assertEquals(mapOf(Direction.Production to 8, Direction.Recognition to 12), fresh(20))
     }
 
     @Test
     fun aWordAskedForKeepsItsOtherDirectionWhileOthersWait() = runBlocking {
-        suspend fun startYesterday(id: String) =
-            db.cards().upsert(card(id, Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
         suspend fun fresh(settings: Settings) = repo.buildQueue(settings, now = noon + day).filter { it.state == CardState.New }.map { it.entryId to it.direction }
         installFrequency(words("f", Level.A2, 20))
         // A long list ticked on the easier words page, of which two were met yesterday.
@@ -433,6 +432,31 @@ class StudyRepositoryTest {
     }
 
     @Test
+    fun aWordMetFarDownALongListComesBackToo() = runBlocking {
+        installFrequency(words("f", Level.A2, 60))
+        repo.prioritiseAll((1..60).map { "f$it" })
+        startYesterday("f58")
+        startYesterday("f59")
+        for (order in NewCardOrder.entries) {
+            val queue = repo.buildQueue(settings.copy(newPerDay = 6, newCardOrder = order), now = noon + day).filter { it.state == CardState.New }
+            assertEquals("$order", setOf("f58", "f59"), queue.filter { it.direction == Direction.Production }.map { it.entryId }.toSet())
+            assertEquals("$order", 4, queue.count { it.direction == Direction.Recognition })
+        }
+    }
+
+    @Test
+    fun wordsComingBackAfterMovingUpGoBetweenTheNewOnes() = runBlocking {
+        installFrequency(words("b", Level.B1, 20))
+        (1..20).forEach { startYesterday("w$it") }
+        repo.levelChanged(Level.A2, Level.B1)
+        val b1 = settings.copy(startLevel = Level.B1, newPerDay = 6, mixEasierWords = false)
+        val (met, unmet) = Direction.Production to Direction.Recognition
+        assertEquals(listOf(met, unmet, met, unmet, met, unmet), repo.buildQueue(b1, now = noon + day).filter { it.state == CardState.New }.map { it.direction })
+        val oneADay = listOf(1, 2).map { repo.buildQueue(b1.copy(newPerDay = 1), now = noon + it * day).single { card -> card.state == CardState.New }.direction }
+        assertEquals(setOf(met, unmet), oneADay.toSet())
+    }
+
+    @Test
     fun wordsStartedBeforeMovingUpKeepTheirOtherDirection() = runBlocking {
         installFrequency(words("b", Level.B1, 20))
         db.cards().upsert(card("w1", Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
@@ -447,6 +471,10 @@ class StudyRepositoryTest {
     }
 
     private suspend fun card(id: String, direction: Direction) = db.cards().forEntry(id).first { it.direction == direction }
+
+    /** Met on the day before `noon + day`, and not due again for a while. */
+    private suspend fun startYesterday(id: String) =
+        db.cards().upsert(card(id, Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
 
     private suspend fun makeReview(id: String, direction: Direction, due: Long, state: CardState = CardState.Review) =
         db.cards().upsert(card(id, direction).copy(state = state, stability = 5.0, difficulty = 5.0, due = due, lastReview = due - 86_400_000L, reps = 3, introducedAt = 1L))

@@ -85,6 +85,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.data.db.Flag
@@ -288,6 +289,8 @@ private fun StudyPage(
                         }
                     }
                     val mix = state.settings.mixEasierWords
+                    // Nothing is easier than the first level.
+                    val mixShown = topic == null && !state.practice && state.settings.startLevel > Level.A1
                     val sessions = if (switchShown && fewButtons) {
                         studyModes(counts).map { (option, label, count) ->
                             SessionChoice(stringResource(label) + " · " + grouped(count), option == mode, count > 0 || option == mode) { if (option != mode) onStudyMode(option, false) }
@@ -304,7 +307,7 @@ private fun StudyPage(
                         add(NativeBarButton(stringResource(Res.string.flag_shaky_action), "exclamationmark.triangle", !state.saving, false, { vm.flag(Flag.Shaky) }))
                         add(NativeBarButton(stringResource(Res.string.flag_ignored_action), "eye.slash", !state.saving, false, { vm.flag(Flag.Ignored) }))
                         add(NativeBarButton(stringResource(Res.string.action_open_entry), "book", true, false, { state.entry?.let { onOpenEntry(it.id) } }))
-                        if (topic == null && !state.practice) {
+                        if (mixShown) {
                             add(NativeBarButton(stringResource(Res.string.settings_mix_easier), "", true, mix, { vm.setMixEasier(!mix) }))
                         }
                         if (fewButtons && reports && state.entry != null) {
@@ -339,10 +342,10 @@ private fun StudyPage(
                                 if (fewButtons) {
                                     MenuCheck(stringResource(Res.string.study_type_answers), state.typing) { menuOpen = false; vm.setTyping(!state.typing) }
                                 }
-                                if (topic == null && !state.practice) {
+                                if (mixShown) {
                                     MenuCheck(stringResource(Res.string.settings_mix_easier), mix) { menuOpen = false; vm.setMixEasier(!mix) }
                                 }
-                                if (fewButtons || topic == null && !state.practice) HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
+                                if (fewButtons || mixShown) HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
                                 listOf(Res.string.flag_mastered_action to Flag.Mastered, Res.string.flag_shaky_action to Flag.Shaky, Res.string.flag_ignored_action to Flag.Ignored).forEach { (label, flag) ->
                                     DropdownMenuItem(text = { Text(stringResource(label)) }, enabled = !state.saving, onClick = { menuOpen = false; vm.flag(flag) })
                                 }

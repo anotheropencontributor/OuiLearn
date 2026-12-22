@@ -62,7 +62,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.KnownLevel
+import app.ouilearn.data.Offer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.Sort
@@ -196,9 +199,16 @@ class PickWordsViewModel(
             Sort.Unsure -> study.setFlagAll(ids, Flag.Shaky, settings)
         }
         triageHistory.pushAll(ids, sort)
+        if (sort == Sort.Familiar) offerAnswered(true)
         val done = ids.toSet()
         _state.update { s -> s.copy(words = s.words.filter { it.id !in done }, selected = s.selected - done) }
         return PickBatch(ids, sort)
+    }
+
+    /** The words left unticked are the ones to learn, so the offer that opened this list isn't made again for them. */
+    private suspend fun offerAnswered(answered: Boolean) {
+        val key = known?.let { Offer.KnownWords(KnownLevel(Level.valueOf(it), left = 0)).key } ?: return
+        settingsRepo.update { it.copy(declinedOffers = if (answered) it.declinedOffers + key else it.declinedOffers - key) }
     }
 
     /** Puts a batch back to new, skipping any word studied since. */
@@ -210,6 +220,7 @@ class PickWordsViewModel(
                 withContext(NonCancellable) {
                     val undoneIds = study.undoSort(batch.ids, batch.sort)
                     if (undoneIds.isNotEmpty()) triageHistory.remove(undoneIds, batch.sort)
+                    if (batch.sort == Sort.Familiar) offerAnswered(false)
                 }
                 load()
             } finally {

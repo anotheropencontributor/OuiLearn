@@ -65,7 +65,7 @@ data class KnownLevel(val level: Level, val left: Int)
 
 /** Something the app suggests once, when the learner's progress calls for it. */
 sealed interface Offer {
-    /** Kept in [Settings.declinedOffers] when the learner says no. Stored, so never change how one is written. */
+    /** Kept in [Settings.declinedOffers] when the learner says no, or has marked the words they know. Stored, so never change how one is written. */
     val key: String
 
     data class HigherLevel(val next: NextLevel) : Offer {

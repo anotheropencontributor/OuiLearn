@@ -3080,6 +3080,211 @@
    }
   },
   {
+   "id": "a2-plans",
+   "level": "A1",
+   "title": "Talk about your plans",
+   "title_fr": "Parler de ses projets",
+   "goal": "Say what you're going to do with the near future.",
+   "goal_fr": "Dire ce qu'on va faire avec le futur proche.",
+   "tip": "« Aller » + infinitive is the most common way to talk about the future in speech: « je vais partir », « on va voir ». It works for plans and for things that are about to happen. The negative goes around « aller »: « je ne vais pas venir ».",
+   "words": [
+    "lx-aller-verb",
+    "lx-partir-verb",
+    "lx-projet-noun",
+    "lx-bientot-adv",
+    "lx-annee-noun",
+    "lx-prochain-adj"
+   ],
+   "phrases": [
+    {
+     "fr": "Je vais partir en vacances en août.",
+     "en": "I'm going on holiday in August."
+    },
+    {
+     "fr": "On va acheter une maison.",
+     "en": "We're going to buy a house."
+    },
+    {
+     "fr": "Qu'est-ce que tu vas faire ce soir ?",
+     "en": "What are you going to do tonight?"
+    },
+    {
+     "fr": "Je ne vais pas venir demain.",
+     "en": "I'm not going to come tomorrow."
+    },
+    {
+     "fr": "Attention, tu vas tomber !",
+     "en": "Careful, you're going to fall!"
+    },
+    {
+     "fr": "Elle va commencer un nouveau travail.",
+     "en": "She's going to start a new job."
+    }
+   ],
+   "sections": [
+    {
+     "title": "What you've just done",
+     "title_fr": "Venir de + infinitif",
+     "text": "« Venir de » + infinitive says something has just happened: « je viens de manger ».",
+     "examples": [
+      {
+       "fr": "Je viens d'arriver.",
+       "en": "I've just arrived."
+      },
+      {
+       "fr": "Elle vient de partir.",
+       "en": "She's just left."
+      },
+      {
+       "fr": "Le film vient de commencer.",
+       "en": "The film has just started."
+      },
+      {
+       "fr": "Nous venons de manger.",
+       "en": "We've just eaten."
+      }
+     ]
+    },
+    {
+     "title": "What you'd like to do",
+     "title_fr": "Envies et espoirs",
+     "text": "« Je voudrais », « j'aimerais » and « j'espère » + infinitive talk about things you'd like to do but haven't planned yet.",
+     "examples": [
+      {
+       "fr": "Je voudrais apprendre l'espagnol.",
+       "en": "I'd like to learn Spanish."
+      },
+      {
+       "fr": "J'aimerais changer de travail.",
+       "en": "I'd like to change jobs."
+      },
+      {
+       "fr": "J'espère partir au Québec l'année prochaine.",
+       "en": "I hope to go to Québec next year."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Nadia",
+     "fr": "Qu'est-ce que tu vas faire cet été ?",
+     "en": "What are you going to do this summer?"
+    },
+    {
+     "speaker": "Paul",
+     "fr": "Je vais apprendre à faire du surf en Bretagne.",
+     "en": "I'm going to learn to surf in Brittany."
+    },
+    {
+     "speaker": "Nadia",
+     "fr": "Génial ! Tu vas y aller seul ?",
+     "en": "Great! Are you going alone?"
+    },
+    {
+     "speaker": "Paul",
+     "fr": "Non, mes cousins vont venir avec moi.",
+     "en": "No, my cousins are going to come with me."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Nous ___ voyager au Maroc.",
+     "en": "We're going to travel to Morocco.",
+     "choices": [
+      "allons",
+      "avons",
+      "sommes"
+     ],
+     "answer": "allons",
+     "why": "The near future is « aller » + infinitive: nous allons voyager."
+    },
+    {
+     "type": "gap",
+     "fr": "Je ne vais ___ sortir ce soir.",
+     "en": "I'm not going to go out tonight.",
+     "choices": [
+      "pas",
+      "rien",
+      "non"
+     ],
+     "answer": "pas",
+     "why": "The negative goes around « aller »: je ne vais pas sortir."
+    },
+    {
+     "type": "gap",
+     "fr": "Il ___ pleuvoir cet après-midi.",
+     "en": "It's going to rain this afternoon.",
+     "choices": [
+      "va",
+      "fait",
+      "vient"
+     ],
+     "answer": "va",
+     "why": "« Il va pleuvoir » is the near future of « pleuvoir »."
+    },
+    {
+     "type": "reply",
+     "line": "Qu'est-ce que tu vas faire demain ?",
+     "line_en": "What are you going to do tomorrow?",
+     "choices": [
+      "Je vais voir mes parents.",
+      "J'ai vu mes parents.",
+      "Je vois mes parents hier."
+     ],
+     "answer": "Je vais voir mes parents.",
+     "en": "I'm going to see my parents.",
+     "why": "The question is about tomorrow, so you use the future."
+    },
+    {
+     "type": "build",
+     "en": "What are you going to do tonight?",
+     "answer": "Qu'est-ce que tu vas faire ce soir ?",
+     "extra": [
+      "fais"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "We're going to buy a house.",
+     "answer": "On va acheter une maison.",
+     "extra": [
+      "acheté"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "I'm going to start a new job.",
+     "answer": "Je vais commencer un nouveau travail.",
+     "accept": [
+      "Je vais commencer un nouvel emploi.",
+      "Je vais commencer un nouveau boulot."
+     ]
+    }
+   ],
+   "situations": [
+    "promise",
+    "purpose"
+   ],
+   "mistakes": [
+    "eventuellement",
+    "agenda"
+   ],
+   "after": [
+    "a1-verbs"
+   ],
+   "practice": {
+    "tenses": [
+     "FuturProche",
+     "PasseRecent"
+    ]
+   },
+   "teaches": [
+    "venir de"
+   ]
+  },
+  {
    "id": "a1-understand",
    "level": "A1",
    "title": "When you don't understand",
@@ -4615,6 +4820,233 @@
    "practice": {
     "gender": true
    }
+  },
+  {
+   "id": "a2-possessives",
+   "level": "A1",
+   "title": "Say whose it is",
+   "title_fr": "Dire à qui c'est",
+   "goal": "Use mon, ma, mes and ce, cette, ces correctly.",
+   "goal_fr": "Employer correctement mon, ma, mes et ce, cette, ces.",
+   "tip": "Possessives agree with the thing owned, not with the owner: « sa mère » is his mother or her mother. Before a feminine word starting with a vowel, use « mon, ton, son » to make it easier to say: « mon amie ». « Ce » becomes « cet » before a masculine word starting with a vowel sound: « cet hôtel ». Add « -ci » or « -là » to the noun to say this one or that one: « ce livre-là ».",
+   "words": [
+    "lx-frere-noun",
+    "lx-soeur-noun",
+    "lx-ami-noun",
+    "lx-hotel-noun",
+    "lx-appartement-noun",
+    "lx-voiture-noun",
+    "lx-velo-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "C'est mon frère et ma sœur.",
+     "en": "This is my brother and my sister."
+    },
+    {
+     "fr": "Paul est avec sa mère.",
+     "en": "Paul is with his mother.",
+     "note": "Sa agrees with mère, not with Paul."
+    },
+    {
+     "fr": "Je te présente mon amie Julie.",
+     "en": "This is my friend Julie.",
+     "note": "Mon before a vowel, even for a woman."
+    },
+    {
+     "fr": "Ces chaussures sont trop petites.",
+     "en": "These shoes are too small."
+    },
+    {
+     "fr": "Cet hôtel est près de la gare.",
+     "en": "This hotel is near the station."
+    },
+    {
+     "fr": "Vous avez votre billet ?",
+     "en": "Have you got your ticket?"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Whose is it?",
+     "title_fr": "C'est à qui ?",
+     "text": "To ask who something belongs to, say « c'est à qui ? ». Answer with « à » and a name or a pronoun: à moi, à toi, à lui, à elle, à nous, à vous, à eux. French has no 's: « le vélo de Marc ».",
+     "examples": [
+      {
+       "fr": "Ce stylo est à toi ?",
+       "en": "Is this pen yours?"
+      },
+      {
+       "fr": "Non, il est à elle.",
+       "en": "No, it's hers."
+      },
+      {
+       "fr": "C'est le vélo de mon père.",
+       "en": "It's my father's bike."
+      }
+     ]
+    },
+    {
+     "title": "Our, your, their",
+     "title_fr": "Notre, votre, leur",
+     "text": "For one thing: notre, votre, leur. For several: nos, vos, leurs. « Leur » takes an s only when the things are plural.",
+     "examples": [
+      {
+       "fr": "Notre appartement est petit.",
+       "en": "Our flat is small."
+      },
+      {
+       "fr": "Vos enfants sont adorables.",
+       "en": "Your children are lovely."
+      },
+      {
+       "fr": "Ils ont vendu leur voiture et leurs vélos.",
+       "en": "They sold their car and their bikes."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Hôte",
+     "fr": "C'est à qui, cette écharpe ?",
+     "en": "Whose scarf is this?"
+    },
+    {
+     "speaker": "Lucie",
+     "fr": "C'est l'écharpe de ma sœur.",
+     "en": "It's my sister's scarf."
+    },
+    {
+     "speaker": "Hôte",
+     "fr": "Et ces lunettes, ce sont tes lunettes ?",
+     "en": "And these glasses, are they yours?"
+    },
+    {
+     "speaker": "Lucie",
+     "fr": "Non, ce sont les lunettes de Marc. Il les cherche depuis une heure !",
+     "en": "No, they're Marc's. He's been looking for them for an hour!"
+    },
+    {
+     "speaker": "Hôte",
+     "fr": "Et ce parapluie ?",
+     "en": "And this umbrella?"
+    },
+    {
+     "speaker": "Lucie",
+     "fr": "Ah, ça, c'est à moi. Merci !",
+     "en": "Oh, that's mine. Thanks!"
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Je te présente ___ amie Sarah.",
+     "en": "This is my friend Sarah.",
+     "choices": [
+      "mon",
+      "ma",
+      "mes"
+     ],
+     "answer": "mon",
+     "why": "Amie starts with a vowel, so « mon » even though it is feminine."
+    },
+    {
+     "type": "gap",
+     "fr": "Marc cherche ___ clés.",
+     "en": "Marc is looking for his keys.",
+     "choices": [
+      "ses",
+      "sa",
+      "leurs"
+     ],
+     "answer": "ses",
+     "why": "Several keys, one owner: « ses »."
+    },
+    {
+     "type": "gap",
+     "fr": "___ hôtel est très calme.",
+     "en": "This hotel is very quiet.",
+     "choices": [
+      "Cet",
+      "Ce",
+      "Cette"
+     ],
+     "answer": "Cet",
+     "why": "Hôtel is masculine and starts with a silent h, so « cet »."
+    },
+    {
+     "type": "gap",
+     "fr": "Les voisins promènent ___ chien.",
+     "en": "The neighbours are walking their dog.",
+     "choices": [
+      "leur",
+      "leurs",
+      "son"
+     ],
+     "answer": "leur",
+     "why": "Several owners, one dog: « leur », with no s."
+    },
+    {
+     "type": "reply",
+     "line": "C'est à qui, ce sac ?",
+     "line_en": "Whose bag is this?",
+     "choices": [
+      "C'est à moi.",
+      "C'est mon.",
+      "C'est le mien sac."
+     ],
+     "answer": "C'est à moi.",
+     "en": "It's mine.",
+     "why": "« À moi » says who it belongs to. « Mon » always needs a noun after it."
+    },
+    {
+     "type": "build",
+     "en": "These shoes are my sister's.",
+     "answer": "Ces chaussures sont à ma sœur.",
+     "extra": [
+      "ses"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "Our son lives in Lyon.",
+     "answer": "Notre fils habite à Lyon.",
+     "extra": [
+      "nos"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "It's Paul's car.",
+     "answer": "C'est la voiture de Paul.",
+     "accept": [
+      "C'est l'auto de Paul."
+     ]
+    }
+   ],
+   "mistakes": [
+    "son-sa",
+    "leur-invariable",
+    "ces-ses"
+   ],
+   "teaches": [
+    "mon",
+    "ma",
+    "mes",
+    "ton",
+    "ta",
+    "tes",
+    "son",
+    "sa",
+    "ses",
+    "notre",
+    "nos",
+    "votre",
+    "vos",
+    "leur",
+    "leurs"
+   ]
   },
   {
    "id": "a1-au-du",
@@ -6927,74 +7359,97 @@
    }
   },
   {
-   "id": "a2-plans",
+   "id": "b1-future",
    "level": "A2",
-   "title": "Talk about your plans",
-   "title_fr": "Parler de ses projets",
-   "goal": "Say what you're going to do with the near future.",
-   "goal_fr": "Dire ce qu'on va faire avec le futur proche.",
-   "tip": "« Aller » + infinitive is the most common way to talk about the future in speech: « je vais partir », « on va voir ». It works for plans and for things that are about to happen. The negative goes around « aller »: « je ne vais pas venir ».",
+   "title": "Talk about the future",
+   "title_fr": "Parler de l'avenir",
+   "goal": "Use the futur simple for predictions and promises.",
+   "goal_fr": "Employer le futur simple pour les prévisions et les promesses.",
+   "tip": "The futur simple is the infinitive + -ai, -as, -a, -ons, -ez, -ont: je parlerai, tu finiras. -re verbs drop their « e »: je prendrai. Irregular stems are worth knowing: être → ser-, avoir → aur-, aller → ir-, faire → fer-, venir → viendr-, pouvoir → pourr-, voir → verr-. After « quand » about the future, French uses the future too: « quand je serai grand ».",
    "words": [
-    "lx-aller-verb",
-    "lx-projet-noun",
+    "lx-futur-noun",
+    "lx-avenir-noun",
+    "lx-demain-adv",
     "lx-bientot-adv",
-    "lx-annee-noun",
-    "lx-prochain-adj"
+    "lx-promettre-verb"
    ],
    "phrases": [
     {
-     "fr": "Je vais partir en vacances en août.",
-     "en": "I'm going on holiday in August."
+     "fr": "Demain, il fera beau.",
+     "en": "Tomorrow it'll be sunny."
     },
     {
-     "fr": "On va acheter une maison.",
-     "en": "We're going to buy a house."
+     "fr": "Je t'appellerai ce soir.",
+     "en": "I'll call you tonight."
     },
     {
-     "fr": "Qu'est-ce que tu vas faire ce soir ?",
-     "en": "What are you going to do tonight?"
+     "fr": "Quand je serai à Paris, je t'écrirai.",
+     "en": "When I'm in Paris, I'll write to you."
     },
     {
-     "fr": "Je ne vais pas venir demain.",
-     "en": "I'm not going to come tomorrow."
+     "fr": "On verra.",
+     "en": "We'll see."
     },
     {
-     "fr": "Attention, tu vas tomber !",
-     "en": "Careful, you're going to fall!"
+     "fr": "Dans dix ans, tout sera différent.",
+     "en": "In ten years, everything will be different."
     },
     {
-     "fr": "Elle va commencer un nouveau travail.",
-     "en": "She's going to start a new job."
+     "fr": "Je te promets que je viendrai.",
+     "en": "I promise you I'll come."
     }
    ],
    "sections": [
     {
-     "title": "Just did, about to do",
-     "title_fr": "Venir de, être sur le point de",
-     "text": "« Venir de » + infinitive says something has just happened: « je viens de manger ». « Être sur le point de » means to be about to.",
+     "title": "Predictions and hypotheses",
+     "title_fr": "Prévisions et hypothèses",
+     "text": "« Si » + present is followed by the future for something likely: « s'il pleut, on restera à la maison ».",
      "examples": [
       {
-       "fr": "Je viens d'arriver.",
-       "en": "I've just arrived."
+       "fr": "S'il pleut, on restera à la maison.",
+       "en": "If it rains, we'll stay at home."
       },
       {
-       "fr": "Elle vient de partir.",
-       "en": "She's just left."
+       "fr": "Si tu travailles, tu réussiras.",
+       "en": "If you work, you'll succeed."
       },
       {
-       "fr": "Nous sommes sur le point de partir.",
-       "en": "We're about to leave."
-      },
-      {
-       "fr": "Le film vient de commencer.",
-       "en": "The film has just started."
+       "fr": "Si j'ai le temps, je passerai te voir.",
+       "en": "If I have time, I'll drop by to see you."
       }
      ]
     },
     {
-     "title": "Hopes and intentions",
-     "title_fr": "Espoirs et intentions",
-     "text": "« J'ai l'intention de », « je compte » and « j'espère » + infinitive talk about plans that aren't fixed yet.",
+     "title": "Irregular futures in use",
+     "title_fr": "Les futurs irréguliers",
+     "text": "A handful of verbs make up most of everyday speech.",
+     "examples": [
+      {
+       "fr": "Il faudra partir tôt.",
+       "en": "We'll have to leave early."
+      },
+      {
+       "fr": "Je le saurai demain.",
+       "en": "I'll know tomorrow."
+      },
+      {
+       "fr": "Tu pourras m'aider ?",
+       "en": "Will you be able to help me?"
+      },
+      {
+       "fr": "Ils voudront sûrement venir.",
+       "en": "They'll surely want to come."
+      },
+      {
+       "fr": "Je ferai de mon mieux.",
+       "en": "I'll do my best."
+      }
+     ]
+    },
+    {
+     "title": "Intentions",
+     "title_fr": "Les intentions",
+     "text": "« J'ai l'intention de » and « je compte » + infinitive talk about plans that aren't fixed yet. « Être sur le point de » means to be about to.",
      "examples": [
       {
        "fr": "J'ai l'intention d'apprendre l'espagnol.",
@@ -7005,130 +7460,128 @@
        "en": "I'm planning to change jobs."
       },
       {
-       "fr": "J'espère partir au Québec l'année prochaine.",
-       "en": "I hope to go to Québec next year."
+       "fr": "Nous sommes sur le point de partir.",
+       "en": "We're about to leave."
       }
      ]
     }
    ],
    "dialogue": [
     {
-     "speaker": "Nadia",
-     "fr": "Qu'est-ce que tu vas faire cet été ?",
-     "en": "What are you going to do this summer?"
+     "speaker": "Lina",
+     "fr": "Tu crois que tu habiteras toujours ici dans dix ans ?",
+     "en": "Do you think you'll still live here in ten years?"
     },
     {
-     "speaker": "Paul",
-     "fr": "Je vais apprendre à faire du surf en Bretagne.",
-     "en": "I'm going to learn to surf in Brittany."
+     "speaker": "Marc",
+     "fr": "Je ne sais pas. Peut-être que je partirai à l'étranger.",
+     "en": "I don't know. Maybe I'll move abroad."
     },
     {
-     "speaker": "Nadia",
-     "fr": "Génial ! Tu vas y aller seul ?",
-     "en": "Great! Are you going alone?"
+     "speaker": "Lina",
+     "fr": "Où ça ?",
+     "en": "Where?"
     },
     {
-     "speaker": "Paul",
-     "fr": "Non, mes cousins vont venir avec moi.",
-     "en": "No, my cousins are going to come with me."
+     "speaker": "Marc",
+     "fr": "Au Canada. Quand j'aurai assez d'argent, j'irai voir.",
+     "en": "Canada. When I have enough money, I'll go and see."
     }
    ],
    "exercises": [
     {
      "type": "gap",
-     "fr": "Nous ___ voyager au Maroc.",
-     "en": "We're going to travel to Morocco.",
+     "fr": "Quand je ___ grand, je serai pompier.",
+     "en": "When I grow up, I'll be a firefighter.",
      "choices": [
-      "allons",
-      "avons",
-      "sommes"
+      "serai",
+      "suis",
+      "serais"
      ],
-     "answer": "allons",
-     "why": "The near future is « aller » + infinitive: nous allons voyager."
+     "answer": "serai",
+     "why": "After « quand » about the future, French uses the future: quand je serai."
     },
     {
      "type": "gap",
-     "fr": "Je ne vais ___ sortir ce soir.",
-     "en": "I'm not going to go out tonight.",
+     "fr": "Nous ___ en Italie l'été prochain.",
+     "en": "We'll go to Italy next summer.",
      "choices": [
-      "pas",
-      "rien",
-      "non"
+      "irons",
+      "allerons",
+      "allons aller"
      ],
-     "answer": "pas",
-     "why": "The negative goes around « aller »: je ne vais pas sortir."
+     "answer": "irons",
+     "why": "The future stem of « aller » is ir-: nous irons."
     },
     {
      "type": "gap",
-     "fr": "Il ___ pleuvoir cet après-midi.",
-     "en": "It's going to rain this afternoon.",
+     "fr": "Tu ___ le temps demain ?",
+     "en": "Will you have time tomorrow?",
      "choices": [
-      "va",
-      "fait",
-      "vient"
+      "auras",
+      "avras",
+      "aurais"
      ],
-     "answer": "va",
-     "why": "« Il va pleuvoir » is the near future of « pleuvoir »."
+     "answer": "auras",
+     "why": "The future stem of « avoir » is aur-."
     },
     {
      "type": "reply",
-     "line": "Qu'est-ce que tu vas faire demain ?",
-     "line_en": "What are you going to do tomorrow?",
+     "line": "Tu viendras à la fête ?",
+     "line_en": "Will you come to the party?",
      "choices": [
-      "Je vais voir mes parents.",
-      "J'ai vu mes parents.",
-      "Je vois mes parents hier."
+      "Oui, je viendrai avec Léa.",
+      "Oui, je venais avec Léa.",
+      "Oui, je suis venu avec Léa."
      ],
-     "answer": "Je vais voir mes parents.",
-     "en": "I'm going to see my parents.",
-     "why": "The question is about tomorrow, so you use the future."
+     "answer": "Oui, je viendrai avec Léa.",
+     "en": "Yes, I'll come with Léa.",
+     "why": "The question is in the future, so is the answer."
     },
     {
      "type": "build",
-     "en": "What are you going to do tonight?",
-     "answer": "Qu'est-ce que tu vas faire ce soir ?",
+     "en": "When I'm in Paris, I'll write to you.",
+     "answer": "Quand je serai à Paris, je t'écrirai.",
      "extra": [
-      "fais"
+      "suis"
      ]
     },
     {
      "type": "build",
-     "en": "We're going to buy a house.",
-     "answer": "On va acheter une maison.",
+     "en": "I promise you I'll come.",
+     "answer": "Je te promets que je viendrai.",
      "extra": [
-      "acheté"
+      "viens"
      ]
     },
     {
      "type": "translate",
-     "en": "I'm going to start a new job.",
-     "answer": "Je vais commencer un nouveau travail.",
+     "en": "We'll see.",
+     "answer": "On verra.",
      "accept": [
-      "Je vais commencer un nouvel emploi.",
-      "Je vais commencer un nouveau boulot."
+      "Nous verrons.",
+      "On va voir.",
+      "Nous allons voir.",
+      "On verra bien."
      ]
     }
    ],
    "situations": [
     "promise",
-    "purpose"
+    "condition"
    ],
    "mistakes": [
     "eventuellement",
-    "agenda"
+    "quand-futur"
    ],
    "after": [
-    "a1-verbs"
+    "a2-plans"
    ],
    "practice": {
     "tenses": [
-     "FuturProche",
-     "PasseRecent"
+     "FuturSimple"
     ]
-   },
-   "teaches": [
-    "venir de"
-   ]
+   }
   },
   {
    "id": "a2-compare",
@@ -7728,6 +8181,221 @@
    "practice": {
     "topics": [
      "people"
+    ]
+   }
+  },
+  {
+   "id": "b1-childhood",
+   "level": "A2",
+   "title": "Describe your childhood",
+   "title_fr": "Raconter son enfance",
+   "goal": "Use the imparfait to describe how things used to be.",
+   "goal_fr": "Employer l'imparfait pour décrire comment c'était avant.",
+   "tip": "The imparfait describes the background: habits, descriptions and situations in the past. Take the « nous » form of the present, drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. « Quand j'étais petit… » is the classic way to start.",
+   "words": [
+    "lx-enfance-noun",
+    "lx-enfant-noun",
+    "lx-souvent-adv",
+    "lx-jouer-verb",
+    "lx-habiter-verb",
+    "lx-petit-adj",
+    "lx-ecole-noun",
+    "lx-crepe-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "Quand j'étais petit, j'habitais à la campagne.",
+     "en": "When I was little, I lived in the country."
+    },
+    {
+     "fr": "Je jouais au foot tous les jours.",
+     "en": "I used to play football every day."
+    },
+    {
+     "fr": "Ma grand-mère faisait des crêpes le dimanche.",
+     "en": "My grandmother used to make crêpes on Sundays."
+    },
+    {
+     "fr": "On allait à l'école à pied.",
+     "en": "We used to walk to school."
+    },
+    {
+     "fr": "J'avais peur du noir.",
+     "en": "I was afraid of the dark."
+    },
+    {
+     "fr": "Il n'y avait pas d'internet.",
+     "en": "There was no internet."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Then and now",
+     "title_fr": "Avant et maintenant",
+     "text": "« Avant » (before), « autrefois » (in the old days) and « à l'époque » (back then) set the scene; « maintenant » or « aujourd'hui » bring it back to now.",
+     "examples": [
+      {
+       "fr": "Avant, je fumais. Maintenant, je fais du sport.",
+       "en": "I used to smoke. Now I do sport."
+      },
+      {
+       "fr": "À l'époque, tout le monde écrivait des lettres.",
+       "en": "Back then, everybody wrote letters."
+      },
+      {
+       "fr": "Autrefois, ce quartier était très pauvre.",
+       "en": "In the old days, this area was very poor."
+      },
+      {
+       "fr": "Ce n'est plus comme avant.",
+       "en": "It's not like it used to be."
+      }
+     ]
+    },
+    {
+     "title": "Describing people and places",
+     "title_fr": "Décrire des gens et des lieux",
+     "text": "The imparfait is the tense for what people looked like, what places were like and how you felt.",
+     "examples": [
+      {
+       "fr": "Mon grand-père était grand et il portait toujours un chapeau.",
+       "en": "My grandfather was tall and always wore a hat."
+      },
+      {
+       "fr": "La maison sentait le pain chaud.",
+       "en": "The house smelled of warm bread."
+      },
+      {
+       "fr": "Il faisait toujours beau en juillet.",
+       "en": "The weather was always nice in July."
+      },
+      {
+       "fr": "J'étais heureux.",
+       "en": "I was happy."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Camille",
+     "fr": "Tu étais comment, enfant ?",
+     "en": "What were you like as a child?"
+    },
+    {
+     "speaker": "Bastien",
+     "fr": "J'étais très timide. Je lisais tout le temps.",
+     "en": "I was very shy. I read all the time."
+    },
+    {
+     "speaker": "Camille",
+     "fr": "Moi, au contraire, je parlais sans arrêt !",
+     "en": "Me, on the contrary, I talked non-stop!"
+    },
+    {
+     "speaker": "Bastien",
+     "fr": "Ça ne m'étonne pas du tout.",
+     "en": "That doesn't surprise me at all."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Quand j'___ petit, j'adorais les dinosaures.",
+     "en": "When I was little, I loved dinosaurs.",
+     "choices": [
+      "étais",
+      "ai été",
+      "suis"
+     ],
+     "answer": "étais",
+     "why": "A description of the past takes the imparfait: j'étais."
+    },
+    {
+     "type": "gap",
+     "fr": "Nous ___ à la plage tous les étés.",
+     "en": "We used to go to the beach every summer.",
+     "choices": [
+      "allions",
+      "sommes allés",
+      "allons"
+     ],
+     "answer": "allions",
+     "why": "A repeated habit in the past takes the imparfait."
+    },
+    {
+     "type": "gap",
+     "fr": "Avant, il y ___ un cinéma ici.",
+     "en": "There used to be a cinema here.",
+     "choices": [
+      "avait",
+      "a eu",
+      "a"
+     ],
+     "answer": "avait",
+     "why": "« Il y a » becomes « il y avait » in the imparfait."
+    },
+    {
+     "type": "gap",
+     "fr": "Mes parents ___ beaucoup.",
+     "en": "My parents used to work a lot.",
+     "choices": [
+      "travaillaient",
+      "travaillait",
+      "ont travaillés"
+     ],
+     "answer": "travaillaient",
+     "why": "The « ils » ending is -aient."
+    },
+    {
+     "type": "reply",
+     "line": "Tu faisais du sport, enfant ?",
+     "line_en": "Did you do any sport as a child?",
+     "choices": [
+      "Oui, je faisais de la natation.",
+      "Oui, je fais de la natation.",
+      "Oui, je ferai de la natation."
+     ],
+     "answer": "Oui, je faisais de la natation.",
+     "en": "Yes, I used to swim.",
+     "why": "A childhood habit takes the imparfait."
+    },
+    {
+     "type": "build",
+     "en": "When I was little, I lived in the country.",
+     "answer": "Quand j'étais petit, j'habitais à la campagne.",
+     "extra": [
+      "ai"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "I was afraid of the dark.",
+     "answer": "J'avais peur du noir.",
+     "extra": [
+      "étais"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "There was no internet.",
+     "answer": "Il n'y avait pas d'internet.",
+     "accept": [
+      "Il n'y avait pas internet.",
+      "Internet n'existait pas."
+     ]
+    }
+   ],
+   "mistakes": [
+    "souvenir-rappeler",
+    "de-adjectif"
+   ],
+   "after": [
+    "a2-weekend"
+   ],
+   "practice": {
+    "tenses": [
+     "Imparfait"
     ]
    }
   },
@@ -8782,233 +9450,6 @@
    ]
   },
   {
-   "id": "a2-possessives",
-   "level": "A2",
-   "title": "Say whose it is",
-   "title_fr": "Dire à qui c'est",
-   "goal": "Use mon, ma, mes and ce, cette, ces correctly.",
-   "goal_fr": "Employer correctement mon, ma, mes et ce, cette, ces.",
-   "tip": "Possessives agree with the thing owned, not with the owner: « sa mère » is his mother or her mother. Before a feminine word starting with a vowel, use « mon, ton, son » to make it easier to say: « mon amie ». « Ce » becomes « cet » before a masculine word starting with a vowel sound: « cet hôtel ». Add « -ci » or « -là » to the noun to say this one or that one: « ce livre-là ».",
-   "words": [
-    "lx-frere-noun",
-    "lx-soeur-noun",
-    "lx-ami-noun",
-    "lx-hotel-noun",
-    "lx-appartement-noun",
-    "lx-voiture-noun",
-    "lx-velo-noun"
-   ],
-   "phrases": [
-    {
-     "fr": "C'est mon frère et ma sœur.",
-     "en": "This is my brother and my sister."
-    },
-    {
-     "fr": "Paul est avec sa mère.",
-     "en": "Paul is with his mother.",
-     "note": "Sa agrees with mère, not with Paul."
-    },
-    {
-     "fr": "Je te présente mon amie Julie.",
-     "en": "This is my friend Julie.",
-     "note": "Mon before a vowel, even for a woman."
-    },
-    {
-     "fr": "Ces chaussures sont trop petites.",
-     "en": "These shoes are too small."
-    },
-    {
-     "fr": "Cet hôtel est près de la gare.",
-     "en": "This hotel is near the station."
-    },
-    {
-     "fr": "Vous avez votre billet ?",
-     "en": "Have you got your ticket?"
-    }
-   ],
-   "sections": [
-    {
-     "title": "Whose is it?",
-     "title_fr": "C'est à qui ?",
-     "text": "To ask who something belongs to, say « c'est à qui ? ». Answer with « à » and a name or a pronoun: à moi, à toi, à lui, à elle, à nous, à vous, à eux. French has no 's: « le vélo de Marc ».",
-     "examples": [
-      {
-       "fr": "Ce stylo est à toi ?",
-       "en": "Is this pen yours?"
-      },
-      {
-       "fr": "Non, il est à elle.",
-       "en": "No, it's hers."
-      },
-      {
-       "fr": "C'est le vélo de mon père.",
-       "en": "It's my father's bike."
-      }
-     ]
-    },
-    {
-     "title": "Our, your, their",
-     "title_fr": "Notre, votre, leur",
-     "text": "For one thing: notre, votre, leur. For several: nos, vos, leurs. « Leur » takes an s only when the things are plural.",
-     "examples": [
-      {
-       "fr": "Notre appartement est petit.",
-       "en": "Our flat is small."
-      },
-      {
-       "fr": "Vos enfants sont adorables.",
-       "en": "Your children are lovely."
-      },
-      {
-       "fr": "Ils ont vendu leur voiture et leurs vélos.",
-       "en": "They sold their car and their bikes."
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Hôte",
-     "fr": "C'est à qui, cette écharpe ?",
-     "en": "Whose scarf is this?"
-    },
-    {
-     "speaker": "Lucie",
-     "fr": "C'est l'écharpe de ma sœur.",
-     "en": "It's my sister's scarf."
-    },
-    {
-     "speaker": "Hôte",
-     "fr": "Et ces lunettes, ce sont tes lunettes ?",
-     "en": "And these glasses, are they yours?"
-    },
-    {
-     "speaker": "Lucie",
-     "fr": "Non, ce sont les lunettes de Marc. Il les cherche depuis une heure !",
-     "en": "No, they're Marc's. He's been looking for them for an hour!"
-    },
-    {
-     "speaker": "Hôte",
-     "fr": "Et ce parapluie ?",
-     "en": "And this umbrella?"
-    },
-    {
-     "speaker": "Lucie",
-     "fr": "Ah, ça, c'est à moi. Merci !",
-     "en": "Oh, that's mine. Thanks!"
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Je te présente ___ amie Sarah.",
-     "en": "This is my friend Sarah.",
-     "choices": [
-      "mon",
-      "ma",
-      "mes"
-     ],
-     "answer": "mon",
-     "why": "Amie starts with a vowel, so « mon » even though it is feminine."
-    },
-    {
-     "type": "gap",
-     "fr": "Marc cherche ___ clés.",
-     "en": "Marc is looking for his keys.",
-     "choices": [
-      "ses",
-      "sa",
-      "leurs"
-     ],
-     "answer": "ses",
-     "why": "Several keys, one owner: « ses »."
-    },
-    {
-     "type": "gap",
-     "fr": "___ hôtel est très calme.",
-     "en": "This hotel is very quiet.",
-     "choices": [
-      "Cet",
-      "Ce",
-      "Cette"
-     ],
-     "answer": "Cet",
-     "why": "Hôtel is masculine and starts with a silent h, so « cet »."
-    },
-    {
-     "type": "gap",
-     "fr": "Les voisins promènent ___ chien.",
-     "en": "The neighbours are walking their dog.",
-     "choices": [
-      "leur",
-      "leurs",
-      "son"
-     ],
-     "answer": "leur",
-     "why": "Several owners, one dog: « leur », with no s."
-    },
-    {
-     "type": "reply",
-     "line": "C'est à qui, ce sac ?",
-     "line_en": "Whose bag is this?",
-     "choices": [
-      "C'est à moi.",
-      "C'est mon.",
-      "C'est le mien sac."
-     ],
-     "answer": "C'est à moi.",
-     "en": "It's mine.",
-     "why": "« À moi » says who it belongs to. « Mon » always needs a noun after it."
-    },
-    {
-     "type": "build",
-     "en": "These shoes are my sister's.",
-     "answer": "Ces chaussures sont à ma sœur.",
-     "extra": [
-      "ses"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "Our son lives in Lyon.",
-     "answer": "Notre fils habite à Lyon.",
-     "extra": [
-      "nos"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "It's Paul's car.",
-     "answer": "C'est la voiture de Paul.",
-     "accept": [
-      "C'est l'auto de Paul."
-     ]
-    }
-   ],
-   "mistakes": [
-    "son-sa",
-    "leur-invariable",
-    "ces-ses"
-   ],
-   "teaches": [
-    "mon",
-    "ma",
-    "mes",
-    "ton",
-    "ta",
-    "tes",
-    "son",
-    "sa",
-    "ses",
-    "notre",
-    "nos",
-    "votre",
-    "vos",
-    "leur",
-    "leurs"
-   ]
-  },
-  {
    "id": "a2-negation",
    "level": "A2",
    "title": "Say never, nothing, nobody",
@@ -9224,6 +9665,216 @@
     "personne",
     "ne... plus",
     "ne... que"
+   ]
+  },
+  {
+   "id": "b1-cest-il-est",
+   "level": "A2",
+   "title": "C'est or il est?",
+   "title_fr": "C'est ou il est ?",
+   "goal": "Choose between c'est and il est, elle est, ils sont.",
+   "goal_fr": "Choisir entre c'est et il est, elle est, ils sont.",
+   "tip": "Before a determiner (un, le, mon…) or a name, use « c'est »: « c'est un ami », « c'est Marie ». Before an adjective alone, describing a person or thing already named, use « il est » or « elle est »: « il est sympa ». Jobs and nationalities work like adjectives after « il est » (« il est médecin ») and like nouns after « c'est » (« c'est un médecin »). For a general comment on something, use « c'est » and a masculine adjective: « Paris, c'est beau ».",
+   "words": [
+    "lx-professeur-noun",
+    "lx-facile-adj",
+    "lx-difficile-adj",
+    "lx-vrai-adj",
+    "lx-important-adj",
+    "lx-interessant-adj",
+    "lx-medecin-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "C'est mon voisin. Il est très gentil.",
+     "en": "That's my neighbour. He's very kind."
+    },
+    {
+     "fr": "Elle est infirmière.",
+     "en": "She's a nurse."
+    },
+    {
+     "fr": "C'est une infirmière formidable.",
+     "en": "She's a wonderful nurse.",
+     "note": "With an adjective, the job becomes a noun: c'est une…"
+    },
+    {
+     "fr": "Tu as vu Venise ? C'est magnifique !",
+     "en": "Have you seen Venice? It's magnificent!"
+    },
+    {
+     "fr": "Ce livre ? Il est passionnant.",
+     "en": "This book? It's gripping."
+    },
+    {
+     "fr": "Il est important de dormir assez.",
+     "en": "It's important to get enough sleep.",
+     "note": "Il est + adjective + de is the careful pattern; in speech, « c'est important de… » is common."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Commenting on things",
+     "title_fr": "Commenter",
+     "text": "When you comment on an idea, an activity or a place in general, French uses « c'est » and a masculine adjective, even after a feminine or plural noun.",
+     "examples": [
+      {
+       "fr": "Les vacances, c'est génial.",
+       "en": "Holidays are great."
+      },
+      {
+       "fr": "La cuisine thaïe, c'est épicé.",
+       "en": "Thai food is spicy."
+      },
+      {
+       "fr": "Apprendre une langue, c'est long.",
+       "en": "Learning a language takes a long time."
+      }
+     ]
+    },
+    {
+     "title": "It's easy to…",
+     "title_fr": "Il est facile de…",
+     "text": "« Il est + adjective + de » introduces what comes next. « C'est + adjective + à » points back to something already mentioned.",
+     "examples": [
+      {
+       "fr": "Il est difficile de trouver un logement.",
+       "en": "It's hard to find somewhere to live."
+      },
+      {
+       "fr": "Ce texte ? C'est difficile à traduire.",
+       "en": "This text? It's hard to translate."
+      },
+      {
+       "fr": "C'est facile à dire.",
+       "en": "That's easy to say."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Léo",
+     "fr": "C'est qui, la fille avec Marc ?",
+     "en": "Who's the girl with Marc?"
+    },
+    {
+     "speaker": "Jade",
+     "fr": "C'est Camille. Elle est italienne.",
+     "en": "That's Camille. She's Italian."
+    },
+    {
+     "speaker": "Léo",
+     "fr": "Ah bon ? Elle parle très bien français.",
+     "en": "Really? She speaks French very well."
+    },
+    {
+     "speaker": "Jade",
+     "fr": "Oui, c'est une prof de français, en fait !",
+     "en": "Yes, she's a French teacher, actually!"
+    },
+    {
+     "speaker": "Léo",
+     "fr": "Ah, c'est logique.",
+     "en": "Ah, that makes sense."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "___ un excellent cuisinier.",
+     "en": "He's an excellent cook.",
+     "choices": [
+      "C'est",
+      "Il est",
+      "Elle est"
+     ],
+     "answer": "C'est",
+     "why": "Before un, use « c'est »."
+    },
+    {
+     "type": "gap",
+     "fr": "Mon frère ? ___ avocat.",
+     "en": "My brother? He's a lawyer.",
+     "choices": [
+      "Il est",
+      "C'est",
+      "Il est un"
+     ],
+     "answer": "Il est",
+     "why": "A job with no article works like an adjective, so « il est »."
+    },
+    {
+     "type": "gap",
+     "fr": "Le ski, ___ fatigant mais génial.",
+     "en": "Skiing is tiring but great.",
+     "choices": [
+      "c'est",
+      "il est",
+      "elle est"
+     ],
+     "answer": "c'est",
+     "why": "A general comment on an activity: « c'est »."
+    },
+    {
+     "type": "gap",
+     "fr": "Cette robe ? ___ trop chère.",
+     "en": "This dress? It's too expensive.",
+     "choices": [
+      "Elle est",
+      "C'est",
+      "Il est"
+     ],
+     "answer": "Elle est",
+     "why": "One particular dress, and chère is feminine: « elle est ». « C'est » would need the masculine, cher."
+    },
+    {
+     "type": "reply",
+     "line": "C'est qui ?",
+     "line_en": "Who's that?",
+     "choices": [
+      "C'est ma cousine.",
+      "Elle est ma cousine.",
+      "Il est ma cousine."
+     ],
+     "answer": "C'est ma cousine.",
+     "en": "It's my cousin.",
+     "why": "Before ma, use « c'est »."
+    },
+    {
+     "type": "build",
+     "en": "It's easy to understand.",
+     "answer": "C'est facile à comprendre.",
+     "extra": [
+      "de"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "It's important to vote.",
+     "answer": "Il est important de voter.",
+     "extra": [
+      "à"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "She's a doctor.",
+     "answer": "Elle est médecin.",
+     "accept": [
+      "C'est un médecin.",
+      "C'est une médecin."
+     ]
+    }
+   ],
+   "situations": [
+    "opinion"
+   ],
+   "mistakes": [
+    "cest-il-est"
+   ],
+   "teaches": [
+    "ce"
    ]
   },
   {
@@ -9650,221 +10301,6 @@
     "pendant",
     "dans"
    ]
-  },
-  {
-   "id": "b1-childhood",
-   "level": "B1",
-   "title": "Describe your childhood",
-   "title_fr": "Raconter son enfance",
-   "goal": "Use the imparfait to describe how things used to be.",
-   "goal_fr": "Employer l'imparfait pour décrire comment c'était avant.",
-   "tip": "The imparfait describes the background: habits, descriptions and situations in the past. Take the « nous » form of the present, drop -ons and add -ais, -ais, -ait, -ions, -iez, -aient: nous finissons → je finissais. Only « être » is irregular: j'étais. « Quand j'étais petit… » is the classic way to start.",
-   "words": [
-    "lx-enfance-noun",
-    "lx-enfant-noun",
-    "lx-souvent-adv",
-    "lx-jouer-verb",
-    "lx-habiter-verb",
-    "lx-petit-adj",
-    "lx-ecole-noun",
-    "lx-crepe-noun"
-   ],
-   "phrases": [
-    {
-     "fr": "Quand j'étais petit, j'habitais à la campagne.",
-     "en": "When I was little, I lived in the country."
-    },
-    {
-     "fr": "Je jouais au foot tous les jours.",
-     "en": "I used to play football every day."
-    },
-    {
-     "fr": "Ma grand-mère faisait des crêpes le dimanche.",
-     "en": "My grandmother used to make crêpes on Sundays."
-    },
-    {
-     "fr": "On allait à l'école à pied.",
-     "en": "We used to walk to school."
-    },
-    {
-     "fr": "J'avais peur du noir.",
-     "en": "I was afraid of the dark."
-    },
-    {
-     "fr": "Il n'y avait pas d'internet.",
-     "en": "There was no internet."
-    }
-   ],
-   "sections": [
-    {
-     "title": "Then and now",
-     "title_fr": "Avant et maintenant",
-     "text": "« Avant » (before), « autrefois » (in the old days) and « à l'époque » (back then) set the scene; « maintenant » or « aujourd'hui » bring it back to now.",
-     "examples": [
-      {
-       "fr": "Avant, je fumais. Maintenant, je fais du sport.",
-       "en": "I used to smoke. Now I do sport."
-      },
-      {
-       "fr": "À l'époque, tout le monde écrivait des lettres.",
-       "en": "Back then, everybody wrote letters."
-      },
-      {
-       "fr": "Autrefois, ce quartier était très pauvre.",
-       "en": "In the old days, this area was very poor."
-      },
-      {
-       "fr": "Ce n'est plus comme avant.",
-       "en": "It's not like it used to be."
-      }
-     ]
-    },
-    {
-     "title": "Describing people and places",
-     "title_fr": "Décrire des gens et des lieux",
-     "text": "The imparfait is the tense for what people looked like, what places were like and how you felt.",
-     "examples": [
-      {
-       "fr": "Mon grand-père était grand et il portait toujours un chapeau.",
-       "en": "My grandfather was tall and always wore a hat."
-      },
-      {
-       "fr": "La maison sentait le pain chaud.",
-       "en": "The house smelled of warm bread."
-      },
-      {
-       "fr": "Il faisait toujours beau en juillet.",
-       "en": "The weather was always nice in July."
-      },
-      {
-       "fr": "J'étais heureux.",
-       "en": "I was happy."
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Camille",
-     "fr": "Tu étais comment, enfant ?",
-     "en": "What were you like as a child?"
-    },
-    {
-     "speaker": "Bastien",
-     "fr": "J'étais très timide. Je lisais tout le temps.",
-     "en": "I was very shy. I read all the time."
-    },
-    {
-     "speaker": "Camille",
-     "fr": "Moi, au contraire, je parlais sans arrêt !",
-     "en": "Me, on the contrary, I talked non-stop!"
-    },
-    {
-     "speaker": "Bastien",
-     "fr": "Ça ne m'étonne pas du tout.",
-     "en": "That doesn't surprise me at all."
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Quand j'___ petit, j'adorais les dinosaures.",
-     "en": "When I was little, I loved dinosaurs.",
-     "choices": [
-      "étais",
-      "ai été",
-      "suis"
-     ],
-     "answer": "étais",
-     "why": "A description of the past takes the imparfait: j'étais."
-    },
-    {
-     "type": "gap",
-     "fr": "Nous ___ à la plage tous les étés.",
-     "en": "We used to go to the beach every summer.",
-     "choices": [
-      "allions",
-      "sommes allés",
-      "allons"
-     ],
-     "answer": "allions",
-     "why": "A repeated habit in the past takes the imparfait."
-    },
-    {
-     "type": "gap",
-     "fr": "Avant, il y ___ un cinéma ici.",
-     "en": "There used to be a cinema here.",
-     "choices": [
-      "avait",
-      "a eu",
-      "a"
-     ],
-     "answer": "avait",
-     "why": "« Il y a » becomes « il y avait » in the imparfait."
-    },
-    {
-     "type": "gap",
-     "fr": "Mes parents ___ beaucoup.",
-     "en": "My parents used to work a lot.",
-     "choices": [
-      "travaillaient",
-      "travaillait",
-      "ont travaillés"
-     ],
-     "answer": "travaillaient",
-     "why": "The « ils » ending is -aient."
-    },
-    {
-     "type": "reply",
-     "line": "Tu faisais du sport, enfant ?",
-     "line_en": "Did you do any sport as a child?",
-     "choices": [
-      "Oui, je faisais de la natation.",
-      "Oui, je fais de la natation.",
-      "Oui, je ferai de la natation."
-     ],
-     "answer": "Oui, je faisais de la natation.",
-     "en": "Yes, I used to swim.",
-     "why": "A childhood habit takes the imparfait."
-    },
-    {
-     "type": "build",
-     "en": "When I was little, I lived in the country.",
-     "answer": "Quand j'étais petit, j'habitais à la campagne.",
-     "extra": [
-      "ai"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "I was afraid of the dark.",
-     "answer": "J'avais peur du noir.",
-     "extra": [
-      "étais"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "There was no internet.",
-     "answer": "Il n'y avait pas d'internet.",
-     "accept": [
-      "Il n'y avait pas internet.",
-      "Internet n'existait pas."
-     ]
-    }
-   ],
-   "mistakes": [
-    "souvenir-rappeler",
-    "de-adjectif"
-   ],
-   "after": [
-    "a2-weekend"
-   ],
-   "practice": {
-    "tenses": [
-     "Imparfait"
-    ]
-   }
   },
   {
    "id": "b1-story",
@@ -10504,6 +10940,224 @@
    }
   },
   {
+   "id": "b2-cause",
+   "level": "B1",
+   "title": "Cause and consequence",
+   "title_fr": "Cause et conséquence",
+   "goal": "Explain why things happen and what follows.",
+   "goal_fr": "Expliquer pourquoi les choses arrivent et ce qui en découle.",
+   "tip": "« Parce que » answers « pourquoi ? ». « Puisque » gives a cause the listener already knows. « Comme » starts a sentence with the cause: « Comme il pleuvait, on est restés ». « Grâce à » is for a good cause, « à cause de » for a bad one. For consequences: « donc », « alors », « c'est pourquoi », « si bien que » and, very commonly in speech, « du coup ».",
+   "words": [
+    "lx-cause-noun",
+    "lx-raison-noun",
+    "du-coup",
+    "lx-consequence-noun",
+    "lx-resultat-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "Comme il pleuvait, on est restés à la maison.",
+     "en": "As it was raining, we stayed at home."
+    },
+    {
+     "fr": "Puisque tu es là, aide-moi.",
+     "en": "Since you're here, help me."
+    },
+    {
+     "fr": "Grâce à toi, j'ai eu le poste.",
+     "en": "Thanks to you, I got the job."
+    },
+    {
+     "fr": "Le vol est annulé à cause de la neige.",
+     "en": "The flight is cancelled because of the snow."
+    },
+    {
+     "fr": "Il a beaucoup travaillé, si bien qu'il a réussi.",
+     "en": "He worked hard, and so he passed."
+    },
+    {
+     "fr": "Le magasin était fermé, du coup je suis rentré.",
+     "en": "The shop was closed, so I went home."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Formal cause and consequence",
+     "title_fr": "Cause et conséquence à l'écrit",
+     "text": "Written French prefers « en raison de » (owing to), « étant donné que » (given that), « dès lors » and « par conséquent ». « Car » (for, because) is more formal than « parce que », and its reason always comes second, usually after a comma.",
+     "examples": [
+      {
+       "fr": "En raison des travaux, la gare est fermée.",
+       "en": "Owing to building work, the station is closed."
+      },
+      {
+       "fr": "Étant donné que le budget est limité, il faut faire des choix.",
+       "en": "Given that the budget is limited, choices must be made."
+      },
+      {
+       "fr": "Les prix ont augmenté ; par conséquent, les ventes ont baissé.",
+       "en": "Prices rose; consequently, sales fell."
+      },
+      {
+       "fr": "Il n'est pas venu, car il était malade.",
+       "en": "He didn't come, because he was ill."
+      }
+     ]
+    },
+    {
+     "title": "Verbs of cause",
+     "title_fr": "Les verbes de cause",
+     "text": "« Provoquer », « entraîner », « causer » (cause) and « être dû à » (be due to) link cause and effect in one verb.",
+     "examples": [
+      {
+       "fr": "La tempête a provoqué des coupures de courant.",
+       "en": "The storm caused power cuts."
+      },
+      {
+       "fr": "Ce retard est dû à un problème technique.",
+       "en": "This delay is due to a technical problem."
+      },
+      {
+       "fr": "Cette décision a entraîné de nombreuses critiques.",
+       "en": "This decision led to a lot of criticism."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Pauline",
+     "fr": "Pourquoi tu n'es pas venu hier ?",
+     "en": "Why didn't you come yesterday?"
+    },
+    {
+     "speaker": "Malik",
+     "fr": "Parce que ma voiture est tombée en panne.",
+     "en": "Because my car broke down."
+    },
+    {
+     "speaker": "Pauline",
+     "fr": "Tu aurais pu prendre le bus.",
+     "en": "You could have taken the bus."
+    },
+    {
+     "speaker": "Malik",
+     "fr": "Il y avait une grève, du coup il n'y en avait aucun.",
+     "en": "There was a strike, so there weren't any."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "___ il faisait beau, nous avons mangé dehors.",
+     "en": "As the weather was nice, we ate outside.",
+     "choices": [
+      "Comme",
+      "Pourtant",
+      "Car"
+     ],
+     "answer": "Comme",
+     "why": "At the start of a sentence, « comme » is the usual way to give the cause first. « Car » only adds a cause after the main idea, and « pourtant » means yet, which is no cause."
+    },
+    {
+     "type": "gap",
+     "fr": "J'ai réussi ___ tes conseils.",
+     "en": "I passed thanks to your advice.",
+     "choices": [
+      "grâce à",
+      "à cause de",
+      "parce que"
+     ],
+     "answer": "grâce à",
+     "why": "A good cause takes « grâce à »."
+    },
+    {
+     "type": "gap",
+     "fr": "Le match est annulé ___ la pluie.",
+     "en": "The match is cancelled because of the rain.",
+     "choices": [
+      "à cause de",
+      "grâce à",
+      "parce que"
+     ],
+     "answer": "à cause de",
+     "why": "A bad cause before a noun: « à cause de »."
+    },
+    {
+     "type": "gap",
+     "fr": "___ tu sais tout, réponds !",
+     "en": "Since you know everything, answer!",
+     "choices": [
+      "Puisque",
+      "Grâce à",
+      "Du coup"
+     ],
+     "answer": "Puisque",
+     "why": "« Puisque » presents a cause as obvious."
+    },
+    {
+     "type": "reply",
+     "line": "Pourquoi tu es en retard ?",
+     "line_en": "Why are you late?",
+     "choices": [
+      "Parce que j'ai raté le bus.",
+      "Du coup, le bus.",
+      "Grâce au bus."
+     ],
+     "answer": "Parce que j'ai raté le bus.",
+     "en": "Because I missed the bus.",
+     "why": "« Pourquoi ? » is answered with « parce que »."
+    },
+    {
+     "type": "build",
+     "en": "Thanks to you, I got the job.",
+     "answer": "Grâce à toi, j'ai eu le poste.",
+     "extra": [
+      "cause"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "The shop was closed, so I went home.",
+     "answer": "Le magasin était fermé, du coup je suis rentré.",
+     "extra": [
+      "coût"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "The flight is cancelled because of the snow.",
+     "answer": "Le vol est annulé à cause de la neige.",
+     "accept": [
+      "Le vol a été annulé à cause de la neige.",
+      "Le vol est annulé en raison de la neige.",
+      "Le vol a été annulé en raison de la neige."
+     ]
+    }
+   ],
+   "situations": [
+    "cause",
+    "consequence"
+   ],
+   "practice": {
+    "linking": [
+     "puisque",
+     "vu-que",
+     "du-coup",
+     "c-est-pourquoi",
+     "si-bien-que"
+    ]
+   },
+   "teaches": [
+    "puisque",
+    "car",
+    "grâce à",
+    "à cause de",
+    "parce que",
+    "donc"
+   ]
+  },
+  {
    "id": "b1-advice",
    "level": "B1",
    "title": "Give advice",
@@ -10700,212 +11354,6 @@
      "tu-devrais",
      "a-ta-place",
      "il-vaut-mieux"
-    ]
-   }
-  },
-  {
-   "id": "b1-future",
-   "level": "B1",
-   "title": "Talk about the future",
-   "title_fr": "Parler de l'avenir",
-   "goal": "Use the futur simple for predictions and promises.",
-   "goal_fr": "Employer le futur simple pour les prévisions et les promesses.",
-   "tip": "The futur simple is the infinitive + -ai, -as, -a, -ons, -ez, -ont: je parlerai, tu finiras. -re verbs drop their « e »: je prendrai. Irregular stems are worth knowing: être → ser-, avoir → aur-, aller → ir-, faire → fer-, venir → viendr-, pouvoir → pourr-, voir → verr-. After « quand » about the future, French uses the future too: « quand je serai grand ».",
-   "words": [
-    "lx-futur-noun",
-    "lx-avenir-noun",
-    "lx-demain-adv",
-    "lx-bientot-adv",
-    "lx-promettre-verb"
-   ],
-   "phrases": [
-    {
-     "fr": "Demain, il fera beau.",
-     "en": "Tomorrow it'll be sunny."
-    },
-    {
-     "fr": "Je t'appellerai ce soir.",
-     "en": "I'll call you tonight."
-    },
-    {
-     "fr": "Quand je serai à Paris, je t'écrirai.",
-     "en": "When I'm in Paris, I'll write to you."
-    },
-    {
-     "fr": "On verra.",
-     "en": "We'll see."
-    },
-    {
-     "fr": "Dans dix ans, tout sera différent.",
-     "en": "In ten years, everything will be different."
-    },
-    {
-     "fr": "Je te promets que je viendrai.",
-     "en": "I promise you I'll come."
-    }
-   ],
-   "sections": [
-    {
-     "title": "Predictions and hypotheses",
-     "title_fr": "Prévisions et hypothèses",
-     "text": "« Si » + present is followed by the future for something likely: « s'il pleut, on restera à la maison ».",
-     "examples": [
-      {
-       "fr": "S'il pleut, on restera à la maison.",
-       "en": "If it rains, we'll stay at home."
-      },
-      {
-       "fr": "Si tu travailles, tu réussiras.",
-       "en": "If you work, you'll succeed."
-      },
-      {
-       "fr": "Si j'ai le temps, je passerai te voir.",
-       "en": "If I have time, I'll drop by to see you."
-      }
-     ]
-    },
-    {
-     "title": "Irregular futures in use",
-     "title_fr": "Les futurs irréguliers",
-     "text": "A handful of verbs make up most of everyday speech.",
-     "examples": [
-      {
-       "fr": "Il faudra partir tôt.",
-       "en": "We'll have to leave early."
-      },
-      {
-       "fr": "Je le saurai demain.",
-       "en": "I'll know tomorrow."
-      },
-      {
-       "fr": "Tu pourras m'aider ?",
-       "en": "Will you be able to help me?"
-      },
-      {
-       "fr": "Ils voudront sûrement venir.",
-       "en": "They'll surely want to come."
-      },
-      {
-       "fr": "Je ferai de mon mieux.",
-       "en": "I'll do my best."
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Lina",
-     "fr": "Tu crois que tu habiteras toujours ici dans dix ans ?",
-     "en": "Do you think you'll still live here in ten years?"
-    },
-    {
-     "speaker": "Marc",
-     "fr": "Je ne sais pas. Peut-être que je partirai à l'étranger.",
-     "en": "I don't know. Maybe I'll move abroad."
-    },
-    {
-     "speaker": "Lina",
-     "fr": "Où ça ?",
-     "en": "Where?"
-    },
-    {
-     "speaker": "Marc",
-     "fr": "Au Canada. Quand j'aurai assez d'argent, j'irai voir.",
-     "en": "Canada. When I have enough money, I'll go and see."
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Quand je ___ grand, je serai pompier.",
-     "en": "When I grow up, I'll be a firefighter.",
-     "choices": [
-      "serai",
-      "suis",
-      "serais"
-     ],
-     "answer": "serai",
-     "why": "After « quand » about the future, French uses the future: quand je serai."
-    },
-    {
-     "type": "gap",
-     "fr": "Nous ___ en Italie l'été prochain.",
-     "en": "We'll go to Italy next summer.",
-     "choices": [
-      "irons",
-      "allerons",
-      "allons aller"
-     ],
-     "answer": "irons",
-     "why": "The future stem of « aller » is ir-: nous irons."
-    },
-    {
-     "type": "gap",
-     "fr": "Tu ___ le temps demain ?",
-     "en": "Will you have time tomorrow?",
-     "choices": [
-      "auras",
-      "avras",
-      "aurais"
-     ],
-     "answer": "auras",
-     "why": "The future stem of « avoir » is aur-."
-    },
-    {
-     "type": "reply",
-     "line": "Tu viendras à la fête ?",
-     "line_en": "Will you come to the party?",
-     "choices": [
-      "Oui, je viendrai avec Léa.",
-      "Oui, je venais avec Léa.",
-      "Oui, je suis venu avec Léa."
-     ],
-     "answer": "Oui, je viendrai avec Léa.",
-     "en": "Yes, I'll come with Léa.",
-     "why": "The question is in the future, so is the answer."
-    },
-    {
-     "type": "build",
-     "en": "When I'm in Paris, I'll write to you.",
-     "answer": "Quand je serai à Paris, je t'écrirai.",
-     "extra": [
-      "suis"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "I promise you I'll come.",
-     "answer": "Je te promets que je viendrai.",
-     "extra": [
-      "viens"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "We'll see.",
-     "answer": "On verra.",
-     "accept": [
-      "Nous verrons.",
-      "On va voir.",
-      "Nous allons voir.",
-      "On verra bien."
-     ]
-    }
-   ],
-   "situations": [
-    "promise",
-    "condition"
-   ],
-   "mistakes": [
-    "eventuellement",
-    "quand-futur"
-   ],
-   "after": [
-    "a2-plans"
-   ],
-   "practice": {
-    "tenses": [
-     "FuturSimple"
     ]
    }
   },
@@ -11771,6 +12219,223 @@
     ],
     "topics": [
      "emotions"
+    ]
+   }
+  },
+  {
+   "id": "b2-react",
+   "level": "B1",
+   "title": "React to news",
+   "title_fr": "Réagir à une nouvelle",
+   "goal": "React naturally to good, bad and surprising news.",
+   "goal_fr": "Réagir naturellement à une nouvelle, qu'elle soit bonne, mauvaise ou surprenante.",
+   "tip": "Natural reactions are short and fixed: surprise (« Sans blague ? », « C'est pas vrai ! », « Ça alors ! »), joy (« Génial ! », « Trop bien ! »), sympathy (« Oh mince », « Quelle horreur »), disbelief (« Tu plaisantes ? »). Many drop the « ne » because they are spoken. Register matters: « Ça alors ! » is a little old-fashioned. To agree hard with what you hear, young people say « Grave ! » (totally).",
+   "words": [
+    "lx-nouvelle-noun",
+    "lx-incroyable-adj",
+    "lx-genial-adj"
+   ],
+   "phrases": [
+    {
+     "fr": "Sans blague ?",
+     "en": "No kidding?"
+    },
+    {
+     "fr": "C'est pas vrai !",
+     "en": "No way!"
+    },
+    {
+     "fr": "Tu plaisantes ?",
+     "en": "Are you joking?"
+    },
+    {
+     "fr": "Quelle bonne nouvelle !",
+     "en": "What good news!"
+    },
+    {
+     "fr": "Oh mince, je suis désolé.",
+     "en": "Oh dear, I'm sorry."
+    },
+    {
+     "fr": "Ça ne m'étonne pas.",
+     "en": "That doesn't surprise me."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Breaking news",
+     "title_fr": "Annoncer une nouvelle",
+     "text": "To announce news: « Devine quoi ! », « Tu ne devineras jamais… », « Tu es au courant ? » (have you heard?), and for bad news « J'ai une mauvaise nouvelle ».",
+     "examples": [
+      {
+       "fr": "Tu ne devineras jamais qui j'ai croisé.",
+       "en": "You'll never guess who I ran into."
+      },
+      {
+       "fr": "Tu es au courant pour Julie ?",
+       "en": "Have you heard about Julie?"
+      },
+      {
+       "fr": "Assieds-toi, j'ai une nouvelle à t'annoncer.",
+       "en": "Sit down, I've got some news for you."
+      },
+      {
+       "fr": "Je ne sais pas comment te le dire…",
+       "en": "I don't know how to tell you…"
+      }
+     ]
+    },
+    {
+     "title": "Registers of surprise",
+     "title_fr": "Les registres de la surprise",
+     "text": "From formal to casual: « C'est incroyable » → « Ça alors » → « C'est dingue » → « C'est ouf » (very casual, young).",
+     "examples": [
+      {
+       "fr": "C'est tout à fait incroyable.",
+       "en": "That's absolutely incredible."
+      },
+      {
+       "fr": "C'est dingue, cette histoire !",
+       "en": "That story is crazy!"
+      },
+      {
+       "fr": "C'est ouf !",
+       "en": "That's insane! (very casual)"
+      },
+      {
+       "fr": "J'en reviens pas.",
+       "en": "I can't get over it."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Emma",
+     "fr": "Devine quoi : je suis enceinte !",
+     "en": "Guess what: I'm pregnant!"
+    },
+    {
+     "speaker": "Lucas",
+     "fr": "C'est pas vrai ! Félicitations !",
+     "en": "No way! Congratulations!"
+    },
+    {
+     "speaker": "Emma",
+     "fr": "Et ce n'est pas tout… ce sont des jumeaux.",
+     "en": "And that's not all… it's twins."
+    },
+    {
+     "speaker": "Lucas",
+     "fr": "Sans blague ! Eh ben, vous n'allez pas vous ennuyer !",
+     "en": "No kidding! Well, you won't be bored!"
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Tu as gagné ? ___ blague !",
+     "en": "You won? No kidding!",
+     "choices": [
+      "Sans",
+      "Pas de",
+      "Aucune"
+     ],
+     "answer": "Sans",
+     "why": "The fixed reaction is « Sans blague ! »."
+    },
+    {
+     "type": "gap",
+     "fr": "Il a encore oublié ? Ça ne m'___ pas.",
+     "en": "He forgot again? That doesn't surprise me.",
+     "choices": [
+      "étonne",
+      "inquiète",
+      "dérange"
+     ],
+     "answer": "étonne",
+     "why": "« Ça ne m'étonne pas » is the natural phrase."
+    },
+    {
+     "type": "gap",
+     "fr": "Quelle ___ nouvelle !",
+     "en": "What good news!",
+     "choices": [
+      "bonne",
+      "bon",
+      "bien"
+     ],
+     "answer": "bonne",
+     "why": "Good news is « une bonne nouvelle ». « Belle » would work too: « quelle belle nouvelle ! »."
+    },
+    {
+     "type": "reply",
+     "line": "J'ai raté mon permis.",
+     "line_en": "I failed my driving test.",
+     "choices": [
+      "Oh mince, la prochaine fois ce sera la bonne.",
+      "Génial !",
+      "Ça alors, félicitations !"
+     ],
+     "answer": "Oh mince, la prochaine fois ce sera la bonne.",
+     "en": "Oh no, you'll get it next time.",
+     "why": "Bad news calls for sympathy, not congratulations."
+    },
+    {
+     "type": "reply",
+     "line": "On a gagné la finale !",
+     "line_en": "We won the final!",
+     "choices": [
+      "Trop bien !",
+      "Quel dommage !",
+      "Je suis désolé."
+     ],
+     "answer": "Trop bien !",
+     "en": "Brilliant!",
+     "why": "Good news: an enthusiastic reaction."
+    },
+    {
+     "type": "build",
+     "en": "That doesn't surprise me.",
+     "answer": "Ça ne m'étonne pas.",
+     "extra": [
+      "surprend"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "Oh dear, I'm sorry.",
+     "answer": "Oh mince, je suis désolé.",
+     "extra": [
+      "triste"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "Are you joking?",
+     "answer": "Tu plaisantes ?",
+     "accept": [
+      "Tu rigoles ?",
+      "Vous plaisantez ?",
+      "Tu blagues ?",
+      "Vous rigolez ?",
+      "Vous blaguez ?",
+      "C'est une blague ?"
+     ]
+    }
+   ],
+   "situations": [
+    "surprise",
+    "good-news",
+    "sympathy",
+    "indifference"
+   ],
+   "practice": {
+    "expressions": [
+     "sans-blague",
+     "felicitations",
+     "tout-a-fait",
+     "je-suis-desole"
     ]
    }
   },
@@ -14185,216 +14850,6 @@
    ]
   },
   {
-   "id": "b1-cest-il-est",
-   "level": "B1",
-   "title": "C'est or il est?",
-   "title_fr": "C'est ou il est ?",
-   "goal": "Choose between c'est and il est, elle est, ils sont.",
-   "goal_fr": "Choisir entre c'est et il est, elle est, ils sont.",
-   "tip": "Before a determiner (un, le, mon…) or a name, use « c'est »: « c'est un ami », « c'est Marie ». Before an adjective alone, describing a person or thing already named, use « il est » or « elle est »: « il est sympa ». Jobs and nationalities work like adjectives after « il est » (« il est médecin ») and like nouns after « c'est » (« c'est un médecin »). For a general comment on something, use « c'est » and a masculine adjective: « Paris, c'est beau ».",
-   "words": [
-    "lx-professeur-noun",
-    "lx-facile-adj",
-    "lx-difficile-adj",
-    "lx-vrai-adj",
-    "lx-important-adj",
-    "lx-interessant-adj",
-    "lx-medecin-noun"
-   ],
-   "phrases": [
-    {
-     "fr": "C'est mon voisin. Il est très gentil.",
-     "en": "That's my neighbour. He's very kind."
-    },
-    {
-     "fr": "Elle est infirmière.",
-     "en": "She's a nurse."
-    },
-    {
-     "fr": "C'est une infirmière formidable.",
-     "en": "She's a wonderful nurse.",
-     "note": "With an adjective, the job becomes a noun: c'est une…"
-    },
-    {
-     "fr": "Tu as vu Venise ? C'est magnifique !",
-     "en": "Have you seen Venice? It's magnificent!"
-    },
-    {
-     "fr": "Ce livre ? Il est passionnant.",
-     "en": "This book? It's gripping."
-    },
-    {
-     "fr": "Il est important de dormir assez.",
-     "en": "It's important to get enough sleep.",
-     "note": "Il est + adjective + de is the careful pattern; in speech, « c'est important de… » is common."
-    }
-   ],
-   "sections": [
-    {
-     "title": "Commenting on things",
-     "title_fr": "Commenter",
-     "text": "When you comment on an idea, an activity or a place in general, French uses « c'est » and a masculine adjective, even after a feminine or plural noun.",
-     "examples": [
-      {
-       "fr": "Les vacances, c'est génial.",
-       "en": "Holidays are great."
-      },
-      {
-       "fr": "La cuisine thaïe, c'est épicé.",
-       "en": "Thai food is spicy."
-      },
-      {
-       "fr": "Apprendre une langue, c'est long.",
-       "en": "Learning a language takes a long time."
-      }
-     ]
-    },
-    {
-     "title": "It's easy to…",
-     "title_fr": "Il est facile de…",
-     "text": "« Il est + adjective + de » introduces what comes next. « C'est + adjective + à » points back to something already mentioned.",
-     "examples": [
-      {
-       "fr": "Il est difficile de trouver un logement.",
-       "en": "It's hard to find somewhere to live."
-      },
-      {
-       "fr": "Ce texte ? C'est difficile à traduire.",
-       "en": "This text? It's hard to translate."
-      },
-      {
-       "fr": "C'est facile à dire.",
-       "en": "That's easy to say."
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Léo",
-     "fr": "C'est qui, la fille avec Marc ?",
-     "en": "Who's the girl with Marc?"
-    },
-    {
-     "speaker": "Jade",
-     "fr": "C'est Camille. Elle est italienne.",
-     "en": "That's Camille. She's Italian."
-    },
-    {
-     "speaker": "Léo",
-     "fr": "Ah bon ? Elle parle très bien français.",
-     "en": "Really? She speaks French very well."
-    },
-    {
-     "speaker": "Jade",
-     "fr": "Oui, c'est une prof de français, en fait !",
-     "en": "Yes, she's a French teacher, actually!"
-    },
-    {
-     "speaker": "Léo",
-     "fr": "Ah, c'est logique.",
-     "en": "Ah, that makes sense."
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "___ un excellent cuisinier.",
-     "en": "He's an excellent cook.",
-     "choices": [
-      "C'est",
-      "Il est",
-      "Elle est"
-     ],
-     "answer": "C'est",
-     "why": "Before un, use « c'est »."
-    },
-    {
-     "type": "gap",
-     "fr": "Mon frère ? ___ avocat.",
-     "en": "My brother? He's a lawyer.",
-     "choices": [
-      "Il est",
-      "C'est",
-      "Il est un"
-     ],
-     "answer": "Il est",
-     "why": "A job with no article works like an adjective, so « il est »."
-    },
-    {
-     "type": "gap",
-     "fr": "Le ski, ___ fatigant mais génial.",
-     "en": "Skiing is tiring but great.",
-     "choices": [
-      "c'est",
-      "il est",
-      "elle est"
-     ],
-     "answer": "c'est",
-     "why": "A general comment on an activity: « c'est »."
-    },
-    {
-     "type": "gap",
-     "fr": "Cette robe ? ___ trop chère.",
-     "en": "This dress? It's too expensive.",
-     "choices": [
-      "Elle est",
-      "C'est",
-      "Il est"
-     ],
-     "answer": "Elle est",
-     "why": "One particular dress, and chère is feminine: « elle est ». « C'est » would need the masculine, cher."
-    },
-    {
-     "type": "reply",
-     "line": "C'est qui ?",
-     "line_en": "Who's that?",
-     "choices": [
-      "C'est ma cousine.",
-      "Elle est ma cousine.",
-      "Il est ma cousine."
-     ],
-     "answer": "C'est ma cousine.",
-     "en": "It's my cousin.",
-     "why": "Before ma, use « c'est »."
-    },
-    {
-     "type": "build",
-     "en": "It's easy to understand.",
-     "answer": "C'est facile à comprendre.",
-     "extra": [
-      "de"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "It's important to vote.",
-     "answer": "Il est important de voter.",
-     "extra": [
-      "à"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "She's a doctor.",
-     "answer": "Elle est médecin.",
-     "accept": [
-      "C'est un médecin.",
-      "C'est une médecin."
-     ]
-    }
-   ],
-   "situations": [
-    "opinion"
-   ],
-   "mistakes": [
-    "cest-il-est"
-   ],
-   "teaches": [
-    "ce"
-   ]
-  },
-  {
    "id": "b1-indirect-questions",
    "level": "B1",
    "title": "Asking indirectly",
@@ -15888,223 +16343,6 @@
    ]
   },
   {
-   "id": "b2-react",
-   "level": "B2",
-   "title": "React to news",
-   "title_fr": "Réagir à une nouvelle",
-   "goal": "React naturally to good, bad and surprising news.",
-   "goal_fr": "Réagir naturellement à une nouvelle, qu'elle soit bonne, mauvaise ou surprenante.",
-   "tip": "Natural reactions are short and fixed: surprise (« Sans blague ? », « C'est pas vrai ! », « Ça alors ! »), joy (« Génial ! », « Trop bien ! »), sympathy (« Oh mince », « Quelle horreur »), disbelief (« Tu plaisantes ? »). Many drop the « ne » because they are spoken. Register matters: « Ça alors ! » is a little old-fashioned. To agree hard with what you hear, young people say « Grave ! » (totally).",
-   "words": [
-    "lx-nouvelle-noun",
-    "lx-incroyable-adj",
-    "lx-genial-adj"
-   ],
-   "phrases": [
-    {
-     "fr": "Sans blague ?",
-     "en": "No kidding?"
-    },
-    {
-     "fr": "C'est pas vrai !",
-     "en": "No way!"
-    },
-    {
-     "fr": "Tu plaisantes ?",
-     "en": "Are you joking?"
-    },
-    {
-     "fr": "Quelle bonne nouvelle !",
-     "en": "What good news!"
-    },
-    {
-     "fr": "Oh mince, je suis désolé.",
-     "en": "Oh dear, I'm sorry."
-    },
-    {
-     "fr": "Ça ne m'étonne pas.",
-     "en": "That doesn't surprise me."
-    }
-   ],
-   "sections": [
-    {
-     "title": "Breaking news",
-     "title_fr": "Annoncer une nouvelle",
-     "text": "To announce news: « Devine quoi ! », « Tu ne devineras jamais… », « Tu es au courant ? » (have you heard?), and for bad news « J'ai une mauvaise nouvelle ».",
-     "examples": [
-      {
-       "fr": "Tu ne devineras jamais qui j'ai croisé.",
-       "en": "You'll never guess who I ran into."
-      },
-      {
-       "fr": "Tu es au courant pour Julie ?",
-       "en": "Have you heard about Julie?"
-      },
-      {
-       "fr": "Assieds-toi, j'ai une nouvelle à t'annoncer.",
-       "en": "Sit down, I've got some news for you."
-      },
-      {
-       "fr": "Je ne sais pas comment te le dire…",
-       "en": "I don't know how to tell you…"
-      }
-     ]
-    },
-    {
-     "title": "Registers of surprise",
-     "title_fr": "Les registres de la surprise",
-     "text": "From formal to casual: « C'est incroyable » → « Ça alors » → « C'est dingue » → « C'est ouf » (very casual, young).",
-     "examples": [
-      {
-       "fr": "C'est tout à fait incroyable.",
-       "en": "That's absolutely incredible."
-      },
-      {
-       "fr": "C'est dingue, cette histoire !",
-       "en": "That story is crazy!"
-      },
-      {
-       "fr": "C'est ouf !",
-       "en": "That's insane! (very casual)"
-      },
-      {
-       "fr": "J'en reviens pas.",
-       "en": "I can't get over it."
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Emma",
-     "fr": "Devine quoi : je suis enceinte !",
-     "en": "Guess what: I'm pregnant!"
-    },
-    {
-     "speaker": "Lucas",
-     "fr": "C'est pas vrai ! Félicitations !",
-     "en": "No way! Congratulations!"
-    },
-    {
-     "speaker": "Emma",
-     "fr": "Et ce n'est pas tout… ce sont des jumeaux.",
-     "en": "And that's not all… it's twins."
-    },
-    {
-     "speaker": "Lucas",
-     "fr": "Sans blague ! Eh ben, vous n'allez pas vous ennuyer !",
-     "en": "No kidding! Well, you won't be bored!"
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Tu as gagné ? ___ blague !",
-     "en": "You won? No kidding!",
-     "choices": [
-      "Sans",
-      "Pas de",
-      "Aucune"
-     ],
-     "answer": "Sans",
-     "why": "The fixed reaction is « Sans blague ! »."
-    },
-    {
-     "type": "gap",
-     "fr": "Il a encore oublié ? Ça ne m'___ pas.",
-     "en": "He forgot again? That doesn't surprise me.",
-     "choices": [
-      "étonne",
-      "inquiète",
-      "dérange"
-     ],
-     "answer": "étonne",
-     "why": "« Ça ne m'étonne pas » is the natural phrase."
-    },
-    {
-     "type": "gap",
-     "fr": "Quelle ___ nouvelle !",
-     "en": "What good news!",
-     "choices": [
-      "bonne",
-      "bon",
-      "bien"
-     ],
-     "answer": "bonne",
-     "why": "Good news is « une bonne nouvelle ». « Belle » would work too: « quelle belle nouvelle ! »."
-    },
-    {
-     "type": "reply",
-     "line": "J'ai raté mon permis.",
-     "line_en": "I failed my driving test.",
-     "choices": [
-      "Oh mince, la prochaine fois ce sera la bonne.",
-      "Génial !",
-      "Ça alors, félicitations !"
-     ],
-     "answer": "Oh mince, la prochaine fois ce sera la bonne.",
-     "en": "Oh no, you'll get it next time.",
-     "why": "Bad news calls for sympathy, not congratulations."
-    },
-    {
-     "type": "reply",
-     "line": "On a gagné la finale !",
-     "line_en": "We won the final!",
-     "choices": [
-      "Trop bien !",
-      "Quel dommage !",
-      "Je suis désolé."
-     ],
-     "answer": "Trop bien !",
-     "en": "Brilliant!",
-     "why": "Good news: an enthusiastic reaction."
-    },
-    {
-     "type": "build",
-     "en": "That doesn't surprise me.",
-     "answer": "Ça ne m'étonne pas.",
-     "extra": [
-      "surprend"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "Oh dear, I'm sorry.",
-     "answer": "Oh mince, je suis désolé.",
-     "extra": [
-      "triste"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "Are you joking?",
-     "answer": "Tu plaisantes ?",
-     "accept": [
-      "Tu rigoles ?",
-      "Vous plaisantez ?",
-      "Tu blagues ?",
-      "Vous rigolez ?",
-      "Vous blaguez ?",
-      "C'est une blague ?"
-     ]
-    }
-   ],
-   "situations": [
-    "surprise",
-    "good-news",
-    "sympathy",
-    "indifference"
-   ],
-   "practice": {
-    "expressions": [
-     "sans-blague",
-     "felicitations",
-     "tout-a-fait",
-     "je-suis-desole"
-    ]
-   }
-  },
-  {
    "id": "b2-negotiate",
    "level": "B2",
    "title": "Negotiate",
@@ -16717,224 +16955,205 @@
    }
   },
   {
-   "id": "b2-cause",
+   "id": "c1-emphasis",
    "level": "B2",
-   "title": "Cause and consequence",
-   "title_fr": "Cause et conséquence",
-   "goal": "Explain why things happen and what follows.",
-   "goal_fr": "Expliquer pourquoi les choses arrivent et ce qui en découle.",
-   "tip": "« Parce que » answers « pourquoi ? ». « Puisque » gives a cause the listener already knows. « Comme » starts a sentence with the cause: « Comme il pleuvait, on est restés ». « Grâce à » is for a good cause, « à cause de » for a bad one. For consequences: « donc », « alors », « c'est pourquoi », « si bien que » and, very commonly in speech, « du coup ».",
+   "title": "Add emphasis",
+   "title_fr": "Mettre en relief",
+   "goal": "Highlight what matters with cleft sentences and dislocation.",
+   "goal_fr": "Mettre en valeur l'essentiel avec les tournures emphatiques.",
+   "tip": "French stresses a word not with the voice but with structure. « C'est… qui / que » singles something out: « C'est Marie qui a gagné ». « Ce qui… c'est » and « ce que… c'est » build up to the point: « Ce qui m'énerve, c'est le bruit ». Spoken French also moves the topic to the front or the end with a pronoun: « Le chocolat, j'adore ça ».",
    "words": [
-    "lx-cause-noun",
-    "lx-raison-noun",
-    "du-coup",
-    "lx-consequence-noun",
-    "lx-resultat-noun"
+    "lx-important-adj",
+    "lx-essentiel-adj",
+    "lx-vraiment-adv",
+    "lx-surtout-adv"
    ],
    "phrases": [
     {
-     "fr": "Comme il pleuvait, on est restés à la maison.",
-     "en": "As it was raining, we stayed at home."
+     "fr": "C'est Marie qui a gagné, pas Paul.",
+     "en": "It was Marie who won, not Paul."
     },
     {
-     "fr": "Puisque tu es là, aide-moi.",
-     "en": "Since you're here, help me."
+     "fr": "C'est demain que je pars.",
+     "en": "It's tomorrow that I'm leaving."
     },
     {
-     "fr": "Grâce à toi, j'ai eu le poste.",
-     "en": "Thanks to you, I got the job."
+     "fr": "Ce qui m'énerve, c'est le bruit.",
+     "en": "What annoys me is the noise."
     },
     {
-     "fr": "Le vol est annulé à cause de la neige.",
-     "en": "The flight is cancelled because of the snow."
+     "fr": "Ce que je veux, c'est un peu de calme.",
+     "en": "What I want is a bit of peace."
     },
     {
-     "fr": "Il a beaucoup travaillé, si bien qu'il a réussi.",
-     "en": "He worked hard, and so he passed."
+     "fr": "Le chocolat, j'adore ça.",
+     "en": "Chocolate, I love it."
     },
     {
-     "fr": "Le magasin était fermé, du coup je suis rentré.",
-     "en": "The shop was closed, so I went home."
+     "fr": "Moi, je pense que tu as raison.",
+     "en": "Personally, I think you're right."
     }
    ],
    "sections": [
     {
-     "title": "Formal cause and consequence",
-     "title_fr": "Cause et conséquence à l'écrit",
-     "text": "Written French prefers « en raison de » (owing to), « étant donné que » (given that), « dès lors » and « par conséquent ». « Car » (for, because) is more formal than « parce que », and its reason always comes second, usually after a comma.",
+     "title": "Dislocation in speech",
+     "title_fr": "La dislocation à l'oral",
+     "text": "Speakers announce the topic, then comment on it with a pronoun: « Ton frère, je l'ai vu hier. » It's natural in conversation and avoided in formal writing.",
      "examples": [
       {
-       "fr": "En raison des travaux, la gare est fermée.",
-       "en": "Owing to building work, the station is closed."
+       "fr": "Ton frère, je l'ai vu hier.",
+       "en": "Your brother, I saw him yesterday."
       },
       {
-       "fr": "Étant donné que le budget est limité, il faut faire des choix.",
-       "en": "Given that the budget is limited, choices must be made."
+       "fr": "Il est fou, ce type.",
+       "en": "He's crazy, that guy."
       },
       {
-       "fr": "Les prix ont augmenté ; par conséquent, les ventes ont baissé.",
-       "en": "Prices rose; consequently, sales fell."
+       "fr": "Les vacances, on n'en parle même pas.",
+       "en": "Holidays, let's not even talk about them."
       },
       {
-       "fr": "Il n'est pas venu, car il était malade.",
-       "en": "He didn't come, because he was ill."
+       "fr": "Paris, j'y vais demain.",
+       "en": "Paris, I'm going there tomorrow."
       }
      ]
     },
     {
-     "title": "Verbs of cause",
-     "title_fr": "Les verbes de cause",
-     "text": "« Provoquer », « entraîner », « causer » (cause) and « être dû à » (be due to) link cause and effect in one verb.",
+     "title": "Intensifiers",
+     "title_fr": "Les intensifs",
+     "text": "« Vraiment », « franchement », « carrément » (totally, casual), « absolument » and « tellement » add force.",
      "examples": [
       {
-       "fr": "La tempête a provoqué des coupures de courant.",
-       "en": "The storm caused power cuts."
+       "fr": "C'est franchement ridicule.",
+       "en": "It's frankly ridiculous."
       },
       {
-       "fr": "Ce retard est dû à un problème technique.",
-       "en": "This delay is due to a technical problem."
+       "fr": "Il est carrément parti sans payer.",
+       "en": "He actually left without paying."
       },
       {
-       "fr": "Cette décision a entraîné de nombreuses critiques.",
-       "en": "This decision led to a lot of criticism."
+       "fr": "Je suis tellement content !",
+       "en": "I'm so happy!"
+      },
+      {
+       "fr": "C'est absolument hors de question.",
+       "en": "It's absolutely out of the question."
       }
      ]
     }
    ],
    "dialogue": [
     {
-     "speaker": "Pauline",
-     "fr": "Pourquoi tu n'es pas venu hier ?",
-     "en": "Why didn't you come yesterday?"
+     "speaker": "Julie",
+     "fr": "C'est toi qui as mangé le dernier croissant ?",
+     "en": "Was it you who ate the last croissant?"
     },
     {
-     "speaker": "Malik",
-     "fr": "Parce que ma voiture est tombée en panne.",
-     "en": "Because my car broke down."
+     "speaker": "Ben",
+     "fr": "Non, c'est Léo. Moi, je n'aime pas les croissants.",
+     "en": "No, it was Léo. Me, I don't like croissants."
     },
     {
-     "speaker": "Pauline",
-     "fr": "Tu aurais pu prendre le bus.",
-     "en": "You could have taken the bus."
+     "speaker": "Julie",
+     "fr": "Ce qui m'étonne, c'est qu'il n'en reste jamais.",
+     "en": "What surprises me is that there are never any left."
     },
     {
-     "speaker": "Malik",
-     "fr": "Il y avait une grève, du coup il n'y en avait aucun.",
-     "en": "There was a strike, so there weren't any."
+     "speaker": "Ben",
+     "fr": "Ce qu'il faudrait, c'est en acheter plus !",
+     "en": "What we need is to buy more!"
     }
    ],
    "exercises": [
     {
      "type": "gap",
-     "fr": "___ il faisait beau, nous avons mangé dehors.",
-     "en": "As the weather was nice, we ate outside.",
+     "fr": "C'est elle ___ a raison.",
+     "en": "She's the one who's right.",
      "choices": [
-      "Comme",
-      "Pourtant",
-      "Car"
+      "qui",
+      "que",
+      "dont"
      ],
-     "answer": "Comme",
-     "why": "At the start of a sentence, « comme » is the usual way to give the cause first. « Car » only adds a cause after the main idea, and « pourtant » means yet, which is no cause."
+     "answer": "qui",
+     "why": "« C'est… qui » highlights the subject."
     },
     {
      "type": "gap",
-     "fr": "J'ai réussi ___ tes conseils.",
-     "en": "I passed thanks to your advice.",
+     "fr": "C'est à Lyon ___ je l'ai rencontré.",
+     "en": "It was in Lyon that I met him.",
      "choices": [
-      "grâce à",
-      "à cause de",
-      "parce que"
+      "que",
+      "qui",
+      "où"
      ],
-     "answer": "grâce à",
-     "why": "A good cause takes « grâce à »."
+     "answer": "que",
+     "why": "Anything other than the subject is highlighted with « c'est… que »."
     },
     {
      "type": "gap",
-     "fr": "Le match est annulé ___ la pluie.",
-     "en": "The match is cancelled because of the rain.",
+     "fr": "___ me plaît, c'est sa franchise.",
+     "en": "What I like is his frankness.",
      "choices": [
-      "à cause de",
-      "grâce à",
-      "parce que"
+      "Ce qui",
+      "Ce que",
+      "Qu'est-ce qui"
      ],
-     "answer": "à cause de",
-     "why": "A bad cause before a noun: « à cause de »."
+     "answer": "Ce qui",
+     "why": "« Ce qui » is the subject of « plaît »."
     },
     {
      "type": "gap",
-     "fr": "___ tu sais tout, réponds !",
-     "en": "Since you know everything, answer!",
+     "fr": "___ je regrette, c'est de ne pas être venu.",
+     "en": "What I regret is not having come.",
      "choices": [
-      "Puisque",
-      "Grâce à",
-      "Du coup"
+      "Ce que",
+      "Ce qui",
+      "Que"
      ],
-     "answer": "Puisque",
-     "why": "« Puisque » presents a cause as obvious."
+     "answer": "Ce que",
+     "why": "« Ce que » is the object of « je regrette »."
     },
     {
      "type": "reply",
-     "line": "Pourquoi tu es en retard ?",
-     "line_en": "Why are you late?",
+     "line": "C'est Paul qui a cassé le vase ?",
+     "line_en": "Was it Paul who broke the vase?",
      "choices": [
-      "Parce que j'ai raté le bus.",
-      "Du coup, le bus.",
-      "Grâce au bus."
+      "Non, c'est moi qui l'ai cassé.",
+      "Non, c'est moi qui l'a cassé.",
+      "Non, c'est moi que j'ai cassé."
      ],
-     "answer": "Parce que j'ai raté le bus.",
-     "en": "Because I missed the bus.",
-     "why": "« Pourquoi ? » is answered with « parce que »."
+     "answer": "Non, c'est moi qui l'ai cassé.",
+     "en": "No, I'm the one who broke it.",
+     "why": "After « c'est moi qui », the verb agrees with « moi »: « j'ai », so « qui l'ai »."
     },
     {
      "type": "build",
-     "en": "Thanks to you, I got the job.",
-     "answer": "Grâce à toi, j'ai eu le poste.",
+     "en": "What annoys me is the noise.",
+     "answer": "Ce qui m'énerve, c'est le bruit.",
      "extra": [
-      "cause"
+      "que"
      ]
     },
     {
      "type": "build",
-     "en": "The shop was closed, so I went home.",
-     "answer": "Le magasin était fermé, du coup je suis rentré.",
+     "en": "It's tomorrow that I'm leaving.",
+     "answer": "C'est demain que je pars.",
      "extra": [
-      "coût"
+      "qui"
      ]
     },
     {
      "type": "translate",
-     "en": "The flight is cancelled because of the snow.",
-     "answer": "Le vol est annulé à cause de la neige.",
+     "en": "What I want is a bit of peace.",
+     "answer": "Ce que je veux, c'est un peu de calme.",
      "accept": [
-      "Le vol a été annulé à cause de la neige.",
-      "Le vol est annulé en raison de la neige.",
-      "Le vol a été annulé en raison de la neige."
+      "Ce que je veux, c'est un peu de tranquillité.",
+      "Ce que je veux, c'est un peu de paix."
      ]
     }
    ],
-   "situations": [
-    "cause",
-    "consequence"
-   ],
-   "practice": {
-    "linking": [
-     "puisque",
-     "etant-donne-que",
-     "vu-que",
-     "par-consequent",
-     "c-est-pourquoi",
-     "si-bien-que",
-     "en-raison-de",
-     "du-fait-que"
-    ]
-   },
-   "teaches": [
-    "puisque",
-    "car",
-    "grâce à",
-    "à cause de",
-    "parce que",
-    "donc"
+   "mistakes": [
+    "moi-qui-ai"
    ]
   },
   {
@@ -17329,6 +17548,208 @@
    "after": [
     "b1-story"
    ]
+  },
+  {
+   "id": "c1-passe-simple",
+   "level": "B2",
+   "title": "Read literary tenses",
+   "title_fr": "Lire les temps littéraires",
+   "goal": "Recognise the passé simple and other tenses of written narrative.",
+   "goal_fr": "Reconnaître le passé simple et les autres temps du récit écrit.",
+   "tip": "The passé simple is the past tense of novels, history books and news features. You rarely say it, but you'll read it constantly. -er verbs end in -a, -èrent (il parla, ils parlèrent); most others in -it or -ut (il finit, il fut, il eut), and venir and tenir in -int (il vint, il tint). Recognising the third-person forms covers most of what you'll meet.",
+   "words": [
+    "lx-roman-noun",
+    "lx-histoire-noun",
+    "lx-ecrire-verb"
+   ],
+   "phrases": [
+    {
+     "fr": "Il ouvrit la porte et sortit sans un mot.",
+     "en": "He opened the door and went out without a word."
+    },
+    {
+     "fr": "Elle fut la première femme à recevoir ce prix.",
+     "en": "She was the first woman to receive this prize."
+    },
+    {
+     "fr": "Ils partirent à l'aube.",
+     "en": "They left at dawn."
+    },
+    {
+     "fr": "Victor Hugo naquit en 1802.",
+     "en": "Victor Hugo was born in 1802."
+    },
+    {
+     "fr": "Le roi eut trois fils.",
+     "en": "The king had three sons."
+    },
+    {
+     "fr": "Il fallut attendre la fin de la guerre.",
+     "en": "They had to wait for the end of the war."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Forms that look alike",
+     "title_fr": "Les formes trompeuses",
+     "text": "Watch out: « il fit » (he did, from faire) and « il fut » (he was, from être); « il vit » can be 'he lives' (present of vivre) or 'he saw' (passé simple of voir).",
+     "examples": [
+      {
+       "fr": "Il fit un long voyage.",
+       "en": "He made a long journey."
+      },
+      {
+       "fr": "Ce fut une erreur.",
+       "en": "It was a mistake."
+      },
+      {
+       "fr": "Il vit à Paris.",
+       "en": "He lives in Paris. (present of vivre)"
+      },
+      {
+       "fr": "Il vit la mer pour la première fois.",
+       "en": "He saw the sea for the first time. (passé simple of voir)"
+      }
+     ]
+    },
+    {
+     "title": "The imperfect subjunctive",
+     "title_fr": "Le subjonctif imparfait",
+     "text": "In classic literature you'll meet the imperfect subjunctive: « qu'il fût », « qu'il eût ». It is almost never used today; modern French uses the present subjunctive instead.",
+     "examples": [
+      {
+       "fr": "Il fallait qu'il fût présent.",
+       "en": "He had to be present. (literary)"
+      },
+      {
+       "fr": "Il fallait qu'il soit présent.",
+       "en": "He had to be present. (modern)"
+      },
+      {
+       "fr": "Bien qu'elle eût raison, personne ne l'écouta.",
+       "en": "Although she was right, nobody listened to her. (literary)"
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Récit",
+     "fr": "Il était minuit. La ville dormait.",
+     "en": "It was midnight. The town was asleep."
+    },
+    {
+     "speaker": "Récit",
+     "fr": "Soudain, quelqu'un frappa à la porte.",
+     "en": "Suddenly someone knocked at the door."
+    },
+    {
+     "speaker": "Récit",
+     "fr": "Marie se leva, prit la lampe et descendit.",
+     "en": "Marie got up, took the lamp and went downstairs."
+    },
+    {
+     "speaker": "Récit",
+     "fr": "Elle ouvrit : il n'y avait personne.",
+     "en": "She opened the door: there was nobody there."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Soudain, il ___ un cri.",
+     "en": "Suddenly he heard a scream.",
+     "choices": [
+      "entendit",
+      "entendait",
+      "entendra"
+     ],
+     "answer": "entendit",
+     "why": "A sudden event in a written story: passé simple."
+    },
+    {
+     "type": "gap",
+     "fr": "Elle ___ la lettre et pleura.",
+     "en": "She read the letter and cried.",
+     "choices": [
+      "lut",
+      "lisa",
+      "lisait"
+     ],
+     "answer": "lut",
+     "why": "The passé simple of « lire » is « lut »."
+    },
+    {
+     "type": "gap",
+     "fr": "Ils ___ heureux et eurent beaucoup d'enfants.",
+     "en": "They lived happily and had many children.",
+     "choices": [
+      "vécurent",
+      "vivèrent",
+      "vivaient"
+     ],
+     "answer": "vécurent",
+     "why": "The fairy-tale ending: « ils vécurent heureux »."
+    },
+    {
+     "type": "gap",
+     "fr": "Napoléon ___ en 1769.",
+     "en": "Napoleon was born in 1769.",
+     "choices": [
+      "naquit",
+      "naissa",
+      "naît"
+     ],
+     "answer": "naquit",
+     "why": "« Naître » has an irregular passé simple: naquit."
+    },
+    {
+     "type": "reply",
+     "line": "« Il vint, il vit, il vainquit. » C'est quel temps ?",
+     "line_en": "'He came, he saw, he conquered.' Which tense is it?",
+     "choices": [
+      "Le passé simple.",
+      "L'imparfait.",
+      "Le futur."
+     ],
+     "answer": "Le passé simple.",
+     "en": "The passé simple.",
+     "why": "« Vint », « vit » and « vainquit » are passé simple forms."
+    },
+    {
+     "type": "build",
+     "en": "They left at dawn.",
+     "answer": "Ils partirent à l'aube.",
+     "extra": [
+      "partaient"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "He opened the door and went out without a word.",
+     "answer": "Il ouvrit la porte et sortit sans un mot.",
+     "extra": [
+      "ouvert"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "She was the first.",
+     "answer": "Elle fut la première.",
+     "accept": [
+      "Elle a été la première.",
+      "Elle était la première."
+     ]
+    }
+   ],
+   "after": [
+    "b1-story"
+   ],
+   "practice": {
+    "tenses": [
+     "PasseSimple"
+    ]
+   }
   },
   {
    "id": "b2-animal-idioms",
@@ -17825,6 +18246,218 @@
    }
   },
   {
+   "id": "c1-idioms",
+   "level": "B2",
+   "title": "Everyday idioms",
+   "title_fr": "Les expressions imagées",
+   "goal": "Understand and use idioms that native speakers use daily.",
+   "goal_fr": "Comprendre et employer les expressions imagées du quotidien.",
+   "tip": "Idioms are where French stops being translatable word for word. The ones in this lesson are in everyday use. Learn them in a sentence, with their register: most are « courant » or « familier ».",
+   "words": [
+    "couter-les-yeux",
+    "poser-un-lapin",
+    "se-lever-du-pied-gauche",
+    "avoir-le-cafard",
+    "ne-pas-etre-sorti-de-l-auberge",
+    "tourner-autour-du-pot",
+    "pas-la-mer-a-boire"
+   ],
+   "phrases": [
+    {
+     "fr": "Ça coûte les yeux de la tête.",
+     "en": "It costs an arm and a leg."
+    },
+    {
+     "fr": "Il m'a posé un lapin.",
+     "en": "He stood me up."
+    },
+    {
+     "fr": "Je me suis levé du pied gauche.",
+     "en": "I got out of bed on the wrong side."
+    },
+    {
+     "fr": "Elle a le cafard.",
+     "en": "She's feeling down."
+    },
+    {
+     "fr": "On n'est pas sortis de l'auberge.",
+     "en": "We're not out of the woods yet."
+    },
+    {
+     "fr": "Arrête de tourner autour du pot.",
+     "en": "Stop beating about the bush."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Body idioms",
+     "title_fr": "Les expressions avec le corps",
+     "text": "French has a rich set of body idioms: « avoir le bras long » (to have connections), « mettre les pieds dans le plat » (to put your foot in it), « coûter un bras » (to cost a fortune), « avoir un poil dans la main » (to be lazy).",
+     "examples": [
+      {
+       "fr": "Il a le bras long, il connaît tout le monde.",
+       "en": "He has friends in high places; he knows everyone."
+      },
+      {
+       "fr": "J'ai mis les pieds dans le plat en parlant de son ex.",
+       "en": "I put my foot in it by mentioning his ex."
+      },
+      {
+       "fr": "Il a un poil dans la main.",
+       "en": "He's bone idle."
+      },
+      {
+       "fr": "Je n'en crois pas mes yeux.",
+       "en": "I can't believe my eyes."
+      }
+     ]
+    },
+    {
+     "title": "Food idioms",
+     "title_fr": "Les expressions avec la nourriture",
+     "text": "Food idioms are everywhere: « raconter des salades » (to tell tall tales), « avoir la pêche » (to be full of beans), « c'est du gâteau » (it's a piece of cake), « tomber dans les pommes » (to faint).",
+     "examples": [
+      {
+       "fr": "Arrête de raconter des salades.",
+       "en": "Stop telling stories."
+      },
+      {
+       "fr": "J'ai la pêche ce matin !",
+       "en": "I'm full of energy this morning!"
+      },
+      {
+       "fr": "L'examen ? C'était du gâteau.",
+       "en": "The exam? It was a piece of cake."
+      },
+      {
+       "fr": "Il a eu tellement chaud qu'il est tombé dans les pommes.",
+       "en": "He got so hot he fainted."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Mélanie",
+     "fr": "T'as l'air bizarre. Ça va ?",
+     "en": "You look odd. Are you OK?"
+    },
+    {
+     "speaker": "Bruno",
+     "fr": "Bof. Ma copine m'a posé un lapin hier soir.",
+     "en": "Meh. My girlfriend stood me up last night."
+    },
+    {
+     "speaker": "Mélanie",
+     "fr": "Aïe. Et elle t'a dit pourquoi ?",
+     "en": "Ouch. Did she tell you why?"
+    },
+    {
+     "speaker": "Bruno",
+     "fr": "Elle tourne autour du pot. Je crois qu'elle veut rompre.",
+     "en": "She's beating about the bush. I think she wants to break up."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Cette voiture coûte les yeux de la ___.",
+     "en": "This car costs an arm and a leg.",
+     "choices": [
+      "tête",
+      "main",
+      "vie"
+     ],
+     "answer": "tête",
+     "why": "The idiom is « coûter les yeux de la tête »."
+    },
+    {
+     "type": "gap",
+     "fr": "Il m'a posé un ___ : il n'est jamais venu.",
+     "en": "He stood me up: he never came.",
+     "choices": [
+      "lapin",
+      "chat",
+      "poisson"
+     ],
+     "answer": "lapin",
+     "why": "« Poser un lapin » means to stand someone up."
+    },
+    {
+     "type": "gap",
+     "fr": "Arrête de tourner autour du ___ et dis-moi la vérité.",
+     "en": "Stop beating about the bush and tell me the truth.",
+     "choices": [
+      "pot",
+      "bol",
+      "vase"
+     ],
+     "answer": "pot",
+     "why": "« Tourner autour du pot » is the idiom."
+    },
+    {
+     "type": "gap",
+     "fr": "Ne t'en fais pas, ce n'est pas la mer à ___.",
+     "en": "Don't worry, it's not that hard.",
+     "choices": [
+      "boire",
+      "voir",
+      "traverser"
+     ],
+     "answer": "boire",
+     "why": "« Ce n'est pas la mer à boire » means it's not a huge task."
+    },
+    {
+     "type": "reply",
+     "line": "Pourquoi tu fais la tête ?",
+     "line_en": "Why are you sulking?",
+     "choices": [
+      "Je me suis levé du pied gauche.",
+      "Je me suis levé de la main droite.",
+      "J'ai les yeux de la tête."
+     ],
+     "answer": "Je me suis levé du pied gauche.",
+     "en": "I got out of bed on the wrong side.",
+     "why": "Only the first is a real idiom."
+    },
+    {
+     "type": "build",
+     "en": "We're not out of the woods yet.",
+     "answer": "On n'est pas sortis de l'auberge.",
+     "extra": [
+      "maison"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "She's feeling down.",
+     "answer": "Elle a le cafard.",
+     "extra": [
+      "chat"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "He stood me up.",
+     "answer": "Il m'a posé un lapin."
+    }
+   ],
+   "after": [
+    "b2-sound-native"
+   ],
+   "practice": {
+    "expressions": [
+     "couter-les-yeux",
+     "poser-un-lapin",
+     "se-lever-du-pied-gauche",
+     "avoir-le-cafard",
+     "ne-pas-etre-sorti-de-l-auberge",
+     "tourner-autour-du-pot",
+     "raconter-des-salades"
+    ]
+   }
+  },
+  {
    "id": "b2-news",
    "level": "B2",
    "title": "Follow and discuss the news",
@@ -18032,6 +18665,204 @@
      "news"
     ]
    }
+  },
+  {
+   "id": "c1-nominal",
+   "level": "B2",
+   "title": "Write in a formal style",
+   "title_fr": "Écrire dans un style soutenu",
+   "goal": "Turn verbs into nouns for concise, formal writing.",
+   "goal_fr": "Transformer des verbes en noms pour un écrit concis et soutenu.",
+   "tip": "Formal French writing prefers nouns to verbs: « Le gouvernement a décidé de fermer les écoles » becomes « la décision du gouvernement de fermer les écoles » or, in a headline, « Fermeture des écoles ». This « nominalisation » is everywhere in reports, the press and official letters. Common suffixes: -tion, -ment, -ure, -age, -ence. « Suite à » is common in the press and in business letters, but careful writing prefers « à la suite de ».",
+   "words": [
+    "lx-decision-noun",
+    "lx-augmentation-noun",
+    "lx-developpement-noun",
+    "lx-fermeture-noun",
+    "lx-consommateur-noun",
+    "lx-expedier-verb"
+   ],
+   "phrases": [
+    {
+     "fr": "Fermeture exceptionnelle du musée ce lundi.",
+     "en": "The museum is closed this Monday only."
+    },
+    {
+     "fr": "L'augmentation des prix inquiète les consommateurs.",
+     "en": "Rising prices worry consumers."
+    },
+    {
+     "fr": "Après l'annonce du résultat, la foule a applaudi.",
+     "en": "After the result was announced, the crowd applauded."
+    },
+    {
+     "fr": "Le développement du réseau prendra deux ans.",
+     "en": "Developing the network will take two years."
+    },
+    {
+     "fr": "En cas de retard, prévenez l'accueil.",
+     "en": "If you are delayed, inform reception."
+    },
+    {
+     "fr": "Dès réception de votre paiement, nous expédierons la commande.",
+     "en": "As soon as we receive your payment, we'll ship the order."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Verb to noun",
+     "title_fr": "Du verbe au nom",
+     "text": "Learning the noun with the verb pays off: arriver → l'arrivée, partir → le départ, choisir → le choix, réussir → la réussite, échouer → l'échec, payer → le paiement.",
+     "examples": [
+      {
+       "fr": "L'arrivée du train est prévue à 18 h.",
+       "en": "The train is due to arrive at 6 p.m."
+      },
+      {
+       "fr": "Son départ a surpris tout le monde.",
+       "en": "His departure surprised everyone."
+      },
+      {
+       "fr": "La réussite du projet dépend de vous.",
+       "en": "The success of the project depends on you."
+      },
+      {
+       "fr": "Le paiement s'effectue en ligne.",
+       "en": "Payment is made online."
+      }
+     ]
+    },
+    {
+     "title": "Infinitives in instructions",
+     "title_fr": "L'infinitif dans les consignes",
+     "text": "Instructions and signs use the infinitive: « Ne pas fumer », « Agiter avant emploi », « Conserver au frais ».",
+     "examples": [
+      {
+       "fr": "Ne pas se pencher au-dehors.",
+       "en": "Do not lean out."
+      },
+      {
+       "fr": "Agiter avant emploi.",
+       "en": "Shake before use."
+      },
+      {
+       "fr": "Conserver au frais après ouverture.",
+       "en": "Keep refrigerated after opening."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Titre",
+     "fr": "Grève des contrôleurs : perturbations attendues demain",
+     "en": "Ticket inspectors' strike: disruption expected tomorrow"
+    },
+    {
+     "speaker": "Article",
+     "fr": "À la suite de l'échec des négociations, les syndicats ont maintenu leur appel.",
+     "en": "Following the failure of the negotiations, the unions maintained their call."
+    },
+    {
+     "speaker": "Article",
+     "fr": "La reprise du trafic est prévue jeudi.",
+     "en": "Services are expected to resume on Thursday."
+    },
+    {
+     "speaker": "Article",
+     "fr": "La direction a exprimé son regret.",
+     "en": "Management expressed its regret."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Le musée ferme → La ___ du musée.",
+     "en": "The museum is closing → The closure of the museum.",
+     "choices": [
+      "fermeture",
+      "fermement",
+      "fermage"
+     ],
+     "answer": "fermeture",
+     "why": "The noun of « fermer » is « la fermeture »."
+    },
+    {
+     "type": "gap",
+     "fr": "Les prix augmentent → L'___ des prix.",
+     "en": "Prices are rising → The rise in prices.",
+     "choices": [
+      "augmentation",
+      "augmentage",
+      "augmenture"
+     ],
+     "answer": "augmentation",
+     "why": "« Augmenter » becomes « augmentation »."
+    },
+    {
+     "type": "gap",
+     "fr": "Dès ___ de votre dossier, nous vous contacterons.",
+     "en": "As soon as we receive your file, we'll contact you.",
+     "choices": [
+      "réception",
+      "recevoir",
+      "reçu"
+     ],
+     "answer": "réception",
+     "why": "Formal style: « dès réception de »."
+    },
+    {
+     "type": "gap",
+     "fr": "En ___ de problème, appelez ce numéro.",
+     "en": "In case of a problem, call this number.",
+     "choices": [
+      "cas",
+      "fait",
+      "raison"
+     ],
+     "answer": "cas",
+     "why": "« En cas de » + noun replaces « si vous avez un problème »."
+    },
+    {
+     "type": "reply",
+     "line": "Comment écrire « parce que les négociations ont échoué » dans un titre ?",
+     "line_en": "How do you write 'because negotiations failed' in a headline?",
+     "choices": [
+      "À la suite de l'échec des négociations",
+      "Parce que ça a échoué",
+      "Les négociations, elles ont échoué"
+     ],
+     "answer": "À la suite de l'échec des négociations",
+     "en": "Following the failure of the negotiations",
+     "why": "A headline uses a noun phrase."
+    },
+    {
+     "type": "build",
+     "en": "Rising prices worry consumers.",
+     "answer": "L'augmentation des prix inquiète les consommateurs.",
+     "extra": [
+      "augmenter"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "Developing the network will take two years.",
+     "answer": "Le développement du réseau prendra deux ans.",
+     "extra": [
+      "développer"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "In case of fire, leave the building.",
+     "answer": "En cas d'incendie, quittez le bâtiment.",
+     "accept": [
+      "En cas d'incendie, sortez du bâtiment.",
+      "En cas d'incendie, quitter le bâtiment.",
+      "En cas d'incendie, évacuez le bâtiment."
+     ]
+    }
+   ]
   },
   {
    "id": "b2-formal-letter",
@@ -18663,6 +19494,224 @@
    "teaches": [
     "dont",
     "lequel"
+   ]
+  },
+  {
+   "id": "c1-possessive-pronouns",
+   "level": "B2",
+   "title": "Say mine and yours in a debate",
+   "title_fr": "Les pronoms possessifs",
+   "goal": "Compare views and things with le mien, le vôtre and celui de.",
+   "goal_fr": "Comparer des points de vue et des choses avec le mien, le vôtre et celui de.",
+   "tip": "Possessive pronouns agree with the thing, like possessive adjectives: « le mien, la mienne, les miens, les miennes ». « Le nôtre » and « le vôtre » have a circumflex, unlike « notre » and « votre », and their o is closed, as in « eau ». With « à » and « de » they merge: « au mien », « du vôtre ». When the owner is a noun, use « celui de, celle de »: « mon avis et celui de Marie ». In a discussion they let you set two positions side by side without repeating the noun.",
+   "words": [
+    "lx-avis-noun",
+    "lx-point-noun",
+    "lx-argument-noun",
+    "lx-position-noun",
+    "lx-idee-noun",
+    "lx-opinion-noun",
+    "lx-faute-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "Votre point de vue est intéressant, mais le mien est différent.",
+     "en": "Your point of view is interesting, but mine is different."
+    },
+    {
+     "fr": "Nos arguments sont plus solides que les leurs.",
+     "en": "Our arguments are stronger than theirs."
+    },
+    {
+     "fr": "Mon idée rejoint la vôtre sur un point.",
+     "en": "My idea agrees with yours on one point."
+    },
+    {
+     "fr": "Je préfère ma méthode à celle de mon collègue.",
+     "en": "I prefer my method to my colleague's."
+    },
+    {
+     "fr": "À chacun le sien.",
+     "en": "To each their own."
+    },
+    {
+     "fr": "Je ne parle pas de votre projet, je parle du nôtre.",
+     "en": "I'm not talking about your project, I'm talking about ours."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Forms and contractions",
+     "title_fr": "Formes et contractions",
+     "text": "Each pronoun has four forms. With « à » and « de », « le » and « les » merge as usual: au mien, aux tiens, du sien, des leurs. A few set phrases use them too.",
+     "examples": [
+      {
+       "fr": "Je pense à mes enfants et vous aux vôtres.",
+       "en": "I'm thinking of my children and you of yours."
+      },
+      {
+       "fr": "Ce n'est pas ma faute, c'est la tienne.",
+       "en": "It's not my fault, it's yours."
+      },
+      {
+       "fr": "Il a parlé de ses projets, pas des leurs.",
+       "en": "He talked about his plans, not theirs."
+      },
+      {
+       "fr": "Chacun doit y mettre du sien.",
+       "en": "Everyone has to do their bit.",
+       "note": "A set phrase: y mettre du sien, to make an effort."
+      }
+     ]
+    },
+    {
+     "title": "Celui de, celle de",
+     "title_fr": "Celui de, celle de",
+     "text": "When the owner is a noun, use celui, celle, ceux or celles and de. Before qui or que, the same words mean the one who, the one that, those who.",
+     "examples": [
+      {
+       "fr": "Mon analyse diffère de celle des experts.",
+       "en": "My analysis differs from the experts'."
+      },
+      {
+       "fr": "Ce rapport est meilleur que celui de l'an dernier.",
+       "en": "This report is better than last year's."
+      },
+      {
+       "fr": "Ceux qui critiquent proposent rarement mieux.",
+       "en": "Those who criticise rarely come up with anything better."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Mme Roux",
+     "fr": "Votre proposition coûte deux fois plus cher que la nôtre.",
+     "en": "Your proposal costs twice as much as ours."
+    },
+    {
+     "speaker": "M. Blanc",
+     "fr": "Certes, mais la nôtre règle le problème pour vingt ans ; la vôtre, pour cinq.",
+     "en": "True, but ours solves the problem for twenty years; yours, for five."
+    },
+    {
+     "speaker": "Mme Roux",
+     "fr": "Vos chiffres ne correspondent pas aux miens.",
+     "en": "Your figures don't match mine."
+    },
+    {
+     "speaker": "M. Blanc",
+     "fr": "Les miens viennent du rapport de l'agence. D'où viennent les vôtres ?",
+     "en": "Mine come from the agency's report. Where do yours come from?"
+    },
+    {
+     "speaker": "Mme Roux",
+     "fr": "De celui du ministère, qui est plus récent.",
+     "en": "From the ministry's, which is more recent."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Ton vélo est plus rapide que ___, mais il est plus lourd.",
+     "en": "Your bike is faster than mine, but it's heavier.",
+     "choices": [
+      "le mien",
+      "la mienne",
+      "mon"
+     ],
+     "answer": "le mien",
+     "why": "Vélo is masculine: « le mien ». « Mon » always needs a noun."
+    },
+    {
+     "type": "gap",
+     "fr": "Nos résultats et ___ ne sont pas comparables.",
+     "en": "Our results and theirs aren't comparable.",
+     "choices": [
+      "les leurs",
+      "leurs",
+      "les leur"
+     ],
+     "answer": "les leurs",
+     "why": "Several results belonging to them: « les leurs », with an s."
+    },
+    {
+     "type": "gap",
+     "fr": "Ma solution ressemble beaucoup à ___ de Paul.",
+     "en": "My solution is very like Paul's.",
+     "choices": [
+      "celle",
+      "la sienne",
+      "celui"
+     ],
+     "answer": "celle",
+     "why": "When the owner is a noun, use celle de; solution is feminine."
+    },
+    {
+     "type": "gap",
+     "fr": "Je m'occupe de mes affaires, occupe-toi ___ tiennes.",
+     "en": "I'll mind my business, you mind yours.",
+     "choices": [
+      "des",
+      "de",
+      "les"
+     ],
+     "answer": "des",
+     "why": "S'occuper de and les tiennes merge into « des tiennes »."
+    },
+    {
+     "type": "reply",
+     "line": "Mes parents viennent dîner dimanche. Et les tiens ?",
+     "line_en": "My parents are coming to dinner on Sunday. What about yours?",
+     "choices": [
+      "Les miens sont en vacances.",
+      "Mes sont en vacances.",
+      "Les mien sont en vacances."
+     ],
+     "answer": "Les miens sont en vacances.",
+     "en": "Mine are on holiday.",
+     "why": "Parents is masculine plural: « les miens »."
+    },
+    {
+     "type": "build",
+     "en": "Your opinion counts as much as mine.",
+     "answer": "Votre avis compte autant que le mien.",
+     "extra": [
+      "mon"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "It's not my fault, it's yours.",
+     "answer": "Ce n'est pas ma faute, c'est la tienne.",
+     "extra": [
+      "ta"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "Our project is cheaper than theirs.",
+     "answer": "Notre projet coûte moins cher que le leur.",
+     "accept": [
+      "Notre projet est moins cher que le leur."
+     ]
+    }
+   ],
+   "situations": [
+    "disagree",
+    "contrast"
+   ],
+   "after": [
+    "a2-possessives"
+   ],
+   "teaches": [
+    "mien",
+    "tien",
+    "sien",
+    "nôtre",
+    "vôtre",
+    "celui"
    ]
   },
   {
@@ -20130,218 +21179,6 @@
    ]
   },
   {
-   "id": "c1-idioms",
-   "level": "C1",
-   "title": "Everyday idioms",
-   "title_fr": "Les expressions imagées",
-   "goal": "Understand and use idioms that native speakers use daily.",
-   "goal_fr": "Comprendre et employer les expressions imagées du quotidien.",
-   "tip": "Idioms are where French stops being translatable word for word. The ones in this lesson are in everyday use. Learn them in a sentence, with their register: most are « courant » or « familier ».",
-   "words": [
-    "couter-les-yeux",
-    "poser-un-lapin",
-    "se-lever-du-pied-gauche",
-    "avoir-le-cafard",
-    "ne-pas-etre-sorti-de-l-auberge",
-    "tourner-autour-du-pot",
-    "pas-la-mer-a-boire"
-   ],
-   "phrases": [
-    {
-     "fr": "Ça coûte les yeux de la tête.",
-     "en": "It costs an arm and a leg."
-    },
-    {
-     "fr": "Il m'a posé un lapin.",
-     "en": "He stood me up."
-    },
-    {
-     "fr": "Je me suis levé du pied gauche.",
-     "en": "I got out of bed on the wrong side."
-    },
-    {
-     "fr": "Elle a le cafard.",
-     "en": "She's feeling down."
-    },
-    {
-     "fr": "On n'est pas sortis de l'auberge.",
-     "en": "We're not out of the woods yet."
-    },
-    {
-     "fr": "Arrête de tourner autour du pot.",
-     "en": "Stop beating about the bush."
-    }
-   ],
-   "sections": [
-    {
-     "title": "Body idioms",
-     "title_fr": "Les expressions avec le corps",
-     "text": "French has a rich set of body idioms: « avoir le bras long » (to have connections), « mettre les pieds dans le plat » (to put your foot in it), « coûter un bras » (to cost a fortune), « avoir un poil dans la main » (to be lazy).",
-     "examples": [
-      {
-       "fr": "Il a le bras long, il connaît tout le monde.",
-       "en": "He has friends in high places; he knows everyone."
-      },
-      {
-       "fr": "J'ai mis les pieds dans le plat en parlant de son ex.",
-       "en": "I put my foot in it by mentioning his ex."
-      },
-      {
-       "fr": "Il a un poil dans la main.",
-       "en": "He's bone idle."
-      },
-      {
-       "fr": "Je n'en crois pas mes yeux.",
-       "en": "I can't believe my eyes."
-      }
-     ]
-    },
-    {
-     "title": "Food idioms",
-     "title_fr": "Les expressions avec la nourriture",
-     "text": "Food idioms are everywhere: « raconter des salades » (to tell tall tales), « avoir la pêche » (to be full of beans), « c'est du gâteau » (it's a piece of cake), « tomber dans les pommes » (to faint).",
-     "examples": [
-      {
-       "fr": "Arrête de raconter des salades.",
-       "en": "Stop telling stories."
-      },
-      {
-       "fr": "J'ai la pêche ce matin !",
-       "en": "I'm full of energy this morning!"
-      },
-      {
-       "fr": "L'examen ? C'était du gâteau.",
-       "en": "The exam? It was a piece of cake."
-      },
-      {
-       "fr": "Il a eu tellement chaud qu'il est tombé dans les pommes.",
-       "en": "He got so hot he fainted."
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Mélanie",
-     "fr": "T'as l'air bizarre. Ça va ?",
-     "en": "You look odd. Are you OK?"
-    },
-    {
-     "speaker": "Bruno",
-     "fr": "Bof. Ma copine m'a posé un lapin hier soir.",
-     "en": "Meh. My girlfriend stood me up last night."
-    },
-    {
-     "speaker": "Mélanie",
-     "fr": "Aïe. Et elle t'a dit pourquoi ?",
-     "en": "Ouch. Did she tell you why?"
-    },
-    {
-     "speaker": "Bruno",
-     "fr": "Elle tourne autour du pot. Je crois qu'elle veut rompre.",
-     "en": "She's beating about the bush. I think she wants to break up."
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Cette voiture coûte les yeux de la ___.",
-     "en": "This car costs an arm and a leg.",
-     "choices": [
-      "tête",
-      "main",
-      "vie"
-     ],
-     "answer": "tête",
-     "why": "The idiom is « coûter les yeux de la tête »."
-    },
-    {
-     "type": "gap",
-     "fr": "Il m'a posé un ___ : il n'est jamais venu.",
-     "en": "He stood me up: he never came.",
-     "choices": [
-      "lapin",
-      "chat",
-      "poisson"
-     ],
-     "answer": "lapin",
-     "why": "« Poser un lapin » means to stand someone up."
-    },
-    {
-     "type": "gap",
-     "fr": "Arrête de tourner autour du ___ et dis-moi la vérité.",
-     "en": "Stop beating about the bush and tell me the truth.",
-     "choices": [
-      "pot",
-      "bol",
-      "vase"
-     ],
-     "answer": "pot",
-     "why": "« Tourner autour du pot » is the idiom."
-    },
-    {
-     "type": "gap",
-     "fr": "Ne t'en fais pas, ce n'est pas la mer à ___.",
-     "en": "Don't worry, it's not that hard.",
-     "choices": [
-      "boire",
-      "voir",
-      "traverser"
-     ],
-     "answer": "boire",
-     "why": "« Ce n'est pas la mer à boire » means it's not a huge task."
-    },
-    {
-     "type": "reply",
-     "line": "Pourquoi tu fais la tête ?",
-     "line_en": "Why are you sulking?",
-     "choices": [
-      "Je me suis levé du pied gauche.",
-      "Je me suis levé de la main droite.",
-      "J'ai les yeux de la tête."
-     ],
-     "answer": "Je me suis levé du pied gauche.",
-     "en": "I got out of bed on the wrong side.",
-     "why": "Only the first is a real idiom."
-    },
-    {
-     "type": "build",
-     "en": "We're not out of the woods yet.",
-     "answer": "On n'est pas sortis de l'auberge.",
-     "extra": [
-      "maison"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "She's feeling down.",
-     "answer": "Elle a le cafard.",
-     "extra": [
-      "chat"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "He stood me up.",
-     "answer": "Il m'a posé un lapin."
-    }
-   ],
-   "after": [
-    "b2-sound-native"
-   ],
-   "practice": {
-    "expressions": [
-     "couter-les-yeux",
-     "poser-un-lapin",
-     "se-lever-du-pied-gauche",
-     "avoir-le-cafard",
-     "ne-pas-etre-sorti-de-l-auberge",
-     "tourner-autour-du-pot",
-     "raconter-des-salades"
-    ]
-   }
-  },
-  {
    "id": "c1-persuade",
    "level": "C1",
    "title": "Persuade",
@@ -21134,608 +21971,6 @@
    ]
   },
   {
-   "id": "c1-passe-simple",
-   "level": "C1",
-   "title": "Read literary tenses",
-   "title_fr": "Lire les temps littéraires",
-   "goal": "Recognise the passé simple and other tenses of written narrative.",
-   "goal_fr": "Reconnaître le passé simple et les autres temps du récit écrit.",
-   "tip": "The passé simple is the past tense of novels, history books and news features. You rarely say it, but you'll read it constantly. -er verbs end in -a, -èrent (il parla, ils parlèrent); most others in -it or -ut (il finit, il fut, il eut), and venir and tenir in -int (il vint, il tint). Recognising the third-person forms covers most of what you'll meet.",
-   "words": [
-    "lx-roman-noun",
-    "lx-histoire-noun",
-    "lx-ecrire-verb"
-   ],
-   "phrases": [
-    {
-     "fr": "Il ouvrit la porte et sortit sans un mot.",
-     "en": "He opened the door and went out without a word."
-    },
-    {
-     "fr": "Elle fut la première femme à recevoir ce prix.",
-     "en": "She was the first woman to receive this prize."
-    },
-    {
-     "fr": "Ils partirent à l'aube.",
-     "en": "They left at dawn."
-    },
-    {
-     "fr": "Victor Hugo naquit en 1802.",
-     "en": "Victor Hugo was born in 1802."
-    },
-    {
-     "fr": "Le roi eut trois fils.",
-     "en": "The king had three sons."
-    },
-    {
-     "fr": "Il fallut attendre la fin de la guerre.",
-     "en": "They had to wait for the end of the war."
-    }
-   ],
-   "sections": [
-    {
-     "title": "Forms that look alike",
-     "title_fr": "Les formes trompeuses",
-     "text": "Watch out: « il fit » (he did, from faire) and « il fut » (he was, from être); « il vit » can be 'he lives' (present of vivre) or 'he saw' (passé simple of voir).",
-     "examples": [
-      {
-       "fr": "Il fit un long voyage.",
-       "en": "He made a long journey."
-      },
-      {
-       "fr": "Ce fut une erreur.",
-       "en": "It was a mistake."
-      },
-      {
-       "fr": "Il vit à Paris.",
-       "en": "He lives in Paris. (present of vivre)"
-      },
-      {
-       "fr": "Il vit la mer pour la première fois.",
-       "en": "He saw the sea for the first time. (passé simple of voir)"
-      }
-     ]
-    },
-    {
-     "title": "The imperfect subjunctive",
-     "title_fr": "Le subjonctif imparfait",
-     "text": "In classic literature you'll meet the imperfect subjunctive: « qu'il fût », « qu'il eût ». It is almost never used today; modern French uses the present subjunctive instead.",
-     "examples": [
-      {
-       "fr": "Il fallait qu'il fût présent.",
-       "en": "He had to be present. (literary)"
-      },
-      {
-       "fr": "Il fallait qu'il soit présent.",
-       "en": "He had to be present. (modern)"
-      },
-      {
-       "fr": "Bien qu'elle eût raison, personne ne l'écouta.",
-       "en": "Although she was right, nobody listened to her. (literary)"
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Récit",
-     "fr": "Il était minuit. La ville dormait.",
-     "en": "It was midnight. The town was asleep."
-    },
-    {
-     "speaker": "Récit",
-     "fr": "Soudain, quelqu'un frappa à la porte.",
-     "en": "Suddenly someone knocked at the door."
-    },
-    {
-     "speaker": "Récit",
-     "fr": "Marie se leva, prit la lampe et descendit.",
-     "en": "Marie got up, took the lamp and went downstairs."
-    },
-    {
-     "speaker": "Récit",
-     "fr": "Elle ouvrit : il n'y avait personne.",
-     "en": "She opened the door: there was nobody there."
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Soudain, il ___ un cri.",
-     "en": "Suddenly he heard a scream.",
-     "choices": [
-      "entendit",
-      "entendait",
-      "entendra"
-     ],
-     "answer": "entendit",
-     "why": "A sudden event in a written story: passé simple."
-    },
-    {
-     "type": "gap",
-     "fr": "Elle ___ la lettre et pleura.",
-     "en": "She read the letter and cried.",
-     "choices": [
-      "lut",
-      "lisa",
-      "lisait"
-     ],
-     "answer": "lut",
-     "why": "The passé simple of « lire » is « lut »."
-    },
-    {
-     "type": "gap",
-     "fr": "Ils ___ heureux et eurent beaucoup d'enfants.",
-     "en": "They lived happily and had many children.",
-     "choices": [
-      "vécurent",
-      "vivèrent",
-      "vivaient"
-     ],
-     "answer": "vécurent",
-     "why": "The fairy-tale ending: « ils vécurent heureux »."
-    },
-    {
-     "type": "gap",
-     "fr": "Napoléon ___ en 1769.",
-     "en": "Napoleon was born in 1769.",
-     "choices": [
-      "naquit",
-      "naissa",
-      "naît"
-     ],
-     "answer": "naquit",
-     "why": "« Naître » has an irregular passé simple: naquit."
-    },
-    {
-     "type": "reply",
-     "line": "« Il vint, il vit, il vainquit. » C'est quel temps ?",
-     "line_en": "'He came, he saw, he conquered.' Which tense is it?",
-     "choices": [
-      "Le passé simple.",
-      "L'imparfait.",
-      "Le futur."
-     ],
-     "answer": "Le passé simple.",
-     "en": "The passé simple.",
-     "why": "« Vint », « vit » and « vainquit » are passé simple forms."
-    },
-    {
-     "type": "build",
-     "en": "They left at dawn.",
-     "answer": "Ils partirent à l'aube.",
-     "extra": [
-      "partaient"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "He opened the door and went out without a word.",
-     "answer": "Il ouvrit la porte et sortit sans un mot.",
-     "extra": [
-      "ouvert"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "She was the first.",
-     "answer": "Elle fut la première.",
-     "accept": [
-      "Elle a été la première.",
-      "Elle était la première."
-     ]
-    }
-   ],
-   "after": [
-    "b1-story"
-   ],
-   "practice": {
-    "tenses": [
-     "PasseSimple"
-    ]
-   }
-  },
-  {
-   "id": "c1-nominal",
-   "level": "C1",
-   "title": "Write in a formal style",
-   "title_fr": "Écrire dans un style soutenu",
-   "goal": "Turn verbs into nouns for concise, formal writing.",
-   "goal_fr": "Transformer des verbes en noms pour un écrit concis et soutenu.",
-   "tip": "Formal French writing prefers nouns to verbs: « Le gouvernement a décidé de fermer les écoles » becomes « la décision du gouvernement de fermer les écoles » or, in a headline, « Fermeture des écoles ». This « nominalisation » is everywhere in reports, the press and official letters. Common suffixes: -tion, -ment, -ure, -age, -ence. « Suite à » is common in the press and in business letters, but careful writing prefers « à la suite de ».",
-   "words": [
-    "lx-decision-noun",
-    "lx-augmentation-noun",
-    "lx-developpement-noun",
-    "lx-fermeture-noun",
-    "lx-consommateur-noun",
-    "lx-expedier-verb"
-   ],
-   "phrases": [
-    {
-     "fr": "Fermeture exceptionnelle du musée ce lundi.",
-     "en": "The museum is closed this Monday only."
-    },
-    {
-     "fr": "L'augmentation des prix inquiète les consommateurs.",
-     "en": "Rising prices worry consumers."
-    },
-    {
-     "fr": "Après l'annonce du résultat, la foule a applaudi.",
-     "en": "After the result was announced, the crowd applauded."
-    },
-    {
-     "fr": "Le développement du réseau prendra deux ans.",
-     "en": "Developing the network will take two years."
-    },
-    {
-     "fr": "En cas de retard, prévenez l'accueil.",
-     "en": "If you are delayed, inform reception."
-    },
-    {
-     "fr": "Dès réception de votre paiement, nous expédierons la commande.",
-     "en": "As soon as we receive your payment, we'll ship the order."
-    }
-   ],
-   "sections": [
-    {
-     "title": "Verb to noun",
-     "title_fr": "Du verbe au nom",
-     "text": "Learning the noun with the verb pays off: arriver → l'arrivée, partir → le départ, choisir → le choix, réussir → la réussite, échouer → l'échec, payer → le paiement.",
-     "examples": [
-      {
-       "fr": "L'arrivée du train est prévue à 18 h.",
-       "en": "The train is due to arrive at 6 p.m."
-      },
-      {
-       "fr": "Son départ a surpris tout le monde.",
-       "en": "His departure surprised everyone."
-      },
-      {
-       "fr": "La réussite du projet dépend de vous.",
-       "en": "The success of the project depends on you."
-      },
-      {
-       "fr": "Le paiement s'effectue en ligne.",
-       "en": "Payment is made online."
-      }
-     ]
-    },
-    {
-     "title": "Infinitives in instructions",
-     "title_fr": "L'infinitif dans les consignes",
-     "text": "Instructions and signs use the infinitive: « Ne pas fumer », « Agiter avant emploi », « Conserver au frais ».",
-     "examples": [
-      {
-       "fr": "Ne pas se pencher au-dehors.",
-       "en": "Do not lean out."
-      },
-      {
-       "fr": "Agiter avant emploi.",
-       "en": "Shake before use."
-      },
-      {
-       "fr": "Conserver au frais après ouverture.",
-       "en": "Keep refrigerated after opening."
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Titre",
-     "fr": "Grève des contrôleurs : perturbations attendues demain",
-     "en": "Controllers' strike: disruption expected tomorrow"
-    },
-    {
-     "speaker": "Article",
-     "fr": "À la suite de l'échec des négociations, les syndicats ont maintenu leur appel.",
-     "en": "Following the failure of the negotiations, the unions maintained their call."
-    },
-    {
-     "speaker": "Article",
-     "fr": "La reprise du trafic est prévue jeudi.",
-     "en": "Services are expected to resume on Thursday."
-    },
-    {
-     "speaker": "Article",
-     "fr": "La direction a exprimé son regret.",
-     "en": "Management expressed its regret."
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Le musée ferme → La ___ du musée.",
-     "en": "The museum is closing → The closure of the museum.",
-     "choices": [
-      "fermeture",
-      "fermement",
-      "fermage"
-     ],
-     "answer": "fermeture",
-     "why": "The noun of « fermer » is « la fermeture »."
-    },
-    {
-     "type": "gap",
-     "fr": "Les prix augmentent → L'___ des prix.",
-     "en": "Prices are rising → The rise in prices.",
-     "choices": [
-      "augmentation",
-      "augmentage",
-      "augmenture"
-     ],
-     "answer": "augmentation",
-     "why": "« Augmenter » becomes « augmentation »."
-    },
-    {
-     "type": "gap",
-     "fr": "Dès ___ de votre dossier, nous vous contacterons.",
-     "en": "As soon as we receive your file, we'll contact you.",
-     "choices": [
-      "réception",
-      "recevoir",
-      "reçu"
-     ],
-     "answer": "réception",
-     "why": "Formal style: « dès réception de »."
-    },
-    {
-     "type": "gap",
-     "fr": "En ___ de problème, appelez ce numéro.",
-     "en": "In case of a problem, call this number.",
-     "choices": [
-      "cas",
-      "fait",
-      "raison"
-     ],
-     "answer": "cas",
-     "why": "« En cas de » + noun replaces « si vous avez un problème »."
-    },
-    {
-     "type": "reply",
-     "line": "Comment écrire « parce que les négociations ont échoué » dans un titre ?",
-     "line_en": "How do you write 'because negotiations failed' in a headline?",
-     "choices": [
-      "À la suite de l'échec des négociations",
-      "Parce que ça a échoué",
-      "Les négociations, elles ont échoué"
-     ],
-     "answer": "À la suite de l'échec des négociations",
-     "en": "Following the failure of the negotiations",
-     "why": "A headline uses a noun phrase."
-    },
-    {
-     "type": "build",
-     "en": "Rising prices worry consumers.",
-     "answer": "L'augmentation des prix inquiète les consommateurs.",
-     "extra": [
-      "augmenter"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "Developing the network will take two years.",
-     "answer": "Le développement du réseau prendra deux ans.",
-     "extra": [
-      "développer"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "In case of fire, leave the building.",
-     "answer": "En cas d'incendie, quittez le bâtiment.",
-     "accept": [
-      "En cas d'incendie, sortez du bâtiment.",
-      "En cas d'incendie, quitter le bâtiment.",
-      "En cas d'incendie, évacuez le bâtiment."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "c1-emphasis",
-   "level": "C1",
-   "title": "Add emphasis",
-   "title_fr": "Mettre en relief",
-   "goal": "Highlight what matters with cleft sentences and dislocation.",
-   "goal_fr": "Mettre en valeur l'essentiel avec les tournures emphatiques.",
-   "tip": "French stresses a word not with the voice but with structure. « C'est… qui / que » singles something out: « C'est Marie qui a gagné ». « Ce qui… c'est » and « ce que… c'est » build up to the point: « Ce qui m'énerve, c'est le bruit ». Spoken French also moves the topic to the front or the end with a pronoun: « Le chocolat, j'adore ça ».",
-   "words": [
-    "lx-important-adj",
-    "lx-essentiel-adj",
-    "lx-vraiment-adv",
-    "lx-surtout-adv"
-   ],
-   "phrases": [
-    {
-     "fr": "C'est Marie qui a gagné, pas Paul.",
-     "en": "It was Marie who won, not Paul."
-    },
-    {
-     "fr": "C'est demain que je pars.",
-     "en": "It's tomorrow that I'm leaving."
-    },
-    {
-     "fr": "Ce qui m'énerve, c'est le bruit.",
-     "en": "What annoys me is the noise."
-    },
-    {
-     "fr": "Ce que je veux, c'est un peu de calme.",
-     "en": "What I want is a bit of peace."
-    },
-    {
-     "fr": "Le chocolat, j'adore ça.",
-     "en": "Chocolate, I love it."
-    },
-    {
-     "fr": "Moi, je pense que tu as raison.",
-     "en": "Personally, I think you're right."
-    }
-   ],
-   "sections": [
-    {
-     "title": "Dislocation in speech",
-     "title_fr": "La dislocation à l'oral",
-     "text": "Speakers announce the topic, then comment on it with a pronoun: « Ton frère, je l'ai vu hier. » It's natural in conversation and avoided in formal writing.",
-     "examples": [
-      {
-       "fr": "Ton frère, je l'ai vu hier.",
-       "en": "Your brother, I saw him yesterday."
-      },
-      {
-       "fr": "Il est fou, ce type.",
-       "en": "He's crazy, that guy."
-      },
-      {
-       "fr": "Les vacances, on n'en parle même pas.",
-       "en": "Holidays, let's not even talk about them."
-      },
-      {
-       "fr": "Paris, j'y vais demain.",
-       "en": "Paris, I'm going there tomorrow."
-      }
-     ]
-    },
-    {
-     "title": "Intensifiers",
-     "title_fr": "Les intensifs",
-     "text": "« Vraiment », « franchement », « carrément » (totally, casual), « absolument » and « tellement » add force.",
-     "examples": [
-      {
-       "fr": "C'est franchement ridicule.",
-       "en": "It's frankly ridiculous."
-      },
-      {
-       "fr": "Il est carrément parti sans payer.",
-       "en": "He actually left without paying."
-      },
-      {
-       "fr": "Je suis tellement content !",
-       "en": "I'm so happy!"
-      },
-      {
-       "fr": "C'est absolument hors de question.",
-       "en": "It's absolutely out of the question."
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Julie",
-     "fr": "C'est toi qui as mangé le dernier croissant ?",
-     "en": "Was it you who ate the last croissant?"
-    },
-    {
-     "speaker": "Ben",
-     "fr": "Non, c'est Léo. Moi, je n'aime pas les croissants.",
-     "en": "No, it was Léo. Me, I don't like croissants."
-    },
-    {
-     "speaker": "Julie",
-     "fr": "Ce qui m'étonne, c'est qu'il n'en reste jamais.",
-     "en": "What surprises me is that there are never any left."
-    },
-    {
-     "speaker": "Ben",
-     "fr": "Ce qu'il faudrait, c'est en acheter plus !",
-     "en": "What we need is to buy more!"
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "C'est elle ___ a raison.",
-     "en": "She's the one who's right.",
-     "choices": [
-      "qui",
-      "que",
-      "dont"
-     ],
-     "answer": "qui",
-     "why": "« C'est… qui » highlights the subject."
-    },
-    {
-     "type": "gap",
-     "fr": "C'est à Lyon ___ je l'ai rencontré.",
-     "en": "It was in Lyon that I met him.",
-     "choices": [
-      "que",
-      "qui",
-      "où"
-     ],
-     "answer": "que",
-     "why": "Anything other than the subject is highlighted with « c'est… que »."
-    },
-    {
-     "type": "gap",
-     "fr": "___ me plaît, c'est sa franchise.",
-     "en": "What I like is his frankness.",
-     "choices": [
-      "Ce qui",
-      "Ce que",
-      "Qu'est-ce qui"
-     ],
-     "answer": "Ce qui",
-     "why": "« Ce qui » is the subject of « plaît »."
-    },
-    {
-     "type": "gap",
-     "fr": "___ je regrette, c'est de ne pas être venu.",
-     "en": "What I regret is not having come.",
-     "choices": [
-      "Ce que",
-      "Ce qui",
-      "Que"
-     ],
-     "answer": "Ce que",
-     "why": "« Ce que » is the object of « je regrette »."
-    },
-    {
-     "type": "reply",
-     "line": "C'est Paul qui a cassé le vase ?",
-     "line_en": "Was it Paul who broke the vase?",
-     "choices": [
-      "Non, c'est moi qui l'ai cassé.",
-      "Non, c'est moi qui l'a cassé.",
-      "Non, c'est moi que j'ai cassé."
-     ],
-     "answer": "Non, c'est moi qui l'ai cassé.",
-     "en": "No, I'm the one who broke it.",
-     "why": "After « c'est moi qui », the verb agrees with « moi »: « j'ai », so « qui l'ai »."
-    },
-    {
-     "type": "build",
-     "en": "What annoys me is the noise.",
-     "answer": "Ce qui m'énerve, c'est le bruit.",
-     "extra": [
-      "que"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "It's tomorrow that I'm leaving.",
-     "answer": "C'est demain que je pars.",
-     "extra": [
-      "qui"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "What I want is a bit of peace.",
-     "answer": "Ce que je veux, c'est un peu de calme.",
-     "accept": [
-      "Ce que je veux, c'est un peu de tranquillité.",
-      "Ce que je veux, c'est un peu de paix."
-     ]
-    }
-   ],
-   "mistakes": [
-    "moi-qui-ai"
-   ]
-  },
-  {
    "id": "c1-connectors",
    "level": "C1",
    "title": "Advanced connectors",
@@ -21946,6 +22181,7 @@
      "des-lors",
      "en-effet",
      "d-ailleurs",
+     "en-raison-de",
      "faute-de",
      "au-cas-ou"
     ]
@@ -23017,224 +23253,6 @@
      "news"
     ]
    }
-  },
-  {
-   "id": "c1-possessive-pronouns",
-   "level": "C1",
-   "title": "Say mine and yours in a debate",
-   "title_fr": "Les pronoms possessifs",
-   "goal": "Compare views and things with le mien, le vôtre and celui de.",
-   "goal_fr": "Comparer des points de vue et des choses avec le mien, le vôtre et celui de.",
-   "tip": "Possessive pronouns agree with the thing, like possessive adjectives: « le mien, la mienne, les miens, les miennes ». « Le nôtre » and « le vôtre » have a circumflex, unlike « notre » and « votre », and their o is closed, as in « eau ». With « à » and « de » they merge: « au mien », « du vôtre ». When the owner is a noun, use « celui de, celle de »: « mon avis et celui de Marie ». In a discussion they let you set two positions side by side without repeating the noun.",
-   "words": [
-    "lx-avis-noun",
-    "lx-point-noun",
-    "lx-argument-noun",
-    "lx-position-noun",
-    "lx-idee-noun",
-    "lx-opinion-noun",
-    "lx-faute-noun"
-   ],
-   "phrases": [
-    {
-     "fr": "Votre point de vue est intéressant, mais le mien est différent.",
-     "en": "Your point of view is interesting, but mine is different."
-    },
-    {
-     "fr": "Nos arguments sont plus solides que les leurs.",
-     "en": "Our arguments are stronger than theirs."
-    },
-    {
-     "fr": "Mon idée rejoint la vôtre sur un point.",
-     "en": "My idea agrees with yours on one point."
-    },
-    {
-     "fr": "Je préfère ma méthode à celle de mon collègue.",
-     "en": "I prefer my method to my colleague's."
-    },
-    {
-     "fr": "À chacun le sien.",
-     "en": "To each their own."
-    },
-    {
-     "fr": "Je ne parle pas de votre projet, je parle du nôtre.",
-     "en": "I'm not talking about your project, I'm talking about ours."
-    }
-   ],
-   "sections": [
-    {
-     "title": "Forms and contractions",
-     "title_fr": "Formes et contractions",
-     "text": "Each pronoun has four forms. With « à » and « de », « le » and « les » merge as usual: au mien, aux tiens, du sien, des leurs. A few set phrases use them too.",
-     "examples": [
-      {
-       "fr": "Je pense à mes enfants et vous aux vôtres.",
-       "en": "I'm thinking of my children and you of yours."
-      },
-      {
-       "fr": "Ce n'est pas ma faute, c'est la tienne.",
-       "en": "It's not my fault, it's yours."
-      },
-      {
-       "fr": "Il a parlé de ses projets, pas des leurs.",
-       "en": "He talked about his plans, not theirs."
-      },
-      {
-       "fr": "Chacun doit y mettre du sien.",
-       "en": "Everyone has to do their bit.",
-       "note": "A set phrase: y mettre du sien, to make an effort."
-      }
-     ]
-    },
-    {
-     "title": "Celui de, celle de",
-     "title_fr": "Celui de, celle de",
-     "text": "When the owner is a noun, use celui, celle, ceux or celles and de. Before qui or que, the same words mean the one who, the one that, those who.",
-     "examples": [
-      {
-       "fr": "Mon analyse diffère de celle des experts.",
-       "en": "My analysis differs from the experts'."
-      },
-      {
-       "fr": "Ce rapport est meilleur que celui de l'an dernier.",
-       "en": "This report is better than last year's."
-      },
-      {
-       "fr": "Ceux qui critiquent proposent rarement mieux.",
-       "en": "Those who criticise rarely come up with anything better."
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Mme Roux",
-     "fr": "Votre proposition coûte deux fois plus cher que la nôtre.",
-     "en": "Your proposal costs twice as much as ours."
-    },
-    {
-     "speaker": "M. Blanc",
-     "fr": "Certes, mais la nôtre règle le problème pour vingt ans ; la vôtre, pour cinq.",
-     "en": "True, but ours solves the problem for twenty years; yours, for five."
-    },
-    {
-     "speaker": "Mme Roux",
-     "fr": "Vos chiffres ne correspondent pas aux miens.",
-     "en": "Your figures don't match mine."
-    },
-    {
-     "speaker": "M. Blanc",
-     "fr": "Les miens viennent du rapport de l'agence. D'où viennent les vôtres ?",
-     "en": "Mine come from the agency's report. Where do yours come from?"
-    },
-    {
-     "speaker": "Mme Roux",
-     "fr": "De celui du ministère, qui est plus récent.",
-     "en": "From the ministry's, which is more recent."
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Ton vélo est plus rapide que ___, mais il est plus lourd.",
-     "en": "Your bike is faster than mine, but it's heavier.",
-     "choices": [
-      "le mien",
-      "la mienne",
-      "mon"
-     ],
-     "answer": "le mien",
-     "why": "Vélo is masculine: « le mien ». « Mon » always needs a noun."
-    },
-    {
-     "type": "gap",
-     "fr": "Nos résultats et ___ ne sont pas comparables.",
-     "en": "Our results and theirs aren't comparable.",
-     "choices": [
-      "les leurs",
-      "leurs",
-      "les leur"
-     ],
-     "answer": "les leurs",
-     "why": "Several results belonging to them: « les leurs », with an s."
-    },
-    {
-     "type": "gap",
-     "fr": "Ma solution ressemble beaucoup à ___ de Paul.",
-     "en": "My solution is very like Paul's.",
-     "choices": [
-      "celle",
-      "la sienne",
-      "celui"
-     ],
-     "answer": "celle",
-     "why": "When the owner is a noun, use celle de; solution is feminine."
-    },
-    {
-     "type": "gap",
-     "fr": "Je m'occupe de mes affaires, occupe-toi ___ tiennes.",
-     "en": "I'll mind my business, you mind yours.",
-     "choices": [
-      "des",
-      "de",
-      "les"
-     ],
-     "answer": "des",
-     "why": "S'occuper de and les tiennes merge into « des tiennes »."
-    },
-    {
-     "type": "reply",
-     "line": "Mes parents viennent dîner dimanche. Et les tiens ?",
-     "line_en": "My parents are coming to dinner on Sunday. What about yours?",
-     "choices": [
-      "Les miens sont en vacances.",
-      "Mes sont en vacances.",
-      "Les mien sont en vacances."
-     ],
-     "answer": "Les miens sont en vacances.",
-     "en": "Mine are on holiday.",
-     "why": "Parents is masculine plural: « les miens »."
-    },
-    {
-     "type": "build",
-     "en": "Your opinion counts as much as mine.",
-     "answer": "Votre avis compte autant que le mien.",
-     "extra": [
-      "mon"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "It's not my fault, it's yours.",
-     "answer": "Ce n'est pas ma faute, c'est la tienne.",
-     "extra": [
-      "ta"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "Our project is cheaper than theirs.",
-     "answer": "Notre projet coûte moins cher que le leur.",
-     "accept": [
-      "Notre projet est moins cher que le leur."
-     ]
-    }
-   ],
-   "situations": [
-    "disagree",
-    "contrast"
-   ],
-   "after": [
-    "a2-possessives"
-   ],
-   "teaches": [
-    "mien",
-    "tien",
-    "sien",
-    "nôtre",
-    "vôtre",
-    "celui"
-   ]
   },
   {
    "id": "c1-participles",
@@ -24973,7 +24991,7 @@
    "title_fr": "Le subjonctif littéraire",
    "goal": "Understand the imperfect and pluperfect subjunctive on their own: eût-il su, fût-ce, dût-il, qui l'eût cru.",
    "goal_fr": "Comprendre l'imparfait et le plus-que-parfait du subjonctif employés seuls : eût-il su, fût-ce, dût-il, qui l'eût cru.",
-   "tip": "At C1 you met « qu'il fût » after a main verb in the past. At C2 the same forms turn up on their own. With inversion, the pluperfect subjunctive means 'had…' or 'even if…': « eût-il su la vérité » (had he known the truth). « Fût-ce » means 'even if it were': « ne fût-ce qu'un instant » (if only for a moment). « Dût-il » means 'even if he had to'. The pluperfect subjunctive can also stand for the past conditional: « il eût fallu » (it would have been necessary). Speech uses the conditional, so you need these mainly to read, and to recognise a few set phrases.",
+   "tip": "You have already met « qu'il fût » after a main verb in the past. In literature, the same forms also turn up on their own. With inversion, the pluperfect subjunctive means 'had…' or 'even if…': « eût-il su la vérité » (had he known the truth). « Fût-ce » means 'even if it were': « ne fût-ce qu'un instant » (if only for a moment). « Dût-il » means 'even if he had to'. The pluperfect subjunctive can also stand for the past conditional: « il eût fallu » (it would have been necessary). Speech uses the conditional, so you need these mainly to read, and to recognise a few set phrases.",
    "words": [
     "lx-falloir-verb",
     "lx-devoir-verb",

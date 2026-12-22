@@ -92,8 +92,8 @@ def keeps(entry, synonym, cards, forms):
         return False
     if entry["level"] in ("C1", "C2"):
         return True
-    # Labelled by hand as one region's word (« sécheuse » on « sèche-linge »), which the card should name.
-    if (builder.SYNONYM_FIXES.get((lemma(entry), synonym["term"])) or {}).get("region"):
+    # Checked by hand (« sécheuse » on « sèche-linge », « globalisation » on « mondialisation »).
+    if builder.SYNONYM_FIXES.get((lemma(entry), synonym["term"])):
         return True
     others = cards.get(synonym["term"].lower(), [])
     if not entry.get("register") and (synonym.get("register") in SLANG or any(o.get("register") in SLANG for o in others)):

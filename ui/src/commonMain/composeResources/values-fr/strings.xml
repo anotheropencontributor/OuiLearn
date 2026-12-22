@@ -748,7 +748,7 @@
     <string name="settings_topic_practice_counts">La pratique d’un thème compte comme révisions</string>
     <string name="settings_topic_practice_counts_help">Désactivée, la pratique d’un thème est libre : vos réponses ne changent ni le retour des mots, ni votre objectif du jour, ni votre série. Ce que vous marquez depuis le menu ⋮ et vos notes sont bien enregistrés.</string>
     <string name="settings_gender_advanced">Exceptions de genre plus rares (C1–C2)</string>
-    <string name="settings_gender_advanced_help">Ajoute à la leçon et aux exercices « Le ou la ? » les exceptions plus rares aux terminaisons, comme le karaté et la brebis, et montre les noms C1 et C2 sous chaque terminaison. Activé à partir du niveau C1, sauf si vous le changez.</string>
+    <string name="settings_gender_advanced_help">Ajoute à la leçon et aux exercices « Le ou la ? » les exceptions plus rares aux terminaisons, comme le trampoline et la brebis, et montre les noms C1 et C2 sous chaque terminaison. Activé à partir du niveau C1, sauf si vous le changez.</string>
     <string name="today_triage_title">Combler les lacunes</string>
     <string name="today_triage_body">Des mots plus faciles, sous votre niveau, que vous n’avez pas encore triés.</string>
 

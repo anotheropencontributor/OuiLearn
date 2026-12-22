@@ -159,6 +159,7 @@ Lexique's ranks come from film subtitles. Subtitles make crime and fantasy words
 - A1 is what a beginner needs to talk about themselves and their day (family, home, food and drink, clothes, the body, colours, the time and the date, the weather, the town, transport, and school), the commonest verbs and adverbs, and the words the A1 lessons use.
 - A2 is everyday life more widely (travel, health, shopping, work and studies, hobbies, and feelings), and the common general words a beginner can wait for (*devenir*, *façon*, *cas*).
 - B1 has abstract and formal words (*subir*, *procédure*), familiar ones (*mec*, *boulot*), and what a learner needs to follow a film or the news. The jargon of crime series (*homicide*, *munition*) is B2.
+- Words that belong together sit at the same level or next to each other: a pair of opposites (*régulier*, *irrégulier*), a set (nationalities, ordinals, sports, instruments), and the words of one family (*manifester*, *manifestation*, *manifestant*). An exception needs a reason, such as a member few people use.
 - A card for a rarer part of speech of a common word (*nouveau* as a newcomer) sits where its own meaning belongs. So does a card whose rank comes from another word (*are*, the unit of area, is counted with the English word in subtitles).
  When a lesson, a text, or a topic for the first levels uses a word, check the word's level against it. Each change is a line in `tools/cefr_overrides.tsv` (`entry_id`, level, and the term with its old level), applied with `python3 tools/apply_cefr_overrides.py` after a rebuild. A level change keeps the learner's progress, since cards are stored by id. Then run `python3 tools/apply_unlisted.py`.
 
@@ -247,7 +248,7 @@ The app shows multiple-choice answers in a shuffled order, different on each try
 
 Idioms are taught in lessons by family (*b1-coup*, *b2-animal-idioms*, *b2-sound-native*, *c1-idioms*), with the cards named by `#id` in `words`.
 
-Write like a person talking: short sentences, real situations, and the French people actually say at that level (*on* rather than *nous* in speech, dropped *ne* in casual lines, and Québec forms where a lesson is about them). Lesson ids are stored with the learner's scores, so don't rename them.
+Write like a person talking: short sentences, real situations, and the French people actually say at that level (*on* rather than *nous* in speech, dropped *ne* in casual lines, and Québec forms where a lesson is about them). Lesson ids are stored with the learner's scores, so don't rename them. A lesson that moves to another level keeps its id, so `b1-childhood` is an A2 lesson. To move one, cut its block from one level's file and paste it into the other's, then check `order.py`, the levels of its key words, and the cards it names in `practice.py`.
 
 ### sentences.json
 

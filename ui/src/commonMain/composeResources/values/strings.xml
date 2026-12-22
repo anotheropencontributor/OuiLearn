@@ -807,7 +807,7 @@
     <string name="settings_topic_practice_counts">Topic practice counts as reviews</string>
     <string name="settings_topic_practice_counts_help">Turned off, practising a topic is free practice: your answers don’t change when words come back, your daily goal or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
     <string name="settings_gender_advanced">Rarer gender exceptions (C1–C2)</string>
-    <string name="settings_gender_advanced_help">Adds the rarer exceptions to the endings, such as le karaté and la brebis, to the “Le or la?” lesson and practice, and shows the C1 and C2 nouns under each ending. On from level C1 unless you change it.</string>
+    <string name="settings_gender_advanced_help">Adds the rarer exceptions to the endings, such as le trampoline and la brebis, to the “Le or la?” lesson and practice, and shows the C1 and C2 nouns under each ending. On from level C1 unless you change it.</string>
     <string name="today_triage_title">Fill in the gaps</string>
     <string name="today_triage_body">Easier words below your level that you haven’t sorted yet.</string>
 

@@ -269,7 +269,7 @@ MORE_ORIGINALS = [
     ),
     dict(
         id="ma-boheme",
-        level="B2",
+        level="C1",
         title="Ma Bohème",
         title_en="My Bohemian Life",
         author="Arthur Rimbaud",

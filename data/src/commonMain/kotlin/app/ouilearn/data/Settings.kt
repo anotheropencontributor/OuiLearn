@@ -82,7 +82,7 @@ data class Settings(
     /** Practising a topic grades its cards as usual. Turned off, topic practice is a free run that changes no progress. */
     val topicPracticeCounts: Boolean = true,
     /**
-     * Le or la also teaches and asks the exceptions met at C1 and C2 (le karaté, la brebis). Unset, it
+     * Le or la also teaches and asks the exceptions met at C1 and C2 (le trampoline, la brebis). Unset, it
      * follows [startLevel]: on from C1. Read it through [genderAdvancedExceptionsOn].
      */
     val genderAdvancedExceptions: Boolean? = null,

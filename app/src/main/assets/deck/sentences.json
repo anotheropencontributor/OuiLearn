@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 14,
+ "version": 15,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1191,6 +1191,94 @@
    "unlisted": true
   },
   {
+   "id": "ls-a2-plans-je-vais-partir-en-vacances-en",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je vais partir en vacances en août.",
+   "en": [
+    "I'm going on holiday in August."
+   ],
+   "tags": [
+    "a2-plans"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-plans-on-va-acheter-une-maison",
+   "type": "sentence",
+   "level": "A1",
+   "term": "On va acheter une maison.",
+   "en": [
+    "We're going to buy a house."
+   ],
+   "tags": [
+    "a2-plans"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-plans-qu-est-ce-que-tu-vas",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Qu'est-ce que tu vas faire ce soir ?",
+   "en": [
+    "What are you going to do tonight?"
+   ],
+   "synonyms": [
+    {
+     "term": "Qu'est-ce que vous allez faire ce soir ?"
+    }
+   ],
+   "tags": [
+    "a2-plans"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-plans-je-ne-vais-pas-venir-demain",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je ne vais pas venir demain.",
+   "en": [
+    "I'm not going to come tomorrow."
+   ],
+   "tags": [
+    "a2-plans"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-plans-attention-tu-vas-tomber",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Attention, tu vas tomber !",
+   "en": [
+    "Careful, you're going to fall!"
+   ],
+   "synonyms": [
+    {
+     "term": "Attention, vous allez tomber !"
+    }
+   ],
+   "tags": [
+    "a2-plans"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-plans-elle-va-commencer-un-nouveau-travail",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Elle va commencer un nouveau travail.",
+   "en": [
+    "She's going to start a new job."
+   ],
+   "tags": [
+    "a2-plans"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-a1-understand-pardon-je-ne-comprends-pas",
    "type": "sentence",
    "level": "A1",
@@ -1881,6 +1969,96 @@
    ],
    "tags": [
     "a1-adjectives"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-possessives-c-est-mon-frere-et-ma",
+   "type": "sentence",
+   "level": "A1",
+   "term": "C'est mon frère et ma sœur.",
+   "en": [
+    "This is my brother and my sister."
+   ],
+   "tags": [
+    "a2-possessives"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-possessives-paul-est-avec-sa-mere",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Paul est avec sa mère.",
+   "en": [
+    "Paul is with his mother."
+   ],
+   "notes": "Sa agrees with mère, not with Paul.",
+   "tags": [
+    "a2-possessives"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-possessives-je-te-presente-mon-amie-julie",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je te présente mon amie Julie.",
+   "en": [
+    "This is my friend Julie."
+   ],
+   "synonyms": [
+    {
+     "term": "Je vous présente mon amie Julie."
+    }
+   ],
+   "notes": "Mon before a vowel, even for a woman.",
+   "tags": [
+    "a2-possessives"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-possessives-ces-chaussures-sont-trop-petites",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Ces chaussures sont trop petites.",
+   "en": [
+    "These shoes are too small."
+   ],
+   "tags": [
+    "a2-possessives"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-possessives-cet-hotel-est-pres-de-la",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Cet hôtel est près de la gare.",
+   "en": [
+    "This hotel is near the station."
+   ],
+   "tags": [
+    "a2-possessives"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a2-possessives-vous-avez-votre-billet",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Vous avez votre billet ?",
+   "en": [
+    "Have you got your ticket?"
+   ],
+   "synonyms": [
+    {
+     "term": "Tu as ton billet ?"
+    }
+   ],
+   "tags": [
+    "a2-possessives"
    ],
    "unlisted": true
   },
@@ -2894,90 +3072,109 @@
    "unlisted": true
   },
   {
-   "id": "ls-a2-plans-je-vais-partir-en-vacances-en",
+   "id": "ls-b1-future-demain-il-fera-beau",
    "type": "sentence",
    "level": "A2",
-   "term": "Je vais partir en vacances en août.",
+   "term": "Demain, il fera beau.",
    "en": [
-    "I'm going on holiday in August."
+    "Tomorrow it'll be sunny."
    ],
    "tags": [
-    "a2-plans"
+    "b1-future"
    ],
    "unlisted": true
   },
   {
-   "id": "ls-a2-plans-on-va-acheter-une-maison",
+   "id": "ls-b1-future-je-t-appellerai-ce-soir",
    "type": "sentence",
    "level": "A2",
-   "term": "On va acheter une maison.",
+   "term": "Je t'appellerai ce soir.",
    "en": [
-    "We're going to buy a house."
-   ],
-   "tags": [
-    "a2-plans"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a2-plans-qu-est-ce-que-tu-vas",
-   "type": "sentence",
-   "level": "A2",
-   "term": "Qu'est-ce que tu vas faire ce soir ?",
-   "en": [
-    "What are you going to do tonight?"
+    "I'll call you tonight."
    ],
    "synonyms": [
     {
-     "term": "Qu'est-ce que vous allez faire ce soir ?"
+     "term": "Je vous appellerai ce soir."
     }
    ],
    "tags": [
-    "a2-plans"
+    "b1-future"
    ],
    "unlisted": true
   },
   {
-   "id": "ls-a2-plans-je-ne-vais-pas-venir-demain",
+   "id": "ls-b1-future-quand-je-serai-a-paris-je",
    "type": "sentence",
    "level": "A2",
-   "term": "Je ne vais pas venir demain.",
+   "term": "Quand je serai à Paris, je t'écrirai.",
    "en": [
-    "I'm not going to come tomorrow."
-   ],
-   "tags": [
-    "a2-plans"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a2-plans-attention-tu-vas-tomber",
-   "type": "sentence",
-   "level": "A2",
-   "term": "Attention, tu vas tomber !",
-   "en": [
-    "Careful, you're going to fall!"
+    "When I'm in Paris, I'll write to you."
    ],
    "synonyms": [
     {
-     "term": "Attention, vous allez tomber !"
+     "term": "Quand je serai à Paris, je vous écrirai."
     }
    ],
    "tags": [
-    "a2-plans"
+    "b1-future"
    ],
    "unlisted": true
   },
   {
-   "id": "ls-a2-plans-elle-va-commencer-un-nouveau-travail",
+   "id": "ls-b1-future-on-verra",
    "type": "sentence",
    "level": "A2",
-   "term": "Elle va commencer un nouveau travail.",
+   "term": "On verra.",
    "en": [
-    "She's going to start a new job."
+    "We'll see."
+   ],
+   "synonyms": [
+    {
+     "term": "Nous verrons."
+    },
+    {
+     "term": "On va voir."
+    },
+    {
+     "term": "Nous allons voir."
+    },
+    {
+     "term": "On verra bien."
+    }
    ],
    "tags": [
-    "a2-plans"
+    "b1-future"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-future-dans-dix-ans-tout-sera-different",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Dans dix ans, tout sera différent.",
+   "en": [
+    "In ten years, everything will be different."
+   ],
+   "tags": [
+    "b1-future"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-future-je-te-promets-que-je-viendrai",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Je te promets que je viendrai.",
+   "en": [
+    "I promise you I'll come."
+   ],
+   "synonyms": [
+    {
+     "term": "Je vous promets que je viendrai."
+    }
+   ],
+   "tags": [
+    "b1-future"
    ],
    "unlisted": true
   },
@@ -3259,6 +3456,97 @@
    ],
    "tags": [
     "a2-describe-people"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-childhood-quand-j-etais-petit-j-habitais",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Quand j'étais petit, j'habitais à la campagne.",
+   "en": [
+    "When I was little, I lived in the country."
+   ],
+   "synonyms": [
+    {
+     "term": "Quand j'étais petite, j'habitais à la campagne."
+    }
+   ],
+   "tags": [
+    "b1-childhood"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-childhood-je-jouais-au-foot-tous-les",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Je jouais au foot tous les jours.",
+   "en": [
+    "I used to play football every day."
+   ],
+   "tags": [
+    "b1-childhood"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-childhood-ma-grand-mere-faisait-des-crepes",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Ma grand-mère faisait des crêpes le dimanche.",
+   "en": [
+    "My grandmother used to make crêpes on Sundays."
+   ],
+   "tags": [
+    "b1-childhood"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-childhood-on-allait-a-l-ecole-a",
+   "type": "sentence",
+   "level": "A2",
+   "term": "On allait à l'école à pied.",
+   "en": [
+    "We used to walk to school."
+   ],
+   "tags": [
+    "b1-childhood"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-childhood-j-avais-peur-du-noir",
+   "type": "sentence",
+   "level": "A2",
+   "term": "J'avais peur du noir.",
+   "en": [
+    "I was afraid of the dark."
+   ],
+   "tags": [
+    "b1-childhood"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-childhood-il-n-y-avait-pas-d",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Il n'y avait pas d'internet.",
+   "en": [
+    "There was no internet."
+   ],
+   "synonyms": [
+    {
+     "term": "Il n'y avait pas internet."
+    },
+    {
+     "term": "Internet n'existait pas."
+    }
+   ],
+   "tags": [
+    "b1-childhood"
    ],
    "unlisted": true
   },
@@ -3760,96 +4048,6 @@
    "unlisted": true
   },
   {
-   "id": "ls-a2-possessives-c-est-mon-frere-et-ma",
-   "type": "sentence",
-   "level": "A2",
-   "term": "C'est mon frère et ma sœur.",
-   "en": [
-    "This is my brother and my sister."
-   ],
-   "tags": [
-    "a2-possessives"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a2-possessives-paul-est-avec-sa-mere",
-   "type": "sentence",
-   "level": "A2",
-   "term": "Paul est avec sa mère.",
-   "en": [
-    "Paul is with his mother."
-   ],
-   "notes": "Sa agrees with mère, not with Paul.",
-   "tags": [
-    "a2-possessives"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a2-possessives-je-te-presente-mon-amie-julie",
-   "type": "sentence",
-   "level": "A2",
-   "term": "Je te présente mon amie Julie.",
-   "en": [
-    "This is my friend Julie."
-   ],
-   "synonyms": [
-    {
-     "term": "Je vous présente mon amie Julie."
-    }
-   ],
-   "notes": "Mon before a vowel, even for a woman.",
-   "tags": [
-    "a2-possessives"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a2-possessives-ces-chaussures-sont-trop-petites",
-   "type": "sentence",
-   "level": "A2",
-   "term": "Ces chaussures sont trop petites.",
-   "en": [
-    "These shoes are too small."
-   ],
-   "tags": [
-    "a2-possessives"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a2-possessives-cet-hotel-est-pres-de-la",
-   "type": "sentence",
-   "level": "A2",
-   "term": "Cet hôtel est près de la gare.",
-   "en": [
-    "This hotel is near the station."
-   ],
-   "tags": [
-    "a2-possessives"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a2-possessives-vous-avez-votre-billet",
-   "type": "sentence",
-   "level": "A2",
-   "term": "Vous avez votre billet ?",
-   "en": [
-    "Have you got your ticket?"
-   ],
-   "synonyms": [
-    {
-     "term": "Tu as ton billet ?"
-    }
-   ],
-   "tags": [
-    "a2-possessives"
-   ],
-   "unlisted": true
-  },
-  {
    "id": "ls-a2-negation-je-ne-bois-jamais-de-cafe",
    "type": "sentence",
    "level": "A2",
@@ -3931,6 +4129,91 @@
    "notes": "As a subject, personne and rien come first, still with ne.",
    "tags": [
     "a2-negation"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-cest-il-est-c-est-mon-voisin-il-est",
+   "type": "sentence",
+   "level": "A2",
+   "term": "C'est mon voisin. Il est très gentil.",
+   "en": [
+    "That's my neighbour. He's very kind."
+   ],
+   "tags": [
+    "b1-cest-il-est"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-cest-il-est-elle-est-infirmiere",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Elle est infirmière.",
+   "en": [
+    "She's a nurse."
+   ],
+   "tags": [
+    "b1-cest-il-est"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-cest-il-est-c-est-une-infirmiere-formidable",
+   "type": "sentence",
+   "level": "A2",
+   "term": "C'est une infirmière formidable.",
+   "en": [
+    "She's a wonderful nurse."
+   ],
+   "notes": "With an adjective, the job becomes a noun: c'est une…",
+   "tags": [
+    "b1-cest-il-est"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-cest-il-est-tu-as-vu-venise-c-est",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Tu as vu Venise ? C'est magnifique !",
+   "en": [
+    "Have you seen Venice? It's magnificent!"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous avez vu Venise ? C'est magnifique !"
+    }
+   ],
+   "tags": [
+    "b1-cest-il-est"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-cest-il-est-ce-livre-il-est-passionnant",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Ce livre ? Il est passionnant.",
+   "en": [
+    "This book? It's gripping."
+   ],
+   "tags": [
+    "b1-cest-il-est"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b1-cest-il-est-il-est-important-de-dormir-assez",
+   "type": "sentence",
+   "level": "A2",
+   "term": "Il est important de dormir assez.",
+   "en": [
+    "It's important to get enough sleep."
+   ],
+   "notes": "Il est + adjective + de is the careful pattern; in speech, « c'est important de… » is common.",
+   "tags": [
+    "b1-cest-il-est"
    ],
    "unlisted": true
   },
@@ -4114,97 +4397,6 @@
    ],
    "tags": [
     "a2-how-long"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-childhood-quand-j-etais-petit-j-habitais",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Quand j'étais petit, j'habitais à la campagne.",
-   "en": [
-    "When I was little, I lived in the country."
-   ],
-   "synonyms": [
-    {
-     "term": "Quand j'étais petite, j'habitais à la campagne."
-    }
-   ],
-   "tags": [
-    "b1-childhood"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-childhood-je-jouais-au-foot-tous-les",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Je jouais au foot tous les jours.",
-   "en": [
-    "I used to play football every day."
-   ],
-   "tags": [
-    "b1-childhood"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-childhood-ma-grand-mere-faisait-des-crepes",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Ma grand-mère faisait des crêpes le dimanche.",
-   "en": [
-    "My grandmother used to make crêpes on Sundays."
-   ],
-   "tags": [
-    "b1-childhood"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-childhood-on-allait-a-l-ecole-a",
-   "type": "sentence",
-   "level": "B1",
-   "term": "On allait à l'école à pied.",
-   "en": [
-    "We used to walk to school."
-   ],
-   "tags": [
-    "b1-childhood"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-childhood-j-avais-peur-du-noir",
-   "type": "sentence",
-   "level": "B1",
-   "term": "J'avais peur du noir.",
-   "en": [
-    "I was afraid of the dark."
-   ],
-   "tags": [
-    "b1-childhood"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-childhood-il-n-y-avait-pas-d",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Il n'y avait pas d'internet.",
-   "en": [
-    "There was no internet."
-   ],
-   "synonyms": [
-    {
-     "term": "Il n'y avait pas internet."
-    },
-    {
-     "term": "Internet n'existait pas."
-    }
-   ],
-   "tags": [
-    "b1-childhood"
    ],
    "unlisted": true
   },
@@ -4496,6 +4688,115 @@
    "unlisted": true
   },
   {
+   "id": "ls-b2-cause-comme-il-pleuvait-on-est-restes",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Comme il pleuvait, on est restés à la maison.",
+   "en": [
+    "As it was raining, we stayed at home."
+   ],
+   "synonyms": [
+    {
+     "term": "Comme il pleuvait, on est restées à la maison."
+    }
+   ],
+   "tags": [
+    "b2-cause"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-cause-puisque-tu-es-la-aide-moi",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Puisque tu es là, aide-moi.",
+   "en": [
+    "Since you're here, help me."
+   ],
+   "synonyms": [
+    {
+     "term": "Puisque vous êtes là, aidez-moi."
+    }
+   ],
+   "tags": [
+    "b2-cause"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-cause-grace-a-toi-j-ai-eu",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Grâce à toi, j'ai eu le poste.",
+   "en": [
+    "Thanks to you, I got the job."
+   ],
+   "synonyms": [
+    {
+     "term": "Grâce à vous, j'ai eu le poste."
+    }
+   ],
+   "tags": [
+    "b2-cause"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-cause-le-vol-est-annule-a-cause",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Le vol est annulé à cause de la neige.",
+   "en": [
+    "The flight is cancelled because of the snow."
+   ],
+   "synonyms": [
+    {
+     "term": "Le vol a été annulé à cause de la neige."
+    },
+    {
+     "term": "Le vol est annulé en raison de la neige."
+    },
+    {
+     "term": "Le vol a été annulé en raison de la neige."
+    }
+   ],
+   "tags": [
+    "b2-cause"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-cause-il-a-beaucoup-travaille-si-bien",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Il a beaucoup travaillé, si bien qu'il a réussi.",
+   "en": [
+    "He worked hard, and so he passed."
+   ],
+   "tags": [
+    "b2-cause"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-cause-le-magasin-etait-ferme-du-coup",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Le magasin était fermé, du coup je suis rentré.",
+   "en": [
+    "The shop was closed, so I went home."
+   ],
+   "synonyms": [
+    {
+     "term": "Le magasin était fermé, du coup je suis rentrée."
+    }
+   ],
+   "tags": [
+    "b2-cause"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-b1-advice-tu-devrais-te-reposer",
    "type": "sentence",
    "level": "B1",
@@ -4606,113 +4907,6 @@
    ],
    "tags": [
     "b1-advice"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-future-demain-il-fera-beau",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Demain, il fera beau.",
-   "en": [
-    "Tomorrow it'll be sunny."
-   ],
-   "tags": [
-    "b1-future"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-future-je-t-appellerai-ce-soir",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Je t'appellerai ce soir.",
-   "en": [
-    "I'll call you tonight."
-   ],
-   "synonyms": [
-    {
-     "term": "Je vous appellerai ce soir."
-    }
-   ],
-   "tags": [
-    "b1-future"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-future-quand-je-serai-a-paris-je",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Quand je serai à Paris, je t'écrirai.",
-   "en": [
-    "When I'm in Paris, I'll write to you."
-   ],
-   "synonyms": [
-    {
-     "term": "Quand je serai à Paris, je vous écrirai."
-    }
-   ],
-   "tags": [
-    "b1-future"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-future-on-verra",
-   "type": "sentence",
-   "level": "B1",
-   "term": "On verra.",
-   "en": [
-    "We'll see."
-   ],
-   "synonyms": [
-    {
-     "term": "Nous verrons."
-    },
-    {
-     "term": "On va voir."
-    },
-    {
-     "term": "Nous allons voir."
-    },
-    {
-     "term": "On verra bien."
-    }
-   ],
-   "tags": [
-    "b1-future"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-future-dans-dix-ans-tout-sera-different",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Dans dix ans, tout sera différent.",
-   "en": [
-    "In ten years, everything will be different."
-   ],
-   "tags": [
-    "b1-future"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-future-je-te-promets-que-je-viendrai",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Je te promets que je viendrai.",
-   "en": [
-    "I promise you I'll come."
-   ],
-   "synonyms": [
-    {
-     "term": "Je vous promets que je viendrai."
-    }
-   ],
-   "tags": [
-    "b1-future"
    ],
    "unlisted": true
   },
@@ -5121,6 +5315,109 @@
    ],
    "tags": [
     "b1-feelings"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-react-sans-blague",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Sans blague ?",
+   "en": [
+    "No kidding?"
+   ],
+   "tags": [
+    "b2-react"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-react-c-est-pas-vrai",
+   "type": "sentence",
+   "level": "B1",
+   "term": "C'est pas vrai !",
+   "en": [
+    "No way!"
+   ],
+   "tags": [
+    "b2-react"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-react-tu-plaisantes",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Tu plaisantes ?",
+   "en": [
+    "Are you joking?"
+   ],
+   "synonyms": [
+    {
+     "term": "Tu rigoles ?"
+    },
+    {
+     "term": "Vous plaisantez ?"
+    },
+    {
+     "term": "Tu blagues ?"
+    },
+    {
+     "term": "Vous rigolez ?"
+    },
+    {
+     "term": "Vous blaguez ?"
+    },
+    {
+     "term": "C'est une blague ?"
+    }
+   ],
+   "tags": [
+    "b2-react"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-react-quelle-bonne-nouvelle",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Quelle bonne nouvelle !",
+   "en": [
+    "What good news!"
+   ],
+   "tags": [
+    "b2-react"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-react-oh-mince-je-suis-desole",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Oh mince, je suis désolé.",
+   "en": [
+    "Oh dear, I'm sorry."
+   ],
+   "synonyms": [
+    {
+     "term": "Oh mince, je suis désolée."
+    }
+   ],
+   "tags": [
+    "b2-react"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-b2-react-ca-ne-m-etonne-pas",
+   "type": "sentence",
+   "level": "B1",
+   "term": "Ça ne m'étonne pas.",
+   "en": [
+    "That doesn't surprise me."
+   ],
+   "tags": [
+    "b2-react"
    ],
    "unlisted": true
   },
@@ -6216,91 +6513,6 @@
    "unlisted": true
   },
   {
-   "id": "ls-b1-cest-il-est-c-est-mon-voisin-il-est",
-   "type": "sentence",
-   "level": "B1",
-   "term": "C'est mon voisin. Il est très gentil.",
-   "en": [
-    "That's my neighbour. He's very kind."
-   ],
-   "tags": [
-    "b1-cest-il-est"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-cest-il-est-elle-est-infirmiere",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Elle est infirmière.",
-   "en": [
-    "She's a nurse."
-   ],
-   "tags": [
-    "b1-cest-il-est"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-cest-il-est-c-est-une-infirmiere-formidable",
-   "type": "sentence",
-   "level": "B1",
-   "term": "C'est une infirmière formidable.",
-   "en": [
-    "She's a wonderful nurse."
-   ],
-   "notes": "With an adjective, the job becomes a noun: c'est une…",
-   "tags": [
-    "b1-cest-il-est"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-cest-il-est-tu-as-vu-venise-c-est",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Tu as vu Venise ? C'est magnifique !",
-   "en": [
-    "Have you seen Venice? It's magnificent!"
-   ],
-   "synonyms": [
-    {
-     "term": "Vous avez vu Venise ? C'est magnifique !"
-    }
-   ],
-   "tags": [
-    "b1-cest-il-est"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-cest-il-est-ce-livre-il-est-passionnant",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Ce livre ? Il est passionnant.",
-   "en": [
-    "This book? It's gripping."
-   ],
-   "tags": [
-    "b1-cest-il-est"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b1-cest-il-est-il-est-important-de-dormir-assez",
-   "type": "sentence",
-   "level": "B1",
-   "term": "Il est important de dormir assez.",
-   "en": [
-    "It's important to get enough sleep."
-   ],
-   "notes": "Il est + adjective + de is the careful pattern; in speech, « c'est important de… » is common.",
-   "tags": [
-    "b1-cest-il-est"
-   ],
-   "unlisted": true
-  },
-  {
    "id": "ls-b1-indirect-questions-je-me-demande-si-elle-viendra",
    "type": "sentence",
    "level": "B1",
@@ -6919,109 +7131,6 @@
    "unlisted": true
   },
   {
-   "id": "ls-b2-react-sans-blague",
-   "type": "sentence",
-   "level": "B2",
-   "term": "Sans blague ?",
-   "en": [
-    "No kidding?"
-   ],
-   "tags": [
-    "b2-react"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b2-react-c-est-pas-vrai",
-   "type": "sentence",
-   "level": "B2",
-   "term": "C'est pas vrai !",
-   "en": [
-    "No way!"
-   ],
-   "tags": [
-    "b2-react"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b2-react-tu-plaisantes",
-   "type": "sentence",
-   "level": "B2",
-   "term": "Tu plaisantes ?",
-   "en": [
-    "Are you joking?"
-   ],
-   "synonyms": [
-    {
-     "term": "Tu rigoles ?"
-    },
-    {
-     "term": "Vous plaisantez ?"
-    },
-    {
-     "term": "Tu blagues ?"
-    },
-    {
-     "term": "Vous rigolez ?"
-    },
-    {
-     "term": "Vous blaguez ?"
-    },
-    {
-     "term": "C'est une blague ?"
-    }
-   ],
-   "tags": [
-    "b2-react"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b2-react-quelle-bonne-nouvelle",
-   "type": "sentence",
-   "level": "B2",
-   "term": "Quelle bonne nouvelle !",
-   "en": [
-    "What good news!"
-   ],
-   "tags": [
-    "b2-react"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b2-react-oh-mince-je-suis-desole",
-   "type": "sentence",
-   "level": "B2",
-   "term": "Oh mince, je suis désolé.",
-   "en": [
-    "Oh dear, I'm sorry."
-   ],
-   "synonyms": [
-    {
-     "term": "Oh mince, je suis désolée."
-    }
-   ],
-   "tags": [
-    "b2-react"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-b2-react-ca-ne-m-etonne-pas",
-   "type": "sentence",
-   "level": "B2",
-   "term": "Ça ne m'étonne pas.",
-   "en": [
-    "That doesn't surprise me."
-   ],
-   "tags": [
-    "b2-react"
-   ],
-   "unlisted": true
-  },
-  {
    "id": "ls-b2-negotiate-je-suis-pret-a-baisser-le",
    "type": "sentence",
    "level": "B2",
@@ -7300,111 +7409,93 @@
    "unlisted": true
   },
   {
-   "id": "ls-b2-cause-comme-il-pleuvait-on-est-restes",
+   "id": "ls-c1-emphasis-c-est-marie-qui-a-gagne",
    "type": "sentence",
    "level": "B2",
-   "term": "Comme il pleuvait, on est restés à la maison.",
+   "term": "C'est Marie qui a gagné, pas Paul.",
    "en": [
-    "As it was raining, we stayed at home."
-   ],
-   "synonyms": [
-    {
-     "term": "Comme il pleuvait, on est restées à la maison."
-    }
+    "It was Marie who won, not Paul."
    ],
    "tags": [
-    "b2-cause"
+    "c1-emphasis"
    ],
    "unlisted": true
   },
   {
-   "id": "ls-b2-cause-puisque-tu-es-la-aide-moi",
+   "id": "ls-c1-emphasis-c-est-demain-que-je-pars",
    "type": "sentence",
    "level": "B2",
-   "term": "Puisque tu es là, aide-moi.",
+   "term": "C'est demain que je pars.",
    "en": [
-    "Since you're here, help me."
-   ],
-   "synonyms": [
-    {
-     "term": "Puisque vous êtes là, aidez-moi."
-    }
+    "It's tomorrow that I'm leaving."
    ],
    "tags": [
-    "b2-cause"
+    "c1-emphasis"
    ],
    "unlisted": true
   },
   {
-   "id": "ls-b2-cause-grace-a-toi-j-ai-eu",
+   "id": "ls-c1-emphasis-ce-qui-m-enerve-c-est",
    "type": "sentence",
    "level": "B2",
-   "term": "Grâce à toi, j'ai eu le poste.",
+   "term": "Ce qui m'énerve, c'est le bruit.",
    "en": [
-    "Thanks to you, I got the job."
-   ],
-   "synonyms": [
-    {
-     "term": "Grâce à vous, j'ai eu le poste."
-    }
+    "What annoys me is the noise."
    ],
    "tags": [
-    "b2-cause"
+    "c1-emphasis"
    ],
    "unlisted": true
   },
   {
-   "id": "ls-b2-cause-le-vol-est-annule-a-cause",
+   "id": "ls-c1-emphasis-ce-que-je-veux-c-est",
    "type": "sentence",
    "level": "B2",
-   "term": "Le vol est annulé à cause de la neige.",
+   "term": "Ce que je veux, c'est un peu de calme.",
    "en": [
-    "The flight is cancelled because of the snow."
+    "What I want is a bit of peace."
    ],
    "synonyms": [
     {
-     "term": "Le vol a été annulé à cause de la neige."
+     "term": "Ce que je veux, c'est un peu de tranquillité."
     },
     {
-     "term": "Le vol est annulé en raison de la neige."
-    },
-    {
-     "term": "Le vol a été annulé en raison de la neige."
+     "term": "Ce que je veux, c'est un peu de paix."
     }
    ],
    "tags": [
-    "b2-cause"
+    "c1-emphasis"
    ],
    "unlisted": true
   },
   {
-   "id": "ls-b2-cause-il-a-beaucoup-travaille-si-bien",
+   "id": "ls-c1-emphasis-le-chocolat-j-adore-ca",
    "type": "sentence",
    "level": "B2",
-   "term": "Il a beaucoup travaillé, si bien qu'il a réussi.",
+   "term": "Le chocolat, j'adore ça.",
    "en": [
-    "He worked hard, and so he passed."
+    "Chocolate, I love it."
    ],
    "tags": [
-    "b2-cause"
+    "c1-emphasis"
    ],
    "unlisted": true
   },
   {
-   "id": "ls-b2-cause-le-magasin-etait-ferme-du-coup",
+   "id": "ls-c1-emphasis-moi-je-pense-que-tu-as",
    "type": "sentence",
    "level": "B2",
-   "term": "Le magasin était fermé, du coup je suis rentré.",
+   "term": "Moi, je pense que tu as raison.",
    "en": [
-    "The shop was closed, so I went home."
+    "Personally, I think you're right."
    ],
    "synonyms": [
     {
-     "term": "Le magasin était fermé, du coup je suis rentrée."
+     "term": "Moi, je pense que vous avez raison."
     }
    ],
    "tags": [
-    "b2-cause"
+    "c1-emphasis"
    ],
    "unlisted": true
   },
@@ -7592,6 +7683,92 @@
    "unlisted": true
   },
   {
+   "id": "ls-c1-passe-simple-il-ouvrit-la-porte-et-sortit",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Il ouvrit la porte et sortit sans un mot.",
+   "en": [
+    "He opened the door and went out without a word."
+   ],
+   "tags": [
+    "c1-passe-simple"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-passe-simple-elle-fut-la-premiere-femme-a",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Elle fut la première femme à recevoir ce prix.",
+   "en": [
+    "She was the first woman to receive this prize."
+   ],
+   "tags": [
+    "c1-passe-simple"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-passe-simple-ils-partirent-a-l-aube",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Ils partirent à l'aube.",
+   "en": [
+    "They left at dawn."
+   ],
+   "tags": [
+    "c1-passe-simple"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-passe-simple-victor-hugo-naquit-en-1802",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Victor Hugo naquit en 1802.",
+   "en": [
+    "Victor Hugo was born in 1802."
+   ],
+   "synonyms": [
+    {
+     "term": "Victor Hugo naquit en mille huit cent deux."
+    },
+    {
+     "term": "Victor Hugo naquit en dix-huit cent deux."
+    }
+   ],
+   "tags": [
+    "c1-passe-simple"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-passe-simple-le-roi-eut-trois-fils",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Le roi eut trois fils.",
+   "en": [
+    "The king had three sons."
+   ],
+   "tags": [
+    "c1-passe-simple"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-passe-simple-il-fallut-attendre-la-fin-de",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Il fallut attendre la fin de la guerre.",
+   "en": [
+    "They had to wait for the end of the war."
+   ],
+   "tags": [
+    "c1-passe-simple"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-b2-animal-idioms-j-ai-un-chat-dans-la",
    "type": "sentence",
    "level": "B2",
@@ -7758,6 +7935,99 @@
    "unlisted": true
   },
   {
+   "id": "ls-c1-idioms-ca-coute-les-yeux-de-la",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Ça coûte les yeux de la tête.",
+   "en": [
+    "It costs an arm and a leg."
+   ],
+   "tags": [
+    "c1-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-idioms-il-m-a-pose-un-lapin",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Il m'a posé un lapin.",
+   "en": [
+    "He stood me up."
+   ],
+   "tags": [
+    "c1-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-idioms-je-me-suis-leve-du-pied",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Je me suis levé du pied gauche.",
+   "en": [
+    "I got out of bed on the wrong side."
+   ],
+   "synonyms": [
+    {
+     "term": "Je me suis levée du pied gauche."
+    }
+   ],
+   "tags": [
+    "c1-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-idioms-elle-a-le-cafard",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Elle a le cafard.",
+   "en": [
+    "She's feeling down."
+   ],
+   "tags": [
+    "c1-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-idioms-on-n-est-pas-sortis-de",
+   "type": "sentence",
+   "level": "B2",
+   "term": "On n'est pas sortis de l'auberge.",
+   "en": [
+    "We're not out of the woods yet."
+   ],
+   "synonyms": [
+    {
+     "term": "On n'est pas sorties de l'auberge."
+    }
+   ],
+   "tags": [
+    "c1-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-idioms-arrete-de-tourner-autour-du-pot",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Arrête de tourner autour du pot.",
+   "en": [
+    "Stop beating about the bush."
+   ],
+   "synonyms": [
+    {
+     "term": "Arrêtez de tourner autour du pot."
+    }
+   ],
+   "tags": [
+    "c1-idioms"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-b2-news-selon-la-police-le-suspect-aurait",
    "type": "sentence",
    "level": "B2",
@@ -7838,6 +8108,84 @@
    ],
    "tags": [
     "b2-news"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-nominal-fermeture-exceptionnelle-du-musee-ce-lundi",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Fermeture exceptionnelle du musée ce lundi.",
+   "en": [
+    "The museum is closed this Monday only."
+   ],
+   "tags": [
+    "c1-nominal"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-nominal-l-augmentation-des-prix-inquiete-les",
+   "type": "sentence",
+   "level": "B2",
+   "term": "L'augmentation des prix inquiète les consommateurs.",
+   "en": [
+    "Rising prices worry consumers."
+   ],
+   "tags": [
+    "c1-nominal"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-nominal-apres-l-annonce-du-resultat-la",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Après l'annonce du résultat, la foule a applaudi.",
+   "en": [
+    "After the result was announced, the crowd applauded."
+   ],
+   "tags": [
+    "c1-nominal"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-nominal-le-developpement-du-reseau-prendra-deux",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Le développement du réseau prendra deux ans.",
+   "en": [
+    "Developing the network will take two years."
+   ],
+   "tags": [
+    "c1-nominal"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-nominal-en-cas-de-retard-prevenez-l",
+   "type": "sentence",
+   "level": "B2",
+   "term": "En cas de retard, prévenez l'accueil.",
+   "en": [
+    "If you are delayed, inform reception."
+   ],
+   "tags": [
+    "c1-nominal"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-nominal-des-reception-de-votre-paiement-nous",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Dès réception de votre paiement, nous expédierons la commande.",
+   "en": [
+    "As soon as we receive your payment, we'll ship the order."
+   ],
+   "tags": [
+    "c1-nominal"
    ],
    "unlisted": true
   },
@@ -8117,6 +8465,99 @@
    ],
    "tags": [
     "b2-dont-lequel"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-possessive-pronouns-votre-point-de-vue-est-interessant",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Votre point de vue est intéressant, mais le mien est différent.",
+   "en": [
+    "Your point of view is interesting, but mine is different."
+   ],
+   "synonyms": [
+    {
+     "term": "Ton point de vue est intéressant, mais le mien est différent."
+    }
+   ],
+   "tags": [
+    "c1-possessive-pronouns"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-possessive-pronouns-nos-arguments-sont-plus-solides-que",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Nos arguments sont plus solides que les leurs.",
+   "en": [
+    "Our arguments are stronger than theirs."
+   ],
+   "tags": [
+    "c1-possessive-pronouns"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-possessive-pronouns-mon-idee-rejoint-la-votre-sur",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Mon idée rejoint la vôtre sur un point.",
+   "en": [
+    "My idea agrees with yours on one point."
+   ],
+   "synonyms": [
+    {
+     "term": "Mon idée rejoint la tienne sur un point."
+    }
+   ],
+   "tags": [
+    "c1-possessive-pronouns"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-possessive-pronouns-je-prefere-ma-methode-a-celle",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Je préfère ma méthode à celle de mon collègue.",
+   "en": [
+    "I prefer my method to my colleague's."
+   ],
+   "tags": [
+    "c1-possessive-pronouns"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-possessive-pronouns-a-chacun-le-sien",
+   "type": "sentence",
+   "level": "B2",
+   "term": "À chacun le sien.",
+   "en": [
+    "To each their own."
+   ],
+   "tags": [
+    "c1-possessive-pronouns"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-possessive-pronouns-je-ne-parle-pas-de-votre",
+   "type": "sentence",
+   "level": "B2",
+   "term": "Je ne parle pas de votre projet, je parle du nôtre.",
+   "en": [
+    "I'm not talking about your project, I'm talking about ours."
+   ],
+   "synonyms": [
+    {
+     "term": "Je ne parle pas de ton projet, je parle du nôtre."
+    }
+   ],
+   "tags": [
+    "c1-possessive-pronouns"
    ],
    "unlisted": true
   },
@@ -8800,99 +9241,6 @@
    "unlisted": true
   },
   {
-   "id": "ls-c1-idioms-ca-coute-les-yeux-de-la",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Ça coûte les yeux de la tête.",
-   "en": [
-    "It costs an arm and a leg."
-   ],
-   "tags": [
-    "c1-idioms"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-idioms-il-m-a-pose-un-lapin",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Il m'a posé un lapin.",
-   "en": [
-    "He stood me up."
-   ],
-   "tags": [
-    "c1-idioms"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-idioms-je-me-suis-leve-du-pied",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Je me suis levé du pied gauche.",
-   "en": [
-    "I got out of bed on the wrong side."
-   ],
-   "synonyms": [
-    {
-     "term": "Je me suis levée du pied gauche."
-    }
-   ],
-   "tags": [
-    "c1-idioms"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-idioms-elle-a-le-cafard",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Elle a le cafard.",
-   "en": [
-    "She's feeling down."
-   ],
-   "tags": [
-    "c1-idioms"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-idioms-on-n-est-pas-sortis-de",
-   "type": "sentence",
-   "level": "C1",
-   "term": "On n'est pas sortis de l'auberge.",
-   "en": [
-    "We're not out of the woods yet."
-   ],
-   "synonyms": [
-    {
-     "term": "On n'est pas sorties de l'auberge."
-    }
-   ],
-   "tags": [
-    "c1-idioms"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-idioms-arrete-de-tourner-autour-du-pot",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Arrête de tourner autour du pot.",
-   "en": [
-    "Stop beating about the bush."
-   ],
-   "synonyms": [
-    {
-     "term": "Arrêtez de tourner autour du pot."
-    }
-   ],
-   "tags": [
-    "c1-idioms"
-   ],
-   "unlisted": true
-  },
-  {
    "id": "ls-c1-persuade-force-est-de-constater-que-la",
    "type": "sentence",
    "level": "C1",
@@ -9256,261 +9604,6 @@
    ],
    "tags": [
     "c1-irony"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-passe-simple-il-ouvrit-la-porte-et-sortit",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Il ouvrit la porte et sortit sans un mot.",
-   "en": [
-    "He opened the door and went out without a word."
-   ],
-   "tags": [
-    "c1-passe-simple"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-passe-simple-elle-fut-la-premiere-femme-a",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Elle fut la première femme à recevoir ce prix.",
-   "en": [
-    "She was the first woman to receive this prize."
-   ],
-   "tags": [
-    "c1-passe-simple"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-passe-simple-ils-partirent-a-l-aube",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Ils partirent à l'aube.",
-   "en": [
-    "They left at dawn."
-   ],
-   "tags": [
-    "c1-passe-simple"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-passe-simple-victor-hugo-naquit-en-1802",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Victor Hugo naquit en 1802.",
-   "en": [
-    "Victor Hugo was born in 1802."
-   ],
-   "synonyms": [
-    {
-     "term": "Victor Hugo naquit en mille huit cent deux."
-    },
-    {
-     "term": "Victor Hugo naquit en dix-huit cent deux."
-    }
-   ],
-   "tags": [
-    "c1-passe-simple"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-passe-simple-le-roi-eut-trois-fils",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Le roi eut trois fils.",
-   "en": [
-    "The king had three sons."
-   ],
-   "tags": [
-    "c1-passe-simple"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-passe-simple-il-fallut-attendre-la-fin-de",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Il fallut attendre la fin de la guerre.",
-   "en": [
-    "They had to wait for the end of the war."
-   ],
-   "tags": [
-    "c1-passe-simple"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-nominal-fermeture-exceptionnelle-du-musee-ce-lundi",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Fermeture exceptionnelle du musée ce lundi.",
-   "en": [
-    "The museum is closed this Monday only."
-   ],
-   "tags": [
-    "c1-nominal"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-nominal-l-augmentation-des-prix-inquiete-les",
-   "type": "sentence",
-   "level": "C1",
-   "term": "L'augmentation des prix inquiète les consommateurs.",
-   "en": [
-    "Rising prices worry consumers."
-   ],
-   "tags": [
-    "c1-nominal"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-nominal-apres-l-annonce-du-resultat-la",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Après l'annonce du résultat, la foule a applaudi.",
-   "en": [
-    "After the result was announced, the crowd applauded."
-   ],
-   "tags": [
-    "c1-nominal"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-nominal-le-developpement-du-reseau-prendra-deux",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Le développement du réseau prendra deux ans.",
-   "en": [
-    "Developing the network will take two years."
-   ],
-   "tags": [
-    "c1-nominal"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-nominal-en-cas-de-retard-prevenez-l",
-   "type": "sentence",
-   "level": "C1",
-   "term": "En cas de retard, prévenez l'accueil.",
-   "en": [
-    "If you are delayed, inform reception."
-   ],
-   "tags": [
-    "c1-nominal"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-nominal-des-reception-de-votre-paiement-nous",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Dès réception de votre paiement, nous expédierons la commande.",
-   "en": [
-    "As soon as we receive your payment, we'll ship the order."
-   ],
-   "tags": [
-    "c1-nominal"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-emphasis-c-est-marie-qui-a-gagne",
-   "type": "sentence",
-   "level": "C1",
-   "term": "C'est Marie qui a gagné, pas Paul.",
-   "en": [
-    "It was Marie who won, not Paul."
-   ],
-   "tags": [
-    "c1-emphasis"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-emphasis-c-est-demain-que-je-pars",
-   "type": "sentence",
-   "level": "C1",
-   "term": "C'est demain que je pars.",
-   "en": [
-    "It's tomorrow that I'm leaving."
-   ],
-   "tags": [
-    "c1-emphasis"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-emphasis-ce-qui-m-enerve-c-est",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Ce qui m'énerve, c'est le bruit.",
-   "en": [
-    "What annoys me is the noise."
-   ],
-   "tags": [
-    "c1-emphasis"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-emphasis-ce-que-je-veux-c-est",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Ce que je veux, c'est un peu de calme.",
-   "en": [
-    "What I want is a bit of peace."
-   ],
-   "synonyms": [
-    {
-     "term": "Ce que je veux, c'est un peu de tranquillité."
-    },
-    {
-     "term": "Ce que je veux, c'est un peu de paix."
-    }
-   ],
-   "tags": [
-    "c1-emphasis"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-emphasis-le-chocolat-j-adore-ca",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Le chocolat, j'adore ça.",
-   "en": [
-    "Chocolate, I love it."
-   ],
-   "tags": [
-    "c1-emphasis"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-emphasis-moi-je-pense-que-tu-as",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Moi, je pense que tu as raison.",
-   "en": [
-    "Personally, I think you're right."
-   ],
-   "synonyms": [
-    {
-     "term": "Moi, je pense que vous avez raison."
-    }
-   ],
-   "tags": [
-    "c1-emphasis"
    ],
    "unlisted": true
   },
@@ -10042,99 +10135,6 @@
    ],
    "tags": [
     "c1-reporting-verbs"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-possessive-pronouns-votre-point-de-vue-est-interessant",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Votre point de vue est intéressant, mais le mien est différent.",
-   "en": [
-    "Your point of view is interesting, but mine is different."
-   ],
-   "synonyms": [
-    {
-     "term": "Ton point de vue est intéressant, mais le mien est différent."
-    }
-   ],
-   "tags": [
-    "c1-possessive-pronouns"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-possessive-pronouns-nos-arguments-sont-plus-solides-que",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Nos arguments sont plus solides que les leurs.",
-   "en": [
-    "Our arguments are stronger than theirs."
-   ],
-   "tags": [
-    "c1-possessive-pronouns"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-possessive-pronouns-mon-idee-rejoint-la-votre-sur",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Mon idée rejoint la vôtre sur un point.",
-   "en": [
-    "My idea agrees with yours on one point."
-   ],
-   "synonyms": [
-    {
-     "term": "Mon idée rejoint la tienne sur un point."
-    }
-   ],
-   "tags": [
-    "c1-possessive-pronouns"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-possessive-pronouns-je-prefere-ma-methode-a-celle",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Je préfère ma méthode à celle de mon collègue.",
-   "en": [
-    "I prefer my method to my colleague's."
-   ],
-   "tags": [
-    "c1-possessive-pronouns"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-possessive-pronouns-a-chacun-le-sien",
-   "type": "sentence",
-   "level": "C1",
-   "term": "À chacun le sien.",
-   "en": [
-    "To each their own."
-   ],
-   "tags": [
-    "c1-possessive-pronouns"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-c1-possessive-pronouns-je-ne-parle-pas-de-votre",
-   "type": "sentence",
-   "level": "C1",
-   "term": "Je ne parle pas de votre projet, je parle du nôtre.",
-   "en": [
-    "I'm not talking about your project, I'm talking about ours."
-   ],
-   "synonyms": [
-    {
-     "term": "Je ne parle pas de ton projet, je parle du nôtre."
-    }
-   ],
-   "tags": [
-    "c1-possessive-pronouns"
    ],
    "unlisted": true
   },
@@ -11847,7 +11847,7 @@
   {
    "id": "mk-cest-il-est-c-est-un-bon-professeur",
    "type": "sentence",
-   "level": "B1",
+   "level": "A2",
    "term": "C'est un bon professeur.",
    "en": [
     "He's a good teacher."
@@ -11861,7 +11861,7 @@
   {
    "id": "mk-cest-il-est-elle-est-avocate",
    "type": "sentence",
-   "level": "B1",
+   "level": "A2",
    "term": "Elle est avocate.",
    "en": [
     "She's a lawyer."
@@ -12531,7 +12531,7 @@
   {
    "id": "mk-bien-que-bien-qu-il-pleuve-on-sort",
    "type": "sentence",
-   "level": "C1",
+   "level": "B2",
    "term": "Bien qu'il pleuve, on sort.",
    "en": [
     "Although it's raining, we're going out."
@@ -12545,7 +12545,7 @@
   {
    "id": "mk-bien-que-bien-qu-elle-soit-fatiguee-elle",
    "type": "sentence",
-   "level": "C1",
+   "level": "B2",
    "term": "Bien qu'elle soit fatiguée, elle continue.",
    "en": [
     "Although she's tired, she keeps going."
@@ -12559,7 +12559,7 @@
   {
    "id": "mk-bien-que-malgre-sa-maladie-il-est-venu",
    "type": "sentence",
-   "level": "C1",
+   "level": "B2",
    "term": "Malgré sa maladie, il est venu.",
    "en": [
     "Despite his illness, he came."
@@ -14456,7 +14456,7 @@
   {
    "id": "mk-digital-numerique-elle-a-achete-un-appareil-photo",
    "type": "sentence",
-   "level": "C2",
+   "level": "B2",
    "term": "Elle a acheté un appareil photo numérique.",
    "en": [
     "She bought a digital camera."
@@ -14470,7 +14470,7 @@
   {
    "id": "mk-digital-numerique-la-transformation-numerique-de-l-entreprise",
    "type": "sentence",
-   "level": "C2",
+   "level": "B2",
    "term": "La transformation numérique de l'entreprise prendra deux ans.",
    "en": [
     "The company's digital transformation will take two years."

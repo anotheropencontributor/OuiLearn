@@ -1,5 +1,5 @@
 {
- "version": 22,
+ "version": 23,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -2617,94 +2617,6 @@
    ]
   },
   {
-   "id": "chat-botte-simple",
-   "level": "A2",
-   "kind": "retold",
-   "title": "Le Chat botté",
-   "title_en": "Puss in Boots",
-   "author": "Charles Perrault",
-   "work": "Histoires ou contes du temps passé",
-   "year": 1697,
-   "form": "tale",
-   "theme": "literature",
-   "note": "Retold in simple A2 French after Charles Perrault's 1697 tale of the clever cat who wins his master a fortune through wit alone.",
-   "paragraphs": [
-    {
-     "fr": "Un meunier est mort et a laissé ses biens à ses trois fils : le moulin au premier, l'âne au deuxième, et seulement un chat au plus jeune.",
-     "en": "A miller died and left his belongings to his three sons: the mill to the first, the donkey to the second, and only a cat to the youngest."
-    },
-    {
-     "fr": "Le jeune homme était très triste, mais son chat lui a parlé : « Ne vous inquiétez pas. Donnez-moi un sac et une paire de bottes, et vous verrez. »",
-     "en": "The young man was very sad, but his cat spoke to him: \"Don't worry. Give me a sack and a pair of boots, and you'll see.\""
-    },
-    {
-     "fr": "Avec ses bottes, le chat est allé chasser dans le bois. Il a apporté un lapin au roi, en disant que c'était un cadeau de son maître, le marquis de Carabas.",
-     "en": "In his boots, the cat went hunting in the woods. He brought a rabbit to the king, saying it was a gift from his master, the Marquis of Carabas."
-    },
-    {
-     "fr": "Un jour, le roi se promenait en carrosse avec sa fille près de la rivière. Le chat a fait entrer son maître dans l'eau et a crié que des voleurs avaient pris ses vêtements.",
-     "en": "One day, the king was riding in a carriage with his daughter near the river. The cat had his master get into the water and shouted that thieves had taken his clothes."
-    },
-    {
-     "fr": "Le roi a donné de beaux habits au jeune homme et l'a invité dans son carrosse. Pendant ce temps, le chat a couru devant eux jusqu'au château d'un ogre très riche.",
-     "en": "The king gave fine clothes to the young man and invited him into his carriage. Meanwhile, the cat ran ahead of them to the castle of a very rich ogre."
-    },
-    {
-     "fr": "Le chat a demandé à l'ogre s'il pouvait se transformer en souris. Dès que l'ogre l'a fait, le chat l'a mangé. Ainsi, le fils du meunier a reçu le château et a épousé la princesse.",
-     "en": "The cat asked the ogre if he could turn into a mouse. As soon as the ogre did, the cat ate him. And so the miller's son got the castle and married the princess."
-    }
-   ],
-   "glossary": [
-    {
-     "term": "meunier",
-     "en": "miller"
-    },
-    {
-     "term": "botte",
-     "en": "boot"
-    },
-    {
-     "term": "carrosse",
-     "en": "coach, carriage"
-    },
-    {
-     "term": "ogre",
-     "en": "ogre"
-    }
-   ],
-   "lessons": [
-    "a2-went",
-    "a2-clothes"
-   ],
-   "topics": [
-    "culture"
-   ],
-   "questions": [
-    {
-     "question": "Qu'est-ce que le plus jeune fils reçoit de son père ?",
-     "question_en": "What does the youngest son get from his father?",
-     "choices": [
-      "un chat",
-      "le moulin",
-      "l'âne"
-     ],
-     "answer": "un chat",
-     "why": "The mill goes to the eldest, the donkey to the second, « et seulement un chat au plus jeune »."
-    },
-    {
-     "question": "Comment est-ce que le chat se débarrasse de l'ogre ?",
-     "question_en": "How does the cat get rid of the ogre?",
-     "choices": [
-      "Il lui demande de se transformer en souris, puis il le mange.",
-      "Il le jette dans la rivière.",
-      "Il appelle le roi."
-     ],
-     "answer": "Il lui demande de se transformer en souris, puis il le mange.",
-     "why": "« Dès que l'ogre l'a fait, le chat l'a mangé. »"
-    }
-   ]
-  },
-  {
    "id": "chaperon-rouge-simple",
    "level": "A2",
    "kind": "retold",
@@ -3409,6 +3321,94 @@
      ],
      "answer": "Il ne veut pas perdre sa liberté.",
      "why": "The worn neck shows the dog is tied up, and the wolf won't eat « à ce prix »."
+    }
+   ]
+  },
+  {
+   "id": "chat-botte-simple",
+   "level": "B1",
+   "kind": "retold",
+   "title": "Le Chat botté",
+   "title_en": "Puss in Boots",
+   "author": "Charles Perrault",
+   "work": "Histoires ou contes du temps passé",
+   "year": 1697,
+   "form": "tale",
+   "theme": "literature",
+   "note": "Retold in simple B1 French after Charles Perrault's 1697 tale of the clever cat who wins his master a fortune through wit alone.",
+   "paragraphs": [
+    {
+     "fr": "Un meunier est mort et a laissé ses biens à ses trois fils : le moulin au premier, l'âne au deuxième, et seulement un chat au plus jeune.",
+     "en": "A miller died and left his belongings to his three sons: the mill to the first, the donkey to the second, and only a cat to the youngest."
+    },
+    {
+     "fr": "Le jeune homme était très triste, mais son chat lui a parlé : « Ne vous inquiétez pas. Donnez-moi un sac et une paire de bottes, et vous verrez. »",
+     "en": "The young man was very sad, but his cat spoke to him: \"Don't worry. Give me a sack and a pair of boots, and you'll see.\""
+    },
+    {
+     "fr": "Avec ses bottes, le chat est allé chasser dans le bois. Il a apporté un lapin au roi, en disant que c'était un cadeau de son maître, le marquis de Carabas.",
+     "en": "In his boots, the cat went hunting in the woods. He brought a rabbit to the king, saying it was a gift from his master, the Marquis of Carabas."
+    },
+    {
+     "fr": "Un jour, le roi se promenait en carrosse avec sa fille près de la rivière. Le chat a fait entrer son maître dans l'eau et a crié que des voleurs avaient pris ses vêtements.",
+     "en": "One day, the king was riding in a carriage with his daughter near the river. The cat had his master get into the water and shouted that thieves had taken his clothes."
+    },
+    {
+     "fr": "Le roi a donné de beaux habits au jeune homme et l'a invité dans son carrosse. Pendant ce temps, le chat a couru devant eux jusqu'au château d'un ogre très riche.",
+     "en": "The king gave fine clothes to the young man and invited him into his carriage. Meanwhile, the cat ran ahead of them to the castle of a very rich ogre."
+    },
+    {
+     "fr": "Le chat a demandé à l'ogre s'il pouvait se transformer en souris. Dès que l'ogre l'a fait, le chat l'a mangé. Ainsi, le fils du meunier a reçu le château et a épousé la princesse.",
+     "en": "The cat asked the ogre if he could turn into a mouse. As soon as the ogre did, the cat ate him. And so the miller's son got the castle and married the princess."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "meunier",
+     "en": "miller"
+    },
+    {
+     "term": "botte",
+     "en": "boot"
+    },
+    {
+     "term": "carrosse",
+     "en": "coach, carriage"
+    },
+    {
+     "term": "ogre",
+     "en": "ogre"
+    }
+   ],
+   "lessons": [
+    "b1-plus-que-parfait",
+    "b1-indirect-questions"
+   ],
+   "topics": [
+    "culture"
+   ],
+   "questions": [
+    {
+     "question": "Qu'est-ce que le plus jeune fils reçoit de son père ?",
+     "question_en": "What does the youngest son get from his father?",
+     "choices": [
+      "un chat",
+      "le moulin",
+      "l'âne"
+     ],
+     "answer": "un chat",
+     "why": "The mill goes to the eldest, the donkey to the second, « et seulement un chat au plus jeune »."
+    },
+    {
+     "question": "Comment est-ce que le chat se débarrasse de l'ogre ?",
+     "question_en": "How does the cat get rid of the ogre?",
+     "choices": [
+      "Il lui demande de se transformer en souris, puis il le mange.",
+      "Il le jette dans la rivière.",
+      "Il appelle le roi."
+     ],
+     "answer": "Il lui demande de se transformer en souris, puis il le mange.",
+     "why": "« Dès que l'ogre l'a fait, le chat l'a mangé. »"
     }
    ]
   },
@@ -6427,244 +6427,6 @@
    ]
   },
   {
-   "id": "les-miserables-preface",
-   "level": "B2",
-   "kind": "original",
-   "title": "Les Misérables (préface)",
-   "title_en": "Les Misérables (preface)",
-   "author": "Victor Hugo",
-   "work": "Les Misérables, préface",
-   "year": 1862,
-   "form": "essay",
-   "theme": "ideas",
-   "note": "The entire preface to Les Misérables (1862), written by Hugo during his political exile on Guernsey. It is a single sentence, built on four rising clauses starting with « tant que » (so long as).",
-   "edition": "Les Misérables, Imprimerie nationale / Ollendorff, 1908",
-   "paragraphs": [
-    {
-     "fr": "Tant qu'il existera, par le fait des lois et des mœurs, une damnation sociale créant artificiellement, en pleine civilisation, des enfers, et compliquant d'une fatalité humaine la destinée qui est divine ; tant que les trois problèmes du siècle, la dégradation de l'homme par le prolétariat, la déchéance de la femme par la faim, l'atrophie de l'enfant par la nuit, ne seront pas résolus ; tant que, dans de certaines régions, l'asphyxie sociale sera possible ; en d'autres termes, et à un point de vue plus étendu encore, tant qu'il y aura sur la terre ignorance et misère, des livres de la nature de celui-ci pourront ne pas être inutiles.",
-     "en": "So long as there exists, by reason of law and custom, a social damnation artificially creating hells in the midst of civilisation and complicating a divine destiny with human fatality; so long as the three problems of the age, the degradation of man through the proletariat, the ruin of woman by hunger, the stunting of the child by darkness, are not solved; so long as, in certain regions, social asphyxiation remains possible; in other words, and from a still wider point of view, so long as ignorance and misery remain on earth, books like this one may not be useless."
-    }
-   ],
-   "glossary": [
-    {
-     "term": "tant que",
-     "en": "so long as"
-    },
-    {
-     "term": "mœurs",
-     "en": "customs, mores"
-    },
-    {
-     "term": "damnation",
-     "en": "damnation"
-    },
-    {
-     "term": "artificiellement",
-     "en": "artificially"
-    },
-    {
-     "term": "fatalité",
-     "en": "fatality, fate"
-    },
-    {
-     "term": "destinée",
-     "en": "destiny"
-    },
-    {
-     "term": "dégradation",
-     "en": "degradation"
-    },
-    {
-     "term": "prolétariat",
-     "en": "proletariat: for Hugo in 1862, the poor who own nothing and live only by their labour"
-    },
-    {
-     "term": "déchéance",
-     "en": "downfall, ruin"
-    },
-    {
-     "term": "atrophie",
-     "en": "atrophy, stunting"
-    },
-    {
-     "term": "asphyxie",
-     "en": "asphyxiation, suffocation"
-    },
-    {
-     "term": "étendu",
-     "en": "broad, wide"
-    }
-   ],
-   "lessons": [
-    "b2-debate",
-    "c1-nominal"
-   ],
-   "topics": [
-    "culture"
-   ],
-   "questions": [
-    {
-     "question": "Quels sont les trois problèmes du siècle ?",
-     "question_en": "What are the three problems of the century?",
-     "choices": [
-      "la misère de l'homme, de la femme et de l'enfant",
-      "la guerre, la maladie et la faim",
-      "les lois, les mœurs et la religion"
-     ],
-     "answer": "la misère de l'homme, de la femme et de l'enfant",
-     "why": "Man degraded by poverty, woman by hunger, the child by ignorance (« la nuit »)."
-    },
-    {
-     "question": "Selon Hugo, quand ce livre sera-t-il inutile ?",
-     "question_en": "According to Hugo, when will this book be useless?",
-     "choices": [
-      "quand il n'y aura plus d'ignorance ni de misère",
-      "quand les lecteurs l'auront oublié",
-      "à la fin du siècle"
-     ],
-     "answer": "quand il n'y aura plus d'ignorance ni de misère",
-     "why": "Such books may be of use « tant qu'il y aura sur la terre ignorance et misère »."
-    }
-   ]
-  },
-  {
-   "id": "ma-boheme",
-   "level": "B2",
-   "kind": "original",
-   "title": "Ma Bohème",
-   "title_en": "My Bohemian Life",
-   "author": "Arthur Rimbaud",
-   "work": "Poésies",
-   "year": 1870,
-   "form": "poem",
-   "theme": "literature",
-   "note": "Rimbaud wrote this sonnet in October 1870, the month he turned 16, while he was running away from home in the Ardennes for the second time that year. The Petit Poucet of Perrault's tale left pebbles along his path; Rimbaud leaves rhymes. It was only printed years after Rimbaud had given up poetry.",
-   "edition": "Poésies complètes, Vanier, 1895",
-   "paragraphs": [
-    {
-     "fr": "Je m'en allais, les poings dans mes poches crevées ;\nMon paletot aussi devenait idéal ;\nJ'allais sous le ciel, Muse ! et j'étais ton féal ;\nOh ! là là ! que d'amours splendides j'ai rêvées !",
-     "en": "Off I went, fists in my torn pockets;\nMy coat too was becoming an idea of a coat;\nI walked under the sky, Muse! and I was your faithful servant;\nOh my! what splendid loves I dreamed of!"
-    },
-    {
-     "fr": "Mon unique culotte avait un large trou.\n— Petit Poucet rêveur, j'égrenais dans ma course\nDes rimes. Mon auberge était à la Grande-Ourse ;\n— Mes étoiles au ciel avaient un doux frou-frou.",
-     "en": "My only trousers had a big hole.\nA dreaming Tom Thumb, I scattered rhymes\nAs I went. My inn was at the Great Bear;\nMy stars in the sky made a soft rustle."
-    },
-    {
-     "fr": "Et je les écoutais, assis au bord des routes,\nCes bons soirs de septembre où je sentais des gouttes\nDe rosée à mon front, comme un vin de vigueur ;",
-     "en": "And I listened to them, sitting by the roadside,\nThose good September evenings when I felt drops\nOf dew on my forehead, like a strong wine;"
-    },
-    {
-     "fr": "Où, rimant au milieu des ombres fantastiques,\nComme des lyres, je tirais les élastiques\nDe mes souliers blessés, un pied près de mon cœur !",
-     "en": "When, rhyming among the fantastic shadows,\nLike lyres, I plucked the elastics\nOf my wounded shoes, one foot close to my heart!"
-    }
-   ],
-   "glossary": [
-    {
-     "term": "élastiques",
-     "en": "elastic laces (of his shoes)",
-     "card": "lx-elastique-noun"
-    },
-    {
-     "term": "bohème",
-     "en": "bohemian life, carefree and poor"
-    },
-    {
-     "term": "poing",
-     "en": "fist"
-    },
-    {
-     "term": "crevé",
-     "en": "torn, burst"
-    },
-    {
-     "term": "paletot",
-     "en": "short overcoat"
-    },
-    {
-     "term": "Muse",
-     "en": "Muse, the goddess who inspires poets"
-    },
-    {
-     "term": "féal",
-     "en": "loyal follower (old)"
-    },
-    {
-     "term": "culotte",
-     "en": "breeches, trousers"
-    },
-    {
-     "term": "Petit Poucet",
-     "en": "Tom Thumb, from Perrault's tale"
-    },
-    {
-     "term": "égrenais",
-     "en": "dropped one by one (égrener)"
-    },
-    {
-     "term": "rime",
-     "en": "rhyme"
-    },
-    {
-     "term": "Grande-Ourse",
-     "en": "the Great Bear, the Plough"
-    },
-    {
-     "term": "frou-frou",
-     "en": "rustle"
-    },
-    {
-     "term": "rosée",
-     "en": "dew"
-    },
-    {
-     "term": "vigueur",
-     "en": "vigour, strength"
-    },
-    {
-     "term": "rimer",
-     "en": "to rhyme, write verse"
-    },
-    {
-     "term": "lyre",
-     "en": "lyre"
-    },
-    {
-     "term": "soulier",
-     "en": "shoe"
-    }
-   ],
-   "lessons": [
-    "b1-childhood"
-   ],
-   "topics": [
-    "culture"
-   ],
-   "questions": [
-    {
-     "question": "Où le poète dort-il ?",
-     "question_en": "Where does the poet sleep?",
-     "choices": [
-      "à la belle étoile",
-      "dans une auberge du village",
-      "chez sa Muse"
-     ],
-     "answer": "à la belle étoile",
-     "why": "« Mon auberge était à la Grande-Ourse »: his inn is the night sky."
-    },
-    {
-     "question": "Que fait le poète en marchant ?",
-     "question_en": "What does the poet do as he walks?",
-     "choices": [
-      "Il sème des rimes.",
-      "Il compte ses pièces.",
-      "Il répare ses souliers."
-     ],
-     "answer": "Il sème des rimes.",
-     "why": "« Petit Poucet rêveur, j'égrenais dans ma course / Des rimes. »"
-    }
-   ]
-  },
-  {
    "id": "vingt-mille-lieues",
    "level": "B2",
    "kind": "original",
@@ -6873,141 +6635,6 @@
      ],
      "answer": "la Norvège",
      "why": "« Je suis la nouvelle Norvège / D'où les blonds ciels s'en sont allés. »"
-    }
-   ]
-  },
-  {
-   "id": "loi-1905",
-   "level": "B2",
-   "kind": "original",
-   "title": "La loi de séparation des Églises et de l'État",
-   "title_en": "The Law Separating the Churches and the State",
-   "author": "Parlement français",
-   "work": "Loi du 9 décembre 1905 concernant la séparation des Églises et de l'État, articles 1 et 2",
-   "year": 1905,
-   "form": "law",
-   "theme": "rights",
-   "region": "fr",
-   "note": "This law ended the system begun with the Concordat of 1801, under which the State paid Catholic priests, Protestant pastors and, from 1831, rabbis. It was bitterly fought at the time, and Pope Pius X condemned it. It is the basis of laïcité, still debated in France, for example over religious signs in schools. Alsace and Moselle, German in 1905, still live under the older system.",
-   "edition": "Les textes de la politique française en matière ecclésiastique 1905-1908, Nourry, 1909",
-   "paragraphs": [
-    {
-     "fr": "TITRE PREMIER\nPRINCIPES",
-     "en": "TITLE ONE\nPRINCIPLES"
-    },
-    {
-     "fr": "Article premier\nLa République assure la liberté de conscience. Elle garantit le libre exercice des cultes sous les seules restrictions édictées ci-après dans l'intérêt de l'ordre public.",
-     "en": "Article 1\nThe Republic ensures freedom of conscience. It guarantees the free exercise of religion, subject only to the restrictions laid down below in the interest of public order."
-    },
-    {
-     "fr": "Art. 2\nLa République ne reconnaît, ne salarie ni ne subventionne aucun culte. En conséquence, à partir du 1er janvier qui suivra la promulgation de la présente loi, seront supprimées des budgets de l'État, des départements et des communes, toutes dépenses relatives à l'exercice des cultes. Pourront toutefois être inscrites auxdits budgets les dépenses relatives à des services d'aumôneries et destinées à assurer le libre exercice des cultes dans les établissements publics tels que lycées, collèges, écoles, hospices, asiles et prisons.",
-     "en": "Article 2\nThe Republic does not recognise, pay or subsidise any religion. Consequently, from the 1st of January following the promulgation of this law, all expenses relating to the exercise of religion shall be removed from the budgets of the State, the départements and the communes. Expenses for chaplaincies, intended to ensure the free exercise of religion in public institutions such as lycées, collèges, schools, hospices, asylums and prisons, may however be entered in those budgets."
-    },
-    {
-     "fr": "Les établissements publics du culte sont supprimés, sous réserve des dispositions énoncées à l'article 3.",
-     "en": "The public religious establishments are abolished, subject to the provisions set out in article 3."
-    }
-   ],
-   "glossary": [
-    {
-     "term": "conscience",
-     "en": "conscience (liberté de conscience: freedom of belief)"
-    },
-    {
-     "term": "culte",
-     "en": "religion, form of worship"
-    },
-    {
-     "term": "édicter",
-     "en": "to lay down, decree",
-     "card": "lx-edicter-verb"
-    },
-    {
-     "term": "ci-après",
-     "en": "below, hereafter"
-    },
-    {
-     "term": "salarie",
-     "en": "pays a salary to (salarier)"
-    },
-    {
-     "term": "subventionner",
-     "en": "to subsidise",
-     "card": "lx-subventionner-verb"
-    },
-    {
-     "term": "1er",
-     "en": "1st (premier)"
-    },
-    {
-     "term": "promulgation",
-     "en": "official enactment of a law"
-    },
-    {
-     "term": "auxdits",
-     "en": "to the said (legal)"
-    },
-    {
-     "term": "aumônerie",
-     "en": "chaplaincy"
-    },
-    {
-     "term": "hospice",
-     "en": "home for the old or sick",
-     "card": "lx-hospice-noun"
-    },
-    {
-     "term": "asile",
-     "en": "here: a home for the old, the poor or the mentally ill"
-    },
-    {
-     "term": "sous réserve de",
-     "en": "subject to"
-    },
-    {
-     "term": "disposition",
-     "en": "here: provision (of a law)",
-     "card": "lx-disposition-noun"
-    },
-    {
-     "term": "énoncé",
-     "en": "set out, stated (énoncer)"
-    },
-    {
-     "term": "TITRE",
-     "en": "title, a part of a law"
-    }
-   ],
-   "lessons": [
-    "b2-passive",
-    "b2-debate"
-   ],
-   "topics": [
-    "law",
-    "politics"
-   ],
-   "questions": [
-    {
-     "question": "Que garantit la République dans l'article premier ?",
-     "question_en": "What does the Republic guarantee in article 1?",
-     "choices": [
-      "le libre exercice des cultes",
-      "un salaire aux prêtres",
-      "une religion officielle"
-     ],
-     "answer": "le libre exercice des cultes",
-     "why": "« Elle garantit le libre exercice des cultes sous les seules restrictions édictées ci-après »"
-    },
-    {
-     "question": "Quelles dépenses religieuses l'État peut-il encore payer ?",
-     "question_en": "Which religious expenses may the State still pay?",
-     "choices": [
-      "les aumôneries des lycées, hospices et prisons",
-      "les salaires des prêtres",
-      "la construction d'églises"
-     ],
-     "answer": "les aumôneries des lycées, hospices et prisons",
-     "why": "« Les dépenses relatives à des services d'aumôneries » in public institutions « tels que lycées, collèges, écoles, hospices, asiles et prisons »."
     }
    ]
   },
@@ -9169,6 +8796,143 @@
    ]
   },
   {
+   "id": "sous-la-pluie",
+   "level": "B2",
+   "kind": "original",
+   "title": "Sous la pluie",
+   "title_en": "In the Rain",
+   "author": "Alain",
+   "work": "Propos sur le bonheur, LXIII",
+   "year": 1907,
+   "form": "essay",
+   "theme": "ideas",
+   "region": "fr",
+   "note": "Alain was the pen name of Émile Chartier, a philosophy teacher whose short « propos » first ran in a Rouen newspaper; this one is dated 4 November 1907. His book on happiness argues that good humour is something one chooses and practises. He was a committed pacifist. Author controversy: Alain's private journal, published in 2018, contains antisemitic remarks he wrote from 1937 and during the war.",
+   "edition": "Propos sur le bonheur, Gallimard, 1928",
+   "paragraphs": [
+    {
+     "fr": "Il y a pourtant assez de maux réels ; cela n'empêche pas que les gens y ajoutent, par une sorte d'entraînement de l'imagination. Vous rencontrez tous les jours un homme au moins qui se plaindra du métier qu'il fait, et ses discours vous paraîtront toujours assez forts, car il y a à dire sur tout, et rien n'est parfait.",
+     "en": "There are real troubles enough, and yet people add to them, carried away by their imagination. Every day you meet at least one man who complains about his work, and what he says will always seem quite convincing, for there is something to be said about everything, and nothing is perfect."
+    },
+    {
+     "fr": "Vous, professeur, vous avez, dites-vous, à instruire de jeunes brutes qui ne savent rien et qui ne s'intéressent à rien ; vous, ingénieur, vous êtes plongé dans un océan de paperasses ; vous, avocat, vous plaidez devant des juges qui digèrent en somnolant au lieu de vous écouter. Ce que vous dites est sans doute vrai, et je le prends pour tel ; ces choses-là sont toujours assez vraies pour qu'on puisse les dire.",
+     "en": "You, a teacher, have, so you say, to teach young brutes who know nothing and care about nothing; you, an engineer, are drowning in an ocean of paperwork; you, a lawyer, plead before judges who doze while digesting instead of listening to you. What you say is no doubt true, and I take it as such; these things are always true enough to be said."
+    },
+    {
+     "fr": "[…] Si vous aviez un ami, et s'il se plaignait amèrement de toutes choses, vous essaieriez sans doute de le calmer et de lui faire voir le monde sous un autre aspect. Pourquoi ne seriez-vous pas un précieux ami pour vous-même ? Mais oui, sérieusement, je dis qu'il faut s'aimer un peu et être bon avec soi.",
+     "en": "[…] If you had a friend, and he complained bitterly about everything, you would no doubt try to calm him and help him see the world in another light. Why not be a good friend to yourself? Yes, seriously, I say one should love oneself a little and be kind to oneself."
+    },
+    {
+     "fr": "[…] Voici une petite pluie ; vous êtes dans la rue, vous ouvrez votre parapluie ; c'est assez. À quoi bon dire : « Encore cette sale pluie ! » ; cela ne leur fait rien du tout aux gouttes d'eau, ni au nuage, ni au vent. Pourquoi ne dites-vous pas aussi bien : « Oh ! la bonne petite pluie ! » Je vous entends, cela ne fera rien du tout aux gouttes d'eau ; c'est vrai ; mais cela vous sera bon à vous ; tout votre corps se secouera et véritablement s'échauffera, car tel est l'effet du plus petit mouvement de joie ; et vous voilà comme il faut être pour recevoir la pluie sans prendre un rhume.",
+     "en": "[…] Here comes a light rain; you are in the street, you open your umbrella; that is enough. What is the use of saying \"This filthy rain again!\"? It does nothing at all to the raindrops, or the cloud, or the wind. Why not just as well say \"Oh, what a nice little rain!\" I hear you: that will do nothing at all to the raindrops; true; but it will do you good; your whole body will shake itself and truly warm up, for such is the effect of the smallest stir of joy; and there you are, just as you should be to take the rain without catching a cold."
+    },
+    {
+     "fr": "Et prenez aussi les hommes comme la pluie. Cela n'est pas facile, dites-vous. Mais si ; c'est bien plus facile que pour la pluie. Car votre sourire ne fait rien à la pluie, mais il fait beaucoup aux hommes, et, simplement par imitation, il les rend déjà moins tristes et moins ennuyeux.",
+     "en": "And take people the way you take the rain. That is not easy, you say. But it is; it is much easier than with the rain. For your smile does nothing to the rain, but it does a lot to people, and, simply by imitation, it already makes them less sad and less tiresome."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "maux",
+     "en": "troubles, ills (singular: un mal)"
+    },
+    {
+     "term": "entraînement",
+     "en": "here: being carried away"
+    },
+    {
+     "term": "discours",
+     "en": "here: what someone says",
+     "card": "lx-discours-noun"
+    },
+    {
+     "term": "instruire",
+     "en": "to teach"
+    },
+    {
+     "term": "brute",
+     "en": "brute, lout"
+    },
+    {
+     "term": "paperasse",
+     "en": "paperwork (paperasses: piles of papers)"
+    },
+    {
+     "term": "plaider",
+     "en": "to plead (in court)"
+    },
+    {
+     "term": "somnoler",
+     "en": "to doze (en somnolant: while dozing)",
+     "card": "lx-somnoler-verb"
+    },
+    {
+     "term": "prendre pour tel",
+     "en": "to take as such"
+    },
+    {
+     "term": "amèrement",
+     "en": "bitterly"
+    },
+    {
+     "term": "à quoi bon",
+     "en": "what's the use of"
+    },
+    {
+     "term": "s'échauffer",
+     "en": "to warm up",
+     "card": "lx-echauffer-verb"
+    },
+    {
+     "term": "prendre un rhume",
+     "en": "to catch a cold"
+    }
+   ],
+   "lessons": [
+    "b1-advice",
+    "b2-debate"
+   ],
+   "topics": [
+    "emotions",
+    "weather"
+   ],
+   "questions": [
+    {
+     "question": "Que conseille Alain à celui qui se plaint de tout ?",
+     "question_en": "What does Alain advise someone who complains about everything?",
+     "choices": [
+      "d'être un bon ami pour lui-même",
+      "de changer de métier",
+      "de ne plus sortir sous la pluie"
+     ],
+     "answer": "d'être un bon ami pour lui-même",
+     "why": "« Pourquoi ne seriez-vous pas un précieux ami pour vous-même ? »"
+    },
+    {
+     "question": "Pourquoi faut-il dire « la bonne petite pluie » ?",
+     "question_en": "Why should one say « what a nice little rain »?",
+     "choices": [
+      "Cela fait du bien à celui qui le dit.",
+      "Cela arrête la pluie.",
+      "Cela fait plaisir aux nuages."
+     ],
+     "answer": "Cela fait du bien à celui qui le dit.",
+     "why": "« Cela ne fera rien du tout aux gouttes d'eau ; c'est vrai ; mais cela vous sera bon à vous »"
+    },
+    {
+     "question": "Pourquoi est-il plus facile de bien prendre les hommes que la pluie ?",
+     "question_en": "Why is it easier to take people well than the rain?",
+     "choices": [
+      "Notre sourire agit sur eux.",
+      "Ils sont moins mouillés.",
+      "Ils ne parlent pas."
+     ],
+     "answer": "Notre sourire agit sur eux.",
+     "why": "« Votre sourire ne fait rien à la pluie, mais il fait beaucoup aux hommes »"
+    }
+   ]
+  },
+  {
    "id": "universite-laval",
    "level": "B2",
    "kind": "original",
@@ -10475,6 +10239,107 @@
    ]
   },
   {
+   "id": "les-miserables-preface",
+   "level": "C1",
+   "kind": "original",
+   "title": "Les Misérables (préface)",
+   "title_en": "Les Misérables (preface)",
+   "author": "Victor Hugo",
+   "work": "Les Misérables, préface",
+   "year": 1862,
+   "form": "essay",
+   "theme": "ideas",
+   "note": "The entire preface to Les Misérables (1862), written by Hugo during his political exile on Guernsey. It is a single sentence, built on four rising clauses starting with « tant que » (so long as).",
+   "edition": "Les Misérables, Imprimerie nationale / Ollendorff, 1908",
+   "paragraphs": [
+    {
+     "fr": "Tant qu'il existera, par le fait des lois et des mœurs, une damnation sociale créant artificiellement, en pleine civilisation, des enfers, et compliquant d'une fatalité humaine la destinée qui est divine ; tant que les trois problèmes du siècle, la dégradation de l'homme par le prolétariat, la déchéance de la femme par la faim, l'atrophie de l'enfant par la nuit, ne seront pas résolus ; tant que, dans de certaines régions, l'asphyxie sociale sera possible ; en d'autres termes, et à un point de vue plus étendu encore, tant qu'il y aura sur la terre ignorance et misère, des livres de la nature de celui-ci pourront ne pas être inutiles.",
+     "en": "So long as there exists, by reason of law and custom, a social damnation artificially creating hells in the midst of civilisation and complicating a divine destiny with human fatality; so long as the three problems of the age, the degradation of man through the proletariat, the ruin of woman by hunger, the stunting of the child by darkness, are not solved; so long as, in certain regions, social asphyxiation remains possible; in other words, and from a still wider point of view, so long as ignorance and misery remain on earth, books like this one may not be useless."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "tant que",
+     "en": "so long as"
+    },
+    {
+     "term": "mœurs",
+     "en": "customs, mores"
+    },
+    {
+     "term": "damnation",
+     "en": "damnation"
+    },
+    {
+     "term": "artificiellement",
+     "en": "artificially"
+    },
+    {
+     "term": "fatalité",
+     "en": "fatality, fate"
+    },
+    {
+     "term": "destinée",
+     "en": "destiny"
+    },
+    {
+     "term": "dégradation",
+     "en": "degradation"
+    },
+    {
+     "term": "prolétariat",
+     "en": "proletariat: for Hugo in 1862, the poor who own nothing and live only by their labour"
+    },
+    {
+     "term": "déchéance",
+     "en": "downfall, ruin"
+    },
+    {
+     "term": "atrophie",
+     "en": "atrophy, stunting"
+    },
+    {
+     "term": "asphyxie",
+     "en": "asphyxiation, suffocation"
+    },
+    {
+     "term": "étendu",
+     "en": "broad, wide"
+    }
+   ],
+   "lessons": [
+    "b2-debate",
+    "c1-nominal"
+   ],
+   "topics": [
+    "culture"
+   ],
+   "questions": [
+    {
+     "question": "Quels sont les trois problèmes du siècle ?",
+     "question_en": "What are the three problems of the century?",
+     "choices": [
+      "la misère de l'homme, de la femme et de l'enfant",
+      "la guerre, la maladie et la faim",
+      "les lois, les mœurs et la religion"
+     ],
+     "answer": "la misère de l'homme, de la femme et de l'enfant",
+     "why": "Man degraded by poverty, woman by hunger, the child by ignorance (« la nuit »)."
+    },
+    {
+     "question": "Selon Hugo, quand ce livre sera-t-il inutile ?",
+     "question_en": "According to Hugo, when will this book be useless?",
+     "choices": [
+      "quand il n'y aura plus d'ignorance ni de misère",
+      "quand les lecteurs l'auront oublié",
+      "à la fin du siècle"
+     ],
+     "answer": "quand il n'y aura plus d'ignorance ni de misère",
+     "why": "Such books may be of use « tant qu'il y aura sur la terre ignorance et misère »."
+    }
+   ]
+  },
+  {
    "id": "dormeur-du-val",
    "level": "C1",
    "kind": "original",
@@ -10595,6 +10460,228 @@
      ],
      "answer": "dans un petit val, au bord d'une rivière",
      "why": "« C'est un trou de verdure où chante une rivière […] c'est un petit val »; « son lit vert » is the grass."
+    }
+   ]
+  },
+  {
+   "id": "ma-boheme",
+   "level": "C1",
+   "kind": "original",
+   "title": "Ma Bohème",
+   "title_en": "My Bohemian Life",
+   "author": "Arthur Rimbaud",
+   "work": "Poésies",
+   "year": 1870,
+   "form": "poem",
+   "theme": "literature",
+   "note": "Rimbaud wrote this sonnet in October 1870, the month he turned 16, while he was running away from home in the Ardennes for the second time that year. The Petit Poucet of Perrault's tale left pebbles along his path; Rimbaud leaves rhymes. It was only printed years after Rimbaud had given up poetry.",
+   "edition": "Poésies complètes, Vanier, 1895",
+   "paragraphs": [
+    {
+     "fr": "Je m'en allais, les poings dans mes poches crevées ;\nMon paletot aussi devenait idéal ;\nJ'allais sous le ciel, Muse ! et j'étais ton féal ;\nOh ! là là ! que d'amours splendides j'ai rêvées !",
+     "en": "Off I went, fists in my torn pockets;\nMy coat too was becoming an idea of a coat;\nI walked under the sky, Muse! and I was your faithful servant;\nOh my! what splendid loves I dreamed of!"
+    },
+    {
+     "fr": "Mon unique culotte avait un large trou.\n— Petit Poucet rêveur, j'égrenais dans ma course\nDes rimes. Mon auberge était à la Grande-Ourse ;\n— Mes étoiles au ciel avaient un doux frou-frou.",
+     "en": "My only trousers had a big hole.\nA dreaming Tom Thumb, I scattered rhymes\nAs I went. My inn was at the Great Bear;\nMy stars in the sky made a soft rustle."
+    },
+    {
+     "fr": "Et je les écoutais, assis au bord des routes,\nCes bons soirs de septembre où je sentais des gouttes\nDe rosée à mon front, comme un vin de vigueur ;",
+     "en": "And I listened to them, sitting by the roadside,\nThose good September evenings when I felt drops\nOf dew on my forehead, like a strong wine;"
+    },
+    {
+     "fr": "Où, rimant au milieu des ombres fantastiques,\nComme des lyres, je tirais les élastiques\nDe mes souliers blessés, un pied près de mon cœur !",
+     "en": "When, rhyming among the fantastic shadows,\nLike lyres, I plucked the elastics\nOf my wounded shoes, one foot close to my heart!"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "élastiques",
+     "en": "elastic laces (of his shoes)",
+     "card": "lx-elastique-noun"
+    },
+    {
+     "term": "bohème",
+     "en": "bohemian life, carefree and poor"
+    },
+    {
+     "term": "poing",
+     "en": "fist"
+    },
+    {
+     "term": "crevé",
+     "en": "torn, burst"
+    },
+    {
+     "term": "paletot",
+     "en": "short overcoat"
+    },
+    {
+     "term": "Muse",
+     "en": "Muse, the goddess who inspires poets"
+    },
+    {
+     "term": "féal",
+     "en": "loyal follower (old)"
+    },
+    {
+     "term": "culotte",
+     "en": "breeches, trousers"
+    },
+    {
+     "term": "Petit Poucet",
+     "en": "Tom Thumb, from Perrault's tale"
+    },
+    {
+     "term": "égrenais",
+     "en": "dropped one by one (égrener)"
+    },
+    {
+     "term": "rime",
+     "en": "rhyme"
+    },
+    {
+     "term": "Grande-Ourse",
+     "en": "the Great Bear, the Plough"
+    },
+    {
+     "term": "frou-frou",
+     "en": "rustle"
+    },
+    {
+     "term": "rosée",
+     "en": "dew"
+    },
+    {
+     "term": "vigueur",
+     "en": "vigour, strength"
+    },
+    {
+     "term": "rimer",
+     "en": "to rhyme, write verse"
+    },
+    {
+     "term": "lyre",
+     "en": "lyre"
+    },
+    {
+     "term": "soulier",
+     "en": "shoe"
+    }
+   ],
+   "lessons": [
+    "b1-childhood"
+   ],
+   "topics": [
+    "culture"
+   ],
+   "questions": [
+    {
+     "question": "Où le poète dort-il ?",
+     "question_en": "Where does the poet sleep?",
+     "choices": [
+      "à la belle étoile",
+      "dans une auberge du village",
+      "chez sa Muse"
+     ],
+     "answer": "à la belle étoile",
+     "why": "« Mon auberge était à la Grande-Ourse »: his inn is the night sky."
+    },
+    {
+     "question": "Que fait le poète en marchant ?",
+     "question_en": "What does the poet do as he walks?",
+     "choices": [
+      "Il sème des rimes.",
+      "Il compte ses pièces.",
+      "Il répare ses souliers."
+     ],
+     "answer": "Il sème des rimes.",
+     "why": "« Petit Poucet rêveur, j'égrenais dans ma course / Des rimes. »"
+    }
+   ]
+  },
+  {
+   "id": "roseau-pensant",
+   "level": "C1",
+   "kind": "original",
+   "title": "Le roseau pensant",
+   "title_en": "The Thinking Reed",
+   "author": "Blaise Pascal",
+   "work": "Pensées",
+   "year": 1670,
+   "form": "essay",
+   "theme": "ideas",
+   "note": "From Pascal's Pensées, published in 1670 after his death and still studied in French schools. Notice « quand » with the conditional (« quand l'univers l'écraserait »: even if the universe were to crush him) and « ne saurions » (could not, formal).",
+   "edition": "Pensées, éd. Ernest Havet, Dezobry et E. Magdeleine, 1852",
+   "paragraphs": [
+    {
+     "fr": "L'homme n'est qu'un roseau, le plus faible de la nature, mais c'est un roseau pensant. Il ne faut pas que l'univers entier s'arme pour l'écraser. Une vapeur, une goutte d'eau, suffit pour le tuer. Mais quand l'univers l'écraserait, l'homme serait encore plus noble que ce qui le tue, parce qu'il sait qu'il meurt, et l'avantage que l'univers a sur lui : l'univers n'en sait rien.",
+     "en": "Man is only a reed, the weakest thing in nature, but he is a thinking reed. The whole universe does not need to arm itself to crush him. A vapour, a drop of water, is enough to kill him. Yet even if the universe were to crush him, man would still be nobler than what kills him, because he knows that he is dying, and knows the advantage the universe has over him: the universe knows nothing of it."
+    },
+    {
+     "fr": "Toute notre dignité consiste donc en la pensée. C'est de là qu'il faut nous relever, non de l'espace et de la durée, que nous ne saurions remplir. Travaillons donc à bien penser : voilà le principe de la morale.",
+     "en": "All our dignity therefore consists in thought. It is from there that we must lift ourselves up, not from space and duration, which we could never fill. Let us work then to think well: that is the principle of morality."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "roseau",
+     "en": "reed"
+    },
+    {
+     "term": "s'armer",
+     "en": "to arm oneself"
+    },
+    {
+     "term": "vapeur",
+     "en": "vapour, mist"
+    },
+    {
+     "term": "dignité",
+     "en": "dignity"
+    },
+    {
+     "term": "consister en",
+     "en": "to consist in"
+    },
+    {
+     "term": "se relever",
+     "en": "to rise, lift oneself up"
+    },
+    {
+     "term": "ne saurions",
+     "en": "could not (formal literary use of savoir)"
+    }
+   ],
+   "lessons": [
+    "b2-concession",
+    "c1-emphasis"
+   ],
+   "topics": [
+    "culture"
+   ],
+   "questions": [
+    {
+     "question": "Pourquoi l'homme est-il plus noble que l'univers ?",
+     "question_en": "Why is man nobler than the universe?",
+     "choices": [
+      "Il sait qu'il meurt.",
+      "Il est plus fort.",
+      "Il remplit l'espace."
+     ],
+     "answer": "Il sait qu'il meurt.",
+     "why": "Man is nobler than what kills him « parce qu'il sait qu'il meurt […] l'univers n'en sait rien »."
+    },
+    {
+     "question": "En quoi consiste notre dignité ?",
+     "question_en": "What does our dignity lie in?",
+     "choices": [
+      "en la pensée",
+      "en l'espace et la durée",
+      "en la force"
+     ],
+     "answer": "en la pensée",
+     "why": "« Toute notre dignité consiste donc en la pensée. »"
     }
    ]
   },
@@ -10741,6 +10828,141 @@
      ],
      "answer": "à l'albatros",
      "why": "« Le Poëte est semblable au prince des nuées », the albatross: free in the sky, mocked on the ground."
+    }
+   ]
+  },
+  {
+   "id": "loi-1905",
+   "level": "C1",
+   "kind": "original",
+   "title": "La loi de séparation des Églises et de l'État",
+   "title_en": "The Law Separating the Churches and the State",
+   "author": "Parlement français",
+   "work": "Loi du 9 décembre 1905 concernant la séparation des Églises et de l'État, articles 1 et 2",
+   "year": 1905,
+   "form": "law",
+   "theme": "rights",
+   "region": "fr",
+   "note": "This law ended the system begun with the Concordat of 1801, under which the State paid Catholic priests, Protestant pastors and, from 1831, rabbis. It was bitterly fought at the time, and Pope Pius X condemned it. It is the basis of laïcité, still debated in France, for example over religious signs in schools. Alsace and Moselle, German in 1905, still live under the older system.",
+   "edition": "Les textes de la politique française en matière ecclésiastique 1905-1908, Nourry, 1909",
+   "paragraphs": [
+    {
+     "fr": "TITRE PREMIER\nPRINCIPES",
+     "en": "TITLE ONE\nPRINCIPLES"
+    },
+    {
+     "fr": "Article premier\nLa République assure la liberté de conscience. Elle garantit le libre exercice des cultes sous les seules restrictions édictées ci-après dans l'intérêt de l'ordre public.",
+     "en": "Article 1\nThe Republic ensures freedom of conscience. It guarantees the free exercise of religion, subject only to the restrictions laid down below in the interest of public order."
+    },
+    {
+     "fr": "Art. 2\nLa République ne reconnaît, ne salarie ni ne subventionne aucun culte. En conséquence, à partir du 1er janvier qui suivra la promulgation de la présente loi, seront supprimées des budgets de l'État, des départements et des communes, toutes dépenses relatives à l'exercice des cultes. Pourront toutefois être inscrites auxdits budgets les dépenses relatives à des services d'aumôneries et destinées à assurer le libre exercice des cultes dans les établissements publics tels que lycées, collèges, écoles, hospices, asiles et prisons.",
+     "en": "Article 2\nThe Republic does not recognise, pay or subsidise any religion. Consequently, from the 1st of January following the promulgation of this law, all expenses relating to the exercise of religion shall be removed from the budgets of the State, the départements and the communes. Expenses for chaplaincies, intended to ensure the free exercise of religion in public institutions such as lycées, collèges, schools, hospices, asylums and prisons, may however be entered in those budgets."
+    },
+    {
+     "fr": "Les établissements publics du culte sont supprimés, sous réserve des dispositions énoncées à l'article 3.",
+     "en": "The public religious establishments are abolished, subject to the provisions set out in article 3."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "conscience",
+     "en": "conscience (liberté de conscience: freedom of belief)"
+    },
+    {
+     "term": "culte",
+     "en": "religion, form of worship"
+    },
+    {
+     "term": "édicter",
+     "en": "to lay down, decree",
+     "card": "lx-edicter-verb"
+    },
+    {
+     "term": "ci-après",
+     "en": "below, hereafter"
+    },
+    {
+     "term": "salarie",
+     "en": "pays a salary to (salarier)"
+    },
+    {
+     "term": "subventionner",
+     "en": "to subsidise",
+     "card": "lx-subventionner-verb"
+    },
+    {
+     "term": "1er",
+     "en": "1st (premier)"
+    },
+    {
+     "term": "promulgation",
+     "en": "official enactment of a law"
+    },
+    {
+     "term": "auxdits",
+     "en": "to the said (legal)"
+    },
+    {
+     "term": "aumônerie",
+     "en": "chaplaincy"
+    },
+    {
+     "term": "hospice",
+     "en": "home for the old or sick",
+     "card": "lx-hospice-noun"
+    },
+    {
+     "term": "asile",
+     "en": "here: a home for the old, the poor or the mentally ill"
+    },
+    {
+     "term": "sous réserve de",
+     "en": "subject to"
+    },
+    {
+     "term": "disposition",
+     "en": "here: provision (of a law)",
+     "card": "lx-disposition-noun"
+    },
+    {
+     "term": "énoncé",
+     "en": "set out, stated (énoncer)"
+    },
+    {
+     "term": "TITRE",
+     "en": "title, a part of a law"
+    }
+   ],
+   "lessons": [
+    "b2-passive",
+    "b2-debate"
+   ],
+   "topics": [
+    "law",
+    "politics"
+   ],
+   "questions": [
+    {
+     "question": "Que garantit la République dans l'article premier ?",
+     "question_en": "What does the Republic guarantee in article 1?",
+     "choices": [
+      "le libre exercice des cultes",
+      "un salaire aux prêtres",
+      "une religion officielle"
+     ],
+     "answer": "le libre exercice des cultes",
+     "why": "« Elle garantit le libre exercice des cultes sous les seules restrictions édictées ci-après »"
+    },
+    {
+     "question": "Quelles dépenses religieuses l'État peut-il encore payer ?",
+     "question_en": "Which religious expenses may the State still pay?",
+     "choices": [
+      "les aumôneries des lycées, hospices et prisons",
+      "les salaires des prêtres",
+      "la construction d'églises"
+     ],
+     "answer": "les aumôneries des lycées, hospices et prisons",
+     "why": "« Les dépenses relatives à des services d'aumôneries » in public institutions « tels que lycées, collèges, écoles, hospices, asiles et prisons »."
     }
    ]
   },
@@ -11823,6 +12045,140 @@
      ],
      "answer": "Ils se taisent et s'éloignent.",
      "why": "« Ceux qui pensent comme lui, sans avoir son courage, se taisent et s'éloignent. »"
+    }
+   ]
+  },
+  {
+   "id": "bergson-rire",
+   "level": "C1",
+   "kind": "original",
+   "title": "Le Rire",
+   "title_en": "Laughter",
+   "author": "Henri Bergson",
+   "work": "Le Rire. Essai sur la signification du comique, chapitre I",
+   "year": 1900,
+   "form": "essay",
+   "theme": "ideas",
+   "region": "fr",
+   "note": "Bergson published this essay in 1900 and won the Nobel Prize in Literature in 1927. His idea that we laugh at « du mécanique plaqué sur du vivant », a person acting like a machine, is the best-known part of the book and comes later in this chapter.",
+   "edition": "Le Rire, Félix Alcan, 1938",
+   "paragraphs": [
+    {
+     "fr": "Voici le premier point sur lequel nous appellerons l'attention. Il n'y a pas de comique en dehors de ce qui est proprement humain. Un paysage pourra être beau, gracieux, sublime, insignifiant ou laid ; il ne sera jamais risible. On rira d'un animal, mais parce qu'on aura surpris chez lui une attitude d'homme ou une expression humaine. On rira d'un chapeau ; mais ce qu'on raille alors, ce n'est pas le morceau de feutre ou de paille, c'est la forme que des hommes lui ont donnée, c'est le caprice humain dont il a pris le moule.",
+     "en": "Here is the first point to which we will draw attention. There is nothing comic outside what is properly human. A landscape may be beautiful, graceful, sublime, dull or ugly; it will never be laughable. We may laugh at an animal, but because we have caught in it a human attitude or expression. We may laugh at a hat; but what we are mocking then is not the piece of felt or straw, it is the shape that people have given it, the human whim whose mould it has taken."
+    },
+    {
+     "fr": "[…] Le rire n'a pas de plus grand ennemi que l'émotion. Je ne veux pas dire que nous ne puissions rire d'une personne qui nous inspire de la pitié, par exemple, ou même de l'affection : seulement alors, pour quelques instants, il faudra oublier cette affection, faire taire cette pitié.",
+     "en": "[…] Laughter has no greater enemy than emotion. I do not mean that we cannot laugh at someone who arouses our pity, for example, or even our affection: only then, for a few moments, we will have to forget that affection and silence that pity."
+    },
+    {
+     "fr": "[…] Il semble que le rire ait besoin d'un écho. […] Notre rire est toujours le rire d'un groupe. Il vous est peut-être arrivé, en wagon ou à une table d'hôte, d'entendre des voyageurs se raconter des histoires qui devaient être comiques pour eux puisqu'ils en riaient de bon cœur. Vous auriez ri comme eux si vous eussiez été de leur société. Mais n'en étant pas, vous n'aviez aucune envie de rire.",
+     "en": "[…] Laughter seems to need an echo. […] Our laughter is always the laughter of a group. You may have heard, in a railway carriage or at an inn table, travellers telling each other stories that must have been funny to them, since they laughed heartily. You would have laughed as they did had you been one of their company. But not being so, you had no wish to laugh at all."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "comique",
+     "en": "the comic, what is funny"
+    },
+    {
+     "term": "proprement",
+     "en": "properly, strictly"
+    },
+    {
+     "term": "sublime",
+     "en": "sublime"
+    },
+    {
+     "term": "insignifiant",
+     "en": "insignificant, dull"
+    },
+    {
+     "term": "risible",
+     "en": "laughable"
+    },
+    {
+     "term": "railler",
+     "en": "to mock"
+    },
+    {
+     "term": "feutre",
+     "en": "felt (cloth)"
+    },
+    {
+     "term": "caprice",
+     "en": "whim"
+    },
+    {
+     "term": "moule",
+     "en": "mould"
+    },
+    {
+     "term": "faire taire",
+     "en": "to silence"
+    },
+    {
+     "term": "wagon",
+     "en": "railway carriage"
+    },
+    {
+     "term": "table d'hôte",
+     "en": "shared table at an inn"
+    },
+    {
+     "term": "de bon cœur",
+     "en": "heartily, willingly"
+    },
+    {
+     "term": "eussiez été",
+     "en": "had been (plus-que-parfait du subjonctif of être)"
+    },
+    {
+     "term": "société",
+     "en": "here: company, group"
+    }
+   ],
+   "lessons": [
+    "c1-emphasis",
+    "c1-subjunctive"
+   ],
+   "topics": [
+    "culture",
+    "emotions"
+   ],
+   "questions": [
+    {
+     "question": "Pourquoi rit-on d'un chapeau, selon Bergson ?",
+     "question_en": "Why do we laugh at a hat, according to Bergson?",
+     "choices": [
+      "à cause de la forme que des hommes lui ont donnée",
+      "parce qu'il est en feutre",
+      "parce qu'il est laid"
+     ],
+     "answer": "à cause de la forme que des hommes lui ont donnée",
+     "why": "« Ce qu'on raille alors, ce n'est pas le morceau de feutre ou de paille, c'est la forme que des hommes lui ont donnée »"
+    },
+    {
+     "question": "Quel est le plus grand ennemi du rire ?",
+     "question_en": "What is laughter's greatest enemy?",
+     "choices": [
+      "l'émotion",
+      "l'intelligence",
+      "le silence"
+     ],
+     "answer": "l'émotion",
+     "why": "« Le rire n'a pas de plus grand ennemi que l'émotion. »"
+    },
+    {
+     "question": "Pourquoi n'a-t-on pas envie de rire avec des voyageurs inconnus ?",
+     "question_en": "Why don't we feel like laughing with strangers on a journey?",
+     "choices": [
+      "On n'est pas de leur groupe.",
+      "Leurs histoires sont tristes.",
+      "On ne comprend pas leur langue."
+     ],
+     "answer": "On n'est pas de leur groupe.",
+     "why": "« Notre rire est toujours le rire d'un groupe. » « Vous auriez ri comme eux si vous eussiez été de leur société. »"
     }
    ]
   },
@@ -13228,143 +13584,6 @@
      ],
      "answer": "vingt jours",
      "why": "« un pain de douze livres, cuit exprès pour elle, et qui durait vingt jours »"
-    }
-   ]
-  },
-  {
-   "id": "sous-la-pluie",
-   "level": "C1",
-   "kind": "original",
-   "title": "Sous la pluie",
-   "title_en": "In the Rain",
-   "author": "Alain",
-   "work": "Propos sur le bonheur, LXIII",
-   "year": 1907,
-   "form": "essay",
-   "theme": "ideas",
-   "region": "fr",
-   "note": "Alain was the pen name of Émile Chartier, a philosophy teacher whose short « propos » first ran in a Rouen newspaper; this one is dated 4 November 1907. His book on happiness argues that good humour is something one chooses and practises. He was a committed pacifist. Author controversy: Alain's private journal, published in 2018, contains antisemitic remarks he wrote from 1937 and during the war.",
-   "edition": "Propos sur le bonheur, Gallimard, 1928",
-   "paragraphs": [
-    {
-     "fr": "Il y a pourtant assez de maux réels ; cela n'empêche pas que les gens y ajoutent, par une sorte d'entraînement de l'imagination. Vous rencontrez tous les jours un homme au moins qui se plaindra du métier qu'il fait, et ses discours vous paraîtront toujours assez forts, car il y a à dire sur tout, et rien n'est parfait.",
-     "en": "There are real troubles enough, and yet people add to them, carried away by their imagination. Every day you meet at least one man who complains about his work, and what he says will always seem quite convincing, for there is something to be said about everything, and nothing is perfect."
-    },
-    {
-     "fr": "Vous, professeur, vous avez, dites-vous, à instruire de jeunes brutes qui ne savent rien et qui ne s'intéressent à rien ; vous, ingénieur, vous êtes plongé dans un océan de paperasses ; vous, avocat, vous plaidez devant des juges qui digèrent en somnolant au lieu de vous écouter. Ce que vous dites est sans doute vrai, et je le prends pour tel ; ces choses-là sont toujours assez vraies pour qu'on puisse les dire.",
-     "en": "You, a teacher, have, so you say, to teach young brutes who know nothing and care about nothing; you, an engineer, are drowning in an ocean of paperwork; you, a lawyer, plead before judges who doze while digesting instead of listening to you. What you say is no doubt true, and I take it as such; these things are always true enough to be said."
-    },
-    {
-     "fr": "[…] Si vous aviez un ami, et s'il se plaignait amèrement de toutes choses, vous essaieriez sans doute de le calmer et de lui faire voir le monde sous un autre aspect. Pourquoi ne seriez-vous pas un précieux ami pour vous-même ? Mais oui, sérieusement, je dis qu'il faut s'aimer un peu et être bon avec soi.",
-     "en": "[…] If you had a friend, and he complained bitterly about everything, you would no doubt try to calm him and help him see the world in another light. Why not be a good friend to yourself? Yes, seriously, I say one should love oneself a little and be kind to oneself."
-    },
-    {
-     "fr": "[…] Voici une petite pluie ; vous êtes dans la rue, vous ouvrez votre parapluie ; c'est assez. À quoi bon dire : « Encore cette sale pluie ! » ; cela ne leur fait rien du tout aux gouttes d'eau, ni au nuage, ni au vent. Pourquoi ne dites-vous pas aussi bien : « Oh ! la bonne petite pluie ! » Je vous entends, cela ne fera rien du tout aux gouttes d'eau ; c'est vrai ; mais cela vous sera bon à vous ; tout votre corps se secouera et véritablement s'échauffera, car tel est l'effet du plus petit mouvement de joie ; et vous voilà comme il faut être pour recevoir la pluie sans prendre un rhume.",
-     "en": "[…] Here comes a light rain; you are in the street, you open your umbrella; that is enough. What is the use of saying \"This filthy rain again!\"? It does nothing at all to the raindrops, or the cloud, or the wind. Why not just as well say \"Oh, what a nice little rain!\" I hear you: that will do nothing at all to the raindrops; true; but it will do you good; your whole body will shake itself and truly warm up, for such is the effect of the smallest stir of joy; and there you are, just as you should be to take the rain without catching a cold."
-    },
-    {
-     "fr": "Et prenez aussi les hommes comme la pluie. Cela n'est pas facile, dites-vous. Mais si ; c'est bien plus facile que pour la pluie. Car votre sourire ne fait rien à la pluie, mais il fait beaucoup aux hommes, et, simplement par imitation, il les rend déjà moins tristes et moins ennuyeux.",
-     "en": "And take people the way you take the rain. That is not easy, you say. But it is; it is much easier than with the rain. For your smile does nothing to the rain, but it does a lot to people, and, simply by imitation, it already makes them less sad and less tiresome."
-    }
-   ],
-   "glossary": [
-    {
-     "term": "maux",
-     "en": "troubles, ills (singular: un mal)"
-    },
-    {
-     "term": "entraînement",
-     "en": "here: being carried away"
-    },
-    {
-     "term": "discours",
-     "en": "here: what someone says",
-     "card": "lx-discours-noun"
-    },
-    {
-     "term": "instruire",
-     "en": "to teach"
-    },
-    {
-     "term": "brute",
-     "en": "brute, lout"
-    },
-    {
-     "term": "paperasse",
-     "en": "paperwork (paperasses: piles of papers)"
-    },
-    {
-     "term": "plaider",
-     "en": "to plead (in court)"
-    },
-    {
-     "term": "somnoler",
-     "en": "to doze (en somnolant: while dozing)",
-     "card": "lx-somnoler-verb"
-    },
-    {
-     "term": "prendre pour tel",
-     "en": "to take as such"
-    },
-    {
-     "term": "amèrement",
-     "en": "bitterly"
-    },
-    {
-     "term": "à quoi bon",
-     "en": "what's the use of"
-    },
-    {
-     "term": "s'échauffer",
-     "en": "to warm up",
-     "card": "lx-echauffer-verb"
-    },
-    {
-     "term": "prendre un rhume",
-     "en": "to catch a cold"
-    }
-   ],
-   "lessons": [
-    "c1-persuade",
-    "b1-advice"
-   ],
-   "topics": [
-    "emotions",
-    "weather"
-   ],
-   "questions": [
-    {
-     "question": "Que conseille Alain à celui qui se plaint de tout ?",
-     "question_en": "What does Alain advise someone who complains about everything?",
-     "choices": [
-      "d'être un bon ami pour lui-même",
-      "de changer de métier",
-      "de ne plus sortir sous la pluie"
-     ],
-     "answer": "d'être un bon ami pour lui-même",
-     "why": "« Pourquoi ne seriez-vous pas un précieux ami pour vous-même ? »"
-    },
-    {
-     "question": "Pourquoi faut-il dire « la bonne petite pluie » ?",
-     "question_en": "Why should one say « what a nice little rain »?",
-     "choices": [
-      "Cela fait du bien à celui qui le dit.",
-      "Cela arrête la pluie.",
-      "Cela fait plaisir aux nuages."
-     ],
-     "answer": "Cela fait du bien à celui qui le dit.",
-     "why": "« Cela ne fera rien du tout aux gouttes d'eau ; c'est vrai ; mais cela vous sera bon à vous »"
-    },
-    {
-     "question": "Pourquoi est-il plus facile de bien prendre les hommes que la pluie ?",
-     "question_en": "Why is it easier to take people well than the rain?",
-     "choices": [
-      "Notre sourire agit sur eux.",
-      "Ils sont moins mouillés.",
-      "Ils ne parlent pas."
-     ],
-     "answer": "Notre sourire agit sur eux.",
-     "why": "« Votre sourire ne fait rien à la pluie, mais il fait beaucoup aux hommes »"
     }
    ]
   },
@@ -17515,91 +17734,6 @@
    ]
   },
   {
-   "id": "roseau-pensant",
-   "level": "C2",
-   "kind": "original",
-   "title": "Le roseau pensant",
-   "title_en": "The Thinking Reed",
-   "author": "Blaise Pascal",
-   "work": "Pensées",
-   "year": 1670,
-   "form": "essay",
-   "theme": "ideas",
-   "note": "From Pascal's Pensées, published in 1670 after his death and still studied in French schools. Notice « quand » with the conditional (« quand l'univers l'écraserait »: even if the universe were to crush him) and « ne saurions » (could not, formal).",
-   "edition": "Pensées, éd. Ernest Havet, Dezobry et E. Magdeleine, 1852",
-   "paragraphs": [
-    {
-     "fr": "L'homme n'est qu'un roseau, le plus faible de la nature, mais c'est un roseau pensant. Il ne faut pas que l'univers entier s'arme pour l'écraser. Une vapeur, une goutte d'eau, suffit pour le tuer. Mais quand l'univers l'écraserait, l'homme serait encore plus noble que ce qui le tue, parce qu'il sait qu'il meurt, et l'avantage que l'univers a sur lui : l'univers n'en sait rien.",
-     "en": "Man is only a reed, the weakest thing in nature, but he is a thinking reed. The whole universe does not need to arm itself to crush him. A vapour, a drop of water, is enough to kill him. Yet even if the universe were to crush him, man would still be nobler than what kills him, because he knows that he is dying, and knows the advantage the universe has over him: the universe knows nothing of it."
-    },
-    {
-     "fr": "Toute notre dignité consiste donc en la pensée. C'est de là qu'il faut nous relever, non de l'espace et de la durée, que nous ne saurions remplir. Travaillons donc à bien penser : voilà le principe de la morale.",
-     "en": "All our dignity therefore consists in thought. It is from there that we must lift ourselves up, not from space and duration, which we could never fill. Let us work then to think well: that is the principle of morality."
-    }
-   ],
-   "glossary": [
-    {
-     "term": "roseau",
-     "en": "reed"
-    },
-    {
-     "term": "s'armer",
-     "en": "to arm oneself"
-    },
-    {
-     "term": "vapeur",
-     "en": "vapour, mist"
-    },
-    {
-     "term": "dignité",
-     "en": "dignity"
-    },
-    {
-     "term": "consister en",
-     "en": "to consist in"
-    },
-    {
-     "term": "se relever",
-     "en": "to rise, lift oneself up"
-    },
-    {
-     "term": "ne saurions",
-     "en": "could not (formal literary use of savoir)"
-    }
-   ],
-   "lessons": [
-    "b2-concession",
-    "c1-emphasis"
-   ],
-   "topics": [
-    "culture"
-   ],
-   "questions": [
-    {
-     "question": "Pourquoi l'homme est-il plus noble que l'univers ?",
-     "question_en": "Why is man nobler than the universe?",
-     "choices": [
-      "Il sait qu'il meurt.",
-      "Il est plus fort.",
-      "Il remplit l'espace."
-     ],
-     "answer": "Il sait qu'il meurt.",
-     "why": "Man is nobler than what kills him « parce qu'il sait qu'il meurt […] l'univers n'en sait rien »."
-    },
-    {
-     "question": "En quoi consiste notre dignité ?",
-     "question_en": "What does our dignity lie in?",
-     "choices": [
-      "en la pensée",
-      "en l'espace et la durée",
-      "en la force"
-     ],
-     "answer": "en la pensée",
-     "why": "« Toute notre dignité consiste donc en la pensée. »"
-    }
-   ]
-  },
-  {
    "id": "servitude-volontaire",
    "level": "C2",
    "kind": "original",
@@ -18218,140 +18352,6 @@
      ],
      "answer": "de la force ou du consentement",
      "why": "Either « la force & la violence de celui qui s'en est emparé » or « le consentement de ceux qui s'y sont soûmis »."
-    }
-   ]
-  },
-  {
-   "id": "bergson-rire",
-   "level": "C2",
-   "kind": "original",
-   "title": "Le Rire",
-   "title_en": "Laughter",
-   "author": "Henri Bergson",
-   "work": "Le Rire. Essai sur la signification du comique, chapitre I",
-   "year": 1900,
-   "form": "essay",
-   "theme": "ideas",
-   "region": "fr",
-   "note": "Bergson published this essay in 1900 and won the Nobel Prize in Literature in 1927. His idea that we laugh at « du mécanique plaqué sur du vivant », a person acting like a machine, is the best-known part of the book and comes later in this chapter.",
-   "edition": "Le Rire, Félix Alcan, 1938",
-   "paragraphs": [
-    {
-     "fr": "Voici le premier point sur lequel nous appellerons l'attention. Il n'y a pas de comique en dehors de ce qui est proprement humain. Un paysage pourra être beau, gracieux, sublime, insignifiant ou laid ; il ne sera jamais risible. On rira d'un animal, mais parce qu'on aura surpris chez lui une attitude d'homme ou une expression humaine. On rira d'un chapeau ; mais ce qu'on raille alors, ce n'est pas le morceau de feutre ou de paille, c'est la forme que des hommes lui ont donnée, c'est le caprice humain dont il a pris le moule.",
-     "en": "Here is the first point to which we will draw attention. There is nothing comic outside what is properly human. A landscape may be beautiful, graceful, sublime, dull or ugly; it will never be laughable. We may laugh at an animal, but because we have caught in it a human attitude or expression. We may laugh at a hat; but what we are mocking then is not the piece of felt or straw, it is the shape that people have given it, the human whim whose mould it has taken."
-    },
-    {
-     "fr": "[…] Le rire n'a pas de plus grand ennemi que l'émotion. Je ne veux pas dire que nous ne puissions rire d'une personne qui nous inspire de la pitié, par exemple, ou même de l'affection : seulement alors, pour quelques instants, il faudra oublier cette affection, faire taire cette pitié.",
-     "en": "[…] Laughter has no greater enemy than emotion. I do not mean that we cannot laugh at someone who arouses our pity, for example, or even our affection: only then, for a few moments, we will have to forget that affection and silence that pity."
-    },
-    {
-     "fr": "[…] Il semble que le rire ait besoin d'un écho. […] Notre rire est toujours le rire d'un groupe. Il vous est peut-être arrivé, en wagon ou à une table d'hôte, d'entendre des voyageurs se raconter des histoires qui devaient être comiques pour eux puisqu'ils en riaient de bon cœur. Vous auriez ri comme eux si vous eussiez été de leur société. Mais n'en étant pas, vous n'aviez aucune envie de rire.",
-     "en": "[…] Laughter seems to need an echo. […] Our laughter is always the laughter of a group. You may have heard, in a railway carriage or at an inn table, travellers telling each other stories that must have been funny to them, since they laughed heartily. You would have laughed as they did had you been one of their company. But not being so, you had no wish to laugh at all."
-    }
-   ],
-   "glossary": [
-    {
-     "term": "comique",
-     "en": "the comic, what is funny"
-    },
-    {
-     "term": "proprement",
-     "en": "properly, strictly"
-    },
-    {
-     "term": "sublime",
-     "en": "sublime"
-    },
-    {
-     "term": "insignifiant",
-     "en": "insignificant, dull"
-    },
-    {
-     "term": "risible",
-     "en": "laughable"
-    },
-    {
-     "term": "railler",
-     "en": "to mock"
-    },
-    {
-     "term": "feutre",
-     "en": "felt (cloth)"
-    },
-    {
-     "term": "caprice",
-     "en": "whim"
-    },
-    {
-     "term": "moule",
-     "en": "mould"
-    },
-    {
-     "term": "faire taire",
-     "en": "to silence"
-    },
-    {
-     "term": "wagon",
-     "en": "railway carriage"
-    },
-    {
-     "term": "table d'hôte",
-     "en": "shared table at an inn"
-    },
-    {
-     "term": "de bon cœur",
-     "en": "heartily, willingly"
-    },
-    {
-     "term": "eussiez été",
-     "en": "had been (plus-que-parfait du subjonctif of être)"
-    },
-    {
-     "term": "société",
-     "en": "here: company, group"
-    }
-   ],
-   "lessons": [
-    "c1-emphasis",
-    "c1-subjunctive"
-   ],
-   "topics": [
-    "culture",
-    "emotions"
-   ],
-   "questions": [
-    {
-     "question": "Pourquoi rit-on d'un chapeau, selon Bergson ?",
-     "question_en": "Why do we laugh at a hat, according to Bergson?",
-     "choices": [
-      "à cause de la forme que des hommes lui ont donnée",
-      "parce qu'il est en feutre",
-      "parce qu'il est laid"
-     ],
-     "answer": "à cause de la forme que des hommes lui ont donnée",
-     "why": "« Ce qu'on raille alors, ce n'est pas le morceau de feutre ou de paille, c'est la forme que des hommes lui ont donnée »"
-    },
-    {
-     "question": "Quel est le plus grand ennemi du rire ?",
-     "question_en": "What is laughter's greatest enemy?",
-     "choices": [
-      "l'émotion",
-      "l'intelligence",
-      "le silence"
-     ],
-     "answer": "l'émotion",
-     "why": "« Le rire n'a pas de plus grand ennemi que l'émotion. »"
-    },
-    {
-     "question": "Pourquoi n'a-t-on pas envie de rire avec des voyageurs inconnus ?",
-     "question_en": "Why don't we feel like laughing with strangers on a journey?",
-     "choices": [
-      "On n'est pas de leur groupe.",
-      "Leurs histoires sont tristes.",
-      "On ne comprend pas leur langue."
-     ],
-     "answer": "On n'est pas de leur groupe.",
-     "why": "« Notre rire est toujours le rire d'un groupe. » « Vous auriez ri comme eux si vous eussiez été de leur société. »"
     }
    ]
   },

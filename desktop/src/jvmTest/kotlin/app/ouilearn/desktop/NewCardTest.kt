@@ -1,0 +1,164 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Example
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Level
+import app.ouilearn.ui.AppLanguage
+import java.nio.file.Files
+import java.util.Locale
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
+
+/** The form for a card of the learner's own. */
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+class NewCardTest {
+    @Test
+    fun theArticleGivesTheGenderAndTheRestStaysFolded() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Add a card")
+            type("French", "une girouette")
+            type("English", "weathervane")
+            waitFor("On the card: une girouette")
+            assertTrue(!shows("Notes"))
+            click("Save")
+            waitUntil(timeoutMillis = 30_000) { own(app).isNotEmpty() }
+            val card = own(app).single()
+            assertEquals("girouette", card.term)
+            assertEquals(Gender.Feminine, card.gender)
+            assertEquals(listOf("weathervane"), card.en)
+        }
+    }
+
+    /** « L’ » hides the gender, so the form asks, and the keyboard alone can answer. */
+    @Test
+    fun theGenderIsAskedForAndPickedWithTheKeyboard() = withApp { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Add a card")
+            type("French", "l’abat-jour")
+            type("English", "lampshade")
+            waitFor("If it’s a noun, its gender")
+            repeat(12) { if (onAllNodes(isFocused() and hasText("Masculine")).fetchSemanticsNodes().isEmpty()) press(Key.Tab) }
+            press(Key.Spacebar)
+            waitFor("On the card: un abat-jour")
+            click("Save")
+            waitUntil(timeoutMillis = 30_000) { own(app).isNotEmpty() }
+            assertEquals("abat-jour" to Gender.Masculine, own(app).single().let { it.term to it.gender })
+        }
+    }
+
+    @Test
+    fun aCardWithMoreOnItOpensWithItsDetails() = withApp { app ->
+        runBlocking {
+            app.container.deck.own.save(
+                Entry(id = "", type = EntryType.Word, level = Level.B1, term = "papoter", en = listOf("to chat"), examples = listOf(Example("On papote.", "We’re chatting."))),
+            )
+            app.container.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "roupiller", en = listOf("to snooze")))
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            for ((term, open) in listOf("papoter" to true, "roupiller" to false)) {
+                click("Search words, lessons, and texts")
+                waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+                onAllNodes(hasSetTextAction()).onFirst().performTextInput(term)
+                click(term)
+                click("Edit")
+                waitFor("More details")
+                assertEquals(open, shows("Formality (register)"), term)
+                click("Cancel")
+                click("Back")
+                click("Back")
+            }
+        }
+    }
+
+    private fun own(app: DesktopApp) = runBlocking { app.container.deck.own.all() }
+
+    private fun DesktopComposeUiTest.type(field: String, text: String) {
+        val node = hasSetTextAction() and hasText(field)
+        waitUntil(field, timeoutMillis = 30_000) { onAllNodes(node).fetchSemanticsNodes().isNotEmpty() }
+        onNode(node).performTextInput(text)
+        waitForIdle()
+    }
+
+    private fun DesktopComposeUiTest.press(key: Key) {
+        onRoot().performKeyInput { pressKey(key) }
+        waitForIdle()
+    }
+
+    private fun DesktopComposeUiTest.shows(text: String) = onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
+
+    private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(text, timeoutMillis = 30_000) { shows(text) }
+
+    private fun DesktopComposeUiTest.click(name: String) {
+        val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
+        waitUntil(name, timeoutMillis = 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+        runCatching { onAllNodes(button).onFirst().performScrollTo() }
+        onAllNodes(button).onFirst().performClick()
+        waitForIdle()
+    }
+
+    private fun withApp(test: (DesktopApp) -> Unit) {
+        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
+        // test runs its composition off the Swing thread.
+        Dispatchers.setMain(Dispatchers.Unconfined)
+        val before = Locale.getDefault()
+        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
+        try {
+            app.languages.defaultOnFirstSetup()
+            app.languages.setLanguage(AppLanguage.English)
+            app.start()
+            runBlocking {
+                withTimeout(180_000) { app.container.deckReady.first { it } }
+                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false) }
+            }
+            test(app)
+        } finally {
+            // The page just left may still have a query running on another thread, and SQLite
+            // crashes the whole test run when its database closes under one.
+            Thread.sleep(500)
+            app.container.close()
+            Locale.setDefault(before)
+            Dispatchers.resetMain()
+        }
+    }
+}

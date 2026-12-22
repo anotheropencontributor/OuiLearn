@@ -696,10 +696,14 @@
     <string name="edit_english">Anglais</string>
     <string name="edit_english_help">Séparez plusieurs sens par un point-virgule</string>
     <string name="edit_type">Type</string>
-    <string name="edit_gender">Genre</string>
-    <string name="edit_gender_none">Aucun</string>
+    <string name="edit_gender_ask">Si c’est un nom, son genre</string>
+    <string name="edit_gender_both">Les deux</string>
+    <string name="edit_gender_help">Avec un genre, la carte montre un ou une, et Le ou la ? peut vous interroger dessus.</string>
+    <string name="edit_gender_shown">Sur la carte : %1$s</string>
+    <string name="edit_more">Plus de détails</string>
     <string name="edit_level">Niveau</string>
-    <string name="edit_register">Registre</string>
+    <string name="edit_register">Registre de langue</string>
+    <string name="edit_region">Où on le dit</string>
     <string name="edit_example_fr">Phrase d’exemple (français)</string>
     <string name="edit_example_en">Traduction de l’exemple</string>
     <string name="edit_notes">Notes</string>

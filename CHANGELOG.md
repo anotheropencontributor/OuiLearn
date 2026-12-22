@@ -48,6 +48,10 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A word's page shows up to three sentences from the lessons and texts at your level that use the word, each with a link to where it comes from.
 - Changing the days of your routine no longer shortens its streak. Days that were rest days when they passed stay rest days.
 
+### Your own cards
+
+- A new card asks for the French, the English, and a noun's gender. Type « une valise » and the gender is filled in. Everything else is under **More details**.
+
 ### Practice and lessons
 
 - Conjugation, Le or la, the phrase trainers, and Common mistakes open on one card that says what you'll practise, with **Start**, your last result, and every option behind **Change**. Below it you can start a single tense or kind of question at once, and read a verb from your cards, an ending, or an expression that changes every day. Conjugation has rounds of 10 or 20 questions as well as practice without an end.

@@ -91,7 +91,8 @@ import kotlinx.serialization.Serializable
 @Serializable object ListenRoute
 @Serializable data class EntryRoute(val id: String)
 @Serializable data class GrammarWordRoute(val term: String)
-@Serializable data class EditRoute(val id: String? = null, val term: String? = null)
+/** The form for a card of the learner's own, new or [id]'s. [sentence] opens it at the example, to add one. */
+@Serializable data class EditRoute(val id: String? = null, val term: String? = null, val sentence: Boolean = false)
 @Serializable data class LookUpRoute(val text: String)
 
 /** My notes. */

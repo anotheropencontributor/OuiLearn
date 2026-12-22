@@ -211,6 +211,13 @@ The page leads with the word, its meaning, and **Add to my cards**, or how its c
 - That note saves itself half a second after the last letter, and when the page is left. Under it are the free notes the word was added from, then those written beside its page.
 - A card of the learner's own has the tag **My card**, and is one of their cards from the start. Deleting it can be undone, with its note.
 
+### A new card
+
+`EditEntryScreen` makes a card of the learner's own, or changes one. It asks for the French and the English.
+
+- `TypedNoun` (core) reads the French as typed. When it may be a noun, the form also asks for its gender, because Le or la can't ask about a noun without one. « une », « la », and the like in front of it pick the gender, and the card is saved without the article, since `Articles` adds it where the card is shown. Without an answer the word is saved with no gender.
+- Type, level, formality label, region, example, and note are under **More details**. Its line sums up what they are set to. It opens by itself when one of them holds something, as when a card is changed.
+
 ### My notes
 
 Code: `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt`.

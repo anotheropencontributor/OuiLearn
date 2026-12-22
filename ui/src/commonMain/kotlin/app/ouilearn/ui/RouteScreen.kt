@@ -289,7 +289,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             EntryScreen(
                 id,
                 onBack = onClose,
-                onEdit = { nav.open(EditRoute(it)) },
+                onEdit = { nav.open(it) },
                 onOpenLink = openLink,
                 onOpenText = openText,
                 onOpenNote = { nav.open(it) },
@@ -581,7 +581,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     EntryScreen(
                         route.id,
                         onBack = { nav.close() },
-                        onEdit = { nav.open(EditRoute(it)) },
+                        onEdit = { nav.open(it) },
                         onOpenLink = openLink,
                         onOpenText = openText,
                         onOpenNote = { nav.open(it) },
@@ -603,7 +603,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onOpenLink = openLink,
             )
         }
-        is EditRoute -> EditEntryScreen(route.id, route.term) { saved ->
+        is EditRoute -> EditEntryScreen(route.id, route.term, route.sentence) { saved ->
             // A new card opens on its page once saved.
             if (saved != null && route.id == null) nav.replace(EntryRoute(saved)) else nav.close()
         }

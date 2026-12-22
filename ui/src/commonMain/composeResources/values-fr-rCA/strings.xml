@@ -12,6 +12,7 @@
     <string name="notes_take_title">Ajouter ces notes?</string>
     <string name="keep_text_title">Garder ce texte dans Mes notes?</string>
     <string name="entry_delete_title">Supprimer cette carte?</string>
+    <string name="edit_gender_help">Avec un genre, la carte montre un ou une, et Le ou la? peut vous interroger dessus.</string>
     <string name="edit_discard_title">Abandonner les modifications?</string>
     <string name="progress_rule">Quand un mot est-il connu?</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil?</string>

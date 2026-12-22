@@ -702,10 +702,14 @@
     <string name="edit_english">English</string>
     <string name="edit_english_help">Separate several meanings with a semicolon</string>
     <string name="edit_type">Type</string>
-    <string name="edit_gender">Gender</string>
-    <string name="edit_gender_none">None</string>
+    <string name="edit_gender_ask">If it’s a noun, its gender</string>
+    <string name="edit_gender_both">Both</string>
+    <string name="edit_gender_help">With a gender, the card shows un or une, and Le or la? can ask you about it.</string>
+    <string name="edit_gender_shown">On the card: %1$s</string>
+    <string name="edit_more">More details</string>
     <string name="edit_level">Level</string>
-    <string name="edit_register">Register</string>
+    <string name="edit_register">Formality (register)</string>
+    <string name="edit_region">Where it’s said</string>
     <string name="edit_example_fr">Example sentence (French)</string>
     <string name="edit_example_en">Example translation</string>
     <string name="edit_notes">Notes</string>

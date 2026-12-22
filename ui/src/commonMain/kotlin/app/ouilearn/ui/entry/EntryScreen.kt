@@ -77,6 +77,7 @@ import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.FreeNoteEntity
+import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
@@ -302,7 +303,7 @@ class EntryViewModel(
 fun EntryScreen(
     id: String,
     onBack: () -> Unit,
-    onEdit: (String) -> Unit,
+    onEdit: (EditRoute) -> Unit,
     onOpenLink: (AppLink) -> Unit = {},
     onOpenText: (id: String, paragraph: Int) -> Unit = { _, _ -> },
     onOpenNote: (Any) -> Unit = {},
@@ -323,7 +324,7 @@ private fun EntryPage(
     id: String,
     beside: Boolean,
     onBack: () -> Unit,
-    onEdit: (String) -> Unit,
+    onEdit: (EditRoute) -> Unit,
     onOpenLink: (AppLink) -> Unit,
     onOpenText: (id: String, paragraph: Int) -> Unit,
     onOpenNote: (Any) -> Unit,
@@ -360,9 +361,9 @@ private fun EntryPage(
                         }
                     }
                     if (vm.custom) {
-                        BarButton(stringResource(Res.string.action_edit), "pencil", onClick = { onEdit(id) }) {
+                        BarButton(stringResource(Res.string.action_edit), "pencil", onClick = { onEdit(EditRoute(id)) }) {
                             Tip(stringResource(Res.string.action_edit)) {
-                                IconButton(onClick = { onEdit(id) }) {
+                                IconButton(onClick = { onEdit(EditRoute(id)) }) {
                                     Icon(Icons.Outlined.Edit, contentDescription = stringResource(Res.string.action_edit))
                                 }
                             }
@@ -434,7 +435,7 @@ private fun EntryPage(
                         val bare = vm.custom && entry.examples.isEmpty()
                         // With a mouse, the text of the page can be selected and copied.
                         SelectableText {
-                            EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(id) }) else null)
+                            EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(EditRoute(id, sentence = true)) }) else null)
                         }
                     }
                     if (narrow) {

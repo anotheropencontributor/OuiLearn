@@ -21,9 +21,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,27 +42,44 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.compose.currentStateAsState
+import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
+import app.ouilearn.core.deck.TypedNoun
 import app.ouilearn.ui.AskBeforeLeaving
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ConfirmDialog
+import app.ouilearn.ui.components.FoldRow
+import app.ouilearn.ui.components.FrenchAccentBar
+import app.ouilearn.ui.components.LevelChips
+import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.genderLabel
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.insertAccent
+import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.registerLabel
+import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
@@ -73,41 +92,77 @@ import app.ouilearn.ui.res.edit_english_help
 import app.ouilearn.ui.res.edit_example_en
 import app.ouilearn.ui.res.edit_example_fr
 import app.ouilearn.ui.res.edit_french
-import app.ouilearn.ui.res.edit_gender
-import app.ouilearn.ui.res.edit_gender_none
+import app.ouilearn.ui.res.edit_gender_ask
+import app.ouilearn.ui.res.edit_gender_both
+import app.ouilearn.ui.res.edit_gender_help
+import app.ouilearn.ui.res.edit_gender_shown
 import app.ouilearn.ui.res.edit_level
+import app.ouilearn.ui.res.edit_more
 import app.ouilearn.ui.res.edit_new_title
 import app.ouilearn.ui.res.edit_notes
+import app.ouilearn.ui.res.edit_region
 import app.ouilearn.ui.res.edit_register
 import app.ouilearn.ui.res.edit_title
 import app.ouilearn.ui.res.edit_type
+import app.ouilearn.ui.res.gender_feminine
+import app.ouilearn.ui.res.gender_masculine
+import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
+/**
+ * The form for a card of the learner's own: a new one, or the one with [id]. The French and the English
+ * are all a card needs, and a noun its gender. The rest is under **More details**, which is open from
+ * the start on a card that has some, and with [forSentence], for a card that lacks an example.
+ */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) -> Unit) {
+fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boolean = false, onDone: (String?) -> Unit) {
     val container = appContainer()
     val scope = rememberCoroutineScope()
+    val region = LocalRegion.current
 
     var loaded by rememberSaveable { mutableStateOf(false) }
-    // A word looked up from another app and not found arrives here already filled in.
-    var term by rememberSaveable { mutableStateOf(if (id == null) initialTerm.orEmpty() else "") }
+    var term by rememberSaveable { mutableStateOf("") }
     var english by rememberSaveable { mutableStateOf("") }
     var type by rememberSaveable { mutableStateOf(EntryType.Word) }
+    // Masculine, feminine, or both. « Des » or « les » in front of the noun makes it plural.
     var gender by rememberSaveable { mutableStateOf<Gender?>(null) }
+    var plural by rememberSaveable { mutableStateOf(false) }
+    // The gender was read from un or une, so it goes again with the article.
+    var genderRead by rememberSaveable { mutableStateOf(false) }
     var level by rememberSaveable { mutableStateOf(Level.A1) }
     var register by rememberSaveable { mutableStateOf(Register.Neutral) }
+    var usedIn by rememberSaveable { mutableStateOf(Region.All) }
     var exampleFr by rememberSaveable { mutableStateOf("") }
     var exampleEn by rememberSaveable { mutableStateOf("") }
     var notes by rememberSaveable { mutableStateOf("") }
     var original by rememberSaveable { mutableStateOf<String?>(null) }
     var baseline by rememberSaveable { mutableStateOf("") }
     var confirmDiscard by rememberSaveable { mutableStateOf(false) }
+    var details by rememberSaveable { mutableStateOf(forSentence) }
 
-    fun snapshot() = listOf(term, english, type.name, gender?.name.orEmpty(), level.name, register.name, exampleFr, exampleEn, notes).joinToString("\u0000")
+    fun snapshot() = listOf(
+        term, english, type.name, gender?.name.orEmpty(), plural.toString(), level.name, register.name, usedIn.name, exampleFr, exampleEn, notes,
+    ).joinToString("\u0000")
+
+    fun typeTerm(typed: String) {
+        val before = TypedNoun.read(term)
+        val now = TypedNoun.read(typed)
+        term = typed
+        if (now.article) plural = now.plural
+        if (now.gender == before.gender) return
+        if (now.gender != null) {
+            gender = now.gender
+            genderRead = true
+        } else if (genderRead) {
+            gender = null
+            genderRead = false
+        }
+    }
 
     LaunchedEffect(id) {
         if (!loaded) {
@@ -116,16 +171,26 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
                     term = e.term
                     english = e.en.joinToString("; ")
                     type = e.type
-                    gender = e.gender
+                    plural = e.gender == Gender.MasculinePlural || e.gender == Gender.FemininePlural
+                    gender = when (e.gender) {
+                        Gender.MasculinePlural -> Gender.Masculine
+                        Gender.FemininePlural -> Gender.Feminine
+                        else -> e.gender
+                    }
                     level = e.level
                     register = e.register
+                    usedIn = e.region
                     exampleFr = e.examples.firstOrNull()?.fr.orEmpty()
                     exampleEn = e.examples.firstOrNull()?.en.orEmpty()
                     notes = e.notes.orEmpty()
                     original = id
+                    details = forSentence || type.category != EntryType.Word || register != Register.Neutral || usedIn != Region.All ||
+                        exampleFr.isNotEmpty() || notes.isNotEmpty()
                 }
             } else {
                 level = container.settings.current().startLevel
+                // A word looked up from another app and not found arrives here already filled in.
+                typeTerm(initialTerm.orEmpty())
             }
             baseline = snapshot()
             loaded = true
@@ -144,11 +209,26 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
     app.ouilearn.ui.platform.BackHandler(enabled = dirty && resumed) { confirmDiscard = true }
     AskBeforeLeaving(enabled = dirty && resumed) { confirmDiscard = true }
 
-    val frenchHint = androidx.compose.foundation.text.KeyboardOptions(
-        hintLocales = androidx.compose.ui.text.intl.LocaleList(
-            if (app.ouilearn.ui.components.LocalRegion.current == app.ouilearn.core.deck.Region.Quebec) "fr-CA" else "fr-FR",
-        ),
+    val frenchHint = KeyboardOptions(
+        hintLocales = androidx.compose.ui.text.intl.LocaleList(if (region == Region.Quebec) "fr-CA" else "fr-FR"),
     )
+
+    /** The card as the form has it, on top of what [base] holds that the form doesn't show, such as more examples and tags. */
+    fun filledIn(base: Entry): Entry {
+        val noun = TypedNoun.read(term)
+        val asNoun = type == EntryType.Word && gender != null
+        return base.copy(
+            type = type,
+            level = level,
+            term = if (asNoun) noun.word else term.trim(),
+            en = english.split(';').map { it.trim() }.filter { it.isNotEmpty() },
+            gender = if (asNoun) noun.copy(plural = plural).keeps(gender) else null,
+            register = register,
+            region = usedIn,
+            examples = (if (exampleFr.isBlank()) emptyList() else listOf(Example(exampleFr.trim(), exampleEn.trim()))) + base.examples.drop(1),
+            notes = notes.trim().ifEmpty { null },
+        )
+    }
 
     PageScaffold(
         topBar = {
@@ -159,24 +239,9 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
                 scope.launch {
                     try {
                         val previous = original?.let { container.deck.get(it) }
-                        // An edit keeps what the form doesn't show, such as the region, extra examples and tags.
-                        val base = previous ?: Entry(id = "", type = type, level = level, term = "", en = emptyList())
-                        val entry = base.copy(
-                            id = original.orEmpty(),
-                            type = type,
-                            level = level,
-                            term = term.trim(),
-                            en = english.split(';').map { it.trim() }.filter { it.isNotEmpty() },
-                            gender = gender.takeIf { type == EntryType.Word },
-                            register = register,
-                            examples = if (exampleFr.isNotBlank()) {
-                                listOf(Example(exampleFr.trim(), exampleEn.trim())) + previous?.examples.orEmpty().drop(1)
-                            } else {
-                                previous?.examples.orEmpty().drop(1)
-                            },
-                            notes = notes.trim().ifEmpty { null },
-                            tags = (base.tags + "custom").distinct(),
-                        )
+                        val entry = filledIn(previous ?: Entry(id = "", type = type, level = level, term = "", en = emptyList())).let {
+                            it.copy(id = original.orEmpty(), tags = (it.tags + "custom").distinct())
+                        }
                         // A new card goes to the front of the learner's next session, also when the
                         // page closes while it is being saved.
                         val savedId = withContext(NonCancellable) {
@@ -212,80 +277,89 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
         },
     ) { padding ->
         if (!loaded) return@PageScaffold
-        var termField by remember(loaded) {
-            mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(term, androidx.compose.ui.text.TextRange(term.length)))
-        }
-        var exampleFrField by remember(loaded) {
-            mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(exampleFr, androidx.compose.ui.text.TextRange(exampleFr.length)))
+        var termField by remember { mutableStateOf(TextFieldValue(term, TextRange(term.length))) }
+        var exampleField by remember { mutableStateOf(TextFieldValue(exampleFr, TextRange(exampleFr.length))) }
+        val frenchFocus = remember { FocusRequester() }
+        val englishFocus = remember { FocusRequester() }
+        val exampleFocus = remember { FocusRequester() }
+        // The cursor goes to what is missing as the page opens. An open card shows itself first.
+        var focused by rememberSaveable { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            if (focused) return@LaunchedEffect
+            focused = true
+            withFrameNanos {}
+            val first = when {
+                forSentence -> exampleFocus
+                id != null -> return@LaunchedEffect
+                term.isBlank() -> frenchFocus
+                else -> englishFocus
+            }
+            val _ = runCatching { first.requestFocus() }
         }
         val cueScroll = rememberScrollState()
         ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()) {
             Column(
-                Modifier.fillMaxSize().verticalScroll(cueScroll).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                Modifier.fillMaxSize().verticalScroll(cueScroll).padding(Spacing.l),
+                verticalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
+                FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus), singleLine = true) {
+                    termField = it
+                    typeTerm(it.text)
+                }
                 OutlinedTextField(
-                    value = termField,
-                    onValueChange = {
-                        termField = it
-                        term = it.text
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(Res.string.edit_french)) },
-                    singleLine = true,
-                    keyboardOptions = frenchHint,
-                )
-                app.ouilearn.ui.components.FrenchAccentBar(
-                    onInsert = { accent ->
-                        termField = app.ouilearn.ui.components.insertAccent(termField, accent)
-                        term = termField.text
-                    },
-                )
-                OutlinedTextField(
-                    english, { english = it }, Modifier.fillMaxWidth(),
+                    english, { english = it }, Modifier.fillMaxWidth().focusRequester(englishFocus).tabLeavesField(),
                     label = { Text(stringResource(Res.string.edit_english)) },
                     supportingText = { Text(stringResource(Res.string.edit_english_help)) },
                 )
-
-                Label(stringResource(Res.string.edit_type))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    EntryType.categories.forEach { t -> ChoiceChip(type.category == t, { type = t }, { Text(typeLabel(t)) }) }
-                }
-                if (type == EntryType.Word) {
-                    Label(stringResource(Res.string.edit_gender))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ChoiceChip(gender == null, { gender = null }, { Text(stringResource(Res.string.edit_gender_none)) })
-                        listOf(Gender.Masculine, Gender.Feminine, Gender.Both).forEach { g ->
-                            ChoiceChip(gender == g, { gender = g }, { Text(genderLabel(g)) })
+                Unfold(type == EntryType.Word && (gender != null || TypedNoun.mayBe(term, english))) {
+                    Choices(stringResource(Res.string.edit_gender_ask)) {
+                        listOf(
+                            Gender.Masculine to Res.string.gender_masculine,
+                            Gender.Feminine to Res.string.gender_feminine,
+                            Gender.Both to Res.string.edit_gender_both,
+                        ).forEach { (g, name) ->
+                            // A second tap takes it back, for a word that isn't a noun.
+                            ChoiceChip(gender == g, { gender = g.takeIf { gender != g }; genderRead = false }, { Text(stringResource(name)) })
                         }
+                        val shown = if (gender == null) null else Articles.withArticle(filledIn(Entry(id = "", type = type, level = level, term = "", en = emptyList())))
+                        Text(
+                            if (shown == null) stringResource(Res.string.edit_gender_help) else stringResource(Res.string.edit_gender_shown, fr(shown)),
+                            Modifier.fillMaxWidth().padding(top = Spacing.xs),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
-                Label(stringResource(Res.string.edit_level))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Level.entries.forEach { l -> ChoiceChip(level == l, { level = l }, { Text(l.name) }, tick = true) }
-                }
-                Label(stringResource(Res.string.edit_register))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Register.entries.forEach { r -> ChoiceChip(register == r, { register = r }, { Text(registerLabel(r)) }) }
-                }
-                OutlinedTextField(
-                    value = exampleFrField,
-                    onValueChange = {
-                        exampleFrField = it
+                val filled = listOfNotNull(
+                    typeLabel(type),
+                    level.name,
+                    registerLabel(register).takeIf { register != Register.Neutral },
+                    regionLabel(usedIn).takeIf { usedIn != Region.All },
+                )
+                FoldRow(
+                    Icons.Outlined.Tune,
+                    stringResource(Res.string.edit_more),
+                    open = details,
+                    onToggle = { details = !details },
+                    detail = filled.joinToString(" · ").takeIf { !details },
+                ) {
+                    Choices(stringResource(Res.string.edit_type)) {
+                        EntryType.categories.forEach { t -> ChoiceChip(type.category == t, { type = t }, { Text(typeLabel(t)) }) }
+                    }
+                    Choices(stringResource(Res.string.edit_level)) { LevelChips(level, onPick = { level = it }) }
+                    Choices(stringResource(Res.string.edit_register)) {
+                        Register.entries.forEach { r -> ChoiceChip(register == r, { register = r }, { Text(registerLabel(r)) }) }
+                    }
+                    Choices(stringResource(Res.string.edit_region)) {
+                        Region.entries.forEach { r -> ChoiceChip(usedIn == r, { usedIn = r }, { Text(regionLabel(r)) }) }
+                    }
+                    FrenchField(exampleField, Res.string.edit_example_fr, frenchHint, Modifier.focusRequester(exampleFocus).tabLeavesField()) {
+                        exampleField = it
                         exampleFr = it.text
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(Res.string.edit_example_fr)) },
-                    keyboardOptions = frenchHint,
-                )
-                app.ouilearn.ui.components.FrenchAccentBar(
-                    onInsert = { accent ->
-                        exampleFrField = app.ouilearn.ui.components.insertAccent(exampleFrField, accent)
-                        exampleFr = exampleFrField.text
-                    },
-                )
-                OutlinedTextField(exampleEn, { exampleEn = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.edit_example_en)) })
-                OutlinedTextField(notes, { notes = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.edit_notes)) })
+                    }
+                    OutlinedTextField(exampleEn, { exampleEn = it }, Modifier.fillMaxWidth().tabLeavesField(), label = { Text(stringResource(Res.string.edit_example_en)) })
+                    OutlinedTextField(notes, { notes = it }, Modifier.fillMaxWidth().tabLeavesField(), label = { Text(stringResource(Res.string.edit_notes)) })
+                }
             }
         }
     }
@@ -306,7 +380,35 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
     }
 }
 
+/** A field for French, with the accents to tap under it. */
 @Composable
-private fun Label(text: String) {
-    Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+private fun FrenchField(
+    value: TextFieldValue,
+    label: StringResource,
+    keyboard: KeyboardOptions,
+    modifier: Modifier,
+    singleLine: Boolean = false,
+    onChange: (TextFieldValue) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        OutlinedTextField(
+            value,
+            onChange,
+            modifier.fillMaxWidth(),
+            label = { Text(stringResource(label)) },
+            singleLine = singleLine,
+            keyboardOptions = keyboard,
+        )
+        FrenchAccentBar(onInsert = { onChange(insertAccent(value, it)) })
+    }
+}
+
+/** The [chips] of one choice under its name. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Choices(name: String, chips: @Composable () -> Unit) {
+    Column {
+        Text(name, Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) { chips() }
+    }
 }

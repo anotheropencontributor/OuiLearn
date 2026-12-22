@@ -45,8 +45,10 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
+import app.ouilearn.ui.res.action_add_card
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_continue
+import app.ouilearn.ui.res.action_discard
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.browse_all_words
@@ -55,7 +57,10 @@ import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.conj_show_answer
 import app.ouilearn.ui.res.conj_tenses_title
 import app.ouilearn.ui.res.conj_title
+import app.ouilearn.ui.res.edit_gender_help
+import app.ouilearn.ui.res.edit_more
 import app.ouilearn.ui.res.gender_feminine_endings
+import app.ouilearn.ui.res.gender_masculine
 import app.ouilearn.ui.res.gender_pick_m
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_in_texts
@@ -256,6 +261,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             checkConfiguration("app")
             step("today") { compose.waitUntil(20_000) { studyButtonShown() && exists(Res.string.today_else) }; capture("today"); scrollCapture("today", 2) }
             step("tiles on today") { tiles() }
+            step("new card") { newCard() }
             step("topics") { topics() }
             step("le or la") { gender() }
             step("linking words") { phrases() }
@@ -498,6 +504,23 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             // The settings outlive a run, and the next one starts with the page for the first days.
             runBlocking { app.container.settings.update { it.copy(firstDays = true) } }
         }
+    }
+
+    /** A card of the learner's own: a noun, whose gender is asked, and all that More details holds. */
+    private fun newCard() {
+        click(Res.string.nav_today)
+        click(Res.string.action_add_card)
+        waitFor(Res.string.edit_more)
+        compose.onAllNodes(hasSetTextAction())[0].performTextInput("l’arbre")
+        compose.onAllNodes(hasSetTextAction())[1].performTextInput("tree")
+        waitFor(Res.string.edit_gender_help)
+        capture("new-card")
+        click(Res.string.gender_masculine)
+        click(Res.string.edit_more)
+        capture("new-card-details")
+        scrollCapture("new-card-details", 3)
+        back()
+        click(Res.string.action_discard)
     }
 
     private fun study() {

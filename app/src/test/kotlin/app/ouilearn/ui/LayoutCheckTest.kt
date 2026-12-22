@@ -112,11 +112,12 @@ import app.ouilearn.ui.res.study_check
 import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.res.study_wait_go
 import app.ouilearn.ui.res.study_wait_later
+import app.ouilearn.ui.res.today_done_title
+import app.ouilearn.ui.res.today_edit
+import app.ouilearn.ui.res.today_else
 import app.ouilearn.ui.res.today_goal_left
 import app.ouilearn.ui.res.today_goal_met
-import app.ouilearn.ui.res.today_keep_going
-import app.ouilearn.ui.res.today_steps_waiting
-import app.ouilearn.ui.res.today_study
+import app.ouilearn.ui.res.today_study_button
 import app.ouilearn.ui.res.topics_study
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.trainer_change
@@ -159,6 +160,9 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
 
 
     companion object {
+        /** From this many lines on, a text that ends in an ellipsis is the start of a longer one. */
+        private const val EXCERPT_LINES = 3
+
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} font {1} {2} dark {3}")
         fun params(): List<Array<Any>> = listOf(
@@ -227,7 +231,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         ActivityScenario.launch(OuiLearnActivity::class.java).use { scenario ->
             scenario.onActivity { activity = it }
             checkConfiguration("app")
-            step("today") { compose.waitUntil(20_000) { studyButtonShown() }; capture("today"); scrollCapture("today", 2) }
+            step("today") { compose.waitUntil(20_000) { studyButtonShown() && exists(Res.string.today_else) }; capture("today"); scrollCapture("today", 2) }
+            step("tiles on today") { tiles() }
             step("topics") { click(Res.string.topics_title); waitFor(Res.string.topics_study); capture("topics"); scrollCapture("topics", 3); back() }
             step("le or la") { gender() }
             step("linking words") { phrases() }
@@ -345,6 +350,9 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
 
     /** The Linking words trainer: its first page, every choice behind Change, a question, and the answer with its explanation. */
     private fun phrases() {
+        click(Res.string.nav_phrasebook)
+        click(Res.string.sayit_tab_practice)
+        waitFor(Res.string.phrase_linking_title)
         click(Res.string.phrase_linking_title)
         // The first load builds the word finder that cuts the gaps, which is slow under Robolectric.
         compose.waitUntil(180_000) { exists(Res.string.trainer_start) }
@@ -374,7 +382,9 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
 
     /** Conjugation: its first page, every choice behind Change, and the first question, which is typed by default. */
     private fun conjugation() {
-        click(Res.string.nav_today)
+        click(Res.string.nav_phrasebook)
+        click(Res.string.sayit_tab_practice)
+        waitFor(Res.string.conj_title)
         click(Res.string.conj_title)
         waitFor(Res.string.trainer_start)
         capture("conjugation")
@@ -410,6 +420,24 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         capture("mistake-answer")
     }
 
+    /** Today once the first days are over: the practice tiles, then the same while they can be moved. */
+    private fun tiles() {
+        val app = RuntimeEnvironment.getApplication() as OuiLearnApp
+        runBlocking { app.container.settings.update { it.copy(firstDays = false) } }
+        try {
+            compose.waitUntil(20_000) { exists(Res.string.today_edit) && exists(Res.string.today_else) }
+            capture("today-tiles")
+            scrollCapture("today-tiles", 2)
+            click(Res.string.today_edit)
+            capture("today-moving")
+            scrollCapture("today-moving", 2)
+            click(Res.string.action_done)
+        } finally {
+            // The settings outlive a run, and the next one starts with the page for the first days.
+            runBlocking { app.container.settings.update { it.copy(firstDays = true) } }
+        }
+    }
+
     private fun study() {
         click(Res.string.nav_today)
         compose.waitUntil(20_000) { studyButtonShown() }
@@ -443,11 +471,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         capture("study-end")
         scrollCapture("study-end", 1)
         click(Res.string.action_done)
-        waitFor(Res.string.today_keep_going)
-        settle {
-            shown(s(Res.string.today_goal_met)) &&
-                (1..4).none { shown(runBlocking { getPluralString(Res.plurals.today_steps_waiting, it, it) }) }
-        }
+        waitFor(Res.string.today_done_title)
         capture("today-done")
     }
 
@@ -677,9 +701,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
 
     private fun s(id: StringResource) = runBlocking { getString(id) }
 
-    /** Today's Study button, which says how many cards: "Study 25 cards". */
-    private fun studyButton() =
-        hasText(runBlocking { getPluralString(Res.plurals.today_study, 2, 2) }.substringBefore("2"), substring = true) and hasClickAction()
+    private fun studyButton() = hasText(s(Res.string.today_study_button)) and hasClickAction()
 
     private fun studyButtonShown() = compose.onAllNodes(studyButton()).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
@@ -777,7 +799,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             val problems = mutableListOf<String>()
             // Overflow flags are unreliable under Robolectric's fonts (every line reports it), so clipping
             // is judged from the screenshots; ellipses and words broken across lines are reliable.
-            if ((0 until r.lineCount).any { r.isLineEllipsized(it) }) problems += "ellipsized"
+            // The start of a text on Today fills the room there is, so its end is cut on purpose.
+            if (r.lineCount < EXCERPT_LINES && (0 until r.lineCount).any { r.isLineEllipsized(it) }) problems += "ellipsized"
             for (line in 0 until r.lineCount - 1) {
                 val end = r.getLineEnd(line)
                 if (end in 1 until text.length && text[end - 1].isLetter() && text[end].isLetter()) {

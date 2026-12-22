@@ -92,6 +92,9 @@ interface Navigator {
     /** Shows the tab at [index] (see [TAB_TODAY] and the rest). */
     fun showTab(index: Int)
 
+    /** Shows Settings with [folder] open, by the name of its [SettingsFolder]. */
+    fun openSettings(folder: String)
+
     /** Setup is done: Today, with setup gone from the history. */
     fun finishSetup()
 
@@ -107,13 +110,14 @@ const val TAB_SETTINGS = 4
 
 /**
  * What the five tab pages share with the navigation around them: which part of Learn shows, how
- * often Settings was asked to go back to its top, and how often the search was asked for again
+ * often Settings was asked to go back to its top or to open at [settingsFolder], and how often the search was asked for again
  * while it was open, which puts the cursor back in its field.
  */
 class TabState(
     val learnTab: Int,
     val onLearnTab: (Int) -> Unit,
     val settingsResetTick: Int = 0,
+    val settingsFolder: String? = null,
     val searchTicks: Int = 0,
 )
 
@@ -272,22 +276,9 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
     when (route) {
         OnboardingRoute -> OnboardingScreen(onDone = nav::finishSetup, onTriage = { nav.open(PickWordsRoute()) })
         TodayRoute -> TodayScreen(
-            onStudy = { nav.open(StudyRoute()) },
-            onStudyReviews = { nav.open(StudyRoute(mode = StudyMode.ReviewsOnly.name)) },
-            onStudyNew = { nav.open(StudyRoute(mode = StudyMode.NewOnly.name)) },
-            onStudyMore = { mode -> nav.open(StudyRoute(mode = mode.name, more = true)) },
-            onStudyTopic = { nav.open(StudyRoute(it)) },
-            onTriage = { nav.open(TriageRoute) },
-            onKnownWords = { nav.open(PickWordsRoute(known = it)) },
-            onTopics = { nav.open(TopicsRoute) },
-            onActivity = { openActivity(it) },
-            onGenderDrill = { infinite, endingsMode -> nav.open(GenderDrillRoute(infinite, endingsMode)) },
-            onLesson = { nav.open(LessonRoute(it)) },
-            onReading = { nav.open(ReadingRoute(it)) },
-            onAddCard = { nav.open(EditRoute()) },
-            onRoutine = { nav.showTab(TAB_PROGRESS) },
-            onSituation = { nav.open(SituationRoute(it)) },
-            onMistake = { nav.open(MistakeRoute(it)) },
+            onOpen = { nav.open(it) },
+            onLearn = { showLearn(it) },
+            onSettings = { nav.openSettings(it.name) },
         )
         GenderRoute -> {
             swipe(true) {
@@ -505,6 +496,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 nav.restart()
             },
             resetTick = tabs.settingsResetTick,
+            startAt = tabs.settingsFolder,
         )
         AboutRoute -> swipe(true) { AboutScreen(onBack = { nav.close() }) }
         RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }) }

@@ -1,0 +1,231 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.today
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.deck.Articles
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.today.TodayTile
+import app.ouilearn.core.today.TodayTiles
+import app.ouilearn.data.ActivityTotals
+import app.ouilearn.data.CardPace
+import app.ouilearn.data.DataServices
+import app.ouilearn.data.LastActivity
+import app.ouilearn.data.Offer
+import app.ouilearn.data.ReadingPosition
+import app.ouilearn.data.Settings
+import app.ouilearn.data.StudyDay
+import app.ouilearn.data.TodayProgress
+import app.ouilearn.ui.browse.SlippingWord
+import app.ouilearn.ui.browse.slippingWords
+import app.ouilearn.ui.components.Offers
+import app.ouilearn.ui.lessons.LessonLibrary
+import app.ouilearn.ui.lessons.LessonsUi
+import app.ouilearn.ui.platform.nowMillis
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
+
+/** What the study panel says. */
+data class StudyUi(
+    val settings: Settings,
+    val today: TodayProgress,
+    val pace: CardPace? = null,
+    val tomorrow: Int = 0,
+    /** The study days before today with a review, up to where the first days end; null for someone past them. */
+    val firstDays: Int? = null,
+    /** The first cards are still being put in place. */
+    val loading: Boolean = false,
+)
+
+/** What Next for you, Continue, and the page for the first days choose from. */
+data class StepsUi(
+    val lessons: LessonsUi,
+    /** When each finished lesson was last done, by its ID. */
+    val finished: Map<String, Long>,
+    val texts: List<ReadingText>,
+    val totals: ActivityTotals,
+    val positions: Map<String, ReadingPosition>,
+    /** The texts left halfway in the last two weeks, by ID, the one read last first. */
+    val unfinished: List<String>,
+    val last: LastActivity?,
+    /** What was picked under Something else today. */
+    val chosen: LastActivity?,
+    val offer: Offer?,
+    val day: Long,
+)
+
+/** What the tiles say under their names. */
+data class TilesUi(
+    val level: Level,
+    val untriaged: Int,
+    val topics: List<Topic>,
+    /** The levels each phrase trainer asks about. */
+    val phraseLevels: Map<PhraseKind, Set<Level>>,
+    val tenses: TileTenses,
+)
+
+/** The study days that still count as the first ones. */
+private const val FIRST_DAYS = 6
+
+/** Finished lessons, texts, and rounds of practice after which the page for the first days has done its work. */
+private const val FIRST_DAYS_DONE = 10
+
+/** Whether the learner still sees the page for the first days: up to study day six, unless they have found their way already. */
+internal fun inFirstDays(settings: Settings, studiedBefore: Int, practised: Int): Boolean =
+    settings.firstDays && studiedBefore < FIRST_DAYS && practised < FIRST_DAYS_DONE
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class TodayViewModel(private val data: DataServices) : ViewModel() {
+    private val settings = data.settings.settings
+    private val lessons = LessonLibrary(data.content, data.deck, data.deckReady, data.lessonProgress, data.settings, viewModelScope)
+
+    val offers = Offers(data.deckReady, data.settings, data.study, viewModelScope)
+
+    /** Words studied since the last visit change which lesson fits best, and what the app has to offer. */
+    fun refresh() {
+        lessons.refresh()
+        offers.refresh()
+    }
+
+    /** The study day's number, and the next one's as soon as it starts. */
+    private val day: Flow<Long> = settings.map { it.dayStartHour }.distinctUntilChanged().flatMapLatest { hour ->
+        flow {
+            val day = StudyDay(hour)
+            while (true) {
+                val now = nowMillis()
+                emit(day.dayNumber(now))
+                // In steps, as a coroutine's delay stops counting while the phone sleeps.
+                delay((day.end(now) - now + 1_000).coerceIn(1_000L, 60_000L))
+            }
+        }
+    }.distinctUntilChanged()
+
+    private val firstDays: Flow<Int?> = combine(
+        settings.map { it.firstDays }.distinctUntilChanged().flatMapLatest { if (it) data.stats.daysStudiedBefore() else flowOf(0) },
+        settings,
+        data.activityProgress.totals,
+        data.lessonProgress.finishedFlow(),
+    ) { before, settings, totals, lessons -> before.takeIf { inFirstDays(settings, it, totals.practiceStars + lessons.size) } }
+        .distinctUntilChanged()
+
+    val study: StateFlow<StudyUi?> = combine(
+        combine(settings, data.stats.today(), ::Pair),
+        data.stats.pace(),
+        data.stats.cardsTomorrow(),
+        firstDays,
+        data.deckReady,
+    ) { (settings, today), pace, tomorrow, first, ready ->
+        // An update of the cards keeps the ones there are, so only a first start has nothing to show.
+        StudyUi(settings, today, pace, tomorrow, first, loading = !ready && settings.deckVersions.isEmpty())
+    }.shared()
+
+    val steps: StateFlow<StepsUi?> = combine(
+        combine(lessons.state, data.lessonProgress.finishedFlow(), ::Pair),
+        flow {
+            data.deckReady.first { it }
+            emit(data.content.reading().texts)
+        },
+        combine(data.activityProgress.totals, data.readingPositions.current, ::Pair),
+        combine(data.lastActivity.current, data.lastActivity.chosen, ::Pair),
+        combine(day, offers.current, ::Pair),
+    ) { (lessons, finished), texts, (totals, positions), (last, chosen), (day, offer) ->
+        lessons?.let {
+            StepsUi(
+                it, finished, texts, totals, positions, data.readingPositions.unfinished(totals.readingsDone),
+                last, chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day,
+            )
+        }
+    }.shared()
+
+    val tiles: StateFlow<TilesUi?> = combine(
+        settings.distinctUntilChangedBy { listOf(it.startLevel, it.decksToStudy, it.topics, it.regionsToStudy) }
+            .flatMapLatest { data.study.observeUntriaged(it) },
+        flow {
+            data.deckReady.first { it }
+            emit(PhraseKind.entries.associateWith { data.deck.trainers.phraseLevels(it) })
+        },
+        flow { emit(data.content.topics()) },
+        combine(data.phraseSetup.choices, data.conjugationSetup.choices, ::Pair),
+        combine(settings, data.lessonProgress.finishedFlow(), ::Pair),
+    ) { untriaged, available, topics, (phrases, conjugation), (settings, finished) ->
+        TilesUi(
+            level = settings.startLevel,
+            untriaged = untriaged,
+            topics = topics.filter { it.id in settings.topics },
+            phraseLevels = PhraseKind.entries.associateWith { phrases.getValue(it).levelsFor(settings.startLevel, available.getValue(it)) },
+            tenses = TileTenses.of(settings.startLevel, conjugation, data.content.lessons().lessons, finished),
+        )
+    }.shared()
+
+    /** The words that trip the learner up, as Browse and Progress list them. */
+    val slipping: StateFlow<List<SlippingWord>> = combine(data.stats.hardWords(SLIPPING), settings.map { it.region }.distinctUntilChanged()) { hard, region ->
+        data.deckReady.first { it }
+        slippingWords(hard, data.deck, region)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** The words learned last, for the page of the first days from the second day on. */
+    val words: StateFlow<List<SlippingWord>> = firstDays.flatMapLatest { before ->
+        if (before == null || before == 0) return@flatMapLatest flowOf(emptyList())
+        day.flatMapLatest { data.stats.learned(LocalDate.fromEpochDays(it - YEAR), LocalDate.fromEpochDays(it)) }
+            .combine(settings.map { it.region }.distinctUntilChanged()) { learned, region ->
+                val last = learned.takeLast(WORDS).map { it.id }
+                val entries = data.deck.getAll(last)
+                last.mapNotNull { id -> entries[id]?.let { SlippingWord(id, Articles.withArticle(it, region) ?: it.termFor(region), it.en.firstOrNull().orEmpty()) } }
+            }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** Keeps [step] as the next step until the study day ends. */
+    fun choose(step: LastActivity) {
+        viewModelScope.launch { data.lastActivity.choose(step, day.first()) }
+    }
+
+    /** Saves [tiles] as the learner's own, in that order. */
+    fun saveTiles(tiles: List<TodayTile>) = keepTiles { TodayTiles.saved(tiles, it) }
+
+    /** Puts back the tiles as they were [saved]. */
+    fun restoreTiles(saved: List<String>) = keepTiles { saved }
+
+    private fun keepTiles(change: (List<String>) -> List<String>) {
+        viewModelScope.launch { data.settings.update { it.copy(todayTiles = change(it.todayTiles)) } }
+    }
+
+    private fun app.ouilearn.data.LessonProgress.finishedFlow(): Flow<Map<String, Long>> = combine(records, marks) { records, marks -> finished(records, marks) }
+
+    private fun <T> Flow<T>.shared(): StateFlow<T?> = stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    internal companion object {
+        /** The most words a wide window lists. A phone has room for the first three. */
+        const val SLIPPING = 4
+
+        /** The most words the page for the first days lists. */
+        const val WORDS = 8
+        const val YEAR = 365
+    }
+}

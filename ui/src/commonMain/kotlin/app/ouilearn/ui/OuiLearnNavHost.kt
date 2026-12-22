@@ -156,6 +156,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var openedAtStart by remember { mutableStateOf(start is LookUpRoute) }
     var learnTab by rememberSaveable { mutableIntStateOf(0) }
     var settingsResetTick by rememberSaveable { mutableIntStateOf(0) }
+    var settingsFolder by rememberSaveable { mutableStateOf<String?>(null) }
     // How often each tab was tapped while already open, which takes it back to its top.
     var reselectTicks by remember { mutableStateOf(List(5) { 0 }) }
     var barSize by remember { mutableStateOf(IntSize.Zero) }
@@ -187,6 +188,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val leaving = remember { LeaveQuestion() }
     fun isOpen(tab: Tab) = runCatching { nav.getBackStackEntry(tab.route) }.isSuccess
     fun goToTab(tab: Tab) {
+        settingsFolder = null
         if (nav.currentDestination?.let(tab.matches) == true) {
             if (tab.route == SettingsRoute) settingsResetTick++
             val i = tabs.indexOf(tab)
@@ -318,6 +320,13 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 
         override fun showTab(index: Int) = goToTab(tabs[index])
 
+        override fun openSettings(folder: String) {
+            goToTab(tabs[TAB_SETTINGS])
+            // Settings comes back with the page it was left on, such as About, which would cover the folder.
+            nav.popBackStack(SettingsRoute, inclusive = false)
+            settingsFolder = folder
+        }
+
         override fun finishSetup() = nav.navigate(TodayRoute) { popUpTo<OnboardingRoute> { inclusive = true } }
 
         override fun restart() {
@@ -334,6 +343,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             learnTab = learnTab,
             onLearnTab = { learnTab = it },
             settingsResetTick = settingsResetTick,
+            settingsFolder = settingsFolder,
             searchTicks = searchTicks,
         )
     }

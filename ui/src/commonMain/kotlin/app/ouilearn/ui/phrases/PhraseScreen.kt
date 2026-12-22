@@ -155,7 +155,6 @@ import app.ouilearn.ui.res.phrase_card_typed
 import app.ouilearn.ui.res.phrase_choice_gloss
 import app.ouilearn.ui.res.phrase_comes_back
 import app.ouilearn.ui.res.phrase_constructions_title
-import app.ouilearn.ui.res.phrase_constructions_today
 import app.ouilearn.ui.res.phrase_count
 import app.ouilearn.ui.res.phrase_day_construction
 import app.ouilearn.ui.res.phrase_day_expression
@@ -173,7 +172,6 @@ import app.ouilearn.ui.res.phrase_ex_meaning
 import app.ouilearn.ui.res.phrase_ex_meaning_help
 import app.ouilearn.ui.res.phrase_exercises_title
 import app.ouilearn.ui.res.phrase_expressions_title
-import app.ouilearn.ui.res.phrase_expressions_today
 import app.ouilearn.ui.res.phrase_gaps_choose
 import app.ouilearn.ui.res.phrase_gaps_choose_help
 import app.ouilearn.ui.res.phrase_gaps_title
@@ -183,7 +181,6 @@ import app.ouilearn.ui.res.phrase_levels_for
 import app.ouilearn.ui.res.phrase_levels_help
 import app.ouilearn.ui.res.phrase_levels_title
 import app.ouilearn.ui.res.phrase_linking_title
-import app.ouilearn.ui.res.phrase_linking_today
 import app.ouilearn.ui.res.phrase_loading
 import app.ouilearn.ui.res.phrase_not_enough
 import app.ouilearn.ui.res.phrase_one_kind
@@ -627,13 +624,6 @@ internal val PhraseKind.title: StringResource
         PhraseKind.Expressions -> Res.string.phrase_expressions_title
         PhraseKind.Constructions -> Res.string.phrase_constructions_title
         PhraseKind.LinkingWords -> Res.string.phrase_linking_title
-    }
-
-internal val PhraseKind.todayBody: StringResource
-    get() = when (this) {
-        PhraseKind.Expressions -> Res.string.phrase_expressions_today
-        PhraseKind.Constructions -> Res.string.phrase_constructions_today
-        PhraseKind.LinkingWords -> Res.string.phrase_linking_today
     }
 
 private val PhraseKind.info: FeatureInfo

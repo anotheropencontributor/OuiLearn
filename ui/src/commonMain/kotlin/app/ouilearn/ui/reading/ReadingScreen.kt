@@ -327,6 +327,8 @@ private fun ReadingPage(
     // Opened at a sentence, a text is only looked at: it keeps the place the learner was reading at
     // and isn't marked read, until they turn a page, or read on from its start with no place kept.
     var reading by rememberSaveable(id) { mutableStateOf(paragraph == null) }
+    // Read to its end on this visit: looking back up in it doesn't make it unfinished again.
+    var ended by rememberSaveable(id) { mutableStateOf(false) }
     // Where the learner stopped last time, read once as the text opens.
     val saved = remember(id) { positions.of(id) }
     var page by rememberSaveable(id) { mutableStateOf(saved?.page ?: 0) }
@@ -467,18 +469,16 @@ private fun ReadingPage(
                     val remove = controlsRoom.add { cueList.roomToEnd() }
                     onDispose { remove() }
                 }
-                // The first paragraph in view, kept so a long text opens there next time.
-                if (paged) {
-                    androidx.compose.runtime.LaunchedEffect(cueList, at) {
-                        snapshotFlow {
-                            cueList.layoutInfo.visibleItemsInfo
-                                .firstOrNull { (it.key as? String)?.startsWith("p-") == true }
-                                ?.let { (it.key as String).removePrefix("p-").toInt() - onPage.firstParagraph }
-                        }
-                            .filterNotNull()
-                            .distinctUntilChanged()
-                            .collect { if (reading && id !in container.activityProgress.totals.value.readingsDone) positions.save(id, ReadingPosition(at, it)) }
+                // The first paragraph in view, kept so the text opens there next time and Today can offer to go on with it.
+                androidx.compose.runtime.LaunchedEffect(cueList, at) {
+                    snapshotFlow {
+                        cueList.layoutInfo.visibleItemsInfo
+                            .firstOrNull { (it.key as? String)?.startsWith("p-") == true }
+                            ?.let { (it.key as String).removePrefix("p-").toInt() - onPage.firstParagraph }
                     }
+                        .filterNotNull()
+                        .distinctUntilChanged()
+                        .collect { if (reading && !ended && id !in container.activityProgress.totals.value.readingsDone) positions.save(id, ReadingPosition(at, it)) }
                 }
                 androidx.compose.runtime.LaunchedEffect(cueList, at) {
                     snapshotFlow {
@@ -503,6 +503,7 @@ private fun ReadingPage(
                 }
                 androidx.compose.runtime.LaunchedEffect(atEnd, last, reading, settings?.autoMarkReadings) {
                     if (!last || !atEnd || !reading) return@LaunchedEffect
+                    ended = true
                     positions.forget(id)
                     if (settings?.autoMarkReadings == true && !unmarkedHere) container.activityProgress.markReading(id, true)
                 }

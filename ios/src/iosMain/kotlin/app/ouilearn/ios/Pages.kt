@@ -261,6 +261,12 @@ class Page internal constructor(internal val route: Any, private val pages: Page
 
         override fun showTab(index: Int) = pages.host?.showTab(index) ?: Unit
 
+        override fun openSettings(folder: String) {
+            pages.settingsFolder = folder
+            pages.settingsResetTick++
+            pages.host?.showTabStart(tabRoutes.indexOf(SettingsRoute))
+        }
+
         override fun finishSetup() = pages.host?.finishSetup() ?: Unit
 
         override fun restart() = pages.host?.restart() ?: Unit
@@ -281,7 +287,10 @@ class Page internal constructor(internal val route: Any, private val pages: Page
     /** The page's tab was tapped while showing it: back to its top, as each tab does. */
     fun reselect() {
         reselectTick++
-        if (route == SettingsRoute) pages.settingsResetTick++
+        if (route == SettingsRoute) {
+            pages.settingsFolder = null
+            pages.settingsResetTick++
+        }
     }
 
     /** Closes the sheets and alerts over the page, as if the learner had closed each. */
@@ -388,6 +397,7 @@ class Pages internal constructor(private val services: IosContainer) {
     private val scope = MainScope()
     private var learnTab by mutableIntStateOf(0)
     internal var settingsResetTick by mutableIntStateOf(0)
+    internal var settingsFolder by mutableStateOf<String?>(null)
     private var fresh by mutableIntStateOf(0)
 
     /** The pages whose view controllers exist and haven't been let go. */
@@ -686,7 +696,7 @@ class Pages internal constructor(private val services: IosContainer) {
 
     @Composable
     private fun Route(page: Page) {
-        val tabs = TabState(learnTab, { learnTab = it }, settingsResetTick)
+        val tabs = TabState(learnTab, { learnTab = it }, settingsResetTick, settingsFolder)
         RouteScreen(page.route, page.navigator, tabs)
     }
 

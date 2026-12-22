@@ -317,7 +317,8 @@ internal fun Sidebar(
             Spacer(Modifier.weight(1f))
             val t = today
             val s = settings
-            if (open && t != null && s != null) {
+            // Today's own panel says it all, so there the sidebar doesn't say it again.
+            if (open && t != null && s != null && shown != TAB_TODAY) {
                 val goal = s.dailyGoal.coerceAtLeast(1)
                 Column(
                     Modifier.padding(horizontal = 16.dp, vertical = 8.dp),

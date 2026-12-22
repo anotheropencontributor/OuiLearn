@@ -74,12 +74,13 @@ import app.ouilearn.ui.res.shortcuts_to_top
 import app.ouilearn.ui.res.shortcuts_window
 import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.res.study_show_answer
+import app.ouilearn.ui.res.today_study_button
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** What a shortcut does. The menu bar, the key handling and the list of shortcuts all name it the same way. */
 enum class ShortcutAction {
-    StudyNow, Search, Today, Learn, Browse, Progress, Settings, Back, Shortcuts,
+    StudyNow, Search, Today, Learn, Browse, Progress, Settings, Back, Shortcuts, StartCards,
     TextBigger, TextSmaller, TextDefault, FullScreen, CloseWindow, Quit,
     ShowAnswer, Again, Hard, Good, Easy, Undo, PickAnswer, NextQuestion, NextWord, PreviousWord,
     NextPage, PreviousPage, ReadOn, ReadBack, ScreenDown, ScreenUp, ToTop, ToEnd,
@@ -170,6 +171,10 @@ object AppShortcuts {
                 // F1 too, for keyboards where / needs Shift.
                 Shortcut(ShortcutAction.Shortcuts, Res.string.shortcuts_title, listOf(cmd(Key.Slash, "/"), KeyCombo(Key.F1, "F1", mac = false))),
             ),
+        ),
+        ShortcutGroup(
+            Res.string.nav_today,
+            listOf(Shortcut(ShortcutAction.StartCards, Res.string.today_study_button, listOf(KeyCombo(Key.Enter, nameRes = Res.string.key_enter)))),
         ),
         ShortcutGroup(
             Res.string.shortcuts_study,

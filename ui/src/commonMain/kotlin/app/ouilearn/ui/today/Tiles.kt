@@ -1,0 +1,589 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.today
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector2D
+import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.ArrowUpward
+import androidx.compose.material.icons.outlined.DragIndicator
+import androidx.compose.material.icons.outlined.Remove
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.PointerType
+import androidx.compose.ui.input.pointer.isSecondaryPressed
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.round
+import androidx.compose.ui.zIndex
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.search.SearchPlace
+import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.today.TodayTile
+import app.ouilearn.data.ConjugationChoices
+import app.ouilearn.ui.ConjugationRoute
+import app.ouilearn.ui.components.TILE_GAP
+import app.ouilearn.ui.components.Tile
+import app.ouilearn.ui.components.TileInColumn
+import app.ouilearn.ui.components.TileInRow
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.inWords
+import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.tenseLabel
+import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.platform.pointsWithMouse
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.conj_card_level
+import app.ouilearn.ui.res.today_add
+import app.ouilearn.ui.res.today_count_of
+import app.ouilearn.ui.res.today_move_earlier
+import app.ouilearn.ui.res.today_move_later
+import app.ouilearn.ui.res.today_take_off
+import app.ouilearn.ui.res.today_tile_easier
+import app.ouilearn.ui.res.today_tile_expressions
+import app.ouilearn.ui.res.today_tile_gender
+import app.ouilearn.ui.res.today_tile_tenses
+import app.ouilearn.ui.res.today_tile_topics
+import app.ouilearn.ui.res.triage_done_title
+import app.ouilearn.ui.search.look
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.theme.animMs
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * The [tenses] a tap on the Conjugation tile asks about. [fromLesson] means they come from the lesson
+ * done last, so the tap starts a round of them at once; otherwise it opens the page that sets one up.
+ * [level] is set while they are the ones for that level.
+ */
+data class TileTenses(val tenses: Set<VerbTense>, val fromLesson: Boolean, val level: Level? = null) {
+    companion object {
+        /** The learner's own tenses if they ticked any, then those of the last lesson that taught some, then the ones for their level. */
+        fun of(level: Level, choices: ConjugationChoices, lessons: List<Lesson>, finished: Map<String, Long>): TileTenses {
+            val taught = lessons.filter { it.id in finished && it.practice.verbTenses.isNotEmpty() }
+                .asReversed().maxByOrNull { finished.getValue(it.id) }
+            return if (taught == null || choices.tensesPicked) TileTenses(choices.tensesFor(level), fromLesson = false, level = level.takeIf { !choices.tensesPicked })
+            else TileTenses(taught.practice.verbTenses.toSet(), fromLesson = true)
+        }
+    }
+}
+
+/** The page behind a tile, named and drawn as in Learn and in the search. */
+internal val TodayTile.place: SearchPlace
+    get() = when (this) {
+        TodayTile.Gender -> SearchPlace.Gender
+        TodayTile.Conjugation -> SearchPlace.Conjugation
+        TodayTile.Expressions -> SearchPlace.Expressions
+        TodayTile.Constructions -> SearchPlace.Constructions
+        TodayTile.LinkingWords -> SearchPlace.LinkingWords
+        TodayTile.Mistakes -> SearchPlace.Mistakes
+        TodayTile.EasierWords -> SearchPlace.EasierWords
+        TodayTile.Topics -> SearchPlace.Topics
+    }
+
+/** Its name on the tile and wherever the tile is spoken of: the page's own title, shortened where a tile has no room for it. */
+internal val TodayTile.title: StringResource
+    get() = if (this == TodayTile.Expressions) Res.string.today_tile_expressions else place.look.title
+
+/** A tile as it stands on the page, with what a tap will ask under its name. */
+@Composable
+internal fun TodayTile.shown(ui: TilesUi, onOpen: (Any) -> Unit): Tile {
+    val look = place.look
+    val route = if (this == TodayTile.Conjugation && ui.tenses.fromLesson) ConjugationRoute(Practice.tenseKey(ui.tenses.tenses)) else look.opens
+    return Tile(look.icon, stringResource(title), line(ui)) { onOpen(route) }
+}
+
+@Composable
+private fun TodayTile.line(ui: TilesUi): String = when (this) {
+    TodayTile.Gender -> stringResource(Res.string.today_tile_gender)
+    TodayTile.Conjugation -> {
+        val tenses = ui.tenses.tenses
+        val level = ui.tenses.level
+        if (level != null) stringResource(Res.string.conj_card_level, level.name)
+        else if (tenses.size <= NAMED_TENSES) tenses.map { tenseLabel(it) }.joinToString(", ")
+        else tenseCount(ui)
+    }
+    TodayTile.Expressions -> levels(ui, PhraseKind.Expressions)
+    TodayTile.Constructions -> levels(ui, PhraseKind.Constructions)
+    TodayTile.LinkingWords -> levels(ui, PhraseKind.LinkingWords)
+    TodayTile.Mistakes -> ui.level.name
+    TodayTile.EasierWords ->
+        if (ui.untriaged > 0) minOf(ui.untriaged, FEW_WORDS).let { pluralStringResource(Res.plurals.today_tile_easier, it, it) }
+        else stringResource(Res.string.triage_done_title)
+    TodayTile.Topics -> {
+        val french = frenchUi()
+        ui.topics.joinToString(", ") { it.title(french) }.ifEmpty { stringResource(Res.string.today_tile_topics) }
+    }
+}
+
+private const val NAMED_TENSES = 2
+
+/** There can be thousands of easier words to check, so the tile asks for a few at a time. */
+private const val FEW_WORDS = 10
+
+@Composable
+private fun tenseCount(ui: TilesUi): String = ui.tenses.tenses.size.let { pluralStringResource(Res.plurals.today_tile_tenses, it, it) }
+
+@Composable
+private fun levels(ui: TilesUi, kind: PhraseKind): String {
+    val levels = ui.phraseLevels.getValue(kind).sorted()
+    val run = levels.size > 2 && levels.last().ordinal - levels.first().ordinal == levels.size - 1
+    return if (run) "${levels.first().name}–${levels.last().name}" else inWords(levels.map { it.name })
+}
+
+/** What the learner is doing with the tiles: whether they move, and the one held. */
+@Stable
+internal class TileBoardState {
+    /** The tiles can be moved, taken off, and added. */
+    var moving by mutableStateOf(false)
+
+    /** The order while a tile is held, before it is saved; null otherwise. */
+    var order by mutableStateOf<List<TodayTile>?>(null)
+        internal set
+    internal var held by mutableStateOf<TodayTile?>(null)
+
+    /** Where the top left corner of the held tile is, on the board. */
+    internal var at by mutableStateOf(Offset.Zero)
+    internal var grid by mutableStateOf(Grid())
+
+    /** No tile is held any more. */
+    internal fun letGo() {
+        held = null
+        order = null
+    }
+}
+
+/** The cells of the board, all the same size. */
+internal data class Grid(val columns: Int = 1, val width: Int = 0, val height: Int = 0, val gap: Int = 0) {
+    fun place(index: Int) = IntOffset((index % columns) * (width + gap), (index / columns) * (height + gap))
+
+    /** The cell under [point], or null between cells. */
+    fun cellAt(point: Offset, count: Int): Int? = (0 until count).firstOrNull { i ->
+        val corner = place(i)
+        point.x >= corner.x && point.x < corner.x + width && point.y >= corner.y && point.y < corner.y + height
+    }
+
+    /** The cell nearest to a tile whose top left corner is at [corner]. */
+    fun nearest(corner: Offset, count: Int): Int = (0 until count).minBy { (place(it).toOffset() - corner).getDistanceSquared() }
+
+    private fun IntOffset.toOffset() = Offset(x.toFloat(), y.toFloat())
+}
+
+/**
+ * The practice tiles, [columns] in a row, or fewer when a name would need a second line in [width]: two,
+ * and with large text one under the other. In columns each is at least [tileHeight] high. Holding a tile lifts it, and from then on every tile can be dragged, taken off with its minus,
+ * or moved from its menu until the learner is done. A mouse can also drag a tile by its handle at once,
+ * and right-click it for the menu. A screen reader has the same moves as actions of each tile.
+ */
+@Composable
+internal fun TileBoard(
+    tiles: List<TodayTile>,
+    ui: TilesUi,
+    state: TileBoardState,
+    columns: Int,
+    width: Dp,
+    tileHeight: Dp,
+    haptics: Boolean,
+    onOpen: (Any) -> Unit,
+    onOrder: (List<TodayTile>) -> Unit,
+    onTakeOff: (TodayTile) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val order = state.order ?: tiles
+    val named = order.map { it to it.shown(ui, onOpen) }
+    val style = MaterialTheme.typography.titleSmall
+    val names = named.map { it.second.name }
+    val large = largeText()
+    // As many across as fit. On a narrow phone two do with a little less room at their sides, unless the text is large.
+    val (inRow, inset) = listOfNotNull(
+        columns to if (columns > PHONE_COLUMNS) Spacing.m else Spacing.l,
+        PHONE_COLUMNS to Spacing.l,
+        (PHONE_COLUMNS to Spacing.m).takeIf { !large },
+    )
+        .filter { (count, side) -> labelsFit(names, (width - TILE_GAP * (count - 1)) / count - side * 2, style, min = style.fontSize) }
+        .firstOrNull() ?: (1 to Spacing.l)
+    val inColumns = inRow > 1
+    // Tenses that don't fit on the tile's one line are counted instead of cut off.
+    val small = MaterialTheme.typography.bodySmall
+    val cut = inColumns && !large && !labelsFit(
+        named.filter { it.first == TodayTile.Conjugation }.mapNotNull { it.second.line }, (width - TILE_GAP * (inRow - 1)) / inRow - inset * 2, small, min = small.fontSize,
+    )
+    val counted = tenseCount(ui)
+    val shown = if (cut) named.map { (tile, look) -> tile to if (tile == TodayTile.Conjugation) look.copy(line = counted) else look } else named
+    val feel = rememberHaptics(haptics)
+    val currentTiles by rememberUpdatedState(tiles)
+    val save by rememberUpdatedState(onOrder)
+    val outline = MaterialTheme.colorScheme.outline
+    val corner = Spacing.l
+
+    fun lift(tile: TodayTile) {
+        state.order = currentTiles
+        state.at = state.grid.place(currentTiles.indexOf(tile)).let { Offset(it.x.toFloat(), it.y.toFloat()) }
+        state.held = tile
+        feel.confirm()
+    }
+
+    fun drag(by: Offset) {
+        val held = state.held ?: return
+        val now = state.order ?: return
+        state.at += by
+        val to = state.grid.nearest(state.at, now.size)
+        if (now.indexOf(held) != to) {
+            state.order = now.minus(held).toMutableList().apply { add(to, held) }
+            feel.tick()
+        }
+    }
+
+    fun drop() {
+        val now = state.order
+        state.letGo()
+        if (now != null && now != currentTiles) save(now)
+    }
+
+    val gestures = Modifier.pointerInput(state) {
+        val badge = BADGE_TARGET.toPx() / 2 + BADGE_INSET.toPx()
+        val handle = HANDLE_TARGET.toPx()
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+            // The right button opens the tile's menu, however long it is held.
+            if (currentEvent.buttons.isSecondaryPressed) return@awaitEachGesture
+            val index = state.grid.cellAt(down.position, currentTiles.size) ?: return@awaitEachGesture
+            val tile = currentTiles[index]
+            val inTile = down.position - state.grid.place(index).let { Offset(it.x.toFloat(), it.y.toFloat()) }
+            if (state.moving && inTile.x < badge && inTile.y < badge) return@awaitEachGesture
+            val atHandle = down.type == PointerType.Mouse && inTile.x > state.grid.width - handle && inTile.y < handle
+            var last = down.position
+            if (state.moving || atHandle) {
+                // A tap goes to the tile; it is lifted once the finger has moved.
+                while (true) {
+                    val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: return@awaitEachGesture
+                    if (!change.pressed) return@awaitEachGesture
+                    if ((change.position - down.position).getDistance() > viewConfiguration.touchSlop) {
+                        change.consume()
+                        break
+                    }
+                }
+            } else {
+                // Let go, scrolled, or pinched before the time is up, it isn't a hold.
+                val heldLong = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                    do {
+                        val event = awaitPointerEvent(PointerEventPass.Final)
+                        val change = event.changes.singleOrNull()?.takeIf { it.id == down.id && it.pressed }
+                    } while (change != null && (change.position - down.position).getDistance() <= viewConfiguration.touchSlop)
+                } == null
+                if (!heldLong) return@awaitEachGesture
+                state.moving = true
+            }
+            lift(tile)
+            try {
+                while (true) {
+                    val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id }
+                    if (change == null || !change.pressed) {
+                        change?.consume()
+                        break
+                    }
+                    drag(change.position - last)
+                    last = change.position
+                    // The page neither scrolls nor changes tabs while a tile is held.
+                    change.consume()
+                }
+                drop()
+            } finally {
+                // The board can leave the page in the middle of a drag, when the window changes its layout.
+                state.letGo()
+            }
+        }
+    }
+
+    Layout(
+        modifier = modifier
+            .then(gestures)
+            .drawBehind {
+                val held = state.held ?: return@drawBehind
+                val place = state.grid.place((state.order ?: return@drawBehind).indexOf(held))
+                val line = 1.5.dp.toPx()
+                drawRoundRect(
+                    outline,
+                    topLeft = Offset(place.x + line / 2, place.y + line / 2),
+                    size = Size(state.grid.width - line, state.grid.height - line),
+                    cornerRadius = CornerRadius(corner.toPx()),
+                    style = Stroke(line, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 5.dp.toPx()))),
+                )
+            },
+        content = {
+            shown.forEachIndexed { i, (tile, look) ->
+                key(tile) {
+                    BoardTile(
+                        tile = look,
+                        index = i,
+                        count = shown.size,
+                        inColumn = inColumns,
+                        inset = inset,
+                        lines = if (large) 2 else 1,
+                        moving = state.moving,
+                        held = { state.at.takeIf { state.held == tile } },
+                        moved = { state.moving || state.held != null },
+                        onMove = { by -> onOrder(tiles.minus(tile).toMutableList().apply { add(i + by, tile) }) },
+                        onTakeOff = { onTakeOff(tile) },
+                    )
+                }
+            }
+        },
+    ) { measurables, constraints ->
+        val gap = TILE_GAP.roundToPx()
+        val across = constraints.maxWidth
+        val cell = (across - gap * (inRow - 1)) / inRow
+        val rows = (measurables.size + inRow - 1) / inRow
+        val natural = measurables.maxOfOrNull { it.minIntrinsicHeight(cell) } ?: 0
+        val spread = if (rows == 0) 0 else (constraints.minHeight - gap * (rows - 1)) / rows
+        val height = maxOf(natural, spread, if (inColumns) tileHeight.roundToPx() else 0)
+        val placeables = measurables.map { it.measure(Constraints.fixed(cell, height)) }
+        val grid = Grid(inRow, cell, height, gap)
+        layout(across, (height * rows + gap * (rows - 1)).coerceAtLeast(0)) {
+            state.grid = grid
+            placeables.forEachIndexed { i, tile -> tile.place(grid.place(i)) }
+        }
+    }
+}
+
+/** One tile, with its minus and its menu. It springs to its new place when another tile takes the old one. */
+@Composable
+private fun BoardTile(
+    tile: Tile,
+    index: Int,
+    count: Int,
+    inColumn: Boolean,
+    inset: Dp,
+    lines: Int,
+    moving: Boolean,
+    held: () -> Offset?,
+    moved: () -> Boolean,
+    onMove: (Int) -> Unit,
+    onTakeOff: () -> Unit,
+) {
+    val animate = LocalAnimations.current
+    val scope = rememberCoroutineScope()
+    val motion = remember { TileMotion() }
+    val lifted = held() != null
+    val lift by animateFloatAsState(if (lifted) 1f else 0f, MaterialTheme.motionScheme.fastSpatialSpec(), label = "lift")
+    val lean = remember { Animatable(0f) }
+    val beat = animMs(70)
+    LaunchedEffect(moving) {
+        // A short shake shows the tiles can be moved now. It ends by itself, so nothing keeps moving on the page.
+        if (moving && animate) {
+            repeat(SHAKES) {
+                lean.animateTo(SHAKE, tween(beat))
+                lean.animateTo(-SHAKE, tween(beat))
+            }
+        }
+        if (animate) lean.animateTo(0f, tween(beat)) else lean.snapTo(0f)
+    }
+    var menu by remember { mutableStateOf(false) }
+    val earlier = stringResource(Res.string.today_move_earlier, tile.name)
+    val later = stringResource(Res.string.today_move_later, tile.name)
+    val off = stringResource(Res.string.today_take_off, tile.name)
+    val place = stringResource(Res.string.today_count_of, grouped(index + 1), grouped(count))
+    val actions = buildList {
+        if (index > 0) add(CustomAccessibilityAction(earlier) { onMove(-1); true })
+        if (index < count - 1) add(CustomAccessibilityAction(later) { onMove(1); true })
+        if (count > 1) add(CustomAccessibilityAction(off) { onTakeOff(); true })
+    }
+    val spring = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+    val hover = remember { MutableInteractionSource() }
+    val hovered by hover.collectIsHoveredAsState()
+    val shape = MaterialTheme.shapes.large
+    Box(
+        Modifier
+            .zIndex(if (lifted || lift > 0.01f) 1f else 0f)
+            .onPlaced { motion.target = it.positionInParent().round() }
+            .offset { motion.shift(held()?.round(), animate && moved(), scope) { to -> animateTo(to, spring) } }
+            .graphicsLayer {
+                val grown = 1f + 0.04f * lift
+                scaleX = grown
+                scaleY = grown
+                rotationZ = -2.5f * lift + if (index % 2 == 0) lean.value else -lean.value
+                shadowElevation = 10.dp.toPx() * lift.coerceIn(0f, 1f)
+                this.shape = shape
+            }
+            .hoverable(hover)
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        if (event.type == PointerEventType.Press && event.buttons.isSecondaryPressed) {
+                            event.changes.forEach { it.consume() }
+                            menu = true
+                        }
+                    }
+                }
+            },
+    ) {
+        val shown = if (moving) tile.copy(onClick = { menu = true }) else tile
+        val semantics = Modifier.semantics {
+            customActions = actions
+            if (moving) stateDescription = place
+        }
+        if (inColumn) TileInColumn(shown, semantics.fillMaxSize(), inset, lines) else TileInRow(shown, semantics.fillMaxSize(), chevron = !moving)
+        if (hovered && !moving && pointsWithMouse()) {
+            Icon(
+                Icons.Outlined.DragIndicator,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.align(Alignment.TopEnd).padding(Spacing.m).size(20.dp),
+            )
+        }
+        if (moving && !lifted && count > 1) {
+            IconButton(
+                onClick = onTakeOff,
+                modifier = Modifier.offset(BADGE_INSET - BADGE_TARGET / 2, BADGE_INSET - BADGE_TARGET / 2).size(BADGE_TARGET).semantics { contentDescription = off },
+            ) {
+                Box(
+                    Modifier
+                        .size(26.dp)
+                        .background(MaterialTheme.colorScheme.surface, CircleShape)
+                        .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Icons.Outlined.Remove, contentDescription = null, modifier = Modifier.size(18.dp)) }
+            }
+        }
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = MaterialTheme.shapes.large) {
+            if (index > 0) DropdownMenuItem({ Text(earlier) }, { menu = false; onMove(-1) }, leadingIcon = { Icon(Icons.Outlined.ArrowUpward, contentDescription = null) })
+            if (index < count - 1) DropdownMenuItem({ Text(later) }, { menu = false; onMove(1) }, leadingIcon = { Icon(Icons.Outlined.ArrowDownward, contentDescription = null) })
+            if (count > 1) DropdownMenuItem({ Text(off) }, { menu = false; onTakeOff() }, leadingIcon = { Icon(Icons.Outlined.Remove, contentDescription = null) })
+        }
+    }
+}
+
+private const val PHONE_COLUMNS = 2
+
+/** Whether text is well above its usual size, by the app's setting or the device's. */
+@Composable
+internal fun largeText(): Boolean = with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() } > LARGE_LINE
+
+/** A line of a tile's name taller than this means large text. At the usual size it is 20 dp. */
+private val LARGE_LINE = 22.dp
+
+private const val SHAKES = 2
+private const val SHAKE = 1.2f
+private val BADGE_TARGET = 48.dp
+private val BADGE_INSET = 6.dp
+private val HANDLE_TARGET = 44.dp
+
+/** Where a tile is on its way to its place on the board. */
+private class TileMotion {
+    var target by mutableStateOf(IntOffset.Zero)
+    private var way: Animatable<IntOffset, AnimationVector2D>? by mutableStateOf(null)
+    private var held: IntOffset? = null
+
+    /** How far from its place the tile is drawn: under the finger at [at], or between its last place and this one. */
+    fun shift(at: IntOffset?, animate: Boolean, scope: CoroutineScope, go: suspend Animatable<IntOffset, AnimationVector2D>.(IntOffset) -> Unit): IntOffset {
+        if (at != null) {
+            held = at
+            return at - target
+        }
+        held?.let { way = Animatable(it, IntOffset.VectorConverter) }
+        val dropped = held != null
+        held = null
+        val now = way
+        if (!animate && !dropped && now?.isRunning != true) {
+            way = null
+            return IntOffset.Zero
+        }
+        val moving = now.takeIf { !dropped } ?: way ?: Animatable(target, IntOffset.VectorConverter).also { way = it }
+        if (moving.targetValue != target) scope.launch { moving.go(target) }
+        return moving.value - target
+    }
+}
+
+/** The button that adds a tile back, with the practice that isn't on Today. */
+@Composable
+internal fun AddTile(missing: List<TodayTile>, onAdd: (TodayTile) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        TextButton(onClick = { open = true }, enabled = missing.isNotEmpty(), shapes = pressShapes()) { Text(stringResource(Res.string.today_add)) }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = MaterialTheme.shapes.large) {
+            missing.forEach { tile ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(tile.title)) },
+                    leadingIcon = { Icon(tile.place.look.icon, contentDescription = null) },
+                    trailingIcon = { Icon(Icons.Outlined.Add, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                    onClick = { open = false; onAdd(tile) },
+                )
+            }
+        }
+    }
+}

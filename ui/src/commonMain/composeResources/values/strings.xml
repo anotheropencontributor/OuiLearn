@@ -26,40 +26,14 @@
     <string name="action_add_card">Add a card</string>
 
     <string name="today_due">To review</string>
-    <string name="today_new">New cards</string>
-    <string name="today_review_only">Review only</string>
-    <string name="today_new_only">New only</string>
-    <string name="today_all_done_short">All caught up</string>
-    <string name="today_section_explore">Practice and explore</string>
-    <string name="today_all_caught_up">Nothing left for today. New cards unlock tomorrow, or you can raise the daily limit in Settings.</string>
-    <string name="today_new_none_left">Nothing left for today. You’ve started every card in the levels, card types, and card sets you chose. To get new cards, add more in Settings, under What you study.</string>
-    <string name="today_new_paused">New cards are paused while more reviews are due than your daily maximum. You can change this in Settings.</string>
     <string name="today_goal_met">Daily goal reached</string>
-    <string name="today_keep_going">Keep going</string>
-    <string name="today_done_more">Today’s cards are done. Anything more is extra, on top of your daily limits.</string>
-    <plurals name="today_more_new">
-        <item quantity="one">%1$d more new word</item>
-        <item quantity="other">%1$d more new words</item>
-    </plurals>
-    <plurals name="today_more_reviews">
-        <item quantity="one">%1$d more review</item>
-        <item quantity="other">%1$d more reviews</item>
-    </plurals>
     <plurals name="today_steps_waiting">
         <item quantity="one">%1$d card you are still learning comes back in a few minutes.</item>
         <item quantity="other">%1$d cards you are still learning come back in a few minutes.</item>
     </plurals>
-    <plurals name="today_tile_more">
-        <item quantity="one">%1$d more</item>
-        <item quantity="other">%1$d more</item>
-    </plurals>
     <plurals name="triage_progress">
         <item quantity="one">%1$d sorted · %2$d known · %3$d to learn</item>
         <item quantity="other">%1$d sorted · %2$d known · %3$d to learn</item>
-    </plurals>
-    <plurals name="today_triage_count">
-        <item quantity="one">%1$d word</item>
-        <item quantity="other">%1$d words</item>
     </plurals>
     <plurals name="celebrate_streak">
         <item quantity="one">%1$d day in a row</item>
@@ -68,10 +42,6 @@
     <plurals name="today_goal_left">
         <item quantity="one">%1$d more card for today’s goal</item>
         <item quantity="other">%1$d more cards for today’s goal</item>
-    </plurals>
-    <plurals name="today_study">
-        <item quantity="one">Study %1$d card</item>
-        <item quantity="other">Study %1$d cards</item>
     </plurals>
     <plurals name="today_study_split">
         <item quantity="one">%1$d to review and %2$d new</item>
@@ -93,11 +63,144 @@
         <item quantity="one">%1$d-day streak</item>
         <item quantity="other">%1$d-day streak</item>
     </plurals>
-    <string name="streak_none">Reach today’s goal to start a streak</string>
-    <plurals name="streak_best">
-        <item quantity="one">Best: %1$d day</item>
-        <item quantity="other">Best: %1$d days</item>
+    <plurals name="today_ready">
+        <item quantity="one">%1$d card is ready</item>
+        <item quantity="other">%1$d cards are ready</item>
     </plurals>
+    <plurals name="today_minutes">
+        <item quantity="one">about %1$d minute</item>
+        <item quantity="other">about %1$d minutes</item>
+    </plurals>
+    <string name="today_study_button">Study</string>
+    <string name="today_first_title">Your first words</string>
+    <plurals name="today_first_line">
+        <item quantity="one">%1$d word is ready.</item>
+        <item quantity="other">%1$d words are ready.</item>
+    </plurals>
+    <plurals name="today_first_waiting">
+        <item quantity="one">%1$d word comes back in a few minutes. Ready now: %2$d.</item>
+        <item quantity="other">%1$d words come back in a few minutes. Ready now: %2$d.</item>
+    </plurals>
+    <string name="today_first_note">Stop whenever you like. Every answer is saved.</string>
+    <string name="today_goal_title">Today’s goal is reached</string>
+    <plurals name="today_left">
+        <item quantity="one">%1$d card is left, if you have time.</item>
+        <item quantity="other">%1$d cards are left, if you have time.</item>
+    </plurals>
+    <string name="today_keep_studying">Keep studying</string>
+    <plurals name="today_paused_title">
+        <item quantity="one">%1$d card to review</item>
+        <item quantity="other">%1$d cards to review</item>
+    </plurals>
+    <plurals name="today_held">
+        <item quantity="one">%1$d more can wait until tomorrow.</item>
+        <item quantity="other">%1$d more can wait until tomorrow.</item>
+    </plurals>
+    <plurals name="today_paused_line">
+        <item quantity="one">New words are paused until %1$d or fewer are due.</item>
+        <item quantity="other">New words are paused until %1$d or fewer are due.</item>
+    </plurals>
+    <string name="today_change">Change this</string>
+    <plurals name="today_steps_title">
+        <item quantity="one">%1$d word comes back in about %2$s</item>
+        <item quantity="other">%1$d words come back in about %2$s</item>
+    </plurals>
+    <plurals name="today_steps_later">
+        <item quantity="one">%1$d word comes back later today</item>
+        <item quantity="other">%1$d words come back later today</item>
+    </plurals>
+    <string name="today_steps_line">Then today’s cards are done.</string>
+    <string name="today_steps_note">The button turns into Study when they are ready.</string>
+    <plurals name="today_max_title">
+        <item quantity="one">%1$d review done</item>
+        <item quantity="other">%1$d reviews done</item>
+    </plurals>
+    <string name="today_max_line">That’s your daily maximum.</string>
+    <plurals name="today_review_more">
+        <item quantity="one">Review %1$d more</item>
+        <item quantity="other">Review %1$d more</item>
+    </plurals>
+    <plurals name="today_learn_more">
+        <item quantity="one">Learn %1$d more</item>
+        <item quantity="other">Learn %1$d more</item>
+    </plurals>
+    <string name="today_done_title">Done for today</string>
+    <string name="today_nothing_title">Nothing to review today</string>
+    <string name="today_all_started">You’ve started every card in the levels, topics, and card types you chose.</string>
+    <plurals name="today_back_tomorrow">
+        <item quantity="one">%1$d card comes back tomorrow.</item>
+        <item quantity="other">%1$d cards come back tomorrow.</item>
+    </plurals>
+    <string name="today_choose_more">Choose more words</string>
+    <string name="today_goal_reached">Goal reached</string>
+    <plurals name="today_goal_start">
+        <item quantity="one">%1$d to reach today’s goal</item>
+        <item quantity="other">%1$d to reach today’s goal</item>
+    </plurals>
+    <plurals name="today_goal_more">
+        <item quantity="one">%1$d more for today’s goal</item>
+        <item quantity="other">%1$d more for today’s goal</item>
+    </plurals>
+    <string name="today_count_of">%1$s of %2$s</string>
+    <plurals name="today_streak">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="today_loading_title">Getting your cards ready</string>
+    <string name="today_loading_line">This takes a few seconds the first time.</string>
+    <plurals name="today_done_cards">
+        <item quantity="one">%1$d card</item>
+        <item quantity="other">%1$d cards</item>
+    </plurals>
+    <string name="today_done_goal">goal reached</string>
+    <plurals name="today_tomorrow">
+        <item quantity="one">%1$d card tomorrow</item>
+        <item quantity="other">%1$d cards tomorrow</item>
+    </plurals>
+    <plurals name="today_tomorrow_more">
+        <item quantity="one">%1$d card tomorrow, plus a few for each new word</item>
+        <item quantity="other">%1$d cards tomorrow, plus a few for each new word</item>
+    </plurals>
+    <string name="today_next">Next for you</string>
+    <string name="today_else">Something else</string>
+    <string name="today_unfinished">Not finished yet</string>
+    <string name="today_lesson">Lesson</string>
+    <string name="today_text">Text</string>
+    <string name="today_level_form">%1$s %2$s</string>
+    <string name="today_keep_reading">Keep reading</string>
+    <string name="today_keep_lesson">Back to the lesson</string>
+    <string name="today_read">Read it</string>
+    <string name="today_practise">Practise</string>
+    <string name="today_continue">Continue</string>
+    <plurals name="today_read_minutes">
+        <item quantity="one">%1$d minute to read</item>
+        <item quantity="other">%1$d minutes to read</item>
+    </plurals>
+    <string name="today_offer_started">You’ve started most %1$s words</string>
+    <string name="today_offer_level">New words will come from %1$s. Your %2$s cards stay.</string>
+    <string name="today_not_yet">Not yet</string>
+    <string name="today_practice">Practice</string>
+    <string name="today_edit">Edit</string>
+    <string name="today_add">Add</string>
+    <string name="today_see_all">See all</string>
+    <string name="today_move_earlier">Move %1$s earlier</string>
+    <string name="today_move_later">Move %1$s later</string>
+    <string name="today_take_off">Take %1$s off Today</string>
+    <string name="today_taken_off">%1$s is off Today</string>
+    <string name="today_tile_gender">Guess the gender</string>
+    <string name="today_tile_expressions">Expressions</string>
+    <plurals name="today_tile_tenses">
+        <item quantity="one">%1$d tense</item>
+        <item quantity="other">%1$d tenses</item>
+    </plurals>
+    <plurals name="today_tile_easier">
+        <item quantity="one">Check %1$d word</item>
+        <item quantity="other">Check %1$d words</item>
+    </plurals>
+    <string name="today_tile_topics">Pick what to learn</string>
+    <string name="today_minute">When you have a minute</string>
+    <string name="today_see_more">See more</string>
+    <string name="today_your_words">Your words so far</string>
 
     <plurals name="cards_left">
         <item quantity="one">%1$d left</item>
@@ -965,15 +1068,12 @@
     <string name="topics_mixed_several">Mix them in</string>
     <string name="topics_mixed_help">Its words join your new cards along with everything else.</string>
     <string name="topics_mixed_help_several">Their words join your new cards along with everything else.</string>
-    <string name="today_topics_none">Pick topics to focus on, such as health, texting, or travel.</string>
-    <string name="today_topics_focus">Focus: %1$s</string>
     <string name="settings_topics_summary">Health, texting, travel, in the news, and more: choose what to focus on</string>
     <string name="settings_topic_practice_counts">Topic practice counts as reviews</string>
     <string name="settings_topic_practice_counts_help">Turned off, practising a topic is free practice: your answers don’t change when words come back, your daily goal, or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
     <string name="settings_gender_advanced">Rarer gender exceptions (C1–C2)</string>
     <string name="settings_gender_advanced_help">Adds the rarer exceptions to the endings, such as le trampoline and la brebis, to the “Le or la?” lesson and practice, and shows the C1 and C2 nouns under each ending. On from level C1 unless you change it.</string>
     <string name="today_triage_title">Easier words</string>
-    <string name="today_triage_body">Words below your level that you haven’t sorted yet.</string>
 
     <string name="phrasebook_intro">Pick a situation to see the expressions that fit it, from formal to casual.</string>
     <string name="practise_question">What could you say? Try %1$s first, then think of others.</string>
@@ -1151,7 +1251,6 @@
     <string name="speed_normal">Normal</string>
     <string name="speed_relaxed">Relaxed</string>
     <string name="gender_title">Le or la?</string>
-    <string name="gender_today_body">Practise noun genders for as long as you like, browse endings, and add words to your cards.</string>
     <string name="gender_mode_title">Practice mode</string>
     <string name="gender_mode_infinite">Keep going</string>
     <string name="gender_mode_infinite_help">Nouns at your level and the common exceptions, until you stop</string>
@@ -1189,9 +1288,6 @@
         <item quantity="one">%1$d word</item>
         <item quantity="other">%1$d words</item>
     </plurals>
-    <string name="today_continue_where_left_off">Continue where you left off</string>
-    <string name="today_reading_meta">By %1$s · about %2$d min</string>
-    <string name="today_reading_meta_retold">In simple French after %1$s · about %2$d min</string>
     <string name="gender_intro">Most French nouns don’t show their gender, but many endings give it away. Learn these, then the common exceptions, and you’ll get le and la right far more often.</string>
     <string name="gender_feminine_endings">Feminine endings</string>
     <string name="gender_masculine_endings">Masculine endings</string>
@@ -1409,9 +1505,6 @@
     <string name="settings_lesson_typed_gaps_help">In B1 lessons and above, type the missing word instead of picking it from a list.</string>
     <string name="stats_rewards_title">Stars and points</string>
     <string name="stats_rewards_breakdown">Reviews, lessons, reading, Le or la, conjugation, and drills</string>
-    <string name="today_section_learn">Learn</string>
-    <string name="today_reading_title">Something to read</string>
-    <string name="today_lessons_all">All lessons</string>
     <string name="today_easier_pick">Pick from a list</string>
     <string name="pick_title">Pick easier words</string>
     <string name="pick_intro">Every word below your level that you haven’t sorted yet. Tick the ones you want, then choose what to do with them.</string>
@@ -1552,7 +1645,6 @@
     <string name="reading_byline_written">Written for OuiLearn</string>
     <string name="reading_source_written">Written for OuiLearn. The text and its English translation: CC BY-SA 4.0.</string>
     <string name="reading_source_open">%1$s, %2$s (%3$d). A French official text, reused under Etalab’s Licence Ouverte 2.0. Source: %4$s. English translation written for OuiLearn: CC BY-SA 4.0.</string>
-    <string name="today_reading_meta_written">%1$s · about %2$d min</string>
     <string name="reading_continue">Continue reading</string>
     <string name="reading_next_up">Next at your level</string>
     <string name="reading_page_of">Page %1$d of %2$d</string>
@@ -1613,7 +1705,6 @@
         <item quantity="other">%1$d texts</item>
     </plurals>
     <string name="conj_title">Conjugation</string>
-    <string name="conj_today_body">Practise verb endings in the tenses you pick, or translate conjugated verbs.</string>
     <string name="conj_mode_title">What to practise</string>
     <string name="conj_mode_conjugate">Conjugate</string>
     <string name="conj_mode_conjugate_help">See a verb, a tense, and a subject, and give the French form</string>
@@ -1777,9 +1868,6 @@
     <string name="phrase_expressions_title">Expressions and idioms</string>
     <string name="phrase_constructions_title">Constructions</string>
     <string name="phrase_linking_title">Linking words</string>
-    <string name="phrase_expressions_today">Set phrases and idioms: what they mean, how to say them, and where they go in a sentence.</string>
-    <string name="phrase_constructions_today">Sentence patterns with a slot to fill, like avoir beau or il vaut mieux + infinitive.</string>
-    <string name="phrase_linking_today">Words that join ideas, like donc and cependant: what they mean and the job they do.</string>
     <string name="phrase_exercises_title">Questions</string>
     <string name="phrase_ex_meaning">What it means</string>
     <string name="phrase_ex_meaning_help">See the French and pick the English meaning</string>

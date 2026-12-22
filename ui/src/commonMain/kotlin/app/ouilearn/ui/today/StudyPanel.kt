@@ -1,0 +1,557 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.today
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material.icons.outlined.PlayArrow
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import app.ouilearn.data.Settings
+import app.ouilearn.data.TodayProgress
+import app.ouilearn.ui.browse.SlippingWord
+import app.ouilearn.ui.components.EmphasizedDecelerateEasing
+import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.platform.nowMillis
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.browse_slipping
+import app.ouilearn.ui.res.celebrate_streak
+import app.ouilearn.ui.res.interval_spoken_minutes
+import app.ouilearn.ui.res.progress_practise
+import app.ouilearn.ui.res.streak_days
+import app.ouilearn.ui.res.today_study_button
+import app.ouilearn.ui.res.today_all_started
+import app.ouilearn.ui.res.today_back_tomorrow
+import app.ouilearn.ui.res.today_change
+import app.ouilearn.ui.res.today_choose_more
+import app.ouilearn.ui.res.today_count_of
+import app.ouilearn.ui.res.today_done_cards
+import app.ouilearn.ui.res.today_done_goal
+import app.ouilearn.ui.res.today_done_title
+import app.ouilearn.ui.res.today_first_line
+import app.ouilearn.ui.res.today_first_note
+import app.ouilearn.ui.res.today_first_title
+import app.ouilearn.ui.res.today_first_waiting
+import app.ouilearn.ui.res.today_goal_left
+import app.ouilearn.ui.res.today_goal_more
+import app.ouilearn.ui.res.today_goal_progress
+import app.ouilearn.ui.res.today_goal_reached
+import app.ouilearn.ui.res.today_goal_start
+import app.ouilearn.ui.res.today_goal_title
+import app.ouilearn.ui.res.today_held
+import app.ouilearn.ui.res.today_keep_studying
+import app.ouilearn.ui.res.today_learn_more
+import app.ouilearn.ui.res.today_left
+import app.ouilearn.ui.res.today_loading_line
+import app.ouilearn.ui.res.today_loading_title
+import app.ouilearn.ui.res.today_max_line
+import app.ouilearn.ui.res.today_max_title
+import app.ouilearn.ui.res.today_minutes
+import app.ouilearn.ui.res.today_nothing_title
+import app.ouilearn.ui.res.today_paused_line
+import app.ouilearn.ui.res.today_paused_title
+import app.ouilearn.ui.res.today_ready
+import app.ouilearn.ui.res.today_review_more
+import app.ouilearn.ui.res.today_steps_later
+import app.ouilearn.ui.res.today_steps_line
+import app.ouilearn.ui.res.today_steps_note
+import app.ouilearn.ui.res.today_steps_title
+import app.ouilearn.ui.res.today_steps_waiting
+import app.ouilearn.ui.res.today_streak
+import app.ouilearn.ui.res.today_study_new
+import app.ouilearn.ui.res.today_study_reviews
+import app.ouilearn.ui.res.today_study_split
+import app.ouilearn.ui.res.today_tomorrow
+import app.ouilearn.ui.res.today_tomorrow_more
+import app.ouilearn.ui.res.today_your_words
+import app.ouilearn.ui.theme.ExampleStyle
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.LocalHighContrast
+import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.theme.animMs
+import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+/** Where the learner stands with the day's cards. Each has its own words and button in the study panel. */
+enum class StudyState {
+    /** The first start: the cards are being put in place. */
+    Loading,
+
+    /** Cards are ready, on the very first study day. */
+    FirstWords,
+    Ready,
+
+    /** Cards are ready, and the day's goal is met already. */
+    GoalReached,
+
+    /** Reviews are ready, and new cards wait because there are more than the daily maximum. */
+    Paused,
+
+    /** The reviews of the day are done and the daily maximum holds back more. */
+    MaxReached,
+
+    /** Nothing is ready, but cards in their first steps come back today. */
+    StepsLeft,
+
+    /** The day is done and there is no new card left to start. */
+    NoneLeft,
+    Done,
+}
+
+fun studyState(ui: StudyUi): StudyState {
+    val today = ui.today
+    return when {
+        ui.loading -> StudyState.Loading
+        today.dueReady + today.newAvailable > 0 -> when {
+            today.newPaused -> StudyState.Paused
+            today.streak.goalMetToday -> StudyState.GoalReached
+            ui.firstDays == 0 -> StudyState.FirstWords
+            else -> StudyState.Ready
+        }
+        today.reviewsHeld > 0 -> StudyState.MaxReached
+        today.waiting > 0 -> StudyState.StepsLeft
+        today.newNoneLeft -> StudyState.NoneLeft
+        else -> StudyState.Done
+    }
+}
+
+/** What the buttons of the study panel do. */
+class StudyActions(
+    /** Studies everything ready today. */
+    val study: () -> Unit,
+    /** Opens a few cards past the day's limits. */
+    val more: () -> Unit,
+    /** Free practice of the words with these IDs. */
+    val practise: (List<String>) -> Unit,
+    /** Settings, at the daily limits. */
+    val changeLimits: () -> Unit,
+    /** Settings, at what to study. */
+    val chooseWords: () -> Unit,
+)
+
+/** What the study panel's main button starts from the keyboard with Enter, or null while there is nothing to study. */
+internal fun StudyActions.onEnter(state: StudyState): (() -> Unit)? = when (state) {
+    StudyState.FirstWords, StudyState.Ready, StudyState.GoalReached, StudyState.Paused -> study
+    else -> null
+}
+
+/**
+ * Studying, first on Today: what is ready, the one filled button of the page, and the day's goal. Once
+ * the day is done it turns into a quiet panel ([DonePanel]), with the words still [slipping] unless
+ * the page lists them elsewhere. Beside another panel it fills the height it is given ([spread]).
+ */
+@Composable
+internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier = Modifier, spread: Boolean = false, inset: Dp = Spacing.l) {
+    if (state == StudyState.Done) {
+        DonePanel(ui, slipping, actions, modifier, inset)
+        return
+    }
+    val today = ui.today
+    val fresh = today.newAvailable
+    val total = today.dueReady + fresh
+    val held = today.reviewsHeld
+    val colors = MaterialTheme.colorScheme
+    Card(
+        modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(colors.primaryContainer, colors.onPrimaryContainer),
+        border = panelOutline(),
+    ) {
+        val fill = if (spread) Modifier.weight(1f) else Modifier
+        Column(fill.padding(inset)) {
+            when (state) {
+                StudyState.Loading -> {
+                    Heading(stringResource(Res.string.today_loading_title), stringResource(Res.string.today_loading_line))
+                    Spacer(Modifier.height(Spacing.l))
+                    LinearProgressIndicator(Modifier.fillMaxWidth().height(BAR), color = colors.primary, trackColor = trackColor())
+                    return@Column
+                }
+                StudyState.FirstWords -> Heading(
+                    stringResource(Res.string.today_first_title),
+                    if (today.waiting > 0) pluralStringResource(Res.plurals.today_first_waiting, today.waiting, today.waiting, total)
+                    else pluralStringResource(Res.plurals.today_first_line, total, grouped(total)),
+                )
+                StudyState.Ready -> Heading(pluralStringResource(Res.plurals.today_ready, total, grouped(total)), readyLine(ui))
+                StudyState.GoalReached -> Heading(stringResource(Res.string.today_goal_title), pluralStringResource(Res.plurals.today_left, total, grouped(total)))
+                StudyState.Paused -> {
+                    val most = ui.settings.maxReviewsPerDay
+                    Heading(
+                        pluralStringResource(Res.plurals.today_paused_title, total, grouped(total)),
+                        pluralStringResource(Res.plurals.today_held, held, grouped(held)) + " " + pluralStringResource(Res.plurals.today_paused_line, most, grouped(most)),
+                    )
+                }
+                StudyState.MaxReached -> {
+                    val most = ui.settings.maxReviewsPerDay
+                    Heading(
+                        if (most > 0) pluralStringResource(Res.plurals.today_max_title, most, grouped(most)) else stringResource(Res.string.today_done_title),
+                        stringResource(Res.string.today_max_line) + " " + pluralStringResource(Res.plurals.today_held, held, grouped(held)),
+                    )
+                }
+                StudyState.StepsLeft -> Heading(stepsTitle(today), stringResource(Res.string.today_steps_line))
+                StudyState.NoneLeft, StudyState.Done -> Heading(
+                    stringResource(Res.string.today_done_title),
+                    listOfNotNull(
+                        stringResource(Res.string.today_all_started),
+                        ui.tomorrow.takeIf { it > 0 }?.let { pluralStringResource(Res.plurals.today_back_tomorrow, it, grouped(it)) },
+                    ).joinToString(" "),
+                )
+            }
+            Spacer((if (spread) Modifier.weight(1f) else Modifier).heightIn(min = Spacing.l))
+            MainButton(state, today, actions)
+            Spacer(Modifier.height(Spacing.l))
+            GoalMeter(ui.settings, today, counted = state == StudyState.GoalReached)
+            when (state) {
+                StudyState.FirstWords -> Note(stringResource(Res.string.today_first_note))
+                StudyState.StepsLeft -> if (!today.more().none) Note(stringResource(Res.string.today_steps_note))
+                StudyState.MaxReached -> if (today.waiting > 0) Note(pluralStringResource(Res.plurals.today_steps_waiting, today.waiting, today.waiting))
+                StudyState.Paused -> TextButton(
+                    onClick = actions.changeLimits,
+                    shapes = pressShapes(),
+                    contentPadding = PaddingValues(horizontal = Spacing.s),
+                    // The words stand level with the rest of the panel, and the press shows around them.
+                    modifier = Modifier.padding(top = Spacing.xs).offset(x = -Spacing.s).heightIn(min = 48.dp),
+                    colors = ButtonDefaults.textButtonColors(contentColor = colors.primary),
+                ) { Text(stringResource(Res.string.today_change)) }
+                else -> Unit
+            }
+        }
+    }
+}
+
+/** What is ready and, once the app knows the learner's pace, about how long it takes: "41 to review and 11 new · about 10 minutes". */
+@Composable
+private fun readyLine(ui: StudyUi): String {
+    val due = ui.today.dueReady
+    val fresh = ui.today.newAvailable
+    val split = when {
+        due > 0 && fresh > 0 -> pluralStringResource(Res.plurals.today_study_split, fresh, grouped(due), grouped(fresh))
+        due > 0 -> pluralStringResource(Res.plurals.today_study_reviews, due, grouped(due))
+        else -> pluralStringResource(Res.plurals.today_study_new, fresh, grouped(fresh))
+    }
+    val minutes = ui.pace?.minutes(due, fresh) ?: return split
+    return split + " · " + pluralStringResource(Res.plurals.today_minutes, minutes, grouped(minutes))
+}
+
+/** When the next cards in their first steps come back, counted down while the page is open. */
+@Composable
+private fun stepsTitle(today: TodayProgress): String {
+    var now by remember { mutableLongStateOf(nowMillis()) }
+    LaunchedEffect(today.nextStepAt) {
+        while (true) {
+            now = nowMillis()
+            delay(CLOCK_MS)
+        }
+    }
+    val waiting = today.waiting
+    val minutes = (((today.nextStepAt ?: now) - now + 59_999) / 60_000).coerceAtLeast(1)
+    return if (minutes > SOON) {
+        pluralStringResource(Res.plurals.today_steps_later, waiting, waiting)
+    } else {
+        pluralStringResource(Res.plurals.today_steps_title, waiting, waiting, pluralStringResource(Res.plurals.interval_spoken_minutes, minutes.toInt(), minutes.toInt()))
+    }
+}
+
+private const val CLOCK_MS = 10_000L
+
+/** Up to this many minutes ahead, the panel says how many. */
+private const val SOON = 90
+
+@Composable
+private fun Heading(title: String, line: String) {
+    Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+    Text(line, style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+private fun Note(text: String) = Text(text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = Spacing.m))
+
+/**
+ * The panel's button. It is filled while cards are ready, and pale once it only offers more: a few cards
+ * past the day's limits, or the choice of what to study.
+ */
+@Composable
+private fun MainButton(state: StudyState, today: TodayProgress, actions: StudyActions) {
+    val more = today.more()
+    when {
+        actions.onEnter(state) != null ->
+            Button(onClick = actions.study, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                ButtonText(Icons.Outlined.PlayArrow, stringResource(if (state == StudyState.GoalReached) Res.string.today_keep_studying else Res.string.today_study_button))
+            }
+        state == StudyState.NoneLeft -> PaleButton(Icons.Outlined.Add, stringResource(Res.string.today_choose_more), actions.chooseWords)
+        more.reviews > 0 -> PaleButton(Icons.Outlined.Add, pluralStringResource(Res.plurals.today_review_more, more.reviews, grouped(more.reviews)), actions.more)
+        more.fresh > 0 -> PaleButton(Icons.Outlined.Add, pluralStringResource(Res.plurals.today_learn_more, more.fresh, grouped(more.fresh)), actions.more)
+        // Nothing more to offer: the session itself says when the cards are back, and can bring them forward.
+        else -> PaleButton(Icons.Outlined.PlayArrow, stringResource(Res.string.today_study_button), actions.study)
+    }
+}
+
+@Composable
+private fun PaleButton(icon: ImageVector, label: String, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    FilledTonalButton(
+        onClick = onClick,
+        shapes = pressShapes(),
+        colors = ButtonDefaults.filledTonalButtonColors(
+            containerColor = colors.primary.copy(alpha = 0.12f).compositeOver(colors.primaryContainer),
+            contentColor = colors.onPrimaryContainer,
+        ),
+        border = panelOutline(),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+    ) { ButtonText(icon, label) }
+}
+
+@Composable
+private fun ButtonText(icon: ImageVector, label: String) {
+    Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
+    Spacer(Modifier.width(Spacing.s))
+    Text(label, textAlign = TextAlign.Center)
+}
+
+private val BAR = 6.dp
+
+@Composable
+private fun trackColor() = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f).compositeOver(MaterialTheme.colorScheme.primaryContainer)
+
+/** The day's goal as a line and a bar, with the streak it keeps. [counted] says how many of how many. */
+@Composable
+private fun ColumnScope.GoalMeter(settings: Settings, today: TodayProgress, counted: Boolean) {
+    val goal = settings.dailyGoal.coerceAtLeast(1)
+    val target = (today.reviewedToday.toFloat() / goal).coerceIn(0f, 1f)
+    // The bar fills from empty the first time the screen shows, and from where it was after a
+    // study session, so the progress just made is visible.
+    val animate = LocalAnimations.current
+    var shown by rememberSaveable { mutableFloatStateOf(0f) }
+    val progress = remember { Animatable(if (animate) shown else target) }
+    val fillMs = animMs(800)
+    LaunchedEffect(target, animate) {
+        if (animate) progress.animateTo(target, tween(fillMs, easing = EmphasizedDecelerateEasing)) else progress.snapTo(target)
+        shown = target
+    }
+    val left = (goal - today.reviewedToday).coerceAtLeast(1)
+    val line = when {
+        counted -> stringResource(Res.string.today_count_of, grouped(minOf(today.reviewedToday, goal)), grouped(goal))
+        today.streak.goalMetToday -> stringResource(Res.string.today_goal_reached)
+        today.reviewedToday == 0 -> pluralStringResource(Res.plurals.today_goal_start, left, grouped(left))
+        else -> pluralStringResource(Res.plurals.today_goal_more, left, grouped(left))
+    }
+    val streak = today.streak.current
+    val streakSaid = pluralStringResource(Res.plurals.streak_days, streak, grouped(streak))
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(line, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+        if (streak > 0) {
+            Row(Modifier.clearAndSetSemantics { contentDescription = streakSaid }, verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.LocalFireDepartment, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(Spacing.xs))
+                Text(pluralStringResource(Res.plurals.today_streak, streak, grouped(streak)), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+    Spacer(Modifier.height(Spacing.s))
+    val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(today.reviewedToday), grouped(goal))
+    val outline = if (LocalHighContrast.current) Modifier.border(1.dp, MaterialTheme.colorScheme.onPrimaryContainer, CircleShape) else Modifier
+    LinearProgressIndicator(
+        progress = { progress.value },
+        modifier = Modifier.fillMaxWidth().height(BAR).then(outline).semantics { contentDescription = reviewed },
+        color = MaterialTheme.colorScheme.primary,
+        trackColor = trackColor(),
+        strokeCap = StrokeCap.Round,
+        gapSize = 0.dp,
+        drawStopIndicator = {},
+    )
+}
+
+/** The day's cards are done. The day isn't over for that: the words that slip and a few new ones stay on offer. */
+@Composable
+private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier, inset: Dp) {
+    val today = ui.today
+    val done = today.reviewedToday
+    val streak = today.streak
+    val fresh = today.more().fresh
+    Panel(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(inset), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                Icon(Icons.Outlined.CheckCircle, contentDescription = null, modifier = Modifier.size(32.dp))
+                Column {
+                    Text(
+                        stringResource(if (done > 0) Res.string.today_done_title else Res.string.today_nothing_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    val line = listOfNotNull(
+                        if (done > 0) pluralStringResource(Res.plurals.today_done_cards, done, grouped(done)) else null,
+                        if (streak.goalMetToday) stringResource(Res.string.today_done_goal) else null,
+                        if (streak.current > 0) pluralStringResource(Res.plurals.celebrate_streak, streak.current, grouped(streak.current)) else null,
+                    )
+                    if (line.isNotEmpty()) Text(line.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    // The cards can run out before the goal is met, and then the streak still needs a few more.
+                    if (!streak.goalMetToday && fresh > 0) {
+                        val left = (ui.settings.dailyGoal - done).coerceAtLeast(1)
+                        Text(pluralStringResource(Res.plurals.today_goal_left, left, grouped(left)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+            if (slipping.isNotEmpty()) {
+                Column {
+                    Text(stringResource(Res.string.browse_slipping), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    WordRows(slipping)
+                }
+            }
+            if (slipping.isNotEmpty() || fresh > 0) {
+                SideBySideOrStacked(Modifier.fillMaxWidth()) {
+                    if (slipping.isNotEmpty()) PractiseButton(slipping, actions.practise)
+                    if (fresh > 0) {
+                        QuietButton(pluralStringResource(Res.plurals.today_learn_more, fresh, grouped(fresh)), actions.more)
+                    }
+                }
+            }
+            if (ui.tomorrow > 0) {
+                Text(
+                    pluralStringResource(if (fresh > 0) Res.plurals.today_tomorrow_more else Res.plurals.today_tomorrow, ui.tomorrow, grouped(ui.tomorrow)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+/** [words], French on the left and English on the right. Each row is read as one. [spread] shares out the height given. */
+@Composable
+private fun WordRows(words: List<SlippingWord>, modifier: Modifier = Modifier, spread: Boolean = false) {
+    Column(modifier) {
+        words.forEachIndexed { i, word ->
+            if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            Row(
+                (if (spread) Modifier.weight(1f) else Modifier).fillMaxWidth().heightIn(min = 40.dp).semantics(mergeDescendants = true) {},
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(Spacing.l),
+            ) {
+                Text(fr(word.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.weight(1f).padding(vertical = Spacing.xs))
+                Text(
+                    word.meaning,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.End,
+                    modifier = Modifier.weight(1f).padding(vertical = Spacing.xs),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun PractiseButton(words: List<SlippingWord>, onPractise: (List<String>) -> Unit, modifier: Modifier = Modifier) =
+    QuietButton(pluralStringResource(Res.plurals.progress_practise, words.size, words.size), { onPractise(words.map { it.id }) }, modifier)
+
+@Composable
+private fun QuietButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    FilledTonalButton(onClick = onClick, shapes = pressShapes(), border = panelOutline(), modifier = modifier.heightIn(min = 48.dp)) {
+        Text(label, textAlign = TextAlign.Center)
+    }
+}
+
+/**
+ * The words still slipping in a panel of their own, on a wide window. [columns] puts them side by side,
+ * with the button by the title; otherwise the panel fills the height it is given, its button at the bottom.
+ */
+@Composable
+internal fun SlippingPanel(words: List<SlippingWord>, columns: Boolean, onPractise: (List<String>) -> Unit, modifier: Modifier = Modifier) {
+    Panel(modifier.fillMaxWidth()) {
+        Column((if (columns) Modifier else Modifier.weight(1f)).padding(Spacing.l)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(Res.string.browse_slipping), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f).semantics { heading() })
+                if (columns) PractiseButton(words, onPractise)
+            }
+            if (columns) {
+                SideBySide(words)
+            } else {
+                WordRows(words, Modifier.weight(1f).padding(top = Spacing.xs, bottom = Spacing.s), spread = true)
+                PractiseButton(words, onPractise, Modifier.fillMaxWidth())
+            }
+        }
+    }
+}
+
+/** The words the learner has so far, in the first days. [columns] puts them side by side. */
+@Composable
+internal fun FirstWordsPanel(words: List<SlippingWord>, columns: Boolean, modifier: Modifier = Modifier) {
+    Panel(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(Spacing.l)) {
+            Text(stringResource(Res.string.today_your_words), style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+            if (columns && words.size > 1) SideBySide(words) else WordRows(words, Modifier.padding(top = Spacing.xs))
+        }
+    }
+}
+
+/** [words] in two columns, read across as the pairs of rows are. */
+@Composable
+private fun SideBySide(words: List<SlippingWord>) {
+    Row(Modifier.padding(top = Spacing.s), horizontalArrangement = Arrangement.spacedBy(Spacing.xxl)) {
+        WordRows(words.filterIndexed { i, _ -> i % 2 == 0 }, Modifier.weight(1f))
+        WordRows(words.filterIndexed { i, _ -> i % 2 == 1 }, Modifier.weight(1f))
+    }
+}

@@ -84,6 +84,7 @@ class LearnAndBrowseTest {
             click("Browse")
             click("Grammar")
             click("Past participle agreement")
+            waitFor("cette rivière de diamants")
             onAllNodes(hasText("cette rivière de diamants", substring = true) and hasClickAction()).onFirst().performScrollTo()
             click("cette rivière de diamants", substring = true)
             waitFor("Show the English")
@@ -106,6 +107,7 @@ class LearnAndBrowseTest {
             click("Grammar")
             click("Although and even if")
             val quote = "bien qu’il ne l’eût point encore vue"
+            waitFor(quote)
             onAllNodes(hasText(quote, substring = true) and hasClickAction()).onFirst().performScrollTo()
             click(quote, substring = true)
             waitFor("Show the English")

@@ -61,11 +61,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Articles
+import app.ouilearn.core.deck.Region
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
+import app.ouilearn.data.db.HardWord
 import app.ouilearn.data.db.WordCounts
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.GrammarRoute
@@ -147,6 +149,12 @@ fun wordsStart(route: WordsRoute, settings: Settings?): BrowseFilter? {
 /** A word the learner keeps forgetting, written with its article. */
 data class SlippingWord(val id: String, val term: String, val meaning: String)
 
+/** [hard] as the learner in [region] knows the words. Today lists them the same way. */
+internal suspend fun slippingWords(hard: List<HardWord>, deck: DeckRepository, region: Region): List<SlippingWord> {
+    val entries = deck.getAll(hard.map { it.id })
+    return hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.withArticle(it, region) ?: it.termFor(region) } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
+}
+
 data class BrowseUi(val counts: WordCounts, val slipping: List<SlippingWord>, val topics: Int)
 
 class BrowseHomeViewModel(
@@ -162,9 +170,7 @@ class BrowseHomeViewModel(
         settings.settings.map { it.region }.distinctUntilChanged(),
     ) { counts, hard, region ->
         deckReady.first { it }
-        val entries = deck.getAll(hard.map { it.id })
-        val words = hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.withArticle(it, region) ?: it.termFor(region) } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
-        BrowseUi(counts, words, content.topics().size)
+        BrowseUi(counts, slippingWords(hard, deck, region), content.topics().size)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private companion object {

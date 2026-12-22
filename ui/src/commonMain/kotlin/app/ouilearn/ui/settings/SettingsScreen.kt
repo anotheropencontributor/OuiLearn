@@ -216,6 +216,8 @@ fun SettingsScreen(
     onRoutine: () -> Unit,
     onResetDone: () -> Unit,
     resetTick: Int = 0,
+    /** The folder to open at, by its name, or null for the list. */
+    startAt: String? = null,
 ) {
     val vm = appViewModel { c ->
         SettingsViewModel(
@@ -319,14 +321,14 @@ fun SettingsScreen(
     )
 
     // Kept while a page opened from a folder is on top, so Back from the routine or About returns to
-    // that folder. The tab itself always opens on the list.
+    // that folder. The tab itself opens on the list, unless a page led to one folder ([startAt]).
     var query by rememberSaveable { mutableStateOf("") }
-    var openName by rememberSaveable { mutableStateOf<String?>(null) }
+    var openName by rememberSaveable { mutableStateOf(startAt) }
     var handledResetTick by rememberSaveable { androidx.compose.runtime.mutableIntStateOf(resetTick) }
     if (resetTick != handledResetTick) {
         handledResetTick = resetTick
         query = ""
-        openName = null
+        openName = startAt
     }
     val trimmedQuery = query.trim()
     val openFolder = SettingsFolder.entries.firstOrNull { it.name == openName }

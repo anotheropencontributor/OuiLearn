@@ -69,7 +69,7 @@ fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2)
             if (inColumns) {
                 tiles.chunked(columns).forEach { row ->
                     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-                        row.forEach { TileInColumn(it, Modifier.weight(1f).fillMaxHeight()) }
+                        row.forEach { TileInColumn(it, Modifier.weight(1f).fillMaxHeight(), lines = 2) }
                         repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
@@ -123,30 +123,33 @@ private fun Example(tile: ExampleTile, french: TextStyle, modifier: Modifier) {
     }
 }
 
-private val TILE_GAP = 10.dp
-
 private val SMALLEST_EXAMPLE = 18.sp
 
+/** Between two tiles, across and down. */
+internal val TILE_GAP = 10.dp
+
+/** [tile] with its icon at the top and its name at the bottom, however tall it is. The icon's own box adds to the room above it. */
 @Composable
-private fun TileInColumn(tile: Tile, modifier: Modifier) {
+internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l, lines: Int = 1) {
     Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
-        Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+        Column(Modifier.weight(1f).padding(horizontal = inset, vertical = Spacing.m), verticalArrangement = Arrangement.SpaceBetween) {
             TileIcon(tile)
-            Column {
+            Column(Modifier.padding(top = Spacing.s)) {
                 Text(tile.name, style = MaterialTheme.typography.titleSmall, maxLines = 1)
                 tile.line?.let {
-                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = lines, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
     }
 }
 
+/** [tile] across the whole width, for large text. */
 @Composable
-private fun TileInRow(tile: Tile) {
-    Panel(tile.onClick, Modifier.fillMaxWidth().semantics { role = Role.Button }) {
+internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boolean = true) {
+    Panel(tile.onClick, modifier.fillMaxWidth().semantics { role = Role.Button }) {
         Row(
-            Modifier.heightIn(min = 64.dp).padding(horizontal = Spacing.l, vertical = Spacing.m),
+            Modifier.weight(1f).heightIn(min = 64.dp).padding(horizontal = Spacing.l, vertical = Spacing.m),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {
@@ -155,7 +158,7 @@ private fun TileInRow(tile: Tile) {
                 Text(tile.name, style = MaterialTheme.typography.titleSmall)
                 tile.line?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
-            Chevron()
+            if (chevron) Chevron()
         }
     }
 }

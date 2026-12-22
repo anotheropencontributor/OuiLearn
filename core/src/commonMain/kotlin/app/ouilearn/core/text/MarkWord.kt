@@ -29,6 +29,8 @@ data class MarkWord(
     val note: String? = null,
     /** The exact form as it appeared in the sentence when tapped (e.g. "va" for "aller"). */
     val surface: String? = null,
+    /** What the form tapped can also be: see [TextWord.other]. */
+    val other: MarkWord? = null,
 )
 
 /** [word] was found at [start] until [end] (exclusive) in the text. */
@@ -37,9 +39,10 @@ data class WordMark(val start: Int, val end: Int, val word: MarkWord)
 /**
  * One word of a text, as the learner can tap it: [start] until [end] (exclusive) is what they see,
  * [text] the word itself in lower case, and [word] what it means, or null for a word OuiLearn
- * doesn't know, such as a name.
+ * doesn't know, such as a name. [other] is the word it can also be a form of, where the sentence
+ * doesn't settle it for a learner: « déplacé » is out of place, and also « déplacer ».
  */
-data class TextWord(val start: Int, val end: Int, val text: String, val word: MarkWord?)
+data class TextWord(val start: Int, val end: Int, val text: String, val word: MarkWord?, val other: MarkWord? = null)
 
 /** Deck entries and grammar words resolved from a search or external Look up query. */
 data class LookupMatches(

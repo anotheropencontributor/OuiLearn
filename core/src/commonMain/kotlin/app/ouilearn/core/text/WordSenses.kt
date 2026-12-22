@@ -45,6 +45,29 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         return single(tokens[i].text, around(text, tokens, i))
     }
 
+    /**
+     * The verb or the adjective that token [i] can be besides [word], the one [pick] chose, or null when
+     * the sentence leaves no doubt. A past participle after « être », after its noun or on its own reads
+     * both ways: « c'est déplacé » is out of place, « le vase est déplacé » has been moved. After « avoir »
+     * or a reflexive « être », and before « par », it can only be the verb.
+     */
+    fun other(text: String, tokens: List<Token>, i: Int, word: MarkWord): MarkWord? {
+        val form = tokens[i].text
+        val fromVerb = word.isVerb() && word.hasParticiple(form)
+        if (!fromVerb && !word.isAdjective()) return null
+        val candidates = words.candidates(form)
+        val other = candidates.firstOrNull { if (fromVerb) it.isAdjective() else it.isVerb() && it.hasParticiple(form) } ?: return null
+        val around = around(text, tokens, i)
+        if (around.afterAvoir || around.reflexiveEtre || (fromVerb && around.afterEte) || around.next == "par") return null
+        // « le roi interdit tous les fuseaux », « la pendule fait un bruit »: with an object after it, the verb in the present.
+        if (fromVerb && around.nextIsArticle) return null
+        // « elle est partie » is a past tense, whatever « parti » is as an adjective.
+        val verb = if (fromVerb) word else other
+        if (around.afterEtre && REFLEXIVE.replace(verb.term.lowercase(), "").trim() in ETRE_VERBS) return null
+        val alone = around.before == null && around.next == null
+        return other.takeIf { !fromVerb || around.afterEtre || around.afterCopula || around.afterNoun || alone }
+    }
+
     /** What [text] means with nothing known about the words around it. */
     fun alone(text: String): MarkWord? = single(text, Around.NONE)
 
@@ -177,6 +200,10 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         if (chosen.isAdjective() && (around.afterAvoir || around.reflexiveEtre)) {
             candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { return it }
         }
+        // « elle a été élevée à la campagne »: the passive too, where the adjective would say something else.
+        if (chosen.isAdjective() && around.afterEte && chosen.term in VERBS_AFTER_ETE) {
+            candidates.firstOrNull { it.isVerb() && it.hasParticiple(text) }?.let { return it }
+        }
         // « elle est partie », « ils ont été faits »: after an auxiliary, the participle rather than the noun,
         // unless it is an adjective after « être » (« je ne suis pas surprise », « ils sont armés »).
         if (chosen.isNoun() && around.afterAuxiliary) {
@@ -268,7 +295,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         if (verb.hasParticiple(text) && around.nextIsArticle && around.next in ARTICLES) return null
         // « soyez résolus de ne servir plus », « il n'est pas éloigné d'ici »: the adjective's own sense.
         return candidates.firstOrNull {
-            it.isAdjective() && (it.term !in OTHER_SENSE_ADJECTIVES || (!around.afterEte && around.next in OTHER_SENSE_BEFORE[it.term].orEmpty()))
+            it.isAdjective() && !(around.afterEte && it.term in VERBS_AFTER_ETE) && (it.term !in OTHER_SENSE_ADJECTIVES || (!around.afterEte && around.next in OTHER_SENSE_BEFORE[it.term].orEmpty()))
         }
     }
 
@@ -481,6 +508,18 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         private val IL_ILS = setOf("il", "ils")
         /** Adjectives whose meaning is not the passive's: « vendu » (corrupt), « recherché » (prized), « étendu » (extensive), « résolu » (resolute, where « le problème est résolu » is solved). */
         private val OTHER_SENSE_ADJECTIVES = setOf("vendu", "arrêté", "recherché", "étendu", "suspendu", "paré", "éloigné", "résolu", "rompu")
+        /**
+         * Adjectives with a sense of their own that « été » rules out: « le vase a été déplacé » has been
+         * moved, « elle a été élevée à la campagne » raised, « le livre a été emprunté » borrowed.
+         * « Animé » isn't one: « le débat a été animé » is lively, and « animé par » is the verb anyway.
+         */
+        private val VERBS_AFTER_ETE = setOf(
+            "abattu", "appliqué", "articulé", "assuré", "bouclé", "branché", "cerné", "consacré", "consigné", "consommé",
+            "cultivé", "découvert", "décalé", "défendu", "dégagé", "dépassé", "déplacé", "dérangé", "dérobé", "déterminé", "dissipé",
+            "dressé", "écarté", "élevé", "emprunté", "enfoncé", "entendu", "fondé", "fourni", "indiqué", "injecté", "localisé",
+            "mesuré", "opposé", "ordonné", "privé", "prononcé", "rapporté", "rayé", "recueilli", "reculé", "relâché", "renommé",
+            "répandu", "sacré", "soigné", "soumis", "soutenu", "tranché", "travaillé", "versé",
+        )
         private val AUXILIARY_OTHER = setOf("avoir", "être", "ayant", "étant", "eu", "été")
         /** After a participle, words that start what it governs, so it is the verb: « le temps passé sur », « fondées sur la race ». */
         private val AFTER_VERBAL_PARTICIPLE = setOf(

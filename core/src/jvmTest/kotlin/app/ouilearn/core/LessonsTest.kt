@@ -21,11 +21,11 @@ import app.ouilearn.core.lessons.LessonRecord
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.VerbTense
-import app.ouilearn.core.mistakes.DrillResult
 import java.io.File
 import kotlin.random.Random
 import kotlin.test.Test
@@ -33,6 +33,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
+import org.junit.Assert.assertNull
 
 class LessonsTest {
     private val deckDir = generateSequence(File("").canonicalFile) { it.parentFile }
@@ -304,5 +305,16 @@ class LessonsTest {
                 assertTrue(at < position.getValue(l.id), "${l.id}: prerequisite $id comes later in the library")
             }
         }
+    }
+
+    @Test
+    fun aTenseLeadsToTheLessonThatIsAboutIt() {
+        fun lesson(tense: VerbTense) = Lessons.teaching(tense, data.lessons)?.id
+        assertEquals("a1-verbs", lesson(VerbTense.Present))
+        assertEquals("a2-weekend", lesson(VerbTense.PasseCompose))
+        assertEquals("b1-childhood", lesson(VerbTense.Imparfait))
+        assertEquals("b1-advice", lesson(VerbTense.Conditionnel))
+        assertEquals("b1-subjunctive", lesson(VerbTense.Subjonctif))
+        assertNull(Lessons.teaching(VerbTense.Present, emptyList()))
     }
 }

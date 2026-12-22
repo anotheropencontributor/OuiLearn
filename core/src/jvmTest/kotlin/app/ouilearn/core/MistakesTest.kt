@@ -18,6 +18,8 @@ import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 
 class MistakesTest {
     private val file = generateSequence(File("").canonicalFile) { it.parentFile }
@@ -97,5 +99,12 @@ class MistakesTest {
         assertEquals(DrillResult.AccentSlip, Mistakes.check(sisters, "j'ai deux soeurs", strictAccents = true))
         // A spelling of the 1990 reform is right either way.
         assertEquals(DrillResult.Correct, Mistakes.check(Drill(prompt = "", answer = "Je connais la boîte."), "je connais la boite", strictAccents = true))
+    }
+
+    @Test
+    fun onlyAQuestionAboutAMeaningIsAnsweredInEnglish() {
+        assertTrue(Drill(prompt = "« Cette route est large » means…", answer = "This road is wide.").answerInEnglish)
+        assertFalse(Drill(prompt = "Which means you still work there?", answer = "Je travaille chez eux depuis cinq ans.").answerInEnglish)
+        assertFalse(Drill(prompt = "in Japan", answer = "au Japon").answerInEnglish)
     }
 }

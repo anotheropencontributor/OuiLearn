@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistakes
+import app.ouilearn.core.text.VerbTense
 import kotlin.random.Random
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -153,6 +154,10 @@ data class LessonRecord(
 }
 
 object Lessons {
+    /** The lesson that teaches [tense]: the first one that practises it with the fewest others, or null when none does. */
+    fun teaching(tense: VerbTense, lessons: List<Lesson>): Lesson? =
+        lessons.filter { tense.name in it.practice.tenses }.minByOrNull { it.practice.tenses.size }
+
     const val GAP = "___"
 
     /** The stars a run needs for the lesson to count as done. */

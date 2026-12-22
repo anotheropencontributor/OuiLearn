@@ -117,8 +117,10 @@ val macGestures = if (mac) listOf("--add-exports=java.desktop/com.apple.eawt.eve
 val macGestureTests = if (mac) listOf("--add-opens=java.desktop/com.apple.eawt.event=ALL-UNNAMED") else emptyList()
 
 tasks.withType<Test>().configureEach {
-    // The app's screens, decks and database in one test JVM, as in the ui module's tests.
+    // The app's screens, decks and database in one test JVM, as in the ui module's tests. An app that a
+    // test has closed stays in memory, so a new JVM takes over before they fill it.
     maxHeapSize = "2g"
+    forkEvery = 10
     jvmArgs(macGestureTests)
     // CI's log is the only place a failure can be read, so it gets the whole cause chain.
     testLogging {

@@ -72,6 +72,28 @@ interface FreeNoteDao {
     @Query("SELECT * FROM free_notes WHERE id = :id")
     suspend fun get(id: String): FreeNoteEntity?
 
+    /** The newest note of [kind] made from [from] until [until]. */
+    @Query("SELECT * FROM free_notes WHERE kind = :kind AND createdAt >= :from AND createdAt < :until ORDER BY createdAt DESC, id LIMIT 1")
+    suspend fun newestBetween(kind: String, from: Long, until: Long): FreeNoteEntity?
+
+    /** The notes linked to a page, the last changed first. */
+    @Query("SELECT f.* FROM free_notes f JOIN note_links l ON l.noteId = f.id WHERE l.kind = :kind AND l.targetId = :targetId ORDER BY f.updatedAt DESC, f.id")
+    fun observeLinkedTo(kind: String, targetId: String): Flow<List<FreeNoteEntity>>
+
+    /** The notes a word was added to the learner's cards from, the first one first. */
+    @Query("SELECT f.* FROM free_notes f JOIN note_words w ON w.noteId = f.id WHERE w.entryId = :entryId ORDER BY w.addedAt, f.id")
+    fun observeWithWord(entryId: String): Flow<List<FreeNoteEntity>>
+
+    /**
+     * The notes of [kind] that keep [title] from a page. Besides its own [id], a note goes by what it
+     * keeps: the page's ID may have been renamed since.
+     */
+    @Query(
+        "SELECT id FROM free_notes WHERE id = :id OR (kind = :kind AND title = :title AND id IN " +
+            "(SELECT noteId FROM note_links WHERE kind = :linkKind AND targetId = :targetId))",
+    )
+    fun observeKept(id: String, kind: String, title: String, linkKind: String, targetId: String): Flow<List<String>>
+
     @Query("SELECT * FROM free_notes ORDER BY id")
     suspend fun all(): List<FreeNoteEntity>
 
@@ -91,6 +113,9 @@ interface FreeNoteDao {
     // In the order they were added.
     @Query("SELECT * FROM note_links ORDER BY rowid")
     suspend fun links(): List<NoteLinkEntity>
+
+    @Query("SELECT * FROM note_links WHERE noteId = :noteId ORDER BY rowid")
+    fun observeLinks(noteId: String): Flow<List<NoteLinkEntity>>
 
     @Query("SELECT * FROM note_links WHERE noteId IN (:ids) ORDER BY rowid")
     suspend fun linksOf(ids: List<String>): List<NoteLinkEntity>
@@ -117,6 +142,9 @@ interface FreeNoteDao {
 
     @Query("SELECT * FROM note_words ORDER BY rowid")
     suspend fun words(): List<NoteWordEntity>
+
+    @Query("SELECT entryId FROM note_words WHERE noteId = :noteId ORDER BY rowid")
+    fun observeWords(noteId: String): Flow<List<String>>
 
     @Query("SELECT * FROM note_words WHERE noteId IN (:ids) ORDER BY rowid")
     suspend fun wordsOf(ids: List<String>): List<NoteWordEntity>

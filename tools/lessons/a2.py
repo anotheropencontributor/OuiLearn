@@ -7,7 +7,7 @@ LESSONS = [
         "Parler de son week-end au passé composé.",
         "The passé composé is the everyday past tense: « avoir » in the present + a past participle. -er verbs end in -é (j'ai mangé), "
         "many -ir verbs in -i (j'ai fini), and common irregular ones are worth learning by heart: fait, vu, pris, bu, lu, eu, été.",
-        "#fin-de-semaine faire voir manger regarder lire samedi ami finir ménage",
+        "#week-end #fin-de-semaine faire voir manger regarder lire samedi ami finir ménage",
         [
             ("Qu'est-ce que tu as fait ce week-end ?", "What did you do this weekend?"),
             ("J'ai vu un film au cinéma.", "I saw a film at the cinema."),

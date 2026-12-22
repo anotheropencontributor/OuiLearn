@@ -15,7 +15,7 @@ import XCTest
 @testable import OuiLearn
 
 /**
- * The file the app leaves the Today widget, read back the way the widget reads it: a week of study
+ * The file the app leaves the Today widget, read back the way the widget reads it: nine study
  * days with their words once the app is set up, and only the line that asks to open it before.
  */
 final class WidgetTests: XCTestCase {
@@ -31,11 +31,11 @@ final class WidgetTests: XCTestCase {
         return snapshot
     }
 
-    func testAWeekOfDaysIsWrittenOnceTheAppIsSetUp() throws {
+    func testTheComingDaysAreWrittenOnceTheAppIsSetUp() throws {
         let snapshot = try XCTUnwrap(written(setUp: true))
         XCTAssertNil(snapshot.setup)
         XCTAssertFalse(snapshot.study.isEmpty)
-        XCTAssertEqual(snapshot.days.count, 7)
+        XCTAssertEqual(snapshot.days.count, 9)
         let now = Date().timeIntervalSince1970
         XCTAssertLessThanOrEqual(snapshot.days[0].from, now)
         XCTAssertGreaterThan(snapshot.days[1].from, now)

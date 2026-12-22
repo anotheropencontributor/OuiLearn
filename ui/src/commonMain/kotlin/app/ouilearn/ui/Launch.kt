@@ -11,11 +11,19 @@
 
 package app.ouilearn.ui
 
+import app.ouilearn.core.routine.RoutineCode
+
 /**
  * Where the app was asked to open: a word selected or shared in another app, a launcher shortcut,
  * the widget, or on the desktop the menu bar and the tray.
  */
 sealed interface Launch {
+    /**
+     * The app as it was left, or Today: what the widget and a reminder open. It says only that the learner
+     * came for that, so nothing else may open over it.
+     */
+    data object Today : Launch
+
     data class LookUp(val text: String) : Launch
     data object Study : Launch
     data object Gender : Launch
@@ -29,10 +37,18 @@ sealed interface Launch {
 
     data object About : Launch
 
+    /** Text shared from another app that is too long to look up, for a note. */
+    data class Keep(val text: String) : Launch
+
+    /** A routine in a text shared from another app, by its code. */
+    data class Routine(val code: String) : Launch
+
     /** The list of keyboard shortcuts. */
     data object Shortcuts : Launch
 
     companion object {
+        /** On the widget's and a reminder's own intent, which otherwise opens the app as its icon does. */
+        const val EXTRA_TODAY = "app.ouilearn.extra.TODAY"
         const val ACTION_STUDY = "app.ouilearn.action.STUDY"
         const val ACTION_GENDER = "app.ouilearn.action.GENDER"
         const val ACTION_SEARCH = "app.ouilearn.action.SEARCH"
@@ -42,9 +58,23 @@ sealed interface Launch {
 
         /** What to open for [text] selected or shared in another app: a search for it, or an empty one. */
         fun lookUp(text: CharSequence?): Launch {
+            RoutineCode.find(text?.toString().orEmpty())?.let { return Routine(it) }
             val cleaned = clean(text?.toString().orEmpty())
             return if (cleaned.isEmpty()) Search else LookUp(cleaned)
         }
+
+        /**
+         * What to open for [text] shared from another app: a short line is looked up, and anything longer
+         * can be kept as a note. A routine in it opens as one. An app that shares a text often puts its address under it, which goes.
+         */
+        fun shared(text: CharSequence?): Launch {
+            RoutineCode.find(text?.toString().orEmpty())?.let { return Routine(it) }
+            val whole = text?.toString().orEmpty().replace("\r\n", "\n").replace('\r', '\n').trim()
+            val kept = if (LINK.matches(whole.substringAfterLast('\n').trim())) whole.substringBeforeLast('\n', "").trim() else whole
+            return if ('\n' in kept || kept.length > MAX_LOOKUP) Keep(kept) else lookUp(kept)
+        }
+
+        private val LINK = Regex("\\S+://\\S+")
 
         /**
          * Trims a selection to something worth searching for: one line, no surrounding quotes or

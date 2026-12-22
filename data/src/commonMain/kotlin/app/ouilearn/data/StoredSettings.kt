@@ -133,12 +133,21 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
         stored.mapNotNull { it.toIntOrNull() }.ifEmpty { null }?.let { copy(reminderTimes = it) } ?: this
     },
     text("routine", { routine.encode() }) { copy(routine = Routine.decode(it)) },
+    text("saved_routines", { Routine.encodeAll(savedRoutines) }) { copy(savedRoutines = Routine.decodeAll(it)) },
     names("decks", { decks }) { stored -> if (stored.isEmpty()) this else copy(decks = stored) },
     names("topics", { topics }) { copy(topics = it) },
     text("trainer_results", { TrainerResults.encode(trainerResults) }) { copy(trainerResults = TrainerResults.decode(it)) },
     // As one text, since a set of names has no order.
     text("today_tiles", { todayTiles.joinToString(",") }) { copy(todayTiles = it.split(',')) },
     flag("first_days", { firstDays }) { copy(firstDays = it) },
+    flag("moved_seen", { movedSeen }) { copy(movedSeen = it) },
+    // Unset until someone from before it existed has said what they want.
+    flag("new_wait_after_break", { newWaitAfterBreak }) { copy(newWaitAfterBreak = it) },
+    // In backups too: it belongs to the reviews in them, which a restore puts back.
+    StoredSetting(longPreferencesKey("after_break"), String::toLongOrNull, { afterBreak }) { copy(afterBreak = it) },
+    StoredSetting(longPreferencesKey("new_words_back"), String::toLongOrNull, { newWordsBack }) { copy(newWordsBack = it) },
+    StoredSetting(longPreferencesKey("new_words_later"), String::toLongOrNull, { newWordsLater }) { copy(newWordsLater = it) },
+    flag("notes_tile_offered", { notesTileOffered }) { copy(notesTileOffered = it) },
 )
 
 /** What belongs to this device rather than to the learner, so a backup leaves it out and a restore keeps it. */

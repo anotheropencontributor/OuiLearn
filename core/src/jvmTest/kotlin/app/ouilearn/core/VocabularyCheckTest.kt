@@ -13,7 +13,9 @@ package app.ouilearn.core
 
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.placement.CheckWord
+import app.ouilearn.core.placement.FirstWords
 import app.ouilearn.core.placement.VocabularyCheck
 import java.io.File
 import kotlin.random.Random
@@ -32,64 +34,72 @@ class VocabularyCheckTest {
     fun theBundledListHasEnoughOfEveryLevel() {
         val ids = DeckParser.parse(File(deckDir, "frequency.json").readText()).entries.map { it.id }.toSet()
         Level.entries.forEach { level ->
-            assertTrue(file.words.count { it.level == level } >= VocabularyCheck.PER_LEVEL, "$level has too few words")
+            assertTrue(file.words.count { it.level == level } >= VocabularyCheck.WORDS_A_PAGE, "$level has too few words")
         }
         file.words.forEach { assertTrue(it.id in ids, "${it.id} is not in the frequency deck") }
     }
 
     @Test
-    fun aCheckAsksEightWordsALevelEasiestFirst() {
-        val items = VocabularyCheck.pick(file, Random(7))
-        assertEquals(Level.entries.size * VocabularyCheck.PER_LEVEL, items.size)
-        assertEquals(items.size, items.map { it.term }.toSet().size)
-        assertEquals(items.map { it.level }.sorted(), items.map { it.level })
-        Level.entries.forEach { level -> assertEquals(VocabularyCheck.PER_LEVEL, items.count { it.level == level }) }
+    fun theFirstWordOfEachLevelHasAnExampleAndNoRegion() {
+        val entries = listOf("core", "frequency").flatMap { DeckParser.parse(File(deckDir, "$it.json").readText()).entries }.associateBy { it.id }
+        Level.entries.forEach { level ->
+            val entry = entries.getValue(FirstWords.id(level))
+            assertEquals(level, entry.level)
+            assertTrue(entry.examples.isNotEmpty() && entry.region == Region.All, entry.term)
+        }
     }
 
-    private fun answers(knows: (CheckWord) -> Boolean) = VocabularyCheck.pick(file, Random(3)).map { it to knows(it) }
+    @Test
+    fun aCheckIsThreePagesOfSixWordsEasiestFirst() {
+        val pages = VocabularyCheck.pages(file, Random(7))
+        assertEquals(listOf(6, 6, 6), pages.map { it.size })
+        val words = pages.flatten()
+        assertEquals(words.size, words.map { it.term }.toSet().size)
+        assertEquals(words.map { it.level }.sorted(), words.map { it.level })
+        assertEquals(mapOf(Level.A1 to 6, Level.A2 to 3, Level.B1 to 3, Level.B2 to 3, Level.C1 to 3), words.groupingBy { it.level }.eachCount())
+    }
+
+    @Test
+    fun itStartsWithTwoWordsABeginnerMayKnowThatDoNotCount() {
+        assertEquals(VocabularyCheck.OPENERS, pages.first().take(2))
+        val core = DeckParser.parse(File(deckDir, "core.json").readText()).entries.associate { it.id to it.term }
+        VocabularyCheck.OPENERS.forEach { assertEquals(it.term, core[it.id]) }
+        val first = pages.first().drop(2)
+        assertEquals(Level.A1 to 1, check { it in VocabularyCheck.OPENERS })
+        assertEquals(Level.A1 to 1, check { it in VocabularyCheck.OPENERS || it in first.take(2) })
+        assertEquals(Level.A2 to 2, check { it in first.take(3) })
+    }
+
+    private val pages = VocabularyCheck.pages(file, Random(3))
+
+    /** Goes through the pages as setup does, and gives the level with the number of pages it took. */
+    private fun check(knows: (CheckWord) -> Boolean): Pair<Level, Int> {
+        pages.indices.forEach { i ->
+            val asked = pages.take(i + 1).flatten()
+            VocabularyCheck.settled(asked, asked.filter(knows).map { it.id }.toSet())?.let { return it to i + 1 }
+        }
+        return Level.C2 to pages.size
+    }
 
     @Test
     fun theSuggestionIsTheFirstLevelMostlyUnknown() {
-        assertEquals(Level.B1, VocabularyCheck.result(answers { it.level <= Level.A2 }))
-        assertEquals(Level.C2, VocabularyCheck.result(answers { true }))
-        assertEquals(Level.A1, VocabularyCheck.result(answers { false }))
+        assertEquals(Level.B1 to 2, check { it.level <= Level.A2 })
+        assertEquals(Level.C1 to 3, check { it.level <= Level.B2 })
+        assertEquals(Level.C2 to 3, check { true })
+        // Harder words known by chance don't hide an easier level that isn't.
+        assertEquals(Level.A2 to 2, check { it.level != Level.A2 })
+    }
 
-        // Five A2 words out of eight is under 70 %, six is over.
-        val items = VocabularyCheck.pick(file, Random(5))
+    @Test
+    fun aBeginnerIsDoneAfterOnePage() = assertEquals(Level.A1 to 1, check { false })
+
+    @Test
+    fun twoWordsOfThreeAreEnough() {
         fun knowingA2(n: Int): Level {
-            val a2 = items.filter { it.level == Level.A2 }.take(n).toSet()
-            return VocabularyCheck.result(items.map { it to (it.level == Level.A1 || it in a2) })
+            val a2 = pages[1].filter { it.level == Level.A2 }.take(n)
+            return check { it.level == Level.A1 || it in a2 }.first
         }
-        assertEquals(Level.A2, knowingA2(5))
-        assertEquals(Level.B1, knowingA2(6))
-    }
-
-    @Test
-    fun theCheckStopsOnceTheLevelIsSettled() {
-        val items = VocabularyCheck.pick(file, Random(9))
-        // A beginner: two unknown A1 words leave room for 70 %, the third doesn't.
-        assertEquals(null, VocabularyCheck.settled(items, listOf(false, false)))
-        assertEquals(Level.A1, VocabularyCheck.settled(items, listOf(false, false, false)))
-        // Knowing A1, then three unknown A2 words: A2, after 11 words rather than 48.
-        val a1 = List(VocabularyCheck.PER_LEVEL) { true }
-        assertEquals(null, VocabularyCheck.settled(items, a1))
-        assertEquals(null, VocabularyCheck.settled(items, a1 + listOf(false, true, false)))
-        assertEquals(Level.A2, VocabularyCheck.settled(items, a1 + listOf(false, true, false, false)))
-        // Every answer given: the usual result.
-        assertEquals(Level.C2, VocabularyCheck.settled(items, List(items.size) { true }))
-        // What settles early is what the full check would say.
-        val known = a1 + listOf(false, false, false)
-        val full = known + List(items.size - known.size) { true }
-        assertEquals(VocabularyCheck.result(items.zip(full)), VocabularyCheck.settled(items, known))
-    }
-
-    @Test
-    fun aLevelMissedOnItsLastWordEndsTheCheckThere() {
-        val items = VocabularyCheck.pick(file, Random(9))
-        // Five A1 words known and the last three not: 5 of 8 is under 70 %, so A1 is the answer at once.
-        val a1 = List(5) { true } + List(3) { false }
-        assertEquals(Level.A1, VocabularyCheck.settled(items, a1))
-        // Not A2 once three A2 words are unknown too.
-        assertEquals(Level.A1, VocabularyCheck.settled(items, a1 + listOf(false, false, false)))
+        assertEquals(Level.A2, knowingA2(1))
+        assertEquals(Level.B1, knowingA2(2))
     }
 }

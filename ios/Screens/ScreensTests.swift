@@ -24,45 +24,42 @@ final class ScreensTests: XCTestCase {
         continueAfterFailure = true
     }
 
-    /** Setup from a fresh install, step by step, then every page of the tour that follows it. */
+    /** Setup from a fresh install, page by page, to Today. */
     func testSetup() {
         app.launchArguments = ["-freshStart"]
         app.launch()
-        XCTAssertTrue(appears(button("Set up"), within: 60), "setup shows")
+        XCTAssertTrue(appears(button("Continue"), within: 60), "setup shows")
         sleep(2)
         shoot("setup-welcome")
         // Choosing a language redraws setup in place, and choosing the first one brings it back.
         // On a busy simulator the first tap can land before setup takes touches, so it is tried twice.
         press("Français (France)")
-        if !button("Configurer").waitForExistence(timeout: 15) {
+        if !button("Continuer").waitForExistence(timeout: 15) {
             print("LAYOUTNOTE setup was still English after the tap on Français (France); tapping again")
             press("Français (France)")
         }
-        XCTAssertTrue(button("Configurer").waitForExistence(timeout: 15), "setup turns French in place")
+        XCTAssertTrue(button("Continuer").waitForExistence(timeout: 15), "setup turns French in place")
         shoot("setup-welcome-fr")
         press("English")
-        XCTAssertTrue(button("Set up").waitForExistence(timeout: 10), "setup turns English again")
-        press("Set up")
-        shoot("setup-french")
-        press("Next")
-        shoot("setup-plan")
-        if tap(labelStartingWith: "Customi") {
-            shoot("setup-customise")
-        }
-        press("Start")
-
-        for page in 1...8 {
-            let done = button("Get started")
-            XCTAssertTrue(done.exists || button("Next").waitForExistence(timeout: 10), "the tour shows")
-            shoot("tour\(page)")
-            if done.exists {
-                done.tap()
-                break
-            }
+        XCTAssertTrue(button("Continue").waitForExistence(timeout: 10), "setup turns English again")
+        press("Continue")
+        shoot("setup-level")
+        if tap(labelStartingWith: "Not sure?") {
+            shoot("setup-check")
             press("Next")
         }
+        press("Learn my first word")
+        // The cards are put in place while setup is open, which can take a while on a first start.
+        XCTAssertTrue(appears(button("Show answer"), within: 120), "the first word shows")
+        shoot("setup-word")
+        press("Show answer")
+        shoot("setup-word-answer")
+        XCTAssertTrue(tap(labelStartingWith: "Good"), "the answer can be given")
+        XCTAssertTrue(button("Go to Today").waitForExistence(timeout: 20), "the pace follows the word")
+        shoot("setup-pace")
+        press("Go to Today")
         sleep(2)
-        shoot("after-tour")
+        shoot("after-setup")
     }
 
     func testTabs() {
@@ -74,7 +71,7 @@ final class ScreensTests: XCTestCase {
         shoot("today")
 
         // A page pushed on Today's stack, then back with the bar's back button.
-        if tap(labelStartingWith: "Topics") {
+        if tap(labelStartingWith: "Short text") {
             shoot("pushed")
             app.navigationBars.buttons.firstMatch.tap()
             sleep(2)
@@ -100,10 +97,9 @@ final class ScreensTests: XCTestCase {
             app.navigationBars.buttons.firstMatch.tap()
             sleep(2)
         }
-        // A phrase trainer, which also opens over the tabs.
-        if tap(labelStartingWith: "Expressions and idioms") {
-            sleep(2)
-            shoot("phrases")
+        // A trainer, which also opens over the tabs.
+        if tap(labelStartingWith: "Le or la?") {
+            shoot("trainer")
             app.navigationBars.buttons.firstMatch.tap()
             sleep(2)
         }
@@ -136,6 +132,13 @@ final class ScreensTests: XCTestCase {
                 if tap(labelStartingWith: "Reading") { openReading("Parure", title: "La Parure") }
                 openNextLesson()
             }
+        }
+
+        // The learner's notes, which Browse lists above the word lists.
+        if tap(labelStartingWith: "My notes") {
+            shoot("notes")
+            app.navigationBars.buttons.firstMatch.tap()
+            sleep(2)
         }
 
         // Browse is the last tab, and its word list a page of its own. A scroll that starts on a word
@@ -254,7 +257,14 @@ final class ScreensTests: XCTestCase {
 
     private func openReading(_ words: String, title: String) {
         // The list's search opens the one search, whose field is in the bar.
-        guard tap(labelStartingWith: "Search") else { return }
+        for _ in 0..<10 where listSearch == nil { sleep(1) }
+        guard let search = listSearch else {
+            print("LAYOUTNOTE no search on the list of texts")
+            return
+        }
+        search.tap()
+        sleep(3)
+        defer { leaveSearch() }
         let field = app.searchFields.firstMatch
         guard field.waitForExistence(timeout: 5) else {
             print("LAYOUTNOTE no search field for the texts")
@@ -269,6 +279,8 @@ final class ScreensTests: XCTestCase {
         // Return puts the keyboard away, so the texts found show.
         app.typeText("\n")
         sleep(2)
+        // The first search reads every text and lesson, which takes a while on a busy simulator.
+        waitWhileLoading()
         let card = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS %@ AND elementType != %d", title, XCUIElement.ElementType.searchField.rawValue))
             .firstMatch
@@ -294,9 +306,32 @@ final class ScreensTests: XCTestCase {
         } else {
             print("LAYOUTNOTE no translation button")
         }
-        // Back to the search, and from there to the list.
-        for _ in 0..<2 {
-            app.navigationBars.buttons.firstMatch.tap()
+    }
+
+    /**
+     * The search over the list of texts. The tab bar's last button and the back button of a page
+     * opened from the search have the same name, so only a button under the bar and in the upper half counts.
+     */
+    private var listSearch: XCUIElement? {
+        let bar = app.navigationBars.firstMatch
+        let top = bar.exists ? bar.frame.maxY : 0
+        return app.buttons.matching(NSPredicate(format: "label == %@", "Search")).allElementsBoundByIndex
+            .first { $0.frame.minY >= top && $0.frame.midY < app.frame.midY }
+    }
+
+    /**
+     * Goes back to the list of texts, from the search or from a text opened there. While a search has
+     * words in it, its close button can stand in for the bar's back button.
+     */
+    private func leaveSearch() {
+        let close = app.buttons.matching(NSPredicate(format: "label ==[c] %@ OR label ==[c] %@", "close", "cancel")).firstMatch
+        for _ in 0..<4 where listSearch == nil {
+            let back = app.navigationBars.buttons.firstMatch
+            if close.exists {
+                close.tap()
+            } else if back.exists {
+                back.tap()
+            }
             sleep(2)
         }
     }
@@ -345,8 +380,9 @@ final class ScreensTests: XCTestCase {
         return practice.exists
     }
 
+    /** The button labelled [label], or [label] and its key: the simulator can count a keyboard as attached. */
     private func button(_ label: String) -> XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch
+        app.buttons.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", label, label + ", ")).firstMatch
     }
 
     /** Taps the button labelled [label] and waits for the screen to settle. */

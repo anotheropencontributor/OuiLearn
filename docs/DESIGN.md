@@ -31,6 +31,14 @@ FSRS-6 is the scheduler used by modern Anki. It is well documented and openly li
 
 New cards a day and the maximum of reviews keep the workload steady. Every new card adds reviews for weeks, and a learner who starts too many stops coming back. So the limits hold by themselves, and the day's cards have an end. A learner with time left can still go on, a few cards at a time: each tap adds five new words, or twenty of the reviews the maximum held back. They come from the same queue in the same order. Nothing is stored, and the next day starts from the usual limits. The button says what it adds and that new words mean more reviews later. New cards never continue on their own, and they stay paused while reviews are held back.
 
+### After a break
+
+Someone who comes back after two weeks finds a pile of reviews, and a pile is a reason to leave again. So Today says **Good to see you again** and offers as many cards as the daily goal, with **Study all** under it for those who want everything. The cards most likely to be remembered come first. They are the quickest to answer and gain the most from a review now, and the ones already forgotten lose little by waiting. The streak that ended isn't mentioned.
+
+New words wait until the pile is down to the daily goal, since each one would add to it. That changes what some learners are used to, so anyone who had the app before is asked first, on the day it would matter.
+
+A large pile can take months to clear, and someone who only reviews old words for that long stops learning. So after two weeks the app asks whether a few new words a day should come back. It asks instead of deciding, and **Not yet** is as good an answer. On any day, waiting or not, new words are one tap away beside **Study**.
+
 A session never ends on a bare countdown. When the only cards left are in a learning step of a few minutes, the screen says so. It offers to go through them now, to take a few more cards while they wait, or to stop. Today counts only the cards that can be answered at once.
 
 ### Cards marked I know it or Not sure
@@ -71,13 +79,15 @@ Today answers three questions in order: what to study, what to do after that, an
 
 **Next for you** names one thing, not a list, so nobody has to choose before they start. An unfinished text or lesson comes first, then the lesson or text that fits. **Something else** offers three others, and the one picked stays until the study day ends. Something that has been read or done leaves the page at once.
 
-The practice tiles are the learner's to arrange, since they know best which exercises they come back to. A tile held for a moment, or **Edit**, lets them be dragged, taken off, or added. The same is possible with a keyboard and a screen reader. Until a learner changes them, the tiles follow their level.
+**Your routine** stands right under the cards, for everyone, since a plan nobody sees isn't followed. Until it has steps of its own, one line says that it is only flashcards, with **Add** beside it. Steps left today take the place of **Next for you**: the learner has already chosen what comes next. Only a question the app has to ask goes before them.
 
-A new learner sees less. For the first six study days, or until they have done ten things, a very short text, **Le or la?**, and Topics stand in place of the tiles. A wide window has room for more of the text, and from the second day it lists the learner's words so far.
+The practice tiles are the learner's to arrange, since they know best which exercises they come back to. On a computer or a tablet they grow into the room the day's cards and the next step leave, so the page fills the window. A tile held for a moment, or **Edit**, lets them be dragged, taken off, or added. The same is possible with a keyboard and a screen reader. Until a learner changes them, the tiles follow their level.
+
+A new learner sees less. For the first six study days, or until they have done ten things, a very short text, **Le or la?**, and Topics stand in place of the tiles. A phone with room for them adds Conjugation, and a small one shows only the first two. If **Next for you** is a text already, a phone offers Expressions instead of a second one. A wide window has room for more of the text, and from the second day it lists the learner's words so far.
 
 Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, so the end of the day's cards is never a closed door.
 
-The page fits on a phone of regular size without scrolling. On a small phone or with large text it scrolls, and a fade at the bottom shows that there is more.
+The page fits on a phone of regular size without scrolling. To leave room for that and for the routine, a phone puts the words **Next for you** in the panel's first line and leaves out the line about the text or lesson. On a small phone or with large text the page scrolls, and a fade at the bottom shows that there is more.
 
 ### Topic focus
 
@@ -162,7 +172,11 @@ Features that have settings or need a sentence of explanation get a small (i) ne
 
 ### Picking easier words from a list
 
-Sorting easier words one by one works well for a few dozen, but a B2 learner can have hundreds below their level. **Pick from a list** shows them all at once, with search and level filters, so the learner can tick the ones they know (or want) and act on them together. Today has one row for them, **Easier words**, which opens the one-by-one sorting. The list is a button at the top of that screen, and both share one Undo.
+Sorting easier words one by one works well for a few dozen, but a B2 learner can have hundreds below their level. **Pick from a list** shows them all at once, with search and level filters, so the learner can tick the ones they know (or want) and act on them together. Today has one row for them, **Easier words**, which opens the one-by-one sorting. The list is a button at the top of that screen, and both share one Undo. A screen reader hears a word's meaning and level with its box, so nobody has to open a word to know which one they tick.
+
+### Making a card
+
+A learner who meets a word wants it in their cards before they forget it. So the form asks for the French and the English, and keeps the rest under **More details**. The gender stays in sight for a noun, because without it the app can't ask le or la. Someone who types « une valise » has already given it, and finds it picked. A wide window has room for the whole form, so the rest stands in a second column, already open.
 
 ### Appearance
 
@@ -170,7 +184,7 @@ The look aims to be quiet and easy to read, closer to a notebook than a dashboar
 
 Related things sit together in panels on a slightly darker ground, with no outlines or shadows. **Higher contrast** gives every panel and every pale filled button an outline. Lists are rows with a chevron and a thin line between them. The choice between reviews and new cards is made on the study screen, in its ⋮ menu on a phone and as a switch on wider screens. Icons are plain, with no tinted discs, and there are no decorative illustrations or emoji outside the picture of progress to share. Charts use colour only to tell stages apart, and say what they show to screen readers.
 
-Any area that scrolls shows a soft fade at the bottom while there is more below, so nothing is missed on a small phone. On a phone or a tablet a down arrow stands on it. On a computer the scroll bar does that job: it shows for a moment when a page opens, while the page scrolls, and when the mouse comes near it. With **Higher contrast** it stays. The cue stays hidden when the content fits or is only a little too tall. The arrow steps aside while a page's Start button is under it, and the fade stays. Today shows the fade alone, since its page already runs on visibly under the floating tabs. `check_repo.py` fails if a scrolling screen or dialog doesn't use the shared `ScrollCueBox` or `LazyScrollCueBox`, unless a `// scroll-cue:` comment says why it needs none.
+Any area that scrolls shows a soft fade at the bottom while there is more below, so nothing is missed on a small phone. On a phone or a tablet a down arrow stands on it. On a computer the scroll bar does that job: it shows for a moment when a page opens, while the page scrolls, and when the mouse comes near it. With **Higher contrast** it stays. The cue stays hidden when the content fits or is only a little too tall. The arrow steps aside while a page's Start button is under it, and the fade stays. Today shows the fade alone. It ends in the page's own colour just above the floating tabs, so that it is seen in full, and it shows as soon as anything is hidden under them. `check_repo.py` fails if a scrolling screen or dialog doesn't use the shared `ScrollCueBox` or `LazyScrollCueBox`, unless a `// scroll-cue:` comment says why it needs none.
 
 Everything that affects reading can be adjusted: theme, pure black, higher contrast, app text size, card text size, and font.
 
@@ -214,7 +228,7 @@ With a keyboard attached, the common actions have keys: search, the five tabs, s
 
 Screens move the way they are arranged. A screen you open slides in from the right on a spring and slides back out when you leave. The tabs, setup steps, and tour pages slide towards the side they sit on. The same layout makes sideways swipes predictable. On a tab, a swipe moves to the next tab, and the Learn tab's own three tabs come first. On a page you came to from somewhere, a swipe to the right goes back. Once a question is answered, a swipe to the left is the same as Next. A swipe never answers or grades anything and never leaves a round of exercises half done. Swiping can be turned off.
 
-Vibration and sound mark only what the learner did: a right or wrong answer, a grade, a word sorted, a tab changed (vibration only), a finished lesson, and the daily goal. The sounds are three short, soft mallet notes made for the app, rising for a right answer and resolving for a finished lesson or goal. There is no sound for a wrong answer or for moving around the app. Sounds are on by default and can be turned off in setup or Settings. They have their own volume and stay silent when the phone is on silent or vibrate. Confetti is kept for the daily goal, a new best streak, and a lesson finished with stars, and it has its own switch.
+Vibration and sound mark only what the learner did: a right or wrong answer, a grade, a word sorted, a tab changed (vibration only), a finished lesson, and the daily goal. The sounds are three short, soft mallet notes made for the app, rising for a right answer and resolving for a finished lesson or goal. There is no sound for a wrong answer or for moving around the app. Sounds are on by default and can be turned off in Settings. They have their own volume and stay silent when the phone is on silent or vibrate. Confetti is kept for the daily goal, a new best streak, and a lesson finished with stars, and it has its own switch.
 
 ### Looking up a word from another app
 
@@ -222,23 +236,26 @@ Selecting a word in any app and choosing OuiLearn (or sharing it) opens the app'
 
 ### Interface language
 
-The interface is in English, France French, or Québec French. The language is picked on the first page of setup, or in Settings. That page greets in both languages (Bienvenue, with Welcome under it) and names the choice in both, as the interface language. The three are offered by name, with the one that matches the device selected, and that choice keeps following the device. Under the language, the first page has the theme (follow the system, light, or dark) and the colour set. The look is often the first thing people want to change, for instance a light app on a computer set to dark. The rest of the look is under **Change appearance**, which starts with the colours too. Changing the language redraws the app in place, without restarting the screen.
+The interface is in English, France French, or Québec French. The language is picked on the first page of setup, or in Settings. That page starts with Bienvenue in every language and names the choice in both, as the interface language. The three are offered by name, with the one that matches the device selected, and that choice keeps following the device. The theme and the English spelling follow the device too. A line under the button says so, and that these and the colours can be changed in Settings. Changing the language redraws the app in place, without restarting the screen.
 
 Card meanings and explanations stay in English in every interface language, on purpose. The app is for English speakers, and a gloss in French would teach nothing at the levels where it matters. Topic and situation titles have French versions because they are part of the navigation. Another interface language needs its strings and one line of code ([MAINTAINING.md](../MAINTAINING.md#adding-an-interface-language)).
 
 ### Setup and the tour
 
-The first launch opens with the interface language, a line on what the app does, and two points on how it works. Setup then has two short pages and an optional third:
+Setup asks only what the first word needs, then teaches it:
 
-- Your French: region and level
-- Plan: new cards a day, a reminder, checking the easier words, and the app's look
-- Customise more (optional): topics, what goes into the flashcards, card direction, answer style, reading aloud, and sounds
+1. The interface language and the French to learn. **I have a backup** brings back earlier progress and skips the rest.
+2. The level, in five plain descriptions. **Not sure? Check with a few words** shows up to three pages of six words, from the easiest up. The learner picks the ones they could use in a sentence. The first two are « bonjour » and « merci », which don't count, so that a beginner doesn't start with six strange words. The suggestion is the first level where they know fewer than two words in three, and the check stops once that is clear.
+3. One word: « bonjour » for a beginner, and a word of their own level for anyone else, chosen by hand to be useful and polite. A tip on the front says to try to recall the meaning first. A tip on the back says what the four answers do. Under the word are only its meaning and one example; the rest of a card's back comes with the next cards. The answer is saved as a real review.
+4. How much to study a day, and whether to have a reminder. The device asks about notifications only when the reminder is turned on.
 
-Each choice has a default, and the whole setup can be skipped. Setup keeps reading short. Each level is described in a few plain words on one line. Longer explanations, such as what the CEFR letters mean and how the two Frenches differ, sit behind an (i) after the question.
+A first word says more about how the app works than a page about it would, and it leaves the learner with something done. **Skip** is on every page until then. It opens Today with what was chosen so far and defaults for the rest: a beginner's level and a steady pace, with no reminder. Nothing is saved before the first answer or **Skip**, so someone who closes the app halfway starts again from the first page. Everything setup asks can be changed in Settings, and what it doesn't ask is there too: topics, what goes on the cards, answer style, sounds, and the look.
 
-A short self-check of six "I can…" statements, one per CEFR level, suggests a starting point. Beside it, an optional vocabulary check asks yes or no about up to 48 words, eight per level from the easiest up. It suggests the first level where the learner knows fewer than 70 % of them. It stops as soon as that level is clear, and Back undoes the last answer. Words that look like English or are slang are left out of the list, since they would measure something else.
+A tour of six pages follows the tabs in order: Today (with how to grade), Learn, Browse and marking cards, Progress and the routine, and Settings. On the desktop, a seventh covers the keyboard and mouse. It opens from Settings, and every page has a Skip button. Each page names its tab and shows the tab's icon, so a learner sees which one it is about.
 
-After setup, a tour of six pages follows the tabs in order: Today (with how to grade), Learn, Browse and marking cards, Progress and the routine, and Settings. On the desktop, a seventh covers the keyboard and mouse. The tour has a Skip button on every page and can be replayed from Settings. Each page names its tab and shows the tab's icon, so a learner sees which one it is about. Every answer maps to a normal setting and can be changed later in Settings or on the Topics screen. Nothing is locked in by the setup.
+### After an update that moves things
+
+People who used the app before 2.0.0 see a page once, **A few things have moved**, the first time they open Today themselves. It names what changed place, with a button to each. It also says that Progress counts words known, which can be fewer than before, gives both numbers when they differ, and says that nothing was removed. Someone who opened the app from the reminder, the widget, a shortcut, or a shared word gets what they opened it for first, and the page waits. It can be read again in Settings, under **Help and about**.
 
 ### Answer checking
 
@@ -258,17 +275,29 @@ A wrong article is called out as a gender mistake. A variant or synonym the card
 
 ### Regional forms
 
-A card shows the learner's own region first. When a word belongs to the other region, the card swaps in the variant that learner would use, preferring an everyday word used everywhere (*char* becomes *voiture* for a learner in France, not *bagnole*). Every form a learner can be shown carries its own gender, register, and region, because Québec *gaz* is masculine even though *essence* is feminine.
+A card is one word, and shows the same word to everyone. *Week-end* and *fin de semaine* are two words, so they are two cards, each labelled with its region and linked to the other on its page. The learner's own region comes first in new cards, and two words for one thing don't start on the same day, since a pair met together is hard to keep apart. *Oignon* and *ognon* are one word with two spellings, and so one card.
 
 ### Personal notes
 
-Any card, bundled or custom, can hold a note of the learner's own. Notes live in their own table, are shown on the back of the card, and go into backups. Deck updates never touch them.
+Any card, bundled or custom, can hold a note of the learner's own, shown on the back of the card. A learner also writes things that belong to no single word: a rule from a class, a question to ask, a sentence they heard. Those are free notes, and both kinds are in one list, since a learner looks for what they wrote and not for where they wrote it.
+
+The app is often used beside a class or a book, so a note opens next to the page it is about and stays open on the next one. The words in it work as they do everywhere else: put the cursor on one to see what it means and add it to the cards. Nothing opens over the text while it is written, and lines in English are left alone.
+
+A note is the one thing in the app that can't be made again by studying. It is saved with every letter, there is no Save button to forget, and whatever empties or deletes one can be undone. Updates of the decks and lessons never touch notes, and restoring a backup adds to them.
+
+Yellow is the colour of what the learner keeps: notes, the sentences they missed, and a verb or a phrase worth remembering. It is never a button or a warning.
 
 ### Progress and the picture to share
 
 Progress answers one question first: how many French words do I know? A word being learned already counts for something, so it shows on the bar in a paler colour. The words that keep slipping come next, with a way to practise them, since that is the one part of the page a learner can act on. Charts and the calendar interest some learners a lot and others not at all, so they have a page of their own.
 
 The app is a supplement to other ways of learning and doesn't assess anyone. So the picture a learner can share says what they did and never how well: new words, lessons, and texts, with no level, score, streak, or comparison. A quiet week shows the words the learner is keeping. The picture is the one decorated thing in the app, since it is meant for other people to look at. Nothing in the app suggests sharing it.
+
+### Sharing a routine
+
+A routine can go from one learner to another, or to a second device, as a message with a code at its end. The message says in words what the routine asks for, so it is of use to someone without the app, and any app that sends text can carry it. The code holds the name, steps, and days alone. Nothing comes back to whoever sent it, and the app says what the message holds before it is sent.
+
+A routine that arrives is shown before it changes anything. Using it leaves the level, the daily goal, new cards a day, the goals, and the streak as they were, and the routine it replaces is kept to go back to.
 
 ### No server
 

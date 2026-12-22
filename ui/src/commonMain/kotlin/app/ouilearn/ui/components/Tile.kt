@@ -11,7 +11,6 @@
 
 package app.ouilearn.ui.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -34,9 +33,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -49,7 +48,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.ouilearn.ui.theme.LocalAccents
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 
@@ -57,14 +55,12 @@ import app.ouilearn.ui.theme.Spacing
  * A place to go: an [icon], its [name], and one [line] about it, such as how far the learner is, which
  * [spoken] says in full to a screen reader. [progress], from 0 to 1, draws that as a bar as well.
  * [chosen] is a short label for a tile the learner has picked out, which gets the colour of a choice.
- * [notes] puts the icon on the yellow of a [NotePanel], for the tile that opens the learner's notes.
  */
 @Immutable
 data class Tile(
     val icon: ImageVector,
     val name: String,
     val line: String? = null,
-    val notes: Boolean = false,
     val spoken: String? = line,
     val progress: Float? = null,
     val chosen: String? = null,
@@ -171,6 +167,13 @@ internal val TILE_GAP = 10.dp
 private val TILE_ICON = 32.dp
 private val TILE_BAR = 4.dp
 
+/** Whether text is well above its usual size, by the app's setting or the device's. */
+@Composable
+internal fun largeText(): Boolean = with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() } > LARGE_LINE
+
+/** A line of a tile's name taller than this means large text. At the usual size it is 20 dp. */
+private val LARGE_LINE = 22.dp
+
 /** [bars] keeps the room of a bar in a tile without one, so that its line is level with those beside it. */
 @Composable
 private fun TileInGrid(tile: Tile, fit: TileFit, bars: Boolean, modifier: Modifier) {
@@ -192,13 +195,16 @@ private fun TileInGrid(tile: Tile, fit: TileFit, bars: Boolean, modifier: Modifi
                 modifier = Modifier.padding(top = Spacing.s),
             )
             Spacer(Modifier.weight(1f).heightIn(min = if (fit.nameLines == 1) 0.dp else 4.dp))
-            tile.line?.let { TileLine(tile, it, maxLines = if (fit.nameLines == 1) 2 else 1) }
+            tile.line?.let { TileLine(tile, it, maxLines = if (fit.nameLines == 1 && largeText()) 2 else 1) }
             if (bars) StartedBar(tile.progress, Modifier.padding(top = Spacing.s), chosen = tile.chosen != null)
         }
     }
 }
 
-/** [tile] with its icon at the top and its name at the bottom, however tall it is. The icon's own box adds to the room above it. */
+/**
+ * [tile] with its icon at the top and its name at the bottom, however tall it is, over the room of
+ * [lines] lines. The icon's own box adds to the room above it.
+ */
 @Composable
 internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l, lines: Int = 1) {
     Panel(tile.onClick, modifier.semantics { role = Role.Button }) {
@@ -206,7 +212,7 @@ internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l,
             TileIcon(tile)
             Column(Modifier.padding(top = Spacing.s)) {
                 Text(tile.name, style = MaterialTheme.typography.titleSmall, maxLines = 1)
-                tile.line?.let { TileLine(tile, it, maxLines = lines) }
+                tile.line?.let { TileLine(tile, it, maxLines = lines, minLines = lines) }
             }
         }
     }
@@ -216,8 +222,9 @@ internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l,
 @Composable
 internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boolean = true) {
     Panel(tile.onClick, modifier.fillMaxWidth().semantics { role = Role.Button }, open = tile.chosen != null) {
+        // Not `weight`: a page that scrolls has no height to share, and the tile would get none.
         Row(
-            Modifier.weight(1f).heightIn(min = 64.dp).padding(horizontal = Spacing.l, vertical = Spacing.m),
+            Modifier.fillMaxHeight().heightIn(min = 64.dp).padding(horizontal = Spacing.l, vertical = Spacing.m),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {
@@ -234,12 +241,13 @@ internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boole
 }
 
 @Composable
-private fun TileLine(tile: Tile, line: String, maxLines: Int) {
+private fun TileLine(tile: Tile, line: String, maxLines: Int, minLines: Int = 1) {
     Text(
         line,
         style = MaterialTheme.typography.bodySmall,
         color = if (tile.chosen != null) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = maxLines,
+        minLines = minLines,
         overflow = TextOverflow.Ellipsis,
         modifier = if (tile.spoken == line) Modifier else Modifier.semantics { contentDescription = tile.spoken.orEmpty() },
     )
@@ -267,12 +275,11 @@ fun StartedBar(progress: Float?, modifier: Modifier = Modifier, chosen: Boolean 
 
 @Composable
 private fun TileIcon(tile: Tile) {
-    val ground = if (tile.notes) Modifier.clip(MaterialTheme.shapes.small).background(LocalAccents.current.note) else Modifier
-    Box(ground.size(TILE_ICON), contentAlignment = if (tile.notes) Alignment.Center else Alignment.CenterStart) {
+    Box(Modifier.size(TILE_ICON), contentAlignment = Alignment.CenterStart) {
         Icon(
             tile.icon,
             contentDescription = null,
-            tint = if (tile.notes) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
+            tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(24.dp),
         )
     }

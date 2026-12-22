@@ -194,7 +194,7 @@ internal fun tourText(body: String): AnnotatedString = buildAnnotatedString {
 }
 
 /**
- * A short tour shown once after setup, and again from Settings. Every page can be skipped. Where
+ * A short tour of the tabs, opened from Settings. Every page can be skipped. Where
  * [tabAt] knows where a page's tab sits in the sidebar (in window coordinates), the card stands
  * beside it with a pointer, on the side away from the sidebar ([sidebarRight]); otherwise it is
  * docked near the bottom.

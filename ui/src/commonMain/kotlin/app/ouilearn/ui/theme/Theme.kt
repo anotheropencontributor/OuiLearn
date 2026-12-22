@@ -181,11 +181,11 @@ private fun ColorScheme.contrasted() = copy(
 
 /**
  * The app's own colours, beside Material's. [note] is the yellow a sentence or a verb worth keeping
- * stands on: never a button's colour or a warning's. [feminine] is the amber of feminine labels,
+ * stands on: never a button's colour or a warning's. [noteKey] is the letter keys on it and the mark on a word. [feminine] is the amber of feminine labels,
  * which red would make look like a miss.
  */
 @Immutable
-class Accents(val note: Color, val feminine: Color, val onFeminine: Color)
+class Accents(val note: Color, val noteKey: Color, val feminine: Color, val onFeminine: Color)
 
 /**
  * The [Accents] beside [scheme]. A warm colour set (Maple, Café au lait, Sunflower, and any such
@@ -195,9 +195,9 @@ fun accentsFor(scheme: ColorScheme): Accents {
     val warm = scheme.primary.hue() in WARM_HUES
     return when {
         scheme.surface.luminance() > 0.5f ->
-            if (warm) Accents(Color(0xFFF8E4A8), Color(0xFFFFC34A), Color(0xFF2B1C00)) else Accents(Color(0xFFFBF1D8), Color(0xFFFFE1A8), Color(0xFF2B1C00))
-        warm -> Accents(Color(0xFF3D3417), Color(0xFF8A6000), Color(0xFFFFF4E0))
-        else -> Accents(Color(0xFF2D281B), Color(0xFF5C4300), Color(0xFFFFDF9E))
+            if (warm) Accents(Color(0xFFF8E4A8), Color(0xFFECD07A), Color(0xFFFFC34A), Color(0xFF2B1C00)) else Accents(Color(0xFFFBF1D8), Color(0xFFF0E0A6), Color(0xFFFFE1A8), Color(0xFF2B1C00))
+        warm -> Accents(Color(0xFF3D3417), Color(0xFF5A4C22), Color(0xFF8A6000), Color(0xFFFFF4E0))
+        else -> Accents(Color(0xFF2D281B), Color(0xFF4A4126), Color(0xFF5C4300), Color(0xFFFFDF9E))
     }
 }
 

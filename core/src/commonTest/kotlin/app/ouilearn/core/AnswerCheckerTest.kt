@@ -55,54 +55,24 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Alternative, checker.checkFrench("s’éprendre", inLove, Region.France).verdict)
     }
 
+    /** « Prendre une cuite » is right French for « prendre une brosse », but it is another card's answer. */
     @Test
-    fun regionalFormUsesItsOwnGender() {
-        val essence = Entry(
+    fun aWordWithACardOfItsOwnIsAnotherWayToSayIt() {
+        val linked = inLove.copy(variants = listOf(Alternative("tomber en amour", region = Region.Quebec, card = "tomber-en-amour")))
+        assertEquals(Verdict.Alternative, checker.checkFrench("tomber en amour", linked, Region.Quebec).verdict)
+        assertEquals(Verdict.Alternative, checker.checkFrench("tomber en amour", linked, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("tomber amoureux", linked, Region.Quebec).verdict)
+    }
+
+    @Test
+    fun anotherFormOfTheWordHasItsOwnGender() {
+        val word = Entry(
             id = "essence", type = EntryType.Word, level = Level.B1, term = "essence", en = listOf("petrol"),
             gender = Gender.Feminine, variants = listOf(Alternative("gaz", Register.Neutral, Region.Quebec, gender = Gender.Masculine)),
         )
-        assertEquals("gaz", essence.termFor(Region.Quebec))
-        assertEquals(Gender.Masculine, essence.genderFor(Region.Quebec))
-        assertEquals(Gender.Feminine, essence.genderFor(Region.France))
-        assertEquals(Verdict.Correct, checker.checkFrench("le gaz", essence, Region.Quebec).verdict)
-        assertEquals(Verdict.WrongGender, checker.checkFrench("la gaz", essence, Region.Quebec).verdict)
-        assertEquals(Verdict.Correct, checker.checkFrench("l'essence", essence, Region.Quebec).verdict)
-    }
-
-    @Test
-    fun otherRegionWordFallsBackToTheCommonOne() {
-        val char = Entry(
-            id = "char", type = EntryType.Word, level = Level.B1, term = "char", en = listOf("car"),
-            gender = Gender.Masculine, region = Region.Quebec, register = Register.Informal,
-            variants = listOf(
-                Alternative("voiture", Register.Neutral, gender = Gender.Feminine),
-                Alternative("bagnole", Register.Informal, Region.France, gender = Gender.Feminine),
-            ),
-        )
-        assertEquals("voiture", char.termFor(Region.France))
-        assertEquals("char", char.termFor(Region.Quebec))
-    }
-
-    @Test
-    fun everydayWordIsNotSwappedForAFamiliarRegionalOne() {
-        val struggle = Entry(
-            id = "avoir-du-mal-a", type = EntryType.Construction, level = Level.B1, term = "avoir du mal à",
-            en = listOf("to struggle to"),
-            variants = listOf(Alternative("avoir de la misère à", Register.Informal, Region.Quebec)),
-        )
-        assertEquals("avoir du mal à", struggle.termFor(Region.Quebec))
-        assertEquals(Verdict.Correct, checker.checkFrench("avoir de la misère à", struggle, Region.Quebec).verdict)
-
-        // A familiar headword still gives way to the familiar word of the learner's region.
-        val fedUp = struggle.copy(
-            id = "en-avoir-marre", term = "en avoir marre", register = Register.Informal,
-            variants = listOf(Alternative("être tanné", Register.Informal, Region.Quebec)),
-        )
-        assertEquals("être tanné", fedUp.termFor(Region.Quebec))
-        // So does a word that belongs to the other region.
-        val lazy = fedUp.copy(id = "avoir-la-flemme", term = "avoir la flemme", region = Region.France,
-            variants = listOf(Alternative("ne pas avoir le goût", Register.Informal, Region.Quebec)))
-        assertEquals("ne pas avoir le goût", lazy.termFor(Region.Quebec))
+        assertEquals(Verdict.Correct, checker.checkFrench("le gaz", word, Region.Quebec).verdict)
+        assertEquals(Verdict.WrongGender, checker.checkFrench("la gaz", word, Region.Quebec).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("l'essence", word, Region.Quebec).verdict)
     }
 
     @Test
@@ -406,13 +376,11 @@ class AnswerCheckerTest {
 
     @Test
     fun nounsTakeUnOrUne() {
-        assertEquals("une oasis", Articles.withArticle(oasis, Region.France))
-        assertEquals(null, Articles.withArticle(inLove, Region.France))
-        assertEquals(null, Articles.withArticle(oasis.copy(gender = Gender.Both), Region.France))
-        assertEquals("des gens", Articles.withArticle(oasis.copy(term = "gens", gender = Gender.MasculinePlural, pos = "nom"), Region.France))
-        assertEquals(null, Articles.withArticle(oasis.copy(pos = "adjectif"), Region.France))
-        val essence = oasis.copy(term = "essence", variants = listOf(Alternative("gaz", Register.Neutral, Region.Quebec, gender = Gender.Masculine)), region = Region.France)
-        assertEquals("un gaz", Articles.withArticle(essence, Region.Quebec))
+        assertEquals("une oasis", Articles.withArticle(oasis))
+        assertEquals(null, Articles.withArticle(inLove))
+        assertEquals(null, Articles.withArticle(oasis.copy(gender = Gender.Both)))
+        assertEquals("des gens", Articles.withArticle(oasis.copy(term = "gens", gender = Gender.MasculinePlural, pos = "nom")))
+        assertEquals(null, Articles.withArticle(oasis.copy(pos = "adjectif")))
     }
 
     @Test
@@ -420,18 +388,18 @@ class AnswerCheckerTest {
         val senate = oasis.copy(id = "tp-senat", term = "Sénat", gender = Gender.Masculine)
         val assembly = oasis.copy(id = "tp-assemblee-nationale", term = "Assemblée nationale", gender = Gender.Feminine)
         val article = oasis.copy(id = "tp-49-3", term = "49.3", gender = Gender.Masculine)
-        assertEquals("le Sénat", Articles.withArticle(senate, Region.France))
-        assertEquals("l'Assemblée nationale", Articles.withArticle(assembly, Region.France))
-        assertEquals("le 49.3", Articles.withArticle(article, Region.France))
+        assertEquals("le Sénat", Articles.withArticle(senate))
+        assertEquals("l'Assemblée nationale", Articles.withArticle(assembly))
+        assertEquals("le 49.3", Articles.withArticle(article))
         // Initials are common nouns, and so is a word with a name after it.
-        assertEquals("un CV", Articles.withArticle(oasis.copy(term = "CV", gender = Gender.Masculine), Region.France))
-        assertEquals("une IA générative", Articles.withArticle(oasis.copy(term = "IA générative"), Region.France))
-        assertEquals("une carte Vitale", Articles.withArticle(oasis.copy(term = "carte Vitale"), Region.France))
-        assertEquals("un blé d'Inde", Articles.withArticle(oasis.copy(term = "blé d'Inde", gender = Gender.Masculine), Region.France))
-        assertEquals("un 4 et demi", Articles.withArticle(oasis.copy(term = "4 et demi", gender = Gender.Masculine), Region.Quebec))
+        assertEquals("un CV", Articles.withArticle(oasis.copy(term = "CV", gender = Gender.Masculine)))
+        assertEquals("une IA générative", Articles.withArticle(oasis.copy(term = "IA générative")))
+        assertEquals("une carte Vitale", Articles.withArticle(oasis.copy(term = "carte Vitale")))
+        assertEquals("un blé d'Inde", Articles.withArticle(oasis.copy(term = "blé d'Inde", gender = Gender.Masculine)))
+        assertEquals("un 4 et demi", Articles.withArticle(oasis.copy(term = "4 et demi", gender = Gender.Masculine)))
         val premier = oasis.copy(id = "tp-premier-ministre", term = "Premier ministre", gender = Gender.Masculine)
-        assertEquals("le Premier ministre", Articles.withArticle(premier, Region.France))
-        assertEquals("la Chambre des communes", Articles.withArticle(oasis.copy(term = "Chambre des communes", gender = Gender.Feminine), Region.France))
+        assertEquals("le Premier ministre", Articles.withArticle(premier))
+        assertEquals("la Chambre des communes", Articles.withArticle(oasis.copy(term = "Chambre des communes", gender = Gender.Feminine)))
         // A name needs no article typed, but a wrong one is still wrong.
         val checker = AnswerChecker(requireArticle = true)
         assertEquals(Verdict.Correct, checker.checkFrench("Sénat", senate, Region.France).verdict)
@@ -481,11 +449,11 @@ class AnswerCheckerTest {
 
     @Test
     fun aPersonNounShowsBothForms() {
-        assertEquals("ami / amie", friend.shownTerm(Region.France))
-        assertEquals("auteur / autrice (auteure)", author.shownTerm(Region.France))
-        assertEquals("un ami / une amie", Articles.withArticle(friend, Region.France))
-        assertEquals("vieux / vieille", old.shownTerm(Region.France))
-        assertEquals(null, Articles.withArticle(old, Region.France))
+        assertEquals("ami / amie", friend.shownTerm())
+        assertEquals("auteur / autrice (auteure)", author.shownTerm())
+        assertEquals("un ami / une amie", Articles.withArticle(friend))
+        assertEquals("vieux / vieille", old.shownTerm())
+        assertEquals(null, Articles.withArticle(old))
     }
 
     @Test

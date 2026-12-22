@@ -47,6 +47,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.phrases.LinkFunction
 import app.ouilearn.core.phrases.PhraseDrill
 import app.ouilearn.core.phrases.PhraseExample
@@ -58,6 +59,7 @@ import app.ouilearn.core.phrases.PhraseResult
 import app.ouilearn.core.practice.Round
 import app.ouilearn.data.ActivityProgress
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.NotePage
 import app.ouilearn.data.PhraseChoices
 import app.ouilearn.data.PhraseSetup
 import app.ouilearn.data.Settings
@@ -120,6 +122,7 @@ import app.ouilearn.ui.entry.addGrammarWord
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
@@ -156,11 +159,13 @@ import app.ouilearn.ui.res.phrase_choice_gloss
 import app.ouilearn.ui.res.phrase_comes_back
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_count
+import app.ouilearn.ui.res.phrase_day_another_construction
+import app.ouilearn.ui.res.phrase_day_another_expression
+import app.ouilearn.ui.res.phrase_day_another_linking
 import app.ouilearn.ui.res.phrase_day_construction
 import app.ouilearn.ui.res.phrase_day_expression
 import app.ouilearn.ui.res.phrase_day_linking
 import app.ouilearn.ui.res.phrase_day_open
-import app.ouilearn.ui.res.phrase_day_others
 import app.ouilearn.ui.res.phrase_ex_function
 import app.ouilearn.ui.res.phrase_ex_function_help
 import app.ouilearn.ui.res.phrase_ex_function_row
@@ -696,27 +701,11 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
                     },
                 )
             }
-            val others = phrases.drop(1)
-            if (columns && others.isNotEmpty()) {
-                TrainerHeading(stringResource(Res.string.phrase_day_others))
-                Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) { others.forEach { PhrasePanel(it, settings) } }
-            }
+            // The questions are shorter than the card with two phrases under it, so the third evens the columns out.
+            if (columns) phrases.drop(2).forEach { PhraseOfTheDay(it, kind, another = true, settings, onOpen) }
         },
-        worth = {
-            val item = phrases.firstOrNull()
-            if (item != null) {
-                TrainerHeading(
-                    stringResource(
-                        when (kind) {
-                            PhraseKind.Expressions -> Res.string.phrase_day_expression
-                            PhraseKind.Constructions -> Res.string.phrase_day_construction
-                            PhraseKind.LinkingWords -> Res.string.phrase_day_linking
-                        },
-                    ),
-                    stringResource(Res.string.phrase_day_open),
-                ) { onOpen(item) }
-                PhrasePanel(item, settings)
-            }
+        worth = { columns ->
+            phrases.take(if (columns) 2 else 1).forEachIndexed { i, item -> PhraseOfTheDay(item, kind, another = i > 0, settings, onOpen) }
         },
     )
 }
@@ -746,6 +735,18 @@ private const val PHRASES_A_DAY = 3
 
 private const val DAY_SEED = 1
 
+/** One of the day's phrases under its heading, with the way to its card. */
+@Composable
+private fun PhraseOfTheDay(item: PhraseItem, kind: PhraseKind, another: Boolean, settings: Settings, onOpen: (PhraseItem) -> Unit) {
+    val heading = when (kind) {
+        PhraseKind.Expressions -> if (another) Res.string.phrase_day_another_expression else Res.string.phrase_day_expression
+        PhraseKind.Constructions -> if (another) Res.string.phrase_day_another_construction else Res.string.phrase_day_construction
+        PhraseKind.LinkingWords -> if (another) Res.string.phrase_day_another_linking else Res.string.phrase_day_linking
+    }
+    TrainerHeading(stringResource(heading), stringResource(Res.string.phrase_day_open)) { onOpen(item) }
+    PhrasePanel(item, settings)
+}
+
 /** A phrase with its meaning and one example, on yellow. The speaker reads the phrase, then the example. */
 @Composable
 private fun PhrasePanel(item: PhraseItem, settings: Settings) {
@@ -755,6 +756,7 @@ private fun PhrasePanel(item: PhraseItem, settings: Settings) {
     NotePanel(
         french = { FrenchText(fr(item.term), MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), answered = true) },
         onListen = { container.speaker.speak("${item.term}. ${example.fr}", settings) },
+        pin = { PinButton(item.term, listOf(en(item.meaning), fr(example.fr), en(example.en)).joinToString("\n"), NotePage(NoteLinkKind.Entry, item.id)) },
     ) {
         Text(en(item.meaning), color = quiet)
         FrenchText(highlighted(example), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true, modifier = Modifier.padding(top = Spacing.s))

@@ -22,6 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.StudyMode
@@ -35,6 +36,7 @@ import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.ReadableWidth
+import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.components.UnsavedNotice
 import app.ouilearn.ui.components.appContainer
@@ -50,6 +52,11 @@ import app.ouilearn.ui.lessons.LessonScreen
 import app.ouilearn.ui.mistakes.DrillScreen
 import app.ouilearn.ui.mistakes.MistakeScreen
 import app.ouilearn.ui.mistakes.MistakesScreen
+import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.notes.NoteFrame
+import app.ouilearn.ui.notes.NoteMessages
+import app.ouilearn.ui.notes.NoteScreen
+import app.ouilearn.ui.notes.NotesScreen
 import app.ouilearn.ui.onboarding.OnboardingScreen
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.phrasebook.PhrasebookScreen
@@ -59,7 +66,15 @@ import app.ouilearn.ui.phrasebook.SituationsScreen
 import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.reading.ListenScreen
 import app.ouilearn.ui.reading.ReadingScreen
+import app.ouilearn.ui.routine.AddStepScreen
+import app.ouilearn.ui.routine.RoutineGetScreen
+import app.ouilearn.ui.routine.RoutineLinks
+import app.ouilearn.ui.routine.RoutinePart
+import app.ouilearn.ui.routine.RoutinePartScreen
 import app.ouilearn.ui.routine.RoutineScreen
+import app.ouilearn.ui.routine.RoutineStepPage
+import app.ouilearn.ui.routine.RoutinesScreen
+import app.ouilearn.ui.routine.ShareRoutineScreen
 import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.search.SearchScreen
 import app.ouilearn.ui.search.SearchStart
@@ -70,6 +85,7 @@ import app.ouilearn.ui.stats.ProgressPart
 import app.ouilearn.ui.stats.ProgressPartScreen
 import app.ouilearn.ui.stats.StatsScreen
 import app.ouilearn.ui.study.StudyScreen
+import app.ouilearn.ui.today.MovedPage
 import app.ouilearn.ui.today.TodayScreen
 import app.ouilearn.ui.topics.TopicScreen
 import app.ouilearn.ui.topics.TopicsScreen
@@ -145,16 +161,27 @@ fun isTaskRoute(route: Any): Boolean = when (route) {
  * or null for a page that lays itself out for the width.
  */
 fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
-    OnboardingRoute, TodayRoute, ProgressRoute, SettingsRoute, GenderRoute, is ProgressPartRoute, ShareProgressRoute -> null
+    OnboardingRoute, TodayRoute, is MovedRoute, ProgressRoute, SettingsRoute, GenderRoute, is ProgressPartRoute, ShareProgressRoute -> null
     // A page that is read frames itself, with its overview beside it when there is room (OverviewFrame).
     // So does a page that asks one thing at a time, such as a card or a trainer's question. Its
     // column keeps to the middle of the page (CentredOverviewFrame).
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
     is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
-    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, ListenRoute, is LookUpRoute -> if (wide) null else ReadableWidth
+    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute -> if (wide) null else ReadableWidth
+    // The form for a card has two columns.
+    is EditRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
 }
+
+private fun routineLinks(nav: Navigator) = RoutineLinks(
+    step = { nav.open(RoutineStepRoute(it.key)) },
+    add = { nav.open(RoutineAddRoute) },
+    part = { nav.open(RoutinePartRoute(it.name)) },
+    share = { nav.open(RoutineShareRoute) },
+    paste = { nav.open(RoutineGetRoute()) },
+    all = { nav.open(RoutinesRoute) },
+)
 
 private fun phraseKind(route: PhraseRoute) = PhraseKind.entries.firstOrNull { it.name == route.kind } ?: PhraseKind.Expressions
 
@@ -197,18 +224,40 @@ private fun Tappable(nav: Navigator, here: String? = null, page: @Composable () 
 fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = noSwipe) {
     val container = appContainer()
     val unsaved by container.unsaved.collectAsStateWithLifecycle()
-    UnsavedNotice(unsaved, container::retryUnsaved) { RoutePage(route, nav, tabs, swipe) }
+    val page = @Composable { RoutePage(route, nav, tabs, swipe) }
+    UnsavedNotice(unsaved, container::retryUnsaved) {
+        NoteMessages {
+            when (route) {
+                is LessonRoute, is ReadingRoute, is SituationRoute, is MistakeRoute, is EntryRoute -> NoteFrame(nav, content = page)
+                // A list keeps room for what is open beside it.
+                BrowseRoute, SearchRoute, is WordsRoute, SituationsRoute, is LookUpRoute -> NoteFrame(nav, least = TWO_PANE_WIDTH, content = page)
+                else -> page()
+            }
+        }
+    }
 }
 
 @Composable
 private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame) {
     val container = appContainer()
+    val openNotes = LocalOpenNotes.current
     val openLink = linkOpener(nav)
     fun showLearn(section: LearnSection) {
         tabs.onLearnTab(section.ordinal)
         nav.showTab(TAB_LEARN)
     }
     fun openActivity(kind: RoutineKind) = kind.activity.place.let { if (it is LearnSection) showLearn(it) else nav.open(it) }
+    fun openStep(step: RoutineStep) {
+        val of = step.of
+        when {
+            of == null -> openActivity(step.kind)
+            step.kind == RoutineKind.Conjugation -> nav.open(ConjugationRoute(of))
+            step.kind == RoutineKind.Topic -> nav.open(StudyRoute(of))
+            step.kind == RoutineKind.NamedLesson -> nav.open(LessonRoute(of))
+            step.kind == RoutineKind.NamedText -> nav.open(ReadingRoute(of))
+            else -> openActivity(step.kind)
+        }
+    }
     LaunchedEffect(route) {
         // Today offers to finish this one. Going back to a finished lesson, or looking up a rule, doesn't take its place.
         if (route is LessonRoute && !route.lookedAt && route.id !in container.lessonProgress.finished()) container.lastActivity.record(ActivityKind.Lesson, route.id)
@@ -230,6 +279,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onOpenLesson = { nav.open(LessonRoute(it)) },
             onMakeOwn = { nav.open(EditRoute(term = it)) },
+            onOpenNote = { nav.open(it) },
         )
     }
     val topicPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
@@ -251,20 +301,32 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             EntryScreen(
                 id,
                 onBack = onClose,
-                onEdit = { nav.open(EditRoute(it)) },
+                onEdit = { nav.open(it) },
                 onOpenLink = openLink,
                 onOpenText = openText,
+                onOpenNote = { nav.open(it) },
                 inPane = true,
             )
         }
     }
     when (route) {
-        OnboardingRoute -> OnboardingScreen(onDone = nav::finishSetup, onTriage = { nav.open(PickWordsRoute()) })
+        OnboardingRoute -> OnboardingScreen(onDone = nav::finishSetup)
         TodayRoute -> TodayScreen(
             onOpen = { nav.open(it) },
             onLearn = { showLearn(it) },
             onSettings = { nav.openSettings(it.name) },
+            onRoutineStep = ::openStep,
         )
+        is MovedRoute -> swipe(true) {
+            MovedPage(
+                onBack = if (route.again) ({ nav.close() }) else null,
+                onToday = { if (route.again) nav.showTab(TAB_TODAY) else nav.close() },
+                onPractice = { showLearn(LearnSection.Practice) },
+                onSituations = { nav.open(SituationsRoute) },
+                onSearch = { nav.open(SearchRoute) },
+                onProgress = { nav.showTab(TAB_PROGRESS) },
+            )
+        }
         GenderRoute -> {
             swipe(true) {
                 Centred {
@@ -331,6 +393,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     onPractise = { nav.open(DrillRoute(it)) },
                     onOpenLesson = { nav.open(LessonRoute(it)) },
                     onOpenLink = openLink,
+                    onOpenNote = { nav.open(it) },
                 )
             }
         }
@@ -358,6 +421,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     wordPane = wordPane,
                     pointPane = { pointPage(it, null) },
                     situationPane = { situationPage(it, null) },
+                    onOpenNote = { note -> nav.open(note.entryId?.let(::EntryRoute) ?: NoteRoute(note.id)) },
                 )
             }
             if (route == SearchRoute) {
@@ -425,6 +489,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onOpenLink = openLink,
                 onOpenEntry = { nav.open(EntryRoute(it)) },
                 onMakeOwn = { nav.open(EditRoute(term = it)) },
+                onOpenNote = { nav.open(it) },
             )
         }
         is PickWordsRoute -> swipe(true) { PickWordsScreen(known = route.known, onBack = { nav.close() }, onOpenEntry = { nav.open(EntryRoute(it)) }) }
@@ -446,6 +511,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     onOpenEntry = { nav.open(EntryRoute(it)) },
                     onMakeOwn = { nav.open(EditRoute(term = it)) },
                     onOpenLink = openLink,
+                    onOpenNote = { nav.open(it) },
                     // The next text replaces this one, so back still returns to the list.
                     onOpenReading = { nav.replace(ReadingRoute(it, listen = route.listen)) },
                 )
@@ -455,6 +521,8 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onEditRoutine = { nav.open(RoutineRoute) },
+            onAddStep = { nav.open(RoutineAddRoute) },
+            onOpenStep = { openStep(it) },
             onOpenPart = { nav.open(ProgressPartRoute(it.name)) },
             onPractise = { nav.open(StudyRoute(words = it.joinToString(","))) },
             onShare = { nav.open(ShareProgressRoute) },
@@ -463,7 +531,6 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             ProgressPartScreen(
                 part = ProgressPart.entries.firstOrNull { it.name == route.part } ?: ProgressPart.History,
                 onBack = { nav.close() },
-                onEditRoutine = { nav.open(RoutineRoute) },
                 onOpenRoutineItem = { openActivity(it) },
             )
         }
@@ -471,18 +538,38 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         SettingsRoute -> SettingsScreen(
             onAbout = { nav.open(AboutRoute) },
             onRoutine = { nav.open(RoutineRoute) },
+            onPasteRoutine = { nav.open(RoutineGetRoute()) },
             onTriage = { nav.open(TriageRoute) },
             onTopics = { nav.open(TopicsRoute) },
             onTutorial = { nav.showTab(TAB_TODAY) },
+            onMoved = { nav.open(MovedRoute(again = true)) },
             onResetDone = {
                 tabs.onLearnTab(LearnSection.entries.first().ordinal)
+                openNotes?.forget()
                 nav.restart()
             },
             resetTick = tabs.settingsResetTick,
             startAt = tabs.settingsFolder,
         )
         AboutRoute -> swipe(true) { AboutScreen(onBack = { nav.close() }) }
-        RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }) }
+        RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }, open = routineLinks(nav)) }
+        is RoutineStepRoute -> swipe(true) { RoutineStep.ofKey(route.step)?.let { RoutineStepPage(it, onBack = { nav.close() }, open = routineLinks(nav)) } }
+        RoutineAddRoute -> swipe(true) { AddStepScreen(onBack = { nav.close() }, onAdded = { nav.replace(RoutineStepRoute(it.key)) }) }
+        is RoutinePartRoute -> swipe(true) { RoutinePartScreen(RoutinePart.valueOf(route.part), onBack = { nav.close() }) }
+        RoutineShareRoute -> swipe(true) { ShareRoutineScreen(onBack = { nav.close() }) }
+        is RoutineGetRoute -> swipe(true) {
+            // From a shared text the learner hasn't seen the routine's page yet, so what they chose shows there.
+            val shared = route.code != null && !route.listed
+            RoutineGetScreen(
+                route.code,
+                onBack = { nav.close() },
+                onDone = { if (shared) nav.replace(RoutineRoute) else nav.close() },
+                onSaved = { if (shared) nav.replace(RoutinesRoute) else nav.close() },
+            )
+        }
+        RoutinesRoute -> swipe(true) {
+            RoutinesScreen(onBack = { nav.close() }, onOpen = { nav.open(RoutineGetRoute(it, listed = true)) }, onPaste = { nav.open(RoutineGetRoute()) })
+        }
         is StudyRoute -> {
             val mode = StudyMode.entries.firstOrNull { it.name == route.mode } ?: StudyMode.All
             StudyScreen(
@@ -491,9 +578,11 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 more = route.more,
                 onClose = { nav.close() },
                 onOpenEntry = { nav.open(EntryRoute(it)) },
-                // The next session takes this one's place, so Close still goes back where it started.
-                onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more)) },
+                // The next session takes this one's place, so Close still goes back where it started. A kind
+                // of card picked in the menu is all of them, and going on after a break is as many as the goal.
+                onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more, whole = !more)) },
                 words = route.words,
+                whole = route.whole,
             )
         }
         is EntryRoute -> {
@@ -503,13 +592,19 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     EntryScreen(
                         route.id,
                         onBack = { nav.close() },
-                        onEdit = { nav.open(EditRoute(it)) },
+                        onEdit = { nav.open(it) },
                         onOpenLink = openLink,
                         onOpenText = openText,
+                        onOpenNote = { nav.open(it) },
                         onNoteFocusChanged = { noteFocused = it },
                     )
                 }
             }
+        }
+        NotesRoute -> swipe(true) { NotesScreen(onBack = { nav.close() }, onOpen = { nav.open(it) }, wordPane = wordPane) }
+        is NoteRoute -> {
+            var writing by remember { mutableStateOf(false) }
+            swipe(!writing) { NoteScreen(route, onBack = { nav.close() }, onOpen = { nav.open(it) }, onFocus = { writing = it }) }
         }
         is GrammarWordRoute -> swipe(true) {
             GrammarWordScreen(
@@ -519,7 +614,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onOpenLink = openLink,
             )
         }
-        is EditRoute -> EditEntryScreen(route.id, route.term) { saved ->
+        is EditRoute -> EditEntryScreen(route.id, route.term, route.sentence) { saved ->
             // A new card opens on its page once saved.
             if (saved != null && route.id == null) nav.replace(EntryRoute(saved)) else nav.close()
         }

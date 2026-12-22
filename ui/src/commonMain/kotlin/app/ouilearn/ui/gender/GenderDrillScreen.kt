@@ -187,7 +187,7 @@ fun GenderDrillScreen(
         container.deckReady.first { it }
         value = container.deck.trainers.genderWords(current)
     }
-    val nounCards = lessonNounCards(bundled, settings?.region, inQueue)
+    val nounCards = lessonNounCards(bundled, inQueue)
     // The screen can be in French; a card made from a question keeps its meaning in English.
     val englishMeanings = remember(file) { file?.let { GenderTrainer.specials(it, english = true) }.orEmpty().associate { it.id to it.meaning } }
 

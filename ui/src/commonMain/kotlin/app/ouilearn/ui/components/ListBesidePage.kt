@@ -46,15 +46,17 @@ val LIST_PANE_WIDTH = 400.dp
 /**
  * A list, and on a wide window what is [open] from it on the right, or [nothing] in words while
  * nothing is. [list] is told whether it has the page beside it: then a press shows the item there,
- * and otherwise it opens a page of its own.
+ * and otherwise it opens a page of its own. An [empty] list takes the whole window until something
+ * is opened, still told that its pages come beside it.
  */
 @Composable
-fun ListBesidePage(open: String?, page: @Composable (String) -> Unit, nothing: String = "", list: @Composable (beside: Boolean) -> Unit) {
+fun ListBesidePage(open: String?, page: @Composable (String) -> Unit, nothing: String = "", empty: Boolean = false, list: @Composable (beside: Boolean) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val beside = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
+        val split = beside && (open != null || !empty)
         Row(Modifier.fillMaxSize()) {
-            Box(if (beside) Modifier.width(LIST_PANE_WIDTH).fillMaxHeight() else Modifier.fillMaxSize()) { list(beside) }
-            if (beside) {
+            Box(if (split) Modifier.width(LIST_PANE_WIDTH).fillMaxHeight() else Modifier.fillMaxSize()) { list(beside) }
+            if (split) {
                 VerticalDivider()
                 Box(Modifier.weight(1f).fillMaxHeight()) {
                     if (open != null) PageBesideList(open) { page(open) } else NothingOpen(nothing)

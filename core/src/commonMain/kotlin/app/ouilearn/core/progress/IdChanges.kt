@@ -11,6 +11,7 @@
 
 package app.ouilearn.core.progress
 
+import app.ouilearn.core.deck.Region
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -18,8 +19,8 @@ import kotlinx.serialization.json.Json
  * What became of content IDs that are no longer in the app, read from `deck/ids.json`.
  *
  * Progress points at content by ID: cards, reviews, notes and missed genders at entries, lesson
- * scores at lessons, focused topics at topics, chosen decks at decks and finished readings at
- * reading texts. So once an ID has shipped,
+ * scores at lessons, focused topics at topics, chosen decks at decks, finished readings at
+ * reading texts, and the links of notes at all of these, situations and mistakes. So once an ID has shipped,
  * it keeps its meaning for good. When content changes, each ID that leaves is either
  * [renamed][IdTable.renamed] to the ID that replaces it, and the app moves the learner's progress
  * there, or [retired][IdTable.retired]: the learner keeps what they studied, and the ID is never
@@ -36,7 +37,21 @@ data class IdChanges(
     val readings: IdTable = IdTable(),
     /** Nothing is saved under a grammar point, but the address of its page holds its ID. */
     val points: IdTable = IdTable(),
+    /** What Today offers to continue and the learner's notes point at these two. */
+    val situations: IdTable = IdTable(),
+    val mistakes: IdTable = IdTable(),
+    /**
+     * Cards that showed one region's learners another word before 2.0.0 (« fin de semaine » as
+     * « week-end » in France), each with the card that teaches that word now, by region. The card
+     * keeps its ID and its own word. What was learnt under the other word is copied once to that
+     * word's card (`CardSplitter` in data). The table is closed: a new pair has two cards from the start.
+     */
+    val split: Map<String, Map<Region, String>> = emptyMap(),
 ) {
+    /** Each split card and the card that has the word a learner in [region] saw on it. */
+    fun splitFor(region: Region): Map<String, String> =
+        split.mapNotNull { (id, byRegion) -> byRegion[region]?.let { entries.current(id) to entries.current(it) } }.toMap()
+
     companion object {
         const val FORMAT = 1
         private val json = Json { ignoreUnknownKeys = true }

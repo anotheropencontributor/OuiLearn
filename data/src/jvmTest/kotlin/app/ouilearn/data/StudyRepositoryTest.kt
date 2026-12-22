@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -334,6 +335,77 @@ class StudyRepositoryTest {
         DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = entries))
 
     @Test
+    fun theOtherRegionsWordsComeAfterTheLearnersOwn() = runBlocking {
+        fun word(id: String, region: Region, rank: Int) =
+            Entry(id = id, type = EntryType.Word, level = Level.B1, term = id, en = listOf(id), region = region, rank = rank)
+        installFrequency(listOf(word("char", Region.Quebec, 1), word("caisse", Region.France, 2), word("voiture", Region.All, 3)))
+        fun order(region: Region) = runBlocking {
+            repo.buildQueue(settings.copy(region = region, showOtherRegion = true, levels = setOf(Level.B1), types = setOf(EntryType.Word))).map { it.entryId }
+        }
+        assertEquals(listOf("caisse", "voiture", "char"), order(Region.France))
+        assertEquals(listOf("char", "voiture", "caisse"), order(Region.Quebec))
+    }
+
+    @Test
+    fun twoWordsForOneThingComeOnDifferentDays() = runBlocking {
+        fun word(id: String, rank: Int, card: String? = null) = Entry(
+            id = id, type = EntryType.Word, level = Level.B1, term = id, en = listOf(id), rank = rank,
+            variants = listOfNotNull(card?.let { Alternative(it, card = it) }),
+        )
+        installFrequency(listOf(word("week-end", 1), word("fin", 2, card = "week-end"), word("jour", 3), word("nuit", 4), word("soir", 5)))
+        val only = settings.copy(newPerDay = 3, levels = setOf(Level.B1), types = setOf(EntryType.Word), directions = StudyDirections.FrenchToEnglish)
+        fun day(s: Settings, now: Long) = runBlocking { repo.buildQueue(s, now = now).filter { it.state == CardState.New }.map { it.entryId } }
+        assertEquals("the day is still full", listOf("week-end", "jour", "nuit"), day(only, noon))
+        assertEquals("nothing is held back for good", setOf("week-end", "fin", "jour", "nuit", "soir"), day(only.copy(newPerDay = 5), noon).toSet())
+
+        // One of the pair was answered today: the other waits until tomorrow.
+        val met = db.cards().forEntry("week-end").single { it.direction == Direction.Recognition }
+        db.cards().upsertAll(listOf(met.copy(state = CardState.Review, introducedAt = noon, lastReview = noon, due = noon + 9 * day, stability = 9.0, difficulty = 5.0, reps = 1)))
+        assertEquals(listOf("jour", "nuit"), day(only, noon + 60_000))
+        assertEquals("fin", day(only, noon + day).first())
+
+        // A word the learner asked for comes when they asked.
+        repo.prioritise("fin")
+        assertEquals("fin", day(only, noon + 60_000).first())
+    }
+
+    /** As with the words of the lesson on the weekend, which teaches both. */
+    @Test
+    fun aPairAskedForTogetherStillTakesTwoDays() = runBlocking {
+        fun word(id: String, rank: Int, card: String? = null) = Entry(
+            id = id, type = EntryType.Word, level = Level.B1, term = id, en = listOf(id), rank = rank,
+            variants = listOfNotNull(card?.let { Alternative(it, card = it) }),
+        )
+        installFrequency(listOf(word("week-end", 1), word("fin", 2, card = "week-end"), word("sport", 3), word("jour", 4), word("nuit", 5), word("soir", 6)))
+        val few = settings.copy(newPerDay = 4, levels = setOf(Level.B1), types = setOf(EntryType.Word))
+        fun new(now: Long) = runBlocking { repo.buildQueue(few, now = now).filter { it.state == CardState.New } }
+        repo.prioritiseAll(listOf("week-end", "fin", "sport"))
+        assertEquals(listOf("week-end", "sport", "jour", "nuit"), new(noon).map { it.entryId })
+
+        // The learner stops after the first card and comes back later that day.
+        repo.grade(card("week-end", Direction.Recognition), Rating.Easy, few, 1_000, now = noon)
+        assertEquals(listOf("sport", "jour", "nuit"), new(noon + 60_000).map { it.entryId })
+
+        // The other direction of the first word doesn't hold the second one back another day.
+        assertTrue(new(noon + day).any { it.entryId == "fin" })
+    }
+
+    @Test
+    fun easierWordsFollowTheSameRulesAsOtherNewWords() = runBlocking {
+        fun word(id: String, rank: Int, region: Region = Region.All, card: String? = null) = Entry(
+            id = id, type = EntryType.Word, level = Level.B1, term = id, en = listOf(id), region = region, rank = rank,
+            variants = listOfNotNull(card?.let { Alternative(it, card = it) }),
+        )
+        installFrequency(
+            listOf(word("char", 9, Region.Quebec), word("week-end", 8), word("fin", 7, card = "week-end"), word("jour", 6)) + words("c", Level.B2, 10),
+        )
+        val b2 = settings.copy(startLevel = Level.B2, levels = setOf(Level.B2), mixEasierWords = true, easierPerDay = 2, region = Region.France)
+        assertEquals("the other region's come last in a level", listOf("week-end", "fin", "jour", "char"), repo.untriaged(b2, limit = 4))
+        assertEquals("a pair on two days", setOf("week-end", "jour"), repo.buildSession(b2, now = noon).easier)
+        assertEquals("the other region's first in Québec", "char", repo.untriaged(b2.copy(region = Region.Quebec), limit = 1).single())
+    }
+
+    @Test
     fun easierWordsStartJustBelowTheLearnersLevelWithTheRarest() = runBlocking {
         installFrequency(words("a", Level.A1, 5) + words("b", Level.B1, 5) + words("c", Level.B2, 5))
         val b2 = settings.copy(startLevel = Level.B2, mixEasierWords = true)
@@ -367,6 +439,10 @@ class StudyRepositoryTest {
         // One tap on « I know it » counts too.
         repo.setFlag("a10", Flag.Mastered, b1)
         assertEquals(KnownLevel(Level.A2, 30), repo.knownLevel(b1))
+        // A card copied from a shared one has no reviews of its own, and says nothing either way.
+        db.cards().upsertAll(listOf(card("w20", Direction.Recognition).copy(state = CardState.Review, stability = 20.0, difficulty = 5.0, due = noon + 9 * day, lastReview = noon + day, reps = 6)))
+        assertEquals(KnownLevel(Level.A2, 29), repo.knownLevel(b1))
+        repo.reset("w20")
         assertEquals(Offer.KnownWords(KnownLevel(Level.A2, 30)), repo.offer(b1))
         assertNull(repo.offer(b1.copy(declinedOffers = setOf("known-A2"))))
 
@@ -788,7 +864,7 @@ class StudyRepositoryTest {
         assertEquals(3, queue.size)
         assertTrue(queue.none { it.state == CardState.New })
         // New-only sessions are paused too, so the count on Today and the session agree.
-        assertTrue(repo.buildQueue(behind, mode = StudyMode.NewOnly, now = noon).isEmpty())
+        assertEquals("asked for alone", 5, repo.buildQueue(behind, mode = StudyMode.NewOnly, now = noon).size)
 
         val off = behind.copy(pauseNewWhenBehind = false)
         assertEquals(false, repo.observeBehind(off, now = noon).first())
@@ -810,6 +886,8 @@ class StudyRepositoryTest {
         assertEquals(3, paused.dueNow)
         assertEquals(0, paused.newAvailable)
         assertTrue(paused.newPaused)
+        assertEquals("a session of new cards alone", 5, paused.newAlone)
+        assertEquals(0, paused.newMore)
         store.update { it.copy(pauseNewWhenBehind = false) }
         val open = stats.today().first()
         assertEquals(5, open.newAvailable)
@@ -960,7 +1038,8 @@ class StudyRepositoryTest {
         assertEquals(Extra(fresh = 2), done.copy(newBeyond = 2).more())
         assertEquals(Extra(reviews = StudyRepository.MORE_REVIEWS), done.copy(reviewsHeld = 50, newBeyond = 40).more())
         assertEquals(Extra(reviews = 7), done.copy(reviewsHeld = 7).more(StudyMode.ReviewsOnly))
-        assertEquals(Extra(fresh = StudyRepository.MORE_NEW), done.copy(reviewsHeld = 50, newBeyond = 40).more(StudyMode.NewOnly))
+        assertEquals(Extra(fresh = StudyRepository.MORE_NEW), done.copy(reviewsHeld = 50, newMore = 5).more(StudyMode.NewOnly))
+        assertEquals(Extra(fresh = 5), done.copy(dueNow = 3, newMore = 5).more(StudyMode.NewOnly))
         assertTrue(done.copy(newBeyond = 40).more(StudyMode.ReviewsOnly).none)
         // The day's own cards come before anything extra. A card still in a step doesn't hold it up.
         assertTrue(done.copy(dueNow = 3, newBeyond = 40).more().none)

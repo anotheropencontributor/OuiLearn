@@ -13,7 +13,6 @@ package app.ouilearn.core.answer
 
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
-import app.ouilearn.core.deck.Region
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.stripAccents
 
@@ -303,12 +302,11 @@ object ReformSpelling {
 }
 
 /**
- * The other spelling of this card's word for a learner of [region]'s French, to show beside it:
+ * The other spelling of this card's word, to show beside it:
  * « weekend » on « week-end », « boite » on « boîte », « base-ball » on « baseball ». Null when the
  * 1990 reform leaves the word alone, and for a sentence, which is not a word to look up.
  */
-fun Entry.otherSpelling(region: Region): String? {
-    val term = termFor(region)
+fun Entry.otherSpelling(): String? {
     if (type == EntryType.Sentence || term != term.lowercase()) return null
     return ReformSpelling.other(term)
 }

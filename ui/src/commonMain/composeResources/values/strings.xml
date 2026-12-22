@@ -55,6 +55,10 @@
         <item quantity="one">%1$d new</item>
         <item quantity="other">%1$d new</item>
     </plurals>
+    <plurals name="today_learn_new">
+        <item quantity="one">Learn %1$d new card</item>
+        <item quantity="other">Learn %1$d new cards</item>
+    </plurals>
     <plurals name="today_goal_progress">
         <item quantity="one">%1$d of %2$d card today</item>
         <item quantity="other">%1$d of %2$d cards today</item>
@@ -120,6 +124,10 @@
         <item quantity="one">Review %1$d more</item>
         <item quantity="other">Review %1$d more</item>
     </plurals>
+    <plurals name="today_review_more_short">
+        <item quantity="one">Review %1$d more</item>
+        <item quantity="other">Review %1$d more</item>
+    </plurals>
     <plurals name="today_learn_more">
         <item quantity="one">Learn %1$d more</item>
         <item quantity="other">Learn %1$d more</item>
@@ -169,6 +177,7 @@
     <string name="today_level_form">%1$s %2$s</string>
     <string name="today_keep_reading">Keep reading</string>
     <string name="today_keep_lesson">Back to the lesson</string>
+    <string name="today_start_lesson">Start the lesson</string>
     <string name="today_read">Read it</string>
     <string name="today_practise">Practise</string>
     <string name="today_continue">Continue</string>
@@ -198,9 +207,76 @@
         <item quantity="other">Check %1$d words</item>
     </plurals>
     <string name="today_tile_topics">Pick what to learn</string>
+    <string name="today_practice_notes">Practice and notes</string>
+    <string name="today_tile_notes">Write your first one</string>
+    <string name="today_short_text">Short text</string>
     <string name="today_minute">When you have a minute</string>
     <string name="today_see_more">See more</string>
     <string name="today_your_words">Your words so far</string>
+    <string name="today_back_title">Good to see you again</string>
+    <plurals name="today_back_line">
+        <item quantity="one">%1$d card came due while you were away.</item>
+        <item quantity="other">%1$d cards came due while you were away. Start with the ones you’re likely to remember.</item>
+    </plurals>
+    <plurals name="today_back_left">
+        <item quantity="one">%1$d card is left</item>
+        <item quantity="other">%1$d cards are left</item>
+    </plurals>
+    <plurals name="today_back_today">
+        <item quantity="one">You’ve done %1$d today.</item>
+        <item quantity="other">You’ve done %1$d today.</item>
+    </plurals>
+    <plurals name="today_back_yesterday">
+        <item quantity="one">You did %1$d yesterday.</item>
+        <item quantity="other">You did %1$d yesterday.</item>
+    </plurals>
+    <plurals name="today_back_last">
+        <item quantity="one">You did %1$d last time.</item>
+        <item quantity="other">You did %1$d last time.</item>
+    </plurals>
+    <plurals name="today_back_start">
+        <item quantity="one">Start with %1$d</item>
+        <item quantity="other">Start with %1$d</item>
+    </plurals>
+    <plurals name="today_back_study">
+        <item quantity="one">Study %1$d</item>
+        <item quantity="other">Study %1$d</item>
+    </plurals>
+    <plurals name="today_back_more">
+        <item quantity="one">Study %1$d more</item>
+        <item quantity="other">Study %1$d more</item>
+    </plurals>
+    <plurals name="today_back_all">
+        <item quantity="one">Study all %1$d</item>
+        <item quantity="other">Study all %1$d</item>
+    </plurals>
+    <string name="today_back_all_short">Study all</string>
+    <plurals name="today_back_new_wait">
+        <item quantity="one">New words come back when %1$d or fewer are left.</item>
+        <item quantity="other">New words come back when %1$d or fewer are left.</item>
+    </plurals>
+    <plurals name="today_back_new">
+        <item quantity="one">%1$d of the %2$d cards is new.</item>
+        <item quantity="other">%1$d of the %2$d cards are new.</item>
+    </plurals>
+    <plurals name="today_back_max">
+        <item quantity="one">%1$d is your daily maximum.</item>
+        <item quantity="other">%1$d is your daily maximum.</item>
+    </plurals>
+    <string name="today_ask_new_title">Should new words wait?</string>
+    <plurals name="today_ask_new_line">
+        <item quantity="one">If they wait, they come back when %1$d or fewer cards are left. You can change this in Settings.</item>
+        <item quantity="other">If they wait, they come back when %1$d or fewer cards are left. You can change this in Settings.</item>
+    </plurals>
+    <string name="today_ask_new_yes">Yes, wait</string>
+    <string name="today_ask_new_no">No, keep them</string>
+    <string name="today_ask_back_title">Ready for new words again?</string>
+    <plurals name="today_ask_back_line">
+        <item quantity="one">You still have %1$d card to review. New words would come back at %2$d a day.</item>
+        <item quantity="other">You still have %1$d cards to review. New words would come back at %2$d a day.</item>
+    </plurals>
+    <string name="today_ask_back_yes">Yes, bring them back</string>
+    <string name="today_back_text">A short one to get back into French.</string>
 
     <plurals name="cards_left">
         <item quantity="one">%1$d left</item>
@@ -257,13 +333,21 @@
         <item quantity="one">You reviewed %1$d card this session.</item>
         <item quantity="other">You reviewed %1$d cards this session.</item>
     </plurals>
+    <plurals name="study_batch_done">
+        <item quantity="one">%1$d card done</item>
+        <item quantity="other">%1$d cards done</item>
+    </plurals>
+    <plurals name="study_batch_rest">
+        <item quantity="one">%1$d more can wait.</item>
+        <item quantity="other">The other %1$d can wait.</item>
+    </plurals>
 
     <string name="rate_again">Again</string>
     <string name="rate_hard">Hard</string>
     <string name="rate_good">Good</string>
     <string name="rate_easy">Easy</string>
 
-    <string name="interval_minutes">%1$d min</string>
+    <string name="interval_minutes">%1$d min</string>
     <string name="interval_hours">%1$d h</string>
     <string name="interval_days">%1$d d</string>
     <string name="interval_months">%1$d mo</string>
@@ -495,6 +579,78 @@
     <string name="entry_reset">Reset progress</string>
     <string name="entry_reset_title">Reset this card?</string>
     <string name="entry_reset_body">Both directions go back to new. Your review history stays in your statistics.</string>
+    <string name="note_with">With %1$s</string>
+    <string name="note_saved">saved</string>
+    <string name="note_unsaved">not saved yet</string>
+    <string name="note_title_hint">Title</string>
+    <string name="note_text_hint">Write or paste anything</string>
+    <string name="note_word_hint">Put the cursor on a word to see what it means</string>
+    <string name="note_put_back">Put the text back</string>
+    <string name="note_too_long">That is too long for a note, so it wasn’t added. A note holds up to %1$s characters.</string>
+    <string name="note_title_too_long">A title has up to %1$s characters. The rest can go in the note.</string>
+    <string name="note_expand">Open on its own page</string>
+    <string name="note_all">All my notes</string>
+    <string name="note_delete">Delete note</string>
+    <string name="note_deleted">Note deleted</string>
+    <string name="note_emptied">Empty note removed</string>
+    <string name="note_kept">Kept in My notes</string>
+    <string name="notes_add_tile">Add to Today</string>
+    <string name="note_pin">Keep in My notes</string>
+    <string name="note_unpin">Take out of My notes</string>
+    <string name="note_let_go">Taken out of My notes</string>
+    <string name="note_written_with">Written with</string>
+    <string name="note_words">Words added from this note</string>
+    <string name="note_from_word">You added this word from here</string>
+    <string name="note_kind_mistake">Common mistake</string>
+    <string name="note_kind_situation">Situation</string>
+    <string name="note_kind_text">Text</string>
+    <string name="note_kind_word">Word</string>
+    <string name="note_beside_lesson">Open beside the lesson</string>
+    <string name="note_beside_text">Open beside the text</string>
+    <string name="note_beside_page">Open beside the page</string>
+    <string name="note_changed">Last changed %1$s</string>
+    <string name="note_changed_today">Last changed today at %1$s</string>
+    <string name="note_pasted">Pasted %1$s</string>
+    <string name="note_pasted_today">Pasted today</string>
+    <string name="notes_title">My notes</string>
+    <string name="notes_new">New note</string>
+    <string name="notes_search">Search my notes</string>
+    <string name="notes_empty">Write down what you want to keep: a rule from class, a sentence you heard, a word to look up later.</string>
+    <string name="notes_on_page">Your notes</string>
+    <string name="notes_last_week">Last week</string>
+    <string name="notes_earlier">Earlier</string>
+    <string name="notes_take">Take notes from a backup</string>
+    <string name="notes_take_help">Adds the notes in a backup to yours and changes nothing else</string>
+    <string name="notes_take_title">Add these notes?</string>
+    <string name="notes_take_only">Only the notes come from this backup. Your progress stays as it is.</string>
+    <plurals name="notes_take_added">
+        <item quantity="one">%1$d note to add</item>
+        <item quantity="other">%1$d notes to add</item>
+    </plurals>
+    <plurals name="notes_take_changed">
+        <item quantity="one">%1$d note to update</item>
+        <item quantity="other">%1$d notes to update</item>
+    </plurals>
+    <plurals name="notes_take_doubled">
+        <item quantity="one">%1$d note changed in both places, so you will have both versions</item>
+        <item quantity="other">%1$d notes changed in both places, so you will have both versions</item>
+    </plurals>
+    <plurals name="notes_take_deleted">
+        <item quantity="one">%1$d note you deleted here stays deleted</item>
+        <item quantity="other">%1$d notes you deleted here stay deleted</item>
+    </plurals>
+    <plurals name="notes_take_wordless">
+        <item quantity="one">%1$d note left out, as its word isn’t in the app</item>
+        <item quantity="other">%1$d notes left out, as their words aren’t in the app</item>
+    </plurals>
+    <string name="notes_take_confirm">Add</string>
+    <string name="notes_take_nothing">There are no notes to add from this backup</string>
+    <string name="notes_taken">Notes added</string>
+    <string name="notes_untaken">Your notes are as they were before</string>
+    <string name="keep_text_title">Keep this text in My notes?</string>
+    <string name="keep_text_confirm">Make a note</string>
+    <string name="keep_text_too_long">This text is too long for a note. It has %1$s characters, and a note holds up to %2$s. Share a shorter part of it.</string>
+    <string name="entry_deleted">Card deleted</string>
     <string name="entry_delete_title">Delete this card?</string>
     <string name="entry_delete_body">This removes your card and its progress.</string>
     <string name="direction_fr_en">French → English</string>
@@ -546,10 +702,14 @@
     <string name="edit_english">English</string>
     <string name="edit_english_help">Separate several meanings with a semicolon</string>
     <string name="edit_type">Type</string>
-    <string name="edit_gender">Gender</string>
-    <string name="edit_gender_none">None</string>
+    <string name="edit_gender_ask">If it’s a noun, its gender</string>
+    <string name="edit_gender_both">Both</string>
+    <string name="edit_gender_help">With a gender, the card shows un or une, and Le or la? can ask you about it.</string>
+    <string name="edit_gender_shown">On the card: %1$s</string>
+    <string name="edit_more">More details</string>
     <string name="edit_level">Level</string>
-    <string name="edit_register">Register</string>
+    <string name="edit_register">Formality (register)</string>
+    <string name="edit_region">Where it’s said</string>
     <string name="edit_example_fr">Example sentence (French)</string>
     <string name="edit_example_en">Example translation</string>
     <string name="edit_notes">Notes</string>
@@ -610,6 +770,10 @@
     <plurals name="progress_days_this_month">
         <item quantity="one">%1$d day studied this month</item>
         <item quantity="other">%1$d days studied this month</item>
+    </plurals>
+    <plurals name="progress_goal_streak">
+        <item quantity="one">goal met %1$d day in a row</item>
+        <item quantity="other">goal met %1$d days in a row</item>
     </plurals>
     <string name="progress_lessons_reading">Lessons and reading</string>
     <plurals name="progress_lessons_done">
@@ -737,7 +901,10 @@
     <string name="settings_study_days">Count time in study days</string>
     <string name="settings_study_days_help">A review last night and one this morning count as a day apart. When this is off, the exact hours count, so cards studied late in the day come back a little sooner.</string>
     <string name="settings_pause_new">Pause new cards while reviews are waiting</string>
-    <string name="settings_pause_new_help">When more reviews are due than your daily maximum, new cards wait until you catch up, so the pile stops growing. Topic practice still gets new cards.</string>
+    <string name="settings_pause_new_help">When more reviews are due than your daily maximum, new cards wait until you catch up, so the pile stops growing. Topic practice still gets new cards, and so does their button on Today.</string>
+    <string name="settings_new_wait">New words wait after a break</string>
+    <string name="settings_new_wait_help">When you come back after a week or more to many reviews, new words wait until the number left is down to your daily goal. If that takes more than two weeks, Today asks whether a few a day should come back.</string>
+    <string name="settings_new_wait_off">“Pause new cards while reviews are waiting” is off, so new words never wait.</string>
     <string name="settings_order">New card order</string>
     <string name="order_level">Common words, with expressions mixed in</string>
     <string name="order_random">Random within each level</string>
@@ -776,7 +943,7 @@
     <string name="language_english" translatable="false">English</string>
     <string name="language_french" translatable="false">Français (France)</string>
     <string name="language_french_ca" translatable="false">Français (Québec)</string>
-    <string name="onboarding_language" translatable="false">Interface language · Langue de l’interface</string>
+    <string name="onboarding_language">Interface language · Langue de l’interface</string>
     <string name="settings_english">English spelling</string>
     <string name="settings_english_help">For meanings, lessons, texts, and the app when it is in English. Typed answers count in any spelling.</string>
     <string name="english_us">English (US)</string>
@@ -788,7 +955,6 @@
     <string name="settings_theme">Theme</string>
     <string name="theme_system_light">Follow system (light)</string>
     <string name="theme_system_dark">Follow system (dark)</string>
-    <string name="theme_follow_system">Follow system</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="settings_reminders">Reminders</string>
@@ -865,9 +1031,6 @@
     <string name="licence_public_domain">Public domain</string>
 
     <string name="onboarding_title">Bienvenue</string>
-    <string name="onboarding_title_english" translatable="false">Welcome</string>
-    <string name="onboarding_body">Learn French words and expressions, and keep them.</string>
-    <string name="onboarding_level">Where is your French right now?</string>
     <string name="onboarding_level_help">This only decides where new cards start. Easier cards aren’t hidden: you can sort through them quickly later, so gaps get filled without repeating what you know.</string>
     <string name="level_a1">Just starting</string>
     <string name="level_a1_summary">A1 · greetings, numbers, basic words</string>
@@ -882,53 +1045,14 @@
     <string name="level_c2">Near native</string>
     <string name="level_c2_summary">C2 · the rare and the literary</string>
     <string name="onboarding_region">Which French do you want to speak?</string>
-    <string name="onboarding_france_summary">Standard French as spoken in France</string>
-    <string name="onboarding_quebec_summary">Québécois words and expressions first</string>
-    <string name="onboarding_region_help">Cards show your region’s word first and the other one alongside. Punctuation follows your region too: France writes « Ça va ? », Québec « Ça va? ».</string>
-    <string name="onboarding_study_other">Also learn region-specific words from the other region</string>
-    <string name="onboarding_step_french">Your French</string>
-    <string name="onboarding_step_customize">Customise more</string>
-    <string name="onboarding_customize_hint">Topics, card types, direction, typing, and sounds</string>
-    <string name="onboarding_appearance">Change appearance</string>
-    <string name="onboarding_pace">Plan</string>
     <string name="pace_light">Light</string>
-    <string name="pace_light_summary">About 5 minutes a day · 8 new cards</string>
+    <string name="pace_light_summary">8 new cards · about 5 minutes</string>
     <string name="pace_steady">Steady</string>
-    <string name="pace_steady_summary">About 15 minutes a day · 15 new cards</string>
+    <string name="pace_steady_summary">15 new cards · about 15 minutes</string>
     <string name="pace_intense">Intense</string>
-    <string name="pace_intense_summary">30 minutes or more · 30 new cards</string>
-    <string name="onboarding_pace_help">Start light: every new card adds reviews later.</string>
-    <string name="onboarding_topics">Anything you want to focus on?</string>
-    <string name="onboarding_topics_help">Pick the areas you need French for. Their words join your new cards, and you can practise each one on its own. Change this any time under Topics.</string>
-    <string name="onboarding_select_all">Select all</string>
-    <string name="onboarding_clear_all">Clear all</string>
-    <string name="onboarding_topics_how">How should topic words come into your new cards?</string>
-    <string name="onboarding_directions">Which way should cards go?</string>
-    <string name="onboarding_both_summary">Recognise words and produce them</string>
-    <string name="onboarding_fr_en_summary">Understanding: read French, recall the meaning</string>
-    <string name="onboarding_en_fr_summary">Speaking: see English, come up with the French</string>
-    <string name="onboarding_answer">How do you want to answer?</string>
-    <string name="onboarding_flip_summary">Faster. Say it in your head, then check.</string>
-    <string name="onboarding_type_summary">Slower, but catches spelling and gender mistakes.</string>
-    <string name="onboarding_last">Almost done</string>
-    <string name="onboarding_autoplay">Read cards aloud</string>
-    <string name="onboarding_autoplay_summary">Uses your device’s text-to-speech voice</string>
-    <string name="onboarding_remind">Daily evening reminder</string>
-    <string name="onboarding_later">You can switch any time.</string>
-    <string name="onboarding_triage">Check the easier words</string>
-    <string name="onboarding_triage_body">Sort words below %1$s</string>
-    <string name="onboarding_start_triage">Check</string>
-    <string name="onboarding_start">Start</string>
-    <string name="onboarding_how_1_title">A few minutes a day</string>
-    <string name="onboarding_how_1">A short session: a few new cards and the ones due for review.</string>
-    <string name="onboarding_how_2_title">Cards come back just before you forget</string>
-    <string name="onboarding_how_2">Rate each card. Easy ones come back in weeks, hard ones tomorrow.</string>
-    <string name="onboarding_set_up">Set up</string>
-    <string name="onboarding_skip_setup">Skip setup</string>
-    <string name="onboarding_level_cefr">Levels go from A1 to C2, the scale used by language schools and exams across Europe (CEFR). A means beginner, B intermediate, C advanced. Lessons cover every level; C2 adds rare words, literary French, and the hardest texts. If the letters mean nothing to you, the short check below will suggest one.</string>
+    <string name="pace_intense_summary">30 new cards · 30 minutes or more</string>
+    <string name="onboarding_level_cefr">Levels go from A1 to C2, the scale used by language schools and exams across Europe (CEFR). A means beginner, B intermediate, C advanced. Lessons cover every level; C2 adds rare words, literary French, and the hardest texts.</string>
     <string name="selfcheck_title">Not sure? Check your level</string>
-    <string name="selfcheck_open">Show</string>
-    <string name="selfcheck_hide">Hide</string>
     <string name="selfcheck_a1">Introduce myself and ask simple questions, like where something is</string>
     <string name="selfcheck_a2">Shop, ask for directions, and have simple everyday conversations</string>
     <string name="selfcheck_b1">Tell someone about my weekend and give my opinion, even if I search for words</string>
@@ -939,16 +1063,57 @@
     <string name="selfcheck_start_here">Start at this level</string>
     <string name="selfcheck_too_easy">Comfortable, next</string>
     <string name="selfcheck_result">Suggested level: %1$s</string>
-    <string name="selfcheck_result_hint">You can pick any level below, or change it later in Settings.</string>
     <string name="selfcheck_restart">Check again</string>
     <string name="selfcheck_current">Current level: %1$s</string>
     <string name="selfcheck_apply">Set level to %1$s</string>
-    <string name="vocabcheck_title">Or check your vocabulary</string>
-    <string name="vocabcheck_intro">Up to 48 French words, one at a time, from the most common to the rarest. Say yes if you know what a word means. The check stops once your level is clear.</string>
-    <string name="vocabcheck_start">Start</string>
-    <string name="vocabcheck_progress">Word %1$d of %2$d · Do you know what it means?</string>
-    <string name="vocabcheck_yes">I know it</string>
-    <string name="vocabcheck_no">I don’t</string>
+    <string name="setup_skip">Skip</string>
+    <string name="setup_body">Learn French words a few minutes a day. Each one comes back just before you would forget it.</string>
+    <string name="setup_backup">I have a backup</string>
+    <string name="setup_backup_busy">Restoring your backup</string>
+    <string name="setup_france_summary">You’ll still see words from Québec</string>
+    <string name="setup_quebec_summary">You’ll still see words from France</string>
+    <string name="setup_look">The theme and the English spelling follow your device. Change them, and the colours, in Settings.</string>
+    <string name="setup_level">How much French do you know?</string>
+    <string name="setup_level_none">None yet</string>
+    <string name="setup_level_none_summary">A1 · start with bonjour and merci</string>
+    <string name="setup_level_basics">The basics</string>
+    <string name="setup_level_fluent">I’m fluent</string>
+    <string name="setup_level_fluent_summary">C1 and C2 · nuance, literature, idioms</string>
+    <string name="setup_level_check">Not sure? Check with a few words</string>
+    <string name="setup_level_suggested">Your answers suggest %1$s. You can still pick another level.</string>
+    <string name="setup_learn_word">Learn my first word</string>
+    <string name="setup_check">Which of these do you know?</string>
+    <string name="setup_check_body">Pick the ones you could use in a sentence.</string>
+    <string name="setup_check_page">Page %1$d of %2$d, from easy to hard</string>
+    <string name="setup_tip_front_title">Try to say what it means</string>
+    <string name="setup_tip_front">Then turn the card. It’s fine not to know it yet.</string>
+    <string name="setup_tip_back_title">How well did you know it?</string>
+    <string name="setup_tip_back">Your answer decides when the word comes back. The time is on each button.</string>
+    <string name="setup_done">That’s your first word</string>
+    <string name="setup_done_soon">« %1$s » comes back in a few minutes. Each time you remember it, the wait gets longer.</string>
+    <string name="setup_done_later">« %1$s » comes back in %2$s. Each time you remember it, the wait gets longer.</string>
+    <string name="setup_pace">How much a day?</string>
+    <string name="setup_remind">Remind me each day</string>
+    <string name="setup_remind_at">At %1$s, only if your goal isn’t met and cards are waiting</string>
+    <string name="setup_remind_open">At %1$s while OuiLearn is open, only if your goal isn’t met and cards are waiting</string>
+    <string name="setup_go">Go to Today</string>
+    <string name="moved_title">A few things have moved</string>
+    <string name="moved_body">Your cards, streak, and settings are as you left them.</string>
+    <string name="moved_today">Today is shorter</string>
+    <string name="moved_today_line">Your cards, one next step, your practice, and My notes</string>
+    <string name="moved_practice">All practice is in Learn</string>
+    <string name="moved_practice_line">Conjugation, Expressions, and the rest</string>
+    <string name="moved_situations">Situations are in Browse</string>
+    <string name="moved_situations_line">The drill is in Learn, under Practice</string>
+    <string name="moved_search">One search for everything</string>
+    <string name="moved_search_line">Words, lessons, grammar, and texts</string>
+    <string name="moved_progress">Progress counts the words you know</string>
+    <string name="moved_progress_line">Not cards, so its number may be a different one</string>
+    <string name="moved_progress_fewer">%1$s of the %2$s you’ve started. Nothing was removed.</string>
+    <string name="moved_open">Open</string>
+    <string name="moved_open_spoken">Open: %1$s</string>
+    <string name="moved_again">You can read this again in Settings, under Help and about.</string>
+    <string name="settings_moved_summary">Where things are since 2.0.0, for anyone who used OuiLearn before</string>
     <string name="settings_level_check_summary">Compare sample sentences from A1 to C2 to pick or update your level</string>
     <string name="tour_counter">%1$d of %2$d</string>
     <string name="tour_skip">Skip the tour</string>
@@ -966,7 +1131,7 @@
     <string name="tour_settings_title">Make it yours</string>
     <string name="tour_settings_body">Change your level, pace, colours, sounds, and reminders, back up your progress, or replay this tour.\n\nSwipe sideways to move between tabs.</string>
     <string name="tour_settings_body_tap">Change your level, pace, colours, sounds, and reminders, back up your progress, or replay this tour.</string>
-    <string name="settings_replay_tour">Replay the tour</string>
+    <string name="settings_replay_tour">Take the tour</string>
     <plurals name="settings_replay_tour_summary">
         <item quantity="one">How the app works, in %1$d short page</item>
         <item quantity="other">How the app works, in %1$d short pages</item>
@@ -1052,13 +1217,9 @@
     <string name="topics_how">How should its words come into your new cards?</string>
     <string name="topics_stop">Stop focusing</string>
     <string name="topics_first">This topic first</string>
-    <string name="topics_first_several">These topics first</string>
     <string name="topics_first_help">After any words you added yourself, your new cards come from this topic until you’ve started all its words at your levels. Then everything else carries on.</string>
-    <string name="topics_first_help_several">After any words you added yourself, your new cards come from these topics until you’ve started all their words at your levels. Then everything else carries on.</string>
     <string name="topics_mixed">Mix it in</string>
-    <string name="topics_mixed_several">Mix them in</string>
     <string name="topics_mixed_help">Its words join your new cards along with everything else.</string>
-    <string name="topics_mixed_help_several">Their words join your new cards along with everything else.</string>
     <string name="topics_started_of">%1$s of %2$s</string>
     <plurals name="topics_words_started">
         <item quantity="one">%1$d of %2$d words started</item>
@@ -1183,15 +1344,9 @@
     <string name="settings_folder_content">Level, topics, card sets, and easier words</string>
     <string name="settings_folder_cards">What cards show, lesson stars, and underlined words</string>
     <string name="settings_folder_pronunciation">Reading aloud, accent, speed, and sound effects</string>
-    <string name="settings_folder_appearance">Theme, colours, text size, and fonts</string>
-    <string name="settings_folder_data">Back up, restore, export to Anki, or start over</string>
-    <string name="settings_folder_about">Feedback, the tour, licences, and credits</string>
-    <string name="onboarding_mix">What goes into your flashcards?</string>
-    <string name="mix_everything">Words and phrases</string>
-    <string name="mix_everything_summary">Words plus expressions and idioms, constructions, and linking words. Recommended.</string>
-    <string name="mix_words">Vocabulary only</string>
-    <string name="mix_words_summary">Just single words, from the most common up</string>
-    <string name="onboarding_mix_help">Lessons, reading, and Common mistakes are always there to browse and practise; this only decides what comes up in your daily cards. You can change it under Settings, What you study, Card types.</string>
+    <string name="settings_folder_appearance">Theme, colours, text size, fonts, and tabs</string>
+    <string name="settings_folder_data">Back up, restore, take notes from a backup, export to Anki, or start over</string>
+    <string name="settings_folder_about">Feedback, the tour, what has moved, licences, and credits</string>
     <plurals name="study_wait_body">
         <item quantity="one">%1$d card is still in its learning steps. It comes back in %2$s.</item>
         <item quantity="other">%1$d cards are still in their learning steps. The next one comes back in %2$s.</item>
@@ -1382,6 +1537,7 @@
     <string name="browse_slipping">Still slipping</string>
     <string name="browse_find_by">Find by</string>
     <string name="browse_topics_line">Health, texting, travel, and %1$d more</string>
+    <string name="browse_notes_line">Your own notes, and the sentences you kept</string>
     <string name="browse_grammar_line">Imparfait, object pronouns, negation</string>
     <string name="browse_situations_line">What to say, from formal to casual</string>
     <string name="browse_level_line">A1 to C2, most common words first</string>
@@ -1630,8 +1786,8 @@
     <string name="info_topics_title">Topics</string>
     <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practise it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Stories in Reading link to Arts and culture.</string>
     <string name="sayit_tab_reading">Reading</string>
-    <string name="reading_card_retold">After %1$s, %2$d · %3$d min</string>
-    <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
+    <string name="reading_card_retold">After %1$s, %2$d · %3$d min</string>
+    <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
     <string name="reading_show_english">Show the English</string>
     <string name="reading_read">Finished reading</string>
     <string name="reading_mark_read">Mark as read</string>
@@ -1646,7 +1802,7 @@
     <string name="reading_source_law">%1$s, %2$s (%3$d). The French and the English are both the law’s own wording, reproduced under Canada’s Reproduction of Federal Law Order. This copy is not an official version.</string>
     <string name="reading_source_original">%1$s, %2$s (%3$d). Public domain. English translation written for OuiLearn: CC BY-SA 4.0.</string>
     <string name="reading_edition">Text as printed in %1$s, transcribed on Wikisource.</string>
-    <string name="reading_card_written">%1$d min</string>
+    <string name="reading_card_written">%1$d min</string>
     <string name="reading_byline_written">Written for OuiLearn</string>
     <string name="reading_source_written">Written for OuiLearn. The text and its English translation: CC BY-SA 4.0.</string>
     <string name="reading_source_open">%1$s, %2$s (%3$d). A French official text, reused under Etalab’s Licence Ouverte 2.0. Source: %4$s. English translation written for OuiLearn: CC BY-SA 4.0.</string>
@@ -1825,24 +1981,15 @@
     <!-- Routine (Progress) -->
     <string name="routine_title">Your routine</string>
     <string name="routine_edit">Edit routine</string>
-    <plurals name="routine_today_progress">
-        <item quantity="one">%1$d of %2$d done today</item>
-        <item quantity="other">%1$d of %2$d done today</item>
-    </plurals>
-    <string name="routine_done_today">Routine done for today</string>
     <string name="routine_rest_day">Rest day. Your routine days: %1$s.</string>
     <string name="routine_setup_title">Plan your practice</string>
-    <string name="routine_setup_body">Choose what to do each day, on which days, and goals for the months ahead.</string>
     <string name="routine_setup_action">Set up a routine</string>
-    <plurals name="routine_streak">
-        <item quantity="one">%1$d routine day in a row</item>
-        <item quantity="other">%1$d routine days in a row</item>
+    <plurals name="routine_more_steps">
+        <item quantity="one">%1$d more step</item>
+        <item quantity="other">%1$d more steps</item>
     </plurals>
     <string name="routine_goals">Long-term goals</string>
     <string name="routine_goal_reached">Reached</string>
-    <string name="routine_reminders_at">Reminders at %1$s</string>
-    <string name="routine_reminders_off">Reminders off</string>
-    <string name="routine_item_progress">%1$d of %2$d</string>
     <string name="routine_kind_reviews">Flashcard reviews</string>
     <string name="routine_kind_new_words">New words</string>
     <string name="routine_kind_gender">Le or la, right answers</string>
@@ -1865,26 +2012,213 @@
     <string name="routine_kind_named_lesson">Lesson to finish</string>
     <string name="routine_kind_named_text">Text to finish</string>
     <string name="routine_screen_title">Routine</string>
-    <string name="routine_enabled">Show my routine on Progress</string>
+    <string name="routine_enabled">Show my routine</string>
     <string name="routine_days">Days</string>
-    <string name="routine_days_hint">On other days the routine rests, and your routine streak carries on.</string>
-    <string name="routine_items">Every routine day</string>
-    <string name="routine_add_item">Add to routine</string>
+    <string name="routine_days_hint">A day without a step is a rest day, and your routine streak carries on.</string>
+    <string name="routine_add_step">Add a step</string>
+    <string name="routine_cards_daily">Flashcards every day</string>
+    <string name="routine_cards_on">Flashcards: %1$s</string>
+    <string name="routine_empty">No steps yet</string>
+    <plurals name="routine_steps_progress">
+        <item quantity="one">%1$d of %2$d done</item>
+        <item quantity="other">%1$d of %2$d done</item>
+    </plurals>
+    <plurals name="routine_steps_done">
+        <item quantity="one">%1$d step done</item>
+        <item quantity="other">%1$d steps done</item>
+    </plurals>
+    <plurals name="routine_run">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+    <string name="routine_nothing_today">Nothing today</string>
+    <string name="routine_cards_today">Flashcards today</string>
+    <string name="routine_next_on">%1$s on %2$s</string>
+    <string name="routine_finished">Every step is finished</string>
+    <string name="routine_step_cards">Flashcards</string>
     <string name="routine_add_goal">Add a goal</string>
     <string name="routine_remove">Remove %1$s</string>
-    <string name="routine_linked_hint">Flashcard reviews and new words are the same numbers as your daily goal and new cards per day.</string>
     <string name="routine_reminders">Reminders</string>
     <string name="routine_remind_routine_days">Only on routine days, saying what is left</string>
     <string name="routine_confetti">Confetti when the routine is done</string>
     <string name="routine_celebrate">Routine done for today!</string>
-    <string name="routine_open">Open %1$s</string>
     <string name="routine_reminder_left">Still to do today: %1$s</string>
     <string name="routine_reminder_item">%1$s: %2$d</string>
     <string name="settings_routine">Routine</string>
     <string name="settings_routine_summary">Daily practice, days, reminders, and long-term goals</string>
+    <string name="routine_day_today">%1$s, today</string>
+    <string name="routine_day_missed">%1$s, not done</string>
     <string name="routine_day_done">%1$s, done</string>
     <string name="routine_day_planned">%1$s, routine day</string>
     <string name="routine_day_rest">%1$s, rest day</string>
+    <string name="routine_in_use">In use</string>
+    <string name="routine_off">Turned off</string>
+    <string name="routine_change">Change</string>
+    <string name="routine_rename">Rename</string>
+    <string name="routine_name">Name of the routine</string>
+    <string name="routine_change_to">Change to “%1$s”</string>
+    <string name="routine_change_to_unnamed">Change to the routine without a name</string>
+    <string name="routine_steps">Steps</string>
+    <string name="routine_detail_goal">Daily goal: %1$s</string>
+    <string name="routine_detail_own_goal">Your own daily goal</string>
+    <string name="routine_detail_own_new">Your own number a day</string>
+    <plurals name="routine_amount_reviews">
+        <item quantity="one">%1$d review</item>
+        <item quantity="other">%1$d reviews</item>
+    </plurals>
+    <plurals name="routine_amount_new">
+        <item quantity="one">%1$d new card</item>
+        <item quantity="other">%1$d new cards</item>
+    </plurals>
+    <plurals name="routine_amount_answers">
+        <item quantity="one">%1$d right answer</item>
+        <item quantity="other">%1$d right answers</item>
+    </plurals>
+    <plurals name="routine_amount_words">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
+    <plurals name="routine_amount_lessons">
+        <item quantity="one">%1$d lesson</item>
+        <item quantity="other">%1$d lessons</item>
+    </plurals>
+    <plurals name="routine_amount_texts">
+        <item quantity="one">%1$d text</item>
+        <item quantity="other">%1$d texts</item>
+    </plurals>
+    <plurals name="routine_amount_rounds">
+        <item quantity="one">%1$d round</item>
+        <item quantity="other">%1$d rounds</item>
+    </plurals>
+    <plurals name="routine_amount_phrases">
+        <item quantity="one">%1$d phrase</item>
+        <item quantity="other">%1$d phrases</item>
+    </plurals>
+    <string name="routine_until_finished">until it’s finished</string>
+    <string name="routine_until_read">until you’ve read it</string>
+    <string name="routine_lesson_finished">finished</string>
+    <string name="routine_text_read">read</string>
+    <string name="routine_topic">Topic</string>
+    <string name="routine_tense">Tense</string>
+    <string name="routine_all_tenses">Any tense</string>
+    <string name="routine_all_tenses_detail">Every tense you practise counts</string>
+    <string name="routine_every_day">Every day</string>
+    <string name="routine_how_much">How much</string>
+    <string name="routine_label_answers">Right answers</string>
+    <string name="routine_label_words">Words</string>
+    <string name="routine_label_rounds">Rounds</string>
+    <string name="routine_label_phrases">Phrases</string>
+    <string name="routine_each_day">On each of its days</string>
+    <string name="routine_cards_hint">These are the same numbers as in Settings. They stay yours when you change to another routine.</string>
+    <string name="routine_about_tense">Every answer in this tense that is right on the first try counts, also when you start Conjugation from Learn.</string>
+    <string name="routine_about_answers">Every answer that is right on the first try counts, wherever you start the practice.</string>
+    <string name="routine_about_topic">The topic’s words count in Study and when you practise the topic on its own.</string>
+    <string name="routine_about_lessons">A lesson counts when you finish its exercises.</string>
+    <string name="routine_about_texts">A text counts once a day, when you reach its end.</string>
+    <string name="routine_about_rounds">A round of Common mistakes counts when you reach its end.</string>
+    <string name="routine_about_phrases">Each phrase counts when you show its answer.</string>
+    <string name="routine_about_lesson">It stays on your list until you pass the lesson. Your streak doesn’t wait for it.</string>
+    <string name="routine_about_text">It stays on your list until you reach the end of the text. Your streak doesn’t wait for it.</string>
+    <string name="routine_about_text_check">It stays on your list until you mark the text as read. Your streak doesn’t wait for it.</string>
+    <string name="routine_step_in">A step in “%1$s”</string>
+    <string name="routine_step_in_unnamed">A step in your routine</string>
+    <string name="routine_step_remove">Remove this step</string>
+    <string name="routine_step_removed">Step removed</string>
+    <string name="routine_group_read">Lessons and texts</string>
+    <string name="routine_one_lesson">One lesson</string>
+    <string name="routine_one_text">One text</string>
+    <string name="routine_one_you_choose">One you choose</string>
+    <string name="routine_any_lesson">Any lessons</string>
+    <string name="routine_any_text">Any texts</string>
+    <string name="routine_one_topic">Words of a topic</string>
+    <string name="routine_pick_tense">Choose a tense</string>
+    <string name="routine_pick_topic">Choose a topic</string>
+    <string name="routine_pick_lesson">Choose a lesson</string>
+    <string name="routine_pick_text">Choose a text</string>
+    <string name="routine_search_lessons">Search lessons</string>
+    <string name="routine_search_texts">Search texts</string>
+    <string name="routine_full">A routine has room for %1$d steps. Remove one to add another.</string>
+    <string name="routine_goals_none">For what takes months, such as knowing 1,000 words</string>
+    <string name="routine_goals_hint">Your goals stay yours when you change to another routine.</string>
+    <string name="routine_goal_so_far">%1$s: %2$s of %3$s</string>
+    <string name="routine_reminder">Reminder</string>
+    <string name="routine_reminder_at">Reminder at %1$s</string>
+    <string name="routine_reminder_off">Off</string>
+    <string name="routine_reminder_days">On routine days, when something is left</string>
+    <string name="routine_reminder_every">Every day, when something is left</string>
+    <string name="routine_named_done">You have finished every lesson and text in this routine.</string>
+    <string name="routine_carry_on">Carry on with the rest</string>
+    <string name="routine_share">Share this routine</string>
+    <string name="routine_share_body">Send it to a friend, or to your other device.</string>
+    <string name="routine_share_copy">Copy the message</string>
+    <string name="routine_share_copied">Message copied</string>
+    <string name="routine_share_privacy">It holds only what you see here, never your progress, goals, or notes.</string>
+    <string name="routine_share_how">To use it, copy this whole message. In OuiLearn, open your routine from Today or Progress, then Change, Paste a routine. Changing the text above doesn’t change the routine.</string>
+    <string name="routine_share_unnamed">A routine for OuiLearn</string>
+    <string name="routine_line">%1$s: %2$s</string>
+    <string name="routine_line_topic">%2$s from the topic “%1$s”</string>
+    <string name="routine_line_lesson">the lesson “%1$s”</string>
+    <string name="routine_line_text">the text “%1$s”</string>
+    <string name="routine_line_once">Once</string>
+    <string name="routine_paste">Paste a routine</string>
+    <string name="routine_paste_body">Copy the whole message you were sent, then paste it here.</string>
+    <string name="routine_paste_field">The message</string>
+    <string name="routine_paste_button">Paste</string>
+    <string name="routine_paste_show">Show the routine</string>
+    <string name="routine_code_none">There’s no routine in this text. Copy the whole message, down to “:end”.</string>
+    <string name="routine_code_damaged">Part of the routine is missing. Copy the whole message again, down to “:end”.</string>
+    <string name="routine_code_newer">This routine needs a newer version of OuiLearn. Update the app, then paste it again.</string>
+    <string name="routine_new">New routine</string>
+    <string name="routine_done_lesson">you’ve done this one</string>
+    <string name="routine_done_text">you’ve read this one</string>
+    <string name="routine_again_lesson">Do it again</string>
+    <string name="routine_again_text">Read again</string>
+    <string name="routine_get_note">Your level, daily goal, and new cards a day stay as they are. Reminders, if you use them, come on days with a step.</string>
+    <string name="routine_get_off">Your routine is turned off. Using this one turns it on again.</string>
+    <string name="routine_use">Use this routine</string>
+    <string name="routine_add_to_mine">Add to mine</string>
+    <string name="routine_kept">The one you have now stays in My routines.</string>
+    <string name="routine_same">This is the routine you have now.</string>
+    <plurals name="routine_left_out">
+        <item quantity="one">%1$d step is left out, because this version of OuiLearn doesn’t have it. Update the app to get it.</item>
+        <item quantity="other">%1$d steps are left out, because this version of OuiLearn doesn’t have them. Update the app to get them.</item>
+    </plurals>
+    <plurals name="routine_room">
+        <item quantity="one">Yours has room for %1$d more step.</item>
+        <item quantity="other">Yours has room for %1$d more steps.</item>
+    </plurals>
+    <string name="routine_used">Routine changed</string>
+    <string name="routine_added">Steps added to your routine</string>
+    <string name="routine_from">From %1$s</string>
+    <string name="routine_right_away">Right away</string>
+    <string name="routine_first_day">First day</string>
+    <string name="routine_first_day_none">It’s on your list now. Choose a day if it should wait until then.</string>
+    <string name="routine_first_day_waits">It comes onto your list on %1$s.</string>
+    <string name="routine_days_named">The days for your reminder, until every lesson and text is done</string>
+    <plurals name="routine_more_saved">
+        <item quantity="one">%1$d more saved</item>
+        <item quantity="other">%1$d more saved</item>
+    </plurals>
+    <plurals name="routine_steps_count">
+        <item quantity="one">%1$d step</item>
+        <item quantity="other">%1$d steps</item>
+    </plurals>
+    <string name="routines_title">My routines</string>
+    <string name="routines_saved">Saved</string>
+    <string name="routines_none">None yet. When you change to another routine, the one you have now is kept here.</string>
+    <string name="routines_unnamed">Routine without a name</string>
+    <string name="routines_more">More for %1$s</string>
+    <string name="routines_step_days">%1$s (%2$s)</string>
+    <string name="routines_full">My routines has room for %1$d. Delete one to make room for another.</string>
+    <string name="routines_ready">Ready to use, for %1$s</string>
+    <string name="routines_note">Your goals, reminder, and streak stay the same with any of them.</string>
+    <string name="routine_ready_verbs">Verbs every day</string>
+    <string name="routine_ready_texts">Three texts a week</string>
+    <string name="routine_ready_gender">Le or la, and a topic</string>
+    <string name="routine_ready_expressions">Expressions and linking words</string>
+    <string name="routine_save_later">Save for later</string>
+    <string name="routine_saved">Saved in My routines</string>
+    <string name="routine_deleted">Routine deleted</string>
 
     <!-- Phrase trainers -->
     <string name="phrase_expressions_title">Expressions and idioms</string>
@@ -1948,7 +2282,9 @@
     <string name="phrase_day_expression">An expression at your level</string>
     <string name="phrase_day_construction">A construction at your level</string>
     <string name="phrase_day_linking">A linking word at your level</string>
-    <string name="phrase_day_others">Two more</string>
+    <string name="phrase_day_another_expression">Another expression</string>
+    <string name="phrase_day_another_construction">Another construction</string>
+    <string name="phrase_day_another_linking">Another linking word</string>
     <string name="phrase_day_open">See more</string>
     <string name="phrase_another_round">Another round</string>
     <string name="link_addition">Adds an idea</string>
@@ -2070,6 +2406,15 @@
     <string name="unsaved_still">Still not saved. Free up some space on your device, and keep OuiLearn open meanwhile.</string>
     <string name="unsaved_retry">Try again</string>
     <string name="unsaved_saved">Saved</string>
+    <string name="full_title">Your device is full</string>
+    <string name="full_title_computer">Your disk is full</string>
+    <string name="full_body">OuiLearn needs about %1$d MB of free space to open your progress. Nothing is lost.</string>
+    <string name="full_advice">Free up some space, for example by deleting videos or apps you no longer use.</string>
+    <string name="full_advice_computer">Free up some space, for example by deleting large files you no longer need and emptying the Recycle Bin or Trash.</string>
+    <string name="full_warning">Don’t uninstall OuiLearn or clear its data. That would delete your progress.</string>
+    <string name="full_trying">Checking for space…</string>
+    <string name="full_still">There still isn’t enough space.</string>
+    <string name="full_storage_settings">Open storage settings</string>
     <string name="settings_small_tabs">Small tabs</string>
     <string name="settings_small_tabs_help">The tabs at the bottom of a phone show only their icons, in a smaller bar. At large text sizes, when the names don’t fit, they do that anyway.</string>
     <string name="mistake_rule_lesson">See the rule and its lesson</string>

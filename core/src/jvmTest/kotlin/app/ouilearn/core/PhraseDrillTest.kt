@@ -285,22 +285,14 @@ class PhraseDrillTest {
     }
 
     @Test
-    fun aCardsOwnPhraseWinsOverAStandIn() {
-        val dommage = items(PhraseKind.Expressions, Region.France).filter { it.term == "c'est dommage" }
-        assertEquals(listOf("c-est-dommage"), dommage.map { it.id })
-        val drill = PhraseDrill(items(PhraseKind.Expressions, Region.France), setOf(PhraseExercise.Meaning))
-        val q = drill.question(dommage.single(), PhraseExercise.Meaning, Random(1))
-        assertTrue(q!!.right.single().startsWith("it's a pity"), q.toString())
-    }
-
-    @Test
-    fun theOtherRegionsIdiomIsAskedOnlyThroughAnIdiomOfTheLearners() {
+    fun theOtherRegionsPhrasesAreLeftOut() {
         val france = items(PhraseKind.Expressions, Region.France)
-        // « se faire passer un sapin » has « se faire rouler » marked for France; « lâche pas » only plain words.
-        assertEquals("se faire rouler", france.first { it.id == "se-faire-passer-un-sapin" }.term)
-        assertTrue(france.none { it.id == "lache-pas" || it.id == "en-masse" && it.term == "beaucoup" || it.id == "qc-en-arriere" })
+        assertTrue(france.none { it.id in setOf("c-est-poche", "se-faire-passer-un-sapin", "lache-pas", "en-masse", "qc-en-arriere") })
+        assertEquals("se faire rouler", france.single { it.id == "se-faire-rouler" }.term)
+        assertEquals(listOf("c-est-dommage"), france.filter { it.term == "c'est dommage" }.map { it.id })
         val quebec = items(PhraseKind.Expressions, Region.Quebec)
-        assertTrue(quebec.none { it.id == "fr-trop-bien" || it.id == "fr-avoir-la-dalle" })
+        assertTrue(quebec.none { it.id in setOf("fr-trop-bien", "fr-avoir-la-dalle", "etre-sous-l-eau") })
+        assertTrue(quebec.map { it.id }.containsAll(listOf("se-faire-passer-un-sapin", "se-faire-rouler")), "« se faire rouler » is said in both")
         val shown = (france + quebec).filter { it.id.startsWith("qc-") || it.id.startsWith("fr-") }
         assertTrue(shown.all { item -> item.meanings.none { "in France" in it || "verlan" in it || "slang" in it } }, "notes stay out of meanings")
     }
@@ -390,10 +382,9 @@ class PhraseDrillTest {
     }
 
     @Test
-    fun aCardsNoteComesWithItButNotWithAStandIn() {
+    fun aCardsNoteComesWithIt() {
         val linking = items(PhraseKind.LinkingWords, Region.France)
         assertTrue(linking.first { it.term == "au fait" }.note.orEmpty().contains("D'ailleurs"))
-        assertEquals(null, items(PhraseKind.Expressions, Region.France).first { it.id == "se-faire-passer-un-sapin" }.note)
     }
 
     @Test
@@ -427,24 +418,20 @@ class PhraseDrillTest {
     }
 
     @Test
-    fun aStandInIsShownInASentenceOfItsOwnRegion() {
+    fun eachRegionIsAskedItsOwnPhrases() {
         val france = items(PhraseKind.Expressions, Region.France)
         val quebec = items(PhraseKind.Expressions, Region.Quebec)
         fun sentences(all: List<PhraseItem>, id: String) = all.first { it.id == id }.examples.map { it.fr to if (it.hasGap) it.missing else null }
-        assertEquals(listOf("Il a payé deux mille euros pour cette voiture ? Il s'est fait rouler." to "s'est fait rouler"), sentences(france, "se-faire-passer-un-sapin"))
-        assertEquals(listOf("Encore une réunion ce soir ? C'est barbant." to "C'est barbant"), sentences(france, "c-est-plate"))
-        assertEquals(listOf("C'était sympa, on remet ça la semaine prochaine." to "C'était sympa"), sentences(france, "tp-c-est-le-fun"))
-        assertEquals(listOf("Je n'ai pas le goût de faire la vaisselle." to "n'ai pas le goût de"), sentences(quebec, "avoir-la-flemme"))
+        assertEquals(listOf("Désolée, je suis sous l'eau cette semaine." to "suis sous l'eau"), sentences(france, "etre-sous-l-eau"))
+        assertEquals(listOf("Désolée, j'ai de la broue dans le toupet cette semaine." to "ai de la broue dans le toupet"), sentences(quebec, "de-la-broue-dans-le-toupet"))
         // « mon copain / ma copine » is found by either side.
-        assertEquals(listOf("Je te présente ma copine, Julie." to "ma copine"), sentences(france, "tp-chum-blonde"))
-        // No stand-in is left with the other region's sentence, or with none.
-        val core = core + topics
+        assertEquals(listOf("Je te présente ma copine, Julie." to "ma copine"), sentences(france, "tp-copain-copine"))
+        val entries = (core + topics).associateBy { it.id }
         for ((region, all) in listOf(Region.France to france, Region.Quebec to quebec)) {
             for (item in all) {
-                val entry = core.firstOrNull { it.id == item.id } ?: continue
-                if (entry.region == Region.All || entry.region == region) continue
-                assertTrue(item.examples.isNotEmpty(), "${item.term} ($region) has no sentence")
-                assertTrue(entry.examples.none { it.region == Region.All }, "${entry.id}: a sentence with the headword is shown for both regions")
+                val entry = entries[item.id] ?: continue
+                assertTrue(entry.region == Region.All || entry.region == region, "${item.term} is asked in $region")
+                assertEquals(entry.term, item.term)
             }
         }
     }
@@ -469,7 +456,7 @@ class PhraseDrillTest {
         assertFalse("bien que" in alsoRight(PhraseKind.LinkingWords, Region.France, "quoique", "C'était bien. Quoique… un peu long."))
         assertEquals(setOf("en plus"), alsoRight(PhraseKind.LinkingWords, Region.France, "sans-compter-que", "On ne peut pas partir maintenant, sans compter qu'il pleut à verse."))
         assertFalse("je veux" in alsoRight(PhraseKind.Expressions, Region.France, "je-voudrais", "Je voudrais une baguette, s'il vous plaît."))
-        assertEquals(setOf("plein de", "des tonnes de"), alsoRight(PhraseKind.Expressions, Region.France, "en-masse", "T'inquiète, on a un max de temps."))
+        assertEquals(setOf("plein de", "des tonnes de"), alsoRight(PhraseKind.Expressions, Region.France, "un-max-de", "T'inquiète, on a un max de temps."))
         assertEquals(emptySet(), alsoRight(PhraseKind.Expressions, Region.Quebec, "en-masse", "Inquiète-toi pas, on a du temps en masse."))
         // Québec's « anyway » is not offered to France as another right answer, and still is to Québec.
         val sentence = "De toute façon, il est trop tard."

@@ -13,7 +13,6 @@ package app.ouilearn.ui.share
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import app.ouilearn.core.deck.Region
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.DocumentFiles
@@ -175,7 +174,7 @@ class ShareViewModel(
         val pool = SharedWords.pool(words.distinctBy { it.id }, period)
         val days = pool.associate { it.id to it.day }
         val heavy = content.topics().filter { it.id in SharedWords.HEAVY_TOPICS }.flatMapTo(HashSet()) { it.entries }
-        val read = shared(pool.map { it.id }, s.region, heavy)
+        val read = shared(pool.map { it.id }, heavy)
         val fromDeck = read.filterNot { it.own }
         val bySeason = fromDeck.groupBy { SharedWords.season(days.getValue(it.id)) }
         val seasons = period.span == ShareSpan.Year && !quiet && bySeason.size == 4
@@ -202,9 +201,9 @@ class ShareViewModel(
         )
     }
 
-    private suspend fun shared(ids: List<String>, region: Region, heavy: Set<String>): List<SharedWord> {
+    private suspend fun shared(ids: List<String>, heavy: Set<String>): List<SharedWord> {
         val entries = deck.getAll(ids)
-        return ids.mapNotNull { id -> entries[id]?.let { SharedWords.of(it, region, heavy) } }
+        return ids.mapNotNull { id -> entries[id]?.let { SharedWords.of(it, heavy) } }
     }
 
     private companion object {

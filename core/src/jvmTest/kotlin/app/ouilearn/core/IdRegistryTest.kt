@@ -12,8 +12,10 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.notes.FREE_NOTE_PREFIX
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.IdTable
@@ -40,8 +42,9 @@ class IdRegistryTest {
         .groupBy({ it[0] }, { it[1] })
         .mapValues { it.value.toSet() }
 
+    private val index = DeckParser.parseIndex(File(deckDir, "index.json").readText())
+
     private val current: Map<String, Set<String>> = run {
-        val index = DeckParser.parseIndex(File(deckDir, "index.json").readText())
         val decks = index.map { DeckParser.parse(File(deckDir, it.file).readText()) }
         mapOf(
             "deck" to index.map { it.id }.toSet(),
@@ -50,6 +53,8 @@ class IdRegistryTest {
             "lesson" to Lessons.parse(File(deckDir, "lessons.json").readText()).lessons.map { it.id }.toSet(),
             "point" to GrammarPoints.parse(File(deckDir, "points.json").readText()).points.map { it.id }.toSet(),
             "reading" to Reading.parse(File(deckDir, "reading.json").readText()).texts.map { it.id }.toSet(),
+            "situation" to DeckParser.parseSituations(File(deckDir, "situations.json").readText()).map { it.id }.toSet(),
+            "mistake" to Mistakes.parse(File(deckDir, "mistakes.json").readText()).mistakes.map { it.id }.toSet(),
         )
     }
 
@@ -60,13 +65,15 @@ class IdRegistryTest {
         "topic" -> changes.topics
         "point" -> changes.points
         "reading" -> changes.readings
+        "situation" -> changes.situations
+        "mistake" -> changes.mistakes
         else -> error("Unknown kind $kind in known_ids.txt")
     }
 
     @Test
     fun theFileIsOneWeCanRead() {
         assertEquals(IdChanges.FORMAT, changes.format)
-        assertEquals(setOf("deck", "entry", "lesson", "point", "reading", "topic"), known.keys)
+        assertEquals(setOf("deck", "entry", "lesson", "mistake", "point", "reading", "situation", "topic"), known.keys)
     }
 
     @Test
@@ -106,6 +113,27 @@ class IdRegistryTest {
             val unknown = (table.renamed.keys + table.retired).filter { it !in known.getValue(kind) }
             assertTrue(unknown.isEmpty(), "$kind IDs in ids.json that never shipped: $unknown")
         }
+    }
+
+    /**
+     * Progress on a card that showed one region another word is copied to that word's card once, so both
+     * must stay, and no copy may be copied again.
+     */
+    @Test
+    fun aSplitCardPointsAtTheCardOfTheOtherWord() {
+        val entries = index.flatMap { DeckParser.parse(File(deckDir, it.file).readText()).entries }.associateBy { it.id }
+        for (region in listOf(Region.France, Region.Quebec)) {
+            val split = changes.splitFor(region)
+            assertTrue(split.size > 20, "$region has ${split.size} split cards")
+            for ((from, to) in split) {
+                val shared = entries[from] ?: error("$from is split and isn't in the content")
+                val own = entries[to] ?: error("$from is split to $to, which isn't in the content")
+                assertTrue(shared.region != region && own.region in setOf(Region.All, region), "$from to $to in $region")
+                assertTrue(shared.variants.any { it.card == to }, "$from doesn't name $to as the card of one of its variants")
+                assertTrue(to !in split, "$to is split itself in $region")
+            }
+        }
+        assertEquals(changes.split.keys, changes.split.keys.filter { it in known.getValue("entry") }.toSet())
     }
 
     @Test

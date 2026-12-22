@@ -19,7 +19,6 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
-import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.srs.Rating
@@ -134,7 +133,7 @@ class SharedProgressTest {
 
     @Test
     fun aWordThatDoesNotFitThePictureIsNeverOffered() {
-        fun shown(entry: Entry) = SharedWords.of(entry, Region.France)?.french
+        fun shown(entry: Entry) = SharedWords.of(entry)?.french
         assertEquals("bonsoir", shown(word("bonsoir")))
         assertEquals("le voisin", shown(word("voisin") { copy(gender = Gender.Masculine) }))
         assertEquals("la neige", shown(word("neige") { copy(gender = Gender.Feminine) }))
@@ -153,14 +152,12 @@ class SharedProgressTest {
         val deck = DeckRepository(db, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
         deck.installBundledDecks()
         val entries = deck.getAll(db.entries().observeRows().first().map { it.id })
-        for (region in listOf(Region.France, Region.Quebec)) {
-            val words = entries.values.mapNotNull { SharedWords.of(it, region) }
-            assertTrue("only ${words.size}", words.size > 10_000)
-            for (w in words) {
-                val entry = entries.getValue(w.id)
-                assertTrue(w.french, w.french.length <= SharedWords.LONGEST)
-                assertFalse(w.french, entry.unlisted || entry.crude.isNotEmpty() || entry.registerFor(region) == Register.Vulgar)
-            }
+        val words = entries.values.mapNotNull { SharedWords.of(it) }
+        assertTrue("only ${words.size}", words.size > 10_000)
+        for (w in words) {
+            val entry = entries.getValue(w.id)
+            assertTrue(w.french, w.french.length <= SharedWords.LONGEST)
+            assertFalse(w.french, entry.unlisted || entry.crude.isNotEmpty() || entry.register == Register.Vulgar)
         }
     }
 
@@ -178,7 +175,7 @@ class SharedProgressTest {
 
     @Test
     fun aHeavyWordOrOneThatNeedsItsPluralWaitsForTheOthers() {
-        fun spare(id: String, en: String) = SharedWords.of(word(id, en = en), Region.France, heavy = setOf("maladie"))!!.spare
+        fun spare(id: String, en: String) = SharedWords.of(word(id, en = en), heavy = setOf("maladie"))!!.spare
         assertTrue(spare("maladie", "illness"))
         for (en in listOf("(les lunettes) glasses, spectacles", "holidays, vacation (les vacances)", "nonsense, twaddle (usually plural)")) assertTrue(en, spare("mot", en))
         for (en in listOf("arch, archway (les arcades: the arcade)", "(informal) kid", "plural", "to go")) assertFalse(en, spare("mot", en))

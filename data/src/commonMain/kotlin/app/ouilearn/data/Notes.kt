@@ -17,7 +17,9 @@ import app.ouilearn.core.notes.LearnerNotes
 import app.ouilearn.core.notes.NoteKind
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.notes.NoteMerge
+import app.ouilearn.core.notes.keptNoteId
 import app.ouilearn.core.progress.IdChanges
+import app.ouilearn.core.progress.ProgressMerge
 import app.ouilearn.data.db.FreeNoteEntity
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.NoteLinkEntity
@@ -27,6 +29,13 @@ import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.writeTransaction
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
 
 /** The notes in a backup made at [madeAt], read by [BackupManager.readNotes]. */
 class NotesInBackup internal constructor(internal val notes: LearnerNotes, internal val madeAt: Long)
@@ -46,6 +55,9 @@ class TakenNotes internal constructor(
     /** Puts everything back as it was; see [Notes.undo]. */
     val change: NoteChange,
 )
+
+/** A page a note can be linked to: a lesson, a text, a word, and so on, by its ID. */
+data class NotePage(val kind: NoteLinkKind, val id: String)
 
 /** Notes before and after a change, for its Undo. */
 class NoteChange internal constructor(
@@ -73,22 +85,60 @@ class Notes internal constructor(
 
     fun observeFree(id: String): Flow<FreeNoteEntity?> = db.freeNotes().observe(id)
 
-    /** Saves the note on a word, or deletes it if [text] is blank. */
-    suspend fun saveOnWord(entryId: String, text: String) {
+    /** The notes on words, the last changed first. */
+    fun observeOnWords(): Flow<List<NoteEntity>> = db.notes().observeAll()
+
+    /** The pages a free note belongs to, in the order they were added. A kind from a later version is left out. */
+    fun observePages(id: String): Flow<List<NotePage>> = db.freeNotes().observeLinks(id).map { links ->
+        links.mapNotNull { link -> NoteLinkKind.entries.firstOrNull { it.name == link.kind }?.let { NotePage(it, link.targetId) } }
+    }
+
+    /** The words added to the learner's cards from a free note, in that order. */
+    fun observeWords(id: String): Flow<List<String>> = db.freeNotes().observeWords(id)
+
+    /** The free notes that belong to [page], the last changed first. */
+    fun observeOn(page: NotePage): Flow<List<FreeNoteEntity>> = db.freeNotes().observeLinkedTo(page.kind.name, page.id)
+
+    /** The free notes a word was added to the learner's cards from. */
+    fun observeWithWord(entryId: String): Flow<List<FreeNoteEntity>> = db.freeNotes().observeWithWord(entryId)
+
+    /** The note the learner wrote on the day that starts at [from] and ends before [until], the newest if there are several. */
+    suspend fun writtenBetween(from: Long, until: Long): FreeNoteEntity? = db.freeNotes().newestBetween(NoteKind.Written.name, from, until)
+
+    internal suspend fun get(id: String): FreeNoteEntity? = db.freeNotes().get(id)
+
+    private val _unsavedOnWords = MutableStateFlow<Map<String, String>>(emptyMap())
+
+    /** The notes on words that wait to be saved, by entry ID: a page opened meanwhile shows these and not the older ones. */
+    val unsavedOnWords: StateFlow<Map<String, String>> = _unsavedOnWords.asStateFlow()
+
+    /** Saves the note on a word, or deletes it if [text] is blank, and returns what [undo] needs to put the old one back. */
+    suspend fun saveOnWord(entryId: String, text: String): NoteChange? {
+        val new = text.trim()
+        _unsavedOnWords.update { it + (entryId to new) }
+        try {
+            return storeOnWord(entryId, new)
+        } finally {
+            _unsavedOnWords.update { if (it[entryId] == new) it - entryId else it }
+        }
+    }
+
+    private suspend fun storeOnWord(entryId: String, new: String): NoteChange? {
         val now = nowMillis()
-        saver.save {
+        return saver.save {
             db.writeTransaction {
                 val old = db.notes().forEntries(listOf(entryId)).firstOrNull()
-                val new = text.trim()
                 when {
-                    new == old?.text.orEmpty() -> {}
+                    new == old?.text.orEmpty() -> null
                     new.isEmpty() -> delete(setOf(entryId), now)
                     // A note saved as its card is deleted would stay behind, in every backup, with no card.
                     db.entries().get(entryId) != null -> {
                         val time = newTime(entryId, old?.updatedAt, now)
                         db.notes().upsert(listOf(NoteEntity(entryId, new, time)))
                         db.freeNotes().forgetDeleted(listOf(entryId))
+                        null
                     }
+                    else -> null
                 }
             }
         }
@@ -118,6 +168,62 @@ class Notes internal constructor(
             }
         }
     }
+
+    /**
+     * Saves what the editor holds of a free note, with the pages it was written beside, and returns the
+     * note as it is then. One that isn't there is made, unless it was here before ([base]): then it has
+     * been deleted, and this returns null.
+     *
+     * [base] is the time of the text the editor started from. If the note has another one by now, from a
+     * backup say, both texts stay.
+     */
+    internal suspend fun write(id: String, title: String, text: String, base: Long?, kind: NoteKind, pages: Collection<NotePage>): FreeNoteEntity? {
+        val now = nowMillis()
+        return saver.save {
+            db.writeTransaction {
+                val old = db.freeNotes().get(id)
+                val new = when {
+                    old == null && base != null -> return@writeTransaction null
+                    old == null -> FreeNoteEntity(id, title, text, kind.name, now, newTime(id, null, now))
+                    old.title == title && old.text == text -> old
+                    else -> {
+                        val both = if (old.updatedAt == base) text else ProgressMerge.note(old.text, text)
+                        old.copy(title = title, text = both, updatedAt = newTime(id, old.updatedAt, now))
+                    }
+                }
+                if (new != old) db.freeNotes().upsert(listOf(new))
+                if (old == null) db.freeNotes().forgetDeleted(listOf(id))
+                db.freeNotes().addLinks(pages.map { NoteLinkEntity(id, it.kind.name, it.id) })
+                new
+            }
+        }
+    }
+
+    /**
+     * Keeps [french] from [page] as a note with what explains it. Kept twice, or on two devices, it is
+     * still one note (see [keptNoteId]).
+     */
+    suspend fun keep(french: String, explanation: String, page: NotePage) {
+        val id = keptNoteId(page.kind, page.id, french)
+        val now = nowMillis()
+        saver.save {
+            db.writeTransaction {
+                if (observeKept(french, page).first().isNotEmpty()) return@writeTransaction
+                // After an earlier one that was let go, so that no backup of it looks newer.
+                db.freeNotes().upsert(listOf(FreeNoteEntity(id, french.trim(), explanation.trim(), NoteKind.Kept.name, now, newTime(id, null, now))))
+                db.freeNotes().addLinks(listOf(NoteLinkEntity(id, page.kind.name, page.id)))
+                db.freeNotes().forgetDeleted(listOf(id))
+            }
+        }
+    }
+
+    /** Deletes the note that keeps [french] from [page]. */
+    suspend fun letGo(french: String, page: NotePage): NoteChange = delete(observeKept(french, page).first().toSet())
+
+    fun isKept(french: String, page: NotePage): Flow<Boolean> = observeKept(french, page).map { it.isNotEmpty() }.distinctUntilChanged()
+
+    private fun observeKept(french: String, page: NotePage): Flow<List<String>> =
+        db.freeNotes().observeKept(keptNoteId(page.kind, page.id, french), NoteKind.Kept.name, french.trim(), page.kind.name, page.id)
 
     suspend fun link(id: String, kind: NoteLinkKind, targetId: String) = ifThere(id) {
         db.freeNotes().addLinks(listOf(NoteLinkEntity(id, kind.name, targetId)))

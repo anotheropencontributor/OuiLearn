@@ -164,9 +164,11 @@ fun StudyScreen(
     onStudyMode: (app.ouilearn.data.StudyMode, Boolean) -> Unit = { _, _ -> },
     /** Words to practise freely, joined by commas, instead of the day's cards. */
     words: String? = null,
+    /** After a break, all of the day's cards rather than as many as the daily goal at a time. */
+    whole: Boolean = false,
 ) {
-    val vm = appViewModel(key = "study-$topic-${mode.name}-$more-${words.orEmpty()}") {
-        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty())
+    val vm = appViewModel(key = "study-$topic-${mode.name}-$more-${words.orEmpty()}-$whole") {
+        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty(), whole = whole)
     }
     val state by vm.state.collectAsStateWithLifecycle()
     // A card has the session's overview beside it. The end of a session and the wait for a
@@ -193,7 +195,7 @@ private fun StudyPage(
     var reportOpen by rememberSaveable { mutableStateOf(false) }
     val feedback = rememberFeedback()
     KeepScreenOn(state.settings.keepScreenOn)
-    // With a keyboard, Ctrl Z takes back the last grade, like the undo button above.
+    // With a keyboard, Ctrl Z takes back the last answer or mark, like the undo button above.
     KeyHandler { event ->
         if (event.isCommandPress() && event.key == Key.Z && state.canUndo) {
             vm.undo()
@@ -207,12 +209,12 @@ private fun StudyPage(
     val container = app.ouilearn.ui.components.appContainer()
     val todayCounts by remember { container.stats.today() }.collectAsStateWithLifecycle(null)
     val counts = todayCounts
-    val both = counts != null && counts.dueNow > 0 && counts.newAvailable > 0
+    val both = counts != null && counts.dueNow > 0 && counts.newAlone > 0
     // Once on screen the switch stays for the session. Going away when the last review was answered,
     // it moved the card and its buttons.
     var switchSeen by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(both) { if (both) switchSeen = true }
-    val switchShown = topic == null && !state.practice && !state.finished && !state.loading && state.waitingUntil == null &&
+    val switchShown = topic == null && !state.practice && !state.batch && !state.finished && !state.loading && state.waitingUntil == null &&
         counts != null && (both || switchSeen || mode != app.ouilearn.data.StudyMode.All)
     var finishes by rememberSaveable { mutableIntStateOf(0) }
     // Folded, the overview keeps the day's goal only. Free practice doesn't count towards the goal
@@ -287,7 +289,7 @@ private fun StudyPage(
                     }
                     val mix = state.settings.mixEasierWords
                     val sessions = if (switchShown && fewButtons) {
-                        studyModes(counts.dueNow, counts.newAvailable).map { (option, label, count) ->
+                        studyModes(counts).map { (option, label, count) ->
                             SessionChoice(stringResource(label) + " · " + grouped(count), option == mode, count > 0 || option == mode) { if (option != mode) onStudyMode(option, false) }
                         }
                     } else {
@@ -393,7 +395,7 @@ private fun StudyPage(
                 // The overview has the switch while it is whole. It unfolds here as the overview folds.
                 Unfold(!panel) {
                     Box(Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = column)) {
-                        StudyModeSwitch(mode, counts.dueNow, counts.newAvailable) { if (it != mode) onStudyMode(it, false) }
+                        StudyModeSwitch(mode, counts) { if (it != mode) onStudyMode(it, false) }
                     }
                 }
             }
@@ -419,7 +421,7 @@ private fun StudyPage(
                 // What the end of the day's cards offers: the rest of them in another session, or a few past
                 // the day's limits. Topic sessions and chosen words end as they are.
                 val plain = vm.ofTheDay
-                val onward = if (plain && today != null) onwardFrom(mode, today, state.noMore) else Onward()
+                val onward = if (plain && today != null) onwardFrom(mode, today, state.noMore, state.batch, state.settings.dailyGoal) else Onward()
                 val onMore: () -> Unit = {
                     val elsewhere = onward.extraIn
                     if (elsewhere != null) onStudyMode(elsewhere, true) else vm.more()
@@ -433,6 +435,7 @@ private fun StudyPage(
                         LaunchedEffect(Unit) { finishes++ }
                         Finished(
                             state.reviewed,
+                            state.cardsDone,
                             mode,
                             state.practice,
                             dayQueue = plain,
@@ -602,7 +605,7 @@ private fun ColumnScope.StudyOverview(
                 if (counts != null) {
                     OverviewSection(stringResource(Res.string.nav_today)) {
                         Column(Modifier.selectableGroup()) {
-                            studyModes(counts.dueNow, counts.newAvailable).forEach { (option, label, count) ->
+                            studyModes(counts).forEach { (option, label, count) ->
                                 OverviewPlace(
                                     stringResource(label),
                                     open = option == mode,
@@ -652,11 +655,11 @@ private fun ColumnScope.StudyOverview(
     }
 }
 
-/** The session's three choices with their names and how many cards each holds today. */
-private fun studyModes(due: Int, fresh: Int): List<Triple<StudyMode, StringResource, Int>> = listOf(
-    Triple(StudyMode.All, Res.string.study_mode_all, due + fresh),
-    Triple(StudyMode.ReviewsOnly, Res.string.today_due, due),
-    Triple(StudyMode.NewOnly, Res.string.study_mode_new_short, fresh),
+/** The session's three choices with their names and how many cards each holds today. New cards that wait are only in New. */
+private fun studyModes(today: TodayProgress): List<Triple<StudyMode, StringResource, Int>> = listOf(
+    Triple(StudyMode.All, Res.string.study_mode_all, today.dueNow + today.newAvailable),
+    Triple(StudyMode.ReviewsOnly, Res.string.today_due, today.dueNow),
+    Triple(StudyMode.NewOnly, Res.string.study_mode_new_short, today.newAlone),
 )
 
 /**
@@ -665,24 +668,23 @@ private fun studyModes(due: Int, fresh: Int): List<Triple<StudyMode, StringResou
  */
 @Composable
 private fun StudyModeSwitch(
-    mode: app.ouilearn.data.StudyMode,
-    due: Int,
-    fresh: Int,
-    onMode: (app.ouilearn.data.StudyMode) -> Unit,
+    mode: StudyMode,
+    today: TodayProgress,
+    onMode: (StudyMode) -> Unit,
 ) {
-    val modes = listOf(app.ouilearn.data.StudyMode.All, app.ouilearn.data.StudyMode.ReviewsOnly, app.ouilearn.data.StudyMode.NewOnly)
-    val choices = modes.map { option ->
-        val (label, icon, count) = when (option) {
-            app.ouilearn.data.StudyMode.All -> Triple(Res.string.study_mode_all, Icons.Outlined.Style, due + fresh)
-            app.ouilearn.data.StudyMode.ReviewsOnly -> Triple(Res.string.today_due, Icons.Outlined.Replay, due)
-            app.ouilearn.data.StudyMode.NewOnly -> Triple(Res.string.study_mode_new_short, Icons.Outlined.AutoAwesome, fresh)
+    val modes = studyModes(today)
+    val choices = modes.map { (option, label, count) ->
+        val icon = when (option) {
+            StudyMode.All -> Icons.Outlined.Style
+            StudyMode.ReviewsOnly -> Icons.Outlined.Replay
+            StudyMode.NewOnly -> Icons.Outlined.AutoAwesome
         }
         ConnectedChoice(stringResource(label), icon, count, enabled = count > 0 || option == mode)
     }
     ConnectedChoices(
         choices = choices,
-        selected = modes.indexOf(mode),
-        onSelect = { onMode(modes[it]) },
+        selected = modes.indexOfFirst { it.first == mode },
+        onSelect = { onMode(modes[it].first) },
         padding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 8.dp),
         role = Role.RadioButton,
     )

@@ -1,0 +1,344 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.notes
+
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.absolutePadding
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerSize
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.StickyNote2
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.OpenInFull
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.data.NotePage
+import app.ouilearn.data.RailSide
+import app.ouilearn.ui.EntryRoute
+import app.ouilearn.ui.Navigator
+import app.ouilearn.ui.NoteRoute
+import app.ouilearn.ui.NotesRoute
+import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.OverviewPageWidth
+import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.tabletScreen
+import app.ouilearn.ui.platform.rememberFullDay
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_close
+import app.ouilearn.ui.res.note_all
+import app.ouilearn.ui.res.note_expand
+import app.ouilearn.ui.res.note_label
+import app.ouilearn.ui.res.notes_new
+import app.ouilearn.ui.theme.LocalAccents
+import app.ouilearn.ui.theme.LocalAnimationSpeed
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.theme.screenSpring
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+
+/** Where a note opens from a page. */
+enum class NotePlace {
+    /** In a panel beside the page, away from the tabs. */
+    Beside,
+
+    /** Over the lower half of a tablet held upright, with the page above it. */
+    Below,
+
+    /** On a page of its own, with the way back to the line the learner was at. */
+    OwnPage,
+}
+
+/**
+ * Where a note opens from a page in a window [width] by [height]. The page needs [least] beside the note,
+ * and both grow with the letters ([scale]), so with large text a note can have a page of its own even in
+ * a wide window.
+ */
+internal fun notePlace(width: Dp, height: Dp, wide: Boolean, tablet: Boolean, scale: Float, least: Dp): NotePlace = when {
+    !wide -> NotePlace.OwnPage
+    width >= OverviewPageWidth && width - (NOTE_WIDTH + NOTE_GAP) * scale >= least * scale -> NotePlace.Beside
+    tablet && height > width && height >= TALL * scale -> NotePlace.Below
+    else -> NotePlace.OwnPage
+}
+
+/** What the button for a note in a page's bar works with. */
+@Stable
+class NoteFrameState internal constructor(val place: NotePlace, internal val nav: Navigator) {
+    /** The page the learner has in front of them: a page of its own, or the one beside a list. */
+    internal var page by mutableStateOf<NotePage?>(null)
+}
+
+private val LocalNoteFrame = compositionLocalOf<NoteFrameState?> { null }
+
+/** True while a note stands beside the page, in the place the page's overview has at other times. */
+val LocalNoteBeside = compositionLocalOf { false }
+
+/** The least room a page to read keeps beside a note, at the usual text size. */
+val READING_LEAST = 540.dp
+private val NOTE_WIDTH = 368.dp
+private val NOTE_GAP = 20.dp
+private val TALL = 760.dp
+
+/**
+ * [content], a page that can have a note, with the note that is open beside it or over its lower half,
+ * where there is room. Its [WriteNoteButton] opens and closes the note, which stays open on the next
+ * such page. [least] is the room the page needs beside a note.
+ */
+@Composable
+fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable () -> Unit) {
+    val open = LocalOpenNotes.current
+    if (open == null) {
+        content()
+        return
+    }
+    BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        val scale = readingScale()
+        val place = notePlace(maxWidth, maxHeight, LocalWideLayout.current, tabletScreen(), scale, least)
+        val state = remember(place, nav) { NoteFrameState(place, nav) }
+        val editor = open.beside
+        // Only the page in front: on iOS the pages under it stay as they are.
+        LifecycleResumeEffect(editor, state.page) {
+            state.page?.let { editor?.page = it }
+            onPauseOrDispose {}
+        }
+        LaunchedEffect(editor?.note?.isDeleted) { if (editor?.note?.isDeleted == true) open.closeBeside() }
+        val shown = editor != null && place != NotePlace.OwnPage
+        // The panel keeps what it held while it slides away.
+        var held by remember { mutableStateOf(editor) }
+        if (editor != null) held = editor
+        val way = animateFloatAsState(
+            if (shown) 1f else 0f,
+            if (LocalAnimations.current) screenSpring(LocalAnimationSpeed.current, 0.001f) else snap(),
+            label = "note open",
+        )
+        val onRight = appContainer().settingsState.collectAsStateWithLifecycle().value?.railSide != RailSide.Right
+        val width = NOTE_WIDTH * scale
+        var part by remember { mutableFloatStateOf(HALF) }
+        val height = maxHeight * part
+        val taken = (if (place == NotePlace.Below) height else width + NOTE_GAP) * way.value.coerceIn(0f, 1f)
+        val room = when {
+            place == NotePlace.OwnPage -> Modifier
+            place == NotePlace.Below -> Modifier.padding(bottom = taken)
+            onRight -> Modifier.absolutePadding(right = taken)
+            else -> Modifier.absolutePadding(left = taken)
+        }
+        CompositionLocalProvider(LocalNoteFrame provides state, LocalNoteBeside provides (shown && place == NotePlace.Beside)) {
+            Box(Modifier.fillMaxSize().then(room)) { content() }
+        }
+        val note = held ?: return@BoxWithConstraints
+        if (place == NotePlace.OwnPage || (!shown && way.value == 0f)) return@BoxWithConstraints
+        val away = with(LocalDensity.current) { (if (place == NotePlace.Below) height else width + NOTE_GAP).toPx() }
+        val slides = Modifier.graphicsLayer {
+            val by = away * (1f - way.value)
+            if (place == NotePlace.Below) translationY = by else translationX = if (onRight) by else -by
+        }.semantics {
+            isTraversalGroup = true
+            traversalIndex = 1f
+        }
+        if (place == NotePlace.Beside) {
+            Surface(
+                color = LocalAccents.current.note,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = MaterialTheme.shapes.large,
+                border = panelOutline(),
+                modifier = Modifier
+                    .align(if (onRight) AbsoluteAlignment.TopRight else AbsoluteAlignment.TopLeft)
+                    .then(slides)
+                    .windowInsetsPadding(WindowInsets.systemBars)
+                    .imePadding()
+                    .padding(start = if (onRight) 0.dp else NOTE_GAP, end = if (onRight) NOTE_GAP else 0.dp, top = Spacing.s, bottom = NOTE_GAP)
+                    .width(width)
+                    .fillMaxHeight(),
+            ) { OpenNote(note, open, nav) }
+        } else {
+            val tall = maxHeight
+            Surface(
+                color = LocalAccents.current.note,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = MaterialTheme.shapes.extraLarge.copy(bottomStart = CornerSize(0.dp), bottomEnd = CornerSize(0.dp)),
+                border = panelOutline(),
+                modifier = Modifier.align(Alignment.BottomCenter).then(slides).fillMaxWidth().imePadding().height(height),
+            ) {
+                Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars)) {
+                    Handle(tall, part, onPart = { part = it }) {
+                        part = when {
+                            part > MIDDLE_TO_TOP -> MOST
+                            part < CLOSES -> HALF.also { open.closeBeside() }
+                            else -> HALF
+                        }
+                    }
+                    OpenNote(note, open, nav)
+                }
+            }
+        }
+    }
+}
+
+private const val HALF = 0.5f
+private const val MOST = 0.85f
+private const val MIDDLE_TO_TOP = 0.66f
+private const val CLOSES = 0.33f
+
+/** The grip that makes the note over a tablet's lower half taller, or closes it. Its cross does the same for a screen reader. */
+@Composable
+private fun Handle(tall: Dp, part: Float, onPart: (Float) -> Unit, onLetGo: () -> Unit) {
+    val whole = with(LocalDensity.current) { tall.toPx() }
+    val now by rememberUpdatedState(part)
+    val drag = rememberDraggableState { by -> onPart((now - by / whole).coerceIn(0.2f, MOST)) }
+    Box(
+        Modifier.fillMaxWidth().height(24.dp).draggable(drag, Orientation.Vertical, onDragStopped = { onLetGo() }).clearAndSetSemantics {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.size(width = 36.dp, height = 4.dp).background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f), CircleShape))
+    }
+}
+
+/** The note beside a page or over its lower half. */
+@Composable
+private fun OpenNote(editor: NoteEditor, open: OpenNotes, nav: Navigator) {
+    val scope = rememberCoroutineScope()
+    val name = rememberFullDay()
+    NoteContents(
+        editor,
+        onOpenWord = { nav.open(EntryRoute(it)) },
+        page = rememberPageName(editor.page),
+        buttons = {
+            val expand = stringResource(Res.string.note_expand)
+            Tip(expand) {
+                IconButton(onClick = {
+                    open.closeBeside(elsewhere = true)
+                    nav.open(NoteRoute(editor.id, editor.note.title.takeIf { editor.note.createdAt == null }, editor.page?.kind?.name, editor.page?.id))
+                }) { Icon(Icons.Outlined.OpenInFull, contentDescription = expand) }
+            }
+            val close = stringResource(Res.string.action_close)
+            Tip(close) { IconButton(onClick = { open.closeBeside() }) { Icon(Icons.Outlined.Close, contentDescription = close) } }
+        },
+        links = {
+            Row(Modifier.fillMaxWidth()) {
+                NoteAction(stringResource(Res.string.note_all), { nav.open(NotesRoute) })
+                Box(Modifier.weight(1f))
+                NoteAction(stringResource(Res.string.notes_new), { scope.launch { open.openBeside(open.new(name), editor.page) } }, end = true)
+            }
+        },
+    )
+}
+
+/** Opens a note that a page lists where its own notes open: beside the page if there is room, or else with [onOpen]. */
+@Composable
+internal fun rememberNoteOpener(onOpen: (Any) -> Unit): (String) -> Unit {
+    val frame = LocalNoteFrame.current
+    val open = LocalOpenNotes.current
+    val latest by rememberUpdatedState(onOpen)
+    return remember(frame, open) {
+        { id -> if (frame == null || open == null || frame.place == NotePlace.OwnPage) latest(NoteRoute(id)) else open.openBeside(NoteStart(id), frame.page, write = false) }
+    }
+}
+
+/**
+ * The button in the bar of [page] that opens the note the learner wrote today, or a new one, and closes
+ * it again. What they write goes with the page.
+ */
+@Composable
+fun WriteNoteButton(page: NotePage) {
+    val frame = LocalNoteFrame.current ?: return
+    val open = LocalOpenNotes.current ?: return
+    DisposableEffect(frame, page) {
+        frame.page = page
+        onDispose { if (frame.page == page) frame.page = null }
+    }
+    val scope = rememberCoroutineScope()
+    val name = rememberFullDay()
+    val beside = frame.place != NotePlace.OwnPage
+    val shown = beside && open.beside != null
+    var opening by remember { mutableStateOf(false) }
+    val press: () -> Unit = {
+        if (shown) {
+            open.closeBeside()
+        } else if (!opening) {
+            opening = true
+            scope.launch {
+                try {
+                    val start = open.today(name)
+                    if (beside) open.openBeside(start, page) else frame.nav.open(NoteRoute(start.id, start.title, page.kind.name, page.id, write = true))
+                } finally {
+                    opening = false
+                }
+            }
+        }
+    }
+    val label = stringResource(Res.string.note_label)
+    BarButton(label, "note.text", onClick = press, on = shown) {
+        Tip(label) {
+            if (beside) {
+                IconToggleButton(checked = shown, onCheckedChange = { press() }) { Icon(Icons.AutoMirrored.Outlined.StickyNote2, contentDescription = label) }
+            } else {
+                IconButton(onClick = press) { Icon(Icons.AutoMirrored.Outlined.StickyNote2, contentDescription = label) }
+            }
+        }
+    }
+}

@@ -222,4 +222,11 @@ data class BackupActivity(
     @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val readingDates: Map<String, Long> = emptyMap(),
+    /**
+     * Whether progress on a word that shared a card with another region's word has been copied to its
+     * own card. False in every backup made before 2.0.0, so a restore copies it then.
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val cardsSplit: Boolean = false,
 )

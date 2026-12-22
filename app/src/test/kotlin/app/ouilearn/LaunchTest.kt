@@ -13,6 +13,10 @@ package app.ouilearn
 
 import android.app.Application
 import android.content.Intent
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.ui.Launch
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -41,12 +45,44 @@ class LaunchTest {
         assertEquals(Launch.Search, Launch.from(intent))
     }
 
+    /** A short line is looked up as before. A longer text, or one of several lines, can go into a note, whole. */
+    @Test
+    fun aLongerSharedTextIsKept() {
+        fun shared(text: String) = Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, text))
+        assertEquals(Launch.Keep("Cours déplacé\nBonjour à tous,\n\nà jeudi !"), shared("Cours déplacé\r\nBonjour à tous,\r\n\r\nà jeudi !\n"))
+        val long = "Le cours de jeudi aura lieu à 14 h dans la salle 204, au deuxième étage du bâtiment des langues."
+        assertEquals(Launch.Keep(long), shared(long))
+        // A browser puts the page's address under the words that were shared.
+        assertEquals(Launch.LookUp("avoir beau"), shared("« avoir beau »\nhttps://example.org/article"))
+        // The links of a longer text are part of it.
+        val lesson = "À lire :\nhttps://example.org/un\nÀ écouter :\nhttps://example.org/deux\nÀ jeudi"
+        assertEquals(Launch.Keep(lesson), shared(lesson))
+        val huge = "mot ".repeat(20_000).trim()
+        assertEquals(Launch.Keep(huge), shared(huge))
+        // The text-selection menu says "look up", whatever is selected.
+        val selected = Intent(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_PROCESS_TEXT, "premier\nsecond")
+        assertEquals(Launch.LookUp("premier"), Launch.from(selected))
+    }
+
+    /** A routine someone sent opens as one, shared or selected, whatever stands around its code. */
+    @Test
+    fun aSharedRoutineOpens() {
+        val routine = Routine(name = "Avant le voyage", items = listOf(RoutineItem(RoutineKind.LeOuLa, 15)))
+        val code = RoutineCode.write(routine)
+        val message = "Regarde ma routine !\n\nAvant le voyage\n• Le or la?, 15\n\n$code\n\nÀ demain"
+        assertEquals(Launch.Routine(code), Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, message)))
+        assertEquals(Launch.Routine(code), Launch.from(Intent(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_PROCESS_TEXT, code)))
+        // The app's name alone is no routine.
+        assertEquals(Launch.LookUp("OuiLearn routine"), Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, "OuiLearn routine")))
+    }
+
     @Test
     fun shortcutsAndPlainLaunches() {
         assertEquals(Launch.Study, Launch.from(Intent(Launch.ACTION_STUDY)))
         assertEquals(Launch.Gender, Launch.from(Intent(Launch.ACTION_GENDER)))
         assertEquals(Launch.Search, Launch.from(Intent(Launch.ACTION_SEARCH)))
         assertEquals(null, Launch.from(Intent(Intent.ACTION_MAIN)))
+        assertEquals(Launch.Today, Launch.from(Intent(Intent.ACTION_MAIN).putExtra(Launch.EXTRA_TODAY, true)))
         assertEquals(null, Launch.from(null))
     }
 

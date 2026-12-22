@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.browse
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,6 +32,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Check
@@ -61,21 +64,21 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Articles
-import app.ouilearn.core.deck.Region
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
-import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.db.HardWord
 import app.ouilearn.data.db.WordCounts
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.GrammarRoute
+import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.SituationsRoute
 import app.ouilearn.ui.TopicsRoute
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
@@ -106,6 +109,7 @@ import app.ouilearn.ui.res.browse_grammar_line
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.browse_known
 import app.ouilearn.ui.res.browse_level_line
+import app.ouilearn.ui.res.browse_notes_line
 import app.ouilearn.ui.res.browse_own_cards
 import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.browse_slipping
@@ -113,6 +117,7 @@ import app.ouilearn.ui.res.browse_topics_line
 import app.ouilearn.ui.res.browse_your_words
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.nav_browse
+import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.sayit_tab_situations
 import app.ouilearn.ui.res.status_learning
 import app.ouilearn.ui.res.status_shaky
@@ -122,7 +127,6 @@ import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -149,10 +153,10 @@ fun wordsStart(route: WordsRoute, settings: Settings?): BrowseFilter? {
 /** A word the learner keeps forgetting, written with its article. */
 data class SlippingWord(val id: String, val term: String, val meaning: String)
 
-/** [hard] as the learner in [region] knows the words. Today lists them the same way. */
-internal suspend fun slippingWords(hard: List<HardWord>, deck: DeckRepository, region: Region): List<SlippingWord> {
+/** [hard] as their cards show them. Today lists them the same way. */
+internal suspend fun slippingWords(hard: List<HardWord>, deck: DeckRepository): List<SlippingWord> {
     val entries = deck.getAll(hard.map { it.id })
-    return hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.withArticle(it, region) ?: it.termFor(region) } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
+    return hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.withArticle(it) ?: it.term } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
 }
 
 data class BrowseUi(val counts: WordCounts, val slipping: List<SlippingWord>, val topics: Int)
@@ -162,15 +166,13 @@ class BrowseHomeViewModel(
     private val deck: DeckRepository,
     private val content: ContentRepository,
     private val deckReady: StateFlow<Boolean>,
-    settings: SettingsRepository,
 ) : ViewModel() {
     val state: StateFlow<BrowseUi?> = combine(
         stats.wordCounts(),
         stats.hardWords(SLIPPING),
-        settings.settings.map { it.region }.distinctUntilChanged(),
-    ) { counts, hard, region ->
+    ) { counts, hard ->
         deckReady.first { it }
-        BrowseUi(counts, slippingWords(hard, deck, region), content.topics().size)
+        BrowseUi(counts, slippingWords(hard, deck), content.topics().size)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private companion object {
@@ -192,7 +194,7 @@ fun BrowseScreen(
     onOpenEntry: (String) -> Unit,
     search: @Composable (query: String) -> Unit,
 ) {
-    val vm = appViewModel { BrowseHomeViewModel(it.stats, it.deck, it.content, it.deckReady, it.settings) }
+    val vm = appViewModel { BrowseHomeViewModel(it.stats, it.deck, it.content, it.deckReady) }
     val ui by vm.state.collectAsStateWithLifecycle()
     var typed by rememberSaveable { mutableStateOf("") }
     val hint = stringResource(Res.string.browse_home_search)
@@ -274,6 +276,7 @@ private fun Learned(ui: BrowseUi, meanings: Boolean, onOpen: (Any) -> Unit, onOp
             }
         }
     }
+    NotesDoor { onOpen(NotesRoute) }
     if (ui.slipping.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             GroupHeading(stringResource(Res.string.browse_slipping))
@@ -300,6 +303,25 @@ private fun Learned(ui: BrowseUi, meanings: Boolean, onOpen: (Any) -> Unit, onOp
                     )
                 }
             }
+        }
+    }
+}
+
+/** The way to My notes. */
+@Composable
+private fun NotesDoor(onClick: () -> Unit) {
+    Panel(onClick, Modifier.fillMaxWidth().semantics { role = Role.Button }) {
+        Row(
+            Modifier.heightIn(min = 64.dp).padding(horizontal = Spacing.l, vertical = Spacing.m),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
+            Icon(Icons.AutoMirrored.Outlined.StickyNote2, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(Res.string.notes_title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(Res.string.browse_notes_line), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Chevron()
         }
     }
 }

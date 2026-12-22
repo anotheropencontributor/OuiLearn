@@ -1765,6 +1765,7 @@ constitutions	lx-constitution-noun
 constituée	lx-constituer-verb
 constituées	lx-constituer-verb
 construction	
+constructions	lx-construction-noun
 construire	
 construit	lx-construire-verb
 construite	lx-construire-verb
@@ -3303,6 +3304,7 @@ fontaine
 foot	
 football	
 force	lx-force-noun lx-forcer-verb *
+forcement	
 forces	lx-force-noun lx-forcer-verb
 forcé	lx-forcer-verb lx-force-adj
 forcée	lx-forcer-verb lx-force-adj
@@ -3683,6 +3685,7 @@ habitez	lx-habiter-verb
 habitons	lx-habiter-verb
 habits	lx-habit-noun
 habitude	
+habituer	
 habituerait	lx-habituer-verb
 habité	lx-habiter-verb
 hachette	
@@ -4110,6 +4113,7 @@ jalouses	lx-jaloux-adj lx-jalouser-verb
 jalousie	
 jaloux	
 jamais	
+jambe	
 jambes	lx-jambe-noun
 jambon	
 janvier	
@@ -4613,6 +4617,7 @@ marquis
 marqué	lx-marquer-verb
 marquée	lx-marquer-verb
 marraine	
+marre	lx-marre-adv lx-marrer-verb
 marron	lx-marron-adj lx-marron-noun
 mars	
 martial	
@@ -7755,6 +7760,7 @@ théâtre
 théâtres	lx-theatre-noun
 ticket	
 tickets	lx-ticket-noun
+tiendrai	lx-tenir-verb
 tienne	* lx-tenir-verb
 tiennes	* lx-tenir-verb
 tiens	lx-tenir-verb *
@@ -7907,6 +7913,7 @@ traîneau
 traîner	
 traînèrent	lx-trainer-verb
 traître	lx-traitre-noun lx-traitre-adj
+treize	
 tremblaient	lx-trembler-verb
 tremblait	lx-trembler-verb
 tremblant	lx-tremblant-adj lx-trembler-verb
@@ -8382,7 +8389,7 @@ vînt	lx-venir-verb
 vœux	lx-voeu-noun
 wagon	
 water	
-week-end	fin-de-semaine
+week-end	
 wifi	
 won	
 xi	lx-xi-noun *

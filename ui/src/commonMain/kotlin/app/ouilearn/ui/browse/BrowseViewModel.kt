@@ -23,12 +23,10 @@ import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.AccentedSearchTexts
 import app.ouilearn.data.DeckRepository
-import app.ouilearn.data.RegionalWord
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.EntryRow
-import app.ouilearn.data.shownAs
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.platform.Speaker
@@ -237,18 +235,15 @@ class BrowseViewModel(
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
-    // Shown as the card shows them: a learner in Québec sees « gaz », not « essence ».
     /** For the Excluded tag on words from the region the learner doesn't study. */
     val settings: StateFlow<Settings?> = settingsRepo.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    private val regionalTerms = settingsRepo.settings
-        .map { it.region }
-        .distinctUntilChanged()
-        .map { region ->
-            deckReady.first { it }
-            deck.regionalTerms(region)
-        }
+    /** Words shown with their feminine, as on their cards. */
+    private val shownTerms = flow {
+        deckReady.first { it }
+        emit(deck.shownTerms())
+    }
 
     private val wordMarker = flow {
         deckReady.first { it }
@@ -356,7 +351,7 @@ class BrowseViewModel(
     private class Inputs(
         val index: RowsIndex,
         val filter: BrowseFilter,
-        val terms: Map<String, RegionalWord>,
+        val terms: Map<String, String>,
         val marker: app.ouilearn.core.text.WordMarker,
         val verbForms: List<BrowseItem.VerbForm>,
         val accents: Accents,
@@ -364,7 +359,7 @@ class BrowseViewModel(
 
     private val searchIndex = combine(index, accentedTexts) { idx, accented -> idx to accented }
 
-    val results: StateFlow<BrowseResults?> = combine(searchIndex, settledFilter, regionalTerms, wordMarker, allVerbForms) { (idx, accented), f, terms, marker, verbForms ->
+    val results: StateFlow<BrowseResults?> = combine(searchIndex, settledFilter, shownTerms, wordMarker, allVerbForms) { (idx, accented), f, terms, marker, verbForms ->
         Inputs(idx, f, terms, marker, verbForms, accented)
     }
         // A search with strict accents waits for the accented texts; the bar shows meanwhile.
@@ -450,9 +445,9 @@ class BrowseViewModel(
             val textMatch = search.matches(text)
             val form = formRank[row.id]?.first
             if ((textMatch || form != null) && matchesFilters(row) && listed(row)) {
-                val regional = terms[row.id]
-                val shown = row.shownAs(regional)
-                val key = if (regional != null) BrowseSearch.sortKey(regional.term) else idx.sortKeys[row.id] ?: BrowseSearch.sortKey(row.term)
+                val term = terms[row.id]
+                val shown = if (term != null) row.copy(term = term) else row
+                val key = if (term != null) BrowseSearch.sortKey(term) else idx.sortKeys[row.id] ?: BrowseSearch.sortKey(row.term)
                 found += if (order != BrowseSort.BestMatch) {
                     Hit(shown, key, 0, 0)
                 } else {

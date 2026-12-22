@@ -26,6 +26,9 @@ interface DataServices {
     val settingsState: StateFlow<Settings?>
     val content: ContentRepository
     val deck: DeckRepository
+
+    /** The notes open in an editor, saved as they are typed. */
+    val drafts: NoteDrafts
     val study: StudyRepository
     val stats: StatsRepository
     val activityProgress: ActivityProgress
@@ -34,6 +37,9 @@ interface DataServices {
 
     /** Today's routine, followed while the app runs. */
     val routine: RoutineTracker
+
+    /** Changes from one routine to another. */
+    val routines: Routines
 
     /** What the picture of progress is made of. */
     val share: ShareRepository

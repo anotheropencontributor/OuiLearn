@@ -95,6 +95,16 @@ fun labelsFit(labels: List<String>, room: Dp, style: TextStyle, min: TextUnit = 
     }
 }
 
+/** How wide each of [labels] is on one line. */
+@Composable
+internal fun labelWidths(labels: List<String>, style: TextStyle): List<Dp> {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(labels, style, density) {
+        with(density) { labels.map { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width.toDp() } }
+    }
+}
+
 private fun TextMeasurer.fit(labels: List<String>, style: TextStyle, width: Float): Boolean =
     labels.all { measure(it, style, maxLines = 1, softWrap = false).size.width <= width }
 
@@ -121,6 +131,6 @@ fun SearchHint(text: String) {
         maxLines = 1,
         softWrap = false,
         overflow = TextOverflow.Ellipsis,
-        autoSize = TextAutoSize.StepBased(minFontSize = SMALLEST_LABEL, maxFontSize = MaterialTheme.typography.bodyLarge.fontSize),
+        autoSize = TextAutoSize.StepBased(minFontSize = SMALLEST_LABEL * (1f / LocalDensity.current.fontScale).coerceIn(0.8f, 1f), maxFontSize = MaterialTheme.typography.bodyLarge.fontSize),
     )
 }

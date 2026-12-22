@@ -96,6 +96,7 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Register
+import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.core.text.SoundsLike
 import app.ouilearn.data.Settings
@@ -127,6 +128,8 @@ import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.sharedLabelSize
 import app.ouilearn.ui.components.typeLabel
+import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.notes.NoteTooLong
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_open_entry
@@ -134,6 +137,7 @@ import app.ouilearn.ui.res.action_save
 import app.ouilearn.ui.res.flag_ignored_action
 import app.ouilearn.ui.res.flag_mastered_action
 import app.ouilearn.ui.res.flag_shaky_action
+import app.ouilearn.ui.res.note_deleted
 import app.ouilearn.ui.res.rate_spoken
 import app.ouilearn.ui.res.rate_suggested
 import app.ouilearn.ui.res.word_copy_french
@@ -313,8 +317,8 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         state.answer?.let {
-                            val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry, settings.region) else it.matched
-                            VerdictBanner(it.verdict, matched, state.typed, sentence = entry.termFor(settings.region).takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
+                            val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry) else it.matched
+                            VerdictBanner(it.verdict, matched, state.typed, sentence = entry.term.takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
                         }
                         if (card.direction == Direction.Production) {
                             Headword(entry, settings, vm::speak)
@@ -329,7 +333,8 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                             // The answer above already said it.
                             differences = state.typedWord?.difference == null,
                         )
-                        NoteButton(state.note, entry.id, vm::saveNote)
+                        val notes = LocalOpenNotes.current
+                        NoteButton(state.note, entry.id) { text -> vm.saveNote(text) { undo -> notes?.say(Res.string.note_deleted, undo) } }
                         Spacer(Modifier.height(16.dp))
                     }
                 }
@@ -419,6 +424,7 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
     }
     if (open) {
         var draft by rememberSaveable(entryId) { mutableStateOf(note.orEmpty()) }
+        var tooLong by remember { mutableStateOf(false) }
         val focus = remember { FocusRequester() }
         LaunchedEffect(Unit) { val _ = runCatching { focus.requestFocus() } }
         androidx.compose.material3.AlertDialog(
@@ -427,8 +433,13 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
             text = {
                 OutlinedTextField(
                     value = draft,
-                    onValueChange = { draft = it },
+                    onValueChange = {
+                        if (it == draft) return@OutlinedTextField
+                        tooLong = it.length > NoteLimits.TEXT && it.length > draft.length
+                        if (!tooLong) draft = it
+                    },
                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                    supportingText = if (tooLong) ({ NoteTooLong() }) else null,
                     placeholder = { Text(stringResource(Res.string.note_hint)) },
                     minLines = 3,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
@@ -546,9 +557,9 @@ private fun ProductionPrompt(entry: Entry, settings: Settings) {
             )
             // Says whether "patient" wants the noun or the adjective.
             entry.pos?.let { PosTag(it) }
-            val register = entry.registerFor(settings.region)
+            val register = entry.register
             if (settings.showRegister && register != Register.Neutral) RegisterTag(register)
-            RegionTag(entry.regionFor(settings.region))
+            RegionTag(entry.region)
         }
         Text(
             stringResource(Res.string.study_in_french),
@@ -562,7 +573,7 @@ private fun ProductionPrompt(entry: Entry, settings: Settings) {
 internal const val PROMPT_GLOSSES = 2
 
 @Composable
-private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
+internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
     val suggested = when (state.answer?.verdict) {
         null -> null
         Verdict.Correct, Verdict.SameSound -> Rating.Good

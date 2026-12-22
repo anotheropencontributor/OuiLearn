@@ -362,5 +362,352 @@
    "lx-cher-noun",
    "lx-gone-noun"
   ]
+ },
+ "split": {
+  "achaler": {
+   "fr": "lx-embeter-verb"
+  },
+  "avoir-la-falle-basse": {
+   "fr": "avoir-le-cafard"
+  },
+  "avoir-le-motton": {
+   "fr": "la-gorge-serree"
+  },
+  "bienvenue-qc": {
+   "fr": "de-rien"
+  },
+  "blonde": {
+   "fr": "tp-copain-copine"
+  },
+  "breakfast": {
+   "qc": "lx-dejeuner-noun"
+  },
+  "c-est-de-valeur": {
+   "fr": "c-est-dommage"
+  },
+  "c-est-plate": {
+   "fr": "lx-ennuyeux-adj"
+  },
+  "c-est-poche": {
+   "fr": "c-est-dommage"
+  },
+  "capoter": {
+   "fr": "lx-paniquer-verb"
+  },
+  "cellulaire": {
+   "fr": "lx-portable-adj"
+  },
+  "char": {
+   "fr": "lx-voiture-noun"
+  },
+  "chum": {
+   "fr": "tp-copain-copine"
+  },
+  "cogner-des-clous": {
+   "fr": "lx-somnoler-verb"
+  },
+  "courriel": {
+   "fr": "lx-e-mail-noun"
+  },
+  "de-la-broue-dans-le-toupet": {
+   "fr": "tp-etre-debordee"
+  },
+  "depanneur": {
+   "fr": "lx-superette-noun"
+  },
+  "deux-pieds-dans-la-meme-bottine": {
+   "fr": "lx-maladroit-adj"
+  },
+  "en-avoir-marre": {
+   "qc": "etre-tanne"
+  },
+  "en-criant-ciseau": {
+   "fr": "en-un-clin-d-oeil"
+  },
+  "en-masse": {
+   "fr": "lx-beaucoup-adv"
+  },
+  "essence-gaz": {
+   "qc": "lx-gaz-noun"
+  },
+  "etre-aux-oiseaux": {
+   "fr": "etre-aux-anges"
+  },
+  "etre-en-beau-fusil": {
+   "fr": "lx-furieux-adj"
+  },
+  "faire-du-pouce": {
+   "fr": "tp-faire-du-stop"
+  },
+  "faire-la-baboune": {
+   "fr": "lx-bouder-verb"
+  },
+  "faire-la-queue": {
+   "qc": "faire-la-file"
+  },
+  "fin-de-semaine": {
+   "fr": "week-end"
+  },
+  "fr-blase": {
+   "qc": "lx-nom-noun"
+  },
+  "fr-chanme": {
+   "qc": "lx-genial-adj"
+  },
+  "fr-cimer": {
+   "qc": "merci"
+  },
+  "fr-darons": {
+   "qc": "lx-parent-noun"
+  },
+  "fr-galerer": {
+   "qc": "avoir-du-mal-a"
+  },
+  "fr-keuf": {
+   "qc": "lx-policier-noun"
+  },
+  "fr-laisser-beton": {
+   "qc": "laisser-tomber"
+  },
+  "fr-reuf": {
+   "qc": "lx-frere-noun"
+  },
+  "fr-reum": {
+   "qc": "lx-mere-noun"
+  },
+  "fr-reup": {
+   "qc": "lx-pere-noun"
+  },
+  "fr-taf": {
+   "qc": "lx-travail-noun"
+  },
+  "fr-teuf": {
+   "qc": "lx-fete-noun"
+  },
+  "fr-zarbi": {
+   "qc": "lx-bizarre-adj"
+  },
+  "gomme": {
+   "fr": "lx-chewing-gum-noun"
+  },
+  "heure-avancee": {
+   "fr": "heure-d-ete"
+  },
+  "il-mouille": {
+   "fr": "lx-pleuvoir-verb"
+  },
+  "jaser": {
+   "fr": "lx-bavarder-verb"
+  },
+  "joyeux-anniversaire": {
+   "qc": "bonne-fete"
+  },
+  "l-addition": {
+   "qc": "la-facture"
+  },
+  "lacher-son-fou": {
+   "fr": "lx-defouler-verb"
+  },
+  "magasiner": {
+   "fr": "faire-les-magasins"
+  },
+  "mitaine": {
+   "fr": "lx-moufle-noun"
+  },
+  "ne-pas-etre-sorti-du-bois": {
+   "fr": "ne-pas-etre-sorti-de-l-auberge"
+  },
+  "niaiser": {
+   "fr": "lx-plaisanter-verb"
+  },
+  "niaiser-avec-la-puck": {
+   "fr": "se-tater"
+  },
+  "ouin": {
+   "fr": "lx-oui-adv"
+  },
+  "pantoute": {
+   "fr": "pas-du-tout"
+  },
+  "papillons-dans-l-estomac": {
+   "fr": "papillons-dans-le-ventre"
+  },
+  "prendre-une-brosse": {
+   "fr": "lx-cuite-noun"
+  },
+  "presentement": {
+   "fr": "actuellement"
+  },
+  "qc-abreuvoir": {
+   "fr": "fontaine-a-eau"
+  },
+  "qc-balayeuse": {
+   "fr": "lx-aspirateur-noun"
+  },
+  "qc-banc-de-neige": {
+   "fr": "congere"
+  },
+  "qc-barrer-la-porte": {
+   "fr": "fermer-la-porte-a-cle"
+  },
+  "qc-bebelle": {
+   "fr": "lx-jouet-noun"
+  },
+  "qc-ben-voyons": {
+   "fr": "mais-enfin"
+  },
+  "qc-ble-d-inde": {
+   "fr": "lx-mais-noun"
+  },
+  "qc-bleuet": {
+   "fr": "lx-myrtille-noun"
+  },
+  "qc-breuvage": {
+   "fr": "lx-boisson-noun"
+  },
+  "qc-chandail": {
+   "fr": "lx-pull-noun"
+  },
+  "qc-chicaner": {
+   "fr": "lx-disputer-verb"
+  },
+  "qc-chocolatine": {
+   "fr": "pain-au-chocolat"
+  },
+  "qc-creme-glacee": {
+   "fr": "lx-glace-noun"
+  },
+  "qc-cretons": {
+   "fr": "rillettes"
+  },
+  "qc-debarbouillette": {
+   "fr": "gant-de-toilette"
+  },
+  "qc-dispendieux": {
+   "fr": "lx-cher-adj"
+  },
+  "qc-ecoeurant": {
+   "fr": "lx-genial-adj"
+  },
+  "qc-en-arriere": {
+   "fr": "lx-derriere-adv"
+  },
+  "qc-espadrilles": {
+   "fr": "tp-baskets"
+  },
+  "qc-etre-de-bonne-heure": {
+   "fr": "etre-en-avance"
+  },
+  "qc-faire-l-epicerie": {
+   "fr": "tp-faire-les-courses"
+  },
+  "qc-frette": {
+   "fr": "ca-caille"
+  },
+  "qc-gougounes": {
+   "fr": "lx-tong-noun"
+  },
+  "qc-maringouin": {
+   "fr": "lx-moustique-noun"
+  },
+  "qc-pate-chinois": {
+   "fr": "hachis-parmentier"
+  },
+  "qc-placoter": {
+   "fr": "lx-papoter-verb"
+  },
+  "qc-prendre-une-marche": {
+   "fr": "faire-une-promenade"
+  },
+  "qc-sloche": {
+   "fr": "neige-fondue"
+  },
+  "qc-tannant": {
+   "fr": "lx-embetant-adj"
+  },
+  "qc-toune": {
+   "fr": "lx-chanson-noun"
+  },
+  "s-enfarger-dans-les-fleurs-du-tapis": {
+   "fr": "couper-les-cheveux-en-quatre"
+  },
+  "stationnement": {
+   "fr": "lx-parking-noun"
+  },
+  "tirer-la-pipe": {
+   "fr": "lx-taquiner-verb"
+  },
+  "tomber-amoureux": {
+   "qc": "tomber-en-amour"
+  },
+  "tout-a-l-heure": {
+   "qc": "lx-tantot-adv"
+  },
+  "tp-a-emporter": {
+   "qc": "tp-pour-emporter"
+  },
+  "tp-arret-maladie": {
+   "qc": "tp-conge-de-maladie"
+  },
+  "tp-avoir-de-la-misere": {
+   "fr": "avoir-du-mal-a"
+  },
+  "tp-c-est-le-fun": {
+   "fr": "lx-amusant-adj"
+  },
+  "tp-c-est-malade": {
+   "fr": "lx-genial-adj"
+  },
+  "tp-carte-vitale": {
+   "qc": "tp-carte-d-assurance-maladie"
+  },
+  "tp-checker": {
+   "fr": "lx-regarder-verb"
+  },
+  "tp-chum-blonde": {
+   "fr": "tp-copain-copine"
+  },
+  "tp-etre-brule": {
+   "fr": "lx-epuise-adj"
+  },
+  "tp-faire-du-stop": {
+   "qc": "faire-du-pouce"
+  },
+  "tp-faire-les-courses": {
+   "qc": "qc-faire-l-epicerie"
+  },
+  "tp-full": {
+   "fr": "lx-tres-adv"
+  },
+  "tp-generaliste": {
+   "qc": "tp-medecin-de-famille"
+  },
+  "tp-mairesse": {
+   "fr": "lx-maire-noun"
+  },
+  "tp-podcast": {
+   "qc": "tp-balado"
+  },
+  "tp-pogner": {
+   "fr": "lx-attraper-verb"
+  },
+  "tp-pret-immobilier": {
+   "qc": "lx-hypotheque-noun"
+  },
+  "tp-secher-un-cours": {
+   "qc": "tp-foxer-un-cours"
+  },
+  "tp-smartphone": {
+   "qc": "tp-telephone-intelligent"
+  },
+  "tp-tiguidou": {
+   "fr": "lx-parfait-adj"
+  },
+  "tp-trois-pieces": {
+   "qc": "tp-quatre-et-demie"
+  },
+  "tuque": {
+   "fr": "lx-bonnet-noun"
+  }
  }
 }

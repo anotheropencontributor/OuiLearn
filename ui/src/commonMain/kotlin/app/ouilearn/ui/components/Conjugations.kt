@@ -116,6 +116,7 @@ import app.ouilearn.ui.res.verb_form_participe_present
 import app.ouilearn.ui.res.verb_form_participe_present_hint
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -301,8 +302,10 @@ fun ConjugationSection(
 }
 
 @Composable
-fun tenseLabel(tense: VerbTense): String = stringResource(
-    when (tense) {
+fun tenseLabel(tense: VerbTense): String = stringResource(tense.label)
+
+val VerbTense.label: StringResource
+    get() = when (this) {
         VerbTense.Present -> Res.string.tense_present
         VerbTense.PasseCompose -> Res.string.tense_passe_compose
         VerbTense.Imparfait -> Res.string.tense_imparfait
@@ -320,8 +323,7 @@ fun tenseLabel(tense: VerbTense): String = stringResource(
         VerbTense.PasseAnterieur -> Res.string.tense_passe_anterieur
         VerbTense.SubjonctifImparfait -> Res.string.tense_subjonctif_imparfait
         VerbTense.SubjonctifPlusQueParfait -> Res.string.tense_subjonctif_plus_que_parfait
-    },
-)
+    }
 
 /**
  * A short English hint for a tense's French name, such as "near future" for Futur proche. Null in a

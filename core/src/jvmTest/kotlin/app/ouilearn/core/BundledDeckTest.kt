@@ -12,9 +12,9 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.answer.AnswerChecker
-import app.ouilearn.core.answer.WordDifferences
 import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.Verdict
+import app.ouilearn.core.answer.WordDifferences
 import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.DeckParser
@@ -27,15 +27,12 @@ import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Mistakes
+import app.ouilearn.core.phrases.ConstructionGaps
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.Punctuation
+import app.ouilearn.core.text.foldAccents
 import app.ouilearn.core.text.plainCharacters
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -43,6 +40,11 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 import kotlin.test.fail
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 
 class BundledDeckTest {
     private val dir = generateSequence(File("").canonicalFile) { it.parentFile }
@@ -93,7 +95,7 @@ class BundledDeckTest {
             "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "feminine", "crude", "accept",
         )
         val exampleKeys = setOf("fr", "en", "region")
-        val alternativeKeys = setOf("term", "register", "region", "note", "gender")
+        val alternativeKeys = setOf("term", "register", "region", "note", "gender", "card")
         fun keys(element: JsonElement?) = (element as? JsonArray).orEmpty().flatMap { it.jsonObject.keys }.toSet()
         for (deck in index) {
             for (entry in Json.parseToJsonElement(File(dir, deck.file).readText()).jsonObject.getValue("entries").jsonArray) {
@@ -180,36 +182,102 @@ class BundledDeckTest {
 
     @Test
     fun regionalEntriesOfferTheOtherRegion() {
-        written.filter { it.region == Region.Quebec }
+        // Everyone calls these by their Québec name.
+        val samePlace = setOf("qc-poutine", "qc-cabane-a-sucre")
+        written.filter { it.region == Region.Quebec && it.id !in samePlace }
             .forEach { e ->
-                assertTrue(e.variants.any { it.region != Region.Quebec }, "${e.id} has no equivalent outside Québec")
+                assertTrue((e.variants + e.synonyms).any { it.region != Region.Quebec }, "${e.id} has no equivalent outside Québec")
             }
     }
 
+    /**
+     * One card teaches one word. « Je suis sous l'eau » says what avoir de la broue dans le toupet
+     * means and is no example of it, so it belongs on the card of « être sous l'eau ».
+     */
     @Test
-    fun regionalFormsCarryTheirOwnGender() {
-        for (e in all.filter { it.gender != null }) {
-            for (region in listOf(Region.France, Region.Quebec)) {
-                val form = e.variantFor(region) ?: continue
-                assertTrue(form.gender != null, "${e.id}: ${form.term} is shown to ${region.name} learners without a gender")
-            }
-        }
-    }
-
-    @Test
-    fun aWordIsNotSwappedWhereItsOwnExampleUsesIt() {
-        // France says « un bon job » too, so the card keeps « job » there, and « boulot » is another way to say it.
-        for (e in all) {
-            val own = Regex("(?<!\\p{L})" + Regex.escape(e.term) + "(?!\\p{L})", RegexOption.IGNORE_CASE)
-            for (region in listOf(Region.France, Region.Quebec)) {
-                val form = e.variantFor(region) ?: continue
-                e.examples.filter { it.region == region }.forEach {
-                    assertTrue(!own.containsMatchIn(it.fr), "${e.id} is shown as « ${form.term} » to ${region.name} learners, whose example is « ${it.fr} »")
+    fun everyExampleUsesTheWordOfItsCard() {
+        // Right, but the words are split, shortened, or inflected in a way the search below doesn't follow.
+        val said = setOf("N'empêche, c'était drôle.", "Je suis tout à fait d'accord avec vous.", "Demain, je fais la grasse mat'.")
+        fun plain(term: String) = term.replace(Regex("""\s*\([^)]*\)"""), "")
+        fun uses(term: String, sentence: String) = plain(term).split(" / ").map { it.trim(' ', '!', '?', '…') }
+            .any { ConstructionGaps.find(it, sentence) != null || sentence.contains(it, ignoreCase = true) }
+        val wrong = written.flatMap { e ->
+            e.examples.filter { !uses(e.term, it.fr) && it.fr !in said }.mapNotNull { ex ->
+                val other = (e.variants + e.synonyms).firstOrNull { uses(it.term, ex.fr) }?.term
+                when {
+                    other != null -> "${e.id}: « ${ex.fr} » uses « $other », not « ${e.term} »"
+                    e.region != Region.All && ex.region != Region.All && ex.region != e.region -> "${e.id}: « ${ex.fr} » is the other region's"
+                    else -> null
                 }
             }
         }
-        val job = all.first { it.id == "une-job" }
-        assertEquals(listOf("job", "job"), listOf(Region.France, Region.Quebec).map { job.termFor(it) })
+        assertEquals(emptyList(), wrong)
+    }
+
+    @Test
+    fun anAlternativeNamesACardThatTeachesIt() {
+        val byId = all.associateBy { it.id }
+        // The card teaches the word inside the expression, or writes it out more fully.
+        val inside = Regex("""[\p{L}]{3,}""")
+        fun stem(word: String) = foldAccents(word).lowercase().take(4)
+        val wrong = mutableListOf<String>()
+        for (e in all) for (alt in e.variants + e.synonyms + e.antonyms) {
+            val card = byId[alt.card ?: continue]
+            when {
+                card == null -> wrong += "${e.id}: « ${alt.term} » names ${alt.card}, which isn't in the decks"
+                card.id == e.id -> wrong += "${e.id} names itself"
+                card.unlisted -> wrong += "${e.id}: ${card.id} is unlisted"
+                alt.region != Region.All && card.region != Region.All && alt.region != card.region -> wrong += "${e.id}: « ${alt.term} » is ${alt.region}, ${card.id} is ${card.region}"
+                inside.findAll(card.term).map { stem(it.value) }.none { it in inside.findAll(alt.term).map { w -> stem(w.value) } } &&
+                    // « il pleut » is a form of pleuvoir.
+                    alt.term != "il pleut" -> wrong += "${e.id}: « ${alt.term} » names ${card.id}, « ${card.term} »"
+            }
+        }
+        assertEquals(emptyList(), wrong)
+    }
+
+    /** A regional word that has a card is linked from the card that names it, so neither is a dead end. */
+    @Test
+    fun aRegionalWordWithACardIsLinked() {
+        // The card of the same letters is another word, or means something else.
+        val others = setOf("char: caisse", "piasse: balle")
+        val cards = all.filter { !it.unlisted && it.region != Region.All }.groupBy { it.term }
+        val missing = written.flatMap { e ->
+            (e.variants + e.synonyms).filter { it.card == null && it.region != Region.All && it.term in cards && it.term != e.term }.map { "${e.id}: ${it.term}" }
+        }
+        assertEquals(emptyList(), missing - others)
+    }
+
+    /**
+     * A word both regions say isn't marked as France's on a Québec card (« moustique » on that of
+     * maringouin). The word list's cards carry no region, so only hand-written ones can be compared.
+     */
+    @Test
+    fun anAlternativeHasTheRegionOfItsCard() {
+        val byId = written.associateBy { it.id }
+        // Québec has an Assemblée nationale too, but the one that answers to the House of Commons is France's.
+        val deliberate = setOf("tp-chambre-des-communes: Assemblée nationale")
+        val wrong = written.flatMap { e ->
+            (e.variants + e.synonyms).filter { alt -> alt.region != Region.All && byId[alt.card]?.region == Region.All }.map { "${e.id}: ${it.term}" }
+        }
+        assertEquals(emptyList(), wrong - deliberate)
+    }
+
+    /**
+     * A typed variant with no card counts as the card's own word, so only another form of that word,
+     * or a regional word no card teaches, goes there. « En avoir assez » is no answer for être tanné:
+     * other words go under synonyms.
+     */
+    @Test
+    fun aVariantWithoutACardIsTheSameWord() {
+        val same = setOf(
+            "a-plus-tard: à plus", "il-va-de-soi: ça va de soi", "cellulaire: cell", "tp-cv: curriculum vitæ",
+            "tp-faire-des-heures-sup: faire des heures supplémentaires", "tp-faire-du-stop: faire de l'auto-stop",
+            "tp-bande-dessinee: BD",
+        )
+        val regional = setOf("char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande")
+        val found = written.flatMap { e -> e.variants.filter { it.card == null }.map { "${e.id}: ${it.term}" } }.toSet()
+        assertEquals(same + regional, found)
     }
 
     @Test
@@ -228,7 +296,7 @@ class BundledDeckTest {
 
     @Test
     fun namesAreTheOnlyNounsShownWithLeOrLa() {
-        val names = all.filter { e -> Region.entries.any { Articles.isName(e.termFor(it)) && Articles.takesDefinite(e, it) } && e.gender != null }.map { it.id }.toSet()
+        val names = all.filter { Articles.isName(it.term) && Articles.takesDefinite(it) && it.gender != null }.map { it.id }.toSet()
         assertEquals(
             setOf("tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3"),
             names,
@@ -240,8 +308,8 @@ class BundledDeckTest {
     fun aFestivalWithACapitalKeepsUn() {
         val noel = all.single { it.id == "lx-noel-noun" }
         assertEquals("Noël", noel.term)
-        assertEquals("un Noël", Articles.withArticle(noel, Region.France))
-        assertTrue(Articles.hasGender(noel, Region.Quebec))
+        assertEquals("un Noël", Articles.withArticle(noel))
+        assertTrue(Articles.hasGender(noel))
         val checker = AnswerChecker(requireArticle = true)
         assertEquals(Verdict.Correct, checker.checkFrench("un noël", noel, Region.France).verdict)
         assertEquals(Verdict.MissingArticle, checker.checkFrench("Noël", noel, Region.France).verdict)
@@ -264,7 +332,7 @@ class BundledDeckTest {
         val numbers = all.filter { it.pos == PartOfSpeech.Numeral.french }
         assertEquals(29, numbers.size)
         for (number in numbers) {
-            assertTrue(number.gender == null && !Articles.hasGender(number, Region.France), "${number.id} is shown with no article")
+            assertTrue(number.gender == null && !Articles.hasGender(number), "${number.id} is shown with no article")
             val digits = number.accept.firstOrNull { it.all(Char::isDigit) }
             assertTrue(digits != null, "${number.id}: add its digits to tools/accepted_answers.tsv")
             assertEquals(Verdict.Correct, checker.checkEnglish(digits, number).verdict, number.id)
@@ -294,9 +362,8 @@ class BundledDeckTest {
 
     @Test
     fun nounsShownWithTheDefiniteArticleExist() {
-        val definite = all.filter { e -> Region.entries.any { Articles.takesDefinite(e, it) } }
-        // Each in its own region: in France, the Chambre des communes card shows the Assemblée nationale.
-        val shown = definite.associate { it.id to Articles.withArticle(it, if (it.region == Region.Quebec) Region.Quebec else Region.France) }
+        val definite = all.filter { Articles.takesDefinite(it) }
+        val shown = definite.associate { it.id to Articles.withArticle(it) }
         assertEquals(
             mapOf(
                 "tp-assemblee-nationale" to "l'Assemblée nationale",
@@ -387,9 +454,9 @@ class BundledDeckTest {
         )
         val alone = all.filter { Articles.takesNone(it) }
         assertEquals((months + others).sorted(), alone.map { it.term }.sorted())
-        for (entry in alone) for (region in listOf(Region.France, Region.Quebec)) {
-            assertEquals(null, Articles.withArticle(entry, region), entry.id)
-            assertFalse(GenderTrainer.asks(entry, region, emptySet()), "${entry.id} in Le or la")
+        for (entry in alone) {
+            assertEquals(null, Articles.withArticle(entry), entry.id)
+            assertFalse(GenderTrainer.asks(entry, Region.France, emptySet()), "${entry.id} in Le or la")
         }
     }
 
@@ -405,14 +472,14 @@ class BundledDeckTest {
     @Test
     fun aNounShownWithoutUnTakesItsAnswerEitherWay() {
         val checker = AnswerChecker(requireArticle = true)
-        for (entry in all.filter { it.feminine.isEmpty() && (Articles.takesNone(it) || Articles.takesDefinite(it, Region.France)) }) {
-            val articles = when (entry.genderFor(Region.France)) {
+        for (entry in all.filter { it.feminine.isEmpty() && (Articles.takesNone(it) || Articles.takesDefinite(it)) }) {
+            val articles = when (entry.gender) {
                 Gender.Masculine -> listOf("", "un ", "le ")
                 Gender.Feminine -> listOf("", "une ", "la ")
                 else -> listOf("", "des ", "les ")
             }
-            for (article in articles + listOf("l'").filter { Articles.hidesGender(entry, Region.France) }) {
-                val typed = article + entry.termFor(Region.France)
+            for (article in articles + listOf("l'").filter { Articles.hidesGender(entry) }) {
+                val typed = article + entry.term
                 assertEquals(Verdict.Correct, checker.checkFrench(typed, entry, Region.France).verdict, typed)
             }
         }
@@ -675,12 +742,12 @@ class BundledDeckTest {
                     val got = plain.checkFrench(typed, entry, region).verdict
                     if (got != Verdict.Correct) wrong += "${entry.id} $region « $typed »: $got"
                     val counted = genderCounts.checkFrench(typed, entry, region).verdict
-                    val wanted = if (bare && Articles.hasGender(entry, region)) Verdict.MissingArticle else Verdict.Correct
+                    val wanted = if (bare && Articles.hasGender(entry)) Verdict.MissingArticle else Verdict.Correct
                     if (counted != wanted) wrong += "${entry.id} $region « $typed », gender counts: $counted"
                 }
-                val shown = entry.shownTerm(region)
-                val withArticle = Articles.withArticle(entry, region)
-                listOf(entry.termFor(region), entry.term, shown, Punctuation.display(shown, region)).distinct().forEach { french(it, bare = true) }
+                val shown = entry.shownTerm()
+                val withArticle = Articles.withArticle(entry)
+                listOf(entry.term, shown, Punctuation.display(shown, region)).distinct().forEach { french(it, bare = true) }
                 withArticle?.let { listOf(it, Punctuation.display(it, region)).distinct().forEach { typed -> french(typed, bare = false) } }
                 for (read in listOfNotNull(shown, withArticle)) {
                     val typed = Punctuation.spoken(read)

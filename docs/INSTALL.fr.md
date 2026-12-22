@@ -42,9 +42,9 @@ Chaque fichier est construit à partir du code source public par GitHub Actions,
 3. La première fois, Android indique que le navigateur ou l’application Fichiers n’a pas le droit d’installer des applications inconnues. Touchez **Paramètres**, activez **Autoriser cette source**, puis revenez en arrière.
 4. Touchez **Installer**. Si Google Play Protect propose d’analyser l’application, vous pouvez accepter.
 
-OuiLearn s’ouvre alors sur la configuration, qui vous demande votre langue, votre niveau et combien étudier chaque jour.
+OuiLearn s’ouvre alors sur la configuration, qui vous demande votre langue et votre niveau, vous apprend un premier mot, puis vous demande combien étudier chaque jour.
 
-<img src="images/install/android-first-run.png" width="300" alt="Premier écran de OuiLearn sur un téléphone : Bienvenue, avec les choix de langue, de thème et de couleurs">
+<img src="images/install/android-first-run.png" width="300" alt="Premier écran de OuiLearn sur un téléphone : Bienvenue, avec la langue de l’interface, le français à apprendre et le bouton Continuer">
 
 Pour retirer cette autorisation au navigateur ou à l’application Fichiers, désactivez-la dans **Paramètres**, **Applis**, **Accès spéciaux des applis**, **Installation d’applis inconnues** ([aide de Google](https://support.google.com/pixelphone/answer/7391672?hl=fr)). Les noms des menus varient un peu selon le fabricant du téléphone.
 
@@ -72,7 +72,7 @@ La première fois, winget vous demande d’accepter les conditions du Microsoft 
 
 La copie du Store a sa propre progression, distincte de celle d’une copie installée avec le `.msi` ou de la version portable en `.zip` : les deux ne partagent ni cartes ni historique. Pour passer de l’une à l’autre, exportez une sauvegarde dans la copie que vous utilisiez et restaurez-la dans l’autre ([Transférer votre progression](#transférer-votre-progression)).
 
-Sa progression se trouve dans `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, et désinstaller la copie du Store la supprime. Après la configuration et la visite guidée, la copie du Store propose une fois d’activer les sauvegardes automatiques, qui enregistrent une copie chaque jour dans le dossier de votre choix ; elles se trouvent aussi dans **Réglages**, **Sauvegardes et données**. Exportez une sauvegarde avant de désinstaller.
+Sa progression se trouve dans `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, et désinstaller la copie du Store la supprime. Après la configuration, la copie du Store propose une fois d’activer les sauvegardes automatiques, qui enregistrent une copie chaque jour dans le dossier de votre choix ; elles se trouvent aussi dans **Réglages**, **Sauvegardes et données**. Exportez une sauvegarde avant de désinstaller.
 
 Désinstaller : faites un clic droit sur OuiLearn dans le menu Démarrer et choisissez **Désinstaller**, ou passez par **Paramètres**, **Applications**, **Applications installées**.
 
@@ -84,7 +84,7 @@ Désinstaller : faites un clic droit sur OuiLearn dans le menu Démarrer et cho
 
 À la première ouverture, OuiLearn commence par la configuration :
 
-![Première fenêtre de OuiLearn sur un ordinateur : la configuration, avec ses trois étapes sur le côté](images/install/desktop-first-run.png)
+![Première fenêtre de OuiLearn sur un ordinateur : la configuration, avec la langue de l’interface et le français à apprendre](images/install/desktop-first-run.png)
 
 Si Windows indique que l’application a été bloquée sans proposer **Exécuter quand même**, c’est que Smart App Control est activé. Il bloque toute application non signée et ne permet aucune exception pour une seule application ([FAQ de Microsoft](https://support.microsoft.com/fr-fr/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). Il se désactive dans l’application Sécurité Windows, à la rubrique du contrôle des applications et du navigateur ; c’est à vous de décider, car cela concerne toutes les applications.
 

@@ -30,6 +30,7 @@ The tests that enforce this are listed at the end of the page.
 | Today's counts for the routine, and the study days on which the whole routine was done | `activity_counts`, `readings_today`, `routine_days` tables | `activity.routineDays` (the days only) | Yes, from 1.0.0-rc.12 |
 | The study days on which the daily goal was met, for the streak, and the last day they are complete for (`goal_checked`) | `goal_days`, `activity_counts` tables | `activity.goalDays`, `activity.goalDaysThrough` (from 1.0.1) | Yes, from 1.0.1 |
 | The study days on which the routine asked for nothing, and the last day they are complete for (`rest_checked`) | `rest_days`, `activity_counts` tables | `activity.restDays`, `activity.restDaysThrough` (from 2.0.0) | Yes, from 2.0.0 |
+| Whether progress has been copied to the cards that were split in 2.0.0 (`cards_split`) | `activity_counts` table | `activity.cardsSplit` (from 2.0.0) | Yes, from 2.0.0 |
 | Conjugation practice choices: exercise, direction, answer style, tenses, whether the tenses were picked by hand or follow the level (`tenses_picked`), common verbs first (`common_verbs`, unset until the learner chooses), and the questions in a round (`length`, from 2.0.0: 10, 20, or 0 for no end) | `conjugation_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.11 |
 | Phrase trainer choices, one set per trainer with keys starting `Expressions_`, `Constructions_`, or `LinkingWords_`: questions (`_exercises`), typed gaps (`_type_gaps`), levels (`_levels`), whether the levels were picked by hand (`_levels_picked`), round size (`_round`), and whether the questions and the typed gaps were picked by hand (`_exercises_picked`, `_type_gaps_picked`, from 1.0.0-rc.18; without them, saved questions that differ from the old defaults, or typed gaps turned on, count as picked) | `phrase_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.17 |
 | What Le or la practises (`practice`: `Infinite`, `Round`, or `Endings`) | `gender_practice.xml` (SharedPreferences) | No | Yes, from 2.0.0 |
@@ -68,6 +69,16 @@ What is waiting is lost if the app is closed before it can be saved, so the noti
 
 A failure of any other kind is a fault in the app. It isn't kept, and it shows as one.
 
+### When there is no room to open the database
+
+Opening the database needs some free space: about 32 KB for the file SQLite shares its log through, and about 200 KB when an update has to change the tables. The update from a version before 1.1.0 needs about 20 MB, because it copies the table of the words. `AppData` opens and reads it as it is made. When that fails, it closes the database again and throws, and `openUnlessFull` tells a full device from any other failure. Any other failure still stops the app. SQLite reports a full disk as such only while the first of those files fits. Below that it reports an input or output error, and when an update runs out of room halfway, the failed rollback after it. Both count as a full device when less than 10 MB is free.
+
+`DeviceFullPage` then takes the place of the app. An update that couldn't finish has changed nothing, so the page can say that nothing is lost. It tries again when the learner presses **Try again** and each time they come back to it. The same files then open, and the start goes on as usual, with the word, link, or shortcut the app was opened for. The 20 MB the page asks for (`SPACE_NEEDED_MB`) also leaves room for an update of the decks, which takes up to about 10 MB while it runs.
+
+- On Android, `OuiLearnApp.opened` is null until the data is open. Reminders, automatic backups, and the widget call `openAgain`, which tries once more, and leave their turn to the next one when there is still no room. WorkManager keeps a database of its own, and would stop the app when that can't open, so `OuiLearnApp` gives it a configuration that lets a full device pass. It can also delete that database. The reminders and the backup are scheduled again as soon as the data opens.
+- On computers, SQLite's library is unpacked into the temporary folder first. Java never tries that again after a failure, so `DesktopStart` checks that there is room for it. It opens the data once, however often it is asked: a click on **Try again** that also brings the window to the front asks twice. The page warns against uninstalling only in the Microsoft Store copy, where Windows deletes the progress with the app.
+- On iOS, `OuiLearnApp.whenOpen` holds back what needs the data, and `fullDevicePage` is the page.
+
 ## Desktop
 
 The desktop app (see [DESKTOP.md](DESKTOP.md)) keeps the same data in one folder:
@@ -105,7 +116,7 @@ The iPhone and iPad app (see [IOS.md](IOS.md)) keeps the same data in `Library/A
 | The automatic backup folder | The `autoBackupFolder` setting, as a security-scoped bookmark with a `bookmark:` prefix |
 | The app icon | Kept by iOS, as Android keeps it; not in backups |
 | Reminders | Handed to iOS as local notifications for the coming two weeks and written again from the settings each time the app is open; nothing of them is stored by the app |
-| What the Today widget shows | `widget.json` in the folder the app shares with its widget (the App Group `group.app.ouilearn`): for today and the six days after, the number of cards left, the fraction of the daily goal done and the lines of text to show. The app rewrites it whole; nothing reads it back into the app, and it is not in backups |
+| What the Today widget shows | `widget.json` in the folder the app shares with its widget (the App Group `group.app.ouilearn`): for today and the eight days after, the number of cards left, the fraction of the daily goal done and the lines of text to show. The app rewrites it whole; nothing reads it back into the app, and it is not in backups |
 
 Reset removes the progress as on the other platforms, and the widget then asks to open OuiLearn again.
 
@@ -131,7 +142,7 @@ Hand-written entries use a slug of the term (`avoir-beau`). The word list uses `
    - `retired`, when nothing replaces it. A learner who studied it keeps the card, since deck updates never delete studied cards; nobody else sees it again.
 3. `tools/known_ids.txt` lists every ID that has ever been in the content, from every release tag and from `main`. After changing decks, lessons, grammar points, topics, or reading passages, run `python3 tools/update_ids.py`: it records the new IDs and lists any that left without an entry in `ids.json`. `IdRegistryTest` fails CI until both are done.
 
-A split (one card becoming two) is a rename to the closer of the two, plus a new ID for the other. Renaming a deck is possible but costly: the installer treats it as a new deck, so avoid it.
+A split (one card becoming two) is a rename to the closer of the two, plus a new ID for the other. The regional cards of 2.0.0 are the exception, [below](#cards-split-by-region). Renaming a deck is possible but costly: the installer treats it as a new deck, so avoid it.
 
 ### `ids.json`
 
@@ -146,7 +157,8 @@ A split (one card becoming two) is a rename to the closer of the two, plus a new
  "topics": { "renamed": {}, "retired": [] },
  "decks": { "renamed": {}, "retired": [] },
  "readings": { "renamed": {}, "retired": [] },
- "points": { "renamed": {}, "retired": [] }
+ "points": { "renamed": {}, "retired": [] },
+ "split": { "fin-de-semaine": { "fr": "week-end" } }
 }
 ```
 
@@ -162,9 +174,27 @@ Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later
 - Lesson scores: the better of the two best runs, the runs of both added up, the later last run, and the earlier date of finishing. When one of the two was finished on a day nobody knows, before 2.0.0, there is no date.
 - Passages read: the earlier date, in the same way.
 
+### Cards split by region
+
+Until 2.0.0, a card with a word of one region showed the other region's learners their own word instead: *fin de semaine* was *week-end* in France, under one ID and one schedule. Since 2.0.0, each word has its own card, and a card is the same word everywhere. `split` in `ids.json` lists the cards that showed another word, by the region of the learner who saw it, with the card that teaches that word now. The list is closed, because a new pair has two cards from the start.
+
+`CardSplitter` in `data` goes through that list once, after the decks install, and again after the restore of a backup from before 2.0.0. It copies, and changes nothing the learner has but one priority:
+
+- The shared card keeps its schedule, reviews, note, and mark. It loses its priority when it belongs to a region the learner doesn't study, because they asked for the other word. Its reviews then pause, and it carries the Excluded tag.
+- The other word's card gets the same memory state, unless the learner has already studied or marked it. It is first due between a day and two months after the shared card, later for a card with a long interval, so the copies don't all come at once. Reviews aren't copied, so the calendar, the streak, and the day's counts stay as they were. The number of words known goes up, by one for each word copied.
+- The marks **I know it**, **Not sure**, and **Ignored** go with the card, and so does a priority. A card still in its first steps isn't copied, and the word comes as a new card.
+- The note goes to the word's card too, and so does its place in the nouns missed in Le or la, while that list has room. Free notes stay as they are. They are as new as the split, so a word in one is the word the learner meant.
+- Where two cards showed the same word (*chum* and *blonde* were both *mon copain / ma copine*), the card known best counts, by the rules above, and their notes are joined.
+
+The copy and its mark (`cards_split`) are saved in one transaction, so a stop halfway leaves nothing half done. When a card on the list isn't installed yet, after a deck update that failed on a full disk for example, nothing is copied until a later start. A reset sets the mark, as there is nothing left to copy.
+
 ## Notes
 
 `Notes` (data) saves the note on a word and the free notes. Deleting one returns what `undo` needs to put it back, and so does `OwnCards.delete`, which takes a card's note with it.
+
+`NoteDrafts` holds the free notes that are open in an editor, one `NoteDraft` for each however many places show it. Every change is saved at once, one save after the other, and while a save runs or waits only the newest text waits behind it. A draft that a restore or another save has overtaken takes the new text when the learner has changed nothing, and keeps theirs otherwise. `AppData` waits for the drafts before it closes the database.
+
+The ID of a kept sentence or verb is made from its page and the French (`keptNoteId`). It is the same on every device, so keeping one twice makes one note.
 
 ### Two texts of one note
 
@@ -203,7 +233,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Card state (`cards.state`, `reviews.stateBefore`, backups) | `New`, `Learning`, `Review`, `Relearning` |
 | Flag (`cards.flag`, backups) | `None`, `Shaky`, `Mastered`, `Ignored` |
 | Direction | `Recognition`, `Production`, and `Listening` in the database; `fr_en`, `en_fr`, and `audio_fr` in backups |
-| Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written` and `Kept` |
+| Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written`, `Kept`, and `Pasted` |
 | What a free note is linked to (`note_links.kind`, backups) | The names of `NoteLinkKind`: `Lesson`, `Reading`, `Situation`, `Mistake`, `Entry`, and `Tense`. The target of a `Tense` is a name of `VerbTense` |
 | Rating (`reviews.rating`, backups) | 1 Again, 2 Hard, 3 Good, 4 Easy |
 | Level, type, region, and gender (`entries` columns, settings) | The Kotlin names, such as `B2`, `Word`, `Quebec`, `Feminine` |
@@ -211,8 +241,9 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Setting choices | The names of the enums in `Settings.kt`, such as `FrenchToEnglish` |
 | Tiles on Today (the `today_tiles` setting, backups) | From 2.0.0, the names of `TodayTile`, such as `LinkingWords`, in the learner's order |
 | Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
-| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); and `rest_checked` (from 2.0.0) |
-| Routine items and goals (the `routine` setting, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa` and `StreakDays`. From 2.0.0 an item can also have `of` (a `VerbTense` or an ID) and `days`, and the routine a `name`. Earlier versions skip those, and leave out items and goals of a kind they don't know |
+| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); and `rest_checked` and `cards_split` (from 2.0.0) |
+| Codes of shared routines | `OuiLearn-routine:1:` and `:end`, the letter for each `RoutineKind`, and the order of the fields (`RoutineCode`). `RoutineCodeTest` pins them |
+| Routine items and goals (the `routine` and `saved_routines` settings, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa` and `StreakDays`. From 2.0.0 an item can also have `of` (a `VerbTense` or an ID), `days`, `again` (a lesson or text to do once more), and `from` (the epoch day a lesson or text is asked for), and the routine a `name`. Earlier versions skip those, and leave out items and goals of a kind they don't know |
 | Practice choices kept on the device, and what Today offers to continue | The names of `ConjugationMode`, `TranslationDirection`, `VerbTense`, `PhraseKind`, `PhraseExercise`, `GenderPractice`, and `ActivityKind` |
 | Trainers in `trainer_results` (settings, backups) | The names of `Trainer`: `Conjugation`, `Gender`, `Expressions`, `Constructions`, `LinkingWords`, and `Mistakes` |
 
@@ -220,7 +251,7 @@ To rename one anyway, keep reading the old name, and convert stored rows with a 
 
 The card type `Idiom` is still read. From 1.0.0-rc.17, idioms are filed with expressions, and a `types` setting with either `Expression` or `Idiom` gets both. So a learner who had either one on keeps getting idioms.
 
-Settings go into backups under their DataStore keys (`new_per_day`, `region`, `levels`), as text: `true` or `false`, numbers in decimal, choices by name, and sets separated by commas (`levels` is `A1,A2,B1`). A new setting adds a key, and a key is never renamed or reused. A setting that is taken out keeps its key in `SettingsRepository.RETIRED`, which removes it from the store and so from new backups. An old backup that still has it is read without it. So far that is `advanced_settings`, the switch that hid rarely needed settings until 0.4.0. `BackupManagerTest.settingNamesInBackupsNeverChange` pins both lists. The routine (`routine`, from 1.0.0-rc.12) is one key whose text is JSON: its days, items, goals, and switches. Unknown fields are ignored. From 1.0.0-rc.17, so are items and goals of a kind the version doesn't know, and the rest of the routine is kept. 1.0.0-rc.15 and earlier give the default routine instead, so restoring a 1.0.0-rc.17 backup there resets a routine that has a trainer in it. A damaged value falls back to the default routine. How each trainer's last round went (`trainer_results`, from 2.0.0) is one key too: `Conjugation=8/10@20444` is 8 out of 10 on that study day (days since 1970), and `;` separates the trainers. What can't be read is left out. A restore also checks every number (`Settings.sanitized`), so a damaged file can't set a value the app can't use, such as a day that starts at hour 30.
+Settings go into backups under their DataStore keys (`new_per_day`, `region`, `levels`), as text: `true` or `false`, numbers in decimal, choices by name, and sets separated by commas (`levels` is `A1,A2,B1`). A new setting adds a key, and a key is never renamed or reused. A setting that is taken out keeps its key in `SettingsRepository.RETIRED`, which removes it from the store and so from new backups. An old backup that still has it is read without it. So far that is `advanced_settings`, the switch that hid rarely needed settings until 0.4.0. `BackupManagerTest.settingNamesInBackupsNeverChange` pins both lists. The routine (`routine`, from 1.0.0-rc.12) is one key whose text is JSON: its days, items, goals, and switches. Unknown fields are ignored. From 1.0.0-rc.17, so are items and goals of a kind the version doesn't know, and the rest of the routine is kept. 1.0.0-rc.15 and earlier give the default routine instead, so restoring a 1.0.0-rc.17 backup there resets a routine that has a trainer in it. A damaged value falls back to the default routine. The routines saved in **My routines** (`saved_routines`, from 2.0.0) are a JSON list of up to 20, each with only its name, days, and items. How each trainer's last round went (`trainer_results`, from 2.0.0) is one key too: `Conjugation=8/10@20444` is 8 out of 10 on that study day (days since 1970), and `;` separates the trainers. What can't be read is left out. A restore also checks every number (`Settings.sanitized`), so a damaged file can't set a value the app can't use, such as a day that starts at hour 30.
 
 ## The backup file
 
@@ -279,7 +310,7 @@ A **lesson** has `id`, `correct` and `total` (the best run), `runs`, `lastRun`, 
 A **free note** has these fields:
 
 - `id`, `title`, and `text`
-- `kind`: `Written`, or `Kept` for a sentence or a verb the learner kept, with the French as its title
+- `kind`: `Written`, `Kept` for a sentence or a verb the learner kept, with the French as its title, or `Pasted` for a text shared from another app
 - `createdAt` and `updatedAt`, which are times
 - `versions`: the times of the earlier texts it grew from, as far as they have been in a backup
 - `links`: each with a `kind` and a `targetId`
@@ -299,6 +330,7 @@ The **activity** object has these fields:
 - `restDays`, from 2.0.0: the study days (epoch days) on which the routine asked for nothing
 - `restDaysThrough`, from 2.0.0: the last day that the `restDays` list is complete for
 - `readingDates`, from 2.0.0: when each passage in `readingsDone` was marked read, where that is known
+- `cardsSplit`, from 2.0.0: true once progress has been copied to the cards that were split by region. A backup without it is from before the split, so the copy runs after the restore.
 
 `goalDays` and `goalDaysThrough` are left out until the app has gone through its reviews once. A backup without `goalDays` has them worked out from its reviews after the restore, with the restored daily goal, as earlier versions did for every day. Counts below zero are read as zero. A backup made before 1.0.0-rc.11 has no `activity`, and restoring it leaves the counts on the phone as they are; before that version a restore set them to zero.
 
@@ -340,8 +372,11 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `DeckInstallerTest` (data) | A deck update keeps schedules, flags, and notes, and removes only cards nobody touched |
 | `IdRegistryTest` (core) | Every ID is recorded, every ID that left is renamed or retired, none comes back, renames lead to content that exists |
 | `IdUpdaterTest` (app) | Progress moves from renamed IDs, chains included, and merges as above |
+| `CardSplitTest` (core), `CardSplitterTest` (data) | What was learnt on a card that showed two words is on both cards after the update or the restore of an older backup, once, and nothing the learner had is changed |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `NoteMergeTest` (core) | Every row of the table for notes, and three devices that write and restore in any order: none loses a text, and none has one twice |
+| `NoteDraftsTest` (data) | What is typed while a save fails, or just before the note closes, is saved, and two editors of one note agree |
+| `MyNotesTest` (desktop) | A note written beside a lesson, on a word, or just before the app closes is there again, and Undo brings back one that was emptied |
 | `NotesTest` (data) | Free notes and notes on words are saved, deleted, and put back, and the notes of a backup are taken and taken back |
 | `DatabaseUpgradeTest` (data) | A database from an earlier version opens on the desktop's driver with its progress, and one that can't be updated on a full disk stays as it was |
 | `BackupFormatTest` (core) | Backups from every version load, also behind a byte-order mark, and so do the encrypted layout and gzipped and compressed backups. Newer fields are skipped, and a newer format is refused |
@@ -351,6 +386,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `DeviceBackupTest` (app) | A database too large for Android's backup goes packed and comes back the same, with its indexes, also when the first try to unpack it fails. A damaged or left-over copy never replaces the learner's database, and a late restore keeps what was studied before it |
 | `ProgressJoinTest` (data) | Two histories become one, and adding one twice changes nothing |
 | `FullDiskTest`, `ProgressWriterTest` (data) | On a full disk, answers, marks, notes, own cards, and settings wait and are saved once, in order, and a restore that fails loses nothing |
+| `DeviceFullTest` (data and app), `DeviceFullPageTest` (desktop) | A start with no room says so, loses nothing, and opens the same files once there is some. Reminders, backups, and the widget wait for that too |
 | `StudyFlowTest` (ui), `UnsavedNoticeTest` (desktop) | A study session waits for its answer to be saved, and the notice says what happened until it is |
 | `ProgressMoveTest` (app) | Lesson scores, missed genders, and practice counts from the preferences files arrive whole in the database, once |
 | `StoredNamesTest` (core and data) | The stored names above |

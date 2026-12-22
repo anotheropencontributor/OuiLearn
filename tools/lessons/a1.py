@@ -673,7 +673,7 @@ _LESSONS = [
         "« Faire de » is the everyday verb for activities: « faire du vélo », « faire de la natation », « faire du yoga ». "
         "« Jouer à » is for games and sports with a ball, « jouer de » for instruments. To say how often, put « souvent », "
         "« parfois » or « toujours » right after the verb. In Québec the weekend is « la fin de semaine ».",
-        "faire jouer sport vélo musique lire libre souvent parfois jamais #fin-de-semaine loisir",
+        "faire jouer sport vélo musique lire libre souvent parfois jamais #week-end #fin-de-semaine loisir",
         [
             ("Qu'est-ce que tu fais le week-end ?", "What do you do at the weekend?", "In Québec: la fin de semaine."),
             ("Je fais du vélo le dimanche.", "I go cycling on Sundays."),

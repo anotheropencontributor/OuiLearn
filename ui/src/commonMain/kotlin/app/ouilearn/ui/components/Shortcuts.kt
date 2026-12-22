@@ -20,13 +20,19 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isMetaPressed
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalFocusManager
 import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.key_cmd
@@ -70,6 +76,15 @@ fun KeyHandler(enabled: Boolean = true, onKey: (KeyEvent) -> Boolean) {
 /** A key pressed down with no modifier keys held. */
 fun KeyEvent.isPlainPress(): Boolean =
     type == KeyEventType.KeyDown && !isCtrlPressed && !isMetaPressed && !isAltPressed
+
+/** In a field of several lines, Tab goes on to the next control, and Shift Tab back, instead of writing a tab nobody can leave by. */
+@Composable
+fun Modifier.tabLeavesField(): Modifier {
+    val focus = LocalFocusManager.current
+    return onPreviewKeyEvent { event ->
+        (event.key == Key.Tab && event.isPlainPress()).also { if (it) focus.moveFocus(if (event.isShiftPressed) FocusDirection.Previous else FocusDirection.Next) }
+    }
+}
 
 /**
  * A key pressed down with Ctrl, or with Cmd on a Mac. On a Mac, Ctrl is left to text fields, where

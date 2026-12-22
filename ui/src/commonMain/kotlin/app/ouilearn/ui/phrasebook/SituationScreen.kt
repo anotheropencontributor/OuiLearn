@@ -36,15 +36,23 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import app.ouilearn.core.notes.NoteLinkKind
+import app.ouilearn.data.NotePage
+import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MoreButton
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewButton
 import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.OverviewGroup
 import app.ouilearn.ui.components.OverviewProgress
+import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
+import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.notes.NotesOnPage
+import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.res.situation_progress
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.runtime.Composable
@@ -115,7 +123,7 @@ val REGISTER_ORDER = listOf(
     Register.Informal, Register.Slang, Register.Vulgar,
 )
 
-fun Entry.registerRank(region: Region = Region.All) = REGISTER_ORDER.indexOf(registerFor(region))
+fun Entry.registerRank() = REGISTER_ORDER.indexOf(register)
 
 data class SituationUi(
     val situation: Situation,
@@ -171,7 +179,7 @@ class SituationViewModel(
             combine(settingsRepo.settings, visits) { settings, _ -> settings }.collect { settings ->
                 val entries = all
                     .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
-                    .sortedWith(compareBy<Entry>({ it.registerRank(settings.region) }, { it.level }))
+                    .sortedWith(compareBy<Entry>({ it.registerRank() }, { it.level }))
                 val touched = study.touchedAmong(entries.map { it.id })
                 _state.update { prev ->
                     SituationUi(
@@ -196,8 +204,9 @@ fun SituationScreen(
     onOpenEntry: (String) -> Unit,
     onOpenLesson: (String) -> Unit = {},
     onMakeOwn: (String) -> Unit = {},
+    onOpenNote: (Any) -> Unit = {},
 ) {
-    OverviewFrame { beside -> SituationPage(id, beside, onBack, onOpenEntry, onOpenLesson, onMakeOwn) }
+    OverviewFrame { beside -> SituationPage(id, beside, onBack, onOpenEntry, onOpenLesson, onMakeOwn, onOpenNote) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -209,6 +218,7 @@ private fun SituationPage(
     onOpenEntry: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
     onMakeOwn: (String) -> Unit,
+    onOpenNote: (Any) -> Unit,
 ) {
     val vm = appViewModel(key = id) { SituationViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
@@ -224,9 +234,15 @@ private fun SituationPage(
     PageScaffold(
         topBar = {
             BackBar(fr(ui?.situation?.title(french).orEmpty()), onBack) {
+                WriteNoteButton(NotePage(NoteLinkKind.Situation, id))
                 OverviewButton()
-                ui?.situation?.let { ReportButton("Situation", it.title(false), it.id, Res.string.report_title_situation) }
-                InfoButton(FeatureInfo.Situations)
+                val situation = ui?.situation
+                if (LocalWideLayout.current) {
+                    situation?.let { ReportButton("Situation", it.title(false), it.id, Res.string.report_title_situation) }
+                    InfoButton(FeatureInfo.Situations)
+                } else {
+                    MoreButton(listOfNotNull(situation?.let { reportItem("Situation", it.title(false), it.id, Res.string.report_title_situation) }, infoItem(FeatureInfo.Situations)))
+                }
             }
         },
     ) { padding ->
@@ -267,15 +283,15 @@ private fun SituationPage(
                                     modifier = Modifier.weight(1f),
                                 ) {
                                     // Tags describe the word shown, which may be the learner's regional variant.
-                                    Text(fr(entry.termFor(s.settings.region)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                                    Text(fr(entry.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
                                     if (entry.level >= s.settings.startLevel && marks?.underline == true && entry.id in s.untouched) {
                                         Tag(entry.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
                                     }
-                                    RegisterTag(entry.registerFor(s.settings.region))
-                                    RegionTag(entry.regionFor(s.settings.region))
+                                    RegisterTag(entry.register)
+                                    RegionTag(entry.region)
                                 }
                                 Tip(stringResource(Res.string.action_listen)) {
-                                    IconButton(onClick = { vm.speak(entry.termFor(s.settings.region)) }) {
+                                    IconButton(onClick = { vm.speak(entry.term) }) {
                                         Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
                                     }
                                 }
@@ -328,6 +344,7 @@ private fun SituationPage(
                             )
                         }
                     }
+                    item(key = "notes") { NotesOnPage(NotePage(NoteLinkKind.Situation, id), onOpenNote, Modifier.padding(top = 8.dp)) }
                 }
             }
             Overview(beside) { SituationOverview(s, french, onLearnAll = vm::learnAll, onOpenLesson = onOpenLesson) }
@@ -362,5 +379,5 @@ private fun SituationOverview(s: SituationUi, french: Boolean, onLearnAll: () ->
 fun alternatives(entry: Entry, settings: Settings): List<Alternative> =
     (entry.variants + entry.synonyms)
         .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
-        .filter { it.term != entry.termFor(settings.region) }
+        .filter { it.term != entry.term }
         .sortedBy { REGISTER_ORDER.indexOf(it.register ?: Register.Neutral) }

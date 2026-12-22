@@ -31,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.theme.LocalHighContrast
 import app.ouilearn.ui.theme.Spacing
@@ -68,13 +69,13 @@ fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, open: Boolean = fa
 
 /** A row of a [Panel] that opens something when pressed. A [Chevron] in it moves with the press. */
 @Composable
-fun PressRow(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+fun PressRow(onClick: () -> Unit, modifier: Modifier = Modifier, minHeight: Dp = 56.dp, content: @Composable RowScope.() -> Unit) {
     val presses = remember { MutableInteractionSource() }
     Row(
         modifier
             .fillMaxWidth()
             .clickable(presses, ripple(), role = Role.Button, onClick = onClick)
-            .heightIn(min = 56.dp)
+            .heightIn(min = minHeight)
             .padding(horizontal = Spacing.l, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),

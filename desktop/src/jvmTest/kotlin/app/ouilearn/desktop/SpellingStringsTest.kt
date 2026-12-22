@@ -15,8 +15,8 @@ import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.allStringResources
+import app.ouilearn.ui.res.about_credit_sounds
 import app.ouilearn.ui.res.conj_start
-import app.ouilearn.ui.res.onboarding_step_customize
 import app.ouilearn.ui.res.study_in_french
 import java.io.File
 import java.util.Locale
@@ -48,9 +48,9 @@ class SpellingStringsTest {
     @Test
     fun eachSpellingReadsItsOwnStringsAndTheBritishOnesForTheRest() {
         val english = AppLanguage.English
-        assertEquals("Customise more", text(english, EnglishChoice.UK, Res.string.onboarding_step_customize))
-        assertEquals("Customize more", text(english, EnglishChoice.US, Res.string.onboarding_step_customize))
-        assertEquals("Customize more", text(english, EnglishChoice.Canada, Res.string.onboarding_step_customize))
+        assertEquals(SOUNDS_UK, text(english, EnglishChoice.UK, Res.string.about_credit_sounds))
+        assertEquals(SOUNDS_US, text(english, EnglishChoice.US, Res.string.about_credit_sounds))
+        assertEquals(SOUNDS_US, text(english, EnglishChoice.Canada, Res.string.about_credit_sounds))
         assertEquals("Start practising", text(english, EnglishChoice.UK, Res.string.conj_start))
         assertEquals("Start practicing", text(english, EnglishChoice.US, Res.string.conj_start))
         // Canada practises, as Britain does: the Canadian copy leaves this string out.
@@ -65,7 +65,7 @@ class SpellingStringsTest {
         // An English with no copy of its own reads the British values, not another country's copy.
         for (tag in listOf("en", "en-GB", "en-AU", "en-IE", "en-NZ", "en-IN")) {
             Locale.setDefault(Locale.forLanguageTag(tag))
-            assertEquals("Customise more", runBlocking { getString(Res.string.onboarding_step_customize) }, tag)
+            assertEquals(SOUNDS_UK, runBlocking { getString(Res.string.about_credit_sounds) }, tag)
             assertEquals("Start practising", runBlocking { getString(Res.string.conj_start) }, tag)
         }
     }
@@ -85,8 +85,7 @@ class SpellingStringsTest {
             val france = text(AppLanguage.French, EnglishChoice.Default, resource)
             val quebec = text(AppLanguage.QuebecFrench, EnglishChoice.Default, resource)
             if (name in own) assertNotEquals(france, quebec, name) else assertEquals(france, quebec, name)
-            // The setup's region help shows France's punctuation beside Québec's on purpose.
-            if (name != "onboarding_region_help") assertTrue(!Regex("""[ \u00a0\u202f][?!;]""").containsMatchIn(quebec), "$name: $quebec")
+            assertTrue(!Regex("""[ \u00a0\u202f][?!;]""").containsMatchIn(quebec), "$name: $quebec")
         }
     }
 
@@ -95,5 +94,10 @@ class SpellingStringsTest {
         assertEquals("Comment le dit-on en français\u00a0?", text(AppLanguage.French, EnglishChoice.Default, Res.string.study_in_french))
         assertEquals("Comment le dit-on en français?", text(AppLanguage.QuebecFrench, EnglishChoice.Default, Res.string.study_in_french))
         assertEquals("Commencer", text(AppLanguage.QuebecFrench, EnglishChoice.Default, Res.string.conj_start))
+    }
+
+    private companion object {
+        const val SOUNDS_UK = "Sound effects, synthesised for OuiLearn by tools/make_sounds.py"
+        const val SOUNDS_US = "Sound effects, synthesized for OuiLearn by tools/make_sounds.py"
     }
 }

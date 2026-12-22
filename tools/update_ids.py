@@ -10,8 +10,8 @@
 
 """Records new content IDs in tools/known_ids.txt and lists IDs that left without a decision.
 
-Progress (cards, reviews, notes, lesson scores, focused topics, chosen decks, finished readings) points at content by
-ID, so an ID must never change meaning once it has been in the content. Run this after changing
+Progress (cards, reviews, notes and the pages they are linked to, lesson scores, focused topics,
+chosen decks, finished readings) points at content by ID, so an ID must never change meaning once it has been in the content. Run this after changing
 the decks, lessons, topics or readings:
 
     python3 tools/update_ids.py
@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DECKS = ROOT / "app/src/main/assets/deck"
 KNOWN = ROOT / "tools/known_ids.txt"
-KINDS = {"deck": "decks", "entry": "entries", "lesson": "lessons", "point": "points", "topic": "topics", "reading": "readings"}
+KINDS = {"deck": "decks", "entry": "entries", "lesson": "lessons", "point": "points", "topic": "topics", "reading": "readings", "situation": "situations", "mistake": "mistakes"}
 HEADER = """\
 # Every ID that has been in OuiLearn's content, as "<kind> <id>", sorted. Learners' progress
 # points at these, so none may ever mean something else. Lines are only ever added, by
@@ -52,6 +52,8 @@ def current_ids() -> set[tuple[str, str]]:
     found.update(("lesson", lesson["id"]) for lesson in load(DECKS / "lessons.json")["lessons"])
     found.update(("point", point["id"]) for point in load(DECKS / "points.json")["points"])
     found.update(("reading", text["id"]) for text in load(DECKS / "reading.json")["texts"])
+    found.update(("situation", situation["id"]) for situation in load(DECKS / "situations.json")["situations"])
+    found.update(("mistake", mistake["id"]) for mistake in load(DECKS / "mistakes.json")["mistakes"])
     return found
 
 

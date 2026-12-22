@@ -55,6 +55,10 @@ internal fun dateFormatter(style: DateStyle, locale: Locale): (LocalDate) -> Str
         DateStyle.DayFullMonth -> DateTimeFormatter.ofPattern(dayMonthPattern(locale, "MMMM"), locale)
         DateStyle.WeekdayDayMonth ->
             DateTimeFormatter.ofPattern((if (locale.language == "fr") "EEE " else "EEE, ") + dayMonthPattern(locale), locale)
+        DateStyle.FullDay -> {
+            val pattern = dayMonthPattern(locale, "MMMM")
+            DateTimeFormatter.ofPattern((if (pattern.startsWith("d")) "EEEE " else "EEEE, ") + pattern, locale)
+        }
         DateStyle.MonthYear -> DateTimeFormatter.ofPattern("LLLL yyyy", locale)
         DateStyle.Medium -> DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
     }

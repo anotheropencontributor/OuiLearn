@@ -31,6 +31,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -60,9 +61,14 @@ import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.isTraySupported
 import androidx.compose.ui.window.rememberWindowState
+import app.ouilearn.data.FileKeyValueStore
+import app.ouilearn.data.KeyValueStore
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LocalWindowTitle
 import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.DeviceFullPage
 import app.ouilearn.ui.components.Shortcut
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.platform.AutoBackupResult
@@ -98,6 +104,7 @@ import java.awt.event.AWTEventListener
 import java.awt.event.KeyEvent
 import java.awt.event.MouseEvent
 import java.awt.event.MouseWheelEvent
+import java.io.File
 import javax.swing.SwingUtilities
 import kotlin.math.roundToInt
 import kotlin.math.sign
@@ -134,12 +141,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     var title by remember { mutableStateOf("OuiLearn") }
     val setTitle = remember { { page: String -> title = page } }
     val icon = remember { appIcon() }
-    val place = remember { WindowPlace.read(app.prefs).fitted(screens()) }
-    val state = rememberWindowState(
-        placement = if (place.maximized) WindowPlacement.Maximized else WindowPlacement.Floating,
-        position = if (place.x != null && place.y != null) WindowPosition(place.x.dp, place.y.dp) else WindowPosition(Alignment.Center),
-        size = DpSize(place.width.dp, place.height.dp),
-    )
+    val state = rememberKeptPlace(app.prefs)
     val scope = rememberCoroutineScope()
 
     fun show() {
@@ -285,6 +287,17 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     }
 }
 
+/** A window's state at the place and size kept in [prefs]. */
+@Composable
+private fun rememberKeptPlace(prefs: KeyValueStore): WindowState {
+    val place = remember { WindowPlace.read(prefs).fitted(screens()) }
+    return rememberWindowState(
+        placement = if (place.maximized) WindowPlacement.Maximized else WindowPlacement.Floating,
+        position = if (place.x != null && place.y != null) WindowPosition(place.x.dp, place.y.dp) else WindowPosition(Alignment.Center),
+        size = DpSize(place.width.dp, place.height.dp),
+    )
+}
+
 @Composable
 private fun FrameWindowScope.AppMenu(
     app: DesktopApp,
@@ -378,6 +391,50 @@ private fun FrameWindowScope.AppMenu(
 private fun MenuScope.Item(action: ShortcutAction, onClick: () -> Unit) {
     val shortcut = AppShortcuts[action]
     Item(stringResource(shortcut.label), shortcut = shortcut.menuKey(), onClick = onClick)
+}
+
+/** Shown where the app would be while the disk is too full to open the learner's data, until [onOpened]. */
+@Composable
+fun ApplicationScope.FullDiskWindow(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
+    val prefs = remember { FileKeyValueStore(File(start.folder, "desktop.json").path) }
+    var raise by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            if (withContext(Dispatchers.IO) { SingleInstance.showRequested(start.folder) }) raise++
+            delay(500)
+        }
+    }
+    val state = rememberKeptPlace(prefs)
+    Window(onCloseRequest = ::exitApplication, state = state, title = "OuiLearn", icon = remember { appIcon() }) {
+        LaunchedEffect(Unit) { window.minimumSize = Dimension(WindowPlace.MIN_WIDTH, WindowPlace.MIN_HEIGHT) }
+        LaunchedEffect(raise) {
+            state.isMinimized = false
+            window.toFront()
+        }
+        FullDiskPage(start, onOpened)
+    }
+}
+
+/** What [FullDiskWindow] shows, in the learner's language and look as far as they can be read. */
+@Composable
+fun FullDiskPage(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
+    val settings by produceState<Settings?>(null) { value = SettingsRepository(start.settingsStore).currentOrDefaults() }
+    val s = settings ?: return
+    InterfaceLanguage(start.languages.shown) {
+        AppLook(s) {
+            DeviceFullPage(
+                settings = s,
+                computer = true,
+                // Elsewhere the learner's folder stays when the app goes.
+                warnOfUninstalling = start.storeCopy,
+                retry = {
+                    val app = withContext(Dispatchers.IO) { start.open() }
+                    if (app != null) onOpened(app)
+                    app != null
+                },
+            )
+        }
+    }
 }
 
 /** Shown instead of the app when another copy already has the data open. */

@@ -21,8 +21,11 @@ import kotlinx.datetime.plus
  * The widget turns to the next day's numbers by itself when that study day starts.
  */
 object WidgetDays {
-    /** Today and the days after it. A learner away for longer keeps seeing the last of them. */
-    const val DAYS = 7
+    /**
+     * Today and the days after it. A learner away for longer keeps seeing the last of them, so it is the
+     * first one that counts as back from a break for someone who studied today ([AfterBreak]).
+     */
+    const val DAYS = AfterBreak.DAYS + 2
 
     /**
      * A study day from [from] on: [due] cards to review and [fresh] new ones, [reviewed] of the
@@ -43,8 +46,8 @@ object WidgetDays {
     /** Today, as the Today screen and Android's widget count it. */
     fun today(from: Long, settings: Settings, progress: TodayProgress): Day = Day(
         from = from,
-        due = progress.dueNow,
-        fresh = progress.newAvailable,
+        due = progress.offered.due,
+        fresh = progress.offered.fresh,
         reviewed = progress.reviewedToday,
         goal = settings.dailyGoal.coerceAtLeast(1),
         goalMet = progress.streak.goalMetToday,
@@ -52,17 +55,24 @@ object WidgetDays {
     )
 
     /**
-     * The day [ahead] days after today, with nothing studied in between: the cards due by its end
-     * ([dueThen]), a day's new cards while any are left, and a streak that lasts one more day if
-     * today's goal was met and is over after that.
+     * The day [ahead] days after today, with nothing studied in between: the cards the app offers by its
+     * end, of those due ([dueThen]) and a day's new ones while any are left, and a streak that lasts one
+     * more day if today's goal was met and is over after that.
      */
-    fun later(ahead: Int, from: Long, settings: Settings, progress: TodayProgress, dueThen: Int): Day = Day(
-        from = from,
-        due = dueThen,
-        fresh = minOf(settings.newPerDay, progress.newAvailable + progress.newBeyond).coerceAtLeast(0),
-        reviewed = 0,
-        goal = settings.dailyGoal.coerceAtLeast(1),
-        goalMet = false,
-        streak = if (ahead == 1 && progress.streak.goalMetToday) progress.streak.current else 0,
-    )
+    fun later(ahead: Int, from: Long, settings: Settings, progress: TodayProgress, dueThen: Due): Day {
+        val offered = dueThen.offered(settings.dailyGoal, freshLater(settings, progress))
+        return Day(
+            from = from,
+            due = offered.due,
+            fresh = offered.fresh,
+            reviewed = 0,
+            goal = settings.dailyGoal.coerceAtLeast(1),
+            goalMet = false,
+            streak = if (ahead == 1 && progress.streak.goalMetToday) progress.streak.current else 0,
+        )
+    }
+
+    /** The new cards of a day after today. */
+    internal fun freshLater(settings: Settings, progress: TodayProgress): Int =
+        minOf(settings.newPerDay, progress.newAvailable + progress.newBeyond).coerceAtLeast(0)
 }

@@ -29,7 +29,7 @@ class TodayTilesTest {
             TodayTiles.shown(emptyList(), Level.B2, TodayTiles.ON_A_PHONE),
         )
         for (level in Level.entries) {
-            assertEquals(TodayTile.entries.toSet(), TodayTiles.forLevel(level, TodayTiles.ON_A_WIDE_WINDOW).toSet(), "$level")
+            assertEquals(TodayTile.entries.toSet() - TodayTile.Notes, TodayTiles.forLevel(level, TodayTiles.ON_A_WIDE_WINDOW).toSet(), "$level")
         }
     }
 
@@ -46,5 +46,16 @@ class TodayTilesTest {
         assertEquals(listOf(TodayTile.Topics, TodayTile.Gender), TodayTiles.shown(saved, Level.A1, 4))
         assertEquals(listOf("Gender", "Horoscope"), TodayTiles.saved(listOf(TodayTile.Gender), saved))
         assertEquals(TodayTiles.forLevel(Level.A1, 4), TodayTiles.shown(listOf("Horoscope"), Level.A1, 4))
+    }
+
+    @Test
+    fun myNotesIsTheFourthTileForWhoeverHasNotChangedThem() {
+        assertEquals(
+            listOf(TodayTile.Conjugation, TodayTile.Gender, TodayTile.Expressions, TodayTile.Notes),
+            TodayTiles.shown(emptyList(), Level.A2, TodayTiles.ON_A_PHONE, notes = true),
+        )
+        assertEquals(TodayTile.Topics, TodayTiles.forLevel(Level.C1, TodayTiles.ON_A_WIDE_WINDOW, notes = true)[4])
+        val own = listOf("Topics", "Gender", "Mistakes", "Conjugation")
+        assertEquals(own, TodayTiles.shown(own, Level.A2, TodayTiles.ON_A_PHONE, notes = true).map { it.name })
     }
 }

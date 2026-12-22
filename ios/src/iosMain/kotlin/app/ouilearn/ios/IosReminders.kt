@@ -14,6 +14,8 @@
 package app.ouilearn.ios
 
 import androidx.compose.runtime.snapshotFlow
+import app.ouilearn.data.AfterBreak
+import app.ouilearn.data.Due
 import app.ouilearn.data.ReminderSchedule
 import app.ouilearn.data.ReminderSchedule.Says
 import app.ouilearn.data.Settings
@@ -22,9 +24,8 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.reminder_due
 import app.ouilearn.ui.res.reminder_goal
 import app.ouilearn.ui.res.reminder_title
-import app.ouilearn.ui.res.routine_reminder_item
 import app.ouilearn.ui.res.routine_reminder_left
-import app.ouilearn.ui.routine.activity
+import app.ouilearn.ui.routine.reminderItem
 import kotlin.coroutines.resume
 import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
@@ -96,18 +97,22 @@ class IosReminders(private val container: IosContainer) {
         val today = if (settings.routine.enabled) container.routine.now() else null
         val progress = container.stats.today().first()
         val title = getString(Res.string.reminder_title)
-        val dueByDay = mutableMapOf<Long, Int>()
+        val dueByDay = mutableMapOf<Long, Due>()
         val now = Clock.System.now().toEpochMilliseconds()
         return ReminderSchedule.slots(now, ReminderSchedule.times(settings), settings.dayStartHour).mapNotNull { slot ->
-            val due = if (slot.today) 0 else dueByDay.getOrPut(slot.day) { container.study.observeDueCount(settings, slot.at).first() }
-            val says = ReminderSchedule.says(slot, settings, today, progress, due) ?: return@mapNotNull null
+            val says = if (slot.today) ReminderSchedule.saysNow(settings, today, progress) else {
+                val due = dueByDay.getOrPut(slot.day) { container.study.observeDue(settings, slot.at).first() }
+                val fresh = AfterBreak.newPerDay(settings, due.onBreak, due.away)
+                ReminderSchedule.says(slot, settings, today, progress, ReminderSchedule.cardsLater(settings, progress, due), fresh)
+            }
+            if (says == null) return@mapNotNull null
             request(slot, title, words(says))
         }
     }
 
     private suspend fun words(says: Says): String = when (says) {
         is Says.RoutineLeft -> {
-            val items = says.items.map { getString(Res.string.routine_reminder_item, getString(it.item.kind.activity.counted), it.left) }
+            val items = says.items.map { container.content.reminderItem(it, french = IosLanguage.shown.startsWith("fr")) }
             getString(Res.string.routine_reminder_left, items.joinToString(", "))
         }
         is Says.Due -> getPluralString(Res.plurals.reminder_due, says.cards, says.cards)

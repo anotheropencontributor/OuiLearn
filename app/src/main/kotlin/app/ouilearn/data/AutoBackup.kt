@@ -156,7 +156,7 @@ object AutoBackup {
 
 class AutoBackupWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        val container = (applicationContext as OuiLearnApp).container
+        val container = (applicationContext as OuiLearnApp).openAgain() ?: return Result.failure()
         // A cold start moves progress from renamed IDs and installs the decks first. A backup taken
         // halfway through would miss what was being moved.
         container.deckReady.first { it }

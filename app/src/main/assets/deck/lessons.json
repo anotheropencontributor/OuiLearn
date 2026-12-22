@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -4254,6 +4254,7 @@
     "lx-souvent-adv",
     "lx-parfois-adv",
     "lx-jamais-adv",
+    "week-end",
     "fin-de-semaine",
     "lx-loisir-noun"
    ],
@@ -5591,6 +5592,7 @@
    "goal_fr": "Parler de son week-end au passé composé.",
    "tip": "The passé composé is the everyday past tense: « avoir » in the present + a past participle. -er verbs end in -é (j'ai mangé), many -ir verbs in -i (j'ai fini), and common irregular ones are worth learning by heart: fait, vu, pris, bu, lu, eu, été.",
    "words": [
+    "week-end",
     "fin-de-semaine",
     "lx-faire-verb",
     "lx-voir-verb",

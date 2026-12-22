@@ -319,6 +319,17 @@ class BackupFormatTest {
         assertEquals(activity, BackupFile.decodeJson(json).activity)
     }
 
+    /** A backup without it is from before two regional words had a card each, so its progress is copied. */
+    @Test
+    fun splitCardsAreNotedOnlyOnceTheyHaveBeenSplit() {
+        val backup = read("1.0.0-rc.12.ouilearn")
+        val activity = assertNotNull(backup.activity)
+        assertEquals(false, activity.cardsSplit)
+        assertTrue("cardsSplit" !in BackupFile.encodeJson(backup))
+        val json = BackupFile.encodeJson(backup.copy(activity = activity.copy(cardsSplit = true)))
+        assertEquals(true, BackupFile.decodeJson(json).activity?.cardsSplit)
+    }
+
     /** When the format gains a field, add a backup from that version and point this test at it. */
     @Test
     fun theAppWritesTheNewestFormat() {

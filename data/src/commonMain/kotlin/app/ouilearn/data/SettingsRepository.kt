@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.IOException
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -33,6 +34,13 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     val settings: Flow<Settings> = store.data.map(::read)
 
     suspend fun current(): Settings = settings.first()
+
+    /** The settings for a page that must show even when they can't be read: the defaults then. */
+    suspend fun currentOrDefaults(): Settings = try {
+        current()
+    } catch (_: IOException) {
+        Settings()
+    }
 
     /**
      * Saves a choice the learner made. It finishes even when the screen that asked for it closes, so a
@@ -82,9 +90,15 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     /**
      * The settings before anything stored is read. Typing the article is on for a new learner, and off for
      * someone who [setUp] the app before that setting existed, so they keep typing as they did. In the same
-     * way Today's page for the first days is only for someone who started with it.
+     * way Today's page for the first days is only for someone who started with it, and the page about what
+     * moved in 2.0.0 for someone who didn't. Whether new words wait after a break is asked rather than decided.
      */
-    private fun startingFrom(setUp: Boolean) = Settings(genderWhenTyping = !setUp, firstDays = !setUp)
+    private fun startingFrom(setUp: Boolean) = Settings(
+        genderWhenTyping = !setUp,
+        firstDays = !setUp,
+        movedSeen = !setUp,
+        newWaitAfterBreak = if (setUp) null else true,
+    )
 
     companion object {
         /**

@@ -64,7 +64,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.asked_for_answer
@@ -87,9 +89,10 @@ import org.jetbrains.compose.resources.stringResource
  * over what to do next in [foot]. The foot keeps to the bottom of the page, within reach of a thumb.
  * In a wide window it follows a short page instead, so the two don't drift apart. A foot that would
  * take most of the page, as in landscape or at a large text size, scrolls along at the end of [content].
+ * A page that never has more than a few lines is [centred] in a wide window.
  */
 @Composable
-fun EndPage(foot: @Composable ColumnScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
+fun EndPage(foot: @Composable ColumnScope.() -> Unit, centred: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val scroll = rememberScrollState()
     var page by remember { mutableIntStateOf(0) }
     var footHeight by remember { mutableIntStateOf(0) }
@@ -101,7 +104,10 @@ fun EndPage(foot: @Composable ColumnScope.() -> Unit, content: @Composable Colum
             content = foot,
         )
     }
-    Column(Modifier.fillMaxSize().onSizeChanged { page = it.height }) {
+    Column(
+        Modifier.fillMaxSize().onSizeChanged { page = it.height },
+        verticalArrangement = if (centred && LocalWideLayout.current) Arrangement.Center else Arrangement.Top,
+    ) {
         ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f, fill = !LocalWideLayout.current).fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().verticalScroll(scroll)) {
                 Column(
@@ -193,6 +199,8 @@ class MissedSentence(
     val reason: String?,
     val answered: String?,
     val putRight: Boolean = false,
+    /** The page the sentence is kept from in My notes; null where it can't be. */
+    val page: NotePage? = null,
 )
 
 /** [sentences] on a yellow panel each, those put right after the others. */
@@ -201,7 +209,7 @@ fun MissedSentences(sentences: List<MissedSentence>, onListen: (String) -> Unit)
     if (sentences.isEmpty()) return
     EndHeading(missedHeading(sentences.size))
     sentences.sortedBy { it.putRight }.forEach { missed ->
-        NotePanel(french = { Text(missed.french) }, onListen = missed.spoken?.let { { onListen(it) } }) {
+        NotePanel(french = { Text(missed.french) }, onListen = missed.spoken?.let { { onListen(it) } }, pin = pin(missed)) {
             missed.reason?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             Text(
                 if (missed.answered == null) stringResource(Res.string.asked_for_answer) else stringResource(Res.string.mistakes_you_answered, missed.answered),
@@ -215,6 +223,12 @@ fun MissedSentences(sentences: List<MissedSentence>, onListen: (String) -> Unit)
             }
         }
     }
+}
+
+private fun pin(missed: MissedSentence): (@Composable () -> Unit)? {
+    val page = missed.page ?: return null
+    val sentence = missed.spoken ?: return null
+    return { PinButton(sentence, missed.reason.orEmpty(), page) }
 }
 
 /** What to do next: a small [line] that says what it is, its [title], and what it is [about]. The page's main button starts it. */

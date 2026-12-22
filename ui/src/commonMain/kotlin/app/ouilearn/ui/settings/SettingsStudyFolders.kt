@@ -25,6 +25,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.idiomsFollowExpressions
+import app.ouilearn.data.AfterBreak
 import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.DeckRepository
@@ -47,6 +48,7 @@ import app.ouilearn.ui.englishChoiceLabel
 import app.ouilearn.ui.platform.NotificationPermission
 import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.platform.is24HourClock
+import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.percent
 import app.ouilearn.ui.platform.rememberTimeFormatter
 import app.ouilearn.ui.res.Res
@@ -94,6 +96,9 @@ import app.ouilearn.ui.res.settings_max_reviews
 import app.ouilearn.ui.res.settings_mix_easier
 import app.ouilearn.ui.res.settings_mix_easier_help
 import app.ouilearn.ui.res.settings_new_per_day
+import app.ouilearn.ui.res.settings_new_wait
+import app.ouilearn.ui.res.settings_new_wait_help
+import app.ouilearn.ui.res.settings_new_wait_off
 import app.ouilearn.ui.res.settings_order
 import app.ouilearn.ui.res.settings_order_help
 import app.ouilearn.ui.res.settings_pause_new
@@ -112,8 +117,6 @@ import app.ouilearn.ui.res.settings_retention
 import app.ouilearn.ui.res.settings_retention_help
 import app.ouilearn.ui.res.settings_review_mastered
 import app.ouilearn.ui.res.settings_review_mastered_help
-import app.ouilearn.ui.res.settings_routine
-import app.ouilearn.ui.res.settings_routine_summary
 import app.ouilearn.ui.res.settings_show_articles
 import app.ouilearn.ui.res.settings_show_articles_help
 import app.ouilearn.ui.res.settings_show_examples
@@ -265,9 +268,7 @@ internal fun GeneralFolder(
 internal fun StudyFolder(
     s: Settings,
     vm: SettingsViewModel,
-    onRoutine: () -> Unit,
 ) {
-    ActionRow(stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
     ChoiceRow(
         stringResource(Res.string.settings_directions),
         s.directions,
@@ -344,6 +345,14 @@ internal fun StudyFolder(
         s.pauseNewWhenBehind,
         { v -> vm.update { it.copy(pauseNewWhenBehind = v) } },
         stringResource(Res.string.settings_pause_new_help),
+    )
+    // Off for someone who hasn't been asked yet, since new words come as they did for them. Turning it on is an answer.
+    SwitchRow(
+        stringResource(Res.string.settings_new_wait),
+        s.pauseNewWhenBehind && s.newWaitAfterBreak == true,
+        { v -> vm.update { AfterBreak.choose(it, wait = v, nowMillis()) } },
+        stringResource(if (s.pauseNewWhenBehind) Res.string.settings_new_wait_help else Res.string.settings_new_wait_off),
+        enabled = s.pauseNewWhenBehind,
     )
     val time = rememberTimeFormatter(is24HourClock())
     SliderRow(

@@ -12,24 +12,25 @@
 import OuiLearnKit
 import SwiftUI
 import UIKit
+import UserNotifications
 
 /** Ways into the app from outside it: links, the actions under its icon, and backup files opened with it. */
 enum Links {
-    /** Follows `ouilearn://study`, `ouilearn://gender` or `ouilearn://lookup?q=chat`, or takes in a backup file. */
+    /** Follows `ouilearn://today`, `ouilearn://study`, `ouilearn://gender` or `ouilearn://lookup?q=chat`, or takes in a backup file. */
     static func open(_ url: URL) {
-        let pages = OuiLearnApp.shared.pages
         if url.isFileURL {
-            pages.openBackup(path: url.path)
+            OuiLearnApp.shared.whenOpen { OuiLearnApp.shared.pages.openBackup(path: url.path) }
         } else if url.scheme == "ouilearn", let place = url.host {
             let text = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "q" }?.value
-            pages.follow(place: place, text: text)
+            OuiLearnApp.shared.whenOpen { OuiLearnApp.shared.pages.follow(place: place, text: text) }
         }
     }
 
     /** Does an action from under the app's icon, whose type is the place it opens. */
     @discardableResult
     static func run(_ action: UIApplicationShortcutItem) -> Bool {
-        OuiLearnApp.shared.pages.follow(place: action.type, text: nil)
+        let place = action.type
+        OuiLearnApp.shared.whenOpen { OuiLearnApp.shared.pages.follow(place: place, text: nil) }
         return true
     }
 }
@@ -38,7 +39,25 @@ enum Links {
  * Gives the app's window a delegate of its own, the only place iOS reports an action chosen under the
  * app's icon: SwiftUI has nothing for it.
  */
-final class AppDelegate: NSObject, UIApplicationDelegate {
+final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    func application(
+        _ application: UIApplication,
+        willFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil
+    ) -> Bool {
+        UNUserNotificationCenter.current().delegate = self
+        return true
+    }
+
+    /** A reminder was tapped: Today is what it opens, and nothing else may come up over it. */
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler done: @escaping () -> Void
+    ) {
+        OuiLearnApp.shared.whenOpen { OuiLearnApp.shared.pages.follow(place: "today", text: nil) }
+        done()
+    }
+
     func application(
         _ application: UIApplication,
         configurationForConnecting session: UISceneSession,

@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -190,7 +189,7 @@ internal fun KnownPanel(o: Overview, startLevel: Level, modifier: Modifier = Mod
 
 /** [side] at the right of [main], its lines ending together, or under it from the left where there is no room for both. */
 @Composable
-private fun Beside(main: @Composable () -> Unit, side: @Composable () -> Unit) = Layout(listOf(main, side), Modifier.fillMaxWidth()) { (mains, sides), constraints ->
+internal fun Beside(main: @Composable () -> Unit, side: @Composable () -> Unit) = Layout(listOf(main, side), Modifier.fillMaxWidth()) { (mains, sides), constraints ->
     val loose = constraints.copy(minWidth = 0, minHeight = 0)
     val first = mains.map { it.measure(loose) }
     val rest = sides.map { it.measure(loose) }
@@ -288,27 +287,23 @@ internal fun SlippingPanel(words: List<Entry>, settings: Settings, onOpen: (Stri
     }
 }
 
-/** This week's days and the streak of the daily goal, the one streak Progress shows. */
+/** This week's days and the streak of the daily goal, for a learner who has turned the routine off. */
 @Composable
 internal fun WeekPanel(o: Overview, modifier: Modifier = Modifier) {
     val today = o.daily.lastOrNull()?.first ?: return
-    val first = weekStart()
-    val start = today.minus((today.dayOfWeek.isoDayNumber - first.isoDayNumber + 7) % 7, DateTimeUnit.DAY)
     val reviews = remember(o.daily) { o.daily.toMap() }
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Beside(
                 main = { Text(stringResource(Res.string.progress_week), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) },
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    Icon(Icons.Outlined.LocalFireDepartment, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
-                    Text(streakText(o.streak), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+                StreakLine(streakText(o.streak))
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                repeat(7) { i ->
-                    val day = start.plus(i, DateTimeUnit.DAY)
-                    WeekDay(day, today, goalMet = day in o.goalDays, studied = (reviews[day] ?: 0) > 0)
+            WeekRow(today) { day, name ->
+                when {
+                    day in o.goalDays -> WeekDay(DayMark.Done, "$name, " + stringResource(Res.string.stats_calendar_goal_met))
+                    (reviews[day] ?: 0) > 0 -> WeekDay(DayMark.Started, "$name, " + stringResource(Res.string.stats_calendar_studied))
+                    else -> WeekDay(DayMark.Open, name)
                 }
             }
         }
@@ -322,32 +317,46 @@ private fun streakText(streak: Streak): String = when {
     else -> stringResource(Res.string.progress_streak_none)
 }
 
-/** A day of the week: ticked once its goal was met, tinted if there were some reviews, a ring round today. */
+/** How a day of the week stands: done, begun, with nothing done, or a day of rest. */
+internal enum class DayMark { Done, Started, Open, Rest }
+
+/** A day in a [WeekRow], and what a screen reader says for it. */
+internal class WeekDay(val mark: DayMark, val spoken: String)
+
+/** The seven days of the week of [today], from the first day of the learner's week. [day] gets the date and the day's name. */
 @Composable
-private fun WeekDay(day: LocalDate, today: LocalDate, goalMet: Boolean, studied: Boolean) {
-    val scheme = MaterialTheme.colorScheme
-    val name = dayName(day.dayOfWeek, DayNameStyle.Full)
-    val spoken = when {
-        goalMet -> "$name, " + stringResource(Res.string.stats_calendar_goal_met)
-        studied -> "$name, " + stringResource(Res.string.stats_calendar_studied)
-        else -> name
+internal fun WeekRow(today: LocalDate, modifier: Modifier = Modifier, day: @Composable (LocalDate, name: String) -> WeekDay) {
+    val start = today.minus((today.dayOfWeek.isoDayNumber - weekStart().isoDayNumber + 7) % 7, DateTimeUnit.DAY)
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        repeat(7) { i ->
+            val date = start.plus(i, DateTimeUnit.DAY)
+            DayCircle(date, today, day(date, dayName(date.dayOfWeek, DayNameStyle.Full)))
+        }
     }
+}
+
+/** A tick on a day that is done, a tint on one begun, a dot on a day of rest, and a ring round the date of today. */
+@Composable
+private fun DayCircle(date: LocalDate, today: LocalDate, day: WeekDay) {
+    val scheme = MaterialTheme.colorScheme
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-        modifier = Modifier.clearAndSetSemantics { contentDescription = spoken },
+        modifier = Modifier.clearAndSetSemantics { contentDescription = day.spoken },
     ) {
-        Text(dayName(day.dayOfWeek, DayNameStyle.Narrow), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
+        Text(dayName(date.dayOfWeek, DayNameStyle.Narrow), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
         val ring = when {
-            goalMet -> Modifier.background(scheme.primary, CircleShape)
-            day == today -> Modifier.border(2.dp, scheme.primary, CircleShape)
-            studied -> Modifier.background(scheme.primaryContainer, CircleShape)
-            else -> Modifier.border(1.dp, scheme.outlineVariant, CircleShape)
+            day.mark == DayMark.Done -> Modifier.background(scheme.primary, CircleShape)
+            date == today -> Modifier.border(2.dp, scheme.primary, CircleShape)
+            day.mark == DayMark.Started -> Modifier.background(scheme.primaryContainer, CircleShape)
+            day.mark == DayMark.Rest -> Modifier
+            else -> Modifier.border(1.dp, if (date < today) scheme.outlineVariant else scheme.outline, CircleShape)
         }
         Box(Modifier.size(36.dp).then(ring), contentAlignment = Alignment.Center) {
             when {
-                goalMet -> Icon(Icons.Outlined.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(20.dp))
-                day <= today -> Text(day.day.toString(), style = MaterialTheme.typography.labelMedium, color = if (day == today) scheme.primary else scheme.onSurfaceVariant)
+                day.mark == DayMark.Done -> Icon(Icons.Outlined.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(20.dp))
+                day.mark == DayMark.Rest && date != today -> Spacer(Modifier.size(6.dp).background(scheme.onSurfaceVariant, CircleShape))
+                date <= today -> Text(date.day.toString(), style = MaterialTheme.typography.labelMedium, color = if (date == today) scheme.primary else scheme.onSurfaceVariant)
             }
         }
     }

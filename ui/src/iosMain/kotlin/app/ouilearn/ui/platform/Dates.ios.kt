@@ -66,6 +66,7 @@ actual fun rememberDateFormatter(style: DateStyle): (LocalDate) -> String {
             DateStyle.DayMonth -> formatter.setLocalizedDateFormatFromTemplate("MMMd")
             DateStyle.DayFullMonth -> formatter.setLocalizedDateFormatFromTemplate("MMMMd")
             DateStyle.WeekdayDayMonth -> formatter.setLocalizedDateFormatFromTemplate("EEEMMMd")
+            DateStyle.FullDay -> formatter.setLocalizedDateFormatFromTemplate("EEEEMMMMd")
             DateStyle.MonthYear -> formatter.setLocalizedDateFormatFromTemplate("LLLLyyyy")
             DateStyle.Medium -> {
                 formatter.dateStyle = NSDateFormatterMediumStyle

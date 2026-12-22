@@ -31,9 +31,12 @@ APPLIED = ("unlisted", "feminine", "crude", "accept")
 
 def entry(family, row):
     ident, kind, level, term, meanings, fr, en, extras = row
+    example = {"fr": fr, "en": en}
+    if "region" in extras:
+        example["region"] = extras["region"]
     out = {"id": ident, "type": kind, "level": level, "term": term,
            "en": [m.strip() for m in meanings.split(";") if m.strip()],
-           "examples": [{"fr": fr, "en": en}], "tags": [family], **extras}
+           "examples": [example], "tags": [family], **extras}
     return {k: out[k] for k in KEYS if k in out}
 
 

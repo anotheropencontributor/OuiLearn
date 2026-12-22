@@ -100,7 +100,7 @@ class TodayAndReadingTest {
             val left = app.container.lastActivity.leftLesson()
             assertTrue(left != null && left.id != finished.id)
 
-            for (tile in listOf("Topics", "Le or la?", "Conjugation")) {
+            for (tile in listOf("My notes", "Le or la?", "Conjugation")) {
                 click(tile)
                 click("Back")
                 waitFor("Not finished yet", "Something else")
@@ -204,7 +204,7 @@ class TodayAndReadingTest {
     private fun withApp(test: (DesktopApp) -> Unit) {
         // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
         // test runs its composition off the Swing thread.
-        Dispatchers.setMain(Dispatchers.Unconfined)
+        Dispatchers.setMain(InPlace)
         val before = Locale.getDefault()
         val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
         try {

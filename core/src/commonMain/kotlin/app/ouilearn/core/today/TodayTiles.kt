@@ -17,7 +17,7 @@ import app.ouilearn.core.deck.Level
  * A practice Today can show as a tile. The names are saved in the learner's settings and backups, in
  * the order of their tiles, so never rename one.
  */
-enum class TodayTile { Gender, Conjugation, Expressions, Constructions, LinkingWords, Mistakes, EasierWords, Topics }
+enum class TodayTile { Gender, Conjugation, Expressions, Constructions, LinkingWords, Mistakes, EasierWords, Topics, Notes }
 
 /** Which tiles Today shows, and in what order. */
 object TodayTiles {
@@ -32,19 +32,22 @@ object TodayTiles {
         TodayTile.LinkingWords, TodayTile.Constructions, TodayTile.Mistakes, TodayTile.EasierWords, TodayTile.Expressions, TodayTile.Gender,
     )
 
-    /** The tiles for a learner at [level] who has never changed them: the three that suit the level, Topics, then the others. */
-    fun forLevel(level: Level, count: Int): List<TodayTile> {
+    /**
+     * The tiles for a learner at [level] who has never changed them: the three that suit the level, My
+     * notes once there may be something to write ([notes]), Topics, then the others.
+     */
+    fun forLevel(level: Level, count: Int, notes: Boolean = false): List<TodayTile> {
         val first = if (level >= ADVANCED_FROM) {
             listOf(TodayTile.Conjugation, TodayTile.Constructions, TodayTile.LinkingWords)
         } else {
             listOf(TodayTile.Conjugation, TodayTile.Gender, TodayTile.Expressions)
         }
-        return (first + TodayTile.Topics + REST).distinct().take(count)
+        return (first + listOfNotNull(TodayTile.Notes.takeIf { notes }) + TodayTile.Topics + REST).distinct().take(count)
     }
 
     /** The tiles to show. [saved] holds the names of the learner's own, or nothing until they change one. */
-    fun shown(saved: List<String>, level: Level, count: Int): List<TodayTile> =
-        saved.mapNotNull(::named).distinct().ifEmpty { forLevel(level, count) }
+    fun shown(saved: List<String>, level: Level, count: Int, notes: Boolean = false): List<TodayTile> =
+        saved.mapNotNull(::named).distinct().ifEmpty { forLevel(level, count, notes) }
 
     /**
      * What to save for [tiles]. A name in [saved] that this version doesn't know, from a newer one, is

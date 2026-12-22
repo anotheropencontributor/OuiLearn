@@ -20,7 +20,6 @@ import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -31,7 +30,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -64,6 +62,13 @@ data class RoutineToday(
     /** Today's reviews have reached the daily goal. */
     val goalMet: Boolean get() = reviewed >= goal
 
+    /**
+     * The routine asks for the daily goal every day and nothing else, so the goal's streak stands for
+     * both. A routine with rest days keeps its own, since those break the goal's. So does one that is
+     * longer than the goal's, from the time when the routine had rest days.
+     */
+    fun followsGoal(goalStreak: Int): Boolean = routine.onlyFlashcards && (1..7).all { routine.isRoutineDay(it) } && streak <= goalStreak
+
     /** Whether the routine asks for something on [day], or did when it was that day. */
     fun isRoutineDay(day: Long): Boolean = if (day < today) !restDays.isRest(day, routine) else routine.isRoutineDay(Routine.isoDayOf(day))
 }
@@ -90,7 +95,7 @@ class RoutineTracker(
     val completed: SharedFlow<Long> = _completed.asSharedFlow()
 
     val today: StateFlow<RoutineToday?> = settings.settings.flatMapLatest { s ->
-        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
+        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour, clock).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /**
@@ -112,8 +117,9 @@ class RoutineTracker(
         val end = StudyDay(s.dayStartHour).end(start)
         // A routine that asks for new words asks for no more than a session can start today, so a
         // learner who has started every card at their levels can still finish it.
-        val fresh = if (s.routine.items.none { it.kind == RoutineKind.NewWords }) flowOf(Int.MAX_VALUE)
-        else study.observeFreshCount(s, start, s.newPerDay.coerceAtLeast(0))
+        // Nor does it ask for more than come after a break, which would leave it open for days.
+        val fresh = if (s.routine.items.none { it.kind == RoutineKind.NewWords }) flowOf(Fresh(Int.MAX_VALUE, Int.MAX_VALUE))
+        else combine(study.observeNewPerDay(s, start), study.observeFreshCount(s, start, s.newPerDay.coerceAtLeast(0)), ::Fresh)
         return combine(
             combine(db.reviews().observeCountSince(start, end), db.cards().observeIntroducedSince(start, end), fresh, ::Cards),
             activity.daily,
@@ -121,7 +127,7 @@ class RoutineTracker(
             namedDone(s.routine),
             topicWords(s.routine, start, end),
         ) { cards, daily, (doneDays, rest), done, topics ->
-            val newLeft = (cards.introduced.toLong() + cards.fresh).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+            val newLeft = minOf(cards.introduced.toLong() + cards.fresh.left, maxOf(cards.introduced, cards.fresh.perDay).toLong()).toInt()
             val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay, newLeft)
             val iso = Routine.isoDayOf(day)
             val counts = daily.on(day).toMutableMap()
@@ -129,7 +135,7 @@ class RoutineTracker(
             counts[RoutineStep(RoutineKind.NewWords)] = cards.introduced
             for ((step, words) in topics) counts[step] = (counts[step] ?: 0) + words
             RoutineToday(
-                routine, routine.status(counts, iso, done), day, iso, doneDays, routineStreak(doneDays, day) { rest.isRest(it, routine) },
+                routine, routine.status(counts, iso, done, day), day, iso, doneDays, routineStreak(doneDays, day) { rest.isRest(it, routine) },
                 reviewed = cards.reviewed,
                 goal = s.dailyGoal.coerceAtLeast(1),
                 done = done,
@@ -138,7 +144,10 @@ class RoutineTracker(
         }
     }
 
-    private data class Cards(val reviewed: Int, val introduced: Int, val fresh: Int)
+    private data class Cards(val reviewed: Int, val introduced: Int, val fresh: Fresh)
+
+    /** The new cards a day has, and how many are [left] to start, counted up to a day's usual number. */
+    private data class Fresh(val perDay: Int, val left: Int)
 
     /** The lessons and texts [routine] names that are done, whenever that was. */
     private fun namedDone(routine: Routine): Flow<Set<RoutineStep>> {
@@ -188,7 +197,21 @@ class RoutineTracker(
                 if (before == null || before.today != t.today || before.routine.asksTheSameAs(t.routine)) _completed.tryEmit(t.today)
             }
             last = t
+            if (t != null) doneAgain(t)
         }.launchIn(scope)
+    }
+
+    /** Takes [RoutineItem.again] off a lesson or text that has now been done again, so it stays done tomorrow. */
+    private suspend fun doneAgain(t: RoutineToday) {
+        val done = t.status.items.filter { it.item.again && it.complete }.mapTo(HashSet()) { it.item.step }
+        if (done.isEmpty()) return
+        try {
+            settings.record { s -> s.copy(routine = s.routine.copy(items = s.routine.items.map { if (it.step in done) it.copy(again = false) else it })) }
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            // The next answer or start of the app tries again.
+            log("Could not note a step of the routine as done again", e)
+        }
     }
 
     /**
@@ -220,28 +243,5 @@ class RoutineTracker(
             val since = if (after == null) 0L else day.startOf(LocalDate.fromEpochDays(after + 1))
             day.byDay(db.reviews().quarterHoursSince(since)).filterValues { it.count >= goal }.keys
         }
-    }
-
-    /**
-     * The current study day and when it started, again each time a new one starts. The day is worked
-     * out in the time zone the device is in at each check, so it follows a learner who travels.
-     */
-    private fun studyDays(dayStartHour: Int): Flow<Pair<Long, Long>> = flow {
-        var last = Long.MIN_VALUE
-        while (true) {
-            val day = StudyDay(dayStartHour)
-            val now = clock()
-            val start = day.start(now)
-            if (start != last) {
-                last = start
-                emit(day.dayNumber(now) to start)
-            }
-            // A delay stops counting while the phone sleeps, so look at the clock every minute.
-            delay(CHECK_MS)
-        }
-    }.distinctUntilChanged()
-
-    private companion object {
-        const val CHECK_MS = 60_000L
     }
 }

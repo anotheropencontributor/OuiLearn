@@ -38,6 +38,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -96,6 +97,22 @@ class FullDiskTest {
         return result
     }
 
+    /** Room was made just before the app closes: a note that waits doesn't keep the rest from being tried again. */
+    @Test
+    fun quittingTriesWhatWaitsBeforeItWaitsForTheNotes() = runBlocking {
+        val id = word("parler")
+        disk.full = true
+        val answer = stuck { data.study.grade(card(id), Rating.Good, settings, durationMs = 900, now = 5_000) }
+        val draft = data.drafts.new("Cours")
+        draft.write("Cours", "un accord")
+        delay(200)
+        disk.full = false
+        data.finish()
+        assertTrue(answer.isCompleted)
+        assertEquals(1, db.reviews().all().size)
+        assertEquals("un accord", db.freeNotes().all().single().text)
+    }
+
     /** The answer is counted once, when there is room, with the time it was given. */
     @Test
     fun anAnswerWaitsAndIsSavedOnce() = runBlocking {
@@ -121,6 +138,27 @@ class FullDiskTest {
         assertTrue(data.study.undo(undo))
         assertEquals(before, card(id))
         assertEquals(0, db.reviews().all().size)
+    }
+
+    /** A mark that had to wait goes back to the cards as they were before it, not to the marked ones. */
+    @Test
+    fun aMarkThatWaitedCanBeTakenBack() = runBlocking {
+        val id = word("parler")
+        val before = db.cards().forEntry(id)
+        disk.full = true
+        val mark = stuck { data.study.mark(id, Flag.Shaky, settings) }
+        disk.full = false
+        assertTrue(data.retryUnsaved())
+        val undo = mark.await()
+        assertEquals(before, undo.before)
+        assertEquals(db.cards().forEntry(id), undo.after)
+
+        disk.full = true
+        val back = stuck { data.study.undoMark(undo) }
+        disk.full = false
+        assertTrue(data.retryUnsaved())
+        assertTrue(back.await())
+        assertEquals(before, db.cards().forEntry(id))
     }
 
     @Test

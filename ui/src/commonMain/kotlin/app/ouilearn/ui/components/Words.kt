@@ -472,7 +472,7 @@ class WordTools(
         _sheet.value = WordSheetUi(
             id,
             // With its feminine, as the card shows it: « ami/amie » rather than « ami » marked m./f.
-            entry.shownTerm(region),
+            entry.shownTerm(),
             // A crude slang meaning stays on the card but not here, where a child may tap « broutait » in a story.
             entry.tapMeanings.joinToString("; "),
             entry,
@@ -679,7 +679,7 @@ fun WordSheet(
             ) {
                 // The text shows typographic apostrophes and the card's term has typed ones: « aujourd’hui » is not another form.
                 // Nor is « amie » on the card « ami / amie », which shows it already.
-                val shownForms = ui.entry?.takeIf { it.feminine.isNotEmpty() && ui.term != it.termFor(region) }?.let { listOf(it.term) + it.feminine } ?: listOf(ui.term)
+                val shownForms = ui.entry?.takeIf { it.feminine.isNotEmpty() && ui.term != it.term }?.let { listOf(it.term) + it.feminine } ?: listOf(ui.term)
                 val formInText = ui.surface?.trim()?.takeIf { surface ->
                     surface.isNotEmpty() && shownForms.none { surface.equals(Punctuation.typographic(it.trim()), ignoreCase = true) }
                 }
@@ -711,10 +711,10 @@ fun WordSheet(
                     val colors = MaterialTheme.colorScheme
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Tag(entry.level.name, colors.primaryContainer, colors.onPrimaryContainer)
-                        entry.genderFor(region)?.let { GenderTag(it) }
+                        entry.gender?.let { GenderTag(it) }
                         Tag(typeLabel(entry.type), colors.secondaryContainer, colors.onSecondaryContainer)
-                        entry.registerFor(region).takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
-                        RegionTag(entry.regionFor(region))
+                        entry.register.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
+                        RegionTag(entry.region)
                     }
                 }
                 // A note is English with French in it, so it is spaced as French is.

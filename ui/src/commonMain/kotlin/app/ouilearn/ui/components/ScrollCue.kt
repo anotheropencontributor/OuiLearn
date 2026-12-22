@@ -50,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -62,6 +63,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.PILL_BREATHING
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_scroll_down
@@ -108,7 +110,8 @@ fun Modifier.keepsScrollArrowOff(): Modifier = composed {
  * names, whatever [showScrollbar] says. On a page that keeps to a column, the page shows that bar at
  * its own far edge ([PageScroll]).
  * [bottomInset] is the floating tabs' reach on a phone: the fade runs under them and the arrow sits
- * above them, and both go down with them while they slide away. The box then also tells the tabs how
+ * above them, and both go down with them while they slide away. Without the arrow the fade is the only
+ * sign that the page goes on, so it ends in the page's own colour above the tabs, not behind them. The box then also tells the tabs how
  * much of the page is left ([reportTabScrollRoom]). Without [showArrow] only the fade shows, for a page whose content already visibly runs
  * on under the tabs. With [endsBare] the content has no padding under it, so the fade and the bar show
  * for anything hidden, not only for more than [MinOverflow].
@@ -127,8 +130,10 @@ fun ScrollCueBox(
     val scope = rememberCoroutineScope()
     val animate = LocalAnimations.current
     val thumbColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
-    val minOverflowPx = with(LocalDensity.current) { (if (endsBare) BareOverflow else MinOverflow).roundToPx() }
-    val fraction = if (endsBare) 0f else MinOverflowFraction
+    // Under the tabs, with no arrow to say so, a page fits only while all of it ends above them.
+    val strict = endsBare || (!showArrow && bottomInset > 0.dp)
+    val minOverflowPx = with(LocalDensity.current) { (if (endsBare) BareOverflow else if (strict) PILL_BREATHING else MinOverflow).roundToPx() }
+    val fraction = if (strict) 0f else MinOverflowFraction
     val fallbackStepPx = with(LocalDensity.current) { 260.dp.roundToPx() }
     val showMore by remember(state, minOverflowPx, fraction) {
         derivedStateOf {
@@ -379,7 +384,10 @@ private fun BoxScope.BottomScrollFade(
             Modifier
                 .fillMaxWidth()
                 .height(52.dp + bottomInset)
-                .background(Brush.verticalGradient(listOf(Color.Transparent, fadeColor))),
+                .drawBehind {
+                    val end = if (showArrow || bottomInset == 0.dp) size.height else size.height - bottomInset.toPx() + PILL_BREATHING.toPx()
+                    drawRect(Brush.verticalGradient(listOf(Color.Transparent, fadeColor), endY = end))
+                },
             contentAlignment = Alignment.BottomCenter,
         ) {
             // A computer scrolls with the wheel, the bar, and the keys.

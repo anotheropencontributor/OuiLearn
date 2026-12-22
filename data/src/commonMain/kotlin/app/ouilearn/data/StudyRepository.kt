@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Fsrs
@@ -34,11 +35,15 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
 
 data class Undo(val before: CardEntity, val after: CardEntity, val reviewId: Long)
+
+/** What takes back a mark: every card of the word [id] as it was [before] the mark and as it was left [after] it. */
+data class MarkUndo(val id: String, val before: List<CardEntity>, val after: List<CardEntity>)
 
 /** Which slice of today's single FSRS queue to study in a session. */
 enum class StudyMode { All, ReviewsOnly, NewOnly }
@@ -53,10 +58,40 @@ data class Extra(val reviews: Int = 0, val fresh: Int = 0) {
 }
 
 /**
- * What a session holds today besides new cards, the review words [held] back by the daily maximum, and
- * whether new cards are paused because of them ([behind]).
+ * What a session holds on a study day besides new cards, the review words [held] back by the daily
+ * maximum, and whether new cards are paused because of what waits ([behind]).
+ *
+ * [onBreak] is true for a learner who is back from a break, until what waits is down to their daily goal
+ * ([AfterBreak]); [away] until their first answer since. [fewNew] says that new cards would wait, and that
+ * [a few][AfterBreak.few] a day come at the learner's word. [learning] is how many of [count] are in
+ * their learning steps.
  */
-data class Due(val count: Int, val held: Int, val behind: Boolean)
+data class Due(
+    val count: Int,
+    val held: Int,
+    val behind: Boolean,
+    val onBreak: Boolean = false,
+    val away: Boolean = false,
+    val learning: Int = 0,
+    val fewNew: Boolean = false,
+) {
+    /** Every card that waits, whatever the daily maximum lets through. */
+    val waiting: Int get() = count + held
+
+    /**
+     * What the app offers at once, with [fresh] new cards to be had: all of it, or after a break as many
+     * cards as the daily [goal]. Today, the widget, and the reminder all show this number.
+     */
+    fun offered(goal: Int, fresh: Int): Offered {
+        val new = if (behind) 0 else if (fewNew) AfterBreak.few(fresh, goal) else fresh
+        return if (onBreak) AfterBreak.batch(learning, count - learning, new, goal, fewNew) else Offered(count, new)
+    }
+}
+
+/** Cards offered at once: [due] to review and [fresh] new ones. */
+data class Offered(val due: Int, val fresh: Int) {
+    val cards: Int get() = due + fresh
+}
 
 /** Cards in their learning steps today whose step isn't over yet, and when the next one is. */
 data class StepsWaiting(val count: Int = 0, val nextAt: Long? = null)
@@ -106,8 +141,11 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         extra: Extra = Extra(),
     ): List<CardEntity> = buildSession(settings, topic, mode, now, extra).cards
 
-    /** Today's cards in order, and which of them are easier words mixed in from below the learner's level. */
-    data class Session(val cards: List<CardEntity>, val easier: Set<String>)
+    /**
+     * Today's cards in order, and which of them are easier words mixed in from below the learner's level.
+     * [onBreak] says that they are in the order for a learner back from a break ([Due.onBreak]).
+     */
+    data class Session(val cards: List<CardEntity>, val easier: Set<String>, val onBreak: Boolean = false)
 
     suspend fun buildSession(
         settings: Settings,
@@ -133,40 +171,54 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         // One direction of a word per day: « chat » just before "cat" would give the answer away.
         // The query skips a card whose other direction was already studied today, and distinctBy
         // keeps one of the directions that are due together. The other ones come up on a later day.
-        // So the query reads up to one card per direction studied for each review left.
-        val reviews = if (reviewsLeft == 0) emptyList() else db.cards().due(
+        // So the query reads up to one card per direction studied for each review left. After a break
+        // it reads them all, since the likeliest to be remembered are picked from everything that waits.
+        val due = if (topic == null) observeDue(settings, now).first() else null
+        val onBreak = due?.onBreak == true
+        val waiting = if (reviewsLeft == 0) emptyList() else db.cards().due(
             scope,
             until = day.end(now),
             dayStart = dayStart,
-            limit = reviewsLeft * directions.size + learningIds.size,
+            limit = if (onBreak) NO_LIMIT else reviewsLeft * directions.size + learningIds.size,
             topic = topic,
-        ).filter { it.entryId !in learningIds }.distinctBy { it.entryId }.shuffled().take(reviewsLeft)
+        ).filter { it.entryId !in learningIds }
+        val reviews = when {
+            onBreak -> scheduler(settings).let { fsrs -> waiting.shuffled().sortedByDescending { fsrs.retrievability(it.memory(), now) } }
+                .distinctBy { it.entryId }.take(reviewsLeft)
+            else -> waiting.distinctBy { it.entryId }.shuffled().take(reviewsLeft)
+        }
         val busy = learningIds + reviews.map { it.entryId }
 
-        if (!includeNew) return Session(learning + reviews, emptySet())
+        if (!includeNew) return Session(learning + reviews, emptySet(), onBreak)
 
         val introduced = db.cards().introducedSince(dayStart, day.end(now))
         // A topic session is something the learner asked for, so it gets a few new cards even
         // when the daily allowance is used up, or when new cards are paused.
         val newLeft = when {
             topic != null -> maxOf(settings.newPerDay - introduced, TOPIC_SESSION_NEW)
-            // Paused means paused: a learner who wants more works through the reviews held back first.
-            includeNew && behind(settings, now) -> 0
+            // Paused cards stay out of the day's session, and a learner who asks for new cards alone has them.
+            due?.behind == true && mode != StudyMode.NewOnly -> 0
+            due?.fewNew == true && mode != StudyMode.NewOnly -> (AfterBreak.few(settings.newPerDay, settings.dailyGoal) - introduced).coerceAtLeast(0) + extra.fresh.coerceAtLeast(0)
             else -> (settings.newPerDay - introduced).coerceAtLeast(0) + extra.fresh.coerceAtLeast(0)
         }
+        // What a new word is kept apart from: the cards above, and what was answered earlier today.
+        val met = if (newLeft == 0) emptySet() else busy + db.cards().metSince(dayStart)
+        val metLinks = links(met)
         // Easier words the learner hasn't sorted yet can take a few of today's new-card slots, so
         // they get checked a little at a time instead of in one long sorting session.
         val easier = if (topic != null || newLeft == 0 || !settings.mixEasierWords) emptyList() else {
             val slots = minOf(newLeft, (settings.easierPerDay - db.cards().introducedBelowSince(dayStart, day.end(now), settings.startLevel.name)).coerceAtLeast(0))
             if (slots == 0) emptyList() else {
-                val ids = untriaged(settings, slots)
+                // More than the slots, for the words that wait for another day.
+                val ids = untriaged(settings, slots * 2)
                 if (ids.isEmpty()) emptyList() else {
                     val byEntry = db.cards().forEntries(ids).groupBy { it.entryId }
-                    ids.mapNotNull { id ->
+                    val cards = ids.mapNotNull { id ->
                         // A word is never met first by ear.
                         val cards = byEntry[id].orEmpty().filter { it.direction.name in directions && it.direction != Direction.Listening }
                         cards.firstOrNull { it.direction == Direction.Recognition } ?: cards.firstOrNull()
                     }
+                    apart(cards, met, metLinks).take(slots)
                 }
             }
         }
@@ -261,12 +313,54 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
                 .take(freshLeft - asked.size)
         }
         val held = sentenceIds - askedIds
-        val chosen = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }.take(freshLeft)
+        val candidates = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }
+        val starting = asked.filter { !takesTurns || it.direction == Direction.Recognition }.map { it.entryId }.toSet()
+        val startedToday = if (askedIds.isEmpty()) emptySet() else db.cards().askedForAndStartedSince(dayStart).toSet()
+        val chosen = apart(candidates, met + easierIds, metLinks + links(easierIds), askedIds, starting, startedToday).take(freshLeft)
         // Those that come back go between the others, so a learner who stops halfway meets new words too.
         val fresh = if (asked.any { it.direction != Direction.Recognition && it.entryId !in sentenceIds }) inTurns(chosen) else chosen
 
-        return Session(learning + interleave(reviews, interleave(fresh, easier)), easierIds)
+        val within = (settings.dailyGoal.coerceAtLeast(1) - learning.size).coerceAtLeast(0).takeIf { due?.fewNew == true && mode == StudyMode.All }
+        return Session(learning + AfterBreak.order(reviews, interleave(fresh, easier), within), easierIds, onBreak)
     }
+
+    /**
+     * [cards] with two words for one thing on different days: « une fin de semaine » waits when « un
+     * week-end » comes before it or is in [met]. A pair met together is hard to keep apart. Such a card
+     * only goes behind the others, so a day never has fewer new cards for it. One the learner [asked] for
+     * keeps its place, unless they asked for both, as a lesson that teaches the pair does: then it waits
+     * when the other is [starting] now or has [startedToday]. [metLinks] are the [links] of [met].
+     */
+    private suspend fun apart(
+        cards: List<CardEntity>,
+        met: Set<String>,
+        metLinks: Map<String, Set<String>>,
+        asked: Set<String> = emptySet(),
+        starting: Set<String> = emptySet(),
+        startedToday: Set<String> = emptySet(),
+    ): List<CardEntity> {
+        val links = metLinks + links(cards.map { it.entryId })
+        if (links.isEmpty()) return cards
+        val coming = HashSet(met)
+        val askedComing = HashSet(startedToday)
+        val (now, later) = cards.partition { card ->
+            val id = card.entryId
+            val among = if (id in asked) askedComing else coming
+            val pair = links[id].orEmpty().any { it in among } || among.any { id in links[it].orEmpty() }
+            if (!pair) {
+                coming += id
+                if (id in starting) askedComing += id
+            }
+            !pair
+        }
+        return now + later
+    }
+
+    /** The words that each of [ids] names as another word for the same thing, for those that name one. */
+    private suspend fun links(ids: Collection<String>): Map<String, Set<String>> =
+        ids.distinct().chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }
+            .filter { LINK in it.json }
+            .associate { row -> row.id to DeckParser.decodeEntry(row.json).let { e -> (e.variants + e.synonyms).mapNotNullTo(HashSet()) { it.card } } }
 
     /**
      * Cards for practising [topic] freely: up to [PRACTICE_WORDS] of its words, one direction each,
@@ -299,7 +393,73 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     fun observeDue(settings: Settings, now: Long = nowMillis()): Flow<Due> = combine(
         db.cards().observeLearningCount(StudyScope(settings), until = StudyDay(settings.dayStartHour).end(now)),
         observeReviewLoad(settings, now),
-    ) { learning, reviews -> Due(learning + reviews.shown, reviews.held, behind = settings.pauseNewWhenBehind && reviews.held > 0) }
+        observeReturn(settings, now),
+    ) { learning, reviews, back ->
+        val onBreak = AfterBreak.holds(learning + reviews.shown + reviews.held, settings.dailyGoal, back.noted, back.away)
+        val wait = settings.pauseNewWhenBehind && reviews.held > 0 || onBreak && AfterBreak.newWait(settings, back.away)
+        val asked = onBreak && AfterBreak.newWordsBack(settings, back.away)
+        Due(
+            count = learning + reviews.shown,
+            held = reviews.held,
+            behind = wait && !asked,
+            fewNew = wait && asked,
+            onBreak = onBreak,
+            away = back.away,
+            learning = learning,
+        )
+    }
+
+    /** Whether a learner is still [away], with no answer since a break, and whether a break that was [noted] is one. */
+    private data class Return(val away: Boolean, val noted: Boolean)
+
+    /**
+     * Where the learner stands on the study day of [now]. A noted break counts once an answer has followed
+     * it. Without one, and with the last answer recent, it was noted by a clock that was ahead.
+     */
+    private fun observeReturn(settings: Settings, now: Long): Flow<Return> {
+        val day = StudyDay(settings.dayStartHour)
+        val noted = settings.afterBreak
+        return db.reviews().observeLast(before = day.end(now)).map { last ->
+            val away = last != null && AfterBreak.away(day.dayNumber(now) - day.dayNumber(last))
+            Return(away, noted = noted != null && last != null && (away || last > noted))
+        }.distinctUntilChanged()
+    }
+
+    /**
+     * Whether the learner is back from a break ([Due.onBreak]). What waits is only counted when it can
+     * matter, so that following this costs next to nothing for everyone else.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun observeOnBreak(settings: Settings, now: Long = nowMillis()): Flow<Boolean> =
+        observeBreak(settings, now).map { it != null }.distinctUntilChanged()
+
+    /** [observeOnBreak] with whether the learner is still away: null when they aren't back from a break. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    internal fun observeBreak(settings: Settings, now: Long): Flow<OnBreak?> =
+        observeReturn(settings, now)
+            .flatMapLatest { if (it.away || it.noted) observeDue(settings, now).map { due -> if (due.onBreak) OnBreak(due.away) else null } else flowOf(null) }
+            .distinctUntilChanged()
+
+    internal data class OnBreak(val away: Boolean)
+
+    /** The study days since the first answer after the break that [settings] have noted, or null before it. */
+    suspend fun daysBack(settings: Settings, now: Long = nowMillis()): Long? {
+        val day = StudyDay(settings.dayStartHour)
+        val since = settings.afterBreak?.let { db.reviews().firstAfter(it) } ?: return null
+        return day.dayNumber(now) - day.dayNumber(since)
+    }
+
+    /** Whether the learner was away between the answer at [last] and the next one. */
+    suspend fun isBreakAfter(settings: Settings, last: Long): Boolean {
+        val day = StudyDay(settings.dayStartHour)
+        val next = db.reviews().firstAfter(last) ?: return false
+        return AfterBreak.away(day.dayNumber(next) - day.dayNumber(last))
+    }
+
+    /** The new cards of the study day of [now] ([AfterBreak.newPerDay]). */
+    fun observeNewPerDay(settings: Settings, now: Long = nowMillis()): Flow<Int> =
+        if (!AfterBreak.newWait(settings, away = false)) flowOf(settings.newPerDay.coerceAtLeast(0))
+        else observeBreak(settings, now).map { AfterBreak.newPerDay(settings, onBreak = it != null, away = it?.away == true) }
 
     /**
      * How many words a session could start on the study day from [dayStart], by the same rules as
@@ -307,6 +467,19 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      */
     fun observeFreshCount(settings: Settings, dayStart: Long, limit: Int): Flow<Int> =
         db.cards().observeFreshCount(StudyScope(settings), dayStart, limit)
+
+    /** When the last answer by the end of the study day of [now] was given, or null when there is none. */
+    suspend fun lastAnswer(settings: Settings, now: Long = nowMillis()): Long? = db.reviews().last(before = StudyDay(settings.dayStartHour).end(now))
+
+    /** The last study day before that of [now] with an answer, or null when there is none. */
+    suspend fun lastStudied(settings: Settings, now: Long = nowMillis()): StudiedDay? {
+        val day = StudyDay(settings.dayStartHour)
+        val last = db.reviews().last(before = day.start(now)) ?: return null
+        return StudiedDay(
+            daysAgo = (day.dayNumber(now) - day.dayNumber(last)).toInt(),
+            cards = db.reviews().countSince(day.start(last), day.end(last)),
+        )
+    }
 
     /**
      * How many review words are due today beyond what the daily maximum lets through. A learner who
@@ -375,31 +548,16 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         return out
     }
 
-    private fun interleave(reviews: List<CardEntity>, fresh: List<CardEntity>): List<CardEntity> {
-        if (fresh.isEmpty()) return reviews
-        if (reviews.isEmpty()) return fresh
-        val gap = (reviews.size / (fresh.size + 1)).coerceAtLeast(1)
-        val out = ArrayList<CardEntity>(reviews.size + fresh.size)
-        var f = 0
-        reviews.forEachIndexed { i, card ->
-            if (i > 0 && i % gap == 0 && f < fresh.size) out += fresh[f++]
-            out += card
-        }
-        while (f < fresh.size) out += fresh[f++]
-        return out
-    }
-
     fun preview(card: CardEntity, settings: Settings, now: Long = nowMillis()): Map<Rating, Scheduled> =
         scheduler(settings).preview(card.memory(), now, seed(card))
 
     /**
-     * True when new cards are paused: [Settings.pauseNewWhenBehind] is on and more review words are
-     * due today than the daily review limit leaves room for.
+     * True when new cards are paused: [Settings.pauseNewWhenBehind] is on, and more review words are
+     * due today than the daily review limit leaves room for, or the learner is back from a break and
+     * wants new words to wait ([Settings.newWaitAfterBreak]).
      */
     fun observeBehind(settings: Settings, now: Long = nowMillis()): Flow<Boolean> =
-        if (!settings.pauseNewWhenBehind) flowOf(false) else observeReviewsHeld(settings, now).map { it > 0 }
-
-    private suspend fun behind(settings: Settings, now: Long) = observeBehind(settings, now).first()
+        if (!settings.pauseNewWhenBehind) flowOf(false) else observeDue(settings, now).map { it.behind }
 
     /**
      * Waits until the answers given so far are saved. A session made before that would hold the same
@@ -491,6 +649,41 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     suspend fun setFlag(entryId: String, flag: Flag, settings: Settings, now: Long = nowMillis()) =
         setFlagAll(listOf(entryId), flag, settings, now)
+
+    /** [setFlag] for a study session, which can take the mark back. */
+    suspend fun mark(entryId: String, flag: Flag, settings: Settings, now: Long = nowMillis()): MarkUndo {
+        val fsrs = scheduler(settings)
+        var undo = MarkUndo(entryId, emptyList(), emptyList())
+        saver.save { again ->
+            db.writeTransaction {
+                val before = db.cards().forEntry(entryId)
+                // A failure can come after the mark went in, and [before] would then be the marked cards.
+                if (again && before == undo.after) return@writeTransaction
+                flagCards(entryId, flag, fsrs, now)
+                undo = MarkUndo(entryId, before, after = db.cards().forEntry(entryId))
+            }
+        }
+        return undo
+    }
+
+    /**
+     * Takes a mark back: all the word's cards are as they were before it. False, with nothing changed, when
+     * one of them is no longer as the mark left it, as for an answer. A listening card the word was given
+     * since, with the mark on it, gets the flag it would have had without.
+     */
+    suspend fun undoMark(undo: MarkUndo): Boolean = saver.save { again ->
+        db.writeTransaction {
+            if (undo.before.isEmpty()) return@writeTransaction false
+            val current = db.cards().forEntry(undo.id)
+            val (marked, added) = current.partition { card -> undo.before.any { it.direction == card.direction } }
+            val flag = undo.before.firstOrNull { it.direction == Direction.Recognition }?.flag?.takeIf { it != Flag.Shaky } ?: Flag.None
+            val restored = undo.before + added.map { it.copy(flag = flag) }
+            if (again && current.toSet() == restored.toSet()) return@writeTransaction true
+            if (marked != undo.after || added.any { it.state != CardState.New }) return@writeTransaction false
+            db.cards().upsertAll(restored)
+            true
+        }
+    }
 
     /**
      * [setFlag] for many words in one transaction, so every open list is worked out again once
@@ -709,6 +902,12 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         const val MISTAKE_TAG = "mistake:"
         private const val MAX_COUNTED_MS = 120_000L
         private const val QUERY_CHUNK = 500
+
+        /** SQLite reads every row for a negative limit. */
+        private const val NO_LIMIT = -1
+
+        /** In the stored entry of a word that names another word's card. */
+        private const val LINK = "\"card\":\""
 
         /**
          * Seeds the fuzz on a card's next interval, so the buttons show the same interval the card

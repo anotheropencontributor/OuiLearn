@@ -21,6 +21,7 @@ import app.ouilearn.core.deck.Register
 import app.ouilearn.core.notes.FREE_NOTE_PREFIX
 import app.ouilearn.core.notes.NoteKind
 import app.ouilearn.core.notes.NoteLinkKind
+import app.ouilearn.core.notes.keptNoteId
 import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.GoalKind
@@ -96,15 +97,16 @@ class StoredNamesTest {
     /** Free notes and their links keep these names in the database and in backups. */
     @Test
     fun notes() {
-        assertEquals(listOf("Written", "Kept"), NoteKind.entries.map { it.name })
+        assertEquals(listOf("Written", "Kept", "Pasted"), NoteKind.entries.map { it.name })
         assertEquals(listOf("Lesson", "Reading", "Situation", "Mistake", "Entry", "Tense"), NoteLinkKind.entries.map { it.name })
         assertEquals("note-", FREE_NOTE_PREFIX)
+        assertEquals("note-kept-b82c8d2e45a985d8574186eab0843a0a", keptNoteId(NoteLinkKind.Lesson, "a1-cafe", "Un café, s’il vous plaît."))
     }
 
     /** The tiles on Today are kept by name in the settings and in backups. */
     @Test
     fun todayTiles() = assertEquals(
-        listOf("Gender", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Mistakes", "EasierWords", "Topics"),
+        listOf("Gender", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Mistakes", "EasierWords", "Topics", "Notes"),
         TodayTile.entries.map { it.name },
     )
 

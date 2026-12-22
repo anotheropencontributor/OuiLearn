@@ -30,6 +30,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
@@ -40,20 +41,26 @@ import androidx.test.core.app.ActivityScenario
 import androidx.work.testing.WorkManagerTestInitHelper
 import app.ouilearn.OuiLearnActivity
 import app.ouilearn.OuiLearnApp
+import app.ouilearn.core.routine.Routine
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
+import app.ouilearn.ui.res.action_add_card
 import app.ouilearn.ui.res.action_close
+import app.ouilearn.ui.res.action_continue
+import app.ouilearn.ui.res.action_discard
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
-import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.browse_all_words
 import app.ouilearn.ui.res.browse_find_by
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.conj_show_answer
 import app.ouilearn.ui.res.conj_tenses_title
 import app.ouilearn.ui.res.conj_title
+import app.ouilearn.ui.res.edit_gender_help
+import app.ouilearn.ui.res.edit_more
 import app.ouilearn.ui.res.gender_feminine_endings
+import app.ouilearn.ui.res.gender_masculine
 import app.ouilearn.ui.res.gender_pick_m
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_in_texts
@@ -69,17 +76,17 @@ import app.ouilearn.ui.res.listen_stop
 import app.ouilearn.ui.res.listen_to_text
 import app.ouilearn.ui.res.mistakes_practise_this
 import app.ouilearn.ui.res.mistakes_title
+import app.ouilearn.ui.res.moved_body
+import app.ouilearn.ui.res.moved_title
 import app.ouilearn.ui.res.nav_browse
 import app.ouilearn.ui.res.nav_phrasebook
 import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.nav_settings
 import app.ouilearn.ui.res.nav_today
-import app.ouilearn.ui.res.onboarding_appearance
-import app.ouilearn.ui.res.onboarding_level
-import app.ouilearn.ui.res.onboarding_pace
-import app.ouilearn.ui.res.onboarding_set_up
-import app.ouilearn.ui.res.onboarding_step_customize
-import app.ouilearn.ui.res.onboarding_topics
+import app.ouilearn.ui.res.note_text_hint
+import app.ouilearn.ui.res.notes_new
+import app.ouilearn.ui.res.notes_search
+import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.phrase_levels_title
 import app.ouilearn.ui.res.phrase_linking_title
 import app.ouilearn.ui.res.practice_phrases
@@ -93,20 +100,35 @@ import app.ouilearn.ui.res.rate_good
 import app.ouilearn.ui.res.reading_level_shown
 import app.ouilearn.ui.res.reading_read_it
 import app.ouilearn.ui.res.reading_show_english
+import app.ouilearn.ui.res.routine_add_step
+import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_edit
-import app.ouilearn.ui.res.routine_title
+import app.ouilearn.ui.res.routine_how_much
+import app.ouilearn.ui.res.routine_one_lesson
+import app.ouilearn.ui.res.routine_one_topic
+import app.ouilearn.ui.res.routine_paste
+import app.ouilearn.ui.res.routine_paste_show
+import app.ouilearn.ui.res.routine_ready_verbs
+import app.ouilearn.ui.res.routine_search_lessons
+import app.ouilearn.ui.res.routine_share
+import app.ouilearn.ui.res.routine_share_copy
+import app.ouilearn.ui.res.routine_steps
+import app.ouilearn.ui.res.routine_use
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
 import app.ouilearn.ui.res.sayit_tab_situations
 import app.ouilearn.ui.res.search_words
-import app.ouilearn.ui.res.selfcheck_open
 import app.ouilearn.ui.res.settings_about
 import app.ouilearn.ui.res.settings_appearance
 import app.ouilearn.ui.res.settings_effects
 import app.ouilearn.ui.res.settings_general
 import app.ouilearn.ui.res.settings_study
-import app.ouilearn.ui.res.settings_theme
+import app.ouilearn.ui.res.setup_check
+import app.ouilearn.ui.res.setup_done
+import app.ouilearn.ui.res.setup_learn_word
+import app.ouilearn.ui.res.setup_level
+import app.ouilearn.ui.res.setup_level_check
 import app.ouilearn.ui.res.share_empty_title
 import app.ouilearn.ui.res.share_in_words
 import app.ouilearn.ui.res.share_keep
@@ -117,6 +139,7 @@ import app.ouilearn.ui.res.study_check
 import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.res.study_wait_go
 import app.ouilearn.ui.res.study_wait_later
+import app.ouilearn.ui.res.tense_passe_compose
 import app.ouilearn.ui.res.today_done_title
 import app.ouilearn.ui.res.today_edit
 import app.ouilearn.ui.res.today_else
@@ -128,6 +151,7 @@ import app.ouilearn.ui.res.topics_practice_counts
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.trainer_change
 import app.ouilearn.ui.res.trainer_start
+import app.ouilearn.ui.res.word_add
 import java.io.File
 import java.util.Locale
 import kotlinx.coroutines.runBlocking
@@ -168,6 +192,9 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
     companion object {
         /** From this many lines on, a text that ends in an ellipsis is the start of a longer one. */
         private const val EXCERPT_LINES = 3
+
+        /** What the code of a shared routine begins with. */
+        private const val CODE_START = "OuiLearn-routine:"
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} font {1} {2} dark {3}")
@@ -239,18 +266,21 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             checkConfiguration("app")
             step("today") { compose.waitUntil(20_000) { studyButtonShown() && exists(Res.string.today_else) }; capture("today"); scrollCapture("today", 2) }
             step("tiles on today") { tiles() }
+            step("new card") { newCard() }
             step("topics") { topics() }
             step("le or la") { gender() }
             step("linking words") { phrases() }
             step("study") { study() }
             step("browse") { browse() }
             step("learn") { learn() }
+            step("my notes") { notes() }
             step("progress") { progress() }
-            step("routine") { click(Res.string.nav_progress); waitFor(Res.string.progress_rule); click(Res.string.routine_title); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2) }
+            step("routine") { click(Res.string.nav_progress); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2); routinePages() }
             step("conjugation") { conjugation() }
             step("mistake drill") { mistakeDrill() }
             step("settings") { settings() }
             step("about") { click(Res.string.nav_settings); click(Res.string.settings_about); click(Res.string.about_title); capture("about"); scrollCapture("about", 2) }
+            step("what has moved") { click(Res.string.nav_settings); click(Res.string.settings_about); click(Res.string.moved_title); waitFor(Res.string.moved_body); capture("moved"); scrollCapture("moved", 3); back() }
             // Last, since it uses up the day's cards: a short day with a small goal, to reach the
             // screens that come once the cards are in their steps and once they are done.
             // The settings outlive a run, so they are put back for the next one.
@@ -287,30 +317,31 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         println(report)
     }
 
-    /** Setup has four pages: welcome, French (region and level), start (pace), and the optional extras. */
+    /** Setup: the French to learn, the level with its check, the first word, and the pace. */
     private fun onboarding() {
-        capture("onboarding-welcome")
-        scrollCapture("onboarding-welcome", 1)
-        click(Res.string.onboarding_set_up)
-        waitFor(Res.string.onboarding_level)
-        capture("onboarding-french")
-        tryClick(Res.string.selfcheck_open)
-        scrollCapture("onboarding-french", 4)
-        click(Res.string.action_next)
-        waitFor(Res.string.onboarding_pace)
-        capture("onboarding-start")
-        scrollCapture("onboarding-start", 2)
-        click(Res.string.onboarding_step_customize)
-        waitFor(Res.string.onboarding_topics)
-        capture("onboarding-customize")
-        scrollCapture("onboarding-customize", 4)
+        capture("setup-welcome")
+        scrollCapture("setup-welcome", 2)
+        click(Res.string.action_continue)
+        waitFor(Res.string.setup_level)
+        capture("setup-level")
+        scrollCapture("setup-level", 2)
+        click(Res.string.setup_level_check)
+        waitFor(Res.string.setup_check)
+        capture("setup-check")
+        scrollCapture("setup-check", 2)
         back()
-        waitFor(Res.string.onboarding_pace)
-        click(Res.string.onboarding_appearance)
-        waitFor(Res.string.settings_theme)
-        // Let the sheet finish sliding up before the picture.
-        compose.mainClock.advanceTimeBy(1_000)
-        capture("onboarding-appearance")
+        waitFor(Res.string.setup_level)
+        click(Res.string.setup_learn_word)
+        compose.waitUntil(60_000) { exists(Res.string.study_show_answer) }
+        capture("setup-word")
+        click(Res.string.study_show_answer)
+        capture("setup-word-answer")
+        scrollCapture("setup-word-answer", 2)
+        val good = hasContentDescription(s(Res.string.rate_good), substring = true) and hasClickAction()
+        compose.onAllNodes(good).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntil(20_000) { exists(Res.string.setup_done) }
+        capture("setup-pace")
+        scrollCapture("setup-pace", 2)
     }
 
     /** Progress, the pages one tap down from it, and the picture of it to share. */
@@ -338,6 +369,50 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         scrollCapture("share", 2)
         tryClick(Res.string.share_keep)
         capture("share-keep")
+    }
+
+    /** A step added from its list, the step's own page, the message that shares the routine, and the other routines. */
+    private fun routinePages() {
+        // The settings outlive a run: a step that is there already can't be added, and the next run starts without one.
+        val app = RuntimeEnvironment.getApplication() as OuiLearnApp
+        try {
+            click(Res.string.routine_add_step)
+            waitFor(Res.string.routine_one_topic)
+            capture("routine-add")
+            scrollCapture("routine-add", 1)
+            click(Res.string.routine_one_lesson)
+            waitFor(Res.string.routine_search_lessons)
+            capture("routine-lessons")
+            back()
+            click(Res.string.conj_title)
+            waitFor(Res.string.tense_passe_compose)
+            click(Res.string.tense_passe_compose)
+            waitFor(Res.string.routine_how_much)
+            capture("routine-step")
+            back()
+            // With room for it, the message is on the page already.
+            if (!exists(Res.string.routine_share_copy)) {
+                click(Res.string.routine_share)
+                waitFor(Res.string.routine_share_copy)
+            }
+            capture("routine-share")
+            if (!exists(Res.string.routine_steps)) back()
+            click(Res.string.routine_change)
+            waitFor(Res.string.routine_ready_verbs)
+            capture("routines")
+            scrollCapture("routines", 1)
+            click(Res.string.routine_ready_verbs)
+            waitFor(Res.string.routine_use)
+            capture("routine-preview")
+            back()
+            click(Res.string.routine_paste)
+            waitFor(Res.string.routine_paste_show)
+            capture("routine-paste")
+            back()
+            back()
+        } finally {
+            runBlocking { app.container.settings.update { it.copy(routine = Routine()) } }
+        }
     }
 
     private fun gender() {
@@ -442,6 +517,25 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             // The settings outlive a run, and the next one starts with the page for the first days.
             runBlocking { app.container.settings.update { it.copy(firstDays = true) } }
         }
+    }
+
+    /** A card of the learner's own: a noun, whose gender is asked, and all that More details holds. */
+    private fun newCard() {
+        click(Res.string.nav_today)
+        click(Res.string.action_add_card)
+        compose.waitUntil(20_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size > 1 }
+        // A wide window has the rest of the form in a second column.
+        val folded = exists(Res.string.edit_more)
+        compose.onAllNodes(hasSetTextAction())[0].performTextInput("l’arbre")
+        compose.onAllNodes(hasSetTextAction())[1].performTextInput("tree")
+        waitFor(Res.string.edit_gender_help)
+        capture("new-card")
+        click(Res.string.gender_masculine)
+        if (folded) click(Res.string.edit_more)
+        capture("new-card-details")
+        scrollCapture("new-card-details", 3)
+        back()
+        click(Res.string.action_discard)
     }
 
     private fun study() {
@@ -597,6 +691,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
     }
 
     private fun topics() {
+        click(Res.string.nav_browse)
+        waitFor(Res.string.browse_home_search)
         click(Res.string.topics_title)
         // A wide window has the first topic open beside the list, and no line above the list.
         compose.waitUntil(20_000) { exists(Res.string.topics_intro) || exists(Res.string.topics_practice_counts) }
@@ -613,6 +709,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             scrollCapture("topics", 3)
         }
         back()
+        click(Res.string.nav_today)
+        waitFor(Res.string.gender_title)
     }
 
     private fun learn() {
@@ -683,6 +781,22 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         capture("mistake")
         back()
         back()
+    }
+
+    private fun notes() {
+        click(Res.string.nav_browse)
+        click(Res.string.notes_title)
+        waitFor(Res.string.notes_new)
+        capture("notes-none")
+        click(Res.string.notes_new)
+        waitFor(Res.string.note_text_hint)
+        compose.onAllNodes(hasSetTextAction()).onLast().performTextInput("Le passé composé\nune étagère")
+        // The line at the foot has the word at the cursor.
+        waitFor(Res.string.word_add)
+        capture("note")
+        backUntil(Res.string.notes_search)
+        waitFor(Res.string.notes_search)
+        capture("notes")
     }
 
     private fun settings() {
@@ -837,9 +951,11 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             // is judged from the screenshots; ellipses and words broken across lines are reliable.
             // The start of a text on Today fills the room there is, so its end is cut on purpose.
             if (r.lineCount < EXCERPT_LINES && (0 until r.lineCount).any { r.isLineEllipsized(it) }) problems += "ellipsized"
+            // The code of a shared routine has no spaces to break at.
+            val code = text.indexOf(CODE_START).let { if (it < 0) text.length else it }
             for (line in 0 until r.lineCount - 1) {
                 val end = r.getLineEnd(line)
-                if (end in 1 until text.length && text[end - 1].isLetter() && text[end].isLetter()) {
+                if (end in 1 until code && text[end - 1].isLetter() && text[end].isLetter()) {
                     problems += "word broken at «${text.substring(maxOf(0, end - 8), minOf(text.length, end + 8))}»"
                 }
             }

@@ -42,9 +42,9 @@ GitHub Actions builds every file from the public source code in the [Release wor
 3. The first time, Android says the browser or Files app isn’t allowed to install unknown apps. Tap **Settings**, turn on **Allow from this source**, and go back.
 4. Tap **Install**. If Google Play Protect offers to scan the app, you can let it.
 
-OuiLearn then opens on setup, which asks for your language, your level, and how much to study each day.
+OuiLearn then opens on setup, which asks for your language and your level, teaches you a first word, and asks how much to study each day.
 
-<img src="images/install/android-first-run.png" width="300" alt="OuiLearn’s first screen on a phone: Bienvenue, with the language, theme, and colour choices, and Set up">
+<img src="images/install/android-first-run.png" width="300" alt="OuiLearn’s first screen on a phone: Bienvenue, with the interface language, the French to learn, and Continue">
 
 To stop the browser or Files app installing other apps, turn the permission off again in **Settings**, **Apps**, **Special app access**, **Install unknown apps** ([Google’s help page](https://support.google.com/pixelphone/answer/7391672)). The menu names differ a little between phone makers.
 
@@ -72,7 +72,7 @@ The first time, winget asks you to accept the Microsoft Store’s terms.
 
 The Store copy keeps its progress apart from a copy installed from the `.msi` or the portable `.zip`: the two don’t share cards or history. To carry your progress over, export a backup in the copy you used and restore it in the other ([Moving your progress](#moving-your-progress)).
 
-Its progress is in `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and uninstalling the Store copy deletes it. After setup and the tour, the Store copy offers once to turn on automatic backups. These save a copy every day to a folder you choose, and you can also turn them on in **Settings**, **Backups and data**. Export a backup before you uninstall.
+Its progress is in `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and uninstalling the Store copy deletes it. After setup, the Store copy offers once to turn on automatic backups. These save a copy every day to a folder you choose, and you can also turn them on in **Settings**, **Backups and data**. Export a backup before you uninstall.
 
 Uninstalling: right-click OuiLearn in the Start menu and choose **Uninstall**, or go to **Settings**, **Apps**, **Installed apps**.
 
@@ -84,7 +84,7 @@ Uninstalling: right-click OuiLearn in the Start menu and choose **Uninstall**, o
 
 When OuiLearn opens for the first time it starts setup:
 
-![OuiLearn’s first window on a computer: setup with its three steps down the side](images/install/desktop-first-run.png)
+![OuiLearn’s first window on a computer: setup, with the interface language and the French to learn](images/install/desktop-first-run.png)
 
 If Windows says the app was blocked and offers no **Run anyway**, Smart App Control is on. It blocks every unsigned app and has no exception for one app ([Microsoft’s FAQ](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). You can turn it off in **Windows Security**, **App & browser control**, **Smart App Control settings**. That setting affects every app, so it is your call.
 

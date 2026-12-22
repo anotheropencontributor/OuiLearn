@@ -6,14 +6,16 @@ What each screen and feature does in the code, and why it is done that way. [ARC
 
 Code: `ui/today`, `core/today/TodayTiles.kt`, `core/lessons/NextStep.kt`, `data/CardPace.kt`.
 
-- `studyState` picks what the study panel says (`StudyState`): the first words, cards ready, goal reached, new cards paused, daily maximum reached, cards still in their steps, nothing left to start, or done. While there are cards to study, Enter starts them.
+- `studyState` picks what the study panel says (`StudyState`): the first words, cards ready, goal reached, back from a break ([STUDYING.md](STUDYING.md#after-a-break)), new cards paused, daily maximum reached, cards still in their steps, nothing left to start, or done. While there are cards to study, Enter starts them.
+- A pale button beside **Study** starts today's new cards alone (`StudyMode.NewOnly`), those that wait included (`TodayProgress.newAlone`). Once they are done it has up to five more (`newMore`). It isn't there on the first day, or when there are no reviews and **Study** has the same cards. When the daily maximum is reached it stands beside the button for more reviews. After a break the panel has three buttons, on one line where they fit.
 - `CardPace` gives the time for the day's cards. It is the median time a card took in a day, for new cards and reviews apart, over the last weeks. The answers of fewer than three days give no time, and ten minutes or more is rounded to five.
-- `todaySteps` picks **Next for you**: an offer to move up, then what the learner picked that day, then a lesson or text left unfinished, then a lesson or text that fits. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`). On a wide window an unfinished lesson or text stands under **Continue** instead. Nothing done or read counts as unfinished, and nothing is named twice. An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks, as with texts (`ReadingPositions`). One opened from a wrong answer in Conjugation, to read its rule, doesn't count. The one left on the later day comes first. Once every short text is read they come round again, apart from those finished that day.
+- `todaySteps` picks **Next for you**: the question whether new words should wait after a break, or two weeks later whether they should come back, then an offer to move up, then what the learner picked that day, then a lesson or text left unfinished, then a lesson or text that fits. On the first day back from a break, an unread text of two minutes or less at the learner's level comes before that last one. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`). On a wide window an unfinished lesson or text stands under **Continue** instead. Nothing done or read counts as unfinished, and nothing is named twice. An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks, as with texts (`ReadingPositions`). One opened from a wrong answer in Conjugation or from a note, to read its rule again, doesn't count. The one left on the later day comes first. Once every short text is read they come round again, apart from those finished that day. On a wide window and an upright tablet, a text shows its first lines there, as many as fit, cut after a whole word.
 - **Something else** offers a lesson, a text, and a drill, with what is unfinished first. What was picked there is kept in `LastActivityStore` with its study day, on the device only.
 - The page for the first days shows while `Settings.firstDays` is on (key `first_days`), for the first six study days or until ten lessons, texts, and rounds of practice are done. Setup turns it on, so a learner who updates never sees it. On a wide window it also has up to eight of the words learned last (`StatsRepository.learned`).
-- The tiles are in `Settings.todayTiles` (key `today_tiles`), as names of `TodayTile` in order. While that is empty, `TodayTiles.forLevel` picks them: four on a phone, eight on a wide window. A name that this version doesn't know isn't shown, and is kept for a version that does.
+- The tiles are in `Settings.todayTiles` (key `today_tiles`), as names of `TodayTile` in order. While that is empty, `TodayTiles.forLevel` picks them: four on a phone, eight on a wide window. My notes is the fourth. A name that this version doesn't know isn't shown, and is kept for a version that does.
 - `TileBoard` moves the tiles. A drag saves the order when the tile is dropped. Each tile can also be moved one place earlier or later, or taken off, through its actions in a screen reader and a menu for the keyboard and the right mouse button. Back, or a tap beside the tiles, ends it. A swipe doesn't change tabs meanwhile.
 - When a tile's name would need a second line, at a large text size, the tiles become rows.
+- On a wide window and a tablet the tiles take the height the other panels leave (`GrowingColumn`, `growsTo`), up to 320 dp a row. With a lesson or a question above them and nothing below, an upright tablet has two columns of tiles instead of four.
 
 ## Practice
 
@@ -73,14 +75,14 @@ Code: `ui/phrases`, `core/phrases`.
 **Expressions and idioms**, **Constructions**, and **Linking words**, opened from **Practice** in Learn and from their tiles on Today.
 
 - Items: `TrainerWords.phraseItems` reads the hand-written cards of the trainer's types (`PhraseKind`). For Linking words it also reads the linking adverbs of the frequency deck (`LinkingWords.words`) and the small linking words of `grammar.json` (`LinkingWords.grammar`). Those have no card in the decks, so **Add to my cards** makes one of the learner's own (`addGrammarWord`), as the word's page in Browse does.
-- `PhraseItems.build` leaves out unlisted cards and slang and vulgar ones. It asks about the other region's card only through its variant marked for the learner's region. When another card stands in with the same words, the card's own phrase wins.
-- Gaps: it cuts a gap out of each example where `WordMarker` finds the card itself, as it is written in the sentence (*ai beau*, *Il n'y a qu'*). For a phrase the marker misses, `ConstructionGaps` matches its fixed words in order, a verb in any form, with a word or two between (*n'ai pas pu m'empêcher de*, *ne bois jamais*, *ai raté mon train* for *rater son train*, *Bien qu'* for *bien que*). It cuts nothing across a comma. It also finds the other region's stand-in in the example written for the learner's region (*s'est fait rouler*).
+- `PhraseItems.build` leaves out unlisted cards, slang and vulgar ones, and the other region's.
+- Gaps: it cuts a gap out of each example where `WordMarker` finds the card itself, as it is written in the sentence (*ai beau*, *Il n'y a qu'*). For a phrase the marker misses, `ConstructionGaps` matches its fixed words in order, a verb in any form, with a word or two between (*n'ai pas pu m'empêcher de*, *ne bois jamais*, *ai raté mon train* for *rater son train*, *Bien qu'* for *bien que*). It cuts nothing across a comma.
 - Rounds: `PhraseDrill` builds a round of 10 or 20 questions, each about a different phrase. It takes turns between the kinds of question the learner ticked: what it means, how to say it in French, which phrase fills the gap (picked from four or typed), and, for linking words, what job it does (`LinkFunction`, from the card's `uses`).
 - Wrong choices come from the same trainer. Those of the same shape come first (`PhraseShape`: a verb phrase against verb phrases, a conjunction against conjunctions), then those nearest in level. A wrong choice is never a phrase that could also be right: one with the same words, a listed synonym or variant, a meaning in common, a linking job in common, or a pair in `Interchangeable`.
 - A typed gap also takes, as **Also right**, a synonym or variant from the card that can be typed as it is, and shows the words the sentence used. It leaves out those marked for the other region (`PhraseItem.elsewhere`) and those that don't fit one sentence (`PhraseDrill.SYNONYM_MISFITS`: *il existe* for *il y a deux jours*).
 - Where the gap holds an adverb of the sentence's own (*vaut vraiment le coup*), the phrase typed without it is right too. Where the sentence elides the phrase (*Pour peu qu'il fasse beau*), the phrase typed in full is right too (`PhraseDrill.unelided`), and a space follows the blank.
 - What it does shows the word's example, with the word in bold, when the word has one job.
-- Feedback: after every answer it shows the card's note (`PhraseItem.note`, left out for the other region's stand-in) and, after a wrong pick, what that choice is in the other language (`PhraseQuestion.glosses`). **Other choices** shows the rest. For What it does, it shows the two easiest words that do only each other job.
+- Feedback: after every answer it shows the card's note (`PhraseItem.note`) and, after a wrong pick, what that choice is in the other language (`PhraseQuestion.glosses`). **Other choices** shows the rest. For What it does, it shows the two easiest words that do only each other job.
 - A missed question comes back once at the end, and only first tries count (`Round` in `core/practice`, which lessons, Le or la, and Common mistakes use too). The round is never stored with the learner's progress, so there is no second queue.
 - Points: a right answer on the first try, or one counted as right, goes to `ActivityProgress.recordPhraseRight`. That counts it for the points and stars (two points each and a star for every 20) and for the trainer's routine item (`PhraseKind.routineKind`).
 - The results list the missed phrases with **Add**, **Add them all**, and **Practise these again**.
@@ -207,7 +209,33 @@ The page leads with the word, its meaning, and **Add to my cards**, or how its c
 - A sentence shows only when the word finder reads the word there as this card and as nothing else.
 - The sentences are for the page. They never become part of a card. A word of the learner's own that is in no lesson or text has a button to write a sentence for it instead.
 - The learner's note, once there is one, stands above the sentences. Without one, **Add a note** opens the field in place. **Reviews** says when the last one was, and opens each card's figures.
-- A card of the learner's own has the tag **My card**, and is one of their cards from the start.
+- That note saves itself half a second after the last letter, and when the page is left. Under it are the free notes the word was added from, then those written beside its page.
+- A card of the learner's own has the tag **My card**, and is one of their cards from the start. Deleting it can be undone, with its note.
+
+### A new card
+
+`EditEntryScreen` makes a card of the learner's own, or changes one. It asks for the French and the English.
+
+- `TypedNoun` (core) reads the French as typed. When it may be a noun, the form also asks for its gender, because Le or la can't ask about a noun without one. « une », « la », and the like in front of it pick the gender, and the card is saved without the article, since `Articles` adds it where the card is shown. Without an answer the word is saved with no gender.
+- Type, level, formality label, region, example, and note are under **More details**. Its line sums up what they are set to. It opens by itself when one of them holds something, as when a card is changed. A wide window shows them in a second column instead.
+
+### My notes
+
+Code: `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt`.
+
+Everything the learner wrote is in one list (`NotesScreen`, `NotesRoute`), last changed first: notes on words, sentences and verbs kept with a pin, texts pasted from elsewhere, and free notes. It is reached from Today, Browse, and the search. How notes are saved and joined is in [DATA.md](DATA.md#notes).
+
+- `WriteNoteButton` is in the bar of a lesson, a text, a situation, a mistake, and a word. It opens the note written that study day, or a new one named with the date. The page goes with the note once something is written beside it, and shows the note at its end (`NotesOnPage`).
+- `NoteFrame` decides where the note opens (`notePlace`). On a page of at least 940 dp it stands beside it, on the side away from the tabs, in the overview's place. On a tablet held upright it covers the lower half. Anywhere else, and where large text leaves too little room, it has its own page. `OpenNotes` holds the one that is open, so it stays from page to page.
+- `NoteDraft` saves every letter in the app's scope, through `ProgressWriter`. A note open in two places is one draft. So a page with a note never asks before it is left. While a save fails, the text stays and the line under the title says that it isn't saved yet.
+- A new note is made with the first thing written in it. One left empty goes when it is closed, unless the learner named it, and Undo brings back what it held.
+- `NoteWords` (core) finds the French word at the cursor, or the words selected. In a line that is clearly English it finds nothing until something is selected. A word that isn't in the decks as typed is tried without its accents, and shown with a question mark. The line at the foot of the note is silent for a screen reader until the learner goes to it.
+- A word added from there is recorded in `note_words`. **Practise these** asks those words as free practice.
+- `PinButton` is on the yellow panels: missed sentences, the sentences of a lesson joined at its end, the verb on Conjugation's first page, and the phrases of the day. The note's ID comes from the page and the French (`keptNoteId`), so a second press finds it again and takes it out.
+- Someone whose tiles on Today are their own is offered one for My notes after their first note, once (`Settings.notesTileOffered`, key `notes_tile_offered`).
+- **Take notes from a backup** is in the menu of My notes and in Settings (`TakeNotesViewModel`). It says what would come before anything does, and Undo stays until the page closes.
+- The letters with accents, and « and », show while the cursor is in the note. Tab goes on from the text to the line with the word and then to the letters, and Esc leaves the note for the page beside it.
+- A note holds up to 40,000 characters. More than that isn't put in, and the page says so.
 
 ### Links and info
 
@@ -230,7 +258,7 @@ The chips that join screens, and the info sheets.
 
 Code: `ui/browse`, `core/text/BrowseSearch.kt`.
 
-The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, the words that keep slipping, and the ways to look something up: topics, grammar, situations, level, and all words.
+The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, My notes, the words that keep slipping, and the ways to look something up: topics, grammar, situations, level, and all words.
 
 - The counts come from `StatsRepository.wordCounts`, one query. Each opens the word list on the filter in `WordGroup`, and `BrowseSortTest` checks that the list holds as many words as the count.
 - **Still slipping** shows the first of Progress's hardest words: six as buttons on a phone, or eight with their meanings on a wide page.
@@ -249,6 +277,7 @@ The word list (`WordListScreen`, `WordsRoute`) has the filters and the order. `w
 - An order the learner picks (Most common, A to Z, Level, or Progress) holds while they search. Picking the order the list already has keeps no choice, and Clear all goes back to none. Level and Progress sort A to Z within a level or a status. Progress puts grammar words last, as they have no progress.
 - The search field turns off autocorrection on Android and iOS, so a French word isn't corrected into an English one.
 - Search ignores accents unless **Strict accents in search** is on (`Settings.strictAccentsSearch`, key `strict_accents_search`, off by default). It is a switch at the top of the filter sheet and in Settings, General, and a chip under the search field while it is on. As a setting, it stays on through Clear all. The search texts stored with the entries have no accents, so `SearchTexts.accented` reads every entry once, decoding only the fields searched and splitting the work across the cores, and keeps the texts with accents until the cards change or the setting goes off. For the learner's own cards, the only ones edited in the app, it also keeps the stored text from that read, so a card edited since is searched by its term and meaning until the texts are read again. Until they are read, the list with nothing typed still shows, and a search waits with the loading bar. `WordMarker.lookup` then keeps only the accent-free matches that leave no accent out, so *ete* finds neither *été* nor *être*. *Œ* still matches *oe* (*oeufs* finds *œuf*), and the 1990 reform's spellings are still found (*boites* for *boîte*), as with **Strict accents** for typed answers.
+- A word used in one region has the region beside it in every list, since two words for one thing have the same meaning beside them.
 - The filter sheet allows several statuses, levels, kinds, and regions at once. Each is a set in `BrowseFilter`, and an empty set means all.
 - Some words are filed as one kind but also known as a linking word or a construction: the grammar words *et*, *parce que*, and *ne… que*, or the frequency adverbs *cependant* and *ensuite*. They are listed under that kind too, from the curated lists in `core/deck/AlsoListedAs.kt`. Their own type, which study settings use, doesn't change. `BundledDeckTest` checks that every word on those lists is in the content.
 - Tapping a grammar word opens `GrammarWordScreen` (`GrammarWordRoute`). It shows the meaning and note from `grammar.json`, the lessons that teach it (`Lesson.teaches`), the other lessons and texts that use it, a report button, and **Add to my cards**. That saves it as the learner's own card, and the button becomes **Open my card** once it exists.
@@ -262,22 +291,41 @@ One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the 
 - Words come from the word list's own search (`BrowseViewModel`), so both find the same ones in the same order. The page shows the first five, with a link to the rest in the word list.
 - `ContentSearch` finds what ships with the app: grammar points, lessons, practice, situations, texts, and pages such as Settings. It goes by names in both languages (`NameSearch`), a text by its author too, and a lesson or a common mistake by the names of its grammar point. One or two letters find only words and grammar.
 - `SearchPlace` lists the pages and trainers it can find, with their other names. `PlaceLook` gives each an icon, a title, and what it opens, and `PlaceLookTest` checks that every one has a page.
+- The learner's notes are found by any word in their title or text, with or without accents (`NoteSearch`).
 - A group with no result isn't shown. When nothing is found at all, the page offers to make the text the learner's own card.
 
 ### Routine
 
-Code: `core/routine`, `data/RoutineTracker`, `ui/routine`.
+Code: `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine`.
 
-On a page of its own, under **Your routine** on Progress.
+A card on Progress and one on Today show it, and both open its page, as the **Routine** row in Settings does.
+
+- `routineState` (`ui/today/RoutinePanel.kt`) decides what the card on Today says. Reviews and new words are no steps there, as the study panel covers them. The steps left today are listed, up to three, those still to do first. With them all done it says how many and the routine's streak. On a day without steps it names the next one (`nextStep`), and once every named lesson and text is done it offers to change the routine.
+- While steps are left, **Next for you** gives them its place, unless it holds an offer or a question. The card then takes one line, or lists the steps under it where the page has two columns.
 
 - `Routine` (kept in `Settings.routine` as JSON) holds the days of the week, the daily items, and up to four long-term goals. The daily items are reviews, new words, Le or la, conjugation, each phrase trainer, lessons, texts, Common mistakes, and Situations, each with a target.
-- A step (`RoutineItem`) can be narrower than its kind, and can have days of its own. In the setting it names a tense for Conjugation, or the topic, lesson, or text (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. A routine holds up to 12 steps, each once, and can have a name. The routine page doesn't offer these yet, and reads them from a backup.
+- A step (`RoutineItem`) can be narrower than its kind. In the setting it names a tense for Conjugation, or the topic, lesson, or text (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. A routine holds up to 12 steps, each once, and can have a name.
+- Each step that repeats has its days. A step on all the days of the routine follows `Routine.days`, and only one with fewer keeps its own (`RoutineItem.days`). `Routine.days` is always every day with a step on it, since that is all that 1.2.0 reads. A routine from before 2.0.0 has its days on every step, so nothing moves. A day without a step is a rest day.
+- A named lesson or text can have a first day. `RoutineItem.days` holds the day of the week, and `from` the date it stands for. A message carries both while the date is still to come (`Routine.sentOn`), so “From Monday” sent on a Friday is the Monday the sender means, and once that Monday has passed the lesson is asked for at once. Without a date, the day is worked out when the routine is used (`RoutineItem.acceptedOn`): one that has passed that week means at once, and on a Sunday the days are those of the week to come. Until then the step isn't asked for, on any page or in a reminder. On its day it is, and on that day of each week until it is done, even when nothing else falls on it. A saved routine keeps the date, so a lesson that was already on the list is there when the learner comes back to it (`RoutineItem.resumedOn`).
 - A named lesson is done once it is passed or marked as done, and a named text once it is marked as read. It keeps its place in the list until the end of that day, then leaves it. The day and the streak never wait for one, since it can take days. A routine of only named steps has no routine days, so none can be missed, and it is finished when all of them are done (`RoutineStatus.finished`).
+- The routine page (`RoutineScreen`) lists the steps, the goals, and the reminder. A menu holds the name and **Paste a routine**, and **Change** opens **My routines**. A step has a page of its own (`RoutineStepScreen`) with its tense, topic, lesson, or text, how much of it, its days, and what counts. On a wide page the step opens beside the routine instead, in the place of the message to share, and the days can be changed in the list too. A tablet held upright has the message under the routine. **Add a step** (`AddStepScreen`) adds it with the usual amount and then opens that page.
+- A lesson or text that was done before the step was added has `RoutineItem.again`. It is done once it has been done again, and `RoutineTracker` then takes the mark off.
+- `Routines` changes from one routine to another in one save. Only the name, steps, and days change. The goals, the reminder, the daily goal, new cards a day, and the days already done stay. The routine that was in use goes to `Settings.savedRoutines`, in the place of the one that is used if that was there, and the change can be undone from the message that follows it.
+- **My routines** (`RoutinesScreen`) has the routine in use, up to 20 saved ones, and three ready-made ones for the learner's level (`ReadyMade`), named by what they hold. A tap shows a routine before anything changes. A saved one can be renamed or deleted, and a deleted one put back. With 20 saved, another can't be used or saved until one is deleted, so none is ever dropped.
+- Once every named lesson and text is done, the page offers to change to the first saved routine, or to carry on with the steps that repeat.
 - Reviews and new words are the same numbers as the daily goal and new cards per day, so there is one setting for each.
 - `ActivityProgress` counts each activity per study day (in `activity_counts`), and each tense on its own as well. Reviews and new words come from the database, and so do the words of a topic answered today. Free practice of a topic saves no review, so it adds its words to a count of their own.
 - `RoutineTracker` combines them in the app's scope. It records each study day on which the whole routine was done (kept in backups) and announces it once, so `RoutineCelebration` shows confetti over whatever screen is open. Changing the routine to one whose steps are done already records the day without the confetti.
-- Reminders list what is left of the day's steps. If the learner asks, they stay quiet on rest days. A routine of only named steps reminds on the routine's days until they are done, and then the reminders go by the cards.
+- Reminders list what is left of the day's steps, each by its lesson, text, topic, or tense if it has one (`nameOf`). If the learner asks, they stay quiet on rest days. A routine of only named steps reminds on the routine's days until they are done, and then the reminders go by the cards.
 - The routine streak counts routine days in a row (`routineStreak`). Rest days don't break it. Each rest day is recorded in `rest_days` as it passes, so a routine changed later leaves the streak alone. `RoutineTracker.catchUpDays` does so at the first look at a study day: today, if the routine asks for nothing then, and the days since the last look, by the routine in use now. A day is a rest day if it began or ended as one, so trying another routine for a moment changes nothing. The first time, it goes back to the first day done and uses the current routine for all of it, as the streak did up to 1.2.0. A rest day on which the routine was done after all counts.
+
+#### Sharing a routine
+
+- `RoutineCode` writes the name, days, steps, and the dates that lessons and texts wait for as letters and digits with a checksum: `OuiLearn-routine:1:…:end`. Goals, reminders, progress, the daily goal, and new cards a day are never in it. The number is the form of the code. A later form reads as `SharedRoutine.Newer`, a code with a part missing as `Damaged`, and steps of a kind this version doesn't know are counted and left out.
+- The letters for the kinds of step and the order of the fields never change, since messages stay in people's chats. `RoutineCodeTest` pins a whole code.
+- **Share this routine** puts the code at the end of a message that anyone can read. A phone opens its share menu (`rememberShareText`), and a computer copies the message. On a wide page the message stands beside the routine.
+- `RoutineGetScreen` reads a pasted message. It shows the routine before anything changes. The learner can use it, save it for later, or add its steps to their own, as many as there is room for. Lessons and texts they have done before are marked, and they choose whether to do them again.
+- On Android, a message shared or selected in another app opens there at once (`Launch.Routine`).
 
 ### Streak
 
@@ -299,9 +347,11 @@ The page leads with the words known. Everything that isn't about the next step i
 
 - The first panel (`KnownPanel`) has the words known, the change in seven days, and the words being learned. Below them is a bar for each level the learner has begun. The paler part after the known words is `LevelProgress.learning` and `unsure`. Levels known to the end fold into one line, and the words marked **I know it** are counted apart. **What counts as known?** opens the rule in four lines.
 - **Still slipping** has the words answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words. **Practise these** opens free practice with them (`StudyRoute.words`, `StudyRepository.practiceWords`), so no review is saved and the schedule stays as it is.
-- The week shows the days the goal was met, with the one streak that belongs to it.
-- A wide layout has the room for the calendar and the last 30 days, so they are on the page there as well.
-- `ProgressPartRoute` opens one of three pages (`ProgressPart`): the study calendar with the charts, the lessons and texts with stars and points, and the routine with its own streak.
+- **Your routine**, or the name the routine has, comes second. A wide window shows it at the top of the second column. It has the days of this week, the streak, up to four of today's steps with how far each one is, and the long-term goals. A tap on a step opens it. When there are more than four steps, those still to do come first, and a link to the routine page says how many are left out.
+- While the routine is flashcards every day (`RoutineToday.followsGoal`), its week and streak are those of the daily goal, so Progress never shows two streaks that mean the same. With any other step, with rest days, or while a streak from a time with rest days is the longer one, the card shows the routine's own streak, and the row **Calendar and reviews** says how many days in a row the goal was met.
+- **Show my routine** on the routine page (`Routine.enabled`) takes the card away, here and on Today. **This week** then has its place on Progress, with the days the goal was met and the goal's streak, and a row at the end offers to set up a routine.
+- A wide layout has the room for the calendar and the last 30 days, so they are on the page there as well. With two columns they are on the left, under the words known, and the lessons of each level are on the right, under **Still slipping**.
+- `ProgressPartRoute` opens one of two pages (`ProgressPart`): the study calendar with the charts, and the lessons and texts with stars and points.
 - The calendar shows whole weeks for the last 18, starting on the locale's first day of the week. Each day is shaded as studied or as goal met, by the goal it had then (`Overview.goalDays`).
 
 ### Sharing progress
@@ -310,7 +360,7 @@ Code: `ui/share`, `data/SharedProgress.kt`, `ui/platform/Pictures.kt`.
 
 The button at the top of Progress makes a picture of what the learner did in a week, a month, a year, or so far. It is a souvenir and never an assessment: it has no level, score, streak, goal, time, or missed word on it, and no name.
 
-- `ShareRepository.history` reads what there is, and `ProgressHistory.periods` gives the times with something in them, which the arrows go through. A week begins on the same day as **This week** on Progress. The page opens on the last week that is over, or on this one if there is none before it.
+- `ShareRepository.history` reads what there is, and `ProgressHistory.periods` gives the times with something in them, which the arrows go through. A week begins on the same day as the week on Progress. The page opens on the last week that is over, or on this one if there is none before it.
 - Lessons and texts done before 2.0.0 have no date, so they count only in **So far**.
 - `SharedWords` chooses up to five new words, nouns and verbs mixed. It leaves out expressions, words over 14 characters with their article, slang and crude words, and the learner's own cards. A tap on a word offers others from that time, up to 400 of the deck's (`SharedWords.POOL`) and all of the learner's own. The choice is random but stays the same for as long as the period's words do.
 - Words of the topics Health, Law, Politics, and In the news wait until there are no others. So do words elsewhere whose first meaning is violence, death, drugs, sex, or an insult, such as « tuer » (`HEAVY_MEANING`), and nouns whose first meaning belongs to their plural, such as « lunette » (`SharedWord.spare`).
@@ -424,8 +474,8 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`.
 
 - The tabs on a phone:
   - They float at the bottom in `TabPill` (`ui/TabPill.kt`): five icons with their names, and an indicator whose two edges follow on springs of different stiffness.
-  - `pillSize` finds one size for the names. In larger text the tabs widen for them, from 72 dp to 88 dp, where the screen has the room. They go while **Small tabs** is on (`Settings.smallTabs`, key `small_tabs`, off by default) and when the longest doesn't fit at 11 sp. The names are then tooltips, and the pill is 6 dp lower.
-  - A tab's page isn't padded for the pill. `TabBox` consumes the navigation bar inset and provides `LocalTabBarClearance`, the pill's reach. The five pages add it inside what they scroll (`tabPageBottom`), to their scroll cue (`bottomInset`), and to their snackbar. Today's scroll cue passes `showArrow = false`, as its page runs on visibly under the pill.
+  - `pillSize` finds one size for the names, and keeps 8 dp free at each side of them inside the round highlight. The tabs are equally wide, up to 72 dp, while every name fits. Otherwise each is as wide as its own name needs, as in French on most phones. The names go while **Small tabs** is on (`Settings.smallTabs`, key `small_tabs`, off by default) and when they don't fit side by side at 11 sp. They are then tooltips, and the pill is 6 dp lower.
+  - A tab's page isn't padded for the pill. `TabBox` consumes the navigation bar inset and provides `LocalTabBarClearance`, the pill's reach. The five pages add it inside what they scroll (`tabPageBottom`), to their scroll cue (`bottomInset`), and to their snackbar. Today's scroll cue passes `showArrow = false`. Its fade then ends above the pill instead of behind it.
   - `TabBarScroll`, a nested scroll connection on the tab's page, hides the pill after a scroll down. It brings it back on a scroll up, or as the end of the page comes into view.
   - The scroll cue box that scrolls the page and keeps the clearance at its end tells it how much is left (`reportTabScrollRoom`, `TabScrollRoom`). The pill goes only while at least 240 dp is left (`TABS_HIDE_ROOM`), so a page barely longer than the screen, such as Today, keeps it. It is back once no more than the clearance is left, while the page still moves.
   - What sits just above the pill goes down with it (`Modifier.followsTabs`, which reads `LocalTabBarDrop`): the scroll arrow and its fade, and the snackbars.
@@ -440,10 +490,10 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`.
   - The tab a page was opened from goes back to that tab's own page. When that would drop a card with unsaved changes, the page asks first (`AskBeforeLeaving`). Another tab keeps the page for later.
 - Page widths:
   - Every route goes through `screen<T>` (or `TabBox` for a tab), which wraps it in `PageColumn` (`ui/components/WideLayout.kt`). That gives the page at most 840 dp (`ReadableWidth`) for what it has under its top bar.
-  - Every page uses `PageScaffold` in place of Material's Scaffold. The page takes the whole width, so the top bar runs across it. `PageScaffold` centres the content, the bottom bar, and the snackbar at the width in `LocalPageColumn`. `Readable` centres a part of a page, as setup's card.
+  - Every page uses `PageScaffold` in place of Material's Scaffold. The page takes the whole width, so the top bar runs across it. `PageScaffold` centres the content, the bottom bar, and the snackbar at the width in `LocalPageColumn`. `Readable` centres a part of a page.
   - The routes that ask one thing at a time take the whole width (`screen<T>(fullWidth = true)`) and centre a column of 640 dp (`FocusWidth`) themselves: study, the Le or la drill, Conjugation, the phrase trainers, Common mistakes drills, **What would you say?**, and sorting easier words. `pageMaxWidth` returns null for them, which the iOS pages follow.
-  - Today skips that. `TodayLayout` picks one of four forms: a phone's, one for a phone on its side (two columns from 560 dp, in a window lower than 480 dp), one column of at most 688 dp, and from 840 dp two columns up to 1180 dp wide, unless the window is higher than it is wide. Then it stays one column, of at most 920 dp. On the wide ones the height of the tiles follows the window's, within limits.
-  - Browse skips `PageColumn` too, and so do the search, the word list, Grammar, Situations, and Topics. From 840 dp these five show the list at 400 dp and the page opened from it beside it (`ListBesidePage`). Each page shown there gets its own `ViewModelStoreOwner`, cleared when the next one replaces it. Grammar, Situations, and Topics open on their first item. Look up does the same with its results.
+  - Today skips that. `TodayLayout` picks one of four forms: a phone's, one for a phone on its side (two columns from 560 dp, in a window lower than 480 dp), one column of at most 688 dp, and from 840 dp two columns up to 1180 dp wide, unless the window is higher than it is wide. Then it stays one column, of at most 920 dp. On the wide ones the tiles take the height the rest of the page leaves, within limits.
+  - Browse skips `PageColumn` too, and so do the search, the word list, Grammar, Situations, and Topics. From 840 dp these five show the list at 400 dp and the page opened from it beside it (`ListBesidePage`). My notes does the same, and takes the whole window while there is no note yet (`empty`). Each page shown there gets its own `ViewModelStoreOwner`, cleared when the next one replaces it. Grammar, Situations, and Topics open on their first item. Look up does the same with its results.
 - The overview panel on the pages that are read:
   - These pages (`ReadingRoute`, `LessonRoute`, `SituationRoute`, `MistakeRoute`, and `EntryRoute`) take the whole width too (`screen<T>(fullWidth = true)`). `pageMaxWidth` returns null for them, which the iOS pages follow. They wrap themselves in `OverviewFrame` (`ui/components/Overview.kt`).
   - From 940 dp of page width (`OverviewPageWidth`) on a wide layout, `OverviewFrame` tells the page to leave out of its column what the overview shows. The page gives its text `Modifier.overviewRoom`, and puts it and an `Overview` panel (328 dp) in an `OverviewBox`.
@@ -484,7 +534,7 @@ While `LocalWideLayout` is true, Lessons and Reading are grids of columns at lea
 
 - From 840 dp, Settings shows its folders beside the open one. Back returns to the first folder, then leaves Settings.
 - From 840 dp, Progress puts its sections in two columns. Both screens are up to 1200 dp wide.
-- From 840 by 560 dp, setup is a centred card with its steps down the side.
+- From 840 dp, a setup page has its title and explanation on the left and its choices on the right (`SetupColumns`).
 
 ### Keyboard
 
@@ -510,18 +560,20 @@ Code: `ui/components/PointerInput.kt`, with `android` and `jvm` versions.
 
 ### Setup and tour
 
-Code: `ui/onboarding`, `ui/tutorial`.
+Code: `ui/onboarding`, `ui/tutorial`, `ui/today/MovedPage.kt`, `core/placement`.
 
-- The setup steps are an enum, so adding or reordering a step is a one-line change.
-- The tour is a list of title and body string pairs, ordered like the tab bar, each tied to the tab it describes. It shows in a dialog on Today while `Settings.tutorialSeen` is false. Settings sets it back to false to replay it.
+- `OnboardingScreen` keeps the pages in an enum (`Page`). The choices stay in the screen until the first answer, **Skip**, or a restored backup, and `Settings.setUp` turns them into settings in one write. The pages after the first have a back arrow. When a page has to scroll, the note under its button scrolls with it (`scrollsAt`).
+- `SetupViewModel` finds the first word in `FirstWords` (one ID a level), and saves its answer through the same path as a study session. The daily goal and the reminder on the last page are saved as they are changed.
+- The check (`VocabularyCheck`) has three pages of six words from `vocabulary_check.json`: A1, then A2 and B1, then B2 and C1. The two words of `OPENERS` start it and don't count. A level is known with two thirds of its words. `VocabularyCheck.settled` ends the check at the first level that isn't, and someone who knows C1 is offered C2.
+- The tour is a list of title and body string pairs, ordered like the tab bar, each tied to the tab it describes. It shows in a dialog on Today while `Settings.tutorialSeen` is false. Setup sets it to true, and Settings sets it back to false to show the tour.
 - `tourText` sets the name before a colon at the start of a line in bold, so the rating words stand apart from their descriptions. Each tour page shows the icon of the tab it describes beside the tab's name (`tabIcon`).
-- On the level step, **Or check your vocabulary** (`ui/components/VocabularyCheck.kt`, `core/placement`) asks yes or no about eight words of each level from `vocabulary_check.json`, easiest level first. It suggests the first level where fewer than 70 % were known. `VocabularyCheck.settled` ends the check as soon as a level can no longer reach 70 %, and **Back** takes the last answer back.
+- **A few things have moved** (`MovedRoute`) shows while `Settings.movedSeen` is false, which only settings saved before 2.0.0 give, also from a restored backup. The nav host opens it over Today when the learner gets there themselves: they opened the app from its icon, or came to Today from another page. A launch from the reminder or the widget sets `cameForToday`, and the page waits until they come back to Today. The page marks itself as seen when it shows. The counts are `StatsRepository.wordsKnown` and `wordsStarted`.
 
 ### Settings
 
 Code: `ui/settings`.
 
-Rows are grouped into folders (`SettingsFolder`). A search field filters every row by title, summary, and folder name through `LocalSettingsFilter`. Nothing is hidden behind an advanced mode. A row that only matters with another one on, such as the sound volume or the animation speed, appears when that one is on.
+Rows are grouped into folders (`SettingsFolder`), each with a line that names what people look for in it. **Routine** stands among the folders, under **General**, and opens the routine page. A search field filters every row by title, summary, and folder name through `LocalSettingsFilter`. The search also finds **Paste a routine**, which has no row of its own in the list. Nothing is hidden behind an advanced mode. A row that only matters with another one on, such as the sound volume or the animation speed, appears when that one is on.
 
 ### Backups
 
@@ -581,7 +633,8 @@ Code: `Launch.kt` in the app and in `ui`, `Shortcuts.kt` in the app.
 
 - `OuiLearnActivity` accepts selected text (`ACTION_PROCESS_TEXT`, the "OuiLearn" entry in Android's text-selection menu) and shared text (`ACTION_SEND`).
 - `Launch.from` turns the intent into a request. The selection is cut to its first line, stripped of quotes and punctuation, and kept under 80 characters. A shared link opens an empty search.
-- The nav host opens the request once setup is done. A look-up opens Browse on its own screen (`LookUpRoute`) with the search filled in. When nothing matches, it offers to make the text the learner's own card.
+- A shared text of several lines, or of more than 80 characters, isn't looked up. `KeepTextDialog` offers to make a note of it (`Launch.Keep`), named with its first line if that is short. The address a browser puts under a shared text is left out.
+- The nav host opens the request once setup is done, and drops one that comes during setup. The reminder and the widget's own surface send `Launch.Today`, which opens Today. A look-up opens Browse on its own screen (`LookUpRoute`) with the search filled in. When nothing matches, it offers to make the text the learner's own card.
 - A request is handled once: not again after rotation, nor when Android reopens the app from Recents with the same intent.
 - The launcher opens the activity through one of three activity aliases, one per choice under **App icon** in Settings. `AndroidLauncherIcons` enables one and disables the others. The default keeps the activity's old name, `.MainActivity`, so existing home-screen icons still work.
 - The launcher shortcuts (study, look up, and le or la) are dynamic shortcuts, published on every start so their labels follow the interface language and the icon in use.
@@ -592,7 +645,7 @@ Code: `widget/TodayWidget.kt` in the app.
 
 A plain `RemoteViews` widget, so no extra library.
 
-- It shows the cards left today (due plus new), progress to the daily goal, and a Study button. The tall layout also shows the streak.
+- It shows the cards left today (due plus new, or after a break as many as the daily goal), progress to the daily goal, and a Study button. The tall layout also shows the streak.
 - It is refreshed when the learner leaves the app (`OuiLearnActivity.onStop`) and when the reminder worker runs. It also has an alarm of its own (`TodayWidget.scheduleNext`, set at each refresh), half an hour later or as the next study day starts, whichever is sooner.
 - The alarm doesn't wake the phone. It is delivered when the phone is next awake, so the count is brought up to date soon after the screen comes on. Android keeps an app with a widget on the home screen in its active standby bucket, so the alarm isn't held back further when the app itself is seldom opened.
 - `updatePeriodMillis` is 0, since the system's timer woke a sleeping phone every half hour. Android still sends an update when a widget is added, after a restart, and after an app update, which sets the alarm again.

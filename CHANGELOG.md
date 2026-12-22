@@ -4,12 +4,20 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## Unreleased
 
+### Setup
+
+- Setup is shorter: the language, your level, and a first word to learn, then how much to study a day. **Skip** is on every page until the word is learned, and **I have a backup** brings back your progress straight away. The tour is in Settings, under **Help and about**.
+- If you used OuiLearn before, a page called **A few things have moved** shows once and says where to find what changed place.
+
 ### Today
 
 - Today starts with your cards, about how long they take, and how far your goal is. **Next for you** then names one lesson, text, or exercise, and **Something else** offers others. When the day's cards are done, you can practise the words that keep slipping.
 - The practice tiles on Today can be moved, taken off, and added: hold one, or press **Edit**.
 - A text you leave halfway stays on offer for two weeks. So does the last lesson you left, until you open another.
 - New learners start with a page for their first days, with a very short text and a tile for **Le or la?**.
+- After a week or more away, Today offers as many cards as your daily goal, the ones you're likeliest to remember first, and the widget and reminders show the same number. New words can wait until you've caught up. If you use OuiLearn already, it asks you first. After two weeks of waiting, it asks whether a few new words a day should come back.
+- A button beside **Study** starts today's new cards on their own, and offers a few more once they're done. It works while new cards are paused too.
+- Today is shorter on phones, so it fits more of them without scrolling. Where it still scrolls, the fade above the tabs is easier to see.
 
 ### Learn, Browse, and search
 
@@ -17,13 +25,37 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - One search finds words, lessons, grammar, practice, situations, and texts. Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts.
 - Topics are tiles, and each topic has a page with its words, a **Practise** button, and the way to put it in focus.
 
+### My notes
+
+- Write notes beside a lesson, a text, a situation, a common mistake, or a word. They save as you type and are all in **My notes**, on Today and in Browse, with the notes you already had on words. Put the cursor on a French word to see what it means and add it to your cards.
+- A pin keeps a sentence you missed, a verb, or a phrase in My notes. On Android, a longer text shared from another app can become a note. Notes from a backup can be added to yours without changing anything else.
+
+### Words of France and Québec
+
+- A card now teaches one word, the same one whichever French you're learning. Some cards used to show another word in France than in Québec, so « fin de semaine » and « week-end » shared a card. Each has its own now, word lists show the region it belongs to, and its page links to the other one. If you had learned the word you saw, both cards keep that progress and any note, and the second comes back for review a little later.
+- New words from your own region come before the other region's, and two words for the same thing don't start on the same day.
+- Every example uses the word on its card, and some examples and region labels were corrected.
+
 ### Words you know and Progress
 
 - The levels on Progress, lessons, and Browse now agree on which words you know: those past their first steps, and those marked **I know it**. A word you have only started, or marked **Not sure**, no longer counts, so some numbers are lower than before. Nothing was removed. A new long-term goal counts words known.
-- Progress is shorter. It leads with the words you know, shows the words you're still learning in a paler colour on each level's bar, and lets you practise the words that keep slipping. The calendar, the charts, and your routine are one tap away.
+- Progress is shorter. It leads with the words you know, shows the words you're still learning in a paler colour on each level's bar, and lets you practise the words that keep slipping. The calendar and the charts are one tap away.
 - **Share my progress**, at the top of Progress, makes a picture of your week, month, year, or everything so far, with a few of your new words. You choose what's on it, and it has no level, score, or streak.
 - A word's page shows up to three sentences from the lessons and texts at your level that use the word, each with a link to where it comes from.
+
+### Your routine
+
+- Your routine is the second card on Progress, with this week, your streak, today's steps, and your long-term goals. Tap a step to start it. **Show my routine** on the routine page takes it off Progress and Today, and Settings has a **Routine** row of its own, under **General**.
+- Your routine is on Today too, under your cards, where **Add** puts a step in it. On a day with steps still to do they stand there in place of **Next for you**, and the first one has a button to start it.
+- A step of your routine can be one tense, one topic, one lesson, or one text. Each step has a page of its own, and the routine can have a name.
+- Each step of your routine has its own days, and a lesson or text can wait for a day of the week. **My routines** keeps up to 20 routines to change between, with a few ready to use for your level.
+- **Share this routine** makes a message you can send to anyone. Paste it in **My routines**, or on Android share it to OuiLearn, to see the routine and then use it or add its steps to yours. Your progress, goals, and settings stay as they are, and you can go back to the routine you had.
 - Changing the days of your routine no longer shortens its streak. Days that were rest days when they passed stay rest days.
+
+### Your own cards
+
+- A new card asks for the French, the English, and a noun's gender. Type « une valise » and the gender is filled in. Everything else is under **More details**, or beside it on a wide window.
+- In **Pick from a list**, a screen reader says each word's meaning and level with its box, so you know which word you tick.
 
 ### Practice and lessons
 
@@ -46,11 +78,13 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - The app icon has a bolder, darker line with three dots, so it is easier to see at small sizes. The icon in your wallpaper's colours and Android's one-colour icon have it too. **Original** stays as it was.
 - On an Android phone, the tabs show their names. **Small tabs** (Settings, Appearance) brings back the icons alone.
 - **Higher contrast** now outlines panels and answers, and labels for feminine nouns are amber in every colour set.
+- Tablets and wide windows have fewer empty strips, on Today above all, and long French names no longer break or lose their end with large text.
 - On a computer, the scroll bar shows while you scroll or when the mouse is near it, and the round arrow at the foot of a page is gone.
 
-### Backups
+### Backups and saved data
 
 - Restoring a backup keeps the notes that aren't in it, and says how many. Before, it deleted every note first. If a note was changed on two devices, the newer text stays, or both.
+- When your device has no room left to open your progress, OuiLearn says so, tells you what to do, and opens once there is space. Before, it closed each time it started.
 
 ## 1.2.0 (versionCode 25)
 
@@ -95,6 +129,7 @@ OuiLearn now helps you find what to do next. It offers a higher level once you'v
 - The marks have clearer names: **I know it** (was Mastered), **Not sure** (was Shaky), and **Ignored**. **Fill in the gaps** on Today is now called **Easier words**, like the page it opens, and adding a word is now always **Add to my cards**, or **Add** in a list. Your marks stay as they were.
 - With new cards in random order, a word you've met comes back from English to French within a few days. Most waited for weeks.
 - **Hard**, **Good**, and **Easy** always show their intervals in that order. Now and then, a small random shift put a longer one on **Hard** than on **Good**.
+- Undo in a study session also takes back **I know it**, **Not sure**, and **Don't show again**.
 - Undo no longer takes back a change you made to a card after answering it, such as marking it **I know it** on its page. It goes to the answer before.
 - The sheet for a tapped word starts with what it means in that text. After you add a small word such as « à », or a word from a text's glossary, its sheet shows the card you have, so it can't be added twice.
 - Once you've started every card in the levels, card types, and card sets you chose, Today says so and where to add more. A routine's **New words** no longer asks for more than are left.

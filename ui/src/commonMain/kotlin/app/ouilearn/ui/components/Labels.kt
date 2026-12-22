@@ -26,6 +26,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
+import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.gender_f
@@ -158,6 +159,9 @@ fun RegionTag(region: Region, modifier: Modifier = Modifier) {
         modifier,
     )
 }
+
+/** The region a row of a word list belongs to, or null for a word both regions use. */
+fun EntryRow.regional(): Region? = Region.entries.firstOrNull { it.name == region && it != Region.All }
 
 @Composable
 fun GenderTag(gender: Gender, modifier: Modifier = Modifier) {

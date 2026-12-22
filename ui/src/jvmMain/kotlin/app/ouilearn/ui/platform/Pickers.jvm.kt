@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.staticCompositionLocalOf
 import java.awt.FileDialog
 import java.awt.Frame
 import java.io.File
@@ -33,7 +34,8 @@ actual fun rememberCreateDocument(mimeType: String, onResult: (file: String?) ->
 @Composable
 actual fun rememberOpenDocument(onResult: (file: String?) -> Unit): Launcher<List<String>> {
     val result by rememberUpdatedState(onResult)
-    return remember { Launcher { _ -> result(pickFile(FileDialog.LOAD, null)); true } }
+    val ask = LocalOpenDialog.current
+    return remember(ask) { Launcher { _ -> result(ask()); true } }
 }
 
 @Composable
@@ -61,6 +63,9 @@ actual fun folderLabel(folder: String): String {
 }
 
 private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
+
+/** Asks for a file to open, in the system's dialog. A test answers for it. */
+val LocalOpenDialog = staticCompositionLocalOf<() -> String?> { { pickFile(FileDialog.LOAD, null) } }
 
 /** The path picked in the system's file dialog, or null when it was closed without one. */
 private fun pickFile(mode: Int, suggested: String?): String? {

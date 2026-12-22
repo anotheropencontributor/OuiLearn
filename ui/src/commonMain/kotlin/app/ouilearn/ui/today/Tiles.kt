@@ -69,7 +69,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
@@ -97,10 +96,12 @@ import app.ouilearn.ui.components.TileInRow
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.inWords
 import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.notes.shortName
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_card_level
@@ -112,6 +113,7 @@ import app.ouilearn.ui.res.today_take_off
 import app.ouilearn.ui.res.today_tile_easier
 import app.ouilearn.ui.res.today_tile_expressions
 import app.ouilearn.ui.res.today_tile_gender
+import app.ouilearn.ui.res.today_tile_notes
 import app.ouilearn.ui.res.today_tile_tenses
 import app.ouilearn.ui.res.today_tile_topics
 import app.ouilearn.ui.res.triage_done_title
@@ -153,6 +155,7 @@ internal val TodayTile.place: SearchPlace
         TodayTile.Mistakes -> SearchPlace.Mistakes
         TodayTile.EasierWords -> SearchPlace.EasierWords
         TodayTile.Topics -> SearchPlace.Topics
+        TodayTile.Notes -> SearchPlace.Notes
     }
 
 /** Its name on the tile and wherever the tile is spoken of: the page's own title, shortened where a tile has no room for it. */
@@ -188,6 +191,7 @@ private fun TodayTile.line(ui: TilesUi): String = when (this) {
         val french = frenchUi()
         ui.topics.joinToString(", ") { it.title(french) }.ifEmpty { stringResource(Res.string.today_tile_topics) }
     }
+    TodayTile.Notes -> ui.note?.shortName() ?: stringResource(Res.string.today_tile_notes)
 }
 
 private const val NAMED_TENSES = 2
@@ -227,9 +231,14 @@ internal class TileBoardState {
     }
 }
 
-/** The cells of the board, all the same size. */
-internal data class Grid(val columns: Int = 1, val width: Int = 0, val height: Int = 0, val gap: Int = 0) {
-    fun place(index: Int) = IntOffset((index % columns) * (width + gap), (index / columns) * (height + gap))
+/**
+ * The cells of the board, all the same size. Each of the first [spare] gaps is a pixel wider, so the
+ * last tile of a row ends where the panels do.
+ */
+internal data class Grid(val columns: Int = 1, val width: Int = 0, val height: Int = 0, val gap: Int = 0, val spare: Int = 0) {
+    fun place(index: Int) = (index % columns).let { column ->
+        IntOffset(column * (width + gap) + minOf(column, spare), (index / columns) * (height + gap))
+    }
 
     /** The cell under [point], or null between cells. */
     fun cellAt(point: Offset, count: Int): Int? = (0 until count).firstOrNull { i ->
@@ -279,11 +288,12 @@ internal fun TileBoard(
     val inColumns = inRow > 1
     // Tenses that don't fit on the tile's one line are counted instead of cut off.
     val small = MaterialTheme.typography.bodySmall
-    val cut = inColumns && !large && !labelsFit(
-        named.filter { it.first == TodayTile.Conjugation }.mapNotNull { it.second.line }, (width - TILE_GAP * (inRow - 1)) / inRow - inset * 2, small, min = small.fontSize,
-    )
+    val inTile = (width - TILE_GAP * (inRow - 1)) / inRow - inset * 2
+    val cut = inColumns && !labelsFit(named.filter { it.first == TodayTile.Conjugation }.mapNotNull { it.second.line }, inTile, small, min = small.fontSize)
     val counted = tenseCount(ui)
     val shown = if (cut) named.map { (tile, look) -> tile to if (tile == TodayTile.Conjugation) look.copy(line = counted) else look } else named
+    // Large text may need a second line. Every tile then keeps room for one, so that the names stay level.
+    val lines = if (large && !labelsFit(shown.mapNotNull { it.second.line }, inTile, small, min = small.fontSize)) 2 else 1
     val feel = rememberHaptics(haptics)
     val currentTiles by rememberUpdatedState(tiles)
     val save by rememberUpdatedState(onOrder)
@@ -393,7 +403,7 @@ internal fun TileBoard(
                         count = shown.size,
                         inColumn = inColumns,
                         inset = inset,
-                        lines = if (large) 2 else 1,
+                        lines = lines,
                         moving = state.moving,
                         held = { state.at.takeIf { state.held == tile } },
                         moved = { state.moving || state.held != null },
@@ -412,7 +422,7 @@ internal fun TileBoard(
         val spread = if (rows == 0) 0 else (constraints.minHeight - gap * (rows - 1)) / rows
         val height = maxOf(natural, spread, if (inColumns) tileHeight.roundToPx() else 0)
         val placeables = measurables.map { it.measure(Constraints.fixed(cell, height)) }
-        val grid = Grid(inRow, cell, height, gap)
+        val grid = Grid(inRow, cell, height, gap, spare = (across - gap * (inRow - 1)) % inRow)
         layout(across, (height * rows + gap * (rows - 1)).coerceAtLeast(0)) {
             state.grid = grid
             placeables.forEachIndexed { i, tile -> tile.place(grid.place(i)) }
@@ -529,13 +539,6 @@ private fun BoardTile(
 }
 
 private const val PHONE_COLUMNS = 2
-
-/** Whether text is well above its usual size, by the app's setting or the device's. */
-@Composable
-internal fun largeText(): Boolean = with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() } > LARGE_LINE
-
-/** A line of a tile's name taller than this means large text. At the usual size it is 20 dp. */
-private val LARGE_LINE = 22.dp
 
 private const val SHAKES = 2
 private const val SHAKE = 1.2f

@@ -98,11 +98,13 @@ object TodayWidget {
     }
 
     internal suspend fun update(app: OuiLearnApp, manager: AppWidgetManager, ids: IntArray) {
+        // Without room to open the learner's data the widget keeps its last numbers until the next refresh.
+        val container = app.openAgain() ?: return scheduleNext(app, Settings().dayStartHour)
         // Set before waiting for the words, so a refresh that doesn't finish still has a next one.
-        scheduleNext(app, app.container.settings.current().dayStartHour)
-        app.container.deckReady.first { it }
-        val settings = app.container.settings.current()
-        val today = if (settings.onboarded) app.container.stats.today().first() else null
+        scheduleNext(app, container.settings.current().dayStartHour)
+        container.deckReady.first { it }
+        val settings = container.settings.current()
+        val today = if (settings.onboarded) container.stats.today().first() else null
         // The application context keeps the language it started with; read the current choice.
         val context = AppLanguage.wrap(app)
         val textScale = context.resources.configuration.fontScale.coerceAtLeast(1f)
@@ -182,7 +184,7 @@ object TodayWidget {
             return views
         }
 
-        val left = today.dueNow + today.newAvailable
+        val left = today.offered.cards
         views.setViewVisibility(R.id.widget_count, if (left > 0) View.VISIBLE else View.GONE)
         views.setTextViewText(R.id.widget_count, left.toString())
         // The narrow layouts have room for a short label only; "today" is in the larger ones.
@@ -207,7 +209,7 @@ object TodayWidget {
             views.setViewVisibility(R.id.widget_streak, if (streakText != null) View.VISIBLE else View.GONE)
             views.setTextViewText(R.id.widget_streak, streakText.orEmpty())
             views.setViewVisibility(R.id.widget_breakdown, if (left > 0) View.VISIBLE else View.GONE)
-            views.setTextViewText(R.id.widget_breakdown, context.getString(R.string.widget_breakdown, today.dueNow, today.newAvailable))
+            views.setTextViewText(R.id.widget_breakdown, context.getString(R.string.widget_breakdown, today.offered.due, today.offered.fresh))
             views.setViewVisibility(R.id.widget_goal_text, View.VISIBLE)
             views.setTextViewText(R.id.widget_goal_text, goalText)
         } else if (fit.hasGoalText) {
@@ -232,7 +234,7 @@ object TodayWidget {
             views.setContentDescription(android.R.id.background, context.getString(R.string.widget_setup))
             return views
         }
-        val left = today.dueNow + today.newAvailable
+        val left = today.offered.cards
         views.setViewVisibility(R.id.widget_count_label, View.GONE)
         views.setViewVisibility(R.id.widget_count, View.VISIBLE)
         views.setTextViewText(R.id.widget_count, if (left > 0) left.toString() else "✓")
@@ -250,6 +252,7 @@ object TodayWidget {
         Intent(context, OuiLearnActivity::class.java)
             .setAction(Intent.ACTION_MAIN)
             .addCategory(Intent.CATEGORY_LAUNCHER)
+            .putExtra(Launch.EXTRA_TODAY, true)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )

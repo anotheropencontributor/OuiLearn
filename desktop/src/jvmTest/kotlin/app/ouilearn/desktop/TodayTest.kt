@@ -30,6 +30,9 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.LastActivity
@@ -71,18 +74,20 @@ class TodayTest {
                 up()
             }
             waitUntil(timeoutMillis = 10_000) { tiles(app).isNotEmpty() }
-            assertEquals(listOf("Conjugation", "Expressions", "Gender", "Topics"), tiles(app))
+            assertEquals(listOf("Conjugation", "Expressions", "Gender", "Notes"), tiles(app))
             assertTrue(shows("Done"), "the tiles can still be moved")
 
             // The same without dragging, as a screen reader and a keyboard have it.
-            action("Topics", "Move Topics earlier")
+            action("My notes", "Move My notes earlier")
             waitUntil(timeoutMillis = 10_000) { tiles(app).last() == "Gender" }
+            // Undo puts back what the page showed, so the page has to show the move first.
+            waitUntil(timeoutMillis = 10_000) { place("My notes").x < place("Le or la?").x }
             click("Take Conjugation off Today")
             waitUntil(timeoutMillis = 10_000) { "Conjugation" !in tiles(app) }
             waitFor("Conjugation is off Today")
             click("Undo")
             waitUntil(timeoutMillis = 10_000) { "Conjugation" in tiles(app) }
-            assertEquals(listOf("Conjugation", "Expressions", "Topics", "Gender"), tiles(app))
+            assertEquals(listOf("Conjugation", "Expressions", "Notes", "Gender"), tiles(app))
 
             click("Add")
             click("Linking words")
@@ -111,9 +116,9 @@ class TodayTest {
             drag(place("Conjugation"), place("Topics"))
             assertEquals(emptyList(), tiles(app))
 
-            drag(handle("Le or la?"), handle("Topics"))
+            drag(handle("Le or la?"), handle("My notes"))
             waitUntil(timeoutMillis = 10_000) { tiles(app).isNotEmpty() }
-            assertEquals(listOf("Conjugation", "Expressions", "Topics", "Gender"), tiles(app).take(4))
+            assertEquals(listOf("Conjugation", "Expressions", "Notes", "Gender"), tiles(app).take(4))
             assertTrue(shows("Edit") && shows("Something else"), "the drop opens nothing")
         }
     }
@@ -129,7 +134,7 @@ class TodayTest {
             click("Add")
             click("Linking words")
             waitUntil(timeoutMillis = 10_000) { !shows("Undo") }
-            assertEquals(listOf("Gender", "Expressions", "Topics", "LinkingWords"), tiles(app))
+            assertEquals(listOf("Gender", "Expressions", "Notes", "LinkingWords"), tiles(app))
         }
     }
 
@@ -152,6 +157,82 @@ class TodayTest {
             click("Change this")
             waitFor("New cards per day")
             assertFalse(shows("AI disclosure"))
+        }
+    }
+
+    /** From the welcome back to the end of the first batch, with the question that someone who updates gets. */
+    @Test
+    fun afterABreakTodayOffersTheGoalAndAsksOnce() = withApp({ it.copy(firstDays = false, dailyGoal = 2, newPerDay = 10, newWaitAfterBreak = null) }) { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            val longAgo = System.currentTimeMillis() - 60 * 86_400_000L
+            app.container.study.buildQueue(settings, now = longAgo).take(6).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Good to see you again")
+            assertTrue(shows("Study all 16") && shows("10 of the 16 cards are new."))
+            click("Yes, wait")
+            waitUntil(timeoutMillis = 10_000) { !shows("Should new words wait?") }
+            assertEquals(true, runBlocking { app.container.settings.current().newWaitAfterBreak })
+            assertTrue(shows("Study all 6") && shows("New words come back when 2 or fewer are left."))
+
+            click("Start with 2")
+            repeat(2) {
+                click("Show answer")
+                waitFor("Easy", substring = true)
+                onAllNodes(named("Easy", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+                waitForIdle()
+            }
+            waitFor("2 cards done")
+            waitFor("The other 4 can wait.")
+            assertTrue(shows("Study 2 more"))
+            click("Done")
+            waitFor("4 cards are left")
+            assertTrue(shows("You’ve done 2 today."))
+        }
+    }
+
+    /** The button beside Study has the day's new cards while they wait, then a few more, and the offer brings them back. */
+    @Test
+    fun newWordsAreOneTapAwayAndComeBackAfterTwoWeeks() = withApp({ it.copy(firstDays = false, dailyGoal = 5, newPerDay = 2) }) { app ->
+        val day = 86_400_000L
+        val longAgo = System.currentTimeMillis() - 90 * day
+        runBlocking {
+            val study = app.container.study
+            val settings = app.container.settings.current()
+            val cards = study.buildQueue(settings.copy(newPerDay = 16), now = longAgo).take(16)
+            cards.forEach { study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
+            // Back for two weeks, a card at a time. A week without one would be a break of its own, which the app notes.
+            for ((i, daysAgo) in listOf(14, 9, 4, 1).withIndex()) study.grade(cards[i], Rating.Easy, settings, 5_000, System.currentTimeMillis() - daysAgo * day)
+            app.container.settings.update { it.copy(afterBreak = longAgo) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Ready for new words again?")
+            assertTrue(shows("You still have 12 cards to review. New words would come back at 1 a day."))
+            assertTrue(shows("Study all 12") && shows("New words come back when 5 or fewer are left."))
+            click("Learn 2 new cards")
+            repeat(2) {
+                click("Show answer")
+                waitFor("Easy", substring = true)
+                onAllNodes(named("Easy", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+                waitForIdle()
+            }
+            waitFor("Study 5 more")
+            click("Done")
+            // Those don't end the wait, and with the day's done the button has a few more.
+            waitFor("Learn 5 new cards")
+            assertTrue(shows("New words come back when 5 or fewer are left."))
+
+            runBlocking { app.container.settings.update { it.copy(newPerDay = 20, dailyGoal = 10) } }
+            waitFor("Ready for new words again?")
+            click("Yes, bring them back")
+            waitUntil(timeoutMillis = 10_000) { !shows("Ready for new words again?") }
+            val s = runBlocking { app.container.settings.current() }
+            assertEquals(s.afterBreak, s.newWordsBack)
+            waitFor("Learn 18 new cards")
+            assertFalse(shows("New words come back when 10 or fewer are left."))
         }
     }
 
@@ -186,6 +267,94 @@ class TodayTest {
         }
     }
 
+    /** The sizes leave out the status and gesture bars of a phone 800 or 915 dp high. */
+    @Test
+    fun theFirstDaysFitAPhoneInFrench() = withApp({ it.copy(startLevel = Level.B2) }) { app ->
+        for (language in listOf(AppLanguage.French, AppLanguage.QuebecFrench)) {
+            app.languages.setLanguage(language)
+            for ((width, height) in listOf(360 to 732, 412 to 851)) {
+                runDesktopComposeUiTest(width = width, height = height) {
+                    setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                    waitFor("Quand vous avez une minute")
+                    waitForIdle()
+                    assertEquals(0f, scrollRoom(), "$language at $width by $height")
+                    assertTrue(shows("Autre chose"))
+                    assertFalse(shows("Lire") && shows("Texte court"), "one text is enough")
+                }
+            }
+        }
+    }
+
+    @Test
+    fun theFirstDaysFitAWideWindow() = withApp({ it }) { app ->
+        for ((width, height) in listOf(1280 to 720, 1280 to 800, 800 to 1232)) {
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("When you have a minute")
+                assertTrue(shows("Le or la?") && shows("Topics"))
+                assertEquals(height >= 800, shows("Conjugation"), "$width by $height")
+                assertEquals(0f, scrollRoom(), "$width by $height")
+            }
+        }
+    }
+
+    @Test
+    fun aStepAddedToTheRoutineTakesThePlaceOfNextForYou() = withApp({ it.copy(firstDays = false, startLevel = Level.A2) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 851) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Flashcards every day")
+            waitFor("Something else")
+            assertTrue(scrollRoom() < 12f, "the page still fits a phone with the routine on it")
+            click("Add a step")
+            click("Conjugation")
+            click("Any tense")
+            waitFor("A step in your routine")
+            click("Back")
+            waitFor("0 of 1 done")
+            assertFalse(shows("Something else"))
+            click("Start")
+            waitUntil(timeoutMillis = 30_000) { !shows("0 of 1 done") }
+        }
+    }
+
+    /** With two columns a question keeps its place beside the study panel, and the steps are still listed. */
+    @Test
+    fun onAWideWindowTheStepsAreListedBesideAQuestion() = withApp({
+        it.copy(firstDays = false, dailyGoal = 2, newWaitAfterBreak = null, routine = Routine(items = listOf(RoutineItem(RoutineKind.Conjugation, 10))))
+    }) { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            val longAgo = System.currentTimeMillis() - 60 * 86_400_000L
+            app.container.study.buildQueue(settings, now = longAgo).take(6).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
+        }
+        runDesktopComposeUiTest(width = 1280, height = 800) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Yes, wait")
+            waitFor("0 of 1 done")
+            assertTrue(shows("Start"), "the step is listed with its button")
+            assertFalse(shows("0 of 10"), "a step that hasn’t begun shows no count")
+            click("Yes, wait")
+            waitUntil(timeoutMillis = 10_000) { !shows("Yes, wait") }
+            assertTrue(shows("Start"))
+            assertFalse(shows("Something else"), "the steps take the place of Next for you")
+        }
+    }
+
+    /** With only a lesson above them the tiles take the rest of the window, and no strip stays empty at the foot. */
+    @Test
+    fun theTilesFillATabletAndAWideWindow() = withApp({ it.copy(firstDays = false) }) { app ->
+        for ((width, height) in listOf(800 to 1280, 1366 to 1024, 1440 to 900)) {
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Common mistakes")
+                waitForIdle()
+                val last = onAllNodes(hasText("Common mistakes") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+                assertEquals(0f, scrollRoom(), "$width by $height")
+                assertTrue(height - last.bottom in 0f..40f, "$width by $height leaves ${height - last.bottom} dp empty")
+            }
+        }
+    }
+
     /** Whatever the window, everything on the page can be scrolled clear of the tabs. */
     @Test
     fun nothingStaysUnderTheTabs() = withApp({ it.copy(firstDays = false) }) { app ->
@@ -193,11 +362,11 @@ class TodayTest {
             runBlocking { app.container.settings.update { it.copy(uiTextScale = scale) } }
             runDesktopComposeUiTest(width = size.first, height = size.second) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-                waitFor("Topics")
+                waitFor("My notes")
                 val page = onAllNodes(scrolls).onFirst()
                 page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5_000f) }
                 waitForIdle()
-                val last = onAllNodes(hasText("Topics") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+                val last = onAllNodes(hasText("My notes") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
                 val tabs = onAllNodes(hasContentDescription("Browse")).fetchSemanticsNodes().map { it.boundsInRoot }.filter { it.top > size.second / 2 && size.first < 600 }
                 assertTrue(last.height > 0 && last.bottom <= (tabs.minOfOrNull { it.top } ?: size.second.toFloat()), "$size at $scale: $last, $tabs")
             }
@@ -230,7 +399,7 @@ class TodayTest {
     private fun DesktopComposeUiTest.shows(text: String, substring: Boolean = false) =
         onAllNodes(named(text, substring)).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
-    private fun DesktopComposeUiTest.waitFor(vararg texts: String) = waitUntil(timeoutMillis = 60_000) { texts.any { shows(it) } }
+    private fun DesktopComposeUiTest.waitFor(vararg texts: String, substring: Boolean = false) = waitUntil(timeoutMillis = 60_000) { texts.any { shows(it, substring) } }
 
     private fun DesktopComposeUiTest.click(text: String) {
         waitFor(text)
@@ -241,7 +410,7 @@ class TodayTest {
     private fun withApp(change: (Settings) -> Settings, test: (DesktopApp) -> Unit) {
         // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
         // test runs its composition off the Swing thread.
-        Dispatchers.setMain(Dispatchers.Unconfined)
+        Dispatchers.setMain(InPlace)
         val before = Locale.getDefault()
         val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
         try {

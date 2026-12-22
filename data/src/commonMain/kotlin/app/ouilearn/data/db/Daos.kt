@@ -55,9 +55,13 @@ interface EntryDao {
     @Query("SELECT id, term, gloss, level, region, json FROM entries WHERE NOT (custom = 1 AND term LIKE '-%') AND type != 'Sentence'")
     suspend fun markWords(): List<MarkRow>
 
-    /** Entries with variants or a feminine: the only ones whose term can change with the learner's region or be shown longer. */
-    @Query("SELECT * FROM entries WHERE json LIKE '%\"variants\"%' OR json LIKE '%\"feminine\"%'")
-    suspend fun withVariants(): List<EntryEntity>
+    /** Entries with a feminine: the only ones shown with more than their term. */
+    @Query("SELECT * FROM entries WHERE json LIKE '%\"feminine\"%'")
+    suspend fun withFeminine(): List<EntryEntity>
+
+    /** Entries that name another entry as the card of one of their alternatives. */
+    @Query("SELECT * FROM entries WHERE json LIKE '%\"card\":\"%'")
+    suspend fun withLinks(): List<EntryEntity>
 
     /** Entries tagged with communicative situations (Say it). */
     @Query("SELECT * FROM entries WHERE json LIKE '%\"uses\"%'")
@@ -260,6 +264,19 @@ interface CardDao {
     @Query("DELETE FROM cards")
     suspend fun deleteAll()
 
+    /** The words answered since [since], this study day say. */
+    @Query("SELECT DISTINCT entryId FROM cards WHERE introducedAt >= :since OR lastReview >= :since")
+    suspend fun metSince(since: Long): List<String>
+
+    /** Of the words the learner asked for, those first met since [since]. */
+    @Query(
+        """
+        SELECT DISTINCT c.entryId FROM cards c WHERE c.introducedAt >= :since AND c.priority > 0
+            AND NOT EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND COALESCE(s.introducedAt, s.lastReview) < :since)
+        """
+    )
+    suspend fun askedForAndStartedSince(since: Long): List<String>
+
     @Query("SELECT entryId FROM cards WHERE entryId IN (:ids) AND (state != 'New' OR flag != 'None' OR priority != 0)")
     suspend fun touchedAmong(ids: List<String>): List<String>
 
@@ -269,6 +286,10 @@ interface CardDao {
 
     @Query("UPDATE cards SET priority = :priority WHERE entryId = :entryId")
     suspend fun setPriority(entryId: String, priority: Int)
+
+    /** Takes back that the learner asked for those of [ids] that belong to none of [regions]. */
+    @Query("UPDATE cards SET priority = 0 WHERE priority > 0 AND entryId IN (SELECT id FROM entries WHERE id IN (:ids) AND region NOT IN (:regions))")
+    suspend fun unprioritiseOutside(regions: List<String>, ids: List<String>)
 
     /** Asks for a word on purpose: it comes first among new cards, and comes back if it was ignored. */
     @Query("UPDATE cards SET priority = 1, flag = CASE WHEN flag = 'Ignored' THEN 'None' ELSE flag END WHERE entryId = :entryId")
@@ -323,7 +344,8 @@ interface CardDao {
 
     /**
      * Easier words not sorted yet, the likeliest gaps first: the level just below, starting with its
-     * rarest words. Someone who knows those knows « bonjour » too.
+     * rarest words. Someone who knows those knows « bonjour » too. As among new cards, a level's words of
+     * the other region come after the learner's own [region]'s and the shared ones.
      */
     @Query(
         """
@@ -332,11 +354,11 @@ interface CardDao {
             AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
             AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
             AND NOT ($UNLISTED)
-        ORDER BY e.level DESC, e.deck = 'core', COALESCE(e.rank, 999999) DESC, e.id
+        ORDER BY e.level DESC, e.region NOT IN ('All', :region), e.deck = 'core', COALESCE(e.rank, 999999) DESC, e.id
         LIMIT :limit
         """
     )
-    suspend fun untriaged(below: String, decks: List<String>, topics: List<String>, regions: List<String>, limit: Int): List<String>
+    suspend fun untriaged(below: String, decks: List<String>, topics: List<String>, regions: List<String>, region: String, limit: Int): List<String>
 
     @Query(
         """
@@ -351,13 +373,15 @@ interface CardDao {
 
     /**
      * Of the last [limit] words of [level] that were started or sorted, how many the learner knew at
-     * once: marked as known, or never rated below Easy.
+     * once: marked as known, or never rated below Easy. A card that [CardSplitter] made has its reviews on
+     * the card it was copied from, so it says nothing here.
      */
     @Query(
         """
         SELECT COUNT(*) FROM (
             SELECT c.entryId AS id, c.flag AS flag FROM cards c JOIN entries e ON e.id = c.entryId
             WHERE e.level = :level AND e.type != 'Sentence' AND c.direction = 'Recognition' AND c.state != 'New'
+                AND (c.flag = 'Mastered' OR c.introducedAt IS NOT NULL OR c.reps = 0 OR EXISTS (SELECT 1 FROM reviews r WHERE r.entryId = c.entryId))
             ORDER BY COALESCE(c.introducedAt, c.lastReview) DESC, c.entryId
             LIMIT :limit
         ) w
@@ -376,7 +400,8 @@ interface CardDao {
         """
         UPDATE cards SET priority = 1 WHERE state = 'New' AND flag = 'None' AND priority = 0 AND direction = 'Production'
             AND entryId IN (SELECT id FROM entries WHERE level >= :from AND level < :to)
-            AND EXISTS (SELECT 1 FROM cards s WHERE s.entryId = cards.entryId AND s.direction = 'Recognition' AND s.introducedAt IS NOT NULL AND s.flag != 'Ignored')
+            AND EXISTS (SELECT 1 FROM cards s WHERE s.entryId = cards.entryId AND s.direction = 'Recognition'
+                AND (s.introducedAt IS NOT NULL OR s.reps > 0) AND s.flag != 'Ignored')
         """
     )
     suspend fun keepOtherDirections(from: String, to: String)
@@ -489,7 +514,8 @@ interface CardDao {
      * [part] keeps only the expressions and idioms of the core deck ([PART_PHRASES]), only the
      * other words ([PART_WORDS]), or both ([PART_ALL]). Within a level, ranked words come by
      * frequency and the rest in a fixed shuffled order (a hash of the row number), so the core
-     * deck's « à » phrases don't all come first. With [random], each level is shuffled instead.
+     * deck's « à » phrases don't all come first. With [random], each level is shuffled instead. Either
+     * way the words of the other region come after the learner's own [region]'s and the shared ones.
      *
      * A [Direction.Listening] card waits until another direction of its word, with no mark, was
      * started on an earlier day: hearing a word is practice for one already met. A word sorted as Not
@@ -524,6 +550,7 @@ interface CardDao {
             AND (:sentences OR e.type != 'Sentence')
         ORDER BY c.priority DESC, e.custom DESC, e.level < :startLevel,
             e.level, NOT EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)),
+            e.region NOT IN ('All', :region),
             CASE WHEN :random THEN RANDOM() ELSE 0 END,
             e.deck != 'core', COALESCE(e.rank, 999999),
             CASE WHEN e.rank IS NULL THEN (e.rowid * 2654435761) % 4294967296 ELSE 0 END, e.id, c.direction
@@ -535,6 +562,7 @@ interface CardDao {
         levels: List<String>,
         types: List<String>,
         regions: List<String>,
+        region: String,
         decks: List<String>,
         topics: List<String>,
         topic: String?,
@@ -761,6 +789,21 @@ interface ReviewDao {
     @Query("SELECT COUNT(*) FROM reviews WHERE reviewedAt >= :since AND reviewedAt < :until")
     fun observeCountSince(since: Long, until: Long): Flow<Int>
 
+    @Query("SELECT COUNT(*) FROM reviews WHERE reviewedAt >= :since AND reviewedAt < :until")
+    suspend fun countSince(since: Long, until: Long): Int
+
+    /** When the last answer before [before] was given. One dated later comes from a clock that was ahead. */
+    @Query("SELECT MAX(reviewedAt) FROM reviews WHERE reviewedAt < :before")
+    fun observeLast(before: Long): Flow<Long?>
+
+    /** [observeLast], read once. */
+    @Query("SELECT MAX(reviewedAt) FROM reviews WHERE reviewedAt < :before")
+    suspend fun last(before: Long): Long?
+
+    /** When the first answer after [after] was given. */
+    @Query("SELECT MIN(reviewedAt) FROM reviews WHERE reviewedAt > :after")
+    suspend fun firstAfter(after: Long): Long?
+
     @Query(
         """
         SELECT reviewedAt / 900000 AS day, COUNT(*) AS count, SUM(durationMs) AS millis
@@ -867,6 +910,10 @@ interface NoteDao {
 
     @Query("SELECT * FROM notes")
     suspend fun all(): List<NoteEntity>
+
+    /** Every note on a word, the last changed first. */
+    @Query("SELECT * FROM notes ORDER BY updatedAt DESC, entryId")
+    fun observeAll(): Flow<List<NoteEntity>>
 
     @Upsert
     suspend fun upsert(notes: List<NoteEntity>)

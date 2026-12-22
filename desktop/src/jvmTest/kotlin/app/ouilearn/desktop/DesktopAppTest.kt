@@ -58,17 +58,17 @@ class DesktopAppTest {
 
             runComposeUiTest {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-                val english = "Learn French words and expressions, and keep them."
+                val english = "Learn French words a few minutes a day. Each one comes back just before you would forget it."
                 waitUntil(timeoutMillis = 30_000) { onAllNodesWithText(english).fetchSemanticsNodes().isNotEmpty() }
                 runOnIdle { app.languages.setLanguage(AppLanguage.French) }
-                val french = "Apprenez des mots et des expressions en français, et retenez-les."
+                val french = "Apprenez des mots français, quelques minutes par jour. Chacun revient juste avant que vous ne l’oubliiez."
                 waitUntil(timeoutMillis = 30_000) { onAllNodesWithText(french).fetchSemanticsNodes().isNotEmpty() }
                 assertTrue(onAllNodesWithText(english).fetchSemanticsNodes().isEmpty())
                 // Setup's next page, then back to English: setup stays on that page.
-                onAllNodes(hasText("Configurer") and hasClickAction()).onFirst().performClick()
-                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Votre français").fetchSemanticsNodes().isNotEmpty() }
+                onAllNodes(hasText("Continuer") and hasClickAction()).onFirst().performClick()
+                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Quel est votre niveau de français ?").fetchSemanticsNodes().isNotEmpty() }
                 runOnIdle { app.languages.setLanguage(AppLanguage.English) }
-                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Your French").fetchSemanticsNodes().isNotEmpty() }
+                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("How much French do you know?").fetchSemanticsNodes().isNotEmpty() }
             }
         } finally {
             app.container.close()
@@ -80,7 +80,7 @@ class DesktopAppTest {
     fun changesLanguageInListsInPlace() {
         // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
         // test runs its composition off the Swing thread.
-        Dispatchers.setMain(Dispatchers.Unconfined)
+        Dispatchers.setMain(InPlace)
         val before = Locale.getDefault()
         val folder = Files.createTempDirectory("ouilearn").toFile()
         val app = DesktopApp(folder, "test")
@@ -114,7 +114,7 @@ class DesktopAppTest {
 
     @Test
     fun theStoreCopyOffersBackupsOnceAfterSetup() {
-        Dispatchers.setMain(Dispatchers.Unconfined)
+        Dispatchers.setMain(InPlace)
         val before = Locale.getDefault()
         val folder = Files.createTempDirectory("ouilearn").toFile()
         val app = DesktopApp(folder, "test", storeCopy = true)

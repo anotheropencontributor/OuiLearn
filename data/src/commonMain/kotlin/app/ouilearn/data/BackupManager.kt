@@ -19,7 +19,6 @@ import app.ouilearn.core.backup.BackupFile
 import app.ouilearn.core.backup.BackupNote
 import app.ouilearn.core.backup.BackupNoteDate
 import app.ouilearn.core.deck.EntryType
-import app.ouilearn.core.deck.Region
 import app.ouilearn.core.export.AnkiExporter
 import app.ouilearn.core.notes.FREE_NOTE_PREFIX
 import app.ouilearn.core.notes.LearnerNotes
@@ -117,8 +116,8 @@ class BackupManager<F>(
             progress.lessons.exportMarks().isNotEmpty() ||
             progress.gender.missed().isNotEmpty() ||
             // The days the goal was met come from reviews, which the cards below already answer for, and
-            // a rest day is one on which nothing was asked.
-            progress.activity.export().copy(goalDays = null, goalDaysThrough = null, restDays = null, restDaysThrough = null) != BackupActivity() ||
+            // a rest day is one on which nothing was asked. The split of shared cards says nothing about the learner.
+            progress.activity.export().copy(goalDays = null, goalDaysThrough = null, restDays = null, restDaysThrough = null, cardsSplit = false) != BackupActivity() ||
             // Nearly every studied card answers the first, cheap question; the second also finds cards only marked.
             db.cards().introducedSince(0, Long.MAX_VALUE) > 0 ||
             db.cards().touched().isNotEmpty() ||
@@ -244,8 +243,7 @@ class BackupManager<F>(
         val started = db.cards().all().filter { it.state != CardState.New }.map { it.entryId }.toSet()
         // A lesson's sentences are cards only once the lesson is passed, so only those go out.
         val entries = deck.allEntries().filter { (!onlyStarted && it.type != EntryType.Sentence) || it.id in started }
-        val region = if (current.region == Region.Quebec) Region.Quebec else Region.France
-        val text = AnkiExporter.export(entries, region)
+        val text = AnkiExporter.export(entries)
         files.write(target, text.encodeToByteArray())
     }
 

@@ -23,17 +23,24 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.AssetLoader
+import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckInstaller
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Offered
 import app.ouilearn.data.Saver
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
+import app.ouilearn.data.Streak
+import app.ouilearn.data.StudiedDay
+import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.TodayProgress
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.ReviewEntity
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
@@ -115,10 +122,10 @@ class StudyFlowTest {
         Dispatchers.resetMain()
     }
 
-    private fun viewModel(study: StudyRepository = StudyRepository(db), more: Boolean = false) =
-        StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), study, startWithMore = more)
+    private fun viewModel(study: StudyRepository = StudyRepository(db), more: Boolean = false, whole: Boolean = false) =
+        StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), study, startWithMore = more, whole = whole)
 
-    private suspend fun open(more: Boolean = false): StudyViewModel = viewModel(more = more).also { vm -> vm.settled { !it.loading } }
+    private suspend fun open(more: Boolean = false, whole: Boolean = false): StudyViewModel = viewModel(more = more, whole = whole).also { vm -> vm.settled { !it.loading } }
 
     /** Waits for [condition], then a moment more, so the save that led to it has finished. */
     private suspend fun StudyViewModel.settled(condition: (StudyUiState) -> Boolean): StudyUiState {
@@ -376,6 +383,147 @@ class StudyFlowTest {
         val state = first.settled { it.waitingUntil != null }
         assertEquals(NEW_PER_DAY, state.remaining)
         assertEquals(NEW_PER_DAY, db.reviews().all().size)
+    }
+
+    /** Every mark goes back in the order it was made, with the answers between, and its card comes back on screen. */
+    @Test
+    fun undoTakesBackMarksAndAnswersInTheirOrder() = runBlocking {
+        // A word in review among the new ones, which Not sure moves.
+        val old = db.cards().forEntry("w12").first { it.direction == Direction.Recognition }
+        db.cards().upsert(old.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
+        val before = db.cards().touched()
+        val vm = open()
+        val start = vm.state.value
+        val shown = mutableListOf(start.card)
+        suspend fun step(act: suspend () -> Unit) {
+            val token = vm.state.value.cardToken
+            act()
+            shown += vm.settled { it.card == null || it.cardToken != token }.card
+        }
+        step { vm.flag(Flag.Shaky) }
+        step { vm.answer() }
+        step { vm.flag(Flag.Ignored) }
+        step { vm.flag(Flag.Mastered) }
+        assertEquals(1, vm.state.value.reviewed)
+        while (shown.size > 1) {
+            shown.removeLast()
+            assertTrue(vm.state.value.canUndo)
+            val token = vm.state.value.cardToken
+            vm.undo()
+            assertEquals(shown.last(), vm.settled { it.cardToken != token && it.card != null }.card)
+        }
+        val end = vm.state.value
+        assertFalse(end.canUndo)
+        assertEquals(0, end.reviewed)
+        assertEquals(start.remaining, end.remaining)
+        assertEquals(before, db.cards().touched())
+        assertEquals(0, db.reviews().all().size)
+    }
+
+    /** A card in its steps stays due when it is marked Not sure, so asking for more brings it back before Undo does. */
+    @Test
+    fun aWordMarkedAndBroughtBackByMoreIsAskedOnceAfterUndo() = runBlocking {
+        settings.update { it.copy(newPerDay = 2) }
+        val vm = open()
+        repeat(2) { vm.answer(Rating.Again) }
+        val before = db.cards().touched()
+        vm.studyAhead()
+        repeat(2) {
+            assertEquals(2 - it, vm.settled { s -> s.card != null }.remaining)
+            vm.flag(Flag.Shaky)
+            delay(100)
+        }
+        assertTrue(vm.settled { it.finished }.finished)
+        vm.more()
+        assertEquals(2 + StudyRepository.MORE_NEW, vm.settled { it.card != null }.remaining)
+        repeat(2) {
+            val token = vm.state.value.cardToken
+            vm.undo()
+            vm.settled { it.cardToken != token }
+        }
+        assertEquals(before.toSet(), db.cards().touched().toSet())
+        assertEquals(2 + StudyRepository.MORE_NEW, vm.state.value.remaining)
+        while (vm.state.value.card != null) vm.answer(Rating.Easy)
+        assertTrue(vm.state.value.finished)
+        assertEquals(2 * 2 + StudyRepository.MORE_NEW, db.reviews().all().size)
+    }
+
+    /** [count] words in review and due, last answered longer ago than a break takes. */
+    private suspend fun backFromABreak(count: Int) {
+        val day = 86_400_000L
+        val now = System.currentTimeMillis()
+        for (n in 1..count) {
+            val card = db.cards().forEntry("w$n").first { it.direction == Direction.Recognition }
+            db.cards().upsert(card.copy(state = CardState.Review, due = now - 9 * day, stability = n * 3.0, difficulty = 5.0, reps = 3, lastReview = now - 12 * day))
+        }
+        db.reviews().insert(ReviewEntity(entryId = "w1", direction = Direction.Recognition, reviewedAt = now - 12 * day, rating = 3, stateBefore = CardState.Review, intervalMinutes = 1, durationMs = 1))
+    }
+
+    /** What the app's own tracker does: the break lasts until the goal is left. */
+    private suspend fun note(onBreak: Boolean) {
+        val last = if (onBreak) db.reviews().last(before = Long.MAX_VALUE) else null
+        settings.record { it.copy(afterBreak = last) }
+    }
+
+    @Test
+    fun afterABreakTheSessionHoldsTheGoalAndGoesOnByIt() = runBlocking {
+        settings.update { it.copy(dailyGoal = 3) }
+        backFromABreak(9)
+        note(true)
+        val vm = open()
+        assertTrue(vm.state.value.batch)
+        assertEquals(3, vm.state.value.remaining)
+        val asked = mutableListOf<String>()
+        repeat(3) {
+            asked += vm.state.value.card!!.entryId
+            vm.answer(Rating.Easy)
+        }
+        assertTrue(vm.state.value.finished)
+        assertEquals(3, vm.state.value.cardsDone)
+        assertEquals("the likeliest to be remembered first", listOf("w9", "w8", "w7"), asked)
+
+        vm.more()
+        assertEquals(3, vm.settled { it.card != null }.remaining)
+        repeat(3) { vm.answer(Rating.Easy) }
+        assertTrue(vm.state.value.finished)
+        // Three are left, which ends the break, so the rest of the day comes at once, new words with it.
+        note(false)
+        vm.more()
+        val rest = vm.settled { it.card != null }
+        assertFalse(rest.batch)
+        assertEquals(3 + NEW_PER_DAY, rest.remaining)
+    }
+
+    @Test
+    fun studyAllTakesTheWholeDay() = runBlocking {
+        settings.update { it.copy(dailyGoal = 3) }
+        backFromABreak(9)
+        val all = open(whole = true).state.value
+        assertFalse(all.batch)
+        assertEquals(9, all.remaining)
+    }
+
+    /** What the end of a batch offers, and what every other end offers as before. */
+    @Test
+    fun theEndOfABatchOffersTheSameNumberAgain() {
+        val back = BackFromBreak(offered = Offered(20, 0), away = false, lastStudied = StudiedDay(0, 20), askNewWait = false)
+        fun today(due: Int, fresh: Int = 0, held: Int = 0, back: BackFromBreak? = null) = TodayProgress(
+            reviewedToday = 20, dueNow = due, newAvailable = fresh, newToday = 0, streak = Streak(1, 1, true), reviewsHeld = held, newBeyond = 40, back = back,
+        )
+        fun end(today: TodayProgress, noMore: Boolean = false) = onwardFrom(StudyMode.All, today, noMore, inBatches = true, dailyGoal = 20)
+        assertEquals(Onward(batch = Batch(20, left = 164)), end(today(due = 164, back = back)))
+        assertEquals(Onward(batch = Batch(20, left = 164)), end(today(due = 100, held = 64, back = back)))
+        assertEquals("the maximum leaves fewer", Onward(batch = Batch(4, left = 164)), end(today(due = 4, held = 160, back = back)))
+        assertEquals("new words that don't wait are left too", Onward(batch = Batch(20, left = 179)), end(today(due = 164, fresh = 15, back = back)))
+        assertEquals("the break is over", Onward(batch = Batch(34, left = 34)), end(today(due = 19, fresh = 15)))
+        assertEquals(null, end(today(due = 164, back = back), noMore = true).batch)
+        assertEquals(null, end(today(due = 0)).batch)
+        assertEquals(
+            "new cards alone lead to a batch, not to every review",
+            Onward(batch = Batch(20, left = 164), extraIn = StudyMode.All), onwardFrom(StudyMode.NewOnly, today(due = 164, back = back), noMore = false, dailyGoal = 20),
+        )
+        assertEquals("on any other day to the reviews", Onward(next = StudyMode.ReviewsOnly to 41), onwardFrom(StudyMode.NewOnly, today(due = 41), noMore = false, dailyGoal = 20))
+        assertEquals("Study all", null, onwardFrom(StudyMode.All, today(due = 164, back = back), noMore = false).batch)
     }
 
     private companion object {

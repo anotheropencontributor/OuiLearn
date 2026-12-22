@@ -95,6 +95,11 @@ data class Example(
     val region: Region = Region.All,
 )
 
+/**
+ * Another way to say an entry: a variant, a synonym or an antonym. A different word or expression has
+ * a card of its own where it is one to learn, and [card] is that card's ID. One without is only shown
+ * here: another spelling or form of the word, a plain paraphrase, or a word no card teaches.
+ */
 @Serializable
 data class Alternative(
     val term: String,
@@ -102,6 +107,10 @@ data class Alternative(
     val region: Region = Region.All,
     val note: String? = null,
     val gender: Gender? = null,
+    /** Written only when there is one, like [Entry.unlisted]. */
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val card: String? = null,
 )
 
 @Serializable
@@ -162,32 +171,12 @@ data class Entry(
     val tapMeanings: List<String> get() = if (crude.isEmpty()) en else en.filterNot { it in crude }
 
     /**
-     * The variant a learner in [region] should produce instead of the headword, or null when the
-     * headword is right for them. A word from the other region falls back to a variant used everywhere
-     * (char -> voiture), and an everyday register beats a familiar one.
-     */
-    fun variantFor(region: Region): Alternative? {
-        if (region == Region.All || this.region == region) return null
-        val usable = variants.filter { it.region == region || (it.region == Region.All && this.region != Region.All) }
-        return usable.firstOrNull { it.region == region && it.register.isNeutral() }
-            ?: usable.firstOrNull { it.region == Region.All && it.register.isNeutral() }
-            // A familiar variant only stands in for a word that isn't already right for the learner: a
-            // word from the other region, or one that is itself informal. « Avoir du mal à » is
-            // everyday French in Québec too, so it isn't swapped for the familiar « avoir de la misère à ».
-            ?: usable.firstOrNull { it.register == Register.Informal && (this.region != Region.All || this.register != Register.Neutral) }
-    }
-
-    fun termFor(region: Region): String = variantFor(region)?.term ?: term
-
-    /**
      * The headword with its feminine, as a card or a list shows it: « ami / amie », « auteur / autrice
-     * (auteure) ». The screen spaces the slash the French way (« ami/amie »). A regional headword
-     * stands alone, since the feminine belongs to [term].
+     * (auteure) ». The screen spaces the slash the French way (« ami/amie »).
      */
-    fun shownTerm(region: Region): String {
-        val shown = termFor(region)
-        if (feminine.isEmpty() || shown != term) return shown
-        return "$shown / ${feminine.first()}" + feminine.drop(1).joinToString("") { " ($it)" }
+    fun shownTerm(): String {
+        if (feminine.isEmpty()) return term
+        return "$term / ${feminine.first()}" + feminine.drop(1).joinToString("") { " ($it)" }
     }
 
     /**
@@ -200,17 +189,13 @@ data class Entry(
         else -> Gender.Masculine
     }
 
-    fun genderFor(region: Region): Gender? = variantFor(region).let { if (it == null) gender else it.gender }
-
-    fun registerFor(region: Region): Register = variantFor(region).let { if (it == null) register else it.register ?: Register.Neutral }
-
-    fun regionFor(region: Region): Region = variantFor(region)?.region ?: this.region
-
+    /**
+     * The examples a learner in [region] sees, the other region's among them with [includeOther]. A card
+     * of the other region's word keeps its own examples either way: they show the word it teaches.
+     */
     fun examplesFor(region: Region, includeOther: Boolean): List<Example> =
-        examples.filter { includeOther || it.region == Region.All || it.region == region || region == Region.All }
+        examples.filter { includeOther || it.region == Region.All || it.region == region || it.region == this.region || region == Region.All }
 }
-
-private fun Register?.isNeutral() = this == null || this == Register.Neutral
 
 @Serializable
 data class Deck(

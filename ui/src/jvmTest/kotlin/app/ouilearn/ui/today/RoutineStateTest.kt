@@ -1,0 +1,89 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.today
+
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.data.RoutineToday
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+
+/** What the routine's card on Today says on each kind of day. */
+class RoutineStateTest {
+    private val cards = RoutineItem(RoutineKind.Reviews)
+    private val verbs = RoutineItem(RoutineKind.Conjugation, target = 10)
+    private val gender = RoutineItem(RoutineKind.LeOuLa, target = 15)
+    private val lesson = RoutineItem(RoutineKind.NamedLesson, of = "hello")
+
+    /** [day] is Tuesday unless said otherwise. */
+    private fun state(routine: Routine, counts: Map<RoutineStep, Int> = emptyMap(), day: Int = 2, done: Set<RoutineStep> = emptySet(), streak: Int = 0) =
+        routineState(RoutineToday(routine, routine.status(counts, day, done, day = 0), today = 0, isoDay = day, doneDays = emptySet(), streak = streak, done = done))
+
+    @Test
+    fun flashcardsAndNewWordsAreNoStepsOfTheirOwn() {
+        assertEquals(RoutineState.OnlyCards((1..7).toSet()), state(Routine()))
+        assertEquals(RoutineState.OnlyCards(setOf(1, 3)), state(Routine(days = setOf(1, 3), items = listOf(cards, RoutineItem(RoutineKind.NewWords)))))
+        assertEquals(RoutineState.OnlyCards(emptySet()), state(Routine(items = emptyList())))
+    }
+
+    @Test
+    fun turnedOffItLeavesThePage() = assertNull(state(Routine(enabled = false, items = listOf(cards, verbs))))
+
+    @Test
+    fun stepsStillToDoComeFirst() {
+        val routine = Routine(items = listOf(cards, gender, verbs, RoutineItem(RoutineKind.Mistakes), RoutineItem(RoutineKind.Lessons)))
+        val left = assertIs<RoutineState.StepsLeft>(state(routine, mapOf(gender.step to 15)))
+        assertEquals(4, left.steps.size)
+        assertEquals(listOf(RoutineKind.Conjugation, RoutineKind.Mistakes, RoutineKind.Lessons), left.shown.map { it.item.kind })
+    }
+
+    @Test
+    fun theStepsAreDoneWhileCardsStillWait() {
+        assertEquals(RoutineState.StepsDone(1, streak = 6), state(Routine(items = listOf(cards, verbs)), mapOf(verbs.step to 10), streak = 6))
+    }
+
+    @Test
+    fun aDayWithoutStepsNamesTheNextOne() {
+        val routine = Routine(items = listOf(cards, verbs.copy(days = setOf(1, 4)), gender.copy(days = setOf(6))))
+        assertEquals(RoutineState.NoSteps(cards = true, verbs.step, 4), state(routine))
+        assertEquals(RoutineState.NoSteps(cards = true, verbs.step, 1), state(routine, day = 7))
+        // A rest day has no steps either, though the routine's page still lists them.
+        assertEquals(RoutineState.NoSteps(cards = false, verbs.step, 3), state(Routine(days = setOf(3), items = listOf(cards, verbs))))
+    }
+
+    @Test
+    fun aLessonThatWaitsIsTheNextStepOnItsDay() {
+        // Day 0 of the test is a Tuesday, and the lesson comes on Friday.
+        val friday = lesson.copy(days = setOf(5), from = 3)
+        val state = state(Routine(items = listOf(cards, friday)))
+        assertEquals(RoutineState.NoSteps(cards = true, lesson.step, 5), state)
+        assertEquals(RoutineState.NoSteps(cards = true, verbs.step, 4), state(Routine(items = listOf(cards, friday, verbs.copy(days = setOf(4))))))
+        // On a rest day, a lesson asked for since Monday is there again on the next day with steps.
+        val monday = lesson.copy(days = setOf(1), from = -1)
+        assertEquals(RoutineState.NoSteps(cards = false, lesson.step, 3), state(Routine(days = setOf(3, 5), items = listOf(monday, verbs))))
+    }
+
+    @Test
+    fun aRoutineOfNamedStepsEndsOnceTheyAreDone() {
+        val routine = Routine(items = listOf(cards, lesson))
+        assertIs<RoutineState.StepsLeft>(state(routine))
+        assertEquals(RoutineState.Finished, state(routine, mapOf(lesson.step to 1), done = setOf(lesson.step)))
+        assertIs<RoutineState.StepsLeft>(state(routine.copy(items = routine.items + verbs), done = setOf(lesson.step)))
+        // A lesson done long ago that is to be done again.
+        val again = Routine(items = listOf(cards, lesson.copy(again = true)))
+        assertIs<RoutineState.StepsLeft>(state(again, done = setOf(lesson.step)))
+    }
+}

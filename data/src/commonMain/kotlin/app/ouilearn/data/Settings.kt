@@ -79,6 +79,21 @@ data class Settings(
     val studyDayIntervals: Boolean = true,
     /** No new cards on a day when more reviews are due than the daily review limit leaves room for. */
     val pauseNewWhenBehind: Boolean = true,
+    /**
+     * With [pauseNewWhenBehind], no new cards after a break either, until the reviews waiting are down to
+     * the daily goal ([AfterBreak]). On for new learners. Null for anyone who studied before it existed:
+     * new cards go on as before until they answer the question Today asks at their first break.
+     */
+    val newWaitAfterBreak: Boolean? = true,
+    /**
+     * When the last answer before a break was given, noted by the app from the learner's return until the
+     * break is over ([BreakTracker]).
+     */
+    val afterBreak: Long? = null,
+    /** The break after which the learner asked for new words again, as [afterBreak] had it. It holds for that one only. */
+    val newWordsBack: Long? = null,
+    /** When the learner last let new words wait during a break, by a "not yet" or by choosing the wait. */
+    val newWordsLater: Long? = null,
     /** Practising a topic grades its cards as usual. Turned off, topic practice is a free run that changes no progress. */
     val topicPracticeCounts: Boolean = true,
     /**
@@ -129,6 +144,13 @@ data class Settings(
      * before that page existed, whatever they have done since.
      */
     val firstDays: Boolean = true,
+    /**
+     * Whether the page about what moved in 2.0.0 has been shown. False only for someone who used the
+     * app, or made the backup it was restored from, before 2.0.0.
+     */
+    val movedSeen: Boolean = true,
+    /** The learner, whose tiles on Today are their own, has been offered one for My notes. It is offered once. */
+    val notesTileOffered: Boolean = false,
     /** On a wide screen, the overview beside a study card is folded down to the day's goal. Set by the arrow on it; Settings has no row for it. */
     val studyOverviewFolded: Boolean = false,
     /** A dashed underline under words at or above the learner's level, in lessons, reading and situations. */
@@ -175,6 +197,8 @@ data class Settings(
     val reminderTimes: List<Int> = listOf(reminderMinutes),
     /** Daily items, days of the week and long-term goals shown at the top of Progress. */
     val routine: Routine = Routine(),
+    /** Routines kept besides the one in use, the last one used first: names, steps, and days only. */
+    val savedRoutines: List<Routine> = emptyList(),
     val decks: Set<String> = setOf("core", "frequency"),
     val topics: Set<String> = emptySet(),
     /** How the last round of each trainer went, for its first page. Set by the app; Settings has no row for it. */
@@ -219,6 +243,7 @@ data class Settings(
         firstTopics = firstTopics.mapTo(LinkedHashSet()) { changes.topics.current(it) },
         deckVersions = deckVersions.filterKeys { !changes.decks.isOld(it) },
         routine = routine.withCurrentIds(changes),
+        savedRoutines = savedRoutines.map { it.withCurrentIds(changes) },
     )
 
     /**
@@ -236,6 +261,7 @@ data class Settings(
             maxReviewsPerDay = maxReviewsPerDay.coerceIn(0, 10_000),
             dailyGoal = dailyGoal.coerceIn(1, 10_000),
             routine = routine.sanitized(),
+            savedRoutines = savedRoutines.map { it.sanitized().plan() }.filter { it.items.isNotEmpty() }.take(Routine.MAX_SAVED),
             desiredRetention = desiredRetention.clamp(0.7f, 0.99f, d.desiredRetention),
             easierPerDay = easierPerDay.coerceIn(0, 100),
             phraseEvery = phraseEvery.coerceIn(2, 10),

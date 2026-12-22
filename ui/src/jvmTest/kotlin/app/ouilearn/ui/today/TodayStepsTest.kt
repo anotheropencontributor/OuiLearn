@@ -24,14 +24,17 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.ActivityTotals
+import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.CardPace
 import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.NextLevel
 import app.ouilearn.data.Offer
+import app.ouilearn.data.Offered
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Streak
+import app.ouilearn.data.StudiedDay
 import app.ouilearn.data.StudyDay
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.ui.lessons.LessonsUi
@@ -193,12 +196,12 @@ class TodayStepsTest {
 
     private fun study(
         due: Int = 0, fresh: Int = 0, waiting: Int = 0, held: Int = 0, beyond: Int = 0, met: Boolean = false,
-        paused: Boolean = false, noneLeft: Boolean = false, firstDays: Int? = null, loading: Boolean = false,
+        paused: Boolean = false, noneLeft: Boolean = false, firstDays: Int? = null, loading: Boolean = false, back: BackFromBreak? = null,
     ) = StudyUi(
         Settings(),
         TodayProgress(
             reviewedToday = 0, dueNow = due + waiting, newAvailable = fresh, newToday = 0, streak = Streak(0, 0, met),
-            newPaused = paused, waiting = waiting, reviewsHeld = held, newBeyond = beyond, newNoneLeft = noneLeft,
+            newPaused = paused, waiting = waiting, reviewsHeld = held, newBeyond = beyond, newNoneLeft = noneLeft, back = back,
         ),
         pace = CardPace(1, 1), firstDays = firstDays, loading = loading,
     )
@@ -215,12 +218,80 @@ class TodayStepsTest {
         assertEquals(StudyState.Done, studyState(study(beyond = 5, met = true)))
     }
 
+    private fun back(away: Boolean = true, last: StudiedDay? = StudiedDay(9, 12), ask: Boolean = false) =
+        BackFromBreak(offered = Offered(20, 0), away = away, lastStudied = last, askNewWait = ask)
+
+    /** A learner back from a break sees that and nothing about a pause or a goal, until no card is left for the day. */
+    @Test
+    fun afterABreakThePanelHasItsOwnState() {
+        assertEquals(StudyState.AfterBreak, studyState(study(due = 184, back = back())))
+        assertEquals(StudyState.AfterBreak, studyState(study(due = 164, met = true, paused = true, back = back(away = false))))
+        assertEquals(StudyState.MaxReached, studyState(study(held = 84, met = true, back = back(away = false))))
+    }
+
+    @Test
+    fun theQuestionAboutNewWordsComesBeforeEverythingElse() {
+        val offer = Offer.HigherLevel(NextLevel(Level.A1, Level.A2, 90))
+        for (wide in listOf(false, true)) {
+            val steps = todaySteps(ui(offer = offer, unfinished = listOf("tale")), wide, back(ask = true))
+            assertEquals(Step.NewWait, steps.next)
+            assertNull(steps.next?.route)
+            assertIs<Step.Offered>(todaySteps(ui(offer = offer), wide, back()).next)
+        }
+    }
+
+    /** Two weeks after a break, with the number of new words a day that a goal of 20 cards has room for. */
+    @Test
+    fun theOfferToBringNewWordsBackComesBeforeEverythingElseToo() {
+        val offer = Offer.HigherLevel(NextLevel(Level.A1, Level.A2, 90))
+        val asks = back(away = false).copy(askNewBack = true, left = 77)
+        for (wide in listOf(false, true)) {
+            val steps = todaySteps(ui(offer = offer, unfinished = listOf("tale")), wide, asks)
+            assertEquals(Step.NewBack(left = 77, few = 2), steps.next)
+            assertNull(steps.next?.route)
+            assertNull(steps.next?.activity)
+        }
+    }
+
+    /** On the first day back a very short text, unless the learner chose or left something. */
+    @Test
+    fun theFirstDayBackStartsWithAShortText() {
+        assertTrue(texts.all { it.minutes <= 2 })
+        val first = assertIs<Step.ToText>(todaySteps(ui(), wide = false, back = back()).next)
+        assertTrue(first.short)
+        val later = back(away = false)
+        assertIs<Step.ToLesson>(todaySteps(ui(), wide = false, back = back(away = false, last = StudiedDay(1, 20))).next, "not the first day")
+        assertTrue(assertIs<Step.ToText>(todaySteps(ui(), wide = false, back = later).next).short)
+        assertFalse(assertIs<Step.ToText>(todaySteps(ui(unfinished = listOf("tale")), wide = false, back = back()).next).short)
+        assertIs<Step.ToLesson>(todaySteps(ui(chosen = LastActivity(ActivityKind.Lesson, "food")), wide = false, back = back()).next)
+        assertIs<Step.ToLesson>(todaySteps(ui(read = texts.mapTo(HashSet()) { it.id }), wide = false, back = back()).next)
+        // A long one, or one of another level, is no way back in.
+        val long = ui().let { ui -> ui.copy(texts = ui.texts.map { it.copy(paragraphs = List(200) { ReadingParagraph("Une phrase bien plus longue que les autres.", "") }) }) }
+        assertIs<Step.ToLesson>(todaySteps(long, wide = false, back = back()).next)
+        assertIs<Step.ToLesson>(todaySteps(ui().let { ui -> ui.copy(texts = ui.texts.map { it.copy(level = Level.C1) }) }, wide = false, back = back()).next)
+    }
+
     /** Paused new cards need a word about it, and never read as a day that is done. */
     @Test
     fun whileNewCardsArePausedThePanelSaysSo() {
         assertEquals(StudyState.Paused, studyState(study(due = 200, held = 14, paused = true)))
         assertEquals(StudyState.Paused, studyState(study(due = 200, held = 14, paused = true, met = true)))
         assertEquals(StudyState.MaxReached, studyState(study(held = 14, paused = true)))
+    }
+
+    /** New cards have their own button on any day, also once the daily maximum is reached. */
+    @Test
+    fun newCardsAreOneTapAway() {
+        fun button(state: StudyState, due: Int, fresh: Int = 0, waiting: Int = 0, more: Int = 0) =
+            newCards(state, study(due = due, fresh = fresh, held = 14).today.copy(newWaiting = waiting, newMore = more))
+        assertEquals(NewCards(11, more = false), button(StudyState.Ready, due = 41, fresh = 11))
+        assertEquals(NewCards(5, more = true), button(StudyState.GoalReached, due = 41, more = 5))
+        assertEquals(NewCards(15, more = false), button(StudyState.Paused, due = 200, waiting = 15))
+        assertEquals(NewCards(15, more = false), button(StudyState.MaxReached, due = 0, waiting = 15))
+        assertEquals(NewCards(5, more = true), button(StudyState.MaxReached, due = 0, more = 5))
+        assertNull(button(StudyState.FirstWords, due = 0, fresh = 15))
+        assertNull(button(StudyState.Ready, due = 0, fresh = 15), "Study has the same cards")
+        assertNull(button(StudyState.StepsLeft, due = 0, more = 5), "its own button has them")
     }
 
     @Test

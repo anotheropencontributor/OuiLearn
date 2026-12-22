@@ -23,7 +23,7 @@ struct StudyIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        OuiLearnApp.shared.pages.follow(place: "study", text: nil)
+        OuiLearnApp.shared.whenOpen { OuiLearnApp.shared.pages.follow(place: "study", text: nil) }
         return .result()
     }
 }
@@ -38,7 +38,8 @@ struct LookUpIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        OuiLearnApp.shared.pages.follow(place: "lookup", text: word)
+        let word = self.word
+        OuiLearnApp.shared.whenOpen { OuiLearnApp.shared.pages.follow(place: "lookup", text: word) }
         return .result()
     }
 }

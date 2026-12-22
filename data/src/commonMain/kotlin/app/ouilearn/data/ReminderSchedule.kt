@@ -94,7 +94,7 @@ object ReminderSchedule {
         val left = settings.dailyGoal - progress.reviewedToday
         return when {
             left <= 0 || (progress.dueNow <= 0 && progress.newAvailable <= 0) -> null
-            progress.dueNow > 0 -> Says.Due(progress.dueNow)
+            progress.dueNow > 0 -> Says.Due(progress.back?.offered?.cards ?: progress.dueNow)
             else -> Says.Goal(left)
         }
     }
@@ -102,14 +102,14 @@ object ReminderSchedule {
     /**
      * What the reminder at [slot] says, or null when there is nothing to remind of. Today's goes by
      * [today] and [progress]. A later day's has that day's whole routine, or the cards due by then
-     * ([dueLater]).
+     * ([dueLater]), and its routine asks for no more new words than [newLater] ([AfterBreak.newPerDay]).
      */
-    fun says(slot: Slot, settings: Settings, today: RoutineToday?, progress: TodayProgress, dueLater: Int): Says? {
+    fun says(slot: Slot, settings: Settings, today: RoutineToday?, progress: TodayProgress, dueLater: Int, newLater: Int = Int.MAX_VALUE): Says? {
         if (slot.today) return saysNow(settings, today, progress)
         val routine = settings.routine
         if (routine.enabled) {
-            val status = routine.withLinked(settings.dailyGoal, settings.newPerDay, newLeft = if (progress.newNoneLeft) 0 else Int.MAX_VALUE)
-                .status(emptyMap(), Routine.isoDayOf(slot.day), today?.done.orEmpty())
+            val status = routine.withLinked(settings.dailyGoal, settings.newPerDay, newLeft = if (progress.newNoneLeft) 0 else newLater)
+                .status(emptyMap(), Routine.isoDayOf(slot.day), today?.done.orEmpty(), slot.day)
             if (quiet(status, routine)) return null
             if (!status.finished && status.reminds) return routineLeft(status)
         }
@@ -120,6 +120,10 @@ object ReminderSchedule {
             else -> null
         }
     }
+
+    /** The cards to pass to [says] as a later day's, from those due by then: all of them, or after a break as many as the app offers. */
+    fun cardsLater(settings: Settings, progress: TodayProgress, dueThen: Due): Int =
+        if (dueThen.onBreak) dueThen.offered(settings.dailyGoal, WidgetDays.freshLater(settings, progress)).cards else dueThen.count
 
     /** On a rest day nothing is left, so nothing is said if the learner asked for that. */
     private fun quiet(status: RoutineStatus, routine: Routine) = !status.reminds && routine.remindOnRoutineDaysOnly

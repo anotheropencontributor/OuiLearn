@@ -13,6 +13,7 @@ package app.ouilearn.data
 
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.notes.NoteWords
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordMarker
@@ -27,6 +28,7 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     private val marker = kept.list<WordMarker>()
     private val textUses = kept.list<WordUses>()
     private val lessonUses = kept.list<WordUses>()
+    private val noteWords = kept.list<NoteWords>()
 
     /** Sentences for a word's page, from the same lessons and texts. */
     val sentences = WordSentences(this, content)
@@ -45,6 +47,12 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
             }
         }
         WordMarker(words, forms, GrammarWords.markWords(GrammarWords.parse(grammarJson)))
+    }
+
+    /** Finds the word at the cursor in a note, with the [wordMarker]. */
+    suspend fun noteWords(): NoteWords {
+        val marker = wordMarker()
+        return noteWords.get(key = marker) { NoteWords(marker).also { it.prepare() } }
     }
 
     /**

@@ -42,6 +42,10 @@ data class TodayProgress(
     val streak: Streak,
     /** New cards would be available, but are paused until the reviews due are back under the daily limit. */
     val newPaused: Boolean = false,
+    /** Of the day's new cards, those that wait, and that only a session of new cards alone has. */
+    val newWaiting: Int = 0,
+    /** Once the day's new cards are all started, how many more a session of new cards alone can have, paused or not. */
+    val newMore: Int = 0,
     /** Of [dueNow], the cards in a learning step that isn't over yet, and when the next of them is due. */
     val waiting: Int = 0,
     val nextStepAt: Long? = null,
@@ -58,25 +62,54 @@ data class TodayProgress(
      * started, so no new card comes tomorrow either, until they take in more.
      */
     val newNoneLeft: Boolean = false,
+    /** What the app offers a learner who is back from a break, or null for everyone else. */
+    val back: BackFromBreak? = null,
 ) {
+    /** What the first button, the widget, and the reminder offer: the day's cards, or after a break the first of them. */
+    val offered: Offered get() = back?.offered ?: Offered(dueNow, newAvailable)
+
     /** The cards to review that a session would show at once. */
     val dueReady: Int get() = (dueNow - waiting).coerceAtLeast(0)
+
+    /** The day's new cards for a session of them alone, with those that wait. */
+    val newAlone: Int get() = newAvailable + newWaiting
 
     /**
      * What a learner who has done the day's cards can still ask for in a [mode] session: the reviews
      * held back first, [StudyRepository.MORE_REVIEWS] at a time, and otherwise
-     * [StudyRepository.MORE_NEW] new cards. Nothing while cards of the day are still ready.
+     * [StudyRepository.MORE_NEW] new cards. Nothing while cards of the day are still ready. A session of
+     * new cards alone looks only at those.
      */
     fun more(mode: StudyMode = StudyMode.All): Extra = when {
+        mode == StudyMode.NewOnly -> Extra(fresh = newMore)
         dueReady > 0 -> Extra()
-        mode != StudyMode.NewOnly && reviewsHeld > 0 -> Extra(reviews = minOf(reviewsHeld, StudyRepository.MORE_REVIEWS))
+        reviewsHeld > 0 -> Extra(reviews = minOf(reviewsHeld, StudyRepository.MORE_REVIEWS))
         mode != StudyMode.ReviewsOnly && newAvailable == 0 && newBeyond > 0 -> Extra(fresh = minOf(newBeyond, StudyRepository.MORE_NEW))
         else -> Extra()
     }
 }
 
-/** The review side of [TodayProgress], read together. */
-private data class DueToday(val cards: Due, val steps: StepsWaiting)
+/** Where a learner stands who is back from a break ([AfterBreak]). */
+data class BackFromBreak(
+    /** The cards to begin with, as many as the daily goal while there are enough. */
+    val offered: Offered,
+    /** No card has been answered since the break. */
+    val away: Boolean,
+    /** The last study day with an answer before today. */
+    val lastStudied: StudiedDay?,
+    /** Whether new words should wait is still to be asked: it changes something today, and has no answer yet. */
+    val askNewWait: Boolean,
+    /** Whether new words should come back is to be asked: they have waited for [AfterBreak.ASK_DAYS]. */
+    val askNewBack: Boolean = false,
+    /** The reviews still to do, those the daily maximum holds back included. */
+    val left: Int = 0,
+) {
+    /** The first study day after the break. */
+    val firstDay: Boolean get() = lastStudied != null && AfterBreak.away(lastStudied.daysAgo.toLong())
+}
+
+/** The review side of [TodayProgress], read together. [lastStudied] is read only after a break. */
+private data class DueToday(val cards: Due, val steps: StepsWaiting, val lastStudied: StudiedDay?, val askNewBack: Boolean)
 
 /** The new side of [TodayProgress]: the new cards counted for today, and whether any are left at all. */
 private data class Fresh(val count: Int, val anyLeft: Boolean)
@@ -121,7 +154,9 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         val scope = StudyScope(s)
         combine(
             db.reviews().observeCountSince(dayStart, day.end(now)),
-            combine(study.observeDue(s, now), study.observeStepsWaiting(s, now), ::DueToday),
+            combine(study.observeDue(s, now), study.observeStepsWaiting(s, now)) { cards, steps ->
+                DueToday(cards, steps, if (cards.onBreak) study.lastStudied(s, now) else null, asksForNewWords(s, cards, now))
+            },
             combine(
                 // Past the day's allowance and one batch of extra cards, the number changes nothing here.
                 db.cards().observeFreshCount(scope, dayStart, limit = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW),
@@ -131,21 +166,43 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
             observeGoalHistory(day),
         ) { reviewed, due, (fresh, anyLeft), introduced, history ->
             val behind = due.cards.behind
-            val available = minOf(fresh, (s.newPerDay - introduced).coerceAtLeast(0))
+            val all = minOf(fresh, (s.newPerDay - introduced).coerceAtLeast(0))
+            val perDay = if (due.cards.fewNew) AfterBreak.few(s.newPerDay, s.dailyGoal) else s.newPerDay
+            val available = if (behind) 0 else minOf(fresh, (perDay - introduced).coerceAtLeast(0))
             TodayProgress(
                 reviewedToday = reviewed,
                 dueNow = due.cards.count,
-                newAvailable = if (behind) 0 else available,
+                newAvailable = available,
                 newToday = introduced,
                 streak = streak(history.met(day, s.dailyGoal), day.date(now)),
-                newPaused = behind && available > 0,
+                // After a break they still wait once the learner has taken the day's on their own.
+                newPaused = behind && (all > 0 || due.cards.onBreak && s.newPerDay > 0 && fresh > 0),
+                newWaiting = all - available,
                 waiting = due.steps.count,
                 nextStepAt = due.steps.nextAt,
                 reviewsHeld = due.cards.held,
-                newBeyond = if (behind) 0 else fresh - available,
+                newBeyond = if (behind) 0 else fresh - all,
+                newMore = if (all > 0) 0 else minOf(fresh, StudyRepository.MORE_NEW),
                 newNoneLeft = !anyLeft,
+                back = if (!due.cards.onBreak) null else BackFromBreak(
+                    offered = due.cards.offered(s.dailyGoal, available),
+                    away = due.cards.away,
+                    lastStudied = due.lastStudied,
+                    askNewWait = s.pauseNewWhenBehind && s.newWaitAfterBreak == null && available > 0 && !behind && !AfterBreak.newWordsBack(s, due.cards.away),
+                    askNewBack = due.askNewBack && all > 0,
+                    left = due.cards.count + due.cards.held,
+                ),
             )
         }
+    }
+
+    /** Whether it is time to ask if new words should come back after a break. */
+    private suspend fun asksForNewWords(s: Settings, due: Due, now: Long): Boolean {
+        if (!due.onBreak || due.away || !due.behind) return false
+        val day = StudyDay(s.dayStartHour)
+        val later = s.newWordsLater?.let { day.dayNumber(now) - day.dayNumber(it) } ?: Long.MAX_VALUE
+        // A clock that was ahead when the learner said "not yet" leaves a day still to come.
+        return minOf(study.daysBack(s, now) ?: 0, if (later < 0) Long.MAX_VALUE else later) >= AfterBreak.ASK_DAYS
     }
 
     /**
@@ -158,14 +215,17 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         flow { emit(CardPace.of(db.reviews().answerTimes(day.startOf(today.minus(PACE_DAYS, DateTimeUnit.DAY)), day.startOf(today)), day)) }
     }.distinctUntilChanged()
 
-    /** The cards of tomorrow as they stand now: those to review, and a day's new ones while any are left ([WidgetDays.later]). */
+    /**
+     * What the app would offer tomorrow as the cards stand now: those to review, and a day's new ones
+     * while any are left ([WidgetDays.later]).
+     */
     fun cardsTomorrow(): Flow<Int> = withDay { s, now ->
         val day = StudyDay(s.dayStartHour)
         val from = day.end(now)
         combine(
             study.observeDue(s, from),
             db.cards().observeFreshCount(StudyScope(s), from, limit = s.newPerDay.coerceAtLeast(0)),
-        ) { due, fresh -> due.count + if (due.behind) 0 else fresh }
+        ) { due, fresh -> due.offered(s.dailyGoal, fresh).cards }
     }.distinctUntilChanged()
 
     /** How many study days before today have a review. */
@@ -248,7 +308,12 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
     }
 
     /** Every word the learner knows, as Progress counts them. */
-    suspend fun wordsKnown(): Int = db.cards().observeLevelProgress(StudyScope(settings.current())).first().sumOf { it.known }
+    suspend fun wordsKnown(): Int = levels().sumOf { it.known }
+
+    /** Every word they have started or marked as known or not sure, which is what Progress counted before 2.0.0. */
+    suspend fun wordsStarted(): Int = levels().sumOf { it.known + it.learning + it.unsure }
+
+    private suspend fun levels() = db.cards().observeLevelProgress(StudyScope(settings.current())).first()
 
     /** The known words reviewed on the study days [from] to [to], both included, and not missed then. */
     suspend fun keptWords(from: LocalDate, to: LocalDate): List<String> {

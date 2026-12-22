@@ -14,7 +14,6 @@ package app.ouilearn.data
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.WordKind
 import app.ouilearn.core.deck.Entry
-import app.ouilearn.core.deck.Region
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.Inflection
@@ -66,7 +65,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
      * listed as its synonyms. As their cards write them, feminine too: « étudiante » for « élève ».
      * The others, « prêter » for « emprunter », are wrong.
      */
-    suspend fun mixedUp(entry: Entry, region: Region): List<String> {
+    suspend fun mixedUp(entry: Entry): List<String> {
         val differences = content.wordDifferences()
         val others = db.entries().getAll(differences.mixedUpWith(entry.id).toList()).map { decodeEntry(it.json) }
         if (others.isEmpty()) return emptyList()
@@ -75,7 +74,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
         val own = meanings(entry)
         val right = entry.synonyms.map { it.term } + sameMeaning(entry)
         return others.filter { other -> other.term in right || meanings(other).any { it in own } }
-            .flatMap { listOf(it.termFor(region)) + it.feminine } - differences.eitherFor(entry.id).toSet()
+            .flatMap { listOf(it.term) + it.feminine } - differences.eitherFor(entry.id).toSet()
     }
 
     /** What tells [entry] apart from the words easily mistaken for it. */
@@ -86,7 +85,7 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
      * answer can say what it means. A word easily mixed up with [card] comes first, then a word of
      * the same kind: « bien » for « bon » is well, not property.
      */
-    suspend fun typedWord(typed: String, card: Entry, region: Region): TypedWord? {
+    suspend fun typedWord(typed: String, card: Entry): TypedWord? {
         val word = AnswerChecker.bareWord(typed)
         // forms.json leaves out a spelling that is only its own headword.
         val spellings = listOf(word, word.replace("oe", "œ"), word.removePrefix("se ").removePrefix("s'")).distinct()
@@ -98,12 +97,12 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
             .sortedWith(
                 compareBy(
                     { differences.between(card.id, it.id) == null },
-                    { AnswerChecker.normalize(it.termFor(region), accents = true) != word },
+                    { AnswerChecker.normalize(it.term, accents = true) != word },
                     { WordKind.of(it) != kind },
                     { ids.indexOf(it.id) },
                 ),
             ).firstOrNull() ?: return null
-        val term = entry.termFor(region)
+        val term = entry.term
         // « situation » is situation: saying so tells the learner nothing.
         val meanings = entry.en.take(TYPED_MEANINGS).filter { meaningKey(it) != meaningKey(term) }
         val difference = differences.between(card.id, entry.id)

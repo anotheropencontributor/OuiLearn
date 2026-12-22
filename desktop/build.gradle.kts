@@ -10,7 +10,7 @@
  */
 
 import org.apache.tools.ant.filters.ReplaceTokens
-import org.gradle.process.CommandLineArgumentProvider
+import org.gradle.process.ExecOperations
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.compose.desktop.application.tasks.AbstractJLinkTask
 import org.jetbrains.compose.desktop.application.tasks.AbstractJPackageTask
@@ -18,6 +18,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.net.URI
 import java.nio.file.FileSystems
 import java.nio.file.Files
+import javax.inject.Inject
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -116,9 +117,14 @@ val mac = System.getProperty("os.name").startsWith("Mac")
 val macGestures = if (mac) listOf("--add-exports=java.desktop/com.apple.eawt.event=ALL-UNNAMED") else emptyList()
 val macGestureTests = if (mac) listOf("--add-opens=java.desktop/com.apple.eawt.event=ALL-UNNAMED") else emptyList()
 
+// The app's screens, decks and database in one test JVM, as in the ui module's tests. An app that a
+// test has closed stays in memory, so a new JVM takes over before they fill it.
+val testHeap = "2g"
+val testClassesPerJvm = 5
+
 tasks.withType<Test>().configureEach {
-    // The app's screens, decks and database in one test JVM, as in the ui module's tests.
-    maxHeapSize = "2g"
+    maxHeapSize = testHeap
+    forkEvery = testClassesPerJvm.toLong()
     jvmArgs(macGestureTests)
     // CI's log is the only place a failure can be read, so it gets the whole cause chain.
     testLogging {
@@ -143,26 +149,45 @@ val runtimeTestImage = tasks.register<Exec>("runtimeTestImage") {
 
 // JUnit run straight on that runtime: a Test task checks its java exists while the build is planned,
 // before runtimeTestImage has made it.
-tasks.register<Exec>("runtimeTest") {
+tasks.register<RuntimeTest>("runtimeTest") {
     description = "Runs the desktop tests on the Java runtime the packages bundle, so a module left out fails here."
     group = "verification"
     val jvmTest = tasks.named<Test>("jvmTest").get()
     dependsOn(runtimeTestImage)
-    executable = runtimeImage.get().file(if (windows) "bin/java.exe" else "bin/java").asFile.path
-    argumentProviders.add(JUnitArguments(macGestureTests, jvmTest.classpath, jvmTest.testClassesDirs))
+    java = runtimeImage.get().file(if (windows) "bin/java.exe" else "bin/java").asFile.path
+    options = listOf("-Xmx$testHeap") + macGestureTests
+    classesPerJvm = testClassesPerJvm
+    classpath.from(jvmTest.classpath)
+    classes.from(jvmTest.testClassesDirs)
 }
 
-class JUnitArguments(
-    @get:Input val options: List<String>,
-    @get:Classpath val classpath: FileCollection,
-    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) val classes: FileCollection,
-) : CommandLineArgumentProvider {
-    override fun asArguments(): List<String> {
+@DisableCachingByDefault(because = "It only runs tests")
+abstract class RuntimeTest : DefaultTask() {
+    @get:Input abstract val java: Property<String>
+    @get:Input abstract val options: ListProperty<String>
+    @get:Input abstract val classesPerJvm: Property<Int>
+    @get:Classpath abstract val classpath: ConfigurableFileCollection
+    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) abstract val classes: ConfigurableFileCollection
+    @get:Inject abstract val execOperations: ExecOperations
+
+    @TaskAction
+    fun run() {
         val tests = classes.files.flatMap { dir ->
             dir.walk().filter { it.name.endsWith("Test.class") && '$' !in it.name }
                 .map { it.relativeTo(dir).path.removeSuffix(".class").replace(File.separatorChar, '.') }
+        }.sorted()
+        if (tests.isEmpty()) throw GradleException("No desktop tests found.")
+        // Every group runs, so one log shows all the failures.
+        val failed = tests.chunked(classesPerJvm.get()).filter { group ->
+            execOperations.exec {
+                executable = java.get()
+                args(options.get() + listOf("-cp", classpath.asPath, "org.junit.runner.JUnitCore") + group)
+                isIgnoreExitValue = true
+            }.exitValue != 0
         }
-        return listOf("-Xmx2g") + options + listOf("-cp", classpath.asPath, "org.junit.runner.JUnitCore") + tests.sorted()
+        if (failed.isNotEmpty()) {
+            throw GradleException("Desktop tests failed on the bundled runtime, in: ${failed.joinToString("; ") { it.joinToString() }}")
+        }
     }
 }
 

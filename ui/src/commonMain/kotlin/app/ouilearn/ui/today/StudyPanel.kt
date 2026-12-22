@@ -57,10 +57,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -70,6 +72,7 @@ import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
@@ -81,9 +84,22 @@ import app.ouilearn.ui.res.celebrate_streak
 import app.ouilearn.ui.res.interval_spoken_minutes
 import app.ouilearn.ui.res.progress_practise
 import app.ouilearn.ui.res.streak_days
-import app.ouilearn.ui.res.today_study_button
 import app.ouilearn.ui.res.today_all_started
+import app.ouilearn.ui.res.today_back_all
+import app.ouilearn.ui.res.today_back_all_short
+import app.ouilearn.ui.res.today_back_last
+import app.ouilearn.ui.res.today_back_left
+import app.ouilearn.ui.res.today_back_line
+import app.ouilearn.ui.res.today_back_max
+import app.ouilearn.ui.res.today_back_more
+import app.ouilearn.ui.res.today_back_new
+import app.ouilearn.ui.res.today_back_new_wait
+import app.ouilearn.ui.res.today_back_start
+import app.ouilearn.ui.res.today_back_study
+import app.ouilearn.ui.res.today_back_title
+import app.ouilearn.ui.res.today_back_today
 import app.ouilearn.ui.res.today_back_tomorrow
+import app.ouilearn.ui.res.today_back_yesterday
 import app.ouilearn.ui.res.today_change
 import app.ouilearn.ui.res.today_choose_more
 import app.ouilearn.ui.res.today_count_of
@@ -103,6 +119,7 @@ import app.ouilearn.ui.res.today_goal_title
 import app.ouilearn.ui.res.today_held
 import app.ouilearn.ui.res.today_keep_studying
 import app.ouilearn.ui.res.today_learn_more
+import app.ouilearn.ui.res.today_learn_new
 import app.ouilearn.ui.res.today_left
 import app.ouilearn.ui.res.today_loading_line
 import app.ouilearn.ui.res.today_loading_title
@@ -114,12 +131,14 @@ import app.ouilearn.ui.res.today_paused_line
 import app.ouilearn.ui.res.today_paused_title
 import app.ouilearn.ui.res.today_ready
 import app.ouilearn.ui.res.today_review_more
+import app.ouilearn.ui.res.today_review_more_short
 import app.ouilearn.ui.res.today_steps_later
 import app.ouilearn.ui.res.today_steps_line
 import app.ouilearn.ui.res.today_steps_note
 import app.ouilearn.ui.res.today_steps_title
 import app.ouilearn.ui.res.today_steps_waiting
 import app.ouilearn.ui.res.today_streak
+import app.ouilearn.ui.res.today_study_button
 import app.ouilearn.ui.res.today_study_new
 import app.ouilearn.ui.res.today_study_reviews
 import app.ouilearn.ui.res.today_study_split
@@ -148,6 +167,9 @@ enum class StudyState {
     /** Cards are ready, and the day's goal is met already. */
     GoalReached,
 
+    /** Cards are ready for a learner back from a break: as many as the daily goal, or all of them. */
+    AfterBreak,
+
     /** Reviews are ready, and new cards wait because there are more than the daily maximum. */
     Paused,
 
@@ -167,6 +189,7 @@ fun studyState(ui: StudyUi): StudyState {
     return when {
         ui.loading -> StudyState.Loading
         today.dueReady + today.newAvailable > 0 -> when {
+            today.back != null -> StudyState.AfterBreak
             today.newPaused -> StudyState.Paused
             today.streak.goalMetToday -> StudyState.GoalReached
             ui.firstDays == 0 -> StudyState.FirstWords
@@ -181,8 +204,12 @@ fun studyState(ui: StudyUi): StudyState {
 
 /** What the buttons of the study panel do. */
 class StudyActions(
-    /** Studies everything ready today. */
+    /** Studies everything ready today, or after a break as many cards as the daily goal. */
     val study: () -> Unit,
+    /** Studies everything ready today, after a break too. */
+    val studyAll: () -> Unit,
+    /** Studies new cards alone: the day's, waiting ones too, or a few past them once those are done. */
+    val studyNew: (more: Boolean) -> Unit,
     /** Opens a few cards past the day's limits. */
     val more: () -> Unit,
     /** Free practice of the words with these IDs. */
@@ -195,17 +222,18 @@ class StudyActions(
 
 /** What the study panel's main button starts from the keyboard with Enter, or null while there is nothing to study. */
 internal fun StudyActions.onEnter(state: StudyState): (() -> Unit)? = when (state) {
-    StudyState.FirstWords, StudyState.Ready, StudyState.GoalReached, StudyState.Paused -> study
+    StudyState.FirstWords, StudyState.Ready, StudyState.GoalReached, StudyState.AfterBreak, StudyState.Paused -> study
     else -> null
 }
 
 /**
  * Studying, first on Today: what is ready, the one filled button of the page, and the day's goal. Once
  * the day is done it turns into a quiet panel ([DonePanel]), with the words still [slipping] unless
- * the page lists them elsewhere. Beside another panel it fills the height it is given ([spread]).
+ * the page lists them elsewhere. Beside another panel it fills the height it is given ([spread]). Its
+ * buttons have [room] to stand side by side in. Without [note] it leaves out the words that a first day can do without.
  */
 @Composable
-internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier = Modifier, spread: Boolean = false, inset: Dp = Spacing.l) {
+internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier = Modifier, spread: Boolean = false, inset: Dp = Spacing.l, room: Dp = 0.dp, note: Boolean = true) {
     if (state == StudyState.Done) {
         DonePanel(ui, slipping, actions, modifier, inset)
         return
@@ -237,6 +265,7 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                 )
                 StudyState.Ready -> Heading(pluralStringResource(Res.plurals.today_ready, total, grouped(total)), readyLine(ui))
                 StudyState.GoalReached -> Heading(stringResource(Res.string.today_goal_title), pluralStringResource(Res.plurals.today_left, total, grouped(total)))
+                StudyState.AfterBreak -> Heading(backTitle(today), backLine(today))
                 StudyState.Paused -> {
                     val most = ui.settings.maxReviewsPerDay
                     Heading(
@@ -261,11 +290,16 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                 )
             }
             Spacer((if (spread) Modifier.weight(1f) else Modifier).heightIn(min = Spacing.l))
-            MainButton(state, today, actions)
+            if (state == StudyState.AfterBreak && today.dueNow + fresh > today.offered.cards) BackButtons(today, actions, room)
+            else SideBySideOrStacked(Modifier.fillMaxWidth(), lead = true) {
+                MainButton(state, today, actions)
+                newCards(state, today)?.let { NewButton(it, actions) }
+            }
             Spacer(Modifier.height(Spacing.l))
             GoalMeter(ui.settings, today, counted = state == StudyState.GoalReached)
             when (state) {
-                StudyState.FirstWords -> Note(stringResource(Res.string.today_first_note))
+                StudyState.FirstWords -> if (note) Note(stringResource(Res.string.today_first_note))
+                StudyState.AfterBreak -> backNote(ui)?.let { Note(it) }
                 StudyState.StepsLeft -> if (!today.more().none) Note(stringResource(Res.string.today_steps_note))
                 StudyState.MaxReached -> if (today.waiting > 0) Note(pluralStringResource(Res.plurals.today_steps_waiting, today.waiting, today.waiting))
                 StudyState.Paused -> TextButton(
@@ -280,6 +314,118 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
             }
         }
     }
+}
+
+/** New cards to study alone: how [many], and whether they are [more] than the day has. */
+internal data class NewCards(val many: Int, val more: Boolean)
+
+/**
+ * What the button beside Study starts, or null where it has no place: the very first day has one thing
+ * to do, without reviews Study itself is the new cards, and a panel with a few more to offer says so
+ * in its own button. Where that offers reviews past the daily maximum, new cards still get theirs.
+ */
+internal fun newCards(state: StudyState, today: TodayProgress): NewCards? = when {
+    state !in WITH_NEW || today.dueReady == 0 && state != StudyState.MaxReached -> null
+    today.newAlone > 0 -> NewCards(today.newAlone, more = false)
+    today.newMore > 0 -> NewCards(today.newMore, more = true)
+    else -> null
+}
+
+private val WITH_NEW = setOf(StudyState.Ready, StudyState.GoalReached, StudyState.AfterBreak, StudyState.Paused, StudyState.MaxReached)
+
+@Composable
+private fun NewButton(cards: NewCards, actions: StudyActions, modifier: Modifier = Modifier) {
+    val said = pluralStringResource(Res.plurals.today_learn_new, cards.many, grouped(cards.many))
+    PaleButton(
+        Icons.Outlined.Add.takeIf { cards.more },
+        pluralStringResource(Res.plurals.today_study_new, cards.many, grouped(cards.many)),
+        { actions.studyNew(cards.more) },
+        modifier,
+        said = said,
+    )
+}
+
+/**
+ * As many cards as the daily goal, everything the day has, or new cards alone. They share a line where
+ * they fit in [room]. Elsewhere the first has a line to itself and the others go under it.
+ */
+@Composable
+private fun BackButtons(today: TodayProgress, actions: StudyActions, room: Dp) {
+    val everything = today.dueNow + today.newAvailable
+    val all = pluralStringResource(if (today.reviewsHeld > 0) Res.plurals.today_back_study else Res.plurals.today_back_all, everything, grouped(everything))
+    val short = stringResource(Res.string.today_back_all_short)
+    val fresh = newCards(StudyState.AfterBreak, today)
+    val start = buttonWidth(studyLabel(StudyState.AfterBreak, today), icon = true)
+    val whole = buttonWidth(all)
+    val new = fresh?.let { buttonWidth(pluralStringResource(Res.plurals.today_study_new, it.many, grouped(it.many)), icon = it.more) }
+    val oneLine = start + whole + Spacing.s + (new?.plus(Spacing.s) ?: 0.dp) <= room
+    val underneath: @Composable () -> Unit = {
+        // The number gives way first where the two don't fit side by side. The title has it too.
+        val label = if (new != null && whole + Spacing.s + new > room && buttonWidth(short) + Spacing.s + new <= room && today.reviewsHeld == 0) short else all
+        PaleButton(null, label, actions.studyAll)
+        fresh?.let { NewButton(it, actions) }
+    }
+    if (oneLine) {
+        SideBySideOrStacked(Modifier.fillMaxWidth(), uneven = true) {
+            MainButton(StudyState.AfterBreak, today, actions)
+            underneath()
+        }
+    } else {
+        MainButton(StudyState.AfterBreak, today, actions)
+        Spacer(Modifier.height(Spacing.s))
+        SideBySideOrStacked(Modifier.fillMaxWidth(), uneven = true, content = underneath)
+    }
+}
+
+/** How wide a button of the panel is with [label] on one line. */
+@Composable
+private fun buttonWidth(label: String, icon: Boolean = false): Dp {
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelLarge
+    val density = LocalDensity.current
+    val text = remember(label, style, density) { with(density) { measurer.measure(label, style, maxLines = 1, softWrap = false).size.width.toDp() } }
+    // The button's own sides, the icon with its gap, and a rounded pixel.
+    return text + Spacing.xl * 2 + (if (icon) 20.dp + Spacing.s else 0.dp) + 1.dp
+}
+
+@Composable
+private fun backTitle(today: TodayProgress): String {
+    if (today.back?.away == true) return stringResource(Res.string.today_back_title)
+    val left = today.dueNow + today.reviewsHeld + today.newAvailable
+    return pluralStringResource(Res.plurals.today_back_left, left, grouped(left))
+}
+
+/** On the first day back what came due meanwhile, and from the first answer on what the learner has done of it. */
+@Composable
+private fun backLine(today: TodayProgress): String {
+    val left = today.dueNow + today.reviewsHeld
+    val before = today.back?.lastStudied
+    val (text, count) = when {
+        today.back?.away == true -> Res.plurals.today_back_line to left
+        today.reviewedToday > 0 || before == null -> Res.plurals.today_back_today to today.reviewedToday
+        else -> (if (before.daysAgo == 1) Res.plurals.today_back_yesterday else Res.plurals.today_back_last) to before.cards
+    }
+    return pluralStringResource(text, count, grouped(count))
+}
+
+/** What keeps cards back after a break, the daily maximum or the wait for new words, or how many of the cards are new. */
+@Composable
+private fun backNote(ui: StudyUi): String? {
+    val today = ui.today
+    val most = ui.settings.maxReviewsPerDay
+    val goal = ui.settings.dailyGoal
+    return listOfNotNull(
+        pluralStringResource(Res.plurals.today_back_max, most, grouped(most)).takeIf { today.reviewsHeld > 0 },
+        when {
+            // The line above counts the reviews that came due, and the button the new cards too.
+            !today.newPaused -> today.newAvailable.takeIf { it > 0 && today.back?.away == true }?.let {
+                pluralStringResource(Res.plurals.today_back_new, it, grouped(it), grouped(today.dueNow + it))
+            }
+            ui.settings.newWaitAfterBreak == true -> pluralStringResource(Res.plurals.today_back_new_wait, goal, grouped(goal))
+            // They wait for the maximum's sake alone, as at any other time.
+            else -> pluralStringResource(Res.plurals.today_paused_line, most, grouped(most))
+        },
+    ).ifEmpty { null }?.joinToString(" ")
 }
 
 /** What is ready and, once the app knows the learner's pace, about how long it takes: "41 to review and 11 new · about 10 minutes". */
@@ -334,15 +480,21 @@ private fun Note(text: String) = Text(text, style = MaterialTheme.typography.bod
  * past the day's limits, or the choice of what to study.
  */
 @Composable
-private fun MainButton(state: StudyState, today: TodayProgress, actions: StudyActions) {
+private fun MainButton(state: StudyState, today: TodayProgress, actions: StudyActions, modifier: Modifier = Modifier) {
     val more = today.more()
     when {
         actions.onEnter(state) != null ->
-            Button(onClick = actions.study, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                ButtonText(Icons.Outlined.PlayArrow, stringResource(if (state == StudyState.GoalReached) Res.string.today_keep_studying else Res.string.today_study_button))
+            Button(onClick = actions.study, shapes = pressShapes(), modifier = modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                ButtonText(Icons.Outlined.PlayArrow, studyLabel(state, today))
             }
         state == StudyState.NoneLeft -> PaleButton(Icons.Outlined.Add, stringResource(Res.string.today_choose_more), actions.chooseWords)
-        more.reviews > 0 -> PaleButton(Icons.Outlined.Add, pluralStringResource(Res.plurals.today_review_more, more.reviews, grouped(more.reviews)), actions.more)
+        // The title above has just counted reviews, so the button can leave the word out. A screen reader says it.
+        more.reviews > 0 -> PaleButton(
+            Icons.Outlined.Add,
+            pluralStringResource(Res.plurals.today_review_more_short, more.reviews, grouped(more.reviews)),
+            actions.more,
+            said = pluralStringResource(Res.plurals.today_review_more, more.reviews, grouped(more.reviews)),
+        )
         more.fresh > 0 -> PaleButton(Icons.Outlined.Add, pluralStringResource(Res.plurals.today_learn_more, more.fresh, grouped(more.fresh)), actions.more)
         // Nothing more to offer: the session itself says when the cards are back, and can bring them forward.
         else -> PaleButton(Icons.Outlined.PlayArrow, stringResource(Res.string.today_study_button), actions.study)
@@ -350,7 +502,22 @@ private fun MainButton(state: StudyState, today: TodayProgress, actions: StudyAc
 }
 
 @Composable
-private fun PaleButton(icon: ImageVector, label: String, onClick: () -> Unit) {
+private fun studyLabel(state: StudyState, today: TodayProgress): String = when (state) {
+    StudyState.GoalReached -> stringResource(Res.string.today_keep_studying)
+    StudyState.AfterBreak -> {
+        val cards = today.offered.cards
+        val label = when {
+            today.back?.away == true -> Res.plurals.today_back_start
+            today.reviewedToday > 0 -> Res.plurals.today_back_more
+            else -> Res.plurals.today_back_study
+        }
+        pluralStringResource(label, cards, grouped(cards))
+    }
+    else -> stringResource(Res.string.today_study_button)
+}
+
+@Composable
+private fun PaleButton(icon: ImageVector?, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, said: String? = null) {
     val colors = MaterialTheme.colorScheme
     FilledTonalButton(
         onClick = onClick,
@@ -360,15 +527,17 @@ private fun PaleButton(icon: ImageVector, label: String, onClick: () -> Unit) {
             contentColor = colors.onPrimaryContainer,
         ),
         border = panelOutline(),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-    ) { ButtonText(icon, label) }
+        modifier = modifier.fillMaxWidth().heightIn(min = 52.dp).then(if (said != null) Modifier.semantics { contentDescription = said } else Modifier),
+    ) { ButtonText(icon, label, if (said != null) Modifier.clearAndSetSemantics {} else Modifier) }
 }
 
 @Composable
-private fun ButtonText(icon: ImageVector, label: String) {
-    Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
-    Spacer(Modifier.width(Spacing.s))
-    Text(label, textAlign = TextAlign.Center)
+private fun ButtonText(icon: ImageVector?, label: String, modifier: Modifier = Modifier) {
+    if (icon != null) {
+        Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
+        Spacer(Modifier.width(Spacing.s))
+    }
+    Text(label, modifier, textAlign = TextAlign.Center)
 }
 
 private val BAR = 6.dp
@@ -492,7 +661,7 @@ private fun WordRows(words: List<SlippingWord>, modifier: Modifier = Modifier, s
             ) {
                 Text(fr(word.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.weight(1f).padding(vertical = Spacing.xs))
                 Text(
-                    word.meaning,
+                    en(word.meaning),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.End,

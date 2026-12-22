@@ -32,6 +32,7 @@ import app.ouilearn.ui.res.listen_to_text
 import app.ouilearn.ui.res.lookup_title
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_progress
+import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
@@ -72,7 +73,8 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<ReadingRoute>() -> Res.string.info_reading_title
         destination.hasRoute<SituationsRoute>() || destination.hasRoute<SituationRoute>() -> Res.string.info_situations_title
         destination.hasRoute<PractiseRoute>() -> Res.string.practice_situations
-        destination.hasRoute<RoutineRoute>() -> Res.string.routine_screen_title
+        destination.hasRoute<RoutineRoute>() || destination.hasRoute<RoutineStepRoute>() || destination.hasRoute<RoutineAddRoute>() ||
+            destination.hasRoute<RoutinePartRoute>() || destination.hasRoute<RoutineShareRoute>() || destination.hasRoute<RoutineGetRoute>() || destination.hasRoute<RoutinesRoute>() -> Res.string.routine_screen_title
         destination.hasRoute<ProgressPartRoute>() -> Res.string.nav_progress
         destination.hasRoute<ShareProgressRoute>() -> Res.string.share_title
         destination.hasRoute<TriageRoute>() -> Res.string.triage_title
@@ -80,6 +82,7 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<LookUpRoute>() -> Res.string.lookup_title
         destination.hasRoute<SearchRoute>() -> Res.string.sidebar_search
         destination.hasRoute<WordsRoute>() -> Res.string.search_words
+        destination.hasRoute<NotesRoute>() || destination.hasRoute<NoteRoute>() -> Res.string.notes_title
         destination.hasRoute<GrammarRoute>() || destination.hasRoute<GrammarPointRoute>() -> Res.string.grammar_title
         else -> null
     }

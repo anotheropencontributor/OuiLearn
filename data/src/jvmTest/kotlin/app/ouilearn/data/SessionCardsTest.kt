@@ -38,6 +38,10 @@ class SessionCardsTest {
     private fun SessionCards.answer(after: CardEntity, rating: Rating = Rating.Good) =
         answered(after, rating, Undo(current!!, after, reviewId = 0))
 
+    /** Marks the word on screen, whose cards are [all]. */
+    private fun SessionCards.mark(flag: Flag, all: List<CardEntity> = listOf(current!!)) =
+        marked(flag, MarkUndo(current!!.entryId, before = all, after = all.map { it.copy(flag = flag) }))
+
     private fun SessionCards.practise(rating: Rating, times: Int = 1) = repeat(times) {
         practised(rating)
         next(0)
@@ -61,6 +65,7 @@ class SessionCardsTest {
         assertEquals("a", session.next(600).id())
         session.answer(review("a"))
         assertEquals(Next.Done, session.next(601))
+        assertEquals(3, session.answered)
     }
 
     @Test
@@ -94,7 +99,7 @@ class SessionCardsTest {
         session.answer(step("a", due = 60), Rating.Again)
         session.next(0)
         assertTrue(session.canUndo)
-        session.takeBack(session.lastAnswer()!!)
+        session.takeBack(session.lastStep()!!)
         assertEquals(before, session.current)
         assertFalse(session.canUndo)
         assertEquals(2, session.left)
@@ -114,7 +119,7 @@ class SessionCardsTest {
         session.answer(step("b", due = 900))
         assertEquals("c", session.next(0).id())
         // Back to « b », while « c » waits in due order.
-        session.takeBack(session.lastAnswer()!!)
+        session.takeBack(session.lastStep()!!)
         session.answer(step("b", due = 50))
         assertEquals("b", session.next(60).id())
     }
@@ -126,19 +131,99 @@ class SessionCardsTest {
             session.next(0)
             session.answer(session.current!!)
         }
-        assertEquals(20, generateSequence { session.lastAnswer() }.count())
+        assertEquals(20, generateSequence { session.lastStep() }.count())
     }
 
     @Test
-    fun aMarkedWordLeavesWithEveryCardAndNothingBeforeItCanBeUndone() {
+    fun aMarkedWordLeavesWithEveryCard() {
         val session = session(review("a"), fresh("b"), review("b", Direction.Production), step("b", due = 100).copy(direction = Direction.Listening), review("c"))
         session.next(0)
         session.answer(review("a"), Rating.Again)
         session.next(0)
-        session.marked("b", Flag.Mastered)
-        assertFalse(session.canUndo)
+        session.mark(Flag.Mastered)
         assertEquals("c", session.next(0).id())
         assertEquals(0, session.left)
+    }
+
+    /** Whatever was done since, a mark taken back leaves the session as it was before it. */
+    @Test
+    fun aMarkTakenBackPutsEveryCardWhereItWas() {
+        for (flag in listOf(Flag.Mastered, Flag.Shaky, Flag.Ignored)) {
+            fun start() = session(
+                step("b", due = 0), review("a"), review("b", Direction.Production), review("c"), step("d", due = 50), step("b", due = 100).copy(direction = Direction.Listening), review("e"),
+            ).also { session ->
+                session.next(0)
+                session.answer(step("b", due = 0), Rating.Again)
+                session.next(0)
+            }
+            val untouched = start()
+            val session = start()
+            assertEquals("b", session.current?.entryId)
+            session.mark(flag, all = listOf(step("b", due = 0), review("b", Direction.Production), step("b", due = 100).copy(direction = Direction.Listening)))
+            assertEquals("a", session.next(0).id())
+            session.answer(review("a"))
+            assertEquals("c", session.next(0).id())
+            session.takeBack(session.lastStep()!!)
+            val mark = session.lastStep()
+            assertTrue(mark is SessionCards.Step.Mark)
+            assertEquals(untouched.current, session.takeBack(mark!!))
+            assertEquals(untouched.left, session.left)
+            assertEquals(untouched.words(new = setOf("b")), session.words(new = setOf("b")))
+            assertTrue(session.canUndo, "the answer before the mark can still go back")
+            // They go on alike, card by card.
+            for (at in listOf(0L, 0L, 0L, 60L, 60L, 200L)) assertEquals(untouched.next(at), session.next(at))
+        }
+    }
+
+    /** A weak card marked Not sure is still due, so the next batch brings it in again, as it was marked. */
+    @Test
+    fun aMarkedWordThatCameBackWithMoreCardsIsThereOnceAfterUndo() {
+        val before = listOf(review("a"), step("a", due = 100).copy(direction = Direction.Listening))
+        val marked = before.map { it.copy(flag = Flag.Shaky) }
+        for (shown in listOf(marked, marked.reversed())) {
+            val session = session(before[0], before[1])
+            session.next(0)
+            session.mark(Flag.Shaky, all = before)
+            assertEquals(Next.Done, session.next(0))
+            session.add(session.newTo(shown + fresh("b")))
+            session.next(200)
+            assertEquals(before[0], session.takeBack(session.lastStep()!!))
+            assertEquals(2, session.left)
+            session.answer(review("a"))
+            assertEquals(before[1], session.next(200).let { (it as Next.Show).card })
+            session.answer(review("a", Direction.Listening))
+            assertEquals("b", session.next(200).id())
+            assertEquals(0, session.left)
+        }
+    }
+
+    /** What the end of a batch counts: an answer was given, whatever was said of the word later. */
+    @Test
+    fun aCardAnsweredAndThenMarkedStillCountsAsDone() {
+        val session = session(review("a"), review("b"))
+        session.next(0)
+        session.answer(step("a", due = 0), Rating.Again)
+        session.next(0)
+        session.mark(Flag.Mastered)
+        assertEquals(1, session.answered)
+        assertEquals(emptySet(), session.words(new = emptySet()).second)
+        session.takeBack(session.lastStep()!!)
+        session.takeBack(session.lastStep()!!)
+        assertEquals(0, session.answered)
+    }
+
+    @Test
+    fun aMarkInPracticeGoesBackToo() {
+        val session = session(review("a"), review("b"), review("b", Direction.Production), practice = true)
+        session.next(0)
+        session.practise(Rating.Good)
+        session.mark(Flag.Ignored, all = listOf(review("b"), review("b", Direction.Production)))
+        assertEquals(SessionCards.Next.Done, session.next(0))
+        assertEquals("b", session.takeBack(session.lastStep()!!).entryId)
+        assertEquals(1, session.left)
+        assertEquals("a", session.takeBack(session.lastStep()!!).entryId)
+        assertEquals(2, session.left)
+        assertNull(session.lastStep())
     }
 
     @Test
@@ -148,7 +233,7 @@ class SessionCardsTest {
             session.next(0)
             session.answer(step("a", due = 0), Rating.Again)
             session.next(0)
-            session.marked("a", flag)
+            session.mark(flag)
             assertEquals(slipped, session.words(new = emptySet()).second, flag.name)
         }
     }
@@ -211,9 +296,9 @@ class SessionCardsTest {
         session.next(0)
         session.practise(Rating.Again)
         assertEquals("b", session.current?.entryId)
-        assertEquals("a", session.takeBackPractised()?.entryId)
+        assertEquals("a", session.takeBack(session.lastStep()!!).entryId)
         assertEquals(2, session.left)
-        assertNull(session.takeBackPractised())
+        assertNull(session.lastStep())
         session.practise(Rating.Good, times = 2)
         assertEquals("c", session.current?.entryId)
         assertEquals(0, session.left)

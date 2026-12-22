@@ -16,7 +16,6 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
-import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
@@ -155,9 +154,9 @@ object SharedWords {
      * word too long for its card, or one with a crude or a vulgar meaning. A word of the [heavy]
      * topics or with a meaning like theirs, or one that means something else without its plural, is a spare one.
      */
-    fun of(entry: Entry, region: Region, heavy: Set<String> = emptySet()): SharedWord? {
-        if (entry.type != EntryType.Word || entry.unlisted || entry.crude.isNotEmpty() || entry.registerFor(region) in HIDDEN || entry.register in HIDDEN) return null
-        val french = withArticle(entry, region)
+    fun of(entry: Entry, heavy: Set<String> = emptySet()): SharedWord? {
+        if (entry.type != EntryType.Word || entry.unlisted || entry.crude.isNotEmpty() || entry.register in HIDDEN) return null
+        val french = withArticle(entry)
         if (french.length > LONGEST || french.any { it == '/' || it == '(' || it == '-' && entry.term.startsWith('-') }) return null
         val meaning = entry.en.firstOrNull().orEmpty()
         val spare = entry.id in heavy || HEAVY_MEANING.containsMatchIn(meaning) || IN_THE_PLURAL.containsMatchIn(meaning)
@@ -165,11 +164,11 @@ object SharedWords {
     }
 
     /** « le voisin », « la neige », « une étincelle »: the article that shows the gender and that almost any noun can take. */
-    private fun withArticle(entry: Entry, region: Region): String {
-        val term = entry.termFor(region)
-        if (Articles.takesDefinite(entry, region)) return Articles.withArticle(entry, region) ?: term
+    private fun withArticle(entry: Entry): String {
+        val term = entry.term
+        if (Articles.takesDefinite(entry)) return Articles.withArticle(entry) ?: term
         if (WordKind.of(entry) != WordKind.Noun || Articles.takesNone(entry)) return term
-        return when (entry.genderFor(region)) {
+        return when (entry.gender) {
             Gender.Masculine -> GenderTrainer.withArticle(term, NounGender.Masculine)
             Gender.Feminine -> GenderTrainer.withArticle(term, NounGender.Feminine)
             Gender.MasculinePlural, Gender.FemininePlural -> "les $term"

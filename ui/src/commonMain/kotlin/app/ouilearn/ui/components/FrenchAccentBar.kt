@@ -12,6 +12,7 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.SuggestionChip
@@ -24,6 +25,9 @@ import androidx.compose.ui.unit.dp
 
 private val FRENCH_ACCENTS = listOf("é", "è", "ê", "à", "â", "ç", "ù", "û", "ô", "î", "ï", "ë", "œ")
 
+/** The keys under a note: the same letters with ü, and the quotation marks. */
+internal val NOTE_LETTERS = FRENCH_ACCENTS + listOf("ü", "«", "»")
+
 /** Inserts [accent] at the current selection/cursor of [value] and advances the cursor after it. */
 fun insertAccent(value: TextFieldValue, accent: String): TextFieldValue {
     val at = value.selection
@@ -31,15 +35,19 @@ fun insertAccent(value: TextFieldValue, accent: String): TextFieldValue {
     return TextFieldValue(text, TextRange(at.min + accent.length))
 }
 
-/** Scrollable row of French accented letters so learners on non-French keyboards don't have to long-press. */
+/**
+ * French accented letters, so learners on non-French keyboards don't have to long-press. The row
+ * scrolls, or goes onto another line with [wrap], since scrolling sideways is awkward with a mouse.
+ */
 @Composable
-fun FrenchAccentBar(onInsert: (String) -> Unit, modifier: Modifier = Modifier) {
-    LazyRow(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        items(FRENCH_ACCENTS) { accent ->
-            SuggestionChip(
-                onClick = { onInsert(accent) },
-                label = { Text(accent) },
-            )
-        }
+fun FrenchAccentBar(onInsert: (String) -> Unit, modifier: Modifier = Modifier, wrap: Boolean = false) {
+    val gaps = Arrangement.spacedBy(6.dp)
+    if (wrap) {
+        FlowRow(modifier, gaps) { FRENCH_ACCENTS.forEach { AccentKey(it, onInsert) } }
+    } else {
+        LazyRow(modifier = modifier, horizontalArrangement = gaps) { items(FRENCH_ACCENTS) { AccentKey(it, onInsert) } }
     }
 }
+
+@Composable
+private fun AccentKey(accent: String, onInsert: (String) -> Unit) = SuggestionChip(onClick = { onInsert(accent) }, label = { Text(accent) })

@@ -22,9 +22,15 @@ fun Launch.Companion.from(intent: Intent?): Launch? {
         Launch.ACTION_GENDER -> Launch.Gender
         Launch.ACTION_SEARCH -> Launch.Search
         Intent.ACTION_PROCESS_TEXT -> Launch.lookUp(text(intent, Intent.EXTRA_PROCESS_TEXT))
-        Intent.ACTION_SEND -> Launch.lookUp(text(intent, Intent.EXTRA_TEXT))
-        else -> null
+        Intent.ACTION_SEND -> Launch.shared(text(intent, Intent.EXTRA_TEXT))
+        else -> if (asksForToday(intent)) Launch.Today else null
     }
+}
+
+private fun asksForToday(intent: Intent): Boolean = try {
+    intent.getBooleanExtra(Launch.EXTRA_TODAY, false)
+} catch (_: RuntimeException) {
+    false
 }
 
 /** Another app's extras can be malformed or hold something other than text: treat that as no text. */

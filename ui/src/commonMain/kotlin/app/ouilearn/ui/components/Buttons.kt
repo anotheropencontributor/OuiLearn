@@ -204,8 +204,15 @@ fun ConnectedChoices(
         val names = choices.map { it.label }
         val style = MaterialTheme.typography.labelLarge
         val allIcons = everyIcon && labelsFit(names, iconNameRoom(maxWidth, choices.size), style, min = style.fontSize)
-        val nameSize = if (allIcons) style.fontSize else sharedLabelSize(names, choiceNameRoom(maxWidth, choices.size), style)
-        val chosenWidth = if (allIcons) CHOSEN_WIDTH_ICONS else CHOSEN_WIDTH
+        val besideIcon = choiceNameRoom(maxWidth, choices.size)
+        // On a small phone with large text a long name needs the icon's room as well.
+        val chosenIcon = allIcons || labelsFit(names, besideIcon, style)
+        val nameSize = when {
+            allIcons -> style.fontSize
+            chosenIcon -> sharedLabelSize(names, besideIcon, style)
+            else -> sharedLabelSize(names, (maxWidth - ButtonGroupDefaults.ConnectedSpaceBetween * (choices.size - 1)) / choices.size - CHOICE_PADDING * 2 - 1.dp, style)
+        }
+        val chosenWidth = if (allIcons) CHOSEN_WIDTH_ICONS else if (chosenIcon) CHOSEN_WIDTH else 1f
         Row(
             horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
             modifier = Modifier.selectableGroup(),
@@ -243,7 +250,7 @@ fun ConnectedChoices(
                 ) {
                     // Where there isn't room for all of them, only the chosen button shows its icon.
                     AnimatedVisibility(
-                        visible = isChosen || allIcons,
+                        visible = allIcons || isChosen && chosenIcon,
                         enter = if (animate) expandHorizontally(motion.fastSpatialSpec()) + fadeIn(motion.fastEffectsSpec()) else EnterTransition.None,
                         exit = if (animate) shrinkHorizontally(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec()) else ExitTransition.None,
                     ) {

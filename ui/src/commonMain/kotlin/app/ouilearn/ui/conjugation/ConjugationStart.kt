@@ -65,9 +65,11 @@ import app.ouilearn.core.conjugation.TenseExample
 import app.ouilearn.core.conjugation.TranslationDirection
 import app.ouilearn.core.conjugation.VerbOfTheDay
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.text.ConjugatedLine
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ConjugationChoices
+import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.EnglishChoice
@@ -96,6 +98,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.components.tenseHelp
 import app.ouilearn.ui.components.tenseLabel
+import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_all_tenses
 import app.ouilearn.ui.res.conj_all_tenses_line
@@ -294,6 +297,10 @@ private fun VerbPanel(written: WrittenVerb, tense: VerbTense, second: VerbTense?
             }
         },
         onListen = { container.speaker.speak(lines.flatten().joinToString(". ") { it.spoken }, settings) },
+        pin = {
+            val forms = shown.mapIndexed { i, one -> (listOf(tenseLabel(one)) + lines[i].map { written.form(one, it).text }).joinToString("\n") }
+            PinButton(verb.infinitive, (listOf(en(verb.gloss)) + forms).joinToString("\n\n"), NotePage(NoteLinkKind.Tense, tense.name))
+        },
         under = {
             if (second == null) {
                 FormLines(lines.first().mapIndexed { i, line -> written.form(tense, line) to VerbOfTheDay.english(verb.gloss, tense, i, EnglishChoice.variant)?.let { en(it) } })
@@ -344,7 +351,7 @@ private fun FormLines(lines: List<Pair<AnnotatedString, String?>>, gap: Dp = 2.d
     val between = with(LocalDensity.current) { Spacing.m.roundToPx() }
     BoxWithConstraints {
         val room = constraints.maxWidth
-        val beside = remember(lines, room, french, english) {
+        val beside = remember(lines, room, french, english, measurer) {
             lines.all { (fr, en) -> en == null || measurer.measure(fr, french, softWrap = false).size.width + between + measurer.measure(en, english, softWrap = false).size.width <= room }
         }
         Column(verticalArrangement = Arrangement.spacedBy(if (beside) gap else Spacing.s)) {

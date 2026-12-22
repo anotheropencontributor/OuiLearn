@@ -97,6 +97,8 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.regional
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.feedback.CardProblem
@@ -175,13 +177,10 @@ class TopicViewModel(
 ) : ViewModel() {
     private val rows = deck.observeTopicEntries(id)
 
-    /** The French of each word as a card shows it, with its article: « une maison », and Québec's « un char ». */
-    private val shownTerms = combine(
-        rows.map { all -> all.map { it.id } }.distinctUntilChanged(),
-        settingsRepo.settings.map { it.region }.distinctUntilChanged(),
-    ) { ids, region ->
+    /** The French of each word as a card shows it, with its article: « une maison ». */
+    private val shownTerms = rows.map { all -> all.map { it.id } }.distinctUntilChanged().map { ids ->
         deckReady.first { it }
-        deck.getAll(ids).mapValues { (_, entry) -> Articles.withArticle(entry, region) ?: entry.shownTerm(region) }
+        deck.getAll(ids).mapValues { (_, entry) -> Articles.withArticle(entry) ?: entry.shownTerm() }
     }.flowOn(Dispatchers.Default)
 
     private val words = combine(rows, shownTerms, study.observeInQueue(), settingsRepo.settings) { rows, terms, inQueue, settings ->
@@ -390,7 +389,7 @@ private fun WordRow(word: TopicWord, onAdd: () -> Unit, onOpen: () -> Unit, modi
             Column(Modifier.weight(1f)) {
                 Text(fr(row.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
                 Text(
-                    en(EnglishChoice.gloss(row.id, row.gloss)),
+                    listOfNotNull(row.regional()?.let { regionLabel(it) }, en(EnglishChoice.gloss(row.id, row.gloss))).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,

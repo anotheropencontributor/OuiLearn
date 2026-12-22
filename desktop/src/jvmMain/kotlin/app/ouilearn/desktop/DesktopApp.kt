@@ -33,10 +33,13 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import app.ouilearn.data.FileKeyValueStore
+import app.ouilearn.data.Settings
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LocalDesktopLanguage
 import app.ouilearn.ui.OuiLearnNavHost
@@ -60,8 +63,9 @@ class DesktopApp(
     version: String,
     val languages: Languages = Languages.stored(folder),
     storeCopy: Boolean = DataFolder.isStoreCopy(),
+    settingsStore: DataStore<Preferences> = DesktopContainer.settingsStore(folder),
 ) {
-    val container = DesktopContainer(folder, version, storeCopy)
+    val container = DesktopContainer(folder, version, storeCopy, settingsStore)
 
     /** The desktop's own choices, which backups leave out: the window's place and the tray. */
     val prefs = FileKeyValueStore(File(folder, "desktop.json").path)
@@ -145,9 +149,21 @@ fun Screens(app: DesktopApp, launch: Launch?, onLaunchHandled: () -> Unit, textS
 fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Unit, textSizeChanges: Int = 0) {
     val settings by services.settingsState.collectAsState()
     val s = settings ?: return
-    OuiLearnTheme(s) {
+    AppLook(s) {
+        CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides services) {
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                OuiLearnNavHost(onboarded = s.onboarded, hapticsOn = s.haptics, launch = launch, onLaunchHandled = onLaunchHandled)
+                TextSizePopup(textSizeChanges, s.uiTextScale, rememberTextSizeStep())
+            }
+        }
+    }
+}
+
+/** The app's theme for [settings], with right-click menus and scrollbars in its colours, light or dark, instead of Swing's grey. */
+@Composable
+fun AppLook(settings: Settings, content: @Composable () -> Unit) {
+    OuiLearnTheme(settings) {
         val colors = MaterialTheme.colorScheme
-        // Right-click menus and scrollbars in the app's colours, light or dark, instead of Swing's grey.
         val menus = remember(colors) {
             DefaultContextMenuRepresentation(
                 backgroundColor = colors.surfaceContainerHigh,
@@ -167,17 +183,7 @@ fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Un
                 hoverColor = colors.onSurfaceVariant.copy(alpha = 0.8f),
             )
         }
-        CompositionLocalProvider(
-            LocalRegion provides s.region,
-            LocalAppServices provides services,
-            LocalContextMenuRepresentation provides menus,
-            LocalScrollbarStyle provides scrollbars,
-        ) {
-            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                OuiLearnNavHost(onboarded = s.onboarded, hapticsOn = s.haptics, launch = launch, onLaunchHandled = onLaunchHandled)
-                TextSizePopup(textSizeChanges, s.uiTextScale, rememberTextSizeStep())
-            }
-        }
+        CompositionLocalProvider(LocalContextMenuRepresentation provides menus, LocalScrollbarStyle provides scrollbars, content = content)
     }
 }
 

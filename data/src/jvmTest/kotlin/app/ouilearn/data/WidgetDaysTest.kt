@@ -27,6 +27,8 @@ class WidgetDaysTest {
     private fun progress(reviewed: Int = 0, due: Int = 0, fresh: Int = 0, beyond: Int = 0, streak: Streak = Streak(0, 0, false)) =
         TodayProgress(reviewedToday = reviewed, dueNow = due, newAvailable = fresh, newToday = 0, streak = streak, newBeyond = beyond)
 
+    private fun due(count: Int) = Due(count, held = 0, behind = false)
+
     @Test
     fun theDaysStartAtTheStudyDaysHour() {
         val starts = WidgetDays.starts(at("2026-12-16T02:30"), dayStartHour = 4, zone = zone)
@@ -34,7 +36,7 @@ class WidgetDaysTest {
         // Half past two at night still belongs to the day before.
         assertEquals(at("2026-12-15T04:00"), starts.first())
         assertEquals(at("2026-12-16T04:00"), starts[1])
-        assertEquals(at("2026-12-21T04:00"), starts.last())
+        assertEquals(at("2026-12-23T04:00"), starts.last())
     }
 
     @Test
@@ -66,7 +68,7 @@ class WidgetDaysTest {
     @Test
     fun aLaterDayStartsWithNothingDone() {
         val settings = Settings(dailyGoal = 20, newPerDay = 10)
-        val day = WidgetDays.later(1, 9L, settings, progress(reviewed = 20, due = 0, fresh = 0, beyond = 400), dueThen = 31)
+        val day = WidgetDays.later(1, 9L, settings, progress(reviewed = 20, due = 0, fresh = 0, beyond = 400), dueThen = due(31))
         assertEquals(31, day.due)
         assertEquals(10, day.fresh)
         assertEquals(0, day.reviewed)
@@ -77,9 +79,9 @@ class WidgetDaysTest {
     @Test
     fun aLaterDayHasOnlyTheNewCardsThatAreLeft() {
         val settings = Settings(newPerDay = 10)
-        assertEquals(3, WidgetDays.later(1, 0L, settings, progress(fresh = 3), dueThen = 0).fresh)
-        assertEquals(0, WidgetDays.later(1, 0L, settings, progress(), dueThen = 0).fresh)
-        assertEquals(0, WidgetDays.later(1, 0L, Settings(newPerDay = 0), progress(beyond = 50), dueThen = 0).fresh)
+        assertEquals(3, WidgetDays.later(1, 0L, settings, progress(fresh = 3), dueThen = due(0)).fresh)
+        assertEquals(0, WidgetDays.later(1, 0L, settings, progress(), dueThen = due(0)).fresh)
+        assertEquals(0, WidgetDays.later(1, 0L, Settings(newPerDay = 0), progress(beyond = 50), dueThen = due(0)).fresh)
     }
 
     @Test
@@ -87,8 +89,8 @@ class WidgetDaysTest {
         val settings = Settings()
         val met = progress(streak = Streak(6, 6, true))
         val open = progress(streak = Streak(6, 6, false))
-        assertEquals(6, WidgetDays.later(1, 0L, settings, met, dueThen = 0).streak)
-        assertEquals(0, WidgetDays.later(2, 0L, settings, met, dueThen = 0).streak)
-        assertEquals(0, WidgetDays.later(1, 0L, settings, open, dueThen = 0).streak)
+        assertEquals(6, WidgetDays.later(1, 0L, settings, met, dueThen = due(0)).streak)
+        assertEquals(0, WidgetDays.later(2, 0L, settings, met, dueThen = due(0)).streak)
+        assertEquals(0, WidgetDays.later(1, 0L, settings, open, dueThen = due(0)).streak)
     }
 }

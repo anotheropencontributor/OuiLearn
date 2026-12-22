@@ -15,6 +15,10 @@ import kotlinx.serialization.Serializable
 
 @Serializable object OnboardingRoute
 @Serializable object TodayRoute
+
+/** Where things went in 2.0.0. It opens over Today once, and [again] from Settings. */
+@Serializable data class MovedRoute(val again: Boolean = false)
+
 @Serializable object BrowseRoute
 
 /** The one search, over words, grammar, lessons, practice, situations, texts, and pages. */
@@ -33,8 +37,11 @@ import kotlinx.serialization.Serializable
 @Serializable object ShareProgressRoute
 @Serializable object SettingsRoute
 
-/** [words], ids joined by commas, makes the session free practice of those words. */
-@Serializable data class StudyRoute(val topic: String? = null, val mode: String = app.ouilearn.data.StudyMode.All.name, val more: Boolean = false, val words: String? = null)
+/**
+ * [words], ids joined by commas, makes the session free practice of those words. After a break a session
+ * holds as many cards as the daily goal at a time, unless it is the [whole] day's.
+ */
+@Serializable data class StudyRoute(val topic: String? = null, val mode: String = app.ouilearn.data.StudyMode.All.name, val more: Boolean = false, val words: String? = null, val whole: Boolean = false)
 
 @Serializable object TopicsRoute
 @Serializable data class TopicRoute(val id: String)
@@ -52,12 +59,24 @@ import kotlinx.serialization.Serializable
 @Serializable data class GenderDrillRoute(val infinite: Boolean = true, val endingsMode: Boolean = false)
 @Serializable object AboutRoute
 @Serializable object RoutineRoute
+
+/** The step of the routine with this [key][app.ouilearn.core.routine.RoutineStep.key]. */
+@Serializable data class RoutineStepRoute(val step: String)
+@Serializable object RoutineAddRoute
+
+/** [part] is the name of a `RoutinePart`: the goals or the reminder. */
+@Serializable data class RoutinePartRoute(val part: String)
+@Serializable object RoutineShareRoute
+
+/** A routine someone sent, from its [code], or first the page to paste the message in. [listed] is one opened from [RoutinesRoute]. */
+@Serializable data class RoutineGetRoute(val code: String? = null, val listed: Boolean = false)
+@Serializable object RoutinesRoute
 @Serializable object PhrasebookRoute
 @Serializable object PractiseRoute
 @Serializable object TriageRoute
 @Serializable data class SituationRoute(val id: String)
 
-/** [lookedAt] is a lesson opened from a question, for its rule: it isn't what Today offers to finish. */
+/** [lookedAt] is a lesson opened from a question or a note, for its rule: it isn't what Today offers to finish. */
 @Serializable data class LessonRoute(val id: String, val lookedAt: Boolean = false)
 
 /** Easier words to pick from a list; with [known], a level whose words all start out ticked. */
@@ -73,5 +92,16 @@ import kotlinx.serialization.Serializable
 @Serializable object ListenRoute
 @Serializable data class EntryRoute(val id: String)
 @Serializable data class GrammarWordRoute(val term: String)
-@Serializable data class EditRoute(val id: String? = null, val term: String? = null)
+/** The form for a card of the learner's own, new or [id]'s. [sentence] opens it at the example, to add one. */
+@Serializable data class EditRoute(val id: String? = null, val term: String? = null, val sentence: Boolean = false)
 @Serializable data class LookUpRoute(val text: String)
+
+/** My notes. */
+@Serializable object NotesRoute
+
+/**
+ * The free note [id], or with a [title] a new one of that name. [pageKind] and [pageId] are the page it was
+ * opened from, a `NotePage`, and [write] puts the cursor in its text.
+ */
+@Serializable
+data class NoteRoute(val id: String, val title: String? = null, val pageKind: String? = null, val pageId: String? = null, val write: Boolean = false)

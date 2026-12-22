@@ -11,6 +11,9 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.window.application
 
 /** The desktop app: one window on the learner's data folder, the same data the Android app keeps. */
@@ -29,11 +32,16 @@ fun main() {
         if (!SingleInstance.askToShow(folder)) application { AlreadyOpenWindow() }
         return
     }
-    val app = DesktopApp(folder, System.getProperty("ouilearn.version") ?: "dev", languages)
-    app.start()
-    application(exitProcessOnExit = false) { OuiLearnWindow(app) }
-    app.notifier.close()
-    app.container.close()
+    val start = DesktopStart(folder, System.getProperty("ouilearn.version") ?: "dev", languages)
+    var app by mutableStateOf(start.open())
+    application(exitProcessOnExit = false) {
+        val opened = app
+        if (opened != null) OuiLearnWindow(opened) else FullDiskWindow(start) { app = it }
+    }
+    app?.apply {
+        notifier.close()
+        container.close()
+    }
     lock.release()
     kotlin.system.exitProcess(0)
 }

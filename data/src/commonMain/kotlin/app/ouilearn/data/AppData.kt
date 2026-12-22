@@ -22,6 +22,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -35,6 +36,9 @@ import kotlinx.coroutines.withTimeoutOrNull
  * What every version of the app keeps about the learner: the database, the settings and the small
  * preference stores, with the repositories over them, and the steps that change all of them at once
  * (start-up, restore, reset). Each platform opens the files where it keeps them and passes them in.
+ *
+ * The database is opened and read as this is made. If that fails, the database is closed again and
+ * making it throws; see [openUnlessFull].
  *
  * @param store opens the named preference store ("triage", "last_activity" and so on).
  * @param beforeLoad runs before progress is first read, for a platform that moves older files in.
@@ -61,6 +65,7 @@ class AppData(
     override val settings = SettingsRepository(settingsStore, writer)
     override val content = ContentRepository(assets)
     override val deck = DeckRepository(database, settings, content, writer)
+    override val drafts = NoteDrafts(deck.notes, scope)
     override val study = StudyRepository(database, writer)
     override val stats = StatsRepository(database, settings)
     override val triageHistory = TriageHistory(store(TRIAGE))
@@ -75,9 +80,20 @@ class AppData(
     init {
         // Read once here, before the routine follows it, so every screen has progress from its
         // first frame and the routine never sees an empty day that then fills up.
-        runBlockingIo {
-            beforeLoad()
-            progress.load()
+        try {
+            runBlockingIo {
+                beforeLoad()
+                progress.load()
+            }
+        } catch (e: Exception) {
+            // Nothing else has read the database yet, so it can close, and be opened again later.
+            scope.cancel()
+            try {
+                database.close()
+            } catch (closing: Exception) {
+                e.addSuppressed(closing)
+            }
+            throw e
         }
     }
 
@@ -88,16 +104,22 @@ class AppData(
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val deckReady = MutableStateFlow(false)
     override val routine = RoutineTracker(database, settings, activityProgress, lessonProgress, scope, log)
+    override val routines = Routines(settings, activityProgress)
+    private val breaks = BreakTracker(StudyRepository(database), settings, scope, log)
     override val share = ShareRepository(stats, settings, lessonProgress, activityProgress, content)
     override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
 
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */
     val ids = IdUpdater(database, settings, progress, triageHistory, lastActivity, readingPositions, content::idChanges)
 
+    /** Copies progress to words that have had a card of their own since 2.0.0; see [CardSplitter]. */
+    private val splitter = CardSplitter(database, settings, progress, content::idChanges)
+
     /**
      * Moves progress to renamed IDs, then installs or updates the bundled decks. Either can fail
      * without keeping the app from opening; both run again on the next start. Progress moves first,
-     * so a deck update finds it where the new content is. After a deck update that failed, on a full
+     * so a deck update finds it where the new content is. What was learnt on a shared card is copied
+     * after, to the cards the update brings. After a deck update that failed, on a full
      * disk say, the learner studies the cards already there.
      */
     fun start(): Job = scope.launch {
@@ -114,6 +136,12 @@ class AppData(
             log("Could not install the decks", e)
             if (!hasCards()) return@launch
             emptyList()
+        }
+        try {
+            splitter.run()
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            log("Could not copy progress to the cards that were split", e)
         }
         deckReady.value = true
         try {
@@ -149,6 +177,13 @@ class AppData(
         val notesKept = backups.import(source, password)
         // A backup from an older version can use IDs that have been renamed since.
         ids.update()
+        // One from before 2.0.0 has two words on one card. Left to the next start if it fails.
+        try {
+            splitter.run()
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            log("Could not copy progress to the cards that were split", e)
+        }
         addPassedLessonSentences()
         // A backup made before the days the goal was met were kept has them worked out from its reviews.
         // The backup is in by now, so a failure here only leaves that to the next start.
@@ -204,7 +239,9 @@ class AppData(
      */
     suspend fun finish() {
         withTimeoutOrNull(FINISH_WAIT_MILLIS) {
+            // First, as it tries again what waited for room. Until that is saved, a note would wait in vain.
             progress.flush()
+            if (!unsaved.value) drafts.flush()
             try {
                 database.copyLog()
             } catch (e: Exception) {

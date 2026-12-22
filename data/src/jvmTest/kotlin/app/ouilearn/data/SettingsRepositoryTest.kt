@@ -146,6 +146,12 @@ class SettingsRepositoryTest {
             trainerResults = mapOf(Trainer.Conjugation to TrainerResult(8, 10, 20444)),
             todayTiles = listOf("Topics", "Gender"),
             firstDays = false,
+            movedSeen = false,
+            newWaitAfterBreak = false,
+            afterBreak = 1_766_000_000_000,
+            newWordsBack = 1_766_000_000_000,
+            newWordsLater = 1_767_000_000_000,
+            notesTileOffered = true,
             keyHints = false,
             tabsFollowTextSize = false,
             studyOverviewFolded = true,
@@ -182,6 +188,7 @@ class SettingsRepositoryTest {
             decks = setOf("core"),
             topics = setOf("food", "people"),
             routine = Routine(enabled = true, items = listOf(RoutineItem(RoutineKind.LeOuLa, 15)), days = setOf(1, 3)),
+            savedRoutines = listOf(Routine(name = "Before", items = listOf(RoutineItem(RoutineKind.NamedText, of = "candide", again = true)))),
         )
         fun fields(s: Settings) = Settings::class.java.declaredFields
             .filter { !java.lang.reflect.Modifier.isStatic(it.modifiers) }
@@ -219,6 +226,9 @@ class SettingsRepositoryTest {
         // A backup from before the setting is from someone who studied without it.
         assertEquals(false, read.genderWhenTyping)
         assertEquals(false, read.firstDays)
+        // And from someone who hasn't been told what moved since.
+        assertEquals(false, read.movedSeen)
+        assertEquals("asked, not decided", null, read.newWaitAfterBreak)
         settings.reset()
     }
 

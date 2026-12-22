@@ -18,13 +18,19 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.ShareSpan
 import app.ouilearn.data.StudyDay
@@ -67,6 +73,13 @@ class ProgressTest {
         d.lessonProgress.record(d.content.lessons().lessons.first().id, LessonScore(10, 10))
     }
 
+    /** The daily goal met on each of the [days] before today. */
+    private fun meetTheGoal(app: DesktopApp, days: Int) = runBlocking {
+        val d = app.container
+        val today = StudyDay(d.settings.current().dayStartHour).dayNumber(System.currentTimeMillis())
+        for (ago in 1..days) d.activityProgress.recordGoalMet(today - ago)
+    }
+
     @Test
     fun progressLeadsWithWordsKnownAndKeepsTheRestOneTapDown() = withApp { app ->
         learn(app)
@@ -85,9 +98,127 @@ class ProgressTest {
             click("Back")
             click("Lessons and reading")
             waitFor("Stars and points")
+        }
+    }
+
+    @Test
+    fun aRoutineOfFlashcardsShowsTheStreakOfTheGoalAndTakesAnotherStep() = withApp { app ->
+        learn(app)
+        meetTheGoal(app, days = 3)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            waitFor("Your routine")
+            waitFor("3 days in a row")
+            // The words known come first, the routine second, and the week isn't there twice.
+            assertTrue(top("French words known") < top("Your routine"))
+            assertTrue(top("Your routine") < top("Calendar and reviews"))
+            assertTrue(!shows("This week"))
+            // The goal's streak stands on the card, so the row under it doesn't say it again.
+            assertTrue(!shows("goal met", substring = true))
+            click("Calendar and reviews")
+            // The same number there, for the streak and the best one.
+            waitUntil(timeoutMillis = 10_000) { onAllNodes(hasText("3")).fetchSemanticsNodes().size >= 2 }
             click("Back")
-            click("Your routine")
-            waitFor("Flashcard reviews")
+            click("Add a step")
+            click("Any lessons")
+            waitFor("A step in your routine")
+            click("Back")
+            waitUntil(timeoutMillis = 10_000) { !shows("Add a step") }
+            assertEquals(listOf(RoutineKind.Reviews, RoutineKind.Lessons), runBlocking { app.container.settings.current() }.routine.items.map { it.kind })
+            // Now the two streaks differ, and each has its own place.
+            waitFor("goal met 3 days in a row", substring = true)
+            assertTrue(!shows("3 days in a row"))
+            click("Edit routine")
+            waitFor("Show my routine")
+        }
+    }
+
+    @Test
+    fun restDaysDoNotShortenTheStreakOfARoutineOfFlashcards() = withApp { app ->
+        learn(app)
+        val d = app.container
+        runBlocking {
+            val today = StudyDay(d.settings.current().dayStartHour).dayNumber(System.currentTimeMillis())
+            // Every second day for a week, today among them, and none of the days between.
+            val done = (2..6 step 2).map { today - it }
+            val saved = d.activityProgress.export()
+            d.activityProgress.replace(saved.copy(goalDays = done, routineDays = done, restDays = done.map { it + 1 }, restDaysThrough = today - 1))
+            d.activityProgress.load()
+            val days = (listOf(today) + done).map { Routine.isoDayOf(it) }.toSet()
+            d.settings.update { it.copy(routine = Routine(days = days), dailyGoal = 200) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            waitFor("3 days in a row")
+            waitFor("Add a step")
+            // The same routine on every day from now on: what was a rest day stays one.
+            runBlocking { d.settings.update { it.copy(routine = Routine()) } }
+            waitForIdle()
+            waitFor("3 days in a row")
+        }
+    }
+
+    @Test
+    fun aRoutineThatIsOffLeavesTheWeekAndAWayBack() = withApp { app ->
+        learn(app)
+        meetTheGoal(app, days = 2)
+        runBlocking { app.container.settings.update { it.copy(routine = it.routine.copy(enabled = false)) } }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            waitFor("This week")
+            assertTrue(!shows("Your routine"))
+            click("Set up a routine")
+            waitFor("Show my routine")
+        }
+    }
+
+    @Test
+    fun theRoutineIsWholeOnASmallPhoneInFrenchAndLeadsTheSecondColumn() = withApp { app ->
+        learn(app)
+        runBlocking {
+            app.container.settings.update {
+                val items = listOf(RoutineItem(RoutineKind.Reviews, it.dailyGoal), RoutineItem(RoutineKind.Conjugation, 10, "PasseCompose"), RoutineItem(RoutineKind.Lessons, 1))
+                it.copy(routine = Routine(items = items, name = "Mes soirs"))
+            }
+        }
+        for (language in listOf(AppLanguage.French, AppLanguage.QuebecFrench)) {
+            app.languages.setLanguage(language)
+            runDesktopComposeUiTest(width = 360, height = 800) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                click("Progrès")
+                waitFor("Mes soirs")
+                val lessons = hasText("Leçons") and hasText("sur 1", substring = true) and hasClickAction()
+                waitUntil(timeoutMillis = 10_000) { onAllNodes(lessons).fetchSemanticsNodes().isNotEmpty() }
+                val last = onAllNodes(lessons).onFirst().fetchSemanticsNode().boundsInRoot
+                assertTrue(last.height >= 48f, last.toString())
+                assertTrue(last.bottom < top("Aujourd’hui"), "$language: $last")
+            }
+        }
+        app.languages.setLanguage(AppLanguage.English)
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            waitFor("Mes soirs")
+            val known = onNodeWithText("French words known").fetchSemanticsNode().boundsInRoot
+            val routine = onNodeWithText("Mes soirs").fetchSemanticsNode().boundsInRoot
+            assertTrue(routine.left > known.right)
+            assertTrue(routine.top < known.bottom)
+            // The step and the panel with each level's lessons, which only a wide window has.
+            onAllNodes(hasText("Lessons") and hasClickAction()).assertCountEquals(2).onLast().performSemanticsAction(SemanticsActions.OnClick)
+            waitFor("Next lesson")
+        }
+    }
+
+    @Test
+    fun theRoutineIsInTheFirstListOfSettings() = withApp { app ->
+        for (width in listOf(412, 1280)) runDesktopComposeUiTest(width = width, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            waitFor("Show my routine")
         }
     }
 
@@ -211,8 +342,13 @@ class ProgressTest {
 
     private fun DesktopComposeUiTest.picture(): String = descriptions().single { it.startsWith("My ") }
 
-    private fun DesktopComposeUiTest.waitFor(text: String) =
-        waitUntil("“$text” shows", 30_000) { onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty() }
+    private fun DesktopComposeUiTest.waitFor(text: String, substring: Boolean = false) = waitUntil("“$text” shows", 30_000) { shows(text, substring) }
+
+    private fun DesktopComposeUiTest.shows(text: String, substring: Boolean = false): Boolean =
+        onAllNodes(hasText(text, substring) or hasContentDescription(text, substring)).fetchSemanticsNodes().isNotEmpty()
+
+    private fun DesktopComposeUiTest.top(text: String): Float =
+        onAllNodes(hasText(text) or hasContentDescription(text)).onFirst().fetchSemanticsNode().boundsInRoot.top
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction()
@@ -224,7 +360,7 @@ class ProgressTest {
     private fun withApp(test: (DesktopApp) -> Unit) {
         // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
         // test runs its composition off the Swing thread.
-        Dispatchers.setMain(Dispatchers.Unconfined)
+        Dispatchers.setMain(InPlace)
         val before = Locale.getDefault()
         val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
         try {

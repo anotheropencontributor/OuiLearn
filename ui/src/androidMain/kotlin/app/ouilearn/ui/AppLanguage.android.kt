@@ -101,6 +101,19 @@ fun AppLanguage.Companion.applyDefault(context: Context, config: Configuration) 
 fun AppLanguage.Companion.wrap(base: Context): Context = withEnglishSpelling(base, withLanguage(base))
 
 /**
+ * [app] in the language chosen now, for what shows outside the app's own pages: the widget, the
+ * reminders, and the shortcuts. The application's context keeps the language it started in, and
+ * nothing starts it again when another one is picked.
+ */
+fun AppLanguage.Companion.now(app: Context): Context {
+    val chosen = current(app)
+    val locales = if (chosen == AppLanguage.System) systemLocales(app) else LocaleList.forLanguageTags(chosen.tag)
+    val locale = frenchLocale(locales) ?: Locale.forLanguageTag("en-" + EnglishChoice.shown(EnglishChoice.stored(app)).country)
+    Locale.setDefault(locale)
+    return app.createConfigurationContext(onlyLanguage(locale))
+}
+
+/**
  * The French the interface is in on a phone with [locales], or null when it is in English. As Android
  * does for the words, this takes the first language OuiLearn has, and English when it has none. Dates,
  * digits, and the page's direction are then English too, not Arabic ones around English words.

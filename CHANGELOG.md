@@ -61,7 +61,7 @@ If something is wrong, use the report button on the card, lesson, or text, or [o
 
 - Setup is shorter: the language, your level, and a first word to learn, then how much to study a day. **Skip** is on every page until the word is learned, and **I have a backup** brings back your progress straight away. A short tour follows, with **Skip** on its pages, and stays in Settings, under **Help and about**.
 - If you used OuiLearn before, a page called **A few things have moved** shows once and says where to find what changed place.
-- On Android, the screen no longer flashes black the first time you change the app's language.
+- On Android, the screen no longer flashes black the first time you change the app's language. The widget, the reminders, and the shortcuts under the app's icon change language with it.
 
 ### Today
 

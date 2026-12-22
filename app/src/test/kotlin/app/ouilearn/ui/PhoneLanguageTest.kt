@@ -12,8 +12,10 @@
 package app.ouilearn.ui
 
 import android.app.Application
+import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
 import android.os.LocaleList
 import android.os.Looper
 import android.view.View
@@ -90,6 +92,32 @@ class PhoneLanguageTest {
         app.getSharedPreferences("app_language", Context.MODE_PRIVATE).edit().putString("tag", "fr-CA").commit()
         AppLanguage.applyDefault(app, Configuration(app.resources.configuration))
         assertEquals("fr-CA", Locale.getDefault().toLanguageTag())
+    }
+
+    /**
+     * The widget, the reminders, and the shortcuts take their words from the application, which
+     * stays in the language it started in until Android closes it.
+     */
+    @Test
+    @Config(sdk = [26, 36])
+    fun theApplicationSpeaksTheLanguagePickedSinceItStarted() {
+        RuntimeEnvironment.setQualifiers("en-rGB")
+        val app = AppLanguage.wrap(RuntimeEnvironment.getApplication())
+        fun words() = AppLanguage.now(app).resources.configuration.locales.get(0).toLanguageTag() to Locale.getDefault().toLanguageTag()
+        assertEquals("en-GB" to "en-GB", words())
+        pick("fr-CA")
+        assertEquals("fr-CA" to "fr-CA", words())
+        pick("")
+        assertEquals("en-GB" to "en-GB", words())
+    }
+
+    private fun pick(tag: String) {
+        val app = RuntimeEnvironment.getApplication()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            app.getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags(tag)
+        } else {
+            app.getSharedPreferences("app_language", Context.MODE_PRIVATE).edit().putString("tag", tag).commit()
+        }
     }
 
     /** The activity's configuration still says English after French is picked, until the app is opened again. */

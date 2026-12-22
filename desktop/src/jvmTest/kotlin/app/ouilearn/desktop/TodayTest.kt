@@ -388,6 +388,20 @@ class TodayTest {
         }
     }
 
+    /** With large text in a low window, the tiles beside the text once ran over the line above them. */
+    @Test
+    fun largeTextKeepsTheFirstTilesUnderTheirHeading() = withApp({
+        it.copy(startLevel = Level.A1, uiTextScale = 1.4f, todayTiles = listOf("ShortText", "Gender", "Topics", "Conjugation", "Mistakes", "EasierWords", "Notes"))
+    }) { app ->
+        runDesktopComposeUiTest(width = 1024, height = 600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("When you have a minute")
+            waitForIdle()
+            fun box(name: String) = onAllNodes(hasText(name) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+            assertTrue(box("Le or la?").top >= box("Edit").bottom, "${box("Le or la?")} ${box("Edit")}")
+        }
+    }
+
     @Test
     fun aStepAddedToTheRoutineTakesThePlaceOfNextForYou() = withApp({ it.copy(firstDays = false, startLevel = Level.A2) }) { app ->
         runDesktopComposeUiTest(width = 412, height = 851) {

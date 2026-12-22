@@ -447,8 +447,9 @@ internal fun TodayScreen(
                                         onOpen = onOpen,
                                     ) { modifier ->
                                         val apart = TodayTile.ShortText.takeIf { open != null }
-                                        // Beside the text the tiles end where it does.
-                                        if (alongside) tileBoard(shown, modifier.heightIn(max = highestTile * (shown.size / 2)).fillMaxHeight(), 2, half, LOWEST_TILE, apart)
+                                        // Beside the text the tiles end where it does. Large text can need more than their usual height.
+                                        val highest = if (largeText()) Dp.Unspecified else highestTile * (shown.size / 2)
+                                        if (alongside) tileBoard(shown, modifier.heightIn(max = highest).fillMaxHeight(), 2, half, LOWEST_TILE, apart)
                                         else {
                                             val rows = (shown.size + 3) / 4
                                             val height = if (layout == TodayLayout.Wide) minOf(left / rows, windowHeight / 4, HIGHEST_ON_A_COMPUTER) else LOWEST_TILE

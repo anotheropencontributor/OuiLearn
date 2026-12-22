@@ -124,6 +124,10 @@
         <item quantity="one">Review %1$d more</item>
         <item quantity="other">Review %1$d more</item>
     </plurals>
+    <plurals name="today_review_more_short">
+        <item quantity="one">Review %1$d more</item>
+        <item quantity="other">Review %1$d more</item>
+    </plurals>
     <plurals name="today_learn_more">
         <item quantity="one">Learn %1$d more</item>
         <item quantity="other">Learn %1$d more</item>

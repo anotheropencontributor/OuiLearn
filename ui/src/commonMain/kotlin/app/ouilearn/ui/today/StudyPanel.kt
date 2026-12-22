@@ -130,6 +130,7 @@ import app.ouilearn.ui.res.today_paused_line
 import app.ouilearn.ui.res.today_paused_title
 import app.ouilearn.ui.res.today_ready
 import app.ouilearn.ui.res.today_review_more
+import app.ouilearn.ui.res.today_review_more_short
 import app.ouilearn.ui.res.today_steps_later
 import app.ouilearn.ui.res.today_steps_line
 import app.ouilearn.ui.res.today_steps_note
@@ -486,7 +487,13 @@ private fun MainButton(state: StudyState, today: TodayProgress, actions: StudyAc
                 ButtonText(Icons.Outlined.PlayArrow, studyLabel(state, today))
             }
         state == StudyState.NoneLeft -> PaleButton(Icons.Outlined.Add, stringResource(Res.string.today_choose_more), actions.chooseWords)
-        more.reviews > 0 -> PaleButton(Icons.Outlined.Add, pluralStringResource(Res.plurals.today_review_more, more.reviews, grouped(more.reviews)), actions.more)
+        // The title above has just counted reviews, so the button can leave the word out. A screen reader says it.
+        more.reviews > 0 -> PaleButton(
+            Icons.Outlined.Add,
+            pluralStringResource(Res.plurals.today_review_more_short, more.reviews, grouped(more.reviews)),
+            actions.more,
+            said = pluralStringResource(Res.plurals.today_review_more, more.reviews, grouped(more.reviews)),
+        )
         more.fresh > 0 -> PaleButton(Icons.Outlined.Add, pluralStringResource(Res.plurals.today_learn_more, more.fresh, grouped(more.fresh)), actions.more)
         // Nothing more to offer: the session itself says when the cards are back, and can bring them forward.
         else -> PaleButton(Icons.Outlined.PlayArrow, stringResource(Res.string.today_study_button), actions.study)

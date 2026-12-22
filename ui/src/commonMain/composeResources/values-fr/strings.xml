@@ -144,6 +144,11 @@
         <item quantity="many">Encore %1$d révisions</item>
         <item quantity="other">Encore %1$d révisions</item>
     </plurals>
+    <plurals name="today_review_more_short">
+        <item quantity="one">Encore %1$d</item>
+        <item quantity="many">Encore %1$d</item>
+        <item quantity="other">Encore %1$d</item>
+    </plurals>
     <plurals name="today_learn_more">
         <item quantity="one">%1$d mot de plus</item>
         <item quantity="many">%1$d mots de plus</item>

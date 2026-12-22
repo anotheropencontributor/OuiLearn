@@ -1977,11 +1977,6 @@
     <!-- Routine (Progress) -->
     <string name="routine_title">Your routine</string>
     <string name="routine_edit">Edit routine</string>
-    <plurals name="routine_today_progress">
-        <item quantity="one">%1$d of %2$d done today</item>
-        <item quantity="other">%1$d of %2$d done today</item>
-    </plurals>
-    <string name="routine_done_today">Routine done for today</string>
     <string name="routine_rest_day">Rest day. Your routine days: %1$s.</string>
     <string name="routine_setup_title">Plan your practice</string>
     <string name="routine_setup_action">Set up a routine</string>
@@ -2018,6 +2013,25 @@
     <string name="routine_days_hint">On other days the routine rests, and your routine streak carries on.</string>
     <string name="routine_items">Every routine day</string>
     <string name="routine_add_step">Add a step</string>
+    <string name="routine_cards_daily">Flashcards every day</string>
+    <string name="routine_cards_on">Flashcards: %1$s</string>
+    <string name="routine_empty">No steps yet</string>
+    <plurals name="routine_steps_progress">
+        <item quantity="one">%1$d of %2$d done</item>
+        <item quantity="other">%1$d of %2$d done</item>
+    </plurals>
+    <plurals name="routine_steps_done">
+        <item quantity="one">%1$d step done</item>
+        <item quantity="other">%1$d steps done</item>
+    </plurals>
+    <plurals name="routine_run">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+    <string name="routine_nothing_today">Nothing today</string>
+    <string name="routine_cards_today">Flashcards today</string>
+    <string name="routine_next_on">%1$s on %2$s</string>
+    <string name="routine_finished">Every step is finished</string>
     <string name="routine_step_cards">Flashcards</string>
     <string name="routine_add_goal">Add a goal</string>
     <string name="routine_remove">Remove %1$s</string>

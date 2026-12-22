@@ -280,6 +280,22 @@ class TodayTest {
         }
     }
 
+    @Test
+    fun aStepAddedToTheRoutineTakesThePlaceOfNextForYou() = withApp({ it.copy(firstDays = false, startLevel = Level.A2) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 851) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Flashcards every day")
+            waitFor("Something else")
+            assertTrue(scrollRoom() < 12f, "the page still fits a phone with the routine on it")
+            click("Add a step")
+            click("Conjugation, right answers")
+            waitFor("0 of 1 done")
+            assertFalse(shows("Something else"))
+            click("Start")
+            waitUntil(timeoutMillis = 30_000) { !shows("0 of 1 done") }
+        }
+    }
+
     /** Whatever the window, everything on the page can be scrolled clear of the tabs. */
     @Test
     fun nothingStaysUnderTheTabs() = withApp({ it.copy(firstDays = false) }) { app ->

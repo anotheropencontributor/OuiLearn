@@ -18,6 +18,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.ActivityTotals
@@ -219,6 +220,11 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     }
 
     /** Saves [tiles] as the learner's own, in that order. */
+    /** Puts a step of [kind] at the end of the routine. */
+    fun addStep(kind: RoutineKind) {
+        viewModelScope.launch { data.settings.update { it.copy(routine = it.routine.plus(kind)) } }
+    }
+
     fun saveTiles(tiles: List<TodayTile>) = keepTiles { TodayTiles.saved(tiles, it) }
 
     /** Puts back the tiles as they were [saved]. */

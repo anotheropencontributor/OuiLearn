@@ -79,13 +79,15 @@ Today answers three questions in order: what to study, what to do after that, an
 
 **Next for you** names one thing, not a list, so nobody has to choose before they start. An unfinished text or lesson comes first, then the lesson or text that fits. **Something else** offers three others, and the one picked stays until the study day ends. Something that has been read or done leaves the page at once.
 
+**Your routine** stands right under the cards, for everyone, since a plan nobody sees isn't followed. Until it has steps of its own, one line says that it is only flashcards, with **Add** beside it. Steps left today take the place of **Next for you**: the learner has already chosen what comes next. Only a question the app has to ask goes before them.
+
 The practice tiles are the learner's to arrange, since they know best which exercises they come back to. A tile held for a moment, or **Edit**, lets them be dragged, taken off, or added. The same is possible with a keyboard and a screen reader. Until a learner changes them, the tiles follow their level.
 
 A new learner sees less. For the first six study days, or until they have done ten things, a very short text, **Le or la?**, and Topics stand in place of the tiles. A phone with room for them adds Conjugation, and a small one shows only the first two. If **Next for you** is a text already, a phone offers Expressions instead of a second one. A wide window has room for more of the text, and from the second day it lists the learner's words so far.
 
 Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, so the end of the day's cards is never a closed door.
 
-The page fits on a phone of regular size without scrolling. To leave room for that, a phone puts the words **Next for you** in the panel's first line and leaves out the line about the text or lesson. On a small phone or with large text the page scrolls, and a fade at the bottom shows that there is more.
+The page fits on a phone of regular size without scrolling. To leave room for that and for the routine, a phone puts the words **Next for you** in the panel's first line and leaves out the line about the text or lesson. On a small phone or with large text the page scrolls, and a fade at the bottom shows that there is more.
 
 ### Topic focus
 

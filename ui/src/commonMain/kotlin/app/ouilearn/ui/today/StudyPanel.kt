@@ -229,10 +229,10 @@ internal fun StudyActions.onEnter(state: StudyState): (() -> Unit)? = when (stat
  * Studying, first on Today: what is ready, the one filled button of the page, and the day's goal. Once
  * the day is done it turns into a quiet panel ([DonePanel]), with the words still [slipping] unless
  * the page lists them elsewhere. Beside another panel it fills the height it is given ([spread]). Its
- * buttons have [room] to stand side by side in.
+ * buttons have [room] to stand side by side in. Without [note] it leaves out the words that a first day can do without.
  */
 @Composable
-internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier = Modifier, spread: Boolean = false, inset: Dp = Spacing.l, room: Dp = 0.dp) {
+internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier = Modifier, spread: Boolean = false, inset: Dp = Spacing.l, room: Dp = 0.dp, note: Boolean = true) {
     if (state == StudyState.Done) {
         DonePanel(ui, slipping, actions, modifier, inset)
         return
@@ -297,7 +297,7 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
             Spacer(Modifier.height(Spacing.l))
             GoalMeter(ui.settings, today, counted = state == StudyState.GoalReached)
             when (state) {
-                StudyState.FirstWords -> Note(stringResource(Res.string.today_first_note))
+                StudyState.FirstWords -> if (note) Note(stringResource(Res.string.today_first_note))
                 StudyState.AfterBreak -> backNote(ui)?.let { Note(it) }
                 StudyState.StepsLeft -> if (!today.more().none) Note(stringResource(Res.string.today_steps_note))
                 StudyState.MaxReached -> if (today.waiting > 0) Note(pluralStringResource(Res.plurals.today_steps_waiting, today.waiting, today.waiting))

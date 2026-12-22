@@ -296,6 +296,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             onOpen = { nav.open(it) },
             onLearn = { showLearn(it) },
             onSettings = { nav.openSettings(it.name) },
+            onRoutineStep = ::openStep,
         )
         is MovedRoute -> swipe(true) {
             MovedPage(

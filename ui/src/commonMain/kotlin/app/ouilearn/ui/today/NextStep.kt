@@ -422,7 +422,7 @@ internal fun NextPanel(
                     maxLines = if (short && !large) 1 else Int.MAX_VALUE,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(Spacing.s))
+                Spacer(Modifier.height(if (short) Spacing.xs else Spacing.s))
             }
             Text(text.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             text.line?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
@@ -438,7 +438,7 @@ internal fun NextPanel(
                     if (lines > 0) Quote(wholeWords(quoteFrom(reading, lines, whole = lines > 1), lines, maxWidth), lines)
                 }
             } else if (headed) Spacer(Modifier.weight(1f))
-            Spacer(Modifier.height(Spacing.m))
+            Spacer(Modifier.height(if (short) Spacing.s else Spacing.m))
             // On a narrow phone both buttons still go on one line, with less room inside and between them.
             FlowRow(horizontalArrangement = Arrangement.spacedBy(if (narrow) Spacing.xs else Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 val offer = (step as? Step.Offered)?.offer

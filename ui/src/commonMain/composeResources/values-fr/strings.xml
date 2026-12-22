@@ -2017,12 +2017,6 @@
     <!-- Routine (Progrès) -->
     <string name="routine_title">Votre routine</string>
     <string name="routine_edit">Modifier la routine</string>
-    <plurals name="routine_today_progress">
-        <item quantity="one">%1$d sur %2$d fait aujourd’hui</item>
-        <item quantity="many">%1$d sur %2$d faits aujourd’hui</item>
-        <item quantity="other">%1$d sur %2$d faits aujourd’hui</item>
-    </plurals>
-    <string name="routine_done_today">Routine faite pour aujourd’hui</string>
     <string name="routine_rest_day">Jour de repos. Jours de routine\u00a0: %1$s</string>
     <string name="routine_setup_title">Planifiez votre pratique</string>
     <string name="routine_setup_action">Créer une routine</string>
@@ -2060,6 +2054,28 @@
     <string name="routine_days_hint">Les autres jours, la routine se repose, et votre série de routine continue.</string>
     <string name="routine_items">Chaque jour de routine</string>
     <string name="routine_add_step">Ajouter une étape</string>
+    <string name="routine_cards_daily">Cartes tous les jours</string>
+    <string name="routine_cards_on">Cartes : %1$s</string>
+    <string name="routine_empty">Aucune étape pour l’instant</string>
+    <plurals name="routine_steps_progress">
+        <item quantity="one">%1$d faite sur %2$d</item>
+        <item quantity="many">%1$d faites sur %2$d</item>
+        <item quantity="other">%1$d faites sur %2$d</item>
+    </plurals>
+    <plurals name="routine_steps_done">
+        <item quantity="one">%1$d étape faite</item>
+        <item quantity="many">%1$d étapes faites</item>
+        <item quantity="other">%1$d étapes faites</item>
+    </plurals>
+    <plurals name="routine_run">
+        <item quantity="one">%1$d jour d’affilée</item>
+        <item quantity="many">%1$d jours d’affilée</item>
+        <item quantity="other">%1$d jours d’affilée</item>
+    </plurals>
+    <string name="routine_nothing_today">Rien aujourd’hui</string>
+    <string name="routine_cards_today">Cartes aujourd’hui</string>
+    <string name="routine_next_on">%1$s %2$s</string>
+    <string name="routine_finished">Toutes les étapes sont terminées</string>
     <string name="routine_step_cards">Cartes</string>
     <string name="routine_add_goal">Ajouter un objectif</string>
     <string name="routine_remove">Retirer «\u00a0%1$s\u00a0»</string>

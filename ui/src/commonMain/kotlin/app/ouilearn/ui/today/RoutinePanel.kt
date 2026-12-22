@@ -1,0 +1,285 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.today
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.EventRepeat
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import app.ouilearn.core.routine.ItemStatus
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.data.RoutineToday
+import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.PressRow
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.platform.DayNameStyle
+import app.ouilearn.ui.platform.dayName
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_continue
+import app.ouilearn.ui.res.action_done
+import app.ouilearn.ui.res.routine_add_step
+import app.ouilearn.ui.res.routine_cards_daily
+import app.ouilearn.ui.res.routine_cards_on
+import app.ouilearn.ui.res.routine_cards_today
+import app.ouilearn.ui.res.routine_empty
+import app.ouilearn.ui.res.routine_finished
+import app.ouilearn.ui.res.routine_next_on
+import app.ouilearn.ui.res.routine_nothing_today
+import app.ouilearn.ui.res.routine_run
+import app.ouilearn.ui.res.routine_steps_done
+import app.ouilearn.ui.res.routine_steps_progress
+import app.ouilearn.ui.res.routine_title
+import app.ouilearn.ui.res.today_add
+import app.ouilearn.ui.res.today_count_of
+import app.ouilearn.ui.res.trainer_change
+import app.ouilearn.ui.res.trainer_start
+import app.ouilearn.ui.routine.AddStepMenu
+import app.ouilearn.ui.routine.StepMark
+import app.ouilearn.ui.routine.rememberStepTitles
+import app.ouilearn.ui.routine.routineDaysText
+import app.ouilearn.ui.routine.stepName
+import app.ouilearn.ui.theme.Spacing
+import kotlinx.datetime.DayOfWeek
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+/** What the routine's card has to say. Flashcards and new words aren't steps here, as the study panel covers them. */
+internal sealed interface RoutineState {
+    /** Nothing but flashcards and new words, on these [days]; none for a routine with nothing in it. */
+    data class OnlyCards(val days: Set<Int>) : RoutineState
+
+    /** Today's [steps], with at least one still to do. */
+    data class StepsLeft(val steps: List<ItemStatus>) : RoutineState {
+        /** The ones to show: those still to do first, up to [MOST_STEPS]. */
+        val shown: List<ItemStatus> get() = steps.sortedBy { it.complete }.take(MOST_STEPS)
+    }
+
+    data class StepsDone(val count: Int, val streak: Int) : RoutineState
+
+    /** A day without steps, though maybe with [cards]. The [next] step comes on the day [on], from 1 for Monday. */
+    data class NoSteps(val cards: Boolean, val next: RoutineStep?, val on: Int?) : RoutineState
+
+    /** Every lesson and text it named is done, and it asks for nothing else but cards. */
+    data object Finished : RoutineState
+}
+
+private const val MOST_STEPS = 3
+private val ROW_HEIGHT = 50.dp
+
+/** What the card says for [today], or null while the learner has the routine turned off. */
+internal fun routineState(today: RoutineToday): RoutineState? {
+    val routine = today.routine
+    val status = today.status
+    if (!routine.enabled) return null
+    if (routine.coveredByStudy) return RoutineState.OnlyCards(routine.items.flatMapTo(HashSet()) { it.days ?: routine.days })
+    val own = routine.items.filterNot { it.kind.linked }
+    if (own.all { it.step in today.done }) return RoutineState.Finished
+    val steps = if (status.reminds) status.items.filterNot { it.item.kind.linked } else emptyList()
+    if (steps.isNotEmpty()) {
+        return if (steps.all { it.complete }) RoutineState.StepsDone(steps.size, today.streak) else RoutineState.StepsLeft(steps)
+    }
+    val next = nextStep(today)
+    return RoutineState.NoSteps(status.routineDay && status.items.any { it.item.kind.linked }, next?.first, next?.second)
+}
+
+/** The first step of a day to come, within a week, and that day, from 1 for Monday. */
+internal fun nextStep(today: RoutineToday): Pair<RoutineStep, Int>? {
+    val left = today.routine.items.filterNot { it.kind.linked || it.step in today.done }
+    return (1..7).map { (today.isoDay - 1 + it) % 7 + 1 }
+        .firstNotNullOfOrNull { day -> left.firstOrNull { day in (it.days ?: today.routine.days) }?.let { it.step to day } }
+}
+
+/** What the routine's card can lead to. */
+internal class RoutineActions(
+    val open: () -> Unit,
+    val openStep: (RoutineStep) -> Unit,
+    val add: (RoutineKind) -> Unit,
+)
+
+/**
+ * The learner's routine on Today: one line about it, or with [listed] the steps left today, each
+ * opening what it asks for. The rest of the routine is on its page, which the card opens.
+ */
+@Composable
+internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, actions: RoutineActions, modifier: Modifier = Modifier) {
+    val name = routine.name ?: stringResource(Res.string.routine_title)
+    val titles = rememberStepTitles(routine)
+    if (listed && state is RoutineState.StepsLeft) {
+        StepsPanel(name, state, titles, actions, modifier)
+        return
+    }
+    val line = when (state) {
+        is RoutineState.OnlyCards -> when (state.days.size) {
+            0 -> stringResource(Res.string.routine_empty)
+            7 -> stringResource(Res.string.routine_cards_daily)
+            else -> stringResource(Res.string.routine_cards_on, routineDaysText(state.days))
+        }
+        is RoutineState.StepsLeft -> progressText(state)
+        is RoutineState.StepsDone -> listOfNotNull(
+            pluralStringResource(Res.plurals.routine_steps_done, state.count, state.count),
+            state.streak.takeIf { it > 1 }?.let { pluralStringResource(Res.plurals.routine_run, it, it) },
+        ).joinToString(" · ")
+        is RoutineState.NoSteps -> listOfNotNull(
+            stringResource(if (state.cards) Res.string.routine_cards_today else Res.string.routine_nothing_today),
+            if (state.next != null && state.on != null) stringResource(Res.string.routine_next_on, stepName(state.next, titles).title, dayName(DayOfWeek(state.on), DayNameStyle.Full)) else null,
+        ).joinToString(" · ")
+        RoutineState.Finished -> stringResource(Res.string.routine_finished)
+    }
+    val done = state is RoutineState.StepsDone || state is RoutineState.Finished
+    val button: (@Composable () -> Unit)? = when {
+        state is RoutineState.OnlyCards && routine.addable.isNotEmpty() -> {
+            { AddButton(routine, actions.add) }
+        }
+        state is RoutineState.Finished -> {
+            { CardButton(stringResource(Res.string.trainer_change), actions.open) }
+        }
+        else -> null
+    }
+    // Large text leaves no room for a button beside the words.
+    val under = largeText()
+    Panel(actions.open, modifier.fillMaxWidth()) {
+        Row(
+            Modifier.heightIn(min = 68.dp).padding(start = Spacing.l, end = if (button != null && !under) Spacing.m else Spacing.l, top = Spacing.s, bottom = Spacing.s),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
+            CardIcon(if (done) Icons.Outlined.CheckCircle else Icons.Outlined.EventRepeat)
+            Column(Modifier.weight(1f)) {
+                Text(name, style = MaterialTheme.typography.titleSmall)
+                Text(fr(line), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (under && button != null) Box(Modifier.padding(top = Spacing.s)) { button() }
+            }
+            if (button == null) Chevron() else if (!under) button()
+        }
+    }
+}
+
+@Composable
+private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<RoutineStep, String>, actions: RoutineActions, modifier: Modifier) {
+    val first = state.shown.first()
+    val large = largeText()
+    Panel(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(vertical = Spacing.xs)) {
+            PressRow(actions.open, minHeight = ROW_HEIGHT) {
+                CardIcon(Icons.Outlined.EventRepeat)
+                Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f).semantics { heading() })
+                Text(progressText(state), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Chevron()
+            }
+            state.shown.forEach { step ->
+                val open = { actions.openStep(step.item.step) }
+                if (step == first && !large) {
+                    Row(Modifier.heightIn(min = ROW_HEIGHT).padding(start = Spacing.l, end = Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                        StepText(step, titles, Modifier.weight(1f).semantics(mergeDescendants = true) {})
+                        CardButton(stringResource(if (step.done > 0) Res.string.action_continue else Res.string.trainer_start), open)
+                    }
+                } else {
+                    val said = stringResource(Res.string.action_done)
+                    PressRow(open, Modifier.semantics { if (step.complete) stateDescription = said }, minHeight = ROW_HEIGHT) {
+                        StepText(step, titles, Modifier.weight(1f))
+                        Chevron()
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A step with its mark, its name, and how far it is. */
+@Composable
+private fun StepText(status: ItemStatus, titles: Map<RoutineStep, String>, modifier: Modifier) {
+    val name = stepName(status.item.step, titles)
+    val count = if (status.item.kind.named) null else stringResource(Res.string.today_count_of, grouped(minOf(status.done, status.item.target)), grouped(status.item.target)).replace(' ', '\u00a0')
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        StepMark(status.complete)
+        Column {
+            Text(fr(name.title), style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(fr(listOfNotNull(name.detail, count).joinToString(" · ")), style = MaterialTheme.typography.bodySmall, color = quiet)
+        }
+    }
+}
+
+@Composable
+private fun progressText(state: RoutineState.StepsLeft): String =
+    state.steps.count { it.complete }.let { pluralStringResource(Res.plurals.routine_steps_progress, it, it, state.steps.size) }
+
+/** As wide as [StepMark], so the words of the card and of its steps line up. */
+@Composable
+private fun CardIcon(icon: ImageVector) {
+    Box(Modifier.size(26.dp), contentAlignment = Alignment.Center) {
+        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
+    }
+}
+
+@Composable
+private fun AddButton(routine: Routine, onAdd: (RoutineKind) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        CardButton(stringResource(Res.string.today_add), { open = true }, Icons.Outlined.Add, said = stringResource(Res.string.routine_add_step))
+        AddStepMenu(routine, open, { open = false }, onAdd)
+    }
+}
+
+/** [said] is its name for a screen reader, where the word on it says too little by itself. */
+@Composable
+private fun CardButton(label: String, onClick: () -> Unit, icon: ImageVector? = null, said: String = label) {
+    FilledTonalButton(
+        onClick = onClick,
+        shapes = pressShapes(),
+        border = panelOutline(),
+        contentPadding = PaddingValues(horizontal = Spacing.l),
+        modifier = Modifier.heightIn(min = 48.dp),
+    ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(Spacing.s))
+        }
+        Text(label, modifier = Modifier.clearAndSetSemantics { contentDescription = said })
+    }
+}

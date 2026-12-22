@@ -119,7 +119,7 @@ def sections():
 
 LESSON_UI = ("sayit_tab_", "lessons_", "lesson_", "settings_lesson_rewards", "today_lesson", "today_easier",
              "pick_", "tour_more_body", "settings_folder_study", "nav_phrasebook", "settings_mark_words", "word_",
-             "links_", "info_", "reading_")
+             "links_", "info_", "reading_", "practice_", "grammar_", "search_")
 
 
 def lesson_sections():

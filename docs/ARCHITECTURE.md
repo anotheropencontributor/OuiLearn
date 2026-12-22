@@ -39,9 +39,9 @@ There is no dependency injection framework. `AppData` in `data` builds the repos
 | `frequency.json` | The word list: about 19,700 cards for the most frequent lemmas of Lexique | `tools/build_frequency_deck.py` |
 | `sentences.json` | Lesson key phrases and corrected Common mistakes examples, as cards | `tools/build_sentences.py` |
 | `topics.json` | Topic lists and topic-only cards | `tools/build_topics.py` |
-| `situations.json` | Situations for **Learn** → **Situations** | by hand |
+| `situations.json` | Situations for **Browse** → **Situations** | by hand |
 | `lessons.json` | Lessons for **Learn** → **Lessons** | `tools/build_lessons.py` from `tools/lessons/` |
-| `points.json` | Grammar points, each with its names, lessons, common mistakes, tenses, and sentences from the texts | `tools/build_points.py` from `tools/lessons/points.py` |
+| `points.json` | Grammar points for **Browse** → **Grammar**, each with its names, lessons, common mistakes, tenses, and sentences from the texts | `tools/build_points.py` from `tools/lessons/points.py` |
 | `reading.json` | The texts of **Learn** → **Reading**, with their notes, glossaries, and questions | `tools/build_reading.py` from `tools/reading/` |
 | `grammar.json` | Meanings of the small grammar words, shown when one is tapped | by hand |
 | `forms.json` | Inflected forms of the deck words, so any word in a sentence can be tapped | `tools/build_forms.py` from Lexique |
@@ -160,6 +160,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Tapping words](FEATURES.md#tapping-words) | `core/text/WordMarker.kt`, `ui/components/Words.kt` |
 | [Links and info](FEATURES.md#links-and-info) | `ui/components/Links.kt` |
 | [Browse](FEATURES.md#browse) | `ui/browse`, `core/text/BrowseSearch.kt` |
+| [Search](FEATURES.md#search) | `ui/search`, `core/search` |
 | [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `ui/routine` |
 | [Streak](FEATURES.md#streak) | `StatsRepository`, `RoutineTracker`, `ActivityProgress` |
 | [Progress](FEATURES.md#progress) | `ui/stats` |

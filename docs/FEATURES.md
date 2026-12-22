@@ -73,11 +73,10 @@ After a wrong answer, `RuleLink` in the `AnswerPanel` opens the mistake's page. 
 
 Code: `ui/phrasebook`.
 
-Three sections, **Reading**, **Lessons**, and **Situations**, in that order.
+Three sections, **Lessons**, **Reading**, and **Practice**, in that order.
 
-- The sections are `LearnSection`, and the nav host's `learnTab` is its ordinal. They are a connected button group under the title (`ConnectedChoices`, see [Buttons and rows](#buttons-and-rows)).
-- Situations are grouped into folders (`groups` in `situations.json`, and each situation's `group`), shown collapsed.
-- Each situation lists its entries from their `uses` field, sorted from formal to casual, plus a drill that asks for a register.
+- The sections are `LearnSection`. They are a connected button group under the title (`ConnectedChoices`, see [Buttons and rows](#buttons-and-rows)), with an icon on each while the names fit at their full size and on the chosen one only when they don't. A link to a section names it (`showLearn` in `RouteScreen`), so the order can change.
+- Practice (`PracticeList`) has the trainers in two groups, grammar and phrases. Above them is one suggestion: the trainer that goes with the lesson finished last (`NextStep.practice`). The rows are the trainers of `SearchPlace`, with the look the search gives them (`ui/search/PlaceLook.kt`).
 
 ### Lessons
 
@@ -85,24 +84,27 @@ Code: `ui/lessons`, `core/lessons`.
 
 `ContentRepository.lessons()` reads `lessons.json` once.
 
-- Suggestions: `LessonLibrary`, shared by the Lessons tab and Today, combines it with `LessonProgress` and the words the learner has started. From those it works out, for each lesson, the share of its words that aren't new to the learner. `Lessons.suggest` then picks up to three lessons: at the learner's level first, then one below, then one above. Words already started break ties, and finished lessons are left out. A lesson's card says how many of its words the learner knows, which is a stricter count ([STUDYING.md](STUDYING.md#words-known-and-words-started)).
+- The list (`LessonsList`) shows one level at a time, with how many of its lessons are done and the finished ones folded under a button. The next lesson stands in a panel above the others, on the level it belongs to. Each row has the lesson's grammar point.
+- Suggestions: `NextStep.lesson` picks the one next lesson that Learn and Today both show. `LessonLibrary`, shared by the two, combines it with `LessonProgress` and the words the learner has started. From those it works out, for each lesson, the share of its words that aren't new to the learner. `Lessons.suggest` then orders the lessons: at the learner's level first, then one below, then one above. Words already started break ties, and finished lessons are left out. A lesson's page says how many of its words the learner knows, which is a stricter count ([STUDYING.md](STUDYING.md#words-known-and-words-started)).
 - A lesson has a reading page and a practice round. The reading page has the idea, key phrases with audio, sections of examples, a conversation, and its words, which can be moved to the front of the new cards.
 - `Lessons.round` builds the practice round from the hand-written exercises. On "Practise again" it takes four of them plus up to ten build-the-sentence exercises made from the examples. These aren't typed translations, since an example has no list of other right answers.
 - `Mistakes.check` checks the answers, so typed answers get the same accent leniency. A typed translation marked wrong has **Count it as right**, as in Common mistakes.
 - `LessonProgress` keeps each lesson's best score, run count, last run, and the date it was first finished in the `lesson_records` table. Backups and Android's own backup include it, and Reset erases it.
 - Stars, points, and the streak badge show while **Stars and points** is on (`Settings.lessonRewards`, on by default).
-- A lesson can also be marked done or not done by hand, from its card or its page. `LessonProgress.marks` keeps only the marks that differ from the runs, and a new run drops the lesson's mark. `LessonProgress.done` is the runs not marked not done, plus the lessons marked done. That is what the list, the level bars, Stats, `Lessons.suggest`, and `Lessons.next` count. Scores and stars still come from runs alone.
+- A lesson can also be marked done or not done by hand on its page. `LessonProgress.marks` keeps only the marks that differ from the runs, and a new run drops the lesson's mark. `LessonProgress.done` is the runs not marked not done, plus the lessons marked done. That is what the list, the level bars, Stats, `Lessons.suggest`, and `Lessons.next` count. Scores and stars still come from runs alone.
 
 ### Grammar points
 
-Code: `core/lessons/GrammarPoints.kt`.
+Code: `ui/grammar`, `core/lessons/GrammarPoints.kt`.
 
-`ContentRepository.grammarPoints()` reads `points.json` once. A point joins the lessons on one piece of grammar with the common mistakes, tenses, and texts that go with it, under the names people know it by. No screen shows the points yet.
+`ContentRepository.grammarPoints()` reads `points.json` once. A point joins the lessons on one piece of grammar with the common mistakes, tenses, and texts that go with it, under the names people know it by. **Browse** → **Grammar** lists them (`GrammarScreen`), and each has a page (`GrammarPointScreen`).
 
 - `GrammarPoints.of` gives the point of a lesson, or null for the lessons that have none.
 - `forMistake` and `forTense` go from a common mistake or a tense to its points, and `byGroup` gives them all in the order to list them.
 - `search` finds a point by its names in either language, with `BrowseSearch`. It leaves out the plural "s", so « pronom COD » finds « pronoms COD », and a match inside a word doesn't count. When no name holds the words as typed, it finds the points that have each of them, in any order: « plus que parfait » finds « plus-que-parfait ».
-- The name is in the interface language, with the other one beside it. A tense or a mood has only its French name, with a short English hint.
+- The page lists the point's lessons, the lessons those build on, common mistakes, practice, and sentences from the texts. `GrammarQuote.shown` marks with « … » where a sentence was cut short. A sentence opens its text at that paragraph (`ReadingRoute.paragraph`). The learner's own place in the text stays until they turn a page. With no place kept, reading on from the text's start counts too. The visit doesn't change what Today offers to go on with.
+- `GrammarPointRoute` holds the point's id, looked up through `idChanges().points`, so a link to a renamed point still opens.
+- The name is in the interface language, with the other one under it. A tense or a mood has only its French name, with a short English hint.
 
 ### Reading
 
@@ -174,6 +176,14 @@ The chips that join screens, and the info sheets.
 
 Code: `ui/browse`, `core/text/BrowseSearch.kt`.
 
+The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, the words that keep slipping, and the ways to look something up: topics, grammar, situations, level, and all words.
+
+- The counts come from `StatsRepository.wordCounts`, one query. Each opens the word list on the filter in `WordGroup`, and `BrowseSortTest` checks that the list holds as many words as the count.
+- **Still slipping** shows the first of Progress's hardest words: six as buttons on a phone, or eight with their meanings on a wide page.
+- Situations (`SituationsScreen` in `ui/phrasebook`) are grouped into folders (`groups` in `situations.json`, and each situation's `group`), shown collapsed. Each situation lists its entries from their `uses` field, sorted from formal to casual. The drill above the folders asks for a register.
+
+The word list (`WordListScreen`, `WordsRoute`) has the filters and the order. `wordsStart` gives what it opens on.
+
 - A to Z sorts on `BrowseSearch.sortKey`, which ignores case, accents, brackets, and dots, so *(ne…) pas pour autant* sorts under N.
 - With nothing picked (`BrowseFilter.sort` is null), the list is A to Z, or Best match while something is typed. Best match goes from closer matches to looser ones (`BrowseSearch.rank`, `BrowseViewModel.bestMatchPlace`). Equal matches go by level and frequency.
   1. The word itself. When several words differ only by accents, the one typed with its accents comes first (*pâté* before *pâte*).
@@ -182,12 +192,23 @@ Code: `ui/browse`, `core/text/BrowseSearch.kt`.
   4. Words with the search as another meaning, a variant, a synonym, or a tag. Here "a" stays on: without accents a French synonym such as *à sec* reads "a sec", and is no meaning "sec".
   5. A word found in a phrase typed (*aller* in *elle est allée*), then words that start with the search, then words with a form that starts with it (*fire*, the start of *firent*, finds *faire*).
   6. Words with another field that starts with the search, then with a word inside that starts with it, then the rest.
-- An order the learner picks (A to Z, Level, or Progress) holds while they search. Picking the order the list already has keeps no choice, and Clear all goes back to none. Level and Progress sort A to Z within a level or a status. Progress puts grammar words last, as they have no progress.
+- An order the learner picks (Most common, A to Z, Level, or Progress) holds while they search. Picking the order the list already has keeps no choice, and Clear all goes back to none. Level and Progress sort A to Z within a level or a status. Progress puts grammar words last, as they have no progress.
 - The search field turns off autocorrection on Android and iOS, so a French word isn't corrected into an English one.
 - Search ignores accents unless **Strict accents in search** is on (`Settings.strictAccentsSearch`, key `strict_accents_search`, off by default). It is a switch at the top of the filter sheet and in Settings, General, and a chip under the search field while it is on. As a setting, it stays on through Clear all. The search texts stored with the entries have no accents, so `SearchTexts.accented` reads every entry once, decoding only the fields searched and splitting the work across the cores, and keeps the texts with accents until the cards change or the setting goes off. For the learner's own cards, the only ones edited in the app, it also keeps the stored text from that read, so a card edited since is searched by its term and meaning until the texts are read again. Until they are read, the list with nothing typed still shows, and a search waits with the loading bar. `WordMarker.lookup` then keeps only the accent-free matches that leave no accent out, so *ete* finds neither *été* nor *être*. *Œ* still matches *oe* (*oeufs* finds *œuf*), and the 1990 reform's spellings are still found (*boites* for *boîte*), as with **Strict accents** for typed answers.
 - The filter sheet allows several statuses, levels, kinds, and regions at once. Each is a set in `BrowseFilter`, and an empty set means all.
 - Some words are filed as one kind but also known as a linking word or a construction: the grammar words *et*, *parce que*, and *ne… que*, or the frequency adverbs *cependant* and *ensuite*. They are listed under that kind too, from the curated lists in `core/deck/AlsoListedAs.kt`. Their own type, which study settings use, doesn't change. `BundledDeckTest` checks that every word on those lists is in the content.
 - Tapping a grammar word opens `GrammarWordScreen` (`GrammarWordRoute`). It shows the meaning and note from `grammar.json`, the lessons that teach it (`Lesson.teaches`), the other lessons and texts that use it, a report button, and **Add to my cards**. That saves it as the learner's own card, and the button becomes **Open my card** once it exists.
+
+### Search
+
+Code: `ui/search`, `core/search`.
+
+One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the sidebar, and Ctrl K.
+
+- Words come from the word list's own search (`BrowseViewModel`), so both find the same ones in the same order. The page shows the first five, with a link to the rest in the word list.
+- `ContentSearch` finds what ships with the app: grammar points, lessons, practice, situations, texts, and pages such as Settings. It goes by names in both languages (`NameSearch`), a text by its author too, and a lesson or a common mistake by the names of its grammar point. One or two letters find only words and grammar.
+- `SearchPlace` lists the pages and trainers it can find, with their other names. `PlaceLook` gives each an icon, a title, and what it opens, and `PlaceLookTest` checks that every one has a page.
+- A group with no result isn't shown. When nothing is found at all, the page offers to make the text the learner's own card.
 
 ### Routine
 
@@ -330,26 +351,26 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`.
 - The tabs on a phone:
   - They float at the bottom in `TabPill` (`ui/TabPill.kt`): five icons with their names, and an indicator whose two edges follow on springs of different stiffness.
   - `pillSize` finds one size for the names. In larger text the tabs widen for them, from 72 dp to 88 dp, where the screen has the room. They go while **Small tabs** is on (`Settings.smallTabs`, key `small_tabs`, off by default) and when the longest doesn't fit at 11 sp. The names are then tooltips, and the pill is 6 dp lower.
-  - A tab's page isn't padded for the pill. `TabBox` consumes the navigation bar inset and provides `LocalTabBarClearance`, the pill's reach. The five pages add it inside what they scroll (`tabPageBottom`), to their scroll cue (`bottomInset`), to their snackbar, and to Browse's add button. Today's scroll cue passes `showArrow = false`, as its page runs on visibly under the pill.
+  - A tab's page isn't padded for the pill. `TabBox` consumes the navigation bar inset and provides `LocalTabBarClearance`, the pill's reach. The five pages add it inside what they scroll (`tabPageBottom`), to their scroll cue (`bottomInset`), and to their snackbar. Today's scroll cue passes `showArrow = false`, as its page runs on visibly under the pill.
   - `TabBarScroll`, a nested scroll connection on the tab's page, hides the pill after a scroll down. It brings it back on a scroll up, or as the end of the page comes into view.
   - The scroll cue box that scrolls the page and keeps the clearance at its end tells it how much is left (`reportTabScrollRoom`, `TabScrollRoom`). The pill goes only while at least 240 dp is left (`TABS_HIDE_ROOM`), so a page barely longer than the screen, such as Today, keeps it. It is back once no more than the clearance is left, while the page still moves.
-  - What sits just above the pill goes down with it (`Modifier.followsTabs`, which reads `LocalTabBarDrop`): the scroll arrow and its fade, Browse's add button, and the snackbars.
+  - What sits just above the pill goes down with it (`Modifier.followsTabs`, which reads `LocalTabBarDrop`): the scroll arrow and its fade, and the snackbars.
   - A long read's page controls in Reading follow the same rules.
   - Nothing hides while **Hide tabs while scrolling** is off (`Settings.hideTabsOnScroll`, key `hide_tabs_on_scroll`), TalkBack is on (`screenReaderOn`), or a keyboard is attached.
 - The rail and the sidebar:
   - The rail goes on the left or the right, as the learner picks under **Side for the tabs** (`Settings.railSide`, key `rail_side`). The side is absolute (`AbsoluteAlignment`, `PaddingValues.Absolute`), so a right-to-left language doesn't swap it. The rail takes the system bar insets of its own side.
   - The whole tab and screen area is padded by the horizontal display cutout. So on a phone on its side, neither the rail nor the start of a line sits under the front camera.
   - Without the sidebar, the rail sits in an `AnimatedVisibility`. It slides out on the screen spring when a screen opens from a tab, and back in on return, keeping the tab it came from marked while it goes.
-  - From 1200 dp (`SIDEBAR_SCREEN_DP`) the rail becomes a `Sidebar`. It has the tab names with their shortcuts, a search field that opens Browse with the cursor in its search box, and today's progress and streak at the foot.
+  - From 1200 dp (`SIDEBAR_SCREEN_DP`) the rail becomes a `Sidebar`. It has the tab names with their shortcuts, a button that opens the search with the cursor in its field, and today's progress and streak at the foot.
   - On a screen that isn't one of the five tabs, once setup is done, the sidebar folds to its icons (80 dp, `SIDEBAR_FOLDED`) with a short slide. `screen<T>` pads the screen by that width through `LocalSidebarPadding`. Tab screens are always padded by the open width, so nothing shifts while it moves.
   - Beside the sidebar (`LocalSidebar`), Today's goal shows the routine under it instead of the streak, which the sidebar already shows.
 - Page widths:
   - Every route goes through `screen<T>` (or `TabBox` for a tab), which wraps it in `PageColumn` (`ui/components/WideLayout.kt`). That gives the page at most 840 dp (`ReadableWidth`) for what it has under its top bar.
   - Every page uses `PageScaffold` in place of Material's Scaffold. The page takes the whole width, so the top bar runs across it. `PageScaffold` centres the content, the bottom bar, and the snackbar at the width in `LocalPageColumn`. `Readable` centres a part of a page, as setup's card.
-  - The routes that ask one thing at a time take the whole width (`screen<T>(fullWidth = true)`) and centre a column of 640 dp (`FocusWidth`) themselves: study, the Le or la drill, Conjugation, the phrase trainers, Common mistakes drills, Practise situations, and sorting easier words. `pageMaxWidth` returns null for them, which the iOS pages follow.
+  - The routes that ask one thing at a time take the whole width (`screen<T>(fullWidth = true)`) and centre a column of 640 dp (`FocusWidth`) themselves: study, the Le or la drill, Conjugation, the phrase trainers, Common mistakes drills, **What would you say?**, and sorting easier words. `pageMaxWidth` returns null for them, which the iOS pages follow.
   - Today skips that. From 840 dp it shows two columns up to 1180 dp wide: the study panel with Learn under it, beside practice, each at its own height. Below that it is one column of at most 688 dp.
   - On a tablet (shorter side at least 600 dp), Today's study panel adds two squares, To review and New cards. They open study with only reviews or only new cards (`StudyRoute.mode`).
-  - Browse skips `PageColumn` too. From 840 dp it shows the list at 400 dp and the word's page beside it (`EntryScreen` with `inPane`). Each word shown there gets its own `ViewModelStoreOwner`, cleared when the next word replaces it. Look up does the same with its results.
+  - Browse skips `PageColumn` too, and so do the search, the word list, Grammar, and Situations. From 840 dp these four show the list at 400 dp and the page opened from it beside it (`ListBesidePage`). Each page shown there gets its own `ViewModelStoreOwner`, cleared when the next one replaces it. Grammar and Situations open on their first item. Look up does the same with its results.
 - The overview panel on the pages that are read:
   - These pages (`ReadingRoute`, `LessonRoute`, `SituationRoute`, `MistakeRoute`, and `EntryRoute`) take the whole width too (`screen<T>(fullWidth = true)`). `pageMaxWidth` returns null for them, which the iOS pages follow. They wrap themselves in `OverviewFrame` (`ui/components/Overview.kt`).
   - From 940 dp of page width (`OverviewPageWidth`) on a wide layout, `OverviewFrame` tells the page to leave out of its column what the overview shows. The page gives its text `Modifier.overviewRoom`, and puts it and an `Overview` panel (328 dp) in an `OverviewBox`.
@@ -366,11 +387,11 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`.
   - `Overview(level = …)` raises a panel shorter than the room at the page's foot until its middle is level with the buttons under the card.
   - On a page wider than the column, the buttons stand on the page with `FOOT_MARGIN` above and below them instead of on the shaded bar. A phone and a 7-inch tablet held upright keep the bar. The hairline progress bar under the top bar is left out while the panel shows. Without the panel it runs across the whole page, under a top bar that does too. On a screen shorter than a tablet's with no room for the panel, such as a phone on its side, the margin is the bar's own 12 dp (`FOOT_MARGIN_SHORT`), so the card keeps its height.
 - The trainers' corner panel:
-  - `Centred` in `RouteScreen.kt` wraps the Le or la drill, Conjugation, the phrase trainers, Common mistakes drills, Practise situations, and sorting easier words in `CentredOverviewFrame`. `LessonScreen` does the same for a lesson's exercises.
+  - `Centred` in `RouteScreen.kt` wraps the Le or la drill, Conjugation, the phrase trainers, Common mistakes drills, **What would you say?**, and sorting easier words in `CentredOverviewFrame`. `LessonScreen` does the same for a lesson's exercises.
   - `CentredColumn` puts the page's column in the middle (`Modifier.centredPage`, at the width in `LocalCentredColumn`) and an `Overview` in the corner. `RoundOverview` is the panel's content for a round: its place, a bar where the round has an end, a note, and an action such as **Change setup**.
   - `QuestionPage` lays out one question of a trainer, drill, or lesson, with `AnswerChoice` for a choice and `TypedAnswer` for a typed one. Once it is answered, `AnswerPanel` stands at the foot with the verdict, the answer, up to two links (more go in its menu), and Next. `RoundLine` is the line at the top. `EndPage` and `ReviewList` make the page a round, a lesson, or a study session ends on.
   - `cornerOverview()` is true while the frame has room for the panel. The page then leaves out the status line or the hairline progress bar that a phone shows under the top bar.
-  - Sorting easier words and Practise situations centre their column and show no panel.
+  - Sorting easier words and **What would you say?** centre their column and show no panel.
 - Scrolling beside a column (`ui/components/PageScroll.kt`):
   - On a wide layout, each `ScrollCueBox`, `LazyScrollCueBox`, and `LazyGridScrollCueBox` tells its page's `PageScaffold` where it is (`PageList`). The largest one in the column is the page's main list.
   - `PageSides` lays a `scrollable` for that list under the page at each side of the column, so a wheel or a drag there scrolls it. The sides carry no semantics.
@@ -398,7 +419,7 @@ Code: `ui/components/Shortcuts.kt`.
 
 - The root of `OuiLearnNavHost` holds the keyboard focus whenever nothing else does. It passes each key to the `KeyHandlers` that screens register with `KeyHandler`, newest first. A text field with the focus keeps the keys it types.
 - Ctrl K or Ctrl F, Ctrl 1 to Ctrl 5, and Ctrl comma are caught at the root before any screen. On a Mac they use Cmd: `commandIsMeta` is true and `commandKey` labels them ⌘. On the desktop, Esc goes back through Compose's back handler. Alt Left (Cmd [ on a Mac) and a mouse's back button go back like Esc.
-- Study registers Space and Enter (show the answer), 1 to 4 (grade), and Ctrl Z (undo). Browse registers the up and down arrows beside a word, and also catches them while its search field has the focus.
+- Study registers Space and Enter (show the answer), 1 to 4 (grade), and Ctrl Z (undo). The word list registers the up and down arrows beside a word, and also catches them while its search field has the focus.
 - Page Up, Page Down, Home, and End (`ui/components/PageKeys.kt`) go to the root after the screens. Every `ScrollCueBox`, `LazyScrollCueBox`, and `LazyGridScrollCueBox` registers its list with `PageKeys`. The root moves one of them, as a browser does: the one the keyboard focus went into or the last click or tap landed in, whichever came later, else the largest in view, so a page with an overview panel scrolls its text until the panel is clicked. Lists inside each other go by the innermost. Lists in dialogs and sheets are left out. A list with the focus inside it would take Page Up and Page Down itself and jump a whole screen, so it hands them to the root first (`PageKeys.dispatch`), where Reading can still turn the page. A step is 87.5% of the list's height, so a few lines stay in view, and presses faster than the scroll add up instead of cutting each other short. In a long read, Reading's own handler takes Page Down and Page Up at the end or the top of a page and turns it, opening the page before at its end.
 - `ShortcutHint` shows a key next to its button only while `hasHardwareKeyboard()` is true, which it always is on the desktop.
 - Every shortcut is listed once in `AppShortcuts` (`ui/components/ShortcutTable.kt`). The root's keys, the desktop menu bar, and the shortcut list on Ctrl / or F1 (`ShortcutSheet.kt`) all read that table, so they can't disagree.

@@ -366,6 +366,45 @@ class RoutinePagesTest {
     }
 
     @Test
+    fun aWidePageHasTheReadyMadeRoutinesBesideTheSavedOnes() = withApp { app ->
+        fun DesktopComposeUiTest.edges(text: String) = onNode(hasText(text, substring = true)).fetchSemanticsNode().boundsInRoot
+        fun DesktopComposeUiTest.myRoutines() {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            waitFor("Verbs every day")
+        }
+        app.uses(trip)
+        runDesktopComposeUiTest(width = 1440, height = 1000) {
+            myRoutines()
+            assertEquals(edges("Saved").top, edges("Ready to use").top)
+            assertTrue(edges("Your goals, reminder").top > edges("Le or la, and a topic").bottom)
+        }
+        runDesktopComposeUiTest(width = 800, height = 1280) {
+            myRoutines()
+            assertEquals(edges("Saved").left, edges("Ready to use").left)
+        }
+    }
+
+    @Test
+    fun theDaysTakeTheWholeLineOfAPhone() = withApp { app ->
+        app.uses(trip)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Conjugation")
+            waitFor("How much")
+            val days = listOf("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday")
+                .map { onNode(hasContentDescription(it)).fetchSemanticsNode().boundsInRoot }.sortedBy { it.left }
+            assertEquals(1, days.map { it.top }.toSet().size)
+            assertTrue(days.all { it.width == 48f }, "$days")
+            assertEquals(412f, days.first().left + days.last().right)
+        }
+    }
+
+    @Test
     fun anUprightTabletHasTheMessageUnderTheRoutine() = withApp { app ->
         app.uses(trip)
         runDesktopComposeUiTest(width = 800, height = 1280) {

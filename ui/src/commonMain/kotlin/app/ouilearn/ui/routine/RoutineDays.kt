@@ -12,10 +12,12 @@
 package app.ouilearn.ui.routine
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -89,15 +91,22 @@ internal fun itemDays(item: RoutineItem, days: Set<Int>): String? =
 
 /**
  * A round button for each day of the week. A day that is on is filled, with a thicker edge and heavier
- * letter, and a screen reader hears its whole name.
+ * letter, and a screen reader hears its whole name. With [fill] they take the whole of a line that is
+ * little longer than they are, as on a phone.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun DayButtons(days: Set<Int>, modifier: Modifier = Modifier, onToggle: (Int) -> Unit) {
+internal fun DayButtons(days: Set<Int>, modifier: Modifier = Modifier, fill: Boolean = false, onToggle: (Int) -> Unit) {
     val scheme = MaterialTheme.colorScheme
     BoxWithConstraints(modifier) {
         // Two rows that look alike, rather than one day alone under six.
-        FlowRow(maxItemsInEachRow = if (maxWidth < DAY * 7) 4 else 7) {
+        val rows = maxWidth < DAY * 7
+        val spread = fill && !rows && maxWidth < DAY * 10
+        FlowRow(
+            if (spread) Modifier.fillMaxWidth() else Modifier,
+            horizontalArrangement = if (spread) Arrangement.SpaceBetween else Arrangement.Start,
+            maxItemsInEachRow = if (rows) 4 else 7,
+        ) {
             weekDays().forEach { iso ->
                 val on = iso in days
                 val whole = dayName(DayOfWeek(iso), DayNameStyle.Full)

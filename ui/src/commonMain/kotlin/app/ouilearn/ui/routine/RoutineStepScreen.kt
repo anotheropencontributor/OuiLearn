@@ -80,6 +80,7 @@ import app.ouilearn.ui.res.routine_about_topic
 import app.ouilearn.ui.res.routine_all_tenses
 import app.ouilearn.ui.res.routine_all_tenses_detail
 import app.ouilearn.ui.res.routine_cards_hint
+import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_days
 import app.ouilearn.ui.res.routine_days_hint
 import app.ouilearn.ui.res.routine_each_day
@@ -106,7 +107,6 @@ import app.ouilearn.ui.res.settings_daily_goal
 import app.ouilearn.ui.res.settings_new_per_day
 import app.ouilearn.ui.res.today_lesson
 import app.ouilearn.ui.res.today_text
-import app.ouilearn.ui.res.trainer_change
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.StringResource
@@ -262,7 +262,7 @@ private fun DaysPart(title: StringResource, reset: StringResource?, onReset: () 
                 }
             }
         }
-        DayButtons(days, Modifier.bleed(DAY_INSET), onDay)
+        DayButtons(days, Modifier.bleed(DAY_INSET), fill = true, onToggle = onDay)
         Text(said, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
     }
 }
@@ -299,7 +299,7 @@ private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: B
                     Text(title, style = MaterialTheme.typography.titleMedium)
                     if (detail != null) Quiet(detail)
                 }
-                TextButton(onClick = onChange, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.trainer_change)) }
+                TextButton(onClick = onChange, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.routine_change)) }
             }
         }
     }

@@ -235,7 +235,7 @@ private fun Scrolling(modifier: Modifier, start: Dp = Spacing.l, content: @Compo
     }
 }
 
-private val WIDEST = 1400.dp
+internal val WIDEST = 1400.dp
 private val SIDE_WIDTH = 388.dp
 
 /** Room for seven days beside the name of a step and what it asks for. */
@@ -296,7 +296,7 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
         // Lessons and texts have no days that repeat, so a routine of nothing else has its own, for the reminder.
         if (routine.items.isNotEmpty() && routine.items.all { it.kind.named }) {
             GroupHeading(stringResource(Res.string.routine_days), Modifier.padding(top = Spacing.l, bottom = Spacing.xs))
-            DayButtons(routine.days, Modifier.bleed(DAY_INSET)) { day -> vm.routine { it.copy(days = it.days.toggled(day)) } }
+            DayButtons(routine.days, Modifier.bleed(DAY_INSET), fill = true) { day -> vm.routine { it.copy(days = it.days.toggled(day)) } }
             Quiet(stringResource(Res.string.routine_days_named), Modifier.padding(top = Spacing.xs, bottom = Spacing.l))
         }
 

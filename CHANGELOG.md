@@ -30,6 +30,12 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Write notes beside a lesson, a text, a situation, a common mistake, or a word. They save as you type and are all in **My notes**, on Today and in Browse, with the notes you already had on words. Put the cursor on a French word to see what it means and add it to your cards.
 - A pin keeps a sentence you missed, a verb, or a phrase in My notes. On Android, a longer text shared from another app can become a note. Notes from a backup can be added to yours without changing anything else.
 
+### Words of France and Québec
+
+- A card now teaches one word, the same one whichever French you're learning. Some cards used to show another word in France than in Québec, so « fin de semaine » and « week-end » shared a card. Each has its own now, word lists show the region it belongs to, and its page links to the other one. If you had learned the word you saw, both cards keep that progress and any note, and the second comes back for review a little later.
+- New words from your own region come before the other region's, and two words for the same thing don't start on the same day.
+- Every example uses the word on its card, and some examples and region labels were corrected.
+
 ### Words you know and Progress
 
 - The levels on Progress, lessons, and Browse now agree on which words you know: those past their first steps, and those marked **I know it**. A word you have only started, or marked **Not sure**, no longer counts, so some numbers are lower than before. Nothing was removed. A new long-term goal counts words known.

@@ -30,6 +30,7 @@ The tests that enforce this are listed at the end of the page.
 | Today's counts for the routine, and the study days on which the whole routine was done | `activity_counts`, `readings_today`, `routine_days` tables | `activity.routineDays` (the days only) | Yes, from 1.0.0-rc.12 |
 | The study days on which the daily goal was met, for the streak, and the last day they are complete for (`goal_checked`) | `goal_days`, `activity_counts` tables | `activity.goalDays`, `activity.goalDaysThrough` (from 1.0.1) | Yes, from 1.0.1 |
 | The study days on which the routine asked for nothing, and the last day they are complete for (`rest_checked`) | `rest_days`, `activity_counts` tables | `activity.restDays`, `activity.restDaysThrough` (from 2.0.0) | Yes, from 2.0.0 |
+| Whether progress has been copied to the cards that were split in 2.0.0 (`cards_split`) | `activity_counts` table | `activity.cardsSplit` (from 2.0.0) | Yes, from 2.0.0 |
 | Conjugation practice choices: exercise, direction, answer style, tenses, whether the tenses were picked by hand or follow the level (`tenses_picked`), common verbs first (`common_verbs`, unset until the learner chooses), and the questions in a round (`length`, from 2.0.0: 10, 20, or 0 for no end) | `conjugation_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.11 |
 | Phrase trainer choices, one set per trainer with keys starting `Expressions_`, `Constructions_`, or `LinkingWords_`: questions (`_exercises`), typed gaps (`_type_gaps`), levels (`_levels`), whether the levels were picked by hand (`_levels_picked`), round size (`_round`), and whether the questions and the typed gaps were picked by hand (`_exercises_picked`, `_type_gaps_picked`, from 1.0.0-rc.18; without them, saved questions that differ from the old defaults, or typed gaps turned on, count as picked) | `phrase_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.17 |
 | What Le or la practises (`practice`: `Infinite`, `Round`, or `Endings`) | `gender_practice.xml` (SharedPreferences) | No | Yes, from 2.0.0 |
@@ -141,7 +142,7 @@ Hand-written entries use a slug of the term (`avoir-beau`). The word list uses `
    - `retired`, when nothing replaces it. A learner who studied it keeps the card, since deck updates never delete studied cards; nobody else sees it again.
 3. `tools/known_ids.txt` lists every ID that has ever been in the content, from every release tag and from `main`. After changing decks, lessons, grammar points, topics, or reading passages, run `python3 tools/update_ids.py`: it records the new IDs and lists any that left without an entry in `ids.json`. `IdRegistryTest` fails CI until both are done.
 
-A split (one card becoming two) is a rename to the closer of the two, plus a new ID for the other. Renaming a deck is possible but costly: the installer treats it as a new deck, so avoid it.
+A split (one card becoming two) is a rename to the closer of the two, plus a new ID for the other. The regional cards of 2.0.0 are the exception, [below](#cards-split-by-region). Renaming a deck is possible but costly: the installer treats it as a new deck, so avoid it.
 
 ### `ids.json`
 
@@ -156,7 +157,8 @@ A split (one card becoming two) is a rename to the closer of the two, plus a new
  "topics": { "renamed": {}, "retired": [] },
  "decks": { "renamed": {}, "retired": [] },
  "readings": { "renamed": {}, "retired": [] },
- "points": { "renamed": {}, "retired": [] }
+ "points": { "renamed": {}, "retired": [] },
+ "split": { "fin-de-semaine": { "fr": "week-end" } }
 }
 ```
 
@@ -171,6 +173,20 @@ Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later
 - Notes: as when a backup is restored, below. Two that differ are joined, the current card's first.
 - Lesson scores: the better of the two best runs, the runs of both added up, the later last run, and the earlier date of finishing. When one of the two was finished on a day nobody knows, before 2.0.0, there is no date.
 - Passages read: the earlier date, in the same way.
+
+### Cards split by region
+
+Until 2.0.0, a card with a word of one region showed the other region's learners their own word instead: *fin de semaine* was *week-end* in France, under one ID and one schedule. Since 2.0.0, each word has its own card, and a card is the same word everywhere. `split` in `ids.json` lists the cards that showed another word, by the region of the learner who saw it, with the card that teaches that word now. The list is closed, because a new pair has two cards from the start.
+
+`CardSplitter` in `data` goes through that list once, after the decks install, and again after the restore of a backup from before 2.0.0. It only adds:
+
+- The shared card keeps its schedule, reviews, note, and mark.
+- The other word's card gets the same memory state, unless the learner has already studied or marked it. It is first due between a day and two months after the shared card, later for a card with a long interval, so the copies don't all come at once. Reviews aren't copied, so the calendar, the streak, and the day's counts stay as they were.
+- The marks **I know it**, **Not sure**, and **Ignored** go with the card, and so does a priority. A card still in its first steps isn't copied, and the word comes as a new card.
+- The note goes to the word's card too, and so do its place in free notes and in the nouns missed in Le or la.
+- Where two cards showed the same word (*chum* and *blonde* were both *mon copain / ma copine*), the card known best counts, by the rules above, and their notes are joined.
+
+The copy and its mark (`cards_split`) are saved in one transaction, so a stop halfway leaves nothing half done. When a card on the list isn't installed yet, after a deck update that failed on a full disk for example, nothing is copied until a later start. A reset sets the mark, as there is nothing left to copy.
 
 ## Notes
 
@@ -225,7 +241,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Setting choices | The names of the enums in `Settings.kt`, such as `FrenchToEnglish` |
 | Tiles on Today (the `today_tiles` setting, backups) | From 2.0.0, the names of `TodayTile`, such as `LinkingWords`, in the learner's order |
 | Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
-| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); and `rest_checked` (from 2.0.0) |
+| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); and `rest_checked` and `cards_split` (from 2.0.0) |
 | Routine items and goals (the `routine` setting, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa` and `StreakDays`. From 2.0.0 an item can also have `of` (a `VerbTense` or an ID) and `days`, and the routine a `name`. Earlier versions skip those, and leave out items and goals of a kind they don't know |
 | Practice choices kept on the device, and what Today offers to continue | The names of `ConjugationMode`, `TranslationDirection`, `VerbTense`, `PhraseKind`, `PhraseExercise`, `GenderPractice`, and `ActivityKind` |
 | Trainers in `trainer_results` (settings, backups) | The names of `Trainer`: `Conjugation`, `Gender`, `Expressions`, `Constructions`, `LinkingWords`, and `Mistakes` |
@@ -313,6 +329,7 @@ The **activity** object has these fields:
 - `restDays`, from 2.0.0: the study days (epoch days) on which the routine asked for nothing
 - `restDaysThrough`, from 2.0.0: the last day that the `restDays` list is complete for
 - `readingDates`, from 2.0.0: when each passage in `readingsDone` was marked read, where that is known
+- `cardsSplit`, from 2.0.0: true once progress has been copied to the cards that were split by region. A backup without it is from before the split, so the copy runs after the restore.
 
 `goalDays` and `goalDaysThrough` are left out until the app has gone through its reviews once. A backup without `goalDays` has them worked out from its reviews after the restore, with the restored daily goal, as earlier versions did for every day. Counts below zero are read as zero. A backup made before 1.0.0-rc.11 has no `activity`, and restoring it leaves the counts on the phone as they are; before that version a restore set them to zero.
 
@@ -354,6 +371,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `DeckInstallerTest` (data) | A deck update keeps schedules, flags, and notes, and removes only cards nobody touched |
 | `IdRegistryTest` (core) | Every ID is recorded, every ID that left is renamed or retired, none comes back, renames lead to content that exists |
 | `IdUpdaterTest` (app) | Progress moves from renamed IDs, chains included, and merges as above |
+| `CardSplitTest` (core), `CardSplitterTest` (data) | What was learnt on a card that showed two words is on both cards after the update or the restore of an older backup, once, and nothing the learner had is changed |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `NoteMergeTest` (core) | Every row of the table for notes, and three devices that write and restore in any order: none loses a text, and none has one twice |
 | `NoteDraftsTest` (data) | What is typed while a save fails, or just before the note closes, is saved, and two editors of one note agree |

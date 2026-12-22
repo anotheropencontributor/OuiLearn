@@ -14,6 +14,7 @@ The rules of a study session, sorting easier words, and what the app offers next
 3. New cards, up to what is left of the daily allowance, spread evenly between the reviews.
    - **Pause new cards while reviews are waiting** (`pauseNewWhenBehind`) is on by default. With it on, there are no new cards on a day when more review words are due than the review limit leaves room for (`StudyRepository.observeBehind`). A backlog then shrinks instead of growing. Today's count follows the same rule and says why. A session started from the Topics screen or with the button for new cards on Today still gets its new cards. After a break they can wait longer ([After a break](#after-a-break)).
    - A word isn't introduced if its other direction is already in the session, or was introduced or reviewed earlier that day.
+   - Two cards that name each other's word (`card` on a variant or synonym, such as *week-end* and *fin de semaine*) don't start on one day, nor does one start on a day the other was studied. The second goes behind the day's other new cards, unless the learner asked for it, so the day has as many new cards as before.
    - When both directions are studied, new cards take turns: a word already met in the other direction, then a word not met yet. Neither waits behind a long list of the other, in either order of new cards. With one new card a day, each gets a day in turn.
    - Only a card seen for the first time counts against the allowance. A word sorted as Not sure or I know it was never introduced, so its later reviews don't use up new cards.
    - If **Mix easier words into new cards** is on, up to `easierPerDay` of those slots go to unsorted easier words. These come from the same pool as the sorting screen, in the same order. One answered Again gets a priority, so its card in the other direction follows (Undo takes that back too).
@@ -27,6 +28,7 @@ New cards are sorted in this order:
 3. Cards at or above the learner's level.
 4. Level.
 5. Focused topics.
+6. The learner's own region and words used in both, then the other region's.
 
 Within that, **New card order** (`Settings.newCardOrder`) decides.
 

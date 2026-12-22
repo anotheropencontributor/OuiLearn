@@ -271,7 +271,7 @@ A wrong article is called out as a gender mistake. A variant or synonym the card
 
 ### Regional forms
 
-A card shows the learner's own region first. When a word belongs to the other region, the card swaps in the variant that learner would use, preferring an everyday word used everywhere (*char* becomes *voiture* for a learner in France, not *bagnole*). Every form a learner can be shown carries its own gender, register, and region, because Québec *gaz* is masculine even though *essence* is feminine.
+A card is one word, and shows the same word to everyone. *Week-end* and *fin de semaine* are two words, so they are two cards, each labelled with its region and linked to the other on its page. The learner's own region comes first in new cards, and two words for one thing don't start on the same day, since a pair met together is hard to keep apart. *Oignon* and *ognon* are one word with two spellings, and so one card.
 
 ### Personal notes
 

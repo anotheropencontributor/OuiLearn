@@ -56,7 +56,7 @@ The format and the build steps are in [CONTENT.md](CONTENT.md).
 
 ### Install and update
 
-On every start, `AppData.start()` first runs `IdUpdater.update()` (see below), then calls `DeckRepository.installBundledDecks()`. Once the decks are ready, `OwnCards.refreshSearchTexts()` rewrites the stored search text of the learner's own cards where an earlier version normalised it another way. If an update of the decks fails, on a full disk for example, the cards already there stay in use and the next start tries again. All of it runs in the background. `OuiLearnApp` calls it on Android, and `DesktopContainer` and `IosContainer` on the others. On a device too full to open the database, a page says so and the start waits ([DATA.md](DATA.md#when-there-is-no-room-to-open-the-database)).
+On every start, `AppData.start()` first runs `IdUpdater.update()` (see below), then calls `DeckRepository.installBundledDecks()`. After that, `CardSplitter` copies progress to cards that were split by region, once ([DATA.md](DATA.md#cards-split-by-region)). Once the decks are ready, `OwnCards.refreshSearchTexts()` rewrites the stored search text of the learner's own cards where an earlier version normalised it another way. If an update of the decks fails, on a full disk for example, the cards already there stay in use and the next start tries again. All of it runs in the background. `OuiLearnApp` calls it on Android, and `DesktopContainer` and `IosContainer` on the others. On a device too full to open the database, a page says so and the start waits ([DATA.md](DATA.md#when-there-is-no-room-to-open-the-database)).
 
 `DeckInstaller` updates each deck whose version in `index.json` is newer than the one recorded in settings:
 
@@ -96,7 +96,7 @@ The progress stores in the last five rows (`data/Progress.kt`) answer from memor
 
 `ProgressWriter` is also the `Saver` that `StudyRepository`, `DeckRepository`, and `SettingsRepository` save the learner's changes through. It keeps a change that can't be saved and tries it again ([DATA.md](DATA.md#when-a-change-cant-be-saved)). A new kind of change goes through `saver.save` too. Its block may run a second time, so one that adds a row first looks whether it is there. What the app notes for itself, such as the time of the last backup, uses `SettingsRepository.record`, which fails at once instead.
 
-A restore, a reset, or `IdUpdater` writes the stores' tables inside its own transaction through `Progress.replacing`. That waits for earlier saves and reads the stores back afterwards.
+A restore, a reset, `IdUpdater`, or `CardSplitter` writes the stores' tables inside its own transaction through `Progress.replacing`. That waits for earlier saves and reads the stores back afterwards.
 
 `RouteScreen` shows every page under `UnsavedNotice`, on every platform. The notice reads `DataServices.unsaved`, and its **Try again** calls `retryUnsaved`.
 

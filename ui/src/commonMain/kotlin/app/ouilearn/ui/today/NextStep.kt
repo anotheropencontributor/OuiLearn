@@ -546,7 +546,8 @@ internal fun ResumePanel(step: Step, ui: StepsUi, onOpen: (Any) -> Unit, modifie
 /** One very short text, for a first visit with a minute to spare: a line of it, or its first [lines] where there is room for more. */
 @Composable
 internal fun ShortTextPanel(text: ReadingText, onOpen: (Any) -> Unit, modifier: Modifier = Modifier, lines: Int = 0) {
-    val meta = "${levelAndForm(text)} · ${readingTime(text, brief = largeText())}"
+    // In French the line starts with the kind of text, « Fable A1 ».
+    val meta = "${levelAndForm(text).replaceFirstChar { it.uppercase() }} · ${readingTime(text, brief = largeText())}"
     TextPanel(Icons.Outlined.AutoStories, fr(text.title), meta, quoteFrom(text, lines), { onOpen(ReadingRoute(text.id)) }, modifier, maxOf(lines, QUOTE_LINES))
 }
 

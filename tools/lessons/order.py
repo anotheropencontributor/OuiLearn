@@ -8,7 +8,8 @@
 # the GPL allows.
 
 """What each lesson builds on. Lessons.suggest() holds a lesson back until these are done, so a
-learner meets the passé composé before the imparfait and the imparfait before telling a story.
+learner meets « un » and « le » before talking about their family, and the imparfait before telling a
+story.
 Each id must come earlier in the library; build_lessons.py checks this.
 
 BEFORE moves a grammar lesson from the end of its level to just before a lesson of that level,
@@ -17,6 +18,26 @@ for a point the level's own lessons use before the end.
 
 # lesson id: lessons it builds on
 AFTER = {
+    "a1-introduce": ["a1-greetings"],
+    "a1-counting": ["a1-greetings"],
+    "a1-articles": ["a1-introduce"],
+    "a1-family": ["a1-articles"],
+    "a1-numbers": ["a1-counting"],
+    "a1-cafe": ["a1-articles"],
+    "a1-likes": ["a1-articles"],
+    "a1-time": ["a1-counting"],
+    "a1-days": ["a1-counting"],
+    "a1-au-du": ["a1-articles"],
+    "a1-directions": ["a1-au-du"],
+    "a1-home": ["a1-articles"],
+    "a1-market": ["a1-articles", "a1-numbers"],
+    "a1-verbs": ["a1-introduce"],
+    "a1-free-time": ["a1-likes", "a1-au-du"],
+    "a1-messages": ["a1-days", "a1-verbs"],
+    "a1-questions": ["a1-introduce"],
+    "a1-imperative": ["a1-verbs"],
+    "a1-adjectives": ["a1-articles"],
+    "a2-possessives": ["a1-family"],
     "a2-weekend": ["a1-verbs"],
     "a2-times-dates": ["a1-time", "a1-days"],
     "a2-went": ["a2-weekend"],
@@ -68,5 +89,7 @@ AFTER = {
 
 # grammar lesson id: the lesson of its level it goes before
 BEFORE = {
+    "a1-articles": "a1-family",
+    "a1-au-du": "a1-directions",
     "b1-subjunctive": "b1-feelings",
 }

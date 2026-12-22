@@ -17,6 +17,7 @@ screens, so a learner can move between the three. Ids are checked by build_lesso
 RELATED = {
     "a1-greetings": (["greet", "goodbye", "politeness"], ["presenter"]),
     "a1-introduce": (["greet"], ["age", "cest-il-est", "job-no-article"]),
+    "a1-counting": ([], ["age"]),
     "a1-family": ([], ["age", "cest-il-est", "son-sa"]),
     "a1-numbers": ([], ["age"]),
     "a1-cafe": (["order", "politeness", "thank"], ["no-preposition"]),

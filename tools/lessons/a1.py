@@ -79,6 +79,44 @@ _LESSONS = [
         ],
     ),
     lesson(
+        "a1-counting", "Count to sixty", "Compter jusqu'à soixante",
+        "Count to sixty and say how many there are.",
+        "Compter jusqu'à soixante et dire combien il y en a.",
+        "Up to sixteen, each number has its own word. After that French adds up: « dix-sept » is ten-seven, « vingt-deux » twenty-two. "
+        "Only « un » needs care: it joins the tens with « et » (« vingt et un »), and it becomes « une » with a feminine noun: "
+        "« un café », « une baguette ».",
+        "zéro deux cinq dix onze seize dix-sept vingt trente quarante cinquante soixante",
+        [
+            ("Deux cafés et une baguette, s'il vous plaît.", "Two coffees and a baguette, please."),
+            ("J'ai vingt et un ans.", "I'm twenty-one.", "French gives an age with « avoir », to have: « j'ai… ans »."),
+            ("Il y a trente-deux élèves dans la classe.", "There are thirty-two pupils in the class."),
+            ("Le bus arrive dans dix minutes.", "The bus comes in ten minutes."),
+            ("J'habite au numéro quarante-cinq.", "I live at number forty-five."),
+            ("Soixante secondes, ça fait une minute.", "Sixty seconds make a minute."),
+        ],
+        [
+            ("Léa", "On est combien ce soir ?", "How many of us are there tonight?"),
+            ("Hugo", "On est onze. Non, douze avec toi !", "There are eleven of us. No, twelve with you!"),
+            ("Léa", "Et on a combien de chaises ?", "And how many chairs have we got?"),
+            ("Hugo", "Dix. Il faut deux chaises de plus.", "Ten. We need two more chairs."),
+        ],
+        [
+            gap("Quinze plus un, ça fait ___.", "Fifteen plus one makes sixteen.", ["seize", "treize", "soixante"], "seize",
+                "16 is « seize ». « Treize » is 13, and « soixante » is 60."),
+            gap("J'ai vingt ___ un ans.", "I'm twenty-one.", ["et", "plus", "avec"], "et",
+                "21, 31, 41, 51 and 61 all take « et » before « un »."),
+            reply("Vous êtes combien ?", "How many of you are there?",
+                  ["On est quatre.", "J'ai quatre ans.", "Dans quatre minutes."], "On est quatre.",
+                  "There are four of us.",
+                  "« Combien » asks how many. « J'ai quatre ans » gives an age, and « dans quatre minutes » says when."),
+            build("Deux cafés et une baguette, s'il vous plaît.", "Two coffees and a baguette, please.", extra=["un"]),
+            build("Le bus arrive dans dix minutes.", "The bus comes in ten minutes.", extra=["deux"]),
+            translate("There are twelve of us.", "On est douze.",
+                      accept=["Nous sommes douze.", "On est 12.", "Nous sommes 12."],
+                      why="French says « on est » and the number."),
+        ],
+    ),
+    lesson(
         "a1-family", "Talk about your family", "Parler de sa famille",
         "Say who is in your family and how old they are.",
         "Dire qui fait partie de sa famille et quel âge ont ses proches.",
@@ -841,6 +879,37 @@ LESSONS = extend(_LESSONS, {
                 "« Yeux » is masculine plural, so the adjective takes -s: bleus."),
             build("C'est la maison de mes parents.", "It's my parents' house.", extra=["des"]),
             translate("These are my children.", "Ce sont mes enfants.", accept=["C'est mes enfants.", "Voici mes enfants."]),
+        ],
+    ),
+    "a1-counting": (
+        [
+            section("From one to sixty", "De un à soixante",
+                    "First un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix. Then onze, douze, treize, quatorze, quinze, seize, "
+                    "and from there dix-sept, dix-huit, dix-neuf. The tens are vingt, trente, quarante, cinquante and soixante. "
+                    "Add two to nine to them with a hyphen. You'll see both « vingt et un » and « vingt-et-un »: either is correct.",
+                    [
+                        ("vingt-deux", "twenty-two"),
+                        ("trente et un", "thirty-one"),
+                        ("quarante-sept", "forty-seven"),
+                        ("cinquante-neuf", "fifty-nine"),
+                    ]),
+            section("Endings that come and go", "Des fins qui changent",
+                    "On their own, « six » and « dix » end with an s sound. It drops before a consonant and turns into a z before a vowel. "
+                    "« Huit » loses its t before a consonant. The t of « vingt » is silent, except before a vowel and from 21 to 29.",
+                    [
+                        ("six cafés", "six coffees", "The x is silent."),
+                        ("six enfants", "six children", "The x sounds like a z."),
+                        ("huit jours", "eight days", "The t is silent. « Huit jours » is also a common way to say a week."),
+                        ("vingt-six", "twenty-six", "You hear the t of « vingt »."),
+                    ]),
+        ],
+        [
+            gap("Il y a ___ minutes dans une heure.", "There are sixty minutes in an hour.", ["soixante", "cinquante", "seize"], "soixante",
+                "60 is « soixante ». « Seize » is 16, and « cinquante » is 50."),
+            gap("Je voudrais ___ baguette et deux croissants.", "I'd like one baguette and two croissants.", ["une", "un", "deux"], "une",
+                "« Baguette » is feminine, so « un » becomes « une ». « Deux », « trois » and the rest stay the same."),
+            translate("I'm thirty.", "J'ai trente ans.", accept=["J'ai 30 ans."],
+                      why="Age takes « avoir », and « ans » can't be left out."),
         ],
     ),
     "a1-numbers": (

@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 15,
+ "version": 16,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -168,6 +168,171 @@
    ],
    "tags": [
     "a1-introduce"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-counting-deux-cafes-et-une-baguette-s",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Deux cafés et une baguette, s'il vous plaît.",
+   "en": [
+    "Two coffees and a baguette, please."
+   ],
+   "tags": [
+    "a1-counting"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-counting-j-ai-vingt-et-un-ans",
+   "type": "sentence",
+   "level": "A1",
+   "term": "J'ai vingt et un ans.",
+   "en": [
+    "I'm twenty-one."
+   ],
+   "notes": "French gives an age with « avoir », to have: « j'ai… ans ».",
+   "tags": [
+    "a1-counting"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-counting-il-y-a-trente-deux-eleves",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Il y a trente-deux élèves dans la classe.",
+   "en": [
+    "There are thirty-two pupils in the class."
+   ],
+   "tags": [
+    "a1-counting"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-counting-le-bus-arrive-dans-dix-minutes",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Le bus arrive dans dix minutes.",
+   "en": [
+    "The bus comes in ten minutes."
+   ],
+   "tags": [
+    "a1-counting"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-counting-j-habite-au-numero-quarante-cinq",
+   "type": "sentence",
+   "level": "A1",
+   "term": "J'habite au numéro quarante-cinq.",
+   "en": [
+    "I live at number forty-five."
+   ],
+   "tags": [
+    "a1-counting"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-counting-soixante-secondes-ca-fait-une-minute",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Soixante secondes, ça fait une minute.",
+   "en": [
+    "Sixty seconds make a minute."
+   ],
+   "tags": [
+    "a1-counting"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-articles-je-voudrais-un-cafe-et-une",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je voudrais un café et une pomme.",
+   "en": [
+    "I'd like a coffee and an apple."
+   ],
+   "tags": [
+    "a1-articles"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-articles-j-aime-le-fromage-mais-je",
+   "type": "sentence",
+   "level": "A1",
+   "term": "J'aime le fromage, mais je n'aime pas la viande.",
+   "en": [
+    "I like cheese, but I don't like meat."
+   ],
+   "notes": "With aimer, adorer, détester and préférer, use le, la or les: you mean the thing in general.",
+   "tags": [
+    "a1-articles"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-articles-tu-veux-du-pain",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Tu veux du pain ?",
+   "en": [
+    "Do you want some bread?"
+   ],
+   "synonyms": [
+    {
+     "term": "Vous voulez du pain ?"
+    }
+   ],
+   "tags": [
+    "a1-articles"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-articles-je-bois-de-l-eau",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je bois de l'eau.",
+   "en": [
+    "I drink water."
+   ],
+   "notes": "Before a vowel or a silent h, du and de la become de l'.",
+   "tags": [
+    "a1-articles"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-articles-il-y-a-des-pommes-sur",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Il y a des pommes sur la table.",
+   "en": [
+    "There are apples on the table."
+   ],
+   "tags": [
+    "a1-articles"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-articles-je-ne-mange-pas-de-viande",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je ne mange pas de viande.",
+   "en": [
+    "I don't eat meat."
+   ],
+   "notes": "After a negative, un, une, du, de la and des become de (d' before a vowel).",
+   "tags": [
+    "a1-articles"
    ],
    "unlisted": true
   },
@@ -735,6 +900,84 @@
    ],
    "tags": [
     "a1-days"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-au-du-je-vais-au-cinema-ce-soir",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je vais au cinéma ce soir.",
+   "en": [
+    "I'm going to the cinema tonight."
+   ],
+   "tags": [
+    "a1-au-du"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-au-du-on-se-retrouve-a-la-gare",
+   "type": "sentence",
+   "level": "A1",
+   "term": "On se retrouve à la gare ?",
+   "en": [
+    "Shall we meet at the station?"
+   ],
+   "tags": [
+    "a1-au-du"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-au-du-elle-travaille-a-l-hopital",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Elle travaille à l'hôpital.",
+   "en": [
+    "She works at the hospital."
+   ],
+   "tags": [
+    "a1-au-du"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-au-du-je-rentre-du-bureau-a-six",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Je rentre du bureau à six heures.",
+   "en": [
+    "I get back from the office at six."
+   ],
+   "tags": [
+    "a1-au-du"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-au-du-ils-habitent-aux-etats-unis",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Ils habitent aux États-Unis.",
+   "en": [
+    "They live in the United States."
+   ],
+   "tags": [
+    "a1-au-du"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-a1-au-du-le-cafe-du-coin-est-sympa",
+   "type": "sentence",
+   "level": "A1",
+   "term": "Le café du coin est sympa.",
+   "en": [
+    "The café on the corner is nice."
+   ],
+   "tags": [
+    "a1-au-du"
    ],
    "unlisted": true
   },
@@ -1553,92 +1796,6 @@
    "unlisted": true
   },
   {
-   "id": "ls-a1-articles-je-voudrais-un-cafe-et-une",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Je voudrais un café et une pomme.",
-   "en": [
-    "I'd like a coffee and an apple."
-   ],
-   "tags": [
-    "a1-articles"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-articles-j-aime-le-fromage-mais-je",
-   "type": "sentence",
-   "level": "A1",
-   "term": "J'aime le fromage, mais je n'aime pas la viande.",
-   "en": [
-    "I like cheese, but I don't like meat."
-   ],
-   "notes": "With aimer, adorer, détester and préférer, use le, la or les: you mean the thing in general.",
-   "tags": [
-    "a1-articles"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-articles-tu-veux-du-pain",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Tu veux du pain ?",
-   "en": [
-    "Do you want some bread?"
-   ],
-   "synonyms": [
-    {
-     "term": "Vous voulez du pain ?"
-    }
-   ],
-   "tags": [
-    "a1-articles"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-articles-je-bois-de-l-eau",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Je bois de l'eau.",
-   "en": [
-    "I drink water."
-   ],
-   "notes": "Before a vowel or a silent h, du and de la become de l'.",
-   "tags": [
-    "a1-articles"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-articles-il-y-a-des-pommes-sur",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Il y a des pommes sur la table.",
-   "en": [
-    "There are apples on the table."
-   ],
-   "tags": [
-    "a1-articles"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-articles-je-ne-mange-pas-de-viande",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Je ne mange pas de viande.",
-   "en": [
-    "I don't eat meat."
-   ],
-   "notes": "After a negative, un, une, du, de la and des become de (d' before a vowel).",
-   "tags": [
-    "a1-articles"
-   ],
-   "unlisted": true
-  },
-  {
    "id": "ls-a1-questions-est-ce-que-tu-parles-anglais",
    "type": "sentence",
    "level": "A1",
@@ -2059,84 +2216,6 @@
    ],
    "tags": [
     "a2-possessives"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-au-du-je-vais-au-cinema-ce-soir",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Je vais au cinéma ce soir.",
-   "en": [
-    "I'm going to the cinema tonight."
-   ],
-   "tags": [
-    "a1-au-du"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-au-du-on-se-retrouve-a-la-gare",
-   "type": "sentence",
-   "level": "A1",
-   "term": "On se retrouve à la gare ?",
-   "en": [
-    "Shall we meet at the station?"
-   ],
-   "tags": [
-    "a1-au-du"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-au-du-elle-travaille-a-l-hopital",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Elle travaille à l'hôpital.",
-   "en": [
-    "She works at the hospital."
-   ],
-   "tags": [
-    "a1-au-du"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-au-du-je-rentre-du-bureau-a-six",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Je rentre du bureau à six heures.",
-   "en": [
-    "I get back from the office at six."
-   ],
-   "tags": [
-    "a1-au-du"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-au-du-ils-habitent-aux-etats-unis",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Ils habitent aux États-Unis.",
-   "en": [
-    "They live in the United States."
-   ],
-   "tags": [
-    "a1-au-du"
-   ],
-   "unlisted": true
-  },
-  {
-   "id": "ls-a1-au-du-le-cafe-du-coin-est-sympa",
-   "type": "sentence",
-   "level": "A1",
-   "term": "Le café du coin est sympa.",
-   "en": [
-    "The café on the corner is nice."
-   ],
-   "tags": [
-    "a1-au-du"
    ],
    "unlisted": true
   },

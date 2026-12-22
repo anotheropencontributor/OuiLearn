@@ -57,6 +57,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Level
@@ -73,6 +74,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.inWords
+import app.ouilearn.ui.components.labelWidths
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberGrowth
@@ -138,7 +140,9 @@ internal fun KnownPanel(o: Overview, startLevel: Level, modifier: Modifier = Mod
     var showRule by rememberSaveable { mutableStateOf(false) }
     val learning = o.levels.sumOf { it.learning + it.unsure }
     val marked = o.levels.sumOf { it.marked }
-    val (done, underWay) = levelsUnderWay(o.levels, startLevel).partition { it.finished }
+    val lines = levelsUnderWay(o.levels, startLevel)
+    val (done, underWay) = lines.partition { it.finished }
+    val room = shareRoom(lines.map { it.known to it.total })
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(start = 16.dp, end = 16.dp, top = Spacing.m, bottom = Spacing.xs)) {
             Beside(
@@ -164,14 +168,14 @@ internal fun KnownPanel(o: Overview, startLevel: Level, modifier: Modifier = Mod
                 )
             }
             Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                underWay.forEach { LevelRow(it.level, it.known, it.learning + it.unsure, it.total) { growth.value } }
+                underWay.forEach { LevelRow(it.level, it.known, it.learning + it.unsure, it.total, room) { growth.value } }
                 if (underWay.any { it.learning + it.unsure > 0 }) BarKey()
             }
             if (done.isNotEmpty()) {
                 TextLink(pluralStringResource(Res.plurals.progress_levels_done, done.size, inWords(done.map { it.level })), showDone) { showDone = !showDone }
                 Unfold(showDone) {
                     Column(Modifier.padding(bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                        done.forEach { LevelRow(it.level, it.known, it.learning + it.unsure, it.total) { 1f } }
+                        done.forEach { LevelRow(it.level, it.known, it.learning + it.unsure, it.total, room) { 1f } }
                     }
                 }
             }
@@ -196,8 +200,9 @@ internal fun Beside(main: @Composable () -> Unit, side: @Composable () -> Unit) 
     val height = first.sumOf { it.height }
     val under = rest.sumOf { it.height }
     val fits = first.maxOf { it.width } + (rest.maxOfOrNull { it.width } ?: 0) + 16.dp.roundToPx() <= constraints.maxWidth
-    layout(constraints.maxWidth, if (fits) maxOf(height, under) else height + under) {
-        var y = if (fits) (height - under).coerceAtLeast(0) / 2 else height
+    val gap = if (rest.isEmpty()) 0 else Spacing.xs.roundToPx()
+    layout(constraints.maxWidth, if (fits) maxOf(height, under) else height + gap + under) {
+        var y = if (fits) (height - under).coerceAtLeast(0) / 2 else height + gap
         first.forEach { it.placeRelative(0, if (fits) (under - height).coerceAtLeast(0) / 2 else 0) }
         rest.forEach {
             it.placeRelative(if (fits) constraints.maxWidth - it.width else 0, y)
@@ -217,10 +222,11 @@ private fun TextLink(text: String, open: Boolean, onClick: () -> Unit) {
 
 /**
  * A level's share as a bar: what is done in the main colour, then what is [learning] in a paler one, so
- * words that are on their way show too. [grown] is how far the bars have grown as the page opens.
+ * words that are on their way show too. The numbers take [room], the same on every line, so the bars
+ * are as long as each other. [grown] is how far the bars have grown as the page opens.
  */
 @Composable
-internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, grown: () -> Float) {
+internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, room: Dp, grown: () -> Float) {
     val fill = MaterialTheme.colorScheme.primary
     val pale = paleFill()
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -241,8 +247,16 @@ internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, grown
             if (learning > 0) drawRect(pale, size = Size(maxOf(width(done + learning), width(done) + size.height / 2), size.height))
             drawRoundRect(fill, size = Size(width(done), size.height), cornerRadius = CornerRadius(size.height / 2))
         }
-        Text(share, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End, modifier = Modifier.widthIn(min = 88.dp))
+        Text(share, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End, modifier = Modifier.width(room))
     }
+}
+
+/** What the widest of [shares], each a number done out of a total, takes at the end of a [LevelRow]. */
+@Composable
+internal fun shareRoom(shares: List<Pair<Int, Int>>): Dp {
+    val texts = shares.map { (done, total) -> stringResource(Res.string.progress_share, grouped(done), grouped(total)) }
+    // The measure is rounded, so a dp more keeps the widest on its line.
+    return (labelWidths(texts, MaterialTheme.typography.bodyMedium).maxOrNull() ?: 0.dp).coerceAtLeast(87.dp) + 1.dp
 }
 
 @Composable
@@ -266,7 +280,7 @@ private fun BarKey() = FlowRow(Modifier.clearAndSetSemantics {}, horizontalArran
 internal fun SlippingPanel(words: List<Entry>, settings: Settings, onOpen: (String) -> Unit, onPractise: () -> Unit, modifier: Modifier = Modifier) {
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Column {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(stringResource(Res.string.browse_slipping), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(stringResource(Res.string.progress_slipping_help), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

@@ -89,6 +89,8 @@ data class Overview(
     val streak: Streak,
     /** Reviews per day for the study calendar, from the first day of the week [CALENDAR_WEEKS] weeks ago to today. */
     val calendar: List<Pair<LocalDate, Int>> = emptyList(),
+    /** The days in [calendar] on which the daily goal was met, as it stood then. */
+    val goalDays: Set<LocalDate> = emptySet(),
     val dailyGoal: Int = 1,
     val hardWords: List<HardWord> = emptyList(),
     val levels: List<LevelCount> = emptyList(),
@@ -183,6 +185,8 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
                 val offset = (day.dayNumber(due) - day.dayNumber(today)).toInt().coerceAtLeast(0)
                 if (offset < FORECAST_DAYS) forecast[offset]++
             }
+            val met = history.met(day, s.dailyGoal)
+            val calendar = calendar(byDay, today)
             Overview(
                 daily = (29 downTo 0).map { back ->
                     val date = today.minus(back, DateTimeUnit.DAY)
@@ -193,8 +197,9 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
                 totalReviews = days.sumOf { it.count },
                 retention = if (matureReviews >= 10) passes.toDouble() / matureReviews else null,
                 counts = cards.groupingBy { classify(it.state, it.flag, it.stability) }.eachCount(),
-                streak = streak(history.met(day, s.dailyGoal), today),
-                calendar = calendar(byDay, today),
+                streak = streak(met, today),
+                calendar = calendar,
+                goalDays = calendar.mapNotNullTo(HashSet()) { (date, _) -> date.takeIf { it.toEpochDays() in met } },
                 dailyGoal = s.dailyGoal.coerceAtLeast(1),
             )
         }.combine(db.reviews().observeHardWords(monthAgo, HARD_WORDS)) { overview, hard ->

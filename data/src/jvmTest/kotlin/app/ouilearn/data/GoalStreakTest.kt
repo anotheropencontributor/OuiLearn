@@ -113,6 +113,19 @@ class GoalStreakTest {
         assertNull(tracker.now())
     }
 
+    /** The calendar marks a day by the goal it had, not by today's. */
+    @Test
+    fun theCalendarKeepsTheDaysTheGoalWasMet() = runBlocking {
+        reviews(4, 1)
+        (1..3).forEach { reviews(it, 2) }
+        catchUp()
+        val met = (1..3).map { today.minus(it, DateTimeUnit.DAY) }.toSet()
+        for (goal in listOf(5, 1)) {
+            settings.update { it.copy(dailyGoal = goal) }
+            assertEquals(met, stats.overview().first().goalDays)
+        }
+    }
+
     @Test
     fun changingTheGoalKeepsTheDaysAlreadyCounted() = runBlocking {
         // Three days met at a goal of 2, and one day before them with a single review.

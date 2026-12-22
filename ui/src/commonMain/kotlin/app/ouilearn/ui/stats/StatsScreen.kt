@@ -367,7 +367,7 @@ fun StatsScreen(
                 }
             }
 
-            CalendarCard(o.calendar, o.dailyGoal, Modifier.entrance(rememberEntrance(3)))
+            CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3)))
             }
 
             val right: @Composable ColumnScope.() -> Unit = {
@@ -582,7 +582,7 @@ private fun ChartCard(
 /** Monthly study calendar with circular day pills, month navigation, and tap-to-inspect counts. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goal: Int, modifier: Modifier = Modifier) {
+private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalDate>, modifier: Modifier = Modifier) {
     if (days.isEmpty()) return
     val countsByDate = remember(days) { days.toMap() }
     val today = days.last().first
@@ -657,20 +657,21 @@ private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goal: Int, modifier: 
                     )
                 }
             }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            // The days touch, so each has the whole of its square to tap.
+            Column {
                 for (rowStart in 0 until totalCells step 7) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(Modifier.fillMaxWidth()) {
                         for (col in 0 until 7) {
                             val dayNum = rowStart + col - leadingBlanks + 1
                             if (dayNum !in 1..daysInMonth) {
-                                Spacer(Modifier.weight(1f).height(34.dp))
+                                Spacer(Modifier.weight(1f).height(48.dp))
                             } else {
                                 val date = currentMonth.atDay(dayNum)
                                 val count = countsByDate[date] ?: 0
                                 val isFuture = date > today
                                 val isToday = date == today
                                 val isSelected = date == selectedDate
-                                val goalMet = count >= goal && goal > 0
+                                val goalMet = date in goalDays
                                 val studied = count > 0
                                 val bg = when {
                                     goalMet -> MaterialTheme.colorScheme.primary
@@ -693,7 +694,7 @@ private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goal: Int, modifier: 
                                 Box(
                                     modifier = Modifier
                                         .weight(1f)
-                                        .height(34.dp)
+                                        .height(48.dp)
                                         .clip(CircleShape)
                                         .then(
                                             if (!isFuture) Modifier.clickable {
@@ -705,7 +706,7 @@ private fun CalendarCard(days: List<Pair<LocalDate, Int>>, goal: Int, modifier: 
                                 ) {
                                     Box(
                                         modifier = Modifier
-                                            .size(30.dp)
+                                            .size(36.dp)
                                             .clip(CircleShape)
                                             .background(bg)
                                             .then(

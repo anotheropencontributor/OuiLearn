@@ -539,7 +539,9 @@
     <string name="settings_general">General</string>
     <string name="settings_folder_general">Language, your French, reminders and gestures</string>
     <string name="settings_effects">Motion and vibration</string>
+    <string name="settings_motion">Motion</string>
     <string name="settings_folder_effects">Vibration, animations and celebrations</string>
+    <string name="settings_folder_motion">Animations and celebrations</string>
 
     <string name="backup_export">Export backup</string>
     <string name="backup_export_help">Progress, history, your own cards and settings</string>

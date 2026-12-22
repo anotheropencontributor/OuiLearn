@@ -43,6 +43,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Clear
@@ -116,6 +117,7 @@ import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.autoBackupResult
 import app.ouilearn.ui.platform.deviceInDarkTheme
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.rememberBackupFolderPicker
 import app.ouilearn.ui.platform.rememberCreateDocument
 import app.ouilearn.ui.platform.rememberDateFormatter
@@ -173,9 +175,11 @@ import app.ouilearn.ui.res.settings_folder_content
 import app.ouilearn.ui.res.settings_folder_data
 import app.ouilearn.ui.res.settings_folder_effects
 import app.ouilearn.ui.res.settings_folder_general
+import app.ouilearn.ui.res.settings_folder_motion
 import app.ouilearn.ui.res.settings_folder_pronunciation
 import app.ouilearn.ui.res.settings_folder_study
 import app.ouilearn.ui.res.settings_general
+import app.ouilearn.ui.res.settings_motion
 import app.ouilearn.ui.res.settings_pronunciation
 import app.ouilearn.ui.res.settings_search
 import app.ouilearn.ui.res.settings_search_clear
@@ -622,7 +626,11 @@ internal enum class SettingsFolder(val title: StringResource, val summary: Strin
     Cards(Res.string.settings_cards, Res.string.settings_folder_cards, Icons.Outlined.Style),
     Pronunciation(Res.string.settings_pronunciation, Res.string.settings_folder_pronunciation, Icons.AutoMirrored.Outlined.VolumeUp),
     Appearance(Res.string.settings_appearance, Res.string.settings_folder_appearance, Icons.Outlined.Palette),
-    Effects(Res.string.settings_effects, Res.string.settings_folder_effects, Icons.Outlined.Vibration),
+    Effects(
+        if (pointsWithMouse()) Res.string.settings_motion else Res.string.settings_effects,
+        if (pointsWithMouse()) Res.string.settings_folder_motion else Res.string.settings_folder_effects,
+        if (pointsWithMouse()) Icons.Outlined.AutoAwesome else Icons.Outlined.Vibration,
+    ),
     Data(Res.string.settings_data, Res.string.settings_folder_data, Icons.Outlined.Backup),
     About(Res.string.settings_about, Res.string.settings_folder_about, Icons.Outlined.Info),
 }

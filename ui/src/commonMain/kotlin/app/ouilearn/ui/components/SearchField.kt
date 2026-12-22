@@ -64,15 +64,14 @@ fun SearchField(query: String, onQuery: (String) -> Unit, hint: String, modifier
         keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
         leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-        trailingIcon = {
-            if (query.isNotEmpty()) {
-                Tip(stringResource(Res.string.settings_search_clear)) {
-                    IconButton(onClick = { onQuery("") }) {
-                        Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.settings_search_clear))
-                    }
+        // Without the cross its room goes to the hint.
+        trailingIcon = if (query.isEmpty()) null else ({
+            Tip(stringResource(Res.string.settings_search_clear)) {
+                IconButton(onClick = { onQuery("") }) {
+                    Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.settings_search_clear))
                 }
             }
-        },
+        }),
         placeholder = { SearchHint(hint) },
     )
 }

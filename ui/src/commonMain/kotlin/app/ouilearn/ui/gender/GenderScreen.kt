@@ -457,7 +457,7 @@ private fun Section(title: String) {
 private fun RuleRow(rule: EndingRule, onClick: () -> Unit) {
     Panel(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Row(
-            Modifier.padding(14.dp),
+            Modifier.padding(Spacing.l),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {

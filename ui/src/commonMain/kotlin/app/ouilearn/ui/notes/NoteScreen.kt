@@ -109,7 +109,7 @@ fun NoteScreen(route: NoteRoute, onBack: () -> Unit, onOpen: (Any) -> Unit, onFo
     val editor = vm.editor
     LaunchedEffect(editor.note.isDeleted) { if (editor.note.isDeleted) onBack() }
     PageScaffold(topBar = { BackBar("", onBack) { NoteMenu(editor, open) } }) { padding ->
-        Box(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize().padding(start = Spacing.m, end = Spacing.m, bottom = Spacing.m)) {
+        Box(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize().padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l)) {
             NotePanelOf(editor, onOpen, page = rememberPageName(route.page), onFocus = onFocus)
         }
     }

@@ -68,7 +68,7 @@ class SharedLookTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Learn")
-            click("Situations")
+            click("Practice")
             click("Common mistakes")
             click(mistake, substring = true)
             click("Practi", substring = true)

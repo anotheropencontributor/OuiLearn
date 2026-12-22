@@ -20,14 +20,18 @@ import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckInstaller
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.platform.Speaker
 import java.io.File
 import java.nio.file.Files
@@ -262,5 +266,38 @@ class BrowseSortTest {
         val searched = BrowseFilter(query = "maison").sortedBy(BrowseSort.Level)
         assertEquals(BrowseSort.Level, searched.copy(query = "").shownSort)
         assertEquals(BrowseSort.Alphabetical, BrowseFilter(query = "   ", sort = BrowseSort.BestMatch).shownSort)
+    }
+
+    /** Browse's home counts the words of a group with a query of its own; its list must show as many. */
+    @Test
+    fun aGroupOnBrowsesHomeOpensTheWordsItCounts() = runBlocking {
+        val now = 1_750_000_000_000L
+        val study = StudyRepository(db)
+        val plain = settings.settings.first()
+        for ((id, flag) in listOf("w1" to Flag.Mastered, "w2" to Flag.Shaky, "w3" to Flag.Shaky, "v1" to Flag.Ignored)) study.setFlag(id, flag, plain, now)
+        for ((id, rating) in listOf("z1" to Rating.Good, "z2" to Rating.Easy, "z3" to Rating.Easy)) study.grade(study.cards(id).first(), rating, plain, 1_000, now)
+        deck.own.save(Entry(id = DeckRepository.endingRuleId("ombe"), type = EntryType.Word, level = Level.A1, term = "-ombe", en = listOf("feminine")))
+        val counts = StatsRepository(db, settings).wordCounts().first()
+        assertEquals(listOf(1, 3, 2, 1), WordGroup.entries.map { it.count(counts) })
+        for (group in WordGroup.entries) {
+            val vm = BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, study, wordsStart(WordsRoute(show = group.name), null)!!)
+            try {
+                val items = withTimeout(20_000) { vm.results.filterNotNull().first() }.items
+                assertEquals(group.name, group.count(counts), items.size)
+            } finally {
+                vm.viewModelScope.cancel()
+            }
+        }
+    }
+
+    @Test
+    fun theWordListStartsOnWhatWasAskedFor() {
+        assertEquals(BrowseFilter(), wordsStart(WordsRoute(), null))
+        assertEquals(BrowseFilter(query = "chat"), wordsStart(WordsRoute(query = "chat"), null))
+        assertNull(wordsStart(WordsRoute(byLevel = true), null))
+        val byLevel = wordsStart(WordsRoute(byLevel = true), Settings(startLevel = Level.B1))!!
+        assertEquals(setOf(Level.B1), byLevel.levels)
+        assertEquals(BrowseSort.Common, byLevel.shownSort)
+        assertEquals(BrowseFilter(), wordsStart(WordsRoute(show = "Unheard"), null))
     }
 }

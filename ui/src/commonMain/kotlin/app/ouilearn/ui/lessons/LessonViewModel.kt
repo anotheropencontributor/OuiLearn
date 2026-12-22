@@ -12,7 +12,6 @@
 package app.ouilearn.ui.lessons
 
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -80,6 +79,8 @@ data class LessonUi(
     val situations: List<Situation> = emptyList(),
     val mistakes: List<Mistake> = emptyList(),
     val readings: List<ReadingText> = emptyList(),
+    /** The lessons this one builds on. */
+    val before: List<Lesson> = emptyList(),
     /** The topics the lesson's "Practise it" links open. */
     val topics: List<Topic> = emptyList(),
 ) {
@@ -138,7 +139,8 @@ class LessonViewModel(
         val mistakes = content.mistakes().mistakes.filter { it.id in lesson.mistakes }
         val readings = content.reading().texts.filter { lesson.id in it.lessons }
         val topics = content.topics().filter { it.id in lesson.practice.topics }
-        _state.update { it.copy(situations = situations, mistakes = mistakes, readings = readings, topics = topics) }
+        val before = library.filter { it.id in lesson.after }
+        _state.update { it.copy(situations = situations, mistakes = mistakes, readings = readings, topics = topics, before = before) }
     }
 
     private suspend fun loadWords(lesson: Lesson) {

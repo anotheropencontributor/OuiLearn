@@ -440,7 +440,7 @@ fun TodayScreen(
                 }
             }
         }
-        val lesson = lessons?.suggested?.firstOrNull()
+        val lesson = lessons?.next
         val learn: @Composable (Modifier) -> Unit = { modifier ->
             if (lesson != null || reading != null) {
                 LearnSection(

@@ -1,0 +1,100 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.components
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ListItemColors
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+
+/** Width from which a list shows what is open beside it: Material's expanded window size. */
+val TWO_PANE_WIDTH = 840.dp
+
+/** The list's width beside what is open, enough for a word, its meaning and its level. */
+val LIST_PANE_WIDTH = 400.dp
+
+/**
+ * A list, and on a wide window what is [open] from it on the right, or [nothing] in words while
+ * nothing is. [list] is told whether it has the page beside it: then a press shows the item there,
+ * and otherwise it opens a page of its own.
+ */
+@Composable
+fun ListBesidePage(open: String?, page: @Composable (String) -> Unit, nothing: String = "", list: @Composable (beside: Boolean) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val beside = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
+        Row(Modifier.fillMaxSize()) {
+            Box(if (beside) Modifier.width(LIST_PANE_WIDTH).fillMaxHeight() else Modifier.fillMaxSize()) { list(beside) }
+            if (beside) {
+                VerticalDivider()
+                Box(Modifier.weight(1f).fillMaxHeight()) {
+                    if (open != null) PageBesideList(open) { page(open) } else NothingOpen(nothing)
+                }
+            }
+        }
+    }
+}
+
+/** What stands beside a list before anything is opened from it. */
+@Composable
+fun BoxScope.NothingOpen(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.align(Alignment.Center).padding(32.dp),
+    )
+}
+
+/**
+ * The page of [id] beside a list. It has view models of its own, let go when the next one replaces
+ * it, so stepping through hundreds of words doesn't keep hundreds of them, and its buttons stay in
+ * its own pane: a bar the platform draws stays the list's.
+ */
+@Composable
+fun PageBesideList(id: String, page: @Composable () -> Unit) {
+    key(id) {
+        val owner = remember {
+            object : ViewModelStoreOwner {
+                override val viewModelStore = ViewModelStore()
+            }
+        }
+        DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
+        CompositionLocalProvider(LocalNativeBar provides null, LocalViewModelStoreOwner provides owner, content = page)
+    }
+}
+
+/** A list row's colours, tinted while its page is the one beside the list. */
+@Composable
+fun rowColors(open: Boolean): ListItemColors =
+    if (open) ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.secondaryContainer) else ListItemDefaults.colors()

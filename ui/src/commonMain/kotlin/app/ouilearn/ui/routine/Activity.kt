@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.Link
+import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -27,6 +28,7 @@ import app.ouilearn.ui.ConjugationRoute
 import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.MistakesRoute
 import app.ouilearn.ui.PhraseRoute
+import app.ouilearn.ui.SituationsRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TopicsRoute
 import app.ouilearn.ui.phrasebook.LearnSection
@@ -49,6 +51,7 @@ import app.ouilearn.ui.res.routine_kind_readings
 import app.ouilearn.ui.res.routine_kind_reviews
 import app.ouilearn.ui.res.routine_kind_situations
 import app.ouilearn.ui.res.routine_kind_topic
+import app.ouilearn.ui.res.sayit_tab_situations
 import app.ouilearn.ui.res.topics_title
 import org.jetbrains.compose.resources.StringResource
 
@@ -86,7 +89,8 @@ val RoutineKind.activity: Activity
         RoutineKind.Readings -> learn(LearnSection.Reading, Res.string.routine_kind_readings)
         RoutineKind.Mistakes ->
             Activity(Res.string.mistakes_title, Res.string.routine_kind_mistakes, Icons.Outlined.ErrorOutline, MistakesRoute)
-        RoutineKind.Situations -> learn(LearnSection.Situations, Res.string.routine_kind_situations)
+        RoutineKind.Situations ->
+            Activity(Res.string.sayit_tab_situations, Res.string.routine_kind_situations, Icons.Outlined.QuestionAnswer, SituationsRoute)
         RoutineKind.Topic ->
             Activity(Res.string.topics_title, Res.string.routine_kind_topic, Icons.Outlined.Category, TopicsRoute)
         // The page of the one lesson or text needs its ID, so by its kind alone it opens the list.

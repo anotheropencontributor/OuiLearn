@@ -24,6 +24,7 @@ import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.edit_new_title
 import app.ouilearn.ui.res.edit_title
 import app.ouilearn.ui.res.gender_title
+import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.info_lessons_title
 import app.ouilearn.ui.res.info_reading_title
 import app.ouilearn.ui.res.info_situations_title
@@ -34,7 +35,9 @@ import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
 import app.ouilearn.ui.res.pick_title
 import app.ouilearn.ui.res.routine_screen_title
+import app.ouilearn.ui.res.search_words
 import app.ouilearn.ui.res.shortcut_study
+import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.triage_title
 import app.ouilearn.ui.res.window_title
@@ -62,11 +65,14 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<ConjugationRoute>() -> Res.string.conj_title
         destination.hasRoute<LessonRoute>() -> Res.string.info_lessons_title
         destination.hasRoute<ReadingRoute>() -> Res.string.info_reading_title
-        destination.hasRoute<SituationRoute>() || destination.hasRoute<PractiseRoute>() -> Res.string.info_situations_title
+        destination.hasRoute<SituationsRoute>() || destination.hasRoute<SituationRoute>() || destination.hasRoute<PractiseRoute>() -> Res.string.info_situations_title
         destination.hasRoute<RoutineRoute>() -> Res.string.routine_screen_title
         destination.hasRoute<TriageRoute>() -> Res.string.triage_title
         destination.hasRoute<PickWordsRoute>() -> Res.string.pick_title
         destination.hasRoute<LookUpRoute>() -> Res.string.lookup_title
+        destination.hasRoute<SearchRoute>() -> Res.string.sidebar_search
+        destination.hasRoute<WordsRoute>() -> Res.string.search_words
+        destination.hasRoute<GrammarRoute>() || destination.hasRoute<GrammarPointRoute>() -> Res.string.grammar_title
         else -> null
     }
     return if (page == null) "OuiLearn" else stringResource(Res.string.window_title, stringResource(page))

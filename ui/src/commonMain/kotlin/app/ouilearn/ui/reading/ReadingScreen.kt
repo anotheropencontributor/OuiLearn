@@ -284,14 +284,16 @@ fun ReadingScreen(
     onMakeOwn: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit,
     onOpenReading: (String) -> Unit = {},
+    paragraph: Int? = null,
 ) {
-    OverviewFrame(textWidth = READER_WIDTH) { beside -> ReadingPage(id, beside, onBack, onOpenEntry, onMakeOwn, onOpenLink, onOpenReading) }
+    OverviewFrame(textWidth = READER_WIDTH) { beside -> ReadingPage(id, paragraph, beside, onBack, onOpenEntry, onMakeOwn, onOpenLink, onOpenReading) }
 }
 
 /** The text, with its overview [beside] it on a page wide enough, where the text column leaves out what the overview shows. */
 @Composable
 private fun ReadingPage(
     id: String,
+    paragraph: Int?,
     beside: Boolean,
     onBack: () -> Unit,
     onOpenEntry: (String) -> Unit,
@@ -322,6 +324,9 @@ private fun ReadingPage(
     val visit by rememberSaveable(id) { mutableStateOf(Random.nextInt()) }
     var answeredQuestions by rememberSaveable(id, visit) { mutableStateOf("") }
     val french = frenchUi()
+    // Opened at a sentence, a text is only looked at: it keeps the place the learner was reading at
+    // and isn't marked read, until they turn a page, or read on from its start with no place kept.
+    var reading by rememberSaveable(id) { mutableStateOf(paragraph == null) }
     // Where the learner stopped last time, read once as the text opens.
     val saved = remember(id) { positions.of(id) }
     var page by rememberSaveable(id) { mutableStateOf(saved?.page ?: 0) }
@@ -364,6 +369,12 @@ private fun ReadingPage(
     ) { padding ->
         val text = ui.text ?: return@PageScaffold
         val pages = text.pages
+        var placed by rememberSaveable(id) { mutableStateOf(paragraph == null) }
+        if (!placed && paragraph != null) {
+            placed = true
+            page = pages.indexOfLast { it.firstParagraph <= paragraph }.coerceAtLeast(0)
+            restore = ReadingPosition(page, (paragraph - pages[page].firstParagraph).coerceAtLeast(0))
+        }
         val shownPage = page.coerceIn(0, pages.lastIndex)
         val paged = pages.size > 1
         fun turnTo(to: Int, atEnd: Boolean = false) {
@@ -371,6 +382,7 @@ private fun ReadingPage(
             restore = null
             openAtEnd = if (atEnd) to else null
             page = to
+            reading = true
             if (paged) positions.save(id, ReadingPosition(to))
         }
         // The list of the page in view, for Page Down and Page Up.
@@ -465,7 +477,7 @@ private fun ReadingPage(
                         }
                             .filterNotNull()
                             .distinctUntilChanged()
-                            .collect { if (id !in container.activityProgress.totals.value.readingsDone) positions.save(id, ReadingPosition(at, it)) }
+                            .collect { if (reading && id !in container.activityProgress.totals.value.readingsDone) positions.save(id, ReadingPosition(at, it)) }
                     }
                 }
                 androidx.compose.runtime.LaunchedEffect(cueList, at) {
@@ -483,8 +495,14 @@ private fun ReadingPage(
                     // Scrolled to the bottom: a text that fits without scrolling isn't marked just for opening it.
                     derivedStateOf { cueList.layoutInfo.totalItemsCount > 0 && !cueList.canScrollForward && (cueList.canScrollBackward || at > 0) }
                 }
-                androidx.compose.runtime.LaunchedEffect(atEnd, last, settings?.autoMarkReadings) {
-                    if (!last || !atEnd) return@LaunchedEffect
+                if (!reading && saved == null) {
+                    androidx.compose.runtime.LaunchedEffect(cueList, at) {
+                        snapshotFlow { at == 0 && cueList.isScrollInProgress && cueList.firstVisibleItemIndex == 0 }.first { it }
+                        reading = true
+                    }
+                }
+                androidx.compose.runtime.LaunchedEffect(atEnd, last, reading, settings?.autoMarkReadings) {
+                    if (!last || !atEnd || !reading) return@LaunchedEffect
                     positions.forget(id)
                     if (settings?.autoMarkReadings == true && !unmarkedHere) container.activityProgress.markReading(id, true)
                 }
@@ -492,8 +510,8 @@ private fun ReadingPage(
                 val endShown by remember(cueList) {
                     derivedStateOf { cueList.layoutInfo.totalItemsCount > 0 && !cueList.canScrollForward }
                 }
-                androidx.compose.runtime.LaunchedEffect(endShown, last) {
-                    if (last && endShown) container.activityProgress.countReading(id)
+                androidx.compose.runtime.LaunchedEffect(endShown, last, reading) {
+                    if (last && endShown && reading) container.activityProgress.countReading(id)
                 }
                 ReaderColumn {
                     LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {

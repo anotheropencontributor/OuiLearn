@@ -79,7 +79,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.key_space
-import app.ouilearn.ui.res.phrasebook_practise
+import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practise_hint
 import app.ouilearn.ui.res.practise_next
 import app.ouilearn.ui.res.practise_question
@@ -180,14 +180,14 @@ fun PractiseScreen(onBack: () -> Unit) {
         },
         topBar = {
             ScreenBar(
-                stringResource(Res.string.phrasebook_practise),
+                stringResource(Res.string.practice_situations),
                 actions = {
                     drill?.situation?.let { ReportButton("Situation", it.title(false), it.id, Res.string.report_title_situation) }
                 },
                 onBack = onBack,
             ) { barActions ->
                 TopAppBar(
-                    title = { BarTitle(stringResource(Res.string.phrasebook_practise)) },
+                    title = { BarTitle(stringResource(Res.string.practice_situations)) },
                     navigationIcon = {
                         Tip(stringResource(Res.string.action_back)) {
                             IconButton(onClick = onBack) {

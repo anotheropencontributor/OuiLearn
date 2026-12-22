@@ -38,36 +38,24 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Sort
-import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.FilterList
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -84,19 +72,14 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModelStore
-import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
@@ -104,38 +87,39 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.AppSheet
-import app.ouilearn.ui.components.BarButton
-import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.KeyHandler
-import app.ouilearn.ui.components.LocalNativeBar
+import app.ouilearn.ui.components.LIST_PANE_WIDTH
+import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.NothingOpen
+import app.ouilearn.ui.components.PageBesideList
 import app.ouilearn.ui.components.PageScaffold
-import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.SearchHint
+import app.ouilearn.ui.components.SearchField
 import app.ouilearn.ui.components.SearchInBar
+import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tag
-import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.WordMenuState
 import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
-import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.rowColors
+import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.typeLabel
+import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.action_add_card
-import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.browse_add_own
 import app.ouilearn.ui.res.browse_also_include
 import app.ouilearn.ui.res.browse_also_include_help
@@ -162,6 +146,7 @@ import app.ouilearn.ui.res.browse_search
 import app.ouilearn.ui.res.browse_sort_az
 import app.ouilearn.ui.res.browse_sort_best
 import app.ouilearn.ui.res.browse_sort_best_help
+import app.ouilearn.ui.res.browse_sort_common
 import app.ouilearn.ui.res.browse_sort_level
 import app.ouilearn.ui.res.browse_sort_order
 import app.ouilearn.ui.res.browse_sort_status
@@ -171,8 +156,7 @@ import app.ouilearn.ui.res.browse_strict_accents_off
 import app.ouilearn.ui.res.browse_verb_form
 import app.ouilearn.ui.res.browse_verb_form_of
 import app.ouilearn.ui.res.lookup_title
-import app.ouilearn.ui.res.nav_browse
-import app.ouilearn.ui.res.settings_search_clear
+import app.ouilearn.ui.res.search_words
 import app.ouilearn.ui.res.settings_strict_accents_search
 import app.ouilearn.ui.res.settings_strict_accents_search_help
 import app.ouilearn.ui.res.status_excluded
@@ -191,23 +175,23 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The Browse tab, or with [lookUp] set, the same list opened on its own to look up a word selected
- * or shared in another app (or from the launcher shortcut, with an empty [lookUp]). Back then
- * returns to where the learner came from.
+ * The word list, opened from Browse with [start] as its search and filters, and with [byLevel] a row
+ * of levels to change between. With [lookUp] set, it looks up a word selected or shared in another
+ * app (or from the launcher shortcut, with an empty [lookUp]). Back returns to where the learner came from.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun BrowseScreen(
+fun WordListScreen(
     onOpen: (String) -> Unit,
     onAdd: (String?) -> Unit,
     onOpenGrammar: ((String) -> Unit)? = null,
+    start: BrowseFilter = BrowseFilter(),
+    byLevel: Boolean = false,
     lookUp: String? = null,
-    onBack: () -> Unit = {},
-    searchRequested: Boolean = false,
-    onSearchShown: () -> Unit = {},
+    onBack: () -> Unit,
     wordPane: (@Composable (id: String, onClose: () -> Unit) -> Unit)? = null,
 ) {
-    val vm = appViewModel { BrowseViewModel(it.deck, it.deckReady, it.settings, it.speaker, it.study, lookUp.orEmpty()) }
+    val vm = appViewModel { BrowseViewModel(it.deck, it.deckReady, it.settings, it.speaker, it.study, if (lookUp != null) BrowseFilter(query = lookUp) else start) }
     val results by vm.results.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
     // Shown only when the list takes a moment, so a quick search doesn't flash a bar.
@@ -225,16 +209,7 @@ fun BrowseScreen(
     val settings by vm.settings.collectAsStateWithLifecycle()
     val wordSheet by vm.words.sheet.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
-    val keyboard = LocalSoftwareKeyboardController.current
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
-    // Search asked for from the sidebar or with Ctrl K: the cursor goes into the field.
-    LaunchedEffect(searchRequested) {
-        if (searchRequested) {
-            androidx.compose.runtime.withFrameNanos {}
-            val _ = runCatching { focus.requestFocus() }
-            onSearchShown()
-        }
-    }
     val loadingLabel = stringResource(Res.string.browse_loading)
     // Moving thousands of rows at once costs more than it shows: long lists change without the slide.
     val animate = LocalAnimations.current && (results?.items?.size ?: 0) <= 400
@@ -283,7 +258,6 @@ fun BrowseScreen(
             }
         }
         KeyHandler(enabled = twoPane, onKey = arrowKey)
-        val nativeBar = LocalNativeBar.current != null
         Row(Modifier.fillMaxSize()) {
             Box(
                 if (twoPane) Modifier.width(LIST_PANE_WIDTH).fillMaxHeight().onPreviewKeyEvent(arrowKey)
@@ -291,38 +265,8 @@ fun BrowseScreen(
             ) {
                 PageScaffold(
                     topBar = {
-                        val title = stringResource(if (lookUp == null) Res.string.nav_browse else Res.string.lookup_title)
-                        val addLabel = stringResource(Res.string.action_add_card)
-                        ScreenBar(
-                            title,
-                            actions = { if (nativeBar) BarButton(addLabel, "plus", { onAdd(null) }) {} },
-                            onBack = if (lookUp != null) onBack else null,
-                        ) {
-                            TopAppBar(
-                                title = { BarTitle(title) },
-                                navigationIcon = {
-                                    if (lookUp != null) {
-                                        Tip(stringResource(Res.string.action_back)) {
-                                            IconButton(onClick = onBack) {
-                                                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
-                                            }
-                                        }
-                                    }
-                                },
-                            )
-                        }
-                    },
-                    floatingActionButton = {
-                        // iOS has the add button in its navigation bar instead.
-                        if (!nativeBar) {
-                            // It sits above the floating tabs, and follows them down when they slide away.
-                            FloatingActionButton(
-                                onClick = { onAdd(null) },
-                                modifier = Modifier.padding(bottom = LocalTabBarClearance.current).followsTabs(),
-                            ) {
-                                Icon(Icons.Outlined.Add, contentDescription = stringResource(Res.string.action_add_card))
-                            }
-                        }
+                        val title = stringResource(if (lookUp == null) Res.string.search_words else Res.string.lookup_title)
+                        BackBar(title, onBack) { AddCardButton { onAdd(null) } }
                     },
                 ) { padding ->
                     // The keyboard is up while searching (straight away from the Look up shortcut): keep the
@@ -330,25 +274,11 @@ fun BrowseScreen(
                     Column(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()) {
                         // iOS puts the search field in its navigation bar.
                         if (!SearchInBar(filter.query, stringResource(Res.string.browse_search), vm::query)) {
-                            OutlinedTextField(
-                                value = filter.query,
-                                onValueChange = vm::query,
-                                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp).focusRequester(focus),
-                                singleLine = true,
-                                // French words typed on an English keyboard mustn't be corrected into English ones.
-                                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
-                                keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
-                                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-                                trailingIcon = {
-                                    if (filter.query.isNotEmpty()) {
-                                        Tip(stringResource(Res.string.settings_search_clear)) {
-                                            IconButton(onClick = { vm.query("") }) {
-                                                Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.settings_search_clear))
-                                            }
-                                        }
-                                    }
-                                },
-                                placeholder = { SearchHint(stringResource(Res.string.browse_search)) },
+                            SearchField(
+                                filter.query,
+                                vm::query,
+                                stringResource(Res.string.browse_search),
+                                Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp).focusRequester(focus),
                             )
                         }
                         // Opened from the launcher shortcut: the keyboard comes up ready to type once.
@@ -364,6 +294,13 @@ fun BrowseScreen(
                                     }
                                 }
                             }
+                        }
+                        if (byLevel) {
+                            LevelChips(
+                                filter.levels.singleOrNull(),
+                                onPick = vm::onlyLevel,
+                                Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
+                            )
                         }
                         LazyRow(
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
@@ -425,13 +362,6 @@ fun BrowseScreen(
                                     },
                                 )
                             }
-                            if (filter.canReset) {
-                                item {
-                                    TextButton(onClick = vm::clearFilters) {
-                                        Text(stringResource(Res.string.browse_clear_filters))
-                                    }
-                                }
-                            }
                             if (settings?.strictAccentsSearch == true) {
                                 item {
                                     ChoiceChip(
@@ -473,7 +403,7 @@ fun BrowseScreen(
                                     )
                                 }
                             }
-                            filter.levels.sortedBy { it.ordinal }.forEach { l ->
+                            filter.levels.sortedBy { it.ordinal }.filterNot { byLevel && filter.levels.size == 1 }.forEach { l ->
                                 item(key = "level:${l.name}") {
                                     ChoiceChip(
                                         selected = true,
@@ -501,6 +431,13 @@ fun BrowseScreen(
                                         label = { Text(regionLabel(r)) },
                                         trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
                                     )
+                                }
+                            }
+                            if (filter.canReset) {
+                                item {
+                                    TextButton(onClick = vm::clearFilters) {
+                                        Text(stringResource(Res.string.browse_clear_filters))
+                                    }
                                 }
                             }
                         }
@@ -564,7 +501,7 @@ fun BrowseScreen(
                         ) {
                             // French words in the card font, as on their pages.
                             val frenchRowStyle = ExampleStyle.copy(fontFamily = LocalCardFont.current)
-                            LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 88.dp + LocalTabBarClearance.current)) {
+                            LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = tabPageBottom(16.dp))) {
                                 items(items.orEmpty(), key = { it.key }) { item ->
                                     when (item) {
                                         is BrowseItem.Grammar -> {
@@ -659,22 +596,9 @@ fun BrowseScreen(
                 Box(Modifier.weight(1f).fillMaxHeight()) {
                     val id = selected
                     if (id == null) {
-                        Text(
-                            stringResource(Res.string.browse_pick_word),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.align(Alignment.Center).padding(32.dp),
-                        )
+                        NothingOpen(stringResource(Res.string.browse_pick_word))
                     } else {
-                        // Each word gets its own view models, let go when the next word replaces it, so
-                        // stepping through hundreds of words doesn't keep hundreds of them.
-                        key(id) {
-                            // The word beside the list keeps its buttons in its own pane; the platform bar stays Browse's.
-                            CompositionLocalProvider(LocalNativeBar provides null) {
-                                OwnViewModels { wordPane(id) { selected = null; selectedRow = null } }
-                            }
-                        }
+                        PageBesideList(id) { wordPane(id) { selected = null; selectedRow = null } }
                     }
                 }
             }
@@ -887,6 +811,7 @@ private fun RowTags(row: EntryRow, settings: Settings?) {
 private fun sortLabel(sort: BrowseSort) = stringResource(
     when (sort) {
         BrowseSort.BestMatch -> Res.string.browse_sort_best
+        BrowseSort.Common -> Res.string.browse_sort_common
         BrowseSort.Level -> Res.string.browse_sort_level
         BrowseSort.Alphabetical -> Res.string.browse_sort_az
         BrowseSort.Status -> Res.string.browse_sort_status
@@ -904,25 +829,3 @@ fun statusLabel(status: Status) = stringResource(
         Status.Ignored -> Res.string.status_ignored
     },
 )
-
-/** Width from which Browse shows the word beside the list: Material's expanded window size. */
-private val TWO_PANE_WIDTH = 840.dp
-
-/** The list's width beside a word, enough for a word, its meaning and its level. */
-private val LIST_PANE_WIDTH = 400.dp
-
-/** A list row, tinted while its word is the one shown beside the list. */
-@Composable
-private fun rowColors(selected: Boolean) =
-    if (selected) ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.secondaryContainer) else ListItemDefaults.colors()
-
-@Composable
-private fun OwnViewModels(content: @Composable () -> Unit) {
-    val owner = remember {
-        object : ViewModelStoreOwner {
-            override val viewModelStore = ViewModelStore()
-        }
-    }
-    DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
-    CompositionLocalProvider(LocalViewModelStoreOwner provides owner, content = content)
-}

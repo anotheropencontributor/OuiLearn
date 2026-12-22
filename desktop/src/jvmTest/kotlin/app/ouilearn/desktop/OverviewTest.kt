@@ -139,9 +139,7 @@ class OverviewTest {
             assertPanelSortedWithTheText()
 
             // A situation's panel sits straight in its Scaffold, beside the top bar.
-            click("Back")
-            click("Situations")
-            click("Greetings and politeness")
+            waitFor("Saying hello", inList = true)
             click("Saying hello")
             waitFor("in your cards", substring = true)
             assertPanelSortedWithTheText()
@@ -401,9 +399,10 @@ class OverviewTest {
         onAllNodes(button).onFirst().performClick()
     }
 
-    /** Learn opens on Reading, with the texts at the learner's level, A1 for a new one. */
+    /** Learn opens on Lessons; Reading lists the texts at the learner's level, A1 for a new one. */
     private fun DesktopComposeUiTest.openText() {
         click("Learn")
+        click("Reading")
         waitFor(text)
         click(text)
         waitFor("Show the English")
@@ -423,8 +422,9 @@ class OverviewTest {
     }
 
     private fun DesktopComposeUiTest.openLesson() {
+        // A new learner's first lesson is the next one, which opens with its button.
         waitFor(lesson)
-        click(lesson)
+        click("Start the lesson")
     }
 
     private fun withApp(test: (DesktopApp) -> Unit) {

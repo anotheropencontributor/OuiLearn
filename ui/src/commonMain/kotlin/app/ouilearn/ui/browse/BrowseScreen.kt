@@ -1,0 +1,335 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.browse
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.TrendingUp
+import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.QuestionAnswer
+import androidx.compose.material.icons.outlined.SignalCellularAlt
+import androidx.compose.material.icons.outlined.SortByAlpha
+import androidx.compose.material.icons.outlined.Spellcheck
+import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.deck.Articles
+import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.StatsRepository
+import app.ouilearn.data.db.WordCounts
+import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.GrammarRoute
+import app.ouilearn.ui.SituationsRoute
+import app.ouilearn.ui.TopicsRoute
+import app.ouilearn.ui.WordsRoute
+import app.ouilearn.ui.components.AddCardButton
+import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.GroupHeading
+import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.PlaceDivider
+import app.ouilearn.ui.components.PlaceRow
+import app.ouilearn.ui.components.ReadableWidth
+import app.ouilearn.ui.components.ScreenBar
+import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.SearchDoor
+import app.ouilearn.ui.components.SearchInBar
+import app.ouilearn.ui.components.TWO_PANE_WIDTH
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.tabPageBottom
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.browse_all_words
+import app.ouilearn.ui.res.browse_all_words_line
+import app.ouilearn.ui.res.browse_filter_level
+import app.ouilearn.ui.res.browse_find_by
+import app.ouilearn.ui.res.browse_grammar_line
+import app.ouilearn.ui.res.browse_home_search
+import app.ouilearn.ui.res.browse_known
+import app.ouilearn.ui.res.browse_level_line
+import app.ouilearn.ui.res.browse_own_cards
+import app.ouilearn.ui.res.browse_situations_line
+import app.ouilearn.ui.res.browse_slipping
+import app.ouilearn.ui.res.browse_topics_line
+import app.ouilearn.ui.res.browse_your_words
+import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.nav_browse
+import app.ouilearn.ui.res.sayit_tab_situations
+import app.ouilearn.ui.res.status_learning
+import app.ouilearn.ui.res.status_shaky
+import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+
+/** The words of the learner's that Browse counts, each group with the filter its list opens on. */
+enum class WordGroup(val label: StringResource, val icon: ImageVector, val count: (WordCounts) -> Int, val filter: BrowseFilter) {
+    Learning(Res.string.status_learning, Icons.AutoMirrored.Outlined.TrendingUp, { it.learning }, BrowseFilter(statuses = setOf(Status.Learning))),
+
+    // A word marked I know it is known as well as one learned here, as on Progress.
+    Known(Res.string.browse_known, Icons.Outlined.Check, { it.known }, BrowseFilter(statuses = setOf(Status.Known, Status.Mastered))),
+    Unsure(Res.string.status_shaky, Icons.Outlined.WarningAmber, { it.unsure }, BrowseFilter(statuses = setOf(Status.Shaky))),
+    Own(Res.string.browse_own_cards, Icons.Outlined.EditNote, { it.own }, BrowseFilter(customOnly = true)),
+}
+
+/** The search and filters the word list of [route] opens with, or null until the learner's level is known for one that needs it. */
+fun wordsStart(route: WordsRoute, settings: Settings?): BrowseFilter? {
+    if (route.byLevel) return settings?.let { BrowseFilter(query = route.query, levels = setOf(it.startLevel), sort = BrowseSort.Common) }
+    val group = WordGroup.entries.firstOrNull { it.name == route.show }
+    return (group?.filter ?: BrowseFilter()).copy(query = route.query)
+}
+
+/** A word the learner keeps forgetting, written with its article. */
+data class SlippingWord(val id: String, val term: String, val meaning: String)
+
+data class BrowseUi(val counts: WordCounts, val slipping: List<SlippingWord>, val topics: Int)
+
+class BrowseHomeViewModel(
+    stats: StatsRepository,
+    private val deck: DeckRepository,
+    private val content: ContentRepository,
+    private val deckReady: StateFlow<Boolean>,
+    settings: SettingsRepository,
+) : ViewModel() {
+    val state: StateFlow<BrowseUi?> = combine(
+        stats.wordCounts(),
+        stats.hardWords(SLIPPING),
+        settings.settings.map { it.region }.distinctUntilChanged(),
+    ) { counts, hard, region ->
+        deckReady.first { it }
+        val entries = deck.getAll(hard.map { it.id })
+        val words = hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.withArticle(it, region) ?: it.termFor(region) } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
+        BrowseUi(counts, words, content.topics().size)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private companion object {
+        const val SLIPPING = 8
+    }
+}
+
+/**
+ * The Browse tab: the way into the search, the learner's own words, and everything else to look
+ * through. Where the platform draws the search field in its bar, what is typed there finds things
+ * on this page, drawn by [search].
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun BrowseScreen(
+    onSearch: () -> Unit,
+    onAdd: () -> Unit,
+    onOpen: (Any) -> Unit,
+    onOpenEntry: (String) -> Unit,
+    search: @Composable (query: String) -> Unit,
+) {
+    val vm = appViewModel { BrowseHomeViewModel(it.stats, it.deck, it.content, it.deckReady, it.settings) }
+    val ui by vm.state.collectAsStateWithLifecycle()
+    var typed by rememberSaveable { mutableStateOf("") }
+    val hint = stringResource(Res.string.browse_home_search)
+    PageScaffold(
+        topBar = {
+            val title = stringResource(Res.string.nav_browse)
+            ScreenBar(title, actions = { AddCardButton(onAdd) }) { barActions ->
+                TopAppBar(title = { BarTitle(title) }, actions = barActions)
+            }
+        },
+    ) { padding ->
+        val inBar = SearchInBar(typed, hint) { typed = it }
+        if (inBar && typed.isNotBlank()) {
+            Column(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()) { search(typed) }
+            return@PageScaffold
+        }
+        // Read together, so nothing on the page moves once it shows.
+        val shown = ui ?: return@PageScaffold
+        BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
+            val twoColumns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
+            // A phone on its side is wide too, but has no height for a list.
+            val meanings = LocalWideLayout.current && maxHeight >= LIST_HEIGHT
+            val scroll = rememberScrollState()
+            ScrollToTopOnReselect(scroll)
+            ScrollCueBox(
+                state = scroll,
+                fadeColor = MaterialTheme.colorScheme.background,
+                bottomInset = LocalTabBarClearance.current,
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                Column(
+                    Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = tabPageBottom(Spacing.xl)),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Column(
+                        Modifier.widthIn(max = if (twoColumns) TWO_COLUMNS_MAX else ReadableWidth).fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.xl),
+                    ) {
+                        if (!inBar) SearchDoor(hint, onSearch)
+                        val learned = WordGroup.entries.any { it.count(shown.counts) > 0 } || shown.slipping.isNotEmpty()
+                        if (twoColumns && learned) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP)) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) { Learned(shown, meanings, onOpen, onOpenEntry) }
+                                FindBy(shown, onOpen, Modifier.weight(1f))
+                            }
+                        } else {
+                            Learned(shown, meanings, onOpen, onOpenEntry)
+                            FindBy(shown, onOpen)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The widest Browse gets with two columns, as Today. */
+private val TWO_COLUMNS_MAX = 1180.dp
+private val COLUMN_GAP = 40.dp
+private val LIST_HEIGHT = 480.dp
+
+/** How many slipping words show as buttons; a list has room for all of them. */
+private const val SLIPPING_CHIPS = 6
+
+/** The learner's words: how many of each kind, and those they keep forgetting, with their [meanings] where there is room. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Learned(ui: BrowseUi, meanings: Boolean, onOpen: (Any) -> Unit, onOpenEntry: (String) -> Unit) {
+    val groups = WordGroup.entries.filter { it.count(ui.counts) > 0 }
+    if (groups.isNotEmpty()) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            GroupHeading(stringResource(Res.string.browse_your_words))
+            groups.chunked(2).forEach { row ->
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    row.forEach { group ->
+                        CountTile(group, group.count(ui.counts), Modifier.weight(1f).fillMaxHeight()) { onOpen(WordsRoute(show = group.name)) }
+                    }
+                }
+            }
+        }
+    }
+    if (ui.slipping.isNotEmpty()) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            GroupHeading(stringResource(Res.string.browse_slipping))
+            if (meanings) {
+                Column(Modifier.bleed(PLACE_INSET)) {
+                    ui.slipping.forEachIndexed { i, word ->
+                        if (i > 0) PlaceDivider()
+                        PlaceRow(null, fr(word.term), en(word.meaning), { onOpenEntry(word.id) }, french = true, lines = 1)
+                    }
+                }
+                return@Column
+            }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                ui.slipping.take(SLIPPING_CHIPS).forEach { word ->
+                    AssistChip(
+                        onClick = { onOpenEntry(word.id) },
+                        label = {
+                            Text(
+                                fr(word.term),
+                                style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current),
+                                modifier = Modifier.padding(vertical = 6.dp),
+                            )
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CountTile(group: WordGroup, count: Int, modifier: Modifier, onClick: () -> Unit) {
+    Panel(onClick, modifier.semantics { role = Role.Button }) {
+        Row(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m)) {
+            Column(Modifier.weight(1f)) {
+                Text(grouped(count), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(group.label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Icon(group.icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
+        }
+    }
+}
+
+/** What can be looked through, whoever the learner is. */
+@Composable
+private fun FindBy(ui: BrowseUi, onOpen: (Any) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        GroupHeading(stringResource(Res.string.browse_find_by), Modifier.padding(bottom = Spacing.xs))
+        // The rows keep room around them for the press, and what they hold lines up with the page.
+        Column(Modifier.bleed(PLACE_INSET)) {
+            PlaceRow(Icons.Outlined.Category, stringResource(Res.string.topics_title), stringResource(Res.string.browse_topics_line, ui.topics - TOPICS_NAMED), { onOpen(TopicsRoute) })
+            PlaceDivider()
+            PlaceRow(Icons.Outlined.Spellcheck, stringResource(Res.string.grammar_title), stringResource(Res.string.browse_grammar_line), { onOpen(GrammarRoute) })
+            PlaceDivider()
+            PlaceRow(Icons.Outlined.QuestionAnswer, stringResource(Res.string.sayit_tab_situations), stringResource(Res.string.browse_situations_line), { onOpen(SituationsRoute) })
+            PlaceDivider()
+            PlaceRow(Icons.Outlined.SignalCellularAlt, stringResource(Res.string.browse_filter_level), stringResource(Res.string.browse_level_line), { onOpen(WordsRoute(byLevel = true)) })
+            PlaceDivider()
+            PlaceRow(Icons.Outlined.SortByAlpha, stringResource(Res.string.browse_all_words), stringResource(Res.string.browse_all_words_line), { onOpen(WordsRoute()) })
+        }
+    }
+}
+
+/** How many topics the line under Topics names before "and … more". */
+private const val TOPICS_NAMED = 3

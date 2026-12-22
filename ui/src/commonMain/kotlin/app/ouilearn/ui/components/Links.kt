@@ -60,6 +60,7 @@ import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.platform.percent
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.gender_title
+import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.info_about
 import app.ouilearn.ui.res.info_conj_body
 import app.ouilearn.ui.res.info_conj_title
@@ -69,11 +70,13 @@ import app.ouilearn.ui.res.info_easier_title
 import app.ouilearn.ui.res.info_expressions_body
 import app.ouilearn.ui.res.info_gender_body
 import app.ouilearn.ui.res.info_gender_title
+import app.ouilearn.ui.res.info_grammar_body
 import app.ouilearn.ui.res.info_lessons_body
 import app.ouilearn.ui.res.info_lessons_title
 import app.ouilearn.ui.res.info_linking_body
 import app.ouilearn.ui.res.info_mistakes_body
 import app.ouilearn.ui.res.info_mistakes_title
+import app.ouilearn.ui.res.info_practice_body
 import app.ouilearn.ui.res.info_reading_body
 import app.ouilearn.ui.res.info_reading_title
 import app.ouilearn.ui.res.info_settings
@@ -87,6 +90,7 @@ import app.ouilearn.ui.res.links_conjugation_tenses
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
+import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.settings_auto_mark_readings
 import app.ouilearn.ui.res.settings_auto_mark_readings_help
 import app.ouilearn.ui.res.settings_gender_advanced
@@ -258,6 +262,8 @@ enum class FeatureInfo(
         listOf(InfoSetting.MarkWords, InfoSetting.LessonRewards, InfoSetting.StrictAccents),
         listOf(InfoSlider.SpeechRate),
     ),
+    Practice(Res.string.sayit_tab_practice, Res.string.info_practice_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    Grammar(Res.string.grammar_title, Res.string.info_grammar_body),
     Situations(
         Res.string.info_situations_title,
         Res.string.info_situations_body,

@@ -58,10 +58,12 @@ import app.ouilearn.ui.OnboardingRoute
 import app.ouilearn.ui.PhrasebookRoute
 import app.ouilearn.ui.ProgressRoute
 import app.ouilearn.ui.RouteScreen
+import app.ouilearn.ui.SearchRoute
 import app.ouilearn.ui.SettingsRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
 import app.ouilearn.ui.TodayRoute
+import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.BarSearch
 import app.ouilearn.ui.components.InterfaceLanguage
@@ -209,7 +211,7 @@ class Page internal constructor(internal val route: Any, private val pages: Page
         private set
 
     /** The page has a search field in its bar, which stays for as long as the page does. */
-    val hasSearch = route == BrowseRoute || route == SettingsRoute || route is LookUpRoute
+    val hasSearch = route == BrowseRoute || route == SearchRoute || route is WordsRoute || route == SettingsRoute || route is LookUpRoute
 
     /** The placeholder of the page's search field in the bar. */
     var searchPrompt = ""

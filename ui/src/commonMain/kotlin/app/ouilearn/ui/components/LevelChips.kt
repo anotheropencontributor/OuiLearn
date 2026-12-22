@@ -41,24 +41,25 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
 
 /**
  * The six levels in equal shares of the line, to pick the one a list shows. Material's own chips have
  * fixed padding, so on a small phone six of them run past the edge. At the largest text sizes they
- * take two lines of three. On a wide page they keep to a phone's width. They measure the room first,
+ * take two lines of three. On a wide page they keep to [maxWidth], a phone's width. They measure the room first,
  * so they can't stand in a parent that asks for their natural size (`IntrinsicSize`).
  */
 @Composable
-fun LevelChips(selected: Level?, onPick: (Level) -> Unit, modifier: Modifier = Modifier) {
+fun LevelChips(selected: Level?, onPick: (Level) -> Unit, modifier: Modifier = Modifier, maxWidth: Dp = 420.dp) {
     val levels = Level.entries
     val style = MaterialTheme.typography.labelLarge
     // A line of a list has a set width, so it is loosened first for the row to be narrower.
-    BoxWithConstraints(modifier.wrapContentWidth(Alignment.Start).widthIn(max = 420.dp).fillMaxWidth()) {
-        val share = (maxWidth - LEVEL_GAP * (levels.size - 1)) / levels.size
+    BoxWithConstraints(modifier.wrapContentWidth(Alignment.Start).widthIn(max = maxWidth).fillMaxWidth()) {
+        val share = (this.maxWidth - LEVEL_GAP * (levels.size - 1)) / levels.size
         val oneLine = labelsFit(levels.map { it.name }, share - LEVEL_PADDING * 2, style, min = style.fontSize)
-        val inHalves = (maxWidth - LEVEL_GAP * (levels.size / 2 - 1)) / (levels.size / 2)
+        val inHalves = (this.maxWidth - LEVEL_GAP * (levels.size / 2 - 1)) / (levels.size / 2)
         val tick = labelsFit(levels.map { it.name }, (if (oneLine) share else inHalves) - LEVEL_PADDING * 2 - TICK, style, min = style.fontSize)
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             levels.chunked(if (oneLine) levels.size else levels.size / 2).forEach { line ->

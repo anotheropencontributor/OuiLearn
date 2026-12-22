@@ -179,7 +179,8 @@ class ConnectedChoice(val label: String, val icon: ImageVector, val count: Int? 
  * chosen one fills, widens, rounds into a pill and shows its icon. On a wide screen the group keeps
  * to a phone's width rather than stretching. Every name is drawn at one size that fits the narrowest
  * a button ever gets, so no name is smaller than another or changes size when chosen. A count sits
- * on its own line under its name, so it never makes the names smaller. [role] is what a screen
+ * on its own line under its name, so it never makes the names smaller. With [everyIcon] each button
+ * shows its icon, as long as that leaves every name its full size. [role] is what a screen
  * reader calls each button: tabs for sections, radio buttons for a mode.
  */
 @Composable
@@ -189,6 +190,7 @@ fun ConnectedChoices(
     onSelect: (Int) -> Unit,
     padding: PaddingValues = PaddingValues(0.dp),
     role: Role = Role.Tab,
+    everyIcon: Boolean = false,
 ) {
     val animate = LocalAnimations.current
     val motion = MaterialTheme.motionScheme
@@ -199,7 +201,11 @@ fun ConnectedChoices(
             .widthIn(max = CHOICES_MAX_WIDTH)
             .padding(padding),
     ) {
-        val nameSize = sharedLabelSize(choices.map { it.label }, choiceNameRoom(maxWidth, choices.size), MaterialTheme.typography.labelLarge)
+        val names = choices.map { it.label }
+        val style = MaterialTheme.typography.labelLarge
+        val allIcons = everyIcon && labelsFit(names, iconNameRoom(maxWidth, choices.size), style, min = style.fontSize)
+        val nameSize = if (allIcons) style.fontSize else sharedLabelSize(names, choiceNameRoom(maxWidth, choices.size), style)
+        val chosenWidth = if (allIcons) CHOSEN_WIDTH_ICONS else CHOSEN_WIDTH
         Row(
             horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
             modifier = Modifier.selectableGroup(),
@@ -209,7 +215,7 @@ fun ConnectedChoices(
                 val spoken = choice.count?.let { "${choice.label} $it" } ?: choice.label
                 // The chosen button widens into its neighbours to make room for its icon, so the names keep their size.
                 val width by animateFloatAsState(
-                    targetValue = if (isChosen) CHOSEN_WIDTH else 1f,
+                    targetValue = if (isChosen) chosenWidth else 1f,
                     animationSpec = if (animate) motion.fastSpatialSpec() else snap(),
                     label = "choice width",
                 )
@@ -235,9 +241,9 @@ fun ConnectedChoices(
                             if (choice.enabled) onClick { onSelect(i); true } else disabled()
                         },
                 ) {
-                    // Only the chosen button shows its icon, which leaves the others room for their names.
+                    // Where there isn't room for all of them, only the chosen button shows its icon.
                     AnimatedVisibility(
-                        visible = isChosen,
+                        visible = isChosen || allIcons,
                         enter = if (animate) expandHorizontally(motion.fastSpatialSpec()) + fadeIn(motion.fastEffectsSpec()) else EnterTransition.None,
                         exit = if (animate) shrinkHorizontally(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec()) else ExitTransition.None,
                     ) {
@@ -270,9 +276,18 @@ fun choiceNameRoom(width: Dp, count: Int): Dp {
     return minOf(plain, chosen) - 1.dp
 }
 
+/** The room a name has beside its icon in the narrower buttons, those not chosen, when every button shows one. */
+private fun iconNameRoom(width: Dp, count: Int): Dp {
+    val buttons = width - ButtonGroupDefaults.ConnectedSpaceBetween * (count - 1)
+    return buttons / (count - 1 + CHOSEN_WIDTH_ICONS) - CHOICE_PADDING * 2 - CHOICE_ICON - ToggleButtonDefaults.IconSpacing - 1.dp
+}
+
 private val CHOICES_MAX_WIDTH = 560.dp
 private val CHOICE_PADDING = 8.dp
 private val CHOICE_ICON = 18.dp
 
 /** How much wider the chosen button is than the others. */
 private const val CHOSEN_WIDTH = 1.35f
+
+/** The same where every button shows its icon, so the chosen one needs no more room than the others. */
+private const val CHOSEN_WIDTH_ICONS = 1.08f

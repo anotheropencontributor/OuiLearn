@@ -97,15 +97,12 @@ class DesktopAppTest {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitUntil(timeoutMillis = 30_000) { onAllNodes(hasContentDescription("Learn") or hasText("Learn")).fetchSemanticsNodes().isNotEmpty() }
                 onAllNodes((hasContentDescription("Learn") or hasText("Learn")) and hasClickAction()).onFirst().performClick()
-                // Learn opens on Reading; the lessons are the next section.
-                waitUntil(timeoutMillis = 30_000) { onAllNodes(hasContentDescription("Lessons") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
-                onAllNodes(hasContentDescription("Lessons") and hasClickAction()).onFirst().performClick()
                 val lesson = "Say hello and goodbye"
                 waitUntil(timeoutMillis = 30_000) { onAllNodesWithText(lesson).fetchSemanticsNodes().isNotEmpty() }
                 runOnIdle { app.languages.setLanguage(AppLanguage.French) }
                 // The lesson cards come from a lazy list, and the page stays on Learn.
                 waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Dire bonjour et au revoir").fetchSemanticsNodes().isNotEmpty() }
-                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Choisies pour vous").fetchSemanticsNodes().isNotEmpty() }
+                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Prochaine leçon").fetchSemanticsNodes().isNotEmpty() }
                 assertTrue(onAllNodesWithText(lesson).fetchSemanticsNodes().isEmpty())
             }
         } finally {

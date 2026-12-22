@@ -56,38 +56,55 @@ import app.ouilearn.ui.res.conjugation_show
 import app.ouilearn.ui.res.conjugation_summary
 import app.ouilearn.ui.res.section_conjugations
 import app.ouilearn.ui.res.tense_conditionnel
+import app.ouilearn.ui.res.tense_conditionnel_help
 import app.ouilearn.ui.res.tense_conditionnel_hint
 import app.ouilearn.ui.res.tense_conditionnel_passe
+import app.ouilearn.ui.res.tense_conditionnel_passe_help
 import app.ouilearn.ui.res.tense_conditionnel_passe_hint
 import app.ouilearn.ui.res.tense_futur_anterieur
+import app.ouilearn.ui.res.tense_futur_anterieur_help
 import app.ouilearn.ui.res.tense_futur_anterieur_hint
 import app.ouilearn.ui.res.tense_futur_proche
+import app.ouilearn.ui.res.tense_futur_proche_help
 import app.ouilearn.ui.res.tense_futur_proche_hint
 import app.ouilearn.ui.res.tense_futur_simple
+import app.ouilearn.ui.res.tense_futur_simple_help
 import app.ouilearn.ui.res.tense_futur_simple_hint
 import app.ouilearn.ui.res.tense_imparfait
+import app.ouilearn.ui.res.tense_imparfait_help
 import app.ouilearn.ui.res.tense_imparfait_hint
 import app.ouilearn.ui.res.tense_imperatif
+import app.ouilearn.ui.res.tense_imperatif_help
 import app.ouilearn.ui.res.tense_imperatif_hint
 import app.ouilearn.ui.res.tense_passe_anterieur
+import app.ouilearn.ui.res.tense_passe_anterieur_help
 import app.ouilearn.ui.res.tense_passe_anterieur_hint
 import app.ouilearn.ui.res.tense_passe_compose
+import app.ouilearn.ui.res.tense_passe_compose_help
 import app.ouilearn.ui.res.tense_passe_compose_hint
 import app.ouilearn.ui.res.tense_passe_recent
+import app.ouilearn.ui.res.tense_passe_recent_help
 import app.ouilearn.ui.res.tense_passe_recent_hint
 import app.ouilearn.ui.res.tense_passe_simple
+import app.ouilearn.ui.res.tense_passe_simple_help
 import app.ouilearn.ui.res.tense_passe_simple_hint
 import app.ouilearn.ui.res.tense_plus_que_parfait
+import app.ouilearn.ui.res.tense_plus_que_parfait_help
 import app.ouilearn.ui.res.tense_plus_que_parfait_hint
 import app.ouilearn.ui.res.tense_present
+import app.ouilearn.ui.res.tense_present_help
 import app.ouilearn.ui.res.tense_present_hint
 import app.ouilearn.ui.res.tense_subjonctif
+import app.ouilearn.ui.res.tense_subjonctif_help
 import app.ouilearn.ui.res.tense_subjonctif_hint
 import app.ouilearn.ui.res.tense_subjonctif_imparfait
+import app.ouilearn.ui.res.tense_subjonctif_imparfait_help
 import app.ouilearn.ui.res.tense_subjonctif_imparfait_hint
 import app.ouilearn.ui.res.tense_subjonctif_passe
+import app.ouilearn.ui.res.tense_subjonctif_passe_help
 import app.ouilearn.ui.res.tense_subjonctif_passe_hint
 import app.ouilearn.ui.res.tense_subjonctif_plus_que_parfait
+import app.ouilearn.ui.res.tense_subjonctif_plus_que_parfait_help
 import app.ouilearn.ui.res.tense_subjonctif_plus_que_parfait_hint
 import app.ouilearn.ui.res.verb_form_gerondif
 import app.ouilearn.ui.res.verb_form_gerondif_hint
@@ -335,6 +352,30 @@ fun tenseHint(tense: VerbTense): String? {
         },
     )
 }
+
+/** What the tense is for, in a sentence. */
+@Composable
+fun tenseHelp(tense: VerbTense): String = stringResource(
+    when (tense) {
+        VerbTense.Present -> Res.string.tense_present_help
+        VerbTense.PasseCompose -> Res.string.tense_passe_compose_help
+        VerbTense.Imparfait -> Res.string.tense_imparfait_help
+        VerbTense.FuturProche -> Res.string.tense_futur_proche_help
+        VerbTense.FuturSimple -> Res.string.tense_futur_simple_help
+        VerbTense.PlusQueParfait -> Res.string.tense_plus_que_parfait_help
+        VerbTense.Conditionnel -> Res.string.tense_conditionnel_help
+        VerbTense.ConditionnelPasse -> Res.string.tense_conditionnel_passe_help
+        VerbTense.FuturAnterieur -> Res.string.tense_futur_anterieur_help
+        VerbTense.Subjonctif -> Res.string.tense_subjonctif_help
+        VerbTense.SubjonctifPasse -> Res.string.tense_subjonctif_passe_help
+        VerbTense.Imperatif -> Res.string.tense_imperatif_help
+        VerbTense.PasseRecent -> Res.string.tense_passe_recent_help
+        VerbTense.PasseSimple -> Res.string.tense_passe_simple_help
+        VerbTense.PasseAnterieur -> Res.string.tense_passe_anterieur_help
+        VerbTense.SubjonctifImparfait -> Res.string.tense_subjonctif_imparfait_help
+        VerbTense.SubjonctifPlusQueParfait -> Res.string.tense_subjonctif_plus_que_parfait_help
+    },
+)
 
 /** The French name of a form that takes no subject, shown as it is in every language. */
 @Composable

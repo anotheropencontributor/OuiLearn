@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,7 +36,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewButton
@@ -46,6 +44,7 @@ import app.ouilearn.ui.components.OverviewGroup
 import app.ouilearn.ui.components.OverviewProgress
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
+import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.situation_progress
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.runtime.Composable
@@ -69,7 +68,6 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.components.AppLink
-import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -80,7 +78,6 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.RegisterTag
 import app.ouilearn.ui.components.RelatedLinks
-import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WordSheetHost
@@ -93,7 +90,6 @@ import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.links_lessons
 import app.ouilearn.ui.res.report_title_situation
@@ -196,7 +192,7 @@ class SituationViewModel(
 @Composable
 fun SituationScreen(
     id: String,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
     onOpenEntry: (String) -> Unit,
     onOpenLesson: (String) -> Unit = {},
     onMakeOwn: (String) -> Unit = {},
@@ -209,7 +205,7 @@ fun SituationScreen(
 private fun SituationPage(
     id: String,
     beside: Boolean,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
     onOpenEntry: (String) -> Unit,
     onOpenLesson: (String) -> Unit,
     onMakeOwn: (String) -> Unit,
@@ -227,29 +223,10 @@ private fun SituationPage(
 
     PageScaffold(
         topBar = {
-            ScreenBar(
-                fr(ui?.situation?.title(frenchUi()).orEmpty()),
-                actions = {
-                    OverviewButton()
-                    ui?.situation?.let { ReportButton("Situation", it.title(false), it.id, Res.string.report_title_situation) }
-                    InfoButton(FeatureInfo.Situations)
-                },
-                onBack = onBack,
-            ) { barActions ->
-                TopAppBar(
-                    title = { BarTitle(fr(ui?.situation?.title(frenchUi()).orEmpty())) },
-                    navigationIcon = {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Tip(stringResource(Res.string.action_back)) {
-                                IconButton(onClick = onBack) {
-                                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
-                                }
-                            }
-                            OverviewButton(leading = true)
-                        }
-                    },
-                    actions = barActions,
-                )
+            BackBar(fr(ui?.situation?.title(french).orEmpty()), onBack) {
+                OverviewButton()
+                ui?.situation?.let { ReportButton("Situation", it.title(false), it.id, Res.string.report_title_situation) }
+                InfoButton(FeatureInfo.Situations)
             }
         },
     ) { padding ->

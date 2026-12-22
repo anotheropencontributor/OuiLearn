@@ -16,6 +16,16 @@ import kotlinx.serialization.Serializable
 @Serializable object OnboardingRoute
 @Serializable object TodayRoute
 @Serializable object BrowseRoute
+
+/** The one search, over words, grammar, lessons, practice, situations, texts, and pages. */
+@Serializable object SearchRoute
+
+/** The word list, with [query] typed. [show] (a [WordGroup] name) opens it on one group, and [byLevel] on the learner's level, most common words first. */
+@Serializable data class WordsRoute(val query: String = "", val show: String? = null, val byLevel: Boolean = false)
+
+@Serializable object GrammarRoute
+@Serializable data class GrammarPointRoute(val id: String)
+@Serializable object SituationsRoute
 @Serializable object ProgressRoute
 @Serializable object SettingsRoute
 @Serializable data class StudyRoute(val topic: String? = null, val mode: String = app.ouilearn.data.StudyMode.All.name, val more: Boolean = false)
@@ -25,8 +35,8 @@ import kotlinx.serialization.Serializable
 @Serializable data class DrillRoute(val mistakeId: String? = null)
 @Serializable object GenderRoute
 
-/** [tenses] (from Practice.tenseKey) starts one round with those tenses, leaving the learner's own choice alone. */
-@Serializable data class ConjugationRoute(val tenses: String? = null)
+/** [tenses] (from Practice.tenseKey) starts one round with those tenses, leaving the learner's own choice alone. [verb] asks only about that infinitive. */
+@Serializable data class ConjugationRoute(val tenses: String? = null, val verb: String? = null)
 
 /** [focus] (from Practice.idKey) is cards to ask first, such as a lesson's own. */
 @Serializable data class PhraseRoute(val kind: String, val focus: String? = null)
@@ -43,7 +53,8 @@ import kotlinx.serialization.Serializable
 /** Easier words to pick from a list; with [known], a level whose words all start out ticked. */
 @Serializable data class PickWordsRoute(val known: String? = null)
 
-@Serializable data class ReadingRoute(val id: String)
+/** [paragraph] opens the text there, counted from 0 over the whole text, instead of where the learner stopped. */
+@Serializable data class ReadingRoute(val id: String, val paragraph: Int? = null)
 @Serializable data class EntryRoute(val id: String)
 @Serializable data class GrammarWordRoute(val term: String)
 @Serializable data class EditRoute(val id: String? = null, val term: String? = null)

@@ -106,16 +106,19 @@ internal fun mistakeFile(): MistakeFile? {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun BackBar(title: String, onBack: () -> Unit, actions: @Composable RowScope.() -> Unit = {}) {
+internal fun BackBar(title: String, onBack: (() -> Unit)?, actions: @Composable RowScope.() -> Unit = {}) {
     ScreenBar(title, actions, onBack) { barActions ->
         TopAppBar(
             title = { BarTitle(title) },
             actions = barActions,
             navigationIcon = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Tip(stringResource(Res.string.action_back)) {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
+                    // A page beside its list has nothing to go back to.
+                    if (onBack != null) {
+                        Tip(stringResource(Res.string.action_back)) {
+                            IconButton(onClick = onBack) {
+                                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
+                            }
                         }
                     }
                     OverviewButton(leading = true)

@@ -133,12 +133,15 @@ final class ScreensTests: XCTestCase {
             }
             // A long text from Reading's library in the reader, and its second page.
             if i == 1 {
-                openReading("Parure", title: "La Parure")
-                openLesson("Say hello and goodbye")
+                if tap(labelStartingWith: "Reading") { openReading("Parure", title: "La Parure") }
+                openNextLesson()
             }
         }
 
-        // Browse is the last tab. A scroll that starts on a word moves the list and leaves the word's menu shut.
+        // Browse is the last tab, and its word list a page of its own. A scroll that starts on a word
+        // moves the list and leaves the word's menu shut.
+        _ = tap(labelStartingWith: "All words")
+        waitWhileLoading()
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
             .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)))
         sleep(2)
@@ -150,7 +153,7 @@ final class ScreensTests: XCTestCase {
             sleep(2)
         }
 
-        // A word found by searching Browse, and its page.
+        // A word found by searching the list, and its page.
         let search = app.searchFields.firstMatch
         if search.waitForExistence(timeout: 10) {
             search.tap()
@@ -306,13 +309,13 @@ final class ScreensTests: XCTestCase {
     }
 
     /**
-     * Opens the lesson titled [title] and starts its practice, where the bar's back button goes back
+     * Opens the lesson Learn suggests and starts its practice, where the bar's back button goes back
      * to the lesson's text first and leaves the lesson only from there.
      */
-    private func openLesson(_ title: String) {
+    private func openNextLesson() {
         guard tap(labelStartingWith: "Lessons") else { return }
         shoot("lessons")
-        guard tap(labelStartingWith: title) else { return }
+        guard tap(labelStartingWith: "Start the lesson") else { return }
         shoot("lesson")
         scrollToPractice()
         if tap(labelStartingWith: "Practice (") {

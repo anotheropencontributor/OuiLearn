@@ -117,6 +117,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.overviewRoom
+import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.practiceLinks
@@ -129,6 +130,7 @@ import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.gender_to_review
+import app.ouilearn.ui.res.grammar_builds_on
 import app.ouilearn.ui.res.lesson_back_to_list
 import app.ouilearn.ui.res.lesson_dialogue
 import app.ouilearn.ui.res.lesson_more
@@ -304,6 +306,7 @@ private fun LearnPage(
 ) {
     val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
     val parts = lessonParts(lesson, ui, french, beside)
+    val panel = overviewShown(beside)
     LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
         LazyColumn(
             Modifier.fillMaxSize(), state = cueList,
@@ -392,6 +395,15 @@ private fun LearnPage(
                 item {
                     Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SectionTitle(stringResource(Res.string.lesson_words))
+                        val known = ui.words.count { it.known }
+                        // The overview has it beside its bar.
+                        if (known > 0 && !panel) {
+                            Text(
+                                pluralStringResource(Res.plurals.lessons_known_words, known, known, ui.words.size),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
                         val studied = stringResource(Res.string.lesson_word_studied)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             ui.words.forEach { w ->
@@ -436,7 +448,14 @@ private fun LearnPage(
                     }
                 }
             }
-            if (hasLinks(ui)) item { LessonLinks(ui, french, onOpenLink, Modifier.padding(top = 8.dp)) }
+            if (ui.before.isNotEmpty() || hasLinks(ui)) {
+                item {
+                    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        RelatedLinks(stringResource(Res.string.grammar_builds_on), ui.before.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, onOpenLink)
+                        LessonLinks(ui, french, onOpenLink)
+                    }
+                }
+            }
         }
     }
     Overview(beside) { LessonOverview(lesson, ui, french, parts, cueList, onStart, onLearnWords) }

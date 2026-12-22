@@ -11,64 +11,72 @@
 
 package app.ouilearn.ui.lessons
 
-import androidx.compose.animation.core.VisibilityThreshold
-import androidx.compose.animation.core.tween
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.LayoutDirection
+import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
+import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.EmojiEvents
+import androidx.compose.material.icons.outlined.ExpandLess
+import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.StarOutline
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.GrammarPoint
+import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.LessonRecord
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.lessons.NextStep
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.LessonProgress
@@ -78,38 +86,32 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.components.OfferRow
 import app.ouilearn.ui.components.Offers
+import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.Panel
-import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.SearchDoor
+import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.folder_collapsed
+import app.ouilearn.ui.res.folder_expanded
+import app.ouilearn.ui.res.learn_search
 import app.ouilearn.ui.res.lesson_stars
-import app.ouilearn.ui.res.lessons_for_you
-import app.ouilearn.ui.res.lessons_for_you_help
-import app.ouilearn.ui.res.lessons_intro
-import app.ouilearn.ui.res.lessons_known_words
+import app.ouilearn.ui.res.lessons_done
+import app.ouilearn.ui.res.lessons_hide_done
 import app.ouilearn.ui.res.lessons_level_complete
 import app.ouilearn.ui.res.lessons_level_progress
-import app.ouilearn.ui.res.lessons_level_stars
-import app.ouilearn.ui.res.lessons_mark_done
-import app.ouilearn.ui.res.lessons_mark_done_named
-import app.ouilearn.ui.res.lessons_mark_not_done
-import app.ouilearn.ui.res.lessons_mark_not_done_named
-import app.ouilearn.ui.res.lessons_points
-import app.ouilearn.ui.res.lessons_rewards_turn_off
-import app.ouilearn.ui.res.lessons_rewards_turn_on
-import app.ouilearn.ui.res.lessons_stars_total
-import app.ouilearn.ui.res.lessons_summary
-import app.ouilearn.ui.theme.LocalAnimationSpeed
-import app.ouilearn.ui.theme.LocalAnimations
-import app.ouilearn.ui.theme.animMs
-import app.ouilearn.ui.theme.screenSpring
+import app.ouilearn.ui.res.lessons_next
+import app.ouilearn.ui.res.lessons_show_done
+import app.ouilearn.ui.res.lessons_start_next
+import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -126,7 +128,8 @@ data class LessonsUi(
     val lessons: List<Lesson>,
     val records: Map<String, LessonRecord>,
     val settings: Settings,
-    /** How many of each lesson's words the learner already knows, which its card says. */
+    val points: GrammarPoints,
+    /** How many of each lesson's words the learner already knows, which Today says. */
     val known: Map<String, Int>,
     /** How many of each lesson's words the learner has started, which decides what fits them best. */
     val started: Map<String, Int>,
@@ -139,13 +142,13 @@ data class LessonsUi(
     fun startedShare(lesson: Lesson): Float =
         if (lesson.words.isEmpty()) 0f else (started[lesson.id] ?: 0).toFloat() / lesson.words.size
 
-    val suggested: List<Lesson>
-        get() = Lessons.suggest(lessons, settings.startLevel, done, ::startedShare)
+    /** The lesson to do next, or null once every one is done. */
+    val next: Lesson? get() = NextStep.lesson(lessons, settings.startLevel, done, ::startedShare)
 }
 
 /**
  * The library with the learner's progress and how many of each lesson's words they know or have started. Shared by
- * the lesson list and Today, which both show what fits the learner best.
+ * the lesson list and Today, which both show the lesson to do next.
  */
 class LessonLibrary(
     private val content: ContentRepository,
@@ -165,7 +168,7 @@ class LessonLibrary(
         lessonProgress.marks,
         settingsRepo.settings,
     ) { counts, records, marks, settings ->
-        counts?.let { LessonsUi(content.lessons().lessons, records, settings, it.known, it.started, marks) }
+        counts?.let { LessonsUi(content.lessons().lessons, records, settings, content.grammarPoints(), it.known, it.started, marks) }
     }
 
     /** Words get studied between visits, so the counts are worked out again when a screen shows. */
@@ -196,265 +199,165 @@ class LessonsViewModel(
         library.refresh()
         offers.refresh()
     }
-
-    fun setRewards(on: Boolean) = viewModelScope.launch { settingsRepo.update { it.copy(lessonRewards = on) } }
-
-    fun mark(id: String, done: Boolean) = lessonProgress.mark(id, done)
-
-    /** Marks a lesson done after a pause; if the screen goes away first, it's marked straight away. */
-    fun markLater(id: String, delayMs: Long) = viewModelScope.launch {
-        try {
-            delay(delayMs)
-        } finally {
-            lessonProgress.mark(id, true)
-        }
-    }
 }
 
-/** The lesson library: lessons picked for the learner, then every lesson of one level. */
+/** The lessons of one level: how far the learner is, those done folded into a line, the next one, and the rest. */
 @Composable
-fun LessonsList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier) {
+fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier) {
     val vm = appViewModel { LessonsViewModel(it.content, it.deck, it.deckReady, it.lessonProgress, it.settings, it.study) }
     val offer by vm.offers.current.collectAsStateWithLifecycle()
     val ui by vm.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refresh() }
     val data = ui ?: return
     val french = frenchUi()
-    var shownLevel by rememberSaveable(data.settings.startLevel) { mutableStateOf(data.settings.startLevel.name) }
-    val level = Level.valueOf(shownLevel)
-    val rewards = data.settings.lessonRewards
-    val suggested = data.suggested
-    val animate = LocalAnimations.current
-    val swapMs = animMs(250)
-    val markPause = animMs(350)
-    val scope = rememberCoroutineScope()
-    var leavingIds by remember { mutableStateOf(emptySet<String>()) }
+    val next = data.next
+    // A new level of the learner's shows its own lessons, not the ones looked at before.
+    var picked by rememberSaveable(data.settings.startLevel) { mutableStateOf<String?>(null) }
+    val level = picked?.let(Level::valueOf) ?: next?.level ?: data.settings.startLevel
+    var doneShown by rememberSaveable { mutableStateOf(false) }
+    val atLevel = data.lessons.filter { it.level == level }
+    val (done, open) = atLevel.partition { it.id in data.done }
 
-    // On a wide layout the lessons sit side by side in a grid; headings and chips span the full width.
-    val listState = rememberLazyGridState()
-    app.ouilearn.ui.components.ScrollToTopOnReselect(listState)
-    app.ouilearn.ui.components.LazyGridScrollCueBox(
+    val listState = rememberLazyListState()
+    ScrollToTopOnReselect(listState)
+    val wide = LocalWideLayout.current
+    LazyScrollCueBox(
         state = listState,
         fadeColor = MaterialTheme.colorScheme.background,
         modifier = modifier.fillMaxSize(),
-        bottomInset = app.ouilearn.ui.components.LocalTabBarClearance.current,
+        bottomInset = LocalTabBarClearance.current,
     ) {
-        LazyVerticalGrid(
-            columns = if (LocalWideLayout.current) GridCells.Adaptive(LESSON_MIN_WIDTH) else GridCells.Fixed(1),
-            state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = contentPadding,
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item(span = FullLine) {
-                Text(
-                    stringResource(Res.string.lessons_intro),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            // Only the level matters here; what to do about easier words is Today's.
-            (offer as? Offer.HigherLevel)?.let { item(span = FullLine) { OfferRow(it, vm.offers, onShowWords = {}) } }
-            if (rewards) item(span = FullLine) { RewardsSummary(data) }
-            if (suggested.isNotEmpty()) {
-                item(span = FullLine) {
-                    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(stringResource(Res.string.lessons_for_you), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                        Text(
-                            stringResource(Res.string.lessons_for_you_help),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
+        BoxWithConstraints {
+            val room = maxWidth - contentPadding.calculateLeftPadding(LayoutDirection.Ltr) - contentPadding.calculateRightPadding(LayoutDirection.Ltr)
+            val columns = if (wide) ((room + CARD_GAP) / (LESSON_MIN_WIDTH + CARD_GAP)).toInt().coerceAtLeast(1) else 1
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = contentPadding,
+                verticalArrangement = Arrangement.spacedBy(CARD_GAP),
+            ) {
+                item(key = "search") { SearchDoor(stringResource(Res.string.learn_search), onSearch) }
+                item(key = "levels") { LevelChips(level, onPick = { picked = it.name }, maxWidth = Dp.Infinity) }
+                // Only the level matters here; what to do about easier words is Today's.
+                (offer as? Offer.HigherLevel)?.let { item(key = "offer") { OfferRow(it, vm.offers, onShowWords = {}) } }
+                item(key = "progress") { LevelProgressLine(level, done.size, atLevel.size) }
+                // With the whole level done, its lessons are all there is to show.
+                if (done.isNotEmpty() && open.isNotEmpty()) {
+                    item(key = "done") { DoneFold(done.size, doneShown) { doneShown = !doneShown } }
                 }
-                items(suggested, key = { "for-you-${it.id}" }) { lesson ->
-                    // A lesson checked off here shows its tick for a moment, then fades out, and the
-                    // next one fades in after it, so the swap can be followed.
-                    val leaving = lesson.id in leavingIds
-                    LessonCard(
-                        lesson,
-                        data,
-                        french,
-                        rewards,
-                        highlighted = true,
-                        onMark = { done ->
-                            if (done && animate) {
-                                leavingIds = leavingIds + lesson.id
-                                // Saved by the view model, so leaving the screen meanwhile still saves it.
-                                vm.markLater(lesson.id, markPause.toLong())
-                                scope.launch {
-                                    delay(markPause.toLong() + 3L * swapMs)
-                                    leavingIds = leavingIds - lesson.id
-                                }
-                            } else {
-                                vm.mark(lesson.id, done)
-                            }
-                        },
-                        onClick = { onOpen(lesson.id) },
-                        markedNow = leaving,
-                        modifier = if (animate) {
-                            Modifier.animateItem(
-                                fadeInSpec = tween(swapMs, delayMillis = swapMs),
-                                placementSpec = screenSpring(LocalAnimationSpeed.current, IntOffset.VisibilityThreshold),
-                                fadeOutSpec = tween(swapMs),
-                            )
-                        } else {
-                            Modifier
-                        },
-                    )
+                if (doneShown || open.isEmpty()) cards(done, columns) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
+                if (next != null && next.level == level) {
+                    item(key = "next") { NextLesson(next, data, french, onOpen) }
                 }
-            }
-            item(span = FullLine) {
-                LevelChips(level, onPick = { shownLevel = it.name }, Modifier.padding(top = 8.dp))
-            }
-            val atLevel = data.lessons.filter { it.level == level }
-            item(span = FullLine) { LevelHeader(level, atLevel, data.records, data.done, rewards) }
-            items(atLevel, key = { it.id }) { lesson ->
-                LessonCard(lesson, data, french, rewards, highlighted = false, onMark = { vm.mark(lesson.id, it) }, onClick = { onOpen(lesson.id) })
-            }
-            item(span = FullLine) {
-                TextButton(onClick = { vm.setRewards(!rewards) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(if (rewards) Res.string.lessons_rewards_turn_off else Res.string.lessons_rewards_turn_on))
-                }
+                cards(open.filter { it != next }, columns) { lesson, card -> LessonCard(lesson, data, french, onOpen, card) }
             }
         }
     }
 }
 
-/** The narrowest a lesson's card gets in the grid on a wide layout. */
+/** The narrowest a lesson's card gets beside another on a wide layout. */
 private val LESSON_MIN_WIDTH = 300.dp
+private val CARD_GAP = 12.dp
 
-private val FullLine: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
-
-@Composable
-private fun RewardsSummary(data: LessonsUi) {
-    var showRewards by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
-    val stars = data.records.values.sumOf { it.stars }
-    val points = data.records.values.sumOf { it.points }
-    Panel(onClick = { showRewards = true }, modifier = Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.EmojiEvents, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(pluralStringResource(Res.plurals.lessons_points, points, grouped(points)), style = MaterialTheme.typography.titleLarge)
-                Text(
-                    pluralStringResource(Res.plurals.lessons_stars_total, stars, grouped(stars)) + " · " +
-                        stringResource(Res.string.lessons_summary, data.lessons.count { it.id in data.done }, data.lessons.size),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-            app.ouilearn.ui.components.Chevron()
+/** Cards side by side, those of a row as tall as the tallest, which a lazy grid can't do. */
+private fun LazyListScope.cards(lessons: List<Lesson>, columns: Int, card: @Composable (Lesson, Modifier) -> Unit) {
+    items(lessons.chunked(columns), key = { it.first().id }) { row ->
+        Row(if (columns > 1) Modifier.height(IntrinsicSize.Min) else Modifier, horizontalArrangement = Arrangement.spacedBy(CARD_GAP)) {
+            row.forEach { card(it, Modifier.weight(1f).fillMaxHeight()) }
+            repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
         }
-    }
-    if (showRewards) {
-        app.ouilearn.ui.components.RewardsBreakdownSheet(onDismiss = { showRewards = false })
     }
 }
 
+/** What the level stands for, and how many of its lessons are done. */
 @Composable
-private fun LevelHeader(level: Level, lessons: List<Lesson>, records: Map<String, LessonRecord>, doneIds: Set<String>, rewards: Boolean) {
-    val done = lessons.count { it.id in doneIds }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+private fun LevelProgressLine(level: Level, done: Int, total: Int) {
+    Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Text(
-                "${level.name} · ${levelTitle(level)}",
+                levelTitle(level),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             Text(
-                if (done == lessons.size && done > 0) stringResource(Res.string.lessons_level_complete)
-                else pluralStringResource(Res.plurals.lessons_level_progress, done, done, lessons.size),
+                if (done == total && done > 0) stringResource(Res.string.lessons_level_complete)
+                else pluralStringResource(Res.plurals.lessons_level_progress, done, done, total),
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         LinearProgressIndicator(
-            progress = { if (lessons.isEmpty()) 0f else done.toFloat() / lessons.size },
-            modifier = Modifier.fillMaxWidth(),
+            progress = { if (total == 0) 0f else done.toFloat() / total },
+            // The numbers beside the title say it already.
+            modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
             drawStopIndicator = {},
         )
-        if (rewards) {
-            val stars = lessons.sumOf { records[it.id]?.stars ?: 0 }
-            Text(
-                pluralStringResource(Res.plurals.lessons_level_stars, stars, stars, lessons.size * 3),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+    }
+}
+
+/** The level's finished lessons in one line, which opens and folds them away again. */
+@Composable
+private fun DoneFold(count: Int, open: Boolean, onToggle: () -> Unit) {
+    val state = stringResource(if (open) Res.string.folder_expanded else Res.string.folder_collapsed)
+    Row(
+        Modifier
+            .bleed(PLACE_INSET)
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(role = Role.Button, onClick = onToggle)
+            .semantics { stateDescription = state }
+            .heightIn(min = 48.dp)
+            .padding(horizontal = PLACE_INSET),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Text(
+            pluralStringResource(if (open) Res.plurals.lessons_hide_done else Res.plurals.lessons_show_done, count, count),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f),
+        )
+        Icon(if (open) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = null)
+    }
+}
+
+/** The lesson to do next, as Today suggests it. */
+@Composable
+private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, onOpen: (String) -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Surface(color = colors.secondaryContainer, contentColor = colors.onSecondaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline()) {
+        Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(Res.string.lessons_next), style = MaterialTheme.typography.labelLarge)
+            Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyLarge)
+            data.points.of(lesson.id)?.let { PointTag(it, french, colors.surface, colors.onSurface) }
+            Button(onClick = { onOpen(lesson.id) }, shapes = pressShapes(), modifier = Modifier.padding(top = Spacing.s).heightIn(min = 48.dp)) {
+                Text(stringResource(Res.string.lessons_start_next))
+            }
         }
     }
 }
 
 @Composable
-private fun LessonCard(
-    lesson: Lesson,
-    data: LessonsUi,
-    french: Boolean,
-    rewards: Boolean,
-    highlighted: Boolean,
-    onMark: (Boolean) -> Unit,
-    onClick: () -> Unit,
-    markedNow: Boolean = false,
-    modifier: Modifier = Modifier,
-) {
-    val record = data.records[lesson.id]
-    val done = markedNow || lesson.id in data.done
-    val known = data.known[lesson.id] ?: 0
-    val content: @Composable () -> Unit = {
-        // The text on the left, one line under another, and the tick on the right, centred on the
-        // card, so nothing has to line up across the two corners.
-        Row(Modifier.padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun PointTag(point: GrammarPoint, french: Boolean, container: Color, content: Color) {
+    Tag(fr(point.name(french)), container, content, Modifier.padding(top = 4.dp))
+}
+
+@Composable
+private fun LessonCard(lesson: Lesson, data: LessonsUi, french: Boolean, onOpen: (String) -> Unit, modifier: Modifier) {
+    val done = lesson.id in data.done
+    val colors = MaterialTheme.colorScheme
+    Panel(onClick = { onOpen(lesson.id) }, modifier = modifier) {
+        Row(Modifier.padding(Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(lesson.level.name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                    if (record != null && rewards) Stars(record.stars, size = 16.dp)
-                }
                 Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleMedium)
-                Text(
-                    fr(lesson.goal(french)),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = if (highlighted) Color.Unspecified else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                if (known > 0) {
-                    Text(
-                        pluralStringResource(Res.plurals.lessons_known_words, known, known, lesson.words.size),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
+                Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                data.points.of(lesson.id)?.let { PointTag(it, french, colors.secondaryContainer, colors.onSecondaryContainer) }
+                val stars = data.records[lesson.id]?.stars
+                if (stars != null && data.settings.lessonRewards) Stars(stars, Modifier.padding(top = 2.dp), size = 16.dp)
             }
-            Spacer(Modifier.width(4.dp))
-            val markLabel = stringResource(
-                if (done) Res.string.lessons_mark_not_done_named else Res.string.lessons_mark_done_named,
-                fr(lesson.title(french)),
-            )
-            Tip(stringResource(if (done) Res.string.lessons_mark_not_done else Res.string.lessons_mark_done)) {
-                IconToggleButton(
-                    checked = done,
-                    onCheckedChange = onMark,
-                    modifier = Modifier.semantics { contentDescription = markLabel },
-                ) {
-                    Icon(
-                        if (done) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                        contentDescription = null,
-                        tint = if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                    )
-                }
-            }
+            if (done) Icon(Icons.Filled.CheckCircle, contentDescription = stringResource(Res.string.lessons_done), tint = colors.primary)
         }
-    }
-    if (highlighted) {
-        Card(
-            onClick = onClick,
-            modifier = modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-            ),
-            border = panelOutline(),
-        ) { content() }
-    } else {
-        Panel(onClick = onClick, modifier = modifier.fillMaxWidth()) { content() }
     }
 }
 

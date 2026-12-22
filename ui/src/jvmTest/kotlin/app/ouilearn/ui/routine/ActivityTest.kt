@@ -67,6 +67,7 @@ class ActivityTest {
             LessonRoute("l") to LastActivity(ActivityKind.Lesson, "l"),
             SituationRoute("s") to LastActivity(ActivityKind.Situation, "s"),
             ReadingRoute("r") to LastActivity(ActivityKind.Reading, "r"),
+            ReadingRoute("r", paragraph = 3) to null,
             StudyRoute("food") to null,
             MistakesRoute to null,
         )

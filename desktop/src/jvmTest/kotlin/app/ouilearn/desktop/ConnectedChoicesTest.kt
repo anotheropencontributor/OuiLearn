@@ -35,8 +35,8 @@ import app.ouilearn.ui.components.choiceNameRoom
 import app.ouilearn.ui.components.sharedLabelSize
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.sayit_tab_lessons
+import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
-import app.ouilearn.ui.res.sayit_tab_situations
 import app.ouilearn.ui.res.study_mode_all
 import app.ouilearn.ui.res.study_mode_new_short
 import app.ouilearn.ui.res.today_due
@@ -70,7 +70,7 @@ class ConnectedChoicesTest {
                     // A 360 dp phone, less the group's 16 dp on each side.
                     val room = choiceNameRoom(328.dp, 3)
                     val study = listOf(Res.string.study_mode_all, Res.string.today_due, Res.string.study_mode_new_short).map { stringResource(it) }
-                    val learn = listOf(Res.string.sayit_tab_reading, Res.string.sayit_tab_lessons, Res.string.sayit_tab_situations).map { stringResource(it) }
+                    val learn = listOf(Res.string.sayit_tab_lessons, Res.string.sayit_tab_reading, Res.string.sayit_tab_practice).map { stringResource(it) }
                     sizes = mapOf(
                         "study" to (sharedLabelSize(study, room, style) to style.fontSize),
                         "learn" to (sharedLabelSize(learn, room, style) to style.fontSize),

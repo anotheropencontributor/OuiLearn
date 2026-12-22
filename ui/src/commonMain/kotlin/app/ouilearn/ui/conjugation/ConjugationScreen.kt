@@ -110,6 +110,7 @@ import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.roundScore
+import app.ouilearn.ui.components.tenseHelp
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.components.tenseLabelWithHint
 import app.ouilearn.ui.entry.ReportButton
@@ -171,23 +172,6 @@ import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_loading
 import app.ouilearn.ui.res.report_title_question
 import app.ouilearn.ui.res.round_comes_back_here
-import app.ouilearn.ui.res.tense_conditionnel_help
-import app.ouilearn.ui.res.tense_conditionnel_passe_help
-import app.ouilearn.ui.res.tense_futur_anterieur_help
-import app.ouilearn.ui.res.tense_futur_proche_help
-import app.ouilearn.ui.res.tense_futur_simple_help
-import app.ouilearn.ui.res.tense_imparfait_help
-import app.ouilearn.ui.res.tense_imperatif_help
-import app.ouilearn.ui.res.tense_passe_anterieur_help
-import app.ouilearn.ui.res.tense_passe_compose_help
-import app.ouilearn.ui.res.tense_passe_recent_help
-import app.ouilearn.ui.res.tense_passe_simple_help
-import app.ouilearn.ui.res.tense_plus_que_parfait_help
-import app.ouilearn.ui.res.tense_present_help
-import app.ouilearn.ui.res.tense_subjonctif_help
-import app.ouilearn.ui.res.tense_subjonctif_imparfait_help
-import app.ouilearn.ui.res.tense_subjonctif_passe_help
-import app.ouilearn.ui.res.tense_subjonctif_plus_que_parfait_help
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -263,12 +247,14 @@ class ConjugationViewModel(
 
     /**
      * Starts asking. [tenses], from a lesson's or a mistake's "Practise it" link, stand in for the
-     * learner's ticked tenses until they stop; their own choice is left as it was.
+     * learner's ticked tenses until they stop; their own choice is left as it was. With [verb], an
+     * infinitive, only that verb is asked.
      */
-    fun start(tenses: Set<VerbTense>? = null) {
+    fun start(tenses: Set<VerbTense>? = null, verb: String? = null) {
         val c = choices.value
-        val common = c.commonVerbsFirst(_level.value)
-        val verbs = (if (common) allVerbs else null) ?: _verbs.value.orEmpty()
+        val one = verb?.let { v -> allVerbs?.firstOrNull { it.infinitive == v } }
+        val common = one == null && c.commonVerbsFirst(_level.value)
+        val verbs = one?.let(::listOf) ?: (if (common) allVerbs else null) ?: _verbs.value.orEmpty()
         if (verbs.isEmpty()) return
         session = ConjugationSession(ConjugationDrill(verbs, tenses ?: c.tensesFor(_level.value), c.mode, c.direction, common, EnglishChoice.variant, meanings))
         _score.value = 0 to 0
@@ -368,20 +354,20 @@ class ConjugationViewModel(
 
 /** Endless conjugation practice: a setup screen, then one question after another until the learner stops. */
 @Composable
-fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, onOpenLesson: (String) -> Unit = {}, preset: Set<VerbTense> = emptySet()) {
+fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, onOpenLesson: (String) -> Unit = {}, preset: Set<VerbTense> = emptySet(), verb: String? = null) {
     val container = appContainer()
     val vm = appViewModel { ConjugationViewModel(it.activityProgress, it.conjugationSetup, it.deck, it.deckReady, it.scope, it.study) }
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
     val started by vm.started.collectAsStateWithLifecycle()
     val asked by vm.asked.collectAsStateWithLifecycle()
     LaunchedEffect(settings?.levels, settings?.region) { settings?.let { vm.loadVerbs(it) } }
-    // Opened from a "Practise it" link: start at once with its tenses, the first time only.
+    // Opened from a "Practise it" link or from the search: start at once with its tenses or its verb, the first time only.
     val verbs by vm.verbs.collectAsStateWithLifecycle()
     var presetUsed by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(verbs, preset) {
-        if (!presetUsed && preset.isNotEmpty() && !verbs.isNullOrEmpty()) {
+    LaunchedEffect(verbs, preset, verb) {
+        if (!presetUsed && (preset.isNotEmpty() || verb != null) && !verbs.isNullOrEmpty()) {
             presetUsed = true
-            vm.start(preset)
+            vm.start(preset.ifEmpty { null }, verb)
         }
     }
 
@@ -554,29 +540,6 @@ private fun SwitchOption(title: String, summary: String, checked: Boolean, onCha
         Switch(checked = checked, onCheckedChange = null)
     }
 }
-
-@Composable
-private fun tenseHelp(tense: VerbTense): String = stringResource(
-    when (tense) {
-        VerbTense.Present -> Res.string.tense_present_help
-        VerbTense.PasseCompose -> Res.string.tense_passe_compose_help
-        VerbTense.Imparfait -> Res.string.tense_imparfait_help
-        VerbTense.FuturProche -> Res.string.tense_futur_proche_help
-        VerbTense.FuturSimple -> Res.string.tense_futur_simple_help
-        VerbTense.PlusQueParfait -> Res.string.tense_plus_que_parfait_help
-        VerbTense.Conditionnel -> Res.string.tense_conditionnel_help
-        VerbTense.ConditionnelPasse -> Res.string.tense_conditionnel_passe_help
-        VerbTense.FuturAnterieur -> Res.string.tense_futur_anterieur_help
-        VerbTense.Subjonctif -> Res.string.tense_subjonctif_help
-        VerbTense.SubjonctifPasse -> Res.string.tense_subjonctif_passe_help
-        VerbTense.Imperatif -> Res.string.tense_imperatif_help
-        VerbTense.PasseRecent -> Res.string.tense_passe_recent_help
-        VerbTense.PasseSimple -> Res.string.tense_passe_simple_help
-        VerbTense.PasseAnterieur -> Res.string.tense_passe_anterieur_help
-        VerbTense.SubjonctifImparfait -> Res.string.tense_subjonctif_imparfait_help
-        VerbTense.SubjonctifPlusQueParfait -> Res.string.tense_subjonctif_plus_que_parfait_help
-    },
-)
 
 /** The score in the corner panel of a wide page, with the way back to the setup. */
 @Composable

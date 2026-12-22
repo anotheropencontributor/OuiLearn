@@ -34,15 +34,19 @@ fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> 
     Card(modifier, shape = MaterialTheme.shapes.large, colors = panelColors(), border = panelOutline(), content = content)
 }
 
-/** A [Panel] that opens something when pressed. A [Chevron] in it moves with the press. */
+/** A [Panel] that opens something when pressed. A [Chevron] in it moves with the press. [open] tints the one whose page is beside the list. */
 @Composable
-fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, open: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val presses = remember { MutableInteractionSource() }
     Card(
         onClick = onClick,
         modifier = modifier,
         shape = MaterialTheme.shapes.large,
-        colors = panelColors(),
+        colors = if (open) {
+            CardDefaults.cardColors(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer)
+        } else {
+            panelColors()
+        },
         border = panelOutline(),
         interactionSource = presses,
     ) {

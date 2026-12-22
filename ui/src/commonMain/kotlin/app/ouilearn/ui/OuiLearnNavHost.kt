@@ -162,7 +162,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     // Where each tab sits in the sidebar, so the tour can point at it.
     val sidebarTabs = remember { mutableStateMapOf<Int, Rect>() }
     val density = LocalDensity.current
-    val tabNow = tabIndex(destination)
+    // Which of the five pages is open, and which tab is marked: Browse, on a page that belongs to it.
+    val tabPage = tabIndex(destination)
+    val tabNow = tabShown(destination)
     val showBar = tabNow >= 0
     val layoutSettings = container.settingsState.collectAsStateWithLifecycle().value
     val wideOn = layoutSettings?.wideLayout ?: true
@@ -180,8 +182,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     SideEffect { pageKeys.dispatch = { keyHandlers.handle(it) || pageKeys.handle(it, pageScope, animate) } }
     val rootFocus = remember { FocusRequester() }
     var rootHasFocus by remember { mutableStateOf(false) }
-    // How often search was asked for from the sidebar or with Ctrl K; Browse puts the cursor in its field.
-    var searchPending by remember { mutableStateOf(false) }
+    // How often the search was asked for while it was open already, which puts the cursor back in its field.
+    var searchTicks by remember { mutableIntStateOf(0) }
     fun goToTab(tab: Tab) {
         if (nav.currentDestination?.let(tab.matches) == true) {
             if (tab.route == SettingsRoute) settingsResetTick++
@@ -191,6 +193,14 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
         haptics.tick()
         if (tab.route == SettingsRoute) settingsResetTick++
+        // The tab a page was opened from takes it back to that tab's own page.
+        if (tab.route != TodayRoute && nav.popBackStack(tab.route, inclusive = false)) return
+        // The search, or another page of Browse, opened over a different tab goes now, rather than being
+        // what that tab comes back to.
+        if (runCatching { nav.getBackStackEntry(BrowseRoute) }.isFailure) {
+            while (nav.currentDestination?.let(::inBrowse) == true) if (!nav.popBackStack()) break
+            if (nav.currentDestination?.let(tab.matches) == true) return
+        }
         nav.navigate(tab.route) {
             popUpTo<TodayRoute> { saveState = true }
             launchSingleTop = true
@@ -240,7 +250,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             )
         }
     }
-    LaunchedEffect(tabNow, hideTabsOnScroll) { tabScroll.show() }
+    LaunchedEffect(entry?.id, hideTabsOnScroll) { tabScroll.show() }
     val tabsAway = animateFloatAsState(
         if (hideTabsOnScroll && tabScroll.hidden) 1f else 0f,
         if (animate) screenSpring(speed) else snap(),
@@ -255,9 +265,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         drop = { tabsAway.value * pillReach },
     )
     // On a tab, a sideways swipe moves to the next tab or the one before, like the bar below.
-    val swipeTabs = if (tabNow < 0) Modifier else Modifier.sideSwipe(
-        accepts = { (if (it == Swipe.Next) tabNow + 1 else tabNow - 1) in tabs.indices },
-        onSwipe = { way -> tabs.getOrNull(if (way == Swipe.Next) tabNow + 1 else tabNow - 1)?.let { goToTab(it) } },
+    val swipeTabs = if (tabPage < 0) Modifier else Modifier.sideSwipe(
+        accepts = { (if (it == Swipe.Next) tabPage + 1 else tabPage - 1) in tabs.indices },
+        onSwipe = { way -> tabs.getOrNull(if (way == Swipe.Next) tabPage + 1 else tabPage - 1)?.let { goToTab(it) } },
     )
 
     val pinch = textSizePinch()
@@ -265,11 +275,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var shortcutsOpen by remember { mutableStateOf(false) }
 
     fun openSearch() {
-        // Already on Browse, the list stays where it is rather than jumping back to the top.
-        tabs.firstOrNull { it.route == BrowseRoute }
-            ?.takeUnless { nav.currentDestination?.let(it.matches) == true }
-            ?.let { goToTab(it) }
-        searchPending = true
+        // Over whatever is open, so that going back returns there.
+        if (nav.currentDestination?.hasRoute<SearchRoute>() == true) searchTicks++ else nav.navigate(SearchRoute)
     }
     // Ctrl K (or Ctrl F, as in most desktop apps) searches, Ctrl 1 to Ctrl 5 open the five pages,
     // Ctrl comma opens Settings, as on a Mac, and Ctrl / lists every shortcut. The pages need setup
@@ -321,8 +328,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             learnTab = learnTab,
             onLearnTab = { learnTab = it },
             settingsResetTick = settingsResetTick,
-            searchRequested = searchPending,
-            onSearchShown = { searchPending = false },
+            searchTicks = searchTicks,
         )
     }
     val page: @Composable (Any, NavBackStackEntry) -> Unit = { route, back ->
@@ -411,10 +417,13 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<DrillRoute>(fullWidth = true) { back -> page(back.toRoute<DrillRoute>(), back) }
                 screen<TopicsRoute> { back -> page(TopicsRoute, back) }
                 screen<TriageRoute>(fullWidth = true) { back -> page(TriageRoute, back) }
-                composable<BrowseRoute> { back ->
-                    // Browse keeps the whole width: with room, the word opens beside the list.
-                    TabBox(tabFrame, reselectTicks[2], readable = !wide) { page(BrowseRoute, back) }
-                }
+                // Browse and its pages keep the whole width: with room, what is open stands beside the list.
+                composable<BrowseRoute> { back -> TabBox(tabFrame, reselectTicks[2], readable = false) { page(BrowseRoute, back) } }
+                composable<SearchRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(SearchRoute, back) } }
+                composable<WordsRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(back.toRoute<WordsRoute>(), back) } }
+                composable<GrammarRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(GrammarRoute, back) } }
+                composable<SituationsRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(SituationsRoute, back) } }
+                screen<GrammarPointRoute> { back -> page(back.toRoute<GrammarPointRoute>(), back) }
                 screen<LookUpRoute>(fullWidth = wide) { back -> page(back.toRoute<LookUpRoute>(), back) }
                 composable<PhrasebookRoute> { back -> TabBox(tabFrame, reselectTicks[1]) { page(PhrasebookRoute, back) } }
                 screen<ReadingRoute>(fullWidth = true) { back -> page(back.toRoute<ReadingRoute>(), back) }
@@ -509,7 +518,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
             liveSettings?.let { TextSizePopup(pinch.changes, it.uiTextScale, pinch.step) }
-            if (onboarded && showBar && liveSettings?.tutorialSeen == false) {
+            if (onboarded && tabPage >= 0 && liveSettings?.tutorialSeen == false) {
                 app.ouilearn.ui.tutorial.TutorialDialog(
                     onDone = {
                         scope.launch { container.settings.update { it.copy(tutorialSeen = true) } }

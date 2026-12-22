@@ -1,0 +1,209 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.data.ReadingPosition
+import app.ouilearn.ui.AppLanguage
+import java.nio.file.Files
+import java.util.Locale
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
+
+/** The one search, the pages it opens, and the way back from each. */
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+class LearnAndBrowseTest {
+    private val hint = "Search words, lessons, and texts"
+    private val pick = "Pick a result to see it here."
+
+    @Test
+    fun theSearchFindsALessonAPointAndAPage() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click(hint)
+            search("object pronouns")
+            click("Direct object pronouns")
+            click("Use le, la and les")
+            click("Back")
+            waitFor("In the texts")
+            click("Back")
+            // Coming back keeps what was typed.
+            waitFor("Direct object pronouns")
+
+            search("zzzz")
+            waitFor("Nothing found for “zzzz”")
+            waitFor("Add it as my own card")
+
+            search("routine")
+            click("Routine")
+            click("Back")
+            waitFor("Pages")
+        }
+    }
+
+    /** A sentence of a grammar page opens its text there, and the learner's own place in it stays. */
+    @Test
+    fun aTextOpenedAtASentenceKeepsThePlaceOfTheLearner() = withApp { app ->
+        val place = ReadingPosition(page = 1, paragraph = 2)
+        app.container.readingPositions.save(NECKLACE, place)
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Grammar")
+            click("Past participle agreement")
+            onAllNodes(hasText("cette rivière de diamants", substring = true) and hasClickAction()).onFirst().performScrollTo()
+            click("cette rivière de diamants", substring = true)
+            waitFor("Show the English")
+            waitFor("cette rivière de diamants que tu m’as prêtée")
+            assertEquals(place, app.container.readingPositions.of(NECKLACE))
+            click("Back")
+            waitFor("In the texts")
+            assertEquals(place, app.container.readingPositions.of(NECKLACE))
+        }
+    }
+
+    /** Reading around a sentence near the start of a long text doesn't cost the learner their place further on. */
+    @Test
+    fun scrollingATextOpenedAtASentenceKeepsThePlaceToo() = withApp { app ->
+        val place = ReadingPosition(page = 2, paragraph = 1)
+        app.container.readingPositions.save(FAIRY_TALE, place)
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Grammar")
+            click("Although and even if")
+            val quote = "bien qu’il ne l’eût point encore vue"
+            onAllNodes(hasText(quote, substring = true) and hasClickAction()).onFirst().performScrollTo()
+            click(quote, substring = true)
+            waitFor("Show the English")
+            waitFor(quote)
+            // Up to the start of the text, and down past its first paragraphs.
+            for (down in List(3) { true } + List(5) { false }) {
+                onAllNodes(hasScrollToIndexAction()).onFirst().performTouchInput { if (down) swipeDown() else swipeUp() }
+                waitForIdle()
+            }
+            assertEquals(place, app.container.readingPositions.of(FAIRY_TALE))
+        }
+    }
+
+    @Test
+    fun comingBackFromAResultKeepsThePlaceInTheList() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 500) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click(hint)
+            search("negation")
+            waitFor("Words")
+            click("Say never, nothing, nobody")
+            click("Back")
+            waitFor("Say never, nothing, nobody")
+            waitForIdle()
+            assertTrue(onAllNodes(hasText("Say never, nothing, nobody")).fetchSemanticsNodes().isNotEmpty())
+            // A new search starts at the top again.
+            search("routine")
+            waitFor("Words")
+        }
+    }
+
+    @Test
+    fun aWideWindowShowsWhatIsOpenBesideTheList() = withApp { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click(hint)
+            search("negation")
+            waitFor(pick)
+            click("Negation")
+            waitFor("Common mistakes")
+            assertTrue(onAllNodes(hasText(pick)).fetchSemanticsNodes().isEmpty())
+            // The list is still there beside the point.
+            assertTrue(onAllNodes(hasText("Words")).fetchSemanticsNodes().isNotEmpty())
+        }
+    }
+
+    private fun DesktopComposeUiTest.search(text: String) {
+        waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        onAllNodes(hasSetTextAction()).onFirst().performTextReplacement(text)
+    }
+
+    private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(timeoutMillis = 30_000) {
+        onAllNodes(hasText(text, substring = true) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    private fun DesktopComposeUiTest.click(name: String, substring: Boolean = false) {
+        val button = (hasContentDescription(name) or hasText(name, substring)) and hasClickAction() and !hasSetTextAction()
+        fun shown() = onAllNodes(button).fetchSemanticsNodes().isNotEmpty()
+        waitUntil(timeoutMillis = 30_000) {
+            if (!shown()) runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) }
+            shown()
+        }
+        onAllNodes(button).onFirst().performClick()
+        waitForIdle()
+    }
+
+    private fun withApp(test: (DesktopApp) -> Unit) {
+        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
+        // test runs its composition off the Swing thread.
+        Dispatchers.setMain(Dispatchers.Unconfined)
+        val before = Locale.getDefault()
+        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
+        try {
+            app.languages.defaultOnFirstSetup()
+            app.languages.setLanguage(AppLanguage.English)
+            app.start()
+            runBlocking {
+                withTimeout(180_000) { app.container.deckReady.first { it } }
+                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false) }
+            }
+            test(app)
+        } finally {
+            // The page just left may still have a query running on another thread, and SQLite
+            // crashes the whole test run when its database closes under one.
+            Thread.sleep(500)
+            app.container.close()
+            Locale.setDefault(before)
+            Dispatchers.resetMain()
+        }
+    }
+
+    private companion object {
+        /** « La Parure », by Maupassant. */
+        const val NECKLACE = "la-parure"
+
+        /** « La Belle aux cheveux d'or », by Madame d'Aulnoy. */
+        const val FAIRY_TALE = "belle-aux-cheveux-d-or"
+    }
+}

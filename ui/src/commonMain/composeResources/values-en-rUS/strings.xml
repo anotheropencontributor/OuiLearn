@@ -24,7 +24,6 @@
     <string name="topics_practise_free">Practice without counting</string>
     <string name="topics_practice_counts_off">Free practice: go through a topic’s words just to practice. Your answers don’t count as reviews, so when each word comes back, your daily goal, and your streak stay as they were. What you mark from the ⋮ menu and any notes you write are still saved.</string>
     <string name="settings_topic_practice_counts_help">Turned off, practicing a topic is free practice: your answers don’t change when words come back, your daily goal, or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
-    <string name="phrasebook_practise">Practice situations</string>
     <string name="settings_folder_appearance">Theme, colors, text size, and fonts</string>
     <string name="settings_folder_about">Feedback, the tour, licenses, and credits</string>
     <string name="onboarding_mix_help">Lessons, reading, and Common mistakes are always there to browse and practice; this only decides what comes up in your daily cards. You can change it under Settings, What you study, Card types.</string>
@@ -34,8 +33,8 @@
     <string name="gender_start_infinite">Start practicing</string>
     <string name="gender_start_endings">Practice endings</string>
     <string name="gender_start">Practice 20 nouns</string>
+    <string name="info_practice_body">Questions on one thing at a time: genders, verb endings, common mistakes, expressions, linking words, and what to say in a situation. When you have finished a lesson with something to practice, that comes first.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
     <string name="shortcut_gender_long">Practice le or la</string>
-    <string name="lessons_intro">Short lessons, each built around something you want to be able to say. Read the idea, see it in examples and a conversation, then practice.</string>
     <string name="lesson_more">Practice again with new sentences</string>
     <string name="lesson_practise_step">Practice: %1$s</string>
     <plurals name="lesson_start">
@@ -43,7 +42,7 @@
         <item quantity="other">Practice (%1$d questions)</item>
     </plurals>
     <string name="links_practise">Practice it</string>
-    <string name="info_lessons_body">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The ones that fit your level and the words you already know are picked for you, but every lesson is open. Tap a word in an example to see what it means and add it to your new cards. “Practice it”, after the examples, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
+    <string name="info_lessons_body">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The next one is chosen for your level and the words you already know, but every lesson is open. Tap a word in an example to see what it means and add it to your new cards. “Practice it”, after the examples, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
     <string name="info_mistakes_body">Mistakes English speakers often make in French, each explained with wrong and right examples, then drilled. Lessons that touch on a mistake link to it, and where it helps, “Practice it” opens Conjugation in the tenses concerned or Le or la.</string>
     <string name="info_topics_body">Word lists by theme. Focus on a topic to add its words to your new cards, first or mixed in, or practice it on its own. Stories in Reading link to Arts and culture.</string>
     <string name="conj_today_body">Practice verb endings without end in the tenses you pick, or translate conjugated verbs.</string>
@@ -55,5 +54,5 @@
     <string name="info_expressions_body">Practice with the set phrases and idioms in your cards, at the levels you pick. A round asks what a phrase means, how to say something in French, or which phrase fills the gap in an example. Expressions include idioms, whose meaning isn’t in their words (poser un lapin, to stand someone up). Phrases you miss come back at the end of the round, and the results list them so you can practice them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="info_constructions_body">Constructions are sentence patterns with a slot to fill, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Gaps you type train the forms they need. Phrases you miss come back at the end of the round, and the results list them so you can practice them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="tour_settings_body_click">Change your level, pace, colors, sounds, and reminders, back up your progress, or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
-    <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The ones that fit your level and the words you already know are picked for you, but every lesson is open. Click a word in an example to see what it means and add it to your new cards. “Practice it”, after the examples, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
+    <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The next one is chosen for your level and the words you already know, but every lesson is open. Click a word in an example to see what it means and add it to your new cards. “Practice it”, after the examples, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
 </resources>

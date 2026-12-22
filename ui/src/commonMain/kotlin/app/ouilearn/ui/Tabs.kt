@@ -110,8 +110,13 @@ internal class Tab(
     val label: StringResource,
     val icon: ImageVector,
     val selectedIcon: ImageVector,
+    /** Whether a page is the tab's first one. */
     val matches: (NavDestination) -> Boolean,
 )
+
+/** Pages that belong to Browse: they keep the tabs in view, with Browse marked. */
+internal fun inBrowse(destination: NavDestination): Boolean =
+    destination.hasRoute<SearchRoute>() || destination.hasRoute<WordsRoute>() || destination.hasRoute<GrammarRoute>() || destination.hasRoute<SituationsRoute>()
 
 internal val tabs = listOf(
     Tab(TodayRoute, Res.string.nav_today, Icons.Outlined.WbSunny, Icons.Filled.WbSunny) { it.hasRoute<TodayRoute>() },
@@ -170,8 +175,13 @@ internal fun TabBox(frame: TabFrame, reselect: Int, readable: Boolean = true, co
     }
 }
 
+/** The tab whose first page [destination] is, or -1. */
 internal fun tabIndex(destination: NavDestination?): Int =
     if (destination == null) -1 else tabs.indexOfFirst { it.matches(destination) }
+
+/** The tab to mark while [destination] shows: its own, or Browse for a page that belongs to it. -1 on a page without tabs. */
+internal fun tabShown(destination: NavDestination?): Int =
+    if (destination != null && inBrowse(destination)) TAB_BROWSE else tabIndex(destination)
 
 /** Positive when moving to a tab further right, negative further left, 0 when not between tabs. */
 internal fun AnimatedContentTransitionScope<NavBackStackEntry>.tabStep(): Int {
@@ -236,6 +246,7 @@ internal fun Sidebar(
     )
     // Names show once there is room for them, so they never squeeze while the sidebar opens.
     val open = !folded && width > openWidth - 48.dp
+    val shown = tabShown(destination)
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = modifier.width(width).fillMaxHeight(),
@@ -281,7 +292,7 @@ internal fun Sidebar(
             Spacer(Modifier.height(16.dp))
             tabs.forEachIndexed { i, tab ->
                 val label = stringResource(tab.label)
-                val selected = destination?.let(tab.matches) == true
+                val selected = i == shown
                 if (open) {
                     NavigationDrawerItem(
                         label = { Text(label, maxLines = 1, overflow = TextOverflow.Clip, softWrap = false) },

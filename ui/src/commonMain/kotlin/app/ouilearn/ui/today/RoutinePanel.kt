@@ -49,6 +49,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.fr
@@ -178,8 +179,8 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
         }
         else -> null
     }
-    // Large text leaves no room for a button beside the words.
-    val under = largeText()
+    // On a phone, large text leaves no room for a button beside the words.
+    val under = largeText() && !LocalWideLayout.current
     Panel(actions.open, modifier.fillMaxWidth()) {
         Row(
             Modifier.heightIn(min = 68.dp).padding(start = Spacing.l, end = if (button != null && !under) Spacing.m else Spacing.l, top = Spacing.s, bottom = Spacing.s),
@@ -200,7 +201,7 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
 @Composable
 private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<RoutineStep, String>, actions: RoutineActions, modifier: Modifier) {
     val first = state.shown.first()
-    val large = largeText()
+    val large = largeText() && !LocalWideLayout.current
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = Spacing.xs)) {
             PressRow(actions.open, minHeight = ROW_HEIGHT) {

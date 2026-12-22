@@ -73,6 +73,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - The app icon has a bolder, darker line with three dots, so it is easier to see at small sizes. The icon in your wallpaper's colours and Android's one-colour icon have it too. **Original** stays as it was.
 - On an Android phone, the tabs show their names. **Small tabs** (Settings, Appearance) brings back the icons alone.
 - **Higher contrast** now outlines panels and answers, and labels for feminine nouns are amber in every colour set.
+- Tablets and wide windows have fewer empty strips, on Today above all, and long French names no longer break or lose their end with large text.
 - On a computer, the scroll bar shows while you scroll or when the mouse is near it, and the round arrow at the foot of a page is gone.
 
 ### Backups and saved data

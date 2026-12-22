@@ -212,7 +212,8 @@ internal fun TodayScreen(
             val limit = if (beside) PAGE_WIDTH else COLUMN_WIDTH
             val routineNow = routine?.let { routineState(it) }
             // What the window has for everything but the routine, and on a phone above the tabs.
-            val high = maxHeight - (if (routineNow != null) ROUTINE_CARD else 0.dp)
+            val window = maxHeight
+            val high = window - (if (routineNow != null) ROUTINE_CARD else 0.dp)
             val above = high - LocalTabBarClearance.current
             val room = minOf(maxWidth - Spacing.l * 2, if (wide) limit else maxWidth)
             val gap = if (layout == TodayLayout.Phone) PHONE_HEADING_GAP else SECTION_GAP
@@ -232,7 +233,10 @@ internal fun TodayScreen(
             // Continue and the words that slip stand beside the tiles, and both columns end at the same height.
             val columnsBelow = layout == TodayLayout.Wide && chosen?.resume != null && listed.isNotEmpty()
 
-            // Taller tiles take up what a high window leaves under the other panels.
+            // On a wide window or a tablet the tiles take up what the other panels leave.
+            val growing = !columnsBelow && (layout == TodayLayout.Wide || layout == TodayLayout.Tall)
+
+            // About how tall that makes them, for the text above them to leave them the room.
             val tileHeight = when (layout) {
                 TodayLayout.Phone -> if (above >= TALL_TILES) 112.dp else 98.dp
                 TodayLayout.Side -> 98.dp
@@ -290,9 +294,10 @@ internal fun TodayScreen(
                 tiles?.let { ui ->
                     val saved = studying.settings.todayTiles
                     val shown = TodayTiles.shown(saved, studying.settings.startLevel, count, notes = true)
+                    val rows = (shown.size + columns - 1) / columns
                     PracticeSection(
-                        shown, ui, board, columns, width, tileHeight, studying.settings.haptics,
-                        fill = width == half,
+                        shown, ui, board, columns, width, if (growing) LOWEST_TILE else tileHeight, studying.settings.haptics,
+                        fill = growing || width == half,
                         onOpen = onOpen,
                         onSeeAll = { onLearn(LearnSection.Practice) },
                         onSave = {
@@ -313,7 +318,7 @@ internal fun TodayScreen(
                                 if (undone == SnackbarResult.ActionPerformed) vm.restoreTiles(saved)
                             }
                         },
-                        modifier = modifier.entrance(rememberEntrance(3)),
+                        modifier = (if (growing) modifier.growsTo(HIGHEST_TILE * rows + HEADING) else modifier).entrance(rememberEntrance(3)),
                     )
                 }
             }
@@ -338,15 +343,16 @@ internal fun TodayScreen(
                 bottomInset = LocalTabBarClearance.current,
                 modifier = Modifier.fillMaxSize().then(if (board.moving) Modifier.endsMoving { board.moving = false } else Modifier),
             ) {
+                val bottom = tabPageBottom(if (wide) Spacing.xl else Spacing.l)
                 Column(
                     Modifier
                         .fillMaxSize()
                         .verticalScroll(scroll)
                         .padding(horizontal = Spacing.l)
-                        .padding(top = Spacing.xs, bottom = tabPageBottom(if (wide) Spacing.xl else Spacing.l)),
+                        .padding(top = Spacing.xs, bottom = bottom),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Column(Modifier.widthIn(max = if (wide) limit else Dp.Unspecified).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
+                    GrowingColumn(window - Spacing.xs - bottom, gap, Modifier.widthIn(max = if (wide) limit else Dp.Unspecified).fillMaxWidth()) {
                         if (beside) {
                             Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(columnGap)) {
                                 studyPanel(Modifier.weight(1f).fillMaxHeight())
@@ -409,7 +415,9 @@ internal fun TodayScreen(
                                 }
                             else -> {
                                 resumeSection()
-                                val columns = if (layout == TodayLayout.Phone) 2 else 4
+                                // With only a lesson above them on an upright tablet, four across would be tall and narrow.
+                                val left = high - 864.dp + (if (chosen?.resume == null) 170.dp else 0.dp) + (if (listed.isEmpty()) 190.dp else 0.dp)
+                                val columns = if (layout == TodayLayout.Phone || layout == TodayLayout.Tall && chosen?.next !is Step.ToText && left > FOUR_ACROSS * 2) 2 else 4
                                 val count = if (layout == TodayLayout.Wide || layout == TodayLayout.Tall) TodayTiles.ON_A_WIDE_WINDOW else TodayTiles.ON_A_PHONE
                                 practice(Modifier, columns, room, count)
                                 if (listed.isNotEmpty()) SlippingPanel(listed, columns = true, actions.practise, Modifier.padding(top = Spacing.xs).entrance(rememberEntrance(4)))
@@ -536,6 +544,14 @@ private fun FirstTiles(ui: StepsUi, drills: TilesUi, next: Step?, count: Int, on
 }
 
 private val FIRST_EXERCISES = listOf(TodayTile.Gender, TodayTile.Topics, TodayTile.Conjugation)
+
+/** The heights a practice tile keeps to, and the line above the tiles. */
+private val LOWEST_TILE = 98.dp
+private val HIGHEST_TILE = 320.dp
+private val HEADING = 48.dp
+
+/** Four tiles across an upright tablet look well up to this height. */
+private val FOUR_ACROSS = 240.dp
 
 /** How many lines of French fit in [height], and never fewer than two. */
 @Composable

@@ -340,6 +340,21 @@ class TodayTest {
         }
     }
 
+    /** With only a lesson above them the tiles take the rest of the window, and no strip stays empty at the foot. */
+    @Test
+    fun theTilesFillATabletAndAWideWindow() = withApp({ it.copy(firstDays = false) }) { app ->
+        for ((width, height) in listOf(800 to 1280, 1366 to 1024, 1440 to 900)) {
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Common mistakes")
+                waitForIdle()
+                val last = onAllNodes(hasText("Common mistakes") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+                assertEquals(0f, scrollRoom(), "$width by $height")
+                assertTrue(height - last.bottom in 0f..40f, "$width by $height leaves ${height - last.bottom} dp empty")
+            }
+        }
+    }
+
     /** Whatever the window, everything on the page can be scrolled clear of the tabs. */
     @Test
     fun nothingStaysUnderTheTabs() = withApp({ it.copy(firstDays = false) }) { app ->

@@ -209,7 +209,7 @@ internal fun TileInColumn(tile: Tile, modifier: Modifier, inset: Dp = Spacing.l,
             TileIcon(tile)
             Column(Modifier.padding(top = Spacing.s)) {
                 Text(tile.name, style = MaterialTheme.typography.titleSmall, maxLines = 1)
-                tile.line?.let { TileLine(tile, it, maxLines = lines) }
+                tile.line?.let { TileLine(tile, it, maxLines = lines, minLines = lines) }
             }
         }
     }
@@ -237,12 +237,13 @@ internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boole
 }
 
 @Composable
-private fun TileLine(tile: Tile, line: String, maxLines: Int) {
+private fun TileLine(tile: Tile, line: String, maxLines: Int, minLines: Int = 1) {
     Text(
         line,
         style = MaterialTheme.typography.bodySmall,
         color = if (tile.chosen != null) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
         maxLines = maxLines,
+        minLines = minLines,
         overflow = TextOverflow.Ellipsis,
         modifier = if (tile.spoken == line) Modifier else Modifier.semantics { contentDescription = tile.spoken.orEmpty() },
     )

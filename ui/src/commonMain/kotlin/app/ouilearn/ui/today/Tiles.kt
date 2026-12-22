@@ -288,11 +288,12 @@ internal fun TileBoard(
     val inColumns = inRow > 1
     // Tenses that don't fit on the tile's one line are counted instead of cut off.
     val small = MaterialTheme.typography.bodySmall
-    val cut = inColumns && !large && !labelsFit(
-        named.filter { it.first == TodayTile.Conjugation }.mapNotNull { it.second.line }, (width - TILE_GAP * (inRow - 1)) / inRow - inset * 2, small, min = small.fontSize,
-    )
+    val inTile = (width - TILE_GAP * (inRow - 1)) / inRow - inset * 2
+    val cut = inColumns && !labelsFit(named.filter { it.first == TodayTile.Conjugation }.mapNotNull { it.second.line }, inTile, small, min = small.fontSize)
     val counted = tenseCount(ui)
     val shown = if (cut) named.map { (tile, look) -> tile to if (tile == TodayTile.Conjugation) look.copy(line = counted) else look } else named
+    // Large text may need a second line. Every tile then keeps room for one, so that the names stay level.
+    val lines = if (large && !labelsFit(shown.mapNotNull { it.second.line }, inTile, small, min = small.fontSize)) 2 else 1
     val feel = rememberHaptics(haptics)
     val currentTiles by rememberUpdatedState(tiles)
     val save by rememberUpdatedState(onOrder)
@@ -402,7 +403,7 @@ internal fun TileBoard(
                         count = shown.size,
                         inColumn = inColumns,
                         inset = inset,
-                        lines = if (large) 2 else 1,
+                        lines = lines,
                         moving = state.moving,
                         held = { state.at.takeIf { state.held == tile } },
                         moved = { state.moving || state.held != null },

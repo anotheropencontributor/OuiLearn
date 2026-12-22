@@ -58,8 +58,9 @@ object Articles {
     /**
      * A name, or a noun French uses with le, la or les: there is one président de la République, one
      * political left, and « aller aux urgences » or « faire les soldes » are never with un or des.
-     * So are the points of the compass, and a noun whose card teaches it only in a phrase with le or la:
-     * « battre la chamade », « rentrer au bercail ».
+     * So are the points of the compass, languages (« l'anglais », where « un anglais » is an Englishman),
+     * and a noun whose card teaches it only in a phrase with le, la or les: « battre la chamade »,
+     * « rentrer au bercail », « à l'insu de ».
      */
     fun takesDefinite(entry: Entry, region: Region): Boolean =
         isNoun(entry) && entry.id !in COMMON_WITH_A_CAPITAL && (isName(entry.termFor(region)) || entry.id in DEFINITE_ONLY)
@@ -70,6 +71,10 @@ object Articles {
      * or « sans encombre », is here too.
      */
     fun takesNone(entry: Entry): Boolean = entry.id in NO_ARTICLE
+
+    /** Whether the noun's own article is l', which doesn't show the gender: « l'est », « l'anglais ». */
+    fun hidesGender(entry: Entry, region: Region): Boolean =
+        takesDefinite(entry, region) && withArticle(entry, region)?.startsWith("l'") == true
 
     // « un Noël en famille », « un joyeux Noël »: a capital, but un like any other noun.
     private val COMMON_WITH_A_CAPITAL = setOf("lx-noel-noun")
@@ -92,9 +97,14 @@ object Articles {
         "lx-centuple-noun",
         "lx-chamade-noun",
         "lx-confins-noun",
+        "lx-dam-noun",
+        "lx-depens-noun",
+        "lx-envi-noun",
+        "lx-etouffee-noun",
         "lx-fisc-noun",
         "lx-gent-noun",
         "lx-haute-noun",
+        "lx-insu-noun",
         "lx-jacques-noun",
         "lx-marechaussee-noun",
         "lx-normale-noun",
@@ -104,6 +114,12 @@ object Articles {
         "lx-reel-noun",
         "lx-rescousse-noun",
         "lx-sauvette-noun",
+        "lx-sortir-noun",
+        "lx-albanais-noun", "lx-anglais-noun", "lx-apache-noun", "lx-arabe-noun", "lx-bengali-noun", "lx-cantonais-noun",
+        "lx-catalan-noun", "lx-cherokee-noun", "lx-espagnol-noun", "lx-flamand-noun", "lx-gaelique-noun", "lx-gallo-noun",
+        "lx-gaulois-noun", "lx-haitien-noun", "lx-hebreu-noun", "lx-hindi-noun", "lx-klingon-noun", "lx-latin-noun",
+        "lx-mandarin-noun", "lx-mandchou-noun", "lx-navajo-noun", "lx-portugais-noun", "lx-sanskrit-noun", "lx-serbe-noun",
+        "lx-swahili-noun", "lx-tchetchene-noun", "lx-wu-noun", "lx-xiang-noun",
     )
 
     private val NO_ARTICLE = setOf(
@@ -118,14 +134,12 @@ object Articles {
         "lx-cesse-noun",
         "lx-confesse-noun",
         "lx-conteste-noun",
-        "lx-dam-noun",
         "lx-encombre-noun",
-        "lx-envi-noun",
         "lx-guise-noun",
-        "lx-insu-noun",
         "lx-main-forte-noun",
         "lx-partance-noun",
         "lx-passe-passe-noun",
+        "lx-venant-noun",
         "lx-verse-noun",
         "lx-vrac-noun",
     )
@@ -137,8 +151,7 @@ object Articles {
             Gender.MasculinePlural, Gender.FemininePlural -> return "les $term"
             Gender.Both, null -> return null
         }
-        // « la haute » has an aspirated h and is the only one that starts with an h, so only a vowel elides.
-        return if (term.first().lowercaseChar() in VOWELS) "l'$term" else "$article $term"
+        return if (term.first().lowercaseChar() in VOWELS || term in SILENT_H) "l'$term" else "$article $term"
     }
 
     /**
@@ -153,6 +166,9 @@ object Articles {
     }
 
     private val VOWELS = "aàâeéèêëiîïoôuùûüyœæ".toSet()
+
+    /** The nouns shown with le or la that start with a silent h: « l'hébreu », but « la haute » and « le hindi ». */
+    private val SILENT_H = setOf("haïtien", "hébreu")
 
     private fun isNoun(entry: Entry): Boolean = when (entry.pos) {
         "nom", "abréviation" -> true

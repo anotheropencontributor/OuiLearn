@@ -32,7 +32,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A lesson ends on the sentences you missed, each written out with the right word, the reason, and your answer. The texts, situations, and mistakes that go with the lesson are on the same page.
 - Typed questions in lessons and Common mistakes have **Show answer**, and what you miss in Common mistakes comes back at the end of the round. A round is still there when Android closes the app.
 - On a phone, a lesson's **Practise** button is always at the end, after the explanations.
-- With **Nouns with un or une** on, nouns French doesn't use that way are no longer shown with one. The months, « minuit », « internet », and nouns from phrases such as « en vrac » stand alone, and « le nord », « les échecs », and « la chamade » have their own article. An answer typed with un or une still counts, and Le or la no longer asks the nouns that stand alone.
+- With **Nouns with un or une** on, nouns French doesn't use that way are no longer shown with one. The months, « minuit », « internet », and nouns from phrases such as « en vrac » stand alone, and « le nord », « les échecs », « la chamade », and languages such as « l'anglais » have their own article. An answer typed with un or une still counts. Le or la no longer asks the nouns that stand alone or only take l'.
 
 ### Reading and listening
 

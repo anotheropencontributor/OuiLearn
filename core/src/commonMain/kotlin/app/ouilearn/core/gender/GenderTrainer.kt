@@ -152,14 +152,15 @@ object GenderTrainer {
      * listed in [variableAdjectives], apart from the ones that name a thing (le plan, le feu). A
      * feminine noun spelled like an adjective names a thing (la rose, la fin), and so does a noun
      * spelled like a verb or an adverb (le dîner, le bien), unless it is in [SKIPPED_NOUNS] (le
-     * peu, la reum). A noun French uses with no article (août, minuit) has no le or la to choose.
+     * peu, la reum). A noun French uses with no article (août, minuit) has no le or la to
+     * choose, and one it uses only with l' (l'est, l'anglais) can't show its gender without a wrong « un est ».
      */
     fun asks(entry: Entry, region: Region, variableAdjectives: Set<String>): Boolean {
         if (entry.type != EntryType.Word) return false
         if (entry.region != Region.All && entry.region != region && entry.variantFor(region) == null) return false
         if (entry.registerFor(region) in setOf(Register.Slang, Register.Vulgar)) return false
         if (entry.notes?.contains("also accepted", ignoreCase = true) == true) return false
-        if (entry.term in SKIPPED_NOUNS || Articles.takesNone(entry)) return false
+        if (entry.term in SKIPPED_NOUNS || Articles.takesNone(entry) || Articles.hidesGender(entry, region)) return false
         return when (entry.genderFor(region)) {
             Gender.Masculine -> entry.term !in variableAdjectives || entry.term in THING_NOUNS
             Gender.Feminine -> true

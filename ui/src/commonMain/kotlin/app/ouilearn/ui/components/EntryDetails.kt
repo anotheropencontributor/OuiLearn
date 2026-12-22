@@ -97,12 +97,12 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
             // A short expression like "à l'improviste" reads better a little smaller on one line than
             // broken in two. Long ones still wrap at full size rather than shrinking out of reach.
             val room = with(density) { (maxWidth - SPEAK_BUTTON).toPx() }
-            val oneLine = remember(shown, full, room) {
+            val oneLine = remember(shown, full, room, measurer) {
                 measurer.measure(shown, full, maxLines = 1, softWrap = false).size.width.toFloat()
             }
             val shrink = if (oneLine > room && room > 0f) room / oneLine else 1f
             // On more lines, its longest word still has to fit on one: at the largest sizes « groupe » broke before its last letter.
-            val longest = remember(shown, full, room) {
+            val longest = remember(shown, full, room, measurer) {
                 shown.split(' ').maxOf { measurer.measure(it, full, maxLines = 1, softWrap = false).size.width.toFloat() }
             }
             val scale = if (shrink >= MIN_HEADWORD_SHRINK) shrink else if (longest > room && room > 0f) room / longest else 1f

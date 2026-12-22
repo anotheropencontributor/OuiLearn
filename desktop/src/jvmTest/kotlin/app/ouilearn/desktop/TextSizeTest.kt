@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -36,11 +37,18 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.pinchTextSize
 import app.ouilearn.ui.components.steppedTextScale
@@ -102,6 +110,24 @@ class TextSizeTest {
         onNodeWithTag("page").performTouchInput { pinch(Offset(300f, 500f), Offset(300f, 200f), Offset(500f, 500f), Offset(500f, 200f)) }
         assertEquals(0, steps)
         assertTrue(scroll.value > 0)
+    }
+
+    /** The size can change while a word is on the screen, and « un jardin » then lost its second word. */
+    @Test
+    fun aHeadwordStaysWholeWhenTheSizeChanges() = runDesktopComposeUiTest(width = 320, height = 600) {
+        var scale by mutableFloatStateOf(1f)
+        val card = Entry(id = "", type = EntryType.Word, level = Level.A1, term = "un jardin", en = emptyList())
+        setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, scale)) { Headword(card, Settings(), onSpeak = {}) }
+        }
+        for (size in listOf(1f, 1.4f, 1.6f, 1f)) {
+            scale = size
+            waitForIdle()
+            val laidOut = mutableListOf<TextLayoutResult>()
+            onNodeWithText("un jardin").performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(laidOut) }
+            assertEquals("un jardin".length, laidOut.single().getLineEnd(0), "at $size")
+        }
     }
 
     @Test

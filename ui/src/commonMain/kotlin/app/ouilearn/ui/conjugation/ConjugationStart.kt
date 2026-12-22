@@ -351,7 +351,7 @@ private fun FormLines(lines: List<Pair<AnnotatedString, String?>>, gap: Dp = 2.d
     val between = with(LocalDensity.current) { Spacing.m.roundToPx() }
     BoxWithConstraints {
         val room = constraints.maxWidth
-        val beside = remember(lines, room, french, english) {
+        val beside = remember(lines, room, french, english, measurer) {
             lines.all { (fr, en) -> en == null || measurer.measure(fr, french, softWrap = false).size.width + between + measurer.measure(en, english, softWrap = false).size.width <= room }
         }
         Column(verticalArrangement = Arrangement.spacedBy(if (beside) gap else Spacing.s)) {

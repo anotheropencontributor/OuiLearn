@@ -2,7 +2,60 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
-## Unreleased
+## 2.0.0-beta.1 (versionCode 26)
+
+The first test version of 2.0.0. It keeps its own progress and never opens or changes what OuiLearn 1.2.0 saved, so you can try it and go back.
+
+### Try the beta
+
+1. In OuiLearn 1.2.0, choose **Settings**, **Backups and data**, **Export backup**. Keep the file until 2.0.0 is out.
+2. On a computer, quit OuiLearn. It may still be open in the tray after you close its window.
+3. Install the beta. On Android it is a second app, **OuiLearn beta**. On a computer it takes the place of OuiLearn, except beside the Microsoft Store copy or the portable Windows version, and it opens on setup because its progress is in a folder of its own.
+4. On the first page, choose **I have a backup** and pick the file.
+5. From then on, study in only one of the two, and turn off reminders in the other. Neither sees what you do in the other.
+
+If you have OuiLearn from the Microsoft Store, try the portable version of the beta. An installed beta has the same name as the Store copy, and uninstalling the wrong one deletes your progress.
+
+Automatic backups are off in the beta until you turn them on. The names of its backup files start with `ouilearn-beta-`, so they never replace those of 1.2.0, even in the same folder.
+
+### Go back to 1.2.0
+
+You go back to the progress you had before the beta. To take along what you did in the beta, export a backup there first. Once the beta is replaced or uninstalled, you can't export one any more, and on Android uninstalling it deletes what it saved.
+
+Then quit the beta. On a computer, you also need the file from the [1.2.0 release](https://github.com/anotheropencontributor/OuiLearn/releases/tag/v1.2.0).
+
+| Device | What to do |
+| --- | --- |
+| Android | Uninstall **OuiLearn beta**. OuiLearn is as you left it. |
+| Windows, `.msi` | Uninstall OuiLearn in **Settings**, **Apps**, **Installed apps**, then install the 1.2.0 `.msi`. If you also have the Microsoft Store copy, uninstall only the OuiLearn with version 1.99.1. |
+| Windows, portable version | Open your old copy. If you unzipped the beta over it, unzip the 1.2.0 `.zip` over it in the same way. |
+| macOS | Open the 1.2.0 `.dmg`, drag OuiLearn onto Applications, and choose **Replace**. |
+| Linux, Flatpak | `flatpak install --user ./OuiLearn-Linux-v1.2.0.flatpak` replaces the beta. Don't uninstall it with its data, which would delete the progress of both. |
+| Debian, Ubuntu | `sudo apt install --allow-downgrades ./OuiLearn-Linux-v1.2.0-amd64.deb` |
+| Fedora | `sudo dnf downgrade ./OuiLearn-Linux-v1.2.0-x86_64.rpm` |
+
+If you exported a backup in the beta, restore it in 1.2.0. It replaces the progress there and leaves out routine steps and goals that 1.2.0 doesn't have.
+
+1.2.0 can't read a backup with the new kind of note: one you wrote in **My notes** or beside a lesson or text, or something you kept there. It then refuses the file and changes nothing. If you delete those notes in the beta and export again, it can read the new file. Notes on words are fine.
+
+### Go on to 2.0.0
+
+The finished 2.0.0 will carry on from your progress in 1.2.0. To carry on from the beta instead, export a backup in the beta before you install 2.0.0, and restore it in 2.0.0. On Android, you can then uninstall **OuiLearn beta**.
+
+### What to try
+
+- After restoring your backup, compare your streak, your goal, and today's cards with 1.2.0. They should be the same. The number of words you know may be lower, as described below.
+- Study a day's cards, with a wrong answer, an **Undo**, and a word marked **I know it**.
+- Open Today in the morning, after your goal, and when the cards are done. Move a tile, take one off, and put it back.
+- Do one lesson well and one badly, and see how each ends.
+- Search for a word, a tense, "object pronouns", and a text.
+- Write a note beside a lesson, close the app straight away, and open it again. From then on, 1.2.0 can't read the beta's backups unless you delete the note.
+- Make a routine and share it with yourself on another device.
+- Try the largest text, the dark theme, and French as the interface language.
+- Use the widget and a reminder for a few days.
+- Make a backup in the beta and restore it there.
+
+If something is wrong, use the report button on the card, lesson, or text, or [open an issue](https://github.com/anotheropencontributor/OuiLearn/issues).
 
 ### Setup
 

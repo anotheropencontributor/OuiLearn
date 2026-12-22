@@ -423,7 +423,7 @@ internal fun TodayScreen(
                                 val wordRows = ((below - LOWEST_TILE * 2 - WORDS_HEADING) / WORD_ROW).toInt().coerceIn(2, 4)
                                 val beneath = when (layout) {
                                     TodayLayout.Side -> emptyList()
-                                    TodayLayout.Wide -> words.take(wordRows * 2)
+                                    TodayLayout.Wide -> words.takeLast(wordRows * 2)
                                     else -> words
                                 }
                                 val left = below - (if (beneath.isEmpty()) 0.dp else WORDS_HEADING + WORD_ROW * ((beneath.size + 1) / 2))

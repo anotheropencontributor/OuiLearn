@@ -40,6 +40,7 @@ import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
+import app.ouilearn.data.StudyDay
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.AppLanguage
@@ -56,6 +57,9 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
 
 /** Today with the real deck: its tiles moved, taken off, and put back, and what it offers next. */
 @OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
@@ -399,6 +403,28 @@ class TodayTest {
             waitForIdle()
             fun box(name: String) = onAllNodes(hasText(name) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
             assertTrue(box("Le or la?").top >= box("Edit").bottom, "${box("Le or la?")} ${box("Edit")}")
+        }
+    }
+
+    /** Where the window has room for only some of the words, it shows the ones learned last. */
+    @Test
+    fun aLowWindowListsTheNewestOfTheFirstWords() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        val names = runBlocking {
+            val d = app.container
+            val settings = d.settings.current()
+            val yesterday = System.currentTimeMillis() - 24 * 3_600_000L
+            d.study.buildQueue(settings, now = yesterday).forEachIndexed { i, card -> d.study.grade(card, Rating.Easy, settings, 5_000, yesterday + i * 1_000L) }
+            val today = LocalDate.fromEpochDays(StudyDay(settings.dayStartHour).dayNumber(System.currentTimeMillis()))
+            val last = d.stats.learned(today.minus(7, DateTimeUnit.DAY), today).first().takeLast(8).map { it.id }
+            val entries = d.deck.getAll(last)
+            last.map { id -> entries.getValue(id).let { Articles.withArticle(it) ?: it.term } }
+        }
+        assertEquals(8, names.size)
+        runDesktopComposeUiTest(width = 1280, height = 720) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Your words so far")
+            waitForIdle()
+            assertEquals(names.takeLast(4), names.filter { shows(it) })
         }
     }
 

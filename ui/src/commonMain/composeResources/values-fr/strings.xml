@@ -131,7 +131,7 @@
         <item quantity="many">%1$d mots reviennent plus tard aujourd’hui</item>
         <item quantity="other">%1$d mots reviennent plus tard aujourd’hui</item>
     </plurals>
-    <string name="today_steps_line">Ensuite, les cartes du jour seront finies.</string>
+    <string name="today_steps_line">Ensuite, les cartes du jour seront terminées.</string>
     <string name="today_steps_note">Le bouton affichera « Étudier » dès qu’ils seront prêts.</string>
     <plurals name="today_max_title">
         <item quantity="one">%1$d révision faite</item>
@@ -200,7 +200,7 @@
     </plurals>
     <string name="today_next">La suite pour vous</string>
     <string name="today_else">Autre chose</string>
-    <string name="today_unfinished">Pas encore fini</string>
+    <string name="today_unfinished">Pas encore terminé</string>
     <string name="today_lesson">Leçon</string>
     <string name="today_text">Texte</string>
     <string name="today_level_form">%2$s %1$s</string>
@@ -237,7 +237,7 @@
         <item quantity="many">Vérifier %1$d mots</item>
         <item quantity="other">Vérifier %1$d mots</item>
     </plurals>
-    <string name="today_tile_topics">Mots par sujet</string>
+    <string name="today_tile_topics">Mots par thème</string>
     <string name="today_practice_notes">Exercices et notes</string>
     <string name="today_tile_notes">Écrivez la première</string>
     <string name="today_tile_listening">Lecture à voix haute</string>
@@ -547,7 +547,7 @@
     <string name="entry_include">Inclure</string>
     <string name="entry_include_word_named">Inclure %1$s</string>
     <string name="entry_include_word">Inclure ce mot</string>
-    <string name="entry_exclude_again">L’exclure à nouveau</string>
+    <string name="entry_exclude_again">L’exclure de nouveau</string>
     <string name="entry_excluded">Région : %1$s. Vous n’étudiez que les mots régionaux de votre région, donc celui-ci est exclu de vos nouvelles cartes. Ajoutez-le pour l’apprendre quand même.</string>
     <string name="entry_excluded_paused">Région : %1$s. Vous n’étudiez que les mots régionaux de votre région, donc les révisions de celui-ci sont en pause. Votre progression est conservée.</string>
     <string name="entry_excluded_included">Région : %1$s. Vous avez inclus ce mot, donc vous l’apprenez et le révisez même si vous n’étudiez que les mots régionaux de votre région.</string>
@@ -769,9 +769,9 @@
     <string name="progress_streak_none">Atteignez votre objectif pour commencer une série</string>
     <string name="progress_history">Calendrier et révisions</string>
     <plurals name="progress_days_this_month">
-        <item quantity="one">%1$d jour de révision ce mois-ci</item>
-        <item quantity="many">%1$d jours de révision ce mois-ci</item>
-        <item quantity="other">%1$d jours de révision ce mois-ci</item>
+        <item quantity="one">%1$d jour d’étude ce mois-ci</item>
+        <item quantity="many">%1$d jours d’étude ce mois-ci</item>
+        <item quantity="other">%1$d jours d’étude ce mois-ci</item>
     </plurals>
     <plurals name="progress_goal_streak">
         <item quantity="one">objectif atteint %1$d jour d’affilée</item>
@@ -974,7 +974,7 @@
     <string name="settings_about">Aide et à propos</string>
     <string name="settings_general">Général</string>
     <string name="settings_folder_general">Langue, votre français, rappels et gestes</string>
-    <string name="settings_effects">Mouvement et vibrations</string>
+    <string name="settings_effects">Animations et vibrations</string>
     <string name="settings_motion">Animations</string>
     <string name="settings_folder_effects">Vibrations, animations et célébrations</string>
     <string name="settings_folder_motion">Animations et célébrations</string>
@@ -1265,7 +1265,7 @@
 
     <string name="report_title">Signaler un problème sur cette carte</string>
     <string name="report_comment">Que faudrait-il changer ? (facultatif)</string>
-    <string name="report_privacy">Cela ouvre un ticket prérempli sur GitHub dans votre navigateur. Rien n’est publié tant que vous ne le soumettez pas. Vous pouvez écrire en français ou en anglais.</string>
+    <string name="report_privacy">Cela ouvre un signalement prérempli sur GitHub dans votre navigateur. Rien n’est publié tant que vous ne le soumettez pas. Vous pouvez écrire en français ou en anglais.</string>
     <string name="report_github_account">Les signalements passent par GitHub : il vous faut un compte GitHub gratuit pour en envoyer un. GitHub vous demande de vous connecter ou de créer un compte avant de publier votre signalement.</string>
     <string name="report_send">Continuer sur GitHub</string>
     <string name="problem_translation">La traduction est fausse</string>
@@ -1290,7 +1290,7 @@
     <string name="report_title_topic">Signaler un problème sur ce thème</string>
     <string name="feedback_feature">Proposer une fonctionnalité</string>
     <string name="feedback_bug">Signaler un bug</string>
-    <string name="feedback_help">Ouvre le suivi des tickets du projet dans votre navigateur</string>
+    <string name="feedback_help">Ouvre la page des signalements du projet dans votre navigateur</string>
     <string name="feedback_bug_title_hint">Résumé court du bug</string>
     <string name="feedback_bug_body_hint">Ce qui s’est passé et comment le reproduire</string>
     <string name="feedback_feature_title_hint">Résumé court de l’idée</string>
@@ -1346,7 +1346,7 @@
     <string name="folder_expanded">Ouvert</string>
     <string name="folder_collapsed">Fermé</string>
     <string name="about_author">Créé par %1$s</string>
-    <string name="settings_search">Rechercher un réglage</string>
+    <string name="settings_search">Chercher un réglage</string>
     <string name="settings_search_clear">Effacer la recherche</string>
     <string name="settings_search_none">Aucun réglage ne correspond à « %1$s ».</string>
     <string name="settings_limits">Limites quotidiennes</string>
@@ -1389,7 +1389,7 @@
     <string name="auto_backup_failed">Impossible d’enregistrer dans ce dossier. Choisissez-le de nouveau.</string>
     <string name="auto_backup_kept">Rien à sauvegarder pour l’instant. Les sauvegardes déjà présentes dans ce dossier n’ont pas été modifiées.</string>
     <string name="store_backup_title">Gardez une copie de votre progression</string>
-    <string name="store_backup_body">Cette copie de OuiLearn vient du Microsoft Store. Quand elle est désinstallée, Windows supprime votre progression avec elle, et OuiLearn ne peut pas vous prévenir à ce moment-là.\n\nLes sauvegardes automatiques enregistrent une copie chaque jour dans le dossier de votre choix, par exemple Documents, qui reste en place quand l’application est supprimée. « Restaurer une sauvegarde », dans les Réglages, récupère tout.</string>
+    <string name="store_backup_body">Cette copie de OuiLearn vient du Microsoft Store. Quand elle est désinstallée, Windows supprime votre progression avec elle, et OuiLearn ne peut pas vous prévenir à ce moment-là.\n\nLes sauvegardes automatiques enregistrent une copie chaque jour dans le dossier de votre choix, par exemple Documents, qui reste en place quand l’application est supprimée. « Restaurer une sauvegarde », dans les réglages, récupère tout.</string>
     <string name="store_backup_choose">Choisir un dossier</string>
     <string name="store_backup_later">Plus tard</string>
     <string name="store_backup_note">Désinstaller cette copie du Microsoft Store supprime sa progression. Laissez les sauvegardes automatiques activées, ou exportez d’abord une sauvegarde.</string>
@@ -1583,15 +1583,15 @@
     <string name="grammar_also">Aussi dans</string>
     <string name="info_practice_body">Des questions sur un seul point à la fois : le genre des noms, les terminaisons des verbes, les erreurs fréquentes, les expressions, les mots de liaison et quoi dire dans une situation. Vous pouvez aussi écouter un texte entier. Quand une leçon terminée propose un entraînement, il vient en premier.\n\nCes exercices sont en plus. Vos révisions et vos nouvelles cartes sont dans Aujourd’hui.</string>
     <string name="info_grammar_body">Tous les points de grammaire des leçons, à tous les niveaux. Chacun a une page avec ses leçons, celles sur lesquelles elles s’appuient, les erreurs fréquentes, de quoi s’entraîner et des phrases tirées des textes. Ouvrez une phrase pour lire la suite.</string>
-    <string name="shortcut_study">Réviser</string>
-    <string name="shortcut_study_long">Commencer à réviser</string>
+    <string name="shortcut_study">Étudier</string>
+    <string name="shortcut_study_long">Commencer à étudier</string>
     <string name="shortcut_lookup">Rechercher</string>
     <string name="shortcut_lookup_long">Rechercher un mot</string>
     <string name="shortcut_gender_long">S’entraîner au genre des noms</string>
     <string name="widget_name">Cartes du jour</string>
     <string name="widget_description">Les cartes qu’il reste aujourd’hui, votre objectif du jour et votre série</string>
-    <string name="widget_to_study">à réviser aujourd’hui</string>
-    <string name="widget_to_study_short">à réviser</string>
+    <string name="widget_to_study">à étudier aujourd’hui</string>
+    <string name="widget_to_study_short">à étudier</string>
     <string name="widget_done">C’est tout pour aujourd’hui</string>
     <string name="widget_setup">Ouvrez OuiLearn pour le configurer</string>
     <string name="widget_goal">Aujourd’hui : %1$d sur %2$d</string>
@@ -1599,15 +1599,15 @@
     <string name="widget_breakdown">À revoir : %1$d · Nouvelles cartes : %2$d</string>
 
     <!-- Progress: study calendar and hard words -->
-    <string name="stats_calendar">Calendrier de révision</string>
+    <string name="stats_calendar">Calendrier d’étude</string>
     <plurals name="stats_days_studied">
-        <item quantity="one">%1$d jour de révision</item>
-        <item quantity="many">%1$d jours de révision</item>
-        <item quantity="other">%1$d jours de révision</item>
+        <item quantity="one">%1$d jour d’étude</item>
+        <item quantity="many">%1$d jours d’étude</item>
+        <item quantity="other">%1$d jours d’étude</item>
     </plurals>
     <string name="stats_prev_month">Mois précédent</string>
     <string name="stats_next_month">Mois suivant</string>
-    <string name="stats_calendar_studied">Révisé</string>
+    <string name="stats_calendar_studied">Étudié</string>
     <string name="stats_calendar_goal_met">Objectif atteint</string>
     <!-- 0.3.0: lessons and the easier-word list -->
     <string name="sayit_tab_lessons">Leçons</string>
@@ -2277,8 +2277,8 @@
     <string name="routine_pick_topic">Choisir un thème</string>
     <string name="routine_pick_lesson">Choisir une leçon</string>
     <string name="routine_pick_text">Choisir un texte</string>
-    <string name="routine_search_lessons">Rechercher une leçon</string>
-    <string name="routine_search_texts">Rechercher un texte</string>
+    <string name="routine_search_lessons">Chercher une leçon</string>
+    <string name="routine_search_texts">Chercher un texte</string>
     <string name="routine_full">Une routine a de la place pour %1$d étapes. Retirez-en une pour en ajouter une autre.</string>
     <string name="routine_goals_none">Pour ce qui prend des mois, comme connaître 1\u00a0000 mots</string>
     <string name="routine_goals_hint">Vos objectifs restent les vôtres quand vous changez de routine.</string>
@@ -2337,8 +2337,8 @@
     <string name="routine_from">À partir de %1$s</string>
     <string name="routine_right_away">Dès maintenant</string>
     <string name="routine_first_day">Premier jour</string>
-    <string name="routine_first_day_none">L’étape est sur votre liste. Choisissez un jour si elle doit attendre jusque-là.</string>
-    <string name="routine_first_day_waits">L’étape arrivera sur votre liste %1$s.</string>
+    <string name="routine_first_day_none">L’étape est dans votre liste. Choisissez un jour si elle doit attendre jusque-là.</string>
+    <string name="routine_first_day_waits">L’étape arrivera dans votre liste %1$s.</string>
     <string name="routine_days_named">Les jours de votre rappel, jusqu’à ce que chaque leçon et chaque texte soit terminé</string>
     <plurals name="routine_more_saved">
         <item quantity="one">%1$d autre gardée</item>
@@ -2377,12 +2377,12 @@
     <string name="phrase_ex_gap">Phrase à trous</string>
     <string name="phrase_ex_gap_help">Un exemple dont on a retiré l’expression</string>
     <string name="phrase_ex_function">Le rôle</string>
-    <string name="phrase_ex_function_help">Choisissez son rôle dans la phrase : ajouter une idée, donner une cause, opposer… Décoché au départ à partir de B2.</string>
+    <string name="phrase_ex_function_help">Choisissez son rôle dans la phrase : ajouter une idée, donner une cause, opposer… Décoché au départ à partir du B2.</string>
     <string name="phrase_gaps_title">Trous</string>
     <string name="phrase_gaps_choose">Choisir parmi quatre</string>
     <string name="phrase_gaps_choose_help">Choisissez les mots manquants parmi quatre expressions</string>
     <string name="phrase_gaps_type">Taper les mots manquants</string>
-    <string name="phrase_gaps_type_help">Écrivez-les comme la phrase le demande : les formes des verbes et les accords comptent. Un synonyme de la carte compte aussi. Choisi au départ à partir de B2.</string>
+    <string name="phrase_gaps_type_help">Écrivez-les comme la phrase le demande : les formes des verbes et les accords comptent. Un synonyme de la carte compte aussi. Choisi au départ à partir du B2.</string>
     <string name="phrase_levels_title">Niveaux</string>
     <string name="phrase_levels_help">Choisissez-en au moins un. Tant que vous n’y touchez pas, ils suivent votre niveau : le vôtre et celui d’en dessous.</string>
     <string name="phrase_levels_for">Reprendre les niveaux de %1$s</string>
@@ -2531,7 +2531,7 @@
     <string name="settings_reminder_help_ahead">Envoyé seulement si l’objectif n’est pas atteint et que des cartes attendent. Les rappels s’arrêtent après deux semaines sans ouvrir OuiLearn.</string>
     <string name="backup_file_kind">Sauvegarde OuiLearn</string>
     <string name="photos_reason">OuiLearn ajoute à vos photos l’image que vous enregistrez. Vos autres photos lui restent invisibles.</string>
-    <string name="siri_study">Réviser avec %1$s</string>
+    <string name="siri_study">Étudier avec %1$s</string>
     <string name="siri_lookup">Rechercher un mot dans %1$s</string>
     <string name="settings_app_icon_help_told">L’icône sur l’écran d’accueil. iOS affiche un message chaque fois qu’elle change.</string>
 

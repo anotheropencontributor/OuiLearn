@@ -489,8 +489,8 @@
     <string name="settings_decks">Card sets</string>
     <string name="deck_core">Expressions and idioms</string>
     <string name="deck_frequency">20,000 most frequent words</string>
-    <string name="settings_review_mastered">Review the cards I know</string>
-    <string name="settings_review_mastered_help">Check in every few months on the cards marked “I know it”, called Mastered before</string>
+    <string name="settings_review_mastered">Review cards marked “I know it”</string>
+    <string name="settings_review_mastered_help">Check in on them every few months. This mark was called Mastered before</string>
     <string name="settings_day_start">New day starts at</string>
     <string name="settings_cards">Cards and lessons</string>
     <string name="settings_show_examples">Show examples</string>

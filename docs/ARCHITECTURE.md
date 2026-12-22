@@ -124,7 +124,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 3. New cards, up to what is left of the daily allowance, spread evenly between the reviews.
    - **Pause new cards while reviews are waiting** (`pauseNewWhenBehind`) is on by default. With it on, there are no new cards on a day when more review words are due than the review limit leaves room for (`StudyRepository.observeBehind`). A backlog then shrinks instead of growing. Today's count follows the same rule and says why. A session started from the Topics screen still gets its new cards.
    - A word isn't introduced if its other direction is already in the session, or was introduced or reviewed earlier that day.
-   - Only a card seen for the first time counts against the allowance. A word sorted as Not sure or Mostly familiar was never introduced, so its later reviews don't use up new cards.
+   - Only a card seen for the first time counts against the allowance. A word sorted as Not sure or I know it was never introduced, so its later reviews don't use up new cards.
    - If **Mix easier words into new cards** is on, up to `easierPerDay` of those slots go to unsorted easier words. These come from the same pool as the sorting screen.
 
 The day's counts run from the start of the study day to its end, not to the end of time. They cover cards introduced, reviews against the limit, and reviews towards the goal. A clock that was ahead for a while can leave reviews and cards dated later, and so can a backup from such a device. Those count on the day they are dated. They don't use up today's new cards and reviews, and they don't make today's goal look met.
@@ -203,7 +203,7 @@ The streak on Today reads only the reviews after the last day the goal was check
 
 `TodayProgress.dueNow` counts every card to review today. `waiting` counts those of them in a learning step that isn't over (`StudyRepository.observeStepsWaiting`, which emits again as each step ends). Today's button counts only the cards a session shows at once (`dueReady`), so it doesn't open onto a countdown. The widget, the reminder, and the tablet's **To review** square keep the full count.
 
-The keyboard button in the top bar switches between flipping and typing (`settings.answerMode`), for this session and the next. On an iPhone, it and the report flag are lines of the bar's ⋯ menu. The bar iOS draws there is too narrow for four buttons and the count of cards left.
+The keyboard button in the top bar switches between flipping and typing (`settings.answerMode`), for this session and the next. On a narrow page, it and the report flag are lines of the bar's menu (⋮, or ⋯ on an iPhone), which leaves room for the session's progress.
 
 `StudyRepository.buildSession` returns the queue with the ids of the easier words it mixed in. A new card from that set carries an **Easier word** chip. Tapping the chip explains why the word is there and offers to stop. The same switch is in the menu (`StudyViewModel.setMixEasier`). Turning it off changes the setting, and the easier words still queued in the session leave it.
 
@@ -266,7 +266,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - A typed gap also takes, as **Also right**, a synonym or variant from the card that can be typed as it is, and shows the words the sentence used. It leaves out those marked for the other region (`PhraseItem.elsewhere`) and those that don't fit one sentence (`PhraseDrill.SYNONYM_MISFITS`: *il existe* for *il y a deux jours*).
   - Where the gap holds an adverb of the sentence's own (*vaut vraiment le coup*), the phrase typed without it is right too. Where the sentence elides the phrase (*Pour peu qu'il fasse beau*), the phrase typed in full is right too (`PhraseDrill.unelided`), and a space follows the blank.
   - What it does shows the word's example, with the word in bold, when the word has one job.
-  - Feedback: after every answer it shows the card's note (`PhraseItem.note`, left out for the other region's stand-in) and what each other choice is in the other language (`PhraseQuestion.glosses`). For What it does, it shows the two easiest words that do only each other job.
+  - Feedback: after every answer it shows the card's note (`PhraseItem.note`, left out for the other region's stand-in) and, after a wrong pick, what that choice is in the other language (`PhraseQuestion.glosses`). **The other choices** shows the rest. For What it does, it shows the two easiest words that do only each other job.
   - `PhraseRound` brings a missed question back once at the end and counts first tries only. It lives in memory, so there is no second queue.
   - Points: a right answer on the first try, or one counted as right, goes to `ActivityProgress.recordPhraseRight`. That counts it for the points and stars (two points each and a star for every 20) and for the trainer's routine item (`PhraseKind.routineKind`).
   - The results list the missed phrases with **Study**, **Study them all**, and **Practise these again**.
@@ -402,7 +402,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - A last check later than yesterday goes back to yesterday, so today's reviews count. That happens with a clock that was ahead, or a backup from such a device. Recorded days stay, those after today included, since a clock that is behind now looks the same as one that was ahead.
   - `StatsRepository` takes the recorded days, and counts the days after the last check, today included, from the reviews. The best streak leaves out days after today.
 - Progress (`ui/stats`): `StatsRepository.overview` adds a study calendar and the hard words, each word opening its page.
-  - The calendar shows whole weeks for the last 18, starting on the locale's first day of the week. Each day is shaded by how close it came to the goal.
+  - The calendar shows whole weeks for the last 18, starting on the locale's first day of the week. Each day is shaded as studied or as goal met, by the goal it had then (`Overview.goalDays`).
   - The hard words are those answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words.
 - Backups (`data/BackupManager.kt`, `core/backup`): settings, cards, reviews, the learner's own cards, notes, lesson scores, missed genders, and practice counts, as JSON. The file is gzipped unless **Compress backups** is off, or encrypted.
   - `BackupFile` in core reads and writes the JSON and defines the encrypted layout. `BackupCodec` (one for the JVM, one for iOS) does the compression and the encryption. `data/BackupRecords.kt` converts between database rows and backup records.

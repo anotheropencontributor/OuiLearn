@@ -441,8 +441,8 @@
     <string name="settings_decks">Jeux de cartes</string>
     <string name="deck_core">Expressions et tournures</string>
     <string name="deck_frequency">Les 20\u00a0000 mots les plus fréquents</string>
-    <string name="settings_review_mastered">Revoir les cartes que je connais</string>
-    <string name="settings_review_mastered_help">Revoir tous les quelques mois les cartes marquées « Je connais », appelées Maîtrisées avant</string>
+    <string name="settings_review_mastered">Revoir les cartes marquées « Je connais »</string>
+    <string name="settings_review_mastered_help">Les revoir tous les quelques mois. Cette marque s’appelait Maîtrisée avant</string>
     <string name="settings_day_start">La journée commence à</string>
     <string name="settings_cards">Cartes et leçons</string>
     <string name="settings_show_examples">Afficher les exemples</string>

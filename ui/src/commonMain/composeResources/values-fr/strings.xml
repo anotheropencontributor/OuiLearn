@@ -403,7 +403,7 @@
         <item quantity="many">%1$d révisions d’autres mots</item>
         <item quantity="other">%1$d révisions d’autres mots</item>
     </plurals>
-    <string name="rewards_topics_none">Choisissez des thèmes dans Aujourd’hui pour voir ici les révisions de leurs mots</string>
+    <string name="rewards_topics_none">Choisissez un thème pour voir ici les révisions de ses mots</string>
     <string name="conjugation_summary">Auxiliaire : %1$s · Participe passé : %2$s</string>
     <string name="conjugation_no_compound_tenses">Pas de temps composés : le participe passé ne s’emploie pas.</string>
     <string name="conjugation_other_forms">Autres formes</string>

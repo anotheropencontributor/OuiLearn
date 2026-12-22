@@ -69,6 +69,7 @@ import app.ouilearn.ui.res.routine_goal_reached
 import app.ouilearn.ui.res.routine_more_steps
 import app.ouilearn.ui.res.routine_rest_day
 import app.ouilearn.ui.res.routine_title
+import app.ouilearn.ui.res.stats_calendar_studied
 import app.ouilearn.ui.routine.StepMark
 import app.ouilearn.ui.routine.StepName
 import app.ouilearn.ui.routine.goalLabel
@@ -155,9 +156,13 @@ private fun dayOf(day: LocalDate, name: String, t: RoutineToday, o: Overview): W
     val epochDay = day.toEpochDays()
     val today = epochDay == t.today
     val said = if (today) stringResource(Res.string.routine_day_today, name) else name
+    // The routine keeps only its finished days, so for a day gone by the reviews say whether it was begun.
+    val begun = o.calendar.any { (date, reviews) -> date == day && reviews > 0 } || today && t.status.items.any { it.done > 0 }
+    val studied = stringResource(Res.string.stats_calendar_studied)
     return when {
         if (t.followsGoal(o.streak.current)) day in o.goalDays else epochDay in t.doneDays -> WeekDay(DayMark.Done, stringResource(Res.string.routine_day_done, said))
-        !t.isRoutineDay(epochDay) -> WeekDay(DayMark.Rest, stringResource(Res.string.routine_day_rest, said))
+        !t.isRoutineDay(epochDay) -> stringResource(Res.string.routine_day_rest, said).let { WeekDay(DayMark.Rest, if (begun) "$it, $studied" else it, begun) }
+        begun -> WeekDay(DayMark.Started, "$said, $studied")
         epochDay < t.today -> if (o.firstStudied()?.let { day >= it } == true) WeekDay(DayMark.Missed, stringResource(Res.string.routine_day_missed, said)) else WeekDay(DayMark.Open, said)
         else -> WeekDay(DayMark.Open, stringResource(Res.string.routine_day_planned, said))
     }

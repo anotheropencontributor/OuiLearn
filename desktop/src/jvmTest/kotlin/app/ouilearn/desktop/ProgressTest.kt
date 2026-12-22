@@ -174,7 +174,7 @@ class ProgressTest {
             }
             click("Progress")
             waitFor("Your routine")
-            waitUntil(timeoutMillis = 10_000) { descriptions().any { ", today, " in it } }
+            waitUntil(timeoutMillis = 10_000) { descriptions().any { it.endsWith(", today, Studied") } }
             waitUntil("$expected days not done", 10_000) { descriptions().count { it.endsWith(", not done") } == expected }
         }
         missed(0)

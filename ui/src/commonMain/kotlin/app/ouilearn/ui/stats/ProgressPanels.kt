@@ -349,8 +349,8 @@ private fun streakText(streak: Streak): String = when {
 /** How a day of the week stands: done, begun, still open, gone by with nothing done, or a day of rest. */
 internal enum class DayMark { Done, Started, Open, Missed, Rest }
 
-/** A day in a [WeekRow], and what a screen reader says for it. */
-internal class WeekDay(val mark: DayMark, val spoken: String)
+/** A day in a [WeekRow], and what a screen reader says for it. A day of rest can be [begun] too. */
+internal class WeekDay(val mark: DayMark, val spoken: String, val begun: Boolean = mark == DayMark.Started)
 
 /** The first day with reviews in the calendar. The days before it were never the learner's to miss. */
 internal fun Overview.firstStudied(): LocalDate? = calendar.firstOrNull { (_, reviews) -> reviews > 0 }?.first
@@ -408,9 +408,9 @@ private fun DayCircle(name: String, isToday: Boolean, day: WeekDay, modifier: Mo
             softWrap = false,
             overflow = TextOverflow.Visible,
         )
-        val fill = when (day.mark) {
-            DayMark.Done -> scheme.primary
-            DayMark.Started -> scheme.primaryContainer
+        val fill = when {
+            day.mark == DayMark.Done -> scheme.primary
+            day.begun -> scheme.primaryContainer
             else -> Color.Transparent
         }
         val ring = when {

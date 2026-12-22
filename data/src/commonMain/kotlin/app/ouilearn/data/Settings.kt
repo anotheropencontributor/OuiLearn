@@ -113,6 +113,8 @@ data class Settings(
     val railSide: RailSide = RailSide.Left,
     /** On a phone, the floating tabs slide away while scrolling down a page and come back on scrolling up. */
     val hideTabsOnScroll: Boolean = true,
+    /** On a phone, the floating tabs are icons alone, without their names. */
+    val smallTabs: Boolean = false,
     /** With a keyboard attached, buttons show the keys that work for them. The keys work either way. */
     val keyHints: Boolean = true,
     /** The names of the tabs down the side of a wide screen grow and shrink with [uiTextScale]; off, they keep the device's text size. */

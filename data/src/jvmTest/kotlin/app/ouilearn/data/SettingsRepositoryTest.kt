@@ -142,6 +142,7 @@ class SettingsRepositoryTest {
             wideLayout = false,
             railSide = RailSide.Right,
             hideTabsOnScroll = false,
+            smallTabs = true,
             keyHints = false,
             tabsFollowTextSize = false,
             studyOverviewFolded = true,

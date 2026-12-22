@@ -224,7 +224,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     // TalkBack or a keyboard, which need them in reach, and never when the setting is off.
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val hideTabsOnScroll = !wide && (layoutSettings?.hideTabsOnScroll ?: true) && !screenReaderOn() && !hasHardwareKeyboard()
-    val tabClearance = PILL_HEIGHT + PILL_GAP + PILL_BREATHING + navBottom
+    val tabNames = tabs.map { stringResource(it.label) }
+    val pill = pillSize(tabNames, windowWidthDp().dp - Spacing.l, small = layoutSettings?.smallTabs == true)
+    val tabClearance = pill.height + PILL_GAP + PILL_BREATHING + navBottom
     val tabRoom = remember { TabScrollRoom() }
     val tabScroll = remember(density, tabClearance) {
         with(density) {
@@ -244,7 +246,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         if (animate) screenSpring(speed) else snap(),
         label = "tabs away",
     )
-    val pillReach = with(density) { (PILL_HEIGHT + PILL_GAP + PILL_BREATHING).toPx() }
+    val pillReach = with(density) { (pill.height + PILL_GAP + PILL_BREATHING).toPx() }
     val tabFrame = TabFrame(
         padding = tabBarPadding,
         clearance = if (wide) 0.dp else tabClearance,
@@ -484,12 +486,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 }
             } else if (showBar && !wide) {
                 val drop = tabsAway
-                val dropBy = with(density) { (PILL_HEIGHT + PILL_GAP + navBottom + 8.dp).toPx() }
+                val dropBy = with(density) { (pill.height + PILL_GAP + navBottom + 8.dp).toPx() }
                 TabPill(
-                    tabs = tabs.map { PillTab(stringResource(it.label), it.icon, it.selectedIcon) },
+                    tabs = tabs.mapIndexed { i, tab -> PillTab(tabNames[i], tab.icon, tab.selectedIcon) },
                     selected = tabNow,
                     onSelect = { goToTab(tabs[it]) },
-                    maxWidth = windowWidthDp().dp - Spacing.xxl,
+                    size = pill,
                     highContrast = layoutSettings?.highContrast == true,
                     modifier = Modifier
                         .align(Alignment.BottomCenter)

@@ -401,9 +401,9 @@ private fun WordRow(word: TopicWord, onAdd: () -> Unit, onOpen: () -> Unit, modi
                 word.status == Status.Ignored -> State(stringResource(Res.string.topics_word_ignored))
                 word.excluded -> Column(horizontalAlignment = Alignment.End) {
                     State(stringResource(Res.string.topics_word_excluded))
-                    AddButton(stringResource(Res.string.entry_include), stringResource(Res.string.entry_include_word_named, row.term), onAdd)
+                    AddButton(stringResource(Res.string.entry_include), stringResource(Res.string.entry_include_word_named, fr(row.term)), onAdd)
                 }
-                word.canAdd -> AddButton(stringResource(Res.string.gender_add_to_fsrs), stringResource(Res.string.topics_add_named, row.term), onAdd)
+                word.canAdd -> AddButton(stringResource(Res.string.gender_add_to_fsrs), stringResource(Res.string.topics_add_named, fr(row.term)), onAdd)
                 word.status == Status.New -> State(stringResource(Res.string.gender_in_fsrs))
                 word.status == Status.Known -> State(stringResource(Res.string.topics_word_known))
                 else -> State(statusLabel(word.status))

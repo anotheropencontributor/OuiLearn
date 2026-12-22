@@ -289,7 +289,7 @@ One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the 
 
 Code: `core/routine`, `data/RoutineTracker`, `ui/routine`.
 
-A card on Progress shows it (`RoutinePanel`), and **Edit** there opens its page.
+A card on Progress shows it (`RoutinePanel`), and **Edit** there opens its page. The **Routine** row in Settings opens the same page.
 
 - `Routine` (kept in `Settings.routine` as JSON) holds the days of the week, the daily items, and up to four long-term goals. The daily items are reviews, new words, Le or la, conjugation, each phrase trainer, lessons, texts, Common mistakes, and Situations, each with a target.
 - A step (`RoutineItem`) can be narrower than its kind, and can have days of its own. In the setting it names a tense for Conjugation, or the topic, lesson, or text (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. A routine holds up to 12 steps, each once, and can have a name. The routine page doesn't offer these yet, and reads them from a backup.
@@ -546,7 +546,7 @@ Code: `ui/onboarding`, `ui/tutorial`, `ui/today/MovedPage.kt`, `core/placement`.
 
 Code: `ui/settings`.
 
-Rows are grouped into folders (`SettingsFolder`). A search field filters every row by title, summary, and folder name through `LocalSettingsFilter`. Nothing is hidden behind an advanced mode. A row that only matters with another one on, such as the sound volume or the animation speed, appears when that one is on.
+Rows are grouped into folders (`SettingsFolder`). **Routine** stands among the folders, under **General**, and opens the routine page. A search field filters every row by title, summary, and folder name through `LocalSettingsFilter`. Nothing is hidden behind an advanced mode. A row that only matters with another one on, such as the sound volume or the animation speed, appears when that one is on.
 
 ### Backups
 

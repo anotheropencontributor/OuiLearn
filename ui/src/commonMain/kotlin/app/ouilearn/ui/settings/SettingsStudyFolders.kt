@@ -117,8 +117,6 @@ import app.ouilearn.ui.res.settings_retention
 import app.ouilearn.ui.res.settings_retention_help
 import app.ouilearn.ui.res.settings_review_mastered
 import app.ouilearn.ui.res.settings_review_mastered_help
-import app.ouilearn.ui.res.settings_routine
-import app.ouilearn.ui.res.settings_routine_summary
 import app.ouilearn.ui.res.settings_show_articles
 import app.ouilearn.ui.res.settings_show_articles_help
 import app.ouilearn.ui.res.settings_show_examples
@@ -270,9 +268,7 @@ internal fun GeneralFolder(
 internal fun StudyFolder(
     s: Settings,
     vm: SettingsViewModel,
-    onRoutine: () -> Unit,
 ) {
-    ActionRow(stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
     ChoiceRow(
         stringResource(Res.string.settings_directions),
         s.directions,

@@ -47,6 +47,7 @@ import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Clear
+import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.School
@@ -97,6 +98,7 @@ import app.ouilearn.data.VoiceAccent
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReminderTimeDialog
@@ -183,6 +185,8 @@ import app.ouilearn.ui.res.settings_folder_study
 import app.ouilearn.ui.res.settings_general
 import app.ouilearn.ui.res.settings_motion
 import app.ouilearn.ui.res.settings_pronunciation
+import app.ouilearn.ui.res.settings_routine
+import app.ouilearn.ui.res.settings_routine_summary
 import app.ouilearn.ui.res.settings_search
 import app.ouilearn.ui.res.settings_search_clear
 import app.ouilearn.ui.res.settings_search_none
@@ -367,7 +371,12 @@ fun SettingsScreen(
     // The open folder's rows, or every row that matches while searching.
     val folders: @Composable (SettingsNav, Settings) -> Unit = { nav, s ->
         Folder(SettingsFolder.General, nav) { GeneralFolder(languages, deck, s, vm, notificationPermission, editingReminderIndexState, englishState, languageState) }
-        Folder(SettingsFolder.Study, nav) { StudyFolder(s, vm, onRoutine) }
+        if (nav.query.isNotEmpty()) {
+            CompositionLocalProvider(LocalSettingsFilter provides SettingsFilter(nav.query, "", nav.match)) {
+                ActionRow(stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
+            }
+        }
+        Folder(SettingsFolder.Study, nav) { StudyFolder(s, vm) }
         Folder(SettingsFolder.Content, nav) { ContentFolder(s, vm, onTopics, onTriage, levelCheckDialogState) }
         Folder(SettingsFolder.Cards, nav) { CardsFolder(s, vm) }
         Folder(SettingsFolder.Pronunciation, nav) { PronunciationFolder(system, s, vm) }
@@ -446,6 +455,7 @@ fun SettingsScreen(
                                 query = ""
                                 openName = folder.name.takeUnless { folder == SettingsFolder.General }
                             }
+                            if (folder == SettingsFolder.General) RoutineItem(onRoutine)
                         }
                     }
                 }
@@ -534,6 +544,14 @@ fun SettingsScreen(
                                 supportingContent = { Text(stringResource(folder.summary)) },
                                 modifier = Modifier.clickable { openName = folder.name },
                             )
+                            if (folder == SettingsFolder.General) {
+                                ListItem(
+                                    leadingContent = { Icon(Icons.Outlined.EventRepeat, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                                    content = { Text(stringResource(Res.string.settings_routine)) },
+                                    supportingContent = { Text(stringResource(Res.string.settings_routine_summary)) },
+                                    modifier = Modifier.clickable(onClick = onRoutine),
+                                )
+                            }
                         }
                     }
                     folders(nav, s)
@@ -673,6 +691,19 @@ private fun FolderItem(folder: SettingsFolder, selected: Boolean, onClick: () ->
         label = { Text(stringResource(folder.title)) },
         icon = { Icon(folder.icon, contentDescription = null) },
         selected = selected,
+        onClick = onClick,
+        modifier = Modifier.padding(horizontal = 12.dp),
+    )
+}
+
+/** The routine in the list beside the open folder. It has a page of its own, so it is never the open one. */
+@Composable
+private fun RoutineItem(onClick: () -> Unit) {
+    NavigationDrawerItem(
+        label = { Text(stringResource(Res.string.settings_routine)) },
+        icon = { Icon(Icons.Outlined.EventRepeat, contentDescription = null) },
+        badge = { Chevron() },
+        selected = false,
         onClick = onClick,
         modifier = Modifier.padding(horizontal = 12.dp),
     )

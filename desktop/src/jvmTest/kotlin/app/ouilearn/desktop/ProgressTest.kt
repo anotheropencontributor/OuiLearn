@@ -180,6 +180,16 @@ class ProgressTest {
     }
 
     @Test
+    fun theRoutineIsInTheFirstListOfSettings() = withApp { app ->
+        for (width in listOf(412, 1280)) runDesktopComposeUiTest(width = width, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            waitFor("Show my routine")
+        }
+    }
+
+    @Test
     fun thePictureSaysWhatTheLearnerDidAndNothingElse() = withApp { app ->
         learn(app)
         runDesktopComposeUiTest(width = 1280, height = 900) {

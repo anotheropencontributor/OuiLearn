@@ -243,7 +243,6 @@
     <string name="today_tile_notes">Écrivez la première</string>
     <string name="today_short_text">Texte court</string>
     <string name="today_minute">Quand vous avez une minute</string>
-    <string name="today_see_more">Voir plus</string>
     <string name="today_your_words">Vos mots jusqu’ici</string>
     <string name="today_back_title">Quel plaisir de vous revoir</string>
     <plurals name="today_back_line">
@@ -1119,7 +1118,7 @@
     <string name="tour_skip">Passer la visite</string>
     <string name="tour_done">C’est parti</string>
     <string name="tour_today_title">Votre programme du jour</string>
-    <string name="tour_today_body">Étudier réunit vos révisions et vos nouvelles cartes en une séance.\n\nViennent ensuite votre routine et une leçon, un texte ou un exercice à faire, puis des tuiles pour les exercices et vos notes. Après les premiers jours, Modifier permet de choisir ces tuiles.</string>
+    <string name="tour_today_body">Étudier réunit vos révisions et vos nouvelles cartes en une séance.\n\nViennent ensuite votre routine et une leçon, un texte ou un exercice à faire, puis des tuiles pour les exercices et vos notes. Modifier permet de choisir ces tuiles.</string>
     <string name="tour_grading_title">Comment répondre</string>
     <string name="tour_grading_body">Retrouvez la réponse, touchez Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sous chaque bouton indique quand la carte revient.</string>
     <string name="tour_learn_title">Leçons, lecture et exercices</string>

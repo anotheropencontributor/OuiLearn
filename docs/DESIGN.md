@@ -83,11 +83,11 @@ Today answers three questions in order: what to study, what to do after that, an
 
 The practice tiles are the learner's to arrange, since they know best which exercises they come back to. On a tablet they grow into the room the day's cards and the next step leave, so the page fills the screen. On a computer they grow too, but to a quarter of the window's height at most, because taller ones would be mostly empty. A tile held for a moment, or **Edit**, lets them be dragged, taken off, or added. The same is possible with a keyboard and a screen reader. Until a learner changes them, the tiles follow their level.
 
-A new learner sees less. For the first six study days, or until they have done ten things, a very short text, **Le or la?**, and Topics stand in place of the tiles. A phone with room for them adds Conjugation, and a small one shows only the first two. If **Next for you** is a text already, a phone offers Expressions instead of a second one. A wide window has room for more of the text, and from the second day it lists the learner's words so far.
+A new learner sees less. For the first six study days, or until they have done ten things, the tiles are easy ones: a very short text, **Le or la?**, Topics, and Conjugation. A small phone shows only the first two. If **Next for you** is a text already, a phone offers Expressions instead of a second one. A wide window has the start of the text beside the tiles, with Expressions as the fourth, and from the second day it lists the learner's words so far. These tiles can be edited like any others from the first day, and a learner who changes them keeps them.
 
 Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, so the end of the day's cards is never a closed door.
 
-The page fits on a phone of regular size without scrolling. To leave room for that and for the routine, a phone puts the words **Next for you** in the panel's first line and leaves out the line about the text or lesson. On a small phone or with large text the page scrolls, and a fade at the bottom shows that there is more.
+The page fits on a phone of regular size without scrolling. To leave room for that and for the routine, a phone puts the words **Next for you** in the panel's first line and leaves out the line about the text or lesson. Where the page would only just fit, its panels stand a little closer, since the bars at the top and bottom of the screen differ from phone to phone. On a small phone or with large text the page scrolls, and a fade at the bottom shows that there is more.
 
 ### Topic focus
 

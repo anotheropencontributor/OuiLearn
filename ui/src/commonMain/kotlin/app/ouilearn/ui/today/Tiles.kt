@@ -89,10 +89,12 @@ import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.ui.ConjugationRoute
+import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TileInColumn
 import app.ouilearn.ui.components.TileInRow
+import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.inWords
 import app.ouilearn.ui.components.labelsFit
@@ -107,6 +109,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_card_level
 import app.ouilearn.ui.res.today_add
 import app.ouilearn.ui.res.today_count_of
+import app.ouilearn.ui.res.today_short_text
 import app.ouilearn.ui.res.today_move_earlier
 import app.ouilearn.ui.res.today_move_later
 import app.ouilearn.ui.res.today_take_off
@@ -156,22 +159,31 @@ internal val TodayTile.place: SearchPlace
         TodayTile.EasierWords -> SearchPlace.EasierWords
         TodayTile.Topics -> SearchPlace.Topics
         TodayTile.Notes -> SearchPlace.Notes
+        TodayTile.ShortText -> SearchPlace.Reading
     }
 
 /** Its name on the tile and wherever the tile is spoken of: the page's own title, shortened where a tile has no room for it. */
 internal val TodayTile.title: StringResource
-    get() = if (this == TodayTile.Expressions) Res.string.today_tile_expressions else place.look.title
+    get() = when (this) {
+        TodayTile.Expressions -> Res.string.today_tile_expressions
+        TodayTile.ShortText -> Res.string.today_short_text
+        else -> place.look.title
+    }
 
 /** A tile as it stands on the page, with what a tap will ask under its name. */
 @Composable
 internal fun TodayTile.shown(ui: TilesUi, onOpen: (Any) -> Unit): Tile {
     val look = place.look
-    val route = if (this == TodayTile.Conjugation && ui.tenses.fromLesson) ConjugationRoute(Practice.tenseKey(ui.tenses.tenses)) else look.opens
+    val route = when {
+        this == TodayTile.Conjugation && ui.tenses.fromLesson -> ConjugationRoute(Practice.tenseKey(ui.tenses.tenses))
+        this == TodayTile.ShortText && ui.text != null -> ReadingRoute(ui.text.id)
+        else -> look.opens
+    }
     return Tile(look.icon, stringResource(title), line(ui)) { onOpen(route) }
 }
 
 @Composable
-private fun TodayTile.line(ui: TilesUi): String = when (this) {
+private fun TodayTile.line(ui: TilesUi): String? = when (this) {
     TodayTile.Gender -> stringResource(Res.string.today_tile_gender)
     TodayTile.Conjugation -> {
         val tenses = ui.tenses.tenses
@@ -192,6 +204,7 @@ private fun TodayTile.line(ui: TilesUi): String = when (this) {
         ui.topics.joinToString(", ") { it.title(french) }.ifEmpty { stringResource(Res.string.today_tile_topics) }
     }
     TodayTile.Notes -> ui.note?.shortName() ?: stringResource(Res.string.today_tile_notes)
+    TodayTile.ShortText -> ui.text?.let { fr(it.title) }
 }
 
 private const val NAMED_TENSES = 2

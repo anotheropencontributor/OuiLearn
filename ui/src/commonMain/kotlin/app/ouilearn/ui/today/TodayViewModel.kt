@@ -96,6 +96,8 @@ data class TilesUi(
     val tenses: TileTenses,
     /** The note changed last, or null before the first. */
     val note: NoteLine? = null,
+    /** The very short text for today, or null once the learner has read them all. */
+    val text: ReadingText? = null,
 )
 
 /** The study days that still count as the first ones. */

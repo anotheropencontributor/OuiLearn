@@ -106,7 +106,7 @@ class StoredNamesTest {
     /** The tiles on Today are kept by name in the settings and in backups. */
     @Test
     fun todayTiles() = assertEquals(
-        listOf("Gender", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Mistakes", "EasierWords", "Topics", "Notes"),
+        listOf("Gender", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Mistakes", "EasierWords", "Topics", "Notes", "ShortText"),
         TodayTile.entries.map { it.name },
     )
 

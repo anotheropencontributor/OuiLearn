@@ -29,7 +29,7 @@ class TodayTilesTest {
             TodayTiles.shown(emptyList(), Level.B2, TodayTiles.ON_A_PHONE),
         )
         for (level in Level.entries) {
-            assertEquals(TodayTile.entries.toSet() - TodayTile.Notes, TodayTiles.forLevel(level, TodayTiles.ON_A_WIDE_WINDOW).toSet(), "$level")
+            assertEquals(TodayTile.entries.toSet() - TodayTile.Notes - TodayTile.ShortText, TodayTiles.forLevel(level, TodayTiles.ON_A_WIDE_WINDOW).toSet(), "$level")
         }
     }
 
@@ -57,5 +57,15 @@ class TodayTilesTest {
         assertEquals(TodayTile.Topics, TodayTiles.forLevel(Level.C1, TodayTiles.ON_A_WIDE_WINDOW, notes = true)[4])
         val own = listOf("Topics", "Gender", "Mistakes", "Conjugation")
         assertEquals(own, TodayTiles.shown(own, Level.A2, TodayTiles.ON_A_PHONE, notes = true).map { it.name })
+    }
+
+    @Test
+    fun theFirstDaysStartWithEasyTiles() {
+        assertEquals(listOf(TodayTile.ShortText, TodayTile.Gender), TodayTiles.forFirstDays(2, TodayTile.ShortText))
+        assertEquals(
+            listOf(TodayTile.Expressions, TodayTile.Gender, TodayTile.Topics, TodayTile.Conjugation),
+            TodayTiles.forFirstDays(4, TodayTile.Expressions),
+        )
+        assertEquals(4, TodayTiles.forFirstDays(4).toSet().size)
     }
 }

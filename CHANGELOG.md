@@ -67,7 +67,7 @@ If something is wrong, use the report button on the card, lesson, or text, or [o
 - Today starts with your cards, about how long they take, and how far your goal is. **Next for you** then names one lesson, text, or exercise, and **Something else** offers others. When the day's cards are done, you can practise the words that keep slipping, or tap one to open its page.
 - The practice tiles on Today can be moved, taken off, and added: hold one, or press **Edit**.
 - A text you leave halfway stays on offer for two weeks. So does the last lesson you left, until you open another.
-- New learners start with a page for their first days, with a very short text and a tile for **Le or la?**.
+- New learners start with a page for their first days, with a very short text and a tile for **Le or la?**. Its tiles can be changed like any others.
 - After a week or more away, Today offers as many cards as your daily goal, the ones you're likeliest to remember first, and the widget and reminders show the same number. New words can wait until you've caught up. If you use OuiLearn already, it asks you first. After two weeks of waiting, it asks whether a few new words a day should come back.
 - A button beside **Study** starts today's new cards on their own, and offers a few more once they're done. It works while new cards are paused too.
 - Today is shorter on phones, so it fits more of them without scrolling. Where it still scrolls, the fade above the tabs is easier to see.

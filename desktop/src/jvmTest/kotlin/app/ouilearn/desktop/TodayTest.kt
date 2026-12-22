@@ -31,6 +31,7 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
@@ -295,22 +296,44 @@ class TodayTest {
         }
     }
 
-    /** The sizes leave out the status and gesture bars of a phone 800 or 915 dp high. */
+    /**
+     * The sizes are those of phones 792 and 915 dp high, less their status and gesture bars, and some
+     * more for a phone whose bars are taller. With a lesson done, the next one's name takes two lines in English.
+     */
     @Test
-    fun theFirstDaysFitAPhoneInFrench() = withApp({ it.copy(startLevel = Level.B2) }) { app ->
-        for (language in listOf(AppLanguage.French, AppLanguage.QuebecFrench)) {
+    fun theFirstDaysFitAPhone() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        fun fits(language: AppLanguage, minute: String, sizes: List<Pair<Int, Int>>) {
             app.languages.setLanguage(language)
-            for ((width, height) in listOf(360 to 732, 412 to 851)) {
+            for ((width, height) in sizes) {
                 runDesktopComposeUiTest(width = width, height = height) {
                     setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-                    waitFor("Quand vous avez une minute")
+                    waitFor(minute)
                     waitForIdle()
                     assertEquals(0f, scrollRoom(), "$language at $width by $height")
-                    assertTrue(shows("Autre chose"))
                     assertFalse(shows("Lire") && shows("Texte court"), "one text is enough")
                 }
             }
         }
+        val french = listOf(AppLanguage.French, AppLanguage.QuebecFrench)
+        val phones = listOf(360 to 700, 360 to 732, 412 to 820, 412 to 851)
+        for (level in listOf(Level.A1, Level.B2)) {
+            runBlocking { app.container.settings.update { it.copy(startLevel = level) } }
+            french.forEach { fits(it, "Quand vous avez une minute", phones) }
+            fits(AppLanguage.English, "When you have a minute", phones)
+        }
+        runBlocking {
+            app.container.settings.update { it.copy(startLevel = Level.A1) }
+            app.container.lessonProgress.record(app.container.content.lessons().lessons.first().id, LessonScore(10, 10))
+        }
+        fits(AppLanguage.English, "When you have a minute", listOf(360 to 720, 412 to 830))
+
+        // Right after the first session its cards come back within minutes, which takes the panel two lines to say.
+        runBlocking {
+            val settings = app.container.settings.current()
+            val now = System.currentTimeMillis()
+            app.container.study.buildQueue(settings, now = now).forEach { app.container.study.grade(it, Rating.Again, settings, 5_000, now) }
+        }
+        fits(AppLanguage.French, "Quand vous avez une minute", listOf(360 to 720, 412 to 820))
     }
 
     @Test
@@ -319,10 +342,32 @@ class TodayTest {
             runDesktopComposeUiTest(width = width, height = height) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitFor("When you have a minute")
-                assertTrue(shows("Le or la?") && shows("Topics"))
-                assertEquals(height >= 800, shows("Conjugation"), "$width by $height")
+                assertTrue(shows("Le or la?") && shows("Topics") && shows("Conjugation") && shows("Expressions"))
                 assertEquals(0f, scrollRoom(), "$width by $height")
             }
+        }
+    }
+
+    /** Nothing changes until a tile does, and then the learner's tiles stay, the short text among them. */
+    @Test
+    fun theTilesOfTheFirstDaysCanBeChanged() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 851) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("When you have a minute")
+            assertFalse(shows("See all"))
+            click("Edit")
+            click("Done")
+            assertEquals(emptyList(), tiles(app))
+
+            click("Edit")
+            click("Take Topics off Today")
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("ShortText", "Gender", "Conjugation") }
+            click("Add")
+            click("Linking words")
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("ShortText", "Gender", "Conjugation", "LinkingWords") }
+            click("Done")
+            waitFor("When you have a minute")
+            assertTrue(shows("Short text") && shows("Linking words") && !shows("Topics"))
         }
     }
 

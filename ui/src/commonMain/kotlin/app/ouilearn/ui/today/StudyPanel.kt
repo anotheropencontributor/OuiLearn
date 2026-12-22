@@ -234,10 +234,11 @@ internal fun StudyActions.onEnter(state: StudyState): (() -> Unit)? = when (stat
  * Studying, first on Today: what is ready, the one filled button of the page, and the day's goal. Once
  * the day is done it turns into a quiet panel ([DonePanel]), with the words still [slipping] unless
  * the page lists them elsewhere. Beside another panel it fills the height it is given ([spread]). Its
- * buttons have [room] to stand side by side in. Without [note] it leaves out the words that a first day can do without.
+ * buttons have [room] to stand side by side in. Without [note] it leaves out the words that a
+ * first day can do without, and [tight] is for a phone with no height to spare.
  */
 @Composable
-internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier = Modifier, spread: Boolean = false, inset: Dp = Spacing.l, room: Dp = 0.dp, note: Boolean = true) {
+internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier = Modifier, spread: Boolean = false, inset: Dp = Spacing.l, room: Dp = 0.dp, note: Boolean = true, tight: Boolean = false) {
     if (state == StudyState.Done) {
         DonePanel(ui, slipping, actions, modifier, inset)
         return
@@ -284,7 +285,7 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                         stringResource(Res.string.today_max_line) + " " + pluralStringResource(Res.plurals.today_held, held, grouped(held)),
                     )
                 }
-                StudyState.StepsLeft -> Heading(stepsTitle(today), stringResource(Res.string.today_steps_line))
+                StudyState.StepsLeft -> Heading(stepsTitle(today), stringResource(Res.string.today_steps_line).takeIf { !tight })
                 StudyState.NoneLeft, StudyState.Done -> Heading(
                     stringResource(Res.string.today_done_title),
                     listOfNotNull(
@@ -293,18 +294,18 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                     ).joinToString(" "),
                 )
             }
-            Spacer((if (spread) Modifier.weight(1f) else Modifier).heightIn(min = Spacing.l))
+            Spacer((if (spread) Modifier.weight(1f) else Modifier).heightIn(min = if (tight) Spacing.m else Spacing.l))
             if (state == StudyState.AfterBreak && today.dueNow + fresh > today.offered.cards) BackButtons(today, actions, room)
             else SideBySideOrStacked(Modifier.fillMaxWidth(), lead = true) {
                 MainButton(state, today, actions)
                 newCards(state, today)?.let { NewButton(it, actions) }
             }
-            Spacer(Modifier.height(Spacing.l))
+            Spacer(Modifier.height(if (tight) Spacing.m else Spacing.l))
             GoalMeter(ui.settings, today, counted = state == StudyState.GoalReached)
             when (state) {
                 StudyState.FirstWords -> if (note) Note(stringResource(Res.string.today_first_note))
                 StudyState.AfterBreak -> backNote(ui)?.let { Note(it) }
-                StudyState.StepsLeft -> if (!today.more().none) Note(stringResource(Res.string.today_steps_note))
+                StudyState.StepsLeft -> if (!tight && !today.more().none) Note(stringResource(Res.string.today_steps_note))
                 StudyState.MaxReached -> if (today.waiting > 0) Note(pluralStringResource(Res.plurals.today_steps_waiting, today.waiting, today.waiting))
                 StudyState.Paused -> TextButton(
                     onClick = actions.changeLimits,
@@ -471,9 +472,9 @@ private const val CLOCK_MS = 10_000L
 private const val SOON = 90
 
 @Composable
-private fun Heading(title: String, line: String) {
+private fun Heading(title: String, line: String?) {
     Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-    Text(line, style = MaterialTheme.typography.bodySmall)
+    if (line != null) Text(line, style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable

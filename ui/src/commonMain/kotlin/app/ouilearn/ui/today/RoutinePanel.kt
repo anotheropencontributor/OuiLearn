@@ -156,10 +156,11 @@ private fun crowded(width: Dp): Boolean = largeText() && width < maxOf(440.dp, 3
 
 /**
  * The learner's routine on Today: one line about it, or with [listed] the steps left today, each
- * opening what it asks for, on a card [width] wide. The rest of the routine is on its page, which the card opens.
+ * opening what it asks for, on a card [width] wide. The rest of the routine is on its page, which the card
+ * opens. [tight] is for a phone with no height to spare.
  */
 @Composable
-internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier) {
+internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier, tight: Boolean = false) {
     val name = routine.name ?: stringResource(Res.string.routine_title)
     val titles = rememberStepTitles(routine)
     if (listed && state is RoutineState.StepsLeft) {
@@ -196,7 +197,8 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
     val under = crowded(width)
     Panel(actions.open, modifier.fillMaxWidth()) {
         Row(
-            Modifier.heightIn(min = 68.dp).padding(start = Spacing.l, end = if (button != null && !under) Spacing.m else Spacing.l, top = Spacing.s, bottom = Spacing.s),
+            Modifier.heightIn(min = if (tight) 60.dp else 68.dp).padding(start = Spacing.l, end = if (button != null && !under) Spacing.m else Spacing.l)
+                .padding(vertical = if (tight) 6.dp else Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {

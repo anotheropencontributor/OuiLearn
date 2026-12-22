@@ -79,7 +79,8 @@ class FullDiskTest {
     @After
     fun tearDown() = runBlocking {
         disk.full = false
-        data.close()
+        data.finish()
+        db.close()
     }
 
     private suspend fun word(term: String, en: String = "to $term"): String =

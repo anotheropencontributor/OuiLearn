@@ -14,6 +14,7 @@ package app.ouilearn.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.copyLog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -195,10 +196,21 @@ class AppData(
         scope.async { replacing.withLock { block() } }.await()
     }
 
-    /** Lets the last progress saves finish, then closes the database, for an app that is quitting. */
-    suspend fun close() {
-        withTimeoutOrNull(CLOSE_WAIT_MILLIS) { progress.flush() }
-        database.close()
+    /**
+     * Lets the last progress saves finish and copies the log into the database file, for an app that
+     * is quitting. The database stays open: a page may still be reading, Room doesn't wait for it
+     * before closing, and SQLite then crashes.
+     */
+    suspend fun finish() {
+        withTimeoutOrNull(FINISH_WAIT_MILLIS) {
+            progress.flush()
+            try {
+                database.copyLog()
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                log("Could not copy the log into the database file", e)
+            }
+        }
     }
 
     companion object {
@@ -209,6 +221,6 @@ class AppData(
         const val LAST_ACTIVITY = "last_activity"
         const val READING_POSITIONS = "reading_positions"
 
-        private const val CLOSE_WAIT_MILLIS = 3_000L
+        private const val FINISH_WAIT_MILLIS = 3_000L
     }
 }

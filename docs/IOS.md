@@ -119,7 +119,7 @@ A simulator on a CI runner can't check these, which need an iPhone or an iPad:
 
 ## Your progress
 
-Everything stays on the device, in the app's `Library/Application Support/OuiLearn` folder, with the same file names and formats as on Android (see [DATA.md](DATA.md)). The folder is included in the device's iCloud and computer backups, as the Android app's data is in Android's. Backups move between iOS, Android, and the desktop unchanged. **Export backup** offers the file to the system's export sheet, and **Restore backup** opens the Files picker.
+Everything is saved on the device, in the app's `Library/Application Support/OuiLearn` folder, with the same file names and formats as on Android (see [DATA.md](DATA.md)). The folder is included in the device's iCloud and computer backups, as the Android app's data is in Android's. Backups move between iOS, Android, and the desktop unchanged. **Export backup** offers the file to the system's export sheet, and **Restore backup** opens the Files picker.
 
 Daily automatic backups go to a folder picked in Files, on the device or in iCloud Drive. The app keeps a security-scoped bookmark to it, stored as `autoBackupFolder` with a `bookmark:` prefix, so it can still write there after a restart. It makes the bookmark again when iOS says it has aged, for example after the folder was renamed or moved.
 

@@ -16,7 +16,7 @@ The packages are not signed, so Windows and macOS ask once whether to trust them
 
 ## Your progress
 
-Everything stays on your computer, in the system's usual place for app data:
+Everything is saved on your computer, in the system's usual place for app data:
 
 | System | Folder |
 | --- | --- |

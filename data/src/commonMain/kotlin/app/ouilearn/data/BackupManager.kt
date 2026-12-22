@@ -67,6 +67,7 @@ class BackupManager<F>(
             val exportedSettings = settings.export()
             val exportedLessons = progress.lessons.export()
             val exportedMarks = progress.lessons.exportMarks()
+            val exportedMarkDates = progress.lessons.markDates
             val exportedGender = progress.gender.missed().toList()
             val exportedActivity = progress.activity.export()
             // One transaction, so a review saved while the backup is read can't leave its card behind.
@@ -84,6 +85,7 @@ class BackupManager<F>(
                     genderMissed = exportedGender,
                     activity = exportedActivity,
                     lessonMarks = exportedMarks,
+                    lessonMarkDates = exportedMarkDates.filterKeys { it in exportedMarks },
                     noteDates = notes.onWords.mapValues { (_, note) -> BackupNoteDate(note.updatedAt ?: 0L, note.versions.sorted()) },
                     freeNotes = notes.free,
                     version = Backup.versionFor(notes.free),
@@ -166,7 +168,7 @@ class BackupManager<F>(
                 // for a few years of reviews took minutes.
                 backup.cards.asSequence().mapNotNull { it.toEntityOrNull() }.chunked(INSERT_CHUNK).forEach { db.cards().upsertAll(it) }
                 backup.reviews.asSequence().mapNotNull { it.toEntityOrNull() }.chunked(INSERT_CHUNK).forEach { db.reviews().insertAll(it) }
-                progress.lessons.replace(backup.lessons, backup.lessonMarks)
+                progress.lessons.replace(backup.lessons, backup.lessonMarks, backup.lessonMarkDates)
                 progress.gender.replace(backup.genderMissed)
                 progress.activity.replace(backup.activity)
                 merged.onlyHere

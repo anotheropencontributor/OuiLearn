@@ -14,6 +14,7 @@ package app.ouilearn.data
 import app.ouilearn.core.backup.BackupActivity
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.progress.IdTable
+import app.ouilearn.core.progress.ProgressMerge
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.db.ActivityCountEntity
 import app.ouilearn.data.db.GoalDayEntity
@@ -35,6 +36,8 @@ data class ActivityTotals(
     val expressionsRight: Int = 0,
     val constructionsRight: Int = 0,
     val linkingRight: Int = 0,
+    /** When each of [readingsDone] was marked as read, apart from those read before the app kept the date. */
+    val readingDates: Map<String, Long> = emptyMap(),
 ) {
     /** Right answers on the first try in the three phrase trainers together. */
     val phrasesRight: Int get() = expressionsRight + constructionsRight + linkingRight
@@ -111,6 +114,11 @@ class ActivityProgress(
             return copy(
                 totals = ActivityTotals(
                     readingsDone = a.readingsDone + b.readingsDone,
+                    readingDates = (a.readingDates + b.readingDates).mapNotNull { (id, _) ->
+                        val both = id in a.readingsDone && id in b.readingsDone
+                        val at = if (both) ProgressMerge.firstDone(a.readingDates[id], b.readingDates[id]) else a.readingDates[id] ?: b.readingDates[id]
+                        at?.let { id to it }
+                    }.toMap(),
                     genderRight = a.genderRight + b.genderRight,
                     mistakeDrills = a.mistakeDrills + b.mistakeDrills,
                     situationDrills = a.situationDrills + b.situationDrills,
@@ -210,10 +218,18 @@ class ActivityProgress(
     }
 
     /** Marks a text as read or not read, by hand or on reaching its end. It counts once for the points and stars. */
-    fun markReading(id: String, done: Boolean): Unit = locked(this) {
+    fun markReading(id: String, done: Boolean, now: Long = nowMillis()): Unit = locked(this) {
         val ids = state.totals.readingsDone
         if (id.isBlank() || (id in ids) == done) return@locked
-        change { it.copy(totals = it.totals.copy(readingsDone = if (done) ids + id else ids - id)) }
+        val dates = state.totals.readingDates
+        change {
+            it.copy(
+                totals = it.totals.copy(
+                    readingsDone = if (done) ids + id else ids - id,
+                    readingDates = if (done) dates + (id to now) else dates - id,
+                ),
+            )
+        }
     }
 
     fun recordGenderRight() = locked(this) {
@@ -269,6 +285,7 @@ class ActivityProgress(
             goalDaysThrough = now.goalChecked.takeIf { it != Long.MIN_VALUE },
             restDays = now.restDays.sorted().takeUnless { it.isEmpty() && now.restChecked == Long.MIN_VALUE },
             restDaysThrough = now.restChecked.takeIf { it != Long.MIN_VALUE },
+            readingDates = it.readingDates,
         )
     }
 
@@ -294,6 +311,7 @@ class ActivityProgress(
             days.copy(
                 totals = ActivityTotals(
                     readingsDone = backup.readingsDone.filter { it.isNotBlank() }.toSet(),
+                    readingDates = backup.readingDates.filter { (id, at) -> at > 0 && id in backup.readingsDone },
                     genderRight = backup.genderRight.coerceAtLeast(0),
                     mistakeDrills = backup.mistakeDrills.coerceAtLeast(0),
                     situationDrills = backup.situationDrills.coerceAtLeast(0),
@@ -312,7 +330,10 @@ class ActivityProgress(
         val current = read()
         val done = current.totals.readingsDone
         if (done.any(table::isOld)) {
-            save(current.copy(totals = current.totals.copy(readingsDone = done.mapTo(LinkedHashSet(), table::current))))
+            val dates = done.groupBy(table::current).mapNotNull { (id, texts) ->
+                texts.map { current.totals.readingDates[it] }.reduce(ProgressMerge::firstDone)?.let { id to it }
+            }.toMap()
+            save(current.copy(totals = current.totals.copy(readingsDone = done.mapTo(LinkedHashSet(), table::current), readingDates = dates)))
         }
     }
 
@@ -360,7 +381,7 @@ class ActivityProgress(
         internal suspend fun save(db: OuiDatabase, s: State) {
             db.progress().replaceActivity(
                 counts = toCounts(s).map { (name, value) -> ActivityCountEntity(name, value) },
-                readingsDone = s.totals.readingsDone.map(::ReadingDoneEntity),
+                readingsDone = s.totals.readingsDone.map { ReadingDoneEntity(it, s.totals.readingDates[it]) },
                 readingsToday = s.readToday.map(::ReadingTodayEntity),
                 routineDays = s.routineDays.map(::RoutineDayEntity),
                 goalDays = s.goalDays.map(::GoalDayEntity),
@@ -370,12 +391,18 @@ class ActivityProgress(
 
         internal suspend fun read(db: OuiDatabase): State {
             val dao = db.progress()
-            return fromCounts(
+            val readings = dao.readingsDone().filter { it.readingId.isNotBlank() }
+            val state = fromCounts(
                 dao.activityCounts().associate { it.name to it.value },
-                readingsDone = dao.readingsDone().toSet(),
+                readingsDone = readings.map { it.readingId }.toSet(),
                 readToday = dao.readingsToday().toSet(),
                 routineDays = dao.routineDays().toSet(),
-            ).copy(goalDays = dao.goalDays().toSet(), restDays = dao.restDays().toSet())
+            )
+            return state.copy(
+                totals = state.totals.copy(readingDates = readings.mapNotNull { r -> r.doneAt?.let { r.readingId to it } }.toMap()),
+                goalDays = dao.goalDays().toSet(),
+                restDays = dao.restDays().toSet(),
+            )
         }
 
         fun toCounts(s: State): Map<String, Long> = buildMap {

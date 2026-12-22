@@ -74,16 +74,22 @@ class ProgressJoinTest {
         later.cards().upsertAll(listOf(CardEntity("user-1", Direction.Recognition), CardEntity("user-1", Direction.Production)))
         restored.notes().upsert(listOf(NoteEntity("a", "un", 1)))
         later.notes().upsert(listOf(NoteEntity("a", "deux", 2), NoteEntity("b", "trois", 2)))
-        restored.progress().replaceLessons(listOf(LessonRecordEntity("l1", 9, 10, 3, 50)), listOf(LessonMarkEntity("l2", true)))
-        later.progress().replaceLessons(listOf(LessonRecordEntity("l1", 5, 10, 1, 60), LessonRecordEntity("l3", 7, 10, 1, 61)), listOf(LessonMarkEntity("l4", true)))
+        restored.progress().replaceLessons(listOf(LessonRecordEntity("l1", 9, 10, 3, 50, doneAt = 40)), listOf(LessonMarkEntity("l2", true, 41), LessonMarkEntity("same", true, 42), LessonMarkEntity("undated", true), LessonMarkEntity("other", true, 43)))
+        later.progress().replaceLessons(listOf(LessonRecordEntity("l1", 9, 10, 1, 60, doneAt = 60), LessonRecordEntity("l3", 7, 10, 1, 61)), listOf(LessonMarkEntity("l4", true, 62), LessonMarkEntity("same", true, 63), LessonMarkEntity("undated", true, 64), LessonMarkEntity("other", false, 65)))
 
         restored.addProgressFrom(later)
 
         assertEquals(listOf(own), restored.entries().custom())
         assertEquals(2, restored.cards().forEntry("user-1").size)
         assertEquals(mapOf("a" to "un\n\ndeux", "b" to "trois"), restored.notes().all().associate { it.entryId to it.text })
-        assertEquals(setOf(LessonRecordEntity("l1", 9, 10, 4, 60), LessonRecordEntity("l3", 7, 10, 1, 61)), restored.progress().lessonRecords().toSet())
-        assertEquals(setOf("l2", "l4"), restored.progress().lessonMarks().map { it.lessonId }.toSet())
+        assertEquals(setOf(LessonRecordEntity("l1", 9, 10, 4, 60, doneAt = 40), LessonRecordEntity("l3", 7, 10, 1, 61)), restored.progress().lessonRecords().toSet())
+        assertEquals(
+            setOf(
+                LessonMarkEntity("l2", true, 41), LessonMarkEntity("l4", true, 62), LessonMarkEntity("same", true, 42),
+                LessonMarkEntity("undated", true), LessonMarkEntity("other", false, 65),
+            ),
+            restored.progress().lessonMarks().toSet(),
+        )
     }
 
     @Test
@@ -101,12 +107,12 @@ class ProgressJoinTest {
     @Test
     fun countsAddUpOnceHoweverOftenItRuns() = runBlocking {
         val before = ActivityProgress.State(
-            totals = ActivityTotals(readingsDone = setOf("r1"), genderRight = 40, linkingRight = 2),
+            totals = ActivityTotals(readingsDone = setOf("r1", "both", "undated"), readingDates = mapOf("r1" to 1, "both" to 2), genderRight = 40, linkingRight = 2),
             daily = DailyActivity(10, mapOf(RoutineKind.LeOuLa to 3)),
             routineDays = setOf(9), goalDays = setOf(8, 9), goalChecked = 9, restDays = setOf(7, 10), restChecked = 9,
         )
         val since = ActivityProgress.State(
-            totals = ActivityTotals(readingsDone = setOf("r2"), genderRight = 5, conjugationRight = 7),
+            totals = ActivityTotals(readingsDone = setOf("r2", "both", "undated"), readingDates = mapOf("r2" to 7, "both" to 8, "undated" to 9), genderRight = 5, conjugationRight = 7),
             daily = DailyActivity(20, mapOf(RoutineKind.Readings to 1)),
             routineDays = setOf(20), goalDays = setOf(20), goalChecked = 19, restDays = setOf(18), restChecked = 19, readToday = setOf("r2"), readTodayDay = 20,
         )
@@ -120,7 +126,7 @@ class ProgressJoinTest {
 
         assertEquals(
             before.copy(
-                totals = ActivityTotals(readingsDone = setOf("r1", "r2"), genderRight = 45, conjugationRight = 7, linkingRight = 2),
+                totals = ActivityTotals(readingsDone = setOf("r1", "r2", "both", "undated"), readingDates = mapOf("r1" to 1, "r2" to 7, "both" to 2), genderRight = 45, conjugationRight = 7, linkingRight = 2),
                 daily = since.daily, routineDays = setOf(9, 20), goalDays = setOf(8, 9, 20), restDays = setOf(7, 10, 18), readToday = setOf("r2"), readTodayDay = 20,
             ),
             ActivityProgress.read(restored),

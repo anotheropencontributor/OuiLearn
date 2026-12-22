@@ -18,8 +18,10 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.FreeNoteEntity
+import app.ouilearn.data.db.LessonRecordEntity
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.ReadingDoneEntity
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -108,12 +110,16 @@ class DatabaseUpgradeTest {
         val file = databaseAt(6) {
             execSQL("INSERT INTO notes (entryId, text, updatedAt) VALUES ('chat', '« chat » : pas de t', 1700), ('user-1', 'familier', 1800)")
             execSQL("INSERT INTO goal_days (day) VALUES (20500)")
+            execSQL("INSERT INTO readings_done (readingId) VALUES ('la-parure')")
+            execSQL("INSERT INTO lesson_records (lessonId, correct, total, runs, lastRun) VALUES ('a1-cafe', 8, 9, 2, 1701)")
         }
         val db = fileDatabase(file)
         try {
             assertEquals(listOf(NoteEntity("chat", "« chat » : pas de t", 1700), NoteEntity("user-1", "familier", 1800)), db.notes().all())
             assertEquals(listOf(20500L), db.progress().goalDays())
             assertEquals(emptyList<Long>(), db.progress().restDays())
+            assertEquals("no date is better than a wrong one", listOf(ReadingDoneEntity("la-parure", null)), db.progress().readingsDone())
+            assertEquals(listOf(LessonRecordEntity("a1-cafe", 8, 9, 2, 1701, null)), db.progress().lessonRecords())
             assertEquals(emptyList<FreeNoteEntity>(), db.freeNotes().all())
             assertTrue(db.freeNotes().versions().isEmpty() && db.freeNotes().deleted().isEmpty())
             assertTrue(db.freeNotes().links().isEmpty() && db.freeNotes().words().isEmpty())

@@ -48,7 +48,8 @@ import androidx.sqlite.execSQL
         AutoMigration(from = 4, to = 5),
         // Drops the unused index on entries.searchText. No table changes.
         AutoMigration(from = 5, to = 6),
-        // Adds the tables of the learner's free notes, and rest_days. All start empty, and no table changes.
+        // Adds the tables of the learner's free notes, and rest_days, all empty. Lessons, marks, and texts read
+        // get a date, empty for what is there.
         AutoMigration(from = 6, to = 7),
     ],
 )

@@ -16,6 +16,7 @@ import app.ouilearn.core.backup.BackupLesson
 import app.ouilearn.core.progress.ProgressMerge
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class ProgressMergeTest {
     private fun card(
@@ -99,5 +100,16 @@ class ProgressMergeTest {
             moved = BackupLesson("a1-old", correct = 9, total = 10, runs = 3, lastRun = 20L),
         )
         assertEquals(BackupLesson("a1-new", correct = 9, total = 10, runs = 5, lastRun = 50L), merged)
+    }
+
+    @Test
+    fun theFirstDateALessonWasDoneStays() {
+        fun lesson(correct: Int, doneAt: Long?) = BackupLesson("a1", correct, 10, doneAt = doneAt)
+        fun date(a: BackupLesson, b: BackupLesson) = ProgressMerge.lesson(a, b).doneAt.also { assertEquals(it, ProgressMerge.lesson(b, a).doneAt) }
+        assertEquals(4L, date(lesson(9, 4), lesson(10, 7)))
+        assertEquals(7L, date(lesson(3, null), lesson(10, 7)))
+        // Done before 2.0.0, so on a day nobody knows.
+        assertNull(date(lesson(9, null), lesson(10, 7)))
+        assertNull(date(lesson(3, null), lesson(4, null)))
     }
 }

@@ -101,6 +101,25 @@ class ActivityProgressTest {
     }
 
     @Test
+    fun aTextKeepsTheDateItWasFirstRead() = runBlocking {
+        activity.markReading("a", true, now = 5)
+        activity.markReading("a", true, now = 6)
+        activity.markReading("b", true, now = 7)
+        activity.markReading("b", false)
+        assertEquals(mapOf("a" to 5L), reopen().totals.value.readingDates)
+
+        // A backup before 2.0.0 has no dates, and one text with a date that isn't read has no place.
+        val backup = BackupActivity(listOf("old", "new", "c"), readingDates = mapOf("old" to 9, "new" to 8, "unread" to 1))
+        progress.replacing { activity.replace(backup) }
+        assertEquals(mapOf("old" to 9L, "new" to 8L), activity.totals.value.readingDates)
+        progress.replacing { activity.rename(IdTable(renamed = mapOf("old" to "new"))) }
+        assertEquals(mapOf("new" to 8L), reopen().export().readingDates)
+        progress.replacing { activity.rename(IdTable(renamed = mapOf("new" to "c"))) }
+        assertEquals("read before the dates were kept", emptyMap<String, Long>(), activity.totals.value.readingDates)
+        assertEquals(setOf("c"), activity.totals.value.readingsDone)
+    }
+
+    @Test
     fun aRestoreKeepsTodaysCountsAndARenameMovesReadings() = runBlocking {
         activity.recordGenderRight()
         progress.replacing { activity.replace(BackupActivity(listOf("old-text"), genderRight = 7, routineDays = listOf(1L, 2L))) }

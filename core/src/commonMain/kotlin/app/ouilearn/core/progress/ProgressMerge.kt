@@ -13,6 +13,7 @@ package app.ouilearn.core.progress
 
 import app.ouilearn.core.backup.BackupCard
 import app.ouilearn.core.backup.BackupLesson
+import app.ouilearn.core.lessons.LessonRecord
 import app.ouilearn.core.lessons.LessonScore
 
 /**
@@ -72,7 +73,7 @@ object ProgressMerge {
 
     private val EMPTY_LINE = Regex("""\n\s*\n""")
 
-    /** The better best score of the two, every run of both, and the latest run. */
+    /** The better best score of the two, every run of both, the latest run, and the first date it was done. */
     fun lesson(current: BackupLesson, moved: BackupLesson): BackupLesson {
         val best = if (LessonScore(moved.correct, moved.total).beats(LessonScore(current.correct, current.total))) moved else current
         return current.copy(
@@ -80,8 +81,21 @@ object ProgressMerge {
             total = best.total,
             runs = current.runs + moved.runs,
             lastRun = maxOf(current.lastRun, moved.lastRun),
+            doneAt = when {
+                !current.passed -> moved.doneAt
+                !moved.passed -> current.doneAt
+                else -> firstDone(current.doneAt, moved.doneAt)
+            },
         )
     }
+
+    private val BackupLesson.passed: Boolean get() = LessonRecord(LessonScore(correct, total), runs, lastRun).passed
+
+    /**
+     * When something done twice was first done. One without a date was done before the app kept them, so
+     * the other's date would be wrong.
+     */
+    fun firstDone(a: Long?, b: Long?): Long? = if (a == null || b == null) null else minOf(a, b)
 
     /** Started, flagged or prioritised, like `CardDao.touchedAmong` in the app. */
     val BackupCard.touched: Boolean

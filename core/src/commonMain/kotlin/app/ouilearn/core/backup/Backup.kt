@@ -57,6 +57,10 @@ data class Backup(
      */
     val lessonMarks: Map<String, Boolean> = emptyMap(),
     // Written only once there are any, so other backups read exactly as before.
+    /** When each of the [lessonMarks] was made. Those made before 2.0.0 aren't in it. */
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val lessonMarkDates: Map<String, Long> = emptyMap(),
     /** When each of the [notes] was last changed, by entry ID. Missing from backups made before 2.0.0. */
     @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
@@ -167,6 +171,8 @@ data class BackupLesson(
     val total: Int,
     val runs: Int = 1,
     val lastRun: Long = 0,
+    /** When the first run good enough to finish the lesson ended. Null if there was none, or it was before 2.0.0. */
+    val doneAt: Long? = null,
 )
 
 /** What the learner has done outside FSRS reviews and lessons, counted for points and stars. */
@@ -212,4 +218,8 @@ data class BackupActivity(
     val restDays: List<Long>? = null,
     /** The last study day [restDays] is complete for. The list can hold the day after it. */
     val restDaysThrough: Long? = null,
+    /** When each of [readingsDone] was marked as read. Those read before 2.0.0 aren't in it. */
+    @OptIn(ExperimentalSerializationApi::class)
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val readingDates: Map<String, Long> = emptyMap(),
 )

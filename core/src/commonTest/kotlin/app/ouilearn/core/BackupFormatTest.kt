@@ -180,7 +180,9 @@ class BackupFormatTest {
     fun backupsFrom200HoldFreeNotesAndDates() {
         val backup = read("2.0.0-notes.ouilearn")
         assertEquals(2, backup.version)
-        checkCommonParts(backup.copy(version = 1), laterCards = 4)
+        assertEquals(1_766_000_000_000, backup.lessons.single().doneAt)
+        assertEquals(mapOf("a1-bonjour" to 1_797_880_000_000), backup.lessonMarkDates)
+        checkCommonParts(backup.copy(version = 1, lessons = backup.lessons.map { it.copy(doneAt = null) }), laterCards = 4)
         assertEquals(BackupNoteDate(1_797_000_000_000, listOf(1_796_000_000_000)), backup.noteDates["lx-chose-noun"])
         val (written, kept) = backup.freeNotes
         assertEquals("Mardi 22 décembre 2026", written.title)
@@ -194,6 +196,7 @@ class BackupFormatTest {
         val activity = assertNotNull(backup.activity)
         assertEquals(listOf(20804L, 20808L), activity.restDays)
         assertEquals(20807L, activity.restDaysThrough)
+        assertEquals(mapOf("corbeau-renard-simple" to 1_797_890_000_000), activity.readingDates)
     }
 
     /** One without free notes keeps the format that every version since 0.1.0 reads. */

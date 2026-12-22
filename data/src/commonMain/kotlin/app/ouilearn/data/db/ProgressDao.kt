@@ -32,8 +32,8 @@ interface ProgressDao {
     @Query("SELECT * FROM gender_missed ORDER BY seq, entryId")
     suspend fun genderMissed(): List<GenderMissEntity>
 
-    @Query("SELECT readingId FROM readings_done")
-    suspend fun readingsDone(): List<String>
+    @Query("SELECT * FROM readings_done")
+    suspend fun readingsDone(): List<ReadingDoneEntity>
 
     @Query("SELECT readingId FROM readings_today")
     suspend fun readingsToday(): List<String>

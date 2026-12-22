@@ -138,7 +138,13 @@ data class LessonScore(val correct: Int, val total: Int) {
 }
 
 /** What the app has recorded for a lesson: the best run so far. */
-data class LessonRecord(val best: LessonScore, val runs: Int, val lastRun: Long) {
+data class LessonRecord(
+    val best: LessonScore,
+    val runs: Int,
+    val lastRun: Long,
+    /** When the first run that [passed] ended. Null without one, or when it was before the app kept the date. */
+    val doneAt: Long? = null,
+) {
     val stars: Int get() = best.stars
     val points: Int get() = best.points
 

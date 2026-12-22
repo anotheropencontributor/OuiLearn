@@ -62,8 +62,8 @@ suspend fun OuiDatabase.addProgressFrom(other: OuiDatabase) {
         writeNotes(LearnerNotes(joined.onWords, joined.free))
 
         val records = (progress().lessonRecords() + lessons).groupBy { it.lessonId }.map { (_, runs) -> runs.reduce(::join) }
-        val allMarks = (progress().lessonMarks() + marks).associate { it.lessonId to it.done }
-        progress().replaceLessons(records, allMarks.map { (id, done) -> LessonMarkEntity(id, done) })
+        val allMarks = (progress().lessonMarks() + marks).groupBy { it.lessonId }.map { (_, both) -> both.reduce(::join) }
+        progress().replaceLessons(records, allMarks)
         val before = progress().genderMissed().map { it.entryId }
         progress().replaceGenderMissed(with(GenderHistory) { (before - missed.toSet() + missed).takeLast(MAX).toRows() })
         ActivityProgress.save(this, ActivityProgress.read(this).plus(activity))
@@ -83,9 +83,13 @@ private fun join(restored: CardEntity, later: CardEntity): CardEntity {
 }
 
 private fun join(restored: LessonRecordEntity, later: LessonRecordEntity): LessonRecordEntity {
-    fun LessonRecordEntity.toBackup() = BackupLesson(lessonId, correct, total, runs, lastRun)
-    return ProgressMerge.lesson(restored.toBackup(), later.toBackup()).let { LessonRecordEntity(it.id, it.correct, it.total, it.runs, it.lastRun) }
+    fun LessonRecordEntity.toBackup() = BackupLesson(lessonId, correct, total, runs, lastRun, doneAt)
+    return ProgressMerge.lesson(restored.toBackup(), later.toBackup()).let { LessonRecordEntity(it.id, it.correct, it.total, it.runs, it.lastRun, it.doneAt) }
 }
+
+/** The later mark counts. One that says the same as before has stood since the first. */
+private fun join(restored: LessonMarkEntity, later: LessonMarkEntity): LessonMarkEntity =
+    if (restored.done == later.done) later.copy(markedAt = ProgressMerge.firstDone(restored.markedAt, later.markedAt)) else later
 
 /** Android 11 and older allow at most 999 values in one query. */
 private const val CHUNK = 500

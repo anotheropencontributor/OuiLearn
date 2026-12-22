@@ -24,6 +24,7 @@ import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.notes.LearnerNotes
 import app.ouilearn.core.notes.NoteKind
 import app.ouilearn.core.notes.NoteLinkKind
@@ -171,13 +172,13 @@ class BackupManagerTest {
     @Test
     fun practiceCountsGoIntoBackups() = runBlocking {
         deckReady.value = true
-        activity.markReading("corbeau-renard-simple", true)
+        activity.markReading("corbeau-renard-simple", true, now = 6)
         activity.recordConjugationRight()
         activity.recordGenderRight()
         val file = File.createTempFile("export", ".ouilearn", tempDir())
         manager.export(file, null)
         val saved = BackupCodec().decode(file.readBytes(), null).activity
-        assertEquals(BackupActivity(listOf("corbeau-renard-simple"), 1, 0, 0, 1), saved)
+        assertEquals(BackupActivity(listOf("corbeau-renard-simple"), 1, 0, 0, 1, readingDates = mapOf("corbeau-renard-simple" to 6)), saved)
     }
 
     /** The rest days belong to the routine, so they come and go with it. The last one can be today, past the checked days. */
@@ -204,6 +205,28 @@ class BackupManagerTest {
         set(state)
         manager.reset()
         assertEquals(emptyList<Long>(), db.progress().restDays())
+    }
+
+    @Test
+    fun datesOfLessonsAndTextsGoThroughABackup() = runBlocking {
+        deckReady.value = true
+        lessons.record("a1-cafe", LessonScore(9, 9), now = 5)
+        activity.markReading("la-parure", true, now = 6)
+        lessons.mark("a1-bonjour", true, now = 7)
+        val file = exported()
+        manager.reset()
+        manager.import(file, null)
+        assertEquals(mapOf("a1-bonjour" to 7L), lessons.markDates)
+        assertEquals(5L, lessons.records.value.getValue("a1-cafe").doneAt)
+        assertEquals(mapOf("la-parure" to 6L), activity.totals.value.readingDates)
+        assertEquals(1, decoded(file).version)
+
+        // One from 1.2.0 says nothing about them, and the day of the restore is not the day they were done.
+        manager.import(backupFile(), null)
+        assertNull(lessons.records.value.getValue("a1-cafe").doneAt)
+        assertEquals(emptyMap<String, Long>(), lessons.markDates)
+        assertEquals(emptyMap<String, Long>(), activity.totals.value.readingDates)
+        assertTrue(activity.totals.value.readingsDone.isNotEmpty())
     }
 
     @Test

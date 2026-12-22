@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 7,
-    "identityHash": "c22186cc3d7df61dec9a9f3d6338fa0b",
+    "identityHash": "1d76071be69b8827cc4e1a6ce2041fc7",
     "entities": [
       {
         "tableName": "entries",
@@ -378,7 +378,7 @@
       },
       {
         "tableName": "lesson_records",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lessonId` TEXT NOT NULL, `correct` INTEGER NOT NULL, `total` INTEGER NOT NULL, `runs` INTEGER NOT NULL, `lastRun` INTEGER NOT NULL, PRIMARY KEY(`lessonId`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lessonId` TEXT NOT NULL, `correct` INTEGER NOT NULL, `total` INTEGER NOT NULL, `runs` INTEGER NOT NULL, `lastRun` INTEGER NOT NULL, `doneAt` INTEGER, PRIMARY KEY(`lessonId`))",
         "fields": [
           {
             "fieldPath": "lessonId",
@@ -409,6 +409,11 @@
             "columnName": "lastRun",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "doneAt",
+            "columnName": "doneAt",
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {
@@ -420,7 +425,7 @@
       },
       {
         "tableName": "lesson_marks",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lessonId` TEXT NOT NULL, `done` INTEGER NOT NULL, PRIMARY KEY(`lessonId`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lessonId` TEXT NOT NULL, `done` INTEGER NOT NULL, `markedAt` INTEGER, PRIMARY KEY(`lessonId`))",
         "fields": [
           {
             "fieldPath": "lessonId",
@@ -433,6 +438,11 @@
             "columnName": "done",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "markedAt",
+            "columnName": "markedAt",
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {
@@ -468,13 +478,18 @@
       },
       {
         "tableName": "readings_done",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`readingId` TEXT NOT NULL, PRIMARY KEY(`readingId`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`readingId` TEXT NOT NULL, `doneAt` INTEGER, PRIMARY KEY(`readingId`))",
         "fields": [
           {
             "fieldPath": "readingId",
             "columnName": "readingId",
             "affinity": "TEXT",
             "notNull": true
+          },
+          {
+            "fieldPath": "doneAt",
+            "columnName": "doneAt",
+            "affinity": "INTEGER"
           }
         ],
         "primaryKey": {
@@ -766,7 +781,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c22186cc3d7df61dec9a9f3d6338fa0b')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '1d76071be69b8827cc4e1a6ce2041fc7')"
     ]
   }
 }

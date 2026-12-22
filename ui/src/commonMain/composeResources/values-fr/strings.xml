@@ -2171,6 +2171,15 @@
     <string name="unsaved_still">Toujours pas enregistré. Libérez de l’espace sur votre appareil et, en attendant, gardez OuiLearn ouvert.</string>
     <string name="unsaved_retry">Réessayer</string>
     <string name="unsaved_saved">Enregistré</string>
+    <string name="full_title">Il n’y a plus de place sur votre appareil</string>
+    <string name="full_title_computer">Votre disque est plein</string>
+    <string name="full_body">OuiLearn a besoin d’environ %1$d Mo d’espace libre pour accéder à votre progression. Aucune donnée n’est perdue.</string>
+    <string name="full_advice">Libérez de l’espace, par exemple en supprimant des vidéos ou des applications que vous n’utilisez plus.</string>
+    <string name="full_advice_computer">Libérez de l’espace, par exemple en supprimant de gros fichiers dont vous n’avez plus besoin, puis en vidant la corbeille.</string>
+    <string name="full_warning">Ne désinstallez pas OuiLearn et n’effacez pas ses données : cela supprimerait votre progression.</string>
+    <string name="full_trying">Vérification de l’espace libre…</string>
+    <string name="full_still">Il n’y a toujours pas assez d’espace.</string>
+    <string name="full_storage_settings">Ouvrir les réglages de stockage</string>
     <string name="settings_small_tabs">Petits onglets</string>
     <string name="settings_small_tabs_help">Les onglets en bas d’un écran de téléphone ne montrent que leurs icônes, dans une barre plus petite. C’est aussi le cas quand le texte est trop grand pour que les noms tiennent.</string>
     <string name="mistake_rule_lesson">Voir la règle et sa leçon</string>

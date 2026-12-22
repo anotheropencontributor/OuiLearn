@@ -87,9 +87,10 @@ import org.jetbrains.compose.resources.stringResource
  * over what to do next in [foot]. The foot keeps to the bottom of the page, within reach of a thumb.
  * In a wide window it follows a short page instead, so the two don't drift apart. A foot that would
  * take most of the page, as in landscape or at a large text size, scrolls along at the end of [content].
+ * A page that never has more than a few lines is [centred] in a wide window.
  */
 @Composable
-fun EndPage(foot: @Composable ColumnScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
+fun EndPage(foot: @Composable ColumnScope.() -> Unit, centred: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val scroll = rememberScrollState()
     var page by remember { mutableIntStateOf(0) }
     var footHeight by remember { mutableIntStateOf(0) }
@@ -101,7 +102,10 @@ fun EndPage(foot: @Composable ColumnScope.() -> Unit, content: @Composable Colum
             content = foot,
         )
     }
-    Column(Modifier.fillMaxSize().onSizeChanged { page = it.height }) {
+    Column(
+        Modifier.fillMaxSize().onSizeChanged { page = it.height },
+        verticalArrangement = if (centred && LocalWideLayout.current) Arrangement.Center else Arrangement.Top,
+    ) {
         ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f, fill = !LocalWideLayout.current).fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().verticalScroll(scroll)) {
                 Column(

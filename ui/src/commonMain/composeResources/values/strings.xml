@@ -2137,6 +2137,15 @@
     <string name="unsaved_still">Still not saved. Free up some space on your device, and keep OuiLearn open meanwhile.</string>
     <string name="unsaved_retry">Try again</string>
     <string name="unsaved_saved">Saved</string>
+    <string name="full_title">Your device is full</string>
+    <string name="full_title_computer">Your disk is full</string>
+    <string name="full_body">OuiLearn needs about %1$d MB of free space to open your progress. Nothing is lost.</string>
+    <string name="full_advice">Free up some space, for example by deleting videos or apps you no longer use.</string>
+    <string name="full_advice_computer">Free up some space, for example by deleting large files you no longer need and emptying the Recycle Bin or Trash.</string>
+    <string name="full_warning">Don’t uninstall OuiLearn or clear its data. That would delete your progress.</string>
+    <string name="full_trying">Checking for space…</string>
+    <string name="full_still">There still isn’t enough space.</string>
+    <string name="full_storage_settings">Open storage settings</string>
     <string name="settings_small_tabs">Small tabs</string>
     <string name="settings_small_tabs_help">The tabs at the bottom of a phone show only their icons, in a smaller bar. At large text sizes, when the names don’t fit, they do that anyway.</string>
     <string name="mistake_rule_lesson">See the rule and its lesson</string>

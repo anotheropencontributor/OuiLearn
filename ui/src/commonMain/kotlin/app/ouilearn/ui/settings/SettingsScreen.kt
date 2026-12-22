@@ -108,6 +108,7 @@ import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
@@ -142,6 +143,7 @@ import app.ouilearn.ui.res.backup_confirm_title
 import app.ouilearn.ui.res.backup_exported
 import app.ouilearn.ui.res.backup_failed
 import app.ouilearn.ui.res.backup_imported
+import app.ouilearn.ui.res.backup_imported_notes_kept
 import app.ouilearn.ui.res.backup_replace
 import app.ouilearn.ui.res.backup_unreadable
 import app.ouilearn.ui.res.backup_unsupported
@@ -201,6 +203,7 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -227,6 +230,7 @@ fun SettingsScreen(
     }
     val settings by vm.settings.collectAsStateWithLifecycle()
     val message by vm.message.collectAsStateWithLifecycle()
+    val notesKept by vm.notesKept.collectAsStateWithLifecycle()
     val prompt by vm.prompt.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
     val resetDone by vm.resetDone.collectAsStateWithLifecycle()
@@ -252,7 +256,13 @@ fun SettingsScreen(
         }
     }
 
-    val messageText = message?.let { stringResource(it.text) }
+    val messageText = message?.let {
+        if (it == SettingsMessage.BackupImported && notesKept > 0) {
+            pluralStringResource(Res.plurals.backup_imported_notes_kept, notesKept, grouped(notesKept))
+        } else {
+            stringResource(it.text)
+        }
+    }
     LaunchedEffect(messageText) {
         if (messageText != null) {
             snackbar.showSnackbar(messageText)

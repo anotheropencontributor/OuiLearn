@@ -560,10 +560,14 @@
     <string name="backup_wrong_password">Wrong password</string>
     <string name="backup_choose_file">Choose file</string>
     <string name="backup_confirm_title">Replace progress on this device?</string>
-    <string name="backup_confirm_body">Your current progress, history, notes, own cards, and settings will be replaced by those in the backup. Consider exporting a backup first.</string>
+    <string name="backup_confirm_body">Your current progress, history, own cards, and settings will be replaced by those in the backup. Your notes stay, and those in the backup are added. Consider exporting a backup first.</string>
     <string name="backup_replace">Replace</string>
     <string name="backup_exported">Backup saved</string>
     <string name="backup_imported">Backup restored</string>
+    <plurals name="backup_imported_notes_kept">
+        <item quantity="one">Backup restored. %1$s note that wasn’t in it was kept.</item>
+        <item quantity="other">Backup restored. %1$s notes that weren’t in it were kept.</item>
+    </plurals>
     <string name="backup_failed">Couldn’t write the file</string>
     <string name="backup_unreadable">Couldn’t read that file</string>
     <string name="backup_unsupported">That isn’t an OuiLearn backup, or it was made by a newer version</string>

@@ -508,10 +508,15 @@
     <string name="backup_wrong_password">Mot de passe incorrect</string>
     <string name="backup_choose_file">Choisir un fichier</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil ?</string>
-    <string name="backup_confirm_body">Votre progression, votre historique, vos notes, vos propres cartes et vos réglages seront remplacés par ceux de la sauvegarde. Pensez à exporter une sauvegarde avant.</string>
+    <string name="backup_confirm_body">Votre progression, votre historique, vos propres cartes et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes restent, et celles de la sauvegarde s’y ajoutent. Pensez à exporter une sauvegarde avant.</string>
     <string name="backup_replace">Remplacer</string>
     <string name="backup_exported">Sauvegarde enregistrée</string>
     <string name="backup_imported">Sauvegarde restaurée</string>
+    <plurals name="backup_imported_notes_kept">
+        <item quantity="one">Sauvegarde restaurée. %1$s note qui n’y était pas a été conservée.</item>
+        <item quantity="many">Sauvegarde restaurée. %1$s notes qui n’y étaient pas ont été conservées.</item>
+        <item quantity="other">Sauvegarde restaurée. %1$s notes qui n’y étaient pas ont été conservées.</item>
+    </plurals>
     <string name="backup_failed">Impossible d’écrire le fichier</string>
     <string name="backup_unreadable">Impossible de lire ce fichier</string>
     <string name="backup_unsupported">Ce n’est pas une sauvegarde OuiLearn, ou elle vient d’une version plus récente</string>

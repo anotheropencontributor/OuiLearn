@@ -59,7 +59,8 @@ class SettingsViewModel(
     private val sounds: Sounds,
     /** Writes an automatic backup now. */
     private val autoBackup: suspend () -> AutoBackupResult,
-    private val restore: suspend (String, CharArray?) -> Unit,
+    /** Restores a backup, and returns how many notes it didn't have, which are kept. */
+    private val restore: suspend (String, CharArray?) -> Int,
     private val resetAll: suspend () -> Unit,
     /** Adds the sentences of every lesson already passed, for when lesson sentences are turned on. */
     private val addPassedLessonSentences: suspend () -> Unit = {},
@@ -73,6 +74,11 @@ class SettingsViewModel(
 
     private val _message = MutableStateFlow<SettingsMessage?>(null)
     val message: StateFlow<SettingsMessage?> = _message.asStateFlow()
+
+    private val _notesKept = MutableStateFlow(0)
+
+    /** With [SettingsMessage.BackupImported]: the notes that weren't in the backup and are still here. */
+    val notesKept: StateFlow<Int> = _notesKept.asStateFlow()
 
     private val _prompt = MutableStateFlow<BackupPrompt?>(null)
     val prompt: StateFlow<BackupPrompt?> = _prompt.asStateFlow()
@@ -250,7 +256,7 @@ class SettingsViewModel(
         _prompt.value = null
         val started = runBusy {
             _message.value = try {
-                restore(uri, password)
+                _notesKept.value = restore(uri, password)
                 SettingsMessage.BackupImported
             } catch (e: CancellationException) {
                 throw e

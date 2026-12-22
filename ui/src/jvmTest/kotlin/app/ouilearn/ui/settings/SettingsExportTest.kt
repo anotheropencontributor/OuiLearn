@@ -101,7 +101,7 @@ class SettingsExportTest {
             speaker = NoSpeech,
             sounds = NoSounds,
             autoBackup = { folderBackup.await() },
-            restore = { _, _ -> },
+            restore = { _, _ -> 3 },
             resetAll = {},
         )
     }
@@ -130,5 +130,13 @@ class SettingsExportTest {
         assertTrue(GZIPInputStream(picked.inputStream()).use { it.readBytes() }.decodeToString().contains("ouilearn-backup"))
         assertEquals(SettingsMessage.BackupExported, vm.message.value)
         assertFalse(vm.busy.value)
+    }
+
+    @Test
+    fun aRestoreSaysHowManyNotesItKept() = runBlocking {
+        vm.import("any", null)
+        withTimeout(10_000) { while (vm.busy.value || vm.message.value == null) delay(20) }
+        assertEquals(SettingsMessage.BackupImported, vm.message.value)
+        assertEquals(3, vm.notesKept.value)
     }
 }

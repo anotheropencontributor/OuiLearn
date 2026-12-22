@@ -11,6 +11,8 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.DeckParser
@@ -156,8 +158,12 @@ class DeckRepositoryTest {
         val remember = word("lx-souvenir-verb", "se souvenir", "to remember", pos = "verbe")
         val borrow = word("lx-emprunter-verb", "emprunter", "to borrow", pos = "verbe")
         val know = word("lx-connaitre-verb", "connaître", "to know (a person, a place)", pos = "verbe")
+        val pupil = word("lx-eleve-noun", "élève", "pupil, student", gender = Gender.Both)
+        val bring = word("lx-apporter-verb", "apporter", "to bring (something)", pos = "verbe")
         val words = listOf(
-            fois, bon, remember, borrow,
+            fois, bon, remember, borrow, pupil, bring,
+            word("lx-etudiant-noun", "étudiant", "student", gender = Gender.Masculine).copy(feminine = listOf("étudiante")),
+            word("lx-emporter-verb", "emporter", "to take", pos = "verbe"),
             word("lx-preter-verb", "prêter", "to lend", pos = "verbe"),
             word("lx-savoir-verb", "savoir", "to know (a fact)", pos = "verbe"),
             know,
@@ -187,6 +193,14 @@ class DeckRepositoryTest {
             // « se rappeler » is right for « se souvenir », though « rappeler » is to call back.
             assertTrue("se rappeler" in repo.sameMeaning(remember) && "rappeler" !in repo.mixedUp(remember, Region.France))
             assertTrue(repo.typedWord("se rappeler", remember, Region.France)!!.difference!!.contains("call back"))
+            // The feminine of a word in a line counts as the word does.
+            assertEquals(listOf("étudiant", "étudiante"), repo.mixedUp(pupil, Region.France))
+            // Another card's own word is no typo, so « emporter » for « apporter » is wrong.
+            suspend fun check(typed: String, card: Entry) =
+                AnswerChecker(formsOf = repo.readingsOf(typed)).checkFrench(typed, card, Region.France, repo.sameMeaning(card), repo.mixedUp(card, Region.France)).verdict
+            assertEquals(Verdict.Close, check("une étudiante", pupil))
+            assertEquals(Verdict.Wrong, check("emporter", bring))
+            assertEquals(Verdict.Close, check("aporter", bring))
             assertEquals("cœur", repo.typedWord("le coeur", bon, Region.France)!!.term)
             val fish = repo.typedWord("les poissons", bon, Region.France)!!
             assertEquals("poisson", fish.term)

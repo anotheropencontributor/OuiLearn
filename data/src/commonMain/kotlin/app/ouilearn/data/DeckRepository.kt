@@ -115,7 +115,8 @@ class DeckRepository(
 
     /**
      * The words easily mistaken for [entry]'s that would pass for right: they share its English or are
-     * listed as its synonyms. As their cards write them. The others, « prêter » for « emprunter », are wrong.
+     * listed as its synonyms. As their cards write them, feminine too: « étudiante » for « élève ».
+     * The others, « prêter » for « emprunter », are wrong.
      */
     suspend fun mixedUp(entry: Entry, region: Region): List<String> {
         val differences = content.wordDifferences()
@@ -126,7 +127,7 @@ class DeckRepository(
         val own = meanings(entry)
         val right = entry.synonyms.map { it.term } + sameMeaning(entry)
         return others.filter { other -> other.term in right || meanings(other).any { it in own } }
-            .map { it.termFor(region) } - differences.eitherFor(entry.id).toSet()
+            .flatMap { listOf(it.termFor(region)) + it.feminine } - differences.eitherFor(entry.id).toSet()
     }
 
     /** What tells [entry] apart from the words easily mistaken for it. */
@@ -165,6 +166,17 @@ class DeckRepository(
     suspend fun formsOf(): (String) -> List<String> {
         val forms = content.wordForms().forms
         return { word -> forms[word].orEmpty().filter { it != WordForms.GRAMMAR } }
+    }
+
+    /**
+     * [formsOf] for checking the answer [typed], with the cards whose headword it is. forms.json leaves
+     * those out, and without them « poison » for « poisson » would pass for a typo.
+     */
+    suspend fun readingsOf(typed: String): (String) -> List<String> {
+        val answer = AnswerChecker.bareWord(typed)
+        val forms = formsOf()
+        val readings = (forms(answer) + db.entries().withTerms(listOf(answer, answer.replace("oe", "œ")).distinct()).map { it.id }).distinct()
+        return { word -> if (word == answer) readings else forms(word) }
     }
 
     /** Words that sound like other words (homophones.json), for listening cards. */

@@ -264,7 +264,7 @@ class StudyViewModel(
                 strictAccents = s.settings.strictAccents,
                 // Dictation asks for the article only when it was heard.
                 requireArticle = s.settings.genderWhenTyping && (card.direction != Direction.Listening || s.settings.showArticles),
-                formsOf = deck.formsOf(),
+                formsOf = deck.readingsOf(s.typed),
             )
             val result = when (card.direction) {
                 Direction.Production -> checker.checkFrench(

@@ -582,7 +582,7 @@ private fun ReadingPage(
             val steps = text.paragraphs.size + pages.sumOf { it.questions.size }
             val taken = reached + answeredQuestions.split(',').count { it.isNotEmpty() }
             Overview(beside) {
-                TextOverview(text, pages, shownPage, progress = if (read) 1f else taken.toFloat() / steps.coerceAtLeast(1), read = read, onPage = ::turnTo)
+                TextOverview(text, pages, shownPage, progress = if (read) 1f else taken.toFloat() / steps.coerceAtLeast(1), read = read, onPage = { turnTo(it) })
             }
             if (paged && !panel) {
                 val away by androidx.compose.animation.core.animateFloatAsState(
@@ -593,7 +593,7 @@ private fun ReadingPage(
                 PageBar(
                     pages = pages,
                     page = shownPage,
-                    onPage = ::turnTo,
+                    onPage = { turnTo(it) },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .padding(bottom = PILL_GAP_BELOW)

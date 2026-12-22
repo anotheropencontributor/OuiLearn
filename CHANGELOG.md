@@ -157,6 +157,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - When you protect a backup with a password, the dialog says when the two passwords don't match, and Enter confirms.
 - More buttons show their names under the mouse, and TalkBack finds more headings.
 - With the dark theme, the lists in Topics and under each ending in Le or la no longer stand on darker blocks.
+- In a long text, the page you opened first can be chosen again from the list of pages. Choosing it did nothing before.
 
 ## 1.1.0 (versionCode 24)
 

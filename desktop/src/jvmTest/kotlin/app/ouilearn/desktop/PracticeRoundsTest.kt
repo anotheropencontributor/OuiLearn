@@ -21,8 +21,10 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.gender.GenderDrillScreen
 import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.reading.ReadingScreen
 import app.ouilearn.ui.theme.OuiLearnTheme
 import java.nio.file.Files
 import java.util.Locale
@@ -38,7 +40,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 
-/** Le or la played on its screen, as a learner presses the buttons. */
+/** Le or la, and the pages of a long text, on their screens, as a learner presses the buttons. */
 @OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
 class PracticeRoundsTest {
     private val before = Locale.getDefault()
@@ -62,7 +64,7 @@ class PracticeRoundsTest {
         Dispatchers.resetMain()
     }
 
-    private fun play(page: @Composable () -> Unit, test: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = 400, height = 1000) {
+    private fun play(page: @Composable () -> Unit, width: Int = 400, test: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = width, height = 1000) {
         val settings = runBlocking { container.settings.current() }
         setContent {
             CompositionLocalProvider(LocalAppServices provides container) {
@@ -94,4 +96,16 @@ class PracticeRoundsTest {
 
     @Test
     fun everyEndingTakesItsAnswer() = everyQuestionTakesItsAnswer(endings = true)
+
+    @Test
+    fun theContentsOfALongTextOpenEveryPageAgain() = play({
+        CompositionLocalProvider(LocalWideLayout provides true) { ReadingScreen("la-parure", {}, {}, {}, {}) }
+    }, width = 1280) {
+        waitUntil(timeoutMillis = 60_000) { shows("Page 1 of 5") }
+        for ((part, page) in listOf("2. L’invitation" to 2, "1. Mathilde" to 1, "3. Le bal" to 3, "1. Mathilde" to 1)) {
+            press(part)
+            waitForIdle()
+            assertTrue(shows("Page $page of 5"), "$part opens page $page")
+        }
+    }
 }

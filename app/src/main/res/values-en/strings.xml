@@ -36,7 +36,7 @@
     </plurals>
     <string name="today_goal_met">Daily goal reached</string>
     <string name="widget_breakdown">To review: %1$d · New cards: %2$d</string>
-    <string name="widget_description">Cards left today, your daily goal and your streak</string>
+    <string name="widget_description">Cards left today, your daily goal, and your streak</string>
     <string name="widget_done">All done for today</string>
     <string name="widget_goal">Today: %1$d of %2$d</string>
     <string name="widget_name">Today’s cards</string>

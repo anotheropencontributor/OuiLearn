@@ -44,7 +44,7 @@ A card with a priority skips the level, type, region, deck, and topic filters, s
 
 A session started from the Topics screen is limited to that topic's cards and gets at least 10 new cards.
 
-When the learner doesn't study the other region (`Settings.excludes`), its words still show in Browse and in a topic's word list, which reads every region. They carry an Excluded tag, and `EntryRow.priority` tells an included word apart. Including one gives it a priority. **Exclude it again** on its page sets the priority back to 0 (`StudyRepository.unprioritise`). Ignored words show in topic lists with their tag. The topic list's **Add 5 to study** button leaves out both kinds.
+When the learner doesn't study the other region (`Settings.excludes`), its words still show in Browse and in a topic's word list, which reads every region. They carry an Excluded tag, and `EntryRow.priority` tells an included word apart. Including one gives it a priority. **Exclude it again** on its page sets the priority back to 0 (`StudyRepository.unprioritise`). Ignored words show in topic lists with their tag. The topic list's **Add 5 to my cards** button leaves out both kinds.
 
 A lesson's key phrases are cards too, and so are the right examples of each Common mistake. They are entries of type `Sentence` in `sentences.json`, built by `tools/build_sentences.py`. The first tag is the lesson's ID, or `mistake:` and the mistake's ID. These cards never come up as new cards on their own.
 

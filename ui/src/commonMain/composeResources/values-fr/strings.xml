@@ -652,7 +652,7 @@
     <string name="triage_learn">À apprendre</string>
     <string name="triage_unsure">À vérifier</string>
     <string name="triage_done_title">Tout est trié</string>
-    <string name="triage_done_body">Les mots à apprendre passent en premier dans vos nouvelles cartes. Ceux à vérifier reviennent d’ici trois jours, ceux que vous connaissez tous les quelques mois, et ceux à ne plus afficher jamais. Vous pouvez annuler même après avoir fermé cet écran.</string>
+    <string name="triage_done_body">Les mots à apprendre passent en premier dans vos nouvelles cartes. Ceux à vérifier reviennent d’ici trois jours, et ceux que vous connaissez tous les quelques mois. Ceux que vous avez choisi de ne plus afficher ne reviennent pas. Vous pouvez annuler même après avoir fermé cet écran.</string>
     <string name="settings_start_level">Votre niveau</string>
     <string name="settings_triage_summary">Trier les mots sous votre niveau : à apprendre, à vérifier, je connais ou ne plus afficher</string>
     <string name="settings_pure_black">Noir pur en mode sombre</string>
@@ -935,7 +935,7 @@
     <string name="speed_normal">Normale</string>
     <string name="speed_relaxed">Posée</string>
     <string name="gender_title">Le ou la ?</string>
-    <string name="gender_today_body">Entraînez-vous au genre des noms en continu avec les exceptions, parcourez les terminaisons et ajoutez des mots à étudier.</string>
+    <string name="gender_today_body">Entraînez-vous au genre des noms aussi longtemps que vous voulez, parcourez les terminaisons et ajoutez des mots à vos cartes.</string>
     <string name="gender_mode_title">Mode d’entraînement</string>
     <string name="gender_mode_infinite">Noms en continu</string>
     <string name="gender_mode_infinite_help">Pratiquez sans limite, avec les exceptions courantes expliquées au verso</string>
@@ -1259,7 +1259,7 @@
     <string name="info_reading_title">Lecture</string>
     <string name="info_reading_body">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient la page où vous en êtes. Touchez un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
     <string name="info_easier_title">Mots plus faciles</string>
-    <string name="info_easier_body">Les mots sous votre niveau que vous n’avez pas encore triés. Triez-les un par un ou choisissez-les dans une liste. Ceux que vous connaissez ne reviennent plus, les autres passent en tête de vos nouvelles cartes. Vous pouvez aussi en glisser quelques-uns chaque jour dans vos nouvelles cartes.</string>
+    <string name="info_easier_body">Les mots sous votre niveau que vous n’avez pas encore triés. Triez-les un par un ou choisissez-les dans une liste. Ceux que vous connaissez ne reviennent que tous les quelques mois, les autres passent en tête de vos nouvelles cartes. Vous pouvez aussi en glisser quelques-uns chaque jour dans vos nouvelles cartes.</string>
     <string name="info_mistakes_title">Erreurs fréquentes</string>
     <string name="info_mistakes_body">Les erreurs que font souvent les anglophones en français, chacune expliquée avec des exemples faux et corrigés, puis travaillée. Les leçons qui y touchent renvoient vers elles et, quand c’est utile, « Pour s’entraîner » ouvre la conjugaison aux temps concernés ou « Le ou la ? ».</string>
     <string name="info_gender_title">Le ou la ?</string>

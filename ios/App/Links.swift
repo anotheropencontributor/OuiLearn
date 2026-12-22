@@ -18,19 +18,19 @@ import UserNotifications
 enum Links {
     /** Follows `ouilearn://today`, `ouilearn://study`, `ouilearn://gender` or `ouilearn://lookup?q=chat`, or takes in a backup file. */
     static func open(_ url: URL) {
-        let pages = OuiLearnApp.shared.pages
         if url.isFileURL {
-            pages.openBackup(path: url.path)
+            OuiLearnApp.shared.whenOpen { OuiLearnApp.shared.pages.openBackup(path: url.path) }
         } else if url.scheme == "ouilearn", let place = url.host {
             let text = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "q" }?.value
-            pages.follow(place: place, text: text)
+            OuiLearnApp.shared.whenOpen { OuiLearnApp.shared.pages.follow(place: place, text: text) }
         }
     }
 
     /** Does an action from under the app's icon, whose type is the place it opens. */
     @discardableResult
     static func run(_ action: UIApplicationShortcutItem) -> Bool {
-        OuiLearnApp.shared.pages.follow(place: action.type, text: nil)
+        let place = action.type
+        OuiLearnApp.shared.whenOpen { OuiLearnApp.shared.pages.follow(place: place, text: nil) }
         return true
     }
 }

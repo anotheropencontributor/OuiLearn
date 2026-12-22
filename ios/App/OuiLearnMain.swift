@@ -27,7 +27,9 @@ struct OuiLearnMain: App {
         OuiLearnApp.shared.start(cipher: CryptoKitCipher())
         OuiLearnApp.shared.whenWidgetChanges { WidgetCenter.shared.reloadAllTimelines() }
         #if DEBUG
-        if CommandLine.arguments.contains("-screenshots") { OuiLearnApp.shared.pages.skipSetupForScreenshots() }
+        if CommandLine.arguments.contains("-screenshots") {
+            OuiLearnApp.shared.whenOpen { OuiLearnApp.shared.pages.skipSetupForScreenshots() }
+        }
         #endif
         // Made on first use, which comes after the lines above.
         _shell = StateObject(wrappedValue: Shell())

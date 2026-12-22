@@ -65,8 +65,11 @@ final class PageItem: ObservableObject, Hashable {
  * pages through [PageHost]; SwiftUI's stacks change these lists when the learner goes back.
  */
 final class Shell: NSObject, ObservableObject, PageHost {
-    let pages = OuiLearnApp.shared.pages
+    /** There once [opened] is true. */
+    private(set) lazy var pages = OuiLearnApp.shared.pages
 
+    /** Whether the learner's data is open. It isn't while the device is too full for that. */
+    @Published private(set) var opened = false
     @Published private(set) var ready = false
     @Published private(set) var onboarded = false
     @Published var tab = 0
@@ -86,6 +89,11 @@ final class Shell: NSObject, ObservableObject, PageHost {
 
     override init() {
         super.init()
+        OuiLearnApp.shared.whenOpen { [weak self] in self?.attach() }
+    }
+
+    private func attach() {
+        opened = true
         pages.attach(host: self)
         pages.whenThemeChanges { Look.show($0.int32Value) }
         loadLabels()

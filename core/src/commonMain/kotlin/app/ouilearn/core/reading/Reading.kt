@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import kotlinx.serialization.json.Json
 
 @Serializable
@@ -112,6 +113,8 @@ data class ReadingText(
     val topics: List<String> = emptyList(),
     /** Two or three questions to check the text was understood, answered after reading it. */
     val questions: List<ReadingQuestion> = emptyList(),
+    /** Set for a text the learner added, which is never in the app's own file: see [OwnText.asReading]. */
+    @Transient val own: OwnText? = null,
 ) {
     /** Counted once: the library reads it for every row it draws and sorts by it. */
     val wordCount: Int by lazy { paragraphs.sumOf { it.wordCount } }

@@ -97,7 +97,7 @@ class StoredNamesTest {
     /** Free notes and their links keep these names in the database and in backups. */
     @Test
     fun notes() {
-        assertEquals(listOf("Written", "Kept", "Pasted"), NoteKind.entries.map { it.name })
+        assertEquals(listOf("Written", "Kept", "Pasted", "Text"), NoteKind.entries.map { it.name })
         assertEquals(listOf("Lesson", "Reading", "Situation", "Mistake", "Entry", "Tense"), NoteLinkKind.entries.map { it.name })
         assertEquals("note-", FREE_NOTE_PREFIX)
         assertEquals("note-kept-b82c8d2e45a985d8574186eab0843a0a", keptNoteId(NoteLinkKind.Lesson, "a1-cafe", "Un café, s’il vous plaît."))

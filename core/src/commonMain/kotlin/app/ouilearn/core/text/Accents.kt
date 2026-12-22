@@ -109,4 +109,4 @@ private fun isChanged(c: Char): Boolean = when {
 /** Marks keyboards type for an apostrophe: the curly one, the left quote, the modifier letter, primes and the accents typed alone. */
 private const val APOSTROPHE_LIKE = "’‘ʼʹ′`´"
 
-private val LIGATURES: Map<Char, String> = mapOf('ﬀ' to "ff", 'ﬁ' to "fi", 'ﬂ' to "fl", 'ﬃ' to "ffi", 'ﬄ' to "ffl")
+internal val LIGATURES: Map<Char, String> = mapOf('ﬀ' to "ff", 'ﬁ' to "fi", 'ﬂ' to "fl", 'ﬃ' to "ffi", 'ﬄ' to "ffl")

@@ -134,6 +134,12 @@ class RoutineCodeTest {
         assertEquals(SharedRoutine.None, RoutineCode.read("bonjour"))
         assertEquals(SharedRoutine.None, RoutineCode.read("My OuiLearn routine: verbs every day"))
         assertEquals(SharedRoutine.Newer, RoutineCode.read("OuiLearn-routine:2:abc:end"))
+        // A later form can have colons and spaces in it, no end, or more letters than this one ever has.
+        for (later in listOf("OuiLearn-routine:2:\nname | Week 3: the past\n:end", "OuiLearn-routine:2:\nname | Week 3", "OuiLearn-routine:12:${"x".repeat(9_000)}", "> OuiLearn-routine:3: a.b:c")) {
+            assertEquals(SharedRoutine.Newer, RoutineCode.read(later), later)
+            assertEquals(SharedRoutine.Newer, RoutineCode.read(RoutineCode.find(later)!!), later)
+        }
+        assertEquals(SharedRoutine.Damaged, RoutineCode.read("OuiLearn-routine:1"))
         assertFalse(RoutineCode.isIn("the end"))
         assertTrue(RoutineCode.isIn("> OuiLearn-routine:1:abc"))
     }

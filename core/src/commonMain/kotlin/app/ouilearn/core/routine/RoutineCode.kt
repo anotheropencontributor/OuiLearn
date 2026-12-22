@@ -96,7 +96,10 @@ object RoutineCode {
 
     fun read(text: String): SharedRoutine {
         val plain = plain(text)
-        return best(plain)?.second ?: if (BEGINS.containsMatchIn(plain)) SharedRoutine.Damaged else SharedRoutine.None
+        best(plain)?.let { return it.second }
+        // Only the first form is known to be one word of letters and digits with an end.
+        val form = BEGINS.find(plain)?.groupValues?.get(1) ?: return SharedRoutine.None
+        return if (form == FORM) SharedRoutine.Damaged else SharedRoutine.Newer
     }
 
     /**
@@ -156,7 +159,7 @@ object RoutineCode {
 
     /** [START] as [plain] leaves it. */
     private val PLAIN_START = START.replace("-", "")
-    private val BEGINS = Regex("$PLAIN_START\\d")
+    private val BEGINS = Regex("$PLAIN_START(\\d+)")
     private val WHOLE = Regex("$PLAIN_START(\\d+):([0-9A-Za-z]+)$END")
     private val LINK = Regex("""://|\bwww\.""", RegexOption.IGNORE_CASE)
 

@@ -33,6 +33,9 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 import kotlin.concurrent.thread
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -313,6 +316,14 @@ class DeviceBackupTest {
         }
     }
 
+    /** Hands [backup] to the agent as Android does. Robolectric writes no bytes, so [written] of them are written here. */
+    private fun restoreDatabase(backup: File, written: Int) {
+        ParcelFileDescriptor.open(backup, ParcelFileDescriptor.MODE_READ_ONLY).use {
+            agent.onRestoreFile(it, backup.length(), file, BackupAgent.TYPE_FILE, 384L, 1_000L)
+        }
+        packed.incoming(file)!!.writeBytes(backup.readBytes().copyOf(written))
+    }
+
     /**
      * Android clears the app's data before a restore only for an app without an agent of its own. The
      * log left beside the old database must not be read into the restored one.
@@ -329,13 +340,59 @@ class DeviceBackupTest {
             listOf("", "-wal").forEach { File(file.path + it).copyTo(File(context.cacheDir, "old.db$it")) }
         }
         listOf("", "-wal").forEach { File(context.cacheDir, "old.db$it").copyTo(File(file.path + it), overwrite = true) }
-        ParcelFileDescriptor.open(backup, ParcelFileDescriptor.MODE_READ_ONLY).use {
-            agent.onRestoreFile(it, backup.length(), file, BackupAgent.TYPE_FILE, 384L, 1_000L)
+        restoreDatabase(backup, backup.length().toInt())
+        agent.onRestoreFinished()
+        assertEquals(listOf(OuiDatabase.NAME), file.parentFile!!.list()!!.toList())
+        assertEquals(before, contents())
+    }
+
+    /** The app can be running, and open the database once more while half of the restored one is written. */
+    @Test
+    fun anAppThatReadsDuringARestoreDoesNotLoseIt() {
+        withDatabase { it.study(1, 3_000) }
+        val before = contents()
+        val backup = File(context.cacheDir, "backup.db")
+        file.copyTo(backup)
+        removeDatabase()
+        withDatabase { db ->
+            db.study(1, 40)
+            restoreDatabase(backup, backup.length().toInt() / 2)
+            // As many readers at once as make SQLite open more connections.
+            val read = runBlocking { (1..8).map { async(Dispatchers.IO) { db.reviews().all().size } }.awaitAll() }
+            assertEquals(List(8) { 40 }, read)
+            restoreDatabase(backup, backup.length().toInt())
+            agent.onRestoreFinished()
         }
-        // Robolectric writes no bytes there, as Android would.
-        backup.copyTo(file, overwrite = true)
+        assertEquals(before, contents())
+    }
+
+    /** When there is no room for the restored database, Android goes on without it. */
+    @Test
+    fun aRestoreThatCouldNotWriteTheDatabaseKeepsTheOldOne() {
+        withDatabase { it.study(1, 300) }
+        val before = contents()
+        File(packed.incoming(file)!!.path + "-wal").writeText("half a log")
         agent.onRestoreFinished()
         assertEquals(before, contents())
+    }
+
+    /** Android drops a file whose path isn't written the way it writes the folders in the backup rules. */
+    @Test
+    fun aRestoreWritesInTheFolderAsAndroidNamesIt() {
+        val named = File(file.parentFile!!.path + "/../databases/" + OuiDatabase.NAME)
+        assertEquals(named.parent, packed.incoming(named)!!.parent)
+        assertEquals(packed.incoming(file)!!.canonicalFile, packed.incoming(named)!!.canonicalFile)
+        assertNull(packed.incoming(packed.archive))
+    }
+
+    /** One that was cut short is thrown away. */
+    @Test
+    fun theNextStartDeletesAHalfRestoredDatabase() {
+        withDatabase { it.study(1, 300) }
+        val before = contents()
+        packed.incoming(file)!!.writeText("half a database")
+        assertEquals(before, contents())
+        assertFalse(packed.incoming(file)!!.exists())
     }
 
     /** A backup that Android stopped halfway leaves its working copy, as large as the database. */

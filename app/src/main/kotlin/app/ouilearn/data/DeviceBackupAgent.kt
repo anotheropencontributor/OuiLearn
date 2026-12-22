@@ -29,7 +29,6 @@ import java.io.File
 class DeviceBackupAgent : BackupAgent() {
     private val packed by lazy { PackedDatabase(this) }
     private var archiveRestored = false
-    private var databaseCleared = false
 
     override fun onFullBackup(data: FullBackupDataOutput) {
         packed.archive.delete()
@@ -46,18 +45,14 @@ class DeviceBackupAgent : BackupAgent() {
         if (fits(quota)) null else packed.pack()?.let { filesBesidesDatabase() + it }
 
     override fun onRestoreFile(data: ParcelFileDescriptor, size: Long, destination: File, type: Int, mode: Long, mtime: Long) {
-        // Android clears an app's data before a restore only when the app has no agent. The log of the
-        // database that is there would be read into the restored one, and an app that is still running
-        // would go on writing to it.
-        if (!databaseCleared && packed.isPartOfDatabase(destination)) {
-            packed.deleteDatabase()
-            databaseCleared = true
-        }
-        super.onRestoreFile(data, size, destination, type, mode, mtime)
+        // Android clears an app's data and closes it before a restore only when the app has no agent. An
+        // app that is still running would read the half-written database and delete it as damaged.
+        super.onRestoreFile(data, size, packed.incoming(destination) ?: destination, type, mode, mtime)
         if (destination.canonicalFile == packed.archive.canonicalFile) archiveRestored = true
     }
 
     override fun onRestoreFinished() {
+        packed.putInPlace()
         if (archiveRestored) packed.restore()
     }
 

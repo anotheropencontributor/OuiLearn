@@ -52,6 +52,9 @@ class PackedDatabase(context: Context) {
     /** The database the app used until a late restore was unpacked. [addEarlierProgress] takes it in. */
     private val earlier: File = context.getDatabasePath(EARLIER)
 
+    /** The database as a restore writes it, until all of it is there. */
+    private val incoming: File = context.getDatabasePath("incoming.db")
+
     /** Writes [archive] from the database as it is now, or returns null if that can't be done. */
     fun pack(): File? = try {
         inWorkFolder { copy ->
@@ -100,12 +103,29 @@ class PackedDatabase(context: Context) {
 
     private fun state() = listOf("", WAL, JOURNAL).map { File(database.path + it) }.map { it.length() to it.lastModified() }
 
-    /** Whether [file] is the database or one of the files SQLite keeps beside it. */
-    fun isPartOfDatabase(file: File): Boolean = files().any { it.canonicalFile == file.canonicalFile }
+    /**
+     * Where a restore writes [file] until it is finished, when that is the database or a file SQLite
+     * keeps beside it, and null for any other file. It is in the same folder, which the backup rules
+     * include. The folder is written as in [file]: Android compares the text of the path with its rules,
+     * drops a file that doesn't match, and has more than one path to the app's data.
+     */
+    fun incoming(file: File): File? =
+        SUFFIXES.firstOrNull { File(database.path + it).canonicalFile == file.canonicalFile }?.let { file.resolveSibling(incoming.name + it) }
 
-    fun deleteDatabase() = files().forEach { it.delete() }
+    /** Puts the database a restore has written in the place of the one that is there. Without one, that one stays. */
+    fun putInPlace() {
+        if (incoming.exists()) {
+            // The old log would be read into the restored database.
+            for (suffix in SUFFIXES - "") File(database.path + suffix).delete()
+            // The index of the log isn't moved: SQLite makes it again.
+            val moved = listOf("", WAL, JOURNAL).filter { File(incoming.path + it).exists() }
+                .all { File(incoming.path + it).renameTo(File(database.path + it)) }
+            if (!moved) Log.e(TAG, "Could not move the restored database into place")
+        }
+        deleteIncoming()
+    }
 
-    private fun files() = listOf("", WAL, SHARED, JOURNAL).map { File(database.path + it) }
+    private fun deleteIncoming() = SUFFIXES.forEach { File(incoming.path + it).delete() }
 
     /** Takes in the [archive] a restore has just written, in place of any database there. */
     fun restore() {
@@ -114,10 +134,11 @@ class PackedDatabase(context: Context) {
 
     /**
      * Run before the database is opened: finishes a restore that couldn't be finished when Android
-     * made it, on a full disk say, and deletes what a backup that was cut short left behind.
+     * made it, on a full disk say, and deletes what a backup or a restore that was cut short left behind.
      */
     fun beforeOpening() {
         if (work.exists()) work.deleteRecursively()
+        deleteIncoming()
         // A backup makes an archive only from a database, so without one it came from a restore.
         if (archive.exists() && (database.exists() || !archive.renameTo(restored))) archive.delete()
         if (restored.exists()) unpack(late = true)
@@ -199,6 +220,7 @@ class PackedDatabase(context: Context) {
         private const val WAL = "-wal"
         private const val SHARED = "-shm"
         private const val JOURNAL = "-journal"
+        private val SUFFIXES = listOf("", WAL, SHARED, JOURNAL)
         private const val TAG = "OuiLearn"
     }
 }

@@ -16,9 +16,8 @@ sticks. The last review stands on a pale circle: that's the word you now know.
     python3 tools/make_icon.py --trace    (prints MONOCHROME for the current line; needs shapely)
 
 Writes the adaptive icon's layers (background, foreground, monochrome) for each icon a learner can
-pick in Settings, and an SVG of the default icon for the store listing. The store PNG
-(fastlane/metadata/android/en-US/images/icon.png, 512×512) is that SVG rendered in a browser; see
-MAINTAINING.md.
+pick in Settings, and an SVG of the default icon for the store listing. make_desktop_icons.py renders
+that SVG to the store PNG (fastlane/metadata/android/en-US/images/icon.png, 512×512).
 
 Each icon's colours are Android colour resources in app/src/main/res/values/colors.xml, so the
 wallpaper icon can take the system's colours on Android 12 and later (values-v31/colors.xml).

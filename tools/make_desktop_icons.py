@@ -8,7 +8,8 @@
 # Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
 # the GPL allows.
 
-"""Draws the desktop app's icons from the phone icon's shapes in make_icon.py.
+"""Draws the desktop app's and the iPhone's icons from the phone icon's shapes in make_icon.py, and renders
+the store icon.
 
     python3 tools/make_desktop_icons.py
 
@@ -29,6 +30,8 @@ ios/App/Assets.xcassets/AppIcon.appiconset. Beside it go the two other appearanc
 the bubble alone on a clear ground for dark Home Screens, where iOS puts its own dark behind it, and
 a grey one for tinted Home Screens, which iOS colours by how light each part is. The icon a learner
 can pick in Settings, Original, gets the same three in AppIconOriginal.appiconset.
+
+The store icon, icon.png (512 px) beside that SVG, is the SVG rendered as it is.
 """
 import io
 import json
@@ -45,6 +48,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PACKAGING = ROOT / "desktop/packaging"
 SOURCES = PACKAGING / "icons"
 RESOURCES = ROOT / "desktop/src/jvmMain/resources"
+STORE_ICON = ROOT / "fastlane/metadata/android/en-US/images/icon.svg"
 # Kept the same as TRAY_SIZES in desktop/src/jvmMain/kotlin/app/ouilearn/desktop/DesktopTray.kt.
 TRAY_SIZES = (16, 20, 22, 24, 32, 40, 44, 48, 64)
 
@@ -194,6 +198,7 @@ def main():
         bubble(size).save(RESOURCES / "tray" / f"ouilearn-{size}.png")
 
     ios_icons()
+    render(STORE_ICON, 512).convert("RGB").save(STORE_ICON.with_suffix(".png"))
 
 
 if __name__ == "__main__":

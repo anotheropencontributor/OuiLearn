@@ -32,6 +32,12 @@ class StoredNamesTest {
     fun readingPositionsKeys() = assertEquals(listOf("positions", "days"), listOf(ReadingPositions.KEY, ReadingPositions.KEY_DAYS))
 
     @Test
+    fun lastActivityKeys() = assertEquals(
+        listOf("chosen_kind", "chosen_target", "chosen_day"),
+        listOf(LastActivityStore.KEY_CHOSEN_KIND, LastActivityStore.KEY_CHOSEN_TARGET, LastActivityStore.KEY_CHOSEN_DAY),
+    )
+
+    @Test
     fun directions() {
         assertEquals(listOf("Recognition", "Production", "Listening"), Direction.entries.map { it.name })
         assertEquals(listOf("fr_en", "en_fr", "audio_fr"), Direction.entries.map { it.key })

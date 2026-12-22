@@ -119,6 +119,16 @@ data class Settings(
     val keyHints: Boolean = true,
     /** The names of the tabs down the side of a wide screen grow and shrink with [uiTextScale]; off, they keep the device's text size. */
     val tabsFollowTextSize: Boolean = true,
+    /**
+     * The tiles on Today, by [TodayTile][app.ouilearn.core.today.TodayTile] name in the order they stand.
+     * Empty until the learner changes one, and then the level decides.
+     */
+    val todayTiles: List<String> = emptyList(),
+    /**
+     * Whether Today may start with the page for the first days. False for someone who set the app up
+     * before that page existed, whatever they have done since.
+     */
+    val firstDays: Boolean = true,
     /** On a wide screen, the overview beside a study card is folded down to the day's goal. Set by the arrow on it; Settings has no row for it. */
     val studyOverviewFolded: Boolean = false,
     /** A dashed underline under words at or above the learner's level, in lessons, reading and situations. */
@@ -238,6 +248,12 @@ data class Settings(
             reminderTimes = cleanTimes,
             // A topic can only come first while it is focused.
             firstTopics = firstTopics.intersect(topics),
+            todayTiles = todayTiles.map { it.trim() }.filter { it.isNotEmpty() && ',' !in it }.distinct().take(MOST_TILES),
         )
+    }
+
+    private companion object {
+        /** More than there are tiles, with room for those of a newer version. */
+        const val MOST_TILES = 40
     }
 }

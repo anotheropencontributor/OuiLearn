@@ -148,6 +148,32 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         }
     }
 
+    /**
+     * How long the learner takes over a card, from the answers of the [PACE_DAYS] days before today, or
+     * null while there are too few days of them. It stays the same all day, so Today's guess doesn't jump about.
+     */
+    fun pace(): Flow<CardPace?> = withDay { s, now ->
+        val day = StudyDay(s.dayStartHour)
+        val today = day.date(now)
+        flow { emit(CardPace.of(db.reviews().answerTimes(day.startOf(today.minus(PACE_DAYS, DateTimeUnit.DAY)), day.startOf(today)), day)) }
+    }.distinctUntilChanged()
+
+    /** The cards of tomorrow as they stand now: those to review, and a day's new ones while any are left ([WidgetDays.later]). */
+    fun cardsTomorrow(): Flow<Int> = withDay { s, now ->
+        val day = StudyDay(s.dayStartHour)
+        val from = day.end(now)
+        combine(
+            study.observeDue(s, from),
+            db.cards().observeFreshCount(StudyScope(s), from, limit = s.newPerDay.coerceAtLeast(0)),
+        ) { due, fresh -> due.count + if (due.behind) 0 else fresh }
+    }.distinctUntilChanged()
+
+    /** How many study days before today have a review. */
+    fun daysStudiedBefore(): Flow<Int> = withDay { s, now ->
+        val today = StudyDay(s.dayStartHour).date(now)
+        flow { emit(studiedDays().count { it < today }) }
+    }.distinctUntilChanged()
+
     fun overview(): Flow<Overview> = withDay { s, now ->
         val day = StudyDay(s.dayStartHour)
         val today = day.date(now)
@@ -332,6 +358,7 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         const val CALENDAR_WEEKS = 18
         const val HARD_WORDS = 8
         const val RECENT_DAYS = 7
+        const val PACE_DAYS = 30
         private const val DAY_CHECK_MS = 60_000L
     }
 }

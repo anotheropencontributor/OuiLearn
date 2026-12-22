@@ -18,9 +18,15 @@ import app.ouilearn.core.deck.Level
  * different things.
  */
 object NextStep {
+    /** From this level, a text comes up more often than a lesson. */
+    private val MORE_TEXTS_FROM = Level.B2
+
     /** The lesson that fits the learner best, or null once every lesson is done. */
     fun lesson(lessons: List<Lesson>, learner: Level, done: Set<String>, startedShare: (Lesson) -> Float): Lesson? =
         Lessons.suggest(lessons, learner, done, startedShare, limit = 1).firstOrNull()
+
+    /** Whether Today suggests a text rather than a lesson on the study day numbered [day]: one day in three, or two from B2. */
+    fun textDay(learner: Level, day: Long): Boolean = if (learner >= MORE_TEXTS_FROM) day.mod(3) != 0 else day.mod(3) == 0
 
     /**
      * The lesson whose grammar or phrases to practise: the last one [finished] (when, by lesson id)

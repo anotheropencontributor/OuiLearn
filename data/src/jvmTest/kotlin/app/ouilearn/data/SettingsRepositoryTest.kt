@@ -144,6 +144,8 @@ class SettingsRepositoryTest {
             hideTabsOnScroll = false,
             smallTabs = true,
             trainerResults = mapOf(Trainer.Conjugation to TrainerResult(8, 10, 20444)),
+            todayTiles = listOf("Topics", "Gender"),
+            firstDays = false,
             keyHints = false,
             tabsFollowTextSize = false,
             studyOverviewFolded = true,
@@ -216,6 +218,7 @@ class SettingsRepositoryTest {
         assertEquals(true, read.onboarded)
         // A backup from before the setting is from someone who studied without it.
         assertEquals(false, read.genderWhenTyping)
+        assertEquals(false, read.firstDays)
         settings.reset()
     }
 

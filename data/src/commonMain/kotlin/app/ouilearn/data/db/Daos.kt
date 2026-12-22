@@ -102,6 +102,10 @@ interface EntryDao {
     )
     suspend fun phrases(types: List<String>, terms: List<String>): List<EntryEntity>
 
+    /** The levels that have a card of [types] in the hand-written decks. */
+    @Query("SELECT DISTINCT level FROM entries WHERE custom = 0 AND deck != 'frequency' AND type IN (:types)")
+    suspend fun levelsOf(types: List<String>): List<String>
+
     /** Adjectives with a feminine of their own (petit, petite), which a noun spelled the same may share. */
     @Query("SELECT DISTINCT term FROM entries WHERE type = 'Word' AND gender IS NULL AND json LIKE '%\"feminine\":%'")
     suspend fun variableAdjectiveTerms(): List<String>
@@ -782,6 +786,15 @@ interface ReviewDao {
         """
     )
     suspend fun quarterHoursSince(since: Long): List<DayCount>
+
+    /** How long each answer from [since] up to, but not at, [until] took, in the order they were given. */
+    @Query(
+        """
+        SELECT entryId, direction, reviewedAt, stateBefore, durationMs FROM reviews
+        WHERE reviewedAt >= :since AND reviewedAt < :until ORDER BY reviewedAt
+        """
+    )
+    suspend fun answerTimes(since: Long, until: Long): List<AnswerTime>
 
     /** The words answered from [since] up to, but not at, [until], by each topic they are in, among [topics]. */
     @Query(

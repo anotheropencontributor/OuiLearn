@@ -581,7 +581,7 @@ class BackupManagerTest {
             // 1.2.0
             "strict_accents_search", "declined_offers",
             // 2.0.0
-            "small_tabs", "trainer_results",
+            "small_tabs", "trainer_results", "today_tiles", "first_days",
         )
         assertEquals(names, settings.export().keys)
         assertTrue(SettingsRepository.RETIRED.none { it in names })

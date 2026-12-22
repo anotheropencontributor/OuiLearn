@@ -58,4 +58,12 @@ class NextStepTest {
     fun anUnknownTenseIsNothingToPractise() {
         assertNull(NextStep.practice(listOf(lesson("new", practice = Practice(tenses = listOf("Unheard")))), mapOf("new" to 1)))
     }
+
+    @Test
+    fun fromB2ATextComesUpMoreOftenThanALesson() {
+        fun texts(level: Level) = (0L until 30L).count { NextStep.textDay(level, it) }
+        assertEquals(listOf(10, 10, 10, 20, 20, 20), Level.entries.map(::texts))
+        // A clock set before 1970 has days below zero.
+        assertEquals(10, (-30L until 0L).count { NextStep.textDay(Level.A1, it) })
+    }
 }

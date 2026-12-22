@@ -154,6 +154,12 @@ class TrainerWords internal constructor(
         }
     }
 
+    /** The levels the phrase trainer for [kind] has something at, without reading what. */
+    suspend fun phraseLevels(kind: PhraseKind): Set<Level> {
+        val found = withContext(Dispatchers.IO) { db.entries().levelsOf(kind.types.map { it.name }) }
+        return Level.entries.filterTo(LinkedHashSet()) { it.name in found }
+    }
+
     /**
      * The entries listed under at least one situation in Say it, about one in fifty. Only those are
      * decoded, off the main thread.

@@ -28,6 +28,7 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.today.TodayTile
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.serialization.KSerializer
@@ -99,6 +100,13 @@ class StoredNamesTest {
         assertEquals(listOf("Lesson", "Reading", "Situation", "Mistake", "Entry", "Tense"), NoteLinkKind.entries.map { it.name })
         assertEquals("note-", FREE_NOTE_PREFIX)
     }
+
+    /** The tiles on Today are kept by name in the settings and in backups. */
+    @Test
+    fun todayTiles() = assertEquals(
+        listOf("Gender", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Mistakes", "EasierWords", "Topics"),
+        TodayTile.entries.map { it.name },
+    )
 
     /** Long-term goals are kept by name in the routine setting and in backups. */
     @Test

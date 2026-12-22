@@ -144,6 +144,9 @@ data class MarkRow(val id: String, val term: String, val gloss: String, val leve
 
 data class TopicCount(val topic: String, val total: Int, val started: Int)
 
+/** How long an answer to a card took, and the state the card was in before it. */
+data class AnswerTime(val entryId: String, val direction: Direction, val reviewedAt: Long, val stateBefore: String, val durationMs: Long)
+
 /** How many [words] of [topic] were answered. */
 data class TopicWords(val topic: String, val words: Int)
 

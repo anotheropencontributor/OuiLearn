@@ -16,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -47,6 +48,18 @@ class ProgressWriterTest {
         writer.retry()
         assertEquals(mapOf("gender" to 2), disk)
         assertTrue(writer.unsaved.value)
+    }
+
+    /** Out of memory, say. On the desktop the app stays open after one. */
+    @Test
+    fun anErrorInOneStoreDoesNotStopTheOthers() = runBlocking {
+        var failing = true
+        writer.write("lessons") { if (failing) throw OutOfMemoryError("test") else disk["lessons"] = 1 }
+        save("gender") { 2 }
+        assertFalse(withTimeout(5_000) { writer.retry() })
+        failing = false
+        assertTrue(withTimeout(5_000) { writer.retry() })
+        assertEquals(mapOf("gender" to 2, "lessons" to 1), disk)
     }
 
     @Test

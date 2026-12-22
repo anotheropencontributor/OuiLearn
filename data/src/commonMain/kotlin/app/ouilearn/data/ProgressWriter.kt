@@ -66,7 +66,7 @@ class ProgressWriter(scope: CoroutineScope) : Saver {
     private val held = ArrayDeque<Change<*>>()
 
     /** Why the last failed save failed. */
-    private var problem: Exception? = null
+    private var problem: Throwable? = null
 
     private val _unsaved = MutableStateFlow(false)
 
@@ -97,7 +97,7 @@ class ProgressWriter(scope: CoroutineScope) : Saver {
         }
     }
 
-    private class Exclusive(val replacesAll: Boolean, val run: suspend () -> Boolean, val refuse: (Exception) -> Unit) : Request
+    private class Exclusive(val replacesAll: Boolean, val run: suspend () -> Boolean, val refuse: (Throwable) -> Unit) : Request
 
     private class Retry(val saved: CompletableDeferred<Boolean>) : Request
 
@@ -147,7 +147,7 @@ class ProgressWriter(scope: CoroutineScope) : Saver {
         try {
             block()
             failed.remove(store)
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             failed[store] = block
             problem = e
         }

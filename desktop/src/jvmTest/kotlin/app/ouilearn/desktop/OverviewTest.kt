@@ -21,6 +21,7 @@ import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -36,7 +37,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.data.StudyDirections
 import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.Launch
 import java.nio.file.Files
 import java.util.Locale
 import kotlin.test.Test
@@ -364,6 +367,22 @@ class OverviewTest {
             runBlocking { app.container.settings.update { it.copy(uiTextScale = 1.4f) } }
             waitForIdle()
             assertEquals(usual, scrollWidths().last(), 0.5f)
+        }
+    }
+
+    /** On a phone on its side the question can take the whole page, and the answer opened below its edge. */
+    @Test
+    fun aCardsAnswerComesIntoViewOnAShortWindow() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(directions = StudyDirections.EnglishToFrench, uiTextScale = 1.4f) } }
+        runDesktopComposeUiTest(width = 740, height = 360) {
+            setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
+            click(answer, substring = true)
+            val listen = hasContentDescription("Listen") and hasClickAction()
+            waitUntil(timeoutMillis = 10_000) { onAllNodes(listen).fetchSemanticsNodes().isNotEmpty() }
+            waitForIdle()
+            // The button stands beside the French word.
+            onAllNodes(listen).onFirst().assertIsDisplayed()
+            assertTrue(onAllNodes(listen).onFirst().fetchSemanticsNode().boundsInRoot.height >= 24f)
         }
     }
 

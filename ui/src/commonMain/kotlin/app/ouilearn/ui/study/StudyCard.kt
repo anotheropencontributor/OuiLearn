@@ -64,6 +64,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -79,6 +80,8 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -169,6 +172,7 @@ import app.ouilearn.ui.res.study_sounds_like
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.screenSpring
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -311,11 +315,21 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                     TypedAnswer(state, vm)
                 }
 
+                var answerAt by remember { mutableFloatStateOf(0f) }
                 AnimatedVisibility(
                     visible = state.revealed,
+                    modifier = Modifier.onPlaced { answerAt = it.positionInParent().y },
                     enter = if (animate) fadeIn(motion.defaultEffectsSpec()) + expandVertically(screenSpring(speed, IntSize.VisibilityThreshold)) else EnterTransition.None,
                     exit = ExitTransition.None,
                 ) {
+                    // A long question fills a phone on its side, or any phone with large text, and its
+                    // answer would open below the edge of the page.
+                    val head = with(LocalDensity.current) { ANSWER_HEAD.toPx() }
+                    LaunchedEffect(transition.isRunning) {
+                        val least = (answerAt + head - scroll.viewportSize).roundToInt()
+                        if (transition.isRunning || scroll.value >= least) return@LaunchedEffect
+                        if (animate) scroll.animateScrollTo(least) else scroll.scrollTo(least)
+                    }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         state.answer?.let {
                             val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry) else it.matched
@@ -392,6 +406,9 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
 private const val CARD_LEAD = 0.2f
 
 private val CARD_LEAD_MOST = 180.dp
+
+/** How much of a card's answer is in view as soon as it opens: the word, below what a typed answer was. */
+private val ANSWER_HEAD = 120.dp
 
 /**
  * The room above a card's word. A card with only its question stands down the page, where the eyes

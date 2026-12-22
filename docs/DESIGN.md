@@ -263,7 +263,7 @@ Setup asks only what the first word needs, then teaches it:
 
 A first word says more about how the app works than a page about it would, and it leaves the learner with something done. **Skip** is on every page until then. It opens Today with what was chosen so far and defaults for the rest: a beginner's level and a steady pace, with no reminder. Nothing is saved before the first answer or **Skip**, so someone who closes the app halfway starts again from the first page. Everything setup asks can be changed in Settings, and what it doesn't ask is there too: topics, what goes on the cards, answer style, sounds, and the look.
 
-A tour of six pages follows the tabs in order: Today (with how to grade), Learn, Browse and marking cards, Progress and the routine, and Settings. On the desktop, a seventh covers the keyboard and mouse. It opens from Settings, and every page has a Skip button. Each page names its tab and shows the tab's icon, so a learner sees which one it is about.
+A tour of six pages follows the tabs in order: Today (with how to grade), Learn, Browse and marking cards, Progress and the routine, and Settings. On the desktop, a seventh covers the keyboard and mouse. It shows once over Today when setup is done, also after **Skip**, so it never stands before the first word. Someone who restores a backup or comes from an earlier version knows the app and isn't shown it. It opens again from Settings, under **Help and about**. Every page but the last has a **Skip** button. Each page names its tab and shows the tab's icon, so a learner sees which one it is about.
 
 ### After an update that moves things
 

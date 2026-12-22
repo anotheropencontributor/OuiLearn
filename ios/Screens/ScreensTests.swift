@@ -58,6 +58,17 @@ final class ScreensTests: XCTestCase {
         XCTAssertTrue(button("Go to Today").waitForExistence(timeout: 20), "the pace follows the word")
         shoot("setup-pace")
         press("Go to Today")
+
+        for page in 1...8 {
+            let done = button("Get started")
+            XCTAssertTrue(done.exists || button("Next").waitForExistence(timeout: 20), "the tour follows setup")
+            shoot("tour\(page)")
+            if done.exists {
+                done.tap()
+                break
+            }
+            press("Next")
+        }
         sleep(2)
         shoot("after-setup")
     }

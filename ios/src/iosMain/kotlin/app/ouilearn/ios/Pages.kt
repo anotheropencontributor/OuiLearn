@@ -687,6 +687,9 @@ class Pages internal constructor(private val services: IosContainer) {
     /** It is open, so the tour waits. */
     private var movedShows by mutableStateOf(false)
 
+    /** Setup is on the page after the first word, when the app already counts as set up. The tour waits for it too. */
+    private var setupShows by mutableStateOf(false)
+
     /** Someone who knew the app before 2.0.0 reads once what has moved, when they come to Today themselves. */
     @Composable
     private fun MovedOnce(page: Page) {
@@ -729,7 +732,7 @@ class Pages internal constructor(private val services: IosContainer) {
     fun overlay(): UIViewController = ComposeUIViewController(configure = { opaque = false }) {
         Themed { settings ->
             RoutineCelebration()
-            val tour = settings.onboarded && settings.movedSeen && !movedShows && !settings.tutorialSeen
+            val tour = settings.onboarded && settings.movedSeen && !movedShows && !setupShows && !settings.tutorialSeen
             LaunchedEffect(tour, shortcutsShown) { onOverlayTouches?.invoke(tour || shortcutsShown) }
             if (shortcutsShown) ShortcutSheet(onDismiss = { shortcutsShown = false })
             if (tour) {
@@ -824,6 +827,12 @@ class Pages internal constructor(private val services: IosContainer) {
             DisposableEffect(Unit) {
                 movedShows = true
                 onDispose { movedShows = false }
+            }
+        }
+        if (page.route == OnboardingRoute) {
+            DisposableEffect(Unit) {
+                setupShows = true
+                onDispose { setupShows = false }
             }
         }
         val tabs = TabState(learnTab, { learnTab = it }, settingsResetTick, settingsFolder)

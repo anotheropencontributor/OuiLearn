@@ -108,7 +108,8 @@ fun MovedPage(
     val container = appContainer()
     LaunchedEffect(Unit) {
         try {
-            container.settings.record { it.copy(movedSeen = true) }
+            // Someone who never finished the tour before the update doesn't get it on top of this page.
+            container.settings.record { it.copy(movedSeen = true, tutorialSeen = true) }
         } catch (_: IOException) {
             // The device is full, say. The page then comes back at the next start.
         }

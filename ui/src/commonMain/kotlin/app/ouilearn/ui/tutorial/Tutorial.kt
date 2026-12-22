@@ -58,6 +58,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -110,6 +111,7 @@ import app.ouilearn.ui.res.nav_phrasebook
 import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.nav_settings
 import app.ouilearn.ui.res.nav_today
+import app.ouilearn.ui.res.setup_skip
 import app.ouilearn.ui.res.tour_counter
 import app.ouilearn.ui.res.tour_done
 import app.ouilearn.ui.res.tour_grading_body
@@ -194,7 +196,7 @@ internal fun tourText(body: String): AnnotatedString = buildAnnotatedString {
 }
 
 /**
- * A short tour of the tabs, opened from Settings. Every page can be skipped. Where
+ * A short tour of the tabs, shown once after setup and opened again from Settings. Every page can be skipped. Where
  * [tabAt] knows where a page's tab sits in the sidebar (in window coordinates), the card stands
  * beside it with a pointer, on the side away from the sidebar ([sidebarRight]); otherwise it is
  * docked near the bottom.
@@ -319,15 +321,15 @@ fun TutorialDialog(
                     Spacer(Modifier.heightIn(min = 12.dp))
                     Dots(page)
                     Spacer(Modifier.heightIn(min = 12.dp))
-                    // The left button gives way first, so Next never breaks mid-word in French or at large text sizes.
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                        val secondary = Modifier.weight(1f, fill = false).padding(end = 4.dp)
+                    // In large text the buttons don't always fit side by side, in French above all. Then Skip has a line of its own.
+                    FlowRow(Modifier.fillMaxWidth(), itemVerticalAlignment = Alignment.CenterVertically) {
                         if (page < pages.lastIndex) {
-                            TextButton(onClick = ::finish, modifier = secondary) { Text(stringResource(Res.string.tour_skip)) }
+                            val spoken = stringResource(Res.string.tour_skip)
+                            TextButton(onClick = ::finish, modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = spoken }) { Text(stringResource(Res.string.setup_skip)) }
                         } else if (page > 0) {
-                            TextButton(onClick = { page-- }, modifier = secondary) { Text(stringResource(Res.string.action_back)) }
+                            TextButton(onClick = { page-- }) { Text(stringResource(Res.string.action_back)) }
                         }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                             if (page > 0 && page < pages.lastIndex) {
                                 TextButton(onClick = { page-- }) { Text(stringResource(Res.string.action_back)) }
                                 Spacer(Modifier.width(4.dp))
@@ -362,14 +364,16 @@ fun TutorialDialog(
                         .padding(start = 16.dp, end = 16.dp, bottom = if (wide) 32.dp else 92.dp),
                     contentAlignment = Alignment.BottomCenter,
                 ) {
-                    card(Modifier.widthIn(max = TOUR_MAX_WIDTH).fillMaxWidth(), TOUR_TEXT_MAX)
+                    // Room for the longest page, with the top of the tab it is about still in sight.
+                    val textMax = (this@BoxWithConstraints.maxHeight - 412.dp).coerceIn(TOUR_TEXT_MAX, 400.dp)
+                    card(Modifier.widthIn(max = TOUR_MAX_WIDTH).fillMaxWidth(), textMax)
                 }
             }
         }
     }
 }
 
-/** How tall a page's text may grow before it scrolls, where the card docks at the bottom. */
+/** How tall a page's text may grow before it scrolls, however low the window is. */
 private val TOUR_TEXT_MAX = 230.dp
 
 /** The card's width beside the sidebar: room for the text without long lines. */

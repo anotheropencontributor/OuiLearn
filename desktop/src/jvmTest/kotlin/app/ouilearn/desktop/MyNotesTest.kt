@@ -470,7 +470,7 @@ class MyNotesTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = Launch.Keep("Bonjour à tous,\nà jeudi !"), onLaunchHandled = {}) }
             waitFor("Keep this text in My notes?")
-            assertTrue(onAllNodes(hasText("Skip the tour")).fetchSemanticsNodes().isEmpty())
+            assertTrue(onAllNodes(hasContentDescription("Skip the tour")).fetchSemanticsNodes().isEmpty())
             click("Cancel")
             waitFor("Skip the tour")
         }

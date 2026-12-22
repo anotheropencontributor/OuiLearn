@@ -645,8 +645,6 @@ private fun OptionRow(title: String, summary: String?, selected: Boolean, onSele
     }
 }
 
-private val PAGE_PADDING = 20.dp
-
 /** The question's number in the corner panel of a wide page, with the way back to the setup. */
 @Composable
 private fun QuestionStatus(vm: PhraseViewModel) {

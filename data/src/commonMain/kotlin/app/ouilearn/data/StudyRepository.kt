@@ -658,8 +658,6 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         return undone
     }
 
-    fun observeReviews(entryId: String) = db.reviews().observeForEntry(entryId)
-
     companion object {
         const val SETTLED_STABILITY = 21.0
         const val SHAKY_STABILITY = 3.0

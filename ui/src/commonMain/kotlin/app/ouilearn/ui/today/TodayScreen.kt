@@ -194,7 +194,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -217,8 +216,6 @@ class TodayViewModel(
     private val stats: StatsRepository,
     private val study: StudyRepository,
 ) : ViewModel() {
-    fun tutorialDone() = viewModelScope.launch { settingsRepo.update { it.copy(tutorialSeen = true) } }
-
     private val lessons = LessonLibrary(content, deck, deckReady, lessonProgress, settingsRepo, viewModelScope)
 
     val offers = Offers(deckReady, settingsRepo, study, viewModelScope)

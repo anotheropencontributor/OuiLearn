@@ -53,6 +53,7 @@ class BackupManagerTest {
     private lateinit var manager: BackupManager<File>
     private lateinit var settings: SettingsRepository
     private lateinit var progress: Progress
+    private lateinit var deck: DeckRepository
     private val lessons get() = progress.lessons
     private val gender get() = progress.gender
     private val activity get() = progress.activity
@@ -62,7 +63,8 @@ class BackupManagerTest {
         db = memoryDatabase()
         settings = SettingsRepository(testSettingsStore())
         progress = testProgress(db)
-        manager = BackupManager(PlainFiles, db, DeckRepository(db, settings, ContentRepository(SourceAssets())), settings, "test", deckReady, progress)
+        deck = DeckRepository(db, settings, ContentRepository(SourceAssets()))
+        manager = BackupManager(PlainFiles, db, deck, settings, "test", deckReady, progress)
     }
 
     // Progress is written in the background; closing the database under a write crashes SQLite.
@@ -296,6 +298,35 @@ class BackupManagerTest {
 
         db.notes().upsert(listOf(NoteEntity("bundled", "rhymes with bus", 1L)))
         assertTrue(manager.hasProgress())
+    }
+
+    private suspend fun install(vararg ids: String) {
+        val entries = ids.map { Entry(id = it, type = EntryType.Word, level = Level.A1, term = it, en = listOf("$it in English")) }
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+        deckReady.value = true
+    }
+
+    private suspend fun exported(): File = File.createTempFile("export", ".ouilearn", tempDir()).also { manager.export(it, null) }
+
+    private suspend fun notes() = db.notes().all().associate { it.entryId to it.text }
+
+    @Test
+    fun notesAndOwnCardsComeBackAfterAReset() = runBlocking {
+        install("bus")
+        val own = deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "papoter", en = listOf("to chat")))
+        deck.saveNote("bus", " rhymes with « plus »\nsee « autobus » ")
+        deck.saveNote(own, "familier")
+        val before = notes()
+        assertEquals(mapOf("bus" to "rhymes with « plus »\nsee « autobus »", own to "familier"), before)
+        val file = exported()
+        manager.reset()
+        assertEquals(emptyMap<String, String>(), notes())
+        assertTrue(db.entries().custom().isEmpty())
+
+        manager.import(file, null)
+        assertEquals(before, notes())
+        assertEquals("papoter", deck.own.all().single().term)
+        assertEquals("the format every version since 0.1.0 reads", 1, BackupCodec().decode(file.readBytes(), null).version)
     }
 
     /**

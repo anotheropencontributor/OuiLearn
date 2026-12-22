@@ -21,7 +21,11 @@ import app.ouilearn.R
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.FreeNoteEntity
 import app.ouilearn.data.db.NoteEntity
+import app.ouilearn.data.db.NoteLinkEntity
+import app.ouilearn.data.db.NoteVersionEntity
+import app.ouilearn.data.db.NoteWordEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import app.ouilearn.data.db.writeTransaction
@@ -73,6 +77,10 @@ class DeviceBackupTest {
         cards().upsertAll((from until from + count).map { CardEntity("word-$it", Direction.Recognition, CardState.Review, stability = it * 1.7, due = it * 1_000L, reps = it) })
         reviews().insertAll((from until from + count).map { review(it) })
         notes().upsert(listOf(NoteEntity("word-$from", "à revoir", 5L)))
+        freeNotes().upsert(listOf(FreeNoteEntity("note-$from", "Cours", "« à revoir »", "Written", 4L, 5L)))
+        freeNotes().addLinks(listOf(NoteLinkEntity("note-$from", "Lesson", "a1-cafe")))
+        freeNotes().addWords(listOf(NoteWordEntity("note-$from", "word-$from", 5L)))
+        freeNotes().addVersions(listOf(NoteVersionEntity("note-$from", 5L)))
     }
 
     private fun review(i: Int) = ReviewEntity(
@@ -83,7 +91,8 @@ class DeviceBackupTest {
     private data class Contents(val rows: List<Any>, val schema: Set<String>)
 
     private fun contents() = withDatabase { db ->
-        val rows: List<Any> = db.cards().all().sortedBy { it.entryId } + db.reviews().all() + db.notes().all()
+        val rows: List<Any> = db.cards().all().sortedBy { it.entryId } + db.reviews().all() + db.notes().all() +
+            db.freeNotes().all() + db.freeNotes().links() + db.freeNotes().words() + db.freeNotes().versions()
         val schema = db.openHelper.readableDatabase.query("SELECT type || name || sql FROM sqlite_master WHERE sql IS NOT NULL")
             .use { c -> buildSet { while (c.moveToNext()) add(c.getString(0)) } }
         Contents(rows, schema)
@@ -197,6 +206,8 @@ class DeviceBackupTest {
             assertEquals(340, db.reviews().all().size)
             assertEquals(340, db.cards().all().size)
             assertEquals(setOf("word-1", "word-1000"), db.notes().all().map { it.entryId }.toSet())
+            assertEquals(setOf("note-1", "note-1000"), db.freeNotes().all().map { it.id }.toSet())
+            assertEquals(setOf("note-1", "note-1000"), db.freeNotes().links().map { it.noteId }.toSet())
         }
         assertFalse(earlier.exists())
         assertEquals("the restored decks can be older", emptyMap<String, Int>(), runBlocking { settings.current().deckVersions })

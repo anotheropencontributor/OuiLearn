@@ -227,6 +227,40 @@ class FullDiskTest {
         assertEquals(made.await(), db.entries().custom().single().id)
     }
 
+    @Test
+    fun notesWaitAndAreSavedOnce() = runBlocking {
+        val id = word("glombiner")
+        data.deck.saveNote(id, "un")
+        disk.full = true
+        val made = stuck { data.deck.notes.add("Cours", "deux") }
+        val deleted = async(start = CoroutineStart.UNDISPATCHED) { data.deck.own.delete(id) }
+        repeat(2) { assertFalse(data.retryUnsaved()) }
+        assertEquals(1, db.notes().all().size)
+        disk.full = false
+        assertTrue(data.retryUnsaved())
+        assertEquals(made.await(), db.freeNotes().all().single().id)
+        assertEquals(0, db.notes().all().size)
+        data.deck.own.undelete(deleted.await())
+        assertEquals("un", db.notes().all().single().text)
+    }
+
+    /** The backup itself can take the last of the room. It is a good one all the same. */
+    @Test
+    fun aBackupThatFillsTheDiskIsAGoodOne() = runBlocking {
+        data.deckReady.value = true
+        data.deck.notes.add("Cours", "un")
+        val backup = File(folder, "backup.ouilearn").path
+        val files = object : DocumentFiles<String> by PathFiles {
+            override fun write(file: String, bytes: ByteArray) = PathFiles.write(file, bytes).also { disk.full = true }
+        }
+        BackupManager(files, db, data.deck, data.settings, "test", data.deckReady, data.progress).export(backup, null)
+        assertFalse(data.unsaved.value)
+        disk.full = false
+        data.backups.reset()
+        data.restore(backup, null)
+        assertEquals("un", db.freeNotes().all().single().text)
+    }
+
     /** A restore that can't be written changes nothing, on disk or on screen, and what was waiting still waits. */
     @Test
     fun aRestoreThatFailsLosesNothing() = runBlocking {
@@ -235,14 +269,18 @@ class FullDiskTest {
         val backup = File(folder, "backup.ouilearn").path
         data.backups.export(backup, null)
         data.study.grade(card(id), Rating.Good, settings, durationMs = 900)
+        data.deck.saveNote(id, "since the backup")
+        data.deck.notes.add("Cours", "since the backup")
         disk.full = true
         data.lessonProgress.record("a1-greetings", LessonScore(5, 5))
         assertFalse(data.retryUnsaved())
         val before = card(id)
+        val notes = db.readNotes()
 
         assertTrue(runCatching { data.restore(backup, null) }.isFailure)
         assertEquals(before, card(id))
         assertEquals(1, db.reviews().all().size)
+        assertEquals(notes, db.readNotes())
         assertEquals(setOf("a1-greetings"), data.lessonProgress.records.value.keys)
 
         disk.full = false

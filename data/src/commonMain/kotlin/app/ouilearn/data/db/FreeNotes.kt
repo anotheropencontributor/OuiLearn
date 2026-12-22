@@ -75,7 +75,11 @@ interface FreeNoteDao {
     @Query("SELECT * FROM free_notes ORDER BY id")
     suspend fun all(): List<FreeNoteEntity>
 
-    @Query("SELECT EXISTS (SELECT 1 FROM free_notes)")
+    @Query("SELECT * FROM free_notes WHERE id IN (:ids)")
+    suspend fun getAll(ids: List<String>): List<FreeNoteEntity>
+
+    /** Whether there is a free note with something in it. */
+    @Query("SELECT EXISTS (SELECT 1 FROM free_notes WHERE TRIM(title) != '' OR TRIM(text) != '')")
     suspend fun any(): Boolean
 
     @Upsert
@@ -88,8 +92,22 @@ interface FreeNoteDao {
     @Query("SELECT * FROM note_links ORDER BY rowid")
     suspend fun links(): List<NoteLinkEntity>
 
+    @Query("SELECT * FROM note_links WHERE noteId IN (:ids) ORDER BY rowid")
+    suspend fun linksOf(ids: List<String>): List<NoteLinkEntity>
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addLinks(links: List<NoteLinkEntity>)
+
+    /** What notes link to of this kind. */
+    @Query("SELECT DISTINCT targetId FROM note_links WHERE kind = :kind")
+    suspend fun linkTargets(kind: String): List<String>
+
+    /** Together with [deleteLinksTo], moves the links from one target to another. */
+    @Query("INSERT OR IGNORE INTO note_links (noteId, kind, targetId) SELECT noteId, kind, :to FROM note_links WHERE kind = :kind AND targetId = :from")
+    suspend fun copyLinks(kind: String, from: String, to: String)
+
+    @Query("DELETE FROM note_links WHERE kind = :kind AND targetId = :targetId")
+    suspend fun deleteLinksTo(kind: String, targetId: String)
 
     @Query("DELETE FROM note_links WHERE noteId IN (:ids)")
     suspend fun deleteLinks(ids: List<String>)
@@ -100,8 +118,25 @@ interface FreeNoteDao {
     @Query("SELECT * FROM note_words ORDER BY rowid")
     suspend fun words(): List<NoteWordEntity>
 
+    @Query("SELECT * FROM note_words WHERE noteId IN (:ids) ORDER BY rowid")
+    suspend fun wordsOf(ids: List<String>): List<NoteWordEntity>
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addWords(words: List<NoteWordEntity>)
+
+    /** Together with [deleteWordFromAll], moves a word's place in every note to another entry. */
+    @Query("INSERT OR IGNORE INTO note_words (noteId, entryId, addedAt) SELECT noteId, :to, addedAt FROM note_words WHERE entryId = :from")
+    suspend fun copyWord(from: String, to: String)
+
+    @Query("DELETE FROM note_words WHERE entryId = :entryId")
+    suspend fun deleteWordFromAll(entryId: String)
+
+    /**
+     * Those of [ids], which are entries', that a free note holds as a word or that had a note, since deleted.
+     * [ids] is there once, because each use counts towards the 999 values that Android 11 allows.
+     */
+    @Query("SELECT id FROM (SELECT entryId AS id FROM note_words UNION SELECT id FROM deleted_notes) WHERE id IN (:ids)")
+    suspend fun presentAmong(ids: List<String>): List<String>
 
     @Query("DELETE FROM note_words WHERE noteId IN (:ids)")
     suspend fun deleteWords(ids: List<String>)
@@ -112,6 +147,9 @@ interface FreeNoteDao {
     @Query("SELECT * FROM note_versions")
     suspend fun versions(): List<NoteVersionEntity>
 
+    @Query("SELECT * FROM note_versions WHERE noteId IN (:ids)")
+    suspend fun versionsOf(ids: List<String>): List<NoteVersionEntity>
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addVersions(versions: List<NoteVersionEntity>)
 
@@ -120,6 +158,9 @@ interface FreeNoteDao {
 
     @Query("SELECT * FROM deleted_notes")
     suspend fun deleted(): List<DeletedNoteEntity>
+
+    @Query("SELECT deletedAt FROM deleted_notes WHERE id = :id")
+    suspend fun deletedAt(id: String): Long?
 
     @Upsert
     suspend fun markDeleted(notes: List<DeletedNoteEntity>)

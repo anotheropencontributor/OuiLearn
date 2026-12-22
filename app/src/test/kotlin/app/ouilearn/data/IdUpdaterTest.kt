@@ -22,9 +22,14 @@ import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.IdTable
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.CardEntity
+import app.ouilearn.data.db.DeletedNoteEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.FreeNoteEntity
 import app.ouilearn.data.db.NoteEntity
+import app.ouilearn.data.db.NoteLinkEntity
+import app.ouilearn.data.db.NoteVersionEntity
+import app.ouilearn.data.db.NoteWordEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import kotlinx.coroutines.runBlocking
@@ -125,6 +130,44 @@ class IdUpdaterTest {
         assertEquals(1, merged.priority)
         assertEquals(listOf(40L, 90L), db.reviews().all().filter { it.entryId == "new" }.map { it.reviewedAt })
         assertEquals("newer note\n\nolder note", db.notes().forEntries(listOf("new")).single().text)
+    }
+
+    /** What a restore goes by moves with a note, and so does the time a note was deleted. */
+    @Test
+    fun notesKeepWhatIsKnownOfThem() = runBlocking {
+        install("tp-old", "tp-oldest", "new")
+        val dao = db.freeNotes()
+        db.notes().upsert(listOf(NoteEntity("tp-old", "my note", 7L)))
+        dao.addVersions(listOf(NoteVersionEntity("tp-old", 3L)))
+        dao.markDeleted(listOf(DeletedNoteEntity("tp-oldest", 5L)))
+        updater.update()
+        assertEquals(listOf(NoteEntity("new", "my note", 7L)), db.notes().all())
+        assertEquals(listOf(NoteVersionEntity("new", 3L)), dao.versions())
+        assertEquals(emptyList<DeletedNoteEntity>(), dao.deleted())
+
+        db.notes().deleteAll()
+        dao.markDeleted(listOf(DeletedNoteEntity("tp-old", 9L), DeletedNoteEntity("tp-oldest", 5L)))
+        updater.update()
+        assertEquals(listOf(DeletedNoteEntity("new", 9L)), dao.deleted())
+    }
+
+    @Test
+    fun freeNotesFollowTheirLinksAndWords() = runBlocking {
+        val dao = db.freeNotes()
+        dao.upsert(listOf(FreeNoteEntity("note-1", "Cours", "", "Written", 1L, 1L)))
+        dao.addLinks(
+            listOf("Lesson" to "a1-old", "Reading" to "old-text", "Entry" to "tp-oldest", "Entry" to "new", "Mistake" to "a1-old")
+                .map { (kind, id) -> NoteLinkEntity("note-1", kind, id) },
+        )
+        dao.addWords(listOf(NoteWordEntity("note-1", "tp-old", 4L), NoteWordEntity("note-1", "gone", 5L)))
+
+        repeat(2) { updater.update() }
+
+        assertEquals(
+            setOf("Lesson" to "a1-new", "Reading" to "new-text", "Entry" to "new", "Mistake" to "a1-old"),
+            dao.links().map { it.kind to it.targetId }.toSet(),
+        )
+        assertEquals(setOf(NoteWordEntity("note-1", "new", 4L), NoteWordEntity("note-1", "gone", 5L)), dao.words().toSet())
     }
 
     @Test

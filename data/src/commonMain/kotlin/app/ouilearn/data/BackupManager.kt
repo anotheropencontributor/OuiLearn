@@ -16,13 +16,23 @@ import app.ouilearn.core.backup.BackupActivity
 import app.ouilearn.core.backup.BackupCodec
 import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.backup.BackupFile
+import app.ouilearn.core.backup.BackupNote
+import app.ouilearn.core.backup.BackupNoteDate
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.export.AnkiExporter
+import app.ouilearn.core.notes.FREE_NOTE_PREFIX
+import app.ouilearn.core.notes.LearnerNotes
+import app.ouilearn.core.notes.NoteKind
+import app.ouilearn.core.notes.NoteMerge
+import app.ouilearn.core.notes.isBlank
+import app.ouilearn.core.notes.learnerNotes
+import app.ouilearn.core.notes.notesMadeAt
+import app.ouilearn.core.progress.ProgressMerge
 import app.ouilearn.core.srs.CardState
-import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.writeTransaction
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.NonCancellable
@@ -52,6 +62,7 @@ class BackupManager<F>(
      */
     suspend fun export(target: F, password: CharArray?) = withContext(Dispatchers.IO + NonCancellable) {
         deckReady.first { it }
+        var notes = LearnerNotes()
         val bytes = try {
             val exportedSettings = settings.export()
             val exportedLessons = progress.lessons.export()
@@ -60,6 +71,7 @@ class BackupManager<F>(
             val exportedActivity = progress.activity.export()
             // One transaction, so a review saved while the backup is read can't leave its card behind.
             val backup = db.writeTransaction {
+                notes = db.readNotes().let { all -> all.copy(free = all.free.filter { !it.isBlank }) }
                 Backup(
                     createdAt = nowMillis(),
                     appVersion = appVersion,
@@ -67,11 +79,14 @@ class BackupManager<F>(
                     reviews = db.reviews().all().map { it.toBackup() },
                     customEntries = deck.own.all(),
                     settings = exportedSettings,
-                    notes = db.notes().all().associate { it.entryId to it.text },
+                    notes = notes.onWords.mapValues { it.value.text },
                     lessons = exportedLessons,
                     genderMissed = exportedGender,
                     activity = exportedActivity,
                     lessonMarks = exportedMarks,
+                    noteDates = notes.onWords.mapValues { (_, note) -> BackupNoteDate(note.updatedAt ?: 0L, note.versions.sorted()) },
+                    freeNotes = notes.free,
+                    version = Backup.versionFor(notes.free),
                 )
             }
             codec.encode(backup, password, compress = settings.current().compressBackups)
@@ -79,6 +94,13 @@ class BackupManager<F>(
             password?.fill(' ')
         }
         files.write(target, bytes)
+        // Only now, because these texts may come back changed. A backup that is written is a good one even
+        // if this fails, on a full phone say: at worst a note then comes back a second time.
+        try {
+            db.writeTransaction { db.recordVersions(notes) }
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+        }
     }
 
     /**
@@ -99,6 +121,7 @@ class BackupManager<F>(
             db.cards().introducedSince(0, Long.MAX_VALUE) > 0 ||
             db.cards().touched().isNotEmpty() ||
             db.notes().all().isNotEmpty() ||
+            db.freeNotes().any() ||
             db.entries().custom().isNotEmpty()
     }
 
@@ -106,21 +129,32 @@ class BackupManager<F>(
         codec.isEncrypted(files.readStart(source, BackupFile.MAGIC.size + 1))
     }
 
-    suspend fun import(source: F, password: CharArray?) = withContext(Dispatchers.IO) {
-        val backup = try {
-            codec.decode(read(source), password)
-        } finally {
-            password?.fill(' ')
-        }
+    /** Reads only the notes of a backup, for [Notes.preview] and [Notes.take]. */
+    suspend fun readNotes(source: F, password: CharArray?): NotesInBackup = withContext(Dispatchers.IO) {
+        val backup = decode(source, password)
+        NotesInBackup(backup.learnerNotes(), backup.notesMadeAt)
+    }
+
+    /**
+     * Replaces progress with the backup's. Only notes stay: those that the backup doesn't have, whose
+     * number this returns, and the newer text or both texts of those that it has (see [NoteMerge]).
+     */
+    suspend fun import(source: F, password: CharArray?): Int = withContext(Dispatchers.IO) {
+        val backup = decode(source, password)
         // Bundled cards install in the background on first launch; restoring before that would
         // find no entries for most of the progress.
         deckReady.first { it }
         // Cards, lesson scores and practice counts are replaced in one transaction, so a restore cut
         // short leaves the device's progress as it was.
-        progress.replacing(all = true) {
+        val now = nowMillis()
+        val notes = backup.learnerNotes().withCurrentIds(deck.content.idChanges(), backup.notesMadeAt)
+        val kept = progress.replacing(all = true) {
             db.writeTransaction {
+                freeNotesOfOwnCardsLeaving(backup)
+                dropFreeNotesOfOwnCardsComing(backup, notes)
+                val merged = NoteMerge.merge(db.readNotes(), notes, backup.notesMadeAt, now)
+                db.writeNotes(LearnerNotes(merged.onWords, merged.free))
                 db.reviews().deleteAll()
-                db.notes().deleteAll()
                 db.entries().deleteCustom()
                 db.cards().deleteAll()
                 deck.own.restore(backup.customEntries)
@@ -132,11 +166,10 @@ class BackupManager<F>(
                 // for a few years of reviews took minutes.
                 backup.cards.asSequence().mapNotNull { it.toEntityOrNull() }.chunked(INSERT_CHUNK).forEach { db.cards().upsertAll(it) }
                 backup.reviews.asSequence().mapNotNull { it.toEntityOrNull() }.chunked(INSERT_CHUNK).forEach { db.reviews().insertAll(it) }
-                val now = nowMillis()
-                backup.notes.map { (id, text) -> NoteEntity(id, text, now) }.chunked(INSERT_CHUNK).forEach { db.notes().upsert(it) }
                 progress.lessons.replace(backup.lessons, backup.lessonMarks)
                 progress.gender.replace(backup.genderMissed)
                 progress.activity.replace(backup.activity)
+                merged.onlyHere
             }
         }
         deck.invalidateCaches()
@@ -145,6 +178,40 @@ class BackupManager<F>(
             settings.import(backup.settings)
             if (settings.current().listeningCards) db.cards().addListeningCards()
         }
+        kept
+    }
+
+    /**
+     * The learner's own cards that the backup doesn't have go with the restore. A note on one would stay
+     * with no page to read it on, so it becomes a free note under the card's word.
+     */
+    private suspend fun freeNotesOfOwnCardsLeaving(backup: Backup) {
+        val coming = backup.customEntries.map { it.id }.toSet()
+        val leaving = db.entries().custom().filter { it.id !in coming }.associate { it.id to it.term }
+        val here = db.readNotes()
+        val free = here.onWords.filterKeys { it in leaving }.map { (id, note) ->
+            val written = note.updatedAt ?: 0L
+            BackupNote(FREE_NOTE_PREFIX + id, leaving.getValue(id), note.text, NoteKind.Written.name, written, written, note.versions.sorted())
+        }
+        if (free.isEmpty()) return
+        val moved = NoteMerge.merge(here, LearnerNotes(free = free), madeAt = 0, now = 0)
+        db.writeNotes(LearnerNotes(free = moved.free))
+        db.removeNotes(leaving.keys)
+    }
+
+    /**
+     * A card that an earlier restore took away comes back with its note, so the free note made of it then
+     * ([freeNotesOfOwnCardsLeaving]) goes, unless the learner has added something to it.
+     */
+    private suspend fun dropFreeNotesOfOwnCardsComing(backup: Backup, notes: LearnerNotes) {
+        val here = db.entries().custom().map { it.id }.toSet()
+        val coming = backup.customEntries.filter { it.id !in here }.associate { FREE_NOTE_PREFIX + it.id to it }
+        val same = db.readNotes(coming.keys).free.filter { note ->
+            val card = coming.getValue(note.id)
+            note.title == card.term && note.links.isEmpty() && note.words.isEmpty() &&
+                ProgressMerge.holds(notes.onWords[card.id]?.text.orEmpty(), note.text)
+        }
+        db.removeNotes(same.map { it.id })
     }
 
     /**
@@ -156,7 +223,7 @@ class BackupManager<F>(
         progress.replacing(all = true) {
             db.writeTransaction {
                 db.reviews().deleteAll()
-                db.notes().deleteAll()
+                db.clearAllNotes()
                 db.entries().deleteCustom()
                 db.cards().deleteAll()
                 freshCardsForEveryEntry()
@@ -185,6 +252,12 @@ class BackupManager<F>(
         db.entries().allIds().chunked(INSERT_CHUNK).forEach { ids ->
             db.cards().insertIfMissing(ids.flatMap { DeckInstaller.newCards(it) })
         }
+    }
+
+    private fun decode(source: F, password: CharArray?): Backup = try {
+        codec.decode(read(source), password)
+    } finally {
+        password?.fill(' ')
     }
 
     /** Reads a backup, refusing a file that isn't one before reading up to [BackupFile.MAX_JSON_BYTES] of it. */

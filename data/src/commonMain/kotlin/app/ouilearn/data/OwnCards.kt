@@ -16,6 +16,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.text.composeAccents
 import app.ouilearn.data.DeckRepository.Companion.CUSTOM_DECK
 import app.ouilearn.data.DeckRepository.Companion.CUSTOM_PREFIX
+import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.EntryEntity
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
@@ -25,12 +26,16 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
 
+/** A card of the learner's own that [OwnCards.delete] took out. */
+class DeletedCard internal constructor(internal val entry: EntryEntity?, internal val cards: List<CardEntity>, internal val note: NoteChange)
+
 /** The cards the learner makes. Their ids start with [CUSTOM_PREFIX]. */
 class OwnCards internal constructor(
     private val db: OuiDatabase,
     private val settings: SettingsRepository,
     private val saver: Saver,
     private val kept: KeptLists,
+    private val notes: Notes,
 ) {
     suspend fun all(): List<Entry> = db.entries().custom().map { decodeEntry(it.json) }
 
@@ -77,12 +82,32 @@ class OwnCards internal constructor(
         return id
     }
 
-    suspend fun delete(id: String) {
+    /** Deletes a card with its note, and returns what [undelete] needs to put them back. */
+    suspend fun delete(id: String): DeletedCard {
+        val now = nowMillis()
+        return saver.save {
+            val deleted = db.writeTransaction {
+                DeletedCard(db.entries().get(id), db.cards().forEntry(id), notes.delete(setOf(id), now)).also {
+                    db.cards().deleteFor(listOf(id))
+                    db.entries().delete(listOf(id))
+                }
+            }
+            kept.clear()
+            deleted
+        }
+    }
+
+    /** Puts back a deleted card as it was. One made again since, from a noun ending say, stays as it is. */
+    suspend fun undelete(card: DeletedCard) {
+        val entry = card.entry ?: return
+        val listening = settings.current().listeningCards
         saver.save {
             db.writeTransaction {
-                db.cards().deleteFor(listOf(id))
-                db.entries().delete(listOf(id))
-                db.notes().delete(id)
+                if (db.entries().get(entry.id) != null) return@writeTransaction
+                db.entries().upsert(listOf(entry))
+                db.cards().upsertAll(card.cards)
+                db.cards().insertIfMissing(DeckInstaller.newCards(entry.id, listening))
+                notes.putBack(card.note)
             }
             kept.clear()
         }

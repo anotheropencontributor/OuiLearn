@@ -144,8 +144,8 @@ class AppData(
      * Replaces progress with a backup. The sorting history goes too: its undo would put back cards
      * from before the restore.
      */
-    override suspend fun restore(source: String, password: CharArray?) = replacingData {
-        backups.import(source, password)
+    override suspend fun restore(source: String, password: CharArray?): Int = replacingData {
+        val notesKept = backups.import(source, password)
         // A backup from an older version can use IDs that have been renamed since.
         ids.update()
         addPassedLessonSentences()
@@ -160,6 +160,7 @@ class AppData(
         triageHistory.clear()
         lastActivity.clear()
         readingPositions.clear()
+        notesKept
     }
 
     /**
@@ -192,9 +193,7 @@ class AppData(
      * Runs a restore or reset in the app's scope, one at a time. Leaving Settings halfway would
      * otherwise stop it after the cards were replaced but before the lesson scores and settings.
      */
-    private suspend fun replacingData(block: suspend () -> Unit) {
-        scope.async { replacing.withLock { block() } }.await()
-    }
+    private suspend fun <R> replacingData(block: suspend () -> R): R = scope.async { replacing.withLock { block() } }.await()
 
     /**
      * Lets the last progress saves finish and copies the log into the database file, for an app that

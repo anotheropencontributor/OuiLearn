@@ -57,8 +57,11 @@ interface DataServices {
     /** Tries to save what is [unsaved] now. True if nothing is left to save. */
     suspend fun retryUnsaved(): Boolean
 
-    /** Replaces progress with the backup in [source]. */
-    suspend fun restore(source: String, password: CharArray?)
+    /**
+     * Replaces progress with the backup in [source]. Notes that the backup doesn't have stay, and this
+     * returns how many there were.
+     */
+    suspend fun restore(source: String, password: CharArray?): Int
 
     /** Back to a fresh install. */
     suspend fun resetEverything()

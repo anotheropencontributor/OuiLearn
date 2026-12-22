@@ -29,6 +29,9 @@ interface EntryDao {
     @Query("SELECT * FROM entries WHERE id = :id")
     fun observe(id: String): Flow<EntryEntity?>
 
+    @Query("SELECT id FROM entries WHERE id IN (:ids)")
+    suspend fun presentAmong(ids: List<String>): List<String>
+
     @Query("SELECT * FROM entries WHERE id IN (:ids)")
     suspend fun getAll(ids: List<String>): List<EntryEntity>
 
@@ -739,8 +742,8 @@ interface NoteDao {
     @Upsert
     suspend fun upsert(notes: List<NoteEntity>)
 
-    @Query("DELETE FROM notes WHERE entryId = :entryId")
-    suspend fun delete(entryId: String)
+    @Query("DELETE FROM notes WHERE entryId IN (:ids)")
+    suspend fun deleteAll(ids: List<String>)
 
     @Query("DELETE FROM notes")
     suspend fun deleteAll()

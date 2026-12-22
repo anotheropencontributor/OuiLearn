@@ -11,6 +11,11 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.backup.BackupNote
+import app.ouilearn.core.backup.BackupNoteLink
+import app.ouilearn.core.backup.BackupNoteWord
+import app.ouilearn.core.notes.LearnerNotes
+import app.ouilearn.core.notes.NoteText
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.CardEntity
@@ -79,6 +84,18 @@ class ProgressJoinTest {
         assertEquals(mapOf("a" to "un\n\ndeux", "b" to "trois"), restored.notes().all().associate { it.entryId to it.text })
         assertEquals(setOf(LessonRecordEntity("l1", 9, 10, 4, 60), LessonRecordEntity("l3", 7, 10, 1, 61)), restored.progress().lessonRecords().toSet())
         assertEquals(setOf("l2", "l4"), restored.progress().lessonMarks().map { it.lessonId }.toSet())
+    }
+
+    @Test
+    fun freeNotesOfBothAreKept() = runBlocking {
+        val old = BackupNote("note-1", "Cours", "un", updatedAt = 5, versions = listOf(4), links = listOf(BackupNoteLink("Lesson", "a1-cafe")))
+        val new = BackupNote("note-2", "Cours", "deux", updatedAt = 9, versions = listOf(9), words = listOf(BackupNoteWord("a", 9)))
+        restored.writeNotes(LearnerNotes(mapOf("a" to NoteText("un", 5)), listOf(old)))
+        later.writeNotes(LearnerNotes(free = listOf(new)))
+        later.markNotesDeleted(mapOf("a" to 8, "b" to 8))
+        repeat(2) { restored.addProgressFrom(later) }
+        assertEquals(LearnerNotes(mapOf("a" to NoteText("un", 5)), listOf(old, new)), restored.readNotes())
+        assertEquals("a note deleted later on another device's word is not this one", mapOf("b" to 8L), restored.deletedNotes())
     }
 
     @Test

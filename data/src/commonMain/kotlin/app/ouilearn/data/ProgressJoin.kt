@@ -12,13 +12,14 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.backup.BackupLesson
+import app.ouilearn.core.notes.LearnerNotes
+import app.ouilearn.core.notes.NoteMerge
 import app.ouilearn.core.progress.ProgressMerge
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.LessonMarkEntity
 import app.ouilearn.data.db.LessonRecordEntity
-import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.writeTransaction
 
@@ -33,7 +34,8 @@ import app.ouilearn.data.db.writeTransaction
 suspend fun OuiDatabase.addProgressFrom(other: OuiDatabase) {
     val cards = other.cards().touched()
     val reviews = other.reviews().all()
-    val notes = other.notes().all()
+    val notes = other.readNotes()
+    val deletedNotes = other.deletedNotes()
     val own = other.entries().custom()
     val lessons = other.progress().lessonRecords()
     val marks = other.progress().lessonMarks()
@@ -52,10 +54,12 @@ suspend fun OuiDatabase.addProgressFrom(other: OuiDatabase) {
             val here = cards().forEntries(chunk.map { it.entryId }.distinct()).associateBy { it.entryId to it.direction }
             cards().upsertAll(chunk.map { card -> here[card.entryId to card.direction]?.let { join(it, card) } ?: card })
         }
-        for (chunk in notes.chunked(CHUNK)) {
-            val here = notes().forEntries(chunk.map { it.entryId }).associateBy { it.entryId }
-            notes().upsert(chunk.map { NoteEntity(it.entryId, ProgressMerge.note(here[it.entryId]?.text.orEmpty(), it.text), it.updatedAt) })
-        }
+        val now = nowMillis()
+        val joined = NoteMerge.merge(readNotes(), notes, madeAt = now, now = now)
+        // A note deleted in between was not the restored one on the same word, so that one stays.
+        val restored = readNotes().let { all -> all.onWords.keys + all.free.map { it.id } }
+        markNotesDeleted((deletedNotes - restored).mapValues { (id, at) -> maxOf(at, deletedNotes()[id] ?: 0L) })
+        writeNotes(LearnerNotes(joined.onWords, joined.free))
 
         val records = (progress().lessonRecords() + lessons).groupBy { it.lessonId }.map { (_, runs) -> runs.reduce(::join) }
         val allMarks = (progress().lessonMarks() + marks).associate { it.lessonId to it.done }

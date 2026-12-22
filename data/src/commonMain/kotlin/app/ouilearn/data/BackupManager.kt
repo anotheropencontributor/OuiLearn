@@ -116,8 +116,8 @@ class BackupManager<F>(
             progress.lessons.exportMarks().isNotEmpty() ||
             progress.gender.missed().isNotEmpty() ||
             // The days the goal was met come from reviews, which the cards below already answer for, and
-            // a rest day is one on which nothing was asked.
-            progress.activity.export().copy(goalDays = null, goalDaysThrough = null, restDays = null, restDaysThrough = null) != BackupActivity() ||
+            // a rest day is one on which nothing was asked. The split of shared cards says nothing about the learner.
+            progress.activity.export().copy(goalDays = null, goalDaysThrough = null, restDays = null, restDaysThrough = null, cardsSplit = false) != BackupActivity() ||
             // Nearly every studied card answers the first, cheap question; the second also finds cards only marked.
             db.cards().introducedSince(0, Long.MAX_VALUE) > 0 ||
             db.cards().touched().isNotEmpty() ||

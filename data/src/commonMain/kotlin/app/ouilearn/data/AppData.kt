@@ -111,10 +111,14 @@ class AppData(
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */
     val ids = IdUpdater(database, settings, progress, triageHistory, lastActivity, readingPositions, content::idChanges)
 
+    /** Copies progress to words that have had a card of their own since 2.0.0; see [CardSplitter]. */
+    private val splitter = CardSplitter(database, settings, progress, content::idChanges)
+
     /**
      * Moves progress to renamed IDs, then installs or updates the bundled decks. Either can fail
      * without keeping the app from opening; both run again on the next start. Progress moves first,
-     * so a deck update finds it where the new content is. After a deck update that failed, on a full
+     * so a deck update finds it where the new content is. What was learnt on a shared card is copied
+     * after, to the cards the update brings. After a deck update that failed, on a full
      * disk say, the learner studies the cards already there.
      */
     fun start(): Job = scope.launch {
@@ -131,6 +135,12 @@ class AppData(
             log("Could not install the decks", e)
             if (!hasCards()) return@launch
             emptyList()
+        }
+        try {
+            splitter.run()
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            log("Could not copy progress to the cards that were split", e)
         }
         deckReady.value = true
         try {
@@ -166,6 +176,13 @@ class AppData(
         val notesKept = backups.import(source, password)
         // A backup from an older version can use IDs that have been renamed since.
         ids.update()
+        // One from before 2.0.0 has two words on one card. Left to the next start if it fails.
+        try {
+            splitter.run()
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            log("Could not copy progress to the cards that were split", e)
+        }
         addPassedLessonSentences()
         // A backup made before the days the goal was met were kept has them worked out from its reviews.
         // The backup is in by now, so a failure here only leaves that to the next start.

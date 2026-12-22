@@ -112,6 +112,8 @@ class ActivityProgress(
         val restDays: Set<Long> = emptySet(),
         /** The last study day [restDays] is complete for. */
         val restChecked: Long = Long.MIN_VALUE,
+        /** Whether [CardSplitter] has been through the cards. Not a count, but saved and restored with them. */
+        val cardsSplit: Boolean = false,
     ) {
         /**
          * This and what was done in [later], a history of its own that began after it. [goalChecked]
@@ -356,8 +358,15 @@ class ActivityProgress(
             restDays = now.restDays.sorted().takeUnless { it.isEmpty() && now.restChecked == Long.MIN_VALUE },
             restDaysThrough = now.restChecked.takeIf { it != Long.MIN_VALUE },
             readingDates = it.readingDates,
+            cardsSplit = now.cardsSplit,
         )
     }
+
+    /** Whether [CardSplitter] has nothing left to do, from the database. */
+    internal suspend fun cardsSplit(): Boolean = db.progress().activityCounts().any { it.name == CARDS_SPLIT }
+
+    /** Notes that [CardSplitter] is done, in the database only; see [replace]. */
+    internal suspend fun markCardsSplit() = save(read().copy(cardsSplit = true))
 
     /**
      * Takes the counts from a backup, in the database only: call it through [Progress.replacing].
@@ -375,6 +384,7 @@ class ActivityProgress(
             goalChecked = backup?.goalDaysThrough?.takeIf { goalDays != null } ?: Long.MIN_VALUE,
             restDays = restDays?.toSet().orEmpty(),
             restChecked = backup?.restDaysThrough?.takeIf { restDays != null } ?: Long.MIN_VALUE,
+            cardsSplit = backup?.cardsSplit == true,
         )
         if (backup == null) return save(days)
         save(
@@ -418,8 +428,8 @@ class ActivityProgress(
         }
     }
 
-    /** Clears everything, in the database only; see [replace]. */
-    suspend fun clear() = save(State())
+    /** Clears everything, in the database only; see [replace]. The cards are new again, so none is left to split. */
+    suspend fun clear() = save(State(cardsSplit = true))
 
     /** One more of [kind] today, and of the one tense, topic, lesson, or text [of] when given. */
     private fun counted(s: State, kind: RoutineKind, day: Long = today(), of: String? = null): State {
@@ -470,6 +480,7 @@ class ActivityProgress(
         /** The streak looks no further back. */
         private const val MOST_REST_DAYS = 3_660L
         const val REST_CHECKED = "rest_checked"
+        const val CARDS_SPLIT = "cards_split"
 
         internal suspend fun save(db: OuiDatabase, s: State) {
             db.progress().replaceActivity(
@@ -514,6 +525,7 @@ class ActivityProgress(
             if (s.celebratedDay != Long.MIN_VALUE) put(CELEBRATED, s.celebratedDay)
             if (s.goalChecked != Long.MIN_VALUE) put(GOAL_CHECKED, s.goalChecked)
             if (s.restChecked != Long.MIN_VALUE) put(REST_CHECKED, s.restChecked)
+            if (s.cardsSplit) put(CARDS_SPLIT, 1)
         }
 
         fun fromCounts(counts: Map<String, Long>, readingsDone: Set<String>, readToday: Set<String>, routineDays: Set<Long>): State {
@@ -541,6 +553,7 @@ class ActivityProgress(
                 readTodayDay = counts[READ_TODAY_DAY] ?: Long.MIN_VALUE,
                 goalChecked = counts[GOAL_CHECKED] ?: Long.MIN_VALUE,
                 restChecked = counts[REST_CHECKED] ?: Long.MIN_VALUE,
+                cardsSplit = CARDS_SPLIT in counts,
             )
         }
     }

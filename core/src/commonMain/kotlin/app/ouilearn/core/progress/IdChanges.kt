@@ -11,6 +11,7 @@
 
 package app.ouilearn.core.progress
 
+import app.ouilearn.core.deck.Region
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -39,7 +40,18 @@ data class IdChanges(
     /** What Today offers to continue and the learner's notes point at these two. */
     val situations: IdTable = IdTable(),
     val mistakes: IdTable = IdTable(),
+    /**
+     * Cards that showed one region's learners another word before 2.0.0 (« fin de semaine » as
+     * « week-end » in France), each with the card that teaches that word now, by region. The card
+     * keeps its ID and its own word. What was learnt under the other word is copied once to that
+     * word's card (`CardSplitter` in data). The table is closed: a new pair has two cards from the start.
+     */
+    val split: Map<String, Map<Region, String>> = emptyMap(),
 ) {
+    /** Each split card and the card that has the word a learner in [region] saw on it. */
+    fun splitFor(region: Region): Map<String, String> =
+        split.mapNotNull { (id, byRegion) -> byRegion[region]?.let { entries.current(id) to entries.current(it) } }.toMap()
+
     companion object {
         const val FORMAT = 1
         private val json = Json { ignoreUnknownKeys = true }

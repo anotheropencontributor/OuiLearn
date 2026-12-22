@@ -66,6 +66,7 @@ import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.interfaceInCanada
 import app.ouilearn.ui.platform.phoneInCanada
 import app.ouilearn.ui.platform.rememberNotificationPermission
@@ -146,6 +147,17 @@ fun OnboardingScreen(onDone: () -> Unit) {
     }
     val restore = rememberRestore(onRestored = ::finish)
     val enabled = !leaving && !saving && !restore.busy
+
+    // A backup opened from outside the app is the one to start from. Once a word has been studied here
+    // there is something to replace, so the file waits for Settings, which asks first.
+    val opened = LocalOpenedBackup.current
+    LaunchedEffect(opened.file, page) {
+        val file = opened.file ?: return@LaunchedEffect
+        if (leaving || page == Page.Word || page == Page.Pace) return@LaunchedEffect
+        opened.file = null
+        page = Page.Welcome
+        restore.open(file)
+    }
 
     // A device that dropped the page keeps where setup was, but not the words.
     LaunchedEffect(page, checkSeed) { if (page == Page.Check && check.isEmpty()) vm.startCheck(checkSeed, region) }

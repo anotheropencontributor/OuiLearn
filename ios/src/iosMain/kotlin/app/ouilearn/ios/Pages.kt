@@ -304,7 +304,11 @@ class Page internal constructor(internal val route: Any, private val pages: Page
             if (route is MovedRoute && !route.again) pages.host?.close(this@Page)
         }
 
-        override fun finishSetup() = pages.host?.finishSetup() ?: Unit
+        override fun finishSetup() {
+            pages.host?.finishSetup()
+            // A backup opened too late in setup to start from it.
+            pages.deliver()
+        }
 
         override fun restart() = pages.host?.restart() ?: Unit
     }
@@ -604,8 +608,8 @@ class Pages internal constructor(private val services: IosContainer) {
 
     /**
      * A backup file opened from Files, Mail or AirDrop, which iOS copied to [path] in the app's
-     * Inbox: Settings shows and asks before restoring it, as for a file picked there. The copy of a
-     * file opened earlier is deleted.
+     * Inbox: Settings shows and asks before restoring it, as for a file picked there. Setup
+     * starts from it instead. The copy of a file opened earlier is deleted.
      */
     fun openBackup(path: String) {
         val files = NSFileManager.defaultManager
@@ -618,15 +622,11 @@ class Pages internal constructor(private val services: IosContainer) {
         deliver()
     }
 
-    private fun deliver() {
+    internal fun deliver() {
         val host = host?.takeIf { started } ?: return
         val launch = asked
         asked = null
-        val front = host.front()
-        if (front == null) {
-            openedBackup.file = null
-            return
-        }
+        val front = host.front() ?: return
         if (openedBackup.file != null) {
             // It waits for Settings while there is a half-written card.
             if (cardFirst(front)) return

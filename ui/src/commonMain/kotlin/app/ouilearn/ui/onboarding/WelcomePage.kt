@@ -166,8 +166,8 @@ private val LANGUAGE_INSET = 6.dp
 private val TICK = 12.dp
 private val TICK_EDGE = 4.dp
 
-/** Restoring a backup from setup: [pick] opens the file picker. [busy] is while the file is being read in. */
-internal class Restore(val pick: () -> Unit, val busy: Boolean, val problem: SettingsMessage?)
+/** Restoring a backup from setup: [pick] opens the file picker, and [open] takes a file already chosen. [busy] is while the file is being read in. */
+internal class Restore(val pick: () -> Unit, val open: (file: String) -> Unit, val busy: Boolean, val problem: SettingsMessage?)
 
 /** Restores as Settings does, but without asking first: there is no progress here to replace. [onRestored] runs once it is all in. */
 @Composable
@@ -192,6 +192,10 @@ internal fun rememberRestore(onRestored: () -> Unit): Restore {
         pick = {
             vm.messageShown()
             if (!picker.launch(listOf("*/*"))) vm.showMessage(SettingsMessage.BackupUnreadable)
+        },
+        open = { file ->
+            vm.messageShown()
+            vm.pickedImport(file)
         },
         busy = busy || prompt is BackupPrompt.ConfirmImport || message == SettingsMessage.BackupImported,
         problem = message.takeUnless { it == SettingsMessage.BackupImported },

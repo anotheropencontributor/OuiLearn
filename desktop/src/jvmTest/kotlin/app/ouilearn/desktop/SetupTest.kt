@@ -35,6 +35,8 @@ import app.ouilearn.data.Settings
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.platform.LocalOpenDialog
+import app.ouilearn.ui.platform.LocalOpenedBackup
+import app.ouilearn.ui.platform.OpenedBackup
 import java.io.File
 import java.nio.file.Files
 import java.util.Locale
@@ -210,6 +212,47 @@ class SetupTest {
             val restored = settings(app)
             assertEquals(listOf(true, Level.B2, 7), listOf(restored.onboarded, restored.startLevel, restored.newPerDay))
             assertEquals(3, reviews(app))
+        }
+    }
+
+    @Test
+    fun aBackupOpenedFromOutsideIsTheOneToStartFrom() = withApp { app ->
+        val backup = File(Files.createTempDirectory("backup").toFile(), "mine.ouilearn")
+        runBlocking {
+            app.container.settings.update { it.copy(onboarded = true, startLevel = Level.B2) }
+            learn(app, 3)
+            app.container.backups.export(backup.absolutePath, null)
+            app.container.resetEverything()
+            withTimeout(60_000) { app.container.deckReady.first { it } }
+            app.container.settings.update { it.copy(animations = false) }
+        }
+        val opened = OpenedBackup()
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { CompositionLocalProvider(LocalOpenedBackup provides opened) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Continue")
+            waitFor("How much French do you know?")
+            opened.file = backup.absolutePath
+            waitFor("Edit", "Something else", "Study")
+            assertEquals(null, opened.file)
+            assertEquals(Level.B2, settings(app).startLevel)
+            assertEquals(3, reviews(app))
+        }
+    }
+
+    @Test
+    fun aBackupOpenedAfterTheFirstWordWaits() = withApp { app ->
+        val opened = OpenedBackup()
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { CompositionLocalProvider(LocalOpenedBackup provides opened) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Continue")
+            click("Learn my first word")
+            click("Show answer")
+            click("Good", substring = true)
+            waitFor("That’s your first word")
+            opened.file = "/mine.ouilearn"
+            waitForIdle()
+            assertTrue(shows("That’s your first word"))
+            assertEquals("/mine.ouilearn", opened.file, "Settings asks about it, as it would replace the first word")
         }
     }
 

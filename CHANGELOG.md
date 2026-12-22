@@ -85,6 +85,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 - The search opens with the cursor in its field, from Learn, from ⌘K, and from **Look up a word** under the app's icon. Going back returns to the page you were on.
 - A card you're still writing is no longer lost when you press ⌘ and a number or open a backup file. OuiLearn asks about it first.
+- A backup file opened before OuiLearn is set up brings back your progress, as **I have a backup** does.
 
 ### Backups and saved data
 

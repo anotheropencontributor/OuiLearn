@@ -702,9 +702,9 @@ private fun TextHead(text: ReadingText) {
             Text(en(text.titleEn), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
                 when (text.kind) {
-                    ReadingKind.Retold -> stringResource(Res.string.reading_byline_retold, text.author, text.year)
+                    ReadingKind.Retold -> stringResource(Res.string.reading_byline_retold, fr(text.author), text.year)
                     ReadingKind.Written -> stringResource(Res.string.reading_byline_written)
-                    ReadingKind.Original -> stringResource(Res.string.reading_byline_original, text.author, fr(text.work), text.year)
+                    ReadingKind.Original -> stringResource(Res.string.reading_byline_original, fr(text.author), fr(text.work), text.year)
                 },
                 style = MaterialTheme.typography.bodySmall.copy(fontStyle = FontStyle.Italic),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -869,11 +869,11 @@ private fun SourceNote(text: ReadingText) {
         val work = fr(text.work)
         val line = when {
             text.kind == ReadingKind.Written -> stringResource(Res.string.reading_source_written)
-            text.kind == ReadingKind.Retold -> stringResource(Res.string.reading_source_retold, text.author, work, text.year)
-            text.law -> stringResource(Res.string.reading_source_law, text.author, work, text.year)
+            text.kind == ReadingKind.Retold -> stringResource(Res.string.reading_source_retold, fr(text.author), work, text.year)
+            text.law -> stringResource(Res.string.reading_source_law, fr(text.author), work, text.year)
             text.licence == ReadingLicence.LicenceOuverte ->
-                stringResource(Res.string.reading_source_open, text.author, work, text.year, text.source.orEmpty())
-            else -> stringResource(Res.string.reading_source_original, text.author, work, text.year)
+                stringResource(Res.string.reading_source_open, fr(text.author), work, text.year, text.source.orEmpty())
+            else -> stringResource(Res.string.reading_source_original, fr(text.author), work, text.year)
         }
         Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         text.edition?.let { edition ->

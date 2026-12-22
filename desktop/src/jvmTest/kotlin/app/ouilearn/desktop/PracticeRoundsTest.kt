@@ -32,6 +32,8 @@ import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.gender.GenderDrillScreen
@@ -105,11 +107,14 @@ class PracticeRoundsTest : RoundTests() {
     @Test
     fun anEndingsRoundScoresFirstTriesAndNothingComesBack() {
         val endings = runBlocking { container.content.genderFile().endings }.associateBy { "-${it.ending}" }
+        val chosen = container.lastActivity.chosen
+        container.lastActivity.choose(LastActivity(ActivityKind.Gender), 20_000)
         play({ GenderDrillScreen(onBack = {}, infinite = false, endingsMode = true) }) {
             waitUntil(timeoutMillis = 60_000) { shows("1 of ${endings.size}") }
             val asked = ArrayList<String>()
             while (!shows("Another round")) {
                 assertTrue(shows("${asked.size + 1} of ${endings.size}"))
+                assertEquals(ActivityKind.Gender, chosen.value?.activity?.kind)
                 val ending = texts().first { it in endings }
                 // The first and the last are missed.
                 val wrong = asked.size == 0 || asked.size == endings.size - 1
@@ -120,6 +125,7 @@ class PracticeRoundsTest : RoundTests() {
                 press("Next")
                 waitForIdle()
             }
+            assertEquals(null, chosen.value, "a round that is done leaves Today")
             assertEquals(endings.keys, asked.toSet())
             assertEquals(endings.size, asked.size)
             assertTrue(shows("${endings.size - 2} out of ${endings.size}"))

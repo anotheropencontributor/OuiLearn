@@ -63,7 +63,10 @@ data class ConjugationEnd(val right: Int, val asked: Int, val missed: List<Conju
 /** A verb written out in full: its [table], an [example] from its card, and whether the learner has that card ([own]). */
 data class WrittenVerb(val verb: ConjugationVerb, val table: VerbConjugation, val example: Example?, val own: Boolean)
 
-/** [keepResult] is told how the learner's own choice went, but not a single tense or a lesson's practice. */
+/**
+ * [keepResult] is told how the learner's own choice went, but not a single tense or a lesson's practice.
+ * [finished] is told of every round.
+ */
 class ConjugationViewModel(
     private val activityProgress: ActivityProgress,
     private val conjugationSetup: ConjugationSetup,
@@ -71,6 +74,7 @@ class ConjugationViewModel(
     private val deckReady: StateFlow<Boolean>,
     private val appScope: CoroutineScope,
     private val study: StudyRepository,
+    private val finished: () -> Unit = {},
     private val keepResult: (right: Int, asked: Int) -> Unit = { _, _ -> },
 ) : ViewModel() {
     val choices: StateFlow<ConjugationChoices> = conjugationSetup.choices
@@ -287,6 +291,7 @@ class ConjugationViewModel(
     }
 
     private fun keep(s: ConjugationSession) {
+        if (s.right + s.missed.size > 0) finished()
         if (asks?.own == true) keepResult(s.right, s.right + s.missed.size)
     }
 

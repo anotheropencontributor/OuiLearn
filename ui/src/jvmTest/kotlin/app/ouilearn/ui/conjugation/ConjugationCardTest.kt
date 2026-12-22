@@ -18,6 +18,7 @@ import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.ConjugationSetup
@@ -55,6 +56,8 @@ class ConjugationCardTest {
     private lateinit var vm: ConjugationViewModel
     private lateinit var open: suspend () -> ConjugationViewModel
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var finished = 0
+    private var kept = 0
 
     private object NoAssets : AssetLoader {
         override fun read(path: String): String = error("not used: $path")
@@ -77,7 +80,7 @@ class ConjugationCardTest {
         val activity = Progress(db, scope).activity
         val setup = ConjugationSetup(FileKeyValueStore(File(folder, "conjugation.json").path))
         open = {
-            ConjugationViewModel(activity, setup, deck, MutableStateFlow(true), scope, StudyRepository(db)).also {
+            ConjugationViewModel(activity, setup, deck, MutableStateFlow(true), scope, StudyRepository(db), { finished++ }) { _, _ -> kept++ }.also {
                 it.loadVerbs(settings.current())
                 withTimeout(10_000) { while (it.verbs.value == null) delay(20) }
             }
@@ -108,6 +111,19 @@ class ConjugationCardTest {
         }
         assertEquals(question.french, made.term)
         assertEquals(Level.A2, made.level)
+    }
+
+    /** Today opens the trainer with the tenses of a lesson, and that round is done too. */
+    @Test
+    fun aRoundOfOneTenseIsFinishedButLeavesTheLastResult() = runBlocking {
+        vm.start(setOf(VerbTense.Present))
+        while (vm.end.value == null) {
+            assertEquals(0, finished)
+            vm.selfGrade(true)
+            vm.next()
+        }
+        assertEquals(1, finished)
+        assertEquals(0, kept)
     }
 
     @Test

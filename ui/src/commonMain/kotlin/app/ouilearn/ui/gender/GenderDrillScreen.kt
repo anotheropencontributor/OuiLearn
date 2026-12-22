@@ -54,6 +54,7 @@ import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.gender.Strength
 import app.ouilearn.core.practice.Round
+import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.GenderPractice
 import app.ouilearn.data.Settings
@@ -164,9 +165,10 @@ fun GenderDrillScreen(
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     // Settled before the first answer, which would make a new learner look like one who has practised.
     LaunchedEffect(Unit) { container.genderSetup.settle(practised = container.activityProgress.totals.value.genderRight > 0) }
-    // Only what the first page's card starts leaves its result there.
     val practice = if (endingsMode) GenderPractice.Endings else if (infinite) GenderPractice.Infinite else GenderPractice.Round
     val keep: (Int, Int) -> Unit = { right, asked ->
+        if (asked > 0) container.lastActivity.finished(ActivityKind.Gender)
+        // Only what the first page's card starts leaves its result there.
         if (container.genderSetup.practice.value == practice) container.keepResult(Trainer.Gender, right, asked)
     }
 

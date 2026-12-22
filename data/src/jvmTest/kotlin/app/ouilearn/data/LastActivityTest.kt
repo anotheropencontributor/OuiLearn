@@ -38,6 +38,23 @@ class LastActivityTest {
     }
 
     @Test
+    fun aFinishedTrainerIsNoLongerTheChoice() {
+        val phrases = LastActivity(ActivityKind.Phrases, "Expressions")
+        open().choose(phrases, 20_000)
+        open().finished(ActivityKind.Gender)
+        open().finished(ActivityKind.Phrases, "LinkingWords")
+        assertEquals(TodayChoice(phrases, 20_000), open().chosen.value)
+        val store = open()
+        store.finished(ActivityKind.Phrases, "Expressions")
+        assertNull(store.chosen.value)
+        assertNull(open().chosen.value)
+        // The tenses of a round don't matter.
+        store.choose(LastActivity(ActivityKind.Conjugation, "PasseCompose"), 20_000)
+        store.finished(ActivityKind.Conjugation)
+        assertNull(open().chosen.value)
+    }
+
+    @Test
     fun aRenamedLessonIsFollowedInBoth() {
         val store = open()
         store.record(ActivityKind.Lesson, "a1-old")

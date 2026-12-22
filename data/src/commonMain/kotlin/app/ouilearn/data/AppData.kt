@@ -53,9 +53,8 @@ class AppData(
     override val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     // Counts for the routine go by study day, which starts at the hour chosen in Settings.
-    val progress = Progress(database, scope) {
-        StudyDay(settingsState.value?.dayStartHour ?: Settings().dayStartHour).dayNumber(nowMillis())
-    }
+    private val today: () -> Long = { StudyDay(settingsState.value?.dayStartHour ?: Settings().dayStartHour).dayNumber(nowMillis()) }
+    val progress = Progress(database, scope, today)
     private val writer = progress.writer
     override val unsaved = writer.unsaved
 
@@ -85,7 +84,7 @@ class AppData(
     override val conjugationSetup = ConjugationSetup(store(CONJUGATION))
     override val phraseSetup = PhraseSetup(store(PHRASES))
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY))
-    override val readingPositions = ReadingPositions(store(READING_POSITIONS))
+    override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val deckReady = MutableStateFlow(false)
     override val routine = RoutineTracker(database, settings, activityProgress, scope, log)
     override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)

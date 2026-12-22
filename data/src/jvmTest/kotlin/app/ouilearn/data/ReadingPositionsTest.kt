@@ -21,7 +21,9 @@ import org.junit.Test
 class ReadingPositionsTest {
     private val file = File(Files.createTempDirectory("positions").toFile(), "reading_positions.json").path
 
-    private fun open() = ReadingPositions(FileKeyValueStore(file))
+    private var today = 20_000L
+
+    private fun open() = ReadingPositions(FileKeyValueStore(file)) { today }
 
     @Test
     fun aPositionIsKeptAcrossStarts() {
@@ -69,5 +71,73 @@ class ReadingPositionsTest {
         positions.save("older", ReadingPosition(9, 9))
         positions.rename(IdTable(renamed = mapOf("older" to "new")))
         assertEquals(ReadingPosition(4, 1), positions.of("new"))
+    }
+
+    @Test
+    fun aTextIsUnfinishedForTwoWeeks() {
+        val positions = open()
+        positions.save("candide", ReadingPosition(1, 0))
+        today += 3
+        positions.save("la-parure", ReadingPosition(0, 4))
+        assertEquals(listOf("la-parure", "candide"), positions.unfinished(emptySet()))
+        assertEquals(listOf("candide"), positions.unfinished(setOf("la-parure")))
+        today += 10
+        assertEquals(listOf("la-parure", "candide"), open().unfinished(emptySet()))
+        today += 1
+        assertEquals(listOf("la-parure"), open().unfinished(emptySet()))
+        // Its place is still there months later, and opening it there offers it again.
+        today += 90
+        assertEquals(emptyList<String>(), positions.unfinished(emptySet()))
+        assertEquals(ReadingPosition(1, 0), positions.of("candide"))
+        positions.save("candide", ReadingPosition(1, 0))
+        assertEquals(listOf("candide"), open().unfinished(emptySet()))
+        positions.forget("candide")
+        assertEquals(emptyList<String>(), open().unfinished(emptySet()))
+    }
+
+    /** 1.2.0 saved no days, and it keeps the positions without them when someone goes back to it. */
+    @Test
+    fun aPlaceWithoutADayGetsTheOneItIsFirstSeenOn() {
+        FileKeyValueStore(file).edit { putStringSet(ReadingPositions.KEY, setOf("candide 3:2")) }
+        assertEquals(listOf("candide"), open().unfinished(emptySet()))
+        today += 13
+        assertEquals(listOf("candide"), open().unfinished(emptySet()))
+        today += 1
+        assertEquals(emptyList<String>(), open().unfinished(emptySet()))
+        assertEquals(setOf("candide 3:2"), FileKeyValueStore(file).stringSet(ReadingPositions.KEY))
+    }
+
+    @Test
+    fun aDayFromAClockThatWasAheadOrADamagedOneCountsAsToday() {
+        FileKeyValueStore(file).edit {
+            putStringSet(ReadingPositions.KEY, setOf("ahead 1:0", "damaged 1:0"))
+            putStringSet(ReadingPositions.KEY_DAYS, setOf("ahead 99999", "damaged x", "gone 20000"))
+        }
+        assertEquals(listOf("ahead", "damaged"), open().unfinished(emptySet()))
+        today += 14
+        assertEquals(emptyList<String>(), open().unfinished(emptySet()))
+    }
+
+    /** A device whose battery ran flat can start in 1970, before it is told the time. */
+    @Test
+    fun aStartWithoutTheDateLeavesTheDaysAlone() {
+        open().save("candide", ReadingPosition(1, 0))
+        today = 0
+        assertEquals(listOf("candide"), open().unfinished(emptySet()))
+        today = 20_013
+        assertEquals(listOf("candide"), open().unfinished(emptySet()))
+        today += 1
+        assertEquals(emptyList<String>(), open().unfinished(emptySet()))
+    }
+
+    @Test
+    fun renamedTextsKeepTheirDay() {
+        val positions = open()
+        positions.save("old", ReadingPosition(4, 1))
+        today += 10
+        positions.rename(IdTable(renamed = mapOf("old" to "new")))
+        assertEquals(listOf("new"), open().unfinished(emptySet()))
+        today += 4
+        assertEquals(emptyList<String>(), open().unfinished(emptySet()))
     }
 }

@@ -29,7 +29,7 @@ class StoredNamesTest {
     )
 
     @Test
-    fun readingPositionsKey() = assertEquals("positions", ReadingPositions.KEY)
+    fun readingPositionsKeys() = assertEquals(listOf("positions", "days"), listOf(ReadingPositions.KEY, ReadingPositions.KEY_DAYS))
 
     @Test
     fun directions() {

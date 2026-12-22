@@ -403,6 +403,10 @@ class StudyRepositoryTest {
         // One tap on « I know it » counts too.
         repo.setFlag("a10", Flag.Mastered, b1)
         assertEquals(KnownLevel(Level.A2, 30), repo.knownLevel(b1))
+        // A card copied from a shared one has no reviews of its own, and says nothing either way.
+        db.cards().upsertAll(listOf(card("w20", Direction.Recognition).copy(state = CardState.Review, stability = 20.0, difficulty = 5.0, due = noon + 9 * day, lastReview = noon + day, reps = 6)))
+        assertEquals(KnownLevel(Level.A2, 29), repo.knownLevel(b1))
+        repo.reset("w20")
         assertEquals(Offer.KnownWords(KnownLevel(Level.A2, 30)), repo.offer(b1))
         assertNull(repo.offer(b1.copy(declinedOffers = setOf("known-A2"))))
 

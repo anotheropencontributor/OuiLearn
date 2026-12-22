@@ -178,12 +178,12 @@ Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later
 
 Until 2.0.0, a card with a word of one region showed the other region's learners their own word instead: *fin de semaine* was *week-end* in France, under one ID and one schedule. Since 2.0.0, each word has its own card, and a card is the same word everywhere. `split` in `ids.json` lists the cards that showed another word, by the region of the learner who saw it, with the card that teaches that word now. The list is closed, because a new pair has two cards from the start.
 
-`CardSplitter` in `data` goes through that list once, after the decks install, and again after the restore of a backup from before 2.0.0. It only adds:
+`CardSplitter` in `data` goes through that list once, after the decks install, and again after the restore of a backup from before 2.0.0. It copies, and changes nothing the learner has but one priority:
 
-- The shared card keeps its schedule, reviews, note, and mark.
-- The other word's card gets the same memory state, unless the learner has already studied or marked it. It is first due between a day and two months after the shared card, later for a card with a long interval, so the copies don't all come at once. Reviews aren't copied, so the calendar, the streak, and the day's counts stay as they were.
+- The shared card keeps its schedule, reviews, note, and mark. It loses its priority when it belongs to a region the learner doesn't study, because they asked for the other word. Its reviews then pause, and it carries the Excluded tag.
+- The other word's card gets the same memory state, unless the learner has already studied or marked it. It is first due between a day and two months after the shared card, later for a card with a long interval, so the copies don't all come at once. Reviews aren't copied, so the calendar, the streak, and the day's counts stay as they were. The number of words known goes up, by one for each word copied.
 - The marks **I know it**, **Not sure**, and **Ignored** go with the card, and so does a priority. A card still in its first steps isn't copied, and the word comes as a new card.
-- The note goes to the word's card too, and so do its place in free notes and in the nouns missed in Le or la.
+- The note goes to the word's card too, and so does its place in the nouns missed in Le or la, while that list has room. Free notes stay as they are. They are as new as the split, so a word in one is the word the learner meant.
 - Where two cards showed the same word (*chum* and *blonde* were both *mon copain / ma copine*), the card known best counts, by the rules above, and their notes are joined.
 
 The copy and its mark (`cards_split`) are saved in one transaction, so a stop halfway leaves nothing half done. When a card on the list isn't installed yet, after a deck update that failed on a full disk for example, nothing is copied until a later start. A reset sets the mark, as there is nothing left to copy.

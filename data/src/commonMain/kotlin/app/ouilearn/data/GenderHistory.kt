@@ -57,10 +57,14 @@ class GenderHistory(private val db: OuiDatabase, private val writer: ProgressWri
         if (ids.any(table::isOld)) replace(ids.map(table::current))
     }
 
-    /** Adds [copies] of missed words (the word to its copy) right after each, in the database only; see [clear]. */
+    /**
+     * Adds [copies] of missed words (the word to its copy) right after each, as far as there is room, so
+     * that none pushes out an older miss. In the database only; see [clear].
+     */
     suspend fun copy(copies: Map<String, String>) {
         val ids = read()
-        if (ids.any { it in copies }) replace(ids.flatMap { listOfNotNull(it, copies[it]?.takeIf { to -> to !in ids }) })
+        val added = ids.mapNotNull { copies[it] }.distinct().filter { it !in ids }.take((MAX - ids.size).coerceAtLeast(0))
+        if (added.isNotEmpty()) replace(ids.flatMap { listOfNotNull(it, copies[it]?.takeIf { to -> to in added }) })
     }
 
     private suspend fun read(): List<String> = db.progress().genderMissed().map { it.entryId }

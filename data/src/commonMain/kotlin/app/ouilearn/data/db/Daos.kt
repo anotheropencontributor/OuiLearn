@@ -278,6 +278,10 @@ interface CardDao {
     @Query("UPDATE cards SET priority = :priority WHERE entryId = :entryId")
     suspend fun setPriority(entryId: String, priority: Int)
 
+    /** Takes back that the learner asked for those of [ids] that belong to none of [regions]. */
+    @Query("UPDATE cards SET priority = 0 WHERE priority > 0 AND entryId IN (SELECT id FROM entries WHERE id IN (:ids) AND region NOT IN (:regions))")
+    suspend fun unprioritiseOutside(regions: List<String>, ids: List<String>)
+
     /** Asks for a word on purpose: it comes first among new cards, and comes back if it was ignored. */
     @Query("UPDATE cards SET priority = 1, flag = CASE WHEN flag = 'Ignored' THEN 'None' ELSE flag END WHERE entryId = :entryId")
     suspend fun prioritise(entryId: String)
@@ -359,13 +363,15 @@ interface CardDao {
 
     /**
      * Of the last [limit] words of [level] that were started or sorted, how many the learner knew at
-     * once: marked as known, or never rated below Easy.
+     * once: marked as known, or never rated below Easy. A card that [CardSplitter] made has its reviews on
+     * the card it was copied from, so it says nothing here.
      */
     @Query(
         """
         SELECT COUNT(*) FROM (
             SELECT c.entryId AS id, c.flag AS flag FROM cards c JOIN entries e ON e.id = c.entryId
             WHERE e.level = :level AND e.type != 'Sentence' AND c.direction = 'Recognition' AND c.state != 'New'
+                AND (c.flag = 'Mastered' OR c.introducedAt IS NOT NULL OR c.reps = 0 OR EXISTS (SELECT 1 FROM reviews r WHERE r.entryId = c.entryId))
             ORDER BY COALESCE(c.introducedAt, c.lastReview) DESC, c.entryId
             LIMIT :limit
         ) w
@@ -384,7 +390,8 @@ interface CardDao {
         """
         UPDATE cards SET priority = 1 WHERE state = 'New' AND flag = 'None' AND priority = 0 AND direction = 'Production'
             AND entryId IN (SELECT id FROM entries WHERE level >= :from AND level < :to)
-            AND EXISTS (SELECT 1 FROM cards s WHERE s.entryId = cards.entryId AND s.direction = 'Recognition' AND s.introducedAt IS NOT NULL AND s.flag != 'Ignored')
+            AND EXISTS (SELECT 1 FROM cards s WHERE s.entryId = cards.entryId AND s.direction = 'Recognition'
+                AND (s.introducedAt IS NOT NULL OR s.reps > 0) AND s.flag != 'Ignored')
         """
     )
     suspend fun keepOtherDirections(from: String, to: String)

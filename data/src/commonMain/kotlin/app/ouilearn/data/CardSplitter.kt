@@ -12,7 +12,6 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.notes.LearnerNotes
-import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.notes.NoteMerge
 import app.ouilearn.core.progress.CardSplit
 import app.ouilearn.core.progress.IdChanges
@@ -27,8 +26,9 @@ import kotlinx.coroutines.withContext
  * Before 2.0.0 one card could teach two words: a learner in France saw « fin de semaine » as
  * « week-end ». Each word has a card of its own now, so what was learnt under the other word is
  * copied to that word's card, by the region set at the time ([IdChanges.split]): the memory state,
- * marks, the note, places in free notes, and misses in Le or la. The shared card keeps everything, and
- * a card the learner has already studied or marked is left as it is.
+ * marks, the note, and misses in Le or la. The shared card keeps its schedule, reviews, note, and mark,
+ * and a card the learner has already studied or marked is left as it is. Free notes came with the split,
+ * so the words in them are the ones the learner meant.
  *
  * It runs once. That it is done is saved with the copies, in one transaction, and in backups, so
  * neither a second start nor a restore copies again. A backup from before 2.0.0 brings shared cards
@@ -51,11 +51,9 @@ class CardSplitter(
         progress.replacing {
             db.writeTransaction {
                 copyCards(copies, today)
+                // A learner who left the other region out asked for the word they saw, which has its own card now.
+                copies.keys.chunked(QUERY_CHUNK).forEach { ids -> db.cards().unprioritiseOutside(current.regionsToStudy.map { it.name }, ids) }
                 copyNotes(copies)
-                for ((from, to) in copies) {
-                    db.freeNotes().copyWord(from, to)
-                    db.freeNotes().copyLinks(NoteLinkKind.Entry.name, from, to)
-                }
                 progress.gender.copy(copies)
                 progress.activity.markCardsSplit()
             }

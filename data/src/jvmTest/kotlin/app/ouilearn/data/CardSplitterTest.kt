@@ -163,6 +163,42 @@ class CardSplitterTest {
         assertEquals(1, card("copain").priority)
     }
 
+    /** They asked for « week-end », and « fin de semaine » is a word they chose to leave out. */
+    @Test
+    fun aRegionLeftOutStaysOut() = runBlocking {
+        fun shared(id: String, region: Region) = Entry(id = id, type = EntryType.Word, level = Level.A2, term = id, en = listOf(id), region = region)
+        DeckInstaller(db).install(
+            Deck(id = "core", version = 2, name = "Core", license = "CC BY-SA 4.0", entries = listOf(shared("fin-de-semaine", Region.Quebec), shared("chum", Region.All)) +
+                listOf("blonde", "essence", "week-end", "copain", "gaz").map { shared(it, Region.All) }),
+        )
+        settings.update { it.copy(studyOtherRegion = false) }
+        val before = learn("fin-de-semaine") { it.copy(priority = 1) }
+        learn("chum") { it.copy(priority = 1) }
+        split()
+        assertEquals("nothing else changes", before.copy(priority = 0), card("fin-de-semaine"))
+        assertEquals(1, card("week-end").priority)
+        assertEquals("a word of both regions keeps its place", 1, card("chum").priority)
+        val queue = StudyRepository(db).buildQueue(settings.current(), now = now + 40 * day).map { it.entryId }
+        assertTrue(queue.toString(), "week-end" in queue && "fin-de-semaine" !in queue)
+    }
+
+    @Test
+    fun aCopyCountsAsStartedWhenTheLevelGoesUp() = runBlocking {
+        learn("fin-de-semaine")
+        split()
+        StudyRepository(db).levelChanged(Level.A2, Level.B1)
+        assertEquals("its other direction still comes", 1, card("week-end", Direction.Production).priority)
+    }
+
+    @Test
+    fun aFullListOfMissedNounsLosesNone() = runBlocking {
+        val missed = listOf("fin-de-semaine") + (2..GenderHistory.MAX).map { "noun-$it" }
+        progress.gender.replace(missed)
+        progress.load()
+        split()
+        assertEquals(missed.toSet(), progress.gender.missed())
+    }
+
     @Test
     fun notesAndMissedGendersGoToBoth() = runBlocking {
         db.notes().upsert(listOf(NoteEntity("fin-de-semaine", "du vendredi au dimanche", 5L), NoteEntity("chum", "mon chum", 6L), NoteEntity("blonde", "ma blonde", 7L)))
@@ -176,8 +212,9 @@ class CardSplitterTest {
         assertEquals("du vendredi au dimanche", notes["fin-de-semaine"])
         assertEquals("du vendredi au dimanche", notes["week-end"])
         assertTrue(notes.toString(), notes.getValue("copain").let { "mon chum" in it && "ma blonde" in it })
-        assertEquals(setOf("fin-de-semaine", "week-end"), db.freeNotes().words().map { it.entryId }.toSet())
-        assertEquals(setOf("fin-de-semaine", "week-end"), db.freeNotes().links().map { it.targetId }.toSet())
+        // Free notes are as old as the split: the learner put in the word they meant.
+        assertEquals(listOf("fin-de-semaine"), db.freeNotes().words().map { it.entryId })
+        assertEquals(listOf("fin-de-semaine"), db.freeNotes().links().map { it.targetId })
         assertEquals(setOf("fin-de-semaine", "week-end"), progress.gender.missed())
     }
 

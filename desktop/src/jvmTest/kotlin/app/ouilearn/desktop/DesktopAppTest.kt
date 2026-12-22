@@ -80,7 +80,7 @@ class DesktopAppTest {
     fun changesLanguageInListsInPlace() {
         // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
         // test runs its composition off the Swing thread.
-        Dispatchers.setMain(Dispatchers.Unconfined)
+        Dispatchers.setMain(InPlace)
         val before = Locale.getDefault()
         val folder = Files.createTempDirectory("ouilearn").toFile()
         val app = DesktopApp(folder, "test")
@@ -114,7 +114,7 @@ class DesktopAppTest {
 
     @Test
     fun theStoreCopyOffersBackupsOnceAfterSetup() {
-        Dispatchers.setMain(Dispatchers.Unconfined)
+        Dispatchers.setMain(InPlace)
         val before = Locale.getDefault()
         val folder = Files.createTempDirectory("ouilearn").toFile()
         val app = DesktopApp(folder, "test", storeCopy = true)

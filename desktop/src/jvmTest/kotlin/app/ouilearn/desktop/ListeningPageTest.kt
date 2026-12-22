@@ -115,7 +115,7 @@ class ListeningPageTest {
 
     @BeforeTest
     fun setUp() {
-        Dispatchers.setMain(Dispatchers.Unconfined)
+        Dispatchers.setMain(InPlace)
         Locale.setDefault(Locale.UK)
         container.start()
         runBlocking {

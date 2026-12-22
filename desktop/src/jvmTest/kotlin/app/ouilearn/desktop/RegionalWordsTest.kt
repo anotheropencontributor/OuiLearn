@@ -89,7 +89,7 @@ class RegionalWordsTest {
     private fun withApp(region: Region, test: (DesktopApp) -> Unit) {
         // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
         // test runs its composition off the Swing thread.
-        Dispatchers.setMain(Dispatchers.Unconfined)
+        Dispatchers.setMain(InPlace)
         val before = Locale.getDefault()
         val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
         try {

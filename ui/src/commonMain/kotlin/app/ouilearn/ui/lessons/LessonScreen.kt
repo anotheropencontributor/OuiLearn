@@ -441,7 +441,7 @@ private fun LearnPage(
                                 val current = ui.playingLine == i
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(
-                                        line.speaker,
+                                        fr(line.speaker),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = if (current) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
                                         fontWeight = if (current) FontWeight.Bold else null,

@@ -56,7 +56,9 @@ import kotlinx.serialization.Serializable
 @Serializable object PractiseRoute
 @Serializable object TriageRoute
 @Serializable data class SituationRoute(val id: String)
-@Serializable data class LessonRoute(val id: String)
+
+/** [lookedAt] is a lesson opened from a question, for its rule: it isn't what Today offers to finish. */
+@Serializable data class LessonRoute(val id: String, val lookedAt: Boolean = false)
 
 /** Easier words to pick from a list; with [known], a level whose words all start out ticked. */
 @Serializable data class PickWordsRoute(val known: String? = null)

@@ -8,7 +8,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 - Today starts with your cards, about how long they take, and how far your goal is. **Next for you** then names one lesson, text, or exercise, and **Something else** offers others. When the day's cards are done, you can practise the words that keep slipping.
 - The practice tiles on Today can be moved, taken off, and added: hold one, or press **Edit**.
-- A lesson or text you leave halfway stays on offer for two weeks, whatever you open next.
+- A text you leave halfway stays on offer for two weeks. So does the last lesson you left, until you open another.
 - New learners start with a page for their first days, with a very short text and a tile for **Le or la?**.
 
 ### Learn, Browse, and search

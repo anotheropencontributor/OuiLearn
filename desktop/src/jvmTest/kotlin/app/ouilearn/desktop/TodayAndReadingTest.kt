@@ -24,6 +24,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.deck.Level
+import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.ui.AppLanguage
 import java.nio.file.Files
@@ -114,6 +115,26 @@ class TodayAndReadingTest {
             click("Back")
             click("Today")
             waitFor("Not finished yet", "Something else")
+            assertEquals(left, app.container.lastActivity.leftLesson())
+        }
+    }
+
+    /** The lesson on a tense, opened from a question, is there to read its rule. */
+    @Test
+    fun lookingUpATenseKeepsTheLessonLeftHalfway() = withApp { app ->
+        app.container.lastActivity.record(ActivityKind.Lesson, "a1-greetings")
+        val left = app.container.lastActivity.leftLesson()
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Not finished yet", "Something else")
+            click("Conjugation")
+            click("Start")
+            click("Show answer")
+            click("See the lesson on this tense")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("See the lesson on this tense", substring = true)).fetchSemanticsNodes().isEmpty() }
+            waitForIdle()
+            click("Back")
+            waitFor("See the lesson on this tense")
             assertEquals(left, app.container.lastActivity.leftLesson())
         }
     }

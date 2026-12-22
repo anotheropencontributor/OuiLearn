@@ -210,8 +210,8 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
     }
     fun openActivity(kind: RoutineKind) = kind.activity.place.let { if (it is LearnSection) showLearn(it) else nav.open(it) }
     LaunchedEffect(route) {
-        // Today offers to finish this one. Going back to a finished lesson doesn't take its place.
-        if (route is LessonRoute && route.id !in container.lessonProgress.finished()) container.lastActivity.record(ActivityKind.Lesson, route.id)
+        // Today offers to finish this one. Going back to a finished lesson, or looking up a rule, doesn't take its place.
+        if (route is LessonRoute && !route.lookedAt && route.id !in container.lessonProgress.finished()) container.lastActivity.record(ActivityKind.Lesson, route.id)
     }
     val openText = { text: String, paragraph: Int -> nav.open(ReadingRoute(text, paragraph)) }
     // The pages a wide window also shows beside their list, without a way back there.
@@ -282,7 +282,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     ConjugationScreen(
                         onBack = { nav.close() },
                         onOpenEntry = { nav.open(EntryRoute(it)) },
-                        onOpenLesson = { nav.open(LessonRoute(it)) },
+                        onOpenLesson = { nav.open(LessonRoute(it, lookedAt = true)) },
                         preset = Practice.tensesOf(route.tenses),
                         verb = route.verb,
                     )

@@ -440,7 +440,7 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`.
   - The tab a page was opened from goes back to that tab's own page. When that would drop a card with unsaved changes, the page asks first (`AskBeforeLeaving`). Another tab keeps the page for later.
 - Page widths:
   - Every route goes through `screen<T>` (or `TabBox` for a tab), which wraps it in `PageColumn` (`ui/components/WideLayout.kt`). That gives the page at most 840 dp (`ReadableWidth`) for what it has under its top bar.
-  - Every page uses `PageScaffold` in place of Material's Scaffold. The page takes the whole width, so the top bar runs across it. `PageScaffold` centres the content, the bottom bar, and the snackbar at the width in `LocalPageColumn`. `Readable` centres a part of a page, as setup's card.
+  - Every page uses `PageScaffold` in place of Material's Scaffold. The page takes the whole width, so the top bar runs across it. `PageScaffold` centres the content, the bottom bar, and the snackbar at the width in `LocalPageColumn`. `Readable` centres a part of a page.
   - The routes that ask one thing at a time take the whole width (`screen<T>(fullWidth = true)`) and centre a column of 640 dp (`FocusWidth`) themselves: study, the Le or la drill, Conjugation, the phrase trainers, Common mistakes drills, **What would you say?**, and sorting easier words. `pageMaxWidth` returns null for them, which the iOS pages follow.
   - Today skips that. `TodayLayout` picks one of four forms: a phone's, one for a phone on its side (two columns from 560 dp, in a window lower than 480 dp), one column of at most 688 dp, and from 840 dp two columns up to 1180 dp wide, unless the window is higher than it is wide. Then it stays one column, of at most 920 dp. On the wide ones the height of the tiles follows the window's, within limits.
   - Browse skips `PageColumn` too, and so do the search, the word list, Grammar, Situations, and Topics. From 840 dp these five show the list at 400 dp and the page opened from it beside it (`ListBesidePage`). Each page shown there gets its own `ViewModelStoreOwner`, cleared when the next one replaces it. Grammar, Situations, and Topics open on their first item. Look up does the same with its results.
@@ -484,7 +484,7 @@ While `LocalWideLayout` is true, Lessons and Reading are grids of columns at lea
 
 - From 840 dp, Settings shows its folders beside the open one. Back returns to the first folder, then leaves Settings.
 - From 840 dp, Progress puts its sections in two columns. Both screens are up to 1200 dp wide.
-- From 840 by 560 dp, setup is a centred card with its steps down the side.
+- From 840 dp, a setup page has its title and explanation on the left and its choices on the right (`SetupColumns`).
 
 ### Keyboard
 
@@ -510,12 +510,14 @@ Code: `ui/components/PointerInput.kt`, with `android` and `jvm` versions.
 
 ### Setup and tour
 
-Code: `ui/onboarding`, `ui/tutorial`.
+Code: `ui/onboarding`, `ui/tutorial`, `ui/today/MovedPage.kt`, `core/placement`.
 
-- The setup steps are an enum, so adding or reordering a step is a one-line change.
-- The tour is a list of title and body string pairs, ordered like the tab bar, each tied to the tab it describes. It shows in a dialog on Today while `Settings.tutorialSeen` is false. Settings sets it back to false to replay it.
+- `OnboardingScreen` keeps the pages in an enum (`Page`). The choices stay in the screen until the first answer, **Skip**, or a restored backup, and `Settings.setUp` turns them into settings in one write. The pages after the first have a back arrow. When a page has to scroll, the note under its button scrolls with it (`scrollsAt`).
+- `SetupViewModel` finds the first word in `FirstWords` (one ID a level), and saves its answer through the same path as a study session. The daily goal and the reminder on the last page are saved as they are changed.
+- The check (`VocabularyCheck`) has three pages of six words from `vocabulary_check.json`: A1, then A2 and B1, then B2 and C1. The two words of `OPENERS` start it and don't count. A level is known with two thirds of its words. `VocabularyCheck.settled` ends the check at the first level that isn't, and someone who knows C1 is offered C2.
+- The tour is a list of title and body string pairs, ordered like the tab bar, each tied to the tab it describes. It shows in a dialog on Today while `Settings.tutorialSeen` is false. Setup sets it to true, and Settings sets it back to false to show the tour.
 - `tourText` sets the name before a colon at the start of a line in bold, so the rating words stand apart from their descriptions. Each tour page shows the icon of the tab it describes beside the tab's name (`tabIcon`).
-- On the level step, **Or check your vocabulary** (`ui/components/VocabularyCheck.kt`, `core/placement`) asks yes or no about eight words of each level from `vocabulary_check.json`, easiest level first. It suggests the first level where fewer than 70 % were known. `VocabularyCheck.settled` ends the check as soon as a level can no longer reach 70 %, and **Back** takes the last answer back.
+- **A few things have moved** (`MovedRoute`) shows while `Settings.movedSeen` is false, which only settings saved before 2.0.0 give, also from a restored backup. The nav host opens it over Today when the learner gets there themselves: they opened the app from its icon, or came to Today from another page. A launch from the reminder or the widget sets `cameForToday`, and the page waits until they come back to Today. The page marks itself as seen when it shows. The counts are `StatsRepository.wordsKnown` and `wordsStarted`.
 
 ### Settings
 
@@ -581,7 +583,7 @@ Code: `Launch.kt` in the app and in `ui`, `Shortcuts.kt` in the app.
 
 - `OuiLearnActivity` accepts selected text (`ACTION_PROCESS_TEXT`, the "OuiLearn" entry in Android's text-selection menu) and shared text (`ACTION_SEND`).
 - `Launch.from` turns the intent into a request. The selection is cut to its first line, stripped of quotes and punctuation, and kept under 80 characters. A shared link opens an empty search.
-- The nav host opens the request once setup is done. A look-up opens Browse on its own screen (`LookUpRoute`) with the search filled in. When nothing matches, it offers to make the text the learner's own card.
+- The nav host opens the request once setup is done, and drops one that comes during setup. The reminder and the widget's own surface send `Launch.Today`, which opens Today. A look-up opens Browse on its own screen (`LookUpRoute`) with the search filled in. When nothing matches, it offers to make the text the learner's own card.
 - A request is handled once: not again after rotation, nor when Android reopens the app from Recents with the same intent.
 - The launcher opens the activity through one of three activity aliases, one per choice under **App icon** in Settings. `AndroidLauncherIcons` enables one and disables the others. The default keeps the activity's old name, `.MainActivity`, so existing home-screen icons still work.
 - The launcher shortcuts (study, look up, and le or la) are dynamic shortcuts, published on every start so their labels follow the interface language and the icon in use.

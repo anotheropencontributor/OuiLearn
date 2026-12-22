@@ -4,6 +4,11 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## Unreleased
 
+### Setup
+
+- Setup is shorter: the language, your level, and a first word to learn, then how much to study a day. **Skip** is on every page until the word is learned, and **I have a backup** brings back your progress straight away. The tour is in Settings, under **Help and about**.
+- If you used OuiLearn before, a page called **A few things have moved** shows once and says where to find what changed place.
+
 ### Today
 
 - Today starts with your cards, about how long they take, and how far your goal is. **Next for you** then names one lesson, text, or exercise, and **Something else** offers others. When the day's cards are done, you can practise the words that keep slipping.

@@ -290,7 +290,7 @@ Sentences join the new cards only when the learner passes their lesson or misses
 
 ### vocabulary_check.json
 
-The words of the vocabulary check in setup, built by `build_vocabulary_check.py` from `frequency.json`. There are twenty words a level, evenly spread by rank. The script leaves out:
+The words of the vocabulary check in setup, built by `build_vocabulary_check.py` from `frequency.json`. There are twenty words a level, evenly spread by rank, and each check draws three or four of them (none at C2, which is what's left for someone who knows C1). The script leaves out:
 
 - cognates and words spelled like English ones
 - the look-alikes and false friends in the script's `LOOKALIKES`

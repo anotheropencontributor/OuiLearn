@@ -214,7 +214,7 @@ With a keyboard attached, the common actions have keys: search, the five tabs, s
 
 Screens move the way they are arranged. A screen you open slides in from the right on a spring and slides back out when you leave. The tabs, setup steps, and tour pages slide towards the side they sit on. The same layout makes sideways swipes predictable. On a tab, a swipe moves to the next tab, and the Learn tab's own three tabs come first. On a page you came to from somewhere, a swipe to the right goes back. Once a question is answered, a swipe to the left is the same as Next. A swipe never answers or grades anything and never leaves a round of exercises half done. Swiping can be turned off.
 
-Vibration and sound mark only what the learner did: a right or wrong answer, a grade, a word sorted, a tab changed (vibration only), a finished lesson, and the daily goal. The sounds are three short, soft mallet notes made for the app, rising for a right answer and resolving for a finished lesson or goal. There is no sound for a wrong answer or for moving around the app. Sounds are on by default and can be turned off in setup or Settings. They have their own volume and stay silent when the phone is on silent or vibrate. Confetti is kept for the daily goal, a new best streak, and a lesson finished with stars, and it has its own switch.
+Vibration and sound mark only what the learner did: a right or wrong answer, a grade, a word sorted, a tab changed (vibration only), a finished lesson, and the daily goal. The sounds are three short, soft mallet notes made for the app, rising for a right answer and resolving for a finished lesson or goal. There is no sound for a wrong answer or for moving around the app. Sounds are on by default and can be turned off in Settings. They have their own volume and stay silent when the phone is on silent or vibrate. Confetti is kept for the daily goal, a new best streak, and a lesson finished with stars, and it has its own switch.
 
 ### Looking up a word from another app
 
@@ -222,23 +222,26 @@ Selecting a word in any app and choosing OuiLearn (or sharing it) opens the app'
 
 ### Interface language
 
-The interface is in English, France French, or Québec French. The language is picked on the first page of setup, or in Settings. That page greets in both languages (Bienvenue, with Welcome under it) and names the choice in both, as the interface language. The three are offered by name, with the one that matches the device selected, and that choice keeps following the device. Under the language, the first page has the theme (follow the system, light, or dark) and the colour set. The look is often the first thing people want to change, for instance a light app on a computer set to dark. The rest of the look is under **Change appearance**, which starts with the colours too. Changing the language redraws the app in place, without restarting the screen.
+The interface is in English, France French, or Québec French. The language is picked on the first page of setup, or in Settings. That page starts with Bienvenue in every language and names the choice in both, as the interface language. The three are offered by name, with the one that matches the device selected, and that choice keeps following the device. The theme and the English spelling follow the device too. A line under the button says so, and that these and the colours can be changed in Settings. Changing the language redraws the app in place, without restarting the screen.
 
 Card meanings and explanations stay in English in every interface language, on purpose. The app is for English speakers, and a gloss in French would teach nothing at the levels where it matters. Topic and situation titles have French versions because they are part of the navigation. Another interface language needs its strings and one line of code ([MAINTAINING.md](../MAINTAINING.md#adding-an-interface-language)).
 
 ### Setup and the tour
 
-The first launch opens with the interface language, a line on what the app does, and two points on how it works. Setup then has two short pages and an optional third:
+Setup asks only what the first word needs, then teaches it:
 
-- Your French: region and level
-- Plan: new cards a day, a reminder, checking the easier words, and the app's look
-- Customise more (optional): topics, what goes into the flashcards, card direction, answer style, reading aloud, and sounds
+1. The interface language and the French to learn. **I have a backup** brings back earlier progress and skips the rest.
+2. The level, in five plain descriptions. **Not sure? Check with a few words** shows up to three pages of six words, from the easiest up. The learner picks the ones they could use in a sentence. The first two are « bonjour » and « merci », which don't count, so that a beginner doesn't start with six strange words. The suggestion is the first level where they know fewer than two words in three, and the check stops once that is clear.
+3. One word: « bonjour » for a beginner, and a word of their own level for anyone else, chosen by hand to be useful and polite. A tip on the front says to try to recall the meaning first. A tip on the back says what the four answers do. Under the word are only its meaning and one example; the rest of a card's back comes with the next cards. The answer is saved as a real review.
+4. How much to study a day, and whether to have a reminder. The device asks about notifications only when the reminder is turned on.
 
-Each choice has a default, and the whole setup can be skipped. Setup keeps reading short. Each level is described in a few plain words on one line. Longer explanations, such as what the CEFR letters mean and how the two Frenches differ, sit behind an (i) after the question.
+A first word says more about how the app works than a page about it would, and it leaves the learner with something done. **Skip** is on every page until then. It opens Today with what was chosen so far and defaults for the rest: a beginner's level and a steady pace, with no reminder. Nothing is saved before the first answer or **Skip**, so someone who closes the app halfway starts again from the first page. Everything setup asks can be changed in Settings, and what it doesn't ask is there too: topics, what goes on the cards, answer style, sounds, and the look.
 
-A short self-check of six "I can…" statements, one per CEFR level, suggests a starting point. Beside it, an optional vocabulary check asks yes or no about up to 48 words, eight per level from the easiest up. It suggests the first level where the learner knows fewer than 70 % of them. It stops as soon as that level is clear, and Back undoes the last answer. Words that look like English or are slang are left out of the list, since they would measure something else.
+A tour of six pages follows the tabs in order: Today (with how to grade), Learn, Browse and marking cards, Progress and the routine, and Settings. On the desktop, a seventh covers the keyboard and mouse. It opens from Settings, and every page has a Skip button. Each page names its tab and shows the tab's icon, so a learner sees which one it is about.
 
-After setup, a tour of six pages follows the tabs in order: Today (with how to grade), Learn, Browse and marking cards, Progress and the routine, and Settings. On the desktop, a seventh covers the keyboard and mouse. The tour has a Skip button on every page and can be replayed from Settings. Each page names its tab and shows the tab's icon, so a learner sees which one it is about. Every answer maps to a normal setting and can be changed later in Settings or on the Topics screen. Nothing is locked in by the setup.
+### After an update that moves things
+
+People who used the app before 2.0.0 see a page once, **A few things have moved**, the first time they open Today themselves. It names what changed place, with a button to each. It also says that Progress counts words known, which can be fewer than before, gives both numbers when they differ, and says that nothing was removed. Someone who opened the app from the reminder, the widget, a shortcut, or a shared word gets what they opened it for first, and the page waits. It can be read again in Settings, under **Help and about**.
 
 ### Answer checking
 

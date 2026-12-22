@@ -366,7 +366,12 @@ private fun WordsHeading(words: List<TopicWord>, onAdd: (List<String>) -> Unit) 
     ) {
         GroupHeading(stringResource(Res.string.search_words), Modifier.weight(1f))
         if (next.isNotEmpty()) {
-            TextButton(onClick = { onAdd(next) }, contentPadding = PaddingValues(0.dp), modifier = Modifier.heightIn(min = 48.dp)) {
+            TextButton(
+                onClick = { onAdd(next) },
+                shape = MaterialTheme.shapes.extraSmall,
+                contentPadding = PaddingValues(vertical = Spacing.s),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
                 Text(pluralStringResource(Res.plurals.topics_add_next, next.size, next.size))
             }
         }

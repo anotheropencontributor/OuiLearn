@@ -215,7 +215,12 @@ internal fun Beside(main: @Composable () -> Unit, side: @Composable () -> Unit) 
 @Composable
 private fun TextLink(text: String, open: Boolean, onClick: () -> Unit) {
     val state = stringResource(if (open) Res.string.folder_expanded else Res.string.folder_collapsed)
-    TextButton(onClick = onClick, contentPadding = PaddingValues(0.dp), modifier = Modifier.heightIn(min = 48.dp).semantics { stateDescription = state }) {
+    TextButton(
+        onClick = onClick,
+        shape = MaterialTheme.shapes.extraSmall,
+        contentPadding = PaddingValues(vertical = Spacing.s),
+        modifier = Modifier.heightIn(min = 48.dp).semantics { stateDescription = state },
+    ) {
         Text(text, textAlign = TextAlign.Start)
     }
 }

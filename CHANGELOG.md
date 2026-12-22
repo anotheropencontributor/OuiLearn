@@ -45,7 +45,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Your routine
 
-- Your routine is the second card on Progress, with this week, your streak, today's steps, and your long-term goals. Tap a step to start it. **Show my routine** on the routine page turns the card off, and Settings has a **Routine** row of its own, under **General**.
+- Your routine is the second card on Progress, with this week, your streak, today's steps, and your long-term goals. Tap a step to start it. **Show my routine** on the routine page takes it off Progress and Today, and Settings has a **Routine** row of its own, under **General**.
 - Your routine is on Today too, under your cards, where **Add** puts a step in it. On a day with steps still to do they stand there in place of **Next for you**, and the first one has a button to start it.
 - A step of your routine can be one tense, one topic, one lesson, or one text. Each step has a page of its own, and the routine can have a name.
 - Each step of your routine has its own days, and a lesson or text can wait for a day of the week. **My routines** keeps up to 20 routines to change between, with a few ready to use for your level.
@@ -55,6 +55,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 ### Your own cards
 
 - A new card asks for the French, the English, and a noun's gender. Type « une valise » and the gender is filled in. Everything else is under **More details**, or beside it on a wide window.
+- In **Pick from a list**, a screen reader says each word's meaning and level with its box, so you know which word you tick.
 
 ### Practice and lessons
 

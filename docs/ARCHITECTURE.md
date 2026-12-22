@@ -119,7 +119,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 
 ### Settings
 
-`Settings` is one immutable data class, stored in DataStore by `SettingsRepository`. Every setup answer is a field here, so the setup screen and the Settings screen write the same values. Backups include the settings, except for keys that belong to the device: installed deck versions and automatic backup state.
+`Settings` is one immutable data class, stored in DataStore by `SettingsRepository`. Every setup answer is a field here, so the setup screen and the Settings screen write the same values. Backups include the settings, except for keys that belong to the device: installed deck versions and automatic backup state. Each field has one line in `StoredSettings.kt`, which gives its key and is all that saving, loading, backup, and restore need. `SettingsRepositoryTest` fails for a field without one.
 
 ## Studying
 

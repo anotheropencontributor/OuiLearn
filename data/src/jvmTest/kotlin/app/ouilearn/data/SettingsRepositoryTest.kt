@@ -97,8 +97,8 @@ class SettingsRepositoryTest {
     }
 
     /**
-     * A setting is named in five places, and one left out of the import would go back to its default
-     * on restore without a word. Every field is changed here, so a new setting fails until it is added.
+     * A field of Settings without its line in STORED_SETTINGS would go back to its default at the next
+     * start. Every field is changed here, so a new one fails until it has its line.
      */
     @Test
     fun everySettingGoesThroughABackup() = runBlocking {
@@ -196,7 +196,6 @@ class SettingsRepositoryTest {
         settings.reset()
     }
 
-    /** What a store on disk gives and what the same values give from a backup are read by separate code. */
     @Test
     fun aBackupWithOddValuesIsReadLikeTheStore() = runBlocking {
         settings.import(

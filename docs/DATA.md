@@ -105,7 +105,7 @@ The iPhone and iPad app (see [IOS.md](IOS.md)) keeps the same data in `Library/A
 | The automatic backup folder | The `autoBackupFolder` setting, as a security-scoped bookmark with a `bookmark:` prefix |
 | The app icon | Kept by iOS, as Android keeps it; not in backups |
 | Reminders | Handed to iOS as local notifications for the coming two weeks and written again from the settings each time the app is open; nothing of them is stored by the app |
-| What the Today widget shows | `widget.json` in the folder the app shares with its widget (the App Group `group.app.ouilearn`): for today and the six days after, the number of cards left, the fraction of the daily goal done and the lines of text to show. The app rewrites it whole; nothing reads it back into the app, and it is not in backups |
+| What the Today widget shows | `widget.json` in the folder the app shares with its widget (the App Group `group.app.ouilearn`): for today and the eight days after, the number of cards left, the fraction of the daily goal done and the lines of text to show. The app rewrites it whole; nothing reads it back into the app, and it is not in backups |
 
 Reset removes the progress as on the other platforms, and the widget then asks to open OuiLearn again.
 

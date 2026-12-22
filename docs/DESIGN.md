@@ -31,6 +31,12 @@ FSRS-6 is the scheduler used by modern Anki. It is well documented and openly li
 
 New cards a day and the maximum of reviews keep the workload steady. Every new card adds reviews for weeks, and a learner who starts too many stops coming back. So the limits hold by themselves, and the day's cards have an end. A learner with time left can still go on, a few cards at a time: each tap adds five new words, or twenty of the reviews the maximum held back. They come from the same queue in the same order. Nothing is stored, and the next day starts from the usual limits. The button says what it adds and that new words mean more reviews later. New cards never continue on their own, and they stay paused while reviews are held back.
 
+### After a break
+
+Someone who comes back after two weeks finds a pile of reviews, and a pile is a reason to leave again. So Today says **Good to see you again** and offers as many cards as the daily goal, with **Study all** under it for those who want everything. The cards most likely to be remembered come first. They are the quickest to answer and gain the most from a review now, and the ones already forgotten lose little by waiting. The streak that ended isn't mentioned.
+
+New words wait until the pile is down to the daily goal, since each one would add to it. That changes what some learners are used to, so anyone who had the app before is asked first, on the day it would matter.
+
 A session never ends on a bare countdown. When the only cards left are in a learning step of a few minutes, the screen says so. It offers to go through them now, to take a few more cards while they wait, or to stop. Today counts only the cards that can be answered at once.
 
 ### Cards marked I know it or Not sure

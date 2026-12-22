@@ -15,6 +15,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - The practice tiles on Today can be moved, taken off, and added: hold one, or press **Edit**.
 - A text you leave halfway stays on offer for two weeks. So does the last lesson you left, until you open another.
 - New learners start with a page for their first days, with a very short text and a tile for **Le or la?**.
+- After a week or more away, Today offers as many cards as your daily goal, the ones you're likeliest to remember first, and the widget and reminders show the same number. New words can wait until you've caught up. If you use OuiLearn already, it asks you first.
 
 ### Learn, Browse, and search
 
@@ -100,6 +101,7 @@ OuiLearn now helps you find what to do next. It offers a higher level once you'v
 - The marks have clearer names: **I know it** (was Mastered), **Not sure** (was Shaky), and **Ignored**. **Fill in the gaps** on Today is now called **Easier words**, like the page it opens, and adding a word is now always **Add to my cards**, or **Add** in a list. Your marks stay as they were.
 - With new cards in random order, a word you've met comes back from English to French within a few days. Most waited for weeks.
 - **Hard**, **Good**, and **Easy** always show their intervals in that order. Now and then, a small random shift put a longer one on **Hard** than on **Good**.
+- Undo in a study session also takes back **I know it**, **Not sure**, and **Don't show again**.
 - Undo no longer takes back a change you made to a card after answering it, such as marking it **I know it** on its page. It goes to the answer before.
 - The sheet for a tapped word starts with what it means in that text. After you add a small word such as « à », or a word from a text's glossary, its sheet shows the card you have, so it can't be added twice.
 - Once you've started every card in the levels, card types, and card sets you chose, Today says so and where to add more. A routine's **New words** no longer asks for more than are left.

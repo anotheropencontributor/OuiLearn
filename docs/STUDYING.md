@@ -12,7 +12,7 @@ The rules of a study session, sorting easier words, and what the app offers next
 2. Review cards due by the end of the study day, up to the daily review limit, shuffled. The study day starts at a set hour, 4 a.m. by default. Only reviews of graduated cards count against the limit, so the steps of new and forgotten cards don't use it up.
    - Only one direction of a word is studied per day, so one card doesn't give away the other's answer. A review card waits while the word's other direction is in its learning steps. It also waits if the other direction was already reviewed that day, even in an earlier session. If both are due, one is picked and the other comes on a later day.
 3. New cards, up to what is left of the daily allowance, spread evenly between the reviews.
-   - **Pause new cards while reviews are waiting** (`pauseNewWhenBehind`) is on by default. With it on, there are no new cards on a day when more review words are due than the review limit leaves room for (`StudyRepository.observeBehind`). A backlog then shrinks instead of growing. Today's count follows the same rule and says why. A session started from the Topics screen still gets its new cards.
+   - **Pause new cards while reviews are waiting** (`pauseNewWhenBehind`) is on by default. With it on, there are no new cards on a day when more review words are due than the review limit leaves room for (`StudyRepository.observeBehind`). A backlog then shrinks instead of growing. Today's count follows the same rule and says why. A session started from the Topics screen still gets its new cards. After a break they can wait longer ([After a break](#after-a-break)).
    - A word isn't introduced if its other direction is already in the session, or was introduced or reviewed earlier that day.
    - When both directions are studied, new cards take turns: a word already met in the other direction, then a word not met yet. Neither waits behind a long list of the other, in either order of new cards. With one new card a day, each gets a day in turn.
    - Only a card seen for the first time counts against the allowance. A word sorted as Not sure or I know it was never introduced, so its later reviews don't use up new cards.
@@ -70,7 +70,9 @@ In a session, sentences take at most a third of the day's new cards (`StudyRepos
 
 The scheduler comes from `StudyRepository.scheduler`. **Count time in study days** (`studyDayIntervals`) is on by default. With it on, the time since a card's last review is counted in study days, as Anki does. A review at 10 p.m. and the next one at 8 a.m. are then a day apart. By the clock they are ten hours apart, and the second would count as a same-day review. With the setting off, the exact time counts. Either way, a card given three days comes back on the third study day after its review, at the same time of day (`StudyDay.after`). A night when the clocks change has 23 or 25 hours, so that time moves by up to an hour to keep the card on its day. FSRS adds some fuzz to each interval. It is seeded from the card's id, direction, and review count (`StudyRepository.seed`), so the interval under each button is the one the card then gets. The three passing buttons share one draw, which keeps Hard no longer than Good and Good no longer than Easy.
 
-`StudyViewModel` drives the screen. It shows a card and checks typed answers with `AnswerChecker`. It previews the next interval for each rating, and writes the review and the new card state. Undo passes over an answer whose card has changed since, for example one marked on its word's page.
+`StudyViewModel` drives the screen. It shows a card and checks typed answers with `AnswerChecker`. It previews the next interval for each rating, and writes the review and the new card state. Undo takes back answers and the marks **I know it**, **Not sure**, and **Don't show again**, from the last one made to the first. It passes over one whose card has changed since, for example on its word's page.
+
+A mark changes every card of a word, and Not sure can move a new one into review. So `StudyRepository.mark` returns the cards as they were (`MarkUndo`), and `undoMark` puts them all back as long as none has changed since. The session puts the word's other cards back in their places in the queue.
 
 `SessionCards` holds the order of the session: which card comes next, when one comes back, what undo puts back, and the new words and the ones answered Again for the page the session ends or waits on. It saves nothing and is given the time, so `SessionCardsTest` checks it without a screen.
 
@@ -94,7 +96,7 @@ Today's new cards are counted only up to the day's allowance and one batch of ex
 
 The streak on Today reads only the reviews after the last day the goal was checked (`ActivityProgress.GOAL_CHECKED`). The days before are in `goal_days`. The Progress screen still reads every review, for its totals.
 
-`TodayProgress.dueNow` counts every card to review today. `waiting` counts those of them in a learning step that isn't over (`StudyRepository.observeStepsWaiting`, which emits again as each step ends). Today counts only the cards a session shows at once (`dueReady`), so **Study** doesn't open onto a countdown. The widget and the reminder keep the full count.
+`TodayProgress.dueNow` counts every card to review today. `waiting` counts those of them in a learning step that isn't over (`StudyRepository.observeStepsWaiting`, which emits again as each step ends). Today counts only the cards a session shows at once (`dueReady`), so **Study** doesn't open onto a countdown. The widget and the reminder keep the full count, apart from the days after a break.
 
 The keyboard button in the top bar switches between flipping and typing (`settings.answerMode`), for this session and the next. On a narrow page, it and the report flag are lines of the bar's menu (⋮, or ⋯ on an iPhone), which leaves room for the session's progress.
 
@@ -107,6 +109,28 @@ Flags are applied in `StudyRepository.setFlag`:
 - Ignored takes the card out of every queue until the learner asks for the word on purpose. `StudyRepository.prioritise`, behind every **Add to my cards** and **Add** button, takes the mark off.
 
 Both spreads use the card's seed, so a long sorting session doesn't bring every word back on the same day. A shaky card loses the flag once its stability passes 21 days. A mastered card loses it when it is forgotten (rated Again).
+
+## After a break
+
+Code: `AfterBreak.kt` and `BreakTracker.kt` in `data`.
+
+A learner is back from a break when both of these are true (`AfterBreak.holds`):
+
+- At least seven whole study days have passed without an answer. Someone who studies every Saturday has six between two of them, so a weekly habit is no break.
+- More than twice the daily goal of review words is waiting, with those the daily maximum holds back.
+
+The first answer makes the last review a recent one, so before that `BreakTracker` notes the break in `Settings.afterBreak` (key `after_break`), as the time of the last answer before it. The break then lasts until no more reviews are waiting than the daily goal. The note goes in backups with the reviews it belongs to, and it is worked out again after a restore. If no answer has followed the noted one and it is a recent one, a clock that was ahead made it look old, and there was no break. A clock that is behind ends none.
+
+During a break:
+
+- The session takes the reviews in the order of how likely the learner is to remember them, by FSRS retrievability, and not shuffled. The daily maximum still holds. Due dates and grading don't change.
+- **Start with 20** on Today opens a session of as many cards as the daily goal, and its end offers the same number again. **Study all** opens the whole day (`StudyRoute.whole`).
+- The widget, the reminder, and the days the iPhone widget has prepared show that smaller number (`TodayProgress.offered`).
+- New words wait. This takes **Pause new cards while reviews are waiting** and **New words wait after a break** (`newWaitAfterBreak`, key `new_wait_after_break`) both on. The routine asks for no new words meanwhile.
+
+`newWaitAfterBreak` is null for someone who used the app before 2.0.0. Their new words come as before, until **Next for you** asks them, the first time the answer would change something. It is on for new learners.
+
+For everyone else, the queue is as described above.
 
 ## Sorting easier words
 

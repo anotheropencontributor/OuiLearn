@@ -60,7 +60,6 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.core.today.TodayTiles
@@ -310,29 +309,32 @@ internal fun TodayScreen(
             val next = chosen?.next
             val text = steps?.let { ui -> remember(ui, next) { shortText(ui.texts, ui, next) } }
             val saved = studying.settings.todayTiles
-            val tileBoard: @Composable (List<TodayTile>, Modifier, columns: Int, width: Dp, height: Dp) -> Unit = { shown, modifier, columns, width, height ->
+            val takeOff = { shown: List<TodayTile>, tile: TodayTile ->
+                vm.saveTiles(shown - tile)
+                scope.launch {
+                    val name = getString(tile.title)
+                    snackbar.currentSnackbarData?.dismiss()
+                    val undone = snackbar.showSnackbar(
+                        getString(Res.string.today_taken_off, name),
+                        getString(Res.string.action_undo),
+                        duration = undoFor,
+                    )
+                    if (undone == SnackbarResult.ActionPerformed) vm.restoreTiles(saved)
+                }
+                Unit
+            }
+            // The short text can stand beside the board instead of on it. It keeps its place among the tiles then.
+            val tileBoard: @Composable (List<TodayTile>, Modifier, columns: Int, width: Dp, height: Dp, apart: TodayTile?) -> Unit = { shown, modifier, columns, width, height, apart ->
                 tiles?.let { ui ->
                     TileBoard(
-                        shown, ui.copy(text = text), board, columns, width, height, studying.settings.haptics,
+                        shown.filter { it != apart }, ui.copy(text = text), board, columns, width, height, studying.settings.haptics,
                         onOpen = { if (it is LearnSection) onLearn(it) else onOpen(it) },
                         onOrder = {
                             // Undo puts all the tiles back as they were, so it goes once they change again.
                             snackbar.currentSnackbarData?.dismiss()
-                            vm.saveTiles(it)
+                            vm.saveTiles(if (apart == null) it else it.toMutableList().apply { add(shown.indexOf(apart), apart) })
                         },
-                        onTakeOff = { tile ->
-                            vm.saveTiles(shown - tile)
-                            scope.launch {
-                                val name = getString(tile.title)
-                                snackbar.currentSnackbarData?.dismiss()
-                                val undone = snackbar.showSnackbar(
-                                    getString(Res.string.today_taken_off, name),
-                                    getString(Res.string.action_undo),
-                                    duration = undoFor,
-                                )
-                                if (undone == SnackbarResult.ActionPerformed) vm.restoreTiles(saved)
-                            }
-                        },
+                        onTakeOff = { takeOff(shown, it) },
                         modifier = modifier,
                     )
                 }
@@ -352,7 +354,7 @@ internal fun TodayScreen(
                         modifier = (if (growing) modifier.growsTo(highestTile * rows + HEADING) else modifier).entrance(rememberEntrance(3)),
                     ) {
                         val fill = growing || width == half
-                        tileBoard(shown, if (fill) Modifier.fillMaxWidth().weight(1f, fill = true) else Modifier.fillMaxWidth(), columns, width, if (growing) LOWEST_TILE else tileHeight)
+                        tileBoard(shown, if (fill) Modifier.fillMaxWidth().weight(1f, fill = true) else Modifier.fillMaxWidth(), columns, width, if (growing) LOWEST_TILE else tileHeight, null)
                     }
                 }
             }
@@ -410,27 +412,39 @@ internal fun TodayScreen(
                         val firstSteps: @Composable () -> Unit = {
                             if (tiles != null) {
                                 val phone = layout == TodayLayout.Phone
-                                // One text on the page is enough, and a wide window has the start of one beside the tiles.
-                                val own = TodayTiles.own(saved)
-                                val first = if (!phone) null else if (text != null && next !is Step.ToText) TodayTile.ShortText else TodayTile.Expressions
-                                val shown = own.ifEmpty { TodayTiles.forFirstDays(if (phone && (!twoRows || largeText())) 2 else TodayTiles.ON_A_PHONE, first) }
+                                // On a phone one text is enough. A wide window has the start of the short one, beside the four tiles.
+                                val first = if (text != null && !(phone && next is Step.ToText)) TodayTile.ShortText else TodayTile.Expressions
+                                val count = if (!phone) TodayTiles.ON_A_PHONE + 1 else if (!twoRows || largeText()) 2 else TodayTiles.ON_A_PHONE
+                                val shown = TodayTiles.own(saved).ifEmpty { TodayTiles.forFirstDays(count, first) }
+                                val open = text.takeIf { !phone && TodayTile.ShortText in shown }
+                                val beneath = words.takeIf { layout != TodayLayout.Side }.orEmpty()
+                                val alongside = layout == TodayLayout.Wide && open != null && shown.size > 1
                                 PracticeSection(shown, board, room, onAdd = { addTile(shown, it) }, first = true, modifier = Modifier.entrance(rememberEntrance(3))) {
-                                    if (phone) tileBoard(shown, Modifier.fillMaxWidth(), 2, room, tileHeight)
+                                    if (phone) tileBoard(shown, Modifier.fillMaxWidth(), 2, room, tileHeight, null)
                                     else FirstDays(
-                                        text.takeIf { TodayTile.ShortText !in own },
-                                        words = words.takeIf { layout != TodayLayout.Side }.orEmpty(),
-                                        columns = layout == TodayLayout.Wide,
-                                        lines = when (layout) {
-                                            // What the panels above and the words below leave of the window.
-                                            TodayLayout.Wide -> linesIn(high - 420.dp - 49.dp * words.size)
-                                            TodayLayout.Tall -> linesIn(high - 780.dp - 49.dp * (words.size / 2f))
-                                            else -> 0
+                                        reading = open?.let { text ->
+                                            { modifier ->
+                                                val lines = when (layout) {
+                                                    // What the panels above and the words below leave of the window.
+                                                    TodayLayout.Wide -> linesIn(
+                                                        // Two rows of tiles beside it leave the text this much at least.
+                                                        maxOf(high - 420.dp - 49.dp * ((beneath.size + 1) / 2) - (if (beneath.isEmpty()) 0.dp else WORDS_HEADING), LOWEST_TILE * 2 - TEXT_HEADING),
+                                                    )
+                                                    TodayLayout.Tall -> linesIn(high - 780.dp - 49.dp * (beneath.size / 2f))
+                                                    else -> 0
+                                                }
+                                                ShortTextTile(text, lines, board.moving, onOpen, { takeOff(shown, TodayTile.ShortText) }.takeIf { shown.size > 1 }, modifier)
+                                            }
                                         },
+                                        words = beneath,
+                                        alongside = alongside,
                                         gap = columnGap,
                                         onOpen = onOpen,
                                     ) { modifier ->
-                                        if (layout == TodayLayout.Wide) tileBoard(shown, modifier.heightIn(max = HIGHEST_AT_FIRST * ((shown.size + 1) / 2)).fillMaxHeight(), 2, half, LOWEST_TILE)
-                                        else tileBoard(shown, modifier, 4, room, LOWEST_TILE)
+                                        val apart = TodayTile.ShortText.takeIf { open != null }
+                                        // Beside the text the tiles end where it does.
+                                        if (alongside) tileBoard(shown, modifier.heightIn(max = highestTile * (shown.size / 2)).fillMaxHeight(), 2, half, LOWEST_TILE, apart)
+                                        else tileBoard(shown, modifier, 4, room, LOWEST_TILE, apart)
                                     }
                                 }
                             }
@@ -523,31 +537,31 @@ private fun PracticeSection(
 }
 
 /**
- * The first days on a wide window: the start of a very short [text], as many [lines] as there is room
- * for, the learner's [words] so far, and the [tiles], which stand beside them with [columns].
+ * The first days on a wide window: the start of a very short text ([reading]), the [tiles] below it or
+ * [alongside], and the learner's [words] so far.
  */
 @Composable
 private fun FirstDays(
-    text: ReadingText?,
+    reading: (@Composable (Modifier) -> Unit)?,
     words: List<SlippingWord>,
-    columns: Boolean,
-    lines: Int,
+    alongside: Boolean,
     gap: Dp,
     onOpen: (Any) -> Unit,
     tiles: @Composable (Modifier) -> Unit,
 ) {
-    val reading: @Composable () -> Unit = {
-        if (text != null) ShortTextPanel(text, onOpen, lines = lines)
-        if (words.isNotEmpty()) FirstWordsPanel(words, columns = !columns, { onOpen(EntryRoute(it)) })
+    val learned: @Composable () -> Unit = {
+        if (words.isNotEmpty()) FirstWordsPanel(words, columns = true, { onOpen(EntryRoute(it)) })
     }
-    if (columns && (text != null || words.isNotEmpty())) {
-        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(TILE_GAP)) { reading() }
-            tiles(Modifier.weight(1f))
-        }
-    } else {
-        Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-            reading()
+    Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+        if (alongside) {
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                reading?.invoke(Modifier.weight(1f).fillMaxHeight())
+                tiles(Modifier.weight(1f))
+            }
+            learned()
+        } else {
+            reading?.invoke(Modifier)
+            learned()
             tiles(Modifier.fillMaxWidth())
         }
     }
@@ -557,8 +571,13 @@ private fun FirstDays(
 private val LOWEST_TILE = 98.dp
 private val HIGHEST_TILE = 320.dp
 private val HIGHEST_ON_A_COMPUTER = 220.dp
-private val HIGHEST_AT_FIRST = 124.dp
 private val HEADING = 48.dp
+
+/** What the panel of the first words has around its rows. */
+private val WORDS_HEADING = 68.dp
+
+/** What the panel of a text has around its lines, less the gap between two tiles. */
+private val TEXT_HEADING = 74.dp
 
 /** Four tiles across an upright tablet look well up to this height. */
 private val FOUR_ACROSS = 240.dp

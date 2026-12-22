@@ -371,6 +371,23 @@ class TodayTest {
         }
     }
 
+    /** A wide window has the start of the text in place of its tile, and that can go and come back too. */
+    @Test
+    fun theTextBesideTheFirstTilesCanBeTakenOff() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        runDesktopComposeUiTest(width = 1280, height = 800) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("When you have a minute")
+            assertFalse(shows("Short text"))
+            click("Edit")
+            click("Take Short text off Today")
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Gender", "Topics", "Conjugation", "Expressions") }
+            click("Add")
+            click("Short text")
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Gender", "Topics", "Conjugation", "Expressions", "ShortText") }
+            waitFor("Take Short text off Today")
+        }
+    }
+
     @Test
     fun aStepAddedToTheRoutineTakesThePlaceOfNextForYou() = withApp({ it.copy(firstDays = false, startLevel = Level.A2) }) { app ->
         runDesktopComposeUiTest(width = 412, height = 851) {

@@ -305,8 +305,10 @@ class ConjugationViewModel(
         val current = _asked.value ?: return
         session?.record(current.asked, answer.right)
         _answer.value = answer
-        if (answer.right && current.firstTry) activityProgress.recordConjugationRight()
-        _score.value = (_score.value.first + if (answer.right && current.firstTry) 1 else 0) to (_score.value.second + 1)
+        // A question that comes back can't add a point, so it isn't counted as another answer either.
+        if (!current.firstTry) return
+        if (answer.right) activityProgress.recordConjugationRight()
+        _score.value = (_score.value.first + if (answer.right) 1 else 0) to (_score.value.second + 1)
     }
 
     fun next() {

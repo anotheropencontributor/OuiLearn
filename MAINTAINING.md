@@ -243,7 +243,7 @@ Two matching builds don't prove much: that method differed in about one clean bu
 When a change alters how something works, update the doc that describes it in the same pull request:
 
 - [docs/DESIGN.md](docs/DESIGN.md) for what each part of the app does and why
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for code structure
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for code structure, and [docs/STUDYING.md](docs/STUDYING.md) and [docs/FEATURES.md](docs/FEATURES.md) for how each part works
 - [docs/CONTENT.md](docs/CONTENT.md) for card data and how it is built
 - [docs/DATA.md](docs/DATA.md) for learner data, IDs, and the backup format
 - [docs/PORTING.md](docs/PORTING.md) for how the code is shared between platforms

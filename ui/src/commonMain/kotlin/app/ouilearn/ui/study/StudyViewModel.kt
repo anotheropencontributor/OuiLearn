@@ -70,6 +70,8 @@ data class StudyUiState(
     val cardToken: Long = 0,
     /** The card is an easier word mixed in from below the learner's level, to check they know it. */
     val easier: Boolean = false,
+    /** The learner has never studied this word, in either direction. */
+    val newWord: Boolean = false,
     /** A free practice session: ratings are kept in memory and show no intervals. Marks and notes still save. */
     val practice: Boolean = false,
     /** On a listening card, the other words that could be what was heard, article and all, if any. */
@@ -78,6 +80,10 @@ data class StudyUiState(
     val sameSpelling: Boolean = false,
     /** The learner asked for more cards and none came, so the session stops offering them. */
     val noMore: Boolean = false,
+    /** Set when no card is left to show: the words met for the first time in this session. */
+    val metWords: List<Entry> = emptyList(),
+    /** And the ones already known that were answered Again. */
+    val slippedWords: List<Entry> = emptyList(),
 ) {
     val typing get() = settings.answerMode == AnswerMode.Type
 
@@ -114,6 +120,10 @@ class StudyViewModel(
     private val entries = mutableMapOf<String, Entry>()
     private val notes = mutableMapOf<String, String>()
     private val easierIds = mutableSetOf<String>()
+
+    /** The session's words that had never been studied when it took them in. */
+    private val newWords = mutableSetOf<String>()
+    private val answers = mutableListOf<Answered>()
 
     /** Words that sound like other words, for listening cards; read only when the session has some. */
     private var homophones: Homophones? = null
@@ -176,6 +186,8 @@ class StudyViewModel(
             entries.putAll(deck.getAll(unknown))
             notes.putAll(deck.notesFor(unknown))
         }
+        val fresh = added.filter { it.state == CardState.New }.map { it.entryId }.toSet()
+        if (fresh.isNotEmpty()) newWords += fresh - deck.knownAmong(fresh)
         if (homophones == null && added.any { it.direction == Direction.Listening }) homophones = deck.homophones()
         val heard = added.filter { it.direction == Direction.Listening }.mapNotNull { entries[it.entryId] }
         if (heard.isNotEmpty()) spelledLikeAnother += deck.spelledLikeAnother(heard)
@@ -292,6 +304,7 @@ class StudyViewModel(
                 learning += updated
                 learning.sortBy { it.due }
             }
+            answers += Answered(card, again = rating == Rating.Again)
             _state.update { it.copy(reviewed = it.reviewed + 1) }
             checkGoal()
             showNext()
@@ -304,6 +317,7 @@ class StudyViewModel(
         val again = rating == Rating.Again
         practiceSteps.addLast(PracticeStep(card, again))
         if (practiceSteps.size > MAX_UNDO) practiceSteps.removeFirst()
+        answers += Answered(card, again)
         if (again) queue.add(minOf(PRACTICE_AGAIN_GAP, queue.size), card)
         _state.update { it.copy(reviewed = it.reviewed + 1) }
         showNext()
@@ -312,6 +326,7 @@ class StudyViewModel(
     private fun practiceUndo() {
         val step = practiceSteps.removeLastOrNull() ?: return
         val card = step.card
+        takeBack(card)
         if (step.requeued) {
             val i = queue.indexOfFirst { it.entryId == card.entryId && it.direction == card.direction }
             if (i >= 0) queue.removeAt(i)
@@ -321,6 +336,19 @@ class StudyViewModel(
         }
         show(card)
         _state.update { it.copy(reviewed = (it.reviewed - 1).coerceAtLeast(0)) }
+    }
+
+    /** Forgets the last answer to [card], which was undone. */
+    private fun takeBack(card: CardEntity) {
+        val at = answers.indexOfLast { it.id == card.entryId && it.direction == card.direction }
+        if (at >= 0) answers.removeAt(at)
+    }
+
+    /** What the session was about, for the page it ends or waits on. */
+    private fun StudyUiState.withWords(): StudyUiState {
+        val met = answers.map { it.id }.filterTo(LinkedHashSet()) { it in newWords }
+        val slipped = answers.filter { it.again }.mapTo(LinkedHashSet()) { it.id } - met
+        return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get))
     }
 
     private fun canUndo() = undoStack.isNotEmpty() || practiceSteps.isNotEmpty()
@@ -351,6 +379,7 @@ class StudyViewModel(
                 _state.value.card?.let(::watch) ?: showNext()
                 return@busy
             }
+            takeBack(undo.before)
             learning.removeAll { it.entryId == undo.before.entryId && it.direction == undo.before.direction }
             _state.value.card?.let { current ->
                 if (current.entryId != undo.before.entryId || current.direction != undo.before.direction) {
@@ -370,6 +399,8 @@ class StudyViewModel(
             practiceSteps.removeAll { it.card.entryId == card.entryId }
             queue.removeAll { it.entryId == card.entryId }
             learning.removeAll { it.entryId == card.entryId }
+            // Marked as known or put away, it isn't one to look at again.
+            answers.removeAll { it.id == card.entryId }
             showNext()
         }
     }
@@ -436,7 +467,7 @@ class StudyViewModel(
                 it.copy(
                     loading = false, finished = false, card = null, entry = null, waitingUntil = waiting.due,
                     canUndo = canUndo(), remaining = learning.size,
-                )
+                ).withWords()
             }
             waitJob = viewModelScope.launch {
                 // A coroutine's delay stops counting while the phone sleeps, so wait in short steps
@@ -455,7 +486,7 @@ class StudyViewModel(
             it.copy(
                 loading = false, finished = true, card = null, entry = null, waitingUntil = null,
                 canUndo = canUndo(), remaining = 0,
-            )
+            ).withWords()
         }
     }
 
@@ -492,6 +523,7 @@ class StudyViewModel(
                 canUndo = canUndo(),
                 cardToken = token,
                 easier = card.entryId in easierIds && card.state == CardState.New,
+                newWord = card.entryId in newWords && card.state == CardState.New,
                 soundsLike = if (card.direction == Direction.Listening) soundsLike(entry, settings) else null,
                 sameSpelling = card.direction == Direction.Listening && card.entryId in spelledLikeAnother,
             )
@@ -588,6 +620,12 @@ class StudyViewModel(
         /** A practice card answered Again comes back after this many others, or at the end. */
         private const val PRACTICE_AGAIN_GAP = 3
     }
+}
+
+/** One answer of the session: which card it was for, and whether it was Again. */
+private class Answered(card: CardEntity, val again: Boolean) {
+    val id = card.entryId
+    val direction = card.direction
 }
 
 /** One answer in free practice, so it can be undone: the card, and whether Again put it back in the queue. */

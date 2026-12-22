@@ -207,6 +207,44 @@ class StudyFlowTest {
     }
 
     @Test
+    fun theEndListsTheNewWordsAndTheOnesThatSlipped() = runBlocking {
+        // A word studied before, due again. It is no new word, even in the direction never asked.
+        val old = db.cards().forEntry("w12").first { it.direction == Direction.Recognition }
+        db.cards().upsert(old.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
+        val vm = open()
+        while (vm.state.value.card != null) {
+            val state = vm.state.value
+            assertEquals(state.card!!.entryId != "w12", state.newWord)
+            vm.answer(if (state.newWord) Rating.Good else Rating.Again)
+        }
+        val waiting = vm.state.value
+        assertNotNull(waiting.waitingUntil)
+        assertEquals(NEW_PER_DAY, waiting.metWords.size)
+        assertEquals(listOf("w12"), waiting.slippedWords.map { it.id })
+
+        vm.studyAhead()
+        vm.settled { it.card != null }
+        while (vm.state.value.card != null) vm.answer(Rating.Easy)
+        val end = vm.state.value
+        assertTrue(end.finished)
+        assertEquals(waiting.metWords, end.metWords)
+        assertEquals(waiting.slippedWords, end.slippedWords)
+    }
+
+    @Test
+    fun anUndoneAnswerIsNotListedAtTheEnd() = runBlocking {
+        val vm = open()
+        vm.learnTheDaysCards()
+        val last = vm.state.value.metWords.last()
+        vm.undo()
+        val again = vm.settled { it.card != null }
+        assertEquals(last.id, again.card!!.entryId)
+        assertTrue(again.newWord)
+        vm.flag(Flag.Mastered)
+        assertEquals(NEW_PER_DAY - 1, vm.settled { it.waitingUntil != null }.metWords.size)
+    }
+
+    @Test
     fun moreSaysSoWhenNothingIsLeft() = runBlocking {
         settings.update { it.copy(newPerDay = 12) }
         val vm = open()

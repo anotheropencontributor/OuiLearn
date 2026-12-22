@@ -828,6 +828,9 @@
     <string name="settings_mix_easier">Mêler des mots plus faciles aux nouvelles cartes</string>
     <string name="settings_mix_easier_help">Quelques mots plus faciles, pas encore triés, prennent une partie des nouvelles cartes du jour</string>
     <string name="study_type_answers">Taper les réponses</string>
+    <string name="study_new_word">Nouveau mot</string>
+    <string name="study_new_other">Nouveau</string>
+    <string name="study_done_met">Nouveau dans cette séance</string>
     <string name="study_easier_label">Mot plus facile</string>
     <string name="study_easier_title">Un mot plus facile</string>
     <string name="study_easier_body">Ce mot est sous votre niveau. Quelques-uns sont mêlés chaque jour à vos nouvelles cartes, pour vérifier que vous les connaissez. Vous pouvez arrêter ici, depuis le menu pendant la révision ou dans les réglages.</string>

@@ -884,6 +884,9 @@
     <string name="settings_mix_easier">Mix easier words into new cards</string>
     <string name="settings_mix_easier_help">A few unsorted easier words take some of each day’s new-card slots</string>
     <string name="study_type_answers">Type the answers</string>
+    <string name="study_new_word">New word</string>
+    <string name="study_new_other">New</string>
+    <string name="study_done_met">New in this session</string>
     <string name="study_easier_label">Easier word</string>
     <string name="study_easier_title">An easier word</string>
     <string name="study_easier_body">This word is below your level. A few are mixed into your new cards each day, so you can check you know them. You can stop that here, from the menu during review, or in Settings.</string>

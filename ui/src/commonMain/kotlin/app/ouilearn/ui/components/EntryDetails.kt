@@ -92,12 +92,15 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
                 measurer.measure(shown, full, maxLines = 1, softWrap = false).size.width.toFloat()
             }
             val shrink = if (oneLine > room && room > 0f) room / oneLine else 1f
-            val style = if (shrink >= MIN_HEADWORD_SHRINK) {
-                full.copy(fontSize = full.fontSize * shrink, lineHeight = full.lineHeight * shrink)
-            } else {
-                full
+            // On more lines, its longest word still has to fit on one: at the largest sizes « groupe » broke before its last letter.
+            val longest = remember(shown, full, room) {
+                shown.split(' ').maxOf { measurer.measure(it, full, maxLines = 1, softWrap = false).size.width.toFloat() }
             }
+            val scale = if (shrink >= MIN_HEADWORD_SHRINK) shrink else if (longest > room && room > 0f) room / longest else 1f
+            val style = if (scale < 1f) full.copy(fontSize = full.fontSize * scale, lineHeight = full.lineHeight * scale) else full
             Row(verticalAlignment = Alignment.CenterVertically) {
+                // The word itself in the middle, not the word and its button, where there is room for that.
+                if (oneLine + with(density) { SPEAK_BUTTON.toPx() } <= room) Spacer(Modifier.width(SPEAK_BUTTON))
                 Text(
                     text = shown,
                     style = style,
@@ -151,11 +154,20 @@ fun EntryDetails(
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier,
     note: String? = null,
+    /** The meanings to show: all of them, unless some are on the screen already. */
+    meanings: List<String> = entry.en,
+    /** Under a word in the middle of the page, as on a study card, what it means is in the middle too. */
+    centred: Boolean = false,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.titleLarge)
-            FormsLine(entry, settings)
+        Column(
+            Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalAlignment = if (centred) Alignment.CenterHorizontally else Alignment.Start,
+        ) {
+            val align = if (centred) TextAlign.Center else TextAlign.Start
+            if (meanings.isNotEmpty()) Text(meanings.joinToString("; ") { en(it) }, style = MaterialTheme.typography.titleLarge, textAlign = align)
+            FormsLine(entry, settings, align)
         }
 
         if (!note.isNullOrBlank()) {
@@ -250,7 +262,7 @@ fun EntryDetails(
 
 /** The forms that can't be guessed from the headword: « belle », « yeux », « il est né ». */
 @Composable
-private fun FormsLine(entry: Entry, settings: Settings) {
+private fun FormsLine(entry: Entry, settings: Settings, align: TextAlign) {
     val deck = appContainer().deck
     val inflection by produceState<Inflection?>(null, entry.id) { value = deck.inflection(entry) }
     // The word as the 1990 spelling reform writes it, or as it was written before: « weekend », « boite ».
@@ -269,6 +281,7 @@ private fun FormsLine(entry: Entry, settings: Settings) {
     if (parts.isEmpty()) return
     Text(
         parts.joinToString(" · "),
+        textAlign = align,
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

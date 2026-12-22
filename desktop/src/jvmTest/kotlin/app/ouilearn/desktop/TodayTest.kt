@@ -286,6 +286,19 @@ class TodayTest {
     }
 
     @Test
+    fun theFirstDaysFitAWideWindow() = withApp({ it }) { app ->
+        for ((width, height) in listOf(1280 to 720, 1280 to 800, 800 to 1232)) {
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("When you have a minute")
+                assertTrue(shows("Le or la?") && shows("Topics"))
+                assertEquals(height >= 800, shows("Conjugation"), "$width by $height")
+                assertEquals(0f, scrollRoom(), "$width by $height")
+            }
+        }
+    }
+
+    @Test
     fun aStepAddedToTheRoutineTakesThePlaceOfNextForYou() = withApp({ it.copy(firstDays = false, startLevel = Level.A2) }) { app ->
         runDesktopComposeUiTest(width = 412, height = 851) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }

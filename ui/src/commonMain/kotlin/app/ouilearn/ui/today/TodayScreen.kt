@@ -379,6 +379,7 @@ internal fun TodayScreen(
                                     ui, drills, chosen?.next,
                                     words = words.takeIf { layout == TodayLayout.Wide || layout == TodayLayout.Tall }.orEmpty(),
                                     columns = layout == TodayLayout.Wide,
+                                    count = if (layout == TodayLayout.Wide && high < THREE_IN_A_COLUMN) 2 else 3,
                                     lines = when (layout) {
                                         TodayLayout.Phone, TodayLayout.Side -> 0
                                         // What the panels above and the words below leave of the window.
@@ -477,7 +478,7 @@ private fun PracticeSection(
 }
 
 /**
- * The first days: a very short text and two easy exercises, in place of the tiles. Where there is
+ * The first days: a very short text and [count] easy exercises, in place of the tiles. Where there is
  * room, more [lines] of the text and the learner's [words] so far. With [columns] the exercises stand
  * beside them, one above the other.
  */
@@ -488,6 +489,7 @@ private fun FirstDays(
     next: Step?,
     words: List<SlippingWord>,
     columns: Boolean,
+    count: Int,
     lines: Int,
     gap: Dp,
     onOpen: (Any) -> Unit,
@@ -495,7 +497,7 @@ private fun FirstDays(
     modifier: Modifier = Modifier,
 ) {
     val text = remember(ui, next) { shortText(ui.texts, ui, next) }
-    val exercises = listOf(TodayTile.Gender, TodayTile.Topics).map { it.shown(drills, onOpen) }
+    val exercises = FIRST_EXERCISES.take(count).map { it.shown(drills, onOpen) }
     val reading: @Composable () -> Unit = {
         if (text != null) ShortTextPanel(text, onOpen, lines = lines)
         if (words.isNotEmpty()) FirstWordsPanel(words, columns = !columns)
@@ -512,7 +514,7 @@ private fun FirstDays(
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
                 reading()
-                TileGrid(exercises)
+                TileGrid(exercises, columns = exercises.size)
             }
         }
     }
@@ -522,7 +524,7 @@ private fun FirstDays(
 @Composable
 private fun FirstTiles(ui: StepsUi, drills: TilesUi, next: Step?, count: Int, onOpen: (Any) -> Unit, onMore: () -> Unit, modifier: Modifier = Modifier) {
     val text = remember(ui, next) { if (next is Step.ToText) null else shortText(ui.texts, ui, next) }
-    val exercises = listOf(TodayTile.Gender, TodayTile.Topics, TodayTile.Conjugation).map { it.shown(drills, onOpen) }
+    val exercises = FIRST_EXERCISES.map { it.shown(drills, onOpen) }
     val first = if (text != null) shortTextTile(text, onOpen) else TodayTile.Expressions.shown(drills, onOpen)
     Column(modifier) {
         SectionHeading(stringResource(Res.string.today_minute)) {
@@ -531,6 +533,8 @@ private fun FirstTiles(ui: StepsUi, drills: TilesUi, next: Step?, count: Int, on
         TileGrid((listOf(first) + exercises).take(count))
     }
 }
+
+private val FIRST_EXERCISES = listOf(TodayTile.Gender, TodayTile.Topics, TodayTile.Conjugation)
 
 /** How many lines of French fit in [height], and never fewer than two. */
 @Composable
@@ -546,6 +550,9 @@ private val TWO_SHORT_COLUMNS = 560.dp
 /** The heights from which a phone holds two rows of tiles under the panels, and two rows of taller ones. */
 private val TWO_ROWS = 610.dp
 private val TALL_TILES = 645.dp
+
+/** The height from which a wide window holds three tiles, one above the other, under the panels. */
+private val THREE_IN_A_COLUMN = 640.dp
 
 /** The routine's card on one line, with the gap above it. */
 private val ROUTINE_CARD = 80.dp

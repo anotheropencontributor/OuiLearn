@@ -286,14 +286,22 @@ class Page internal constructor(internal val route: Any, private val pages: Page
 
         override fun showTab(index: Int) {
             if (pages.cardFirst(this@Page)) return
+            leaveForGood()
             pages.host?.showTabStart(index)
         }
 
         override fun openSettings(folder: String) {
             if (pages.cardFirst(this@Page)) return
+            leaveForGood()
             pages.settingsFolder = folder
             pages.settingsResetTick++
             pages.host?.showTabStart(tabRoutes.indexOf(SettingsRoute))
+        }
+
+        // The page about what moved is read once. Left under Today, it would be in the way there later
+        // and keep the tour waiting.
+        private fun leaveForGood() {
+            if (route is MovedRoute && !route.again) pages.host?.close(this@Page)
         }
 
         override fun finishSetup() = pages.host?.finishSetup() ?: Unit
@@ -628,7 +636,7 @@ class Pages internal constructor(private val services: IosContainer) {
         }
         val route: Any = when (launch) {
             Launch.Today -> {
-                cameForToday = true
+                if (front.route == TodayRoute) cameForToday = true
                 return
             }
             is Launch.LookUp -> LookUpRoute(launch.text)

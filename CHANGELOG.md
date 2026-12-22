@@ -81,6 +81,11 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Tablets and wide windows have fewer empty strips, on Today above all, and long French names no longer break or lose their end with large text.
 - On a computer, the scroll bar shows while you scroll or when the mouse is near it, and the round arrow at the foot of a page is gone.
 
+### iPhone and iPad
+
+- The search opens with the cursor in its field, from Learn, from ⌘K, and from **Look up a word** under the app's icon. Going back returns to the page you were on.
+- A card you're still writing is no longer lost when you press ⌘ and a number or open a backup file. OuiLearn asks about it first.
+
 ### Backups and saved data
 
 - Restoring a backup keeps the notes that aren't in it, and says how many. Before, it deleted every note first. If a note was changed on two devices, the newer text stays, or both.

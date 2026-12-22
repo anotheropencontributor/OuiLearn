@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
@@ -29,6 +30,10 @@ import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.components.BarSearch
+import app.ouilearn.ui.components.LocalNativeBar
+import app.ouilearn.ui.components.NativeBar
+import app.ouilearn.ui.components.NativeBarButton
 import java.nio.file.Files
 import java.util.Locale
 import kotlin.test.Test
@@ -79,6 +84,43 @@ class LearnAndBrowseTest {
             click("Calendar and reviews")
             click("Back")
             waitFor("Pages")
+        }
+    }
+
+    /** Where the system draws the bar, as on iOS, it is asked for the cursor as the search opens, and not on coming back to it. */
+    @Test
+    fun aSearchInTheSystemsBarStartsWithTheCursorInIt() = withApp { app ->
+        var asked = 0
+        var typeIn: ((String) -> Unit)? = null
+        var goBack: (() -> Unit)? = null
+        val bar = object : NativeBar {
+            override fun title(title: String) = Unit
+            override fun back(onBack: (() -> Unit)?) {
+                goBack = onBack
+            }
+            override fun holdBack(held: Boolean) = Unit
+            override fun buttons(buttons: List<NativeBarButton>) = Unit
+            override fun search(search: BarSearch?) {
+                typeIn = search?.onQuery
+            }
+            override fun focusSearch() {
+                asked++
+            }
+            override fun foot(argb: Int?) = Unit
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { CompositionLocalProvider(LocalNativeBar provides bar) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Learn")
+            assertEquals(0, asked)
+            click("Search OuiLearn")
+            waitUntil(timeoutMillis = 10_000) { asked == 1 && typeIn != null }
+            runOnIdle { typeIn?.invoke("object pronouns") }
+            click("Direct object pronouns")
+            waitFor("In the texts")
+            runOnIdle { goBack?.invoke() }
+            waitFor("Direct object pronouns")
+            waitForIdle()
+            assertEquals(1, asked)
         }
     }
 

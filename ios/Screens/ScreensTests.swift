@@ -270,8 +270,13 @@ final class ScreensTests: XCTestCase {
             print("LAYOUTNOTE no search field for the texts")
             return
         }
-        field.tap()
-        sleep(1)
+        // The search opens with the cursor in its field, so typing takes no second tap.
+        let ready = field.value(forKey: "hasKeyboardFocus") as? Bool ?? false
+        XCTAssertTrue(ready, "the search opens with the cursor in its field")
+        if !ready {
+            field.tap()
+            sleep(1)
+        }
         app.typeText(words)
         sleep(2)
         skipKeyboardTips()
@@ -320,10 +325,15 @@ final class ScreensTests: XCTestCase {
     }
 
     /**
-     * Goes back to the list of texts, from the search or from a text opened there. While a search has
-     * words in it, its close button can stand in for the bar's back button.
+     * Goes back to the list of texts, from the search or from a text opened there: with the tab, or page
+     * by page if that fails. While a search has words in it, its close button can stand in for the bar's
+     * back button.
      */
     private func leaveSearch() {
+        // The tab already shown takes away every page opened from it, the search and its words included.
+        app.tabBars.buttons.element(boundBy: 1).tap()
+        sleep(2)
+        XCTAssertNotNil(listSearch, "a tap on the tab goes back to its first page from a text the search found")
         let close = app.buttons.matching(NSPredicate(format: "label ==[c] %@ OR label ==[c] %@", "close", "cancel")).firstMatch
         for _ in 0..<4 where listSearch == nil {
             let back = app.navigationBars.buttons.firstMatch

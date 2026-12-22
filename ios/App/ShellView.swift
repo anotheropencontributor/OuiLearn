@@ -112,12 +112,18 @@ struct PageScreen: View {
     @ObservedObject var item: PageItem
     let place: Place
     @EnvironmentObject private var shell: Shell
+    @FocusState private var typing: Bool
 
     var body: some View {
         // Decided once per page, so the page's view is never rebuilt when the screen's search shows.
         if item.page.hasSearch {
             // French words typed on an English keyboard mustn't be corrected into English ones.
             page.searchable(text: $item.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: item.searchPrompt)
+                .searchFocused($typing)
+                .onChange(of: item.searchAsks) { typing = true }
+                // The search opens with the cursor in its field, and iOS hides the bar while there is one:
+                // without its back button, leaving would take two taps.
+                .searchPresentationToolbarBehavior(item.page.isSearch ? .avoidHidingContent : .automatic)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
         } else {
@@ -129,7 +135,7 @@ struct PageScreen: View {
 
     private var page: some View {
         // Inside the safe area: the shared screens leave room for the bars only from the insets they are given.
-        PageController(page: item.page)
+        PageController(item: item)
             .background {
                 // Behind the bars and under the screen: its own colour, or that of the panel at its foot.
                 GeometryReader { space in
@@ -209,18 +215,18 @@ private struct BarButtonView: View {
  * than one holder for a page, so the holder that comes on screen takes the controller in.
  */
 private struct PageController: UIViewControllerRepresentable {
-    let page: Page
+    let item: PageItem
 
-    func makeUIViewController(context: Context) -> PageHolder { PageHolder(page) }
+    func makeUIViewController(context: Context) -> PageHolder { PageHolder(item) }
 
     func updateUIViewController(_ holder: PageHolder, context: Context) {}
 }
 
 final class PageHolder: UIViewController {
-    private let page: Page
+    private let item: PageItem
 
-    init(_ page: Page) {
-        self.page = page
+    init(_ item: PageItem) {
+        self.item = item
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -240,6 +246,14 @@ final class PageHolder: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         Keys.shared.toFront()
+        item.appeared()
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        // Left with the cursor in its search field under other pages, a page can keep a stack from showing
+        // that all of them have gone, as reported for iOS 26.
+        if item.page.hasSearch { view.window?.endEditing(true) }
     }
 
     override func viewDidDisappear(_ animated: Bool) {
@@ -248,7 +262,7 @@ final class PageHolder: UIViewController {
     }
 
     private func adopt() {
-        let controller = page.controller
+        let controller = item.page.controller
         if controller.parent === self { return }
         if controller.parent != nil {
             controller.willMove(toParent: nil)

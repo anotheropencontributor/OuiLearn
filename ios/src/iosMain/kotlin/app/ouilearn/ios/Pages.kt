@@ -52,6 +52,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.BrowseRoute
+import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.GenderDrillRoute
 import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.IosLanguage
@@ -148,6 +149,9 @@ interface PageHost {
     /** Shows tab [index] at its first page, with the pages opened from it and any task gone. */
     fun showTabStart(index: Int)
 
+    /** Takes away the pages opened over [page] in the task over the tabs. False when it isn't in one. */
+    fun backTo(page: Page): Boolean
+
     /** The page in front, on the tab that shows or in the task over the tabs; null until setup is done. */
     fun front(): Page?
 
@@ -231,6 +235,18 @@ class Page internal constructor(internal val route: Any, private val pages: Page
         private set
     private var onQuery: ((String) -> Unit)? = null
 
+    /** The one search over the whole app, which is opened to type in it. */
+    val isSearch = route == SearchRoute
+    private var searchAsked = false
+
+    /** Whether the search field is to take the cursor: true once for each time the screen asks. */
+    fun takeSearchAsk(): Boolean = searchAsked.also { searchAsked = false }
+
+    internal fun focusSearch() {
+        searchAsked = true
+        onChange?.invoke()
+    }
+
     /** The learner typed in the bar's search field. */
     fun typeInSearch(text: String) {
         if (text == searchQuery) return
@@ -268,9 +284,13 @@ class Page internal constructor(internal val route: Any, private val pages: Page
 
         override fun replace(route: Any) = pages.host?.replace(this@Page, Page(route, pages)) ?: Unit
 
-        override fun showTab(index: Int) = pages.host?.showTabStart(index) ?: Unit
+        override fun showTab(index: Int) {
+            if (pages.cardFirst(this@Page)) return
+            pages.host?.showTabStart(index)
+        }
 
         override fun openSettings(folder: String) {
+            if (pages.cardFirst(this@Page)) return
             pages.settingsFolder = folder
             pages.settingsResetTick++
             pages.host?.showTabStart(tabRoutes.indexOf(SettingsRoute))
@@ -365,6 +385,8 @@ class Page internal constructor(internal val route: Any, private val pages: Page
             searchQuery = query
             onChange?.invoke()
         }
+
+        override fun focusSearch() = this@Page.focusSearch()
     }
 }
 
@@ -494,16 +516,41 @@ class Pages internal constructor(private val services: IosContainer) {
         ShortcutAction.entries.firstOrNull { it.name == action }?.let { perform(it) }
     }
 
+    /**
+     * Another tab, or Settings with a backup, would close the task over the tabs. A card being written
+     * there comes first: in [front] it asks about unsaved changes, and under the search or another page it
+     * comes back into view. False when there is none to lose.
+     */
+    internal fun cardFirst(front: Page): Boolean {
+        if (front.route is EditRoute) {
+            if (front.holdsBack) front.goBack()
+            return front.holdsBack
+        }
+        return live.toList().any { it.route is EditRoute && host?.backTo(it) == true }
+    }
+
     /** The pages and search wait for setup to be done; the list of shortcuts opens from anywhere. */
     private fun perform(action: ShortcutAction) {
-        when (action) {
-            ShortcutAction.Shortcuts -> shortcutsShown = true
-            ShortcutAction.Search -> if (services.settingsState.value?.onboarded == true) host?.showTab(searchTab)
-            else -> {
-                val tab = MENU_ACTIONS.indexOf(action) - 1
-                if (tab in tabRoutes.indices && services.settingsState.value?.onboarded == true) host?.showTab(tab)
-            }
+        if (action == ShortcutAction.Shortcuts) {
+            shortcutsShown = true
+            return
         }
+        val host = host ?: return
+        val front = host.front() ?: return
+        if (action == ShortcutAction.Search) {
+            openSearch(host, front)
+            return
+        }
+        val tab = MENU_ACTIONS.indexOf(action) - 1
+        if (tab !in tabRoutes.indices || cardFirst(front)) return
+        front.closePresented()
+        host.showTab(tab)
+    }
+
+    /** The search with the cursor in its field, over whatever is open, so that going back returns there. */
+    private fun openSearch(host: PageHost, front: Page) {
+        front.closePresented()
+        if (front.isSearch) front.focusSearch() else host.open(front, Page(SearchRoute, this))
     }
 
     /** The same shortcuts from a keyboard, for the keys the menu bar doesn't list, such as ⌘F beside ⌘K. */
@@ -573,6 +620,8 @@ class Pages internal constructor(private val services: IosContainer) {
             return
         }
         if (openedBackup.file != null) {
+            // It waits for Settings while there is a half-written card.
+            if (cardFirst(front)) return
             front.closePresented()
             host.showTabStart(tabRoutes.indexOf(SettingsRoute))
             return
@@ -586,10 +635,8 @@ class Pages internal constructor(private val services: IosContainer) {
             Launch.Study -> StudyRoute()
             Launch.Gender -> GenderRoute
             is Launch.Routine -> RoutineGetRoute(launch.code)
-            // A search with nothing to search for is the search tab.
             Launch.Search -> {
-                front.closePresented()
-                host.showTab(searchTab)
+                openSearch(host, front)
                 return
             }
             else -> return

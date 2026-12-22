@@ -98,6 +98,7 @@ import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.ListBesidePage
+import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageScaffold
@@ -322,12 +323,17 @@ fun SearchScreen(
     }
 
     val focus = remember { FocusRequester() }
+    val native = LocalNativeBar.current
     // The cursor goes into the field as the page opens, not again on coming back from a result, and
     // when the search is asked for once more.
     var focusedFor by rememberSaveable { mutableIntStateOf(-1) }
     LaunchedEffect(start.focusTicks) {
         if (focusedFor == start.focusTicks) return@LaunchedEffect
         focusedFor = start.focusTicks
+        if (native != null) {
+            native.focusSearch()
+            return@LaunchedEffect
+        }
         withFrameNanos {}
         val _ = runCatching { focus.requestFocus() }
     }

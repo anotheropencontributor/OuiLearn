@@ -287,6 +287,15 @@ class SetupTest {
             click("Today")
             waitFor("A few things have moved")
         }
+
+        runBlocking { app.container.settings.update { it.copy(movedSeen = false) } }
+        launch = Launch.Keep("Bonjour à tous,\nà jeudi !")
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
+            waitFor("Make a note")
+            waitForIdle()
+            assertFalse(settings(app).movedSeen, "a shared text is asked about, and nothing opens under it")
+        }
     }
 
     @Test

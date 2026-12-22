@@ -613,7 +613,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 is Launch.Page -> tabs.getOrNull(request.index)?.let { goToTab(it) }
                 Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
                 Launch.Shortcuts -> shortcutsOpen = true
-                is Launch.Keep -> openNotes.shared = request.text
+                is Launch.Keep -> {
+                    openNotes.shared = request.text
+                    // The question stands over the page that is open.
+                    if (nav.currentDestination?.hasRoute<TodayRoute>() == true) cameForToday = true
+                }
             }
         }
         onLaunchHandled()

@@ -23,7 +23,7 @@
 <p><b>Révisions</b></p>
 <ul>
 <li>Français → anglais, anglais → français, ou les deux, et des cartes d’écoute. Retournez la carte ou tapez la réponse, avec vérification du genre et des accents</li>
-<li>Marquez une carte maîtrisée, fragile ou ignorée</li>
+<li>Marquez une carte comme connue, à vérifier ou ignorée</li>
 <li>Interface en anglais ou en français (France ou Québec)</li>
 </ul>
 

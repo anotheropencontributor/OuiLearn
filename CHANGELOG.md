@@ -36,6 +36,18 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Typed answers in lessons and Common mistakes accept more ways to say the same thing, such as « À quelle heure ouvre le magasin ? » for « Quand est-ce que le magasin ouvre ? ».
 - Fixed some inaccuracies in word cards and their examples, phrase and topic cards, lessons, Common mistakes, and reading texts, including some exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
 
+### Studying and practice
+
+- Every drill, lesson, and trainer now answers in the same place: a panel at the foot of the page with a tick or a cross, the right answer, the reason, and **Next**, which no longer moves. The right choice is ticked and a wrong one crossed, so nothing depends on colour. The line at the top shows how far the round is in the same way everywhere.
+- The end of a lesson, a drill, or a round lists what you missed, with the answer and the reason. After a weak lesson, **Practise again** comes first. After a good one, the next lesson does, with the links to go further.
+- On a phone, a lesson you haven't practised yet has its **Practise** button at the end, after the explanations and before the links to go further. Once you've practised it, the button is at the top too.
+- A study session ends on the new words you met and the ones that slipped. Tap one to open its page.
+- On a phone, the study card has one line above it: how far you are, Undo, and the ⋮ menu. The menu now holds the choice between all cards, reviews, and new cards, and **Type the answers**. A word you have never studied says **New word**, and what it means is centred under it. A card from English to French no longer repeats the meanings it asked with.
+- A lesson's links to situations, mistakes, and other practice come after its practice button.
+- At the largest text sizes, a long word on a card no longer breaks before its last letter.
+- Each mark has one name: **I know it** (was Mastered), **Not sure** (was Shaky), and **Ignored**, with **Don't show again** as the action. Sorting easier words uses the same names, and **Fill in the gaps** on Today is now called **Easier words**, like the page it opens. Your marks stay as they were.
+- The sheet for a tapped word starts with what it means in that text.
+
 ### Typed answers
 
 - An answer or a search copied from a PDF or another app now counts as it reads. An accent that came apart from its letter, a curly or other apostrophe, a space after « j' », a no-break or thin space, or a character that shows nothing no longer makes a right answer wrong or a word hard to find. This holds when studying, in Conjugation, the phrase trainers, lessons, and Common mistakes, and in Browse. A card of your own made from such text is saved with its accents joined to their letters, and search finds the ones you already have.
@@ -78,6 +90,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 - The first page of setup says Welcome under Bienvenue. Its language choice is now headed **Interface language · Langue de l’interface**, and Settings calls it **Interface language** too, which makes clear that it sets the app's language, not the French you learn.
 - On the desktop, setup says that a reminder comes only while OuiLearn is open.
+- On the desktop, setup and Settings no longer offer vibration.
+- In the check that suggests a level, the button for the next sentence no longer looks like the page's own **Next**.
 
 ### Le or la?
 
@@ -98,6 +112,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Study and backups
 
+- The study calendar goes by the goal each day had. A new goal no longer changes which past days show as met. Its days are also larger, so they are easier to tap.
+- The days of a routine show a tick when they are picked.
 - Now and then, **Hard** showed a longer interval than **Good**, or **Good** a longer one than **Easy**, because each got its own small random shift. They now share one, so the buttons keep their order.
 - Undo no longer takes back a change you made to a card after answering it, such as marking it as mastered on its page. It goes to the answer before.
 - If an update of the cards can't be saved, for example because the disk is full, OuiLearn opens with the cards it has and tries again at the next start. Before, the app could not open.

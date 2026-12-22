@@ -971,9 +971,9 @@
     <string name="settings_folder_motion">Animations and celebrations</string>
 
     <string name="backup_export">Export backup</string>
-    <string name="backup_export_help">Progress, history, your own cards, and settings</string>
+    <string name="backup_export_help">Progress, history, notes, your own cards, and settings</string>
     <string name="backup_import">Restore backup</string>
-    <string name="backup_import_help">Replaces the progress on this device</string>
+    <string name="backup_import_help">Replaces the progress on this device, and keeps your notes</string>
     <string name="backup_encrypt">Protect with a password</string>
     <string name="backup_encrypt_help">AES-256 encryption. There is no way to recover a lost password.</string>
     <string name="backup_password">Password</string>
@@ -1001,9 +1001,9 @@
 
     <string name="about_title">About OuiLearn</string>
     <string name="about_summary">Licences, sources, and credits</string>
-    <string name="about_body">OuiLearn helps learners from first words to advanced keep the vocabulary, expressions, and idioms that make French sound natural, using spaced repetition.</string>
+    <string name="about_body">OuiLearn helps English speakers learn French, from their first words to an advanced level. The words and expressions you learn become flashcards that come back just before you’d forget them (spaced repetition). There are lessons, texts, and practice at every level too.</string>
     <string name="about_source">Free software under the GNU GPL v3. Source code:</string>
-    <string name="about_privacy">OuiLearn has no internet permission, no ads, and no tracking. Everything stays on your device unless you export it.</string>
+    <string name="about_privacy">OuiLearn has no internet permission, no ads, and no tracking. Everything stays on your device unless you export or share it.</string>
     <string name="about_teacher">Using OuiLearn with a teacher</string>
     <string name="about_content_title">Card content</string>
     <string name="about_content_body">Cards, lessons, and translations are shared under CC BY-SA 4.0. The expressions, idioms, situations, and lessons, and the simple retellings and everyday texts in Reading, were written for OuiLearn. The original texts in Reading are in the public domain, copied from the printed edition named under each one as transcribed on French Wikisource. There are two exceptions: the French Constitution, from Légifrance, is reused under the Licence Ouverte 2.0, and the Canadian Charter of Rights and Freedoms is reproduced in both its official languages under Canada’s Reproduction of Federal Law Order. The frequency word list combines Lexique 4.15 with glosses and examples from Wiktionary, and the word forms that let you tap any word in a sentence come from Lexique 4.15 too. Corrections are very welcome.</string>
@@ -1120,15 +1120,15 @@
     <string name="tour_skip">Skip the tour</string>
     <string name="tour_done">Get started</string>
     <string name="tour_today_title">Your daily plan</string>
-    <string name="tour_today_body">Study puts your reviews and new cards in one session. Below it is more practice: a lesson, a text, and other exercises.</string>
+    <string name="tour_today_body">Study puts your reviews and new cards in one session.\n\nAfter that come your routine, one lesson, text, or exercise to do next, and tiles for practice and your notes. Edit changes which tiles are there.</string>
     <string name="tour_grading_title">How to answer</string>
     <string name="tour_grading_body">Recall the answer, tap Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
     <string name="tour_learn_title">Lessons, reading, and practice</string>
     <string name="tour_learn_body">Lessons from A1 to C2, texts to read at every level, from songs and fables to philosophy and law, and practice for genders, verbs, and expressions.\n\nTap any word to see what it means and add it to your cards.</string>
     <string name="tour_states_title">Browse and mark cards</string>
-    <string name="tour_states_body">Search for words, lessons, and texts, or tap + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
+    <string name="tour_states_body">Search for words, lessons, grammar, and texts, or tap + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_progress_title">Progress and your routine</string>
-    <string name="tour_progress_body">Plan a routine for the days you choose, add long-term goals, and see your streaks and hardest words.</string>
+    <string name="tour_progress_body">See how many words you know at each level, practise the ones that keep slipping, and follow your streak.\n\nYour routine is here too. Choose what to practise and on which days, share it, or start with a ready-made one.</string>
     <string name="tour_settings_title">Make it yours</string>
     <string name="tour_settings_body">Change your level, pace, colours, sounds, and reminders, back up your progress, or replay this tour.\n\nSwipe sideways to move between tabs.</string>
     <string name="tour_settings_body_tap">Change your level, pace, colours, sounds, and reminders, back up your progress, or replay this tour.</string>
@@ -1148,7 +1148,7 @@
     <string name="settings_pure_black">Pure black in dark mode</string>
     <string name="settings_pure_black_help">Saves battery on OLED screens</string>
     <string name="settings_high_contrast">Higher contrast</string>
-    <string name="settings_high_contrast_help">Stronger secondary text and borders</string>
+    <string name="settings_high_contrast_help">Stronger secondary text, and outlines around panels and answers</string>
     <string name="settings_report_buttons">Report buttons</string>
     <string name="settings_wide_layout">Wide layout</string>
     <string name="settings_wide_layout_help">On a wide screen, like a tablet or a phone turned on its side, show the tabs down the side and keep pages at a readable width. Where there’s room, Today shows two columns, Browse shows what you open beside the list, a text or a lesson shows its overview in a panel beside it, and the tabs become a sidebar with search.</string>
@@ -1777,7 +1777,7 @@
     <string name="info_situations_title">Situations</string>
     <string name="info_situations_body">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Tap one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
     <string name="info_reading_title">Reading</string>
-    <string name="info_reading_body">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Listen reads a text aloud, one paragraph at a time. Tap any word for its meaning, gender, and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
+    <string name="info_reading_body">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Listen reads a text aloud, one paragraph at a time. Tap any word for its meaning, gender, and formality (register), and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="info_easier_title">Easier words</string>
     <string name="info_easier_body">Words below your level that you haven’t sorted yet. Sort them one by one, or pick from a list. Words you know come back only every few months, and the ones you don’t know go first in your new cards. You can also let a few of them join your new cards each day.</string>
     <string name="info_mistakes_title">Common mistakes</string>
@@ -2331,7 +2331,7 @@
     <string name="reminder_times_hint_click">Click a time to change it, or add another</string>
     <string name="tour_grading_body_click">Recall the answer, click Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
     <string name="tour_learn_body_click">Lessons from A1 to C2, texts to read at every level, from songs and fables to philosophy and law, and practice for genders, verbs, and expressions.\n\nClick any word to see what it means and add it to your cards.</string>
-    <string name="tour_states_body_click">Search for words, lessons, and texts, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
+    <string name="tour_states_body_click">Search for words, lessons, grammar, and texts, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_settings_body_click">Change your level, pace, colours, sounds, and reminders, back up your progress, or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
     <string name="lesson_tap_hint_click">Click any French word to see what it means.</string>
     <string name="lesson_build_tap_click">Click the words below to build the sentence.</string>
@@ -2339,7 +2339,7 @@
     <string name="settings_mark_words_summary_click">A dashed line under words at or above your level that you haven’t learned yet, in lessons, situations, and reading. Click any word to see what it means.</string>
     <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you already know, but every lesson is open. Click a word in an example to see what it means and add it to your new cards. “Practise it”, after the questions, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
     <string name="info_situations_body_click">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Click one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
-    <string name="info_reading_body_click">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Listen reads a text aloud, one paragraph at a time. Click any word for its meaning, gender, and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
+    <string name="info_reading_body_click">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Listen reads a text aloud, one paragraph at a time. Click any word for its meaning, gender, and formality (register), and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="reading_tap_hint_click">Click a word for its meaning. Click the speaker to hear a paragraph.</string>
     <string name="listen_tap_click">Click any paragraph to hear it from there</string>
     <string name="listen_no_voice_help_click">Add one in the computer’s settings, or install eSpeak NG on Linux, then come back. Everything else works without it.</string>

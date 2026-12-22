@@ -11,8 +11,10 @@
 
 package app.ouilearn.desktop
 
+import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
@@ -35,8 +37,8 @@ class DesktopContainer private constructor(
     val data: AppData,
     storeCopy: Boolean,
 ) : AppServices, DataServices by data {
-    constructor(folder: File, versionName: String, storeCopy: Boolean = false) :
-        this(folder, openData(folder, versionName), storeCopy)
+    constructor(folder: File, versionName: String, storeCopy: Boolean = false, settingsStore: DataStore<Preferences> = settingsStore(folder)) :
+        this(folder, openData(folder, versionName, settingsStore), storeCopy)
 
     override val speaker = DesktopSpeaker()
     override val sounds = DesktopSounds()
@@ -71,18 +73,21 @@ class DesktopContainer private constructor(
         runBlocking { data.finish() }
     }
 
-    private companion object {
-        fun store(folder: File, name: String) = FileKeyValueStore(File(folder, "$name.json").path)
+    companion object {
+        /** The settings in [folder]. Make it once: only one can be open on the same file. */
+        fun settingsStore(folder: File): DataStore<Preferences> = PreferenceDataStoreFactory.create(
+            corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+            produceFile = { File(folder, "settings.preferences_pb") },
+        )
 
-        fun openData(folder: File, versionName: String) = AppData(
+        private fun store(folder: File, name: String) = FileKeyValueStore(File(folder, "$name.json").path)
+
+        private fun openData(folder: File, versionName: String, settingsStore: DataStore<Preferences>) = AppData(
             database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(File(folder, OuiDatabase.NAME).absolutePath))
                 .setDriver(OuiDatabase.limitWal(BundledSQLiteDriver()))
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .build(),
-            settingsStore = PreferenceDataStoreFactory.create(
-                corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
-                produceFile = { File(folder, "settings.preferences_pb") },
-            ),
+            settingsStore = settingsStore,
             assets = ClasspathAssets,
             files = PathFiles,
             versionName = versionName,

@@ -186,7 +186,7 @@ class BundledDeckTest {
         val samePlace = setOf("qc-poutine", "qc-cabane-a-sucre")
         written.filter { it.region == Region.Quebec && it.id !in samePlace }
             .forEach { e ->
-                assertTrue(e.variants.any { it.region != Region.Quebec }, "${e.id} has no equivalent outside Québec")
+                assertTrue((e.variants + e.synonyms).any { it.region != Region.Quebec }, "${e.id} has no equivalent outside Québec")
             }
     }
 
@@ -243,9 +243,41 @@ class BundledDeckTest {
         val others = setOf("char: caisse", "piasse: balle")
         val cards = all.filter { !it.unlisted && it.region != Region.All }.groupBy { it.term }
         val missing = written.flatMap { e ->
-            e.variants.filter { it.card == null && it.region != Region.All && it.term in cards && it.term != e.term }.map { "${e.id}: ${it.term}" }
+            (e.variants + e.synonyms).filter { it.card == null && it.region != Region.All && it.term in cards && it.term != e.term }.map { "${e.id}: ${it.term}" }
         }
         assertEquals(emptyList(), missing - others)
+    }
+
+    /**
+     * A word both regions say isn't marked as France's on a Québec card (« moustique » on that of
+     * maringouin). The word list's cards carry no region, so only hand-written ones can be compared.
+     */
+    @Test
+    fun anAlternativeHasTheRegionOfItsCard() {
+        val byId = written.associateBy { it.id }
+        // Québec has an Assemblée nationale too, but the one that answers to the House of Commons is France's.
+        val deliberate = setOf("tp-chambre-des-communes: Assemblée nationale")
+        val wrong = written.flatMap { e ->
+            (e.variants + e.synonyms).filter { alt -> alt.region != Region.All && byId[alt.card]?.region == Region.All }.map { "${e.id}: ${it.term}" }
+        }
+        assertEquals(emptyList(), wrong - deliberate)
+    }
+
+    /**
+     * A typed variant with no card counts as the card's own word, so only another form of that word,
+     * or a regional word no card teaches, goes there. « En avoir assez » is no answer for être tanné:
+     * other words go under synonyms.
+     */
+    @Test
+    fun aVariantWithoutACardIsTheSameWord() {
+        val same = setOf(
+            "a-plus-tard: à plus", "il-va-de-soi: ça va de soi", "cellulaire: cell", "tp-cv: curriculum vitæ",
+            "tp-faire-des-heures-sup: faire des heures supplémentaires", "tp-faire-du-stop: faire de l'auto-stop",
+            "tp-bande-dessinee: BD",
+        )
+        val regional = setOf("char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande")
+        val found = written.flatMap { e -> e.variants.filter { it.card == null }.map { "${e.id}: ${it.term}" } }.toSet()
+        assertEquals(same + regional, found)
     }
 
     @Test

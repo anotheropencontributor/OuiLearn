@@ -2353,7 +2353,8 @@
     {
      "term": "achaler qqn",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "achaler"
     },
     {
      "term": "taper sur les nerfs de qqn",
@@ -3171,7 +3172,8 @@
     {
      "term": "cash",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-cash-adv"
     }
    ],
    "uses": [
@@ -3423,7 +3425,6 @@
     {
      "term": "c'est barbant",
      "register": "familier",
-     "region": "fr",
      "card": "lx-barbant-adj"
     },
     {
@@ -3460,18 +3461,18 @@
     {
      "term": "en avoir marre",
      "register": "familier",
-     "region": "fr",
      "card": "en-avoir-marre"
-    },
-    {
-     "term": "en avoir assez",
-     "register": "courant"
     },
     {
      "term": "en avoir ras le bol",
      "register": "familier",
-     "region": "fr",
      "card": "en-avoir-ras-le-bol"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en avoir assez",
+     "register": "courant"
     }
    ],
    "uses": [
@@ -3500,9 +3501,10 @@
     {
      "term": "en avoir marre",
      "register": "familier",
-     "region": "fr",
      "card": "en-avoir-marre"
-    },
+    }
+   ],
+   "synonyms": [
     {
      "term": "en avoir assez",
      "register": "courant"
@@ -3533,18 +3535,19 @@
    ],
    "variants": [
     {
+     "term": "se faire rouler",
+     "register": "familier",
+     "card": "se-faire-rouler"
+    }
+   ],
+   "synonyms": [
+    {
      "term": "se faire avoir",
      "register": "familier"
     },
     {
      "term": "se faire arnaquer",
      "register": "familier"
-    },
-    {
-     "term": "se faire rouler",
-     "register": "familier",
-     "region": "fr",
-     "card": "se-faire-rouler"
     }
    ]
   },
@@ -3601,7 +3604,7 @@
      "region": "qc"
     }
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "accroche-toi",
      "register": "familier"
@@ -3636,17 +3639,19 @@
    ],
    "variants": [
     {
+     "term": "bon courage !",
+     "register": "courant",
+     "card": "bon-courage"
+    }
+   ],
+   "synonyms": [
+    {
      "term": "courage !",
      "register": "courant"
     },
     {
      "term": "tiens bon !",
      "register": "courant"
-    },
-    {
-     "term": "bon courage !",
-     "register": "courant",
-     "card": "bon-courage"
     }
    ],
    "uses": [
@@ -3661,7 +3666,7 @@
    "en": [
     "to hitchhike"
    ],
-   "register": "courant",
+   "register": "familier",
    "region": "qc",
    "examples": [
     {
@@ -3718,13 +3723,11 @@
     {
      "term": "déconner",
      "register": "familier",
-     "region": "fr",
      "card": "lx-deconner-verb"
     },
     {
      "term": "rigoler",
      "register": "familier",
-     "region": "fr",
      "card": "lx-rigoler-verb"
     }
    ],
@@ -3757,7 +3760,6 @@
     {
      "term": "papoter",
      "register": "familier",
-     "region": "fr",
      "card": "lx-papoter-verb"
     },
     {
@@ -3797,7 +3799,6 @@
     {
      "term": "faire les magasins",
      "register": "courant",
-     "region": "fr",
      "card": "faire-les-magasins"
     },
     {
@@ -3805,11 +3806,12 @@
      "register": "familier",
      "region": "fr",
      "card": "lx-shopping-noun"
-    },
+    }
+   ],
+   "synonyms": [
     {
      "term": "faire les boutiques",
-     "register": "courant",
-     "region": "fr"
+     "register": "courant"
     }
    ]
   },
@@ -3870,7 +3872,9 @@
      "term": "pas du tout",
      "register": "courant",
      "card": "pas-du-tout"
-    },
+    }
+   ],
+   "synonyms": [
     {
      "term": "pas le moins du monde",
      "register": "soutenu"
@@ -3904,7 +3908,9 @@
      "term": "être aux anges",
      "register": "courant",
      "card": "etre-aux-anges"
-    },
+    }
+   ],
+   "synonyms": [
     {
      "term": "être ravi",
      "register": "courant"
@@ -3948,7 +3954,6 @@
     {
      "term": "être en rogne",
      "register": "familier",
-     "region": "fr",
      "card": "lx-rogne-noun"
     },
     {
@@ -3990,13 +3995,11 @@
     {
      "term": "halluciner",
      "register": "familier",
-     "region": "fr",
      "card": "lx-halluciner-verb"
     },
     {
      "term": "flipper",
      "register": "familier",
-     "region": "fr",
      "card": "lx-flipper-verb"
     },
     {
@@ -4032,23 +4035,25 @@
    ],
    "variants": [
     {
-     "term": "plein de",
-     "register": "familier"
-    },
-    {
      "term": "beaucoup",
      "register": "courant",
      "card": "lx-beaucoup-adv"
-    },
-    {
-     "term": "des tonnes de",
-     "register": "familier"
     },
     {
      "term": "un max de",
      "register": "familier",
      "region": "fr",
      "card": "un-max-de"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "plein de",
+     "register": "familier"
+    },
+    {
+     "term": "des tonnes de",
+     "register": "familier"
     }
    ]
   },
@@ -4109,14 +4114,16 @@
    ],
    "variants": [
     {
-     "term": "prendre sa retraite",
-     "register": "courant"
-    },
-    {
      "term": "raccrocher les crampons",
      "register": "familier",
      "region": "fr",
      "card": "raccrocher-les-crampons"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "prendre sa retraite",
+     "register": "courant"
     }
    ]
   },
@@ -4165,7 +4172,7 @@
      "region": "qc"
     }
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "assieds-toi",
      "register": "courant"
@@ -4197,7 +4204,7 @@
      "region": "qc"
     }
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "ça va aller",
      "register": "courant"
@@ -4238,7 +4245,9 @@
      "term": "je vous en prie",
      "register": "soutenu",
      "card": "je-vous-en-prie"
-    },
+    }
+   ],
+   "synonyms": [
     {
      "term": "il n'y a pas de quoi",
      "register": "courant"
@@ -4286,7 +4295,6 @@
     {
      "term": "enquiquiner",
      "register": "familier",
-     "region": "fr",
      "card": "lx-enquiquiner-verb"
     }
    ],
@@ -4318,7 +4326,9 @@
      "term": "actuellement",
      "register": "courant",
      "card": "actuellement"
-    },
+    }
+   ],
+   "synonyms": [
     {
      "term": "en ce moment",
      "register": "courant"
@@ -4362,7 +4372,6 @@
      "term": "bagnole",
      "gender": "f",
      "register": "familier",
-     "region": "fr",
      "card": "lx-bagnole-noun"
     },
     {
@@ -4403,7 +4412,6 @@
      "term": "copain",
      "gender": "m",
      "register": "courant",
-     "region": "fr",
      "card": "tp-copain-copine"
     },
     {
@@ -4453,7 +4461,6 @@
      "term": "copine",
      "gender": "f",
      "register": "courant",
-     "region": "fr",
      "card": "tp-copain-copine"
     },
     {
@@ -4562,7 +4569,8 @@
      "region": "qc",
      "card": "fin-de-semaine"
     }
-   ]
+   ],
+   "notes": "Also heard in Québec, where fin de semaine is the usual word and week-end is often criticised."
   },
   {
    "id": "courriel",
@@ -4594,7 +4602,9 @@
      "register": "courant",
      "region": "fr",
      "card": "lx-e-mail-noun"
-    },
+    }
+   ],
+   "synonyms": [
     {
      "term": "message électronique",
      "gender": "m",
@@ -4793,7 +4803,7 @@
      "region": "fr"
     }
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "emploi",
      "gender": "m",
@@ -4803,20 +4813,19 @@
      "term": "travail",
      "gender": "m",
      "register": "courant"
-    }
-   ],
-   "synonyms": [
+    },
     {
      "term": "boulot",
      "gender": "m",
      "register": "familier",
-     "region": "fr"
+     "card": "lx-boulot-noun"
     },
     {
      "term": "taf",
      "gender": "m",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "fr-taf"
     }
    ],
    "notes": "Feminine in Québec (une job), masculine in France (un job)."
@@ -7043,7 +7052,8 @@
     {
      "term": "présentement",
      "register": "courant",
-     "region": "qc"
+     "region": "qc",
+     "card": "presentement"
     }
    ]
   },
@@ -7269,7 +7279,8 @@
      "term": "écœurant",
      "register": "familier",
      "region": "qc",
-     "note": "In Québec, also means awesome."
+     "note": "In Québec, also means awesome.",
+     "card": "qc-ecoeurant"
     },
     {
      "term": "magnifique"
@@ -7497,7 +7508,8 @@
     {
      "term": "c'est plate",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "c-est-plate"
     }
    ],
    "notes": "Tant pis accepts a disappointment: oh well. Ce n'est pas grave tells someone not to worry about it.",
@@ -7612,7 +7624,8 @@
     {
      "term": "c'est plate",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "c-est-plate"
     },
     {
      "term": "mince alors",
@@ -7656,7 +7669,8 @@
     {
      "term": "c'est poche !",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "c-est-poche"
     }
    ],
    "uses": [
@@ -7685,7 +7699,6 @@
     {
      "term": "c'est nul",
      "register": "familier",
-     "region": "fr",
      "card": "lx-nul-adj"
     },
     {
@@ -8353,7 +8366,8 @@
     {
      "term": "bienvenue",
      "register": "courant",
-     "region": "qc"
+     "region": "qc",
+     "card": "bienvenue-qc"
     },
     {
      "term": "pas de souci",
@@ -8467,7 +8481,8 @@
     {
      "term": "lâche pas !",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "lache-pas"
     },
     {
      "term": "tiens bon !"
@@ -8736,7 +8751,8 @@
     {
      "term": "tire-toi une bûche",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "se-tirer-une-buche"
     }
    ],
    "uses": [
@@ -8888,7 +8904,8 @@
     {
      "term": "ça m'achale",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "achaler"
     }
    ],
    "uses": [
@@ -8950,7 +8967,8 @@
      "term": "coucou",
      "register": "familier",
      "region": "fr",
-     "note": "Very friendly, with close friends and family."
+     "note": "Very friendly, with close friends and family.",
+     "card": "lx-coucou-noun"
     },
     {
      "term": "allô",
@@ -9340,7 +9358,8 @@
     {
      "term": "bienvenue",
      "register": "courant",
-     "region": "qc"
+     "region": "qc",
+     "card": "bienvenue-qc"
     },
     {
      "term": "pas de souci",
@@ -9712,7 +9731,7 @@
      "card": "l-addition"
     }
    ],
-   "notes": "L'addition is understood and said in Québec too.",
+   "notes": "L'addition is said in Québec too, and language guides there prefer it in a restaurant.",
    "uses": [
     "order"
    ]
@@ -9774,7 +9793,8 @@
     {
      "term": "j'ai la dalle",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "fr-avoir-la-dalle"
     }
    ],
    "notes": "French uses avoir, not être: j'ai faim, j'ai soif, j'ai chaud, j'ai froid, j'ai peur, j'ai 30 ans."
@@ -9854,7 +9874,8 @@
      "term": "correct",
      "register": "familier",
      "region": "qc",
-     "note": "In Québec, « c'est correct » means it's fine."
+     "note": "In Québec, « c'est correct » means it's fine.",
+     "card": "c-est-correct"
     }
    ],
    "uses": [
@@ -10344,7 +10365,7 @@
    "en": [
     "so good, awesome"
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "très bien",
      "region": "all"
@@ -10368,7 +10389,7 @@
    "en": [
     "it's all sorted, solid, well done"
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "c'est bien réglé",
      "region": "all"
@@ -10391,7 +10412,7 @@
    "en": [
     "to be starving, to be really hungry"
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "avoir très faim",
      "region": "all"
@@ -10414,7 +10435,7 @@
    "en": [
     "to embarrass oneself, to make a fool of oneself"
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "se ridiculiser",
      "region": "all"
@@ -10463,7 +10484,7 @@
    "en": [
     "something crazy, incredible"
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "quelque chose d'incroyable",
      "region": "all"
@@ -10507,7 +10528,6 @@
     {
      "term": "boisson",
      "gender": "f",
-     "region": "fr",
      "card": "lx-boisson-noun"
     }
    ],
@@ -10533,7 +10553,6 @@
     {
      "term": "fontaine à eau",
      "gender": "f",
-     "region": "fr",
      "card": "fontaine-a-eau"
     }
    ],
@@ -10718,7 +10737,6 @@
     {
      "term": "aspirateur",
      "gender": "m",
-     "region": "fr",
      "card": "lx-aspirateur-noun"
     }
    ],
@@ -10770,7 +10788,6 @@
     {
      "term": "maïs",
      "gender": "m",
-     "region": "fr",
      "card": "lx-mais-noun"
     }
    ],
@@ -10857,9 +10874,9 @@
    "variants": [
     {
      "term": "chasse-neige",
-     "gender": "m",
+     "gender": "f",
      "region": "fr",
-     "note": "The weather term. In everyday French, un chasse-neige is a snowplough."
+     "note": "The weather term, « la chasse-neige ». In everyday French, « un chasse-neige » is a snowplough."
     }
    ],
    "examples": [
@@ -10904,10 +10921,12 @@
     "it's freezing"
    ],
    "register": "familier",
+   "region": "fr",
    "examples": [
     {
      "fr": "Ça caille ce matin, mets un bonnet !",
-     "en": "It's freezing this morning, put a hat on!"
+     "en": "It's freezing this morning, put a hat on!",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -10933,7 +10952,6 @@
    "variants": [
     {
      "term": "embêtant(e)",
-     "region": "fr",
      "card": "lx-embetant-adj"
     }
    ],
@@ -10959,7 +10977,6 @@
    "variants": [
     {
      "term": "génial(e)",
-     "region": "fr",
      "card": "lx-genial-adj"
     }
    ],
@@ -10980,7 +10997,7 @@
    "en": [
     "to talk nonsense, to talk without knowing what you are saying"
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "dire n'importe quoi",
      "region": "all"
@@ -11005,7 +11022,6 @@
    "variants": [
     {
      "term": "faire une promenade",
-     "region": "fr",
      "card": "faire-une-promenade"
     }
    ],
@@ -11051,7 +11067,6 @@
    "variants": [
     {
      "term": "faire les courses",
-     "region": "fr",
      "card": "tp-faire-les-courses"
     }
    ],
@@ -11068,6 +11083,7 @@
    "type": "expression",
    "level": "B1",
    "term": "barrer la porte",
+   "register": "familier",
    "region": "qc",
    "en": [
     "to lock the door"
@@ -11075,7 +11091,6 @@
    "variants": [
     {
      "term": "fermer la porte à clé",
-     "region": "fr",
      "card": "fermer-la-porte-a-cle"
     }
    ],
@@ -11104,6 +11119,7 @@
    "variants": [
     {
      "term": "barrer la porte",
+     "register": "familier",
      "region": "qc",
      "card": "qc-barrer-la-porte"
     }
@@ -11153,7 +11169,6 @@
    "variants": [
     {
      "term": "papoter",
-     "region": "fr",
      "card": "lx-papoter-verb"
     }
    ],
@@ -11177,7 +11192,6 @@
    "variants": [
     {
      "term": "mais enfin !",
-     "region": "fr",
      "card": "mais-enfin"
     }
    ],
@@ -11225,7 +11239,6 @@
    "variants": [
     {
      "term": "derrière",
-     "region": "fr",
      "card": "lx-derriere-adv"
     }
    ],
@@ -11248,7 +11261,6 @@
    "variants": [
     {
      "term": "être en avance",
-     "region": "fr",
      "card": "etre-en-avance"
     }
    ],
@@ -12912,6 +12924,7 @@
    "en": [
     "to have butterflies in one's stomach"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Avant mon entrevue, j'avais des papillons dans l'estomac.",
@@ -12922,7 +12935,6 @@
    "variants": [
     {
      "term": "avoir des papillons dans le ventre",
-     "region": "fr",
      "card": "papillons-dans-le-ventre"
     }
    ],
@@ -12939,7 +12951,6 @@
    "en": [
     "to have butterflies in one's stomach"
    ],
-   "region": "fr",
    "examples": [
     {
      "fr": "Avant mon entretien, j'avais des papillons dans le ventre.",
@@ -12979,7 +12990,6 @@
    "variants": [
     {
      "term": "se tâter",
-     "region": "fr",
      "register": "familier",
      "card": "se-tater"
     }
@@ -14585,7 +14595,7 @@
      "card": "faire-la-queue"
     }
    ],
-   "notes": "Also said in Belgium and Switzerland."
+   "notes": "Also said in Belgium."
   },
   {
    "id": "tirer-son-epingle-du-jeu",
@@ -20437,13 +20447,15 @@
    ],
    "variants": [
     {
-     "term": "donc",
-     "register": "courant"
-    },
-    {
      "term": "alors",
      "register": "courant",
      "card": "lx-alors-adv"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "donc",
+     "register": "courant"
     }
    ],
    "notes": "Short for « ça fait que ». Very common in casual Québec speech; in writing, use « donc » or « alors »."
@@ -20472,7 +20484,9 @@
      "term": "oui",
      "register": "courant",
      "card": "lx-oui-adv"
-    },
+    }
+   ],
+   "synonyms": [
     {
      "term": "ouais",
      "register": "familier"
@@ -20518,7 +20532,7 @@
      "region": "qc"
     }
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "pas mal",
      "register": "familier"
@@ -21565,7 +21579,6 @@
     {
      "term": "faire la tête",
      "register": "familier",
-     "region": "fr",
      "card": "faire-la-tete"
     },
     {
@@ -21977,7 +21990,7 @@
     },
     {
      "fr": "Ma mère a préparé le dîner en deux temps, trois mouvements.",
-     "en": "My mother made supper in no time.",
+     "en": "My mother made dinner in no time.",
      "region": "fr"
     }
    ],
@@ -22686,11 +22699,13 @@
      "region": "qc"
     }
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "ça n'a pas de sens",
      "register": "courant"
-    },
+    }
+   ],
+   "variants": [
     {
      "term": "c'est n'importe quoi",
      "register": "familier",
@@ -22723,7 +22738,7 @@
      "region": "qc"
     }
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "c'est bon",
      "register": "familier"
@@ -22750,6 +22765,7 @@
    "en": [
     "not to be out of the woods yet"
    ],
+   "register": "familier",
    "examples": [
     {
      "fr": "Il reste trois examens, on n'est pas sortis du bois.",
@@ -22761,7 +22777,6 @@
     {
      "term": "ne pas être sorti de l'auberge",
      "register": "familier",
-     "region": "fr",
      "card": "ne-pas-etre-sorti-de-l-auberge"
     }
    ],
@@ -22813,10 +22828,12 @@
     "to nod off"
    ],
    "register": "familier",
+   "region": "fr",
    "examples": [
     {
      "fr": "Pendant le film, mon père piquait du nez sur le canapé.",
-     "en": "During the film, my father was nodding off on the sofa."
+     "en": "During the film, my father was nodding off on the sofa.",
+     "region": "fr"
     }
    ],
    "variants": [
@@ -22887,7 +22904,6 @@
     {
      "term": "charrier (qqn)",
      "register": "familier",
-     "region": "fr",
      "card": "lx-charrier-verb"
     },
     {
@@ -22918,7 +22934,7 @@
      "region": "qc"
     }
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "être sur les nerfs",
      "register": "courant"
@@ -22950,7 +22966,6 @@
     {
      "term": "s'éclater",
      "register": "familier",
-     "region": "fr",
      "card": "s-eclater"
     },
     {
@@ -23010,18 +23025,17 @@
     {
      "term": "en avoir plein son casque",
      "register": "familier"
+    },
+    {
+     "term": "en avoir assez",
+     "register": "courant"
     }
    ],
    "variants": [
     {
      "term": "en avoir ras le bol",
      "register": "familier",
-     "region": "fr",
      "card": "en-avoir-ras-le-bol"
-    },
-    {
-     "term": "en avoir assez",
-     "register": "courant"
     }
    ],
    "region": "qc",
@@ -23052,18 +23066,17 @@
     {
      "term": "pogner les nerfs",
      "register": "familier"
+    },
+    {
+     "term": "s'emporter",
+     "register": "courant"
     }
    ],
    "variants": [
     {
      "term": "péter les plombs",
      "register": "familier",
-     "region": "fr",
      "card": "peter-les-plombs"
-    },
-    {
-     "term": "s'emporter",
-     "register": "courant"
     }
    ],
    "region": "qc",
@@ -23095,7 +23108,6 @@
     {
      "term": "prendre une cuite",
      "register": "familier",
-     "region": "fr",
      "card": "lx-cuite-noun"
     }
    ],
@@ -23125,18 +23137,17 @@
     {
      "term": "couper les coins ronds",
      "register": "familier"
+    },
+    {
+     "term": "faire les choses à moitié",
+     "register": "courant"
     }
    ],
    "variants": [
     {
      "term": "bâcler (qqch)",
      "register": "familier",
-     "region": "fr",
      "card": "lx-bacler-verb"
-    },
-    {
-     "term": "faire les choses à moitié",
-     "register": "courant"
     }
    ],
    "region": "qc",
@@ -23161,7 +23172,7 @@
      "region": "qc"
     }
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "avoir l'esprit vif",
      "register": "courant"
@@ -23192,7 +23203,6 @@
     {
      "term": "en deux temps, trois mouvements",
      "register": "familier",
-     "region": "fr",
      "card": "deux-temps-trois-mouvements"
     },
     {
@@ -23222,16 +23232,17 @@
      "region": "qc"
     }
    ],
+   "synonyms": [
+    {
+     "term": "avoir de l'audace",
+     "register": "courant"
+    }
+   ],
    "variants": [
     {
      "term": "avoir du culot",
      "register": "familier",
-     "region": "fr",
      "card": "lx-culot-noun"
-    },
-    {
-     "term": "avoir de l'audace",
-     "register": "courant"
     }
    ],
    "region": "qc",
@@ -23256,16 +23267,17 @@
      "region": "qc"
     }
    ],
+   "synonyms": [
+    {
+     "term": "faire du charme (à qqn)",
+     "register": "courant"
+    }
+   ],
    "variants": [
     {
      "term": "draguer (qqn)",
      "register": "familier",
-     "region": "fr",
      "card": "lx-draguer-verb"
-    },
-    {
-     "term": "faire du charme (à qqn)",
-     "register": "courant"
     }
    ],
    "region": "qc",
@@ -23289,7 +23301,7 @@
      "region": "qc"
     }
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "se contenter de peu",
      "register": "courant"
@@ -23385,16 +23397,17 @@
      "region": "qc"
     }
    ],
+   "synonyms": [
+    {
+     "term": "avoir le moral à zéro",
+     "register": "familier"
+    }
+   ],
    "variants": [
     {
      "term": "avoir le cafard",
      "register": "familier",
-     "region": "fr",
      "card": "avoir-le-cafard"
-    },
-    {
-     "term": "avoir le moral à zéro",
-     "register": "familier"
     }
    ],
    "region": "qc",
@@ -23421,7 +23434,7 @@
      "region": "qc"
     }
    ],
-   "variants": [
+   "synonyms": [
     {
      "term": "avoir encore beaucoup à apprendre",
      "register": "courant"
@@ -23453,7 +23466,6 @@
     {
      "term": "couper les cheveux en quatre",
      "register": "courant",
-     "region": "fr",
      "card": "couper-les-cheveux-en-quatre"
     },
     {
@@ -24674,7 +24686,7 @@
     {
      "term": "râler",
      "register": "familier",
-     "region": "fr"
+     "card": "lx-raler-verb"
     },
     {
      "term": "pleurer",
@@ -24724,7 +24736,6 @@
    "variants": [
     {
      "term": "cher",
-     "region": "fr",
      "card": "lx-cher-adj"
     }
    ],
@@ -24755,7 +24766,6 @@
     {
      "term": "moustique",
      "gender": "m",
-     "region": "fr",
      "card": "lx-moustique-noun"
     }
    ],
@@ -24783,7 +24793,6 @@
     {
      "term": "chanson",
      "gender": "f",
-     "region": "fr",
      "card": "lx-chanson-noun"
     }
    ],
@@ -24812,7 +24821,6 @@
     {
      "term": "jouet",
      "gender": "m",
-     "region": "fr",
      "card": "lx-jouet-noun"
     },
     {
@@ -24844,7 +24852,6 @@
     {
      "term": "pain au chocolat",
      "gender": "m",
-     "region": "fr",
      "card": "pain-au-chocolat"
     }
    ],
@@ -24925,7 +24932,7 @@
    "examples": [
     {
      "fr": "Le vent a formé une énorme congère devant l'entrée.",
-     "en": "The wind piled up a huge snowdrift in front of the driveway.",
+     "en": "The wind piled up a huge snowdrift in front of the entrance.",
      "region": "fr"
     }
    ],
@@ -24954,13 +24961,12 @@
     {
      "term": "neige fondue",
      "gender": "f",
-     "region": "fr",
      "card": "neige-fondue"
     },
     {
      "term": "gadoue",
      "gender": "f",
-     "register": "familier",
+     "region": "qc",
      "card": "lx-gadoue-noun"
     }
    ],
@@ -24971,7 +24977,7 @@
      "region": "qc"
     }
    ],
-   "notes": "Also written slush. In careful writing, Québec style guides prefer gadoue or neige fondue."
+   "notes": "Also written slush. Québec's language office recommends gadoue or neige fondante."
   },
   {
    "id": "neige-fondue",
@@ -24988,6 +24994,10 @@
     {
      "fr": "Mets tes bottes, il y a de la neige fondue partout.",
      "en": "Put your boots on, there's slush everywhere."
+    },
+    {
+     "fr": "Il tombe de la neige fondue depuis ce matin.",
+     "en": "It's been sleeting since this morning."
     }
    ],
    "variants": [
@@ -24997,13 +25007,12 @@
      "register": "familier",
      "region": "qc",
      "card": "qc-sloche"
-    }
-   ],
-   "synonyms": [
+    },
     {
      "term": "gadoue",
      "gender": "f",
-     "register": "familier",
+     "region": "qc",
+     "note": "In France, gadoue is mud.",
      "card": "lx-gadoue-noun"
     }
    ]
@@ -25023,7 +25032,6 @@
     {
      "term": "hachis parmentier",
      "gender": "m",
-     "region": "fr",
      "note": "The French dish has no layer of corn.",
      "card": "hachis-parmentier"
     }
@@ -25104,7 +25112,6 @@
     {
      "term": "rillettes",
      "gender": "fpl",
-     "region": "fr",
      "card": "rillettes"
     }
    ],
@@ -25275,7 +25282,6 @@
      "term": "heure d'été",
      "gender": "f",
      "register": "courant",
-     "region": "fr",
      "card": "heure-d-ete"
     }
    ],

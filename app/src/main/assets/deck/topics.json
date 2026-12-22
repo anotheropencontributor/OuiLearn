@@ -1160,16 +1160,17 @@
    "examples": [
     {
      "fr": "Le médecin m'a mis en arrêt maladie pour une semaine.",
-     "en": "The doctor signed me off sick for a week."
+     "en": "The doctor signed me off sick for a week.",
+     "region": "fr"
     }
    ],
    "gender": "m",
    "pos": "nom",
+   "region": "fr",
    "variants": [
     {
      "term": "congé de maladie",
      "gender": "m",
-     "region": "qc",
      "card": "tp-conge-de-maladie"
     }
    ]
@@ -1210,7 +1211,7 @@
    ],
    "examples": [
     {
-     "fr": "Il faut d'abord voir votre généraliste.",
+     "fr": "Il faut d'abord voir votre médecin généraliste.",
      "en": "You need to see your GP first."
     }
    ],
@@ -1220,7 +1221,6 @@
     {
      "term": "médecin de famille",
      "gender": "mf",
-     "region": "qc",
      "card": "tp-medecin-de-famille"
     }
    ]
@@ -1245,7 +1245,7 @@
    "variants": [
     {
      "term": "médecin généraliste",
-     "gender": "m",
+     "gender": "mf",
      "card": "tp-generaliste"
     }
    ]
@@ -1557,7 +1557,7 @@
     }
    ],
    "region": "fr",
-   "variants": [
+   "synonyms": [
     {
      "term": "valider son billet"
     }
@@ -1631,10 +1631,12 @@
    "examples": [
     {
      "fr": "Ils ont traversé la France en faisant du stop.",
-     "en": "They hitchhiked across France."
+     "en": "They hitchhiked across France.",
+     "region": "fr"
     }
    ],
    "register": "familier",
+   "region": "fr",
    "variants": [
     {
      "term": "faire de l'auto-stop",
@@ -1898,7 +1900,8 @@
      "term": "avoir la dalle",
      "register": "familier",
      "region": "fr",
-     "note": "Very hungry."
+     "note": "Very hungry.",
+     "card": "fr-avoir-la-dalle"
     }
    ]
   },
@@ -2599,7 +2602,7 @@
     }
    ],
    "region": "qc",
-   "variants": [
+   "synonyms": [
     {
      "term": "pièce de vingt-cinq cents",
      "gender": "f"
@@ -3892,7 +3895,7 @@
     }
    ],
    "region": "qc",
-   "variants": [
+   "synonyms": [
     {
      "term": "indépendantiste"
     }
@@ -4073,7 +4076,6 @@
     {
      "term": "mon copain / ma copine",
      "register": "courant",
-     "region": "fr",
      "card": "tp-copain-copine"
     },
     {
@@ -4611,7 +4613,8 @@
      "term": "glander",
      "register": "familier",
      "region": "fr",
-     "note": "Closer to 'to laze about'."
+     "note": "Closer to 'to laze about'.",
+     "card": "lx-glander-verb"
     }
    ],
    "notes": "An English loan used in both France and Québec."
@@ -4999,7 +5002,6 @@
     {
      "term": "trop",
      "register": "familier",
-     "region": "fr",
      "card": "lx-trop-adv"
     }
    ],
@@ -5085,7 +5087,6 @@
     {
      "term": "être crevé",
      "register": "familier",
-     "region": "fr",
      "card": "lx-creve-adj"
     }
    ]

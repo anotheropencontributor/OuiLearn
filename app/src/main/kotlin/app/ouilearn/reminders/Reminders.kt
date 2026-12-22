@@ -187,6 +187,8 @@ object Reminders {
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.reminder_title))
             .setContentText(text)
+            // The names of lessons and texts don't fit on one line. Opened out, the notification shows them all.
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(intent)
             .setAutoCancel(true)
             .build()

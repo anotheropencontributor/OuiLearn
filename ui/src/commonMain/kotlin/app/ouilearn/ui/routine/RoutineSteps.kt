@@ -43,6 +43,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.ui.components.PLACE_INSET
@@ -99,7 +100,7 @@ fun rememberNamed(routine: Routine): Map<RoutineStep, Named>? {
     val named by produceState<Map<RoutineStep, Named>?>(if (steps.isEmpty()) emptyMap() else null, steps, french) {
         value = content.named(steps, french)
     }
-    return named?.mapValues { (step, it) -> if (french || step.kind == RoutineKind.NamedText) it.copy(title = fr(it.title)) else it }
+    return named?.mapValues { (_, it) -> it.copy(title = fr(it.title)) }
 }
 
 private suspend fun ContentRepository.named(steps: List<RoutineStep>, french: Boolean): Map<RoutineStep, Named> = buildMap {
@@ -115,7 +116,7 @@ private suspend fun ContentRepository.named(step: RoutineStep, french: Boolean):
 
 /** What narrows [step], for a reminder to name it by: its tense, topic, lesson, or text. Null for any other step. */
 suspend fun ContentRepository.nameOf(step: RoutineStep, french: Boolean): String? =
-    if (step.kind == RoutineKind.Conjugation) VerbTense.entries.firstOrNull { it.name == step.of }?.let { getString(it.label) } else named(step, french)?.title
+    if (step.kind == RoutineKind.Conjugation) VerbTense.entries.firstOrNull { it.name == step.of }?.let { getString(it.label) } else named(step, french)?.title?.let(Punctuation::typographic)
 
 /** A step in a reminder, with how much of it is left. */
 suspend fun ContentRepository.reminderItem(left: ItemStatus, french: Boolean): String {

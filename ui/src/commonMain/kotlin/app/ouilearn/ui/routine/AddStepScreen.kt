@@ -180,7 +180,7 @@ private fun AddRow(kind: RoutineKind, amount: Int, onClick: () -> Unit) {
     ) { if (kind.chosen) Chevron(presses = presses) else Icon(Icons.Outlined.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
 }
 
-private data class Choice(val step: RoutineStep, val title: String, val detail: String?, val level: Level?, val french: Boolean = false)
+private data class Choice(val step: RoutineStep, val title: String, val detail: String?, val level: Level?)
 
 /** Which tense, topic, lesson, or text a step of [kind] asks for. Those in [taken] are in the routine already. */
 @Composable
@@ -246,7 +246,7 @@ private fun ChoiceRow(choice: Choice, done: Boolean, level: Boolean, onClick: ()
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(if (choice.french) fr(choice.title) else choice.title, style = MaterialTheme.typography.titleMedium)
+            Text(fr(choice.title), style = MaterialTheme.typography.titleMedium)
             val detail = listOfNotNull(choice.level?.name?.takeIf { level }, choice.detail, finished).joinToString(" · ")
             if (detail.isNotEmpty()) Quiet(detail)
         }
@@ -260,13 +260,13 @@ private fun choices(kind: RoutineKind): List<Choice>? {
     val french = frenchUi()
     if (kind == RoutineKind.Conjugation) {
         return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_tenses), stringResource(Res.string.routine_all_tenses_detail), null)) +
-            VerbTense.entries.map { Choice(RoutineStep(kind, it.name), tenseLabel(it), tenseHint(it)?.let { hint -> detailLine(hint) }, null, french = true) }
+            VerbTense.entries.map { Choice(RoutineStep(kind, it.name), tenseLabel(it), tenseHint(it)?.let { hint -> detailLine(hint) }, null) }
     }
     val found by produceState<List<Choice>?>(null, kind, french) {
         value = when (kind) {
-            RoutineKind.Topic -> content.topics().map { Choice(RoutineStep(kind, it.id), it.title(french), null, null, french) }
-            RoutineKind.NamedLesson -> content.lessons().lessons.map { Choice(RoutineStep(kind, it.id), it.title(french), null, it.level, french) }
-            else -> content.reading().texts.map { Choice(RoutineStep(kind, it.id), it.title, null, it.level, french = true) }
+            RoutineKind.Topic -> content.topics().map { Choice(RoutineStep(kind, it.id), it.title(french), null, null) }
+            RoutineKind.NamedLesson -> content.lessons().lessons.map { Choice(RoutineStep(kind, it.id), it.title(french), null, it.level) }
+            else -> content.reading().texts.map { Choice(RoutineStep(kind, it.id), it.title, null, it.level) }
         }
     }
     return found

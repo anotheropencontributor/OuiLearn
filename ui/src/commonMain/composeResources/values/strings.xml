@@ -2147,7 +2147,7 @@
     <string name="routine_share_body">Send it to a friend, or to your other device.</string>
     <string name="routine_share_copy">Copy the message</string>
     <string name="routine_share_copied">Message copied</string>
-    <string name="routine_share_privacy">It holds only these steps and days, never your progress, goals, or notes.</string>
+    <string name="routine_share_privacy">It holds only what you see here, never your progress, goals, or notes.</string>
     <string name="routine_share_how">To use it, copy this whole message. In OuiLearn, open your routine from Today or Progress, then Change, Paste a routine. Changing the text above doesn’t change the routine.</string>
     <string name="routine_share_unnamed">A routine for OuiLearn</string>
     <string name="routine_line">%1$s: %2$s</string>

@@ -2165,8 +2165,8 @@
     <string name="routine_about_texts">Un texte compte une fois par jour, quand vous arrivez à la fin.</string>
     <string name="routine_about_rounds">Une série d’Erreurs fréquentes compte quand vous arrivez à la fin.</string>
     <string name="routine_about_phrases">Chaque phrase compte quand vous affichez sa réponse.</string>
-    <string name="routine_about_lesson">Elle reste dans votre liste jusqu’à ce que la leçon soit réussie. Votre série ne l’attend pas.</string>
-    <string name="routine_about_text">Il reste dans votre liste jusqu’à ce que vous arriviez à la fin du texte. Votre série ne l’attend pas.</string>
+    <string name="routine_about_lesson">La leçon reste dans votre liste jusqu’à ce qu’elle soit réussie. Votre série ne l’attend pas.</string>
+    <string name="routine_about_text">Le texte reste dans votre liste jusqu’à ce que vous arriviez à la fin. Votre série ne l’attend pas.</string>
     <string name="routine_step_in">Une étape de «\u00a0%1$s\u00a0»</string>
     <string name="routine_step_in_unnamed">Une étape de votre routine</string>
     <string name="routine_step_remove">Retirer cette étape</string>
@@ -2199,7 +2199,7 @@
     <string name="routine_share_body">Envoyez-la à quelqu’un ou à votre autre appareil.</string>
     <string name="routine_share_copy">Copier le message</string>
     <string name="routine_share_copied">Message copié</string>
-    <string name="routine_share_privacy">Il ne contient que ces étapes et ces jours, jamais vos progrès, vos objectifs ni vos notes.</string>
+    <string name="routine_share_privacy">Il ne contient que ce que vous voyez ici, jamais vos progrès, vos objectifs ni vos notes.</string>
     <string name="routine_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, ouvrez votre routine depuis Aujourd’hui ou Progrès, puis Changer, Coller une routine. Modifier le texte ci-dessus ne change pas la routine.</string>
     <string name="routine_share_unnamed">Une routine pour OuiLearn</string>
     <string name="routine_line">%1$s\u00a0: %2$s</string>
@@ -2214,13 +2214,13 @@
     <string name="routine_paste_show">Voir la routine</string>
     <string name="routine_code_none">Il n’y a pas de routine dans ce texte. Copiez tout le message, jusqu’à «\u00a0:end\u00a0».</string>
     <string name="routine_code_damaged">Il manque une partie de la routine. Copiez de nouveau tout le message, jusqu’à «\u00a0:end\u00a0».</string>
-    <string name="routine_code_newer">Cette routine a besoin d’une version plus récente de OuiLearn. Mettez l’application à jour, puis collez-la de nouveau.</string>
+    <string name="routine_code_newer">Cette routine nécessite une version plus récente de OuiLearn. Mettez l’application à jour, puis collez-la de nouveau.</string>
     <string name="routine_new">Nouvelle routine</string>
     <string name="routine_done_lesson">déjà terminée</string>
     <string name="routine_done_text">déjà lu</string>
     <string name="routine_again_lesson">Refaire</string>
     <string name="routine_again_text">Relire</string>
-    <string name="routine_get_note">Votre niveau, votre objectif quotidien et vos nouvelles cartes par jour ne changent pas. Les rappels, si vous en utilisez, viennent les jours qui ont une étape.</string>
+    <string name="routine_get_note">Votre niveau, votre objectif quotidien et vos nouvelles cartes par jour ne changent pas. Les rappels, si vous en utilisez, arrivent les jours où il y a une étape.</string>
     <string name="routine_get_off">Votre routine est désactivée. Utiliser celle-ci la réactive.</string>
     <string name="routine_use">Utiliser cette routine</string>
     <string name="routine_add_to_mine">Ajouter à la mienne</string>

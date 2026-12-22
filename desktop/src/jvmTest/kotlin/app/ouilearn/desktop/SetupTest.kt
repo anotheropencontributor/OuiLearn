@@ -264,6 +264,37 @@ class SetupTest {
     }
 
     @Test
+    fun whatHasMovedCountsTheWordsOnceTheDeckIsReady() = withApp { before ->
+        runBlocking {
+            before.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, movedSeen = false) }
+            learn(before, 3)
+            learn(before, 1, Rating.Easy)
+        }
+        before.container.close()
+        val copy = Files.createTempDirectory("ouilearn").toFile()
+        before.folder.copyRecursively(copy, overwrite = true)
+        val app = DesktopApp(copy, "test")
+        try {
+            runDesktopComposeUiTest(width = 412, height = 1200) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("A few things have moved")
+                waitUntil(timeoutMillis = 10_000) { settings(app).movedSeen }
+                // Long enough for the page to have read both numbers, one after the other.
+                repeat(20) {
+                    Thread.sleep(100)
+                    waitForIdle()
+                }
+                assertFalse(shows("of the 4 you’ve started", substring = true))
+                app.start()
+                waitUntil(timeoutMillis = 60_000) { shows("1 of the 4 you’ve started", substring = true) }
+            }
+        } finally {
+            Thread.sleep(500)
+            app.container.close()
+        }
+    }
+
+    @Test
     fun whatHasMovedWaitsForWhatWasAskedFor() = withApp { app ->
         runBlocking { app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, movedSeen = false) } }
         var launch by mutableStateOf<Launch?>(Launch.Study)

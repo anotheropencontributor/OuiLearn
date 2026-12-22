@@ -97,6 +97,7 @@ import app.ouilearn.ui.res.moved_today
 import app.ouilearn.ui.res.moved_today_line
 import app.ouilearn.ui.res.setup_go
 import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
 
 /** About a large phone's height, so the button isn't far from the list on a tall tablet. */
@@ -125,7 +126,11 @@ fun MovedPage(
         }
     }
     // The number on Progress is lower for someone with words still being learned or marked "Not sure".
-    val words by produceState<Pair<Int, Int>?>(null) { value = container.stats.wordsKnown() to container.stats.wordsStarted() }
+    val words by produceState<Pair<Int, Int>?>(null) {
+        // At the first start after an update, the deck is still changing and progress is being copied to the split cards.
+        container.deckReady.first { it }
+        value = container.stats.wordsKnown() to container.stats.wordsStarted()
+    }
 
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     KeyHandler(enabled = lifecycle.isAtLeast(Lifecycle.State.RESUMED)) { event ->

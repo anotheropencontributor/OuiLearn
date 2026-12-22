@@ -54,7 +54,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         didReceive response: UNNotificationResponse,
         withCompletionHandler done: @escaping () -> Void
     ) {
-        OuiLearnApp.shared.pages.follow(place: "today", text: nil)
+        OuiLearnApp.shared.whenOpen { OuiLearnApp.shared.pages.follow(place: "today", text: nil) }
         done()
     }
 

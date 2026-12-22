@@ -251,7 +251,7 @@ A last job saves a draft release targeting that commit. It holds:
 - the desktop packages, including a zip of the Windows app to run without installing
 - the install guide in English and French as single web pages, made from `docs/INSTALL.md` and `docs/INSTALL.fr.md` by `tools/build_install_guide.py`
 
-The downloads are named `OuiLearn-<system>-<tag>`, each with its SHA-256. GitHub lists a release's files by name, so the three store files start with `StoreUpload-` to come after the downloads.
+The downloads are named `OuiLearn-<system>-<tag>`, each with its SHA-256. GitHub lists a release's files by name, so the three store files start with `StoreUpload-` to come after the downloads. A version with a suffix is a pre-release, and its draft has no store files.
 
 The notes have three headed parts:
 

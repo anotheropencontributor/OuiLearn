@@ -299,13 +299,25 @@ jobs:
           ## What's new in $TAG
 
           EOF
+          # The stores keep the last finished version, so the notes of a pre-release start by saying what
+          # it is, and send nobody to the Microsoft Store for it.
+          case "$VERSION" in *-*)
+            latest="https://github.com/$GITHUB_REPOSITORY/releases/latest"
+            sed -i -e "1i This version is for testing. Read what's new in it, below the downloads, before you install it. The last finished version is the [latest release]($latest).\n" \
+              -e '/^| Windows 10 or 11 | \[Microsoft Store\]/d' \
+              -e 's/^| Windows 10 or 11, without the Microsoft Store |/| Windows 10 or 11 |/' \
+              -e '/^The Microsoft Store copy /,+1d' notes.md
+            if grep -q "Microsoft Store" notes.md; then echo "::error::The notes of a pre-release still name the Microsoft Store."; exit 1; fi ;;
+          esac
           awk -v v="$VERSION" 'index($0, "## " v " ") == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md \
             | sed -e "s|](\([^):#][^):]*\))|](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/\1)|g" \
             | sed -e '/./,$!d' >> notes.md
 
-          # The first published release has no earlier one to list pull requests from.
+          # The first published release has no earlier one to list pull requests from. A finished version
+          # lists all of them since the last finished one, whatever pre-releases came between.
+          case "$VERSION" in *-*) earlier=true ;; *) earlier=".prerelease == false" ;; esac
           previous=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
-            --jq "first(.[] | select(.draft == false and .tag_name != \"$TAG\")) | .tag_name")
+            --jq "first(.[] | select(.draft == false and $earlier and .tag_name != \"$TAG\")) | .tag_name")
           if [ -z "$previous" ]; then
             echo "No earlier published release, so the notes have no list of pull requests."
           elif generated=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
@@ -318,6 +330,7 @@ jobs:
       # Google Play takes the app bundle, the Microsoft Store the unsigned .msix and App Store Connect
       # the .ipa once it is signed, and none installs by itself, so their names say who they are for.
       # GitHub lists a release's files by name, so the StoreUpload- prefix puts them after the downloads.
+      # A pre-release goes to no store, so its draft leaves them out.
       - name: Attach APK, app bundle, desktop packages, Store packages and install guides to the draft release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -332,11 +345,15 @@ jobs:
           files=("$apk" "$aab" OuiLearn-Linux-"${TAG}"-amd64.deb OuiLearn-Linux-"${TAG}"-x86_64.rpm OuiLearn-Linux-"${TAG}".flatpak
             OuiLearn-Windows-"${TAG}".msi OuiLearn-Windows-portable-"${TAG}".zip StoreUpload-OuiLearn-MicrosoftStore-"${TAG}".msix
             OuiLearn-macOS-"${TAG}"-arm64.dmg "$ipa")
+          prerelease=false
+          case "$VERSION" in *-*)
+            prerelease=true
+            kept=()
+            for f in "${files[@]}"; do case "$f" in StoreUpload-*) ;; *) kept+=("$f") ;; esac; done
+            files=("${kept[@]}") ;;
+          esac
           for f in "${files[@]}"; do sha256sum "$f" > "$f.sha256"; done
           guides=(OuiLearn-Install-Guide-en-"${TAG}".html OuiLearn-Install-Guide-fr-"${TAG}".html)
-
-          prerelease=false
-          case "$VERSION" in *-*) prerelease=true ;; esac
 
           existing=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
             --jq "first(.[] | select(.tag_name == \"$TAG\")) | .draft")

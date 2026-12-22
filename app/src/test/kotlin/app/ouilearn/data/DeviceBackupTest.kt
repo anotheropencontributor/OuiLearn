@@ -12,8 +12,11 @@
 package app.ouilearn.data
 
 import android.app.Application
+import android.app.backup.BackupAgent
 import android.content.Context
 import android.content.res.XmlResourceParser
+import android.database.sqlite.SQLiteDatabase
+import android.os.ParcelFileDescriptor
 import app.ouilearn.R
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.CardEntity
@@ -21,8 +24,15 @@ import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
+import app.ouilearn.data.db.writeTransaction
 import java.io.File
 import java.io.RandomAccessFile
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.zip.Deflater
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+import kotlin.concurrent.thread
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -172,6 +182,131 @@ class DeviceBackupTest {
         packed.restore()
         assertEquals(before, contents())
         assertEquals(emptyList<String>(), folder.list()!!.toList())
+    }
+
+    /** The contents can be damaged where the compression doesn't notice. */
+    @Test
+    fun anArchiveWithAWrongByteIsDroppedToo() {
+        withDatabase { it.study(1, 300) }
+        val before = contents()
+        val good = ZipFile(packed.pack()!!).use { zip -> zip.entries().toList().associate { it.name to zip.getInputStream(it).readBytes() } }
+        ZipOutputStream(packed.archive.outputStream()).use { zip ->
+            zip.setLevel(Deflater.NO_COMPRESSION)
+            good.forEach { (name, content) ->
+                zip.putNextEntry(ZipEntry(name))
+                zip.write(content)
+            }
+        }
+        val bytes = packed.archive.readBytes()
+        val note = bytes.toString(Charsets.ISO_8859_1).indexOf("revoir")
+        bytes[note] = 'R'.code.toByte()
+        packed.archive.writeBytes(bytes)
+        packed.restore()
+        assertEquals(before, contents())
+        assertEquals(emptyList<String>(), folder.list()!!.toList())
+    }
+
+    /**
+     * A phone with little memory keeps a rollback journal and no write-ahead log. Stopped in the middle
+     * of a save, it leaves the database half changed, and the journal takes the change back.
+     */
+    @Test
+    fun aChangeCutShortIsNotInThePackedDatabase() {
+        withDatabase { it.study(1, 2_000) }
+        val before = contents()
+        val cutShort = File(context.cacheDir, "cut-short.db")
+        SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
+            fun set(pragma: String) = db.rawQuery("PRAGMA $pragma", null).use { it.moveToFirst() }
+            set("journal_mode = TRUNCATE")
+            set("cache_size = 5")
+            db.beginTransaction()
+            db.execSQL("DELETE FROM reviews")
+            db.execSQL("UPDATE cards SET reps = 0")
+            file.copyTo(cutShort)
+            File(file.path + "-journal").copyTo(File(cutShort.path + "-journal"))
+            db.endTransaction()
+        }
+        removeDatabase()
+        cutShort.copyTo(file)
+        File(cutShort.path + "-journal").copyTo(File(file.path + "-journal"))
+        assertNotNull(packed.pack())
+        removeDatabase()
+        packed.restore()
+        assertEquals(before, contents())
+    }
+
+    /** The app can be answering cards meanwhile. Each answer changes two tables, and a copy never holds half of one. */
+    @Test
+    fun aDatabaseThatChangesMeanwhileIsPackedWhole() {
+        withDatabase { db ->
+            db.study(1, 3_000)
+            var next = 10_000
+            val stop = AtomicBoolean()
+            val answering = thread {
+                while (!stop.get()) {
+                    val i = next++
+                    runBlocking {
+                        db.writeTransaction {
+                            db.cards().upsertAll(listOf(CardEntity("word-$i", Direction.Recognition, CardState.Review, reps = i)))
+                            db.reviews().insert(review(i))
+                        }
+                    }
+                    Thread.sleep(60)
+                }
+            }
+            try {
+                repeat(8) { round ->
+                    val archive = packed.pack() ?: return@repeat
+                    archive.copyTo(File(context.cacheDir, "round-$round.zip"))
+                }
+            } finally {
+                stop.set(true)
+                answering.join()
+            }
+        }
+        val rounds = context.cacheDir.listFiles()!!.filter { it.name.startsWith("round-") }
+        assertTrue("${rounds.size} copies", rounds.isNotEmpty())
+        for (round in rounds) {
+            removeDatabase()
+            round.copyTo(packed.archive, overwrite = true)
+            packed.restore()
+            withDatabase { db -> assertEquals(db.cards().all().map { it.entryId }.toSet(), db.reviews().all().map { it.entryId }.toSet()) }
+        }
+    }
+
+    /**
+     * Android clears the app's data before a restore only for an app without an agent of its own. The
+     * log left beside the old database must not be read into the restored one.
+     */
+    @Test
+    fun aRestoredDatabaseLeavesNothingOfTheOldOne() {
+        withDatabase { it.study(1, 300) }
+        val before = contents()
+        val backup = File(context.cacheDir, "backup.db")
+        file.copyTo(backup)
+        withDatabase { db ->
+            db.study(1_000, 40)
+            // The app was stopped here, so its last changes are still in the log.
+            listOf("", "-wal").forEach { File(file.path + it).copyTo(File(context.cacheDir, "old.db$it")) }
+        }
+        listOf("", "-wal").forEach { File(context.cacheDir, "old.db$it").copyTo(File(file.path + it), overwrite = true) }
+        ParcelFileDescriptor.open(backup, ParcelFileDescriptor.MODE_READ_ONLY).use {
+            agent.onRestoreFile(it, backup.length(), file, BackupAgent.TYPE_FILE, 384L, 1_000L)
+        }
+        // Robolectric writes no bytes there, as Android would.
+        backup.copyTo(file, overwrite = true)
+        agent.onRestoreFinished()
+        assertEquals(before, contents())
+    }
+
+    /** A backup that Android stopped halfway leaves its working copy, as large as the database. */
+    @Test
+    fun theNextStartDeletesAWorkingCopyLeftBehind() {
+        withDatabase { it.study(1, 10) }
+        val work = File(context.noBackupFilesDir, "cloud_backup").apply { mkdirs() }
+        File(work, OuiDatabase.NAME).writeText("half a copy")
+        withDatabase { }
+        assertFalse(work.exists())
     }
 
     @Test

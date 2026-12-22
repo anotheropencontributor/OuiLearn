@@ -19,6 +19,8 @@ import app.ouilearn.data.db.OuiDatabase
 import java.io.EOFException
 import java.io.File
 import java.io.IOException
+import java.util.zip.CRC32
+import java.util.zip.CheckedInputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipException
 import java.util.zip.ZipFile
@@ -82,15 +84,25 @@ class PackedDatabase(context: Context) {
         repeat(COPY_TRIES) {
             val before = state()
             database.copyTo(copy, overwrite = true)
-            // Changes SQLite hasn't moved into the database file yet. Opening the copy moves them.
-            log(copy).delete()
-            log(database).takeIf { it.exists() }?.copyTo(log(copy))
+            // Changes SQLite hasn't moved into the database file yet, or what it needs to take back a
+            // change that was cut short. Opening the copy sees to both.
+            for (suffix in listOf(WAL, JOURNAL)) {
+                File(copy.path + suffix).delete()
+                File(database.path + suffix).takeIf { it.exists() }?.copyTo(File(copy.path + suffix))
+            }
             if (state() == before) return
         }
         throw IOException("The database kept changing")
     }
 
-    private fun state() = listOf(database, log(database)).map { it.length() to it.lastModified() }
+    private fun state() = listOf("", WAL, JOURNAL).map { File(database.path + it) }.map { it.length() to it.lastModified() }
+
+    /** Whether [file] is the database or one of the files SQLite keeps beside it. */
+    fun isPartOfDatabase(file: File): Boolean = files().any { it.canonicalFile == file.canonicalFile }
+
+    fun deleteDatabase() = files().forEach { it.delete() }
+
+    private fun files() = listOf("", WAL, SHARED, JOURNAL).map { File(database.path + it) }
 
     /** Takes in the [archive] a restore has just written, in place of any database there. */
     fun restore() {
@@ -99,9 +111,10 @@ class PackedDatabase(context: Context) {
 
     /**
      * Run before the database is opened: finishes a restore that couldn't be finished when Android
-     * made it, on a full disk say, and deletes an archive that a backup left behind.
+     * made it, on a full disk say, and deletes what a backup that was cut short left behind.
      */
     fun beforeOpening() {
+        if (work.exists()) work.deleteRecursively()
         // A backup makes an archive only from a database, so without one it came from a restore.
         if (archive.exists() && (database.exists() || !archive.renameTo(restored))) archive.delete()
         if (restored.exists()) unpack()
@@ -117,7 +130,7 @@ class PackedDatabase(context: Context) {
                 }
                 database.parentFile?.mkdirs()
                 // The database being replaced must not leave changes that would be read into this one.
-                for (suffix in listOf("-wal", "-shm", "-journal")) File(database.path + suffix).delete()
+                for (suffix in listOf(WAL, SHARED, JOURNAL)) File(database.path + suffix).delete()
                 if (!copy.renameTo(database)) throw IOException("Could not move the database into place")
             }
             restored.delete()
@@ -140,10 +153,11 @@ class PackedDatabase(context: Context) {
 
     private fun ZipFile.copy(name: String, to: File) {
         val entry = getEntry(name) ?: throw ZipException("$name is missing")
-        getInputStream(entry).use { input -> to.outputStream().use { input.copyTo(it) } }
+        // ZipFile leaves the checksum to its caller.
+        val input = CheckedInputStream(getInputStream(entry), CRC32())
+        input.use { to.outputStream().use { output -> input.copyTo(output) } }
+        if (input.checksum.value != entry.crc) throw ZipException("$name is damaged")
     }
-
-    private fun log(database: File) = File(database.path + "-wal")
 
     private fun open(file: File): SQLiteDatabase =
         SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE or SQLiteDatabase.NO_LOCALIZED_COLLATORS) {
@@ -161,6 +175,11 @@ class PackedDatabase(context: Context) {
         const val FOLDER = "cloud_backup"
         const val INDEXES = "indexes.sql"
         const val COPY_TRIES = 5
+
+        /** What SQLite adds to the database's name for the files beside it. A phone with little memory uses the last one. */
+        const val WAL = "-wal"
+        const val SHARED = "-shm"
+        const val JOURNAL = "-journal"
         const val TAG = "OuiLearn"
     }
 }

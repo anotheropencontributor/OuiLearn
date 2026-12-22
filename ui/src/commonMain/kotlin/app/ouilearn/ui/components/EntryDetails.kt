@@ -228,13 +228,14 @@ fun EntryDetails(
                                 .padding(start = 16.dp, top = 4.dp, bottom = 4.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
-                            Text(
+                            FrenchText(
                                 fr(example.fr),
-                                style = ExampleStyle.copy(
+                                ExampleStyle.copy(
                                     fontFamily = LocalCardFont.current,
                                     fontSize = ExampleStyle.fontSize * settings.cardTextScale,
                                     lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
                                 ),
+                                answered = true,
                             )
                             Text(
                                 en(example.en),

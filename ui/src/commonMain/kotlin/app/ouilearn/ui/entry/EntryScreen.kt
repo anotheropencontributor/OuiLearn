@@ -32,7 +32,6 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -41,15 +40,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.style.TextAlign
-import app.ouilearn.ui.components.Overview
-import app.ouilearn.ui.components.OverviewBox
-import app.ouilearn.ui.components.OverviewButton
-import app.ouilearn.ui.components.OverviewFrame
-import app.ouilearn.ui.components.OverviewGroup
-import app.ouilearn.ui.components.OverviewSection
-import app.ouilearn.ui.components.overviewRoom
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -58,12 +48,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -84,31 +76,40 @@ import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.mark
-import app.ouilearn.ui.components.BarButton
-import app.ouilearn.ui.components.ConfirmDialog
-import app.ouilearn.ui.components.ScreenBar
-import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ChoiceChip
+import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.Overview
+import app.ouilearn.ui.components.OverviewBox
+import app.ouilearn.ui.components.OverviewButton
+import app.ouilearn.ui.components.OverviewFrame
+import app.ouilearn.ui.components.OverviewGroup
+import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
+import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WordStatus
 import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.frenchUi
-import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.DateStyle
+import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
@@ -403,6 +404,7 @@ private fun EntryPage(
                                 androidx.compose.material3.Surface(
                                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                                     shape = MaterialTheme.shapes.medium,
+                                    border = panelOutline(),
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
                                     Text(
@@ -629,7 +631,7 @@ private fun EntryCards(state: EntryUi, onReset: () -> Unit) {
 
 @Composable
 private fun FlagChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    FilterChip(selected = selected, onClick = onClick, label = { Text(label) })
+    ChoiceChip(selected = selected, onClick = onClick, label = { Text(label) })
 }
 
 @Composable
@@ -685,6 +687,7 @@ private fun ParticipleRow(link: ParticipleLink, onOpen: () -> Unit) {
         onClick = onOpen,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         shape = MaterialTheme.shapes.medium,
+        border = panelOutline(),
         interactionSource = presses,
         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { role = Role.Button },
     ) {

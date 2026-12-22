@@ -1,5 +1,5 @@
 {
- "version": 12,
+ "version": 13,
  "categories": [
   {
    "id": "calques",
@@ -4317,7 +4317,8 @@
      "why": "« Je trouve que » takes the indicative."
     },
     {
-     "prompt": "Je ne pense pas qu'elle ___ raison. (careful French)",
+     "prompt": "Je ne pense pas qu'elle ___ raison.",
+     "en": "I don't think she's right. (careful French)",
      "choices": [
       "ait",
       "a",

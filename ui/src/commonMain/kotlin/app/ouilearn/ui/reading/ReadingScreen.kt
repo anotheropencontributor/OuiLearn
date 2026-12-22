@@ -211,6 +211,7 @@ private fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys
         choices.forEachIndexed { index, choice ->
             AnswerChoice(
                 fr(choice), index,
+                answered = picked != null,
                 right = picked != null && choice == q.answer,
                 wrong = picked != null && choice != q.answer && choice == picked,
                 keys = active,

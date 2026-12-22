@@ -33,10 +33,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
-import androidx.compose.material.icons.outlined.HighlightOff
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.HighlightOff
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Button
@@ -48,7 +48,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -70,9 +69,11 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -167,22 +168,16 @@ private fun KeepInView(scroll: ScrollState, key: Any?, answered: Boolean, place:
 }
 
 /**
- * One answer to pick. Once the question is answered, the [right] one is ticked and a [wrong] pick
+ * One answer to pick. Once the question is [answered], the [right] one is ticked and a [wrong] pick
  * crossed, in words for a screen reader, so neither rests on its colour. [index] is its number key,
  * shown until then, unless [keys] is off.
  */
 @Composable
-fun AnswerChoice(text: String, index: Int, right: Boolean, wrong: Boolean, keys: Boolean = true, onClick: () -> Unit) {
-    OutlinedButton(
-        onClick = onClick,
-        shapes = pressShapes(),
-        colors = answerColors(right),
-        border = answerBorder(wrong),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).rightAnswer(right),
-    ) {
-        if (keys) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
+fun AnswerChoice(text: String, index: Int, answered: Boolean, right: Boolean, wrong: Boolean, keys: Boolean = true, onClick: () -> Unit) {
+    AnswerButton(onClick, answered, right, wrong, Modifier.fillMaxWidth().heightIn(min = 52.dp).rightAnswer(right)) {
+        // The mark takes the key's place. The key does nothing any more, so the other choices lose theirs.
+        if (right || wrong) AnswerMark(right) else if (keys && !answered) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
         Text(text, Modifier.weight(1f))
-        AnswerMark(right, wrong)
     }
 }
 
@@ -193,20 +188,22 @@ fun Modifier.rightAnswer(right: Boolean): Modifier {
     return if (right) onGloballyPositioned(tell) else this
 }
 
-/** The tick on the [right] answer or the cross on a [wrong] pick. It draws nothing before the question is answered. */
+/** The tick before the [right] answer, or the cross before a wrong pick. */
 @Composable
-fun AnswerMark(right: Boolean, wrong: Boolean) {
-    if (!right && !wrong) return
+fun AnswerMark(right: Boolean) {
     Icon(
         if (right) Icons.Outlined.Check else Icons.Outlined.Close,
         contentDescription = stringResource(if (right) Res.string.mistakes_correct else Res.string.mistakes_incorrect),
         tint = if (right) LocalContentColor.current else MaterialTheme.colorScheme.error,
-        modifier = Modifier.padding(start = 12.dp).size(20.dp),
+        modifier = Modifier.padding(end = 12.dp).size(20.dp),
     )
 }
 
 /** Something to do with an answer besides going on, such as studying its word. One that is [done] is ticked and can't be pressed. */
 class AnswerLink(val label: String, val done: Boolean = false, val onClick: () -> Unit)
+
+/** Where the [label] rule behind a missed question is explained, with a [note] under it on what Back does. */
+class RuleLink(val label: String, val note: String, val onClick: () -> Unit)
 
 /** How many of an answer's links stand in the panel. The rest are in its menu. */
 private const val LINKS_SHOWN = 2
@@ -218,7 +215,7 @@ private const val LINK_TINT = 0.16f
  * What a question says once it is answered, at the foot of its [QuestionPage]: whether the answer
  * was [good], with a tick or a cross and the [title] in words, the right answer and the reason in
  * [content], a few [links], and Next. When there is more than fits, the text scrolls and Next stays.
- * [onListen] reads the French aloud.
+ * [rule] leads to the page that explains the question. [onListen] reads the French aloud.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -229,6 +226,7 @@ fun AnswerPanel(
     next: String = stringResource(Res.string.action_next),
     onListen: (() -> Unit)? = null,
     links: List<AnswerLink> = emptyList(),
+    rule: RuleLink? = null,
     tags: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -242,10 +240,12 @@ fun AnswerPanel(
         color = container,
         contentColor = ink,
         shape = MaterialTheme.shapes.large,
+        border = panelOutline(),
         modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = margin).entrance(rememberArrival(), rise = 12.dp),
     ) {
-        Column(Modifier.padding(Spacing.l)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+        // The end margin is each part's own, so that the scroll bar stands in it and not over the words.
+        Column(Modifier.padding(start = Spacing.l, top = Spacing.l, bottom = Spacing.l)) {
+            Row(Modifier.padding(end = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
                 VerdictTitle(good, title, tags, Modifier.weight(1f).heightIn(min = 40.dp))
                 if (onListen != null) {
                     val listen = stringResource(Res.string.action_listen)
@@ -253,13 +253,14 @@ fun AnswerPanel(
                 }
                 if (links.size > LINKS_SHOWN) MoreLinks(links.drop(LINKS_SHOWN))
             }
-            ScrollCueBox(scroll, container, Modifier.weight(1f, fill = false), showArrow = false) {
-                Column(Modifier.fillMaxWidth().verticalScroll(scroll)) {
+            ScrollCueBox(scroll, container, Modifier.weight(1f, fill = false), showArrow = false, endsBare = true) {
+                Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(end = Spacing.l)) {
                     Column(
                         Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                         content = content,
                     )
+                    if (rule != null) RuleRow(rule, Modifier.padding(top = Spacing.m))
                     if (links.isNotEmpty()) {
                         SideBySideOrStacked(Modifier.fillMaxWidth().padding(top = Spacing.m), uneven = true) {
                             links.take(LINKS_SHOWN).forEach { LinkButton(it, if (good) lerp(container, colors.primary, LINK_TINT) else colors.secondaryContainer) }
@@ -267,8 +268,8 @@ fun AnswerPanel(
                     }
                 }
             }
-            Spacer(Modifier.height(Spacing.s))
-            Button(onClick = onNext, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Spacer(Modifier.height(Spacing.m))
+            Button(onClick = onNext, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().padding(end = Spacing.l).heightIn(min = 52.dp)) {
                 Text(next)
                 NextKeyHint(Modifier.padding(start = 10.dp))
             }
@@ -315,6 +316,32 @@ fun VerdictTitle(good: Boolean, title: String, tags: (@Composable () -> Unit)? =
     }
 }
 
+@Composable
+private fun RuleRow(rule: RuleLink, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        onClick = rule.onClick,
+        shape = MaterialTheme.shapes.medium,
+        color = colors.surface,
+        contentColor = colors.onSurface,
+        border = panelOutline(),
+        modifier = modifier.fillMaxWidth().semantics { role = Role.Button },
+    ) {
+        Row(
+            Modifier.heightIn(min = 56.dp).padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Icon(OpenBook, contentDescription = null, tint = colors.primary)
+            Column(Modifier.weight(1f)) {
+                Text(rule.label, style = MaterialTheme.typography.titleSmall)
+                Text(rule.note, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            }
+            Chevron()
+        }
+    }
+}
+
 /** A soft blue on either panel, so it stays quieter than Next. */
 @Composable
 private fun LinkButton(link: AnswerLink, container: Color) {
@@ -329,6 +356,7 @@ private fun LinkButton(link: AnswerLink, container: Color) {
             disabledContainerColor = Color.Transparent,
             disabledContentColor = LocalContentColor.current,
         ),
+        border = if (link.done) null else panelOutline(),
         modifier = Modifier.heightIn(min = 48.dp),
     ) {
         if (link.done) Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.padding(end = 6.dp).size(18.dp))

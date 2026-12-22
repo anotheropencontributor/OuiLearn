@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -42,23 +43,25 @@ import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.ui.components.AnswerChoice
-import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.en
-import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.EndPage
+import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.ReviewList
 import app.ouilearn.ui.components.RoundLine
 import app.ouilearn.ui.components.RoundOverview
+import app.ouilearn.ui.components.RuleLink
 import app.ouilearn.ui.components.TypedAnswer
+import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.filledIn
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.shownTitle
@@ -69,6 +72,8 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.conj_count_right
 import app.ouilearn.ui.res.gender_to_review
+import app.ouilearn.ui.res.mistake_rule
+import app.ouilearn.ui.res.mistake_rule_lesson
 import app.ouilearn.ui.res.mistakes_accent
 import app.ouilearn.ui.res.mistakes_again
 import app.ouilearn.ui.res.mistakes_also
@@ -80,6 +85,7 @@ import app.ouilearn.ui.res.mistakes_score_perfect
 import app.ouilearn.ui.res.mistakes_type_here
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.report_title_question
+import app.ouilearn.ui.res.round_comes_back_here
 import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -91,7 +97,7 @@ private const val MIX_SIZE = 12
 
 /** Drills for one mistake, or a shuffled mix across all of them when [mistakeId] is null. */
 @Composable
-fun DrillScreen(mistakeId: String?, onBack: () -> Unit) {
+fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) -> Unit) {
     val file = mistakeFile()
     val container = appContainer()
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -105,6 +111,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit) {
         else pairs.shuffled(random).take(MIX_SIZE)
     }
     val held = if (drills.isEmpty()) null else rememberRound(round, drills.size)
+    val taught by produceState<Set<String>?>(null) { value = container.content.lessons().lessons.flatMapTo(HashSet()) { it.mistakes } }
     val title = mistakeId?.let { id -> file?.mistakes?.firstOrNull { it.id == id }?.shownTitle() } ?: stringResource(Res.string.mistakes_mix_title)
 
     PageScaffold(
@@ -137,6 +144,10 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit) {
                     key = "$seed-$round-$index",
                     haptics = settings?.haptics == true,
                     strictAccents = settings?.strictAccents == true,
+                    rule = RuleLink(
+                        stringResource(if (taught?.contains(mistake.id) == false) Res.string.mistake_rule else Res.string.mistake_rule_lesson),
+                        stringResource(Res.string.round_comes_back_here),
+                    ) { onOpenMistake(mistake.id) },
                     onAnswered = { correct ->
                         turns = turns.answer(correct)
                         if (correct) settings?.let { container.sounds.play(Sound.Correct, it) }
@@ -167,6 +178,7 @@ private fun DrillCard(
     key: String,
     haptics: Boolean,
     strictAccents: Boolean,
+    rule: RuleLink,
     onAnswered: (Boolean) -> Unit,
     onOverruled: () -> Unit,
     onNext: () -> Unit,
@@ -199,15 +211,14 @@ private fun DrillCard(
         onNext = onNext,
         feedback = {
             result?.let { r ->
-                Feedback(r, drill, mistake, picked, show, onNext) {
+                Feedback(r, drill, mistake, picked, show, rule, onNext) {
                     result = DrillResult.Correct
                     onOverruled()
                 }
             }
         },
     ) {
-        // A gap is filled in once answered, so the sentence can be read whole above the reason.
-        Text(if (result == null) AnnotatedString(show(drill.prompt)) else filledIn(drill.prompt, Lessons.GAP, drill.answer, show), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+        Text(show(drill.prompt), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
         drill.en?.let { Text(en(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         Spacer(Modifier.height(4.dp))
 
@@ -215,6 +226,7 @@ private fun DrillCard(
             choices.forEachIndexed { index, choice ->
                 AnswerChoice(
                     show(choice), index,
+                    answered = result != null,
                     right = result != null && choice == drill.answer,
                     wrong = result != null && choice != drill.answer && choice == picked,
                 ) { answer(choice) }
@@ -232,6 +244,7 @@ private fun Feedback(
     mistake: Mistake,
     picked: String?,
     show: @Composable (String) -> String,
+    rule: RuleLink,
     onNext: () -> Unit,
     onCountRight: () -> Unit,
 ) {
@@ -248,19 +261,27 @@ private fun Feedback(
             },
         ),
         links = listOfNotNull(overrule),
+        rule = rule.takeIf { result == DrillResult.Wrong },
     ) {
-        if (result == DrillResult.Wrong && !drill.isChoice && !picked.isNullOrBlank()) {
-            Text(stringResource(Res.string.mistakes_you_answered, show(picked)), style = MaterialTheme.typography.bodySmall)
-        }
-        if (result != DrillResult.Correct || drill.accept.isNotEmpty()) {
-            Text(show(drill.answer), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
-        }
+        // The whole sentence right above the reason, and its words can be tapped there.
+        val style = ExampleStyle.copy(fontFamily = LocalCardFont.current)
+        if (drill.answerInEnglish) Text(en(drill.answer), style = style) else FrenchText(wholeAnswer(drill, show), style, answered = true)
         if (!drill.isChoice && drill.accept.isNotEmpty()) {
             Text(stringResource(Res.string.mistakes_also, drill.accept.map { show(it) }.joinToString(" · ")), style = MaterialTheme.typography.bodySmall)
         }
         // Every bundled drill explains itself; the mistake's summary covers any that doesn't.
         Text(show(drill.why ?: mistake.summary), style = MaterialTheme.typography.bodyMedium)
+        if (result == DrillResult.Wrong && !drill.isChoice && !picked.isNullOrBlank()) {
+            Text(stringResource(Res.string.mistakes_you_answered, show(picked)), style = MaterialTheme.typography.bodySmall)
+        }
     }
+}
+
+/** The French half of "My brother is 30. → Mon frère ___ 30 ans." with its gap filled in, or the whole answer. */
+@Composable
+private fun wholeAnswer(drill: Drill, show: @Composable (String) -> String): AnnotatedString {
+    val french = drill.prompt.substringAfter("→ ")
+    return if (Lessons.GAP in french) filledIn(french, Lessons.GAP, drill.answer, show) else AnnotatedString(show(drill.answer))
 }
 
 @Composable
@@ -280,12 +301,7 @@ private fun Finished(score: Int, total: Int, missed: List<Pair<Mistake, Drill>>,
             stringResource(Res.string.gender_to_review),
             missed.map { (mistake, drill) ->
                 val show: @Composable (String) -> String = { if (mistake.verbatim) it else fr(it) }
-                // The French half of "My brother is 30. → Mon frère ___ 30 ans.", or the whole answer.
-                val french = drill.prompt.substringAfter("→ ")
-                ReviewItem(
-                    if (Lessons.GAP in french) filledIn(french, Lessons.GAP, drill.answer, show) else AnnotatedString(show(drill.answer)),
-                    show(drill.why ?: mistake.summary),
-                )
+                ReviewItem(wholeAnswer(drill, show), show(drill.why ?: mistake.summary))
             },
         )
     }

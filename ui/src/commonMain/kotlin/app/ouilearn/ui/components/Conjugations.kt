@@ -24,7 +24,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -169,7 +168,7 @@ fun ConjugationSection(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         conjugation.tenses.keys.forEach { tense ->
-                            FilterChip(
+                            ChoiceChip(
                                 selected = selectedTense == tense,
                                 onClick = { chosenTense = tense },
                                 label = { Text(tenseLabel(tense)) },

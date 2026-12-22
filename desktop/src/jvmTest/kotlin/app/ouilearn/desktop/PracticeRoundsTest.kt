@@ -248,7 +248,7 @@ class PracticeRoundsTest {
         val mistakes = runBlocking { container.content.mistakes().mistakes }
         val mistake = mistakes.first { m -> m.drills.size >= 3 && m.drills.count { !it.isChoice } >= 1 && m.drills.map { it.prompt }.toSet().size == m.drills.size }
         val byPrompt = mistake.drills.associateBy { plain(it.prompt) }
-        play({ DrillScreen(mistake.id, onBack = {}) }) {
+        play({ DrillScreen(mistake.id, onBack = {}, onOpenMistake = {}) }) {
             val size = mistake.drills.size
             waitUntil(timeoutMillis = 60_000) { shows("1 of $size") }
             var overruled = false

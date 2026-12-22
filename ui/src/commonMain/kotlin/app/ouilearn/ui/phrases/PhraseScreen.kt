@@ -82,31 +82,33 @@ import app.ouilearn.data.PhraseSetup
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.components.AnswerChoice
-import app.ouilearn.ui.components.FeatureInfo
-import app.ouilearn.ui.components.InfoButton
-import app.ouilearn.ui.components.en
-import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.Panel
-import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.Tag
-import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.appViewModel
-import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.keepsScrollArrowOff
-import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.EndPage
+import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.ReviewList
 import app.ouilearn.ui.components.RoundLine
 import app.ouilearn.ui.components.RoundOverview
+import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TypedAnswer
+import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.entry.addGrammarWord
@@ -725,7 +727,7 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpen: (PhraseIte
         } else {
             q.choices.forEachIndexed { index, choice ->
                 val right = answer != null && choice in q.right
-                AnswerChoice(choiceText(q, choice), index, right = right, wrong = answer != null && !right && choice == answer?.given) { submit(choice) }
+                AnswerChoice(choiceText(q, choice), index, answered = answer != null, right = right, wrong = answer != null && !right && choice == answer?.given) { submit(choice) }
             }
         }
     }
@@ -765,14 +767,14 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
             when (q.exercise) {
                 PhraseExercise.Meaning, PhraseExercise.Function -> {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(fr(q.item.term), style = cardStyle, modifier = Modifier.weight(1f))
+                        FrenchText(fr(q.item.term), cardStyle, answered, Modifier.weight(1f))
                         ListenButton { onSpeak(q.item.term) }
                     }
                     // A word with one job is shown at work; with several, the example might show
                     // another job than the one offered among the choices.
                     val example = q.example
                     if (q.exercise == PhraseExercise.Function && q.item.functions.size == 1 && example != null && example.hasGap) {
-                        Text(highlighted(example), style = exampleStyle)
+                        FrenchText(highlighted(example), exampleStyle, answered = answered)
                     }
                 }
                 PhraseExercise.InFrench -> Text(en(q.item.meaning), style = cardStyle)
@@ -781,7 +783,7 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
                     val blank = stringResource(Res.string.phrase_blank)
                     // Read aloud with a pause for the gap rather than the underscores.
                     val spoken = withBlank(example, " … ")
-                    if (answered) Text(highlighted(example), style = exampleStyle)
+                    if (answered) FrenchText(highlighted(example), exampleStyle, answered = true)
                     else Text(withBlank(example, blank), style = exampleStyle, modifier = Modifier.semantics { contentDescription = spoken })
                     Text(en(example.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -859,16 +861,13 @@ private fun Feedback(
         ),
         next = next,
         onListen = onListen,
-        links = listOfNotNull(countRight, add, showOthers, open),
+        links = listOfNotNull(add, countRight, showOthers, open),
     ) {
-        if (!good && q.typed && answer.given.isNotBlank()) {
-            Text(stringResource(Res.string.mistakes_you_answered, fr(answer.given)), style = MaterialTheme.typography.bodySmall)
-        }
         if (q.typed && answer.result == PhraseResult.AlsoRight) {
             Text(stringResource(Res.string.phrase_sentence_used, fr(q.example?.missing.orEmpty())), style = MaterialTheme.typography.bodySmall)
         }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(fr(q.item.term), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
+            FrenchText(fr(q.item.term), MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current), answered = true)
             Text(en(q.item.meaning), style = MaterialTheme.typography.bodyMedium)
             if (q.item.functions.isNotEmpty()) {
                 Text(q.item.functions.sortedBy { it.ordinal }.map { functionLabel(it.name) }.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
@@ -879,9 +878,12 @@ private fun Feedback(
         // A gap's sentence is whole again in the question above.
         q.example?.takeIf { q.exercise != PhraseExercise.Gap }?.let { ex ->
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(highlighted(ex), style = exampleStyle)
+                FrenchText(highlighted(ex), exampleStyle, answered = true)
                 Text(en(ex.en), style = MaterialTheme.typography.bodySmall)
             }
+        }
+        if (!good && q.typed && answer.given.isNotBlank()) {
+            Text(stringResource(Res.string.mistakes_you_answered, fr(answer.given)), style = MaterialTheme.typography.bodySmall)
         }
         if (othersShown) {
             Text(stringResource(Res.string.phrase_other_choices), style = MaterialTheme.typography.labelLarge)
@@ -949,7 +951,7 @@ private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Setti
         )
         val toAdd = results.missed.filter { it.id !in inQueue && it.id !in own }
         if (toAdd.size > 1) {
-            FilledTonalButton(onClick = { vm.add(toAdd) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            FilledTonalButton(onClick = { vm.add(toAdd) }, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(Res.string.phrase_study_all))
             }
         }
@@ -968,6 +970,7 @@ private fun AddButton(added: Boolean, onAdd: () -> Unit) {
             disabledContainerColor = Color.Transparent,
             disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         ),
+        border = if (added) null else panelOutline(),
         modifier = Modifier.heightIn(min = 48.dp).widthIn(max = 160.dp),
     ) {
         Text(stringResource(if (added) Res.string.gender_in_fsrs else Res.string.gender_add_to_fsrs), textAlign = TextAlign.Center)

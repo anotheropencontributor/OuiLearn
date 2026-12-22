@@ -43,6 +43,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -68,6 +69,8 @@ import app.ouilearn.core.conjugation.VerbMeanings
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityProgress
@@ -80,30 +83,31 @@ import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.CentredColumn
-import app.ouilearn.ui.components.FeatureInfo
-import app.ouilearn.ui.components.InfoButton
-import app.ouilearn.ui.components.Panel
-import app.ouilearn.ui.components.RewardsButton
-import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.Tag
-import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.appViewModel
-import app.ouilearn.ui.components.en
-import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.keepsScrollArrowOff
-import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.ChoiceKeyHint
+import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.QuestionPage
+import app.ouilearn.ui.components.RewardsButton
 import app.ouilearn.ui.components.RoundLine
 import app.ouilearn.ui.components.RoundOverview
+import app.ouilearn.ui.components.RuleLink
+import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TypedAnswer
+import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.choiceNumber
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.isNextKey
-import app.ouilearn.ui.res.key_space
+import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.roundScore
 import app.ouilearn.ui.components.tenseLabel
@@ -149,6 +153,7 @@ import app.ouilearn.ui.res.conj_slip_etre_object
 import app.ouilearn.ui.res.conj_slip_subject
 import app.ouilearn.ui.res.conj_slip_tense
 import app.ouilearn.ui.res.conj_start
+import app.ouilearn.ui.res.conj_tense_lesson
 import app.ouilearn.ui.res.conj_tenses_for_level
 import app.ouilearn.ui.res.conj_tenses_help
 import app.ouilearn.ui.res.conj_tenses_title
@@ -158,12 +163,14 @@ import app.ouilearn.ui.res.conj_type_french
 import app.ouilearn.ui.res.conj_verbs_title
 import app.ouilearn.ui.res.gender_in_fsrs
 import app.ouilearn.ui.res.gender_infinite_status
+import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.res.mistakes_accent
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.phrase_loading
 import app.ouilearn.ui.res.report_title_question
+import app.ouilearn.ui.res.round_comes_back_here
 import app.ouilearn.ui.res.tense_conditionnel_help
 import app.ouilearn.ui.res.tense_conditionnel_passe_help
 import app.ouilearn.ui.res.tense_futur_anterieur_help
@@ -361,7 +368,7 @@ class ConjugationViewModel(
 
 /** Endless conjugation practice: a setup screen, then one question after another until the learner stops. */
 @Composable
-fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, preset: Set<VerbTense> = emptySet()) {
+fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, onOpenLesson: (String) -> Unit = {}, preset: Set<VerbTense> = emptySet()) {
     val container = appContainer()
     val vm = appViewModel { ConjugationViewModel(it.activityProgress, it.conjugationSetup, it.deck, it.deckReady, it.scope, it.study) }
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
@@ -397,7 +404,7 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, pr
     ) { padding ->
         val s = settings ?: return@PageScaffold
         CentredColumn(padding, Modifier.imePadding(), overview = if (started) { { DrillStatus(vm) } } else null) {
-            if (started) Drill(vm, s, onOpenEntry) else Setup(vm, onStart = { vm.start() })
+            if (started) Drill(vm, s, onOpenEntry, onOpenLesson) else Setup(vm, onStart = { vm.start() })
         }
     }
     app.ouilearn.ui.platform.BackHandler(enabled = started) { vm.stop() }
@@ -584,7 +591,7 @@ private fun DrillStatus(vm: ConjugationViewModel) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (String) -> Unit) {
+private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (String) -> Unit, onOpenLesson: (String) -> Unit) {
     val container = appContainer()
     val choices by vm.choices.collectAsStateWithLifecycle()
     val asked by vm.asked.collectAsStateWithLifecycle()
@@ -594,6 +601,8 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
     val made by vm.made.collectAsStateWithLifecycle()
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     val feedback = rememberHaptics(settings.haptics)
+
+    val lessons by produceState(emptyList<Lesson>()) { value = container.content.lessons().lessons }
 
     // Once per answer, and again only when "Count it as right" changes it: not each time the
     // question comes back on screen, after the verb's page or a rotation.
@@ -615,6 +624,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
     val current = asked ?: return
     val q = current.question
     val key = current.number
+    val lesson = remember(lessons, q.tense) { Lessons.teaching(q.tense, lessons) }
     var revealed by rememberSaveable(key) { mutableStateOf(false) }
     val speak: (String) -> Unit = { container.speaker.speak(it, settings) }
 
@@ -647,18 +657,21 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                     firstTry = current.firstTry,
                     onListen = if (q.answerInEnglish) null else { { speak(q.french) } },
                     links = listOfNotNull(
-                        if (!a.right && !a.typed.isNullOrBlank()) AnswerLink(stringResource(Res.string.conj_count_right), onClick = vm::overrule) else null,
                         AnswerLink(stringResource(if (queued) Res.string.gender_in_fsrs else Res.string.word_add), done = queued) { vm.studyVerb(q.verbId) },
+                        if (!a.right && !a.typed.isNullOrBlank()) AnswerLink(stringResource(Res.string.conj_count_right), onClick = vm::overrule) else null,
                         // The verb's own page; the drill keeps its place.
                         AnswerLink(stringResource(Res.string.action_open_entry)) { onOpenEntry(q.verbId) },
                         AnswerLink(if (cardMade) stringResource(Res.string.conj_form_added) else stringResource(Res.string.conj_add_form, fr(q.french)), done = cardMade) { vm.makeCard(q, note) },
                     ),
+                    rule = lesson?.let { found ->
+                        RuleLink(stringResource(Res.string.conj_tense_lesson), stringResource(Res.string.round_comes_back_here)) { onOpenLesson(found.id) }
+                    },
                     onNext = vm::next,
                 )
             }
         },
     ) {
-        Prompt(current, choices.mode, onSpeak = speak)
+        Prompt(current, choices.mode, answered = answer != null || (revealed && !choices.typing), onSpeak = speak)
 
         if (choices.typing) {
             TypedAnswer(
@@ -699,7 +712,7 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
 }
 
 @Composable
-private fun Prompt(asked: AskedQuestion, mode: ConjugationMode, onSpeak: (String) -> Unit) {
+private fun Prompt(asked: AskedQuestion, mode: ConjugationMode, answered: Boolean, onSpeak: (String) -> Unit) {
     val q = asked.question
     val cardStyle = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current)
     Panel(Modifier.fillMaxWidth()) {
@@ -712,7 +725,7 @@ private fun Prompt(asked: AskedQuestion, mode: ConjugationMode, onSpeak: (String
             }
             when {
                 q.answerInEnglish -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(fr(q.french), style = cardStyle, modifier = Modifier.weight(1f))
+                    FrenchText(fr(q.french), cardStyle, answered, Modifier.weight(1f))
                     ListenButton { onSpeak(q.french) }
                 }
                 mode == ConjugationMode.Translate -> {
@@ -721,7 +734,7 @@ private fun Prompt(asked: AskedQuestion, mode: ConjugationMode, onSpeak: (String
                 }
                 else -> {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(fr(q.infinitive), style = cardStyle, modifier = Modifier.weight(1f))
+                        FrenchText(fr(q.infinitive), cardStyle, answered, Modifier.weight(1f))
                         ListenButton { onSpeak(q.infinitive) }
                     }
                     Text(en(q.gloss), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -743,7 +756,8 @@ private fun ListenButton(onClick: () -> Unit) {
 
 @Composable
 private fun ExpectedAnswer(q: ConjugationQuestion) {
-    Text(if (q.answerInEnglish) en(q.english) else fr(q.french), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+    val style = ExampleStyle.copy(fontFamily = LocalCardFont.current)
+    if (q.answerInEnglish) Text(en(q.english), style = style) else FrenchText(fr(q.french), style, answered = true)
 }
 
 /** What a wrong answer got wrong, in a sentence, or null when the drill couldn't tell. */
@@ -768,6 +782,7 @@ private fun Feedback(
     firstTry: Boolean,
     onListen: (() -> Unit)?,
     links: List<AnswerLink>,
+    rule: RuleLink?,
     onNext: () -> Unit,
 ) {
     val good = answer.right
@@ -789,14 +804,15 @@ private fun Feedback(
         ),
         onListen = onListen,
         links = links,
+        rule = rule.takeIf { !good },
     ) {
-        if (!good && !typed.isNullOrBlank()) {
-            Text(stringResource(Res.string.mistakes_you_answered, typed), style = MaterialTheme.typography.bodySmall)
-        }
         // « je paye » was right and the form below is « je paie »: say so, or it reads as a correction.
         if (otherForm) Text(stringResource(Res.string.conj_also_right), style = MaterialTheme.typography.bodySmall)
         ExpectedAnswer(q)
         slipText(slip)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        if (!good && !typed.isNullOrBlank()) {
+            Text(stringResource(Res.string.mistakes_you_answered, typed), style = MaterialTheme.typography.bodySmall)
+        }
         if (!good && firstTry) Text(stringResource(Res.string.conj_comes_back), style = MaterialTheme.typography.bodySmall)
     }
 }

@@ -53,7 +53,6 @@ import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -105,6 +104,7 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.FootOfPage
 import app.ouilearn.ui.components.Headword
+import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.headwordFor
@@ -505,7 +505,7 @@ private fun ListeningPrompt(
                 pos?.let { PosTag(it) }
             }
         }
-        FilledTonalIconButton(onClick = onPlay, modifier = Modifier.size(88.dp)) {
+        TonalIconButton(onClick = onPlay, modifier = Modifier.size(88.dp)) {
             Icon(
                 Icons.AutoMirrored.Outlined.VolumeUp,
                 contentDescription = stringResource(Res.string.study_listening_play),

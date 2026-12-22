@@ -58,28 +58,28 @@ import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.gender.Strength
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.Settings
-import app.ouilearn.ui.components.BarButton
-import app.ouilearn.ui.components.Tag
-import app.ouilearn.ui.components.answerBorder
-import app.ouilearn.ui.components.answerColors
-import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.en
-import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.labelsFit
-import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.AnswerButton
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerMark
 import app.ouilearn.ui.components.AnswerPanel
+import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.EndPage
+import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.ReviewList
 import app.ouilearn.ui.components.RoundLine
 import app.ouilearn.ui.components.RoundOverview
+import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rightAnswer
@@ -94,12 +94,12 @@ import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.gender_add_rule_to_fsrs
 import app.ouilearn.ui.res.gender_comes_back
+import app.ouilearn.ui.res.gender_double_badge
 import app.ouilearn.ui.res.gender_double_hint
 import app.ouilearn.ui.res.gender_double_question
 import app.ouilearn.ui.res.gender_elision_hint
 import app.ouilearn.ui.res.gender_empty
 import app.ouilearn.ui.res.gender_ending_prompt
-import app.ouilearn.ui.res.gender_double_badge
 import app.ouilearn.ui.res.gender_exception_badge
 import app.ouilearn.ui.res.gender_exception_f
 import app.ouilearn.ui.res.gender_exception_m
@@ -426,10 +426,7 @@ private fun RuleReason(rule: EndingRule) {
         ),
         style = MaterialTheme.typography.bodyMedium,
     )
-    Text(
-        rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) },
-        style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
-    )
+    FrenchText(rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) }, ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
     rule.note?.let { Text(fr(if (frenchUi()) it.fr else it.en), style = MaterialTheme.typography.bodyMedium) }
     if (rule.exceptions.isNotEmpty()) {
         Text(
@@ -453,21 +450,20 @@ private fun GenderChoiceRow(picked: NounGender?, correct: NounGender, onPick: (N
             NounGender.entries.forEachIndexed { index, gender ->
                 val right = picked != null && gender == correct
                 val wrong = picked == gender && gender != correct
-                OutlinedButton(
+                AnswerButton(
                     onClick = { onPick(gender) },
-                    shapes = pressShapes(),
-                    colors = answerColors(right),
-                    border = answerBorder(wrong),
+                    answered = picked != null,
+                    right = right,
+                    wrong = wrong,
                     contentPadding = PaddingValues(horizontal = CHOICE_PADDING, vertical = 8.dp),
                     modifier = share.heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "${names[index]}, ${labels[index]}" },
                 ) {
-                    // The key does nothing once answered, and the tick or the cross needs its room.
-                    if (picked == null) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
+                    // The tick or the cross takes the key's place, which does nothing once answered.
+                    if (right || wrong) AnswerMark(right) else if (picked == null) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
                     Column(Modifier.weight(1f, fill = false), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(labels[index], style = labelStyle, textAlign = TextAlign.Center)
                         Text(names[index], style = nameStyle)
                     }
-                    AnswerMark(right, wrong)
                 }
             }
         }
@@ -533,10 +529,11 @@ private fun Question(
         },
     ) {
         Spacer(Modifier.height(12.dp))
-        Text(
+        FrenchText(
             fr(question.term),
-            style = MaterialTheme.typography.displaySmall.copy(fontFamily = LocalCardFont.current),
-            modifier = Modifier.align(Alignment.CenterHorizontally),
+            MaterialTheme.typography.displaySmall.copy(fontFamily = LocalCardFont.current),
+            answered = picked != null,
+            Modifier.align(Alignment.CenterHorizontally),
         )
         if (question.kind == GenderQuestion.Kind.Double) {
             Text(
@@ -588,7 +585,7 @@ private fun Feedback(
             if (isDouble) Tag(stringResource(Res.string.gender_double_badge), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface)
         },
     ) {
-        Text(GenderTrainer.withArticle(question.term, question.gender), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+        FrenchText(GenderTrainer.withArticle(question.term, question.gender), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
         Text(reason(file, question, french), style = MaterialTheme.typography.bodyMedium)
         // h is left out: before an aspirated h (le héros) the article stays whole.
         if (GenderTrainer.elides(question.term) && !question.term.trim().startsWith('h', ignoreCase = true)) {

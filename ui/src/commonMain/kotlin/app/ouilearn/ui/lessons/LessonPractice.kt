@@ -53,22 +53,24 @@ import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.AnswerChoice
-import app.ouilearn.ui.components.Tag
-import app.ouilearn.ui.components.en
-import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.pointerWording
-import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
+import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.RoundLine
 import app.ouilearn.ui.components.RoundOverview
+import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.cornerOverview
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pointerWording
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
@@ -205,14 +207,14 @@ private fun ExerciseCard(
         when (exercise.type) {
             ExerciseType.Gap -> {
                 val shown = exercise.fr.orEmpty().replace(Lessons.GAP, if (result != null) exercise.answer else "_____")
-                Text(fr(shown), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                FrenchText(fr(shown), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = result != null)
                 Text(en(exercise.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             ExerciseType.Reply -> {
-                Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large) {
+                Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
                     Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(fr(exercise.line.orEmpty()), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                            FrenchText(fr(exercise.line.orEmpty()), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = result != null)
                             exercise.lineEn?.let { Text(en(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         }
                         Tip(stringResource(Res.string.action_listen)) {
@@ -236,6 +238,7 @@ private fun ExerciseCard(
                 choices.forEachIndexed { index, choice ->
                     AnswerChoice(
                         fr(choice), index,
+                        answered = result != null,
                         right = result != null && choice == exercise.answer,
                         wrong = result != null && choice != exercise.answer && choice == picked,
                     ) { answer(choice, Lessons.check(exercise, choice)) }
@@ -246,6 +249,7 @@ private fun ExerciseCard(
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                     shape = MaterialTheme.shapes.medium,
+                    border = panelOutline(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
                 ) {
                     FlowRow(
@@ -262,7 +266,7 @@ private fun ExerciseCard(
                             )
                         }
                         chosenIdx.forEachIndexed { pos, i ->
-                            Tile(fr(tiles[i]), enabled = result == null) {
+                            WordTile(fr(tiles[i]), enabled = result == null) {
                                 chosen = chosenIdx.filterIndexed { p, _ -> p != pos }.joinToString(",")
                             }
                         }
@@ -274,7 +278,7 @@ private fun ExerciseCard(
                 if (result == null) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         tiles.forEachIndexed { i, tile ->
-                            if (i !in chosenIdx) Tile(fr(tile), enabled = true) { chosen = (chosenIdx + i).joinToString(",") }
+                            if (i !in chosenIdx) WordTile(fr(tile), enabled = true) { chosen = (chosenIdx + i).joinToString(",") }
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -301,7 +305,7 @@ private fun ExerciseCard(
 }
 
 @Composable
-private fun Tile(text: String, enabled: Boolean, onClick: () -> Unit) {
+private fun WordTile(text: String, enabled: Boolean, onClick: () -> Unit) {
     OutlinedButton(
         onClick = onClick,
         enabled = enabled,
@@ -324,8 +328,8 @@ private fun StreakBadge(streak: Int) {
 }
 
 /**
- * The answer's verdict and reason. The right answer is written out where the page above doesn't
- * already show it: after a wrong pick or a slip, and for a sentence that has other right wordings.
+ * The answer's verdict and reason. The sentence is written out, so its words can be tapped, unless
+ * a gap above has it whole already; after a wrong pick or a slip there, only the missing word is.
  */
 @Composable
 private fun Feedback(
@@ -354,17 +358,17 @@ private fun Feedback(
         onListen = { onSpeak(exercise.sentence) },
         links = listOfNotNull(overrule),
     ) {
-        if (!good && !picked.isNullOrBlank() && (typed || !exercise.isChoice)) {
-            Text(stringResource(Res.string.mistakes_you_answered, fr(picked)), style = MaterialTheme.typography.bodySmall)
-        }
-        if (result != DrillResult.Correct || (exercise.type == ExerciseType.Translate && exercise.accept.isNotEmpty())) {
-            Text(fr(if (exercise.type == ExerciseType.Gap) exercise.answer else exercise.sentence), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+        if (exercise.type != ExerciseType.Gap || result != DrillResult.Correct) {
+            FrenchText(fr(if (exercise.type == ExerciseType.Gap) exercise.answer else exercise.sentence), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
         }
         if (exercise.type == ExerciseType.Reply) Text(en(exercise.en), style = MaterialTheme.typography.bodySmall)
         if (exercise.type == ExerciseType.Translate && exercise.accept.isNotEmpty()) {
             Text(stringResource(Res.string.mistakes_also, exercise.accept.map { fr(it) }.joinToString(" · ")), style = MaterialTheme.typography.bodySmall)
         }
         exercise.why?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium) }
+        if (!good && !picked.isNullOrBlank() && (typed || !exercise.isChoice)) {
+            Text(stringResource(Res.string.mistakes_you_answered, fr(picked)), style = MaterialTheme.typography.bodySmall)
+        }
         if (!good && comesBack) Text(stringResource(Res.string.phrase_comes_back), style = MaterialTheme.typography.bodySmall)
     }
 }

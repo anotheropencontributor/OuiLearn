@@ -53,23 +53,24 @@ import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.KeyHandler
+import app.ouilearn.ui.components.KeyHint
+import app.ouilearn.ui.components.NextKeyHint
+import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.RegisterTag
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Swipe
+import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.components.isNextKey
-import app.ouilearn.ui.components.NextKeyHint
-import app.ouilearn.ui.components.KeyHint
-import app.ouilearn.ui.components.KeyHandler
-import app.ouilearn.ui.components.PageScaffold
-import app.ouilearn.ui.components.Tip
-import app.ouilearn.ui.components.centredPage
+import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
@@ -77,6 +78,7 @@ import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.res.phrasebook_practise
 import app.ouilearn.ui.res.practise_hint
 import app.ouilearn.ui.res.practise_next
@@ -238,7 +240,7 @@ fun PractiseScreen(onBack: () -> Unit) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text(fr(phrase), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                                    FrenchText(fr(phrase), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
                                     RegisterTag(entry.registerFor(d.settings.region))
                                     RegionTag(entry.regionFor(d.settings.region))
                                 }
@@ -254,7 +256,7 @@ fun PractiseScreen(onBack: () -> Unit) {
                             }
                         }
                     }
-                    FilledTonalButton(onClick = vm::next, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    FilledTonalButton(onClick = vm::next, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                         Text(stringResource(Res.string.practise_next))
                         NextKeyHint(Modifier.padding(start = 10.dp))
                     }

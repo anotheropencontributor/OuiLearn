@@ -19,9 +19,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
@@ -48,26 +49,13 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.rememberCoroutineScope
-import app.ouilearn.ui.components.Overview
-import app.ouilearn.ui.components.OverviewBox
-import app.ouilearn.ui.components.OverviewButton
-import app.ouilearn.ui.components.OverviewFrame
-import app.ouilearn.ui.components.OverviewGroup
-import app.ouilearn.ui.components.OverviewPlace
-import app.ouilearn.ui.components.OverviewProgress
-import app.ouilearn.ui.components.OverviewSection
-import app.ouilearn.ui.components.overviewRoom
-import app.ouilearn.ui.res.lesson_outline
-import app.ouilearn.ui.res.lessons_known_words
-import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -92,9 +80,8 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.MarkWord
-import app.ouilearn.ui.components.BarButton
-import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.EndPage
@@ -104,13 +91,21 @@ import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.MarkedText
+import app.ouilearn.ui.components.Overview
+import app.ouilearn.ui.components.OverviewBox
+import app.ouilearn.ui.components.OverviewButton
+import app.ouilearn.ui.components.OverviewFrame
+import app.ouilearn.ui.components.OverviewGroup
+import app.ouilearn.ui.components.OverviewPlace
+import app.ouilearn.ui.components.OverviewProgress
+import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.ReviewList
-import app.ouilearn.ui.components.practiceLinks
-import app.ouilearn.ui.components.practiceStep
+import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.Swipe
+import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.WordSheetHost
@@ -121,7 +116,11 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.overviewRoom
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
+import app.ouilearn.ui.components.practiceLinks
+import app.ouilearn.ui.components.practiceStep
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
@@ -136,6 +135,7 @@ import app.ouilearn.ui.res.lesson_more
 import app.ouilearn.ui.res.lesson_new_best
 import app.ouilearn.ui.res.lesson_next
 import app.ouilearn.ui.res.lesson_not_done_yet
+import app.ouilearn.ui.res.lesson_outline
 import app.ouilearn.ui.res.lesson_phrases
 import app.ouilearn.ui.res.lesson_play_conversation
 import app.ouilearn.ui.res.lesson_review
@@ -151,6 +151,7 @@ import app.ouilearn.ui.res.lesson_words_add
 import app.ouilearn.ui.res.lesson_words_added
 import app.ouilearn.ui.res.lesson_words_all_known
 import app.ouilearn.ui.res.lesson_words_help
+import app.ouilearn.ui.res.lessons_known_words
 import app.ouilearn.ui.res.lessons_mark_done
 import app.ouilearn.ui.res.lessons_mark_not_done
 import app.ouilearn.ui.res.lessons_points
@@ -163,6 +164,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.animSpring
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -266,7 +268,9 @@ private fun LessonPage(
                     marks = marks, onWord = vm.words::open, onWordChip = vm.words::openEntry, onOpenLink = onOpenLink,
                     onPlayConversation = vm::playConversation,
                 )
-                LessonStage.Practise -> PractisePage(ui, onAnswered = vm::answered, onOverruled = vm::overruled, onNext = { vm.next(ui.round.index) }, onSpeak = vm::speak)
+                LessonStage.Practise -> TapWords(vm.words) {
+                    PractisePage(ui, onAnswered = vm::answered, onOverruled = vm::overruled, onNext = { vm.next(ui.round.index) }, onSpeak = vm::speak)
+                }
                 LessonStage.Finished -> FinishedPage(
                     ui,
                     french,
@@ -321,7 +325,7 @@ private fun LearnPage(
                 }
             }
             item {
-                Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large) {
+                Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(stringResource(Res.string.lesson_tip), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                         SelectableText { Text(fr(lesson.tip), style = MaterialTheme.typography.bodyLarge) }
@@ -366,7 +370,7 @@ private fun LearnPage(
                     }
                 }
                 item {
-                    Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = MaterialTheme.shapes.large) {
+                    Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = MaterialTheme.shapes.large, border = panelOutline()) {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             lesson.dialogue.forEachIndexed { i, line ->
                                 val current = ui.playingLine == i

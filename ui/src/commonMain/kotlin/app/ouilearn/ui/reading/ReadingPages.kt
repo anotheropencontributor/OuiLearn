@@ -27,7 +27,6 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -54,6 +53,7 @@ import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.keyLabel
@@ -105,7 +105,7 @@ internal fun PageBar(pages: List<ReadingPage>, page: Int, onPage: (Int) -> Unit,
             Contents(pages, page, onPage)
             val next = stringResource(Res.string.reading_page_next)
             Tip(withKeys(next, ShortcutAction.NextPage)) {
-                FilledTonalIconButton(onClick = { onPage(page + 1) }, enabled = page < pages.lastIndex) {
+                TonalIconButton(onClick = { onPage(page + 1) }, enabled = page < pages.lastIndex) {
                     Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = next)
                 }
             }

@@ -82,6 +82,7 @@ import app.ouilearn.ui.platform.dayName
 import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.platform.weekStart
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.browse_slipping
 import app.ouilearn.ui.res.folder_collapsed
 import app.ouilearn.ui.res.folder_expanded
 import app.ouilearn.ui.res.progress_key_known
@@ -97,7 +98,6 @@ import app.ouilearn.ui.res.progress_rule_forgotten
 import app.ouilearn.ui.res.progress_rule_mark
 import app.ouilearn.ui.res.progress_rule_not_yet
 import app.ouilearn.ui.res.progress_share
-import app.ouilearn.ui.res.progress_slipping
 import app.ouilearn.ui.res.progress_slipping_help
 import app.ouilearn.ui.res.progress_streak
 import app.ouilearn.ui.res.progress_streak_best
@@ -268,7 +268,7 @@ internal fun SlippingPanel(words: List<Entry>, settings: Settings, onOpen: (Stri
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column {
-                Text(stringResource(Res.string.progress_slipping), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                Text(stringResource(Res.string.browse_slipping), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(stringResource(Res.string.progress_slipping_help), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             // Each chip takes 48 dp to touch, which already sets the lines apart.

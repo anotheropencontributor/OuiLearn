@@ -488,7 +488,6 @@
     <string name="progress_rule_mark">It counts straight away when you mark it “I know it”.</string>
     <string name="progress_rule_forgotten">Forgetting it later doesn’t take it away. The word comes back for review.</string>
     <string name="progress_rule_not_yet">Words you have only just started or marked “Not sure” are being learned, and ignored words don’t count.</string>
-    <string name="progress_slipping">Still slipping</string>
     <string name="progress_slipping_help">Forgotten at least twice in the last 30 days</string>
     <plurals name="progress_practise">
         <item quantity="one">Practise this one</item>

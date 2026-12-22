@@ -445,7 +445,6 @@
     <string name="progress_rule_mark">Il compte tout de suite quand vous le marquez « Je connais ».</string>
     <string name="progress_rule_forgotten">Si vous l’oubliez plus tard, il compte toujours. Il revient en révision.</string>
     <string name="progress_rule_not_yet">Les mots tout juste commencés ou marqués « À vérifier » sont en cours d’apprentissage, et les mots ignorés ne comptent pas.</string>
-    <string name="progress_slipping">Encore fragiles</string>
     <string name="progress_slipping_help">Oubliés au moins deux fois ces 30 derniers jours</string>
     <plurals name="progress_practise">
         <item quantity="one">Revoir ce mot</item>

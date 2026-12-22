@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -52,7 +51,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -66,8 +64,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
@@ -76,6 +74,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
@@ -177,7 +176,8 @@ fun AnswerChoice(text: String, index: Int, right: Boolean, wrong: Boolean, keys:
     OutlinedButton(
         onClick = onClick,
         shapes = pressShapes(),
-        colors = answerColors(right, wrong),
+        colors = answerColors(right),
+        border = answerBorder(wrong),
         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).rightAnswer(right),
     ) {
         if (keys) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
@@ -200,6 +200,7 @@ fun AnswerMark(right: Boolean, wrong: Boolean) {
     Icon(
         if (right) Icons.Outlined.Check else Icons.Outlined.Close,
         contentDescription = stringResource(if (right) Res.string.mistakes_correct else Res.string.mistakes_incorrect),
+        tint = if (right) LocalContentColor.current else MaterialTheme.colorScheme.error,
         modifier = Modifier.padding(start = 12.dp).size(20.dp),
     )
 }
@@ -210,7 +211,8 @@ class AnswerLink(val label: String, val done: Boolean = false, val onClick: () -
 /** How many of an answer's links stand in the panel. The rest are in its menu. */
 private const val LINKS_SHOWN = 2
 
-private val LINK_PADDING = 8.dp
+/** How far a link's button goes from a right answer's panel to Next's colour. */
+private const val LINK_TINT = 0.16f
 
 /**
  * What a question says once it is answered, at the foot of its [QuestionPage]: whether the answer
@@ -231,19 +233,14 @@ fun AnswerPanel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val container = when {
-        good -> colors.secondaryContainer
-        // The dark themes' red is made for a button. A whole panel of it glares at someone who only got a word wrong.
-        // With the system's high contrast its text is the dark one of the two, and needs the red as it is.
-        colors.errorContainer.luminance() < colors.onErrorContainer.luminance() -> lerp(colors.errorContainer, colors.surfaceContainer, 0.5f)
-        else -> colors.errorContainer
-    }
+    val container = verdictContainer(good)
+    val ink = verdictInk(good)
     // Level with the corner panel's edge on a wide page.
     val margin = if (cornerOverview()) 20.dp else 12.dp
     val scroll = rememberScrollState()
     Surface(
         color = container,
-        contentColor = if (good) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onErrorContainer,
+        contentColor = ink,
         shape = MaterialTheme.shapes.large,
         modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = margin).entrance(rememberArrival(), rise = 12.dp),
     ) {
@@ -264,9 +261,8 @@ fun AnswerPanel(
                         content = content,
                     )
                     if (links.isNotEmpty()) {
-                        // Moved out by their own padding, so their names line up with the text above.
-                        FlowRow(Modifier.offset(x = -LINK_PADDING), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                            links.take(LINKS_SHOWN).forEach { Link(it) }
+                        SideBySideOrStacked(Modifier.fillMaxWidth().padding(top = Spacing.m), uneven = true) {
+                            links.take(LINKS_SHOWN).forEach { LinkButton(it, if (good) lerp(container, colors.primary, LINK_TINT) else colors.secondaryContainer) }
                         }
                     }
                 }
@@ -280,12 +276,33 @@ fun AnswerPanel(
     }
 }
 
+/**
+ * What a verdict stands on. Getting one wrong is part of learning, so it is a plain grey panel, with
+ * red kept for the small cross. A right answer gets the colour.
+ */
+@Composable
+fun verdictContainer(good: Boolean): Color = with(MaterialTheme.colorScheme) { if (good) secondaryContainer else surfaceContainer }
+
+/** The text on a [verdictContainer]. */
+@Composable
+fun verdictInk(good: Boolean): Color = with(MaterialTheme.colorScheme) { if (good) onSecondaryContainer else onSurface }
+
+@Composable
+fun VerdictIcon(good: Boolean) {
+    Icon(
+        if (good) Icons.Outlined.CheckCircle else Icons.Outlined.HighlightOff,
+        contentDescription = null,
+        tint = if (good) LocalContentColor.current else MaterialTheme.colorScheme.error,
+        modifier = Modifier.size(24.dp),
+    )
+}
+
 /** Right or Not quite, with its tick or cross, announced when it comes in. [tags] follow it, on a line of their own at large text sizes. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun VerdictTitle(good: Boolean, title: String, tags: (@Composable () -> Unit)? = null, modifier: Modifier = Modifier) {
     Row(modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {
-        Icon(if (good) Icons.Outlined.CheckCircle else Icons.Outlined.HighlightOff, contentDescription = null, modifier = Modifier.size(24.dp))
+        VerdictIcon(good)
         Spacer(Modifier.width(10.dp))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -298,17 +315,24 @@ fun VerdictTitle(good: Boolean, title: String, tags: (@Composable () -> Unit)? =
     }
 }
 
+/** A soft blue on either panel, so it stays quieter than Next. */
 @Composable
-private fun Link(link: AnswerLink) {
-    TextButton(
+private fun LinkButton(link: AnswerLink, container: Color) {
+    Button(
         onClick = link.onClick,
         enabled = !link.done,
-        contentPadding = PaddingValues(horizontal = LINK_PADDING, vertical = 8.dp),
-        colors = ButtonDefaults.textButtonColors(disabledContentColor = LocalContentColor.current),
+        shapes = pressShapes(),
+        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = container,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            disabledContainerColor = Color.Transparent,
+            disabledContentColor = LocalContentColor.current,
+        ),
         modifier = Modifier.heightIn(min = 48.dp),
     ) {
         if (link.done) Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.padding(end = 6.dp).size(18.dp))
-        Text(link.label)
+        Text(link.label, textAlign = TextAlign.Center)
     }
 }
 

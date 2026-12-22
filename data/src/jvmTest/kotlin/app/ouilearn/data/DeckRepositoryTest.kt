@@ -367,6 +367,16 @@ class DeckRepositoryTest {
     }
 
     @Test
+    fun smallWordsWithACardOfTheLearnersOwnAreKnown() = runBlocking {
+        val words = listOf("parce que", "où", "mais")
+        assertEquals(emptySet<String>(), deck.termsWithOwnCard(words))
+        deck.saveCustom(Entry(id = "", type = EntryType.Expression, level = Level.A1, term = "Parce que", en = listOf("because")))
+        // The accent apart from its letter, as pasted from a PDF on a Mac.
+        deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "ou\u0300", en = listOf("where")))
+        assertEquals(setOf("parce que", "où"), deck.termsWithOwnCard(words))
+    }
+
+    @Test
     fun aNewCardIsFoundByTheNextWordFinder() = runBlocking {
         val before = deck.wordMarker()
         val id = deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglub", en = listOf("gizmo")))

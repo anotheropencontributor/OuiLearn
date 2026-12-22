@@ -57,6 +57,7 @@ import app.ouilearn.data.Autoplay
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.answerBorder
 import app.ouilearn.ui.components.answerColors
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
@@ -87,8 +88,6 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.gender_add_rule_to_fsrs
-import app.ouilearn.ui.res.gender_add_word_to_fsrs
-import app.ouilearn.ui.res.gender_added_to_fsrs
 import app.ouilearn.ui.res.gender_comes_back
 import app.ouilearn.ui.res.gender_double_hint
 import app.ouilearn.ui.res.gender_double_question
@@ -123,6 +122,7 @@ import app.ouilearn.ui.res.mistakes_score_perfect
 import app.ouilearn.ui.res.report_title_question
 import app.ouilearn.ui.res.report_title_rule
 import app.ouilearn.ui.res.round_question_of
+import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlin.random.Random
@@ -406,7 +406,7 @@ private fun EndingsFlashcardScreen(
                     onNext = ::next,
                     feedback = {
                         picked?.let { p ->
-                            val link = AnswerLink(stringResource(if (ruleAdded) Res.string.gender_added_to_fsrs else Res.string.gender_add_rule_to_fsrs), done = ruleAdded) {
+                            val link = AnswerLink(stringResource(if (ruleAdded) Res.string.gender_in_fsrs else Res.string.gender_add_rule_to_fsrs), done = ruleAdded) {
                                 addedEndings = (addedSet + rule.ending).joinToString(",")
                                 onAddRule(rule)
                             }
@@ -473,7 +473,8 @@ private fun GenderChoiceRow(picked: NounGender?, correct: NounGender, onPick: (N
             OutlinedButton(
                 onClick = { onPick(gender) },
                 shapes = pressShapes(),
-                colors = answerColors(right, wrong),
+                colors = answerColors(right),
+                border = answerBorder(wrong),
                 modifier = Modifier.weight(1f).heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "$name, $label" },
             ) {
                 ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
@@ -522,7 +523,7 @@ private fun Question(
         onNext = onNext,
         feedback = {
             picked?.let { p ->
-                val add = AnswerLink(stringResource(if (inFsrs) Res.string.gender_in_fsrs else Res.string.gender_add_word_to_fsrs), done = inFsrs, onClick = onAddToFsrs)
+                val add = AnswerLink(stringResource(if (inFsrs) Res.string.gender_in_fsrs else Res.string.word_add), done = inFsrs, onClick = onAddToFsrs)
                 // The word's own page, with its meanings and examples; the question waits here.
                 val open = onOpenWord?.let { AnswerLink(stringResource(Res.string.action_open_entry), onClick = it) }
                 Feedback(
@@ -589,8 +590,8 @@ private fun Feedback(
         onListen = onListen,
         links = links,
         tags = {
-            if (isException) Tag(stringResource(Res.string.gender_exception_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
-            if (isDouble) Tag(stringResource(Res.string.gender_double_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
+            if (isException) Tag(stringResource(Res.string.gender_exception_badge), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface)
+            if (isDouble) Tag(stringResource(Res.string.gender_double_badge), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface)
         },
     ) {
         Text(GenderTrainer.withArticle(question.term, question.gender), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))

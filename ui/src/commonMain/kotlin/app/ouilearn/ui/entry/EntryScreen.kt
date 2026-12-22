@@ -586,7 +586,7 @@ private fun EntryStudy(state: EntryUi, entry: Entry, vm: EntryViewModel) {
         }
     }
     // A word from the region the learner doesn't study stays out of new cards and reviews unless
-    // they include it here, which gives it a priority like Add to my new cards does.
+    // they include it here, which gives it a priority like Add to my cards does.
     if (entry.region != Region.All && state.settings.regionsToStudy.none { it == entry.region }) {
         val included = state.cards.any { it.priority > 0 }
         val started = state.cards.any { it.state != CardState.New }

@@ -227,7 +227,15 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
         is PhraseRoute -> {
             val kind = PhraseKind.entries.firstOrNull { it.name == route.kind } ?: PhraseKind.Expressions
             LaunchedEffect(kind) { container.lastActivity.record(ActivityKind.Phrases, kind.name) }
-            Centred { PhraseScreen(kind, onBack = { nav.close() }, onOpenEntry = { nav.open(EntryRoute(it)) }, focus = Practice.idsOf(route.focus)) }
+            Centred {
+                PhraseScreen(
+                    kind,
+                    onBack = { nav.close() },
+                    onOpenEntry = { nav.open(EntryRoute(it)) },
+                    onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
+                    focus = Practice.idsOf(route.focus),
+                )
+            }
         }
         is GenderDrillRoute -> {
             val modeKey = when {

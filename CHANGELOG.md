@@ -41,7 +41,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Studying and practice
 
-- Every drill, lesson, and trainer now answers in the same place: a panel at the foot of the page with a tick or a cross, the right answer, the reason, and **Next**, which no longer moves. The right choice is ticked and a wrong one crossed, so nothing depends on colour. The line at the top shows how far the round is in the same way everywhere.
+- Every drill, lesson, and trainer now answers in the same place: a panel at the foot of the page with a tick or a cross, the right answer, the reason, and **Next**, which no longer moves. The right choice is ticked and a wrong one crossed, so nothing depends on colour. The line at the top shows how far the round is in the same way everywhere. A wrong answer is on a plain panel, with red only on its cross. Two buttons above **Next** hold what else you can do with an answer, such as **Add to my cards**. Linking words can now be added too when the decks have no card for them, such as « parce que ».
 - The end of a lesson, a drill, or a round lists what you missed, with the right answer. Lessons and Common mistakes give the reason too. After a weak lesson, **Practise again** comes first. After a good one, what to do next does.
 - On a phone, a lesson you haven't practised yet has its **Practise** button at the end, after the explanations and before the links to go further. Once you've practised it, the button is at the top too.
 - A study session ends on the new words you met and the ones that slipped. Tap one to open its page.
@@ -50,6 +50,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A lesson's links to situations, mistakes, and other practice come after its practice button.
 - At the largest text sizes, a long word on a card no longer breaks before its last letter.
 - Each mark has one name: **I know it** (was Mastered), **Not sure** (was Shaky), and **Ignored**, with **Don't show again** as the action. Sorting easier words uses the same names, and **Fill in the gaps** on Today is now called **Easier words**, like the page it opens. Your marks stay as they were.
+- Adding a word has one name too: **Add to my cards**, or **Add** in a list, where some places said **Study** or **Add to my new cards**. A word that is there already says **In my cards**.
 - The sheet for a tapped word starts with what it means in that text.
 
 ### Your level

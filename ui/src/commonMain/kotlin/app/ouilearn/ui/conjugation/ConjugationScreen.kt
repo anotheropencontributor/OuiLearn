@@ -149,7 +149,6 @@ import app.ouilearn.ui.res.conj_slip_etre_object
 import app.ouilearn.ui.res.conj_slip_subject
 import app.ouilearn.ui.res.conj_slip_tense
 import app.ouilearn.ui.res.conj_start
-import app.ouilearn.ui.res.conj_study_verb
 import app.ouilearn.ui.res.conj_tenses_for_level
 import app.ouilearn.ui.res.conj_tenses_help
 import app.ouilearn.ui.res.conj_tenses_title
@@ -182,6 +181,7 @@ import app.ouilearn.ui.res.tense_subjonctif_help
 import app.ouilearn.ui.res.tense_subjonctif_imparfait_help
 import app.ouilearn.ui.res.tense_subjonctif_passe_help
 import app.ouilearn.ui.res.tense_subjonctif_plus_que_parfait_help
+import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlinx.coroutines.CoroutineScope
@@ -646,10 +646,10 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                     onListen = if (q.answerInEnglish) null else { { speak(q.french) } },
                     links = listOfNotNull(
                         if (!a.right && !a.typed.isNullOrBlank()) AnswerLink(stringResource(Res.string.conj_count_right), onClick = vm::overrule) else null,
-                        AnswerLink(if (queued) stringResource(Res.string.gender_in_fsrs) else stringResource(Res.string.conj_study_verb, fr(q.infinitive)), done = queued) { vm.studyVerb(q.verbId) },
-                        AnswerLink(if (cardMade) stringResource(Res.string.conj_form_added) else stringResource(Res.string.conj_add_form, fr(q.french)), done = cardMade) { vm.makeCard(q, note) },
+                        AnswerLink(stringResource(if (queued) Res.string.gender_in_fsrs else Res.string.word_add), done = queued) { vm.studyVerb(q.verbId) },
                         // The verb's own page; the drill keeps its place.
                         AnswerLink(stringResource(Res.string.action_open_entry)) { onOpenEntry(q.verbId) },
+                        AnswerLink(if (cardMade) stringResource(Res.string.conj_form_added) else stringResource(Res.string.conj_add_form, fr(q.french)), done = cardMade) { vm.makeCard(q, note) },
                     ),
                     onNext = vm::next,
                 )

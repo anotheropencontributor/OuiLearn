@@ -559,6 +559,13 @@ class DeckRepository(
         return db.entries().custom().firstOrNull { composeAccents(it.term).equals(wanted, ignoreCase = true) }?.id
     }
 
+    /** Those of [terms] that the learner has a card of their own for. */
+    suspend fun termsWithOwnCard(terms: Collection<String>): Set<String> {
+        fun key(term: String) = composeAccents(term.trim()).lowercase()
+        val own = db.entries().custom().map { key(it.term) }.toSet()
+        return terms.filter { key(it) in own }.toSet()
+    }
+
     /**
      * Saves one of the learner's own cards. Its text is kept with each accent joined to its letter, as
      * the decks write it, so it sorts and is found like their words: a word pasted from a PDF on a Mac

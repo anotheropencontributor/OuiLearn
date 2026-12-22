@@ -30,6 +30,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -48,6 +49,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -108,6 +110,7 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.entry.ReportButton
+import app.ouilearn.ui.entry.addGrammarWord
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.Sound
@@ -121,7 +124,7 @@ import app.ouilearn.ui.res.conj_change_setup
 import app.ouilearn.ui.res.conj_count_right
 import app.ouilearn.ui.res.conj_show_answer
 import app.ouilearn.ui.res.conj_start
-import app.ouilearn.ui.res.conj_study_verb
+import app.ouilearn.ui.res.gender_add_to_fsrs
 import app.ouilearn.ui.res.gender_in_fsrs
 import app.ouilearn.ui.res.gender_to_review
 import app.ouilearn.ui.res.link_addition
@@ -169,7 +172,6 @@ import app.ouilearn.ui.res.phrase_levels_title
 import app.ouilearn.ui.res.phrase_linking_title
 import app.ouilearn.ui.res.phrase_linking_today
 import app.ouilearn.ui.res.phrase_loading
-import app.ouilearn.ui.res.phrase_no_card
 import app.ouilearn.ui.res.phrase_not_enough
 import app.ouilearn.ui.res.phrase_other_choices
 import app.ouilearn.ui.res.phrase_practise_missed
@@ -184,11 +186,11 @@ import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.phrase_round_title
 import app.ouilearn.ui.res.phrase_see_results
 import app.ouilearn.ui.res.phrase_sentence_used
-import app.ouilearn.ui.res.phrase_study
 import app.ouilearn.ui.res.phrase_study_all
 import app.ouilearn.ui.res.phrase_type_missing
 import app.ouilearn.ui.res.report_title_question
 import app.ouilearn.ui.res.round_question_of
+import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlin.random.Random
@@ -197,7 +199,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -223,6 +228,11 @@ class PhraseViewModel(
     /** Every phrase this trainer has for the learner's region, at every level; null while loading. */
     val items: StateFlow<List<PhraseItem>?> = _items.asStateFlow()
     private var itemsRegion: Region? = null
+
+    private val _own = MutableStateFlow<Set<String>>(emptySet())
+    /** The small words, by id, that the learner has made a card for. The decks have none for them. */
+    val own: StateFlow<Set<String>> = _own.asStateFlow()
+    private val adding = Mutex()
 
     private val _level = MutableStateFlow(Level.A1)
     val level: StateFlow<Level> = _level.asStateFlow()
@@ -252,12 +262,24 @@ class PhraseViewModel(
 
     fun load(settings: Settings) {
         _level.value = settings.startLevel
-        if (itemsRegion == settings.region) return
+        if (itemsRegion == settings.region) {
+            // Such a card can be made or deleted on the word's own page.
+            viewModelScope.launch { readOwn() }
+            return
+        }
         itemsRegion = settings.region
         viewModelScope.launch {
             deckReady.first { it }
             _items.value = deck.phraseItems(kind, settings.region)
+            readOwn()
         }
+    }
+
+    private suspend fun readOwn() {
+        val small = _items.value.orEmpty().filterNot { it.card }
+        if (small.isEmpty()) return
+        val terms = deck.termsWithOwnCard(small.map { it.term })
+        _own.value = small.filter { it.term in terms }.map { it.id }.toSet()
     }
 
     /** This trainer's choices, with the defaults for the learner's level where they left them alone. */
@@ -376,12 +398,23 @@ class PhraseViewModel(
     /** True when the question on screen is the last one in the round. */
     fun isLast(): Boolean = (round?.pending ?: 0) == 0
 
-    fun study(id: String) {
-        appScope.launch { study.prioritise(id) }
-    }
-
-    fun studyAll(ids: Collection<String>) {
-        appScope.launch { study.prioritiseAll(ids) }
+    /** Puts the phrases first among the new cards. A small word gets a card of its own, since the decks have none. */
+    fun add(items: Collection<PhraseItem>) {
+        appScope.launch {
+            study.prioritiseAll(items.filter { it.card }.map { it.id })
+            val small = items.filterNot { it.card }
+            if (small.isEmpty()) return@launch
+            // One at a time, so a second tap finds the first one's card.
+            adding.withLock {
+                readOwn()
+                val words = deck.wordMarker().allGrammarWords().associateBy { it.id }
+                for (item in small) {
+                    if (item.id in _own.value) continue
+                    addGrammarWord(words[item.id] ?: continue, deck, study)
+                    _own.update { it + item.id }
+                }
+            }
+        }
     }
 }
 
@@ -390,7 +423,13 @@ class PhraseViewModel(
  * with the score and the phrases missed. Opened from Today, under Conjugation.
  */
 @Composable
-fun PhraseScreen(kind: PhraseKind, onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, focus: Set<String> = emptySet()) {
+fun PhraseScreen(
+    kind: PhraseKind,
+    onBack: () -> Unit,
+    onOpenEntry: (String) -> Unit = {},
+    onOpenGrammar: (String) -> Unit = {},
+    focus: Set<String> = emptySet(),
+) {
     val container = appContainer()
     val vm = appViewModel(key = "phrases-${kind.name}") {
         PhraseViewModel(kind, it.activityProgress, it.deck, it.deckReady, it.phraseSetup, it.scope, it.study)
@@ -400,6 +439,7 @@ fun PhraseScreen(kind: PhraseKind, onBack: () -> Unit, onOpenEntry: (String) -> 
     val asked by vm.asked.collectAsStateWithLifecycle()
     val results by vm.results.collectAsStateWithLifecycle()
     LaunchedEffect(settings?.region, settings?.startLevel) { settings?.let { vm.load(it) } }
+    val open: (PhraseItem) -> Unit = { if (it.card) onOpenEntry(it.id) else onOpenGrammar(it.term) }
     // Opened from a lesson's "Practise it": one round with the lesson's own phrases first, once.
     val items by vm.items.collectAsStateWithLifecycle()
     var focusUsed by rememberSaveable { mutableStateOf(false) }
@@ -431,8 +471,8 @@ fun PhraseScreen(kind: PhraseKind, onBack: () -> Unit, onOpenEntry: (String) -> 
         CentredColumn(padding, Modifier.imePadding(), overview = if (asking) { { QuestionStatus(vm) } } else null) {
             when {
                 !started -> Setup(vm, kind)
-                results != null -> Results(vm, results!!, s, onOpenEntry, onDone = vm::stop)
-                else -> Question(vm, s, onOpenEntry)
+                results != null -> Results(vm, results!!, s, open, onDone = vm::stop)
+                else -> Question(vm, s, open)
             }
         }
     }
@@ -630,7 +670,7 @@ private fun QuestionStatus(vm: PhraseViewModel) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Question(vm: PhraseViewModel, settings: Settings, onOpenEntry: (String) -> Unit) {
+private fun Question(vm: PhraseViewModel, settings: Settings, onOpen: (PhraseItem) -> Unit) {
     val container = appContainer()
     val asked by vm.asked.collectAsStateWithLifecycle()
     val answer by vm.answer.collectAsStateWithLifecycle()
@@ -638,6 +678,7 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpenEntry: (Stri
     val position by vm.position.collectAsStateWithLifecycle()
     val size by vm.size.collectAsStateWithLifecycle()
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
+    val own by vm.own.collectAsStateWithLifecycle()
     val feedback = rememberHaptics(settings.haptics)
     val current = asked ?: return
     val q = current.question
@@ -671,18 +712,14 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpenEntry: (Stri
         feedback = {
             answer?.let { a ->
                 val item = q.item
-                val queued = item.id in inQueue
+                val added = item.id in inQueue || item.id in own
                 Feedback(
                     q, a,
                     firstTry = current.firstTry,
                     onListen = { speak(item.term) },
-                    links = listOfNotNull(
-                        if (!a.right && q.typed && a.given.isNotBlank()) AnswerLink(stringResource(Res.string.conj_count_right), onClick = vm::overrule) else null,
-                        if (item.card) {
-                            AnswerLink(if (queued) stringResource(Res.string.gender_in_fsrs) else stringResource(Res.string.conj_study_verb, fr(item.term)), done = queued) { vm.study(item.id) }
-                        } else null,
-                        if (item.card) AnswerLink(stringResource(Res.string.action_open_entry)) { onOpenEntry(item.id) } else null,
-                    ),
+                    countRight = if (!a.right && q.typed && a.given.isNotBlank()) AnswerLink(stringResource(Res.string.conj_count_right), onClick = vm::overrule) else null,
+                    add = AnswerLink(stringResource(if (added) Res.string.gender_in_fsrs else Res.string.word_add), done = added) { vm.add(listOf(item)) },
+                    open = AnswerLink(stringResource(Res.string.action_open_entry)) { onOpen(item) },
                     next = stringResource(if (vm.isLast()) Res.string.phrase_see_results else Res.string.action_next),
                     onNext = vm::next,
                 )
@@ -812,7 +849,9 @@ private fun Feedback(
     answer: PhraseAnswer,
     firstTry: Boolean,
     onListen: () -> Unit,
-    links: List<AnswerLink>,
+    countRight: AnswerLink?,
+    add: AnswerLink,
+    open: AnswerLink,
     next: String,
     onNext: () -> Unit,
 ) {
@@ -820,8 +859,8 @@ private fun Feedback(
     val exampleStyle = ExampleStyle.copy(fontFamily = LocalCardFont.current)
     val others = q.choices.filter { it !in q.right && it in q.glosses }
     val (picked, rest) = others.partition { it == answer.given }
-    var open by rememberSaveable { mutableStateOf(false) }
-    val showOthers = if (rest.isNotEmpty() && !open) AnswerLink(stringResource(Res.string.phrase_other_choices)) { open = true } else null
+    var othersShown by rememberSaveable { mutableStateOf(false) }
+    val showOthers = if (rest.isNotEmpty() && !othersShown) AnswerLink(stringResource(Res.string.phrase_other_choices)) { othersShown = true } else null
     AnswerPanel(
         good = good,
         onNext = onNext,
@@ -835,7 +874,7 @@ private fun Feedback(
         ),
         next = next,
         onListen = onListen,
-        links = listOfNotNull(showOthers) + links,
+        links = listOfNotNull(countRight, add, showOthers, open),
     ) {
         if (!good && q.typed && answer.given.isNotBlank()) {
             Text(stringResource(Res.string.mistakes_you_answered, fr(answer.given)), style = MaterialTheme.typography.bodySmall)
@@ -859,11 +898,10 @@ private fun Feedback(
                 Text(en(ex.en), style = MaterialTheme.typography.bodySmall)
             }
         }
-        if (open) {
+        if (othersShown) {
             Text(stringResource(Res.string.phrase_other_choices), style = MaterialTheme.typography.labelLarge)
             rest.forEach { ChoiceGloss(q, it) }
         }
-        if (!q.item.card) Text(stringResource(Res.string.phrase_no_card), style = MaterialTheme.typography.bodySmall)
         if (!good && firstTry) Text(stringResource(Res.string.phrase_comes_back), style = MaterialTheme.typography.bodySmall)
     }
 }
@@ -881,9 +919,10 @@ private fun ChoiceGloss(q: PhraseQuestion, choice: String) {
 }
 
 @Composable
-private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Settings, onOpenEntry: (String) -> Unit, onDone: () -> Unit) {
+private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Settings, onOpen: (PhraseItem) -> Unit, onDone: () -> Unit) {
     val container = appContainer()
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
+    val own by vm.own.collectAsStateWithLifecycle()
     val round by vm.rounds.collectAsStateWithLifecycle()
     var announced by rememberSaveable(round) { mutableStateOf(false) }
     LaunchedEffect(results) {
@@ -915,27 +954,37 @@ private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Setti
         ReviewList(
             stringResource(Res.string.gender_to_review),
             results.missed.map { item ->
-                val queued = item.id in inQueue
+                val added = item.id in inQueue || item.id in own
                 ReviewItem(
                     AnnotatedString(fr(item.term)), en(item.meaning),
-                    onOpen = if (item.card) { { onOpenEntry(item.id) } } else null,
-                    end = if (item.card) { { StudyButton(queued) { vm.study(item.id) } } } else null,
+                    onOpen = { onOpen(item) },
+                    end = { AddButton(added) { vm.add(listOf(item)) } },
                 )
             },
         )
-        val cards = results.missed.filter { it.card && it.id !in inQueue }
-        if (cards.size > 1) {
-            FilledTonalButton(onClick = { vm.studyAll(cards.map { it.id }) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        val toAdd = results.missed.filter { it.id !in inQueue && it.id !in own }
+        if (toAdd.size > 1) {
+            FilledTonalButton(onClick = { vm.add(toAdd) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(Res.string.phrase_study_all))
             }
         }
     }
 }
 
-/** Puts a missed phrase in the study queue, or says that it is there. */
+/** Adds a missed phrase to the learner's cards, or says that it is there. */
 @Composable
-private fun StudyButton(queued: Boolean, onStudy: () -> Unit) {
-    FilledTonalButton(onClick = onStudy, shapes = pressShapes(), enabled = !queued, modifier = Modifier.heightIn(min = 48.dp).widthIn(max = 160.dp)) {
-        Text(stringResource(if (queued) Res.string.gender_in_fsrs else Res.string.phrase_study), textAlign = TextAlign.Center)
+private fun AddButton(added: Boolean, onAdd: () -> Unit) {
+    FilledTonalButton(
+        onClick = onAdd,
+        shapes = pressShapes(),
+        enabled = !added,
+        // Nothing left to press, so it reads as a note.
+        colors = ButtonDefaults.filledTonalButtonColors(
+            disabledContainerColor = Color.Transparent,
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        ),
+        modifier = Modifier.heightIn(min = 48.dp).widthIn(max = 160.dp),
+    ) {
+        Text(stringResource(if (added) Res.string.gender_in_fsrs else Res.string.gender_add_to_fsrs), textAlign = TextAlign.Center)
     }
 }

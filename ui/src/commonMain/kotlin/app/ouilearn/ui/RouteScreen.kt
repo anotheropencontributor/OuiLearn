@@ -22,6 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.StudyMode
@@ -227,6 +228,17 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         nav.showTab(TAB_LEARN)
     }
     fun openActivity(kind: RoutineKind) = kind.activity.place.let { if (it is LearnSection) showLearn(it) else nav.open(it) }
+    fun openStep(step: RoutineStep) {
+        val of = step.of
+        when {
+            of == null -> openActivity(step.kind)
+            step.kind == RoutineKind.Conjugation -> nav.open(ConjugationRoute(of))
+            step.kind == RoutineKind.Topic -> nav.open(StudyRoute(of))
+            step.kind == RoutineKind.NamedLesson -> nav.open(LessonRoute(of))
+            step.kind == RoutineKind.NamedText -> nav.open(ReadingRoute(of))
+            else -> openActivity(step.kind)
+        }
+    }
     LaunchedEffect(route) {
         // Today offers to finish this one. Going back to a finished lesson, or looking up a rule, doesn't take its place.
         if (route is LessonRoute && !route.lookedAt && route.id !in container.lessonProgress.finished()) container.lastActivity.record(ActivityKind.Lesson, route.id)

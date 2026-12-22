@@ -224,6 +224,19 @@ data class Routine(
     fun isRoutineDay(isoDay: Int): Boolean =
         if (items.isEmpty()) isoDay in days else items.any { !it.kind.named && isoDay in (it.days ?: days) }
 
+    /** Nothing but the reviews, as every routine starts. Its days are those the daily goal was met, so it has no streak of its own. */
+    val onlyFlashcards: Boolean get() = items.all { it.kind == RoutineKind.Reviews }
+
+    /** Nothing but reviews and new words, which **Study** on Today covers. */
+    val coveredByStudy: Boolean get() = items.all { it.kind.linked }
+
+    /** The kinds of step it can still take, for a list to add from. None once it is full. */
+    val addable: List<RoutineKind>
+        get() = if (items.size >= MAX_ITEMS) emptyList() else RoutineKind.entries.filter { kind -> !kind.needsOf && items.none { it.step == RoutineStep(kind) } }
+
+    /** The same routine with a step of [kind] at its end, asking for the usual amount. */
+    fun plus(kind: RoutineKind): Routine = if (kind in addable) copy(items = items + RoutineItem(kind)) else this
+
     /** Whether this asks for the same as [other] on the same days, whatever its goals, reminders, and name. */
     fun asksTheSameAs(other: Routine): Boolean {
         // The amounts of reviews and new words are study settings, not the routine's.

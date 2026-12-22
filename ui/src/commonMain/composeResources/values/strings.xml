@@ -2017,7 +2017,8 @@
     <string name="routine_days">Days</string>
     <string name="routine_days_hint">On other days the routine rests, and your routine streak carries on.</string>
     <string name="routine_items">Every routine day</string>
-    <string name="routine_add_item">Add to routine</string>
+    <string name="routine_add_step">Add a step</string>
+    <string name="routine_step_cards">Flashcards</string>
     <string name="routine_add_goal">Add a goal</string>
     <string name="routine_remove">Remove %1$s</string>
     <string name="routine_linked_hint">Flashcard reviews and new words are the same numbers as your daily goal and new cards per day.</string>

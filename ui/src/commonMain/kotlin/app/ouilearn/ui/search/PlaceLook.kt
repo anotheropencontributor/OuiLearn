@@ -28,7 +28,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.QuestionAnswer
-import androidx.compose.material.icons.outlined.Repeat
+import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Share
@@ -139,7 +139,7 @@ val SearchPlace.look: PlaceLook
         SearchPlace.Calendar ->
             PlaceLook(Icons.Outlined.CalendarMonth, Res.string.progress_history, null, ProgressPartRoute(ProgressPart.History.name))
         SearchPlace.Share -> PlaceLook(Icons.Outlined.Share, Res.string.share_title, null, ShareProgressRoute)
-        SearchPlace.Routine -> PlaceLook(Icons.Outlined.Repeat, Res.string.routine_screen_title, null, RoutineRoute)
+        SearchPlace.Routine -> PlaceLook(Icons.Outlined.EventRepeat, Res.string.routine_screen_title, null, RoutineRoute)
         SearchPlace.Settings -> PlaceLook(Icons.Outlined.Settings, Res.string.nav_settings, null, TAB_SETTINGS)
         SearchPlace.About -> PlaceLook(Icons.Outlined.Info, Res.string.about_title, null, AboutRoute)
     }

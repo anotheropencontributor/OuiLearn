@@ -2058,7 +2058,8 @@
     <string name="routine_days">Jours</string>
     <string name="routine_days_hint">Les autres jours, la routine se repose, et votre série de routine continue.</string>
     <string name="routine_items">Chaque jour de routine</string>
-    <string name="routine_add_item">Ajouter à la routine</string>
+    <string name="routine_add_step">Ajouter une étape</string>
+    <string name="routine_step_cards">Cartes</string>
     <string name="routine_add_goal">Ajouter un objectif</string>
     <string name="routine_remove">Retirer «\u00a0%1$s\u00a0»</string>
     <string name="routine_linked_hint">Les révisions de cartes et les nouveaux mots suivent votre objectif quotidien et vos nouvelles cartes par jour.</string>

@@ -276,4 +276,24 @@ class RoutineTest {
         assertTrue(p[1].complete)
         assertEquals(1f, p[1].fraction)
     }
+
+    @Test
+    fun stepsToAddLeaveOutTheOnesItHas() {
+        val start = Routine()
+        assertTrue(start.onlyFlashcards)
+        assertFalse(RoutineKind.Reviews in start.addable)
+        assertTrue(start.addable.none { it.needsOf })
+        val more = start.plus(RoutineKind.Conjugation)
+        assertEquals(listOf(RoutineKind.Reviews, RoutineKind.Conjugation), more.items.map { it.kind })
+        assertFalse(more.onlyFlashcards)
+        assertFalse(more.coveredByStudy)
+        assertEquals(more, more.plus(RoutineKind.Conjugation))
+        // One tense in the routine still leaves the whole trainer to add.
+        val tense = Routine(items = listOf(RoutineItem(RoutineKind.Conjugation, of = "present")))
+        assertTrue(RoutineKind.Conjugation in tense.addable)
+        assertTrue(start.plus(RoutineKind.NewWords).coveredByStudy)
+        val full = Routine(items = List(Routine.MAX_ITEMS) { RoutineItem(RoutineKind.NamedText, of = "text-$it") })
+        assertTrue(full.addable.isEmpty())
+        assertEquals(full, full.plus(RoutineKind.Reviews))
+    }
 }

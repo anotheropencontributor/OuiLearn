@@ -64,7 +64,6 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
-import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.Settings
@@ -92,7 +91,7 @@ import app.ouilearn.ui.res.action_increase
 import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.reminder_permission_denied
 import app.ouilearn.ui.res.routine_add_goal
-import app.ouilearn.ui.res.routine_add_item
+import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_confetti
 import app.ouilearn.ui.res.routine_days
 import app.ouilearn.ui.res.routine_days_hint
@@ -225,10 +224,9 @@ fun RoutineScreen(onBack: () -> Unit) {
                         onRemove = { vm.routine { r -> r.copy(items = r.items.filterNot { it.step == item.step }) } },
                     )
                 }
-                val missing = RoutineKind.entries.filter { kind -> !kind.needsOf && routine.items.none { it.step == RoutineStep(kind) } }
-                if (missing.isNotEmpty() && routine.items.size < Routine.MAX_ITEMS) {
-                    AddMenu(stringResource(Res.string.routine_add_item), missing.map { it to kindLabel(it) }) { kind ->
-                        vm.routine { r -> r.copy(items = r.items + RoutineItem(kind)) }
+                if (routine.addable.isNotEmpty()) {
+                    AddButton(stringResource(Res.string.routine_add_step)) { open, close ->
+                        AddStepMenu(routine, open, close) { kind -> vm.routine { it.plus(kind) } }
                     }
                 }
                 if (routine.items.any { it.kind.linked }) Hint(stringResource(Res.string.routine_linked_hint))
@@ -246,8 +244,15 @@ fun RoutineScreen(onBack: () -> Unit) {
                 }
                 val freeGoals = GoalKind.entries.filter { kind -> kind.offered && routine.goals.none { it.kind == kind } }
                 if (freeGoals.isNotEmpty() && routine.goals.size < Routine.MAX_GOALS) {
-                    AddMenu(stringResource(Res.string.routine_add_goal), freeGoals.map { it to goalLabel(it) }) { kind ->
-                        vm.routine { r -> r.copy(goals = r.goals + LongGoal(kind)) }
+                    AddButton(stringResource(Res.string.routine_add_goal)) { open, close ->
+                        DropdownMenu(expanded = open, onDismissRequest = close) {
+                            freeGoals.forEach { kind ->
+                                DropdownMenuItem(text = { Text(goalLabel(kind)) }, onClick = {
+                                    close()
+                                    vm.routine { r -> r.copy(goals = r.goals + LongGoal(kind)) }
+                                })
+                            }
+                        }
                     }
                 }
 
@@ -359,21 +364,15 @@ private fun StepperRow(label: String, value: Int, steps: Steps, onChange: (Int) 
     }
 }
 
+/** A button that opens a [menu] of what can be added. */
 @Composable
-private fun <T> AddMenu(label: String, options: List<Pair<T, String>>, onPick: (T) -> Unit) {
+private fun AddButton(label: String, menu: @Composable (open: Boolean, close: () -> Unit) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         OutlinedButton(onClick = { open = true }, shapes = pressShapes()) {
             Icon(Icons.Outlined.Add, contentDescription = null)
             Text(label, Modifier.padding(start = 8.dp))
         }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            options.forEach { (value, text) ->
-                DropdownMenuItem(text = { Text(text) }, onClick = {
-                    open = false
-                    onPick(value)
-                })
-            }
-        }
+        menu(open) { open = false }
     }
 }

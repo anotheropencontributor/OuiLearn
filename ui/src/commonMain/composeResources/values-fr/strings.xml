@@ -2217,6 +2217,7 @@
     <string name="routine_paste_body">Copiez tout le message que vous avez reçu, puis collez-le ici.</string>
     <string name="routine_paste_field">Le message</string>
     <string name="routine_paste_button">Coller</string>
+    <string name="routine_paste_empty">Il n’y a pas de texte à coller. Copiez d’abord le message.</string>
     <string name="routine_paste_show">Voir la routine</string>
     <string name="routine_code_none">Il n’y a pas de routine dans ce texte. Copiez tout le message, jusqu’à «\u00a0:end\u00a0».</string>
     <string name="routine_code_damaged">Il manque une partie de la routine. Copiez de nouveau tout le message, jusqu’à «\u00a0:end\u00a0».</string>

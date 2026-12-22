@@ -2165,6 +2165,7 @@
     <string name="routine_paste_body">Copy the whole message you were sent, then paste it here.</string>
     <string name="routine_paste_field">The message</string>
     <string name="routine_paste_button">Paste</string>
+    <string name="routine_paste_empty">There’s no text to paste. Copy the message first.</string>
     <string name="routine_paste_show">Show the routine</string>
     <string name="routine_code_none">There’s no routine in this text. Copy the whole message, down to “:end”.</string>
     <string name="routine_code_damaged">Part of the routine is missing. Copy the whole message again, down to “:end”.</string>

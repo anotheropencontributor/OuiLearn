@@ -49,6 +49,7 @@ class TypedNounTest {
             assertTrue(TypedNoun.read(typed).article, typed)
         }
         assertEquals("arbre", TypedNoun.read("l’arbre").word)
+        assertEquals(listOf("pain", "farine", "eau"), listOf("du pain", "de la farine", "de l'eau").map { TypedNoun.read(it).word })
         assertEquals(Gender.FemininePlural, TypedNoun.read("des lunettes").keeps(Gender.Feminine))
         assertEquals(Gender.Feminine, TypedNoun.read("une maison").keeps(Gender.Feminine))
     }
@@ -56,7 +57,7 @@ class TypedNounTest {
     /** « Le long de » and « la plupart » start with an article and are never said with un or une. */
     @Test
     fun aPhraseWithLeIsNotTakenForANoun() {
-        for (typed in listOf("le long de", "la plupart", "le mien", "la goutte d'eau qui fait déborder le vase", "le", "un", "maison", "lent", "unique")) {
+        for (typed in listOf("le long de", "la plupart", "le mien", "la goutte d'eau qui fait déborder le vase", "le plus", "un peu", "un par un", "une fois que", "du coup", "le", "un", "maison", "lent", "unique")) {
             assertNull(TypedNoun.read(typed).gender, typed)
         }
     }
@@ -64,7 +65,7 @@ class TypedNounTest {
     /** Whatever is typed, the card then shows the article once. */
     @Test
     fun theCardShowsOneArticle() {
-        for ((typed, shown) in listOf("une maison" to "une maison", "la maison" to "une maison", "un peu" to "un peu", "la Loire" to "la Loire")) {
+        for ((typed, shown) in listOf("une maison" to "une maison", "la maison" to "une maison", "un jardin" to "un jardin", "la Loire" to "la Loire")) {
             val noun = TypedNoun.read(typed)
             val card = Entry(id = "", type = EntryType.Word, level = Level.A1, term = noun.word, en = emptyList(), gender = noun.keeps(noun.gender))
             assertEquals(shown, Articles.withArticle(card), typed)
@@ -77,6 +78,7 @@ class TypedNounTest {
         assertTrue(TypedNoun.mayBe("chemin de fer", "railway"))
         assertTrue(TypedNoun.mayBe("le dîner", "to dine"))
         assertFalse(TypedNoun.mayBe("manger", "to eat"))
+        for (typed in listOf("la plupart", "les miens", "Le mieux")) assertFalse(TypedNoun.mayBe(typed, ""), typed)
         assertFalse(TypedNoun.mayBe(" ", "house"))
         assertFalse(TypedNoun.mayBe("il ne faut pas vendre la peau de l'ours", "don't count your chickens"))
     }

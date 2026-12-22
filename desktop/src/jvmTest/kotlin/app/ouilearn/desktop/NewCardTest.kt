@@ -25,13 +25,18 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Register
+import app.ouilearn.core.srs.Rating
 import app.ouilearn.ui.AppLanguage
 import java.nio.file.Files
 import java.util.Locale
@@ -89,6 +94,65 @@ class NewCardTest {
             waitUntil(timeoutMillis = 30_000) { own(app).isNotEmpty() }
             assertEquals("abat-jour" to Gender.Masculine, own(app).single().let { it.term to it.gender })
         }
+    }
+
+    /** What was read from an article goes with it: « des » makes no plural of the word typed after it. */
+    @Test
+    fun anotherWordStartsAfresh() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Add a card")
+            type("French", "des lunettes")
+            click("Feminine")
+            waitFor("On the card: des lunettes")
+            onNode(hasSetTextAction() and hasText("French")).performTextReplacement("maison")
+            waitFor("On the card: une maison")
+            click("Both")
+            waitFor("On the card: maison")
+            onNode(hasSetTextAction() and hasText("French")).performTextReplacement("la plupart")
+            click("Both")
+            waitUntil(timeoutMillis = 30_000) { !shows("If it’s a noun, its gender") }
+            type("English", "most")
+            click("Save")
+            waitUntil(timeoutMillis = 30_000) { own(app).isNotEmpty() }
+            assertEquals("la plupart" to null, own(app).single().let { it.term to it.gender })
+        }
+    }
+
+    /** Only what was typed changes: not what the form doesn't show, nor how far the learner is with the card. */
+    @Test
+    fun anEditKeepsTheRestOfTheCard() = withApp { app ->
+        val before = Entry(
+            id = "user-old", type = EntryType.Word, level = Level.B2, term = "bésicles", en = listOf("spectacles"), gender = Gender.FemininePlural, pos = "nom",
+            register = Register.Literary, region = Region.France, examples = listOf(Example("Où sont mes bésicles ?", "Where are my spectacles?"), Example("Il ôta ses bésicles.", "He took off his spectacles.")),
+            synonyms = listOf(Alternative("lunettes")), notes = "Old word", tags = listOf("custom", "mine"),
+        )
+        val progress = runBlocking {
+            val settings = app.container.settings.current()
+            app.container.deck.own.save(before)
+            app.container.study.prioritise(before.id)
+            val card = app.container.study.buildQueue(settings).first { it.entryId == before.id }
+            app.container.study.grade(card, Rating.Easy, settings, 5_000)
+            app.container.study.cards(before.id)
+        }
+        assertTrue(progress.any { it.reps > 0 })
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Search words, lessons, and texts")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+            onAllNodes(hasSetTextAction()).onFirst().performTextInput("bésicles")
+            val hit = hasText("spectacles", substring = true) and hasClickAction() and !hasSetTextAction()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hit).fetchSemanticsNodes().isNotEmpty() }
+            onAllNodes(hit).onFirst().performClick()
+            click("Edit")
+            waitFor("On the card: des bésicles")
+            onNode(hasSetTextAction() and hasText("English")).performTextReplacement("glasses")
+            click("Save")
+            waitUntil(timeoutMillis = 30_000) { own(app).single().en == listOf("glasses") }
+        }
+        assertEquals(before.copy(en = listOf("glasses")), own(app).single())
+        assertEquals(progress, runBlocking { app.container.study.cards(before.id) })
     }
 
     @Test

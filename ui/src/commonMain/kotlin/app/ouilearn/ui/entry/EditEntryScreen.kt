@@ -146,6 +146,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
     // Masculine, feminine, or both. « Des » or « les » in front of the noun makes it plural.
     var gender by rememberSaveable { mutableStateOf<Gender?>(null) }
     var plural by rememberSaveable { mutableStateOf(false) }
+    var pluralBefore by rememberSaveable { mutableStateOf(false) }
     // The gender was read from un or une, so it goes again with the article.
     var genderRead by rememberSaveable { mutableStateOf(false) }
     var level by rememberSaveable { mutableStateOf(Level.A1) }
@@ -167,7 +168,8 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
         val before = TypedNoun.read(term)
         val now = TypedNoun.read(typed)
         term = typed
-        if (now.article) plural = now.plural
+        // The plural goes again with the article too, unless the card had it before.
+        if (now.article) plural = now.plural else if (before.article) plural = pluralBefore
         if (now.gender == before.gender) return
         if (now.gender != null) {
             gender = now.gender
@@ -186,6 +188,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                     english = e.en.joinToString("; ")
                     type = e.type
                     plural = e.gender == Gender.MasculinePlural || e.gender == Gender.FemininePlural
+                    pluralBefore = plural
                     gender = when (e.gender) {
                         Gender.MasculinePlural -> Gender.Masculine
                         Gender.FemininePlural -> Gender.Feminine
@@ -261,9 +264,11 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                         val savedId = withContext(NonCancellable) {
                             container.deck.own.save(entry).also { if (original == null) container.study.prioritise(it) }
                         }
+                        // Still saving as far as the button goes: a tap while the page slides away would add the card again.
                         onDone(savedId)
-                    } finally {
+                    } catch (e: Throwable) {
                         saving = false
+                        throw e
                     }
                 }
             }
@@ -334,7 +339,9 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                             // A second tap takes it back, for a word that isn't a noun.
                             ChoiceChip(gender == g, { gender = g.takeIf { gender != g }; genderRead = false }, { Text(stringResource(name)) })
                         }
-                        val shown = if (gender == null) null else Articles.withArticle(filledIn(Entry(id = "", type = type, level = level, term = "", en = emptyList())))
+                        // With both genders the card shows the word alone.
+                        val shown = filledIn(Entry(id = "", type = type, level = level, term = "", en = emptyList()))
+                            .takeIf { it.gender != null && it.term.isNotEmpty() }?.let { Articles.withArticle(it) ?: it.term }
                         Text(
                             if (shown == null) stringResource(Res.string.edit_gender_help) else stringResource(Res.string.edit_gender_shown, fr(shown)),
                             Modifier.fillMaxWidth().padding(top = Spacing.xs),

@@ -447,7 +447,7 @@ The screens use the `Speaker` interface. The app's `AndroidSpeaker` is Android t
 
 ### Reminders
 
-Code: `reminders/Reminders.kt`.
+Code: `data/ReminderSchedule.kt`, `reminders/Reminders.kt` in the app.
 
 One periodic WorkManager job for each reminder time, up to five.
 
@@ -469,7 +469,7 @@ Code: `Launch.kt` in the app and in `ui`, `Shortcuts.kt` in the app.
 
 ### Widget
 
-Code: `widget/TodayWidget.kt`.
+Code: `widget/TodayWidget.kt` in the app.
 
 A plain `RemoteViews` widget, so no extra library.
 

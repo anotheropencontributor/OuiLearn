@@ -185,8 +185,8 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 
 | When you | Then |
 | --- | --- |
-| Save something the learner did | Go through `saver.save`, so a full disk can't lose it. The block may run twice |
-| Change entries in the database | Call `KeptLists.clear()` after the save, or lists worked out from them stay old |
+| Save something the learner did | Go through `saver.save`, which keeps a change that a full disk refuses and tries it again. The block may run twice |
+| Change entries in the database | Call `KeptLists.clear()` after the save (`DeckRepository.invalidateCaches()` from outside its parts), or lists worked out from them stay old |
 | Add a setting | Give it one line in `StoredSettings.kt`. Its key never changes |
 | Count cards, or read them for a session | Pass a `StudyScope`, so the number shown is the number studied |
 | Add a kind of practice | Add a `RoutineKind` with its line in `activity`, and in `activityOf` what **Continue** on Today opens |

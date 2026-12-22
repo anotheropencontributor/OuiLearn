@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -50,6 +51,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.SharedRoutine
@@ -77,6 +79,7 @@ import app.ouilearn.ui.res.routine_again_text
 import app.ouilearn.ui.res.routine_code_damaged
 import app.ouilearn.ui.res.routine_code_newer
 import app.ouilearn.ui.res.routine_code_none
+import app.ouilearn.ui.res.routine_full
 import app.ouilearn.ui.res.routine_get_note
 import app.ouilearn.ui.res.routine_get_off
 import app.ouilearn.ui.res.routine_kept
@@ -117,7 +120,7 @@ fun RoutineGetScreen(code: String?, onBack: () -> Unit, onDone: () -> Unit) {
     PasteScreen(
         text,
         onText = {
-            text = it
+            text = kept(it)
             asked = null
         },
         problem = when (read) {
@@ -126,10 +129,15 @@ fun RoutineGetScreen(code: String?, onBack: () -> Unit, onDone: () -> Unit) {
             SharedRoutine.Newer -> Res.string.routine_code_newer
             else -> null
         },
-        onShow = { asked = it },
+        onShow = { asked = kept(it) },
         onBack = onBack,
     )
 }
+
+/** The page saves what is typed on it, and Android closes an app that saves too much. Of a very long text only the code is kept. */
+private fun kept(text: String): String = if (text.length <= LONGEST) text else RoutineCode.find(text) ?: text.take(LONGEST)
+
+private const val LONGEST = 20_000
 
 @Composable
 private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringResource?, onShow: (String) -> Unit, onBack: () -> Unit) {
@@ -209,19 +217,22 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
                     Column(Modifier.bleed(PLACE_INSET)) {
                         plan.items.forEachIndexed { i, item ->
                             if (i > 0) PlaceDivider()
+                            val title = stepName(item.step, named.mapValues { it.value.title }).title
                             StepLine(
                                 item.kind.stepIcon,
-                                stepName(item.step, named.mapValues { it.value.title }).title,
+                                title,
                                 stepDetail(item, named, mine = false, done = item.step in finished),
                                 days = item.days?.takeIf { !item.kind.named }?.let { stepDays(it) },
                             )
                             if (item.step in finished && !same) {
                                 val on = item.step in repeats
+                                val label = stringResource(if (item.kind == RoutineKind.NamedLesson) Res.string.routine_again_lesson else Res.string.routine_again_text)
                                 ChoiceChip(
                                     selected = on,
                                     onClick = { again = if (on) again - item.step.key else again + item.step.key },
-                                    label = { Text(stringResource(if (item.kind == RoutineKind.NamedLesson) Res.string.routine_again_lesson else Res.string.routine_again_text)) },
-                                    modifier = Modifier.padding(start = PLACE_INSET + 36.dp, bottom = Spacing.s),
+                                    label = { Text(label) },
+                                    // Several can stand on the page, so a screen reader hears which one this is.
+                                    modifier = Modifier.padding(start = PLACE_INSET + 36.dp, bottom = Spacing.s).semantics { contentDescription = "$label, $title" },
                                     tick = true,
                                 )
                             }
@@ -256,7 +267,7 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
                             modifier = Modifier.heightIn(min = 48.dp),
                         ) { Text(stringResource(Res.string.routine_use)) }
                     }
-                    if (new > room && room > 0) Quiet(pluralStringResource(Res.plurals.routine_room, room, room))
+                    if (new > room) Quiet(if (room > 0) pluralStringResource(Res.plurals.routine_room, room, room) else stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
                     Quiet(stringResource(Res.string.routine_kept))
                 }
             }

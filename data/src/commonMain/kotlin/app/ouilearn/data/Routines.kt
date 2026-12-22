@@ -32,11 +32,24 @@ class Routines(private val settings: SettingsRepository, private val activity: A
         return before
     }
 
-    /** Puts the steps of [plan] that the routine doesn't have after its own. Returns the settings before, for [undo]. */
+    /** Goes back to [saved], one of the routines kept, as it was left. Returns the settings before, for [undo]. */
+    suspend fun goBack(saved: Routine): Settings {
+        val before = settings.current()
+        settings.update { it.usingRoutine(saved) }
+        return before
+    }
+
+    /**
+     * Puts the steps of [plan] that the routine doesn't have after its own. A lesson or text in [again]
+     * that it has already is asked for once more too. Returns the settings before, for [undo].
+     */
     suspend fun add(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings {
         val before = settings.current()
         val new = plan.asking(again)
-        settings.update { it.copy(routine = it.routine.plusSteps(new).copy(enabled = true)) }
+        settings.update { s ->
+            val all = s.routine.plusSteps(new)
+            s.copy(routine = all.copy(enabled = true, items = all.items.map { if (it.step in again) it.copy(again = true) else it }))
+        }
         return before
     }
 
@@ -64,6 +77,7 @@ class Routines(private val settings: SettingsRepository, private val activity: A
 
 /** These settings with [plan] as the routine and the one before it kept. Saving this twice changes nothing more. */
 internal fun Settings.usingRoutine(plan: Routine): Settings {
-    if (routine.enabled && routine.samePlanAs(plan)) return copy(routine = routine.using(plan))
-    return copy(routine = routine.using(plan), savedRoutines = listOf(routine.plan()))
+    // The same one, turned on again, or one with no steps is nothing to go back to.
+    val keep = routine.items.isNotEmpty() && !routine.samePlanAs(plan)
+    return copy(routine = routine.using(plan), savedRoutines = if (keep) listOf(routine.plan()) else savedRoutines)
 }

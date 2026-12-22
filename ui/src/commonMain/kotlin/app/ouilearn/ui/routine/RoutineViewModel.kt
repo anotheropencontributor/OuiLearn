@@ -34,6 +34,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.routine_added
 import app.ouilearn.ui.res.routine_step_removed
 import app.ouilearn.ui.res.routine_used
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -46,6 +47,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** The routine's pages: they show [settings] and change them, each change saved at once. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -131,6 +133,14 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
         }
     }
 
+    /** Back to [saved], the routine before this one. */
+    fun goBack(saved: Routine, notes: OpenNotes?) {
+        data.scope.launch {
+            val before = data.routines.goBack(saved)
+            notes?.say(Res.string.routine_used) { data.routines.undo(before) }
+        }
+    }
+
     fun addAll(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?) {
         data.scope.launch {
             val before = data.routines.add(plan, again)
@@ -143,7 +153,7 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
     }
 
     /** What [text] holds, with its steps under their current IDs. */
-    suspend fun read(text: String): SharedRoutine = when (val read = RoutineCode.read(text)) {
+    suspend fun read(text: String): SharedRoutine = when (val read = withContext(Dispatchers.Default) { RoutineCode.read(text) }) {
         is SharedRoutine.Read -> read.copy(routine = read.routine.withCurrentIds(data.content.idChanges()))
         else -> read
     }

@@ -194,6 +194,26 @@ class RoutinePagesTest {
     }
 
     @Test
+    fun aLessonDoneBeforeIsNamedByItsChipAndAFullRoutineSaysSo() = withApp { app ->
+        app.container.lessonProgress.record("a2-train", LessonScore(10, 10))
+        val tenses = VerbTense.entries.take(Routine.MAX_ITEMS).map { RoutineItem(RoutineKind.Conjugation, 5, it.name) }
+        val full = Routine(name = "Full", items = (tenses + RoutineKind.entries.filterNot { it.needsOf }.map { RoutineItem(it) }).take(Routine.MAX_ITEMS))
+        app.uses(full)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(trip)), onLaunchHandled = {}) }
+            click("Do it again, Take the train")
+            waitFor("A routine has room for 12 steps. Remove one to add another.")
+            assertTrue(!shows("Add to mine"))
+            click("Use this routine")
+            waitUntil { app.routine.items.any { it.again } }
+            waitFor("Show my routine")
+            click("Change")
+            click("Rename")
+            waitFor("Name of the routine")
+        }
+    }
+
+    @Test
     fun whatIsLeftOutIsSaidAndTheSameRoutineOffersNothing() = withApp { app ->
         val more = trip.copy(items = trip.items + RoutineItem(RoutineKind.NamedText, 1, "a-text-of-later"))
         runDesktopComposeUiTest(width = 412, height = 1600) {

@@ -18,6 +18,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.measureTime
 
 class RoutineCodeTest {
     private val weeks = Routine(
@@ -133,6 +135,31 @@ class RoutineCodeTest {
         assertEquals(null, RoutineCode.find("Bonjour !"))
         // Cut short, it is still told apart from no code at all once it is opened.
         assertEquals(SharedRoutine.Damaged, RoutineCode.read(RoutineCode.find("x ${old.dropLast(9)}")!!))
+    }
+
+    /** What another app shares opens by its code alone, so that has to be the one the whole message would give. */
+    @Test
+    fun theCodeAloneSaysTheSameAsTheMessage() {
+        val whole = RoutineCode.write(weeks)
+        val broken = whole.replaceRange(25, 26, if (whole[25] == 'x') "y" else "x")
+        val newer = "OuiLearn-routine:2:abc:end"
+        for (message in listOf(whole, "$broken\n$whole", "$newer $whole", "$newer\n$broken", "$broken\n$newer", whole.dropLast(9), "${whole.take(60)}\n\n$whole")) {
+            assertEquals(RoutineCode.read(message), RoutineCode.read(RoutineCode.find(message)!!), message)
+        }
+    }
+
+    /** A page keeps the code it was opened with, and Android closes an app that keeps too much. */
+    @Test
+    fun aTextMadeUpToBeLongIsNeitherKeptNorReadForLong() {
+        val long = "OuiLearn-routine:1:${"z".repeat(500_000)}"
+        for (text in listOf(long, "$long:end")) {
+            val code = RoutineCode.find(text)!!
+            assertTrue(code.length < 5_000)
+            assertEquals(SharedRoutine.Damaged, RoutineCode.read(code))
+        }
+        val many = "OuiLearn-routine:1:${"z".repeat(3_900)}:end\n".repeat(2_000)
+        val took = measureTime { assertEquals(SharedRoutine.Damaged, RoutineCode.read(many)) }
+        assertTrue(took < 20.seconds, "$took")
     }
 
     @Test

@@ -82,20 +82,31 @@ object RoutineCode {
     /** Whether [text] has a code in it, whole or not. */
     fun isIn(text: String): Boolean = BEGINS.containsMatchIn(plain(text))
 
-    /** The code in [text] alone, for a page to be opened with. */
+    /** The code in [text] that [read] goes by, alone, for a page to be opened with. It is never longer than a code can be. */
     fun find(text: String): String? {
         val plain = plain(text)
-        val match = WHOLE.find(plain) ?: BEGINS.find(plain) ?: return null
-        return START + plain.substring(match.range.first + PLAIN_START.length, if (match.value.endsWith(END)) match.range.last + 1 else minOf(plain.length, match.range.first + MAX_LENGTH))
+        val code = best(plain)?.first ?: BEGINS.find(plain)?.let { plain.substring(it.range.first) } ?: return null
+        return START + code.drop(PLAIN_START.length).take(MAX_LENGTH)
     }
 
     fun read(text: String): SharedRoutine {
         val plain = plain(text)
-        val codes = WHOLE.findAll(plain).toList()
-        if (codes.isEmpty()) return if (BEGINS.containsMatchIn(plain)) SharedRoutine.Damaged else SharedRoutine.None
-        // A thread of messages can have several. The newest is at the top.
-        val read = codes.map { code -> if (code.groupValues[1] == FORM) decode(code.groupValues[2]) else SharedRoutine.Newer }
-        return read.firstOrNull { it is SharedRoutine.Read } ?: read.first()
+        return best(plain)?.second ?: if (BEGINS.containsMatchIn(plain)) SharedRoutine.Damaged else SharedRoutine.None
+    }
+
+    /**
+     * The first code of [plain] that can be read, with what it holds, or the first of all when none can.
+     * A thread of messages can have several, with the newest at the top.
+     */
+    private fun best(plain: String): Pair<String, SharedRoutine>? {
+        val codes = WHOLE.findAll(plain).take(MAX_CODES)
+            .map { code -> code.value to if (code.groupValues[1] == FORM) decode(code.groupValues[2]) else SharedRoutine.Newer }
+        var first: Pair<String, SharedRoutine>? = null
+        for (code in codes) {
+            if (code.second is SharedRoutine.Read) return code
+            if (first == null) first = code
+        }
+        return first
     }
 
     private fun decode(letters: String): SharedRoutine {
@@ -131,6 +142,9 @@ object RoutineCode {
     /** Twelve steps with the longest IDs come to under 1,200. */
     private const val MAX_LENGTH = 4_000
 
+    /** Reading a long code takes a moment, and a text made up to hold thousands mustn't stop the app. */
+    private const val MAX_CODES = 10
+
     /** [START] as [plain] leaves it. */
     private val PLAIN_START = START.replace("-", "")
     private val BEGINS = Regex("$PLAIN_START\\d")
@@ -161,19 +175,21 @@ object RoutineCode {
 
     /** The number with the [digits] of base [from], highest first, in base [to]. */
     private fun rebase(digits: List<Int>, from: Int, to: Int): List<Int> {
-        val out = ArrayList<Int>()
+        // Lowest first, with room for the most digits it can have: a byte takes fewer than two letters.
+        val out = IntArray(digits.size * 2)
+        var size = 0
         for (digit in digits) {
             var carry = digit
-            for (i in out.indices) {
+            for (i in 0 until size) {
                 carry += out[i] * from
                 out[i] = carry % to
                 carry /= to
             }
             while (carry > 0) {
-                out += carry % to
+                out[size++] = carry % to
                 carry /= to
             }
         }
-        return out.asReversed()
+        return out.take(size).asReversed()
     }
 }

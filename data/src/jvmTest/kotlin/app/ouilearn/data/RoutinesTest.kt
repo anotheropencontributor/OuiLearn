@@ -124,6 +124,41 @@ class RoutinesTest {
         assertEquals(back, back.usingRoutine(mine))
     }
 
+    /** Trying someone else's routine for a day mustn't tick off what the learner's own still asks for. */
+    @Test
+    fun goingBackStillAsksForWhatWasToBeDoneAgain() = runBlocking {
+        progress.activity.markReading(text.of!!, true)
+        ahead += DAY
+        val tracker = tracker()
+        routines.use(shared, again = setOf(text))
+        val mine = settings.current().routine
+        routines.use(Routine(name = "Next"))
+        routines.goBack(settings.current().savedRoutines.single())
+        assertEquals(mine, settings.current().routine)
+        assertEquals("Next", settings.current().savedRoutines.single().name)
+        assertTrue(text in left(tracker))
+    }
+
+    @Test
+    fun turningTheSameRoutineOnAgainKeepsTheOneBefore() {
+        val before = listOf(Routine(name = "Before"))
+        val off = Settings(routine = shared.copy(enabled = false), savedRoutines = before)
+        assertEquals(before, off.usingRoutine(shared).savedRoutines)
+        assertTrue(off.usingRoutine(shared).routine.enabled)
+        // Nor is a routine without steps one to go back to.
+        assertEquals(before, Settings(routine = Routine(items = emptyList()), savedRoutines = before).usingRoutine(shared).savedRoutines)
+    }
+
+    @Test
+    fun aTextTheRoutineHasAlreadyIsAskedForAgainWithTheStepsAdded() = runBlocking {
+        progress.activity.markReading(text.of!!, true)
+        val tracker = tracker()
+        settings.update { it.copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.NamedText, of = text.of)))) }
+        assertEquals(emptyList<RoutineStep>(), left(tracker))
+        routines.add(shared, again = setOf(text))
+        assertEquals(listOf(text, RoutineStep(RoutineKind.LeOuLa), lesson), left(tracker))
+    }
+
     @Test
     fun aTextReadLongAgoIsAskedForAgainOnlyWhenChosen() = runBlocking {
         progress.activity.markReading(text.of!!, true)

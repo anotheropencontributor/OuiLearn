@@ -284,7 +284,7 @@ private fun InUse(s: Settings, vm: RoutineViewModel, open: RoutineLinks) {
                     item(stringResource(Res.string.routine_paste), open.paste)
                     if (before != null) {
                         val notes = LocalOpenNotes.current
-                        item(goBackText(before)) { vm.use(before, emptySet(), notes) }
+                        item(goBackText(before)) { vm.goBack(before, notes) }
                     }
                 }
             }
@@ -308,11 +308,12 @@ private fun RenameDialog(name: String, onDismiss: () -> Unit, onSave: (String) -
     val focus = remember { FocusRequester() }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.routine_name)) },
+        title = { Text(stringResource(Res.string.routine_rename)) },
         text = {
             OutlinedTextField(
                 value = typed,
                 onValueChange = { if (it.text.length <= Routine.MAX_NAME) typed = it },
+                label = { Text(stringResource(Res.string.routine_name)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { onSave(typed.text) }),
@@ -338,7 +339,7 @@ private fun AllDone(s: Settings, done: Set<RoutineStep>, vm: RoutineViewModel) {
             Text(stringResource(Res.string.routine_named_done), style = MaterialTheme.typography.bodyLarge)
             if (before != null || goesOn) {
                 SideBySideOrStacked(fill = false) {
-                    if (before != null) PaleButton(goBackText(before)) { vm.use(before, emptySet(), notes) }
+                    if (before != null) PaleButton(goBackText(before)) { vm.goBack(before, notes) }
                     if (goesOn) PaleButton(stringResource(Res.string.routine_carry_on)) { vm.carryOn() }
                 }
             }

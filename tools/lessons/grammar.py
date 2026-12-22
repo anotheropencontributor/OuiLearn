@@ -1562,7 +1562,7 @@ B2 = [
 
 C1 = [
     lesson(
-        "c1-participles", "Participle clauses", "Les propositions participiales",
+        "c1-participles", "Participle clauses", "Les constructions participiales",
         "Write compact sentences with participles: ayant fini, une fois arrivée, le repas terminé.",
         "Écrire des phrases compactes avec des participes : ayant fini, une fois arrivée, le repas terminé.",
         "Formal French often replaces a clause with a participle. The present participle (-ant) never changes: « les candidats "

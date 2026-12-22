@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -23738,7 +23738,7 @@
    "id": "c1-participles",
    "level": "C1",
    "title": "Participle clauses",
-   "title_fr": "Les propositions participiales",
+   "title_fr": "Les constructions participiales",
    "goal": "Write compact sentences with participles: ayant fini, une fois arrivée, le repas terminé.",
    "goal_fr": "Écrire des phrases compactes avec des participes : ayant fini, une fois arrivée, le repas terminé.",
    "tip": "Formal French often replaces a clause with a participle. The present participle (-ant) never changes: « les candidats souhaitant s'inscrire » (who wish to register). « Ayant » or « étant » + participle says something was done first: « ayant fini, il est sorti ». A past participle alone can open a sentence: « arrivée à la gare, elle a appelé un taxi ». The participle must refer to the subject of the main verb, or the sentence says something you didn't mean.",

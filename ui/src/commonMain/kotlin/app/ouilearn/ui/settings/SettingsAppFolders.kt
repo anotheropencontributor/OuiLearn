@@ -124,7 +124,6 @@ import app.ouilearn.ui.res.settings_ui_text_size_pinch
 import app.ouilearn.ui.res.settings_wide_layout
 import app.ouilearn.ui.res.settings_wide_layout_help
 import app.ouilearn.ui.res.store_backup_note
-import app.ouilearn.ui.res.system_backup_note
 import app.ouilearn.ui.theme.dynamicColorScheme
 import app.ouilearn.ui.theme.paletteScheme
 import app.ouilearn.ui.tutorial.TOUR_PAGES
@@ -375,8 +374,7 @@ internal fun DataFolder(
             }
         },
         stringResource(Res.string.auto_backup_help, AutoBackupSchedule.KEEP) +
-            (if (appContainer().backupOffer != null) "\n" + stringResource(Res.string.store_backup_note) else "") +
-            (if (appContainer().systemBackupLimited) "\n" + stringResource(Res.string.system_backup_note) else ""),
+            (if (appContainer().backupOffer != null) "\n" + stringResource(Res.string.store_backup_note) else ""),
     )
     if (s.autoBackup) {
         ActionRow(

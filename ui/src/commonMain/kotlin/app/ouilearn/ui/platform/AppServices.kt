@@ -45,12 +45,6 @@ interface AppServices : DataServices {
      * offers daily backups once, and Settings says that uninstalling deletes progress.
      */
     val backupOffer: BackupOffer? get() = null
-
-    /**
-     * True where the system's own backup of the app stops once its data passes a size, as Android's
-     * does at 25 MB. Settings then says so beside the automatic backups, which have no such limit.
-     */
-    val systemBackupLimited: Boolean get() = false
 }
 
 /** How a backup to the automatic backup folder went, for the message that follows it. */

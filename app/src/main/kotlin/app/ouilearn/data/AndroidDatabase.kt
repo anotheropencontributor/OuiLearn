@@ -17,7 +17,10 @@ import app.ouilearn.data.db.OuiDatabase
 
 /**
  * Opens the progress database in the app's own files, in the same `ouilearn.db` file as every
- * earlier version, through Android's own SQLite.
+ * earlier version, through Android's own SQLite. A database that a cloud restore brought back
+ * packed is put in place first.
  */
-fun openDatabase(context: Context): OuiDatabase =
-    OuiDatabase.configure(Room.databaseBuilder(context, OuiDatabase::class.java, OuiDatabase.NAME)).build()
+fun openDatabase(context: Context): OuiDatabase {
+    PackedDatabase(context).beforeOpening()
+    return OuiDatabase.configure(Room.databaseBuilder(context, OuiDatabase::class.java, OuiDatabase.NAME)).build()
+}

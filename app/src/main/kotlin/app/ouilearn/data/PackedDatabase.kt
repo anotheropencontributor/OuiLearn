@@ -1,0 +1,166 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteDatabaseCorruptException
+import android.util.Log
+import app.ouilearn.data.db.OuiDatabase
+import java.io.EOFException
+import java.io.File
+import java.io.IOException
+import java.util.zip.ZipEntry
+import java.util.zip.ZipException
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
+
+/**
+ * The progress database made small for Android's cloud backup, which leaves an app out once its files
+ * pass 25 MB. [pack] writes a copy without its indexes, compressed; [unpack] builds the same database
+ * again on the device it is restored to. See docs/DATA.md for how large each gets.
+ *
+ * The database itself is only read here, and never opened: Android's SQLite deletes a database it
+ * finds damaged, and a backup must not be what loses one. All work is done on a copy.
+ */
+class PackedDatabase(context: Context) {
+    private val database: File = context.getDatabasePath(OuiDatabase.NAME)
+    private val folder = File(context.filesDir, FOLDER)
+    private val work = File(context.noBackupFilesDir, FOLDER)
+
+    /** What [pack] writes and the cloud keeps. A restore puts it back in the same place. */
+    val archive = File(folder, "ouilearn.zip")
+
+    /**
+     * An [archive] that came from a restore and still has to be unpacked. It has a name of its own
+     * because a backup that was cut short can leave an archive behind, and that one is older than
+     * the database beside it.
+     */
+    private val restored = File(folder, "restored.zip")
+
+    /** Writes [archive] from the database as it is now, or returns null if that can't be done. */
+    fun pack(): File? = try {
+        inWorkFolder { copy ->
+            copyDatabase(copy)
+            val indexes = open(copy).use { db ->
+                // Android gives the whole backup five minutes, and a copy that is thrown away needs
+                // no protection from a crash.
+                db.firstText("PRAGMA journal_mode = OFF")
+                db.execSQL("PRAGMA synchronous = OFF")
+                check(db.firstText("PRAGMA quick_check(1)") == "ok") { "The copy is damaged" }
+                val found = db.texts("SELECT name, sql FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL")
+                found.forEach { (name, _) -> db.execSQL("DROP INDEX `$name`") }
+                db.execSQL("VACUUM")
+                found.map { (_, sql) -> sql }
+            }
+            folder.mkdirs()
+            ZipOutputStream(archive.outputStream().buffered()).use { zip ->
+                zip.putNextEntry(ZipEntry(INDEXES))
+                zip.write(indexes.joinToString("\n") { it.replace('\n', ' ') }.encodeToByteArray())
+                zip.putNextEntry(ZipEntry(OuiDatabase.NAME))
+                copy.inputStream().use { it.copyTo(zip) }
+            }
+        }
+        archive
+    } catch (e: Exception) {
+        Log.e(TAG, "Could not make the database small enough for the cloud backup", e)
+        archive.delete()
+        null
+    }
+
+    /** The app can still be running, so a copy made while the database changed is made again. */
+    private fun copyDatabase(copy: File) {
+        repeat(COPY_TRIES) {
+            val before = state()
+            database.copyTo(copy, overwrite = true)
+            // Changes SQLite hasn't moved into the database file yet. Opening the copy moves them.
+            log(copy).delete()
+            log(database).takeIf { it.exists() }?.copyTo(log(copy))
+            if (state() == before) return
+        }
+        throw IOException("The database kept changing")
+    }
+
+    private fun state() = listOf(database, log(database)).map { it.length() to it.lastModified() }
+
+    /** Takes in the [archive] a restore has just written, in place of any database there. */
+    fun restore() {
+        if (archive.renameTo(restored)) unpack()
+    }
+
+    /**
+     * Run before the database is opened: finishes a restore that couldn't be finished when Android
+     * made it, on a full disk say, and deletes an archive that a backup left behind.
+     */
+    fun beforeOpening() {
+        // A backup makes an archive only from a database, so without one it came from a restore.
+        if (archive.exists() && (database.exists() || !archive.renameTo(restored))) archive.delete()
+        if (restored.exists()) unpack()
+    }
+
+    private fun unpack() {
+        try {
+            inWorkFolder { copy ->
+                ZipFile(restored).use { zip ->
+                    zip.copy(OuiDatabase.NAME, copy)
+                    val indexes = File(work, INDEXES).also { zip.copy(INDEXES, it) }
+                    open(copy).use { db -> indexes.readLines().filter { it.isNotBlank() }.forEach(db::execSQL) }
+                }
+                database.parentFile?.mkdirs()
+                // The database being replaced must not leave changes that would be read into this one.
+                for (suffix in listOf("-wal", "-shm", "-journal")) File(database.path + suffix).delete()
+                if (!copy.renameTo(database)) throw IOException("Could not move the database into place")
+            }
+            restored.delete()
+        } catch (e: Exception) {
+            Log.e(TAG, "Could not unpack the restored database", e)
+            // A damaged archive will never work. Anything else, such as a full disk, is tried again.
+            if (e is ZipException || e is EOFException || e is SQLiteDatabaseCorruptException) restored.delete()
+        }
+    }
+
+    private fun inWorkFolder(block: (copy: File) -> Unit) {
+        work.deleteRecursively()
+        work.mkdirs()
+        try {
+            block(File(work, OuiDatabase.NAME))
+        } finally {
+            work.deleteRecursively()
+        }
+    }
+
+    private fun ZipFile.copy(name: String, to: File) {
+        val entry = getEntry(name) ?: throw ZipException("$name is missing")
+        getInputStream(entry).use { input -> to.outputStream().use { input.copyTo(it) } }
+    }
+
+    private fun log(database: File) = File(database.path + "-wal")
+
+    private fun open(file: File): SQLiteDatabase =
+        SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE or SQLiteDatabase.NO_LOCALIZED_COLLATORS) {
+            // Nothing: the default deletes the file.
+        }
+
+    private fun SQLiteDatabase.firstText(sql: String): String? =
+        rawQuery(sql, null).use { if (it.moveToFirst()) it.getString(0) else null }
+
+    private fun SQLiteDatabase.texts(sql: String): List<Pair<String, String>> =
+        rawQuery(sql, null).use { rows -> buildList { while (rows.moveToNext()) add(rows.getString(0) to rows.getString(1)) } }
+
+    private companion object {
+        /** The backup rules name this folder too. */
+        const val FOLDER = "cloud_backup"
+        const val INDEXES = "indexes.sql"
+        const val COPY_TRIES = 5
+        const val TAG = "OuiLearn"
+    }
+}

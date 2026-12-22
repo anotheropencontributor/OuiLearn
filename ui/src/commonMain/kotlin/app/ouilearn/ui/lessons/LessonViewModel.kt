@@ -81,7 +81,7 @@ data class LessonUi(
     /** The topics the lesson's "Practise it" links open. */
     val topics: List<Topic> = emptyList(),
 ) {
-    /** Words never studied, flagged or queued: the ones "add to my new cards" would add. */
+    /** Words never studied, flagged or queued: the ones **Add to my cards** would add. */
     val newWords: List<LessonWord> get() = words.filter { !it.touched }
 }
 

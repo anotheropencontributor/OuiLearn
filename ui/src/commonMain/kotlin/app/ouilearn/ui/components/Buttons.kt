@@ -21,6 +21,7 @@ import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -62,6 +63,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.LocalHighContrast
 
 /**
  * A button's [shape] and the slightly squarer one it takes while pressed, which Material's buttons
@@ -81,33 +83,31 @@ fun pressShapes(shape: Shape = ButtonDefaults.shape): ButtonShapes {
 
 /**
  * Colours for an outlined answer button: plain until answered, then the [right] answer in the
- * secondary container and a [wrong] pick in the error container, blending in on the theme's
- * effects spring rather than switching.
+ * secondary container, blending in on the theme's effects spring rather than switching. A wrong pick
+ * stays plain, with its cross and [answerBorder], so the right answer is what stands out.
  */
 @Composable
-fun answerColors(right: Boolean, wrong: Boolean): ButtonColors {
+fun answerColors(right: Boolean): ButtonColors {
     val scheme = MaterialTheme.colorScheme
     val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
     // Plain is the page's own colour made clear, so the blend never passes through grey.
     val container by animateColorAsState(
-        when {
-            right -> scheme.secondaryContainer
-            wrong -> scheme.errorContainer
-            else -> scheme.background.copy(alpha = 0f)
-        },
+        if (right) scheme.secondaryContainer else scheme.background.copy(alpha = 0f),
         spec,
         label = "answer container",
     )
-    val content by animateColorAsState(
-        when {
-            right -> scheme.onSecondaryContainer
-            wrong -> scheme.onErrorContainer
-            else -> scheme.primary
-        },
-        spec,
-        label = "answer content",
-    )
+    val content by animateColorAsState(if (right) scheme.onSecondaryContainer else scheme.primary, spec, label = "answer content")
     return ButtonDefaults.outlinedButtonColors(containerColor = container, contentColor = content)
+}
+
+/**
+ * The outline of an answer button, in the cross's red around a [wrong] pick. The red is softened,
+ * except with **Higher contrast** on, where it would be fainter than the outlines around it.
+ */
+@Composable
+fun answerBorder(wrong: Boolean): BorderStroke {
+    if (!wrong) return ButtonDefaults.outlinedButtonBorder(enabled = true)
+    return BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = if (LocalHighContrast.current) 1f else 0.5f))
 }
 
 /** One choice in [ConnectedChoices]: its name, the icon it shows while chosen, and how many items it holds, if that is worth showing. */

@@ -63,6 +63,8 @@ import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.verdictContainer
+import app.ouilearn.ui.components.verdictInk
 import app.ouilearn.ui.res.reading_about
 import app.ouilearn.ui.res.reading_contents
 import app.ouilearn.ui.res.reading_page_numbered
@@ -216,8 +218,8 @@ private fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys
         picked?.let { answer ->
             val good = answer == q.answer
             Surface(
-                color = if (good) colors.secondaryContainer else colors.errorContainer,
-                contentColor = if (good) colors.onSecondaryContainer else colors.onErrorContainer,
+                color = verdictContainer(good),
+                contentColor = verdictInk(good),
                 shape = MaterialTheme.shapes.medium,
                 modifier = Modifier.fillMaxWidth().entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
             ) {

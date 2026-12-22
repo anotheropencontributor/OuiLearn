@@ -81,13 +81,13 @@ import app.ouilearn.core.reading.ReadingSort
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.reading.ReadingTheme
 import app.ouilearn.core.reading.from
-import app.ouilearn.core.reading.length
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.LazyGridScrollCueBox
+import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.Panel
@@ -290,18 +290,14 @@ fun ReadingList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
                         SearchField(query, onQuery = { query = it }, modifier = motion().padding(top = 8.dp))
                     }
                     item(key = LEVELS_ROW, span = FullLine) {
-                        Row(motion().fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Level.entries.forEach { l ->
-                                FilterChip(
-                                    selected = !searching && l.name == shownLevel,
-                                    onClick = {
-                                        query = ""
-                                        shownLevel = l.name
-                                    },
-                                    label = { Text(l.name) },
-                                )
-                            }
-                        }
+                        LevelChips(
+                            selected = Level.entries.firstOrNull { !searching && it.name == shownLevel },
+                            onPick = {
+                                query = ""
+                                shownLevel = it.name
+                            },
+                            modifier = motion(),
+                        )
                     }
                     item(key = FILTERS_ROW, span = FullLine) {
                         Row(

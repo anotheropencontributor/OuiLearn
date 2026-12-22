@@ -12,7 +12,9 @@
 package app.ouilearn.ui.gender
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -57,10 +59,12 @@ import app.ouilearn.data.Autoplay
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.answerBorder
 import app.ouilearn.ui.components.answerColors
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -87,8 +91,6 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.gender_add_rule_to_fsrs
-import app.ouilearn.ui.res.gender_add_word_to_fsrs
-import app.ouilearn.ui.res.gender_added_to_fsrs
 import app.ouilearn.ui.res.gender_comes_back
 import app.ouilearn.ui.res.gender_double_hint
 import app.ouilearn.ui.res.gender_double_question
@@ -123,6 +125,7 @@ import app.ouilearn.ui.res.mistakes_score_perfect
 import app.ouilearn.ui.res.report_title_question
 import app.ouilearn.ui.res.report_title_rule
 import app.ouilearn.ui.res.round_question_of
+import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import kotlin.random.Random
@@ -399,18 +402,18 @@ private fun EndingsFlashcardScreen(
                         if (!infinite && index >= rules.size) container.sounds.play(Sound.Done, s)
                     }
                 }
-                AnswerKeys(count = 2, choosing = picked == null, onChoose = { answer(NounGender.entries[it]) }, onNext = ::next)
+                AnswerKeys(count = 2, choosing = picked == null, onChoose = { answer(NounGender.entries[it]) }, onNext = { next() })
                 QuestionPage(
                     key = key,
                     answered = picked != null,
-                    onNext = ::next,
+                    onNext = { next() },
                     feedback = {
                         picked?.let { p ->
-                            val link = AnswerLink(stringResource(if (ruleAdded) Res.string.gender_added_to_fsrs else Res.string.gender_add_rule_to_fsrs), done = ruleAdded) {
+                            val link = AnswerLink(stringResource(if (ruleAdded) Res.string.gender_in_fsrs else Res.string.gender_add_rule_to_fsrs), done = ruleAdded) {
                                 addedEndings = (addedSet + rule.ending).joinToString(",")
                                 onAddRule(rule)
                             }
-                            AnswerPanel(good = p == rule.gender, onNext = ::next, links = listOf(link)) { RuleReason(rule) }
+                            AnswerPanel(good = p == rule.gender, onNext = { next() }, links = listOf(link)) { RuleReason(rule) }
                         }
                     },
                 ) {
@@ -427,7 +430,7 @@ private fun EndingsFlashcardScreen(
                         modifier = Modifier.align(Alignment.CenterHorizontally),
                     )
                     Spacer(Modifier.height(8.dp))
-                    GenderChoiceRow(picked = picked, correct = rule.gender, onPick = ::answer)
+                    GenderChoiceRow(picked = picked, correct = rule.gender, onPick = { answer(it) })
                 }
             }
         }
@@ -464,28 +467,46 @@ private fun RuleReason(rule: EndingRule) {
 
 @Composable
 private fun GenderChoiceRow(picked: NounGender?, correct: NounGender, onPick: (NounGender) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        NounGender.entries.forEachIndexed { index, gender ->
-            val label = stringResource(if (gender == NounGender.Masculine) Res.string.gender_pick_m else Res.string.gender_pick_f)
-            val name = stringResource(if (gender == NounGender.Masculine) Res.string.gender_masculine else Res.string.gender_feminine)
-            val right = picked != null && gender == correct
-            val wrong = picked == gender && gender != correct
-            OutlinedButton(
-                onClick = { onPick(gender) },
-                shapes = pressShapes(),
-                colors = answerColors(right, wrong),
-                modifier = Modifier.weight(1f).heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "$name, $label" },
-            ) {
-                ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(label, style = MaterialTheme.typography.titleLarge)
-                    Text(name, style = MaterialTheme.typography.labelMedium)
+    val labels = listOf(stringResource(Res.string.gender_pick_m), stringResource(Res.string.gender_pick_f))
+    val names = listOf(stringResource(Res.string.gender_masculine), stringResource(Res.string.gender_feminine))
+    val labelStyle = MaterialTheme.typography.titleLarge
+    val nameStyle = MaterialTheme.typography.labelMedium
+    BoxWithConstraints {
+        // Room for the tick or the cross beside the words, or for the key hint before them.
+        val room = (maxWidth - CHOICE_GAP) / 2 - CHOICE_PADDING * 2 - 34.dp
+        val inARow = labelsFit(labels, room, labelStyle, min = labelStyle.fontSize) && labelsFit(names, room, nameStyle, min = nameStyle.fontSize)
+        val choices: @Composable (Modifier) -> Unit = { share ->
+            NounGender.entries.forEachIndexed { index, gender ->
+                val right = picked != null && gender == correct
+                val wrong = picked == gender && gender != correct
+                OutlinedButton(
+                    onClick = { onPick(gender) },
+                    shapes = pressShapes(),
+                    colors = answerColors(right),
+                    border = answerBorder(wrong),
+                    contentPadding = PaddingValues(horizontal = CHOICE_PADDING, vertical = 8.dp),
+                    modifier = share.heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "${names[index]}, ${labels[index]}" },
+                ) {
+                    // The key does nothing once answered, and the tick or the cross needs its room.
+                    if (picked == null) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
+                    Column(Modifier.weight(1f, fill = false), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(labels[index], style = labelStyle, textAlign = TextAlign.Center)
+                        Text(names[index], style = nameStyle)
+                    }
+                    AnswerMark(right, wrong)
                 }
-                AnswerMark(right, wrong)
             }
+        }
+        if (inARow) {
+            Row(horizontalArrangement = Arrangement.spacedBy(CHOICE_GAP)) { choices(Modifier.weight(1f)) }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(CHOICE_GAP)) { choices(Modifier.fillMaxWidth()) }
         }
     }
 }
+
+private val CHOICE_GAP = 12.dp
+private val CHOICE_PADDING = 12.dp
 
 @Composable
 private fun Question(
@@ -522,7 +543,7 @@ private fun Question(
         onNext = onNext,
         feedback = {
             picked?.let { p ->
-                val add = AnswerLink(stringResource(if (inFsrs) Res.string.gender_in_fsrs else Res.string.gender_add_word_to_fsrs), done = inFsrs, onClick = onAddToFsrs)
+                val add = AnswerLink(stringResource(if (inFsrs) Res.string.gender_in_fsrs else Res.string.word_add), done = inFsrs, onClick = onAddToFsrs)
                 // The word's own page, with its meanings and examples; the question waits here.
                 val open = onOpenWord?.let { AnswerLink(stringResource(Res.string.action_open_entry), onClick = it) }
                 Feedback(
@@ -563,7 +584,7 @@ private fun Question(
             )
         }
         Spacer(Modifier.height(8.dp))
-        GenderChoiceRow(picked = picked, correct = question.gender, onPick = ::answer)
+        GenderChoiceRow(picked = picked, correct = question.gender, onPick = { answer(it) })
     }
 }
 
@@ -589,8 +610,8 @@ private fun Feedback(
         onListen = onListen,
         links = links,
         tags = {
-            if (isException) Tag(stringResource(Res.string.gender_exception_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
-            if (isDouble) Tag(stringResource(Res.string.gender_double_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
+            if (isException) Tag(stringResource(Res.string.gender_exception_badge), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface)
+            if (isDouble) Tag(stringResource(Res.string.gender_double_badge), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface)
         },
     ) {
         Text(GenderTrainer.withArticle(question.term, question.gender), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))

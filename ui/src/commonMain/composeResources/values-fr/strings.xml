@@ -18,7 +18,7 @@
     <string name="action_stop_audio">Arrêter la lecture</string>
     <string name="action_scroll_down">Défiler vers le bas</string>
     <string name="action_more">Plus d’options</string>
-    <string name="action_open_entry">Ouvrir la fiche complète</string>
+    <string name="action_open_entry">Ouvrir la fiche</string>
     <string name="action_save">Enregistrer</string>
     <string name="action_undo">Annuler</string>
     <string name="action_add_card">Ajouter une carte</string>
@@ -951,11 +951,9 @@
     <string name="gender_ending_prompt">Cette terminaison est-elle masculine ou féminine ?</string>
     <string name="gender_exception_badge">Exception</string>
     <string name="gender_double_badge">Deux genres</string>
-    <string name="gender_add_to_fsrs">Étudier</string>
-    <string name="gender_add_word_to_fsrs">Ajouter ce mot à ma file d’étude</string>
-    <string name="gender_add_rule_to_fsrs">Ajouter cette règle à ma file d’étude</string>
-    <string name="gender_added_to_fsrs">Ajouté à la file d’étude</string>
-    <string name="gender_in_fsrs">Dans la file</string>
+    <string name="gender_add_to_fsrs">Ajouter</string>
+    <string name="gender_add_rule_to_fsrs">Ajouter cette règle à mes cartes</string>
+    <string name="gender_in_fsrs">Dans mes cartes</string>
     <string name="gender_sheet_exceptions">Exceptions</string>
     <plurals name="gender_sheet_words">
         <item quantity="one">%1$d mot en -%2$s</item>
@@ -1153,9 +1151,9 @@
         <item quantity="other">S’entraîner (%1$d questions)</item>
     </plurals>
     <plurals name="lesson_words_add">
-        <item quantity="one">Ajouter %1$d mot à mes nouvelles cartes</item>
-        <item quantity="many">Ajouter %1$d mots à mes nouvelles cartes</item>
-        <item quantity="other">Ajouter %1$d mots à mes nouvelles cartes</item>
+        <item quantity="one">Ajouter %1$d mot à mes cartes</item>
+        <item quantity="many">Ajouter %1$d mots à mes cartes</item>
+        <item quantity="other">Ajouter %1$d mots à mes cartes</item>
     </plurals>
     <plurals name="lesson_streak">
         <item quantity="one">%1$d d’affilée</item>
@@ -1218,11 +1216,11 @@
     <string name="settings_auto_mark_readings_help">Un texte compte comme lu dès que vous arrivez en bas. Désactivez cette option pour les marquer vous-même avec la coche.</string>
     <string name="grammar_word_tag">Mot grammatical</string>
     <string name="grammar_word_open_card">Ouvrir ma carte</string>
-    <string name="word_add">Ajouter à mes nouvelles cartes</string>
+    <string name="word_add">Ajouter à mes cartes</string>
     <plurals name="situation_add_all">
-        <item quantity="one">Ajouter %1$d nouvelle expression à mes nouvelles cartes</item>
-        <item quantity="many">Ajouter les %1$d nouvelles expressions à mes nouvelles cartes</item>
-        <item quantity="other">Ajouter les %1$d nouvelles expressions à mes nouvelles cartes</item>
+        <item quantity="one">Ajouter %1$d nouvelle expression à mes cartes</item>
+        <item quantity="many">Ajouter les %1$d nouvelles expressions à mes cartes</item>
+        <item quantity="other">Ajouter les %1$d nouvelles expressions à mes cartes</item>
     </plurals>
     <plurals name="situation_progress">
         <item quantity="one">%1$d sur %2$d dans vos cartes</item>
@@ -1392,7 +1390,6 @@
     <string name="conj_slip_etre_object">Ici, ce verbe se conjugue avec être. Avec un complément d’objet direct, il prend avoir : j’ai monté les valises.</string>
     <string name="conj_slip_avoir">Ce verbe se conjugue avec avoir aux temps composés.</string>
     <string name="conj_again_badge">À revoir</string>
-    <string name="conj_study_verb">Étudier %1$s</string>
     <string name="conj_add_form">Créer une carte « %1$s »</string>
     <string name="conj_form_added">Carte créée</string>
     <string name="conj_none_left">Plus de questions avec ces temps. Essayez-en d’autres.</string>
@@ -1518,16 +1515,14 @@
     <string name="phrase_comes_back">Cette question reviendra à la fin de la série.</string>
     <string name="phrase_also_right">Également juste</string>
     <string name="phrase_sentence_used">La phrase disait : %1$s</string>
-    <string name="phrase_other_choices">Les autres choix</string>
+    <string name="phrase_other_choices">Autres choix</string>
     <string name="phrase_choice_gloss">%1$s · %2$s</string>
-    <string name="phrase_no_card">Ce petit mot s’apprend dans les leçons plutôt que sur une carte.</string>
     <string name="phrase_see_results">Voir le résultat</string>
     <string name="phrase_results_score">%1$d sur %2$d du premier coup</string>
     <string name="phrase_results_all_right">Tout juste du premier coup.</string>
-    <string name="phrase_study_all">Tout étudier</string>
+    <string name="phrase_study_all">Tout ajouter</string>
     <string name="phrase_practise_missed">Revoir celles-ci</string>
     <string name="phrase_another_round">Une autre série</string>
-    <string name="phrase_study">Étudier</string>
     <string name="link_addition">Ajoute une idée</string>
     <string name="link_contrast">Oppose ou concède</string>
     <string name="link_cause">Donne une cause</string>

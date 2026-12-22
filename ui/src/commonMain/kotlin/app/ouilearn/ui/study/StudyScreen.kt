@@ -171,6 +171,7 @@ import app.ouilearn.ui.components.FootOfPage
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.NativeBarButton
 import app.ouilearn.ui.components.ScreenBar
+import app.ouilearn.ui.components.VerdictIcon
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
@@ -213,6 +214,8 @@ import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.sharedLabelSize
 import app.ouilearn.ui.components.typeLabel
+import app.ouilearn.ui.components.verdictContainer
+import app.ouilearn.ui.components.verdictInk
 import app.ouilearn.ui.entry.ReportDialog
 import app.ouilearn.ui.entry.reportButtonsOn
 import app.ouilearn.ui.feedback.rememberFeedback
@@ -1587,7 +1590,6 @@ private fun TypedAnswer(state: StudyUiState, vm: StudyViewModel) {
 
 @Composable
 private fun VerdictBanner(verdict: Verdict, matched: String?, typed: String, sentence: String? = null, accentsOnly: Boolean = false, typedWord: TypedWord? = null) {
-    val colors = MaterialTheme.colorScheme
     val good = verdict.countsAsRight()
     // The answer as the card shows it; what was typed stays as typed.
     val answer = fr(matched.orEmpty())
@@ -1603,13 +1605,16 @@ private fun VerdictBanner(verdict: Verdict, matched: String?, typed: String, sen
         Verdict.Wrong -> if (accentsOnly) stringResource(Res.string.verdict_wrong_accents, answer) else stringResource(Res.string.verdict_wrong)
     }
     Surface(
-        color = if (good) colors.secondaryContainer else colors.errorContainer,
-        contentColor = if (good) colors.onSecondaryContainer else colors.onErrorContainer,
+        color = verdictContainer(good),
+        contentColor = verdictInk(good),
         shape = MaterialTheme.shapes.medium,
         modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp).entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(text, style = MaterialTheme.typography.bodyLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                VerdictIcon(good)
+                Text(text, style = MaterialTheme.typography.bodyLarge)
+            }
             // What was typed stays visible, so the learner can compare it with the answer below.
             if (verdict != Verdict.Correct && typed.isNotBlank()) {
                 val answered = stringResource(Res.string.mistakes_you_answered, typed.trim())

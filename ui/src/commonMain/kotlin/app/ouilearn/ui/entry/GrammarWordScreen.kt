@@ -104,10 +104,27 @@ data class GrammarWordUi(
     val ownCardId: String? = null,
 )
 
+/** Makes a grammar word one of the learner's own cards, first among the new ones, and returns the card's id. */
+internal suspend fun addGrammarWord(word: MarkWord, deck: DeckRepository, study: StudyRepository): String {
+    val entry = Entry(
+        id = "",
+        type = if (' ' in word.term.trim()) EntryType.Expression else EntryType.Word,
+        term = word.term,
+        en = listOf(word.gloss),
+        // A grammar word is one of the first words anyone learns, whatever their level.
+        level = Level.A1,
+        notes = word.note,
+    )
+    // The card and its place in the new cards are saved together, even if the page closes meanwhile.
+    return withContext(NonCancellable) {
+        deck.saveCustom(entry).also { study.prioritise(it) }
+    }
+}
+
 /**
  * A grammar word (de, à, pendant) on a page of its own, as Browse opens any other word: what it
  * means, how it is used, and where the learner will meet it. Grammar words aren't cards, so there is
- * no progress here; **Add to my new cards** makes one of the learner's own cards from it.
+ * no progress here; **Add to my cards** makes one of the learner's own cards from it.
  */
 class GrammarWordViewModel(
     private val content: ContentRepository,
@@ -164,19 +181,7 @@ class GrammarWordViewModel(
     }
 
     private suspend fun add(w: MarkWord) {
-        val entry = Entry(
-            id = "",
-            type = if (' ' in w.term.trim()) EntryType.Expression else EntryType.Word,
-            term = w.term,
-            en = listOf(w.gloss),
-            // A grammar word is one of the first words anyone learns, whatever their level.
-            level = Level.A1,
-            notes = w.note,
-        )
-        // The card and its place in the new cards are saved together, even if the page closes meanwhile.
-        val id = withContext(NonCancellable) {
-            deck.saveCustom(entry).also { study.prioritise(it) }
-        }
+        val id = addGrammarWord(w, deck, study)
         _state.update { it?.copy(ownCardId = id) }
     }
 

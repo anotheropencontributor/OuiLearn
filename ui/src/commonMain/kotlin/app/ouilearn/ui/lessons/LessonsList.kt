@@ -13,7 +13,6 @@ package app.ouilearn.ui.lessons
 
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,9 +28,9 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LocalWideLayout
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -40,7 +39,6 @@ import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -302,18 +300,7 @@ fun LessonsList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
                 }
             }
             item(span = FullLine) {
-                Row(
-                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Level.entries.forEach { l ->
-                        FilterChip(
-                            selected = l == level,
-                            onClick = { shownLevel = l.name },
-                            label = { Text(l.name) },
-                        )
-                    }
-                }
+                LevelChips(level, onPick = { shownLevel = it.name }, Modifier.padding(top = 8.dp))
             }
             val atLevel = data.lessons.filter { it.level == level }
             item(span = FullLine) { LevelHeader(level, atLevel, data.records, data.done, rewards) }

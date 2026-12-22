@@ -92,7 +92,6 @@ import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.gender_add_rule_to_fsrs
 import app.ouilearn.ui.res.gender_add_to_fsrs
-import app.ouilearn.ui.res.gender_added_to_fsrs
 import app.ouilearn.ui.res.gender_always
 import app.ouilearn.ui.res.gender_browse_ending
 import app.ouilearn.ui.res.gender_doubles
@@ -493,7 +492,7 @@ private fun EndingBrowseSheet(
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text(stringResource(if (ruleAdded) Res.string.gender_added_to_fsrs else Res.string.gender_add_rule_to_fsrs))
+                        Text(stringResource(if (ruleAdded) Res.string.gender_in_fsrs else Res.string.gender_add_rule_to_fsrs))
                     }
                 }
             }

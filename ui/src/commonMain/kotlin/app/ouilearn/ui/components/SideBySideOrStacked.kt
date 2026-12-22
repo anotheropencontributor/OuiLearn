@@ -21,12 +21,14 @@ import androidx.compose.ui.unit.dp
 /**
  * Buttons side by side at equal widths when every label fits on one line at that width, and one
  * above the other at full width when one doesn't. A plain Row with weights would break a long label
- * mid-word at large text sizes or in French.
+ * mid-word at large text sizes or in French. With [uneven], a long label may take some of a short
+ * one's share before they stack.
  */
 @Composable
 fun SideBySideOrStacked(
     modifier: Modifier = Modifier,
     spacing: Dp = 8.dp,
+    uneven: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     Layout(content, modifier) { measurables, constraints ->
@@ -34,16 +36,22 @@ fun SideBySideOrStacked(
         val width = constraints.maxWidth
         val count = measurables.size.coerceAtLeast(1)
         val share = (width - gap * (count - 1)) / count
-        val fits = measurables.all { it.maxIntrinsicWidth(Constraints.Infinity) <= share }
-        if (fits) {
-            val height = measurables.maxOfOrNull { it.minIntrinsicHeight(share) } ?: 0
-            val placeables = measurables.map {
-                it.measure(Constraints(minWidth = share, maxWidth = share, minHeight = height, maxHeight = maxOf(height, constraints.maxHeight)))
+        val natural = measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }
+        val spare = width - gap * (count - 1) - natural.sum()
+        val widths = when {
+            natural.all { it <= share } -> natural.map { share }
+            uneven && spare >= 0 -> natural.map { it + spare / count }
+            else -> null
+        }
+        if (widths != null) {
+            val height = measurables.zip(widths).maxOfOrNull { (it, w) -> it.minIntrinsicHeight(w) } ?: 0
+            val placeables = measurables.zip(widths).map { (it, w) ->
+                it.measure(Constraints(minWidth = w, maxWidth = w, minHeight = height, maxHeight = maxOf(height, constraints.maxHeight)))
             }
             val rowHeight = placeables.maxOfOrNull { it.height } ?: 0
             layout(width, rowHeight) {
                 var x = 0
-                placeables.forEach { it.placeRelative(x, (rowHeight - it.height) / 2); x += share + gap }
+                placeables.forEach { it.placeRelative(x, (rowHeight - it.height) / 2); x += it.width + gap }
             }
         } else {
             val placeables = measurables.map { it.measure(Constraints(minWidth = width, maxWidth = width)) }

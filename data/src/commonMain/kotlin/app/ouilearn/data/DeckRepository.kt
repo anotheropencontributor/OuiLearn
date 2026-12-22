@@ -590,10 +590,10 @@ class DeckRepository(
                 db.entries().upsert(listOf(saved.toEntity(CUSTOM_DECK, custom = true, nowMillis())))
                 db.cards().insertIfMissing(DeckInstaller.newCards(id, listening))
             }
+            // After the change is saved, so a list built meanwhile can't be kept with the old cards.
+            // A card made from a tapped word is found in texts opened from now on.
+            invalidateCaches()
         }
-        // After the change is saved, so a list built meanwhile can't be kept with the old cards.
-        // A card made from a tapped word is found in texts opened from now on.
-        invalidateCaches()
         return id
     }
 
@@ -653,8 +653,8 @@ class DeckRepository(
                 db.entries().delete(listOf(id))
                 db.notes().delete(id)
             }
+            invalidateCaches()
         }
-        invalidateCaches()
     }
 
     companion object {

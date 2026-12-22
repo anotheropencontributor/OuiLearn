@@ -435,6 +435,11 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      */
     suspend fun settle() = saver.save { }
 
+    /**
+     * Saves an answer to [card], and returns the card after it with what takes the answer back. The
+     * answer goes to the card as it is stored by then: a mark or a reset made before it can still have
+     * been waiting to be saved when the screen read [card]. Nothing is saved for a card deleted since.
+     */
     suspend fun grade(
         card: CardEntity,
         rating: Rating,
@@ -442,6 +447,21 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         durationMs: Long,
         now: Long = nowMillis(),
     ): Pair<CardEntity, Undo> {
+        var undo = Undo(before = card, after = card, reviewId = 0L)
+        // Progress writes finish even when the screen that asked for them closes: grading the last
+        // card and leaving at once would otherwise roll the review back.
+        saver.save { again ->
+            db.writeTransaction {
+                // A failure can come after the answer went in, and the same answer must not count twice.
+                if (again && db.reviews().idOf(card.entryId, card.direction, now) == undo.reviewId) return@writeTransaction
+                val stored = db.cards().forEntry(card.entryId).firstOrNull { it.direction == card.direction } ?: return@writeTransaction
+                undo = answer(stored, rating, settings, durationMs, now)
+            }
+        }
+        return undo.after to undo
+    }
+
+    private suspend fun answer(card: CardEntity, rating: Rating, settings: Settings, durationMs: Long, now: Long): Undo {
         val result = scheduler(settings).review(card.memory(), rating, now, seed = seed(card))
         var updated = card.withMemory(result.memory)
         // Only a card seen for the first time uses up one of today's new cards. A word sorted as
@@ -461,30 +481,23 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         // direction, which would come after every harder word, follows in the next days.
         val gap = rating == Rating.Again && card.state == CardState.New && card.direction == Direction.Recognition && card.priority == 0 &&
             db.entries().levelOf(card.entryId).orEmpty().let { it.isNotEmpty() && it < settings.startLevel.name }
-        if (gap) updated = updated.copy(priority = 1)
-        // Progress writes finish even when the screen that asked for them closes: grading the last
-        // card and leaving at once would otherwise roll the review back.
-        val reviewId = saver.save { again ->
-            db.writeTransaction {
-                // A failure can come after the answer went in, and the same answer must not count twice.
-                val saved = if (again) db.reviews().idOf(card.entryId, card.direction, now) else null
-                if (saved != null) return@writeTransaction saved
-                if (gap) db.cards().setPriority(card.entryId, 1)
-                db.cards().upsert(updated)
-                db.reviews().insert(
-                    ReviewEntity(
-                        entryId = card.entryId,
-                        direction = card.direction,
-                        reviewedAt = now,
-                        rating = rating.grade,
-                        stateBefore = card.state,
-                        intervalMinutes = result.interval.inWholeMinutes,
-                        durationMs = durationMs.coerceIn(0, MAX_COUNTED_MS),
-                    ),
-                )
-            }
+        if (gap) {
+            updated = updated.copy(priority = 1)
+            db.cards().setPriority(card.entryId, 1)
         }
-        return updated to Undo(before = card, after = updated, reviewId)
+        db.cards().upsert(updated)
+        val reviewId = db.reviews().insert(
+            ReviewEntity(
+                entryId = card.entryId,
+                direction = card.direction,
+                reviewedAt = now,
+                rating = rating.grade,
+                stateBefore = card.state,
+                intervalMinutes = result.interval.inWholeMinutes,
+                durationMs = durationMs.coerceIn(0, MAX_COUNTED_MS),
+            ),
+        )
+        return Undo(before = card, after = updated, reviewId)
     }
 
     /**
@@ -667,14 +680,21 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      * Puts words sorted as [sort] back to new, in one transaction. A word studied or sorted again
      * since is left alone, as undoing would lose that. Returns the words put back.
      */
-    suspend fun undoSort(entryIds: Collection<String>, sort: Sort): List<String> = saver.save {
-        db.writeTransaction {
-            val byEntry = entryIds.distinct().chunked(QUERY_CHUNK).flatMap { db.cards().forEntries(it) }.groupBy { it.entryId }
-            val undone = entryIds.distinct().filter { Triage.canUndo(byEntry[it].orEmpty(), sort) }
-            val reset = undone.flatMap { id -> byEntry.getValue(id).map { CardEntity(entryId = it.entryId, direction = it.direction) } }
-            if (reset.isNotEmpty()) db.cards().upsertAll(reset)
-            undone
+    suspend fun undoSort(entryIds: Collection<String>, sort: Sort): List<String> {
+        var undone = emptyList<String>()
+        saver.save { again ->
+            db.writeTransaction {
+                val byEntry = entryIds.distinct().chunked(QUERY_CHUNK).flatMap { db.cards().forEntries(it) }.groupBy { it.entryId }
+                fun asNew(id: String) = byEntry.getValue(id).map { CardEntity(entryId = it.entryId, direction = it.direction) }
+                // Those put back just before a failure count as well: sorting's undo goes on to an earlier word if none did.
+                undone = entryIds.distinct().filter {
+                    Triage.canUndo(byEntry[it].orEmpty(), sort) || (again && it in undone && it in byEntry && byEntry[it] == asNew(it))
+                }
+                val reset = undone.flatMap(::asNew)
+                if (reset.isNotEmpty()) db.cards().upsertAll(reset)
+            }
         }
+        return undone
     }
 
     fun observeReviews(entryId: String) = db.reviews().observeForEntry(entryId)

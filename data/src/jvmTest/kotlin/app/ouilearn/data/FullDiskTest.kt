@@ -25,6 +25,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
@@ -61,7 +62,11 @@ class FullDiskTest {
             .build(),
         settingsStore = StoreOn(disk, testSettingsStore()),
         assets = object : AssetLoader {
-            override fun read(path: String) = if (path.endsWith("ids.json")) """{"format": 1}""" else error("No $path here")
+            override fun read(path: String) = when (path) {
+                "deck/ids.json" -> """{"format": 1}"""
+                "deck/differences.json" -> """{"differences": []}"""
+                else -> error("No $path here")
+            }
         },
         files = PathFiles,
         versionName = "test",
@@ -77,8 +82,8 @@ class FullDiskTest {
         data.close()
     }
 
-    private suspend fun word(term: String): String =
-        data.deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.A1, term = term, en = listOf("to $term")))
+    private suspend fun word(term: String, en: String = "to $term"): String =
+        data.deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.A1, term = term, en = listOf(en)))
 
     private suspend fun card(id: String) = db.cards().forEntry(id).first { it.direction == Direction.Recognition }
 
@@ -145,6 +150,55 @@ class FullDiskTest {
         assertEquals(1, card(id).reps)
         assertEquals(Flag.Ignored, card(id).flag)
         assertEquals("un mot", db.notes().all().single().text)
+    }
+
+    /** The study screen still shows the card as it was before a change that is waiting, so its answer must not undo that. */
+    @Test
+    fun anAnswerKeepsAMarkThatWasWaiting() = runBlocking {
+        val id = word("parler")
+        val before = card(id)
+        disk.full = true
+        val mark = stuck { data.study.setFlag(id, Flag.Ignored, settings) }
+        val answer = async(start = CoroutineStart.UNDISPATCHED) { data.study.grade(before, Rating.Good, settings, durationMs = 900) }
+        disk.full = false
+        assertTrue(data.retryUnsaved())
+        mark.await()
+        val (updated, undo) = answer.await()
+        assertEquals(Flag.Ignored, card(id).flag)
+        assertEquals(1, card(id).reps)
+        assertEquals(updated, card(id))
+        assertTrue(data.study.undo(undo))
+        assertEquals(Flag.Ignored, card(id).flag)
+        assertEquals(0, card(id).reps)
+    }
+
+    /** Nor must it bring back the card of a word whose deletion is waiting. */
+    @Test
+    fun anAnswerToADeletedWordLeavesItDeleted() = runBlocking {
+        val id = word("parler")
+        val before = card(id)
+        disk.full = true
+        val deleted = stuck { data.deck.deleteCustom(id) }
+        val answer = async(start = CoroutineStart.UNDISPATCHED) { data.study.grade(before, Rating.Good, settings, durationMs = 900) }
+        disk.full = false
+        assertTrue(data.retryUnsaved())
+        deleted.await(); answer.await()
+        assertEquals(emptyList<Any>(), db.cards().forEntry(id))
+        assertEquals(0, db.reviews().all().size)
+    }
+
+    /** The lists made from the cards must not keep a word whose deletion was saved after its page closed. */
+    @Test
+    fun aWordDeletedAfterItsPageClosedIsGoneFromTheLists() = runBlocking {
+        val kept = word("causer", "to chat")
+        val id = word("papoter", "to chat")
+        val entry = data.deck.getAll(listOf(kept)).getValue(kept)
+        assertEquals(listOf("papoter"), data.deck.sameMeaning(entry))
+        disk.full = true
+        stuck { data.deck.deleteCustom(id) }.cancelAndJoin()
+        disk.full = false
+        assertTrue(data.retryUnsaved())
+        assertEquals(emptyList<String>(), data.deck.sameMeaning(entry))
     }
 
     /** The next thing the learner does saves what was waiting, with no need to ask. */
@@ -238,6 +292,27 @@ class FullDiskTest {
         assertTrue(undone.await())
         assertEquals(before, card(id))
         assertEquals(0, db.reviews().all().size)
+    }
+
+    /** Sorting's Undo goes on to an earlier word when this one wasn't put back, so it must say that it was. */
+    @Test
+    fun aSortTakenBackBeforeTheFailureCounts() = runBlocking {
+        val id = word("parler")
+        data.study.setFlag(id, Flag.Mastered, settings)
+        disk.failsAfterwards = true
+        val undone = stuck { data.study.undoSort(listOf(id), Sort.Familiar) }
+        disk.failsAfterwards = false
+        assertTrue(data.retryUnsaved())
+        assertEquals(listOf(id), undone.await())
+        assertEquals(CardState.New, card(id).state)
+    }
+
+    /** Something graver than a failed save goes to whoever asked for it, and later changes are still saved. */
+    @Test
+    fun anErrorDoesNotStopLaterSaves() = runBlocking {
+        val writer = data.progress.writer
+        assertTrue(runCatching { writer.save { throw OutOfMemoryError("test") } }.exceptionOrNull() is OutOfMemoryError)
+        assertEquals(2, withTimeout(5_000) { writer.save { 2 } })
     }
 
     @Test

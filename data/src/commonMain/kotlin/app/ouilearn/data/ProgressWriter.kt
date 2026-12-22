@@ -85,9 +85,10 @@ class ProgressWriter(scope: CoroutineScope) : Saver {
         suspend fun run(): Exception? {
             val value = try {
                 block(tried)
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 tried = true
-                if (isStorageFailure(e)) return e
+                // An Error goes to the caller too: thrown here, it would stop every later save.
+                if (e is Exception && isStorageFailure(e)) return e
                 result.completeExceptionally(e)
                 return null
             }

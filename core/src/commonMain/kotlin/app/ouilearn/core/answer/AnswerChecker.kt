@@ -48,7 +48,7 @@ class AnswerChecker(
 
     /**
      * [sameMeaning] lists other cards' words with the same English meaning. [mixedUp] lists those
-     * easily mistaken for this one (« temps » for « fois »): a near miss, even with the same English.
+     * easily mistaken for this one (« temps » for « fois »): a near miss, even where the card lists it as a synonym.
      */
     fun checkFrench(
         input: String,
@@ -71,8 +71,8 @@ class AnswerChecker(
         }.distinctBy { it.first }
         asShown(typed, entry, region, primary.map { it.first })?.let { return it }
         val others = listOf(
-            Verdict.Alternative to (entry.variants + entry.synonyms).map { it.term },
             Verdict.Close to mixedUp,
+            Verdict.Alternative to (entry.variants + entry.synonyms).map { it.term },
             Verdict.SameEnglish to sameMeaning,
         ).map { (verdict, terms) -> verdict to terms.filterNot { term -> primary.any { it.first == term } } }
         // Another way to say it, typed as its card writes it: « comment ça va, toi ? ».

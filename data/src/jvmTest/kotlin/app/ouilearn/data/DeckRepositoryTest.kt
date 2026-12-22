@@ -154,8 +154,13 @@ class DeckRepositoryTest {
         val fois = word("lx-fois-noun", "fois", "time (occasion)", gender = Gender.Feminine)
         val bon = word("lx-bon-adj", "bon", "good", pos = "adjectif")
         val remember = word("lx-souvenir-verb", "se souvenir", "to remember", pos = "verbe")
+        val borrow = word("lx-emprunter-verb", "emprunter", "to borrow", pos = "verbe")
+        val know = word("lx-connaitre-verb", "connaître", "to know (a person, a place)", pos = "verbe")
         val words = listOf(
-            fois, bon, remember,
+            fois, bon, remember, borrow,
+            word("lx-preter-verb", "prêter", "to lend", pos = "verbe"),
+            word("lx-savoir-verb", "savoir", "to know (a fact)", pos = "verbe"),
+            know,
             word("lx-rappeler-verb", "rappeler", "to call back", pos = "verbe"),
             word("lx-temps-noun", "temps", "time", "weather", "tense", gender = Gender.Masculine),
             word("lx-bien-noun", "bien", "good", "property", gender = Gender.Masculine),
@@ -170,13 +175,17 @@ class DeckRepositoryTest {
             DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
             val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
             assertEquals(listOf("temps"), repo.mixedUp(fois, Region.France))
+            assertEquals(listOf("savoir"), repo.mixedUp(know, Region.France))
+            // « prêter » is no near miss for "to borrow", though the line that tells them apart shows.
+            assertEquals(emptyList<String>(), repo.mixedUp(borrow, Region.France))
+            assertTrue(repo.typedWord("prêter", borrow, Region.France)!!.difference!!.contains("to lend"))
             val time = repo.typedWord("le temps", fois, Region.France)!!
             assertEquals("temps" to listOf("time", "weather"), time.term to time.meanings)
             assertTrue(time.difference!!.contains("trois fois"))
             // Both « bien » are good; the one learners mix up with « bon » is the adverb.
             assertEquals(listOf("well"), repo.typedWord("bien", bon, Region.France)!!.meanings)
             // « se rappeler » is right for « se souvenir », though « rappeler » is to call back.
-            assertTrue("se rappeler" in repo.sameMeaning(remember) && repo.mixedUp(remember, Region.France).isNotEmpty())
+            assertTrue("se rappeler" in repo.sameMeaning(remember) && "rappeler" !in repo.mixedUp(remember, Region.France))
             assertTrue(repo.typedWord("se rappeler", remember, Region.France)!!.difference!!.contains("call back"))
             assertEquals("cœur", repo.typedWord("le coeur", bon, Region.France)!!.term)
             val fish = repo.typedWord("les poissons", bon, Region.France)!!

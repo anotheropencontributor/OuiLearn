@@ -124,6 +124,9 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Close, check("heure"))
         assertEquals(Verdict.Wrong, check("maison"))
         assertEquals(Verdict.Correct, check("une fois"))
+        val morning = Entry(id = "matinee", type = EntryType.Word, level = Level.A2, term = "matinée", en = listOf("morning"), pos = "nom", gender = Gender.Feminine,
+            synonyms = listOf(Alternative("matin")))
+        assertEquals(Verdict.Close, checker.checkFrench("le matin", morning, Region.France, mixedUp = listOf("matin")).verdict, "a synonym on the card too")
         assertEquals("temps", AnswerChecker.bareWord("  Le temps "))
         assertEquals("histoire", AnswerChecker.bareWord("l’histoire"))
     }

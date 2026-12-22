@@ -406,7 +406,7 @@ Only single words with one pronunciation for their part of speech are listed. On
 
 ### differences.json
 
-What tells words with the same English apart, in one or two sentences, for a learner who types one for the other. Edit it by hand. Each line has the ids of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this). Words in a line count as mixed up, so typing one for the other is a near miss, not another right answer. `either` gives the exceptions, for each card the others that say the same in most sentences (*endroit* and *lieu*), spelled as they are typed: those count as right, and the line still shows. Words that need no line, such as *débuter* and *commencer*, don't belong here. Check the difference in a dictionary or on the OQLF's site first.
+What tells words with the same English apart, in one or two sentences, for a learner who types one for the other. Edit it by hand. Each line has the ids of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this). Typing one of its words for another is a near miss when the two cards share an English meaning, or one lists the other as a synonym (*temps* and *fois*, *matin* and *matinée*). Otherwise the answer is wrong (*prêter* for *emprunter*). `either` gives the exceptions, for each card the others that say the same in most sentences (*endroit* and *lieu*), spelled as they are typed: those count as right. The line shows every time. Words that need no line, such as *débuter* and *commencer*, don't belong here. Check the difference in a dictionary or on the OQLF's site first.
 
 ## Data sources
 

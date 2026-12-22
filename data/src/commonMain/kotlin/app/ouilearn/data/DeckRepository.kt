@@ -102,18 +102,31 @@ class DeckRepository(
             }.also { meanings = it }
         }
         val kind = if (entry.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(entry)
-        // A label with a comma, "(Québec, informal) window", leaves "(Québec", which would match every card with that label.
-        return entry.en.flatMap { it.split(',', ';') }.map(::meaningKey).filter { it.length >= 3 && !it.startsWith("(") }
+        return meaningKeys(entry)
             .flatMap { index[it].orEmpty() }.filter { kind == null || it.kind == null || it.kind == kind }
             .map { it.term }.plus(content.wordDifferences().eitherFor(entry.id)).distinct().filter { it != entry.term }
     }
 
+    /** A label with a comma, "(Québec, informal) window", leaves "(Québec", which would match every card with that label. */
+    private fun meaningKeys(entry: Entry): List<String> =
+        entry.en.flatMap { it.split(',', ';') }.map(::meaningKey).filter { it.length >= 3 && !it.startsWith("(") }
+
     private class Meaning(val term: String, val kind: WordKind?)
 
-    /** The words easily mistaken for [entry]'s, as their cards write them. */
+    /**
+     * The words easily mistaken for [entry]'s that would pass for right: they share its English or are
+     * listed as its synonyms. As their cards write them. The others, « prêter » for « emprunter », are wrong.
+     */
     suspend fun mixedUp(entry: Entry, region: Region): List<String> {
         val differences = content.wordDifferences()
-        return db.entries().getAll(differences.mixedUpWith(entry.id).toList()).map { decode(it.json).termFor(region) } - differences.eitherFor(entry.id).toSet()
+        val others = db.entries().getAll(differences.mixedUpWith(entry.id).toList()).map { decode(it.json) }
+        if (others.isEmpty()) return emptyList()
+        // A comma in a bracket doesn't end a meaning here: "to know (a person, a place)" is "to know".
+        fun meanings(of: Entry) = meaningKeys(of.copy(en = of.en.map { it.replace(BRACKETED, "") })).toSet()
+        val own = meanings(entry)
+        val right = entry.synonyms.map { it.term } + sameMeaning(entry)
+        return others.filter { other -> other.term in right || meanings(other).any { it in own } }
+            .map { it.termFor(region) } - differences.eitherFor(entry.id).toSet()
     }
 
     /** What tells [entry] apart from the words easily mistaken for it. */

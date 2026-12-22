@@ -128,8 +128,11 @@ data class PickUi(
     val selected: Set<String> = emptySet(),
 )
 
-/** What was done to the last batch of words, so it can be undone from the snackbar. */
-data class PickBatch(val ids: List<String>, val sort: Sort)
+/**
+ * What was done to the last batch of words, so it can be undone from the snackbar. With [answered], it
+ * was the batch that answered the offer the list was opened from.
+ */
+data class PickBatch(val ids: List<String>, val sort: Sort, val answered: Boolean = false)
 
 class PickWordsViewModel(
     private val deck: DeckRepository,
@@ -141,6 +144,8 @@ class PickWordsViewModel(
 ) : ViewModel() {
     private val _state = MutableStateFlow(PickUi())
     val state: StateFlow<PickUi> = _state.asStateFlow()
+
+    private val offerKey = known?.let { Offer.KnownWords(KnownLevel(Level.valueOf(it), left = 0)).key }
 
     init {
         viewModelScope.launch {
@@ -200,15 +205,17 @@ class PickWordsViewModel(
             Sort.Unsure -> study.setFlagAll(ids, Flag.Shaky, settings)
         }
         triageHistory.pushAll(ids, sort)
-        if (sort == Sort.Familiar) offerAnswered(true)
         val done = ids.toSet()
+        val answered = sort == Sort.Familiar && offerKey != null && offerKey !in settings.declinedOffers &&
+            _state.value.words.any { it.level == known && it.id in done }
+        if (answered) offerAnswered(true)
         _state.update { s -> s.copy(words = s.words.filter { it.id !in done }, selected = s.selected - done) }
-        return PickBatch(ids, sort)
+        return PickBatch(ids, sort, answered)
     }
 
     /** The words left unticked are the ones to learn, so the offer that opened this list isn't made again for them. */
     private suspend fun offerAnswered(answered: Boolean) {
-        val key = known?.let { Offer.KnownWords(KnownLevel(Level.valueOf(it), left = 0)).key } ?: return
+        val key = offerKey ?: return
         settingsRepo.update { it.copy(declinedOffers = if (answered) it.declinedOffers + key else it.declinedOffers - key) }
     }
 
@@ -220,8 +227,10 @@ class PickWordsViewModel(
             try {
                 withContext(NonCancellable) {
                     val undoneIds = study.undoSort(batch.ids, batch.sort)
-                    if (undoneIds.isNotEmpty()) triageHistory.remove(undoneIds, batch.sort)
-                    if (batch.sort == Sort.Familiar) offerAnswered(false)
+                    if (undoneIds.isNotEmpty()) {
+                        triageHistory.remove(undoneIds, batch.sort)
+                        if (batch.answered) offerAnswered(false)
+                    }
                 }
                 load()
             } finally {

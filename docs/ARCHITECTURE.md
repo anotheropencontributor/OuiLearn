@@ -241,7 +241,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
 - `Offer.HigherLevel`, once the learner has started 80 % of the words of their level (`MOST_OF_A_LEVEL`). It names the first level above with fewer started than that.
 - `Offer.KnownWords`, when they knew each of the last ten words of an easier level at once (`KNOWN_RUN`), by an Easy rating or by marking it as known, and at least 20 are left to check (`WORTH_MARKING`). It opens `PickWordsScreen` on that level with every word ticked.
 
-`Offers` (`ui/components/Offer.kt`) keeps it for a screen, and `OfferRow` shows it on Today. The Lessons tab shows only the level. An offer turned down is kept in `Settings.declinedOffers` (key `declined_offers`, in backups) and isn't made again. The list of known words adds its own once words are marked there, since those left unticked are the ones to learn (Undo takes it out). Moving up changes `startLevel`, as Settings does. Either way `levelChanged` gives a priority to the other direction of the words already started, since cards below the learner's level otherwise wait for last.
+`Offers` (`ui/components/Offer.kt`) keeps it for a screen, and `OfferRow` shows it on Today. The Lessons tab shows only the level. An offer turned down is kept in `Settings.declinedOffers` (key `declined_offers`, in backups) and isn't made again. The list of known words adds its own once words of that level are marked there, since those left unticked are the ones to learn. Undo takes it out, unless an earlier batch had added it. Moving up changes `startLevel`, as Settings does. Either way `levelChanged` gives a priority to the other direction of the words already started, since cards below the learner's level otherwise wait for last.
 
 ## Other pieces
 

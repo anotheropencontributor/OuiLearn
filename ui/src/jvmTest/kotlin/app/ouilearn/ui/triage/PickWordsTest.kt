@@ -89,6 +89,12 @@ class PickWordsTest {
             assertEquals("still many to check", KnownLevel(Level.A2, 30), study.knownLevel(settings.current()))
             assertNull(study.offer(settings.current()))
 
+            // Taking back a second batch leaves the first one's answer.
+            vm.select(listOf("w11", "w12"))
+            vm.undo(vm.apply(Sort.Familiar)!!)
+            withTimeout(20_000) { vm.state.first { it.words.size == 30 } }
+            assertNull(study.offer(settings.current()))
+
             vm.undo(batch)
             withTimeout(20_000) { vm.state.first { it.words.size == 40 } }
             assertEquals(Offer.KnownWords(KnownLevel(Level.A2, 40)), study.offer(settings.current()))

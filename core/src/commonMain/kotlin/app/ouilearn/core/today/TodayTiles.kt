@@ -17,7 +17,7 @@ import app.ouilearn.core.deck.Level
  * A practice Today can show as a tile. The names are saved in the learner's settings and backups, in
  * the order of their tiles, so never rename one.
  */
-enum class TodayTile { Gender, Conjugation, Expressions, Constructions, LinkingWords, Mistakes, EasierWords, Topics, Notes, ShortText }
+enum class TodayTile { Gender, Conjugation, Expressions, Constructions, LinkingWords, Mistakes, EasierWords, Topics, Notes, ShortText, Listening, SituationDrill }
 
 /** Which tiles Today shows, and in what order. */
 object TodayTiles {

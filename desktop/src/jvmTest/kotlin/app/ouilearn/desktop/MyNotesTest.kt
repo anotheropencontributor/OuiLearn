@@ -405,6 +405,15 @@ class MyNotesTest {
         }
     }
 
+    /** Tiles that only a newer version has don't show, so Today has the usual ones, My notes among them. */
+    @Test
+    fun theTileIsNotOfferedBesideTheUsualOnes() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(todayTiles = listOf("Horoscope")) } }
+        val notes = OpenNotes(app.container)
+        runBlocking { notes.offerTile() }
+        assertNull(notes.message.value)
+    }
+
     /** With no room to keep that the tile was offered, the offer waits for a later note, and the app goes on. */
     @Test
     fun theTileIsNotOfferedOnAFullDevice() = withApp { app ->

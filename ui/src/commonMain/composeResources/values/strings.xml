@@ -208,6 +208,9 @@
     <string name="today_tile_topics">Pick what to learn</string>
     <string name="today_practice_notes">Practice and notes</string>
     <string name="today_tile_notes">Write your first one</string>
+    <string name="today_tile_listening">Texts read aloud</string>
+    <string name="today_tile_say">What to say</string>
+    <string name="today_tile_situations">Find the expression</string>
     <string name="today_short_text">Short text</string>
     <string name="today_minute">When you have a minute</string>
     <string name="today_your_words">Your words so far</string>

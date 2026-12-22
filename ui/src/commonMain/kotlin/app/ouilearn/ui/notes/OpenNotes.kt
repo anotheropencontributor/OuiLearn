@@ -158,7 +158,7 @@ class OpenNotes(private val data: DataServices) : ViewModel() {
     /** Someone whose tiles on Today are their own is offered one for My notes, once, after the first note. */
     suspend fun offerTile() {
         val settings = data.settings.current()
-        if (settings.notesTileOffered || settings.todayTiles.isEmpty() || TodayTile.Notes.name in settings.todayTiles) return
+        if (settings.notesTileOffered || TodayTiles.own(settings.todayTiles).isEmpty() || TodayTile.Notes.name in settings.todayTiles) return
         try {
             data.settings.record { it.copy(notesTileOffered = true) }
         } catch (_: IOException) {

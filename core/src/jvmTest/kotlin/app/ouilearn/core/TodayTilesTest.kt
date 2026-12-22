@@ -28,8 +28,9 @@ class TodayTilesTest {
             listOf(TodayTile.Conjugation, TodayTile.Constructions, TodayTile.LinkingWords, TodayTile.Topics),
             TodayTiles.shown(emptyList(), Level.B2, TodayTiles.ON_A_PHONE),
         )
+        val onlyAdded = setOf(TodayTile.Notes, TodayTile.ShortText, TodayTile.Listening, TodayTile.SituationDrill)
         for (level in Level.entries) {
-            assertEquals(TodayTile.entries.toSet() - TodayTile.Notes - TodayTile.ShortText, TodayTiles.forLevel(level, TodayTiles.ON_A_WIDE_WINDOW).toSet(), "$level")
+            assertEquals(TodayTile.entries.toSet() - onlyAdded, TodayTiles.forLevel(level, TodayTiles.ON_A_WIDE_WINDOW).toSet(), "$level")
         }
     }
 

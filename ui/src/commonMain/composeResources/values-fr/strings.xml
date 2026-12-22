@@ -240,6 +240,9 @@
     <string name="today_tile_topics">Mots par sujet</string>
     <string name="today_practice_notes">Exercices et notes</string>
     <string name="today_tile_notes">Écrivez la première</string>
+    <string name="today_tile_listening">Lecture à voix haute</string>
+    <string name="today_tile_say">Que diriez-vous ?</string>
+    <string name="today_tile_situations">Trouvez l’expression</string>
     <string name="today_short_text">Texte court</string>
     <string name="today_minute">Quand vous avez une minute</string>
     <string name="today_your_words">Vos mots jusqu’ici</string>

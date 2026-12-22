@@ -118,7 +118,10 @@ import app.ouilearn.ui.res.today_take_off
 import app.ouilearn.ui.res.today_tile_easier
 import app.ouilearn.ui.res.today_tile_expressions
 import app.ouilearn.ui.res.today_tile_gender
+import app.ouilearn.ui.res.today_tile_listening
 import app.ouilearn.ui.res.today_tile_notes
+import app.ouilearn.ui.res.today_tile_say
+import app.ouilearn.ui.res.today_tile_situations
 import app.ouilearn.ui.res.today_tile_tenses
 import app.ouilearn.ui.res.today_tile_topics
 import app.ouilearn.ui.res.triage_done_title
@@ -162,6 +165,8 @@ internal val TodayTile.place: SearchPlace
         TodayTile.Topics -> SearchPlace.Topics
         TodayTile.Notes -> SearchPlace.Notes
         TodayTile.ShortText -> SearchPlace.Reading
+        TodayTile.Listening -> SearchPlace.Listening
+        TodayTile.SituationDrill -> SearchPlace.SituationDrill
     }
 
 /** Its name on the tile and wherever the tile is spoken of: the page's own title, shortened where a tile has no room for it. */
@@ -169,6 +174,7 @@ internal val TodayTile.title: StringResource
     get() = when (this) {
         TodayTile.Expressions -> Res.string.today_tile_expressions
         TodayTile.ShortText -> Res.string.today_short_text
+        TodayTile.SituationDrill -> Res.string.today_tile_say
         else -> place.look.title
     }
 
@@ -207,6 +213,8 @@ private fun TodayTile.line(ui: TilesUi): String? = when (this) {
     }
     TodayTile.Notes -> ui.note?.shortName() ?: stringResource(Res.string.today_tile_notes)
     TodayTile.ShortText -> ui.text?.let { fr(it.title) }
+    TodayTile.Listening -> stringResource(Res.string.today_tile_listening)
+    TodayTile.SituationDrill -> stringResource(Res.string.today_tile_situations)
 }
 
 private const val NAMED_TENSES = 2

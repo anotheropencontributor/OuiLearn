@@ -427,6 +427,26 @@ class TodayTest {
         }
     }
 
+    /** Two exercises are tiles only for a learner who adds them, two across even on a small phone. */
+    @Test
+    fun listeningAndSituationsCanBeAddedAsTiles() = withApp({ it.copy(firstDays = false, startLevel = Level.A2, todayTiles = listOf("Gender", "LinkingWords")) }) { app ->
+        runDesktopComposeUiTest(width = 360, height = 732) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Edit")
+            for (name in listOf("Listen to a text", "What to say")) {
+                click("Add")
+                click(name)
+            }
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Gender", "LinkingWords", "Listening", "SituationDrill") }
+            click("Done")
+            waitForIdle()
+            fun top(name: String) = onAllNodes(hasText(name) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.top
+            assertEquals(top("Listen to a text"), top("What to say"))
+            click("What to say")
+            waitFor("What would you say?")
+        }
+    }
+
     @Test
     fun aStepAddedToTheRoutineTakesThePlaceOfNextForYou() = withApp({ it.copy(firstDays = false, startLevel = Level.A2) }) { app ->
         runDesktopComposeUiTest(width = 412, height = 851) {

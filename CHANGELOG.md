@@ -33,7 +33,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 ### Words you know and Progress
 
 - The levels on Progress, lessons, and Browse now agree on which words you know: those past their first steps, and those marked **I know it**. A word you have only started, or marked **Not sure**, no longer counts, so some numbers are lower than before. Nothing was removed. A new long-term goal counts words known.
-- Progress is shorter. It leads with the words you know, shows the words you're still learning in a paler colour on each level's bar, and lets you practise the words that keep slipping. The calendar, the charts, and your routine are one tap away.
+- Progress is shorter. It leads with the words you know, shows the words you're still learning in a paler colour on each level's bar, and lets you practise the words that keep slipping. The calendar and the charts are one tap away.
+- Your routine is the second card on Progress, with this week, your streak, today's steps, and your long-term goals. Tap a step to start it. **Show my routine** on the routine page turns the card off.
 - **Share my progress**, at the top of Progress, makes a picture of your week, month, year, or everything so far, with a few of your new words. You choose what's on it, and it has no level, score, or streak.
 - A word's page shows up to three sentences from the lessons and texts at your level that use the word, each with a link to where it comes from.
 - Changing the days of your routine no longer shortens its streak. Days that were rest days when they passed stay rest days.

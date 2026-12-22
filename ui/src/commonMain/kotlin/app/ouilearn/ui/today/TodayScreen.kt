@@ -69,7 +69,7 @@ import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.PickWordsRoute
-import app.ouilearn.ui.ProgressPartRoute
+import app.ouilearn.ui.RoutineRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.components.BarButton
@@ -117,7 +117,6 @@ import app.ouilearn.ui.res.today_see_all
 import app.ouilearn.ui.res.today_see_more
 import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.settings.SettingsFolder
-import app.ouilearn.ui.stats.ProgressPart
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
@@ -287,7 +286,7 @@ internal fun TodayScreen(
                     RoutineRow(
                         if (status.complete) stringResource(Res.string.routine_done_today)
                         else status.items.count { it.complete }.let { done -> pluralStringResource(Res.plurals.routine_today_progress, done, done, status.items.size) },
-                        onClick = { onOpen(ProgressPartRoute(ProgressPart.Routine.name)) },
+                        onClick = { onOpen(RoutineRoute) },
                         modifier = Modifier.entrance(rememberEntrance(2)),
                     )
                 }

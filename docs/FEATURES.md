@@ -289,7 +289,7 @@ One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the 
 
 Code: `core/routine`, `data/RoutineTracker`, `ui/routine`.
 
-On a page of its own, under **Your routine** on Progress.
+A card on Progress shows it (`RoutinePanel`), and **Edit** there opens its page.
 
 - `Routine` (kept in `Settings.routine` as JSON) holds the days of the week, the daily items, and up to four long-term goals. The daily items are reviews, new words, Le or la, conjugation, each phrase trainer, lessons, texts, Common mistakes, and Situations, each with a target.
 - A step (`RoutineItem`) can be narrower than its kind, and can have days of its own. In the setting it names a tense for Conjugation, or the topic, lesson, or text (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. A routine holds up to 12 steps, each once, and can have a name. The routine page doesn't offer these yet, and reads them from a backup.
@@ -320,9 +320,11 @@ The page leads with the words known. Everything that isn't about the next step i
 
 - The first panel (`KnownPanel`) has the words known, the change in seven days, and the words being learned. Below them is a bar for each level the learner has begun. The paler part after the known words is `LevelProgress.learning` and `unsure`. Levels known to the end fold into one line, and the words marked **I know it** are counted apart. **What counts as known?** opens the rule in four lines.
 - **Still slipping** has the words answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words. **Practise these** opens free practice with them (`StudyRoute.words`, `StudyRepository.practiceWords`), so no review is saved and the schedule stays as it is.
-- The week shows the days the goal was met, with the one streak that belongs to it.
+- **Your routine**, or the name the routine has, comes second. A wide window shows it at the top of the second column. It has the days of this week, the streak, up to four of today's steps with how far each one is, and the long-term goals. A tap on a step opens it. When there are more than four steps, those still to do come first, and a link to the routine page says how many are left out.
+- While the routine is only flashcards (`Routine.onlyFlashcards`), its week and streak are those of the daily goal, so Progress never shows two streaks that mean the same. With any other step, the card shows the routine's own streak, and the row **Calendar and reviews** says how many days in a row the goal was met.
+- **Show my routine** on the routine page (`Routine.enabled`) takes the card away. **This week** then has its place, with the days the goal was met and the goal's streak, and a row at the end offers to set up a routine.
 - A wide layout has the room for the calendar and the last 30 days, so they are on the page there as well.
-- `ProgressPartRoute` opens one of three pages (`ProgressPart`): the study calendar with the charts, the lessons and texts with stars and points, and the routine with its own streak.
+- `ProgressPartRoute` opens one of two pages (`ProgressPart`): the study calendar with the charts, and the lessons and texts with stars and points.
 - The calendar shows whole weeks for the last 18, starting on the locale's first day of the week. Each day is shaded as studied or as goal met, by the goal it had then (`Overview.goalDays`).
 
 ### Sharing progress
@@ -331,7 +333,7 @@ Code: `ui/share`, `data/SharedProgress.kt`, `ui/platform/Pictures.kt`.
 
 The button at the top of Progress makes a picture of what the learner did in a week, a month, a year, or so far. It is a souvenir and never an assessment: it has no level, score, streak, goal, time, or missed word on it, and no name.
 
-- `ShareRepository.history` reads what there is, and `ProgressHistory.periods` gives the times with something in them, which the arrows go through. A week begins on the same day as **This week** on Progress. The page opens on the last week that is over, or on this one if there is none before it.
+- `ShareRepository.history` reads what there is, and `ProgressHistory.periods` gives the times with something in them, which the arrows go through. A week begins on the same day as the week on Progress. The page opens on the last week that is over, or on this one if there is none before it.
 - Lessons and texts done before 2.0.0 have no date, so they count only in **So far**.
 - `SharedWords` chooses up to five new words, nouns and verbs mixed. It leaves out expressions, words over 14 characters with their article, slang and crude words, and the learner's own cards. A tap on a word offers others from that time, up to 400 of the deck's (`SharedWords.POOL`) and all of the learner's own. The choice is random but stays the same for as long as the period's words do.
 - Words of the topics Health, Law, Politics, and In the news wait until there are no others. So do words elsewhere whose first meaning is violence, death, drugs, sex, or an insult, such as « tuer » (`HEAVY_MEANING`), and nouns whose first meaning belongs to their plural, such as « lunette » (`SharedWord.spare`).

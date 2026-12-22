@@ -768,6 +768,11 @@
         <item quantity="many">%1$d jours de révision ce mois-ci</item>
         <item quantity="other">%1$d jours de révision ce mois-ci</item>
     </plurals>
+    <plurals name="progress_goal_streak">
+        <item quantity="one">objectif atteint %1$d jour d’affilée</item>
+        <item quantity="many">objectif atteint %1$d jours d’affilée</item>
+        <item quantity="other">objectif atteint %1$d jours d’affilée</item>
+    </plurals>
     <string name="progress_lessons_reading">Leçons et lecture</string>
     <plurals name="progress_lessons_done">
         <item quantity="one">%1$d leçon terminée</item>
@@ -2018,20 +2023,16 @@
         <item quantity="other">%1$d sur %2$d faits aujourd’hui</item>
     </plurals>
     <string name="routine_done_today">Routine faite pour aujourd’hui</string>
-    <string name="routine_rest_day">Jour de repos. Jours de routine\u00a0: %1$s.</string>
+    <string name="routine_rest_day">Jour de repos. Jours de routine\u00a0: %1$s</string>
     <string name="routine_setup_title">Planifiez votre pratique</string>
-    <string name="routine_setup_body">Choisissez quoi faire chaque jour, quels jours, et des objectifs pour les mois à venir.</string>
     <string name="routine_setup_action">Créer une routine</string>
-    <plurals name="routine_streak">
-        <item quantity="one">%1$d jour de routine d’affilée</item>
-        <item quantity="many">%1$d jours de routine d’affilée</item>
-        <item quantity="other">%1$d jours de routine d’affilée</item>
+    <plurals name="routine_more_steps">
+        <item quantity="one">%1$d autre étape</item>
+        <item quantity="many">%1$d autres étapes</item>
+        <item quantity="other">%1$d autres étapes</item>
     </plurals>
     <string name="routine_goals">Objectifs à long terme</string>
     <string name="routine_goal_reached">Atteint</string>
-    <string name="routine_reminders_at">Rappels à %1$s</string>
-    <string name="routine_reminders_off">Rappels désactivés</string>
-    <string name="routine_item_progress">%1$d sur %2$d</string>
     <string name="routine_kind_reviews">Révisions de cartes</string>
     <string name="routine_kind_new_words">Nouveaux mots</string>
     <string name="routine_kind_gender">Le ou la, bonnes réponses</string>
@@ -2054,7 +2055,7 @@
     <string name="routine_kind_named_lesson">Leçon à terminer</string>
     <string name="routine_kind_named_text">Texte à terminer</string>
     <string name="routine_screen_title">Routine</string>
-    <string name="routine_enabled">Afficher ma routine dans Progrès</string>
+    <string name="routine_enabled">Afficher ma routine</string>
     <string name="routine_days">Jours</string>
     <string name="routine_days_hint">Les autres jours, la routine se repose, et votre série de routine continue.</string>
     <string name="routine_items">Chaque jour de routine</string>
@@ -2067,11 +2068,12 @@
     <string name="routine_remind_routine_days">Seulement les jours de routine, avec ce qui reste</string>
     <string name="routine_confetti">Des confettis quand la routine est faite</string>
     <string name="routine_celebrate">Routine faite pour aujourd’hui\u00a0!</string>
-    <string name="routine_open">Ouvrir «\u00a0%1$s\u00a0»</string>
     <string name="routine_reminder_left">Reste à faire aujourd’hui\u00a0: %1$s</string>
     <string name="routine_reminder_item">%1$s\u00a0: %2$d</string>
     <string name="settings_routine">Routine</string>
     <string name="settings_routine_summary">Pratique quotidienne, jours, rappels et objectifs à long terme</string>
+    <string name="routine_day_today">%1$s, aujourd’hui</string>
+    <string name="routine_day_missed">%1$s, routine non faite</string>
     <string name="routine_day_done">%1$s, routine faite</string>
     <string name="routine_day_planned">%1$s, jour de routine</string>
     <string name="routine_day_rest">%1$s, jour de repos</string>

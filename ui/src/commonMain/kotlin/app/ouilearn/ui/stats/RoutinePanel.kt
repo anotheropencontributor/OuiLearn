@@ -1,0 +1,238 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.stats
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import app.ouilearn.core.routine.GoalProgress
+import app.ouilearn.core.routine.ItemStatus
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.data.Overview
+import app.ouilearn.data.RoutineToday
+import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.PressRow
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_done
+import app.ouilearn.ui.res.action_edit
+import app.ouilearn.ui.res.celebrate_streak
+import app.ouilearn.ui.res.progress_share
+import app.ouilearn.ui.res.routine_add_step
+import app.ouilearn.ui.res.routine_day_done
+import app.ouilearn.ui.res.routine_day_missed
+import app.ouilearn.ui.res.routine_day_planned
+import app.ouilearn.ui.res.routine_day_rest
+import app.ouilearn.ui.res.routine_day_today
+import app.ouilearn.ui.res.routine_edit
+import app.ouilearn.ui.res.routine_goal_reached
+import app.ouilearn.ui.res.routine_more_steps
+import app.ouilearn.ui.res.routine_rest_day
+import app.ouilearn.ui.res.routine_title
+import app.ouilearn.ui.routine.AddStepMenu
+import app.ouilearn.ui.routine.StepMark
+import app.ouilearn.ui.routine.StepName
+import app.ouilearn.ui.routine.goalLabel
+import app.ouilearn.ui.routine.rememberStepTitles
+import app.ouilearn.ui.routine.routineDaysText
+import app.ouilearn.ui.routine.stepName
+import app.ouilearn.ui.theme.Spacing
+import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+/** How many of the day's steps the card has room for. */
+private const val SHOWN_STEPS = 4
+private val ROW_HEIGHT = 50.dp
+
+/** The steps of the day on the card, in the routine's order. With more than fit, those still to do come before those done. */
+internal fun shownSteps(steps: List<ItemStatus>): List<ItemStatus> {
+    val kept = steps.sortedBy { it.complete }.take(SHOWN_STEPS).toSet()
+    return steps.filter { it in kept }
+}
+
+/**
+ * The routine: this week, its streak, the day's steps with how far each one is, and the long-term
+ * goals. While it is only flashcards, a day is done when the daily goal is met, so its week and its
+ * streak are those of the goal and no second number stands on Progress.
+ */
+@Composable
+internal fun RoutinePanel(
+    t: RoutineToday,
+    o: Overview,
+    goals: List<GoalProgress>,
+    onOpenStep: (RoutineStep) -> Unit,
+    onAddStep: (RoutineKind) -> Unit,
+    onEdit: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val routine = t.routine
+    val streak = if (routine.onlyFlashcards) o.streak.current else t.streak
+    val titles = rememberStepTitles(routine)
+    Panel(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(top = Spacing.xs, bottom = Spacing.s)) {
+            Row(Modifier.padding(horizontal = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f).padding(vertical = Spacing.s)) {
+                    Beside(
+                        main = {
+                            Text(routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                        },
+                    ) {
+                        if (streak > 0) StreakLine(pluralStringResource(Res.plurals.celebrate_streak, streak, streak))
+                    }
+                }
+                val edit = stringResource(Res.string.routine_edit)
+                TextButton(onClick = onEdit, contentPadding = PaddingValues(start = 20.dp), modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).semantics { contentDescription = edit }) {
+                    Text(stringResource(Res.string.action_edit))
+                }
+            }
+            WeekRow(LocalDate.fromEpochDays(t.today), Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = Spacing.s)) { day, name -> dayOf(day, name, t, o) }
+            if (!t.status.routineDay) {
+                Text(
+                    stringResource(Res.string.routine_rest_day, routineDaysText(routine.days)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.xs),
+                )
+            }
+            val shown = shownSteps(t.status.items)
+            shown.forEach { step -> StepRow(step, stepName(step.item.step, titles), muted = !t.status.routineDay) { onOpenStep(step.item.step) } }
+            val more = t.status.items.size - shown.size
+            if (more > 0) LinkRow(pluralStringResource(Res.plurals.routine_more_steps, more, more), onEdit)
+            if (t.status.items.isEmpty() || routine.onlyFlashcards) {
+                var adding by remember { mutableStateOf(false) }
+                Box {
+                    LinkRow(stringResource(Res.string.routine_add_step), onClick = { adding = true }, plus = true)
+                    AddStepMenu(routine, adding, onDismiss = { adding = false }, onAdd = onAddStep)
+                }
+            }
+            if (goals.isNotEmpty()) {
+                HorizontalDivider(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s), color = MaterialTheme.colorScheme.outlineVariant)
+                Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.m)) { goals.forEach { GoalRow(it) } }
+            }
+        }
+    }
+}
+
+/** How [day] of this week stands, and what a screen reader says for it. */
+@Composable
+private fun dayOf(day: LocalDate, name: String, t: RoutineToday, o: Overview): WeekDay {
+    val epochDay = day.toEpochDays()
+    val today = epochDay == t.today
+    val said = if (today) stringResource(Res.string.routine_day_today, name) else name
+    return when {
+        if (t.routine.onlyFlashcards) day in o.goalDays else epochDay in t.doneDays -> WeekDay(DayMark.Done, stringResource(Res.string.routine_day_done, said))
+        !t.isRoutineDay(epochDay) -> WeekDay(DayMark.Rest, stringResource(Res.string.routine_day_rest, said))
+        epochDay < t.today -> WeekDay(DayMark.Open, stringResource(Res.string.routine_day_missed, said))
+        else -> WeekDay(DayMark.Open, stringResource(Res.string.routine_day_planned, said))
+    }
+}
+
+@Composable
+internal fun StreakLine(text: String) = Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+    Icon(Icons.Outlined.LocalFireDepartment, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun StepRow(status: ItemStatus, name: StepName, muted: Boolean, onOpen: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val done = stringResource(Res.string.action_done)
+    PressRow(onOpen, Modifier.semantics { if (status.complete) stateDescription = done }, minHeight = ROW_HEIGHT) {
+        StepMark(status.complete)
+        Text(
+            buildAnnotatedString {
+                append(name.title)
+                name.detail?.let {
+                    append(" ")
+                    withStyle(MaterialTheme.typography.bodyMedium.toSpanStyle().merge(SpanStyle(color = scheme.onSurfaceVariant))) { append(it) }
+                }
+            },
+            style = MaterialTheme.typography.titleMedium,
+            color = if (muted) scheme.onSurfaceVariant else scheme.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+        // One lesson or text is done or not, and the circle says so.
+        if (!status.item.kind.named && status.item.target > 0) {
+            Text(stringResource(Res.string.progress_share, grouped(status.done), grouped(status.item.target)), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+        }
+        Chevron()
+    }
+}
+
+/** A line in the main colour under the steps, its text in line with theirs. */
+@Composable
+private fun LinkRow(text: String, onClick: () -> Unit, plus: Boolean = false) {
+    val primary = MaterialTheme.colorScheme.primary
+    PressRow(onClick, minHeight = ROW_HEIGHT) {
+        Box(Modifier.size(26.dp), contentAlignment = Alignment.Center) { if (plus) Icon(Icons.Outlined.Add, contentDescription = null, tint = primary) }
+        Text(text, style = MaterialTheme.typography.titleMedium, color = primary)
+    }
+}
+
+@Composable
+private fun GoalRow(p: GoalProgress) {
+    val scheme = MaterialTheme.colorScheme
+    Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Text(goalLabel(p.goal.kind), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+            Text(
+                if (p.complete) stringResource(Res.string.routine_goal_reached) else stringResource(Res.string.progress_share, grouped(p.value), grouped(p.goal.target)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (p.complete) scheme.primary else scheme.onSurfaceVariant,
+            )
+        }
+        LinearProgressIndicator(
+            progress = { p.fraction },
+            modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
+            color = scheme.primary,
+            trackColor = scheme.surfaceContainerHighest,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
+        )
+    }
+}

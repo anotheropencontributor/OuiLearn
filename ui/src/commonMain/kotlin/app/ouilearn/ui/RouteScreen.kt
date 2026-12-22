@@ -501,6 +501,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onEditRoutine = { nav.open(RoutineRoute) },
+            onOpenStep = { openStep(it) },
             onOpenPart = { nav.open(ProgressPartRoute(it.name)) },
             onPractise = { nav.open(StudyRoute(words = it.joinToString(","))) },
             onShare = { nav.open(ShareProgressRoute) },
@@ -509,7 +510,6 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             ProgressPartScreen(
                 part = ProgressPart.entries.firstOrNull { it.name == route.part } ?: ProgressPart.History,
                 onBack = { nav.close() },
-                onEditRoutine = { nav.open(RoutineRoute) },
                 onOpenRoutineItem = { openActivity(it) },
             )
         }

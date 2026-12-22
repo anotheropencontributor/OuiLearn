@@ -25,7 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -44,11 +44,17 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.routine.GoalKind
+import app.ouilearn.core.routine.GoalProgress
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.routine.goalProgress
 import app.ouilearn.data.ActivityProgress
 import app.ouilearn.data.ActivityTotals
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.LessonProgress
+import app.ouilearn.data.Maturity
 import app.ouilearn.data.Overview
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.data.RoutineTracker
@@ -71,20 +77,19 @@ import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.entrance
-import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.progress_days_this_month
+import app.ouilearn.ui.res.progress_goal_streak
 import app.ouilearn.ui.res.progress_history
 import app.ouilearn.ui.res.progress_lessons_done
 import app.ouilearn.ui.res.progress_lessons_reading
 import app.ouilearn.ui.res.progress_texts_read
+import app.ouilearn.ui.res.routine_setup_action
 import app.ouilearn.ui.res.routine_setup_title
-import app.ouilearn.ui.res.routine_streak
-import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.share_title
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -94,6 +99,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -103,7 +109,7 @@ class StatsViewModel(
     private val deck: DeckRepository,
     lessonProgress: LessonProgress,
     routineTracker: RoutineTracker,
-    settingsRepo: SettingsRepository,
+    private val settingsRepo: SettingsRepository,
     stats: StatsRepository,
 ) : ViewModel() {
     val overview: StateFlow<Overview?> = stats.overview()
@@ -135,6 +141,23 @@ class StatsViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ActivityTotals())
 
     val routine: StateFlow<RoutineToday?> = routineTracker.today
+
+    /** The routine's long-term goals, with how far each one is. */
+    val goals: StateFlow<List<GoalProgress>> = combine(overview.filterNotNull(), routine.filterNotNull(), lessons, activityProgress.totals) { o, r, lessons, totals ->
+        r.routine.goalProgress(
+            mapOf(
+                GoalKind.CardsLearned to listOf(Maturity.Young, Maturity.Mature, Maturity.Mastered, Maturity.Shaky).sumOf { o.counts[it] ?: 0 },
+                GoalKind.StreakDays to o.streak.current,
+                GoalKind.Lessons to lessons.sumOf { it.done },
+                GoalKind.Readings to totals.readingsDone.size,
+                GoalKind.Reviews to o.totalReviews,
+                GoalKind.RoutineDays to r.doneDays.size,
+                GoalKind.WordsKnown to o.wordsKnown,
+            ),
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun addStep(kind: RoutineKind) = viewModelScope.launch { settingsRepo.update { it.copy(routine = it.routine.plus(kind)) } }
 }
 
 /** How many of a level's lessons or texts are done. */
@@ -148,7 +171,7 @@ internal fun statsViewModel(): StatsViewModel =
     appViewModel { StatsViewModel(it.activityProgress, it.content, it.deck, it.lessonProgress, it.routine, it.settings, it.stats) }
 
 /**
- * Progress: the words the learner knows, those that keep slipping, and the week. What only some
+ * Progress: the words the learner knows, their routine, and the words that keep slipping. What only some
  * learners look at, such as charts and the calendar, is one tap down ([ProgressPart]).
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -156,6 +179,7 @@ internal fun statsViewModel(): StatsViewModel =
 fun StatsScreen(
     onOpenEntry: (String) -> Unit,
     onEditRoutine: () -> Unit,
+    onOpenStep: (RoutineStep) -> Unit,
     onOpenPart: (ProgressPart) -> Unit,
     onPractise: (List<String>) -> Unit,
     onShare: () -> Unit,
@@ -167,6 +191,16 @@ fun StatsScreen(
     val lessons by vm.lessons.collectAsStateWithLifecycle()
     val texts by vm.texts.collectAsStateWithLifecycle()
     val routine by vm.routine.collectAsStateWithLifecycle()
+    val goals by vm.goals.collectAsStateWithLifecycle()
+    val routineOrWeek: @Composable (Overview) -> Unit = { o ->
+        val r = routine
+        val arrives = Modifier.entrance(rememberEntrance(1))
+        when {
+            r == null -> Unit
+            r.routine.enabled -> RoutinePanel(r, o, goals, onOpenStep, { vm.addStep(it) }, onEditRoutine, arrives)
+            else -> WeekPanel(o, arrives)
+        }
+    }
 
     ProgressFrame(
         bar = {
@@ -187,19 +221,16 @@ fun StatsScreen(
             val o = data ?: return@ProgressFrame
             val s = settings ?: return@ProgressFrame
             KnownPanel(o, s.startLevel, Modifier.entrance(rememberEntrance(0)))
-            if (twoColumns) {
-                WeekPanel(o, Modifier.entrance(rememberEntrance(2)))
-                CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3)))
-            }
+            if (twoColumns) CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3)))
         },
         right = { twoColumns ->
             val o = data ?: return@ProgressFrame
             val s = settings ?: return@ProgressFrame
+            routineOrWeek(o)
             val words = slipping.orEmpty()
             if (words.isNotEmpty()) {
-                SlippingPanel(words, s, onOpenEntry, onPractise = { onPractise(words.map { it.id }) }, Modifier.entrance(rememberEntrance(1)))
+                SlippingPanel(words, s, onOpenEntry, onPractise = { onPractise(words.map { it.id }) }, Modifier.entrance(rememberEntrance(2)))
             }
-            if (!twoColumns) WeekPanel(o, Modifier.entrance(rememberEntrance(2)))
             // A phone has these one tap down; a larger page has the room.
             if (LocalWideLayout.current) {
                 if (!twoColumns) CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3)))
@@ -212,7 +243,12 @@ fun StatsScreen(
                     Icons.Outlined.CalendarMonth,
                     stringResource(Res.string.progress_history),
                     onClick = { onOpenPart(ProgressPart.History) },
-                    detail = pluralStringResource(Res.plurals.progress_days_this_month, studied, studied),
+                    detail = listOfNotNull(
+                        pluralStringResource(Res.plurals.progress_days_this_month, studied, studied),
+                        // The routine's card shows its own streak then, and the goal's still counts.
+                        o.streak.current.takeIf { it > 0 && routine?.routine?.let { r -> r.enabled && !r.onlyFlashcards } == true }
+                            ?.let { pluralStringResource(Res.plurals.progress_goal_streak, it, it) },
+                    ).joinToString(" · "),
                 )
                 RowDivider()
                 val lessonsDone = lessons.sumOf { it.done }
@@ -224,18 +260,9 @@ fun StatsScreen(
                     detail = pluralStringResource(Res.plurals.progress_lessons_done, lessonsDone, lessonsDone) + " · " +
                         pluralStringResource(Res.plurals.progress_texts_read, textsRead, textsRead),
                 )
-                routine?.let { r ->
+                if (routine?.routine?.enabled == false) {
                     RowDivider()
-                    PageRow(
-                        Icons.Outlined.Checklist,
-                        stringResource(Res.string.routine_title),
-                        onClick = { if (r.routine.enabled) onOpenPart(ProgressPart.Routine) else onEditRoutine() },
-                        detail = when {
-                            !r.routine.enabled -> stringResource(Res.string.routine_setup_title)
-                            r.streak > 0 -> pluralStringResource(Res.plurals.routine_streak, r.streak, grouped(r.streak))
-                            else -> null
-                        },
-                    )
+                    PageRow(Icons.Outlined.EventRepeat, stringResource(Res.string.routine_setup_action), onClick = onEditRoutine, detail = stringResource(Res.string.routine_setup_title))
                 }
             }
         },

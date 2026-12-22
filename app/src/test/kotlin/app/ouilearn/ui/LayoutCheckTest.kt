@@ -95,7 +95,6 @@ import app.ouilearn.ui.res.reading_level_shown
 import app.ouilearn.ui.res.reading_read_it
 import app.ouilearn.ui.res.reading_show_english
 import app.ouilearn.ui.res.routine_edit
-import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
@@ -252,7 +251,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             step("learn") { learn() }
             step("my notes") { notes() }
             step("progress") { progress() }
-            step("routine") { click(Res.string.nav_progress); waitFor(Res.string.progress_rule); click(Res.string.routine_title); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2) }
+            step("routine") { click(Res.string.nav_progress); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2) }
             step("conjugation") { conjugation() }
             step("mistake drill") { mistakeDrill() }
             step("settings") { settings() }

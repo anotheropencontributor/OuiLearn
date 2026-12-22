@@ -40,9 +40,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.RoutineKind
-import app.ouilearn.core.routine.goalProgress
 import app.ouilearn.data.Maturity
 import app.ouilearn.data.Overview
 import app.ouilearn.ui.components.BarTitle
@@ -67,7 +65,6 @@ import app.ouilearn.ui.res.lessons_stars_total
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.progress_history
 import app.ouilearn.ui.res.progress_lessons_reading
-import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.stats_30_days_ago
 import app.ouilearn.ui.res.stats_best_streak
 import app.ouilearn.ui.res.stats_forecast
@@ -80,7 +77,6 @@ import app.ouilearn.ui.res.stats_reviews
 import app.ouilearn.ui.res.stats_rewards_breakdown
 import app.ouilearn.ui.res.stats_rewards_title
 import app.ouilearn.ui.res.stats_streak
-import app.ouilearn.ui.routine.RoutineCard
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.DateTimeUnit
@@ -89,11 +85,11 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** The pages one tap down from Progress. */
-enum class ProgressPart { History, LessonsAndReading, Routine }
+enum class ProgressPart { History, LessonsAndReading }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onEditRoutine: () -> Unit, onOpenRoutineItem: (RoutineKind) -> Unit) {
+fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem: (RoutineKind) -> Unit) {
     val vm = statsViewModel()
     val data by vm.overview.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
@@ -103,7 +99,6 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onEditRoutine: ()
         when (part) {
             ProgressPart.History -> Res.string.progress_history
             ProgressPart.LessonsAndReading -> Res.string.progress_lessons_reading
-            ProgressPart.Routine -> Res.string.routine_title
         },
     )
     val bar: @Composable () -> Unit = {
@@ -135,35 +130,6 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onEditRoutine: ()
                     if (o != null && s?.lessonRewards == true) RewardsPanel(vm, o.totalReviews, Modifier.entrance(rememberEntrance(2)))
                 },
             )
-        }
-        ProgressPart.Routine -> {
-            val routine by vm.routine.collectAsStateWithLifecycle()
-            val lessons by vm.lessons.collectAsStateWithLifecycle()
-            val activity by vm.activityTotals.collectAsStateWithLifecycle()
-            ProgressFrame(bar, tab = false, ready, left = {
-                if (o != null && s != null) {
-                    val learned = (o.counts[Maturity.Young] ?: 0) + (o.counts[Maturity.Mature] ?: 0) +
-                        (o.counts[Maturity.Mastered] ?: 0) + (o.counts[Maturity.Shaky] ?: 0)
-                    val totals = mapOf(
-                        GoalKind.CardsLearned to learned,
-                        GoalKind.StreakDays to o.streak.current,
-                        GoalKind.Lessons to lessons.sumOf { it.done },
-                        GoalKind.Readings to activity.readingsDone.size,
-                        GoalKind.Reviews to o.totalReviews,
-                        GoalKind.RoutineDays to (routine?.doneDays?.size ?: 0),
-                        GoalKind.WordsKnown to o.wordsKnown,
-                    )
-                    RoutineCard(
-                        today = routine,
-                        goals = s.routine.goalProgress(totals),
-                        remindersOn = s.remindersEnabled,
-                        reminderTimes = s.reminderTimes,
-                        onOpen = onOpenRoutineItem,
-                        onEdit = onEditRoutine,
-                        modifier = Modifier.entrance(rememberEntrance(0)),
-                    )
-                }
-            })
         }
     }
 }

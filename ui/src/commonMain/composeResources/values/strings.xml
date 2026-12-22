@@ -767,6 +767,10 @@
         <item quantity="one">%1$d day studied this month</item>
         <item quantity="other">%1$d days studied this month</item>
     </plurals>
+    <plurals name="progress_goal_streak">
+        <item quantity="one">goal met %1$d day in a row</item>
+        <item quantity="other">goal met %1$d days in a row</item>
+    </plurals>
     <string name="progress_lessons_reading">Lessons and reading</string>
     <plurals name="progress_lessons_done">
         <item quantity="one">%1$d lesson done</item>
@@ -1980,17 +1984,13 @@
     <string name="routine_done_today">Routine done for today</string>
     <string name="routine_rest_day">Rest day. Your routine days: %1$s.</string>
     <string name="routine_setup_title">Plan your practice</string>
-    <string name="routine_setup_body">Choose what to do each day, on which days, and goals for the months ahead.</string>
     <string name="routine_setup_action">Set up a routine</string>
-    <plurals name="routine_streak">
-        <item quantity="one">%1$d routine day in a row</item>
-        <item quantity="other">%1$d routine days in a row</item>
+    <plurals name="routine_more_steps">
+        <item quantity="one">%1$d more step</item>
+        <item quantity="other">%1$d more steps</item>
     </plurals>
     <string name="routine_goals">Long-term goals</string>
     <string name="routine_goal_reached">Reached</string>
-    <string name="routine_reminders_at">Reminders at %1$s</string>
-    <string name="routine_reminders_off">Reminders off</string>
-    <string name="routine_item_progress">%1$d of %2$d</string>
     <string name="routine_kind_reviews">Flashcard reviews</string>
     <string name="routine_kind_new_words">New words</string>
     <string name="routine_kind_gender">Le or la, right answers</string>
@@ -2013,7 +2013,7 @@
     <string name="routine_kind_named_lesson">Lesson to finish</string>
     <string name="routine_kind_named_text">Text to finish</string>
     <string name="routine_screen_title">Routine</string>
-    <string name="routine_enabled">Show my routine on Progress</string>
+    <string name="routine_enabled">Show my routine</string>
     <string name="routine_days">Days</string>
     <string name="routine_days_hint">On other days the routine rests, and your routine streak carries on.</string>
     <string name="routine_items">Every routine day</string>
@@ -2026,11 +2026,12 @@
     <string name="routine_remind_routine_days">Only on routine days, saying what is left</string>
     <string name="routine_confetti">Confetti when the routine is done</string>
     <string name="routine_celebrate">Routine done for today!</string>
-    <string name="routine_open">Open %1$s</string>
     <string name="routine_reminder_left">Still to do today: %1$s</string>
     <string name="routine_reminder_item">%1$s: %2$d</string>
     <string name="settings_routine">Routine</string>
     <string name="settings_routine_summary">Daily practice, days, reminders, and long-term goals</string>
+    <string name="routine_day_today">%1$s, today</string>
+    <string name="routine_day_missed">%1$s, not done</string>
     <string name="routine_day_done">%1$s, done</string>
     <string name="routine_day_planned">%1$s, routine day</string>
     <string name="routine_day_rest">%1$s, rest day</string>

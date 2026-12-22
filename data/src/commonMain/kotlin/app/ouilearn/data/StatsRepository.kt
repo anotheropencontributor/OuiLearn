@@ -15,6 +15,7 @@ import app.ouilearn.data.db.DayCount
 import app.ouilearn.data.db.HardWord
 import app.ouilearn.data.db.LevelProgress
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.WordCounts
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
@@ -190,6 +191,15 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
             overview.copy(learnedLately = learned.size)
         }
     }
+
+    /** The words of Browse's first group; see [WordCounts]. */
+    fun wordCounts(): Flow<WordCounts> = db.cards().observeWordCounts().distinctUntilChanged()
+
+    /** The words that trip the learner up, as on Progress: forgotten at least twice in the last 30 days, most often first. */
+    fun hardWords(limit: Int = HARD_WORDS): Flow<List<HardWord>> = withDay { s, now ->
+        val day = StudyDay(s.dayStartHour)
+        db.reviews().observeHardWords(day.startOf(day.date(now).minus(29, DateTimeUnit.DAY)), limit)
+    }.distinctUntilChanged()
 
     /**
      * The words the learner knows that became known by study on the study days [from] to [to], both

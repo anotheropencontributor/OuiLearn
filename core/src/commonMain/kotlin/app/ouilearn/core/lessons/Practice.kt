@@ -35,6 +35,9 @@ data class Practice(
     /** The tenses, in the order Conjugation lists them. A name this version doesn't know is left out. */
     val verbTenses: List<VerbTense> get() = VerbTense.entries.filter { it.name in tenses }
 
+    /** Whether a trainer asks about it, not only a topic. */
+    val hasTrainer: Boolean get() = verbTenses.isNotEmpty() || gender || PhraseKind.entries.any { phrases(it).isNotEmpty() }
+
     fun phrases(kind: PhraseKind): List<String> = when (kind) {
         PhraseKind.Expressions -> expressions
         PhraseKind.Constructions -> constructions

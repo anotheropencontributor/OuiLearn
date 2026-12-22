@@ -12,7 +12,7 @@
 package app.ouilearn.core.lessons
 
 import app.ouilearn.core.deck.Level
-import app.ouilearn.core.text.BrowseSearch
+import app.ouilearn.core.search.NameSearch
 import app.ouilearn.core.text.VerbTense
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -53,6 +53,9 @@ data class GrammarPoint(
     /** The tenses, in the order Conjugation lists them. A name this version doesn't know is left out. */
     val verbTenses: List<VerbTense> get() = VerbTense.entries.filter { it.name in tenses }
 
+    /** Every name it is looked up by, its own first. */
+    val names: List<String> get() = listOfNotNull(name, nameEn) + search
+
     fun name(french: Boolean): String = if (french) name else nameEn ?: name
 
     /** The name in the other language, to show beside [name], or null when there is only one. */
@@ -61,7 +64,26 @@ data class GrammarPoint(
 
 /** Words of a reading text that show a point at work, and the paragraph they are in, counted from 0 over the whole text. */
 @Serializable
-data class GrammarQuote(val id: String, val quote: String, val paragraph: Int)
+data class GrammarQuote(val id: String, val quote: String, val paragraph: Int) {
+    /** The quote as it stands in [text], its paragraph, with « … » where the sentence was cut short. */
+    fun shown(text: String): String {
+        val at = text.indexOf(quote).takeIf { it >= 0 } ?: return quote
+        val before = text.take(at).trimEnd().lastOrNull()
+        val after = text.drop(at + quote.length).trimStart()
+        val fromStart = quote.first().let { it.isUpperCase() || !it.isLetter() } && (before == null || before in STARTS_AFTER)
+        val ending = when {
+            quote.last() in SENTENCE_ENDS || after.isEmpty() -> ""
+            after.first() in SENTENCE_ENDS && text[at + quote.length] == after.first() -> after.first().toString()
+            else -> "…"
+        }
+        return (if (fromStart) "" else "… ") + quote + ending
+    }
+
+    private companion object {
+        const val SENTENCE_ENDS = ".!?…"
+        const val STARTS_AFTER = SENTENCE_ENDS + "«»\"“”:—–-]"
+    }
+}
 
 @Serializable
 data class GrammarGroup(val id: String, val title: String, @SerialName("title_fr") val titleFr: String) {
@@ -79,16 +101,7 @@ class GrammarPoints(file: GrammarPointFile) {
     private val byId = points.associateBy { it.id }
     private val byLesson = points.flatMap { point -> point.lessons.map { it to point } }.toMap()
 
-    /** What [search] looks through: the French name first, then the others, as [BrowseSearch] reads them. */
-    private val searchTexts by lazy {
-        points.map { point ->
-            (listOfNotNull(point.name, point.nameEn) + point.search + point.hint)
-                .joinToString(" | ") { singular(BrowseSearch.normalize(it, strictAccents = false)) }
-        }
-    }
-
-    /** The words of each name in [searchTexts]. */
-    private val searchWords by lazy { searchTexts.map { text -> text.split(" | ").map(::words) } }
+    private val names = NameSearch(points) { it.names + it.hint }
 
     fun point(id: String): GrammarPoint? = byId[id]
 
@@ -105,53 +118,10 @@ class GrammarPoints(file: GrammarPointFile) {
     fun byGroup(): List<Pair<GrammarGroup, List<GrammarPoint>>> =
         groups.map { group -> group to points.filter { it.group == group.id } }
 
-    /**
-     * The points [query] names, the closest first, then in the order they are listed. Either language
-     * will do, singular or plural, in any English spelling, with or without accents. Letters inside a
-     * word don't count, so « our » doesn't find « four ». Nothing typed finds nothing.
-     *
-     * When no name holds the words as typed, the points whose names hold each of them, in any order:
-     * « plus que parfait », « order pronouns ».
-     */
-    fun search(query: String): List<GrammarPoint> {
-        val search = BrowseSearch(singular(query))
-        if (search.isEmpty) return emptyList()
-        return points.indices
-            .filter { search.matches(searchTexts[it]) }
-            .map { points[it] to search.rank(searchTexts[it]) }
-            .filter { (_, rank) -> rank < INSIDE_A_WORD }
-            .sortedBy { (_, rank) -> rank }
-            .map { (point, _) -> point }
-            .ifEmpty { byWords(query) }
-    }
-
-    /** The points that have a word for each word of [query], those with all of them in one name first. */
-    private fun byWords(query: String): List<GrammarPoint> {
-        val typed = words(singular(BrowseSearch.normalize(query, strictAccents = false)))
-        if (typed.isEmpty()) return emptyList()
-        fun holds(words: List<String>) = typed.all { t -> words.any { startsOrIs(t, it) } }
-        return points.indices
-            .filter { holds(searchWords[it].flatten()) }
-            .sortedBy { i -> if (searchWords[i].any(::holds)) 0 else 1 }
-            .map { points[it] }
-    }
+    /** The points [query] names, the closest first, then in the order they are listed: see [NameSearch.search]. */
+    fun search(query: String): List<GrammarPoint> = names.search(query)
 
     companion object {
-        /** The [BrowseSearch.rank] of a query found only inside a word. */
-        private const val INSIDE_A_WORD = 5
-
-        private val NOT_A_WORD = Regex("[^\\p{L}\\p{N}]+")
-
-        private val PLURAL = Regex("(\\p{L}{3})s(?!\\p{L})", RegexOption.IGNORE_CASE)
-
-        /** Without the "s" of a plural, so « pronom COD » finds « pronoms COD ». Only to compare: « temps » loses it too. */
-        private fun singular(text: String): String = text.replace(PLURAL, "$1")
-
-        private fun words(text: String): List<String> = text.split(NOT_A_WORD).filter { it.isNotEmpty() }
-
-        /** « condition » is the start of « conditionnel », but a short word such as « en » has to be the whole one. */
-        private fun startsOrIs(typed: String, word: String): Boolean = typed == word || (typed.length > 3 && word.startsWith(typed))
-
         private val json = Json { ignoreUnknownKeys = true }
 
         fun parse(text: String): GrammarPoints = GrammarPoints(json.decodeFromString(GrammarPointFile.serializer(), text))

@@ -130,6 +130,9 @@ data class NoteEntity(@PrimaryKey val entryId: String, val text: String, val upd
 
 data class TermGloss(val id: String, val term: String, val gloss: String, val gender: String?)
 
+/** The learner's words at a glance, for the top of Browse: those begun but not known yet, known, and marked Not sure, and their own cards. */
+data class WordCounts(val learning: Int, val known: Int, val unsure: Int, val own: Int)
+
 /** An easier word in the list the learner picks from. */
 data class EasyWord(val id: String, val term: String, val gloss: String, val level: String)
 

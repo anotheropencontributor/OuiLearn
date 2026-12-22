@@ -199,4 +199,16 @@ class LessonProgressTest {
         lessons.record("after", LessonScore(1, 2))
         assertEquals(setOf("restored", "after"), reopen().records.value.keys)
     }
+
+    @Test
+    fun aFinishedLessonHasTheDateOfItsLastRunOrItsMark() {
+        lessons.record("passed", LessonScore(9, 10), now = 4)
+        lessons.record("passed", LessonScore(2, 10), now = 7)
+        lessons.record("tried", LessonScore(1, 10), now = 8)
+        lessons.record("undone", LessonScore(9, 10), now = 8)
+        lessons.mark("undone", false, now = 9)
+        lessons.mark("marked", true, now = 5)
+        assertEquals(mapOf("passed" to 7L, "marked" to 5L), lessons.finished())
+        assertEquals(lessons.finished(), reopen().finished())
+    }
 }

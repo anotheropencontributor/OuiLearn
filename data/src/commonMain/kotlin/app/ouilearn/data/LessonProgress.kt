@@ -104,6 +104,10 @@ class LessonProgress(
         if (newlyDone) onDone(id)
     }
 
+    /** When each lesson that counts as done was last run or marked, or 0 for one marked before the app kept the date. */
+    fun finished(records: Map<String, LessonRecord> = _records.value, marks: Map<String, Boolean> = _marks.value): Map<String, Long> =
+        done(records, marks).associateWith { maxOf(records[it]?.lastRun ?: 0, markDates[it] ?: 0) }
+
     fun exportMarks(): Map<String, Boolean> = _marks.value
 
     fun export(): List<BackupLesson> = _records.value.toBackup()

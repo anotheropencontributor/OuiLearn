@@ -643,6 +643,26 @@ interface CardDao {
     fun observeLevelProgress(regions: List<String>): Flow<List<LevelProgress>>
 
     /**
+     * The learner's words for the top of Browse, each counted as its list shows it: no sentences, and Le
+     * or la endings only among their own cards. Each word is in one of the first three at most.
+     */
+    @Query(
+        """
+        SELECT COALESCE(SUM(w.word AND w.flagRank = 0 AND w.learnedCards = 0 AND w.newCards < w.totalCards), 0) AS learning,
+            COALESCE(SUM(w.word AND (w.flagRank = 2 OR w.flagRank = 0 AND w.learnedCards > 0)), 0) AS known,
+            COALESCE(SUM(w.word AND w.flagRank = 1), 0) AS unsure,
+            COALESCE(SUM(w.custom), 0) AS own
+        FROM (
+            SELECT a.flagRank, a.learnedCards, a.newCards, a.totalCards, e.custom,
+                e.type != 'Sentence' AND NOT (e.custom = 1 AND e.term LIKE '-%') AS word
+            FROM entries e JOIN ($CARD_SUMMARY) a ON a.entryId = e.id
+            WHERE a.newCards < a.totalCards OR a.flagRank > 0 OR e.custom = 1
+        ) w
+        """
+    )
+    fun observeWordCounts(): Flow<WordCounts>
+
+    /**
      * The words the learner knows whose first card got past its first steps from [since] up to, but
      * not at, [until], and when. A review says what state its card was in before it, so the answer that
      * took a card there is its last one to a new or learning card. A word that was reset belongs to the

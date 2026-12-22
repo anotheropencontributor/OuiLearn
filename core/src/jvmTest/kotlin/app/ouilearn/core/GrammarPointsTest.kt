@@ -12,6 +12,7 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.lessons.GrammarPoints
+import app.ouilearn.core.lessons.GrammarQuote
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.reading.Reading
@@ -142,5 +143,18 @@ class GrammarPointsTest {
         assertEquals("pronoms COD", cod.otherName(french = false))
         assertEquals("pronoms COD", cod.name(french = true))
         assertEquals("direct object pronouns", cod.otherName(french = true))
+    }
+
+    @Test
+    fun aQuoteCutShortSaysSo() {
+        val text = "L'hiver, les toits étaient encapuchonnés de neige. Un jour, Christine lisait : « Tu viens ? » Elle a ouvert un vieux livre, puis un autre."
+        fun shown(quote: String) = GrammarQuote("t", quote, 0).shown(text)
+        assertEquals("… les toits étaient encapuchonnés de neige.", shown("les toits étaient encapuchonnés de neige"))
+        assertEquals("… les toits étaient encapuchonnés de neige.", shown("les toits étaient encapuchonnés de neige."))
+        assertEquals("Un jour, Christine lisait…", shown("Un jour, Christine lisait"))
+        assertEquals("Tu viens ?", shown("Tu viens ?"))
+        assertEquals("Elle a ouvert un vieux livre…", shown("Elle a ouvert un vieux livre"))
+        assertEquals("… Christine lisait…", shown("Christine lisait"))
+        assertEquals("Si vous aviez un ami…", GrammarQuote("t", "Si vous aviez un ami", 0).shown("[…] Si vous aviez un ami et un seul"))
     }
 }

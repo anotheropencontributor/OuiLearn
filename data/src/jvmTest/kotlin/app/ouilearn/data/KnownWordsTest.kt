@@ -22,6 +22,7 @@ import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.WordCounts
 import kotlin.random.Random
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -187,6 +188,32 @@ class KnownWordsTest {
         // The offer to move up a level still goes by the level's own list.
         assertEquals(0, db.cards().levelStarted(scope, "A1").started)
         assertEquals(WORDS / 2, db.cards().levelStarted(scope, "A1").total)
+    }
+
+    /** Browse's four counts, with the sentences and ending rules its lists leave out. */
+    @Test
+    fun browseCountsTheWordsItsListsShow() = runBlocking {
+        val sentence = Entry(id = "s1", type = EntryType.Sentence, level = Level.A1, term = "Il fait beau.", en = listOf("The weather is nice."))
+        DeckInstaller(db).install(Deck(id = "lessons", version = 1, name = "Lessons", license = "CC BY-SA 4.0", entries = listOf(sentence)))
+        suspend fun counts() = StatsRepository(db, SettingsRepository(testSettingsStore())).wordCounts().first()
+        assertEquals(WordCounts(learning = 0, known = 0, unsure = 0, own = 0), counts())
+
+        answer("w1", Rating.Good, start)
+        answer("w2", Rating.Easy, start)
+        answer("s1", Rating.Easy, start)
+        study.setFlag("w3", Flag.Mastered, settings, start)
+        study.setFlag("w4", Flag.Shaky, settings, start)
+        study.setFlag("w5", Flag.Ignored, settings, start)
+        assertEquals(WordCounts(learning = 1, known = 2, unsure = 1, own = 0), counts())
+
+        val own = deck.own.save(word("").copy(term = "bidule"))
+        val rule = deck.own.save(word("").copy(id = DeckRepository.endingRuleId("ence"), term = "-ence"))
+        assertEquals(WordCounts(learning = 1, known = 2, unsure = 1, own = 2), counts())
+        answer(rule, Rating.Easy, start)
+        assertEquals(WordCounts(learning = 1, known = 2, unsure = 1, own = 2), counts())
+        answer(own, Rating.Easy, start)
+        assertEquals(WordCounts(learning = 1, known = 3, unsure = 1, own = 2), counts())
+        assertEquals("as on Progress", counts().known, db.cards().observeLevelProgress(scope).first().sumOf { it.known })
     }
 
     /** The words learned on study days [from] to [to] after [start], as the page and the picture of progress get them. */

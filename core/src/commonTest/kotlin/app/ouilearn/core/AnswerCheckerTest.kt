@@ -113,6 +113,22 @@ class AnswerCheckerTest {
     }
 
     @Test
+    fun aWordThatOnlySharesTheEnglishIsNotCalledRight() {
+        val occasion = Entry(id = "fois", type = EntryType.Word, level = Level.A1, term = "fois", en = listOf("time (occasion)"), pos = "nom", gender = Gender.Feminine,
+            synonyms = listOf(Alternative("coup")))
+        fun check(typed: String) = checker.checkFrench(typed, occasion, Region.France, sameMeaning = listOf("époque", "temps"), mixedUp = listOf("temps", "heure")).verdict
+        assertEquals(Verdict.Alternative, check("un coup"))
+        assertEquals(Verdict.SameEnglish, check("une époque"))
+        // A word learners mix up with it is a near miss, whether or not the English is the same.
+        assertEquals(Verdict.Close, check("le temps"))
+        assertEquals(Verdict.Close, check("heure"))
+        assertEquals(Verdict.Wrong, check("maison"))
+        assertEquals(Verdict.Correct, check("une fois"))
+        assertEquals("temps", AnswerChecker.bareWord("  Le temps "))
+        assertEquals("histoire", AnswerChecker.bareWord("l’histoire"))
+    }
+
+    @Test
     fun accentsAndTypos() {
         assertEquals(Verdict.CorrectWithAccentSlip, checker.checkFrench("s'eprendre", inLove.copy(term = "s'éprendre"), Region.France).verdict)
         assertEquals(Verdict.Close, checker.checkFrench("tomber amoureu", inLove, Region.France).verdict)

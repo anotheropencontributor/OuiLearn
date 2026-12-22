@@ -156,6 +156,7 @@ import app.ouilearn.data.Extra
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.TodayProgress
+import app.ouilearn.data.TypedWord
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.BarButton
@@ -308,7 +309,9 @@ import app.ouilearn.ui.res.verdict_article
 import app.ouilearn.ui.res.verdict_close
 import app.ouilearn.ui.res.verdict_correct
 import app.ouilearn.ui.res.verdict_gender
+import app.ouilearn.ui.res.verdict_same_english
 import app.ouilearn.ui.res.verdict_same_sound
+import app.ouilearn.ui.res.verdict_typed_means
 import app.ouilearn.ui.res.verdict_wrong
 import app.ouilearn.ui.res.verdict_wrong_accents
 import app.ouilearn.ui.theme.LocalAnimationSpeed
@@ -1260,7 +1263,7 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, u
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         state.answer?.let {
                             val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry, settings.region) else it.matched
-                            VerdictBanner(it.verdict, matched, state.typed, sentence = entry.termFor(settings.region).takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly)
+                            VerdictBanner(it.verdict, matched, state.typed, sentence = entry.termFor(settings.region).takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
                         }
                         if (card.direction == Direction.Production) {
                             Headword(entry, settings, vm::speak)
@@ -1272,6 +1275,8 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, u
                             // The card asked with the first ones.
                             meanings = if (card.direction == Direction.Production) entry.en.drop(PROMPT_GLOSSES) else entry.en,
                             centred = true,
+                            // The answer above already said it.
+                            differences = state.typedWord?.difference == null,
                         )
                         NoteButton(state.note, entry.id, vm::saveNote)
                         Spacer(Modifier.height(16.dp))
@@ -1581,7 +1586,7 @@ private fun TypedAnswer(state: StudyUiState, vm: StudyViewModel) {
 }
 
 @Composable
-private fun VerdictBanner(verdict: Verdict, matched: String?, typed: String, sentence: String? = null, accentsOnly: Boolean = false) {
+private fun VerdictBanner(verdict: Verdict, matched: String?, typed: String, sentence: String? = null, accentsOnly: Boolean = false, typedWord: TypedWord? = null) {
     val colors = MaterialTheme.colorScheme
     val good = verdict.countsAsRight()
     // The answer as the card shows it; what was typed stays as typed.
@@ -1592,6 +1597,7 @@ private fun VerdictBanner(verdict: Verdict, matched: String?, typed: String, sen
         Verdict.WrongGender -> stringResource(Res.string.verdict_gender)
         Verdict.MissingArticle -> stringResource(Res.string.verdict_article, answer)
         Verdict.Alternative -> stringResource(Res.string.verdict_alternative, answer)
+        Verdict.SameEnglish -> stringResource(Res.string.verdict_same_english, answer)
         Verdict.SameSound -> stringResource(Res.string.verdict_same_sound, answer)
         Verdict.Close -> stringResource(Res.string.verdict_close, answer)
         Verdict.Wrong -> if (accentsOnly) stringResource(Res.string.verdict_wrong_accents, answer) else stringResource(Res.string.verdict_wrong)
@@ -1611,6 +1617,11 @@ private fun VerdictBanner(verdict: Verdict, matched: String?, typed: String, sen
                 // don't have to be compared by eye.
                 val marks = if (sentence == null || verdict.countsAsRight()) emptyList() else SentenceDiff.typed(typed, matched ?: sentence)
                 Text(markWords(answered, typed.trim(), marks), style = MaterialTheme.typography.bodyMedium)
+            }
+            typedWord?.let {
+                val about = it.difference?.let { line -> fr(line) }
+                    ?: stringResource(Res.string.verdict_typed_means, fr(it.term), en(it.meanings.joinToString(", ")))
+                Text(about, style = MaterialTheme.typography.bodyMedium)
             }
         }
     }
@@ -1643,7 +1654,7 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
     val suggested = when (state.answer?.verdict) {
         null -> null
         Verdict.Correct, Verdict.SameSound -> Rating.Good
-        Verdict.CorrectWithAccentSlip, Verdict.Alternative, Verdict.Close, Verdict.MissingArticle -> Rating.Hard
+        Verdict.CorrectWithAccentSlip, Verdict.Alternative, Verdict.SameEnglish, Verdict.Close, Verdict.MissingArticle -> Rating.Hard
         Verdict.WrongGender, Verdict.Wrong -> Rating.Again
     }
     val keys = LocalShowShortcuts.current

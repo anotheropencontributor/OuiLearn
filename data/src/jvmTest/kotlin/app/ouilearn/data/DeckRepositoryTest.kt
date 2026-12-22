@@ -148,6 +148,50 @@ class DeckRepositoryTest {
     }
 
     @Test
+    fun aWordTypedForAnotherSaysWhatItMeans() = runBlocking {
+        fun word(id: String, term: String, vararg en: String, pos: String = "nom", gender: Gender? = null) =
+            Entry(id = id, type = EntryType.Word, level = Level.A1, term = term, en = en.toList(), pos = pos, gender = gender)
+        val fois = word("lx-fois-noun", "fois", "time (occasion)", gender = Gender.Feminine)
+        val bon = word("lx-bon-adj", "bon", "good", pos = "adjectif")
+        val remember = word("lx-souvenir-verb", "se souvenir", "to remember", pos = "verbe")
+        val words = listOf(
+            fois, bon, remember,
+            word("lx-rappeler-verb", "rappeler", "to call back", pos = "verbe"),
+            word("lx-temps-noun", "temps", "time", "weather", "tense", gender = Gender.Masculine),
+            word("lx-bien-noun", "bien", "good", "property", gender = Gender.Masculine),
+            word("lx-bien-adv", "bien", "well", pos = "adverbe"),
+            word("lx-poisson-noun", "poisson", "fish", gender = Gender.Masculine),
+            word("lx-etre-verb", "être", "to be", pos = "verbe"),
+            word("lx-situation-noun", "situation", "situation", gender = Gender.Feminine),
+            word("lx-coeur-noun", "cœur", "heart", gender = Gender.Masculine),
+        )
+        val fresh = memoryDatabase()
+        try {
+            DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
+            val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+            assertEquals(listOf("temps"), repo.mixedUp(fois, Region.France))
+            val time = repo.typedWord("le temps", fois, Region.France)!!
+            assertEquals("temps" to listOf("time", "weather"), time.term to time.meanings)
+            assertTrue(time.difference!!.contains("trois fois"))
+            // Both « bien » are good; the one learners mix up with « bon » is the adverb.
+            assertEquals(listOf("well"), repo.typedWord("bien", bon, Region.France)!!.meanings)
+            // « se rappeler » is right for « se souvenir », though « rappeler » is to call back.
+            assertTrue("se rappeler" in repo.sameMeaning(remember) && repo.mixedUp(remember, Region.France).isNotEmpty())
+            assertTrue(repo.typedWord("se rappeler", remember, Region.France)!!.difference!!.contains("call back"))
+            assertEquals("cœur", repo.typedWord("le coeur", bon, Region.France)!!.term)
+            val fish = repo.typedWord("les poissons", bon, Region.France)!!
+            assertEquals("poisson", fish.term)
+            assertEquals(null, fish.difference)
+            assertEquals("être", repo.typedWord("étions", bon, Region.France)!!.term)
+            assertEquals(null, repo.typedWord("bonne", bon, Region.France))
+            assertEquals(null, repo.typedWord("la situation", bon, Region.France))
+            assertEquals(null, repo.typedWord("bonx", bon, Region.France))
+        } finally {
+            fresh.close()
+        }
+    }
+
+    @Test
     fun aWordSpelledLikeAnotherListedCardIsFound() = runBlocking {
         val words = listOf(
             Entry(id = "avoir-verb", type = EntryType.Word, level = Level.A1, term = "avoir", en = listOf("to have"), pos = "verbe"),

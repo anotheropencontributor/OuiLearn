@@ -197,7 +197,9 @@
     <string name="verdict_gender">Right word, wrong gender</string>
     <string name="verdict_article">Right word. Learn it with un or une: %1$s</string>
     <string name="verdict_alternative">That works too. The card was looking for: %1$s</string>
+    <string name="verdict_same_english">Same English, another word. This card is: %1$s</string>
     <string name="verdict_same_sound">Same sound, another word. This card is: %1$s</string>
+    <string name="verdict_typed_means">« %1$s » means “%2$s”.</string>
     <string name="verdict_close">Almost: %1$s</string>
     <string name="verdict_wrong">Not quite</string>
     <string name="verdict_wrong_accents">Not quite, because of the accents: %1$s</string>
@@ -210,6 +212,7 @@
     <string name="section_other_ways">Synonyms</string>
     <string name="section_opposites">Opposites</string>
     <string name="section_examples">Examples</string>
+    <string name="section_mixed_up">Easily mixed up</string>
     <string name="section_notes">Usage notes</string>
     <string name="section_conjugations">Conjugations</string>
     <string name="entry_also_verb_form">Also a verb form of %1$s</string>

@@ -22,7 +22,12 @@ import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.foldAccents
 import app.ouilearn.core.text.plainCharacters
 
-enum class Verdict { Correct, CorrectWithAccentSlip, WrongGender, MissingArticle, Alternative, SameSound, Close, Wrong }
+/**
+ * [Alternative] is one of the card's own synonyms. [SameEnglish] is another card's word that shares
+ * one of this card's English meanings: it may be a synonym too, or only share the English word, as
+ * « cas » (a case) does with « valise » (a suitcase).
+ */
+enum class Verdict { Correct, CorrectWithAccentSlip, WrongGender, MissingArticle, Alternative, SameEnglish, SameSound, Close, Wrong }
 
 /**
  * [accentsOnly] is set on a wrong answer that has the letters of [matched] and not its accents:
@@ -41,8 +46,17 @@ class AnswerChecker(
     private val formsOf: (String) -> List<String> = { emptyList() },
 ) {
 
-    /** [sameMeaning] lists other cards' words with the same English meaning; they count as alternatives. */
-    fun checkFrench(input: String, entry: Entry, region: Region, sameMeaning: List<String> = emptyList()): AnswerResult {
+    /**
+     * [sameMeaning] lists other cards' words with the same English meaning. [mixedUp] lists those
+     * easily mistaken for this one (« temps » for « fois »): a near miss, even with the same English.
+     */
+    fun checkFrench(
+        input: String,
+        entry: Entry,
+        region: Region,
+        sameMeaning: List<String> = emptyList(),
+        mixedUp: List<String> = emptyList(),
+    ): AnswerResult {
         val typed = tidy(input)
         if (typed.isEmpty()) return AnswerResult(Verdict.Wrong, null)
         if (entry.type == EntryType.Sentence) return checkSentence(typed, entry, region)
@@ -56,19 +70,23 @@ class AnswerChecker(
             if (entry.pos == ADJECTIVE) BEFORE_A_VOWEL[entry.term]?.let { add(it to null) }
         }.distinctBy { it.first }
         asShown(typed, entry, region, primary.map { it.first })?.let { return it }
-        val others = ((entry.variants + entry.synonyms).map { it.term } + sameMeaning).filterNot { term -> primary.any { it.first == term } }
+        val others = listOf(
+            Verdict.Alternative to (entry.variants + entry.synonyms).map { it.term },
+            Verdict.Close to mixedUp,
+            Verdict.SameEnglish to sameMeaning,
+        ).map { (verdict, terms) -> verdict to terms.filterNot { term -> primary.any { it.first == term } } }
         // Another way to say it, typed as its card writes it: « comment ça va, toi ? ».
         val shown = shownKey(typed, accents = false)
         val shownStrict = shownKey(typed, accents = true)
-        if (others.any { shownKey(it, accents = false) == shown && verdict(shownStrict, shownKey(it, accents = true)) != Verdict.Wrong }) {
-            return AnswerResult(Verdict.Alternative, expected)
-        }
+        others.firstOrNull { (_, terms) ->
+            terms.any { shownKey(it, accents = false) == shown && verdict(shownStrict, shownKey(it, accents = true)) != Verdict.Wrong }
+        }?.let { return AnswerResult(it.first, expected) }
 
         // Both forms typed at once, « ami/amie », « ami, amie » or « stp / svp », are right when each one is.
         val separator = if (primary.any { (term, _) -> term.any { it in ",;" } }) SLASH else LIST
         val typedParts = typed.split(separator).map { it.trim() }.filter { it.isNotEmpty() }
         if (typedParts.size > 1) {
-            return typedParts.map { checkFrench(it, entry, region, sameMeaning) }.maxBy { SEVERITY[it.verdict.ordinal] }
+            return typedParts.map { checkFrench(it, entry, region, sameMeaning, mixedUp) }.maxBy { SEVERITY[it.verdict.ordinal] }
         }
         // In a linking word or a construction a first « le » or « une » is part of the phrase (« une
         // fois que », « le plus »), so it is neither split off nor optional.
@@ -98,10 +116,11 @@ class AnswerChecker(
             }
         }
         val bodies = readings.flatMap { listOf(it.second, withoutPlaceholders(it.second)) }.distinct()
-        val alternative = others.any { other ->
-            bodies.any { val v = compare(it, other, keepArticle = false)?.verdict; v == Verdict.Correct || v == Verdict.CorrectWithAccentSlip }
-        }
-        if (alternative) return AnswerResult(Verdict.Alternative, expected)
+        others.firstOrNull { (_, terms) ->
+            terms.any { other ->
+                bodies.any { val v = compare(it, other, keepArticle = false)?.verdict; v == Verdict.Correct || v == Verdict.CorrectWithAccentSlip }
+            }
+        }?.let { return AnswerResult(it.first, expected) }
         val word = readings.first().second
         // Another form of the card's own word, « chevaux » for « cheval », is the right word in the wrong form.
         if (isOwnForm(word, entry)) return AnswerResult(Verdict.Close, expected)
@@ -464,14 +483,6 @@ class AnswerChecker(
     private fun withoutPlaceholders(typed: String): String =
         typed.replace(TYPED_PLACEHOLDER, "").trim().takeIf { it.any(Char::isLetter) } ?: typed
 
-    private fun splitArticle(text: String): Pair<String?, String> {
-        val lower = text.lowercase()
-        for (article in ARTICLES) {
-            if (lower.startsWith(article)) return article.trim().removeSuffix("'") to text.substring(article.length).trim()
-        }
-        return null to text
-    }
-
     /** « du pain », « de la farine » and « de l'eau » read as a noun with its article, or null. */
     private fun splitPartitive(text: String): Pair<String?, String>? {
         val lower = text.lowercase()
@@ -515,7 +526,7 @@ class AnswerChecker(
         /** How far each verdict is from right, so that the worst of several answers stands. */
         private val SEVERITY = Verdict.entries.map {
             listOf(
-                Verdict.Correct, Verdict.CorrectWithAccentSlip, Verdict.Alternative, Verdict.SameSound,
+                Verdict.Correct, Verdict.CorrectWithAccentSlip, Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound,
                 Verdict.MissingArticle, Verdict.WrongGender, Verdict.Close, Verdict.Wrong,
             ).indexOf(it)
         }
@@ -555,6 +566,17 @@ class AnswerChecker(
         private val REFLEXIVE = Regex("\\b(?:myself|yourself|himself|herself|itself|ourselves|yourselves|themselves)\\b")
         private val MULTI_SPACE = Regex("\\s+")
         private val SPACE_AFTER_APOSTROPHE = Regex("(?<=\\p{L})' +(?=\\p{L})")
+
+        /** The word in a typed answer, without « le » or « une », as forms.json files it. */
+        fun bareWord(input: String): String = normalize(splitArticle(tidy(input)).second, accents = true)
+
+        private fun splitArticle(text: String): Pair<String?, String> {
+            val lower = text.lowercase()
+            for (article in ARTICLES) {
+                if (lower.startsWith(article)) return article.trim().removeSuffix("'") to text.substring(article.length).trim()
+            }
+            return null to text
+        }
 
         /**
          * An answer as typed, trimmed, with each character written one way ([plainCharacters]). « l' école »

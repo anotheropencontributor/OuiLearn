@@ -222,7 +222,9 @@
     <string name="verdict_gender">Bon mot, mauvais genre</string>
     <string name="verdict_article">Bon mot. Retenez-le avec un ou une : %1$s</string>
     <string name="verdict_alternative">Ça marche aussi. La carte attendait : %1$s</string>
+    <string name="verdict_same_english">Même traduction anglaise, autre mot. Cette carte est : %1$s</string>
     <string name="verdict_same_sound">Même son, autre mot. Cette carte est : %1$s</string>
+    <string name="verdict_typed_means">« %1$s » en anglais : %2$s</string>
     <string name="verdict_close">Presque : %1$s</string>
     <string name="verdict_wrong">Pas tout à fait</string>
     <string name="verdict_wrong_accents">Pas tout à fait, à cause des accents : %1$s</string>
@@ -235,6 +237,7 @@
     <string name="section_other_ways">Synonymes</string>
     <string name="section_opposites">Contraires</string>
     <string name="section_examples">Exemples</string>
+    <string name="section_mixed_up">À ne pas confondre</string>
     <string name="section_notes">Remarques d’usage</string>
     <string name="section_conjugations">Conjugaison</string>
     <string name="entry_also_verb_form">Aussi une forme verbale de %1$s</string>

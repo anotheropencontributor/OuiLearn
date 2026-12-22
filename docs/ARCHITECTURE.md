@@ -225,7 +225,7 @@ The layout check's reports and small screenshots are printed into the log, so re
 `.github/workflows/ios.yml` runs on a macOS runner. It runs the `core` and `data` tests on the iOS simulator, then the app's XCTests and UI tests on an iPhone simulator. It starts on pull requests that change the shared modules, `ios`, the decks, or the build files, on a push of such a change to `main`, and on demand.
 
 - `.github/workflows/ios-layout.yml` runs the layout check on a push to `main` that changes `ui` or `ios`, and on demand. It covers French, Québec French in the dark at a large text size, and an iPad held sideways.
-- `.github/workflows/ios-ipa.yml` builds the unsigned `.ipa` as the run's artifact. It runs on pull requests that change `ios` or the build files, and for the release workflow.
+- `.github/workflows/ios-ipa.yml` builds the unsigned `.ipa` as the run's artifact. It runs on a push to `main` that changes `ios`, an `iosMain` folder, or the build files, on demand, and for the release workflow.
 
 [IOS.md](IOS.md#ci-and-releases) has the details.
 

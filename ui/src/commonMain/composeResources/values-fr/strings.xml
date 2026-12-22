@@ -468,7 +468,7 @@
     <string name="entry_participle_noun">Nom : %1$s. Le participe présent est %2$s.</string>
     <string name="entry_participle_adjective_noun">Adjectif et nom : %1$s. Le participe présent est %2$s.</string>
     <string name="entry_participle_from_verb">Du verbe %1$s, dont le participe présent est %2$s.</string>
-    <string name="rewards_sheet_intro">Points et étoiles facultatifs gagnés au fil de vos révisions, leçons et exercices. La répétition espacée reste votre file principale.</string>
+    <string name="rewards_sheet_intro">Points et étoiles facultatifs gagnés au fil de vos révisions, leçons et exercices. La répétition espacée reste le cœur de votre étude.</string>
     <string name="rewards_row_reviews">Révisions de cartes (FSRS)</string>
     <plurals name="rewards_count_reviews">
         <item quantity="one">%1$d révision</item>
@@ -909,7 +909,7 @@
     <string name="settings_max_reviews">Révisions maximum par jour</string>
     <string name="settings_daily_goal">Objectif quotidien</string>
     <string name="settings_retention">Taux de rappel visé</string>
-    <string name="settings_retention_help">Vos chances de vous souvenir d’une carte quand elle revient. Plus c’est haut, plus il y a de révisions.</string>
+    <string name="settings_retention_help">Vos chances de vous souvenir d’une carte quand elle revient. Plus le taux est élevé, plus il y a de révisions.</string>
     <string name="settings_study_days">Compter le temps en jours d’étude</string>
     <string name="settings_study_days_help">Une révision hier soir et une autre ce matin comptent comme un jour d’écart. Quand c’est désactivé, ce sont les heures exactes qui comptent, et les cartes étudiées tard le soir reviennent un peu plus tôt.</string>
     <string name="settings_pause_new">Suspendre les nouvelles cartes quand des révisions attendent</string>
@@ -1094,13 +1094,13 @@
     <string name="setup_done_soon">« %1$s » revient dans quelques minutes. Chaque fois que vous vous en souvenez, l’attente s’allonge.</string>
     <string name="setup_done_later">« %1$s » revient dans %2$s. Chaque fois que vous vous en souvenez, l’attente s’allonge.</string>
     <string name="setup_pace">Combien par jour ?</string>
-    <string name="setup_remind">Me le rappeler chaque jour</string>
+    <string name="setup_remind">M’envoyer un rappel chaque jour</string>
     <string name="setup_remind_at">À %1$s, seulement si l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="setup_remind_open">À %1$s quand OuiLearn est ouvert, seulement si l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="setup_go">Aller à Aujourd’hui</string>
     <string name="moved_title">Ce qui a changé de place</string>
     <string name="moved_body">Vos cartes, votre série et vos réglages sont tels que vous les avez laissés.</string>
-    <string name="moved_today">Aujourd’hui est plus court</string>
+    <string name="moved_today">La page Aujourd’hui est plus courte</string>
     <string name="moved_today_line">Vos cartes, une prochaine étape, vos exercices et Mes notes</string>
     <string name="moved_practice">Tous les exercices sont dans Apprendre</string>
     <string name="moved_practice_line">Conjugaison, Expressions et le reste</string>
@@ -1108,7 +1108,7 @@
     <string name="moved_situations_line">L’exercice est dans Apprendre, sous S’entraîner</string>
     <string name="moved_search">Une seule recherche pour tout</string>
     <string name="moved_search_line">Mots, leçons, grammaire et textes</string>
-    <string name="moved_progress">Progrès compte les mots que vous connaissez</string>
+    <string name="moved_progress">La page Progrès compte les mots connus</string>
     <string name="moved_progress_line">Et non les cartes : le nombre peut donc être différent</string>
     <string name="moved_progress_fewer">%1$s sur les %2$s que vous avez commencés. Rien n’a été supprimé.</string>
     <string name="moved_open">Ouvrir</string>
@@ -1162,9 +1162,9 @@
     <string name="round_answered">Réponses : %1$d</string>
     <string name="study_overview_fold">N’afficher que l’objectif quotidien</string>
     <string name="study_goal_folded">Objectif : %1$s</string>
-    <string name="settings_hide_tabs">Masquer les onglets en défilant</string>
+    <string name="settings_hide_tabs">Masquer les onglets pendant le défilement</string>
     <string name="settings_hide_tabs_help">Les onglets en bas d’un écran de téléphone, et les boutons de page d’une lecture longue, s’écartent quand vous faites défiler vers le bas et reviennent quand vous remontez ou arrivez à la fin. Avec TalkBack ou un clavier, ils restent toujours affichés.</string>
-    <string name="settings_hide_page_controls">Masquer les boutons de page en défilant</string>
+    <string name="settings_hide_page_controls">Masquer les boutons de page pendant le défilement</string>
     <string name="settings_hide_page_controls_help">Les boutons de page d’une lecture longue s’écartent quand vous faites défiler vers le bas et reviennent quand vous remontez ou arrivez à la fin. Avec VoiceOver ou un clavier, ils restent toujours affichés.</string>
     <string name="rail_side_left">Gauche</string>
     <string name="rail_side_right">Droite</string>
@@ -1334,7 +1334,7 @@
         <item quantity="many">S’entraîner sur ces %1$d mots</item>
         <item quantity="other">S’entraîner sur ces %1$d mots</item>
     </plurals>
-    <string name="study_practise_slipped_note">S’entraîner dessus n’enregistre aucune révision.</string>
+    <string name="study_practise_slipped_note">Cet entraînement n’enregistre aucune révision.</string>
     <string name="study_easier_label">Mot plus facile</string>
     <string name="study_easier_title">Un mot plus facile</string>
     <string name="study_easier_body">Ce mot est sous votre niveau. Quelques-uns sont mêlés chaque jour à vos nouvelles cartes, pour vérifier que vous les connaissez. « Je connais » le marque tout de suite comme connu. Vous pouvez arrêter les mots plus faciles ici, depuis le menu pendant la révision ou dans les réglages.</string>
@@ -1537,7 +1537,7 @@
         <item quantity="other">Masquer les %1$d leçons terminées</item>
     </plurals>
     <string name="sayit_tab_practice">S’entraîner</string>
-    <string name="practice_suggested">Va avec une leçon terminée</string>
+    <string name="practice_suggested">En lien avec une leçon terminée</string>
     <string name="practice_phrases">Expressions et phrases</string>
     <string name="practice_gender_line">Le genre, par terminaison et exception</string>
     <string name="practice_conjugation_line">Passé composé, imparfait et 15 autres</string>
@@ -2279,15 +2279,15 @@
     <string name="routine_pick_text">Choisir un texte</string>
     <string name="routine_search_lessons">Chercher une leçon</string>
     <string name="routine_search_texts">Chercher un texte</string>
-    <string name="routine_full">Une routine a de la place pour %1$d étapes. Retirez-en une pour en ajouter une autre.</string>
+    <string name="routine_full">Une routine peut contenir %1$d étapes. Retirez-en une pour en ajouter une autre.</string>
     <string name="routine_goals_none">Pour ce qui prend des mois, comme connaître 1\u00a0000 mots</string>
     <string name="routine_goals_hint">Vos objectifs restent les vôtres quand vous changez de routine.</string>
     <string name="routine_goal_so_far">%1$s\u00a0: %2$s sur %3$s</string>
     <string name="routine_reminder">Rappel</string>
     <string name="routine_reminder_at">Rappel à %1$s</string>
     <string name="routine_reminder_off">Désactivé</string>
-    <string name="routine_reminder_days">Les jours de routine, s’il reste quelque chose</string>
-    <string name="routine_reminder_every">Tous les jours, s’il reste quelque chose</string>
+    <string name="routine_reminder_days">Les jours de routine, s’il reste quelque chose à faire</string>
+    <string name="routine_reminder_every">Tous les jours, s’il reste quelque chose à faire</string>
     <string name="routine_named_done">Vous avez terminé les leçons et les textes de cette routine.</string>
     <string name="routine_carry_on">Continuer avec le reste</string>
     <string name="routine_share">Partager cette routine</string>
@@ -2328,9 +2328,9 @@
         <item quantity="other">%1$d étapes sont laissées de côté, car cette version de OuiLearn ne les a pas. Mettez l’application à jour pour les obtenir.</item>
     </plurals>
     <plurals name="routine_room">
-        <item quantity="one">La vôtre a encore de la place pour %1$d étape.</item>
-        <item quantity="many">La vôtre a encore de la place pour %1$d étapes.</item>
-        <item quantity="other">La vôtre a encore de la place pour %1$d étapes.</item>
+        <item quantity="one">Vous pouvez encore ajouter %1$d étape à la vôtre.</item>
+        <item quantity="many">Vous pouvez encore ajouter %1$d étapes à la vôtre.</item>
+        <item quantity="other">Vous pouvez encore ajouter %1$d étapes à la vôtre.</item>
     </plurals>
     <string name="routine_used">Routine changée</string>
     <string name="routine_added">Étapes ajoutées à votre routine</string>
@@ -2354,7 +2354,7 @@
     <string name="routines_unnamed">Routine sans nom</string>
     <string name="routines_more">Plus d’options : %1$s</string>
     <string name="routines_step_days">%1$s (%2$s)</string>
-    <string name="routines_full">Mes routines a de la place pour %1$d routines. Supprimez-en une pour en ajouter une autre.</string>
+    <string name="routines_full">Vous pouvez garder %1$d routines. Supprimez-en une pour en ajouter une autre.</string>
     <string name="routines_ready">Prêtes à l’emploi, niveau %1$s</string>
     <string name="routines_note">Vos objectifs, votre rappel et votre série restent les mêmes, quelle que soit la routine.</string>
     <string name="routine_ready_verbs">Des verbes tous les jours</string>

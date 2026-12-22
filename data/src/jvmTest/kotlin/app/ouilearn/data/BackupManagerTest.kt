@@ -585,8 +585,8 @@ class BackupManagerTest {
         )
         assertEquals(names, settings.export().keys)
         // 2.0.0, and only there after a break.
-        settings.update { it.copy(afterBreak = 1) }
-        assertEquals(names + "after_break", settings.export().keys)
+        settings.update { it.copy(afterBreak = 1, newWordsBack = 1, newWordsLater = 1) }
+        assertEquals(names + setOf("after_break", "new_words_back", "new_words_later"), settings.export().keys)
         assertTrue(SettingsRepository.RETIRED.none { it in names })
     }
 

@@ -61,8 +61,9 @@ data class Extra(val reviews: Int = 0, val fresh: Int = 0) {
  * maximum, and whether new cards are paused because of what waits ([behind]).
  *
  * [onBreak] is true for a learner who is back from a break, until what waits is down to their daily goal
- * ([AfterBreak]); [away] until their first answer since. [learning] is how many of [count] are in their
- * learning steps.
+ * ([AfterBreak]); [away] until their first answer since. [fewNew] says that new cards would wait, and that
+ * [a few][AfterBreak.few] a day come at the learner's word. [learning] is how many of [count] are in
+ * their learning steps.
  */
 data class Due(
     val count: Int,
@@ -71,6 +72,7 @@ data class Due(
     val onBreak: Boolean = false,
     val away: Boolean = false,
     val learning: Int = 0,
+    val fewNew: Boolean = false,
 ) {
     /** Every card that waits, whatever the daily maximum lets through. */
     val waiting: Int get() = count + held
@@ -80,8 +82,8 @@ data class Due(
      * cards as the daily [goal]. Today, the widget, and the reminder all show this number.
      */
     fun offered(goal: Int, fresh: Int): Offered {
-        val new = if (behind) 0 else fresh
-        return if (onBreak) AfterBreak.batch(learning, count - learning, new, goal) else Offered(count, new)
+        val new = if (behind) 0 else if (fewNew) AfterBreak.few(fresh, goal) else fresh
+        return if (onBreak) AfterBreak.batch(learning, count - learning, new, goal, fewNew) else Offered(count, new)
     }
 }
 
@@ -193,8 +195,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         // when the daily allowance is used up, or when new cards are paused.
         val newLeft = when {
             topic != null -> maxOf(settings.newPerDay - introduced, TOPIC_SESSION_NEW)
-            // Paused means paused: a learner who wants more works through the reviews held back first.
-            due?.behind == true -> 0
+            // Paused cards stay out of the day's session, and a learner who asks for new cards alone has them.
+            due?.behind == true && mode != StudyMode.NewOnly -> 0
+            due?.fewNew == true && mode != StudyMode.NewOnly -> (AfterBreak.few(settings.newPerDay, settings.dailyGoal) - introduced).coerceAtLeast(0) + extra.fresh.coerceAtLeast(0)
             else -> (settings.newPerDay - introduced).coerceAtLeast(0) + extra.fresh.coerceAtLeast(0)
         }
         // Easier words the learner hasn't sorted yet can take a few of today's new-card slots, so
@@ -308,7 +311,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         // Those that come back go between the others, so a learner who stops halfway meets new words too.
         val fresh = if (asked.any { it.direction != Direction.Recognition && it.entryId !in sentenceIds }) inTurns(chosen) else chosen
 
-        return Session(learning + interleave(reviews, interleave(fresh, easier)), easierIds, onBreak)
+        val within = (settings.dailyGoal.coerceAtLeast(1) - learning.size).coerceAtLeast(0).takeIf { due?.fewNew == true && mode == StudyMode.All }
+        return Session(learning + AfterBreak.order(reviews, interleave(fresh, easier), within), easierIds, onBreak)
     }
 
     /**
@@ -345,10 +349,13 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         observeReturn(settings, now),
     ) { learning, reviews, back ->
         val onBreak = AfterBreak.holds(learning + reviews.shown + reviews.held, settings.dailyGoal, back.noted, back.away)
+        val wait = settings.pauseNewWhenBehind && (reviews.held > 0 || (onBreak && settings.newWaitAfterBreak == true))
+        val asked = onBreak && AfterBreak.newWordsBack(settings)
         Due(
             count = learning + reviews.shown,
             held = reviews.held,
-            behind = settings.pauseNewWhenBehind && (reviews.held > 0 || (onBreak && settings.newWaitAfterBreak == true)),
+            behind = wait && !asked,
+            fewNew = wait && asked,
             onBreak = onBreak,
             away = back.away,
             learning = learning,
@@ -377,13 +384,31 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun observeOnBreak(settings: Settings, now: Long = nowMillis()): Flow<Boolean> =
+        observeBreak(settings, now).map { it != null }.distinctUntilChanged()
+
+    /** [observeOnBreak] with whether the learner is still away: null when they aren't back from a break. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    internal fun observeBreak(settings: Settings, now: Long): Flow<OnBreak?> =
         observeReturn(settings, now)
-            .flatMapLatest { if (it.away || it.noted) observeDue(settings, now).map { due -> due.onBreak } else flowOf(false) }
+            .flatMapLatest { if (it.away || it.noted) observeDue(settings, now).map { due -> if (due.onBreak) OnBreak(due.away) else null } else flowOf(null) }
             .distinctUntilChanged()
 
-    /** Whether new words wait because the learner is back from a break, and not for the daily maximum's sake. */
-    fun observeNewWaitAfterBreak(settings: Settings, now: Long = nowMillis()): Flow<Boolean> =
-        if (!settings.pauseNewWhenBehind || settings.newWaitAfterBreak != true) flowOf(false) else observeOnBreak(settings, now)
+    internal data class OnBreak(val away: Boolean)
+
+    /** The study days since the first answer after the break that [settings] have noted, or null before it. */
+    suspend fun daysBack(settings: Settings, now: Long = nowMillis()): Long? {
+        val day = StudyDay(settings.dayStartHour)
+        val since = settings.afterBreak?.let { db.reviews().firstAfter(it) } ?: return null
+        return day.dayNumber(now) - day.dayNumber(since)
+    }
+
+    /** A day's new cards, fewer or none while they wait after a break. The daily maximum's pause isn't counted. */
+    fun observeNewPerDay(settings: Settings, now: Long = nowMillis()): Flow<Int> {
+        val usual = settings.newPerDay.coerceAtLeast(0)
+        if (!settings.pauseNewWhenBehind || settings.newWaitAfterBreak != true) return flowOf(usual)
+        val after = if (AfterBreak.newWordsBack(settings)) AfterBreak.few(usual, settings.dailyGoal) else 0
+        return observeOnBreak(settings, now).map { if (it) after else usual }
+    }
 
     /**
      * How many words a session could start on the study day from [dayStart], by the same rules as

@@ -36,25 +36,27 @@ class BreakTracker(
     init {
         scope.launch {
             settings.settings.flatMapLatest { s ->
-                if (!s.onboarded) emptyFlow() else studyDays(s.dayStartHour, clock).flatMapLatest { (_, start) -> study.observeOnBreak(s, start).map { Standing(s, start, it) } }
+                if (!s.onboarded) emptyFlow() else studyDays(s.dayStartHour, clock).flatMapLatest { (_, start) -> study.observeBreak(s, start).map { Standing(s, start, it) } }
             }.collectLatest(::note)
         }
     }
 
-    /** Whether the learner is back from a break on the study day from [start], by the settings [read]. */
-    private class Standing(val read: Settings, val start: Long, val onBreak: Boolean)
+    /** The break the learner is back from on the study day from [start], if any, by the settings [read]. */
+    private class Standing(val read: Settings, val start: Long, val back: StudyRepository.OnBreak?)
 
     private suspend fun note(now: Standing) {
         val read = now.read
         val noted = read.afterBreak
-        if (now.onBreak == (noted != null)) return
+        // Someone who goes away again before the pile is down comes back from another break.
+        if (now.back?.away != true && (now.back != null) == (noted != null)) return
         // A clock that is behind, as after an empty battery, sees no cards waiting. That ends no break.
         if (noted != null && noted >= StudyDay(read.dayStartHour).end(now.start)) return
         while (true) {
             try {
-                val last = if (now.onBreak) study.lastAnswer(read, now.start) else null
+                val last = if (now.back != null) study.lastAnswer(read, now.start) else null
+                if (last == noted) return
                 // Settings changed since, by a restore for one, are read again and bring the answer for them.
-                settings.record { if (it == read) it.copy(afterBreak = last) else it }
+                settings.record { if (it == read) it.copy(afterBreak = last, newWordsBack = null, newWordsLater = null) else it }
                 return
             } catch (e: Exception) {
                 if (e is CancellationException) throw e

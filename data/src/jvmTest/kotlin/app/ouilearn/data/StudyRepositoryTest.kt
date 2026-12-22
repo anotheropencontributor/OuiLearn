@@ -788,7 +788,7 @@ class StudyRepositoryTest {
         assertEquals(3, queue.size)
         assertTrue(queue.none { it.state == CardState.New })
         // New-only sessions are paused too, so the count on Today and the session agree.
-        assertTrue(repo.buildQueue(behind, mode = StudyMode.NewOnly, now = noon).isEmpty())
+        assertEquals("asked for alone", 5, repo.buildQueue(behind, mode = StudyMode.NewOnly, now = noon).size)
 
         val off = behind.copy(pauseNewWhenBehind = false)
         assertEquals(false, repo.observeBehind(off, now = noon).first())
@@ -810,6 +810,8 @@ class StudyRepositoryTest {
         assertEquals(3, paused.dueNow)
         assertEquals(0, paused.newAvailable)
         assertTrue(paused.newPaused)
+        assertEquals("a session of new cards alone", 5, paused.newAlone)
+        assertEquals(0, paused.newMore)
         store.update { it.copy(pauseNewWhenBehind = false) }
         val open = stats.today().first()
         assertEquals(5, open.newAvailable)
@@ -960,7 +962,8 @@ class StudyRepositoryTest {
         assertEquals(Extra(fresh = 2), done.copy(newBeyond = 2).more())
         assertEquals(Extra(reviews = StudyRepository.MORE_REVIEWS), done.copy(reviewsHeld = 50, newBeyond = 40).more())
         assertEquals(Extra(reviews = 7), done.copy(reviewsHeld = 7).more(StudyMode.ReviewsOnly))
-        assertEquals(Extra(fresh = StudyRepository.MORE_NEW), done.copy(reviewsHeld = 50, newBeyond = 40).more(StudyMode.NewOnly))
+        assertEquals(Extra(fresh = StudyRepository.MORE_NEW), done.copy(reviewsHeld = 50, newMore = 5).more(StudyMode.NewOnly))
+        assertEquals(Extra(fresh = 5), done.copy(dueNow = 3, newMore = 5).more(StudyMode.NewOnly))
         assertTrue(done.copy(newBeyond = 40).more(StudyMode.ReviewsOnly).none)
         // The day's own cards come before anything extra. A card still in a step doesn't hold it up.
         assertTrue(done.copy(dueNow = 3, newBeyond = 40).more().none)

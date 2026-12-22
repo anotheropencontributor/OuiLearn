@@ -352,7 +352,7 @@ internal fun StudyFolder(
     SwitchRow(
         stringResource(Res.string.settings_new_wait),
         s.pauseNewWhenBehind && s.newWaitAfterBreak == true,
-        { v -> vm.update { it.copy(newWaitAfterBreak = v) } },
+        { v -> vm.update { it.copy(newWaitAfterBreak = v, newWordsBack = null) } },
         stringResource(if (s.pauseNewWhenBehind) Res.string.settings_new_wait_help else Res.string.settings_new_wait_off),
         enabled = s.pauseNewWhenBehind,
     )

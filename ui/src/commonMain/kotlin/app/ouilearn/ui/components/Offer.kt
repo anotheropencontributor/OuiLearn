@@ -36,6 +36,7 @@ import app.ouilearn.data.NextLevel
 import app.ouilearn.data.Offer
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.percent
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.offer_known_body
@@ -91,6 +92,11 @@ class Offers(
     /** Whether new words wait after a break, for a learner who hadn't said ([app.ouilearn.data.Settings.newWaitAfterBreak]). */
     fun answerNewWait(wait: Boolean) = change {
         settingsRepo.update { it.copy(newWaitAfterBreak = wait) }
+    }
+
+    /** Whether new words come back, a few a day, for a learner whose break they have waited out ([app.ouilearn.data.AfterBreak]). */
+    fun answerNewBack(back: Boolean) = change {
+        settingsRepo.update { if (back) it.copy(newWordsBack = it.afterBreak) else it.copy(newWordsLater = nowMillis()) }
     }
 
     private fun change(block: suspend () -> Unit) {

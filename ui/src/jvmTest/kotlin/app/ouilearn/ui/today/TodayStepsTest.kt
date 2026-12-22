@@ -240,6 +240,19 @@ class TodayStepsTest {
         }
     }
 
+    /** Two weeks after a break, with the number of new words a day that a goal of 20 cards has room for. */
+    @Test
+    fun theOfferToBringNewWordsBackComesBeforeEverythingElseToo() {
+        val offer = Offer.HigherLevel(NextLevel(Level.A1, Level.A2, 90))
+        val asks = back(away = false).copy(askNewBack = true, left = 77)
+        for (wide in listOf(false, true)) {
+            val steps = todaySteps(ui(offer = offer, unfinished = listOf("tale")), wide, asks)
+            assertEquals(Step.NewBack(left = 77, few = 2), steps.next)
+            assertNull(steps.next?.route)
+            assertNull(steps.next?.activity)
+        }
+    }
+
     /** On the first day back a very short text, unless the learner chose or left something. */
     @Test
     fun theFirstDayBackStartsWithAShortText() {

@@ -161,12 +161,18 @@ internal data class Onward(val next: Pair<StudyMode, Int>? = null, val extra: Ex
 /** The next [cards] of a learner back from a break, and how many of the day's are [left] in all. */
 internal data class Batch(val cards: Int, val left: Int)
 
-/** [inBatches] is for a session that began after a break. It goes on with all that is left once the break is over. */
+/**
+ * [inBatches] is for a session that began after a break. It goes on with all that is left once the break
+ * is over. New cards studied alone meanwhile lead to such a session, and not to hundreds of reviews.
+ */
 internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, inBatches: Boolean = false, dailyGoal: Int = 1): Onward {
     val ready = today.dueReady + today.newAvailable
     if (inBatches && ready > 0 && !noMore) {
         val back = today.back != null
         return Onward(batch = Batch(if (back) minOf(ready, dailyGoal.coerceAtLeast(1)) else ready, left = if (back) today.dueNow + today.reviewsHeld + today.newAvailable else ready))
+    }
+    if (mode == StudyMode.NewOnly && today.back != null && today.dueReady > 0 && !noMore) {
+        return Onward(batch = Batch(minOf(ready, dailyGoal.coerceAtLeast(1)), today.dueNow + today.reviewsHeld + today.newAvailable), extraIn = StudyMode.All)
     }
     val next = when (mode) {
         // The whole queue rather than new cards only, so the cards in their steps come back in it.

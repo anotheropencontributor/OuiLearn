@@ -15,7 +15,8 @@ package app.ouilearn.data
  * What changes for a learner who is back from a break: a study day after at least [DAYS] whole
  * ones without an answer, with more than twice their daily goal waiting. Until what waits is down to the
  * goal, the app offers as many cards as the goal at a time, the likeliest to be remembered first, and
- * new words can wait ([Settings.newWaitAfterBreak]).
+ * new words can wait ([Settings.newWaitAfterBreak]). A learner can still take them in a session of
+ * new cards alone, and is asked after [ASK_DAYS] whether a few a day should come back.
  */
 object AfterBreak {
     /**
@@ -23,6 +24,25 @@ object AfterBreak {
      * of them each week, and isn't away.
      */
     const val DAYS = 7
+
+    /**
+     * Study days after the return, or after a "not yet", until Today asks whether new words should come
+     * back. With a large pile, getting down to the goal can take months.
+     */
+    const val ASK_DAYS = 14
+
+    /** The most new cards a day that come back at the learner's word. */
+    private const val NEW_PER_DAY = 5
+
+    /**
+     * How many new cards a day come back at the learner's word: two for each 25 of the [dailyGoal], and no
+     * more than the [usual] number. Each new card brings about ten answers in the months after it. For
+     * someone who does as many cards as their goal, more than this makes the pile grow again.
+     */
+    fun few(usual: Int, dailyGoal: Int): Int = minOf(usual, ((dailyGoal * 2L + 12) / 25).toInt().coerceIn(1, NEW_PER_DAY))
+
+    /** Whether the learner has asked for new words again after the break that [settings] have noted. */
+    fun newWordsBack(settings: Settings): Boolean = settings.afterBreak != null && settings.newWordsBack == settings.afterBreak
 
     /** Whether [days] study days since the last answer make a break, today being one of them. */
     fun away(days: Long): Boolean = days > DAYS
@@ -38,13 +58,22 @@ object AfterBreak {
 
     /**
      * The first [goal] cards of a session with this many cards in their [learning] steps, [reviews], and
-     * [fresh] new cards.
+     * [fresh] new cards, which all come in it when they are only a [few].
      */
-    fun batch(learning: Int, reviews: Int, fresh: Int, goal: Int): Offered {
+    fun batch(learning: Int, reviews: Int, fresh: Int, goal: Int, few: Boolean = false): Offered {
         val size = goal.coerceAtLeast(1)
         val rest = (size - learning).coerceAtLeast(0)
-        val new = interleave(List(reviews) { false }, List(fresh) { true }).take(rest).count { it }
+        val new = order(List(reviews) { false }, List(fresh) { true }, rest.takeIf { few }).take(rest).count { it }
         return Offered(due = minOf(size, learning + reviews + fresh) - new, fresh = new)
+    }
+
+    /**
+     * [fresh] spread among [reviews], or among the first [within] cards alone. Spread over hundreds of
+     * reviews, a few new cards would come long after the learner has stopped.
+     */
+    fun <T> order(reviews: List<T>, fresh: List<T>, within: Int?): List<T> {
+        val first = if (within == null) reviews.size else (within - fresh.size).coerceIn(0, reviews.size)
+        return interleave(reviews.take(first), fresh) + reviews.drop(first)
     }
 }
 

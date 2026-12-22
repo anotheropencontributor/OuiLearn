@@ -110,9 +110,9 @@ class RoutineTracker(
         val end = StudyDay(s.dayStartHour).end(start)
         // A routine that asks for new words asks for no more than a session can start today, so a
         // learner who has started every card at their levels can still finish it.
-        // Nor does it ask for any while they wait after a break, which would leave it open for days.
-        val fresh = if (s.routine.items.none { it.kind == RoutineKind.NewWords }) flowOf(Int.MAX_VALUE)
-        else study.observeNewWaitAfterBreak(s, start).flatMapLatest { if (it) flowOf(0) else study.observeFreshCount(s, start, s.newPerDay.coerceAtLeast(0)) }
+        // Nor does it ask for more than come after a break, which would leave it open for days.
+        val fresh = if (s.routine.items.none { it.kind == RoutineKind.NewWords }) flowOf(Fresh(Int.MAX_VALUE, Int.MAX_VALUE))
+        else combine(study.observeNewPerDay(s, start), study.observeFreshCount(s, start, s.newPerDay.coerceAtLeast(0)), ::Fresh)
         return combine(
             combine(db.reviews().observeCountSince(start, end), db.cards().observeIntroducedSince(start, end), fresh, ::Cards),
             activity.daily,
@@ -120,7 +120,7 @@ class RoutineTracker(
             namedDone(s.routine),
             topicWords(s.routine, start, end),
         ) { cards, daily, (doneDays, rest), done, topics ->
-            val newLeft = (cards.introduced.toLong() + cards.fresh).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+            val newLeft = minOf(cards.introduced.toLong() + cards.fresh.left, maxOf(cards.introduced, cards.fresh.perDay).toLong()).toInt()
             val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay, newLeft)
             val iso = Routine.isoDayOf(day)
             val counts = daily.on(day).toMutableMap()
@@ -137,7 +137,10 @@ class RoutineTracker(
         }
     }
 
-    private data class Cards(val reviewed: Int, val introduced: Int, val fresh: Int)
+    private data class Cards(val reviewed: Int, val introduced: Int, val fresh: Fresh)
+
+    /** The new cards a day has, and how many are [left] to start, counted up to a day's usual number. */
+    private data class Fresh(val perDay: Int, val left: Int)
 
     /** The lessons and texts [routine] names that are done, whenever that was. */
     private fun namedDone(routine: Routine): Flow<Set<RoutineStep>> {

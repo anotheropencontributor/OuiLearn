@@ -149,6 +149,8 @@ class SettingsRepositoryTest {
             movedSeen = false,
             newWaitAfterBreak = false,
             afterBreak = 1_766_000_000_000,
+            newWordsBack = 1_766_000_000_000,
+            newWordsLater = 1_767_000_000_000,
             keyHints = false,
             tabsFollowTextSize = false,
             studyOverviewFolded = true,

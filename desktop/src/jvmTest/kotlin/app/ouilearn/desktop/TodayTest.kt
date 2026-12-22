@@ -188,6 +188,49 @@ class TodayTest {
         }
     }
 
+    /** The button beside Study has the day's new cards while they wait, then a few more, and the offer brings them back. */
+    @Test
+    fun newWordsAreOneTapAwayAndComeBackAfterTwoWeeks() = withApp({ it.copy(firstDays = false, dailyGoal = 5, newPerDay = 2) }) { app ->
+        val day = 86_400_000L
+        val longAgo = System.currentTimeMillis() - 90 * day
+        runBlocking {
+            val study = app.container.study
+            val settings = app.container.settings.current()
+            val cards = study.buildQueue(settings.copy(newPerDay = 14), now = longAgo).take(14)
+            cards.forEach { study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
+            // Back for two weeks, with one card done then and another yesterday.
+            for ((i, daysAgo) in listOf(14, 1).withIndex()) study.grade(cards[i], Rating.Easy, settings, 5_000, System.currentTimeMillis() - daysAgo * day)
+            app.container.settings.update { it.copy(afterBreak = longAgo) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Ready for new words again?")
+            assertTrue(shows("You still have 12 cards to review. New words would come back at 1 a day."))
+            assertTrue(shows("Study all 12") && shows("New words come back when 5 or fewer are left."))
+            click("Learn 2 new cards")
+            repeat(2) {
+                click("Show answer")
+                waitFor("Easy", substring = true)
+                onAllNodes(named("Easy", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+                waitForIdle()
+            }
+            waitFor("Study 5 more")
+            click("Done")
+            // Those don't end the wait, and with the day's done the button has a few more.
+            waitFor("Learn 5 new cards")
+            assertTrue(shows("New words come back when 5 or fewer are left."))
+
+            runBlocking { app.container.settings.update { it.copy(newPerDay = 20, dailyGoal = 10) } }
+            waitFor("Ready for new words again?")
+            click("Yes, bring them back")
+            waitUntil(timeoutMillis = 10_000) { !shows("Ready for new words again?") }
+            val s = runBlocking { app.container.settings.current() }
+            assertEquals(s.afterBreak, s.newWordsBack)
+            waitFor("Learn 18 new cards")
+            assertFalse(shows("New words come back when 10 or fewer are left."))
+        }
+    }
+
     @Test
     fun aTextJustFinishedLeavesTodayAtOnce() = withApp({ it.copy(firstDays = false, startLevel = Level.A2) }) { app ->
         val text = runBlocking { app.container.content.reading().texts.first { it.level == Level.A2 && !it.paged } }

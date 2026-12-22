@@ -55,6 +55,10 @@
         <item quantity="one">%1$d new</item>
         <item quantity="other">%1$d new</item>
     </plurals>
+    <plurals name="today_learn_new">
+        <item quantity="one">Learn %1$d new card</item>
+        <item quantity="other">Learn %1$d new cards</item>
+    </plurals>
     <plurals name="today_goal_progress">
         <item quantity="one">%1$d of %2$d card today</item>
         <item quantity="other">%1$d of %2$d cards today</item>
@@ -238,6 +242,7 @@
         <item quantity="one">Study all %1$d</item>
         <item quantity="other">Study all %1$d</item>
     </plurals>
+    <string name="today_back_all_short">Study all</string>
     <plurals name="today_back_new_wait">
         <item quantity="one">New words come back when %1$d or fewer are left.</item>
         <item quantity="other">New words come back when %1$d or fewer are left.</item>
@@ -257,6 +262,12 @@
     </plurals>
     <string name="today_ask_new_yes">Yes, wait</string>
     <string name="today_ask_new_no">No, keep them</string>
+    <string name="today_ask_back_title">Ready for new words again?</string>
+    <plurals name="today_ask_back_line">
+        <item quantity="one">You still have %1$d card to review. New words would come back at %2$d a day.</item>
+        <item quantity="other">You still have %1$d cards to review. New words would come back at %2$d a day.</item>
+    </plurals>
+    <string name="today_ask_back_yes">Yes, bring them back</string>
     <string name="today_back_text">A short one to get back into French.</string>
 
     <plurals name="cards_left">
@@ -802,9 +813,9 @@
     <string name="settings_study_days">Count time in study days</string>
     <string name="settings_study_days_help">A review last night and one this morning count as a day apart. When this is off, the exact hours count, so cards studied late in the day come back a little sooner.</string>
     <string name="settings_pause_new">Pause new cards while reviews are waiting</string>
-    <string name="settings_pause_new_help">When more reviews are due than your daily maximum, new cards wait until you catch up, so the pile stops growing. Topic practice still gets new cards.</string>
+    <string name="settings_pause_new_help">When more reviews are due than your daily maximum, new cards wait until you catch up, so the pile stops growing. Topic practice still gets new cards, and so does their button on Today.</string>
     <string name="settings_new_wait">New words wait after a break</string>
-    <string name="settings_new_wait_help">When you come back after a week or more to many reviews, new words wait until the number left is down to your daily goal.</string>
+    <string name="settings_new_wait_help">When you come back after a week or more to many reviews, new words wait until the number left is down to your daily goal. If that takes more than two weeks, Today asks whether a few a day should come back.</string>
     <string name="settings_new_wait_off">“Pause new cards while reviews are waiting” is off, so new words never wait.</string>
     <string name="settings_order">New card order</string>
     <string name="order_level">Common words, with expressions mixed in</string>

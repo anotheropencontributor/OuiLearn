@@ -73,6 +73,7 @@ import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.AfterBreak
 import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Offer
@@ -104,6 +105,10 @@ import app.ouilearn.ui.res.offer_known_show
 import app.ouilearn.ui.res.offer_known_title
 import app.ouilearn.ui.res.offer_level_move
 import app.ouilearn.ui.res.offer_level_title
+import app.ouilearn.ui.res.routine_kind_new_words
+import app.ouilearn.ui.res.today_ask_back_line
+import app.ouilearn.ui.res.today_ask_back_title
+import app.ouilearn.ui.res.today_ask_back_yes
 import app.ouilearn.ui.res.today_ask_new_line
 import app.ouilearn.ui.res.today_ask_new_no
 import app.ouilearn.ui.res.today_ask_new_title
@@ -138,6 +143,9 @@ sealed interface Step {
 
     /** Whether new words should wait after a break, asked once of someone who studied before they could. */
     data object NewWait : Step
+
+    /** Whether new words should come back after waiting two weeks, a [few] a day while [left] cards are still to review. */
+    data class NewBack(val left: Int, val few: Int) : Step
 
     data class ToLesson(val lesson: Lesson, val unfinished: Boolean = false) : Step
 
@@ -181,7 +189,7 @@ data class Drill(val kind: RoutineKind, val tenses: Set<VerbTense> = emptySet(),
 data class TodaySteps(val next: Step?, val resume: Step?, val others: List<Step>)
 
 /**
- * Picks the steps: the question about new words after a break, then an offer, then what the learner
+ * Picks the steps: the questions about new words after a break, then an offer, then what the learner
  * chose today, then something unfinished, then on the first day [back] a very short text, then the
  * lesson or the text that fits. On a [wide] window what is unfinished stands under Continue, so it
  * is not the next step as well. Nothing done or read is ever unfinished, and nothing is named twice.
@@ -225,7 +233,12 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySt
         }
     }
 
-    val next = Step.NewWait.takeIf { back?.askNewWait == true } ?: ui.offer?.let { Step.Offered(it) } ?: chosen ?: unfinished.firstOrNull().takeIf { !wide } ?: suggestion
+    val asked = when {
+        back?.askNewWait == true -> Step.NewWait
+        back?.askNewBack == true -> Step.NewBack(back.left, lessons.settings.let { AfterBreak.few(it.newPerDay, it.dailyGoal) })
+        else -> null
+    }
+    val next = asked ?: ui.offer?.let { Step.Offered(it) } ?: chosen ?: unfinished.firstOrNull().takeIf { !wide } ?: suggestion
     val resume = unfinished.firstOrNull { it.key != next.key }.takeIf { wide }
     val shown = setOf(next.key, resume?.key)
     // What is unfinished comes first here too, so picking something else on a phone doesn't lose it for the day.
@@ -249,7 +262,7 @@ private fun otherDrill(drill: Drill): Drill =
 private val Step.key: Any
     get() = when (this) {
         is Step.Offered -> offer.key
-        Step.NewWait -> "new words"
+        Step.NewWait, is Step.NewBack -> "new words"
         is Step.ToLesson -> "lesson ${lesson.id}"
         is Step.ToText -> "text ${text.id}"
         is Step.ToDrill -> "drill ${drill.kind}"
@@ -258,7 +271,7 @@ private val Step.key: Any
 /** How the choice of this step is kept for the day, or null for an offer. */
 internal val Step.activity: LastActivity?
     get() = when (this) {
-        is Step.Offered, Step.NewWait -> null
+        is Step.Offered, Step.NewWait, is Step.NewBack -> null
         is Step.ToLesson -> LastActivity(ActivityKind.Lesson, lesson.id)
         is Step.ToText -> LastActivity(ActivityKind.Reading, text.id)
         is Step.ToDrill -> drill.activity
@@ -266,7 +279,7 @@ internal val Step.activity: LastActivity?
 
 internal val Step.route: Any?
     get() = when (this) {
-        is Step.Offered, Step.NewWait -> null
+        is Step.Offered, Step.NewWait, is Step.NewBack -> null
         is Step.ToLesson -> LessonRoute(lesson.id)
         is Step.ToText -> ReadingRoute(text.id)
         is Step.ToDrill -> drill.route
@@ -283,6 +296,12 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false): StepText 
             val goal = ui.lessons.settings.dailyGoal
             StepText(Icons.Outlined.School, "", stringResource(Res.string.today_ask_new_title), pluralStringResource(Res.plurals.today_ask_new_line, goal, grouped(goal)))
         }
+        is Step.NewBack -> StepText(
+            Icons.Outlined.School,
+            stringResource(Res.string.routine_kind_new_words),
+            stringResource(Res.string.today_ask_back_title),
+            pluralStringResource(Res.plurals.today_ask_back_line, step.left, grouped(step.left), grouped(step.few)),
+        )
         is Step.Offered -> when (val offer = step.offer) {
             is Offer.HigherLevel -> StepText(
                 Icons.Outlined.School,
@@ -420,6 +439,7 @@ internal fun NextPanel(
                             is Offer.KnownWords -> stringResource(Res.string.offer_known_show)
                         }
                         Step.NewWait -> stringResource(Res.string.today_ask_new_yes)
+                        is Step.NewBack -> stringResource(Res.string.today_ask_back_yes)
                         is Step.ToLesson -> stringResource(if (step.unfinished) Res.string.today_keep_lesson else Res.string.lessons_start_next)
                         is Step.ToText -> stringResource(if (step.at != null) Res.string.today_keep_reading else Res.string.today_read)
                         is Step.ToDrill -> stringResource(Res.string.today_practise)
@@ -429,12 +449,22 @@ internal fun NextPanel(
                     when (offer) {
                         is Offer.HigherLevel -> offers.moveUp(offer.next)
                         is Offer.KnownWords -> onKnownWords(offer.known.level.name)
-                        null -> if (step == Step.NewWait) offers.answerNewWait(true) else step.route?.let(onOpen)
+                        null -> when (step) {
+                            Step.NewWait -> offers.answerNewWait(true)
+                            is Step.NewBack -> offers.answerNewBack(true)
+                            else -> step.route?.let(onOpen)
+                        }
                     }
                 }
-                if (offer != null || step == Step.NewWait) {
+                if (offer != null || step == Step.NewWait || step is Step.NewBack) {
                     TextButton(
-                        onClick = { if (offer != null) offers.decline(offer) else offers.answerNewWait(false) },
+                        onClick = {
+                            when {
+                                offer != null -> offers.decline(offer)
+                                step == Step.NewWait -> offers.answerNewWait(false)
+                                else -> offers.answerNewBack(false)
+                            }
+                        },
                         shapes = pressShapes(),
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
@@ -443,7 +473,7 @@ internal fun NextPanel(
                                 when (offer) {
                                     is Offer.HigherLevel -> Res.string.today_not_yet
                                     is Offer.KnownWords -> Res.string.offer_known_keep
-                                    null -> Res.string.today_ask_new_no
+                                    null -> if (step == Step.NewWait) Res.string.today_ask_new_no else Res.string.today_not_yet
                                 },
                             ),
                         )

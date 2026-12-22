@@ -195,7 +195,7 @@ class AfterBreakTest {
         assertEquals("said no", 4, fresh(settings.copy(newWaitAfterBreak = false)))
         assertEquals("Pause new cards is off", 4, fresh(settings.copy(pauseNewWhenBehind = false)))
         assertEquals("the maximum still pauses them", 0, fresh(settings.copy(newWaitAfterBreak = false, maxReviewsPerDay = 50)))
-        assertTrue(repo.buildQueue(settings, mode = StudyMode.NewOnly, now = now).isEmpty())
+        assertEquals("asked for alone", 4, repo.buildQueue(settings, mode = StudyMode.NewOnly, now = now).size)
 
         suspend fun asks(s: Settings) = StatsRepository(db, store(s)).today().first().back!!.askNewWait
         assertTrue(asks(settings.copy(newWaitAfterBreak = null)))
@@ -205,13 +205,103 @@ class AfterBreakTest {
         }
     }
 
+    /** A learner whose [settings] noted a break of 30 days, back for [days] days, and who studied yesterday. */
+    private suspend fun backFor(days: Int): Settings {
+        waiting(60)
+        answered(now - (days + 30) * DAY)
+        answered(now - days * DAY)
+        answered(now - DAY)
+        return settings.copy(newPerDay = 15, afterBreak = now - (days + 30) * DAY)
+    }
+
+    @Test
+    fun afterTwoWeeksOfWaitingNewWordsAreOffered() = runBlocking {
+        val s = backFor(14)
+        suspend fun asks(s: Settings) = StatsRepository(db, store(s)).today().first().back?.askNewBack
+        assertEquals(true, asks(s))
+        assertEquals(60, StatsRepository(db, store(s)).today().first().back!!.left)
+        assertEquals("back since yesterday", false, asks(s.copy(afterBreak = now - 14 * DAY)))
+        assertEquals("said yes", false, asks(s.copy(newWordsBack = s.afterBreak)))
+        assertEquals("a yes of an earlier break", true, asks(s.copy(newWordsBack = s.afterBreak!! - DAY)))
+        assertEquals("said not yet", false, asks(s.copy(newWordsLater = now - 13 * DAY)))
+        assertEquals("two weeks ago", true, asks(s.copy(newWordsLater = now - 14 * DAY)))
+        assertEquals("new words don't wait", false, asks(s.copy(newWaitAfterBreak = false)))
+        assertEquals("nor with the pause off", false, asks(s.copy(pauseNewWhenBehind = false)))
+        assertEquals("no new words wanted", false, asks(s.copy(newPerDay = 0)))
+        assertEquals("the maximum pauses them too", true, asks(s.copy(maxReviewsPerDay = 50)))
+        assertEquals("no break", null, asks(s.copy(afterBreak = null)))
+    }
+
+    /** They come in the first batch, whose number stays the same, and the reviews and their order don't change. */
+    @Test
+    fun aYesBringsAFewNewWordsADayInTheFirstBatch() = runBlocking {
+        val s = backFor(14)
+        val yes = s.copy(newWordsBack = s.afterBreak)
+        fun List<CardEntity>.fresh() = count { it.state == CardState.New }
+        suspend fun queue(s: Settings) = repo.buildQueue(s, now = now)
+        assertEquals(0, queue(s).fresh())
+        val all = queue(yes.copy(dailyGoal = 20))
+        assertEquals("two for a goal of 20", 2, all.fresh())
+        assertEquals(2, all.take(20).fresh())
+        assertEquals(queue(s).map { it.entryId }, all.filter { it.state != CardState.New }.map { it.entryId })
+        assertEquals("their own number when it is lower", 1, queue(yes.copy(newPerDay = 1, dailyGoal = 20)).fresh())
+        assertEquals("past the daily maximum too", 2, queue(yes.copy(maxReviewsPerDay = 50, dailyGoal = 20)).fresh())
+        assertEquals("a yes of an earlier break", 0, queue(yes.copy(newWordsBack = s.afterBreak!! - DAY)).fresh())
+        assertEquals("the whole number once the break is over", 15, queue(yes.copy(dailyGoal = 60)).fresh())
+
+        val today = StatsRepository(db, store(yes.copy(dailyGoal = 20))).today().first()
+        assertEquals(Offered(18, 2), today.offered)
+        assertEquals(listOf(2, 13, 15, 0), listOf(today.newAvailable, today.newWaiting, today.newAlone, today.newMore))
+        assertFalse(today.newPaused)
+    }
+
+    @Test
+    fun aFewGoesByTheGoalAndIsNeverMoreThanUsual() {
+        assertEquals(listOf(1, 1, 2, 2, 2, 3, 4, 5, 5), listOf(5, 10, 20, 25, 30, 40, 50, 60, 200).map { AfterBreak.few(15, it) })
+        assertEquals(3, AfterBreak.few(3, 60))
+        assertEquals(0, AfterBreak.few(0, 50))
+    }
+
+    /** New cards alone are there on any day, and leave the wait as it is. */
+    @Test
+    fun newCardsAloneDontWait() = runBlocking {
+        val s = backFor(1)
+        suspend fun today(s: Settings) = StatsRepository(db, store(s)).today().first()
+        val today = today(s)
+        assertEquals(listOf(0, 15, 15, 0), listOf(today.newAvailable, today.newWaiting, today.newAlone, today.newMore))
+        assertTrue(today.newPaused)
+        assertEquals(15, repo.buildQueue(s, mode = StudyMode.NewOnly, now = now).size)
+        repo.buildQueue(s, mode = StudyMode.NewOnly, now = now).forEach { repo.grade(it, Rating.Easy, s, 1_000, now) }
+        val then = today(s)
+        assertEquals(listOf(0, 0, 0, StudyRepository.MORE_NEW), listOf(then.newAvailable, then.newWaiting, then.newAlone, then.newMore))
+        assertTrue(then.back != null && then.newPaused)
+        assertFalse(today(s.copy(newPerDay = 0)).newPaused)
+        assertEquals(Extra(fresh = StudyRepository.MORE_NEW), then.more(StudyMode.NewOnly))
+        assertEquals("the day's session has none", 0, repo.buildQueue(s, now = now).count { it.state == CardState.New })
+        assertEquals(StudyRepository.MORE_NEW, repo.buildQueue(s, mode = StudyMode.NewOnly, extra = then.more(StudyMode.NewOnly), now = now).size)
+    }
+
+    /** Going away again before the pile is down is another break, with its own two weeks and its own answer. */
+    @Test
+    fun aSecondBreakAsksAnew() = runBlocking {
+        waiting(60)
+        answered(now - 40 * DAY)
+        answered(now - 9 * DAY)
+        val store = store(settings.copy(afterBreak = now - 40 * DAY, newWordsBack = now - 40 * DAY, newWordsLater = now - 20 * DAY))
+        BreakTracker(repo, store, scope)
+        val s = withTimeout(10_000) { store.settings.first { it.afterBreak == now - 9 * DAY } }
+        assertNull(s.newWordsBack)
+        assertNull(s.newWordsLater)
+        assertEquals(0, repo.buildQueue(s, now = now).count { it.state == CardState.New })
+    }
+
     /** Today's button, the session, Android's widget, the iPhone's prepared days, and the reminder. */
     @Test
     fun everyPlaceShowsTheSameNumber() = runBlocking {
         waiting(60)
         db.cards().upsert(card(1).copy(state = CardState.Relearning, due = now + 600_000))
         answered(now - 8 * DAY)
-        for (s in listOf(settings, settings.copy(newWaitAfterBreak = null), settings.copy(maxReviewsPerDay = 4), settings.copy(dailyGoal = 25, newPerDay = 20, newWaitAfterBreak = false))) {
+        for (s in listOf(settings, settings.copy(newWaitAfterBreak = null), settings.copy(maxReviewsPerDay = 4), settings.copy(dailyGoal = 25, newPerDay = 20, newWaitAfterBreak = false), settings.copy(dailyGoal = 25, newPerDay = 20, afterBreak = now - 8 * DAY, newWordsBack = now - 8 * DAY))) {
             val today = StatsRepository(db, store(s)).today().first()
             val offered = today.offered
             val batch = repo.buildSession(s, now = now).cards.take(s.dailyGoal)
@@ -413,6 +503,9 @@ class AfterBreakTest {
         assertEquals(0, newWords())
         store.update { it.copy(newWaitAfterBreak = false) }
         assertEquals(4, newWords())
+        // At the learner's word, a few a day come back, and the routine asks for those.
+        store.update { it.copy(newWaitAfterBreak = true, newPerDay = 15, dailyGoal = 40, afterBreak = now - 8 * DAY, newWordsBack = now - 8 * DAY, routine = routine.copy(items = routine.items.map { i -> if (i.kind == RoutineKind.NewWords) i.copy(target = 15) else i })) }
+        assertEquals(3, newWords())
         scope.coroutineContext.job.cancelAndJoin()
         progress.flush()
     }

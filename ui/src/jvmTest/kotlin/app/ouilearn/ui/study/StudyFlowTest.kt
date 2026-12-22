@@ -518,6 +518,11 @@ class StudyFlowTest {
         assertEquals("the break is over", Onward(batch = Batch(34, left = 34)), end(today(due = 19, fresh = 15)))
         assertEquals(null, end(today(due = 164, back = back), noMore = true).batch)
         assertEquals(null, end(today(due = 0)).batch)
+        assertEquals(
+            "new cards alone lead to a batch, not to every review",
+            Onward(batch = Batch(20, left = 164), extraIn = StudyMode.All), onwardFrom(StudyMode.NewOnly, today(due = 164, back = back), noMore = false, dailyGoal = 20),
+        )
+        assertEquals("on any other day to the reviews", Onward(next = StudyMode.ReviewsOnly to 41), onwardFrom(StudyMode.NewOnly, today(due = 41), noMore = false, dailyGoal = 20))
         assertEquals("Study all", null, onwardFrom(StudyMode.All, today(due = 164, back = back), noMore = false).batch)
     }
 

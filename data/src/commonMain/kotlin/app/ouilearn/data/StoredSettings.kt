@@ -144,6 +144,8 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("new_wait_after_break", { newWaitAfterBreak }) { copy(newWaitAfterBreak = it) },
     // In backups too: it belongs to the reviews in them, which a restore puts back.
     StoredSetting(longPreferencesKey("after_break"), String::toLongOrNull, { afterBreak }) { copy(afterBreak = it) },
+    StoredSetting(longPreferencesKey("new_words_back"), String::toLongOrNull, { newWordsBack }) { copy(newWordsBack = it) },
+    StoredSetting(longPreferencesKey("new_words_later"), String::toLongOrNull, { newWordsLater }) { copy(newWordsLater = it) },
 )
 
 /** What belongs to this device rather than to the learner, so a backup leaves it out and a restore keeps it. */

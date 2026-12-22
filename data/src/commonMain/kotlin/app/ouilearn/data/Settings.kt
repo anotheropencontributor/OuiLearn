@@ -90,6 +90,10 @@ data class Settings(
      * break is over ([BreakTracker]).
      */
     val afterBreak: Long? = null,
+    /** The break after which the learner asked for new words again, as [afterBreak] had it. It holds for that one only. */
+    val newWordsBack: Long? = null,
+    /** When the learner last said "not yet" to new words after a break. */
+    val newWordsLater: Long? = null,
     /** Practising a topic grades its cards as usual. Turned off, topic practice is a free run that changes no progress. */
     val topicPracticeCounts: Boolean = true,
     /**

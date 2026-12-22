@@ -37,6 +37,8 @@ Someone who comes back after two weeks finds a pile of reviews, and a pile is a 
 
 New words wait until the pile is down to the daily goal, since each one would add to it. That changes what some learners are used to, so anyone who had the app before is asked first, on the day it would matter.
 
+A large pile can take months to clear, and someone who only reviews old words for that long stops learning. So after two weeks the app asks whether a few new words a day should come back. It asks instead of deciding, and **Not yet** is as good an answer. On any day, waiting or not, new words are one tap away beside **Study**.
+
 A session never ends on a bare countdown. When the only cards left are in a learning step of a few minutes, the screen says so. It offers to go through them now, to take a few more cards while they wait, or to stop. Today counts only the cards that can be answered at once.
 
 ### Cards marked I know it or Not sure

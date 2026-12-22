@@ -772,6 +772,10 @@ interface ReviewDao {
     @Query("SELECT MAX(reviewedAt) FROM reviews WHERE reviewedAt < :before")
     suspend fun last(before: Long): Long?
 
+    /** When the first answer after [after] was given. */
+    @Query("SELECT MIN(reviewedAt) FROM reviews WHERE reviewedAt > :after")
+    suspend fun firstAfter(after: Long): Long?
+
     @Query(
         """
         SELECT reviewedAt / 900000 AS day, COUNT(*) AS count, SUM(durationMs) AS millis

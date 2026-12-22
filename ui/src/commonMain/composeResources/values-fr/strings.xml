@@ -60,6 +60,11 @@
         <item quantity="many">%1$d nouvelles</item>
         <item quantity="other">%1$d nouvelles</item>
     </plurals>
+    <plurals name="today_learn_new">
+        <item quantity="one">Apprendre %1$d nouvelle carte</item>
+        <item quantity="many">Apprendre %1$d nouvelles cartes</item>
+        <item quantity="other">Apprendre %1$d nouvelles cartes</item>
+    </plurals>
     <plurals name="today_goal_progress">
         <item quantity="one">Cartes aujourd’hui : %1$d sur %2$d</item>
         <item quantity="many">Cartes aujourd’hui : %1$d sur %2$d</item>
@@ -277,6 +282,7 @@
         <item quantity="many">Étudier les %1$d cartes</item>
         <item quantity="other">Étudier les %1$d cartes</item>
     </plurals>
+    <string name="today_back_all_short">Tout étudier</string>
     <plurals name="today_back_new_wait">
         <item quantity="one">Les nouveaux mots reviendront quand il restera %1$d carte ou moins.</item>
         <item quantity="many">Les nouveaux mots reviendront quand il restera %1$d cartes ou moins.</item>
@@ -300,6 +306,13 @@
     </plurals>
     <string name="today_ask_new_yes">Oui, attendre</string>
     <string name="today_ask_new_no">Non, les garder</string>
+    <string name="today_ask_back_title">Reprendre les nouveaux mots ?</string>
+    <plurals name="today_ask_back_line">
+        <item quantity="one">Il vous reste %1$d carte à revoir. Les nouveaux mots reviendraient à raison de %2$d par jour.</item>
+        <item quantity="many">Il vous reste %1$d cartes à revoir. Les nouveaux mots reviendraient à raison de %2$d par jour.</item>
+        <item quantity="other">Il vous reste %1$d cartes à revoir. Les nouveaux mots reviendraient à raison de %2$d par jour.</item>
+    </plurals>
+    <string name="today_ask_back_yes">Oui, les reprendre</string>
     <string name="today_back_text">Un texte court pour vous remettre au français.</string>
 
     <plurals name="cards_left">
@@ -804,9 +817,9 @@
     <string name="settings_study_days">Compter le temps en jours d’étude</string>
     <string name="settings_study_days_help">Une révision hier soir et une autre ce matin comptent comme un jour d’écart. Quand c’est désactivé, ce sont les heures exactes qui comptent, et les cartes étudiées tard le soir reviennent un peu plus tôt.</string>
     <string name="settings_pause_new">Suspendre les nouvelles cartes quand des révisions attendent</string>
-    <string name="settings_pause_new_help">Quand il y a plus de révisions à faire que votre maximum quotidien, les nouvelles cartes attendent que vous ayez rattrapé votre retard, pour que la pile arrête de grossir. Les thèmes pratiqués à part gardent leurs nouvelles cartes.</string>
+    <string name="settings_pause_new_help">Quand il y a plus de révisions à faire que votre maximum quotidien, les nouvelles cartes attendent que vous ayez rattrapé votre retard, pour que la pile arrête de grossir. Les thèmes pratiqués à part et le bouton des nouvelles cartes, dans Aujourd’hui, en donnent toujours.</string>
     <string name="settings_new_wait">Faire attendre les nouveaux mots après une pause</string>
-    <string name="settings_new_wait_help">Quand vous revenez après une semaine ou plus et que beaucoup de révisions vous attendent, les nouveaux mots attendent qu’il n’en reste pas plus que votre objectif quotidien.</string>
+    <string name="settings_new_wait_help">Quand vous revenez après une semaine ou plus et que beaucoup de révisions vous attendent, les nouveaux mots attendent qu’il n’en reste pas plus que votre objectif quotidien. Si cela prend plus de deux semaines, la page Aujourd’hui vous propose d’en reprendre quelques-uns par jour.</string>
     <string name="settings_new_wait_off">« Suspendre les nouvelles cartes quand des révisions attendent » est désactivé : les nouveaux mots n’attendent jamais.</string>
     <string name="settings_order">Ordre des nouvelles cartes</string>
     <string name="order_level">Mots courants, avec des expressions</string>

@@ -503,8 +503,9 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 more = route.more,
                 onClose = { nav.close() },
                 onOpenEntry = { nav.open(EntryRoute(it)) },
-                // The next session takes this one's place, so Close still goes back where it started.
-                onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more, whole = true)) },
+                // The next session takes this one's place, so Close still goes back where it started. A kind
+                // of card picked in the menu is all of them, and going on after a break is as many as the goal.
+                onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more, whole = !more)) },
                 words = route.words,
                 whole = route.whole,
             )

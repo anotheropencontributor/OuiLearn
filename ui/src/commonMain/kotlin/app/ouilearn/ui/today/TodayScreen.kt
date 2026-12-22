@@ -170,6 +170,7 @@ internal fun TodayScreen(
     val actions = StudyActions(
         study = { onOpen(StudyRoute()) },
         studyAll = { onOpen(StudyRoute(whole = true)) },
+        studyNew = { more -> onOpen(StudyRoute(mode = StudyMode.NewOnly.name, more = more)) },
         more = { onOpen(StudyRoute(mode = StudyMode.All.name, more = true)) },
         practise = { onOpen(StudyRoute(words = it.joinToString(","))) },
         changeLimits = { onSettings(SettingsFolder.Study) },
@@ -253,7 +254,7 @@ internal fun TodayScreen(
                 StudyPanel(
                     studying, studyState(studying), slipping.take(SLIPPING_WITH_DONE).takeIf { listed.isEmpty() }.orEmpty(), actions,
                     modifier.entrance(rememberEntrance(0)), spread = beside, inset = inset,
-                    pairIn = if (layout == TodayLayout.Wide) half - inset * 2 else if (layout == TodayLayout.Tall) room - inset * 2 else 0.dp,
+                    room = (if (beside) half else room) - inset * 2,
                 )
             }
             val nextPanel: @Composable (Modifier) -> Unit = { modifier ->

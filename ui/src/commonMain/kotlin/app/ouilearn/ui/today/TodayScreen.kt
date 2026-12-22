@@ -95,6 +95,7 @@ import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_add_card
@@ -180,7 +181,8 @@ internal fun TodayScreen(
     }
 
     // On a phone on its side the bar would take the height the tiles need. Browse has Add a card too.
-    val low = LocalWideLayout.current && with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < SHORT
+    val windowHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val low = LocalWideLayout.current && windowHeight < SHORT
     PageScaffold(
         topBar = {
             if (low) return@PageScaffold
@@ -237,6 +239,9 @@ internal fun TodayScreen(
 
             // On a wide window or a tablet the tiles take up what the other panels leave.
             val growing = !columnsBelow && (layout == TodayLayout.Wide || layout == TodayLayout.Tall)
+
+            // On a computer they stop sooner, since taller ones would be mostly empty.
+            val highestTile = if (layout == TodayLayout.Wide && pointsWithMouse()) minOf(windowHeight / 4, HIGHEST_ON_A_COMPUTER) else HIGHEST_TILE
 
             // About how tall that makes them, for the text above them to leave them the room.
             val tileHeight = when (layout) {
@@ -321,7 +326,7 @@ internal fun TodayScreen(
                                 if (undone == SnackbarResult.ActionPerformed) vm.restoreTiles(saved)
                             }
                         },
-                        modifier = (if (growing) modifier.growsTo(HIGHEST_TILE * rows + HEADING) else modifier).entrance(rememberEntrance(3)),
+                        modifier = (if (growing) modifier.growsTo(highestTile * rows + HEADING) else modifier).entrance(rememberEntrance(3)),
                     )
                 }
             }
@@ -551,6 +556,7 @@ private val FIRST_EXERCISES = listOf(TodayTile.Gender, TodayTile.Topics, TodayTi
 /** The heights a practice tile keeps to, and the line above the tiles. */
 private val LOWEST_TILE = 98.dp
 private val HIGHEST_TILE = 320.dp
+private val HIGHEST_ON_A_COMPUTER = 220.dp
 private val HEADING = 48.dp
 
 /** Four tiles across an upright tablet look well up to this height. */

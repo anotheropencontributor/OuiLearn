@@ -15,7 +15,7 @@ Code: `ui/today`, `core/today/TodayTiles.kt`, `core/lessons/NextStep.kt`, `data/
 - The tiles are in `Settings.todayTiles` (key `today_tiles`), as names of `TodayTile` in order. While that is empty, `TodayTiles.forLevel` picks them: four on a phone, eight on a wide window. My notes is the fourth. A name that this version doesn't know isn't shown, and is kept for a version that does.
 - `TileBoard` moves the tiles. A drag saves the order when the tile is dropped. Each tile can also be moved one place earlier or later, or taken off, through its actions in a screen reader and a menu for the keyboard and the right mouse button. Back, or a tap beside the tiles, ends it. A swipe doesn't change tabs meanwhile.
 - When a tile's name would need a second line, at a large text size, the tiles become rows.
-- On a wide window and a tablet the tiles take the height the other panels leave (`GrowingColumn`, `growsTo`), up to 320 dp a row. With a lesson or a question above them and nothing below, an upright tablet has two columns of tiles instead of four.
+- On a wide window and a tablet the tiles take the height the other panels leave (`GrowingColumn`, `growsTo`), up to 320 dp a row. In two columns on a computer, a row takes at most a quarter of the window's height, and never over 220 dp. With a lesson or a question above them and nothing below, an upright tablet has two columns of tiles instead of four.
 
 ## Practice
 

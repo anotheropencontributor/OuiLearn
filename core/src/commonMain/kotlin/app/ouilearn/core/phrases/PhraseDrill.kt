@@ -195,6 +195,14 @@ data class PhraseQuestion(
     val glosses: Map<String, String> = emptyMap(),
 ) {
     val typed: Boolean get() = choices.isEmpty()
+
+    /** The same question with its choices in a new order, so a second try isn't about where the button was. */
+    fun reshuffled(random: Random): PhraseQuestion {
+        if (choices.toSet().size < 2) return this
+        var order: List<String>
+        do order = choices.shuffled(random) while (order == choices)
+        return copy(choices = order)
+    }
 }
 
 /** [AlsoRight] is a typed synonym of the phrase the sentence used: right, and the feedback shows both. */
@@ -512,64 +520,4 @@ class PhraseDrill(
         private val NOTATION = Regex("""\+\s*([^)]*)""")
         private val ELIDABLE = setOf("que", "de", "ne", "le", "je", "se", "me", "te", "lorsque", "puisque", "quoique")
     }
-}
-
-/** A question in a round. [firstTry] is false when it comes back after a miss. */
-data class RoundQuestion(val question: PhraseQuestion, val firstTry: Boolean)
-
-/**
- * One round: the questions in order, and each one missed once more at the end, its choices in a new
- * order so the second try isn't about where the button was. The score counts first tries only. Kept
- * in memory.
- */
-class PhraseRound(questions: List<PhraseQuestion>, private val random: Random = Random.Default) {
-    private val queue = ArrayDeque(questions.map { RoundQuestion(it, firstTry = true) })
-    private val missed = LinkedHashMap<String, PhraseItem>()
-
-    /** Questions asked for the first time. */
-    val total: Int = questions.size
-    var right: Int = 0
-        private set
-    var answered: Int = 0
-        private set
-
-    /** Questions shown so far in this round, the ones that came back included: the one on screen is number [shown]. */
-    var shown: Int = 0
-        private set
-
-    /** The phrases missed at least once, in the order they were missed. */
-    val missedItems: List<PhraseItem> get() = missed.values.toList()
-
-    /** Questions still to come, the ones that come back included. */
-    val pending: Int get() = queue.size
-
-    fun next(): RoundQuestion? = queue.removeFirstOrNull()?.also { shown++ }
-
-    fun record(asked: RoundQuestion, correct: Boolean) {
-        answered++
-        if (!asked.firstTry) return
-        if (correct) right++ else {
-            missed[asked.question.item.id] = asked.question.item
-            queue.addLast(RoundQuestion(reshuffled(asked.question), firstTry = false))
-        }
-    }
-
-    /** The learner says a wrong answer was right after all: it counts, and doesn't come back. */
-    fun overrule(asked: RoundQuestion) {
-        if (!asked.firstTry) return
-        if (queue.removeAll { it.question.sameAs(asked.question) && !it.firstTry }) {
-            right++
-            missed.remove(asked.question.item.id)
-        }
-    }
-
-    private fun reshuffled(question: PhraseQuestion): PhraseQuestion {
-        if (question.choices.toSet().size < 2) return question
-        var order: List<String>
-        do order = question.choices.shuffled(random) while (order == question.choices)
-        return question.copy(choices = order)
-    }
-
-    private fun PhraseQuestion.sameAs(other: PhraseQuestion) =
-        item.id == other.item.id && exercise == other.exercise && example == other.example
 }

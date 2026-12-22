@@ -60,6 +60,7 @@ import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.filledIn
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.feedback.CardProblem
@@ -103,66 +104,52 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit) {
         if (mistakeId != null) pairs.filter { it.first.id == mistakeId }.shuffled(random)
         else pairs.shuffled(random).take(MIX_SIZE)
     }
-    var index by rememberSaveable(round) { mutableIntStateOf(0) }
-    var score by rememberSaveable(round) { mutableIntStateOf(0) }
-    // The mistake of the question on screen, once it was answered wrong and not counted as right after all.
-    var missed by rememberSaveable(round) { mutableStateOf<String?>(null) }
-    // Every question of the round answered wrong, by its place in the round, for the end page.
-    var missedPlaces by rememberSaveable(round) { mutableStateOf(emptyList<Int>()) }
+    val held = if (drills.isEmpty()) null else rememberRound(round, drills.size)
     val title = mistakeId?.let { id -> file?.mistakes?.firstOrNull { it.id == id }?.shownTitle() } ?: stringResource(Res.string.mistakes_mix_title)
 
     PageScaffold(
         topBar = {
             BackBar(title, onBack) {
-                drills.getOrNull(index)?.let { (mistake, drill) ->
+                held?.value?.current?.let(drills::get)?.let { (mistake, drill) ->
                     ReportButton("Common mistake question", drill.prompt, mistake.id, Res.string.report_title_question, CardProblem.forQuestions)
                 }
             }
         },
     ) { padding ->
-        if (file == null || drills.isEmpty()) return@PageScaffold
-        val done = index >= drills.size
+        var turns by held ?: return@PageScaffold
         CentredColumn(
             padding,
             Modifier.imePadding(),
-            overview = if (done) null else { {
-                RoundOverview(stringResource(Res.string.round_question_of, index + 1, drills.size), progress = index.toFloat() / drills.size)
+            overview = if (turns.done) null else { {
+                RoundOverview(stringResource(Res.string.round_question_of, turns.index + 1, turns.length), progress = turns.index.toFloat() / turns.length)
             } },
         ) {
-            if (!done) RoundLine(index + 1, drills.size)
-            if (done) {
-                Finished(score, drills.size, missedPlaces.mapNotNull(drills::getOrNull), onAgain = { round++ }, onDone = onBack)
+            val question = turns.current
+            if (question == null) {
+                Finished(turns.right, turns.size, turns.missed.map(drills::get), onAgain = { round++ }, onDone = onBack)
             } else {
-                val currentIndex = index
+                val (mistake, drill) = drills[question]
+                val index = turns.index
+                RoundLine(index + 1, turns.length)
                 DrillCard(
-                    mistake = drills[currentIndex].first,
-                    drill = drills[currentIndex].second,
-                    key = "$seed-$round-$currentIndex",
+                    mistake = mistake,
+                    drill = drill,
+                    key = "$seed-$round-$index",
                     haptics = settings?.haptics == true,
                     strictAccents = settings?.strictAccents == true,
                     onAnswered = { correct ->
-                        if (correct) {
-                            score++
-                            settings?.let { container.sounds.play(Sound.Correct, it) }
-                        } else {
-                            missed = drills[currentIndex].first.id
-                            missedPlaces = missedPlaces + currentIndex
-                        }
+                        turns = turns.answer(correct)
+                        if (correct) settings?.let { container.sounds.play(Sound.Correct, it) }
                     },
-                    onOverruled = {
-                        score++
-                        missed = null
-                        missedPlaces = missedPlaces - currentIndex
-                    },
+                    onOverruled = { turns = turns.overrule() },
                     onNext = {
-                        if (index != currentIndex) return@DrillCard
+                        if (turns.index != index) return@DrillCard
                         // A mistake the learner makes brings its right sentences into the new cards.
-                        missed?.let { id ->
-                            if (settings?.lessonCards == true) container.scope.launch { container.study.addMistakeSentences(listOf(id)) }
+                        if (question in turns.missed && settings?.lessonCards == true) {
+                            container.scope.launch { container.study.addMistakeSentences(listOf(mistake.id)) }
                         }
-                        missed = null
-                        index++
-                        if (index >= drills.size) {
+                        turns = turns.next()
+                        if (turns.done) {
                             container.activityProgress.recordMistakeDrill()
                             settings?.let { container.sounds.play(Sound.Done, it) }
                         }

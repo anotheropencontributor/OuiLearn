@@ -80,6 +80,7 @@ import app.ouilearn.ui.components.ReviewList
 import app.ouilearn.ui.components.RoundLine
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.rememberRound
 import app.ouilearn.ui.components.rightAnswer
 import app.ouilearn.ui.components.roundScore
 import app.ouilearn.ui.entry.ReportButton
@@ -188,13 +189,9 @@ fun GenderDrillScreen(
         if (file == null || pool == null) null
         else GenderTrainer.round(file, pool.orEmpty(), missedBefore.split("\n").filter { it.isNotEmpty() }.toSet(), ROUND_SIZE, Random(seed), english, upTo)
     }
-    // The order can grow as missed words come back, so it's kept as ids that survive rotation.
-    var order by rememberSaveable(round) { mutableStateOf("") }
-    var index by rememberSaveable(round) { mutableIntStateOf(0) }
-    var score by rememberSaveable(round) { mutableIntStateOf(0) }
+    val held = first?.takeIf { it.isNotEmpty() }?.let { rememberRound(round, it.size, COME_BACK_AFTER) }
     var totalAnswered by rememberSaveable { mutableIntStateOf(0) }
     var totalCorrect by rememberSaveable { mutableIntStateOf(0) }
-    var missedIds by rememberSaveable(round) { mutableStateOf("") }
     // The question on screen, for the report flag in the top bar.
     var shown by remember { mutableStateOf<GenderQuestion?>(null) }
 
@@ -223,25 +220,17 @@ fun GenderDrillScreen(
             Text(stringResource(Res.string.gender_empty), Modifier.padding(padding).padding(20.dp), style = MaterialTheme.typography.bodyLarge)
             return@PageScaffold
         }
-        val byId = remember(questions) { questions.associateBy { it.id } }
-        val ids = order.ifEmpty { questions.joinToString("\n") { it.id } }
-            .split("\n")
-            .filter { it in byId }
-            .ifEmpty { questions.map { it.id } }
-        val missed = missedIds.split("\n").filter { it in byId }
-        val done = !infinite && index >= ids.size
+        var turns by held ?: return@PageScaffold
         CentredColumn(
             padding,
-            overview = if (done) null else { { RoundStatus(infinite, totalCorrect, totalAnswered, index, ids.size) } },
+            overview = if (turns.done) null else { { RoundStatus(infinite, totalCorrect, totalAnswered, turns.index, turns.length) } },
         ) {
-            if (!done) {
-                if (infinite) RoundLine(score = stringResource(Res.string.gender_infinite_status, totalCorrect, totalAnswered)) else RoundLine(index + 1, ids.size)
-            }
-            if (done) {
+            val current = turns.current
+            if (current == null) {
                 androidx.compose.runtime.SideEffect { shown = null }
                 Finished(
-                    score, questions.size,
-                    missed.mapNotNull { byId[it] }.map { q ->
+                    turns.right, turns.size,
+                    turns.missed.map { questions[it] }.map { q ->
                         val id = if (q.kind == GenderQuestion.Kind.Word) q.id else nounCards[q.term to q.gender]
                         ReviewItem(AnnotatedString(GenderTrainer.withArticle(q.term, q.gender)), en(q.meaning).ifBlank { null }, onOpen = id?.let { { onOpenEntry(it) } })
                     },
@@ -249,21 +238,22 @@ fun GenderDrillScreen(
                     onDone = onBack,
                 )
             } else {
-                val safeIndex = index.coerceIn(0, (ids.size - 1).coerceAtLeast(0))
-                val question = byId.getValue(ids[safeIndex])
+                val index = turns.index
+                val question = questions[current]
+                if (infinite) RoundLine(score = stringResource(Res.string.gender_infinite_status, totalCorrect, totalAnswered)) else RoundLine(index + 1, turns.length)
                 androidx.compose.runtime.SideEffect { shown = question }
                 val deckEntryId = when (question.kind) {
                     GenderQuestion.Kind.Word -> question.id
                     else -> nounCards[question.term to question.gender]
                 }
-                var addedHere by rememberSaveable("$round-$safeIndex") { mutableStateOf(false) }
+                var addedHere by rememberSaveable("$round-$index") { mutableStateOf(false) }
                 val isQueued = addedHere || (deckEntryId != null && deckEntryId in inQueue)
                 Question(
                     file = file ?: return@CentredColumn,
                     question = question,
-                    key = "$round-$safeIndex",
+                    key = "$round-$index",
                     settings = s,
-                    cameBack = ids.take(safeIndex).contains(ids[safeIndex]),
+                    cameBack = turns.isRepeat,
                     inFsrs = isQueued,
                     onOpenWord = deckEntryId?.let { id -> { onOpenEntry(id) } },
                     onAddToFsrs = {
@@ -276,35 +266,22 @@ fun GenderDrillScreen(
                         }
                     },
                     onAnswered = { correct ->
-                        val q = ids[safeIndex]
-                        val firstTry = !ids.take(safeIndex).contains(q)
-                        if (firstTry) {
-                            container.genderHistory.record(q, correct)
+                        if (!turns.isRepeat) {
+                            container.genderHistory.record(question.id, correct)
                             totalAnswered++
-                            if (correct) totalCorrect++
-                        }
-                        if (correct) {
-                            if (firstTry) {
-                                score++
+                            if (correct) {
+                                totalCorrect++
                                 container.activityProgress.recordGenderRight()
                             }
-                            container.sounds.play(Sound.Correct, s)
-                        } else if (firstTry) {
-                            missedIds = (missed + q).joinToString("\n")
-                            val at = minOf(ids.size, safeIndex + 1 + COME_BACK_AFTER)
-                            order = (ids.take(at) + q + ids.drop(at)).joinToString("\n")
                         }
+                        if (correct) container.sounds.play(Sound.Correct, s)
+                        turns = turns.answer(correct)
                     },
                     onNext = {
-                        if (index != safeIndex) return@Question
-                        if (infinite && safeIndex + 1 >= ids.size) {
-                            round++
-                            index = 0
-                            order = ""
-                            missedIds = ""
-                        } else {
-                            index++
-                            if (!infinite && index >= ids.size) container.sounds.play(Sound.Done, s)
+                        if (turns.index != index) return@Question
+                        turns = turns.next()
+                        if (turns.done) {
+                            if (infinite) round++ else container.sounds.play(Sound.Done, s)
                         }
                     },
                 )
@@ -325,10 +302,9 @@ private fun EndingsFlashcardScreen(
     var round by rememberSaveable { mutableIntStateOf(0) }
     val seed by rememberSaveable(round) { mutableIntStateOf(Random.nextInt()) }
     val rules = remember(file, seed) { file?.endings?.shuffled(Random(seed)).orEmpty() }
-    var index by rememberSaveable(round) { mutableIntStateOf(0) }
+    val held = if (rules.isEmpty()) null else rememberRound(round, rules.size)
     var answered by rememberSaveable { mutableIntStateOf(0) }
     var correctCount by rememberSaveable { mutableIntStateOf(0) }
-    var missedEndings by rememberSaveable(round) { mutableStateOf("") }
     var addedEndings by rememberSaveable { mutableStateOf("") }
     val addedSet = remember(addedEndings) { addedEndings.split(',').filter { it.isNotEmpty() }.toSet() }
 
@@ -339,7 +315,7 @@ private fun EndingsFlashcardScreen(
                     val done = stringResource(Res.string.action_done)
                     BarButton(done, "", onClick = onBack) { TextButton(onClick = onBack) { Text(done) } }
                 }
-                rules.getOrNull(index)?.let { rule ->
+                held?.value?.current?.let(rules::get)?.let { rule ->
                     ReportButton(
                         "Le or la rule",
                         "-${rule.ending} (${rule.gender.name.lowercase()})",
@@ -352,28 +328,26 @@ private fun EndingsFlashcardScreen(
         },
     ) { padding ->
         val s = settings ?: return@PageScaffold
-        if (rules.isEmpty()) return@PageScaffold
-        val done = !infinite && index >= rules.size
+        var turns by held ?: return@PageScaffold
         CentredColumn(
             padding,
-            overview = if (done) null else { { RoundStatus(infinite, correctCount, answered, index, rules.size) } },
+            overview = if (turns.done) null else { { RoundStatus(infinite, correctCount, answered, turns.index, turns.length) } },
         ) {
-            if (!done) {
-                if (infinite) RoundLine(score = stringResource(Res.string.gender_infinite_status, correctCount, answered)) else RoundLine(index + 1, rules.size)
-            }
-            if (done) {
+            val current = turns.current
+            if (current == null) {
                 Finished(
-                    correctCount, answered,
-                    missedEndings.split(',').mapNotNull { ending -> rules.firstOrNull { it.ending == ending } }.map { rule ->
+                    turns.right, turns.size,
+                    turns.missed.map { rules[it] }.map { rule ->
                         ReviewItem(AnnotatedString("-${rule.ending}"), rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) })
                     },
-                    onAgain = { round++; index = 0; answered = 0; correctCount = 0 },
+                    onAgain = { round++ },
                     onDone = onBack,
                 )
             } else {
-                val safeIndex = index.coerceIn(0, rules.lastIndex)
-                val rule = rules[safeIndex]
-                val key = "end-$round-$safeIndex"
+                val index = turns.index
+                val rule = rules[current]
+                val key = "end-$round-$index"
+                if (infinite) RoundLine(score = stringResource(Res.string.gender_infinite_status, correctCount, answered)) else RoundLine(index + 1, turns.length)
                 var picked by rememberSaveable(key) { mutableStateOf<NounGender?>(null) }
                 val haptics = rememberHaptics(s.haptics)
                 val ruleAdded = rule.ending in addedSet
@@ -387,19 +361,16 @@ private fun EndingsFlashcardScreen(
                         correctCount++
                         container.activityProgress.recordGenderRight()
                         container.sounds.play(Sound.Correct, s)
-                    } else {
-                        missedEndings = listOf(missedEndings, rule.ending).filter { it.isNotEmpty() }.joinToString(",")
                     }
+                    turns = turns.answer(right)
                     haptics.answer(right)
                 }
 
                 fun next() {
-                    if (infinite && safeIndex + 1 >= rules.size) {
-                        round++
-                        index = 0
-                    } else {
-                        index++
-                        if (!infinite && index >= rules.size) container.sounds.play(Sound.Done, s)
+                    if (turns.index != index) return
+                    turns = turns.next()
+                    if (turns.done) {
+                        if (infinite) round++ else container.sounds.play(Sound.Done, s)
                     }
                 }
                 AnswerKeys(count = 2, choosing = picked == null, onChoose = { answer(NounGender.entries[it]) }, onNext = { next() })

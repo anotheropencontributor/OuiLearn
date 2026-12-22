@@ -19,11 +19,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Situation
 import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.lessons.Exercise
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.LessonRecord
-import app.ouilearn.core.lessons.LessonRound
+import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Mistake
+import app.ouilearn.core.practice.Round
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.data.ActivityProgress
 import app.ouilearn.data.ContentRepository
@@ -58,11 +60,11 @@ data class LessonUi(
     val lesson: Lesson? = null,
     val settings: Settings = Settings(),
     val stage: LessonStage = LessonStage.Learn,
-    val round: LessonRound = LessonRound(),
+    val exercises: List<Exercise> = emptyList(),
+    val round: Round = Round(0),
     val roundId: Int = 0,
     /** Picked anew for each round, so a lesson's answers aren't in the same places on every visit. */
     val roundSeed: Int = 0,
-    val index: Int = 0,
     val streak: Int = 0,
     val record: LessonRecord? = null,
     /** Done by a run or marked done by hand. */
@@ -81,6 +83,12 @@ data class LessonUi(
     /** The topics the lesson's "Practise it" links open. */
     val topics: List<Topic> = emptyList(),
 ) {
+    val exercise: Exercise? get() = round.current?.let(exercises::get)
+
+    /** The exercises answered wrong the first time, in the order they were asked. */
+    val missed: List<Exercise> get() = round.missed.map(exercises::get)
+    val score: LessonScore get() = LessonScore(round.right, round.size)
+
     /** Words never studied, flagged or queued: the ones **Add to my cards** would add. */
     val newWords: List<LessonWord> get() = words.filter { !it.touched }
 }
@@ -151,34 +159,37 @@ class LessonViewModel(
             conversation?.cancel()
             speaker.stop()
         }
-        val round = LessonRound(Lessons.round(lesson, more, Random.Default))
+        val exercises = Lessons.round(lesson, more, Random.Default)
         _state.update {
-            it.copy(stage = LessonStage.Practise, round = round, roundId = it.roundId + 1, roundSeed = Random.nextInt(), index = 0, streak = 0, newBest = false)
+            it.copy(
+                stage = LessonStage.Practise, exercises = exercises, round = Round(exercises.size, Round.AT_THE_END),
+                roundId = it.roundId + 1, roundSeed = Random.nextInt(), streak = 0, newBest = false,
+            )
         }
     }
 
     /** The learner says a typed answer marked wrong was right after all: it counts, the streak stays broken. */
     fun overruled() {
-        _state.update { it.copy(round = it.round.overrule(it.index)) }
+        _state.update { it.copy(round = it.round.overrule()) }
     }
 
     /** A miss is asked once more at the end of the round; only first tries count towards the score. */
     fun answered(correct: Boolean) {
         _state.update {
-            it.copy(round = it.round.answer(it.index, correct), streak = if (correct) it.streak + 1 else 0)
+            it.copy(round = it.round.answer(correct), streak = if (correct) it.streak + 1 else 0)
         }
         if (correct) sounds.play(Sound.Correct, _state.value.settings)
     }
 
     fun next(fromIndex: Int) {
         val s = _state.value
-        if (s.stage != LessonStage.Practise || s.index != fromIndex) return
-        if (s.index + 1 < s.round.size) {
-            _state.update { it.copy(index = it.index + 1) }
+        if (s.stage != LessonStage.Practise || s.round.index != fromIndex) return
+        if (!s.round.isLast) {
+            _state.update { it.copy(round = it.round.next()) }
             return
         }
         val lesson = s.lesson ?: return
-        val newBest = lessonProgress.record(lesson.id, s.round.score)
+        val newBest = lessonProgress.record(lesson.id, s.score)
         activityProgress.recordLesson()
         val done = LessonProgress.done(lessonProgress.records.value, lessonProgress.marks.value)
         val next = Lessons.follow(library, lesson, s.settings.startLevel, done) { l ->
@@ -187,7 +198,7 @@ class LessonViewModel(
         _state.update { it.copy(stage = LessonStage.Finished, newBest = newBest, next = next, sentencesAdded = 0) }
         sounds.play(Sound.Done, s.settings)
         viewModelScope.launch { loadWords(lesson) }
-        if (s.settings.lessonCards && s.round.score.stars >= Lessons.DONE_STARS) {
+        if (s.settings.lessonCards && s.score.stars >= Lessons.DONE_STARS) {
             appScope.launch {
                 val added = study.addLessonSentences(listOf(lesson.id))
                 _state.update { it.copy(sentencesAdded = added) }

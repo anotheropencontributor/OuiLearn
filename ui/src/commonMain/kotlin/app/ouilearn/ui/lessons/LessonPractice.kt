@@ -104,16 +104,16 @@ internal fun PractisePage(
     onNext: () -> Unit,
     onSpeak: (String) -> Unit,
 ) {
-    val exercise = ui.round[ui.index] ?: return
+    val exercise = ui.exercise ?: return
     val corner = cornerOverview()
     Column(Modifier.centredPage().imePadding()) {
-        RoundLine(ui.index + 1, ui.round.size)
+        RoundLine(ui.round.index + 1, ui.round.length)
         ExerciseCard(
             exercise = exercise,
-            key = "${ui.roundSeed}-${ui.roundId}-${ui.index}",
+            key = "${ui.roundSeed}-${ui.roundId}-${ui.round.index}",
             settings = ui.settings,
             streak = ui.streak,
-            repeat = ui.round.isRepeat(ui.index),
+            repeat = ui.round.isRepeat,
             typedGap = Lessons.typesGap(exercise, ui.lesson?.level ?: Level.A1, ui.settings.lessonTypedGaps),
             onAnswered = onAnswered,
             onOverruled = onOverruled,
@@ -122,7 +122,7 @@ internal fun PractisePage(
         )
     }
     Overview(corner) {
-        RoundOverview(stringResource(Res.string.round_question_of, ui.index + 1, ui.round.size), progress = ui.index.toFloat() / ui.round.size)
+        RoundOverview(stringResource(Res.string.round_question_of, ui.round.index + 1, ui.round.length), progress = ui.round.index.toFloat() / ui.round.length)
     }
 }
 

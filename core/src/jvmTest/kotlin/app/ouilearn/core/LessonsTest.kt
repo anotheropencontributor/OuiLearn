@@ -18,7 +18,6 @@ import app.ouilearn.core.lessons.Exercise
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.LessonRecord
-import app.ouilearn.core.lessons.LessonRound
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
@@ -270,34 +269,6 @@ class LessonsTest {
         // « a » is another word, the verb: wrong, as it is when studying.
         assertEquals(DrillResult.Wrong, Lessons.checkTyped(gap, "a"))
         assertEquals(DrillResult.Wrong, Lessons.checkTyped(gap, "de"))
-    }
-
-    @Test
-    fun aMissedExerciseComesBackOnceAndOnlyFirstTriesScore() {
-        val ex = (1..3).map { Exercise(ExerciseType.Gap, en = "e$it", answer = "a$it", fr = "___ $it", choices = listOf("a$it", "b")) }
-        var round = LessonRound(ex)
-        round = round.answer(0, right = true).answer(1, right = false).answer(2, right = false)
-        assertEquals(5, round.size)
-        assertEquals(ex[1], round[3])
-        assertEquals(ex[2], round[4])
-        assertTrue(round.isRepeat(3))
-        // A repeat answered right doesn't raise the score, and a repeat missed doesn't come back again.
-        round = round.answer(3, right = true).answer(4, right = false)
-        assertEquals(5, round.size)
-        assertEquals(LessonScore(1, 3), round.score)
-        assertEquals(listOf(ex[1], ex[2]), round.missed)
-    }
-
-    @Test
-    fun overrulingAMissTakesItsRepeatOut() {
-        val ex = (1..3).map { Exercise(ExerciseType.Translate, en = "e$it", answer = "a$it") }
-        val round = LessonRound(ex).answer(0, right = false).answer(1, right = false).overrule(0)
-        assertEquals(listOf(ex[0], ex[1], ex[2], ex[1]), round.items)
-        assertEquals(LessonScore(1, 3), round.score)
-        assertEquals(listOf(ex[1]), round.missed)
-        // Overruling twice, or overruling a repeat, changes nothing.
-        assertEquals(round, round.overrule(0))
-        assertEquals(round, round.overrule(3))
     }
 
     @Test

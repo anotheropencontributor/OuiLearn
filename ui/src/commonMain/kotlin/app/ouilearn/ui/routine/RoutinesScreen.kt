@@ -54,6 +54,7 @@ import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.Settings
+import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
@@ -162,13 +163,13 @@ private fun Saved(s: Settings, vm: RoutineViewModel, panels: Boolean, onBack: ()
         GroupHeading(stringResource(Res.string.routines_saved), Modifier.padding(bottom = Spacing.xs))
         if (s.savedRoutines.isEmpty()) Quiet(stringResource(Res.string.routines_none), Modifier.padding(vertical = Spacing.s))
         Plans(s.savedRoutines, panels) { saved -> SavedPlan(saved, panels, vm, notes) { onOpen(RoutineCode.write(saved)) } }
-        val full = s.savedRoutines.size >= Routine.MAX_SAVED
-        if (full) {
+        if (s.savedRoutines.size >= Routine.MAX_SAVED) {
             Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), Modifier.padding(vertical = Spacing.m))
         }
         SideBySideOrStacked(Modifier.padding(vertical = Spacing.m), fill = false) {
-            PaleButton(stringResource(Res.string.routine_new), enabled = !full) {
-                vm.use(Routine(), emptySet(), notes)
+            val new = Routine()
+            PaleButton(stringResource(Res.string.routine_new), enabled = s.hasRoomToUse(new)) {
+                if (!s.routine.enabled || !s.routine.samePlanAs(new)) vm.use(new, emptySet(), notes)
                 onBack()
             }
             PaleButton(stringResource(Res.string.routine_paste), onClick = onPaste)

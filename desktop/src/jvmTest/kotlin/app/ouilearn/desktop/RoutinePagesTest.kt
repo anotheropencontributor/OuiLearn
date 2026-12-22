@@ -240,7 +240,7 @@ class RoutinePagesTest {
             click("Settings")
             click("Routine")
             waitFor("You have finished every lesson and text in this routine.")
-            waitFor("Go back to “Mine”")
+            waitFor("Change to “Mine”")
             click("Carry on with the rest")
             waitUntil { app.routine.items.none { it.kind.named } }
             assertEquals(3, app.routine.items.size)
@@ -444,7 +444,9 @@ class RoutinePagesTest {
             assertEquals(listOf("Mine", "Three texts a week"), saved())
             // Two taps to go back.
             click("Mine")
+            waitFor("Use this routine")
             assertTrue(!shows("Save for later"))
+            assertTrue(!shows("New routine"))
             click("Use this routine")
             waitUntil { app.routine.name == "Mine" }
             assertEquals(listOf("Verbs every day", "Three texts a week"), saved())
@@ -462,6 +464,30 @@ class RoutinePagesTest {
             waitUntil { saved() == listOf("Three texts a week") }
             click("Undo")
             waitUntil { saved() == listOf("Evenings", "Three texts a week") }
+        }
+    }
+
+    /** The code leaves a link out of a name, since it can come from anyone. The learner's own keeps it. */
+    @Test
+    fun aSavedRoutineNamedByALinkIsStillThatOne() = withApp { app ->
+        val name = "www.example.org week 3"
+        runBlocking { app.container.routines.save(Routine(name = name, items = listOf(RoutineItem(RoutineKind.LeOuLa, 5)))) }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            // The routine in use is as a new one would be, so this only leads back to it.
+            click("New routine")
+            waitFor("Add a step")
+            assertTrue(!shows("Routine changed"))
+            click("Change")
+            click(name)
+            waitFor("Use this routine")
+            assertTrue(!shows("Save for later"))
+            click("Use this routine")
+            waitUntil { app.routine.name == name }
+            assertEquals(listOf<String?>(null), runBlocking { app.container.settings.current() }.savedRoutines.map { it.name })
         }
     }
 

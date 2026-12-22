@@ -2056,8 +2056,8 @@
     <string name="routine_change">Change</string>
     <string name="routine_rename">Rename</string>
     <string name="routine_name">Name of the routine</string>
-    <string name="routine_go_back">Go back to “%1$s”</string>
-    <string name="routine_go_back_unnamed">Go back to the routine before</string>
+    <string name="routine_change_to">Change to “%1$s”</string>
+    <string name="routine_change_to_unnamed">Change to the routine without a name</string>
     <string name="routine_steps">Steps</string>
     <string name="routine_detail_goal">Daily goal: %1$s</string>
     <string name="routine_detail_own_goal">Your own daily goal</string>

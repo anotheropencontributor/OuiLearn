@@ -118,13 +118,13 @@ import app.ouilearn.ui.res.action_save
 import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_carry_on
 import app.ouilearn.ui.res.routine_change
+import app.ouilearn.ui.res.routine_change_to
+import app.ouilearn.ui.res.routine_change_to_unnamed
 import app.ouilearn.ui.res.routine_confetti
 import app.ouilearn.ui.res.routine_days
 import app.ouilearn.ui.res.routine_days_named
 import app.ouilearn.ui.res.routine_enabled
 import app.ouilearn.ui.res.routine_full
-import app.ouilearn.ui.res.routine_go_back
-import app.ouilearn.ui.res.routine_go_back_unnamed
 import app.ouilearn.ui.res.routine_goal_so_far
 import app.ouilearn.ui.res.routine_goals
 import app.ouilearn.ui.res.routine_goals_none
@@ -362,8 +362,8 @@ private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit) 
 }
 
 @Composable
-private fun goBackText(before: Routine): String =
-    before.name?.let { stringResource(Res.string.routine_go_back, it) } ?: stringResource(Res.string.routine_go_back_unnamed)
+private fun changeToText(saved: Routine): String =
+    saved.name?.let { stringResource(Res.string.routine_change_to, it) } ?: stringResource(Res.string.routine_change_to_unnamed)
 
 @Composable
 internal fun RenameDialog(name: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
@@ -389,20 +389,20 @@ internal fun RenameDialog(name: String, onDismiss: () -> Unit, onSave: (String) 
     )
 }
 
-/** Once every lesson and text of the routine is done: back to the one before, or on with what repeats. */
+/** Once every lesson and text of the routine is done: over to the first saved one, or on with what repeats. */
 @Composable
 private fun AllDone(s: Settings, done: Set<RoutineStep>, vm: RoutineViewModel) {
     val named = s.routine.items.filter { it.kind.named }
     if (named.isEmpty() || named.any { it.again || it.step !in done }) return
-    val before = s.savedRoutines.firstOrNull()
+    val next = s.savedRoutines.firstOrNull()
     val notes = LocalOpenNotes.current
     val goesOn = named.size < s.routine.items.size
     Panel(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
         Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Text(stringResource(Res.string.routine_named_done), style = MaterialTheme.typography.bodyLarge)
-            if (before != null || goesOn) {
+            if (next != null || goesOn) {
                 SideBySideOrStacked(fill = false) {
-                    if (before != null) PaleButton(goBackText(before)) { vm.use(before, emptySet(), notes) }
+                    if (next != null) PaleButton(changeToText(next)) { vm.use(next, emptySet(), notes) }
                     if (goesOn) PaleButton(stringResource(Res.string.routine_carry_on)) { vm.carryOn() }
                 }
             }

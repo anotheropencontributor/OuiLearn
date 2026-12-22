@@ -55,6 +55,7 @@ import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.SharedRoutine
+import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.PLACE_INSET
@@ -93,6 +94,7 @@ import app.ouilearn.ui.res.routine_paste_show
 import app.ouilearn.ui.res.routine_room
 import app.ouilearn.ui.res.routine_same
 import app.ouilearn.ui.res.routine_save_later
+import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.routine_share_unnamed
 import app.ouilearn.ui.res.routine_use
 import app.ouilearn.ui.res.routines_full
@@ -188,10 +190,13 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
     val names = rememberNamed(shared.routine)
     // Null until the learner chooses: a saved routine can have steps that were still to be done again.
     var chosen by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    // A saved routine is shown on this page too, and isn't new.
+    val own = settings?.let { s -> (s.savedRoutines + s.routine).any { it.samePlanAs(shared.routine) } }
+    val heading = own?.let { stringResource(if (it) Res.string.routine_screen_title else Res.string.routine_new) }.orEmpty()
     PageScaffold(topBar = {
-        ScreenBar(stringResource(Res.string.routine_new), {}, onClose) { actions ->
+        ScreenBar(heading, {}, onClose) { actions ->
             TopAppBar(
-                title = { BarTitle(stringResource(Res.string.routine_new)) },
+                title = { BarTitle(heading) },
                 actions = actions,
                 navigationIcon = {
                     val close = stringResource(Res.string.action_close)
@@ -204,17 +209,16 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
         val finished = done ?: return@PageScaffold
         val named = names ?: return@PageScaffold
         // A topic, lesson, or text this version doesn't have can't be a step here.
-        val plan = shared.routine.copy(items = shared.routine.items.filter { !it.kind.needsOf || it.step in named })
+        val plan = shared.routine.copy(items = shared.routine.items.filter { !it.kind.needsOf || it.step in named }).sanitized()
         val leftOut = shared.unknown + shared.routine.items.size - plan.items.size
         val mine = s.routine
         val new = plan.items.count { item -> mine.items.none { it.step == item.step } }
         val room = Routine.MAX_ITEMS - mine.items.size
         val same = mine.enabled && mine.samePlanAs(plan)
         val saved = s.savedRoutines.firstOrNull { it.samePlanAs(plan) }
-        val again = chosen ?: saved?.items.orEmpty().filter { it.again }.map { it.step.key }
+        val again = chosen ?: (saved ?: mine.takeIf { it.samePlanAs(plan) })?.items.orEmpty().filter { it.again }.map { it.step.key }
         val repeats = again.mapNotNullTo(HashSet()) { RoutineStep.ofKey(it) }
-        // The routine in use needs a place among the saved ones, unless this one leaves it or it has one.
-        val full = s.savedRoutines.size >= Routine.MAX_SAVED && saved == null && s.savedRoutines.none { it.samePlanAs(mine) }
+        val full = !s.hasRoomToUse(plan)
         val scroll = rememberScrollState()
         Column(Modifier.padding(padding).fillMaxSize()) {
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {

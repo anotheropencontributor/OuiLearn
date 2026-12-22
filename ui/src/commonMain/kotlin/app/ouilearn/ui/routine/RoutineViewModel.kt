@@ -178,7 +178,11 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
 
     /** What [text] holds, with its steps under their current IDs. */
     suspend fun read(text: String): SharedRoutine = when (val read = withContext(Dispatchers.Default) { RoutineCode.read(text) }) {
-        is SharedRoutine.Read -> read.copy(routine = read.routine.withCurrentIds(data.content.idChanges()))
+        is SharedRoutine.Read -> {
+            // A name with a link isn't taken from a message, but the learner's own routine keeps it.
+            val own = data.settings.current().savedRoutines.firstOrNull { RoutineCode.write(it) == text }
+            read.copy(routine = read.routine.copy(name = own?.name ?: read.routine.name).withCurrentIds(data.content.idChanges()))
+        }
         else -> read
     }
 }

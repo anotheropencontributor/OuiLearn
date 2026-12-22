@@ -2100,8 +2100,8 @@
     <string name="routine_change">Changer</string>
     <string name="routine_rename">Renommer</string>
     <string name="routine_name">Nom de la routine</string>
-    <string name="routine_go_back">Revenir à «\u00a0%1$s\u00a0»</string>
-    <string name="routine_go_back_unnamed">Revenir à la routine précédente</string>
+    <string name="routine_change_to">Passer à «\u00a0%1$s\u00a0»</string>
+    <string name="routine_change_to_unnamed">Passer à la routine sans nom</string>
     <string name="routine_steps">Étapes</string>
     <string name="routine_detail_goal">Objectif quotidien\u00a0: %1$s</string>
     <string name="routine_detail_own_goal">Votre propre objectif quotidien</string>

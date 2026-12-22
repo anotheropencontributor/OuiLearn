@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Adil Amarsi
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# This file is part of OuiLearn, free software under the GNU General Public License version 3,
+# with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+#
+# Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+# the GPL allows.
+
+"""Build app/src/main/assets/deck/points.json from the grammar points in tools/lessons/points.py.
+
+It checks every lesson, mistake, and tense a point names, and that each lesson has one point or is
+listed as having none. A point's level is the lowest of its lessons' levels. Each quote must be in
+its reading text word for word, and in one paragraph only, whose place in the text goes in the file
+so the app can open the text there. Run it after build_lessons.py and build_reading.py.
+
+    python3 tools/build_points.py VERSION
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DECK_DIR = ROOT / "app/src/main/assets/deck"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_lessons import TENSES  # noqa: E402
+from lessons.points import GROUPS, NO_POINT  # noqa: E402
+
+LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
+# A lesson row on a small phone, at a large text size, has room for this many letters on one line.
+LONGEST_NAME = 32
+
+
+def load(name):
+    return json.loads((DECK_DIR / name).read_text(encoding="utf-8"))
+
+
+def quoted(text, quote):
+    """The numbers of the paragraphs of [text] that hold [quote], counted from 0 over the whole text."""
+    return [i for i, p in enumerate(text["paragraphs"]) if quote in p["fr"]]
+
+
+def main(version):
+    lessons = {x["id"]: x["level"] for x in load("lessons.json")["lessons"]}
+    mistakes = {x["id"] for x in load("mistakes.json")["mistakes"]}
+    texts = {x["id"]: x for x in load("reading.json")["texts"]}
+    problems, points, taught = [], [], {}
+    for group in GROUPS:
+        for p in group["points"]:
+            pid = p["id"]
+            if pid in {q["id"] for q in points}:
+                problems.append(f"duplicate point {pid}")
+            for name in filter(None, (p["name"], p["name_en"])):
+                if len(name) > LONGEST_NAME:
+                    problems.append(f"{pid}: « {name} » is longer than {LONGEST_NAME} characters")
+            if any(c in text for text in (p["name"], p["name_en"] or "", p["hint"] or "", *p["search"]) for c in "’—"):
+                problems.append(f"{pid}: write straight apostrophes and no em dashes")
+            if not p["hint"]:
+                problems.append(f"{pid}: no hint")
+            if not p["lessons"]:
+                problems.append(f"{pid}: no lesson teaches it")
+            for kind, ids, known in (("lesson", p["lessons"] + p["also"], lessons), ("mistake", p["mistakes"], mistakes), ("tense", p["tenses"], TENSES)):
+                problems += [f"{pid}: unknown {kind} '{i}'" for i in ids if i not in known]
+                problems += [f"{pid}: {kind} '{i}' twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+            for lid in p["lessons"]:
+                if lid in taught:
+                    problems.append(f"{lid}: the lesson of two points, {taught[lid]} and {pid}")
+                taught[lid] = pid
+            quotes = []
+            for tid, quote in p["texts"]:
+                found = quoted(texts[tid], quote) if tid in texts else []
+                if len(found) == 1:
+                    quotes.append({"id": tid, "quote": quote, "paragraph": found[0]})
+                else:
+                    problems.append(f"{pid}: « {quote} » is in {len(found)} paragraphs of {tid}, not 1")
+            levels = [LEVELS.index(texts[q["id"]]["level"]) for q in quotes]
+            if levels != sorted(levels):
+                problems.append(f"{pid}: the easiest text goes first")
+            level = min((lessons[i] for i in p["lessons"] if i in lessons), key=LEVELS.index, default=None)
+            out = {"id": pid, "group": group["id"], "level": level, **p, "texts": quotes}
+            points.append({k: v for k, v in out.items() if v})
+    for lid in lessons:
+        if (lid in taught) == (lid in NO_POINT):
+            problems.append(f"{lid}: must be in one point's lessons or in NO_POINT, in lessons/points.py")
+    problems += [f"NO_POINT: unknown lesson '{lid}'" for lid in sorted(NO_POINT - lessons.keys())]
+    if problems:
+        sys.exit("\n".join(problems))
+    groups = [{k: g[k] for k in ("id", "title", "title_fr")} for g in GROUPS]
+    path = DECK_DIR / "points.json"
+    path.write_text(json.dumps({"version": version, "groups": groups, "points": points}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(points)} grammar points for {len(taught)} lessons -> {path}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1)

@@ -41,6 +41,7 @@ There is no dependency injection framework. `AppData` in `data` builds the repos
 | `topics.json` | Topic lists and topic-only cards | `tools/build_topics.py` |
 | `situations.json` | Situations for **Learn** → **Situations** | by hand |
 | `lessons.json` | Lessons for **Learn** → **Lessons** | `tools/build_lessons.py` from `tools/lessons/` |
+| `points.json` | Grammar points, each with its names, lessons, common mistakes, tenses, and sentences from the texts | `tools/build_points.py` from `tools/lessons/points.py` |
 | `reading.json` | The texts of **Learn** → **Reading**, with their notes, glossaries, and questions | `tools/build_reading.py` from `tools/reading/` |
 | `grammar.json` | Meanings of the small grammar words, shown when one is tapped | by hand |
 | `forms.json` | Inflected forms of the deck words, so any word in a sentence can be tapped | `tools/build_forms.py` from Lexique |

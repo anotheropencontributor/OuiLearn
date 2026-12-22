@@ -93,6 +93,17 @@ Code: `ui/lessons`, `core/lessons`.
 - Stars, points, and the streak badge show while **Stars and points** is on (`Settings.lessonRewards`, on by default).
 - A lesson can also be marked done or not done by hand, from its card or its page. `LessonProgress.marks` keeps only the marks that differ from the runs, and a new run drops the lesson's mark. `LessonProgress.done` is the runs not marked not done, plus the lessons marked done. That is what the list, the level bars, Stats, `Lessons.suggest`, and `Lessons.next` count. Scores and stars still come from runs alone.
 
+### Grammar points
+
+Code: `core/lessons/GrammarPoints.kt`.
+
+`ContentRepository.grammarPoints()` reads `points.json` once. A point joins the lessons on one piece of grammar with the common mistakes, tenses, and texts that go with it, under the names people know it by. No screen shows the points yet.
+
+- `GrammarPoints.of` gives the point of a lesson, or null for the lessons that have none.
+- `forMistake` and `forTense` go from a common mistake or a tense to its points, and `byGroup` gives them all in the order to list them.
+- `search` finds a point by its names in either language, with `BrowseSearch`. It leaves out the plural "s", so « pronom COD » finds « pronoms COD », and a match inside a word doesn't count.
+- The name is in the interface language, with the other one beside it. A tense or a mood has only its French name, with a short English hint.
+
 ### Reading
 
 Code: `ui/reading`, `core/reading`.

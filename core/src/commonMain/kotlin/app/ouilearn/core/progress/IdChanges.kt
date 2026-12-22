@@ -34,6 +34,8 @@ data class IdChanges(
     val lessons: IdTable = IdTable(),
     val topics: IdTable = IdTable(),
     val readings: IdTable = IdTable(),
+    /** Nothing is saved under a grammar point, but the address of its page holds its ID. */
+    val points: IdTable = IdTable(),
 ) {
     companion object {
         const val FORMAT = 1

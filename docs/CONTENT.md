@@ -234,7 +234,7 @@ Built by `build_lessons.py` from the Python files in `tools/lessons/`, using the
 
 The app shows multiple-choice answers in a shuffled order, different on each try, so the order in the file doesn't matter. Every exercise needs a `why`, shown after each answer, that says why the answer is right and, for multiple choice, what is wrong with the others. The build script checks that the words exist in the decks (hand-written entries are preferred over the frequency list), that choices contain the answer, that a gap has exactly one blank, and the France-style spacing. `LessonsTest` checks the rest: at least ten lessons per level, and in each lesson twelve examples, seven exercises, a four-line dialogue, and every exercise type.
 
-`tools/lessons/related.py` links every lesson to the situations and common mistakes on the same point, and the build fails on a lesson missing from it. `tools/lessons/order.py` lists the lessons each one builds on, which the suggestions wait for, from *a1-greetings* on: counting comes before prices and the time, and « le » and « un » before the family. Each of those must come earlier in the library.
+`tools/lessons/related.py` links every lesson to the situations and common mistakes on the same point, and the build fails on a lesson missing from it. `tools/lessons/order.py` lists the lessons each one builds on, which the suggestions wait for, from *a1-greetings* on: counting comes before prices and the time, and « le » and « un » before the family. Each of those must come earlier in the library. `tools/lessons/points.py` says which grammar point a lesson teaches, or that it has none (see [points.json](#pointsjson)).
 
 `tools/lessons/practice.py` lists where else a lesson can be practised, written to the lesson's `practice` and `teaches`. The lesson page shows the first as a **Practise it** row of links, all of them practice beside FSRS:
 
@@ -248,6 +248,30 @@ The app shows multiple-choice answers in a shuffled order, different on each try
 Idioms are taught in lessons by family (*b1-coup*, *b2-animal-idioms*, *b2-sound-native*, *c1-idioms*), with the cards named by `#id` in `words`.
 
 Write like a person talking: short sentences, real situations, and the French people actually say at that level (*on* rather than *nous* in speech, dropped *ne* in casual lines, and Québec forms where a lesson is about them). Lesson ids are stored with the learner's scores, so don't rename them. A lesson that moves to another level keeps its id, so `b1-childhood` is an A2 lesson. To move one, cut its block from one level's file and paste it into the other's, then check `order.py`, the levels of its key words, and the cards it names in `practice.py`.
+
+### points.json
+
+The grammar points: one entry for each piece of grammar the lessons teach, such as the « imparfait » or « pronoms COD », with everything in the app that goes with it. `build_points.py` builds the file from `tools/lessons/points.py`, after the lessons and the texts. Edit the Python file, not the JSON.
+
+The file has `groups` (an `id`, a `title`, and a `title_fr`), in the order to list them, and `points`. Each point has:
+
+- an `id`, which is stable like a lesson's, its `group`, and a `level`. The script gives it the lowest level of its lessons.
+- a `name` in French, in lower case, and a `name_en`. Tenses and moods have no `name_en`, since the app names them in French, and neither has a name that is the same word in both languages. Both have 32 characters at most, to fit on one line of a small phone.
+- a `hint`: a few English words for someone who doesn't know the name
+- `search`: other names people look it up by, in either language, never shown. They include those of Québec schools (« déterminant » for an article, « complément direct » for the COD) and the ones in English grammar books. Accents, capitals, a plural "s", and English spellings needn't be repeated.
+- `lessons`: the lessons that teach it, the one to open first at the front
+- `also`: lessons that touch on it on the way to something else
+- `mistakes`: common mistakes about it
+- `tenses`: what Conjugation can ask for it, by the names in `VerbTense`
+- `texts`: reading texts that show it, the easiest first. Each has a text's `id`, a `quote`, and the number of its `paragraph`, counted from 0 over the whole text. You write the first two, and the script finds the paragraph.
+
+Fields with nothing in them are left out. The rules the script checks:
+
+- Every lesson is either in the `lessons` of one point or in `NO_POINT`, the list of lessons that teach words, phrases, or a situation and no grammar of their own. A new lesson goes in one or the other. Don't stretch a point to fit a lesson: a lesson without one is fine.
+- Every lesson, mistake, and tense named exists.
+- Every quote is in its text word for word, and in one paragraph only.
+
+Choose a quote that shows the point as the lesson explains it. A real sentence can break the lesson's rule (« il semble que » with the indicative, in a poem), and that one belongs elsewhere.
 
 ### sentences.json
 

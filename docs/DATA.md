@@ -118,6 +118,8 @@ Progress points at content by ID:
 - Topics: the focused topics in settings, and the ones the learner put first.
 - Decks: the chosen decks and the installed deck versions in settings.
 
+Nothing is saved under a grammar point. Its ID follows the same rules all the same, since the address of a point's page holds it.
+
 Hand-written entries use a slug of the term (`avoir-beau`). The word list uses `lx-` and the lemma with its part of speech (`lx-chose-noun`), and topic cards use `tp-`. The learner's own cards are `user-` and a random UUID, and no content ID may start with `user-`; the deck ID `custom` is theirs too. A free note's ID is `note-` and a random UUID, and no entry's may start with `note-`, because a free note and the note on a word share two tables. IDs are lowercase letters, digits, and hyphens.
 
 ### Rules
@@ -126,7 +128,7 @@ Hand-written entries use a slug of the term (`avoir-beau`). The word list uses `
 2. An ID that leaves goes into `app/src/main/assets/deck/ids.json`, under its kind:
    - `renamed`, mapped to the ID that replaces it, when its card or lesson lives on under another ID (two duplicate cards merged into one, or a card rebuilt under a new ID). On the next start, the app moves the learner's progress to the new ID, merging it with any progress there.
    - `retired`, when nothing replaces it. A learner who studied it keeps the card, since deck updates never delete studied cards; nobody else sees it again.
-3. `tools/known_ids.txt` lists every ID that has ever been in the content, from every release tag and from `main`. After changing decks, lessons, topics, or reading passages, run `python3 tools/update_ids.py`: it records the new IDs and lists any that left without an entry in `ids.json`. `IdRegistryTest` fails CI until both are done.
+3. `tools/known_ids.txt` lists every ID that has ever been in the content, from every release tag and from `main`. After changing decks, lessons, grammar points, topics, or reading passages, run `python3 tools/update_ids.py`: it records the new IDs and lists any that left without an entry in `ids.json`. `IdRegistryTest` fails CI until both are done.
 
 A split (one card becoming two) is a rename to the closer of the two, plus a new ID for the other. Renaming a deck is possible but costly: the installer treats it as a new deck, so avoid it.
 
@@ -142,7 +144,8 @@ A split (one card becoming two) is a rename to the closer of the two, plus a new
  "lessons": { "renamed": {}, "retired": [] },
  "topics": { "renamed": {}, "retired": [] },
  "decks": { "renamed": {}, "retired": [] },
- "readings": { "renamed": {}, "retired": [] }
+ "readings": { "renamed": {}, "retired": [] },
+ "points": { "renamed": {}, "retired": [] }
 }
 ```
 

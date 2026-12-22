@@ -249,6 +249,8 @@ private fun StudyPage(
             // On a narrow screen the bar keeps to how far the session is, Undo and the menu, which has the rest.
             val fewButtons = !LocalWideLayout.current
             val reports = reportButtonsOn()
+            // While an answer waits to be saved, on a full device say, nothing here can change it.
+            val canUndo = state.canUndo && !state.saving
             val actions: @Composable RowScope.() -> Unit = {
                 // One tap between flipping the card and typing the answer, saved for next time too.
                 if (!fewButtons) BarButton(stringResource(Res.string.study_type_answers), if (state.typing) "keyboard.fill" else "keyboard", { vm.setTyping(!state.typing) }, on = state.typing) {
@@ -261,9 +263,9 @@ private fun StudyPage(
                         }
                     }
                 }
-                BarButton(stringResource(Res.string.action_undo), "arrow.uturn.backward", vm::undo, enabled = state.canUndo) {
+                BarButton(stringResource(Res.string.action_undo), "arrow.uturn.backward", vm::undo, enabled = canUndo) {
                     Tip(stringResource(Res.string.action_undo)) {
-                        IconButton(onClick = vm::undo, enabled = state.canUndo) {
+                        IconButton(onClick = vm::undo, enabled = canUndo) {
                             Icon(Icons.AutoMirrored.Outlined.Undo, contentDescription = stringResource(Res.string.action_undo))
                         }
                     }
@@ -293,9 +295,9 @@ private fun StudyPage(
                         if (fewButtons) {
                             add(NativeBarButton(stringResource(Res.string.study_type_answers), "keyboard", true, state.typing, { vm.setTyping(!state.typing) }))
                         }
-                        add(NativeBarButton(stringResource(Res.string.flag_mastered_action), "checkmark.seal", true, false, { vm.flag(Flag.Mastered) }))
-                        add(NativeBarButton(stringResource(Res.string.flag_shaky_action), "exclamationmark.triangle", true, false, { vm.flag(Flag.Shaky) }))
-                        add(NativeBarButton(stringResource(Res.string.flag_ignored_action), "eye.slash", true, false, { vm.flag(Flag.Ignored) }))
+                        add(NativeBarButton(stringResource(Res.string.flag_mastered_action), "checkmark.seal", !state.saving, false, { vm.flag(Flag.Mastered) }))
+                        add(NativeBarButton(stringResource(Res.string.flag_shaky_action), "exclamationmark.triangle", !state.saving, false, { vm.flag(Flag.Shaky) }))
+                        add(NativeBarButton(stringResource(Res.string.flag_ignored_action), "eye.slash", !state.saving, false, { vm.flag(Flag.Ignored) }))
                         add(NativeBarButton(stringResource(Res.string.action_open_entry), "book", true, false, { state.entry?.let { onOpenEntry(it.id) } }))
                         if (topic == null) {
                             add(NativeBarButton(stringResource(Res.string.settings_mix_easier), "", true, mix, { vm.setMixEasier(!mix) }))
@@ -337,7 +339,7 @@ private fun StudyPage(
                                 }
                                 if (fewButtons || topic == null) HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
                                 listOf(Res.string.flag_mastered_action to Flag.Mastered, Res.string.flag_shaky_action to Flag.Shaky, Res.string.flag_ignored_action to Flag.Ignored).forEach { (label, flag) ->
-                                    DropdownMenuItem(text = { Text(stringResource(label)) }, onClick = { menuOpen = false; vm.flag(flag) })
+                                    DropdownMenuItem(text = { Text(stringResource(label)) }, enabled = !state.saving, onClick = { menuOpen = false; vm.flag(flag) })
                                 }
                                 DropdownMenuItem(
                                     text = { Text(stringResource(Res.string.action_open_entry)) },

@@ -40,7 +40,26 @@ The bundled entries and topic links are not learner data and are never backed up
 
 Cards that are new, unflagged, and without a priority are left out of backups, since that is how every card starts.
 
-Android's device backup takes the database file whole, with the decks in it as well as the progress. That is about 15 MB after install (about 18 MB with listening cards on), plus about 105 bytes for each review. Android stops backing up an app whose data passes 25 MB, and it doesn't tell the learner. So the "Yes" in the last column holds up to about 100,000 reviews (about 75,000 with listening cards on). At the default 15 new cards a day, that is a little under two years of daily study; at 30 a day, about one. On Android, Settings says so beside **Automatic backups**. The app's own backup files have no such limit, because they hold progress only.
+Android's device backup leaves an app out once its files pass 25 MB, and it doesn't tell the learner. The database file holds the decks as well as the progress. It takes about 15 MB after install (about 18 MB with listening cards on), plus about 105 bytes for each review, so it passes the limit at 75,000 to 100,000 reviews. At the default 15 new cards a day, that is a little under two years of daily study.
+
+`DeviceBackupAgent` (app) makes the backup in one of two ways:
+
+- While the files fit the limit Android gives it, they go as they are, by the rules in `backup_rules.xml` and `data_extraction_rules.xml`. A transfer to a new phone has no limit, so it always goes this way.
+- Once they don't, `PackedDatabase` puts a compressed copy of the database without its indexes in `files/cloud_backup/ouilearn.zip`, and that goes in the database's place. About 800,000 reviews fit. The restore unpacks the copy, builds the indexes again, and puts the database where it belongs. If that fails, on a full disk for example, the app tries again when it next starts, before it opens the database.
+
+`PackedDatabase` works on a copy of the file and never opens the learner's own database, because Android deletes one it finds damaged. Backups made by earlier versions still restore, since the rules still include the database itself. Android doesn't restore a backup made by a newer version of the app than the one installed. The rules name each file and not its folder. A restore takes files from a folder only once the folder exists, and a packed backup sends files alone.
+
+The app's own backup files have no such limit, because they hold progress only.
+
+### When a change can't be saved
+
+Every change the learner makes is saved by `ProgressWriter` (data): answers, marks, undo, notes, their own cards, settings, and the results of lessons and trainers. It saves one change at a time, in the order they were made.
+
+When a save fails because the disk is full or can't be written, the change stays in memory, and so do the ones made after it. They are tried again with the next change, every 15 seconds, and when the learner chooses **Try again** in the notice at the top of the page (`UnsavedNotice`). A study session stays on its card until its answer is saved, and a new session starts only once the answers before it are in. An answer that was saved just before the failure isn't counted twice: the second try looks for its review first.
+
+What is waiting is lost if the app is closed before it can be saved, so the notice asks to keep it open. A restore or a reset replaces all progress, so it drops what is waiting once it has succeeded.
+
+A failure of any other kind is a fault in the app. It isn't kept, and it shows as one.
 
 ## Desktop
 
@@ -260,6 +279,9 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `BackupManagerTest` (data) | A restore brings back everything and wipes the password, even when it fails. An export finishes when its screen closes, and a long history restores quickly while a screen is open. Also **Compress backups** on and off, what counts as progress, and the setting names in backups |
 | `DesktopBackupsTest` (desktop) | An app with nothing studied leaves the automatic backups in its folder alone |
 | `PathFilesTest` (desktop) | A file is written whole, and a write that fails leaves the older file as it was |
+| `DeviceBackupTest` (app) | A database too large for Android's backup goes packed and comes back the same, with its indexes, also when the first try to unpack it fails. A damaged or left-over copy never replaces the learner's database |
+| `FullDiskTest`, `ProgressWriterTest` (data) | On a full disk, answers, marks, notes, own cards, and settings wait and are saved once, in order, and a restore that fails loses nothing |
+| `StudyFlowTest` (ui), `UnsavedNoticeTest` (desktop) | A study session waits for its answer to be saved, and the notice says what happened until it is |
 | `ProgressMoveTest` (app) | Lesson scores, missed genders, and practice counts from the preferences files arrive whole in the database, once |
 | `StoredNamesTest` (core and data) | The stored names above |
 

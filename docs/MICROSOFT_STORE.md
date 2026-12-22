@@ -14,7 +14,7 @@ Each GitHub release carries `StoreUpload-OuiLearn-MicrosoftStore-<tag>.msix` wit
 
 The package itself is unsigned. Windows doesn't install an unsigned package from the file, so it is only for uploading. People on Windows install the `.msi`, the portable `.zip`, or the Store's copy.
 
-Version: the Store takes four numbers, the first not 0 and the last 0. Each upload must be higher than the last. The package keeps the version's first two numbers and carries the `versionCode` in the third: 1.0.0 (versionCode 22) is 1.0.22.0, 1.0.1 (23) is 1.0.23.0, and 1.1.0 (24) is 1.1.24.0.
+Version: the Store takes four numbers, the first not 0 and the last 0. Each upload must be higher than the last. The package keeps the version's first two numbers and carries the `versionCode` in the third: 1.0.0 (versionCode 22) is 1.0.22.0, 1.1.0 (24) is 1.1.24.0, and 1.2.0 (25) is 1.2.25.0.
 
 Identity: `msixIdentity` in `desktop/build.gradle.kts` holds the package name, publisher, and publisher display name. Partner Center only takes a package whose identity matches the one it gives the app under **Product management › Product identity**:
 
